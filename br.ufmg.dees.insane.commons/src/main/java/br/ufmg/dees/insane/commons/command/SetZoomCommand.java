@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SetZoomCommand implements Command {

@@ -61,13 +61,13 @@ public abstract class Combination {
 	private AnalysisModel globalAnalysisModel;
 
 	/** The map to put the materials that characterize this combination. */
-	private HashMap<String, Material> materials = new HashMap<String, Material>();
+	private final HashMap<String, Material> materials = new HashMap<String, Material>();
 
 	/** The map to put the degenerations that characterize this combination. */
-	private HashMap<String, Degeneration> degenerations = new HashMap<String, Degeneration>();
+	private final HashMap<String, Degeneration> degenerations = new HashMap<String, Degeneration>();
 
 	/** The map to put the elements that characterize this combination. */
-	private HashMap<String, Object> elements = new HashMap<String, Object>();
+	private final HashMap<String, Object> elements = new HashMap<String, Object>();
 
 	/**
 	 * Returns an array with all the possible combinations implemented in the INSANE System. 
@@ -236,6 +236,7 @@ public abstract class Combination {
 	 * Returns a string representing the label of this combination.
 	 * @return A string representing the label of this combination.
 	 */
+	@Override
 	public abstract String toString();
 
 	/**

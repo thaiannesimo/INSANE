@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 /**
  * This class represents an edge of a half-edge data structure.
  * 
- * @author Penna, Samuel & Pitangueira, Roque.
+ * @author Samuel Penna, Roque Pitangueira.
  * @since august 2005
  */
 public class Edge implements Serializable {

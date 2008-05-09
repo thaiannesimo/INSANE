@@ -30,6 +30,8 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Rectangle2D;
@@ -71,15 +73,15 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener {
 	private JButton btnOk, btnCancel, btnBackground, btnGridColor, btnCaptureLimits;
 	private int optionButton = CANCEL_OPTION;
 	private Container container;
-	private InternalInterface intFrame;
-	private InsaneInterface frame;
-	private ResourceBundle bundle;
+	private final InternalInterface intFrame;
+	private final InsaneInterface frame;
+	private final ResourceBundle bundle;
 	private JTextField txtfX0, txtfY0, txtfW, txtfH, txtfGw, txtfGh, txtfGridColor, txtfBackground;
 	private JCheckBox chkBoxAllWindows;
 	private JLabel lblX0, lblY0, lblW, lblH, lblGw, lblGh, lblCapture, lblColor1, lblColor2;
 	private double gridw, gridh;
-	private ViewState state;
-	private Rectangle2D.Double limits = new Rectangle2D.Double();
+	private final ViewState state;
+	private final Rectangle2D.Double limits = new Rectangle2D.Double();
 	private NumberFormat numberFormat;
 
 	// -----------------------------------------------------------------------------
@@ -111,6 +113,9 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener {
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+		
 		limits.setRect(state.getInitialLimits());
 
 		// ----------------------------------------------------------------------
@@ -427,10 +432,10 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener {
 			for (int i = 0; i < nViewsDtk; i++) {
 				intF = (InternalInterface) desktopViews[i];
 
-				((ViewState) intF.getView().getViewState()).setGridColor(txtfGridColor.getBackground());
+				(intF.getView().getViewState()).setGridColor(txtfGridColor.getBackground());
 				intF.getView().getDrawingArea().setGridColor(txtfGridColor.getBackground());
 
-				((ViewState) intF.getView().getViewState()).setBgcolor(txtfBackground.getBackground());
+				(intF.getView().getViewState()).setBgcolor(txtfBackground.getBackground());
 				//intF.getView().getDrawingArea().setBackground(txtfBackground.getBackground());
 
 				intF.getView().getDrawingArea().repaint();
@@ -439,10 +444,10 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener {
 		} else {
 			InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
 
-			((ViewState) intF.getView().getViewState()).setGridColor(txtfGridColor.getBackground());
+			(intF.getView().getViewState()).setGridColor(txtfGridColor.getBackground());
 			intF.getView().getDrawingArea().setGridColor(txtfGridColor.getBackground());
 
-			((ViewState) intF.getView().getViewState()).setBgcolor(txtfBackground.getBackground());
+			(intF.getView().getViewState()).setBgcolor(txtfBackground.getBackground());
 			intF.getView().getDrawingArea().setBackground(txtfBackground.getBackground());
 
 			intF.getView().getDrawingArea().repaint();

@@ -39,7 +39,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
@@ -52,19 +52,19 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
-public class ColorsPalette32ChooserDialog extends JFrame {
+public class ColorsPalette32ChooserDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	
-	private ResourceBundle bundle;
-	private InternalInterfacePostp parent;
-	private JPanel contentPane;
-	private JButton okButton;
-	private JButton cancelButton;
-	private JCheckBox full32ColorsPaletteCheckBox = new JCheckBox("Full Palette");
-	private JCheckBox bwr32ColorsPaletteCheckBox = new JCheckBox("RWB Palette");
-	private JCheckBox grayScale32ColorsPaletteCheckBox = new JCheckBox("Gray Palette");
-	private ViewState state;
+	private final ResourceBundle bundle;
+	private final InternalInterfacePostp parent;
+	private final JPanel contentPane;
+	private final JButton okButton;
+	private final JButton cancelButton;
+	private final JCheckBox full32ColorsPaletteCheckBox = new JCheckBox("Full Palette");
+	private final JCheckBox bwr32ColorsPaletteCheckBox = new JCheckBox("RWB Palette");
+	private final JCheckBox grayScale32ColorsPaletteCheckBox = new JCheckBox("Gray Palette");
+	private final ViewState state;
 
 	/**
 	 * The constructor of this class.
@@ -80,7 +80,7 @@ public class ColorsPalette32ChooserDialog extends JFrame {
 		this.setSize(new Dimension(500, 500));
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
-		this.setLocationRelativeTo(this);
+		this.setLocationRelativeTo(this.parent.getOwner());
 		this.setTitle(bundle.getString("dlgColorsPalette32Title"));
 		contentPane = (JPanel) this.getContentPane();
 
@@ -235,6 +235,7 @@ class ColorsPalete32Panel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
+	@Override
 	public void paintComponent(Graphics g) {
 		LinkedList<Color> palete = ColorsPalette.colorsPaletteFull32();
 		int deltaY = 0;
@@ -277,6 +278,7 @@ class Line32ColorsPanel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
+	@Override
 	public void paintComponent(Graphics g) {
 		g.setColor(Color.GRAY);
 		g.drawLine(0, 0, 1000, 0);

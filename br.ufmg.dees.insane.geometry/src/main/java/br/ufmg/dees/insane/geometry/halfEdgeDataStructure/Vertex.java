@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * This class represents a vertex of a half-edge data structure.
  * 
- * @author Penna, Samuel & Pitangueira, Roque.
+ * @author Samuel Penna, Roque Pitangueira.
  * @since august 2005
  */
 public class Vertex implements Serializable {

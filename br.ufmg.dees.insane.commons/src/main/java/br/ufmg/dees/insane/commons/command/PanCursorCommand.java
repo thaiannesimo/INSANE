@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since november 2006
  * @version 15/05/2007
  */

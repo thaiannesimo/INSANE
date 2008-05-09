@@ -25,8 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
-import javax.swing.JFrame;
-
+import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
@@ -38,7 +37,7 @@ import br.ufmg.dees.insane.solution.ModalVibration;
  */
 public class ShowConsoleWriter implements Runnable {
 	private final PersistenceAsXML p;
-	private final JFrame parent;
+	private final Interface parent;
 	private InsaneStepConsoleWriter console;
 
 	/**
@@ -46,7 +45,7 @@ public class ShowConsoleWriter implements Runnable {
 	 * @param parent Parent frame
 	 * @param p PersistenceAsXML
 	 */
-	public ShowConsoleWriter(JFrame parent, PersistenceAsXML p) {
+	public ShowConsoleWriter(Interface parent, PersistenceAsXML p) {
 		this.p = p;
 		this.parent = parent;
 		this.console = new InsaneStepConsoleWriter();

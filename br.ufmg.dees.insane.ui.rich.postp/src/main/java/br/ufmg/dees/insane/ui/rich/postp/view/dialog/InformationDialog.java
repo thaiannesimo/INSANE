@@ -38,7 +38,7 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
@@ -52,14 +52,14 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since april 2005
  */
-public class InformationDialog extends JFrame {
+public class InformationDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private ArrayList<Object> selection;
 	private JTabbedPane jTabbedPane;
@@ -139,8 +139,9 @@ public class InformationDialog extends JFrame {
 		this.setTitle("Information");
 		this.setAlwaysOnTop(true);
 		this.setResizable(false);
-		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setSize(new Dimension(400, 350));
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		
 	}
 
 	/**
@@ -265,7 +266,7 @@ public class InformationDialog extends JFrame {
 	}
 
 	/**
-	 * Close the dialog.
+	 * Closes the dialog.
 	 */
 	public void close() {
 		(this.intFrame).getView().getController().getSelection().clear();

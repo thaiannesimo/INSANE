@@ -31,7 +31,7 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prep<br>
  * Default (english) version.
  * 
- * @author Reginaldo
+ * @author Reginaldo Ferreira
  * @since 04/08/2007
  * @version 18/01/2008
  */
@@ -956,8 +956,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg301", "This Solution Type is not possible" 
 			               + "\nto the chosen Analysis Model."},
 			               
-	    {"dlgSolution_msg302", "The solution is possible." +
-                             "\nVerify parameters to define."},
+	    {"dlgSolution_msg302", "The solution is possible."
+			            	   + "\nVerify parameters to define."},
                              
         {"dlgSolution_msg303", "The combination [ "}, 
         {"dlgSolution_msg304", " ] has not incremental load."},
@@ -1311,8 +1311,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "Number of elements"},
 		{"cmdMakeRegion_msg7", "Linear divisor"},
 		{"cmdMakeRegion_msg8", "Image"},
-		{"cmdMakeRegion_msg9", "The mesh has been generated!" +
-        					 "\nThe selected object isn't a region."},
+		{"cmdMakeRegion_msg9", "The mesh has been generated!" 
+					+ "\nThe selected object isn't a region."},
 		
 		
 		// Check Model

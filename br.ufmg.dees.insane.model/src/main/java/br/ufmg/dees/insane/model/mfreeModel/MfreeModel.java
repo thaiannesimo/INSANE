@@ -46,11 +46,18 @@ import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
  * @see MaterialMedia
  **/
 
-public class MfreeModel extends FemModel { //Observable implements java.io.Serializable, Model {
+public class MfreeModel extends FemModel {
 	
 	private static final long serialVersionUID = 1L;
 	
 	/** This MfreeModel's Nodes list. */
 	private final ArrayList<MfreeNode> nodes = new ArrayList<MfreeNode>();
+
+	/**
+	 * @return the nodes
+	 */
+	public ArrayList<MfreeNode> getNodes() {
+		return nodes;
+	}
 
 }

@@ -30,7 +30,7 @@ import java.io.Serializable;
 /**
  * This class represents an half-edge of a half-edge data structure.
  * 
- * @author Penna, Samuel & Pitangueira, Roque.
+ * @author Samuel Penna, Roque Pitangueira.
  * @since august 2005
  */
 public class HalfEdge implements Serializable {

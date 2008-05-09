@@ -40,7 +40,7 @@ import java.util.Observer;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -56,9 +56,9 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 /**
  * A class representing InsaneStepConsoleWriter.
  * @author Samuel Penna, Flavio Fonseca
- * @since 2006, last modified September 2007
+ * @since 2006, last modified May 2008
  */
-public class InsaneStepConsoleWriter extends JFrame implements Observer {
+public class InsaneStepConsoleWriter extends JDialog implements Observer {
 
 	private static final long serialVersionUID = 1L;
 	private JButton closeButton;
@@ -148,6 +148,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void update(Observable o, Object arg) {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -263,5 +264,48 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 	public void setTextArea(JTextArea textArea) {
 		this.textArea = textArea;
 	}
+/*
+	@Override
+	public int getModule() {
+		return InsaneConstants.MODULE_PROCESSOR;
+	}
 
+	@Override
+	public ArrayList<JToolBar> getEastToolBarList() {
+		return new ArrayList<JToolBar>();
+	}
+
+	@Override
+	public ArrayList<JMenu> getMenuList() {
+		return new ArrayList<JMenu>();
+	}
+
+	@Override
+	public ArrayList<JToolBar> getNorthToolBarList() {
+		return new ArrayList<JToolBar>();
+	}
+
+	@Override
+	public ArrayList<JToolBar> getWestToolBarList() {
+		return new ArrayList<JToolBar>();
+	}
+
+	@Override
+	public void setInitialInterface() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void setStateUndoRedo() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void setAllLabels(Locale currentLocale) {
+		// TODO Auto-generated method stub
+		
+	}
+*/
 }

@@ -67,11 +67,11 @@ public class ModelSelectionCommand implements Command {
 	public void execute() {
 		if (parent != null) {
 			ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
-			dlg.showDialog();
+			dlg.setVisible(true);
 		}
 		if (intFrame != null) {
 			ModelSelectionDialog dlg = new ModelSelectionDialog((InsaneInterface) intFrame.getOwner());
-			dlg.showDialog();
+			dlg.setVisible(true);
 		}
 	}
 

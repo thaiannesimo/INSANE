@@ -55,7 +55,7 @@ public class LoadSolverCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
-		SolverInterface dlg = new SolverInterface();
+		SolverInterface dlg = new SolverInterface(intFrame.getOwner());
 		dlg.setVisible(true);
 		dlg.setLocationRelativeTo(intFrame.getOwner());
 	}

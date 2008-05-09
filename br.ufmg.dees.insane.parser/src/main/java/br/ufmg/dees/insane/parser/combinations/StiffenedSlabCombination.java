@@ -59,4 +59,3 @@ public final class StiffenedSlabCombination extends Combination {
 		return "Stiffned Slab";
 	}
 }
-

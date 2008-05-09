@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
@@ -45,8 +46,8 @@ import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JDialog;
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -72,22 +73,20 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Samuel Penna, Roque Pitangueira
- * @since september 2004
+ * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
+ * @since September 2004, last modified May 2008
  */
-public final class LoadFemModelBinFileDialog extends JFrame {
+public final class LoadFemModelBinFileDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private final InsaneInterface owner;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-	private final JFileChooser fileChooser = new JFileChooser();
+	private JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "isn" }, "ISN Files");
 	private Container container;
 	private GridBagLayout layout;
 	private GridBagConstraints constraints;
-	//	private final JCheckBox diskCheckBox = new JCheckBox("");
-	//	private final JCheckBox memoryCheckBox = new JCheckBox("");;
 	private final JCheckBox allStepsCheckBox = new JCheckBox("");;
 	private DecimalField stepField;
 	private JButton loadButton = new JButton("Load File");
@@ -96,11 +95,10 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	private JTextField pathFileField = new JTextField();
 	private String path;
 	private String name;
-	//private String contPath;
-	//private String contName;
 	private NumberFormat numberFormat;
 	private PostpViewState viewState;
 	private int step;
+	private final LoadFemModelBinFileDialog thisDialog;
 
 	/**
 	 * The constructor of this class.
@@ -109,7 +107,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	public LoadFemModelBinFileDialog(InsaneInterface parent) {
 		this.owner = parent;
 		viewState = new PostpViewState();
-		fileChooser.setFileFilter(filter);
+		this.thisDialog = this;
 		this.init();
 	}
 
@@ -123,7 +121,10 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 		setUpFormat();
 		this.setTitle("Load ISN");
-
+		this.setSize(410, 200);
+		this.setVisible(true);
+		this.setLocationRelativeTo(this.owner);
+		
 		container = this.getContentPane();
 		this.setResizable(false);
 
@@ -131,14 +132,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		container.setLayout(layout);
 
 		constraints = new GridBagConstraints();
-
-		//		// JLabel onDisk = new JLabel("Work On Disk");
-		//		ActionListener onDiskListener = new ChoiceListenerOnDisk();
-		//		diskCheckBox.addActionListener(onDiskListener);
-		//
-		//		// JLabel onMemory = new JLabel("Work On Memory ");
-		//		ActionListener onMemoryListener = new ChoiceListenerOnMemory();
-		//		memoryCheckBox.addActionListener(onMemoryListener);
 
 		JLabel allSteps = new JLabel("      All Steps   ");
 		ActionListener allStepsListener = new ChoiceListenerAllSteps();
@@ -165,20 +158,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		okButton = new JButton("    OK    ");
 		cancelButton = new JButton("Cancel");
 
-		//		// ********Work place panel***
-		//		JPanel workPlacePane = new JPanel();
-		//		GridLayout gridLayout1 = new GridLayout(2, 1, 0, 0);
-		//		workPlacePane.setLayout(gridLayout1);
-		//		workPlacePane.setPreferredSize(new Dimension(220, 130));
-		//		workPlacePane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Work Place"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		//		// workplace componets
-		//		workPlacePane.add(diskCheckBox);
-		//		// workPlacePane.add(onDisk);
-		//		diskCheckBox.setText("     Work on disk");
-		//		workPlacePane.add(memoryCheckBox);
-		//		// workPlacePane.add(onMemory);
-		//		memoryCheckBox.setText("     Work on Memory");
-
 		// ***StepConut panel***
 		JPanel stepCountPane = new JPanel();
 		GridLayout gridLayout2 = new GridLayout(1, 2, 0, 0);
@@ -191,43 +170,43 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		stepCountPane.add(stepCount);
 		stepCountPane.add(stepField);
 
-		//		// adicionando workPlacePane
-		//		constraints.fill = GridBagConstraints.BOTH;
-		//		addComponent(workPlacePane, 0, 0, 3, 3);
-		// adicionando stepCountPane
+		// adding stepCountPane
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(stepCountPane, 0, 0, 6, 3);
-		// adicionando espaco
+		// adding blank space
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 2, 0, 6, 1);
-		// adicionando loadButton
+		// adding loadButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(loadButton, 3, 0, 1, 1);
-		// adicionando JLabel
+		// adding JLabel
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   Path: "), 3, 1, 1, 1);
-		// adicionando pathFileField
+		// adding pathFileField
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(pathFileField, 3, 2, 5, 1);
-		// adicionando espaco
+		// adding blank space
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 3, 2, 1, 1);
-		// adicionando espaco
+		// adding blank space
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 4, 2, 4, 1);
-		// adicionando okButton
+		// adding okButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(okButton, 5, 2, 1, 1);
-		// adicionando espaco
+		// adding blank space
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 5, 3, 1, 1);
-		// adicionando espaco
+		// adding blank space
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(cancelButton, 5, 4, 1, 1);
 
 		loadButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				int retVal = fileChooser.showDialog(owner, "Load");
+				fileChooser = new JFileChooser();
+				fileChooser.setFileFilter(filter);
+				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
+				int retVal = fileChooser.showDialog(thisDialog, "Load");
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
 					String s = fileChooser.getSelectedFile().getName();
@@ -247,9 +226,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				}
 				if (fileChooser.getSelectedFile() != null) {
 					path = fileChooser.getSelectedFile().getParent();
-					//contPath = fileChooser.getSelectedFile().getParent();
 					name = fileChooser.getSelectedFile().getName();
-					//contName = fileChooser.getSelectedFile().getName();
 					pathFileField.setText(fileChooser.getSelectedFile().getParent());
 				}
 			}
@@ -285,12 +262,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		});
 
 		allStepsCheckBox.setSelected(true);
-		//diskCheckBox.setSelected(false);
-		//memoryCheckBox.setSelected(true);
 
-		this.setSize(410, 200);
-		this.setLocation(200, 200);
-		this.setVisible(true);
 	}
 
 	/**
@@ -386,32 +358,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		}
 	}
 
-	//	/**
-	//	 * Auxiliary class.  
-	//	 */
-	//	private class ChoiceListenerOnDisk implements ActionListener {
-	//		/** {@inheritDoc} */
-	//		public void actionPerformed(ActionEvent event) {
-	//			if (diskCheckBox.isSelected()) {
-	//				diskCheckBox.setSelected(true);
-	//				memoryCheckBox.setSelected(false);
-	//			}
-	//		}
-	//	}
-
-	//	/**
-	//	 * Auxiliary class.  
-	//	 */
-	//	private class ChoiceListenerOnMemory implements ActionListener {
-	//		/** {@inheritDoc} */
-	//		public void actionPerformed(ActionEvent event) {
-	//			//if (memoryCheckBox.isSelected()) {
-	//			//	diskCheckBox.setSelected(false);
-	//				memoryCheckBox.setSelected(true);
-	//			//}
-	//		}
-	//	}
-
 	/**
 	 * The method return the state.
 	 * @return Returns The state.
@@ -434,7 +380,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	class LoadStepsDialog implements Runnable {
 
 		private LoadingDialog loadDialog;
-		
+
 		/**
 		 * @return the loadDialog
 		 */
@@ -451,10 +397,8 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 		/** {@inheritDoc} */
 		public void run() {
-			//		if (memoryCheckBox.isSelected()) {
 			loadDialog = new LoadingDialog(owner);
 			loadDialog.setVisible(true);
-			//		}
 
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
@@ -468,7 +412,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 			File file = new File("");
 			Object objAux = new Object();
-			//			if (memoryCheckBox.isSelected()) {
 			InternalInterfacePostp intFrame;
 			String aux = name;
 			file = fileChooser.getSelectedFile();
@@ -499,9 +442,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
 				Solution solution = ((StepModel) objAux).getSolution();
 
-				// parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
-				// parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
-
 				ParserState parserState = new ParserState();
 				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
 				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
@@ -516,7 +456,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 					stepPostp = parserPostpModel.getStepPostp();
 					stepPostp.setLabel(((EquilibriumPath) solution).getCurrentStep() + "");
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 				postpModel.addStep(stepPostp);
@@ -543,8 +482,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 			loadDialog.dispose();
 			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
-			//((PostpViewState) intFrame.getView().getViewState()).setOnDiskOpt(false);
-			//((PostpViewState) intFrame.getView().getViewState()).setOnMemoryOpt(true);
 			((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
 
 			// check if exists a model with the same name
@@ -575,13 +512,11 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	class LoadModesDialog implements Runnable {
 
 		private LoadingDialog loadDialog;
-		
+
 		/** {@inheritDoc} */
 		public void run() {
-			//	if (memoryCheckBox.isSelected()) {
 			loadDialog = new LoadingDialog(owner);
 			loadDialog.setVisible(true);
-			//	}
 
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
@@ -595,7 +530,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 			File file = new File("");
 			Object objAux = new Object();
-			//		if (memoryCheckBox.isSelected()) {
 			InternalInterfacePostp intFrame;
 			String aux = name;
 			file = fileChooser.getSelectedFile();
@@ -640,7 +574,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 					stepPostp = parserPostpModel.getStepPostp();
 					stepPostp.setLabel(((ModalVibration) solution).getCurrentMode() + "");
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 				postpModel.addStep(stepPostp);
@@ -667,8 +600,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 			loadDialog.dispose();
 			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
-			//((PostpViewState) intFrame.getView().getViewState()).setOnDiskOpt(false);
-			//((PostpViewState) intFrame.getView().getViewState()).setOnMemoryOpt(true);
 			((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
 
 			// check if exists a model with the same name
@@ -680,25 +611,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 			} else {
 				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
 			}
-			//			} else {
-			//				InternalInterfacePostp intFrame = new InternalInterfacePostp();
-			//				String aux = contName;
-			//				file = fileChooser.getSelectedFile();
-			//				// loadFile = fileChooser.getSelectedFile();
-			//				while (file.exists()) {
-			//					((PostpViewState) intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
-			//					if (allStepsCheckBox.isSelected()) {
-			//						contFiles++;
-			//						cont++;
-			//					} else {
-			//						contFiles++;
-			//						cont += (int) stepField.getValue();
-			//					}
-			//					aux = contName.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
-			//					file = new File(contPath + File.separator + aux);
-			//				}
-			//				postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName), ""));
-			//			}
 
 		}
 

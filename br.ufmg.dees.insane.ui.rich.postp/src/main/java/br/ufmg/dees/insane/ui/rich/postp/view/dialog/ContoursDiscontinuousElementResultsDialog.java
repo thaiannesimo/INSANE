@@ -40,7 +40,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -62,12 +62,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  * @author Samuel Silva Penna
  * @since December 2006. 
  */
-public class ContoursDiscontinuousElementResultsDialog extends JFrame {
+public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;
@@ -75,15 +74,15 @@ public class ContoursDiscontinuousElementResultsDialog extends JFrame {
 	private JList panelList;
 	private JPanel contentPane;
 	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
-	private JComboBox precision = new JComboBox(precisionStr);
+	private final JComboBox precision = new JComboBox(precisionStr);
 	private JButton copyButton1;
 	private JButton setColorsButton;
 	private JButton viewButton;
 	private JButton okButton;
 	private JButton cancelButton;
 	private JTextField textField1;
-	private JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
-	private String[] keysList;
+	private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
+	private final String[] keysList;
 	private JScrollPane scroll;
 	private ContoursDiscontinuousElementResultsDialog thisDlg;
 
@@ -101,6 +100,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JFrame {
 		this.intFrame = parent;
 		this.state = (PostpViewState) this.intFrame.getView().getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
+		
 		new Thread(new Runnable() {
 
 			public void run() {
@@ -219,7 +219,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JFrame {
 		addComponent(contentPane, cancelButton, 365, 220, 100, 25);
 
 		this.setSize(485, 285);
-		this.setLocation(200, 200);
+		this.setLocationRelativeTo(intFrame.getOwner());
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
 		this.setVisible(true);

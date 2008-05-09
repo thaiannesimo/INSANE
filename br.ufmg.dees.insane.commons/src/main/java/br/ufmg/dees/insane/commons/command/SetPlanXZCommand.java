@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Tra
  * System.exit(0);
  * </pre>
  * 
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SetPlanXZCommand implements Command {

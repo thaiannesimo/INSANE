@@ -31,7 +31,6 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -45,7 +44,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
@@ -71,7 +70,7 @@ import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
  * A dialog used to create and show sequences in a graphic.
  * @author Samuel Penna, Roque Pitangueira
  */
-public class AddGraphicDialog extends JFrame {
+public class AddGraphicDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
@@ -125,13 +124,13 @@ public class AddGraphicDialog extends JFrame {
 	}
 
 	/**
-	 * Initialize the dialog.
+	 * Initializes the dialog.
 	 */
 	public void init() {
 		this.setTitle(bundle.getString("dlgAddGraphicTitle") + " - " + this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-
+		
 		// Sets up the create panel
 		JPanel sPane = new JPanel();
 		sPane.setLayout(new BoxLayout(sPane, BoxLayout.Y_AXIS));
@@ -373,13 +372,12 @@ public class AddGraphicDialog extends JFrame {
 		addComponent(contentPane, okButton, 580, 185, 75, 25);
 		addComponent(contentPane, cancelButton, 660, 185, 75, 25);
 
-		this.setLocation(new Point(100, 100));
 		this.setSize(new Dimension(755, 255));
+		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
-		//	this.setUpDialogValues();
 		this.setAlwaysOnTop(true);
 		this.setVisible(true);
-
+		
 	}
 
 	/**

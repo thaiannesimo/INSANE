@@ -31,7 +31,7 @@ import java.util.LinkedList;
 /**
  * This class represents a planar subdivision of a half-edge data structure.
  * 
- * @author Penna, Samuel & Pitangueira, Roque.
+ * @author Samuel Penna, Roque Pitangueira.
  * @since august 2005
  */
 public class PlanarSubdivision implements Serializable {

@@ -44,7 +44,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JColorChooser;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -64,12 +64,12 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  * @author Samuel Penna, Roque Pitangueira
  * @since april 2005
  */
-public final class GeneralSettingsDialog extends JFrame {
+public final class GeneralSettingsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
 	private InsaneInterface desktop;
-	private InternalInterfacePostp intFrame;
+	private final InternalInterfacePostp intFrame;
 	private final PostpViewState state;
 	private Container container;
 	private GridBagLayout layout;
@@ -134,7 +134,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	 * @param parent The internal frame.
 	 */
 	public GeneralSettingsDialog(ViewState vs, InternalInterfacePostp parent) {
-		super("General Settings");
+		this.setTitle("General Settings");
 		this.intFrame = parent;
 		this.desktop = (InsaneInterface) intFrame.getOwner();
 		this.state = (PostpViewState) vs;
@@ -160,7 +160,7 @@ public final class GeneralSettingsDialog extends JFrame {
 
 		constraints = new GridBagConstraints();
 
-		// criando os componentes que ser�o adicionados no GridBagLayout
+		// creating components to be added to GridBagLayout
 		// ******set the edges Pane********
 		JPanel edgesPane = new JPanel();
 		edgesPane.setLayout(new GridLayout(7, 2, 2, 2));
@@ -542,7 +542,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		});
 
 		this.setSize(500, 515);
-		this.setLocationRelativeTo(desktop);
+		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setUpDialogValues();
 		this.setVisible(true);
 

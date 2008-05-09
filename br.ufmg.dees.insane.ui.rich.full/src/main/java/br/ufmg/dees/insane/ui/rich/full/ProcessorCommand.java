@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 
@@ -59,7 +58,7 @@ import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 public class ProcessorCommand implements Command {
 
 	private InternalInterfaceMesh intFrame;
-	private InsaneInterface frame;
+	private final InsaneInterface frame;
 	private ResourceBundle bundle;
 
 	// ****************************************************************************
@@ -102,7 +101,7 @@ public class ProcessorCommand implements Command {
 				} else if (dlg.getProcessorType() == 2) { // INTERACTIVE_PROCESSOR
 					LearnModel learnModel = new LearnModel(femModel);
 					InternalInterfaceLearn learnIntFrame = new InternalInterfaceLearn(learnModel, solution);
-					learnIntFrame.setTitle(((MeshPrepController) intFrame.getController()).getMeshModel().getName());
+					learnIntFrame.setTitle((intFrame.getController()).getMeshModel().getName());
 					intFrame.getOwner().addInternalFrame(learnIntFrame);
 				}
 
@@ -152,6 +151,7 @@ public class ProcessorCommand implements Command {
 		t2.start();
 		Thread n = new Thread() {
 
+			@Override
 			public void run() {
 				long startTime = System.currentTimeMillis();
 				String str = "Start solve";
@@ -187,7 +187,7 @@ public class ProcessorCommand implements Command {
 
 			StepModel stepModel = new StepModel(femModel, solution, loadFactor);
 			stepModel.setStepLabel(stepLabel);
-			((InsaneInterface) frame).setStepModel(stepModel);
+			(frame).setStepModel(stepModel);
 
 			String msg = bundle.getString("dlgProcessor_msg9");
 			frame.getStatusBar().addText(msg);
@@ -217,8 +217,8 @@ public class ProcessorCommand implements Command {
 	 */
 	 class Solver implements Runnable {
 
-		private FemModel femModel;
-		private Solution solution;
+		private final FemModel femModel;
+		private final Solution solution;
 
 		/**
 		 * The Constructor.

@@ -38,8 +38,8 @@ import java.io.File;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JDialog;
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -50,6 +50,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
@@ -62,12 +63,14 @@ import br.ufmg.dees.insane.ui.rich.solution.view.dialogs.SynchronizedSolverSetti
 
 /**
  * Solver Interface.
- * @author Samuel Penna
+ * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
+ * @since 2005, last modified: May 2008
  */
-public class SolverInterface extends JFrame {
+public class SolverInterface extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
+	private final Interface parent;
 	private JButton loadFileButton;
 	private JButton saveToButton;
 	private JButton syncButton;
@@ -95,12 +98,16 @@ public class SolverInterface extends JFrame {
 	private PersistenceAsXML persistence = new PersistenceAsXML();
 	private boolean isPathSet = false;
 	private Thread t2 = new Thread();
-	private final SolverInterface sInt = this; //Dumb way to make icon available to JFileChooser
+	private boolean t2Runs = false;
+	private final SolverInterface solverInterface;
 
 	/**
-	 * Creates new form InsaneInterface .
+	 * Creates new SolverInterface.
+	 * @param parent the parent interface
 	 */
-	public SolverInterface() {
+	public SolverInterface(Interface parent) {
+		this.parent = parent;
+		this.solverInterface = this;
 		initComponents();
 	}
 
@@ -155,7 +162,7 @@ public class SolverInterface extends JFrame {
 				fileChooser = new JFileChooser();
 				fileChooser.setFileFilter(filter);
 				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-				int retVal = fileChooser.showDialog(sInt, "Load File");
+				int retVal = fileChooser.showDialog(solverInterface, "Load File");
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
 					String s = fileChooser.getSelectedFile().getName();
@@ -213,7 +220,7 @@ public class SolverInterface extends JFrame {
 					fileChooser.setSelectedFile(new File(aux));
 				}
 				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-				int retVal = fileChooser.showDialog(sInt, "Set File");
+				int retVal = fileChooser.showDialog(solverInterface, "Set File");
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
 					String s = fileChooser.getSelectedFile().getName();
@@ -344,9 +351,8 @@ public class SolverInterface extends JFrame {
 	 * Closes.
 	 * @param event ActionEvent
 	 */
-	@SuppressWarnings("deprecation")
 	public void close(ActionEvent event) {
-		t2.stop();
+		t2Runs = false;
 		this.dispose();
 	}
 
@@ -378,7 +384,7 @@ public class SolverInterface extends JFrame {
 				PersistenceAsInsane.setFileName(aux);
 				PersistenceAsInsane.setSimpleName(aux);
 				if (binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
-					final ShowConsoleWriter console = new ShowConsoleWriter(this, persistence);
+					final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
 					SolverClass solver = new SolverClass(persistence, o);
 					solver.setBinObj(true);
 					solver.setXML(true);
@@ -410,7 +416,7 @@ public class SolverInterface extends JFrame {
 					n.start();
 
 				} else if (binCheckBox.isSelected() && !xmlCheckBox.isSelected()) {
-					final ShowConsoleWriter console = new ShowConsoleWriter(this, persistence);
+					final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
 					SolverClass solver = new SolverClass(persistence, o);
 					solver.setBinObj(true);
 					solver.setXML(false);
@@ -443,7 +449,7 @@ public class SolverInterface extends JFrame {
 					n.start();
 
 				} else if (!binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
-					final ShowConsoleWriter console = new ShowConsoleWriter(this, persistence);
+					final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
 					SolverClass solver = new SolverClass(persistence, o);
 					solver.setBinObj(false);
 					solver.setXML(true);
@@ -451,6 +457,7 @@ public class SolverInterface extends JFrame {
 					final Thread t2 = new Thread(solver);
 					t1.start();
 					t2.start();
+					t2Runs = true;
 
 					Thread n = new Thread() {
 
@@ -459,7 +466,7 @@ public class SolverInterface extends JFrame {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
 							console.getConsole().getTextArea().append(str + "\n\n");
-							while (t2.isAlive()) {
+							while (t2Runs) {
 								try {
 									sleep(100);
 								} catch (InterruptedException e) {
@@ -521,7 +528,6 @@ public class SolverInterface extends JFrame {
 		}
 
 		if (p.getSolution() instanceof EquilibriumPath || p.getSolution() instanceof SteadyState) {
-			// solutionType = p.getSolution().getClass().getSimpleName();
 			new Thread(new IConsoleWriter(frame, p, o)).start();
 			if (this.synchSettings.isMeshStateOnOff()) {
 				ShowMeshState meshState = new ShowMeshState(frame, p, o);
@@ -559,17 +565,6 @@ public class SolverInterface extends JFrame {
 				syncButton.setEnabled(false);
 			}
 		}
-	}
-
-	/**
-	 * @param args the command line arguments
-	 */
-	public static void main(String[] args) {
-		java.awt.EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				new SolverInterface().setVisible(true);
-			}
-		});
 	}
 
 	/**

@@ -40,7 +40,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -63,11 +63,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  * @author Samuel Silva Penna
  * @since December 2006.
  */
-public class ContoursNodalResultsSelectionDialog extends JFrame {
+public class ContoursNodalResultsSelectionDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;

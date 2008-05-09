@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.VectorResultsNodalsDialog;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class VectorResultsNodalsCommand implements Command {

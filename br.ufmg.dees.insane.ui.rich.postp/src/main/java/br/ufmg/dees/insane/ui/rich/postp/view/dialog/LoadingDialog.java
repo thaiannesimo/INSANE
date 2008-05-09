@@ -35,7 +35,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
@@ -46,15 +46,16 @@ import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
 /**
  * A class representing creation dialog on screen.<br>
  */
-public final class LoadingDialog extends JFrame {
+public final class LoadingDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private LoadingSplashScreen loadBar;
 	private JTextArea textArea;
 	private JScrollPane scrollPane;
-
+	private final InsaneInterface parent; 
+	
 	/**
 	 * The constructor of this class.
 	 * @param owner The owner interface.
@@ -63,15 +64,13 @@ public final class LoadingDialog extends JFrame {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
 		this.setIconImage(ico);
-		// this.parent = parent;
+		this.parent = owner;
 		this.setSize(new Dimension(300, 300));
-		this.setLocation(200, 200);
+		this.setLocationRelativeTo(parent);
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
 		this.setTitle(bundle.getString("dlgLoadingTitle"));
 		
-		
-		// LoadingSplashScreen.setDesktop(parent.getOwner());
 		loadBar = LoadingSplashScreen.getInstance();
 		loadBar.openSplash();
 
@@ -113,8 +112,6 @@ public final class LoadingDialog extends JFrame {
 
 	}
 
-	// *****************************************************************************
-
 	/**
 	 * This method is executed on OK button click.
 	 */
@@ -127,11 +124,8 @@ public final class LoadingDialog extends JFrame {
 		}
 	}
 
-	// *****************************************************************************
-
 	/**
-	 * The method return the scrollPane.
-	 * 
+	 * The method returns the scrollPane.
 	 * @return Returns The scrollPane.
 	 */
 	public JScrollPane getScrollPane() {
@@ -139,8 +133,7 @@ public final class LoadingDialog extends JFrame {
 	}
 
 	/**
-	 * The method set the field scrollPane from the parameter scrollPane.
-	 * 
+	 * The method sets the field scrollPane from the parameter scrollPane.
 	 * @param scrollPane The scrollPane to set.
 	 */
 	public void setScrollPane(JScrollPane scrollPane) {
@@ -148,8 +141,7 @@ public final class LoadingDialog extends JFrame {
 	}
 
 	/**
-	 * The method return the textArea.
-	 * 
+	 * The method returns the textArea.
 	 * @return Returns The textArea.
 	 */
 	public JTextArea getTextArea() {
@@ -157,8 +149,7 @@ public final class LoadingDialog extends JFrame {
 	}
 
 	/**
-	 * The method set the field textArea from the parameter textArea.
-	 * 
+	 * The method sets the field textArea from the parameter textArea.
 	 * @param textArea The textArea to set.
 	 */
 	public void setTextArea(JTextArea textArea) {
@@ -166,8 +157,7 @@ public final class LoadingDialog extends JFrame {
 	}
 
 	/**
-	 * The method return the loadBar.
-	 * 
+	 * The method returns the loadBar.
 	 * @return Returns The loadBar.
 	 */
 	public LoadingSplashScreen getLoadBar() {
@@ -175,8 +165,7 @@ public final class LoadingDialog extends JFrame {
 	}
 
 	/**
-	 * The method set the field loadBar from the parameter loadBar.
-	 * 
+	 * The method sets the field loadBar from the parameter loadBar.
 	 * @param loadBar The loadBar to set.
 	 */
 	public void setLoadBar(LoadingSplashScreen loadBar) {

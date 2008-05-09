@@ -37,7 +37,7 @@ import javax.swing.BoxLayout;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
@@ -46,10 +46,10 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
-public class MessageModelListDialog extends JFrame {
+public class MessageModelListDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private final InternalInterfacePostp parent;
@@ -136,7 +136,7 @@ public class MessageModelListDialog extends JFrame {
 		this.setTitle("Warning!");
 		this.setAlwaysOnTop(true);
 		this.setResizable(false);
-		this.setLocationRelativeTo(this.parent);
+		this.setLocationRelativeTo(this.parent.getOwner());
 		this.setVisible(true);
 	}
 

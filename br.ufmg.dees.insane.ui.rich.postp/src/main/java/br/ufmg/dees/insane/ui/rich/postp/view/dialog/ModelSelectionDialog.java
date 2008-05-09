@@ -28,17 +28,17 @@ package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
@@ -46,7 +46,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
-import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.postp.PostpModel;
@@ -54,26 +53,27 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
-public class ModelSelectionDialog extends SimpleDialog {
+public class ModelSelectionDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	
-	private ResourceBundle bundle;
-	private InsaneInterface owner;
-	private JPanel modelPane = new JPanel();
-	private JPanel buttonPane = new JPanel();
+
+	private final ResourceBundle bundle;
+	private final InsaneInterface owner;
+	private final JPanel modelPane = new JPanel();
+	private final JPanel buttonPane = new JPanel();
+	private final JPanel okButtonPane = new JPanel();
 	private JList panelList;
 	private JButton viewButton;
 	private JButton closeButton;
 	private JButton delButton;
+	private JButton okButton;
 	private JScrollPane scroll;
 	private String[] keysList;
 	private PostpModel postpModel;
-	private NumberFormat numberFormat;
-
+	
 	/**
 	 * Constructor method, calling super with the specific title.
 	 * @param parent The parent of the class.
@@ -86,8 +86,17 @@ public class ModelSelectionDialog extends SimpleDialog {
 			keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
 		}
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
-		setUpFormat();
-		
+		this.init();
+	}
+
+	/**
+	 * Initializes the dialog.
+	 */
+	public void init() {
+		this.setTitle(bundle.getString("dlgModelSelectionTitle"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+
 		// Sets up the grid panel
 		JPanel mainPane = new JPanel();
 		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
@@ -112,16 +121,31 @@ public class ModelSelectionDialog extends SimpleDialog {
 
 		mainPane.add(buttonPane);
 		buttonPane.setLayout(new GridLayout(1, 3, 1, 1));
-		buttonPane.setPreferredSize(new Dimension(10, 50));
-		buttonPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(10, 10, 5, 5)));
+		buttonPane.setPreferredSize(new Dimension(300, 30));
 		viewButton = new JButton(bundle.getString("dlgModelSelectionView"));
 		closeButton = new JButton(bundle.getString("dlgModelSelectionClose"));
 		delButton = new JButton(bundle.getString("dlgModelSelectionDelete"));
+		viewButton.setSize(new Dimension(100, 30));
+		closeButton.setSize(new Dimension(100, 30));
+		delButton.setSize(new Dimension(100, 30));
 		buttonPane.add(viewButton);
 		buttonPane.add(closeButton);
 		buttonPane.add(delButton);
-		setPane(mainPane);
-		// setPane(buttonPane);
+		
+		JPanel emptyPane = new JPanel();
+		emptyPane.setSize(new Dimension(300, 10));
+		emptyPane.setPreferredSize(new Dimension(300, 10));
+		mainPane.add(emptyPane);
+		
+		mainPane.add(okButtonPane);
+		okButtonPane.setLayout(new BoxLayout(okButtonPane, BoxLayout.X_AXIS));
+		okButtonPane.setPreferredSize(new Dimension(10, 30));
+		okButton = new JButton(bundle.getString("dlgOK1"));
+		okButton.setPreferredSize(new Dimension(100, 30));
+		okButton.setSize(new Dimension(100, 30));
+		okButtonPane.add(okButton);
+		
+		getContentPane().add(mainPane);
 
 		viewButton.addActionListener(new ActionListener() {
 
@@ -196,19 +220,41 @@ public class ModelSelectionDialog extends SimpleDialog {
 				}
 			}
 		});
+
+		okButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				close();
+			}
+		});
+		
+		this.setSize(new Dimension(300, 370));
+		this.setLocationRelativeTo(this.owner);
+		this.setResizable(false);
+		this.setAlwaysOnTop(true);
+		this.setVisible(true);
+		
 	}
 
 	/**
+	 * Closes the dialog.
+	 */
+	public void close() {
+		this.dispose();
+	}
+	
+	/**
 	 * Show the dialog.
 	 * @return An integer.
-	 */
+	 *//*
 	public int showDialog() {
 		return super.showDialog(owner, bundle.getString("dlgModelSelectionTitle"));
-	}
+	}*/
 
 	/**
 	 * This method is executed on OK button click.
 	 */
+	/*
+	@Override
 	public void approvedPerform() {
 		try {
 
@@ -216,14 +262,6 @@ public class ModelSelectionDialog extends SimpleDialog {
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);
 		}
-	}
-
-	/**
-	 * Sets the number format.
-	 */
-	private void setUpFormat() {
-		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-		numberFormat.setMaximumFractionDigits(3);
-	}
+	}*/
 
 }

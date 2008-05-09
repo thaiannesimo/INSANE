@@ -31,6 +31,8 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
@@ -68,6 +70,9 @@ public class AboutDialog extends EnhancedDialog {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", parent.getLocale());
 
 		this.setTitle(bundle.getString("aboutTitle"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+		
 		JPanel content = new JPanel(new BorderLayout());
 		content.setBorder(new EmptyBorder(12, 12, 12, 12));
 		setContentPane(content);

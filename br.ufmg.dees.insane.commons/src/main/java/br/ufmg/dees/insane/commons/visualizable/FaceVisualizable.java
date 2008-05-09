@@ -33,7 +33,7 @@ import java.util.ArrayList;
 /**
  * A class representing the visualization properties.
  * 
- * @author Penna, Samuel & Pitangueira, Roque & Fern�ndez, Luiz
+ * @author Samuel Penna, Roque Pitangueira & Fern�ndez, Luiz
  * @since October 2007
  * @version 03/10/2007 (RLF)
  */

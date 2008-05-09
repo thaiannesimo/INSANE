@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * The class represents an extrapolation of values in one dimension.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since novenber 2006
  */
 public class LagrangeanExtrapolation1D extends LagrangeanExtrapolation {

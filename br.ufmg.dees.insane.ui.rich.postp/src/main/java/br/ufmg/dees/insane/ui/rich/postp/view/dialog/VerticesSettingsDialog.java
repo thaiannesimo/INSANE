@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Frame;
+import java.awt.Image;
 import java.awt.Insets;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
@@ -39,6 +41,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JColorChooser;
 import javax.swing.JComboBox;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
@@ -56,12 +59,12 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  * @author Samuel Silva Penna
  * @since March 2006.
  */
-public class VerticesSettingsDialog extends javax.swing.JDialog {
+public class VerticesSettingsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	
 	// Variables declaration - do not modify
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private JButton verticesColorChooseButton;
 	private JButton verticesStateColorChooseButton;
 	private JButton viewButton;
@@ -128,6 +131,9 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 	 * This method is called from within the constructor to initialize the form.
 	 */
 	private void initComponents() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+		
 		this.setSize(new Dimension(470, 355));
 		this.setPreferredSize(new Dimension(470, 355));
 		this.setMaximumSize(new Dimension(470, 355));

@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.commons.dialogs;
 
 import java.awt.BorderLayout;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -48,8 +50,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 
-	private InternalInterface parent;
-	private ResourceBundle bundle;
+	private final InternalInterface parent;
+	private final ResourceBundle bundle;
 	private ArrayList<SettingsPanel> settingsPanel = new ArrayList<SettingsPanel>();
 
 	/** 
@@ -65,6 +67,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	 * Initializes the dialog.
 	 */
 	private void init() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
 		JTabbedPane tabbedPane = new JTabbedPane();
 		tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 		for (int i = 0; i < settingsPanel.size(); i++) {

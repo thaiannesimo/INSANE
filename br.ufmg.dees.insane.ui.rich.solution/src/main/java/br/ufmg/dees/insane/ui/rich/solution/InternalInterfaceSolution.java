@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
@@ -68,14 +69,14 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	private final Command loadSolverCmd = new LoadSolverCommand(this);
 
 	// Menu Solution
-	private static JMenu menuSolution = new JMenu("Solution");
-	private static CmdMenu itemOpenLearn = new CmdMenu("Open Learn");
-	private static CmdMenu itemLoadSolver = new CmdMenu("Load Solver");
+	private static JMenu menuSolution = new JMenu();
+	private static CmdMenu itemOpenLearn = new CmdMenu();
+	private static CmdMenu itemLoadSolver = new CmdMenu();
 
 	// Toolbar Solution
 	private static JToolBar solverBar = new JToolBar();
-	private static CmdButton loadSolverButton = new CmdButton("Load Solver");
-	private static CmdButton openLearnButton = new CmdButton("Open Learn");
+	private static CmdButton loadSolverButton = new CmdButton();
+	private static CmdButton openLearnButton = new CmdButton();
 	
 	/**
 	 * Constructor method.
@@ -130,6 +131,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		menuSolution.setMnemonic(KeyEvent.VK_M);
 
 		menuSolution.add(itemOpenLearn);
+		itemOpenLearn.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Learn16.gif")));
 		itemOpenLearn.setCommand(openLearnCmd);
 		itemOpenLearn.setMnemonic(KeyEvent.VK_O);
 		itemOpenLearn.removeListeners();
@@ -138,6 +140,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		menuSolution.addSeparator();
 
 		menuSolution.add(itemLoadSolver);
+		itemLoadSolver.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
 		itemLoadSolver.setCommand(loadSolverCmd);
 		itemLoadSolver.setMnemonic(KeyEvent.VK_S);
 		itemLoadSolver.removeListeners();
@@ -156,11 +159,13 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		//Setting settings bar
 		solverBar.removeAll();
 		solverBar.add(openLearnButton);
+		openLearnButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Learn16.gif")));
 		openLearnButton.setCommand(openLearnCmd);
 		openLearnButton.removeListeners();
 		openLearnButton.addActionListener(this);
 		
 		solverBar.add(loadSolverButton);
+		loadSolverButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
 		loadSolverButton.setCommand(loadSolverCmd);
 		loadSolverButton.removeListeners();
 		loadSolverButton.addActionListener(this);
@@ -283,9 +288,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		menuSolution.setText(bundle.getString("uiMenuSolution"));
 		itemOpenLearn.setText(bundle.getString("uiOpenLearn"));
 		itemLoadSolver.setText(bundle.getString("uiLoadSolver"));
-
-		openLearnButton.setText(bundle.getString("uiOpenLearn"));
-		loadSolverButton.setText(bundle.getString("uiLoadSolver"));
 		
 		openLearnButton.setToolTipText(bundle.getString("uiOpenLearn"));
 		loadSolverButton.setToolTipText(bundle.getString("uiLoadSolver"));

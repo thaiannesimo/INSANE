@@ -32,7 +32,7 @@ import java.io.Serializable;
 /**
  * A class representing the visualization properties.
  * 
- * @author Penna, Samuel & Pitangueira, Roque & Fernandez, Luiz
+ * @author Samuel Penna, Roque Pitangueira, Luiz Fernandez
  * @since October 2007
  */
 public class NodalLoadVisualizable implements Visualizable, Serializable {

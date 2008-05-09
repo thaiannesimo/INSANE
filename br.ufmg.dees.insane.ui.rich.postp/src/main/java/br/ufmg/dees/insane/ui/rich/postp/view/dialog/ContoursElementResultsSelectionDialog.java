@@ -40,7 +40,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -62,11 +62,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  * @author Samuel Silva Penna
  * @since December 2006.
  */
-public class ContoursElementResultsSelectionDialog extends JFrame {
+public class ContoursElementResultsSelectionDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;
@@ -74,18 +74,18 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 	private JList panelList;
 	private JPanel contentPane;
 	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
-	private JComboBox precision = new JComboBox(precisionStr);
+	private final JComboBox precision = new JComboBox(precisionStr);
 	private JButton copyButton1;
 	private JButton setColorsButton;
 	private JButton viewButton;
 	private JButton okButton;
 	private JButton cancelButton;
 	private JTextField textField1;
-	private JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
+	private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
 	private JCheckBox onGaussCheckBox;
 	private JCheckBox onFullMeshCheckBox;
 	private JCheckBox onMeshCheckBox;
-	private String[] keysList;
+	private final String[] keysList;
 	private JScrollPane scroll;
 	private ContoursElementResultsSelectionDialog thisDlg;
 
@@ -95,7 +95,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 	 * @param keys The keys.
 	 */
 	public ContoursElementResultsSelectionDialog(InternalInterfacePostp parent, String[] keys) {
-		super("Contours Range");
+		this.setTitle("Contours Range");
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
 			this.keysList[i] = keys[i];

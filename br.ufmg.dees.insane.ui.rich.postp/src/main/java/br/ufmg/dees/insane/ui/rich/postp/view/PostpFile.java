@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 
 /**
  * A class representing the state of the model.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since november 2007
  */
 public class PostpFile implements Serializable {

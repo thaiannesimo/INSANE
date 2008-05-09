@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 
 /**
  *
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since January 2006
  */
 public class DistortCommand implements Command {

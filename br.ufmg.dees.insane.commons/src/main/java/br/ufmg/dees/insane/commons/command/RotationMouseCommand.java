@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since november 2006
  * @version 15/05/2007
  */

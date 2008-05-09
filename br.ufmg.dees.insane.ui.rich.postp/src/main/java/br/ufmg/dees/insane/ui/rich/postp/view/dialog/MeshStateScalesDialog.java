@@ -39,7 +39,7 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -55,23 +55,23 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
-public final class MeshStateScalesDialog extends JFrame {
+public final class MeshStateScalesDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	
-	private ResourceBundle bundle;
-	private InsaneInterface parent;
-	private JPanel mainPane = new JPanel();
+	private final ResourceBundle bundle;
+	private final InsaneInterface parent;
+	private final JPanel mainPane = new JPanel();
 
-	private DecimalField xScaleField;
-	private DecimalField yScaleField;
-	private DecimalField zScaleField;
+	private final DecimalField xScaleField;
+	private final DecimalField yScaleField;
+	private final DecimalField zScaleField;
 
-	private JButton viewButton;
-	private JButton resetButton;
-	private JButton okButton;
-	private JButton cancelButton;
-	private MeshVisualizable meshVisualizable;
+	private final JButton viewButton;
+	private final JButton resetButton;
+	private final JButton okButton;
+	private final JButton cancelButton;
+	private final MeshVisualizable meshVisualizable;
 	private NumberFormat numberFormat;
 
 	/**
@@ -92,7 +92,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		this.setSize(new Dimension(175, 225));
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
-		this.setLocationRelativeTo(this);
+		this.setLocationRelativeTo(this.parent.getOwner());
 
 		setUpFormat();
 

@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Frame;
+import java.awt.Image;
 import java.awt.Insets;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -123,6 +125,9 @@ public class EdgesSettingsDialog extends JDialog {
 	 * This method is called from within the constructor to initialize the form.
 	 */
 	private void initComponents() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+		
 		this.setSize(new Dimension(486, 290));
 		this.setPreferredSize(new Dimension(486, 290));
 		this.setMaximumSize(new Dimension(486, 290));

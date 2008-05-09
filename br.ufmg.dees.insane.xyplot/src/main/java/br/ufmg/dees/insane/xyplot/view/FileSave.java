@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.xyplot.model.XYPlot;
 
 /**
  * A class representing the state of the model.
- * @author  	Penna, Samuel & Pitangueira, Roque
+ * @author  	Samuel Penna, Roque Pitangueira
  * @see xyplot_view.InternalInterfaceXYPlot
  * @see xyplot_view.DrawingArea
  * @since    april 2005

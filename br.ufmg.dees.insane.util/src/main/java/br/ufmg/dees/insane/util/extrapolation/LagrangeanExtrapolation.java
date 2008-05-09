@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * The class represents an lagrangean extrapolation.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since novenber 2006
  */
 public abstract class LagrangeanExtrapolation {

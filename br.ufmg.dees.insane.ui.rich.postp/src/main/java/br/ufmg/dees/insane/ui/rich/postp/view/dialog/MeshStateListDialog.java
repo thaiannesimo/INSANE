@@ -39,7 +39,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -56,19 +56,15 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
- * @author Samuel Silva Penna @ since March 2007
+ * @author Samuel Penna, Roque Pitangueira 
+ * @since March 2007
  */
-/**
- * @author spenna
- *
- */
-public class MeshStateListDialog extends JFrame {
+public class MeshStateListDialog extends JDialog {
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 
-	private ResourceBundle bundle;
-	private InternalInterfacePostp intFrame;
+	private final ResourceBundle bundle;
+	private final InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
@@ -95,7 +91,7 @@ public class MeshStateListDialog extends JFrame {
 	private JTextField textField2;
 	private JTextField textField3;
 
-	private JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
+	private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
 
 	private String[] keysList;
 
@@ -127,7 +123,9 @@ public class MeshStateListDialog extends JFrame {
 	public void init() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-
+		this.setSize(675, 250);
+		this.setLocationRelativeTo(intFrame.getOwner());
+		
 		container = this.getContentPane();
 		this.setResizable(false);
 
@@ -307,8 +305,6 @@ public class MeshStateListDialog extends JFrame {
 			}
 		});
 
-		this.setSize(675, 250);
-		this.setLocation(200, 200);
 		this.setAlwaysOnTop(true);
 		this.setVisible(true);
 		this.repaint();

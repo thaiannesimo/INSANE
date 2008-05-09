@@ -313,7 +313,8 @@ class StartStaticEquilibriumPath implements Runnable {
 class StartModalVibration extends Thread {
 
 	private InternalInterfacePostp parent;
-
+	private boolean isRunning = false;
+	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface
@@ -324,7 +325,6 @@ class StartModalVibration extends Thread {
 
 	/** {@inheritDoc} */
 	@Override
-	@SuppressWarnings("deprecation")
 	public synchronized void run() {
 		while (((PostpViewState) this.parent.getView().getViewState()).isAnimationActiveted()) {
 			parent.getView().getController().compose();
@@ -335,23 +335,46 @@ class StartModalVibration extends Thread {
 				e.printStackTrace();
 			}
 			if (!((PostpViewState) this.parent.getView().getViewState()).isAnimationActiveted()) {
-				this.stop();
+				this.isRunning = false;
 			}
 		}
 	}
 
-	/**The method return the getParent.
+	/** {@inheritDoc} */
+	@Override
+	public void start() {
+		super.start();
+		this.isRunning = true;
+	}
+	
+	/**
+	 * The method returns the parent.
 	 * @return the parent
 	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	/**The method sets the InternalInterfacePostp.
+	/**
+	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
+	}
+
+	/**
+	 * @return the isRunning
+	 */
+	public boolean isRunning() {
+		return isRunning;
+	}
+
+	/**
+	 * @param isRunning the isRunning to set
+	 */
+	public void setRunning(boolean isRunning) {
+		this.isRunning = isRunning;
 	}
 
 } // End of this thread
@@ -364,6 +387,7 @@ class StartModalVibration extends Thread {
 class StartNonLinearAnalysis extends Thread {
 
 	private InternalInterfacePostp parent;
+	private boolean isRunning = false;
 
 	/**
 	 * The Constructor method for this class.
@@ -375,7 +399,6 @@ class StartNonLinearAnalysis extends Thread {
 
 	/** {@inheritDoc} */
 	@Override
-	@SuppressWarnings("deprecation")
 	public synchronized void run() {
 		while (((PostpViewState) this.parent.getView().getViewState()).isAnimationActiveted()) {
 			parent.getView().getController().compose();
@@ -386,23 +409,46 @@ class StartNonLinearAnalysis extends Thread {
 				e.printStackTrace();
 			}
 			if (!((PostpViewState) this.parent.getView().getViewState()).isAnimationActiveted()) {
-				this.stop();
+				this.isRunning = false;
 			}
 		}
 	}
-
-	/**The method return the getParent.
+	
+	/** {@inheritDoc} */
+	@Override
+	public void start() {
+		super.start();
+		this.isRunning = true;
+	}
+	
+	/**
+	 * The method returns the parent.
 	 * @return the parent
 	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	/**The method sets the InternalInterfacePostp.
+	/**
+	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
+	}
+	
+	/**
+	 * @return the isRunning
+	 */
+	public boolean isRunning() {
+		return isRunning;
+	}
+
+	/**
+	 * @param isRunning the isRunning to set
+	 */
+	public void setRunning(boolean isRunning) {
+		this.isRunning = isRunning;
 	}
 
 } // End of this thread

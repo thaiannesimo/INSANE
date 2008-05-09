@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * A abstract class defining a model controller.
  * 
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since april 2005
  */
 

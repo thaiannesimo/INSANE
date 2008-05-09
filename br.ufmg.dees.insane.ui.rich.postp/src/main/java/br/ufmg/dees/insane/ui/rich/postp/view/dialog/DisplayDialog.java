@@ -35,7 +35,7 @@ import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
-import javax.swing.JFrame;
+import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.LineBorder;
@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 /**
  * @author Samuel Silva Penna
  */
-public class DisplayDialog extends JFrame {
+public class DisplayDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
