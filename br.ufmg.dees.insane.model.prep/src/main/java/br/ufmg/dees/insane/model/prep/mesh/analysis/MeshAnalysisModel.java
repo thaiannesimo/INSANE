@@ -80,7 +80,6 @@ public class MeshAnalysisModel {
 	 */
 	public MeshAnalysisModel(ResourceBundle b) {
 		this.bundle = b;
-		idMaterialList     = new ArrayList<String>();
 	}
 	
 // *****************************************************************************	
@@ -128,10 +127,128 @@ public class MeshAnalysisModel {
 		
 		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // Timoshenko Space Frame + Reissner Mindlin Thick Plate
 		anModelList.add(bundle.getString("dlgAnalysis_msg1002")); // Euler Space Frame + Kirchhoff Thin Plate with MZC Element
-		anModelList.add(bundle.getString("dlgAnalysis_msg1003")); // Space Frame + Plane Stress
+		anModelList.add(bundle.getString("dlgAnalysis_msg1003")); // Plane Frame + Plane Stress
 		
 		return anModelList;
 	}
+	
+// ****************************************************************************
+	
+	/**
+	 * @return list
+	 */
+	public String[] getFramedAnalysisList() {
+		
+		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		String[] anModelOptions = new String[8];
+		
+		anModelOptions[0] = analysisModelList.get(0);
+		anModelOptions[1] = analysisModelList.get(1);
+		anModelOptions[2] = analysisModelList.get(2);
+		anModelOptions[3] = analysisModelList.get(3);
+		anModelOptions[4] = analysisModelList.get(4);
+		anModelOptions[5] = analysisModelList.get(5);
+		anModelOptions[6] = analysisModelList.get(9);
+		anModelOptions[7] = analysisModelList.get(10);
+		
+		return anModelOptions;
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * @return list
+	 */
+	public String[] getUnidimensionalAnalysisList() {
+		
+		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		String[] anModelOptions = new String[3];
+		
+		anModelOptions[0] = analysisModelList.get(25);
+		anModelOptions[1] = analysisModelList.get(26);
+		anModelOptions[2] = analysisModelList.get(27);
+		
+		return anModelOptions;
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * @return list
+	 */
+	public String[] getReissnerMindlinAnalysisList() {
+		
+		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		String[] anModelOptions = new String[6];
+		
+		anModelOptions[0] = analysisModelList.get(11);
+		anModelOptions[1] = analysisModelList.get(12);
+		anModelOptions[2] = analysisModelList.get(13);
+		anModelOptions[3] = analysisModelList.get(14);
+		anModelOptions[4] = analysisModelList.get(15);
+		anModelOptions[5] = analysisModelList.get(16);
+		
+		return anModelOptions;
+	}	
+	
+// ****************************************************************************
+	
+	/**
+	 * @return list
+	 */
+	public String[] getKirchhoffAnalysisList() {
+		
+		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		String[] anModelOptions = new String[8];
+		
+		anModelOptions[0] = analysisModelList.get(17);
+		anModelOptions[1] = analysisModelList.get(18);
+		anModelOptions[2] = analysisModelList.get(19);
+		anModelOptions[3] = analysisModelList.get(20);
+		anModelOptions[4] = analysisModelList.get(21);
+		anModelOptions[5] = analysisModelList.get(22);
+		anModelOptions[6] = analysisModelList.get(23);
+		anModelOptions[7] = analysisModelList.get(24);
+		
+		return anModelOptions;
+	}	
+	
+// ****************************************************************************
+	
+	/**
+	 * @return list
+	 */
+	public String[] getPlaneAnalysisList() {
+		
+		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		String[] anModelOptions = new String[5];
+		
+		anModelOptions[0] = analysisModelList.get(6);
+		anModelOptions[1] = analysisModelList.get(7);
+		anModelOptions[2] = analysisModelList.get(8);
+		anModelOptions[3] = analysisModelList.get(29);
+		anModelOptions[4] = analysisModelList.get(30);
+		
+		return anModelOptions;
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * @return list
+	 */
+	public String[] getCombinedAnalysisList() {
+		
+		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		String[] anModelOptions = new String[3];
+		
+		anModelOptions[0] = analysisModelList.get(31);
+		anModelOptions[1] = analysisModelList.get(32);
+		anModelOptions[2] = analysisModelList.get(33);
+		
+		return anModelOptions;
+	}	
+	
 
 // ****************************************************************************
 	
@@ -150,6 +267,7 @@ public class MeshAnalysisModel {
 		elementTypePlane 	= "NULL";
 		elementShapePlane 	= "NULL";
 		problemDriverPlane 	= "NULL";
+		idMaterialList      = new ArrayList<String>();
 
 		
 		if (gAnModelId.equalsIgnoreCase(anModelList.get(0))) { // Beam [Tab-Roque = 1]
@@ -530,10 +648,10 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(33))) { // Space Frame + Plane Stress
-			globalAnalysisModel = new SpaceFrame();
-			
-			analysisModelBar	= (new SpaceFrame()).getLabel();
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(33))) { // Plane Frame + Plane Stress
+			globalAnalysisModel = new PlaneFrame();
+
+			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "FrameElement";
 			elementShapeBar 	= "LinearCubic1DCart";
 			problemDriverBar 	= "Frame";

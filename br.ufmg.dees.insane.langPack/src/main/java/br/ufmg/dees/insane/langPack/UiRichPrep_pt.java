@@ -564,7 +564,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		{"dlgAnalysis_msg1001", "P\u00f3rtico Espacial de Timoshenko + Placa Espessa de Reissner Mindlin"},
 		{"dlgAnalysis_msg1002", "P\u00f3rtico Espacial de Euler + Placa Fina de Kirchhoff com elemento MZC"},
-		{"dlgAnalysis_msg1003", "P\u00f3rtico Espacial + Estado Plano de Tens\u00e3o"},
+		{"dlgAnalysis_msg1003", "P\u00f3rtico Plano + Estado Plano de Tens\u00e3o"},
 		
 		{"dlgAnalysis_msg99", "Para o modelo de an\u00e1lise: "},
 		{"dlgAnalysis_msg100", "\nn\u00e3o \u00e9 poss\u00edvel combinar elementos."},

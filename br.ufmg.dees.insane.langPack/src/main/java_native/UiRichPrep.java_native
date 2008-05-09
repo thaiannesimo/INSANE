@@ -564,7 +564,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		{"dlgAnalysis_msg1001", "Timoshenko Space Frame + Reissner Mindlin Thick Plate"},
 		{"dlgAnalysis_msg1002", "Euler Space Frame + Kirchhoff Thin Plate with MZC Element"},
-		{"dlgAnalysis_msg1003", "Space Frame + Plane Stress"},
+		{"dlgAnalysis_msg1003", "Plane Frame + Plane Stress"},
 		
 		{"dlgAnalysis_msg99", "For the Analysis Model: "},
 		{"dlgAnalysis_msg100", "\nit's not possible to combine elements."},
