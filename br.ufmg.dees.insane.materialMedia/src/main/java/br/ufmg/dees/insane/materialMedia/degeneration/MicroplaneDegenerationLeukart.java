@@ -239,10 +239,14 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	public void damageParameter(Material mat, double var, HashMap<Object, Object> previous, String mplabel) {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);	
 		double dmic = 0.0;
+		if (((IVector) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
+			mp.setConstitutiveVariables(MicroplaneConstModelLeukart.DMIC, dmic);
+		} else {
 		double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / var;
 		double aux2 = mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - var));
 		dmic = 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2);
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.DMIC, dmic);
+		}
 	}
 	
 	
