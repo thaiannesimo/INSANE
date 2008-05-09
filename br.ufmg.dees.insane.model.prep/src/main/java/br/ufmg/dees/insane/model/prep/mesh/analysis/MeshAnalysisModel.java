@@ -59,13 +59,18 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * This class makes the Global Analysis Model from a analyisModelId.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 18/02/2008
- * @version 03/05/2008
+ * @version 09/05/2008
  */
 public class MeshAnalysisModel {
 	
 	private ArrayList<String> idMaterialList;
-	private AnalysisModel gAnModel;
+	private AnalysisModel globalAnalysisModel;
 	private ResourceBundle bundle;
+	private String 	problemDriverBar, problemDriverPlane;
+	private String 	elementTypeBar, elementTypePlane;
+	private String 	elementShapeBar, elementShapePlane; 
+	private String 	analysisModelBar, analysisModelPlane;
+	private boolean enableLoadButtons;
 	
 // *****************************************************************************	
 	
@@ -121,8 +126,9 @@ public class MeshAnalysisModel {
 		anModelList.add(bundle.getString("dlgAnalysis_msg30")); // Micropolar Continua Plane Stress
 		anModelList.add(bundle.getString("dlgAnalysis_msg31")); // Micropolar Continua Plane Strain
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // [101] Framed + Plane
-		
+		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // Timoshenko Space Frame + Reissner Mindlin Thick Plate
+		anModelList.add(bundle.getString("dlgAnalysis_msg1002")); // Euler Space Frame + Kirchhoff Thin Plate with MZC Element
+		anModelList.add(bundle.getString("dlgAnalysis_msg1003")); // Space Frame + Plane Stress
 		
 		return anModelList;
 	}
@@ -135,64 +141,123 @@ public class MeshAnalysisModel {
 	 */
 	public void makeAnalysis(String gAnModelId) {
 		ArrayList<String> anModelList = this.getAnalysisModelList();
+		
+		analysisModelBar 	= "NULL";
+		analysisModelPlane 	= "NULL";
+		elementTypeBar 		= "NULL";
+		elementShapeBar 	= "NULL";
+		problemDriverBar 	= "NULL";
+		elementTypePlane 	= "NULL";
+		elementShapePlane 	= "NULL";
+		problemDriverPlane 	= "NULL";
 
+		
 		if (gAnModelId.equalsIgnoreCase(anModelList.get(0))) { // Beam [Tab-Roque = 1]
-			gAnModel = new Beam();
-			
+			globalAnalysisModel = new Beam();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "FrameElement";
+			elementShapeBar 	= "LinearCubic1DCart";
+			problemDriverBar 	= "Frame";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
+			
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1))) { // Plane Frame [Tab-Roque = 3]
-			gAnModel = new PlaneFrame();
-			
+			globalAnalysisModel = new PlaneFrame();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "FrameElement";
+			elementShapeBar 	= "LinearCubic1DCart";
+			problemDriverBar 	= "Frame";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
+			
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(2))) { // Plane Truss [Tab-Roque = 4]
-			gAnModel = new PlaneTruss();
-
+			globalAnalysisModel = new PlaneTruss();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "FrameElement";
+			elementShapeBar 	= "LinearCubic1DCart";
+			problemDriverBar 	= "Frame";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
+			
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(3))) { // Grid [Tab-Roque = 2]
-			gAnModel = new Grid();
-
+			globalAnalysisModel = new Grid();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "FrameElement";
+			elementShapeBar 	= "LinearCubic1DCart";
+			problemDriverBar 	= "Frame";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
+			
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(4))) { // Space Frame [Tab-Roque = 5]
-			gAnModel = new SpaceFrame();
-
+			globalAnalysisModel = new SpaceFrame();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "FrameElement";
+			elementShapeBar 	= "LinearCubic1DCart";
+			problemDriverBar 	= "Frame";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
+			
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(5))) { // Space Truss [Tab-Roque = 6]
-			gAnModel = new SpaceTruss();
-
+			globalAnalysisModel = new SpaceTruss();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "FrameElement";
+			elementShapeBar 	= "LinearCubic1DCart";
+			problemDriverBar 	= "Frame";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(6))) { // Plane Stress
-			gAnModel = new PlaneStress();
-
+			globalAnalysisModel = new PlaneStress();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "ParametricElement";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearElasticOrthotropic");
 			idMaterialList.add("VonMises");
 			idMaterialList.add("Ozbolt");
 			
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(7))) { // Plane Strain
-			gAnModel = new PlaneStrain();
-
+			globalAnalysisModel = new PlaneStrain();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "ParametricElement";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearElasticOrthotropic");
 			idMaterialList.add("VonMises");
 			idMaterialList.add("Ozbolt");
 		
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(8))) { // Axisymmetric
-			gAnModel = new Axisymmetric();		
-
+			globalAnalysisModel = new Axisymmetric();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "ParametricElement";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearElasticOrthotropic");
 			idMaterialList.add("VonMises");
 			idMaterialList.add("Ozbolt");
 			
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(9))) { // Euler Space Frame
-			gAnModel = new EulerSpaceFrame();
-
+			globalAnalysisModel = new EulerSpaceFrame();
+			analysisModelBar  	= globalAnalysisModel.getLabel();
+			elementTypeBar 		= "BarElement";
+			elementShapeBar 	= "HermiteL2";
+			problemDriverBar 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearPlasticIsotropic");
 			idMaterialList.add("BilinearPlasticIsotropic");
@@ -202,10 +267,15 @@ public class MeshAnalysisModel {
 			idMaterialList.add("ConcreteIzzudin2002");
 			idMaterialList.add("ConcreteNB1");
 			idMaterialList.add("ConcreteSun1993");
+			
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(10))) { // Timoshenko Space Frame
-			gAnModel = new TimoSpaceFrame();
-
+			globalAnalysisModel = new TimoSpaceFrame();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "BarElement";
+			elementShapeBar 	= "NULL"; // L2, L3 or L4
+			problemDriverBar 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearPlasticIsotropic");
 			idMaterialList.add("BilinearPlasticIsotropic");
@@ -217,96 +287,265 @@ public class MeshAnalysisModel {
 			idMaterialList.add("ConcreteSun1993");
 			
 
-		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(11))) // Reissner Mindlin Thick Plate
-			    || (gAnModelId.equalsIgnoreCase(anModelList.get(12))) // Reissner Mindlin Thin Plate with Reduced Integration
-			    || (gAnModelId.equalsIgnoreCase(anModelList.get(13))) // Reissner Mindlin Thin Plate with Seletive Integration
-			    || (gAnModelId.equalsIgnoreCase(anModelList.get(14))) // Reissner Mindlin Thin Plate with Substitutive Shear Strain
-			      ) {
-			gAnModel = new ReissnerMindlinPlate();
-
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(11))) { // Reissner Mindlin Thick Plate
+			globalAnalysisModel = new ReissnerMindlinPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "ParametricElement";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			
-		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(15))) // Reissner Mindlin Heterosis Thin Plate
-				|| (gAnModelId.equalsIgnoreCase(anModelList.get(16))) // Reissner Mindlin Heterosis Thin Plate with Reduced Integration 
-				  ) {
-			gAnModel = new Heterosis();
-
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(12))) { // Reissner Mindlin Thin Plate with Reduced Integration
+			globalAnalysisModel = new ReissnerMindlinPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateRMRI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			
-		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(17))) // Kirchhoff MZC Thin Plate with Numeric Integration
-				|| (gAnModelId.equalsIgnoreCase(anModelList.get(18))) // Kirchhoff MZC Thin Plate with Analytic Integration
-				  ) {
-			gAnModel = new MZCKirchhoffPlate();
-
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(13))) { // Reissner Mindlin Thin Plate with Seletive Integration
+			globalAnalysisModel = new ReissnerMindlinPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateRMSI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "ReissnerMindlinThinPlate";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			
-		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(19))) // Kirchhoff BFS Thin Plate with Numeric Integration
-				|| (gAnModelId.equalsIgnoreCase(anModelList.get(20))) // Kirchhoff BFS Thin Plate with Analytic Integration
-				  ) {
-			gAnModel = new BFSKirchhoffPlate();
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(14))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain
+			globalAnalysisModel = new ReissnerMindlinPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateRMSSS";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "RMThinPlateSubstituteShearStrain";
+			enableLoadButtons 	= true;
+			idMaterialList.add("LinearElasticIsotropic");
 
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(15))) { // Reissner Mindlin Heterosis Thin Plate
+			globalAnalysisModel = new Heterosis();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateRMH";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			
-		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(21))) // Kirchhoff CKZ Thin Plate with Numeric Integration
-				|| (gAnModelId.equalsIgnoreCase(anModelList.get(22))) // Kirchhoff CKZ Thin Plate with Analytic Integration
-				  ) {
-			gAnModel = new CKZKirchhoffPlate();
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(16))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration 
+			globalAnalysisModel = new Heterosis();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateRMHRI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "ReissnerMindlinThinPlate";
+			enableLoadButtons 	= true;
+			idMaterialList.add("LinearElasticIsotropic");			
+			
 
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(17))) { // Kirchhoff MZC Thin Plate with Numeric Integration
+			globalAnalysisModel = new MZCKirchhoffPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateKMZC_NI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= false;
 			idMaterialList.add("LinearElasticIsotropic");
 			
-		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(23))) // Kirchhoff Cowper Thin Plate with Numeric Integration
-				|| (gAnModelId.equalsIgnoreCase(anModelList.get(24))) // Kirchhoff Cowper Thin Plate with Analytic Integration  
-				  ) {
-			gAnModel = new CowperKirchhoffPlate();
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(18))) { // Kirchhoff MZC Thin Plate with Analytic Integration
+			globalAnalysisModel = new MZCKirchhoffPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateKMZC_AI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "KirchhoffThinPlate";
+			enableLoadButtons 	= false;
+			idMaterialList.add("LinearElasticIsotropic");			
 
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(19))) { // Kirchhoff BFS Thin Plate with Numeric Integration
+			globalAnalysisModel = new BFSKirchhoffPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateKBFS_NI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= false;
 			idMaterialList.add("LinearElasticIsotropic");
 			
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(20))) { // Kirchhoff BFS Thin Plate with Analytic Integration
+			globalAnalysisModel = new BFSKirchhoffPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateKBFS_AI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "KirchhoffThinPlate";
+			enableLoadButtons 	= false;
+			idMaterialList.add("LinearElasticIsotropic");			
+			
+
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(21))) { // Kirchhoff CKZ Thin Plate with Numeric Integration
+			globalAnalysisModel = new CKZKirchhoffPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateKCKZ_NI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= false;
+			idMaterialList.add("LinearElasticIsotropic");
+			
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(22))) { // Kirchhoff CKZ Thin Plate with Analytic Integration
+			globalAnalysisModel = new CKZKirchhoffPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateKCKZ_AI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "KirchhoffThinPlate";
+			enableLoadButtons 	= false;
+			idMaterialList.add("LinearElasticIsotropic");			
+			
+
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(23))) { // Kirchhoff Cowper Thin Plate with Numeric Integration
+			globalAnalysisModel = new CowperKirchhoffPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateKCowper_NI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= false;
+			idMaterialList.add("LinearElasticIsotropic");
+			
+			
+
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(24))) { // Kirchhoff Cowper Thin Plate with Analytic Integration  
+			globalAnalysisModel = new CowperKirchhoffPlate();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "PlateKCowper_AI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "KirchhoffThinPlate";
+			enableLoadButtons 	= false;
+			idMaterialList.add("LinearElasticIsotropic");			
+			
+
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(25))) { // 1D Straight Line
-			gAnModel = new Line_1D();
-
+			globalAnalysisModel = new Line_1D();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "BarElement";
+			elementShapeBar 	= "NULL";
+			problemDriverBar 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("VonMises");
 			
+
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(26))) { // 2D Straight Line
-			gAnModel = new Line_2D();
-
+			globalAnalysisModel = new Line_2D();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "BarElement";
+			elementShapeBar 	= "NULL";
+			problemDriverBar 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("VonMises");
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(27))) { // 3D Straight Line
-			gAnModel = new Line_3D();
 
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(27))) { // 3D Straight Line
+			globalAnalysisModel = new Line_3D();
+			analysisModelBar    = globalAnalysisModel.getLabel();
+			elementTypeBar 		= "BarElement";
+			elementShapeBar 	= "NULL";
+			problemDriverBar 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("VonMises");
 
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(28))) { // Solid
-			gAnModel = new Solid();
-
+			globalAnalysisModel = new Solid();
+			analysisModelBar    = "NULL";
+			elementTypeBar 		= "NULL";
+			elementShapeBar 	= "NULL";
+			problemDriverBar 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearElasticOrthotropic");
 			idMaterialList.add("VonMises");
 			idMaterialList.add("Ozbolt");
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(29))) { // Micropolar Continua Plane Stress
-			gAnModel = new PolarPlaneStress();
 
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(29))) { // Micropolar Continua Plane Stress
+			globalAnalysisModel = new PolarPlaneStress();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "ParametricElement";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("PolarLinearElasticIsotropic");
 			idMaterialList.add("PolarVonMises");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(30))) { // Micropolar Continua Plane Strain
-			gAnModel = new PolarPlaneStrain();
-
+			globalAnalysisModel = new PolarPlaneStrain();
+			analysisModelPlane  = globalAnalysisModel.getLabel();
+			elementTypePlane 	= "ParametricElement";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("PolarLinearElasticIsotropic");
 			idMaterialList.add("PolarVonMises");
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(31))) {
-			gAnModel = null;
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(31))) { // Timoshenko Space Frame + Reissner Mindlin Thick Plate
+			globalAnalysisModel = new TimoSpaceFrame();
+			
+			analysisModelBar	= (new TimoSpaceFrame()).getLabel();
+			elementTypeBar 		= "BarElement";
+			elementShapeBar 	= "NULL";
+			problemDriverBar 	= "Parametric";
 
+			analysisModelPlane	= (new ReissnerMindlinPlate()).getLabel();
+			elementTypePlane 	= "ParametricElement";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+			
+			enableLoadButtons 	= true;
 			idMaterialList.add("LinearElasticIsotropic");
-		}
+		
+
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(32))) { // Euler Space Frame + Kirchhoff Thin Plate with MZC Element
+			globalAnalysisModel = new EulerSpaceFrame();
+			
+			analysisModelBar	= (new EulerSpaceFrame()).getLabel();
+			elementTypeBar 		= "BarElement";
+			elementShapeBar 	= "HermiteL2";
+			problemDriverBar 	= "Parametric";
+
+			analysisModelPlane	= (new MZCKirchhoffPlate()).getLabel();
+			elementTypePlane 	= "PlateKMZC_NI";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+
+			enableLoadButtons 	= true;
+			idMaterialList.add("LinearElasticIsotropic");
+			
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(33))) { // Space Frame + Plane Stress
+			globalAnalysisModel = new SpaceFrame();
+			
+			analysisModelBar	= (new SpaceFrame()).getLabel();
+			elementTypeBar 		= "FrameElement";
+			elementShapeBar 	= "LinearCubic1DCart";
+			problemDriverBar 	= "Frame";
+
+			analysisModelPlane 	= (new PlaneStress()).getLabel();
+			elementTypePlane 	= "ParametricElement";
+			elementShapePlane 	= "NULL";
+			problemDriverPlane 	= "Parametric";
+
+			enableLoadButtons 	= true;
+			idMaterialList.add("LinearElasticIsotropic");			
+		}		
 	}
 
 //  ****************************************************************************
@@ -443,17 +682,156 @@ public class MeshAnalysisModel {
 //  ****************************************************************************
 	
 	/**
-	 * @return the gAnModel
-	 */
-	public AnalysisModel getAnalysisModel() {
-		return gAnModel;
-	}
-
-	/**
 	 * @return the idMaterialList
 	 */
 	public ArrayList<String> getIdMaterialList() {
 		return idMaterialList;
-	}  
+	}
+
+//  ****************************************************************************
 	
+	/**
+	 * @return the problemDriverBar
+	 */
+	public String getProblemDriverBar() {
+		return problemDriverBar;
+	}
+
+	/**
+	 * @param problemDriverBar the problemDriverBar to set
+	 */
+	public void setProblemDriverBar(String problemDriverBar) {
+		this.problemDriverBar = problemDriverBar;
+	}
+
+	/**
+	 * @return the problemDriverPlane
+	 */
+	public String getProblemDriverPlane() {
+		return problemDriverPlane;
+	}
+
+	/**
+	 * @param problemDriverPlane the problemDriverPlane to set
+	 */
+	public void setProblemDriverPlane(String problemDriverPlane) {
+		this.problemDriverPlane = problemDriverPlane;
+	}
+
+//  ****************************************************************************
+	
+	/**
+	 * @return the elementTypeBar
+	 */
+	public String getElementTypeBar() {
+		return elementTypeBar;
+	}
+
+	/**
+	 * @param elementTypeBar the elementTypeBar to set
+	 */
+	public void setElementTypeBar(String elementTypeBar) {
+		this.elementTypeBar = elementTypeBar;
+	}
+
+	/**
+	 * @return the elementTypePlane
+	 */
+	public String getElementTypePlane() {
+		return elementTypePlane;
+	}
+
+	/**
+	 * @param elementTypePlane the elementTypePlane to set
+	 */
+	public void setElementTypePlane(String elementTypePlane) {
+		this.elementTypePlane = elementTypePlane;
+	}
+
+//  ****************************************************************************
+	
+	/**
+	 * @return the elementShapeBar
+	 */
+	public String getElementShapeBar() {
+		return elementShapeBar;
+	}
+
+	/**
+	 * @param elementShapeBar the elementShapeBar to set
+	 */
+	public void setElementShapeBar(String elementShapeBar) {
+		this.elementShapeBar = elementShapeBar;
+	}
+
+	/**
+	 * @return the elementShapePlane
+	 */
+	public String getElementShapePlane() {
+		return elementShapePlane;
+	}
+
+	/**
+	 * @param elementShapePlane the elementShapePlane to set
+	 */
+	public void setElementShapePlane(String elementShapePlane) {
+		this.elementShapePlane = elementShapePlane;
+	}
+
+//  ****************************************************************************
+	
+	/**
+	 * @return the analysisModelBar
+	 */
+	public String getAnalysisModelBar() {
+		return analysisModelBar;
+	}
+
+	/**
+	 * @param analysisModelBar the analysisModelBar to set
+	 */
+	public void setAnalysisModelBar(String analysisModelBar) {
+		this.analysisModelBar = analysisModelBar;
+	}
+
+	/**
+	 * @return the analysisModelPlane
+	 */
+	public String getAnalysisModelPlane() {
+		return analysisModelPlane;
+	}
+
+	/**
+	 * @param analysisModelPlane the analysisModelPlane to set
+	 */
+	public void setAnalysisModelPlane(String analysisModelPlane) {
+		this.analysisModelPlane = analysisModelPlane;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * @return the gAnModel
+	 */
+	public AnalysisModel getGlobalAnalysisModel() {
+		return globalAnalysisModel;
+	}	
+
+//  ****************************************************************************
+	
+	/**
+	 * @return the enableLoadButtons
+	 */
+	public boolean isEnableLoadButtons() {
+		return enableLoadButtons;
+	}
+
+	/**
+	 * @param enableLoadButtons the enableLoadButtons to set
+	 */
+	public void setEnableLoadButtons(boolean enableLoadButtons) {
+		this.enableLoadButtons = enableLoadButtons;
+	}  
+
+//  ****************************************************************************	
 }

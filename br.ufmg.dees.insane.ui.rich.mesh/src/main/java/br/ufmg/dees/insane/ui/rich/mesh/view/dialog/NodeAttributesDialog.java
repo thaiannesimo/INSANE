@@ -212,7 +212,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     	// Defining the cell that can be changed.
     	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
     	mam.makeAnalysis(meshModel.getGlobalAnTypeId());
-    	gAnalysisModel = mam.getAnalysisModel();
+    	gAnalysisModel = mam.getGlobalAnalysisModel();
     	enableKey = MeshAnalysisModel.getNodeAttrEnableFields(gAnalysisModel);
 		
 		tabbedPane = new JTabbedPane();

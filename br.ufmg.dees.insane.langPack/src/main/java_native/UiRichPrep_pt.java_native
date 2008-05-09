@@ -562,7 +562,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg30", "Estado Plano de Tensão em Meio Contínuo Micropolar"},
 		{"dlgAnalysis_msg31", "Estado Plano de Deformação em Meio Contínuo Micropolar"},
 		
-		{"dlgAnalysis_msg1001", "Pavimento (Pórtico Espacial de Timoshenko + Placa Espessa de Reissner Mindlin)"},
+		{"dlgAnalysis_msg1001", "Pórtico Espacial de Timoshenko + Placa Espessa de Reissner Mindlin"},
+		{"dlgAnalysis_msg1002", "Pórtico Espacial de Euler + Placa Fina de Kirchhoff com elemento MZC"},
+		{"dlgAnalysis_msg1003", "Pórtico Espacial + Estado Plano de Tensão"},
 		
 		{"dlgAnalysis_msg99", "Para o modelo de análise: "},
 		{"dlgAnalysis_msg100", "\nnão é possível combinar elementos."},
@@ -960,8 +962,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSolution_msg301", "Esse Tipo de Solução não é possível" 
             + "\npara o Modelo de Análise adotado."},
             
-        {"dlgSolution_msg302", "A solução é possível." 
-            	+ "\nVerifique parametros a definir."},   
+        {"dlgSolution_msg302", "A solução é possível." +
+        		             "\nVerifique parametros a definir."},   
         		             
        {"dlgSolution_msg303", "A combinação [ "}, 
        {"dlgSolution_msg304", " ] não possui carregamento incremental."}, 
@@ -1323,8 +1325,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "Número de elementos"},
 		{"cmdMakeRegion_msg7", "Divisor linear"},
 		{"cmdMakeRegion_msg8", "Imagem"},
-		{"cmdMakeRegion_msg9", "A malha já foi gerada!" 
-					+ "\nO objeto selecionado não é uma região."},
+		{"cmdMakeRegion_msg9", "A malha já foi gerada!" +
+				             "\nO objeto selecionado não é uma região."},
 		
 		// Check Model
 		{"cmdCheckModel_msg1", "\nVerificando os dados do modelo:"},

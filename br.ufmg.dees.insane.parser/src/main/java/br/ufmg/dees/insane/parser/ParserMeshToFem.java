@@ -141,7 +141,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * This class represents a parser between MeshPrepModel and FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/01/2008
- * @version 25/03/2008
+ * @version 09/05/2008
  */
 public class ParserMeshToFem {
 
@@ -243,7 +243,7 @@ public class ParserMeshToFem {
 		String gAnModelId = meshModel.getGlobalAnTypeId();
 		meshAnalisysModel.makeAnalysis(gAnModelId);
 		
-		AnalysisModel gAnModel = meshAnalisysModel.getAnalysisModel();
+		AnalysisModel gAnModel = meshAnalisysModel.getGlobalAnalysisModel();
 
 		if (gAnModel != null) {
 			this.femModel.setGlobalAnalysisModel(gAnModel);
@@ -1472,8 +1472,8 @@ public class ParserMeshToFem {
 			DoublePointValues loadValues = new DoublePointValues();
 			
 			// Verifying the plates and changing the attributes
-			if ((meshAnalisysModel.getAnalysisModel() instanceof ReissnerMindlinPlate) 
-			 || (meshAnalisysModel.getAnalysisModel() instanceof KirchhoffPlate)) {	
+			if ((meshAnalisysModel.getGlobalAnalysisModel() instanceof ReissnerMindlinPlate) 
+			 || (meshAnalisysModel.getGlobalAnalysisModel() instanceof KirchhoffPlate)) {	
 				loadValues = this.changePlateMoment(dpv);
 			} else {
 				loadValues = dpv;
@@ -1528,8 +1528,8 @@ public class ParserMeshToFem {
 				DoublePointValues loadValues = new DoublePointValues();
 				
 				// Verifying the plates and changing the attributes
-				if ((meshAnalisysModel.getAnalysisModel() instanceof ReissnerMindlinPlate) 
-				 || (meshAnalisysModel.getAnalysisModel() instanceof KirchhoffPlate)) {	
+				if ((meshAnalisysModel.getGlobalAnalysisModel() instanceof ReissnerMindlinPlate) 
+				 || (meshAnalisysModel.getGlobalAnalysisModel() instanceof KirchhoffPlate)) {	
 					loadValues = this.changePlateMoment(dpv);
 				} else {
 					loadValues = dpv;
@@ -1589,8 +1589,8 @@ public class ParserMeshToFem {
     				DoublePointValues loadValues = new DoublePointValues();
     				
     				// Verifying the plates and changing the attributes
-    				if ((meshAnalisysModel.getAnalysisModel() instanceof ReissnerMindlinPlate) 
-    				 || (meshAnalisysModel.getAnalysisModel() instanceof KirchhoffPlate)) {	
+    				if ((meshAnalisysModel.getGlobalAnalysisModel() instanceof ReissnerMindlinPlate) 
+    				 || (meshAnalisysModel.getGlobalAnalysisModel() instanceof KirchhoffPlate)) {	
     					loadValues = this.changePlateMoment(dpv);
     				} else {
     					loadValues = dpv;
@@ -1648,8 +1648,8 @@ public class ParserMeshToFem {
     				DoublePointValues loadValues = new DoublePointValues();
     				
     				// Verifying the plates and changing the attributes
-    				if ((meshAnalisysModel.getAnalysisModel() instanceof ReissnerMindlinPlate) 
-    				 || (meshAnalisysModel.getAnalysisModel() instanceof KirchhoffPlate)) {	
+    				if ((meshAnalisysModel.getGlobalAnalysisModel() instanceof ReissnerMindlinPlate) 
+    				 || (meshAnalisysModel.getGlobalAnalysisModel() instanceof KirchhoffPlate)) {	
     					loadValues = this.changePlateMoment(dpv);
     				} else {
     					loadValues = dpv;

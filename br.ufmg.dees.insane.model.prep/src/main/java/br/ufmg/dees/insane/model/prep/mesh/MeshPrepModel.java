@@ -52,6 +52,9 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 
 	/** This is a key to know if the model has combined elements. */
 	private String combinedElemType;
+	
+	/** This is a key to identifies the kind of combination. */
+	private String combinationId;
 
 	/** This Model's Boundary list. */
 	private ArrayList<Boundary> boundaryList = new ArrayList<Boundary>(4);
@@ -315,6 +318,22 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 	public void setCombinedElemType(String combinedElemType) {
 		this.combinedElemType = combinedElemType;
 	}
+	
+	
+//  ****************************************************************************	
+	/**
+	 * @return the combinationId
+	 */
+	public String getCombinationId() {
+		return combinationId;
+	}
+
+	/**
+	 * @param combinationId the combinationId to set
+	 */
+	public void setCombinationId(String combinationId) {
+		this.combinationId = combinationId;
+	}	
 
 //  ****************************************************************************
 

@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * This command transform a Planar Subdivision from a Mesh Model to a FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/08/2007
- * @version 03/05/2008
+ * @version 09/05/2008
  */
 public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 
@@ -72,9 +72,6 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 	private MeshPrepController			controller;
 	private MeshPrepModel				meshModel;
 	private ResourceBundle				bundle;
-	private String 						problemDriver;
-	private String 						elementType;
-	private String 						elementShape;
 	private AnalysisModel               globalAnModel;
 
 // ****************************************************************************
@@ -98,10 +95,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
 		PlanarSubdivision meshPlnSub = meshModel.getDataStructure().getPlanarSubdivision();
-		problemDriver = "";
-		elementType = "";
-		elementShape = "";
-		
+
 		//......................................................................
 		// Verifying if the regions have shape.
 		int regionCont = 0;
@@ -142,27 +136,21 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(intFrame);
 			
 			if (dlg.getOptionButton() == 0) {
-				String gAnlType = dlg.getGlobalAnModelType();
+				String gAnlType = dlg.getAnalysisTypeId();
 
-				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
-					String anTimoId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
-					globalAnModel = this.getAnalisysModelInstance(anTimoId);
-					meshModel.setGlobalAnTypeId(anTimoId);
-					meshModel.setGlobalAnModelId(globalAnModel.getLabel());
-					
-				} else {
-					globalAnModel = this.getAnalisysModelInstance(gAnlType);
-					meshModel.setGlobalAnTypeId(gAnlType);
-					meshModel.setGlobalAnModelId(globalAnModel.getLabel());
-				}
+				MeshAnalysisModel meshAnalysis = new MeshAnalysisModel(bundle);
+				meshAnalysis.makeAnalysis(gAnlType);
+				
+				globalAnModel = meshAnalysis.getGlobalAnalysisModel();
+				meshModel.setGlobalAnTypeId(gAnlType);
+				meshModel.setGlobalAnModelId(globalAnModel.getLabel());
 
-				this.initKeys(gAnlType);
 				this.setVertexKeys(meshPlnSub);
-				this.setFaceKeys(meshPlnSub, gAnlType);
+				this.setFaceKeys(meshPlnSub, meshAnalysis);
 
 				meshModel.setHasAttributes(true);
 				meshModel.getAnalysisModelsList().add(gAnlType);
-				meshModel.setProblemDriver(problemDriver);
+				meshModel.setProblemDriver(meshAnalysis.getProblemDriverBar());
 				
 				this.initMeshModelList(meshModel);
 				
@@ -176,6 +164,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				InternalInterfaceMesh.getItemSelAllEdges().setText(bundle.getString("uiSelectAllBarElem"));
 				InternalInterfaceMesh.getItemSelAllFaces().setText(bundle.getString("uiSelectAllParElem"));
 				
+				intFrame.enableLoadButtons(meshAnalysis.isEnableLoadButtons());
 				intFrame.updateOwner();
 
 				String msg = bundle.getString("cmdSetAttributesTo_msg1");
@@ -191,195 +180,6 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 		} // end of else
 	}
 
-//  ****************************************************************************
-	
-	/**
-	 * Initializes the keys (String): elementType, elementShape and problemDriver.
-	 * This keys will be defined in accordance with the analysis type.
-	 * The class ParserMeshToFem, used this keys.
-	 * @param gAnlType The String that identifies the analysis type.
-	 */
-	private void initKeys(String gAnlType) {
-		
-		if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
-			elementType = "FrameElement";
-			elementShape = "LinearCubic1DCart";
-			problemDriver = "Frame";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
-			elementType = "FrameElement";
-			elementShape = "LinearCubic1DCart";
-			problemDriver = "Frame";
-			intFrame.enableLoadButtons(true);
-		
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
-			elementType = "FrameElement";
-			elementShape = "LinearCubic1DCart";
-			problemDriver = "Frame";
-			intFrame.enableLoadButtons(true);
-		
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
-			elementType = "FrameElement";
-			elementShape = "LinearCubic1DCart";
-			problemDriver = "Frame";
-			intFrame.enableLoadButtons(true);
-		
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
-			elementType = "FrameElement";
-			elementShape = "LinearCubic1DCart";
-			problemDriver = "Frame";
-			intFrame.enableLoadButtons(true);
-		
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
-			elementType = "FrameElement";
-			elementShape = "LinearCubic1DCart";
-			problemDriver = "Frame";
-			intFrame.enableLoadButtons(true);
-		
-		} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) ||  // Plane Stress
-			       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) ||  // Plane Strain
-			       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9")))) {  // Axisymmetric
-			elementType = "ParametricElement";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) { // Euler Space Frame
-			elementType = "BarElement";
-			elementShape = "HermiteL2";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) { // Timoshenko Space Frame
-			elementType = "BarElement";
-			elementShape = "NULL"; // L2, L3 or L4
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-	
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg12"))) { // Reissner Mindlin Thick Plate
-			elementType = "ParametricElement";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg13"))) { // Reissner Mindlin Thin Plate with Reduced Integration 
-			elementType = "PlateRMRI";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg14"))) { // Reissner Mindlin Thin Plate with Seletive Integration 
-			elementType = "PlateRMSI";
-			elementShape = "NULL";
-			problemDriver = "ReissnerMindlinThinPlate";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg15"))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain 
-			elementType = "PlateRMSSS";
-			elementShape = "NULL";
-			problemDriver = "RMThinPlateSubstituteShearStrain";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) { // Reissner Mindlin Heterosis Thin Plate
-			elementType = "PlateRMH";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17"))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
-			elementType = "PlateRMHRI";
-			elementShape = "NULL";
-			problemDriver = "ReissnerMindlinThinPlate";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg18"))) { // Kirchhoff MZC Thin Plate
-			elementType = "PlateKMZC_NI";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(false);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg19"))) { // Kirchhoff MZC Thin Plate with Analytic Integration 
-			elementType = "PlateKMZC_AI";
-			elementShape = "NULL";
-			problemDriver = "KirchhoffThinPlate";
-			intFrame.enableLoadButtons(false);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg20"))) { // Kirchhoff BFS Thin Plate
-			elementType = "PlateKBFS_NI";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(false);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg21"))) { // Kirchhoff BFS Thin Plate with Analytic Integration 
-			elementType = "PlateKBFS_AI";
-			elementShape = "NULL";
-			problemDriver = "KirchhoffThinPlate";
-			intFrame.enableLoadButtons(false);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg22"))) { // Kirchhoff CKZ Thin Plate
-			elementType = "PlateKCKZ_NI";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(false);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg23"))) { // Kirchhoff CKZ Thin Plate with Analytic Integration 
-			elementType = "PlateKCKZ_AI";
-			elementShape = "NULL";
-			problemDriver = "KirchhoffThinPlate";
-			intFrame.enableLoadButtons(false);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg24"))) { // Kirchhoff Cowper Thin Plate
-			elementType = "PlateKCowper_NI";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(false);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg25"))) { // Kirchhoff Cowper Thin Plate with Analytic Integration 
-			elementType = "PlateKCowper_AI";
-			elementShape = "NULL";
-			problemDriver = "KirchhoffThinPlate";
-			intFrame.enableLoadButtons(false);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) { // 1D Straight Line
-			elementType = "BarElement";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) { // 2D Straight Line
-			elementType = "BarElement";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) { // 3D Straight Line
-			elementType = "BarElement";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-	
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg29"))) { // Solid
-			elementType = "SolidElement";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(false);
-						
-		} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg30")))    // Micropolar Continua Plane Stress
-				|| (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg31")))) { // Micropolar Continua Plane Strain
-			elementType = "ParametricElement";
-			elementShape = "NULL";
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // [101] Framed + Plane
-			elementType = "BarElement";
-			elementShape = "NULL"; // L2, L3, L4, Q4, Q8, Q9, T3, T6, T10
-			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(true);
-		}
-	}
-	
 //  ****************************************************************************
 	
 	/**
@@ -403,6 +203,8 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			angleValues.addPointValue(0.0);
 		}
 		
+		// >>> Insert here >>>   this.combination.getGlobalAnalysisModel();
+		
 		for (int i = 0; i < meshPlnSub.getVertexList().size(); i++) {
 			Vertex vertex = meshPlnSub.getVertexList().get(i);
 			vertex.setValue("DOF_LABELS", globalAnModel.getDOFLabels());
@@ -420,75 +222,50 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 	/**
 	 * Sets the keys to the face's HashMap.
 	 * @param meshPlnSub The PlanarSubdivision
-	 * @param gAnlType The String
+	 * @param meshAnalysis The MeshAnalysisModel
 	 */
-	private void setFaceKeys(PlanarSubdivision meshPlnSub, String gAnlType) {
+	private void setFaceKeys(PlanarSubdivision meshPlnSub, MeshAnalysisModel meshAnalysis) {
+		
+		String analysisModelBar		= meshAnalysis.getAnalysisModelBar();
+		String elementTypeBar 		= meshAnalysis.getElementTypeBar();
+		String elementShapeBar 		= meshAnalysis.getElementShapeBar();
+		String problemDriverBar 	= meshAnalysis.getProblemDriverBar();
+
+		String analysisModelPlane	= meshAnalysis.getAnalysisModelPlane();
+		String elementTypePlane 	= meshAnalysis.getElementTypePlane();
+		String elementShapePlane 	= meshAnalysis.getElementShapePlane();
+		String problemDriverPlane 	= meshAnalysis.getProblemDriverPlane();
+		
 		
 		for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
 			Face face = meshPlnSub.getFaceList().get(i);
 			
+			String faceType = (String) face.getValue("FACETYPE"); 
+			
+			if (faceType.equalsIgnoreCase("AREA")) {
+				face.setValue("ANALYSISMODEL", analysisModelPlane);
+				face.setValue("ELEMENT", elementTypePlane);
+				face.setValue("PROBLEMDRIVER", problemDriverPlane);
+				
+				if (!elementShapePlane.equalsIgnoreCase("NULL")) {
+					face.setValue("SHAPE", elementShapePlane);
+				}
+				
+			} else {
+				face.setValue("ANALYSISMODEL", analysisModelBar);
+				face.setValue("ELEMENT", elementTypeBar);
+				face.setValue("PROBLEMDRIVER", problemDriverBar);
+				
+				if (!elementShapeBar.equalsIgnoreCase("NULL")) {
+					face.setValue("SHAPE", elementShapeBar);
+				}
+			}
+
+			// Setting another keys.
 			face.setValue("CONSTMODEL", bundle.getString("dlgMaterial_msg15"));
-			face.setValue("PROBLEMDRIVER", problemDriver);
-			face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
-			
-			if (!elementShape.equalsIgnoreCase("NULL")) {
-				face.setValue("SHAPE", elementShape);
-			} else {
-				face.setValue("SHAPE", (String) face.getValue("SHAPE"));
-			}
-
-			if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // Floor
-				this.setFloorCombination(face);
-
-			} else {
-				AnalysisModel an = this.getAnalisysModelInstance(gAnlType);
-				face.setValue("ANALYSISMODEL", an.getLabel());
-				face.setValue("ELEMENT", elementType);
-			}
+			face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // None
 		}
 	}
-	
-//  ****************************************************************************
-	
-	/**
-	 * Sets the face's keys (AnalysisModelId and ElementType) for the "Floor Combination".
-	 * @param face The current element
-	 */
-	private void setFloorCombination(Face face) {
-		String faceType = (String) face.getValue("FACETYPE"); 
-		
-		if (faceType.equalsIgnoreCase("AREA")) {
-			
-			String anTypeId = bundle.getString("dlgAnalysis_msg12"); // Reissner Mindlin Thick Plate
-			AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
-			face.setValue("ANALYSISMODEL", an.getLabel());
-			face.setValue("ELEMENT", "ParametricElement");
-			
-		} else {
-			String anTypeId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
-			AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
-			face.setValue("ANALYSISMODEL", an.getLabel());
-			face.setValue("ELEMENT", elementType);
-		}
-	}
-	
-//  ****************************************************************************
-	
-	/**
-	 * Returns the AnalysisModel object.
-	 * @param anModelType The String
-	 * @return globalAnModel
-	 */
-	private AnalysisModel getAnalisysModelInstance(String anModelType) {
-		
-		AnalysisModel anModelInstance = null;
-		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		mam.makeAnalysis(anModelType);
-		anModelInstance = mam.getAnalysisModel();
-		
-		return anModelInstance;
-	}
-
 
 //  ****************************************************************************
 	

@@ -562,7 +562,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg30", "Estado Plano de Tens\u00e3o em Meio Cont\u00ednuo Micropolar"},
 		{"dlgAnalysis_msg31", "Estado Plano de Deforma\u00e7\u00e3o em Meio Cont\u00ednuo Micropolar"},
 		
-		{"dlgAnalysis_msg1001", "Pavimento (P\u00f3rtico Espacial de Timoshenko + Placa Espessa de Reissner Mindlin)"},
+		{"dlgAnalysis_msg1001", "P\u00f3rtico Espacial de Timoshenko + Placa Espessa de Reissner Mindlin"},
+		{"dlgAnalysis_msg1002", "P\u00f3rtico Espacial de Euler + Placa Fina de Kirchhoff com elemento MZC"},
+		{"dlgAnalysis_msg1003", "P\u00f3rtico Espacial + Estado Plano de Tens\u00e3o"},
 		
 		{"dlgAnalysis_msg99", "Para o modelo de an\u00e1lise: "},
 		{"dlgAnalysis_msg100", "\nn\u00e3o \u00e9 poss\u00edvel combinar elementos."},
@@ -960,8 +962,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSolution_msg301", "Esse Tipo de Solu\u00e7\u00e3o n\u00e3o \u00e9 poss\u00edvel" 
             + "\npara o Modelo de An\u00e1lise adotado."},
             
-        {"dlgSolution_msg302", "A solu\u00e7\u00e3o \u00e9 poss\u00edvel." 
-            	+ "\nVerifique parametros a definir."},   
+        {"dlgSolution_msg302", "A solu\u00e7\u00e3o \u00e9 poss\u00edvel." +
+        		             "\nVerifique parametros a definir."},   
         		             
        {"dlgSolution_msg303", "A combina\u00e7\u00e3o [ "}, 
        {"dlgSolution_msg304", " ] n\u00e3o possui carregamento incremental."}, 
@@ -1323,8 +1325,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "N\u00famero de elementos"},
 		{"cmdMakeRegion_msg7", "Divisor linear"},
 		{"cmdMakeRegion_msg8", "Imagem"},
-		{"cmdMakeRegion_msg9", "A malha j\u00e1 foi gerada!" 
-					+ "\nO objeto selecionado n\u00e3o \u00e9 uma regi\u00e3o."},
+		{"cmdMakeRegion_msg9", "A malha j\u00e1 foi gerada!" +
+				             "\nO objeto selecionado n\u00e3o \u00e9 uma regi\u00e3o."},
 		
 		// Check Model
 		{"cmdCheckModel_msg1", "\nVerificando os dados do modelo:"},

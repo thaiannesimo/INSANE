@@ -126,7 +126,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 		MeshAnalysisModel man = new MeshAnalysisModel(bundle);
 		man.makeAnalysis(meshModel.getGlobalAnTypeId());
-		AnalysisModel anModel = man.getAnalysisModel();
+		AnalysisModel anModel = man.getGlobalAnalysisModel();
 		tableCellsEditable = MeshAnalysisModel.getLoadTableOpenedCell(anModel);
 		
 		this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " 
