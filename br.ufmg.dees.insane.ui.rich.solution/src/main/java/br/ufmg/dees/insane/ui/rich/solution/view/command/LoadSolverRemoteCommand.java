@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.solution.view.command;
 
 import java.io.File;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -43,7 +44,6 @@ import client.SimpleClientCommand;
  *
  * @author Samuel Penna
  * @since 29/05/2007
- * @see gui.command.Command
  */
 public class LoadSolverRemoteCommand implements Command {
 
@@ -67,6 +67,7 @@ public class LoadSolverRemoteCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", intFrame.getOwner().getCurrentLocale());
 		validFile = false;
 		while (!validFile) {
 			int retVal = fileChooser.showOpenDialog(parent);
@@ -76,7 +77,7 @@ public class LoadSolverRemoteCommand implements Command {
 				if (file.exists() && file.isFile() && file.canRead()) {
 					validFile = true;
 				} else {
-					JOptionPane.showMessageDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(parent, bundle.getString("gmFile") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " + bundle.getString("gmDoesntExist"), bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
 				}
 			} else {
 				return;
@@ -88,7 +89,6 @@ public class LoadSolverRemoteCommand implements Command {
 		try {
 			remoteServiceCmd.execute();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 

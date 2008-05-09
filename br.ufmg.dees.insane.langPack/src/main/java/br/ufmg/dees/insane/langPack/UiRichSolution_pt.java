@@ -37,6 +37,7 @@ import java.util.ListResourceBundle;
 public class UiRichSolution_pt extends ListResourceBundle {
 
 	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
@@ -45,6 +46,51 @@ public class UiRichSolution_pt extends ListResourceBundle {
 
 		// Insert key/value pairs here
 
+		//General messages
+		{"gmException", "Uma exce\u00e7\u00e3o ocorreu durente a an\u00e1lise do modelo."},
+		{"gmFile", "O arquivo"},
+		{"gmDoesntExist", "n\u00e3o existe."},
+		{"gmError", "Erro"},
+		{"gmErrorOpen", "N\u00e3o foi poss\u00edvel abrir o arquivo."},
+		{"gmThreadError", "Erro de Thread"},
+		
+		// Solver interface
+		{"siSolverTitle", "PROCESSADOR INSANE"},
+		{"siLoad", "Carregar"},
+		{"siLoadFile", "Carregar Arquivo"},
+		{"siSave", "Salvar"},
+		{"siSaveTo", "Salvar em"},
+		{"siSetFile", "Definir Arquivo"},
+		{"siSetPersistence", "Definir Persist\u00eancia"},
+		{"siBinary", "Como Objeto Bin\u00e1rio"},
+		{"siXML", "Persist\u00eancia XML"},
+		{"siSolve", "Processar"},
+		{"siClose", "Fechar"},
+		{"siStartSolve", "Processamento iniciado."},
+		{"siSolvedIn", "Processado em"},
+		{"siSeconds", "segundos."},
+		{"siEndSolve", "Processamento finalizado."},
+		{"siMustSetFile", "Voc\u00ea deve definir um arquivo!"},
+		
+		//Step Writer
+		{"swConsoleWriter", "Console"},
+		{"swConsole", "Console"},
+		{"swStepWriter", "Console Insane"},
+		{"swStaticEqPath", "Trajet\u00f3ria de Equil\u00edbrio Est\u00e1tica"},
+		{"swSuccessSaved", "foi salvo com sucesso."},
+		{"swStep", "PASSO"},
+		{"swLoadFactor", "FATOR DE CARGA"},
+		{"swIteration", "ITERA\u00c7\u00c3O"},
+		{"swError", "ERRO"},
+		{"swConvergence", "CONVERG\u00caNCIA"},
+		{"swDynamicEqPath", "Trajet\u00f3ria de Equil\u00edbrio Din\u00e2mica"},
+		{"swLoadComb", "Combina\u00e7\u00e3o de Carga"},
+		{"swNo", "N\u00ba"},
+		{"swModalVibration", "Vibra\u00e7\u00e3o Modal"},
+		{"swSolvingFor", "Processando para"},
+		{"swVibrationModes", "modos de vibra\u00e7\u00e3o."},
+		{"swSteadyState", "Estado Estacion\u00e1rio"},
+		
 		//Menu Solution
 		{"uiMenuSolution", "Solu\u00e7\u00e3o"},
 		{"uiOpenLearn", "Abrir Solu\u00e7\u00e3o Interativa"},

@@ -29,7 +29,6 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -40,7 +39,6 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
-import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.view.CmdButton;
@@ -61,7 +59,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	private static final long serialVersionUID = 1L;
 	private IView view = new SolutionView(this);
-	private NumberFormat numberFormat;
 	private Locale currentLocale;
 	
 	// Commands
@@ -96,8 +93,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	 * @throws Exception An Exception can be thrown
 	 */
 	private void init() throws Exception {
-		setUpFormat();
-		this.setTitle("INSANE SOLUTION " + InsaneProperties.getVersion());
 		this.setFonts();
 		this.setSize(new Dimension(800, 640));
 		this.setMaximizable(true);
@@ -238,15 +233,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	 * @param str The text to be shown
 	 */
 	public void setMessage(String str) {
-		// this.messageField.setText(str);
-	}
-
-	/**
-	 * Sets the number formater.
-	 */
-	private void setUpFormat() {
-		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-		numberFormat.setMaximumFractionDigits(0);
 	}
 
 	/** {@inheritDoc} */
@@ -276,7 +262,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	/** {@inheritDoc} */
 	@Override
 	public void setStateUndoRedo() {
-		// TODO Auto-generated method stub
 
 	}
 	

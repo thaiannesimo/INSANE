@@ -27,11 +27,13 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.awt.Toolkit;
 import java.util.Iterator;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
@@ -46,13 +48,16 @@ public class SolverClass implements Runnable {
 	private final PersistenceAsInsane o;
 	private boolean isXML = true;
 	private boolean isBinObj = true;
+	private final Interface parent;
 
 	/**
 	 * Constructor method.
+	 * @param parent The parent interface
 	 * @param p PersistenceAsXML
 	 * @param o PersistenceAsInsane
 	 */
-	public SolverClass(PersistenceAsXML p, PersistenceAsInsane o) {
+	public SolverClass(Interface parent, PersistenceAsXML p, PersistenceAsInsane o) {
+		this.parent = parent;
 		this.p = p;
 		this.o = o;
 	}
@@ -61,6 +66,7 @@ public class SolverClass implements Runnable {
 	 * Runs the solver.
 	 */
 	public void run() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
 		try {
 			Thread.sleep(500);
 			Assembler a = new FemAssembler();
@@ -82,7 +88,7 @@ public class SolverClass implements Runnable {
 
 		} catch (Exception e) {
 			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(null, "An exception occurred during model analysis.\n" + e.getClass(), "Error", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(), bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
 		}
 	}
 

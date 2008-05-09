@@ -37,6 +37,7 @@ import java.util.ListResourceBundle;
 public class UiRichSolution_pt extends ListResourceBundle {
 
 	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
@@ -45,6 +46,51 @@ public class UiRichSolution_pt extends ListResourceBundle {
 
 		// Insert key/value pairs here
 
+		//General messages
+		{"gmException", "Uma exceção ocorreu durente a análise do modelo."},
+		{"gmFile", "O arquivo"},
+		{"gmDoesntExist", "não existe."},
+		{"gmError", "Erro"},
+		{"gmErrorOpen", "Não foi possível abrir o arquivo."},
+		{"gmThreadError", "Erro de Thread"},
+		
+		// Solver interface
+		{"siSolverTitle", "PROCESSADOR INSANE"},
+		{"siLoad", "Carregar"},
+		{"siLoadFile", "Carregar Arquivo"},
+		{"siSave", "Salvar"},
+		{"siSaveTo", "Salvar em"},
+		{"siSetFile", "Definir Arquivo"},
+		{"siSetPersistence", "Definir Persistência"},
+		{"siBinary", "Como Objeto Binário"},
+		{"siXML", "Persistência XML"},
+		{"siSolve", "Processar"},
+		{"siClose", "Fechar"},
+		{"siStartSolve", "Processamento iniciado."},
+		{"siSolvedIn", "Processado em"},
+		{"siSeconds", "segundos."},
+		{"siEndSolve", "Processamento finalizado."},
+		{"siMustSetFile", "Você deve definir um arquivo!"},
+		
+		//Step Writer
+		{"swConsoleWriter", "Console"},
+		{"swConsole", "Console"},
+		{"swStepWriter", "Console Insane"},
+		{"swStaticEqPath", "Trajetória de Equilíbrio Estática"},
+		{"swSuccessSaved", "foi salvo com sucesso."},
+		{"swStep", "PASSO"},
+		{"swLoadFactor", "FATOR DE CARGA"},
+		{"swIteration", "ITERAÇÃO"},
+		{"swError", "ERRO"},
+		{"swConvergence", "CONVERGÊNCIA"},
+		{"swDynamicEqPath", "Trajetória de Equilíbrio Dinâmica"},
+		{"swLoadComb", "Combinação de Carga"},
+		{"swNo", "N\u00ba"},
+		{"swModalVibration", "Vibração Modal"},
+		{"swSolvingFor", "Processando para"},
+		{"swVibrationModes", "modos de vibração."},
+		{"swSteadyState", "Estado Estacionário"},
+		
 		//Menu Solution
 		{"uiMenuSolution", "Solução"},
 		{"uiOpenLearn", "Abrir Solução Interativa"},

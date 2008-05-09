@@ -37,6 +37,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Observable;
 import java.util.Observer;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -47,6 +48,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
+import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
@@ -68,11 +70,15 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 	private JScrollPane textAreaScrollPane;
 	private JTextArea textArea;
 	private int cont;
+	private final Interface parent;
+	private ResourceBundle bundle;
 
 	/**
 	 * Creates new form ConsoleWriter.
+	 * @param parent The parent interface
 	 */
-	public InsaneStepConsoleWriter() {
+	public InsaneStepConsoleWriter(Interface parent) {
+		this.parent = parent;
 		initComponents();
 		cont = 0;
 	}
@@ -82,7 +88,9 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 	 */
 	private void initComponents() {
 
-		this.setTitle("Console Writer");
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
+
+		this.setTitle(bundle.getString("swConsoleWriter"));
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setSize(new Dimension(630, 365));
@@ -106,7 +114,7 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		jPanel1.setLayout(new GridLayout());
 
-		jPanel1.setBorder(BorderFactory.createTitledBorder("Console"));
+		jPanel1.setBorder(BorderFactory.createTitledBorder(bundle.getString("swConsole")));
 		textAreaScrollPane.setBackground(new Color(0, 0, 0));
 		textAreaScrollPane.setForeground(new Color(0, 255, 0));
 
@@ -121,7 +129,7 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 		getContentPane().add(jPanel1);
 		jPanel1.setBounds(10, 30, 610, 250);
 
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("siClose"));
 		closeButton.setFont(new Font("Arial", 0, 14));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(280, 290, 70, 23);
@@ -133,7 +141,7 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 
 		jLabel1.setFont(new Font("Arial", 0, 14));
 		jLabel1.setForeground(new Color(51, 51, 51));
-		jLabel1.setText("Insane Console Step Writer");
+		jLabel1.setText(bundle.getString("swStepWriter"));
 		getContentPane().add(jLabel1);
 		jLabel1.setBounds(420, 10, 190, 14);
 
@@ -165,71 +173,69 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 
 			s = "";
 			if (cont == 0) {
-				s += "Static Equilibrium Path \n\n";
+				s += bundle.getString("swStaticEqPath") + " \n\n";
 			}
-			
+
 			if (((StaticEquilibriumPath) arg).getStep().getLabel() == 0) {
-				s += "File \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" successfully saved.\n\n";
+				s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 			}
-			
-			s += "STEP-" + nbStep;
-			s += "\tLOAD FACTOR=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()));
-			s += "\tITERATION-" + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()));
-			s += "\tERROR=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getCurrentError()));
+
+			s += bundle.getString("swStep") + "-" + nbStep;
+			s += "\t" + bundle.getString("swLoadFactor") + "=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()));
+			s += "\t" + bundle.getString("swIteration") + "-" + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()));
+			s += "\t" + bundle.getString("swError") + "=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getCurrentError()));
 			s += "\n";
 
 			if (((StaticEquilibriumPath) arg).getStep().getConvergence()) {
-				s += "*** CONVERGENCE ***\n";
-				s += "File \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" successfully saved.\n\n";
+				s += "*** " + bundle.getString("swConvergence") + " ***\n";
+				s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 			}
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
 			this.textArea.append(s);
 			cont++;
-			
+
 			try {
 				Thread.sleep(25);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-		
-		
-		
+
 		} else if (arg instanceof DynamicEquilibriumPath) {
 			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
 			String nbLc = ((DynamicEquilibriumPath) arg).getLoadCombination().getLabel();
 
 			s = "";
 			if (cont == 0) {
-				s += "Dynamic Equilibrium Path \n\n";
+				s += bundle.getString("swDynamicEqPath") + " \n\n";
 			}
 
-			s += "Load Combination N\u00ba " + nbLc;
-			s += "\tSTEP-" + nbStep;
+			s += bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + nbLc;
+			s += "\t" + bundle.getString("swStep") + "-" + nbStep;
 			s += "\n";
-			s += "File \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" successfully saved.\n\n";
+			s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
 			this.textArea.append(s);
 			cont++;
-		
+
 		} else if (arg instanceof ModalVibration) {
 			s = "";
 			if (cont == 0) {
-				s += "Modal Vibration \n";
-				s += "Solving for " + ((ModalVibration) arg).getNumberOfModes() + " vibration modes.\n";
+				s += bundle.getString("swModalVibration") + " \n";
+				s += bundle.getString("swSolvingFor") + " " + ((ModalVibration) arg).getNumberOfModes() + " " + bundle.getString("swVibrationModes") + "\n";
 			}
 
-			s += "File \"" + PersistenceAsXML.getFileName() + "-MODE-" + fmt2.format(((ModalVibration) arg).getCurrentMode()) + "\" successfully saved.\n";
+			s += bundle.getString("gmFile") + "\"" + PersistenceAsXML.getFileName() + "-MODE-" + fmt2.format(((ModalVibration) arg).getCurrentMode()) + "\" " + bundle.getString("swSuccessSaved") + "\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
 			this.textArea.append(s);
 			cont++;
-		
+
 		} else {
-			s = "Steady State \n";
-			s += "Solving for Load Combination N\u00ba " + ((FemModel) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
-			s += "File \"" + PersistenceAsXML.getFileName() + "-LoadComb" + ((FemModel) o).getLoadCombinationsList().get(cont).getLabel() + "\" successfully saved.\n\n";
+			s = bundle.getString("swSteadyState") + " \n";
+			s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + ((FemModel) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
+			s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-LoadComb" + ((FemModel) o).getLoadCombinationsList().get(cont).getLabel() + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
 			this.textArea.append(s);
@@ -264,48 +270,24 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 	public void setTextArea(JTextArea textArea) {
 		this.textArea = textArea;
 	}
-/*
-	@Override
-	public int getModule() {
-		return InsaneConstants.MODULE_PROCESSOR;
-	}
-
-	@Override
-	public ArrayList<JToolBar> getEastToolBarList() {
-		return new ArrayList<JToolBar>();
-	}
-
-	@Override
-	public ArrayList<JMenu> getMenuList() {
-		return new ArrayList<JMenu>();
-	}
-
-	@Override
-	public ArrayList<JToolBar> getNorthToolBarList() {
-		return new ArrayList<JToolBar>();
-	}
-
-	@Override
-	public ArrayList<JToolBar> getWestToolBarList() {
-		return new ArrayList<JToolBar>();
-	}
-
-	@Override
-	public void setInitialInterface() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void setStateUndoRedo() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void setAllLabels(Locale currentLocale) {
-		// TODO Auto-generated method stub
-		
-	}
-*/
+	/*
+	 * @Override public int getModule() { return InsaneConstants.MODULE_PROCESSOR; }
+	 * 
+	 * @Override public ArrayList<JToolBar> getEastToolBarList() { return new ArrayList<JToolBar>(); }
+	 * 
+	 * @Override public ArrayList<JMenu> getMenuList() { return new ArrayList<JMenu>(); }
+	 * 
+	 * @Override public ArrayList<JToolBar> getNorthToolBarList() { return new ArrayList<JToolBar>(); }
+	 * 
+	 * @Override public ArrayList<JToolBar> getWestToolBarList() { return new ArrayList<JToolBar>(); }
+	 * 
+	 * @Override public void setInitialInterface() { // TODO Auto-generated method stub
+	 *  }
+	 * 
+	 * @Override public void setStateUndoRedo() { // TODO Auto-generated method stub
+	 *  }
+	 * 
+	 * @Override public void setAllLabels(Locale currentLocale) { // TODO Auto-generated method stub
+	 *  }
+	 */
 }

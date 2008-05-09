@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
@@ -48,15 +50,17 @@ public class ShowConsoleWriter implements Runnable {
 	public ShowConsoleWriter(Interface parent, PersistenceAsXML p) {
 		this.p = p;
 		this.parent = parent;
-		this.console = new InsaneStepConsoleWriter();
+		this.console = new InsaneStepConsoleWriter(parent);
 	}
 
 	/**
 	 * Runs class.
 	 */
 	public void run() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
 		try {
 			console.setLocationRelativeTo(parent);
+			//parent.addInternalFrame(console);
 			console.validate();
 			console.setVisible(true);
 			if ((this.p.getSolution() instanceof EquilibriumPath) || (this.p.getSolution() instanceof ModalVibration)) {
@@ -67,7 +71,7 @@ public class ShowConsoleWriter implements Runnable {
 			console.toFront();
 
 		} catch (Exception e) {
-			System.out.println("Thread error 1");
+			System.out.println(bundle.getString("gmThreadError") + " Show Console Writer");
 		}
 	}
 

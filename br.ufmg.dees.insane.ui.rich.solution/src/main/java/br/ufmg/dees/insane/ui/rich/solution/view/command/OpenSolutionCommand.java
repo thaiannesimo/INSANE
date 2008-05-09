@@ -64,7 +64,6 @@ public class OpenSolutionCommand implements Command {
 		
 		InternalInterfaceSolution intFrame = new InternalInterfaceSolution();
 		intFrame.validate();
-		intFrame.setTitle("Insane Solution");
 		intFrame.setInitialInterface();
 		owner.addInternalFrame(intFrame);
 		owner.getDesktop().remove(intFrame);

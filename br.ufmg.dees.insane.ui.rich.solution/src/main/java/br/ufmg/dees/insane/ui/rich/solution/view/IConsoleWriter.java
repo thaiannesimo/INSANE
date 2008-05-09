@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
@@ -53,6 +55,7 @@ class IConsoleWriter implements Runnable {
 	 * Runs class.
 	 */
 	public void run() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
 		try {
 			Thread.sleep(50);
 			ConsolePostp console = new ConsolePostp();
@@ -61,7 +64,7 @@ class IConsoleWriter implements Runnable {
 			(this.parent).addInternalFrame(console);
 			console.toFront();
 		} catch (Exception e) {
-			System.out.println("Thread error IConsoleWriter");
+			System.out.println(bundle.getString("gmThreadError") + " IConsoleWriter");
 		}
 	}
 
