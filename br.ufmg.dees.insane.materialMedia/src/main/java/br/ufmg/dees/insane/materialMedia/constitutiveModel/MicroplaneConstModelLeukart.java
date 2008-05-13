@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneNonLinearMaterial;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -46,30 +45,45 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 
 	private static final long serialVersionUID = 1L;
-
-	/** The increment of strain vector of a microplane.*/
-	public static final String INC_STRAINS = "INC_STRAINS";
-
+	
 	/** The equivalent strain described for modified von Mises.*/ 
 	public static final String EQUIVALENTSTRAIN = "EQUIVALENTSTRAIN";
 
 	/** The damage multiplier.*/ 
 	public static final String KMIC = "KMIC";
+	
+	/** The damage multiplier increment.*/ 
+	public static final String DELTA_KMIC = "DELTA_KMIC";
 
 	/** The damage variable.*/ 
 	public static final String DMIC = "DMIC";
-
-	/** The damage variable that corresponds to the last stress state before initiating the unloading.*/ 
-	public static final String DMIC_UNLOAD = "DMIC_UNLOAD";
-
+	
 	/** The value of used zero to verify the loading.*/
 	private final double zero = 1.0e-6;
 
 	/** The maximum volumetric strain.*/ 
 	public static final String VOLSTRAIN_MAX = "VOLSTRAIN_MAX"; 
 
-	/** The maximum deviatoric strain vector.*/ 
-	public static final String DEVSTRAIN_MAX = "DEVSTRAIN_MAX";
+	/** The first component of the maximum deviatoric strain.*/ 
+	public static final String DEVSTRAIN_MAX_1 = "DEVSTRAIN_MAX_1";
+	
+	/** The second component of the maximum deviatoric strain.*/ 
+	public static final String DEVSTRAIN_MAX_2 = "DEVSTRAIN_MAX_2";
+	
+	/** The third component of the maximum deviatoric strain.*/ 
+	public static final String DEVSTRAIN_MAX_3 = "DEVSTRAIN_MAX_3";
+	
+	/** The minimum volumetric strain.*/ 
+	public static final String VOLSTRAIN_MIN = "VOLSTRAIN_MIN"; 
+
+	/** The first component of the minimum deviatoric strain.*/ 
+	public static final String DEVSTRAIN_MIN_1 = "DEVSTRAIN_MIN_1";
+	
+	/** The second component of the minimum deviatoric strain.*/ 
+	public static final String DEVSTRAIN_MIN_2 = "DEVSTRAIN_MIN_2";
+	
+	/** The third component of the minimum deviatoric strain.*/ 
+	public static final String DEVSTRAIN_MIN_3 = "DEVSTRAIN_MIN_3";
 
 	/**Constructs this Constitutive Model.*/
 	public MicroplaneConstModelLeukart() {
@@ -98,44 +112,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	/** {@inheritDoc} */
 	public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
-		double volStress = 0.0;
-		IVector devStress = new IVector(3);
-		double ev = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0);
-		IVector devStrain = new IVector(3);
-		devStrain.setElement(0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1));
-		devStrain.setElement(1, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
-		devStrain.setElement(2, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
-		double deltaKmic = ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)) - ((Double) previous.get(MicroplaneConstModelLeukart.KMIC));	
-		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
-			volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
-			devStress.scale(((MicroplaneNonLinearMaterial) mat).getEdo(), devStrain);
-		} else if (deltaKmic > 0.0) {
-			volStress = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
-			devStress.scale((1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo(), devStrain);
-		} else if (deltaKmic <= this.zero) {
-			if (((MicroplaneMaterialPoint) cv.get(MicroplaneConstModelLeukart.MICROPLANE)).getUnloadingFirst() != 1) {
-				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * (ev - (Double) cv.get(MicroplaneConstModelLeukart.DMIC_UNLOAD) * (Double) cv.get(MicroplaneConstModelLeukart.VOLSTRAIN_MAX));
-				devStress.scaleAdd(-(Double) cv.get(MicroplaneConstModelLeukart.DMIC_UNLOAD), (IVector) cv.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX), devStrain);
-				devStress.scale(((MicroplaneNonLinearMaterial) mat).getEdo());
-			} else {
-				((MicroplaneMaterialPoint) cv.get(MicroplaneConstModelLeukart.MICROPLANE)).setUnloadingFirst(0);
-				cv.put(MicroplaneConstModelLeukart.DMIC_UNLOAD, previous.get(MicroplaneConstModelLeukart.DMIC));
-				cv.put(MicroplaneConstModelLeukart.VOLSTRAIN_MAX, ((IVector) previous.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0));
-				IVector previousDevStrain = new IVector(3);
-				previousDevStrain.setElement(0, ((IVector) previous.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1));
-				previousDevStrain.setElement(1, ((IVector) previous.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
-				previousDevStrain.setElement(2, ((IVector) previous.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
-				cv.put(MicroplaneConstModelLeukart.DEVSTRAIN_MAX, previousDevStrain);
-				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * (ev - (Double) cv.get(MicroplaneConstModelLeukart.DMIC_UNLOAD) * (Double) cv.get(MicroplaneConstModelLeukart.VOLSTRAIN_MAX));
-				devStress.scaleAdd(-(Double) cv.get(MicroplaneConstModelLeukart.DMIC_UNLOAD), (IVector) cv.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX), devStrain);
-				devStress.scale(((MicroplaneNonLinearMaterial) mat).getEdo());
-			}
-
-		}
-		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(0, volStress);
-		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(1, devStress.getElement(0));
-		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(2, devStress.getElement(1));
-		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(3, devStress.getElement(2));
+		this.checkLoading(mat, am, cv, previous);
 		return ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS));
 	}
 
@@ -144,7 +121,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		this.check(am, mat);
 		Tensor ct = new Tensor(4);
 		Tensor cs = this.mountConstSec(am, mat, cv);
-		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
+		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			return cs; 
 		} else {
 			double derived = this.derivedDamageFunction(mat, cv);
@@ -167,8 +144,9 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 			Tensor aux7 = aux2.kroneckerProduct(aux6);
 			Tensor aux8 = aux7.scale(derived);
 			ct = ct.sub(cs, aux8);
-		}
-		return ct;
+			return ct;	
+		} 
+		 		
 	}
 
 	/** {@inheritDoc} */
@@ -204,16 +182,21 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		previous.put(MicroplaneConstModelLeukart.STRAINS, new IVector(4));
 		previous.put(MicroplaneConstModelLeukart.KMIC, new Double(mat.getMaterialValues(MicroplaneMaterial.KO)));
 		previous.put(MicroplaneConstModelLeukart.DMIC, new Double(0.0));
-		cv.put(MicroplaneConstModelLeukart.VOLSTRAIN_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelLeukart.DEVSTRAIN_MAX, new IVector(3));
+		previous.put(MicroplaneConstModelLeukart.VOLSTRAIN_MAX, new Double(0.0));
+		previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_1, new Double(0.0));
+		previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_2, new Double(0.0));
+		previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_3, new Double(0.0));
+		previous.put(MicroplaneConstModelLeukart.VOLSTRAIN_MIN, new Double(0.0));
+		previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_1, new Double(0.0));
+		previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_2, new Double(0.0));
+		previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_3, new Double(0.0));
 		cv.put(MicroplaneConstModelLeukart.STRAINS, new IVector(4));
-		cv.put(MicroplaneConstModelLeukart.INC_STRAINS, new IVector(4));
 		cv.put(MicroplaneConstModelLeukart.STRESS, new IVector(4));
 		cv.put(MicroplaneConstModelLeukart.NORMAL, new IVector(3));
 		cv.put(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, new Double(0.0));
 		cv.put(MicroplaneConstModelLeukart.KMIC, new Double(mat.getMaterialValues(MicroplaneMaterial.KO)));
+		cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, new Double(0.0));
 		cv.put(MicroplaneConstModelLeukart.DMIC, new Double(0.0));
-		cv.put(MicroplaneConstModelLeukart.DMIC_UNLOAD, new Double(0.0));
 	}
 
 	/** {@inheritDoc} */
@@ -221,6 +204,31 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		previous.put(MicroplaneConstModelLeukart.STRAINS, cv.get(MicroplaneConstModelLeukart.STRAINS));
 		previous.put(MicroplaneConstModelLeukart.KMIC, cv.get(MicroplaneConstModelLeukart.KMIC));
 		previous.put(MicroplaneConstModelLeukart.DMIC, cv.get(MicroplaneConstModelLeukart.DMIC));
+		if (((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) > (Double) previous.get(MicroplaneConstModelLeukart.VOLSTRAIN_MAX)) {
+			previous.put(MicroplaneConstModelLeukart.VOLSTRAIN_MAX, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0));
+		}
+		if (((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < (Double) previous.get(MicroplaneConstModelLeukart.VOLSTRAIN_MIN)) {
+			previous.put(MicroplaneConstModelLeukart.VOLSTRAIN_MIN, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0));			
+		}
+		if (((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1) > (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_1)) {
+			previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_1, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1));
+		}
+		if (((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1) < (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_1)) {
+			previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_1, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1));			
+		}
+		if (((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2) > (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_2)) {
+			previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_2, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
+		}
+		if (((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2) < (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_2)) {
+			previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_2, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2));			
+		}
+		if (((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3) > (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_3)) {
+			previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_3, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
+		}
+		if (((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3) < (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_3)) {
+			previous.put(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_3, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3));			
+		}
+		
 	}
 
 	/** {@inheritDoc} */
@@ -246,6 +254,62 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		double aux4 = (aux2 + mat.getMaterialValues(MicroplaneMaterial.BETA)) * mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - ((Double) cv.get(MicroplaneConstModelLeukart.KMIC))));
 		return (aux1 * (aux2 - aux3 + aux4));
 	}
+	
+	/** 
+	 * Returns the stress in the microplanes and calculates the damage variable that bounds between the value zero, which corresponds to the undamaged state and the value
+	 * one, which defines the complete rupture of the material.
+	 * @param mat  The material.
+	 * @param am The analysis model.
+	 * @param cv  The map with the constitutive variables
+	 * @param previous  The map with the previous constitutive variables
+	 */
+	public void checkLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double volStress = 0.0;
+		double devStress1 = 0.0;
+		double devStress2 = 0.0;
+		double devStress3 = 0.0;
+		double ev = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0);
+		double ed1 = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1);
+		double ed2 =  ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2);
+		double ed3 =  ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3);
+		cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)) - ((Double) previous.get(MicroplaneConstModelLeukart.KMIC)));
+		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
+			cv.put(MicroplaneConstModelLeukart.DMIC, 0.0);
+			volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
+			devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
+			devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
+			devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
+			double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / (Double) cv.get(MicroplaneConstModelLeukart.KMIC);
+			double aux2 = mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - (Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
+			cv.put(MicroplaneConstModelLeukart.DMIC, 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2));
+			volStress = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
+			devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
+			devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
+			devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
+			cv.put(MicroplaneConstModelLeukart.DMIC, previous.get(MicroplaneConstModelLeukart.DMIC));
+			// tension
+			if (ev > 0.0) {
+				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * (ev - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.VOLSTRAIN_MAX));
+				devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed1 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_1));				
+				devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed2 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_2));
+				devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed3 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_3));
+			}
+			// compression
+			if (ev < 0.0) {
+				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * (ev - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.VOLSTRAIN_MIN));
+				devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed1 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_1));				
+				devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed2 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_2));
+				devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed3 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_3));
+			}
+		}
+		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(0, volStress);
+		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(1, devStress1);
+		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(2, devStress2);
+		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(3, devStress3);
+	}
+
 
 
 }

@@ -224,6 +224,7 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 		return m;
 	}
 	
+	
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof PlaneStrain 

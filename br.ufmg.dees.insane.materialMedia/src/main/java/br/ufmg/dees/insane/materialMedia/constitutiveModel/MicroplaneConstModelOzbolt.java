@@ -323,7 +323,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	}	
 
 	/** 
-	 * Returns the vector that contains the volumetric stress and the constitutive module tangent volumetric.
+	 * Returns the volumetric stress and the constitutive module tangent volumetric.
 	 * @param mat  The material.
 	 * @param am The analysis model.
 	 * @param cv  The map with the constitutive variables
@@ -377,7 +377,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	}
 
 	/** 
-	 * Returns the vector that contains the deviatoric stress and the constitutive module tangent deviatoric.
+	 * Returns the deviatoric stress and the constitutive module tangent deviatoric.
 	 * @param mat  The material.
 	 * @param am The analysis model.
 	 * @param cv  The map with the constitutive variables
@@ -430,7 +430,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	}
 
 	/** 
-	 * Returns the vector that contains the stress and the constitutive module tangent correspondent to tangential component M.
+	 * Returns the stress and the constitutive module tangent correspondent to tangential component M.
 	 * @param mat  The material.
 	 * @param am The analysis model.
 	 * @param cv  The map with the constitutive variables
@@ -490,7 +490,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	}
 
 	/** 
-	 * Returns the vector that contains the stress and the constitutive module tangent correspondent to tangential component L.
+	 * Returns the stress and the constitutive module tangent correspondent to tangential component L.
 	 * @param mat  The material.
 	 * @param am The analysis model.
 	 * @param cv  The map with the constitutive variables

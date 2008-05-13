@@ -564,4 +564,6 @@ public class Tensor implements Serializable {
 		aux1.setZero();
 		return this.toTensor(aux1);
 	}
+	
+	
 }

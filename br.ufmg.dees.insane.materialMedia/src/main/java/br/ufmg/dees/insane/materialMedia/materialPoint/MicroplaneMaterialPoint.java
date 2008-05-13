@@ -45,9 +45,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 	/** The components of normal vector to microplane and the weigth to numeric integration.*/
 	private double n1, n2, n3, wgt;
 	
-	/** It indicates if it is the first unloading occurred during the analysis.*/
-	private int unloadingFirst;
-	
 	private static final double[][] MTRX21 = new double[21][4]; {
 		MTRX21[0][0]  = 0.187592474085; MTRX21[0][1]  = 0.000000000000;  MTRX21[0][2] = 0.982246946377;   MTRX21[0][3] = 0.0198412698413;
 		MTRX21[1][0]  = 0.794654472292; MTRX21[1][1]  = -0.525731112119; MTRX21[1][2] = 0.303530999103;   MTRX21[1][3] = 0.0198412698413;
@@ -141,7 +138,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 	/** {@inheritDoc} */
 	@Override
 	public void init() {
-		this.unloadingFirst = 1;
 		this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
 		this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfPreviousVariables()));
 		this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
@@ -188,18 +184,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 	public void setWgt(double wgt) {
 		this.wgt = wgt;
 	}
-	/**
-	 * Return the  unloadingFirst.
-	 * @return unloadingFirst the unloadingFirst
-	 */
-	public int getUnloadingFirst() {
-		return unloadingFirst;
-	}
-	/**
-	 * @param unloadingFirst the unloadingFirst to set
-	 */
-	public void setUnloadingFirst(int unloadingFirst) {
-		this.unloadingFirst = unloadingFirst;
-	}
+	
 	
 }

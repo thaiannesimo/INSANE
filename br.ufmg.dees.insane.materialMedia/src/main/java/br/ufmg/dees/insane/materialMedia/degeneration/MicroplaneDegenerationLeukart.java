@@ -32,8 +32,6 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelLeukart;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -50,9 +48,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 
 	/** It indicates if is the first iteration of first step of process incremental iterative.*/
 	private int iterationFirst;
-
-	/** The generalized stress of the MicroplaneDegeneration.*/
-	public static final String GENERALIZED_STRESS = "GENERALIZED_STRESS";
 	
 	/** 
 	 * The constructor.
@@ -72,7 +67,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 			this.getMPInternalVariables(mpt.getLabel(), v);
 			this.damageMultiplier(mpt.getLabel());
-			this.damageParameter(mpt.getMaterial(), (Double) mpt.getConstitutiveVariables(MicroplaneConstModelLeukart.KMIC), mpt.getPreviousVariablesMap(), mpt.getLabel());
 			mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariablesMap(), mpt.getPreviousVariablesMap());
 		}
 		stress.mul(this.mountCs(), v);
@@ -145,8 +139,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(2));
 		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
-		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRESS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
-		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRESS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();
@@ -158,7 +150,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	@Override
 	public void update() {
 		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS));
-		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRESS, this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationLeukart.GENERALIZED_STRESS));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();
@@ -184,13 +175,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		mpintvar.setElement(2, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(1, 0));
 		mpintvar.setElement(3, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(2, 0));
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS, mpintvar);
-		IVector mpdintvar = new IVector(4);
-		mpdintvar.setElement(0, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(0) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(0));
-		mpdintvar.setElement(1, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(1) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(1));
-		mpdintvar.setElement(2, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(2) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
-		mpdintvar.setElement(3, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(3) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
-		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.INC_STRAINS, mpdintvar);
-		//this.equivalentStrain(ev, ed, mp.getMaterial());
 		Tensor aux1 = ev.scale(3.0 * ((Leukart) mp.getMaterial()).getK0K1());
 		Tensor aux2 = (ed.iDOTi(ed)).scale(1.5 * ((Leukart) mp.getMaterial()).getK2());
 		double aux3 = aux1.getElement(0, 0) + Math.sqrt(aux1.getElement(0, 0) * aux1.getElement(0, 0) + aux2.getElement(0, 0));
@@ -227,28 +211,5 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		}
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.KMIC, kmic);
 	}
-
-	
-	/** It calculates the damage variable that bounds between the value zero, which corresponds to the undamaged state and the value
-	 * one, which defines the complete rupture of the material.
-	 * @param mat The material's microplane.
-	 * @param var The variable that represents the equivalent strain current or the maximum equivalent strain.
-	 * @param previous  The map with the previous constitutive variables one, which defines the complete rupture of the material.
-	 * @param mplabel The label's microplane.
-	 */
-	public void damageParameter(Material mat, double var, HashMap<Object, Object> previous, String mplabel) {
-		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);	
-		double dmic = 0.0;
-		if (((IVector) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
-			mp.setConstitutiveVariables(MicroplaneConstModelLeukart.DMIC, dmic);
-		} else {
-		double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / var;
-		double aux2 = mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - var));
-		dmic = 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2);
-		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.DMIC, dmic);
-		}
-	}
-	
-	
 
 }
