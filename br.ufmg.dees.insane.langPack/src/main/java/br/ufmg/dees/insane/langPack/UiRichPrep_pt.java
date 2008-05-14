@@ -529,7 +529,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Analisys Model Dialog
-		{"dlgAnalysis_msg0", "Modelo de An\u00e1lise Global"},
+		{"dlgAnalysis_msg0", "Modelo de An\u00e1lise"},
 		{"dlgAnalysis_msg1", "Viga"},
 		{"dlgAnalysis_msg2", "P\u00f3rtico Plano"},
 		{"dlgAnalysis_msg3", "Treli\u00e7a Plana"},
@@ -579,14 +579,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 	    		               + "\ncom elementos do tipo: "}, 
 	    		               
 	    {"dlgAnalysis_msg201", "Grupo de elementos"},
-	    {"dlgAnalysis_msg202", "Elementos de barra"},
+	    {"dlgAnalysis_msg202", "Elementos de Barra"},
 	    {"dlgAnalysis_msg203", "Placas de Reissner Mindlin"},
 	    {"dlgAnalysis_msg204", "Placas de Kirchhoff"},
-	    {"dlgAnalysis_msg205", "Elementos planos"},
-	    {"dlgAnalysis_msg206", "Elementos unidimensionais"},
-	    {"dlgAnalysis_msg207", "Elementos combinados"},
+	    {"dlgAnalysis_msg205", "Elementos Planos"},
+	    {"dlgAnalysis_msg206", "Elementos Unidimensionais"},
+	    {"dlgAnalysis_msg207", "Elementos Combinados"},
 
-	    {"dlgAnalysis_msg301", "Modelo de An\u00e1lise"},
+	    {"dlgAnalysis_msg301", "Tipos de An\u00e1lise"},
 	    {"dlgAnalysis_msg302", "Verificar  Solu\u00e7\u00e3o x Modelo de An\u00e1lise"},
 	    
 	    {"dlgAnalysis_msg401", "Modelo de An\u00e1lise do Elemento"},

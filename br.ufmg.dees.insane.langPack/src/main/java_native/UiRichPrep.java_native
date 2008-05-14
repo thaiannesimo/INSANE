@@ -529,7 +529,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgRectangle_msg4", "   Height"},
 
 		// Analisys Model Dialog
-		{"dlgAnalysis_msg0", "Global Analysis Model"},
+		{"dlgAnalysis_msg0", "Analysis Model"},
 		{"dlgAnalysis_msg1", "Beam"},
 		{"dlgAnalysis_msg2", "Plane Frame"},
 		{"dlgAnalysis_msg3", "Plane Truss"},
@@ -580,14 +580,14 @@ public class UiRichPrep extends ListResourceBundle {
 	    		               
 	    		               
 	    {"dlgAnalysis_msg201", "Elements Group"},
-	    {"dlgAnalysis_msg202", "Framed elements"},
-	    {"dlgAnalysis_msg203", "Reissner Mindlin plates"},
+	    {"dlgAnalysis_msg202", "Framed Elements"},
+	    {"dlgAnalysis_msg203", "Reissner Mindlin Plates"},
 	    {"dlgAnalysis_msg204", "Kirchhoff Plates"},
-	    {"dlgAnalysis_msg205", "Plane elements"},
-	    {"dlgAnalysis_msg206", "Unidimensional elements"},
-	    {"dlgAnalysis_msg207", "Combined elements"},
+	    {"dlgAnalysis_msg205", "Plane Elements"},
+	    {"dlgAnalysis_msg206", "Unidimensional Elements"},
+	    {"dlgAnalysis_msg207", "Combined Elements"},
 	    
-	    {"dlgAnalysis_msg301", "Analysis Model"},
+	    {"dlgAnalysis_msg301", "Analysis Type"},
 	    {"dlgAnalysis_msg302", "Verify  Solution x Analysis Model"},
 	    
 	    {"dlgAnalysis_msg401", "Element Analysis Model"},

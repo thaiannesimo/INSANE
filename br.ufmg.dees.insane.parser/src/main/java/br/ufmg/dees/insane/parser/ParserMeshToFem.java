@@ -141,7 +141,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * This class represents a parser between MeshPrepModel and FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/01/2008
- * @version 09/05/2008
+ * @version 12/05/2008
  */
 public class ParserMeshToFem {
 
@@ -190,6 +190,7 @@ public class ParserMeshToFem {
 		ProblemDriver probDriver = null;
 		
 		String text = meshModel.getProblemDriver();
+		
 		if (text.equals("Parametric")) {
 			probDriver = new Parametric();
 			
@@ -241,7 +242,7 @@ public class ParserMeshToFem {
 		System.out.println();
 		
 		String gAnModelId = meshModel.getGlobalAnTypeId();
-		meshAnalisysModel.makeAnalysis(gAnModelId);
+		meshAnalisysModel.makeAnalysisModel(gAnModelId);
 		
 		AnalysisModel gAnModel = meshAnalisysModel.getGlobalAnalysisModel();
 
@@ -1785,6 +1786,7 @@ public class ParserMeshToFem {
 	 * @return probDriver
 	 */
 	private ProblemDriver createPDriverInstance(String text) {
+		
 		ProblemDriver probDriver = null;
 		
 		if (text.equals("Parametric")) {

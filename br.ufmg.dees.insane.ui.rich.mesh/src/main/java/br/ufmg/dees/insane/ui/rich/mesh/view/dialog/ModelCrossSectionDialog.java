@@ -88,7 +88,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 	private JTable					tableSection;
 	private DTableModel				sectionTabModel;
 	private String[]				columnName;
-	private PrepViewState 			state;
+	private PrepViewState			state;
 
 // ****************************************************************************
 
@@ -128,7 +128,10 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the tab Restraints. */
+	/**
+	 * Return the tab Restraints.
+	 * @return mainPanel
+	 */ 
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		this.setDimensionComponent(mainPanel, new Dimension(w, 330));
@@ -156,14 +159,43 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 		// ComboBox
 		cmbDegeneration = new JComboBox();
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg16")); // Generic section
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg17")); // Retangular section ( b e h = ? )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg18")); // Circular section ( R = ? )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg19")); // Shape I ( bf, tf, h, tw = ? )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg20")); // Section generate by an editor
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg21")); // Section with only one layer ( t = ? )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22")); // Section with more layers ( t = t1+t2+...tn )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg29")); // Microplane section
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg16")); // Generic
+																		// section
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg17")); // Retangular
+																		// section
+																		// ( b e
+																		// h = ?
+																		// )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg18")); // Circular
+																		// section
+																		// ( R =
+																		// ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg19")); // Shape
+																		// I (
+																		// bf,
+																		// tf,
+																		// h, tw
+																		// = ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg20")); // Section
+																		// generate
+																		// by an
+																		// editor
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg21")); // Section
+																		// with
+																		// only
+																		// one
+																		// layer
+																		// ( t =
+																		// ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22")); // Section
+																		// with
+																		// more
+																		// layers
+																		// ( t =
+																		// t1+t2+...tn
+																		// )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg29")); // Microplane
+																		// section
 		cmbDegeneration.setPreferredSize(dimComboBox);
 		cmbDegeneration.setSelectedIndex(0);
 
@@ -174,6 +206,9 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return sectionsPanel
+	 */
 	private JPanel getSectionsPanel() {
 		Dimension dimSectionsPanel = new Dimension(w, 275);
 
@@ -239,7 +274,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 		btnModify = new JButton(bundle.getString("btnModify"));
 		this.setDimensionComponent(btnModify, dimButtons);
 		btnModify.addActionListener(this);
-		
+
 		chkLabelOn = new JCheckBox();
 		this.setDimensionComponent(chkLabelOn, dimButtons);
 		chkLabelOn.setText(bundle.getString("dlgCrossSec_msg27"));
@@ -274,9 +309,12 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(100, 25);
-		
+
 		btnClose = new JButton(bundle.getString("btnClose"));
 		this.setDimensionComponent(btnClose, dimButtons);
 		btnClose.addActionListener(this);
@@ -285,7 +323,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
-		
+
 		panelButtons.add(btnClose);
 
 		return panelButtons;
@@ -293,7 +331,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Adds a new cross section to a FEM Model */
+	/** Adds a new cross section to a FEM Model. */
 	private void addCrossSection() {
 		if (!meshModel.getMaterialsList().isEmpty()) {
 			switch (cmbDegeneration.getSelectedIndex()) {
@@ -314,7 +352,6 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 					}
 					break;
 				case 2: // Circular
-
 					SectionCircularDialog dlg2 = new SectionCircularDialog(frame, meshModel, null);
 					if (dlg2.getOptionButton() == 0) {
 						updateSectionTable();
@@ -356,7 +393,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 						btnRemove.setEnabled(true);
 						btnModify.setEnabled(true);
 					}
-					break;					
+					break;
 				default:
 					break;
 			}
@@ -370,24 +407,27 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Removes a cross section from a FEM Model */
+	/** 
+	 * Removes a cross section from a FEM Model. 
+	 */
 	private void removeCrossSection() {
 		if (!meshModel.getSectionsList().isEmpty()) {
 			secIndex = tableSection.getSelectedRow();
-			String sectionToRemove  = meshModel.getSectionsList().get(secIndex).getLabel();
+			String sectionToRemove = meshModel.getSectionsList().get(secIndex).getLabel();
 
 			int value;
-			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + sectionToRemove, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + sectionToRemove, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION,
+					JOptionPane.WARNING_MESSAGE);
 			if (value == JOptionPane.YES_OPTION) {
 				meshModel.getSectionsList().remove(secIndex);
 				updateSectionTable();
-				
+
 				HalfEdgeDataStructure dataStructure = this.meshModel.getDataStructure();
 				ListIterator<Face> itr = dataStructure.getFacesList().listIterator();
 				while (itr.hasNext()) {
 					Face face = itr.next();
 					String sectionId = (String) face.getValue("CROSSSECTION");
-					if (sectionId.equals(sectionToRemove)) { 
+					if (sectionId.equals(sectionToRemove)) {
 						face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
 					}
 				}
@@ -403,39 +443,42 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Modifies a cross section from a FEM Model */
+	/** 
+	 * Modifies a cross section from a FEM Model. 
+	 */
 	private void modifyCrossSection() {
 		secIndex = tableSection.getSelectedRow();
 
 		if (secIndex >= 0) {
 			MeshSection section = meshModel.getSectionsList().get(secIndex);
 
-			if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg10"))) { //Gen�rica
+			if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg10"))) { // Gen�rica
 				SectionGenericDialog dlg = new SectionGenericDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
 				}
-			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg11"))) { //Retangular
+			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg11"))) { // Retangular
 				SectionRetangularDialog dlg = new SectionRetangularDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
 				}
-			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg24"))) { //Circular
+			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg24"))) { // Circular
 				SectionCircularDialog dlg = new SectionCircularDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
 				}
-			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg25"))) { //Perfil I
+			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg25"))) { // Perfil
+																									// I
 				SectionShapeIDialog dlg = new SectionShapeIDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
 				}
-			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg13"))) { //Espessura
+			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg13"))) { // Espessura
 				SectionThicknessDialog dlg = new SectionThicknessDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
 				}
-			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg14"))) { //Camadas
+			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg14"))) { // Camadas
 				SectionLayersDialog dlg = new SectionLayersDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
@@ -444,14 +487,17 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 				SectionMicroplaneDialog dlg = new SectionMicroplaneDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
-				}				
+				}
 			}
 		}
 	}
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -461,7 +507,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnAdd) {
@@ -504,8 +550,8 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-    		intFrame.setFemModel(null);
-    		intFrame.updateMenuAndToolBarModel();
+			intFrame.setFemModel(null);
+			intFrame.updateMenuAndToolBarModel();
 		} else {
 			Object[][] cells = new Object[0][3];
 			sectionTabModel = new DTableModel(0, 3);
@@ -532,11 +578,20 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 		private static final long	serialVersionUID	= 1L;
 
+		/**
+		 * 
+		 * Default constructor.
+		 * @param nRows The number of rows
+		 * @param nColumns The number of columns
+		 */
 		public DTableModel(int nRows, int nColumns) {
 			super.setRowCount(nRows);
 			super.setColumnCount(nColumns);
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public boolean isCellEditable(int row, int col) {
 			return false;
 		}
@@ -544,12 +599,15 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return a JLabel called space and put it between the buttons. */
+	/** 
+	 * Return a JLabel called space and put it between the buttons.
+	 * @return space
+	 */
 	private JLabel includeSpace() {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
 		return space;
 	}
-	
+
 // ****************************************************************************
 }

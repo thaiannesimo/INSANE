@@ -118,7 +118,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		nPlane  = planeElemList.size();
     	
 		meshAnalysis = new MeshAnalysisModel(bundle);
-		allAnalysisModelList = meshAnalysis.getAnalysisModelList();
+		allAnalysisModelList = meshAnalysis.getAnalysisTypeList();
 
         container = getContentPane();
         container.add(BorderLayout.NORTH, getAnalysisGroupPanel());

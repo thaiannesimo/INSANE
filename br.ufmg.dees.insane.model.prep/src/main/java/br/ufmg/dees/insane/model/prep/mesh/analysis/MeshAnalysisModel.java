@@ -88,48 +88,48 @@ public class MeshAnalysisModel {
 	 * Returns an ArrayList with the strings that identifies the AnalysisModel.
 	 * @return gAnModelTypes
 	 */
-	public ArrayList<String> getAnalysisModelList() {
-		ArrayList<String> anModelList  = new ArrayList<String>();
+	public ArrayList<String> getAnalysisTypeList() {
+		ArrayList<String> anTypeList  = new ArrayList<String>();
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg1"));  // Beam
-		anModelList.add(bundle.getString("dlgAnalysis_msg2"));  // Plane Frame
-		anModelList.add(bundle.getString("dlgAnalysis_msg3"));  // Plane Truss
-		anModelList.add(bundle.getString("dlgAnalysis_msg4"));  // Grid
-		anModelList.add(bundle.getString("dlgAnalysis_msg5"));  // Space Frame
-		anModelList.add(bundle.getString("dlgAnalysis_msg6"));  // Space Truss
-		anModelList.add(bundle.getString("dlgAnalysis_msg7"));  // Plane Stress
-		anModelList.add(bundle.getString("dlgAnalysis_msg8"));  // Plane Strain
-		anModelList.add(bundle.getString("dlgAnalysis_msg9"));  // Axisymmetric
+		anTypeList.add(bundle.getString("dlgAnalysis_msg1"));  // Beam
+		anTypeList.add(bundle.getString("dlgAnalysis_msg2"));  // Plane Frame
+		anTypeList.add(bundle.getString("dlgAnalysis_msg3"));  // Plane Truss
+		anTypeList.add(bundle.getString("dlgAnalysis_msg4"));  // Grid
+		anTypeList.add(bundle.getString("dlgAnalysis_msg5"));  // Space Frame
+		anTypeList.add(bundle.getString("dlgAnalysis_msg6"));  // Space Truss
+		anTypeList.add(bundle.getString("dlgAnalysis_msg7"));  // Plane Stress
+		anTypeList.add(bundle.getString("dlgAnalysis_msg8"));  // Plane Strain
+		anTypeList.add(bundle.getString("dlgAnalysis_msg9"));  // Axisymmetric
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg10")); // Euler Space Frame
-		anModelList.add(bundle.getString("dlgAnalysis_msg11")); // Timoshenko Space Frame
+		anTypeList.add(bundle.getString("dlgAnalysis_msg10")); // Euler Space Frame
+		anTypeList.add(bundle.getString("dlgAnalysis_msg11")); // Timoshenko Space Frame
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg12")); // Reissner Mindlin Thick Plate
-		anModelList.add(bundle.getString("dlgAnalysis_msg13")); // Reissner Mindlin Thin Plate with Reduced Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg14")); // Reissner Mindlin Thin Plate with Seletive Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg15")); // Reissner Mindlin Thin Plate with Substitutive Shear Strain
-		anModelList.add(bundle.getString("dlgAnalysis_msg16")); // Reissner Mindlin Heterosis Thin Plate
-		anModelList.add(bundle.getString("dlgAnalysis_msg17")); // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg18")); // Kirchhoff MZC Thin Plate with Numeric Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg19")); // Kirchhoff MZC Thin Plate with Analytic Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg20")); // Kirchhoff BFS Thin Plate with Numeric Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg21")); // Kirchhoff BFS Thin Plate with Analytic Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg22")); // Kirchhoff CKZ Thin Plate with Numeric Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg23")); // Kirchhoff CKZ Thin Plate with Analytic Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg24")); // Kirchhoff Cowper Thin Plate with Numeric Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg25")); // Kirchhoff Cowper Thin Plate with Analytic Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg26")); // 1D Straight Line
-		anModelList.add(bundle.getString("dlgAnalysis_msg27")); // 2D Straight Line
-		anModelList.add(bundle.getString("dlgAnalysis_msg28")); // 3D Straight Line
-		anModelList.add(bundle.getString("dlgAnalysis_msg29")); // Solid
-		anModelList.add(bundle.getString("dlgAnalysis_msg30")); // Micropolar Continua Plane Stress
-		anModelList.add(bundle.getString("dlgAnalysis_msg31")); // Micropolar Continua Plane Strain
+		anTypeList.add(bundle.getString("dlgAnalysis_msg12")); // Reissner Mindlin Thick Plate
+		anTypeList.add(bundle.getString("dlgAnalysis_msg13")); // Reissner Mindlin Thin Plate with Reduced Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg14")); // Reissner Mindlin Thin Plate with Seletive Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg15")); // Reissner Mindlin Thin Plate with Substitutive Shear Strain
+		anTypeList.add(bundle.getString("dlgAnalysis_msg16")); // Reissner Mindlin Heterosis Thin Plate
+		anTypeList.add(bundle.getString("dlgAnalysis_msg17")); // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg18")); // Kirchhoff MZC Thin Plate with Numeric Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg19")); // Kirchhoff MZC Thin Plate with Analytic Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg20")); // Kirchhoff BFS Thin Plate with Numeric Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg21")); // Kirchhoff BFS Thin Plate with Analytic Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg22")); // Kirchhoff CKZ Thin Plate with Numeric Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg23")); // Kirchhoff CKZ Thin Plate with Analytic Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg24")); // Kirchhoff Cowper Thin Plate with Numeric Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg25")); // Kirchhoff Cowper Thin Plate with Analytic Integration
+		anTypeList.add(bundle.getString("dlgAnalysis_msg26")); // 1D Straight Line
+		anTypeList.add(bundle.getString("dlgAnalysis_msg27")); // 2D Straight Line
+		anTypeList.add(bundle.getString("dlgAnalysis_msg28")); // 3D Straight Line
+		anTypeList.add(bundle.getString("dlgAnalysis_msg29")); // Solid
+		anTypeList.add(bundle.getString("dlgAnalysis_msg30")); // Micropolar Continua Plane Stress
+		anTypeList.add(bundle.getString("dlgAnalysis_msg31")); // Micropolar Continua Plane Strain
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // Timoshenko Space Frame + Reissner Mindlin Thick Plate
-		anModelList.add(bundle.getString("dlgAnalysis_msg1002")); // Euler Space Frame + Kirchhoff Thin Plate with MZC Element
-		anModelList.add(bundle.getString("dlgAnalysis_msg1003")); // Plane Frame + Plane Stress
+		anTypeList.add(bundle.getString("dlgAnalysis_msg1001")); // Timoshenko Space Frame + Reissner Mindlin Thick Plate
+		anTypeList.add(bundle.getString("dlgAnalysis_msg1002")); // Euler Space Frame + Kirchhoff Thin Plate with MZC Element
+		anTypeList.add(bundle.getString("dlgAnalysis_msg1003")); // Plane Frame + Plane Stress
 		
-		return anModelList;
+		return anTypeList;
 	}
 	
 // ****************************************************************************
@@ -139,7 +139,7 @@ public class MeshAnalysisModel {
 	 */
 	public String[] getFramedAnalysisList() {
 		
-		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		ArrayList<String> analysisModelList = this.getAnalysisTypeList();
 		String[] anModelOptions = new String[8];
 		
 		anModelOptions[0] = analysisModelList.get(0);
@@ -161,7 +161,7 @@ public class MeshAnalysisModel {
 	 */
 	public String[] getUnidimensionalAnalysisList() {
 		
-		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		ArrayList<String> analysisModelList = this.getAnalysisTypeList();
 		String[] anModelOptions = new String[3];
 		
 		anModelOptions[0] = analysisModelList.get(25);
@@ -178,7 +178,7 @@ public class MeshAnalysisModel {
 	 */
 	public String[] getReissnerMindlinAnalysisList() {
 		
-		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		ArrayList<String> analysisModelList = this.getAnalysisTypeList();
 		String[] anModelOptions = new String[6];
 		
 		anModelOptions[0] = analysisModelList.get(11);
@@ -198,7 +198,7 @@ public class MeshAnalysisModel {
 	 */
 	public String[] getKirchhoffAnalysisList() {
 		
-		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		ArrayList<String> analysisModelList = this.getAnalysisTypeList();
 		String[] anModelOptions = new String[8];
 		
 		anModelOptions[0] = analysisModelList.get(17);
@@ -220,7 +220,7 @@ public class MeshAnalysisModel {
 	 */
 	public String[] getPlaneAnalysisList() {
 		
-		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		ArrayList<String> analysisModelList = this.getAnalysisTypeList();
 		String[] anModelOptions = new String[5];
 		
 		anModelOptions[0] = analysisModelList.get(6);
@@ -239,7 +239,7 @@ public class MeshAnalysisModel {
 	 */
 	public String[] getCombinedAnalysisList() {
 		
-		ArrayList<String> analysisModelList = this.getAnalysisModelList();
+		ArrayList<String> analysisModelList = this.getAnalysisTypeList();
 		String[] anModelOptions = new String[3];
 		
 		anModelOptions[0] = analysisModelList.get(31);
@@ -254,23 +254,23 @@ public class MeshAnalysisModel {
 	
 	/**
 	 * Returns the Global Analysis Model from an Id.
-	 * @param gAnModelId The String to identify the Analysis Model.
+	 * @param analysisTypeId The String to identify the Analysis Model.
 	 */
-	public void makeAnalysis(String gAnModelId) {
-		ArrayList<String> anModelList = this.getAnalysisModelList();
-		
+	public void makeAnalysisModel(String analysisTypeId) {
+		ArrayList<String> analysisTypeList = this.getAnalysisTypeList();
 		analysisModelBar 	= "NULL";
 		analysisModelPlane 	= "NULL";
 		elementTypeBar 		= "NULL";
-		elementShapeBar 	= "NULL";
-		problemDriverBar 	= "NULL";
 		elementTypePlane 	= "NULL";
-		elementShapePlane 	= "NULL";
+		problemDriverBar 	= "NULL";
 		problemDriverPlane 	= "NULL";
+		elementShapeBar 	= "NULL";
+		elementShapePlane 	= "NULL";
+		
 		idMaterialList      = new ArrayList<String>();
 
 		
-		if (gAnModelId.equalsIgnoreCase(anModelList.get(0))) { // Beam [Tab-Roque = 1]
+		if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(0))) { // Beam [Tab-Roque = 1]
 			globalAnalysisModel = new Beam();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "FrameElement";
@@ -280,7 +280,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1))) { // Plane Frame [Tab-Roque = 3]
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(1))) { // Plane Frame [Tab-Roque = 3]
 			globalAnalysisModel = new PlaneFrame();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "FrameElement";
@@ -290,7 +290,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(2))) { // Plane Truss [Tab-Roque = 4]
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(2))) { // Plane Truss [Tab-Roque = 4]
 			globalAnalysisModel = new PlaneTruss();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "FrameElement";
@@ -300,7 +300,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(3))) { // Grid [Tab-Roque = 2]
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(3))) { // Grid [Tab-Roque = 2]
 			globalAnalysisModel = new Grid();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "FrameElement";
@@ -310,7 +310,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(4))) { // Space Frame [Tab-Roque = 5]
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(4))) { // Space Frame [Tab-Roque = 5]
 			globalAnalysisModel = new SpaceFrame();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "FrameElement";
@@ -320,7 +320,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(5))) { // Space Truss [Tab-Roque = 6]
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(5))) { // Space Truss [Tab-Roque = 6]
 			globalAnalysisModel = new SpaceTruss();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "FrameElement";
@@ -330,7 +330,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(6))) { // Plane Stress
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(6))) { // Plane Stress
 			globalAnalysisModel = new PlaneStress();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "ParametricElement";
@@ -343,7 +343,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("Ozbolt");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(7))) { // Plane Strain
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(7))) { // Plane Strain
 			globalAnalysisModel = new PlaneStrain();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "ParametricElement";
@@ -356,7 +356,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("Ozbolt");
 		
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(8))) { // Axisymmetric
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(8))) { // Axisymmetric
 			globalAnalysisModel = new Axisymmetric();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "ParametricElement";
@@ -369,7 +369,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("Ozbolt");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(9))) { // Euler Space Frame
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(9))) { // Euler Space Frame
 			globalAnalysisModel = new EulerSpaceFrame();
 			analysisModelBar  	= globalAnalysisModel.getLabel();
 			elementTypeBar 		= "BarElement";
@@ -387,7 +387,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("ConcreteSun1993");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(10))) { // Timoshenko Space Frame
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(10))) { // Timoshenko Space Frame
 			globalAnalysisModel = new TimoSpaceFrame();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "BarElement";
@@ -405,7 +405,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("ConcreteSun1993");
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(11))) { // Reissner Mindlin Thick Plate
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(11))) { // Reissner Mindlin Thick Plate
 			globalAnalysisModel = new ReissnerMindlinPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "ParametricElement";
@@ -415,7 +415,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(12))) { // Reissner Mindlin Thin Plate with Reduced Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(12))) { // Reissner Mindlin Thin Plate with Reduced Integration
 			globalAnalysisModel = new ReissnerMindlinPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateRMRI";
@@ -425,7 +425,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(13))) { // Reissner Mindlin Thin Plate with Seletive Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(13))) { // Reissner Mindlin Thin Plate with Seletive Integration
 			globalAnalysisModel = new ReissnerMindlinPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateRMSI";
@@ -435,7 +435,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(14))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(14))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain
 			globalAnalysisModel = new ReissnerMindlinPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateRMSSS";
@@ -445,7 +445,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(15))) { // Reissner Mindlin Heterosis Thin Plate
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(15))) { // Reissner Mindlin Heterosis Thin Plate
 			globalAnalysisModel = new Heterosis();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateRMH";
@@ -455,7 +455,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(16))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration 
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(16))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration 
 			globalAnalysisModel = new Heterosis();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateRMHRI";
@@ -465,7 +465,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");			
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(17))) { // Kirchhoff MZC Thin Plate with Numeric Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(17))) { // Kirchhoff MZC Thin Plate with Numeric Integration
 			globalAnalysisModel = new MZCKirchhoffPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateKMZC_NI";
@@ -475,7 +475,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(18))) { // Kirchhoff MZC Thin Plate with Analytic Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(18))) { // Kirchhoff MZC Thin Plate with Analytic Integration
 			globalAnalysisModel = new MZCKirchhoffPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateKMZC_AI";
@@ -485,7 +485,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");			
 
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(19))) { // Kirchhoff BFS Thin Plate with Numeric Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(19))) { // Kirchhoff BFS Thin Plate with Numeric Integration
 			globalAnalysisModel = new BFSKirchhoffPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateKBFS_NI";
@@ -495,7 +495,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(20))) { // Kirchhoff BFS Thin Plate with Analytic Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(20))) { // Kirchhoff BFS Thin Plate with Analytic Integration
 			globalAnalysisModel = new BFSKirchhoffPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateKBFS_AI";
@@ -505,7 +505,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");			
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(21))) { // Kirchhoff CKZ Thin Plate with Numeric Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(21))) { // Kirchhoff CKZ Thin Plate with Numeric Integration
 			globalAnalysisModel = new CKZKirchhoffPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateKCKZ_NI";
@@ -515,7 +515,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(22))) { // Kirchhoff CKZ Thin Plate with Analytic Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(22))) { // Kirchhoff CKZ Thin Plate with Analytic Integration
 			globalAnalysisModel = new CKZKirchhoffPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateKCKZ_AI";
@@ -525,7 +525,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");			
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(23))) { // Kirchhoff Cowper Thin Plate with Numeric Integration
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(23))) { // Kirchhoff Cowper Thin Plate with Numeric Integration
 			globalAnalysisModel = new CowperKirchhoffPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateKCowper_NI";
@@ -536,7 +536,7 @@ public class MeshAnalysisModel {
 			
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(24))) { // Kirchhoff Cowper Thin Plate with Analytic Integration  
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(24))) { // Kirchhoff Cowper Thin Plate with Analytic Integration  
 			globalAnalysisModel = new CowperKirchhoffPlate();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "PlateKCowper_AI";
@@ -546,7 +546,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");			
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(25))) { // 1D Straight Line
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(25))) { // 1D Straight Line
 			globalAnalysisModel = new Line_1D();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "BarElement";
@@ -557,7 +557,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("VonMises");
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(26))) { // 2D Straight Line
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(26))) { // 2D Straight Line
 			globalAnalysisModel = new Line_2D();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "BarElement";
@@ -568,7 +568,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("VonMises");
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(27))) { // 3D Straight Line
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(27))) { // 3D Straight Line
 			globalAnalysisModel = new Line_3D();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "BarElement";
@@ -579,7 +579,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("VonMises");
 
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(28))) { // Solid
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(28))) { // Solid
 			globalAnalysisModel = new Solid();
 			analysisModelBar    = "NULL";
 			elementTypeBar 		= "NULL";
@@ -592,7 +592,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("Ozbolt");
 			
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(29))) { // Micropolar Continua Plane Stress
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(29))) { // Micropolar Continua Plane Stress
 			globalAnalysisModel = new PolarPlaneStress();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "ParametricElement";
@@ -603,7 +603,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("PolarLinearElasticIsotropic");
 			idMaterialList.add("PolarVonMises");
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(30))) { // Micropolar Continua Plane Strain
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(30))) { // Micropolar Continua Plane Strain
 			globalAnalysisModel = new PolarPlaneStrain();
 			analysisModelPlane  = globalAnalysisModel.getLabel();
 			elementTypePlane 	= "ParametricElement";
@@ -614,7 +614,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("PolarLinearElasticIsotropic");
 			idMaterialList.add("PolarVonMises");
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(31))) { // Timoshenko Space Frame + Reissner Mindlin Thick Plate
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(31))) { // Timoshenko Space Frame + Reissner Mindlin Thick Plate
 			globalAnalysisModel = new TimoSpaceFrame();
 			
 			analysisModelBar	= (new TimoSpaceFrame()).getLabel();
@@ -631,7 +631,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 		
 
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(32))) { // Euler Space Frame + Kirchhoff Thin Plate with MZC Element
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(32))) { // Euler Space Frame + Kirchhoff Thin Plate with MZC Element
 			globalAnalysisModel = new EulerSpaceFrame();
 			
 			analysisModelBar	= (new EulerSpaceFrame()).getLabel();
@@ -648,7 +648,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(33))) { // Plane Frame + Plane Stress
+		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(33))) { // Plane Frame + Plane Stress
 			globalAnalysisModel = new PlaneFrame();
 
 			analysisModelBar    = globalAnalysisModel.getLabel();

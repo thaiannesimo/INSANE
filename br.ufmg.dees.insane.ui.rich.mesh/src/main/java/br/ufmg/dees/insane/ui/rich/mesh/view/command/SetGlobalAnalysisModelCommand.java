@@ -131,15 +131,15 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 
-		} else { // Show a dialog to choose the analysis model.
-			
+		} else { 
+			// Show a dialog to choose the analysis model.
 			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(intFrame);
 			
 			if (dlg.getOptionButton() == 0) {
 				String gAnlType = dlg.getAnalysisTypeId();
 
 				MeshAnalysisModel meshAnalysis = new MeshAnalysisModel(bundle);
-				meshAnalysis.makeAnalysis(gAnlType);
+				meshAnalysis.makeAnalysisModel(gAnlType);
 				
 				globalAnModel = meshAnalysis.getGlobalAnalysisModel();
 				meshModel.setGlobalAnTypeId(gAnlType);
@@ -150,8 +150,13 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 
 				meshModel.setHasAttributes(true);
 				meshModel.getAnalysisModelsList().add(gAnlType);
-				meshModel.setProblemDriver(meshAnalysis.getProblemDriverBar());
-				
+					
+		  		if (meshModel.getCombinedElemType().equalsIgnoreCase("PLANE")) {
+					meshModel.setProblemDriver(meshAnalysis.getProblemDriverPlane());
+		  		} else {
+					meshModel.setProblemDriver(meshAnalysis.getProblemDriverBar());
+		  		}
+
 				this.initMeshModelList(meshModel);
 				
 			
