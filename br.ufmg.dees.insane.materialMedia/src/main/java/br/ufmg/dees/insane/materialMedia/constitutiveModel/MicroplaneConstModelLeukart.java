@@ -112,7 +112,11 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	/** {@inheritDoc} */
 	public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
-		this.checkLoading(mat, am, cv, previous);
+		this.checkDamageLoading(mat, cv, previous);
+		this.checkVolLoading(mat, cv, previous);
+		this.checkDev1Loading(mat, cv, previous);
+		this.checkDev2Loading(mat, cv, previous);
+		this.checkDev3Loading(mat, cv, previous);
 		return ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS));
 	}
 
@@ -121,6 +125,8 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		this.check(am, mat);
 		Tensor ct = new Tensor(4);
 		Tensor cs = this.mountConstSec(am, mat, cv);
+		// compressao linear - tirar
+		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			return cs; 
 		} else {
@@ -256,59 +262,140 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	}
 	
 	/** 
-	 * Returns the stress in the microplanes and calculates the damage variable that bounds between the value zero, which corresponds to the undamaged state and the value
+	 * Returns the damage variable that bounds between the value zero, which corresponds to the undamaged state and the value
 	 * one, which defines the complete rupture of the material.
 	 * @param mat  The material.
-	 * @param am The analysis model.
 	 * @param cv  The map with the constitutive variables
 	 * @param previous  The map with the previous constitutive variables
 	 */
-	public void checkLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double volStress = 0.0;
-		double devStress1 = 0.0;
-		double devStress2 = 0.0;
-		double devStress3 = 0.0;
-		double ev = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0);
-		double ed1 = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1);
-		double ed2 =  ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2);
-		double ed3 =  ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3);
+	public void checkDamageLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)) - ((Double) previous.get(MicroplaneConstModelLeukart.KMIC)));
+		// compressao linear - tirar
+		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			cv.put(MicroplaneConstModelLeukart.DMIC, 0.0);
-			volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
-			devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
-			devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
-			devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
 		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
 			double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / (Double) cv.get(MicroplaneConstModelLeukart.KMIC);
 			double aux2 = mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - (Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
 			cv.put(MicroplaneConstModelLeukart.DMIC, 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2));
-			volStress = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
-			devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
-			devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
-			devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
 		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
 			cv.put(MicroplaneConstModelLeukart.DMIC, previous.get(MicroplaneConstModelLeukart.DMIC));
+		}
+	}
+	
+	/** 
+	 * Returns the volumetric stress in the microplanes.
+	 * @param mat  The material.
+	 * @param cv  The map with the constitutive variables
+	 * @param previous  The map with the previous constitutive variables
+	 */
+	public void checkVolLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double volStress = 0.0;
+		double ev = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0);
+		// compressao linear - tirar
+		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)  || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
+		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
+			volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
+			volStress = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
 			// tension
 			if (ev > 0.0) {
 				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * (ev - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.VOLSTRAIN_MAX));
-				devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed1 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_1));				
-				devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed2 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_2));
-				devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed3 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_3));
 			}
 			// compression
 			if (ev < 0.0) {
 				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * (ev - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.VOLSTRAIN_MIN));
-				devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed1 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_1));				
-				devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed2 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_2));
-				devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed3 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_3));
 			}
 		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(0, volStress);
+	}
+	
+	/** 
+	 * Returns the first component deviatoric stress in the microplanes.
+	 * @param mat  The material.
+	 * @param cv  The map with the constitutive variables
+	 * @param previous  The map with the previous constitutive variables
+	 */
+	public void checkDev1Loading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double devStress1 = 0.0;
+		double ed1 = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1);
+		// compressao linear - tirar
+		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
+		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
+			devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
+			devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
+			// tension
+			if (ed1 > 0.0) {
+				devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed1 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_1));
+			}
+			// compression
+			if (ed1 < 0.0) {
+				devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed1 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_1));				
+			}
+		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(1, devStress1);
+	}
+	
+	/** 
+	 * Returns the second component deviatoric stress in the microplanes.
+	 * @param mat  The material.
+	 * @param cv  The map with the constitutive variables
+	 * @param previous  The map with the previous constitutive variables
+	 */
+	public void checkDev2Loading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double devStress2 = 0.0;
+		double ed2 = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2);
+		// compressao linear - tirar
+		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
+		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
+			devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
+			devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
+			// tension
+			if (ed2 > 0.0) {					
+				devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed2 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_2));				
+			}
+			// compression
+			if (ed2 < 0.0) {	
+				devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed2 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_2));
+			}
+		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(2, devStress2);
+	}
+	
+	/** 
+	 * Returns the third component deviatoric stress in the microplanes.
+	 * @param mat  The material.
+	 * @param cv  The map with the constitutive variables
+	 * @param previous  The map with the previous constitutive variables
+	 */
+	public void checkDev3Loading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double devStress3 = 0.0;
+		double ed3 = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3);
+		// compressao linear - tirar
+		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
+		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
+			devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
+			devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
+		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
+			// tension
+			if (ed3 > 0.0) {
+				devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed3 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_3));
+			}
+			// compression
+			if (ed3 < 0.0) {
+				devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed3 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_3));
+			}
+		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(3, devStress3);
 	}
+
+
 
 
 

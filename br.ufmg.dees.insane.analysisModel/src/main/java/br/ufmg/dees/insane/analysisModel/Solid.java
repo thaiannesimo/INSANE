@@ -328,15 +328,15 @@ public class Solid extends  AnalysisModel implements Serializable {
 	public IMatrix toTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(0, 1, a.getElement(3));
-		tensor.setElement(0, 2, a.getElement(4));
+		tensor.setElement(0, 1, a.getElement(3) / 2.0);
+		tensor.setElement(0, 2, a.getElement(4) / 2.0);
 
-		tensor.setElement(1, 0, a.getElement(3));
+		tensor.setElement(1, 0, a.getElement(3) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
-		tensor.setElement(1, 2, a.getElement(5));
+		tensor.setElement(1, 2, a.getElement(5) / 2.0);
 
-		tensor.setElement(2, 0, a.getElement(4));
-		tensor.setElement(2, 1, a.getElement(5));
+		tensor.setElement(2, 0, a.getElement(4) / 2.0);
+		tensor.setElement(2, 1, a.getElement(5) / 2.0);
 		tensor.setElement(2, 2, a.getElement(2));
 
 		return tensor;
@@ -664,14 +664,7 @@ public class Solid extends  AnalysisModel implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
-		IMatrix b = new IMatrix(3, 3);
-		b.setZero();
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				b.setElement(i,  j, a.getElement(i, j));
-			}
-		}
-		return b;
+		return a;
 	}
 
 	/** {@inheritDoc} */

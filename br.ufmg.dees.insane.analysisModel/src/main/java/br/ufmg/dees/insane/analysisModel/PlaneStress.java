@@ -85,9 +85,9 @@ public class PlaneStress extends Plane implements Serializable {
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(0, 1, a.getElement(2));
+		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
-		tensor.setElement(1, 0, a.getElement(2));
+		tensor.setElement(1, 0, a.getElement(2) / 2.0);
 		tensor.setElement(2, 2, (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(1)));
 		return tensor;	
 	}

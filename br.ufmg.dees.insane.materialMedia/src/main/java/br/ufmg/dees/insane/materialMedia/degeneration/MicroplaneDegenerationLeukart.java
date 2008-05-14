@@ -69,7 +69,12 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			this.damageMultiplier(mpt.getLabel());
 			mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariablesMap(), mpt.getPreviousVariablesMap());
 		}
-		stress.mul(this.mountCs(), v);
+		IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(v, this.getMaterialPoint(0).getMaterial().getPs());
+		Tensor strain = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(def);
+		Tensor cs = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(this.mountCs());
+		Tensor s = cs.ijklDOTkl(strain);
+		IMatrix st = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(s);
+		stress =  this.getRepresentation().getAnalysisModel().toVector(st);
 		return stress;	
 		}
 
@@ -112,7 +117,8 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs() throws Exception {
-			IMatrix cs = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+			//IMatrix cs = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+			IMatrix cs = new IMatrix(9, 9);
 			cs.setZero();
 			Tensor aux1 = new Tensor(4); 
 			double factor = 6.0 / this.getRadius();
@@ -126,8 +132,9 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 				aux1 = aux1.add(aux3);
 			}
 			Tensor aux4 = aux1.scale(factor);
-			IMatrix aux5 = this.symmetrizationTensor(aux4);
-			cs = this.getRepresentation().getAnalysisModel().reducedTensor(aux5);
+			cs = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux4);
+			//IMatrix aux5 = this.symmetrizationTensor(aux4);
+			//cs = this.getRepresentation().getAnalysisModel().reducedTensor(aux5);
 			return cs;
 	}
 
@@ -165,7 +172,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
 		Tensor v = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-		IMatrix aux = this.getRepresentation().getAnalysisModel().toTensor(dgintvar);
+		IMatrix aux = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, mp.getMaterial().getPs());
 		Tensor e = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toTensor(aux);
 		Tensor ev = v.ijDOTij(e);
 		Tensor dev = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);

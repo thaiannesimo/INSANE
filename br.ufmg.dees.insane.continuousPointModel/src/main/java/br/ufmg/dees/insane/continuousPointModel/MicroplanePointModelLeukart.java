@@ -126,6 +126,30 @@ public class MicroplanePointModelLeukart extends MicroplanePointModel {
 			matrix.setElement(1, 0, t.getElement(1, 0));
 			matrix.setElement(2, 0, t.getElement(2, 0));
 			break;
+		case 2:
+			matrix = new IMatrix(3, 3);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 3; j++) {
+					matrix.setElement(i, j, t.getElement(i, j));
+				}
+			}
+			break;
+		case 3:
+			matrix = new IMatrix(3, 9);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 9; j++) {
+					matrix.setElement(i, j, t.getElement(i, j));
+				}
+			}
+			break;
+		case 4:
+			matrix = new IMatrix(9, 9);
+			for (int i = 0; i < 9; i++) {
+				for (int j = 0; j < 9; j++) {
+					matrix.setElement(i, j, t.getElement(i, j));
+				}
+			}
+			break;
 		default:
 			break;
 		}
@@ -138,12 +162,37 @@ public class MicroplanePointModelLeukart extends MicroplanePointModel {
 	 * @return the tensor.
 	 */
 	public Tensor toTensor(IMatrix m) {
-		Tensor t = new Tensor(2);
+		Tensor t = null;
+		if (m.getNumRow() == 1 && m.getNumCol() == 1) {
+			t = new Tensor(0);
+			t.setElement(0, 0, m.getElement(0, 0));
+		} else if (m.getNumRow() == 3 && m.getNumCol() == 1) {
+			t = new Tensor(1);
+			t.setElement(0, 0, m.getElement(0, 0));
+			t.setElement(1, 0, m.getElement(1, 0));
+			t.setElement(2, 0, m.getElement(2, 0));
+		} else if (m.getNumRow() == 3 && m.getNumCol() == 3) {
+			t = new Tensor(2);
 			for (int i = 0; i < 3; i++) {
 				for (int j = 0; j < 3; j++) {
 					t.setElement(i, j, m.getElement(i, j));
 				}
 			}
+		} else if (m.getNumRow() == 3 && m.getNumCol() == 9) {
+			t = new Tensor(3);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 9; j++) {
+					t.setElement(i, j, m.getElement(i, j));
+				}
+			}
+		} else if (m.getNumRow() == 9 && m.getNumCol() == 9) {
+			t = new Tensor(4);
+			for (int i = 0; i < 9; i++) {
+				for (int j = 0; j < 9; j++) {
+					t.setElement(i, j, m.getElement(i, j));
+				}
+			}
+		}
 		return t;
 		
 	}
