@@ -92,9 +92,14 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItemReducedEquivalentNodalForces", "Reduced Equivalent Nodal Forces"}, 
 		{"uiItemCompleteNodalForces", "Complete Nodal Forces"}, 
 		{"uiItemReducedNodalForces", "Reduced Nodal Forces"}, 
-		{"uiItemTransformationMatrix", "Transformation Matrix"}, 
-		{"uiItemLocalStiffness", "Local Stiffness"},
 		{"uiItemElementEquilibrium", "Element Equilibrium"}, 
+		
+		{"uiItemTransformationMatrix", "Transformation Matrix"}, 
+		{"uiItemLocalCompleteEquivalentNodalForces", "Local Equivalent Nodal Forces"}, 
+		{"uiItemLocalCompleteNodalForces", "Local Nodal Forces"}, 
+		{"uiItemLocalDisplacements", "Local Displacements"}, 
+		{"uiItemLocalStiffness", "Local Stiffness"},
+		{"uiItemLocalEquilibrium", "Local Element Equilibrium"}, 
 		
 		// Menu Model 
 		{"uiMenuModel", "Model"}, 
@@ -256,9 +261,10 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiModelEquilibriumRedDialog", "Kred * d = Pred - Feq-red"},
 		{"uiModelReducedNodalForcesDialog", "Model Reduced Nodal Forces Vector"},
 		{"uiModelReducedStiffnessDialog", "Model Reduced Stiffness Matrix"},
-		
-		{"uiElementMassMatrixDialog", "Mass Matrix"},
-		{"uiElementDampingMatrixDialog", "Damping Matrix"},
+		{"uiElementLocalDisplacementsDialog", "Local Displacements"},
+		{"uiElementCompleteLocalNodalForcesDialog", "Local Nodal Forces Vector"},
+		{"uiElementCompleteLocalEquivalentNodalForcesDialog", "Local Nodal Equivalent Forces Vector"},
+		{"uiElementLocalEquilibriumDialog", "Local Element Equilibrium"},
 
 		//Settings Dialog
 		{"uiComposersSettingsDialog", "View"},

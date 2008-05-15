@@ -81,6 +81,13 @@ public class Frame extends SolidMech {
 		return (aux2);
 
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getLocalC(Element e) {
+		return this.localCorrectedStiffnessMatrix((FrameElement) e);
+		
+	}
 
 	/** {@inheritDoc} */
 	@Override

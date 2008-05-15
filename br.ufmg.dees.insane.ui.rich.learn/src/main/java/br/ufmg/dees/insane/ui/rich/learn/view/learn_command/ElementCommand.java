@@ -62,6 +62,7 @@ public class ElementCommand implements Command, Cloneable {
     	parent.setWestToolBarList(parent.getToolBarStrainXDisplacements());
     	parent.setWestToolBarList(parent.getToolBarStressXStrain());
     	parent.setWestToolBarList(parent.getToolBarElementEquilibrium());
+    	parent.setWestToolBarList(parent.getToolBarElementLocalEquilibrium());
     	parent.updateOwner();
     	parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();

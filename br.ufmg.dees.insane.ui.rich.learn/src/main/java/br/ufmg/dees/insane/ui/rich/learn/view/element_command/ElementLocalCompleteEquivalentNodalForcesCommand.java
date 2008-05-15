@@ -32,23 +32,23 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ElementCompleteLocalEquivalentNodalForcesDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
-import br.ufmg.dees.insane.ui.rich.learn.view.dialog.FrameElementLocalStiffnessDialog;
 
 /**
- * FrameElementLocalStiffnessCommand is a class responsible to create a dialog with frame element local stiffness matrix.
+ * ElementCompleteEquivalentNodalForcesCommand is a class responsible to create a dialog with element complete forces matrix.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class FrameElementLocalStiffnessCommand implements Command {
-	
+public class ElementLocalCompleteEquivalentNodalForcesCommand implements Command {
+
 	private InternalInterfaceLearn parent;
 	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
-    public FrameElementLocalStiffnessCommand(InternalInterfaceLearn parent) {
+    public ElementLocalCompleteEquivalentNodalForcesCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
 
@@ -59,7 +59,7 @@ public class FrameElementLocalStiffnessCommand implements Command {
 		
 		if (((LearnController) parent.getView().getController()).getElementsSelection().size() > 0) {
 			try {
-				FrameElementLocalStiffnessDialog dlg = new FrameElementLocalStiffnessDialog(parent);
+				ElementCompleteLocalEquivalentNodalForcesDialog dlg = new ElementCompleteLocalEquivalentNodalForcesDialog(parent);
 				if (dlg.getNumberOfTabs() > 0) {
 					dlg.showDialog();
 				} else {
@@ -72,7 +72,6 @@ public class FrameElementLocalStiffnessCommand implements Command {
 		} else {
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedElements"));
 		}
-		
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
 

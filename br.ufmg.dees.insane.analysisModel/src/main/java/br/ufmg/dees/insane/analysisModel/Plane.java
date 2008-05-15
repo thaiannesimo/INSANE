@@ -159,14 +159,6 @@ public abstract class Plane extends AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix transf = new IMatrix(dl.getNumCol() * 2, dl.getNumCol() * 2);
-		transf.setIdentity();
-		return transf;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
 		r.setIdentity();

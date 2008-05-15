@@ -62,6 +62,22 @@ public abstract class ProblemDriver {
 		label = a;
 	}
 	
+	/**
+	 * Returns the local stiffness.
+	 * @param e The element
+	 * @return c
+	 */
+	public IMatrix getLocalC(Element e) {
+		IMatrix c = null;
+		try {
+			c = this.getC(e);
+		} catch (Exception e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		return c;
+	}
+	
 	/** 
 	 * Mounts the problem equation's matrix A.
 	 * @param e The element for which the matrix will be mounted

@@ -92,9 +92,14 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemReducedEquivalentNodalForces", "For\u00e7as Nodais Equivalentes Reduzidas"}, 
 		{"uiItemCompleteNodalForces", "For\u00e7as Nodais"}, 
 		{"uiItemReducedNodalForces", "For\u00e7as Nodais Reduzidas"}, 
-		{"uiItemTransformationMatrix", "Matriz de Transforma\u00e7\u00e3o"}, 
-		{"uiItemLocalStiffness", "Matriz de Rigidez Local"},
 		{"uiItemElementEquilibrium", "Equilibrio do Elemento"}, 
+		
+		{"uiItemTransformationMatrix", "Matriz de Transforma\u00e7\u00e3o"}, 
+		{"uiItemLocalCompleteEquivalentNodalForces", "For\u00e7as Nodais Equivalentes no Sistema Local"}, 
+		{"uiItemLocalCompleteNodalForces", "For\u00e7as Nodais no Sistema Local"}, 
+		{"uiItemLocalDisplacements", "Deslocamentos no Sistema Local"}, 
+		{"uiItemLocalStiffness", "Matriz de Rigidez Local"},
+		{"uiItemLocalEquilibrium", "Equilibrio Local do Elemento"}, 
 		
 		// Menu Model 
 		{"uiMenuModel", "Modelo"}, 
@@ -262,10 +267,10 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiModelEquilibriumRedDialog", "Kred * d = Pred - Feq-red"},
 		{"uiModelReducedNodalForcesDialog", "Vetor de For\u00e7as Nodais Reduzido do Modelo"},
 		{"uiModelReducedStiffnessDialog", "Matriz de Rigidez Reduzida do Modelo"},
-		
-		{"uiElementMassMatrixDialog", "Matriz de Massa"},
-		{"uiElementDampingMatrixDialog", "Matriz de Amortecimento"},
-		
+		{"uiElementLocalDisplacementsDialog", "Deslocamentos no Sistema Local"},
+		{"uiElementCompleteLocalNodalForcesDialog", "For\u00e7as Nodais no Sistema Local"},
+		{"uiElementCompleteLocalEquivalentNodalForcesDialog", "For\u00e7as Nodais Equivalente no Sistema Local"},
+		{"uiElementLocalEquilibriumDialog", "Equilibrio Local do Elemento"},		
 		
 		//Settings Dialog
 		{"uiComposersSettingsDialog", "Vista"},

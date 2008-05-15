@@ -245,14 +245,17 @@ public abstract class AnalysisModel {
 	 */
 	public abstract double getJacobianTransformation(IMatrix dl, IMatrix cN);
 
-
 	/** 
 	 * Returns the transformation matrix between local and global axis accordingly to this AnalysisModel type.
-	 * @param dl The matrix containing local derivates of shape functions.
+	 * @param dl the matrix containing the natural derivates in a point.
 	 * @param cN The matrix containing the nodal coordinates in cartesian system.
 	 * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
 	 */
-	public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+		IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
+		transf.setIdentity();
+		return transf;
+	}
 
 	/**
 	 * Returns the rotation matrix for a frame in the space.

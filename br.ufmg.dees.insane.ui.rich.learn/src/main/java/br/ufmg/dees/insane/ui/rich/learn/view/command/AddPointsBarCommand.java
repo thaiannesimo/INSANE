@@ -63,7 +63,6 @@ public class AddPointsBarCommand implements Command {
 		
 		Point p = parent.getView().getDrawingArea().getViewPoint();
 		((LearnController) parent.getView().getController()).getNode(p);
-		System.out.println(((LearnController) parent.getView().getController()).getNodeList().size());
 		int count = ((LearnController) parent.getView().getController()).getNodeList().size();
 		if (count == 1) {
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgSelectSecondPoint"));

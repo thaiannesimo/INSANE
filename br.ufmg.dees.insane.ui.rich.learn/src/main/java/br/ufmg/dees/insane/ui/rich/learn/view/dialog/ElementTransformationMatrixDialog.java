@@ -32,28 +32,26 @@ import java.util.ListIterator;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
- * FrameElementLocalStiffnessDialog is a class that displays a dialog.
+ * FrameElementTransformationMatrixDialog is a class that displays a dialog.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class FrameElementLocalStiffnessDialog extends LearnDialog {
+public class ElementTransformationMatrixDialog extends LearnDialog {
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
-	public FrameElementLocalStiffnessDialog(InternalInterfaceLearn parent) {
+	public ElementTransformationMatrixDialog(InternalInterfaceLearn parent) {
 		super(parent);
 		this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 		execute();
@@ -67,27 +65,27 @@ public class FrameElementLocalStiffnessDialog extends LearnDialog {
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			if (elm instanceof FrameElement) {
-				//Stiffness Matrix
-				IMatrix kLocalMatrix = ((FrameElmAnalysis) elm.getAnalysisModel()).getLocalStiffnessMatrix(((FrameElement) elm).getPropertiesArray());
+			
+			double[] g = {0.0, 0.0, 0.0};
+			//Transformation Matrix
+			IMatrix transformationMatrix = elm.getAnalysisModel().getTransformationMatrix(elm.getShape().getDerivedShapeFunction(g, elm.getCartesianNodalCoordsMatrix()), elm.getCartesianNodalCoordsMatrix());
 
-				DecimalField[][] kLocalMatrixField = new DecimalField[kLocalMatrix.getNumRow()][kLocalMatrix.getNumCol()];
-				for (int i = 0; i < kLocalMatrix.getNumRow(); i++) {
-					for (int j = 0; j < kLocalMatrix.getNumCol(); j++) {
-						kLocalMatrixField[i][j] = new DecimalField(kLocalMatrix.getElement(i, j), 7, formatNumber());
-						kLocalMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
-						kLocalMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-						kLocalMatrixField[i][j].setEditable(false);
-					}
+			DecimalField[][] transformationMatrixField = new DecimalField[transformationMatrix.getNumRow()][transformationMatrix.getNumCol()];
+			for (int i = 0; i < transformationMatrix.getNumRow(); i++) {
+				for (int j = 0; j < transformationMatrix.getNumCol(); j++) {
+					transformationMatrixField[i][j] = new DecimalField(transformationMatrix.getElement(i, j), 7, formatNumber());
+					transformationMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
+					transformationMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+					transformationMatrixField[i][j].setEditable(false);
 				}
-
-				MatrixPanel kMatrixDlg = new MatrixPanel(kLocalMatrixField);
-				HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "k", "=");
-				this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
 			}
+
+			MatrixPanel transformationMatrixDlg = new MatrixPanel(transformationMatrixField);
+			HypothesisPanel f = new HypothesisPanel(transformationMatrixDlg, "T", "=");
+			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
 	}	
-	
+
 	/** {@inheritDoc} */
 	public void mouseClicked(MouseEvent e) {
 		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size())) {
@@ -95,9 +93,9 @@ public class FrameElementLocalStiffnessDialog extends LearnDialog {
 			this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("uiFrameElementLocalStiffnessDialog");
+		this.showDialog("uiFrameElementTransformationMatrixDialog");
 	}
 }

@@ -1146,5 +1146,14 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return null;
 	}
+	
+	/**
+	 * Returns the local stiffness.
+	 * @return localStifness
+	 */
+	public IMatrix getLocalStiffness() {
+		return this.problemDriver.getLocalC(this);
+	}
+	
 
 }

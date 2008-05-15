@@ -83,7 +83,6 @@ import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
@@ -114,11 +113,15 @@ import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteEqu
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementEquilibriumCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementLocalCompleteEquivalentNodalForcesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementLocalCompleteNodalForcesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementLocalDisplacementsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementLocalEquibilibriumCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementLocalStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedEquivalentNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedStiffnessCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.element_command.FrameElementLocalStiffnessCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.element_command.FrameElementTransformationMatrixCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementTransformationMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.NodeByNodeEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.ElementCommand;
@@ -178,16 +181,21 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private final Command dMatrixCmd = new DMatrixCommand(this);
 	private final Command stressCmd = new StressCommand(this);
 
-	private final Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
 	private final Command elementCompleteStiffnessCmd = new ElementCompleteStiffnessCommand(this);
 	private final Command elementReducedStiffnessCmd = new ElementReducedStiffnessCommand(this);
 	private final Command elementCompleteNodalForcesCmd = new ElementCompleteNodalForcesCommand(this);
 	private final Command elementReducedNodalForcesCmd = new ElementReducedNodalForcesCommand(this);
 	private final Command elementCompleteEquivalentNodalForcesCmd = new ElementCompleteEquivalentNodalForcesCommand(this);
 	private final Command elementReducedEquivalentNodalForcesCmd = new ElementReducedEquivalentNodalForcesCommand(this);
-	private final Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
-	private final Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
-
+	private final Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
+	
+	private final Command elementLocalCompleteEquivalentNodalForcesCmd = new ElementLocalCompleteEquivalentNodalForcesCommand(this);
+	private final Command elementLocalCompleteNodalForcesCmd = new ElementLocalCompleteNodalForcesCommand(this);
+	private final Command elementLocalDisplacementsCmd = new ElementLocalDisplacementsCommand(this);
+	private final Command elementLocalStiffnessCmd = new ElementLocalStiffnessCommand(this);
+	private final Command elementTransformationMatrixCmd = new ElementTransformationMatrixCommand(this);
+	private final Command elementLocalEquilibriumCmd = new ElementLocalEquibilibriumCommand(this);
+	
 	private final Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
 	private final Command modelEquilibriumFullCmd = new ModelEquilibriumFullCommand(this);
 	private final Command modelEquilibriumRedCmd = new ModelEquilibriumRedCommand(this);
@@ -298,9 +306,15 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdMenu itemReducedNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRedElem.png")));
 	private static CmdMenu itemCompleteEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEq.png")));
 	private static CmdMenu itemReducedEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqRed.png")));
+	private static CmdMenu itemElementEquilibrium = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekd.gif")));
+	
 	private static CmdMenu itemTransformationMatrix = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/T.png")));
+	private static CmdMenu itemLocalCompleteEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/feqLocal.gif")));
+	private static CmdMenu itemLocalCompleteNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pLocal.gif")));
+	private static CmdMenu itemLocalDisplacements = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/dLocal.gif")));
 	private static CmdMenu itemLocalStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmLocalK.png")));
-	private static CmdMenu itemElementEquilibrium = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekdElem.gif")));
+	private static CmdMenu itemLocalEquilibrium = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekdElem.gif")));
+	
 	
 	private static JMenu menuModel = new JMenu();
 	private static CmdMenu itemModelStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/modelK.png")));
@@ -404,10 +418,16 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRedElem.png")));
 	private static CmdButton btnCompleteEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEq.png")));
 	private static CmdButton btnReducedEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqRed.png")));
-	private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmLocalK.png")));
+	private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekd.gif")));
+	
+	private static JToolBar toolBarElementLocalEquilibrium = new JToolBar();
 	private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/T.png")));
-	private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekdElem.gif")));
-
+	private static CmdButton btnLocalCompleteEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/feqLocal.gif")));
+	private static CmdButton btnLocalCompleteNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pLocal.gif")));
+	private static CmdButton btnLocalDisplacements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/dLocal.gif")));
+	private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmLocalK.png")));
+	private static CmdButton btnLocalEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekdElem.gif")));
+	
 	private static JToolBar toolBarModelEquilibrium = new JToolBar();
 	private static CmdButton btnModelEquilibriumFull = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/kdpfe.gif")));
 	private static CmdButton btnModelEquilibriumRed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/kdpfeReduzida.gif")));
@@ -586,9 +606,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemReducedNodalForces.setText(bundle.getString("uiItemReducedNodalForces"));
 		itemCompleteEquivalentNodalForces.setText(bundle.getString("uiItemCompleteEquivalentNodalForces"));
 		itemReducedEquivalentNodalForces.setText(bundle.getString("uiItemReducedEquivalentNodalForces"));
-		itemTransformationMatrix.setText(bundle.getString("uiItemTransformationMatrix"));
-		itemLocalStiffness.setText(bundle.getString("uiItemLocalStiffness"));
 		itemElementEquilibrium.setText(bundle.getString("uiItemElementEquilibrium"));
+		
+		itemTransformationMatrix.setText(bundle.getString("uiItemTransformationMatrix"));
+		itemLocalCompleteEquivalentNodalForces.setText(bundle.getString("uiItemLocalCompleteEquivalentNodalForces"));
+		itemLocalCompleteNodalForces.setText(bundle.getString("uiItemLocalCompleteNodalForces"));
+		itemLocalDisplacements.setText(bundle.getString("uiItemLocalDisplacements"));
+		itemLocalStiffness.setText(bundle.getString("uiItemLocalStiffness"));
+		itemLocalEquilibrium.setText(bundle.getString("uiItemLocalEquilibrium"));
 		
 		menuModel.setText(bundle.getString("uiMenuModel"));
 		itemModelStiffness.setText(bundle.getString("uiItemModelStiffness"));
@@ -646,9 +671,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnReducedNodalForces.setToolTipText(bundle.getString("uiItemReducedNodalForces"));
 		btnCompleteEquivalentNodalForces.setToolTipText(bundle.getString("uiItemCompleteEquivalentNodalForces"));
 		btnReducedEquivalentNodalForces.setToolTipText(bundle.getString("uiItemReducedEquivalentNodalForces"));
-		btnGetTransformationMatrix.setToolTipText(bundle.getString("uiItemTransformationMatrix"));
-		btnLocalStiffness.setToolTipText(bundle.getString("uiItemLocalStiffness"));
 		btnElementEquilibrium.setToolTipText(bundle.getString("uiItemElementEquilibrium"));
+		
+		btnGetTransformationMatrix.setToolTipText(bundle.getString("uiItemTransformationMatrix"));
+		btnLocalCompleteEquivalentNodalForces.setToolTipText(bundle.getString("uiItemLocalCompleteEquivalentNodalForces"));
+		btnLocalCompleteNodalForces.setToolTipText(bundle.getString("uiItemLocalCompleteNodalForces"));
+		btnLocalDisplacements.setToolTipText(bundle.getString("uiItemLocalDisplacements"));
+		btnLocalDisplacements.setToolTipText(bundle.getString("uiItemLocalStiffness"));
+		btnLocalEquilibrium.setToolTipText(bundle.getString("uiItemLocalEquilibrium"));
 		
 		btnModelStiffness.setToolTipText(bundle.getString("uiItemModelStiffness"));
 		btnModelReducedStiffness.setToolTipText(bundle.getString("uiItemModelReducedStiffness"));
@@ -1012,20 +1042,42 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemReducedNodalForces.removeListeners();
 		itemReducedNodalForces.addActionListener(this);
 		
-		menuElements.add(itemTransformationMatrix);
-		itemTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
-		itemTransformationMatrix.removeListeners();
-		itemTransformationMatrix.addActionListener(this);
-
-		menuElements.add(itemLocalStiffness);
-		itemLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
-		itemLocalStiffness.removeListeners();
-		itemLocalStiffness.addActionListener(this);
-		
 		menuElements.add(itemElementEquilibrium);
 		itemElementEquilibrium.setCommand(elementEquilibriumCmd);
 		itemElementEquilibrium.removeListeners();
 		itemElementEquilibrium.addActionListener(this);
+		
+		menuElements.addSeparator();
+		
+		menuElements.add(itemTransformationMatrix);
+		itemTransformationMatrix.setCommand(elementTransformationMatrixCmd);
+		itemTransformationMatrix.removeListeners();
+		itemTransformationMatrix.addActionListener(this);
+		
+		menuElements.add(itemLocalCompleteEquivalentNodalForces);
+		itemLocalCompleteEquivalentNodalForces.setCommand(elementLocalCompleteEquivalentNodalForcesCmd);
+		itemLocalCompleteEquivalentNodalForces.removeListeners();
+		itemLocalCompleteEquivalentNodalForces.addActionListener(this);
+		
+		menuElements.add(itemLocalCompleteNodalForces);
+		itemLocalCompleteNodalForces.setCommand(elementLocalCompleteNodalForcesCmd);
+		itemLocalCompleteNodalForces.removeListeners();
+		itemLocalCompleteNodalForces.addActionListener(this);
+		
+		menuElements.add(itemLocalDisplacements);
+		itemLocalDisplacements.setCommand(elementLocalDisplacementsCmd);
+		itemLocalDisplacements.removeListeners();
+		itemLocalDisplacements.addActionListener(this);
+		
+		menuElements.add(itemLocalStiffness);
+		itemLocalStiffness.setCommand(elementLocalStiffnessCmd);
+		itemLocalStiffness.removeListeners();
+		itemLocalStiffness.addActionListener(this);
+		
+		menuElements.add(itemLocalEquilibrium);
+		itemLocalEquilibrium.setCommand(elementLocalEquilibriumCmd);
+		itemLocalEquilibrium.removeListeners();
+		itemLocalEquilibrium.addActionListener(this);
 
 		return menuElements;
 	}
@@ -1558,27 +1610,52 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnReducedNodalForces.removeListeners();
 		btnReducedNodalForces.addActionListener(this);
 		
-		toolBarElementEquilibrium.add(btnGetTransformationMatrix);
-		btnGetTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
-		btnGetTransformationMatrix.removeListeners();
-		btnGetTransformationMatrix.addActionListener(this);
-		
-		toolBarElementEquilibrium.add(btnLocalStiffness);
-		btnLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
-		btnLocalStiffness.removeListeners();
-		btnLocalStiffness.addActionListener(this);
-
-		if (!(learnModel.getFemModel().getElementsList().get(0) instanceof FrameElement)) {
-			btnGetTransformationMatrix.setEnabled(false);
-			btnLocalStiffness.setEnabled(false);
-		}
-
 		toolBarElementEquilibrium.add(btnElementEquilibrium);
 		btnElementEquilibrium.setCommand(elementEquilibriumCmd);
 		btnElementEquilibrium.removeListeners();
 		btnElementEquilibrium.addActionListener(this);
 
 		return toolBarElementEquilibrium;
+	}
+	
+	/** Makes the ToolBar Element Local Equilibrium with its components. 
+	 * @return toolBarElementLocalEquilibrium Element Local Equilibrium ToolBar 
+	 */
+	public JToolBar getToolBarElementLocalEquilibrium() {
+		toolBarElementLocalEquilibrium.removeAll();
+		toolBarElementLocalEquilibrium.setFloatable(true);
+		
+		toolBarElementLocalEquilibrium.add(btnGetTransformationMatrix);
+		btnGetTransformationMatrix.setCommand(elementTransformationMatrixCmd);
+		btnGetTransformationMatrix.removeListeners();
+		btnGetTransformationMatrix.addActionListener(this);
+		
+		toolBarElementLocalEquilibrium.add(btnLocalCompleteEquivalentNodalForces);
+		btnLocalCompleteEquivalentNodalForces.setCommand(elementLocalCompleteEquivalentNodalForcesCmd);
+		btnLocalCompleteEquivalentNodalForces.removeListeners();
+		btnLocalCompleteEquivalentNodalForces.addActionListener(this);
+		
+		toolBarElementLocalEquilibrium.add(btnLocalCompleteNodalForces);
+		btnLocalCompleteNodalForces.setCommand(elementLocalCompleteNodalForcesCmd);
+		btnLocalCompleteNodalForces.removeListeners();
+		btnLocalCompleteNodalForces.addActionListener(this);
+		
+		toolBarElementLocalEquilibrium.add(btnLocalDisplacements);
+		btnLocalDisplacements.setCommand(elementLocalDisplacementsCmd);
+		btnLocalDisplacements.removeListeners();
+		btnLocalDisplacements.addActionListener(this);
+		
+		toolBarElementLocalEquilibrium.add(btnLocalStiffness);
+		btnLocalStiffness.setCommand(elementLocalStiffnessCmd);
+		btnLocalStiffness.removeListeners();
+		btnLocalStiffness.addActionListener(this);
+		
+		toolBarElementLocalEquilibrium.add(btnLocalEquilibrium);
+		btnLocalEquilibrium.setCommand(elementLocalEquilibriumCmd);
+		btnLocalEquilibrium.removeListeners();
+		btnLocalEquilibrium.addActionListener(this);
+
+		return toolBarElementLocalEquilibrium;
 	}
 
 	/** Makes the ToolBar Model Equilibrium with its components. 
