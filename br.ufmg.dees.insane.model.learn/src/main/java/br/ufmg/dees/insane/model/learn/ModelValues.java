@@ -44,6 +44,7 @@ public class ModelValues implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private LearnModel learnModel;
+	private int dofNumber;
 	private ArrayList<Integer> equationsNumbers;
 	private ArrayList<Boolean> restraints;
 	
@@ -53,6 +54,10 @@ public class ModelValues implements Serializable {
 	 */
 	public ModelValues(LearnModel learnModel) {
 		this.learnModel = learnModel;
+		dofNumber = 0;
+		for (int i = 0; i < learnModel.getFemModel().getNodesList().size(); i++) {
+			dofNumber += learnModel.getFemModel().getNodesList().get(i).getNumberOfDegreesOfFreedom();
+		}
 		initEquationsNumbers();
 		initRestraints();
 	}
@@ -61,15 +66,13 @@ public class ModelValues implements Serializable {
 	 * Initializes the equations' number list. 
 	 */
 	public void initEquationsNumbers() {
-		equationsNumbers = new ArrayList<Integer>(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+		equationsNumbers = new ArrayList<Integer>();
 		ListIterator<Node> nodesIt = learnModel.getFemModel().getNodesList().listIterator();
-		int count = 0;
 		while (nodesIt.hasNext()) {
 			Node node = nodesIt.next();
 			IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
 			for (int i = 0; i < equations.getSize(); i++) {
-				equationsNumbers.add(count, equations.getIntPointValue(i));
-				count++;
+				equationsNumbers.add(equations.getIntPointValue(i));
 			}
 		}
 	}
@@ -79,7 +82,7 @@ public class ModelValues implements Serializable {
 	 */
 	public void initRestraints() {
 		restraints = new ArrayList<Boolean>();
-		for (int i = 0; i < learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(); i++) {
+		for (int i = 0; i < dofNumber; i++) {
 			restraints.add(false);
 		}
 		ListIterator<Node> nodesIt = learnModel.getFemModel().getNodesList().listIterator();
@@ -154,7 +157,7 @@ public class ModelValues implements Serializable {
 	 * @return displacementsVector The displacementsVector
 	 */
 	public IVector getDisplacementsVector() {
-		IVector displacementsVector = new IVector(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+		IVector displacementsVector = new IVector(dofNumber);
 		displacementsVector.zero();
 
 		ListIterator<Node> nodesIt = learnModel.getFemModel().getNodesList().listIterator();

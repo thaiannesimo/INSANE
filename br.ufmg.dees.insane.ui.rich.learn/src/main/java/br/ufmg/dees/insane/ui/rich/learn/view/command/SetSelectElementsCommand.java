@@ -73,6 +73,7 @@ public class SetSelectElementsCommand implements Command {
     	InternalInterfaceLearn.getBtnAddPoints().setBackground(new Color(238, 238, 238));
     	InternalInterfaceLearn.getBtnSelectElements().setBackground(new Color(204, 255, 204));
     	InternalInterfaceLearn.getBtnSelectPoints().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnAddBarPoints().setBackground(new Color(238, 238, 238));
     }
 
 	/** {@inheritDoc} */

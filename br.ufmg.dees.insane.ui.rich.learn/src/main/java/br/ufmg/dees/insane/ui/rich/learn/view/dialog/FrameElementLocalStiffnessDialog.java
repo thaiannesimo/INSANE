@@ -67,23 +67,24 @@ public class FrameElementLocalStiffnessDialog extends LearnDialog {
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
+			if (elm instanceof FrameElement) {
+				//Stiffness Matrix
+				IMatrix kLocalMatrix = ((FrameElmAnalysis) elm.getAnalysisModel()).getLocalStiffnessMatrix(((FrameElement) elm).getPropertiesArray());
 
-			//Stiffness Matrix
-			IMatrix kLocalMatrix = ((FrameElmAnalysis) elm.getAnalysisModel()).getLocalStiffnessMatrix(((FrameElement) elm).getPropertiesArray());
-
-			DecimalField[][] kLocalMatrixField = new DecimalField[kLocalMatrix.getNumRow()][kLocalMatrix.getNumCol()];
-			for (int i = 0; i < kLocalMatrix.getNumRow(); i++) {
-				for (int j = 0; j < kLocalMatrix.getNumCol(); j++) {
-					kLocalMatrixField[i][j] = new DecimalField(kLocalMatrix.getElement(i, j), 7, formatNumber());
-					kLocalMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
-					kLocalMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					kLocalMatrixField[i][j].setEditable(false);
+				DecimalField[][] kLocalMatrixField = new DecimalField[kLocalMatrix.getNumRow()][kLocalMatrix.getNumCol()];
+				for (int i = 0; i < kLocalMatrix.getNumRow(); i++) {
+					for (int j = 0; j < kLocalMatrix.getNumCol(); j++) {
+						kLocalMatrixField[i][j] = new DecimalField(kLocalMatrix.getElement(i, j), 7, formatNumber());
+						kLocalMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
+						kLocalMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+						kLocalMatrixField[i][j].setEditable(false);
+					}
 				}
-			}
 
-			MatrixPanel kMatrixDlg = new MatrixPanel(kLocalMatrixField);
-			HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "k", "=");
-			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
+				MatrixPanel kMatrixDlg = new MatrixPanel(kLocalMatrixField);
+				HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "k", "=");
+				this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
+			}
 		}
 	}	
 	

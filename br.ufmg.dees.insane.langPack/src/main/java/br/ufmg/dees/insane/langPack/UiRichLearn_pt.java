@@ -129,6 +129,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		// ToolBar Points
 		{"uiBtnAddPoint", "Adicionar Ponto"}, 
+		{"uiBtnAddBarPoint", "Adicionar Ponto a Uma Barra"},
 		{"uiBtnRemovePoint", "Remover Ponto"}, 
 		
 		// ToolBar Select
@@ -219,6 +220,8 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiMsgSolution1", "Foram necess\u00e1rios "},
 		{"uiMsgSolution2", " milisegundos para processar."},
 		
+		{"uiMsgSelectFirstPoint", "Selecione o primeiro n\u00f3..."},
+		{"uiMsgSelectSecondPoint", "Selecione o segundo n\u00f3..."},
 		
 // ****************************************************************************
 //								Dialogs
@@ -344,5 +347,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiModelReport", "Modelo"},
 		{"uiModelStiffnessReport", "Matriz de rigidez do modelo"},
 		{"uiModelEquilibriumReport", "Equil\u00edbrio do modelo"},
+		
+		//Distance Dialog
+		{"uiMsgDistance", "Dist\u00e2ncia"},
+		{"uiMsgEnterTheDistance", "Entre com o valor da dist\u00e2ncia do primeiro n\u00f3:"},
 	};
 }

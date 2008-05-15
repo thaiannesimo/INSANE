@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
@@ -68,33 +69,34 @@ public class FrameElementTransformationMatrixDialog extends LearnDialog {
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
+			if (elm instanceof FrameElement) {
+				IPoint3d point1 = ((Node) elm.getIncidence().get(0)).getPoint();
+				IPoint3d point2 = ((Node) elm.getIncidence().get(1)).getPoint();
+				IMatrix cn = new IMatrix(3, 3);
+				cn.setElement(0, 0, point1.getX());
+				cn.setElement(0, 1, point1.getY());
+				cn.setElement(0, 2, point1.getZ());
+				cn.setElement(1, 0, point2.getX());
+				cn.setElement(1, 1, point2.getY());
+				cn.setElement(1, 2, point2.getZ());
 
-			IPoint3d point1 = ((Node) elm.getIncidence().get(0)).getPoint();
-			IPoint3d point2 = ((Node) elm.getIncidence().get(1)).getPoint();
-			IMatrix cn = new IMatrix(3, 3);
-			cn.setElement(0, 0, point1.getX());
-			cn.setElement(0, 1, point1.getY());
-			cn.setElement(0, 2, point1.getZ());
-			cn.setElement(1, 0, point2.getX());
-			cn.setElement(1, 1, point2.getY());
-			cn.setElement(1, 2, point2.getZ());
+				//Transformation Matrix
+				IMatrix transformationMatrix = ((FrameElmAnalysis) elm.getAnalysisModel()).getTransformationMatrix(null, cn);
 
-			//Transformation Matrix
-			IMatrix transformationMatrix = ((FrameElmAnalysis) elm.getAnalysisModel()).getTransformationMatrix(null, cn);
-
-			DecimalField[][] transformationMatrixField = new DecimalField[transformationMatrix.getNumRow()][transformationMatrix.getNumCol()];
-			for (int i = 0; i < transformationMatrix.getNumRow(); i++) {
-				for (int j = 0; j < transformationMatrix.getNumCol(); j++) {
-					transformationMatrixField[i][j] = new DecimalField(transformationMatrix.getElement(i, j), 7, formatNumber());
-					transformationMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
-					transformationMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					transformationMatrixField[i][j].setEditable(false);
+				DecimalField[][] transformationMatrixField = new DecimalField[transformationMatrix.getNumRow()][transformationMatrix.getNumCol()];
+				for (int i = 0; i < transformationMatrix.getNumRow(); i++) {
+					for (int j = 0; j < transformationMatrix.getNumCol(); j++) {
+						transformationMatrixField[i][j] = new DecimalField(transformationMatrix.getElement(i, j), 7, formatNumber());
+						transformationMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
+						transformationMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+						transformationMatrixField[i][j].setEditable(false);
+					}
 				}
-			}
 
-			MatrixPanel transformationMatrixDlg = new MatrixPanel(transformationMatrixField);
-			HypothesisPanel f = new HypothesisPanel(transformationMatrixDlg, "T", "=");
-			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
+				MatrixPanel transformationMatrixDlg = new MatrixPanel(transformationMatrixField);
+				HypothesisPanel f = new HypothesisPanel(transformationMatrixDlg, "T", "=");
+				this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
+			}
 		}
 	}	
 	

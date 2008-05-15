@@ -88,7 +88,7 @@ public class NodesComposer implements Composable {
 			nodes.add(draw);	
 		}
 	}
-	
+
 	/**
 	 * The method that transform a point.
 	 * @param p3d The first point
@@ -113,7 +113,7 @@ public class NodesComposer implements Composable {
 		ListIterator<Draw> pts = nodes.listIterator();
 		while (pts.hasNext()) {
 			MarkDraw pd = (MarkDraw) pts.next();
-			
+
 			pd.setSize(new Dimension(vertexVisualizable.getMarkSize(), vertexVisualizable.getMarkSize()));
 			pd.setMarkColor(vertexVisualizable.getColor());
 			pd.setType(vertexVisualizable.getMarkType());
@@ -146,7 +146,18 @@ public class NodesComposer implements Composable {
 			}
 		}
 	}
-	
+
+	/** {@inheritDoc} */
+	public void getNode(Point p) {
+		ListIterator<Draw> nodesDrawIt = nodes.listIterator();
+		while (nodesDrawIt.hasNext()) {
+			Draw draw = nodesDrawIt.next();
+			if (draw.contains(p)) {
+				((LearnController) view.getController()).getNodeList().add((Node) draw.getRepresents());
+			}
+		}
+	}
+
 	/** {@inheritDoc} */
 	public void select(Rectangle2D rect) {
 		if (vertexVisualizable.isSelectable()) {

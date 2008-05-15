@@ -98,6 +98,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SelectAllElementsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SelectAllInternalPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SelectAllNodesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SetAddPointsBarCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetAddPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetNaturalCoordsToolTipCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationXCommand;
@@ -205,6 +206,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private final Command helpCmd = new HelpCommand(this);
 
 	private final Command setAddPointsCmd = new SetAddPointsCommand(this);
+	private final Command setAddPointsBarCmd = new SetAddPointsBarCommand(this);
 	private final Command removePointsCmd = new RemovePointsCommand(this);
 
 	private final Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
@@ -337,6 +339,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private static JToolBar toolBarPoints = new JToolBar();
 	private static CmdButton btnAddPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
+	private static CmdButton btnAddBarPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/BarPoint.gif")));
 	private static CmdButton btnRemovePoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 
 	private static JToolBar toolBarSelection = new JToolBar();
@@ -619,6 +622,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnNaturalCoords.setToolTipText(bundle.getString("uiBtnNaturalCoords"));
 		
 		btnAddPoints.setToolTipText(bundle.getString("uiBtnAddPoint"));
+		btnAddBarPoints.setToolTipText(bundle.getString("uiBtnAddBarPoint"));
 		btnRemovePoints.setToolTipText(bundle.getString("uiBtnRemovePoint"));
 		
 		btnSelectPoints.setToolTipText(bundle.getString("uiBtnSelPoints"));
@@ -1235,7 +1239,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnAddPoints.setCommand(setAddPointsCmd);
 		btnAddPoints.removeListeners();
 		btnAddPoints.addActionListener(this);
-
+		
+		toolBarPoints.add(btnAddBarPoints);
+		btnAddBarPoints.setCommand(setAddPointsBarCmd);
+		btnAddBarPoints.removeListeners();
+		btnAddBarPoints.addActionListener(this);
+		
 		toolBarPoints.add(btnRemovePoints);
 		btnRemovePoints.setCommand(removePointsCmd);
 		btnRemovePoints.removeListeners();
@@ -1865,6 +1874,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public static CmdButton getBtnAddPoints() {
 		return btnAddPoints;
+	}
+	
+	/**
+	 * Return the btnAddBarPoints.
+	 * @return btnAddBarPoints
+	 */
+	public static CmdButton getBtnAddBarPoints() {
+		return btnAddBarPoints;
 	}
 	
 	/**

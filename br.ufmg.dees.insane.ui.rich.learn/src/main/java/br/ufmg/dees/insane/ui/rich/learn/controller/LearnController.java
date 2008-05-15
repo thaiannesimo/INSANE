@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class LearnController extends Controller {
 
 	private LearnModel learnModel;
+	private ArrayList<Node> nodeList = new ArrayList<Node>();
 
 	/**
 	 * The Constructor method for this class.
@@ -306,6 +307,14 @@ public class LearnController extends Controller {
 	}
 	
 	/**
+	 * Selects a node.
+	 * @param point The given point.
+	 */
+	public void getNode(Point point) {
+		((NodesComposer) this.getComposer(NodesComposer.NODES_COMPOSER)).getNode(point);
+	}
+	
+	/**
 	 * Selects a rectangle that contains the draw.
 	 * @param rect The given rectangle
 	 */
@@ -315,7 +324,22 @@ public class LearnController extends Controller {
 		((NodesComposer) this.getComposer(NodesComposer.NODES_COMPOSER)).select(rect);
 		((GaussComposer) this.getComposer(GaussComposer.GAUSS_COMPOSER)).select(rect);
 	}
-
+	
+	/**
+	 * Returns the nodeList.
+	 * @return nodeList
+	 */
+	public ArrayList<Node> getNodeList() {
+		return nodeList;
+	}
+	
+	/**
+	 * Clear the nodeList.
+	 */
+	public void clearNodeList() {
+		nodeList.clear();
+	}
+	
 	/**
 	 * The method deselect all elements that are selected.
 	 */

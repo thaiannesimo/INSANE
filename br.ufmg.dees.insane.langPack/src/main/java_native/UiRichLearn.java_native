@@ -129,6 +129,7 @@ public class UiRichLearn extends ListResourceBundle {
 		
 		// ToolBar Points
 		{"uiBtnAddPoint", "Add Point"}, 
+		{"uiBtnAddBarPoint", "Add Point to a Bar"},
 		{"uiBtnRemovePoint", "Remove Point"}, 
 		
 		// ToolBar Select
@@ -213,6 +214,9 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiMsgProcessing", "Processing... please wait."},
 		{"uiMsgSolution1", "It took "},
 		{"uiMsgSolution2", " milliseconds to process."},
+		
+		{"uiMsgSelectFirstPoint", "Select first node..."},
+		{"uiMsgSelectSecondPoint", "Select second node..."},
 				
 // ****************************************************************************
 //								Dialogs
@@ -336,6 +340,10 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiModelReport", "Model"},
 		{"uiModelStiffnessReport", "Model Stiffness Matrix"},
 		{"uiModelEquilibriumReport", "Model Equilibrium"},
+		
+		//Distance Dialog
+		{"uiMsgDistance", "Distance"},
+		{"uiMsgEnterTheDistance", "Enter the distance from the first node:"},
 	};
 
 }

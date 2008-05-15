@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
@@ -50,7 +49,7 @@ public class ElementValues implements Serializable {
 	private final ArrayList<Vertex> points = new ArrayList<Vertex>();
 	private ArrayList<Integer> equationsNumbers;
 	private ArrayList<Boolean> restraints;
-	
+
 	/**
 	 * Default constructor.
 	 * @param element The element
@@ -60,30 +59,33 @@ public class ElementValues implements Serializable {
 		initEquationsNumbers();
 		initRestraints();
 	}
-	
+
 	/**
 	 * Initializes the equations' number list. 
 	 */
 	public void initEquationsNumbers() {
-		equationsNumbers = new ArrayList<Integer>(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
 		ListIterator<ElementNode> incidenceIt = element.getIncidence().listIterator();
+		equationsNumbers = new ArrayList<Integer>(element.getNumberOfDegreesOfFreedom());
 		int count = 0;
 		while (incidenceIt.hasNext()) {
 			Node node = incidenceIt.next().getNode();
-			IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
-			for (int i = 0; i < equations.getSize(); i++) {
-				equationsNumbers.add(count, equations.getIntPointValue(i));
-				count++;
+			for (int i = 0; i < element.getAnalysisModel().getDOFLabels().getSize(); i++) {
+				for (int j = 0; j < node.getNodeValues(Node.DOF_LABELS).getSize(); j++) {
+					if (element.getAnalysisModel().getDOFLabels().getStringPointValue(i).equals(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(j))) {
+						equationsNumbers.add(count, node.getNodeValues(Node.EQUATIONS).getIntPointValue(j));
+						count++;
+					}
+				}
 			}
 		}
 	}
-	
+
 	/**
 	 * Initializes the restraints list of booleans. 
 	 */
 	public void initRestraints() {
 		restraints = new ArrayList<Boolean>();
-		for (int i = 0; i < element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom(); i++) {
+		for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 			restraints.add(false);
 		}
 		ListIterator<ElementNode> incidenceIt = element.getIncidence().listIterator();
@@ -92,35 +94,20 @@ public class ElementValues implements Serializable {
 			Node node = incidenceIt.next().getNode();
 			PointValues pv = node.getNodeValues(Node.RESTRAINTS);
 			if (pv != null) {
-				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
-
-				for (int j = 0; j < labels.getSize(); j++) {
-					if (labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j)) {
-						restraints.set(cont, true);
+				for (int i = 0; i < element.getAnalysisModel().getDOFLabels().getSize(); i++) {
+					for (int j = 0; j < node.getNodeValues(Node.DOF_LABELS).getSize(); j++) {
+						if (element.getAnalysisModel().getDOFLabels().getStringPointValue(i).equals(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(j))) {
+							restraints.set(cont, node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j));
+							cont++;
+						}
 					}
-					if (labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j)) {
-						restraints.set(cont, true);
-					}
-					if (labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j)) {
-						restraints.set(cont, true);
-					}
-					if (labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j)) {
-						restraints.set(cont, true);
-					}
-					if (labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j)) {
-						restraints.set(cont, true);
-					}
-					if (labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j)) {
-						restraints.set(cont, true);
-					}
-					cont++;
 				}
 			} else {
-				cont += node.getNodeValues(Node.DOF_LABELS).getSize();
+				cont += element.getAnalysisModel().getDOFLabels().getSize();
 			}
 		}
 	}
-	
+
 	/**
 	 * Removes a point from the list.
 	 * @param point The point
@@ -128,7 +115,7 @@ public class ElementValues implements Serializable {
 	public void removePoint(Vertex point) {
 		points.remove(point);
 	}
-	
+
 	/**
 	 * Adds a point to the list.
 	 * @param point The point
@@ -136,7 +123,7 @@ public class ElementValues implements Serializable {
 	public void addPoint(Vertex point) {
 		points.add(point);
 	}
-	
+
 	/**
 	 * Return the points.
 	 * @return points The view points
@@ -144,7 +131,7 @@ public class ElementValues implements Serializable {
 	public ArrayList<Vertex> getPoints() {
 		return points;
 	}
-	
+
 	/**
 	 * Return the equationsNumbers.
 	 * @return equationsNumbers The equationsNumbers
@@ -152,7 +139,7 @@ public class ElementValues implements Serializable {
 	public ArrayList<Integer> getEquationsNumbers() {
 		return equationsNumbers;
 	}
-	
+
 	/**
 	 * Return the restraints.
 	 * @return restraints The restraints
@@ -160,7 +147,7 @@ public class ElementValues implements Serializable {
 	public ArrayList<Boolean> getRestraints() {
 		return restraints;
 	}
-	
+
 	/**
 	 * Set the displacementsVector.
 	 * @param displacementsVector The displacementsVector
@@ -170,28 +157,35 @@ public class ElementValues implements Serializable {
 		int cont = 0;
 		while (nodesIt.hasNext()) {
 			Node node = nodesIt.next().getNode();
-			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-				node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, displacementsVector.getElement(cont));
-				cont++;
+			for (int i = 0; i < element.getAnalysisModel().getDOFLabels().getSize(); i++) {
+				for (int j = 0; j < node.getNodeValues(Node.DOF_LABELS).getSize(); j++) {
+					if (element.getAnalysisModel().getDOFLabels().getStringPointValue(i).equals(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(j))) {
+						node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, displacementsVector.getElement(cont));
+						cont++;
+					}
+				}
 			}
 		}
 	}
-	
+
 	/**
 	 * Return the displacementsVector.
 	 * @return displacementsVector The displacementsVector
 	 */
 	public IVector getDisplacementsVector() {
-		IVector displacementsVector = new IVector(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
+		IVector displacementsVector = new IVector(element.getNumberOfDegreesOfFreedom());
 		displacementsVector.zero();
-		
 		ListIterator<ElementNode> nodesIt = element.getIncidence().listIterator();
 		int cont = 0;
 		while (nodesIt.hasNext()) {
 			Node node = nodesIt.next().getNode();
-			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-				displacementsVector.setElement(cont, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-				cont++;
+			for (int i = 0; i < element.getAnalysisModel().getDOFLabels().getSize(); i++) {
+				for (int j = 0; j < node.getNodeValues(Node.DOF_LABELS).getSize(); j++) {
+					if (element.getAnalysisModel().getDOFLabels().getStringPointValue(i).equals(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(j))) {
+						displacementsVector.setElement(cont, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+						cont++;
+					}
+				}
 			}
 		}
 		return displacementsVector;
