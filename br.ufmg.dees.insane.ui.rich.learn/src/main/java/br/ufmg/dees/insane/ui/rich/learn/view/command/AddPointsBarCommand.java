@@ -27,6 +27,9 @@
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import java.awt.Point;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.text.NumberFormat;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -79,7 +82,7 @@ public class AddPointsBarCommand implements Command {
 				double y = coordFirstNode.getY() + coef * (coordSecondNode.getY() - coordFirstNode.getY());
 				double z = coordFirstNode.getZ() + coef * (coordSecondNode.getZ() - coordFirstNode.getZ());
 				IPoint3d coordPoint = new IPoint3d(x, y, z);
-				Vertex point = new Vertex(bundle.getString("uiMsgPoint") + " (" + coordPoint.getX() + "," + coordPoint.getY() + ")", coordPoint);
+				Vertex point = new Vertex(bundle.getString("uiMsgPoint") + " (" + formatNumber().format(coordPoint.getX()) + "," + formatNumber().format(coordPoint.getY()) + ")", coordPoint);
 				((LearnController) parent.getView().getController()).addPoint(point);
 				((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgSelectFirstPoint"));
 			} 
@@ -88,6 +91,19 @@ public class AddPointsBarCommand implements Command {
 
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
+	}
+	
+	/**
+	 * The method return a NumberFormat.
+	 * @return fmt The Number Format.
+	 */
+	public NumberFormat formatNumber() {
+		DecimalFormat fmt = new DecimalFormat();
+		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+		fsym.setDecimalSeparator('.');
+		fmt.setDecimalFormatSymbols(fsym);
+		fmt.applyPattern("0.000");
+		return fmt;
 	}
 
 	/** {@inheritDoc} */
