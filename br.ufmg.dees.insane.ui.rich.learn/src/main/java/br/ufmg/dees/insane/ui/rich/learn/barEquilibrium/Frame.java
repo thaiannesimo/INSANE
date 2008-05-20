@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class Frame implements BarEquilibrium {
 
-	private IPoint3d initialNode;
 	private PointLoad initialLoads;
 	private ArrayList<PointLoad> concentratedLoads;
 	private ArrayList<ElementLineLoad> distributedLoads;
@@ -60,12 +59,14 @@ public class Frame implements BarEquilibrium {
 		double myCC = 0;
 		double mzCC = 0;
 		for (int i = 0; i < concentratedLoads.size(); i++) {
-			fxCC += concentratedLoads.get(i).getLoad(0);
-			fyCC += concentratedLoads.get(i).getLoad(1);
-			fzCC += concentratedLoads.get(i).getLoad(2);
-			mxCC += concentratedLoads.get(i).getLoad(3);
-			myCC += concentratedLoads.get(i).getLoad(4);
-			mzCC += concentratedLoads.get(i).getLoad(5);
+			if (x <= initialLoads.getCoord().distance(concentratedLoads.get(i).getCoord())) {
+				fxCC += concentratedLoads.get(i).getLoad(0);
+				fyCC += concentratedLoads.get(i).getLoad(1);
+				fzCC += concentratedLoads.get(i).getLoad(2);
+				mxCC += concentratedLoads.get(i).getLoad(3);
+				myCC += concentratedLoads.get(i).getLoad(4);
+				mzCC += concentratedLoads.get(i).getLoad(5);
+			}
 		}
 		
 		double fxCD = 0;
@@ -79,7 +80,7 @@ public class Frame implements BarEquilibrium {
 			PointLoad fb = distributedLoads.get(i).getPointLoadsList().get(1);
 			PointLoad load = new PointLoad();
 			for (int j = 0; j < 6; j++) {
-				double f = fa.getLoad(j) + (fb.getLoad(j) - fa.getLoad(j)) * ((x - initialNode.distance(fa.getCoord())) / (initialNode.distance(fb.getCoord()) - initialNode.distance(fa.getCoord())));
+				double f = fa.getLoad(j) + (fb.getLoad(j) - fa.getLoad(j)) * ((x - initialLoads.getCoord().distance(fa.getCoord())) / (initialLoads.getCoord().distance(fb.getCoord()) - initialLoads.getCoord().distance(fa.getCoord())));
 				load.setLoad(j, f);
 			}
 			fxCD += load.getLoad(0);
@@ -95,8 +96,8 @@ public class Frame implements BarEquilibrium {
 		for (int i = 0; i < concentratedLoads.size(); i++) {
 			double fy = concentratedLoads.get(i).getLoad(4);
 			double fz = concentratedLoads.get(i).getLoad(5);
-			myZCC += fz * (x - initialNode.distance(concentratedLoads.get(i).getCoord()));
-			mzYCC += fy * (x - initialNode.distance(concentratedLoads.get(i).getCoord()));
+			myZCC += fz * (x - initialLoads.getCoord().distance(concentratedLoads.get(i).getCoord()));
+			mzYCC += fy * (x - initialLoads.getCoord().distance(concentratedLoads.get(i).getCoord()));
 		}
 		
 		double myZCD = 0;
@@ -106,7 +107,7 @@ public class Frame implements BarEquilibrium {
 			PointLoad fb = distributedLoads.get(i).getPointLoadsList().get(1);
 			PointLoad load = new PointLoad();
 			for (int j = 0; j < 2; j++) {
-				double f = fa.getLoad(j + 4) * (initialNode.distance(fb.getCoord()) - initialNode.distance(fa.getCoord())) * (x - (initialNode.distance(fb.getCoord()) - initialNode.distance(fa.getCoord())) / 2) + (fb.getLoad(j + 4) - fa.getLoad(j + 4)) * ((initialNode.distance(fb.getCoord()) - initialNode.distance(fa.getCoord())) / 2) * (x - (initialNode.distance(fa.getCoord()) + (2 / 3) * (initialNode.distance(fb.getCoord()) - initialNode.distance(fa.getCoord()))));
+				double f = fa.getLoad(j + 4) * (initialLoads.getCoord().distance(fb.getCoord()) - initialLoads.getCoord().distance(fa.getCoord())) * (x - (initialLoads.getCoord().distance(fb.getCoord()) - initialLoads.getCoord().distance(fa.getCoord())) / 2) + (fb.getLoad(j + 4) - fa.getLoad(j + 4)) * ((initialLoads.getCoord().distance(fb.getCoord()) - initialLoads.getCoord().distance(fa.getCoord())) / 2) * (x - (initialLoads.getCoord().distance(fa.getCoord()) + (2 / 3) * (initialLoads.getCoord().distance(fb.getCoord()) - initialLoads.getCoord().distance(fa.getCoord()))));
 				load.setLoad(j + 4, f);
 			}
 			myZCD += load.getLoad(4);
