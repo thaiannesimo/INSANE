@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
- * Command to show or ride the nodes.
+ * Command to show or hide the element's load.
  * @author Samuel Penna, Roque Pitangueira, Reginaldo Lopes
  * @since January 2004
  * @version 16/04/2008

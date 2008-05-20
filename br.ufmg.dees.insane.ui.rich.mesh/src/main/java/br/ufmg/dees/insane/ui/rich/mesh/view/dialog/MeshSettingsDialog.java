@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.ComponentOrientation;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -49,6 +50,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -503,7 +505,29 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 			if (selIndex == 2) {
 				state.getFaceVisualizable().setFillType("OPAQUE");
 			}
+			
+			
+			// Updates the show buttons
+			Color c = new Color(238, 238, 238);
+			if (this.state.getVertexVisualizable().isLabelOn()) {
+				InternalInterfaceMesh.getShowNodesLabelButton().setBackground(Color.cyan);
+			} else {
+				InternalInterfaceMesh.getShowNodesLabelButton().setBackground(c);
+			}
+			
+			if (this.state.getVertexVisualizable().isCoordsOn()) {
+				InternalInterfaceMesh.getShowNodesCoordsButton().setBackground(Color.cyan);
+			} else {
+				InternalInterfaceMesh.getShowNodesCoordsButton().setBackground(c);
+			}
+			
+			if (this.state.getFaceVisualizable().isLabelOn()) {
+				InternalInterfaceMesh.getShowElementsLabelsButton().setBackground(Color.cyan);
+			} else {
+				InternalInterfaceMesh.getShowElementsLabelsButton().setBackground(c);
+			}
 
+			// Composing and repainting
 			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().repaint();
 		} catch (Exception exc) {

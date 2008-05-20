@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -159,43 +160,14 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 		// ComboBox
 		cmbDegeneration = new JComboBox();
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg16")); // Generic
-																		// section
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg17")); // Retangular
-																		// section
-																		// ( b e
-																		// h = ?
-																		// )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg18")); // Circular
-																		// section
-																		// ( R =
-																		// ? )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg19")); // Shape
-																		// I (
-																		// bf,
-																		// tf,
-																		// h, tw
-																		// = ? )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg20")); // Section
-																		// generate
-																		// by an
-																		// editor
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg21")); // Section
-																		// with
-																		// only
-																		// one
-																		// layer
-																		// ( t =
-																		// ? )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22")); // Section
-																		// with
-																		// more
-																		// layers
-																		// ( t =
-																		// t1+t2+...tn
-																		// )
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg29")); // Microplane
-																		// section
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg16")); // Generic section
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg17")); // Retangular section( b e h = ?)
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg18")); // Circular section( R = ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg19")); // Shape I ( bf, tf, h, tw = ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg20")); // Section generate by an editor
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg21")); // Section with only one layer ( t = ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22")); // Section with more layers ( t = t1+t2+...tn )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg29")); // Microplane section
 		cmbDegeneration.setPreferredSize(dimComboBox);
 		cmbDegeneration.setSelectedIndex(0);
 
@@ -368,7 +340,8 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 					}
 					break;
 				case 4: // Discrete
-					JOptionPane.showMessageDialog(this, "Not implemented yet", bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(this, bundle.getString("NotImplemented"), 
+							bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					break;
 				case 5: // Thickness
 					SectionThicknessDialog dlg5 = new SectionThicknessDialog(frame, meshModel, null);
@@ -378,13 +351,15 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 						btnModify.setEnabled(true);
 					}
 					break;
-				case 6: // Layers (Thickness)
-					SectionLayersDialog dlg6 = new SectionLayersDialog(frame, meshModel, null);
-					if (dlg6.getOptionButton() == 0) {
-						updateSectionTable();
-						btnRemove.setEnabled(true);
-						btnModify.setEnabled(true);
-					}
+				case 6: // Layers
+//					SectionLayersDialog dlg6 = new SectionLayersDialog(frame, meshModel, null);
+//					if (dlg6.getOptionButton() == 0) {
+//						updateSectionTable();
+//						btnRemove.setEnabled(true);
+//						btnModify.setEnabled(true);
+//					}
+					JOptionPane.showMessageDialog(this, bundle.getString("NotImplemented"), 
+							bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					break;
 				case 7: // Microplane
 					SectionMicroplaneDialog dlg7 = new SectionMicroplaneDialog(frame, meshModel, null);
@@ -518,6 +493,16 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 			this.modifyCrossSection();
 		} else if (e.getSource() == chkLabelOn) {
 			state.getFaceVisualizable().setSectionIdOn(chkLabelOn.isSelected());
+			
+			Color c = new Color(238, 238, 238);
+			if (chkLabelOn.isSelected()) {
+				InternalInterfaceMesh.getShowElementsSectionButton().setBackground(Color.cyan);
+			} else {
+				InternalInterfaceMesh.getShowElementsSectionButton().setBackground(c);
+			}
+			
+			
+			
 			intFrame.getView().getDrawingArea().repaint();
 		} else {
 			intFrame.getView().getDrawingArea().repaint();

@@ -136,7 +136,7 @@ public class VertexComposer implements Composable {
 				mark.setSelected(true);
 			}
 
-			if (this.vertexViewState.isLabelOn() && this.vertexViewState.isCoordsOn()) {
+			if (this.vertexViewState.isCoordsOn()) {
 				StringDraw label = new StringDraw();
 				IPoint3d p3d = vert.getCoords();
 

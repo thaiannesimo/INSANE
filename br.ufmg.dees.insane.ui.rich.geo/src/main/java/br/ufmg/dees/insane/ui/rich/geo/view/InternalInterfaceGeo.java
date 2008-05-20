@@ -370,6 +370,9 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	private static CmdMenu		itemLastZoom			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdMenu		itemRedraw				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 	private static CmdMenu		itemPan					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	private static CmdMenu		itemViewScale			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+	private static CmdMenu		itemSpin				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+	private static CmdMenu		itemRotation			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 	private static CmdMenu		itemXYPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
 	private static CmdMenu		itemXZPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
 	private static CmdMenu		itemYZPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
@@ -953,6 +956,15 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 		itemPan.setText(bundle.getString("uiPan"));
 		btnPan.setToolTipText(bundle.getString("uiPan"));
+		
+		itemViewScale.setText(bundle.getString("uiViewScale"));
+		btnScale.setToolTipText(bundle.getString("uiViewScale"));
+		
+		itemSpin.setText(bundle.getString("uiViewSpin"));
+		btnSpin.setToolTipText(bundle.getString("uiViewSpin"));
+		
+		itemRotation.setText(bundle.getString("uiViewRotation"));
+		btnRotation.setToolTipText(bundle.getString("uiViewRotation"));
 
 		itemAddView.setText(bundle.getString("uiAddView"));
 		btnAddView.setToolTipText(bundle.getString("uiAddView"));
@@ -1400,6 +1412,21 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemRotationZ.removeListeners();
 		itemRotationZ.setCommand(cmdRotationZ);
 		itemRotationZ.addActionListener(this);
+		
+		menuView.add(itemViewScale);
+		itemViewScale.removeListeners();
+		itemViewScale.setCommand(setScaleMouseCmd);
+		itemViewScale.addActionListener(this);
+		
+		menuView.add(itemSpin);
+		itemSpin.removeListeners();
+		itemSpin.setCommand(setSpinMouseCmd);
+		itemSpin.addActionListener(this);
+
+		menuView.add(itemRotation);
+		itemRotation.removeListeners();
+		itemRotation.setCommand(setRotationMouseCmd);
+		itemRotation.addActionListener(this);
 
 		return menuView;
 	}

@@ -834,8 +834,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
             	elemLoad.getPointLoadsList().remove(sel);
         	}
 
-        	this.applyLoads();
-
     		tableModel.removeRow(sel);
 
     		if (tablePointLoads.getRowCount() < 0) {

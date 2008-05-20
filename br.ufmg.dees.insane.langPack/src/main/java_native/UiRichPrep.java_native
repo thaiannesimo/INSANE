@@ -253,6 +253,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiRotateinZaxis", "Rotate in Z axis"},
 		{"uiTransfor", "Transformations..."},
 		{"uiAngIncr", "Angle increment"},
+		{"uiViewScale", "Scale"},
+		{"uiViewSpin", "Rotate at XY plane"},
+		{"uiViewRotation", "Rotation"},
 
 
 		// ToolBars
@@ -266,6 +269,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiSettingsToolBar", "Settings"},
 		{"uiWorkPlaneToolBar", "Work Plane"},
 		{"uiSecMatToolBar", "Sections/Materials"},
+		
+		
+		// ToolBars Show
+		{"uiShowNodeLabels", "Show the nodes id."},
+		{"uiShowNodeCoords", "Show the nodes coordinates."},
+		{"uiShowElementCoords", "Show the elements coordinates."},
+		{"uiShowSectionId", "Show the cross sections id."},
 
 //		------------------------------------------------------------------------------
 //		Buttons
@@ -314,6 +324,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSelectFace", "Select two faces to make a hole."},
 		{"dlgSelectHole", "Select the hole that will be removed."},
 		{"dlgExistFace", "Already exist a face or hole inside this bondary."},
+		
+		{"NotImplemented", "It's not implemented yet."},
 
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},

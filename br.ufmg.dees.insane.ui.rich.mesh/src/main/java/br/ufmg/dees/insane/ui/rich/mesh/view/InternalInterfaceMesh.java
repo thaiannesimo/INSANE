@@ -135,7 +135,11 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowElementLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowElementsLabelsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowElementsSectionsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowNodalLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowNodesCoordsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowNodesLabelsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowOnlyCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.TriangulateCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
@@ -271,6 +275,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command             showNodalLoadsCmd       = new ShowNodalLoadsCommand(this);
 	private Command             showElementLoadsCmd     = new ShowElementLoadsCommand(this);
 
+	private Command 			cmdShowNodesLabels 		= new ShowNodesLabelsCommand(this);
+	private Command 			cmdShowNodesCoords 		= new ShowNodesCoordsCommand(this);
+	private Command 			cmdShowElementsLabels 	= new ShowElementsLabelsCommand(this);
+	private Command 			cmdShowElementsSection 	= new ShowElementsSectionsCommand(this);
+
+
 	
 // ****************************************************************************
 // Menu Itens
@@ -343,7 +353,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdMenu		itemLastZoom			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdMenu		itemRedraw				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 	private static CmdMenu		itemPan					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-	
+	private static CmdMenu		itemScale				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+	private static CmdMenu		itemSpin				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+	private static CmdMenu		itemRotation			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
+		
 	private static CmdMenu		itemXYPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
 	private static CmdMenu		itemXZPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
 	private static CmdMenu		itemYZPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
@@ -499,7 +512,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton	btnElemPtLoads				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdButton	btnElemPlanePtLoads		    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
 	private static CmdButton	btnElemLineLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
-	private static CmdButton	btnElemPlaneLineLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
+	private static CmdButton	btnElemPlaneLineLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
 	private static CmdButton	btnElemAreaLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
 
 	private static JToolBar		secmatToolBar			= new JToolBar();
@@ -513,17 +526,21 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 	private static CmdButton	btnExportXMLFem         = new CmdButton("E");
 	
-	private static JToolBar		showToolBar				= new JToolBar();
-	private static CmdButton    showElementLoadsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
-	private static CmdButton    showNodalLoadsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
-	
+	// ToolBar OnOff
+	private static JToolBar		onOffToolBar				= new JToolBar();
+	private static CmdButton    showElementLoadsButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
+	private static CmdButton    showNodalLoadsButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
 	
 	// ToolBar Show
-	private static JToolBar		showElemToolBar		= new JToolBar();
-	private static CmdButton 	btnShowSelected     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
-	private static CmdButton 	btnShowAll          = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
-	private static CmdButton 	btnHideSelected     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
-	
+	private static JToolBar		showToolBar					= new JToolBar();
+	private static CmdButton 	showNodesLabelButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+	private static CmdButton 	showNodesCoordsButton 	 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+	private static CmdButton 	showElementsLabelsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+	private static CmdButton 	showElementsSectionButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionList.gif")));	
+	private static CmdButton 	btnShowSelected     		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
+	private static CmdButton 	btnShowAll          		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+	private static CmdButton 	btnHideSelected     		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
+		
 // *****************************************************************************
 
 	/**
@@ -810,11 +827,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		if (!this.getController().getMeshModel().hasAttributes()) {
 			tbs.add(getToolBarModify());
 			tbs.add(getToolBarInquiry());
-			tbs.add(getToolBarShowElement());
+			tbs.add(getToolBarOnOff());
+			tbs.add(getToolBarShowHideObjects());
 		} else {
 			tbs.add(getToolBarInquiry());
-			tbs.add(getToolBarShow());
-			tbs.add(getToolBarShowElement());
+			tbs.add(getToolBarOnOff());
+			tbs.add(getToolBarShowHideObjects());
 		}
 		
 		return tbs;
@@ -1082,7 +1100,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 		itemPan.setText(bundle.getString("uiPan"));
 		btnPan.setToolTipText(bundle.getString("uiPan"));
-
+		
+		itemScale.setText(bundle.getString("uiViewScale"));
+		btnScale.setToolTipText(bundle.getString("uiViewScale"));
+		
+		itemSpin.setText(bundle.getString("uiViewSpin"));
+		btnSpin.setToolTipText(bundle.getString("uiViewSpin"));
+		
+		itemRotation.setText(bundle.getString("uiViewRotation"));
+		btnRotation.setToolTipText(bundle.getString("uiViewRotation"));
+		
 		itemXYPlan.setText(bundle.getString("uiProjectionXY"));
 		btnXY.setToolTipText(bundle.getString("uiProjectionXY"));
 
@@ -1105,7 +1132,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 		itemRotationZ.setText(bundle.getString("uiRotateinZaxis"));
 		btnRotationZ.setToolTipText(bundle.getString("uiRotateinZaxis"));
-
+			
+		showNodesLabelButton.setToolTipText(bundle.getString("uiShowNodeLabels"));
+		showNodesCoordsButton.setToolTipText(bundle.getString("uiShowNodeCoords"));
+		showElementsLabelsButton.setToolTipText(bundle.getString("uiShowElementCoords"));
+		showElementsSectionButton.setToolTipText(bundle.getString("uiShowSectionId"));
+		
 	}
 
 // ****************************************************************************
@@ -1207,7 +1239,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemRedraw.removeListeners();
 		itemRedraw.setCommand(cmdRedraw);
 		itemRedraw.addActionListener(this);
-
+	
 		menuView.add(itemPan);
 		itemPan.removeListeners();
 		itemPan.setCommand(cmdPan);
@@ -1303,6 +1335,21 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemRotationZ.removeListeners();
 		itemRotationZ.setCommand(cmdRotationZ);
 		itemRotationZ.addActionListener(this);
+		
+		menuView.add(itemScale);
+		itemScale.removeListeners();
+		itemScale.setCommand(setScaleMouseCmd);
+		itemScale.addActionListener(this);
+		
+		menuView.add(itemSpin);
+		itemSpin.removeListeners();
+		itemSpin.setCommand(setSpinMouseCmd);
+		itemSpin.addActionListener(this);
+
+		menuView.add(itemRotation);
+		itemRotation.removeListeners();
+		itemRotation.setCommand(setRotationMouseCmd);
+		itemRotation.addActionListener(this);
 
 		return menuView;
 	}
@@ -2271,25 +2318,51 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	 * Makes the Show/Hide ToolBar with its components.
 	 * @return loadsToolBar
 	 */
-	private JToolBar getToolBarShow() {
-		showToolBar.removeAll();
-		showToolBar.setFloatable(true);
+	private JToolBar getToolBarOnOff() {
+		onOffToolBar.removeAll();
+		onOffToolBar.setFloatable(true);
 
-		showToolBar.add(showNodalLoadsButton);
-		setDimensionButtons(showNodalLoadsButton);
-		showNodalLoadsButton.removeListeners();
-		showNodalLoadsButton.setCommand(showNodalLoadsCmd);
-		showNodalLoadsButton.addActionListener(this);
+		if (this.getController().getMeshModel().hasAttributes()) {
+			onOffToolBar.add(showNodalLoadsButton);
+			setDimensionButtons(showNodalLoadsButton);
+			showNodalLoadsButton.removeListeners();
+			showNodalLoadsButton.setCommand(showNodalLoadsCmd);
+			showNodalLoadsButton.addActionListener(this);
+			
+			onOffToolBar.add(showElementLoadsButton);
+			setDimensionButtons(showElementLoadsButton);
+			showElementLoadsButton.removeListeners();
+			showElementLoadsButton.setCommand(showElementLoadsCmd);
+			showElementLoadsButton.addActionListener(this);
+			
+			onOffToolBar.add(showElementsSectionButton);
+			setDimensionButtons(showElementsSectionButton);
+			showElementsSectionButton.removeListeners();
+			showElementsSectionButton.setCommand(cmdShowElementsSection);
+			showElementsSectionButton.addActionListener(this);
+		}
 		
-		showToolBar.add(showElementLoadsButton);
-		setDimensionButtons(showElementLoadsButton);
-		showElementLoadsButton.removeListeners();
-		showElementLoadsButton.setCommand(showElementLoadsCmd);
-		showElementLoadsButton.addActionListener(this);
+		onOffToolBar.add(showNodesLabelButton);
+		setDimensionButtons(showNodesLabelButton);
+		showNodesLabelButton.removeListeners();
+		showNodesLabelButton.setCommand(cmdShowNodesLabels);
+		showNodesLabelButton.addActionListener(this);
+		
+		onOffToolBar.add(showNodesCoordsButton);
+		setDimensionButtons(showNodesCoordsButton);
+		showNodesCoordsButton.removeListeners();
+		showNodesCoordsButton.setCommand(cmdShowNodesCoords);
+		showNodesCoordsButton.addActionListener(this);
+		
+		onOffToolBar.add(showElementsLabelsButton);
+		setDimensionButtons(showElementsLabelsButton);
+		showElementsLabelsButton.removeListeners();
+		showElementsLabelsButton.setCommand(cmdShowElementsLabels);
+		showElementsLabelsButton.addActionListener(this);
 		
 		this.updateShowButtons();
 		
-		return showToolBar;
+		return onOffToolBar;
 	}
 	
 // ****************************************************************************
@@ -2298,29 +2371,29 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	 * Makes the Show/Hide Element ToolBar with its components.
 	 * @return showElemToolBar
 	 */
-	private JToolBar getToolBarShowElement() {
-		showElemToolBar.removeAll();
-		showElemToolBar.setFloatable(true);
-
-		showElemToolBar.add(btnShowSelected);
+	private JToolBar getToolBarShowHideObjects() {
+		showToolBar.removeAll();
+		showToolBar.setFloatable(true);
+		
+		showToolBar.add(btnShowSelected);
 		setDimensionButtons(btnShowSelected);
 		btnShowSelected.removeListeners();
 		btnShowSelected.setCommand(cmdShowSelected);
 		btnShowSelected.addActionListener(this);
 		
-		showElemToolBar.add(btnShowAll);
+		showToolBar.add(btnShowAll);
 		setDimensionButtons(btnShowAll);
 		btnShowAll.removeListeners();
 		btnShowAll.setCommand(cmdShowAll);
 		btnShowAll.addActionListener(this);
 		
-		showElemToolBar.add(btnHideSelected);
+		showToolBar.add(btnHideSelected);
 		setDimensionButtons(btnHideSelected);
 		btnHideSelected.removeListeners();
 		btnHideSelected.setCommand(cmdHideSelected);
 		btnHideSelected.addActionListener(this);
 		
-		return showElemToolBar;
+		return showToolBar;
 	}	
 	
 // ****************************************************************************
@@ -2426,8 +2499,36 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	 */
 	public static CmdButton getShowElementLoadsButton() {
 		return showElementLoadsButton;
-	}	
+	}
+
+	/**
+	 * @return the showNodesLabelButton
+	 */
+	public static CmdButton getShowNodesLabelButton() {
+		return showNodesLabelButton;
+	}
+
+	/**
+	 * @return the showNodesCoordsButton
+	 */
+	public static CmdButton getShowNodesCoordsButton() {
+		return showNodesCoordsButton;
+	}
+
+	/**
+	 * @return the showElementsLabelsButton
+	 */
+	public static CmdButton getShowElementsLabelsButton() {
+		return showElementsLabelsButton;
+	}
 	
+	/**
+	 * @return the showElementsSectionButton
+	 */
+	public static CmdButton getShowElementsSectionButton() {
+		return showElementsSectionButton;
+	}
+
 	/**
 	 * @return the btnBuildFem
 	 */
@@ -2463,16 +2564,41 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	 */
 	private void updateShowButtons() {
 		
+		Color c = new Color(238, 238, 238);
 		if (this.getView().getViewState().getNodalLoadVisualizable().isOn()) {
 			InternalInterfaceMesh.getShowNodalLoadsButton().setBackground(Color.cyan);
 		} else {
-			InternalInterfaceMesh.getShowNodalLoadsButton().setBackground(new Color(238, 238, 238));
+			InternalInterfaceMesh.getShowNodalLoadsButton().setBackground(c);
 		}
 		
 		if (this.getView().getViewState().getElementLoadVisualizable().isOn()) {
 			InternalInterfaceMesh.getShowElementLoadsButton().setBackground(Color.cyan);
 		} else {
-			InternalInterfaceMesh.getShowElementLoadsButton().setBackground(new Color(238, 238, 238));
+			InternalInterfaceMesh.getShowElementLoadsButton().setBackground(c);
+		}
+		
+		if (this.getView().getViewState().getVertexVisualizable().isLabelOn()) {
+			InternalInterfaceMesh.getShowNodesLabelButton().setBackground(Color.cyan);
+		} else {
+			InternalInterfaceMesh.getShowNodesLabelButton().setBackground(c);
+		}
+		
+		if (this.getView().getViewState().getVertexVisualizable().isCoordsOn()) {
+			InternalInterfaceMesh.getShowNodesCoordsButton().setBackground(Color.cyan);
+		} else {
+			InternalInterfaceMesh.getShowNodesCoordsButton().setBackground(c);
+		}
+		
+		if (this.getView().getViewState().getFaceVisualizable().isLabelOn()) {
+			InternalInterfaceMesh.getShowElementsLabelsButton().setBackground(Color.cyan);
+		} else {
+			InternalInterfaceMesh.getShowElementsLabelsButton().setBackground(c);
+		}
+		
+		if (this.getView().getViewState().getFaceVisualizable().isSectionIdOn()) {
+			InternalInterfaceMesh.getShowElementsSectionButton().setBackground(Color.cyan);
+		} else {
+			InternalInterfaceMesh.getShowElementsSectionButton().setBackground(c);
 		}
 	}
 

@@ -581,9 +581,26 @@ public class ParserMeshToFem {
 				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
 				femModel.getDegenerationsList().add(pd);
 			
-			// >>> Implementa��o Futura	<<<
-			//} else if (type.equals(bundle.getString("dlgCrossSec_msg12"))) { // Discrete
-				//femModel.getDegenerationsList().add(degen);
+				
+				
+			// >>> It's been developed	<<<
+//			} else if (type.equals(bundle.getString("dlgCrossSec_msg12"))) { // Discrete
+//				Representation representation = new Representation();
+//				
+//				CrossSection csd = new CrossSection();
+//				csd.setLabel(meshSection.getLabel());
+//				csd.setOriginalLabel(meshSection.getLabel());
+//				csd.setRepresentation(representation);
+//				femModel.getDegenerationsList().add(csd);
+//				
+//				Thickness thd = new Thickness();
+//				thd.setLabel(meshSection.getLabel());
+//				thd.setOriginalLabel(meshSection.getLabel());
+//				thd.setRepresentation(representation);
+//				femModel.getDegenerationsList().add(thd);
+				
+				
+				
 				
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg13"))) { // Thickness
 				PrescribedDegeneration pd = new PrescribedDegeneration();

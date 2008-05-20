@@ -254,7 +254,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRotateinZaxis", "Rota\u00e7\u00e3o no eixo Z"},
 		{"uiTransfor", "Transforma\u00e7\u00f5es..."},
 		{"uiAngIncr", "Incremento do \u00e2ngulo"},
-		
+		{"uiViewScale", "Escalonar"},
+		{"uiViewSpin", "Rotacionar no plano XY"},
+		{"uiViewRotation", "Rotacionar"},
+
 		
 		// ToolBars
 		{"uiFileToolBar", "Arquivo"},
@@ -267,6 +270,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSettingsToolBar", "Atribuir"},
 		{"uiWorkPlaneToolBar", "Plano de Trabalho"},
 		{"uiSecMatToolBar", "Se\u00e7\u00f5es/Materiais"},
+		
+		
+		// ToolBars Show
+		{"uiShowNodeLabels", "Mostrar identificador dos n\u00f3s."},
+		{"uiShowNodeCoords", "Mostrar coordenadas dos n\u00f3s."},
+		{"uiShowElementCoords", "Mostrar identificador dos elementos."},
+		{"uiShowSectionId", "Mostrar identificador das se\u00e7\u00f5es transversais."},
 		
 		
 //------------------------------------------------------------------------------
@@ -317,6 +327,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
 		{"dlgSelectHole", "Selecione o furo a ser removido."},
 		{"dlgExistFace", "J\u00e1 existe uma face ou furo dentro desta regi\u00e3o."},
+		
+		{"NotImplemented", "Este recurso ainda n\u00e3o foi implementado."},
 		
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},

@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import java.awt.geom.Point2D;
@@ -44,87 +44,82 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
  * @version 11/09/2007
  */
 public class AddPointMouseCommand implements Command, Cloneable {
-    
-    private InternalInterfaceGeo intFrame;
-    private GeoPrepController controller;
-    private DrawingArea da;
-    private HalfEdgeDataStructure dataStructure;
-    private Vertex newVertex;
-	
-//*****************************************************************************
-	
-    /** Constructor method. */
-    public AddPointMouseCommand(InternalInterfaceGeo parent) {
-        this.intFrame = parent;
-        this.controller = (GeoPrepController)this.intFrame.getView().getController();
-        this.da = this.intFrame.getView().getDrawingArea();
-        this.dataStructure = (this.intFrame.getModel()).getDataStructure();
-    }
-    
-//*****************************************************************************
-  
-	/** The execute method.<br>
-	* It adds points using the mouse to enter its coords.
-	*/
-    public void execute()
-    {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	Point2D p2d = da.getWorldPoint();
-    	String coords = "( " + p2d.getX() + " , " + p2d.getY() + " , 0.0 )";
-    	
-        if (!controller.contains(p2d))
-        {
-            OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
-            newVertex = opMVFS.makeVertex(p2d);
-    		controller.compose();
-    		controller.getModel().update();
-            da.repaint();
-            ((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-            ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPoint_msg1") + coords +
-            		bundle.getString("cmdAddPtCancel_msg2"));
-        }
-        else
-        	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPoint_msg3"));  	
-    }
-    
-//*****************************************************************************
-	
+
+	private InternalInterfaceGeo	intFrame;
+	private GeoPrepController		controller;
+	private DrawingArea				da;
+	private HalfEdgeDataStructure	dataStructure;
+	private Vertex					newVertex;
+
+// *****************************************************************************
+
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo
+	 */
+	public AddPointMouseCommand(InternalInterfaceGeo parent) {
+		this.intFrame = parent;
+		this.controller = (GeoPrepController) this.intFrame.getView().getController();
+		this.da = this.intFrame.getView().getDrawingArea();
+		this.dataStructure = (this.intFrame.getModel()).getDataStructure();
+	}
+
+// *****************************************************************************
+
+	/**
+	 * The execute method.<br>
+	 * It adds points using the mouse to enter its coords.
+	 */
+	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		Point2D p2d = da.getWorldPoint();
+		String coords = "( " + p2d.getX() + " , " + p2d.getY() + " , 0.0 )";
+
+		if (!controller.contains(p2d)) {
+			OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
+			newVertex = opMVFS.makeVertex(p2d);
+			controller.compose();
+			controller.getModel().update();
+			da.repaint();
+			((InsaneInterface) intFrame.getOwner()).addToUndo((Command) this.clone());
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPoint_msg1") + coords + bundle.getString("cmdAddPtCancel_msg2"));
+		} else {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPoint_msg3"));
+		}
+
+	}
+
+// *****************************************************************************
+
 	/** The undo method. */
-    public void undo()
-    {
-    	controller.remove(newVertex);
-    }
-    
-//*****************************************************************************
-	
+	public void undo() {
+		controller.remove(newVertex);
+	}
+
+// *****************************************************************************
+
 	/** The redo method. */
-    public void redo()
-    {
-    	OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
-    	opMVFS.addVertex(newVertex);
+	public void redo() {
+		OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
+		opMVFS.addVertex(newVertex);
 		controller.renumElements();
 		controller.compose();
 		controller.getModel().update();
 		da.repaint();
-    }
-    
-//*****************************************************************************
-	
-	/** The clone method. */
-   @Override
-public Object clone()
-   {
-       try 
-       {
-           AddPointMouseCommand cmd = (AddPointMouseCommand)super.clone();
-           return cmd;
-       }
-       catch (CloneNotSupportedException e) {
-           throw new Error("Clonning ERROR - This should never happen!");
-       }
-   }
+	}
 
-//*****************************************************************************
+// *****************************************************************************
+
+	/** {@inheritDoc} */
+	public Object clone() {
+		try {
+			AddPointMouseCommand cmd = (AddPointMouseCommand) super.clone();
+			return cmd;
+		} catch (CloneNotSupportedException e) {
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}
+
+// *****************************************************************************
 
 }
-
