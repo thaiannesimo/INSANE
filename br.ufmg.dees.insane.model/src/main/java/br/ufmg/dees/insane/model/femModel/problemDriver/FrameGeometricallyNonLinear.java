@@ -244,30 +244,4 @@ public class FrameGeometricallyNonLinear extends Frame {
 		return (aux1);
 	}
 	
-	/**
-	 * Rotates given vector to given element's original local axis.
-	 * @param e element defining local axis
-	 * @param v the vector to be rotated
-	 * @return rotated vector
-	 */
-	public IVector toOriginalLocal(FrameElement e, IVector v) {
-		FrameElement e1 = e;
-		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
-		
-		IMatrix cn = e.getCartesianNodalCoordsMatrix();
-
-		//Nodal angles
-		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
-		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
-
-		IMatrix t = anl.getTransformationMatrix(null, cn);
-		IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
-		IVector aux = new IVector(v.getSize());
-		r.transpose();
-		aux.mul(r, v);
-		IVector aux1 = new IVector(v.getSize());
-		aux1.mul(t, aux);
-		return (aux1);
-	}
-	
 }

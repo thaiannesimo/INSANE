@@ -26,11 +26,14 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.PointValueArray;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
  * A class representing an analysis model of a FrameElement.
@@ -421,5 +424,26 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 		return null;
 	}
 	
+	/** 
+	 * Returns the forces in a cross section of a bar, accordingly to this AnalysisModel type.
+	 * @param x The position of the section, in local coordinate system.
+	 * @param ifs The forces at the ends of the bar.
+	 * @param pfs The point forces in the bar.
+	 * @param lfs The line (only linear) forces in the bar.
+	 * @return The forces in a cross section of a bar, accordingly to this AnalysisModel type.
+	 */
+	public abstract IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs);
 
+	
+	/** 
+	 * Returns the displacements at a section B of a bar, given the data at section A.
+	 * @param dX The distance between the two sections.
+	 * @param fA The forces at section A.
+	 * @param fB The forces at section B.
+	 * @param dN The displacements of the nodes
+	 * @param dA The displacements at section A.
+	 * @param ps The geometric and material properties of the bar
+	 * @return The displacements at a section B of a bar, given the data at section A.
+	 */
+	public  abstract PointValues getLocalSectionDisplacements(double dX, PointValues fA, PointValues fB, IVector dN, PointValues dA, double[] ps);
 }

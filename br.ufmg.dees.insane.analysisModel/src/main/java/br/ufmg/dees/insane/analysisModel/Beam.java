@@ -30,6 +30,9 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValueArray;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -367,4 +370,81 @@ public class Beam extends FrameElmAnalysis {
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
+		//Adding the initial node forces
+		double fy = ifs.getElement(0);
+		double mz = ifs.getElement(1) - fy * x;
+		
+		//Adding the point loads
+		for (int i = 0; i < pfs.size(); i++) {
+			PointValues pointForce = pfs.get(i);
+			double xP = pointForce.getPoint().getX();
+			if (xP < x) {
+				fy += pointForce.getDoublePointValue(0);
+				mz += pointForce.getDoublePointValue(1);
+				mz -= pointForce.getDoublePointValue(0) * (x - xP);
+			}
+		}
+		
+		//Adding the line loads (only linear)
+		for (int i = 0; i < lfs.size(); i++) {
+			PointValueArray  lineForces = lfs.get(i);
+			PointValues pointForceA = lineForces.getPointValuesArray().get(0);
+			double xA = pointForceA.getPoint().getX();
+			if (xA < x) {
+				PointValues pointForceB = lineForces.getPointValuesArray().get(1);
+				double xB = pointForceB.getPoint().getX();
+				double dX =  xB - xA;
+				if (xB > x) {
+					dX = x - xA;
+				}
+				
+				double dfy = (pointForceB.getDoublePointValue(0) -  pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+				double dmz = (pointForceB.getDoublePointValue(1) -  pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
+				fy += pointForceA.getDoublePointValue(0) * dX + dfy * dX / 2.0;
+				mz += pointForceA.getDoublePointValue(1) * dX + dmz * dX / 2.0;
+				
+				double xR = xA + dX / 2.0;
+				double xT = xA + (2.0 / 3.0) * dX;
+				mz -= pointForceA.getDoublePointValue(0) * dX * (x - xR);
+				mz -= dfy * dX / 2.0 * (x - xT);
+			}
+		}
+		
+		IVector f = new IVector(2);
+		f.setElement(0, fy);
+		f.setElement(1, mz);
+		f.scale(-1.0);
+		return f;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
+		//forces at section A
+		double mzA = fa.getDoublePointValue(1);
+		
+		//forces at section B
+		double mzB = fa.getDoublePointValue(1);
+		
+		//displacements at section A
+		double dyA = da.getDoublePointValue(0);
+		double rzA = da.getDoublePointValue(1);
+		
+		//section and material properties
+		double e  = ps[1];
+		double iz = ps[6];
+	
+	    //incremental displacements
+		double dDy = (rzA + ((2 * mzA + mzB) * dx) / (6 * e * iz)) * dx;
+		double dRz = ((mzA + mzB) / (2.0 * e * iz)) * dx;
+		
+		//Total displacements at section B
+		DoublePointValues dB = new DoublePointValues();
+		dB.addDoublePointValue(0, dyA + dDy);
+		dB.addDoublePointValue(1, rzA + dRz);
+		return dB;
+	}	
 }

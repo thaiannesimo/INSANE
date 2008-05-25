@@ -28,13 +28,18 @@ package br.ufmg.dees.insane.util.pointValues;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+
 /**
  * Class representing PointValues.
  * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos Fonseca
  * @since August 2005, last modified October 2007
  */
 public abstract class PointValues implements Serializable {
-
+	
+	private IPoint3d point = new IPoint3d();
+	
 	/**
 	 * Returns the ArrayList of Point Values.
 	 * @return The ArrayList of Point Values.
@@ -177,9 +182,25 @@ public abstract class PointValues implements Serializable {
 	public abstract void addPointValue(String s);
 
 	/**
-	 * Returns the size of this PointValue.
-	 * @return The size of this PointValue
+	 * Returns the size of this PointValues.
+	 * @return The size of this PointValues
 	 */
 	public abstract int getSize();
+
+	/**
+	 * Returns the point of this PointValues.
+	 * @return the point
+	 */
+	public IPoint3d getPoint() {
+		return point;
+	}
+
+	/**
+	 * Sets a point to this PointValues.
+	 * @param point the point to set
+	 */
+	public void setPoint(IPoint3d point) {
+		this.point = point;
+	}
 
 }

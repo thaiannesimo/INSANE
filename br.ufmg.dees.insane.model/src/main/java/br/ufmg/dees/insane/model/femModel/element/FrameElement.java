@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -36,12 +37,18 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValueArray;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -56,16 +63,16 @@ public class FrameElement extends Element {
 
 	/** The key for actions at extremities. */
 	public static final String ACTIONS_AT_EXTREMITIES = "ACTIONS_AT_EXTREMITIES";
-	
+
 	/** The key for actions at extremities at previous step. */
 	public static final String ACTIONS_AT_EXTREMITIES_PREVIOUS_STEP = "ACTIONS_AT_EXTREMITIES_PREVIOUS_STEP";
-		
+
 	/** The key for previous state variable. */
 	public static final String STATE_VARIABLE_PREVIOUS = "STATE_VARIABLE_PREVIOUS";
-	
+
 	/** The key for previous state variable. */
 	public static final String STATE_VARIABLE_PREVIOUS_STEP = "STATE_VARIABLE_PREVIOUS_STEP";
-	
+
 	/**
 	 * Constructs a FrameElement.
 	 */	
@@ -149,7 +156,7 @@ public class FrameElement extends Element {
 		double length = point1.distance(point2);
 		return length;
 	}
-	
+
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Ix.
 	 * @return This FrameElement's PrescribedDegeneration's Ix
@@ -413,8 +420,8 @@ public class FrameElement extends Element {
 		prop[12] = this.getDampingFactor();
 		return prop;
 	}
-	
-    /** {@inheritDoc} */
+
+	/** {@inheritDoc} */
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
 		// TODO
@@ -429,7 +436,7 @@ public class FrameElement extends Element {
 		return values;
 	}
 
-    /** {@inheritDoc} */
+	/** {@inheritDoc} */
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
 		IVector pointCoords = new IVector(3);
@@ -460,59 +467,59 @@ public class FrameElement extends Element {
 		return (new IPoint3d(ksi, 0.0, 0.0));
 	}
 
-//    /** {@inheritDoc} */
+//	/** {@inheritDoc} */
 //	@Override
 //	public IPoint3d toLocal(IPoint3d p) {
-//		//Cartesian coordinates matrix
-//		IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
-//		IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
-//		IMatrix cn = new IMatrix(3, 3);
-//		cn.setZero();
-//		cn.setElement(0, 0, point1.getX());
-//		cn.setElement(0, 1, point1.getY());
-//		cn.setElement(0, 2, point1.getZ());
-//		cn.setElement(1, 0, point2.getX());
-//		cn.setElement(1, 1, point2.getY());
-//		cn.setElement(1, 2, point2.getZ());
-//
-//		IMatrix r = this.getAnalysisModel().getRotationMatrix(null, cn);
-//		IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
-//
-//		double[] aux = {p.getX(), p.getY(), p.getZ()};
-//		IVector v = new IVector(aux);
-//		IVector temp = r.mul(v);
-//		IVector res = t.mul(temp);
-//		IPoint3d pRes = new IPoint3d(res.getElement(0), res.getElement(1), res.getElement(2));
-//
-//		return pRes;
+//	//Cartesian coordinates matrix
+//	IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
+//	IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
+//	IMatrix cn = new IMatrix(3, 3);
+//	cn.setZero();
+//	cn.setElement(0, 0, point1.getX());
+//	cn.setElement(0, 1, point1.getY());
+//	cn.setElement(0, 2, point1.getZ());
+//	cn.setElement(1, 0, point2.getX());
+//	cn.setElement(1, 1, point2.getY());
+//	cn.setElement(1, 2, point2.getZ());
+
+//	IMatrix r = this.getAnalysisModel().getRotationMatrix(null, cn);
+//	IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
+
+//	double[] aux = {p.getX(), p.getY(), p.getZ()};
+//	IVector v = new IVector(aux);
+//	IVector temp = r.mul(v);
+//	IVector res = t.mul(temp);
+//	IPoint3d pRes = new IPoint3d(res.getElement(0), res.getElement(1), res.getElement(2));
+
+//	return pRes;
 //	}
-//
-//    /** {@inheritDoc} */
+
+//	/** {@inheritDoc} */
 //	@Override
 //	public IPoint3d toGlobal(IPoint3d p) {
-//		//Cartesian coordinates matrix
-//		IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
-//		IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
-//		IMatrix cn = new IMatrix(2, 3);
-//		cn.setZero();
-//		cn.setElement(0, 0, point1.getX());
-//		cn.setElement(0, 1, point1.getY());
-//		cn.setElement(0, 2, point1.getZ());
-//		cn.setElement(1, 0, point2.getX());
-//		cn.setElement(1, 1, point2.getY());
-//		cn.setElement(1, 2, point2.getZ());
-//
-//		IMatrix rt = ((FrameElmAnalysis) this.getAnalysisModel()).getRotationMatrix(null, cn);
-//		rt.transpose();
-//		IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
-//
-//		double[] aux = {p.getX(), p.getY(), p.getZ()};
-//		IVector v = new IVector(aux);
-//		IVector temp = rt.mul(v);
-//		IPoint3d pRes = new IPoint3d(t.getElement(0, 0) + temp.getElement(0),
-//				t.getElement(1, 1) + temp.getElement(1),
-//				t.getElement(2, 2) + temp.getElement(2));
-//		return pRes;
+//	//Cartesian coordinates matrix
+//	IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
+//	IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
+//	IMatrix cn = new IMatrix(2, 3);
+//	cn.setZero();
+//	cn.setElement(0, 0, point1.getX());
+//	cn.setElement(0, 1, point1.getY());
+//	cn.setElement(0, 2, point1.getZ());
+//	cn.setElement(1, 0, point2.getX());
+//	cn.setElement(1, 1, point2.getY());
+//	cn.setElement(1, 2, point2.getZ());
+
+//	IMatrix rt = ((FrameElmAnalysis) this.getAnalysisModel()).getRotationMatrix(null, cn);
+//	rt.transpose();
+//	IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
+
+//	double[] aux = {p.getX(), p.getY(), p.getZ()};
+//	IVector v = new IVector(aux);
+//	IVector temp = rt.mul(v);
+//	IPoint3d pRes = new IPoint3d(t.getElement(0, 0) + temp.getElement(0),
+//	t.getElement(1, 1) + temp.getElement(1),
+//	t.getElement(2, 2) + temp.getElement(2));
+//	return pRes;
 //	}
 
 	/** {@inheritDoc} */
@@ -530,14 +537,14 @@ public class FrameElement extends Element {
 		}
 		return (cN);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
 		IMatrix cN = new IMatrix(this.getIncidence().size(), 3);
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
-		
+
 		StringPointValues dof = this.getAnalysisModel().getDOFLabels(1).get(0);
 		int indexDx = -1;
 		int indexDy = -1;
@@ -572,7 +579,7 @@ public class FrameElement extends Element {
 		}
 		return (cN);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getUpdatedCartesianNodalCoordsVector() {
@@ -588,7 +595,7 @@ public class FrameElement extends Element {
 		}
 		return (elmNodeCoords);
 	}
-	
+
 	/**
 	 * Sets this Frame Element's actions at extremities.
 	 * @param f An IVector containing the actions at extremities
@@ -596,7 +603,7 @@ public class FrameElement extends Element {
 	public void setActionsAtExtremities(IVector f) {
 		this.setElementValues(FrameElement.ACTIONS_AT_EXTREMITIES, f);
 	}
-	
+
 	/**
 	 * Returns this Frame Element's actions at extremities.
 	 * @return An IVector containing the actions at extremities
@@ -608,7 +615,7 @@ public class FrameElement extends Element {
 			return new IVector(this.getNumberOfDegreesOfFreedom());
 		}
 	}
-	
+
 	/**
 	 * Sets this Frame Element's actions at extremities at previous step  as the current actions at extremities.<br>
 	 * Used in non-linear analysis.
@@ -616,7 +623,7 @@ public class FrameElement extends Element {
 	public void setActionsAtExtremitiesPreviousStep() {
 		this.setElementValues(FrameElement.ACTIONS_AT_EXTREMITIES_PREVIOUS_STEP, this.getActionsAtExtremities());
 	}
-	
+
 	/**
 	 * Returns this Frame Element's actions at extremities at previous step.<br>
 	 * Used in non-linear analysis.
@@ -629,13 +636,13 @@ public class FrameElement extends Element {
 			return new IVector(this.getNumberOfDegreesOfFreedom());
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void setStepConvergenceTrue() {
 		this.setActionsAtExtremitiesPreviousStep();
 	}
-	
+
 	/** 
 	 * Returns the previous cartesian nodal displacements vector of this Element.
 	 * @return The previous cartesian nodal displacements vector.
@@ -647,7 +654,7 @@ public class FrameElement extends Element {
 			return new IVector(this.getNumberOfDegreesOfFreedom());
 		}
 	}
-	
+
 	/**
 	 * Sets this Frame Element's previous cartesian nodal displacements vector.
 	 * @param pd An IVector containing the previous cartesian nodal displacements vector
@@ -655,7 +662,7 @@ public class FrameElement extends Element {
 	public void setPreviousCartesianNodalDisplacementsVector(IVector pd) {
 		this.setElementValues(FrameElement.STATE_VARIABLE_PREVIOUS, pd);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
@@ -663,5 +670,146 @@ public class FrameElement extends Element {
 			return true;
 		}
 		return false;
-	} 
+	}
+
+	/**
+	 * Returns this FrameElement's displacement Diagrams.
+	 * @param  forceDiagrams The force diagrams
+	 * @return This FrameElement's displacement Diagrams.
+	 */
+	public HashMap<String, ArrayList<PointValues>> getDisplacementDiagrams(HashMap<String, ArrayList<PointValues>> forceDiagrams) {
+		String[] forceLabels = this.getAnalysisModel().getDualInternalVariablesLabels();
+		int numberOfForces = forceLabels.length;
+		StringPointValues displacementLabels = this.getAnalysisModel().getDOFLabels();
+		int numberOfDisplacements = displacementLabels.getSize();
+		
+		//calculates the local displacements
+		IVector globalDisp = this.getCartesianNodalDisplacementsVector();
+		IMatrix t = this.getAnalysisModel().getTransformationMatrix(null, this.getCartesianNodalCoordsMatrix());
+		IVector localDisp = new IVector(t.getNumRow());
+		localDisp.mul(t, globalDisp);
+		
+		//initializes displacements at section B as the initial node displacements
+		PointValues displacementsB = new DoublePointValues();
+		for (int i = 0; i < numberOfDisplacements; i++) {
+			displacementsB.addPointValue(localDisp.getElement(i));
+		}
+		
+		//Initializing the output map
+		HashMap<String, ArrayList<PointValues>> dispDiagrams = new HashMap<String, ArrayList<PointValues>>();
+		for (int i = 0; i < numberOfDisplacements; i++) {
+			dispDiagrams.put(displacementLabels.getStringPointValue(i), new ArrayList<PointValues>());
+			PointValues pv = new DoublePointValues();
+			pv.setPoint(new IPoint3d(0.0, 0.0, 0.0));
+			pv.setPointValueAsDouble(0, displacementsB.getDoublePointValue(i));
+			dispDiagrams.get(displacementLabels.getStringPointValue(i)).add(pv);
+		}
+		
+		//calculates the displacements at section B, given the forces at A and B and the displacements at A
+		for (int i = 0; i < forceDiagrams.get(forceLabels[0]).size() - 1; i++) {
+			PointValues forcesA = new DoublePointValues();
+			PointValues forcesB = new DoublePointValues();
+			PointValues displacementsA = displacementsB;
+			for (int j = 0; j < numberOfForces; j++) {
+				ArrayList<PointValues> force = forceDiagrams.get(forceLabels[j]);
+				forcesA.addPointValue(force.get(i).getDoublePointValue(0));
+				forcesB.addPointValue(force.get(i + 1).getDoublePointValue(0));
+			}
+			double dX = forcesB.getPoint().getX() - forcesA.getPoint().getX();
+			displacementsB = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionDisplacements(dX, forcesA, forcesB, localDisp, displacementsA, this.getPropertiesArray());
+			
+			//put the displacements into the map
+			for (int k = 0; k < displacementsB.getSize(); k++) {
+				PointValues pv = new DoublePointValues();
+				pv.setPoint(forcesB.getPoint());
+				pv.setPointValueAsDouble(0, displacementsB.getDoublePointValue(k));
+				dispDiagrams.get(displacementLabels.getStringPointValue(k)).add(pv);
+			}
+		}
+		
+		return dispDiagrams;
+	}
+
+	/**
+	 * Returns this FrameElement's Force Diagrams.
+	 * @param inc The precision of the diagram related to the bar length (in percent)
+	 * @return This FrameElement's Force Diagrams.
+	 */
+	@SuppressWarnings("unchecked")
+	public HashMap<String, ArrayList<PointValues>> getForceDiagrams(double inc) {
+
+		//get the element nodal internal forces
+		IVector initialForces;
+		try {
+			initialForces = ((Frame) this.getProblemDriver()).getLocalF(this);
+		} catch (Exception e) {
+			e.printStackTrace();
+			return null;
+		}
+
+		//get all point forces of this element
+		ArrayList<PointValues> pointForces = new ArrayList<PointValues>();
+		if (this.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+			PointLoad elmPF;
+			ListIterator<PointLoad> pfs = ((ArrayList<PointLoad>) this.getElementValues().get(Element.POINT_DUAL_VARIABLE)).listIterator();
+			while (pfs.hasNext()) {
+				elmPF = pfs.next();
+				PointValues force = elmPF.getLoads();
+				IPoint3d pt = new IPoint3d();
+				pt.setX(elmPF.getCoord().getX());
+				force.setPoint(pt);
+				pointForces.add(force);
+			}
+		}
+
+		//get all line forces in this element
+		ArrayList<PointValueArray> lineForces =  new ArrayList<PointValueArray>();
+		if (this.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+			ListIterator<ElementLoad> bfs = ((ArrayList) this.getElementValues().get(Element.LINE_DUAL_VARIABLE)).listIterator();
+			while (bfs.hasNext()) {
+				ElementLoad bf = bfs.next();
+				PointValueArray load = new PointValueArray();
+
+				PointValues  pf1 = bf.getPointLoadsList().get(0).getLoads();
+				pf1.setPoint(bf.getPointLoadsList().get(0).getCoord());
+				load.getPointValuesArray().add(pf1);
+
+				PointValues  pf2 = bf.getPointLoadsList().get(1).getLoads();
+				pf2.setPoint(bf.getPointLoadsList().get(1).getCoord());
+				load.getPointValuesArray().add(pf2);
+
+				lineForces.add(load);
+			}
+		}
+		//Initializing the map
+		HashMap<String, ArrayList<PointValues>> diagrams = new HashMap<String, ArrayList<PointValues>>();
+		String[] labels = this.getAnalysisModel().getDualInternalVariablesLabels();
+		for (int i = 0; i < labels.length; i++) {
+			diagrams.put(labels[i], new ArrayList<PointValues>());
+		}
+
+		//calculates the number of sections
+		double l = this.getLength();
+		double dX = inc * l;
+		int nPoints = (int) (l / dX);
+
+		//calculates the forces for all sections
+		double x = 0.0;
+		for (int i = 0; i < nPoints; i++) {
+			//calculates the forces at section x
+			IVector forces = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionForces(x, initialForces, pointForces, lineForces);
+			//puts the forces at section x into the map according with the label
+			IPoint3d pt = new IPoint3d(x, 0.0, 0.0);
+			for (int j = 0; j < forces.getSize(); j++) {
+				PointValues pv = new DoublePointValues();
+				pv.setPoint(pt);
+				pv.setPointValueAsDouble(0, forces.getElement(j));
+				diagrams.get(labels[j]).add(pv);
+			}
+			x += dX;
+		}
+
+		return diagrams;
+	}
+
 }

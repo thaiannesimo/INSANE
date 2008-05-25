@@ -92,10 +92,48 @@ public class Frame extends SolidMech {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getF(Element e) throws Exception {
-		IVector e1 = new IVector(((FrameElement) e).getNumberOfDegreesOfFreedom());
-		return e1;
+		IMatrix k = this.getC((FrameElement) e);
+		IVector d = ((FrameElement) e).getCartesianNodalDisplacementsVector();
+		IVector feq = this.getE((FrameElement) e);
+		IVector p = new IVector(((FrameElement) e).getNumberOfDegreesOfFreedom());
+		p.mul(k, d);
+		feq.scale(-1.0);
+		p.add(feq);
+		return p;
 	}
 
+	/** {@inheritDoc} */
+	public IVector getLocalF(Element e) throws Exception {	
+		IVector p = this.getF((FrameElement) e);
+		return this.toOriginalLocal((FrameElement) e, p);
+	}
+	
+	/**
+	 * Rotates given vector to given element's original local axis.
+	 * @param e element defining local axis
+	 * @param v the vector to be rotated
+	 * @return rotated vector
+	 */
+	public IVector toOriginalLocal(FrameElement e, IVector v) {
+		FrameElement e1 = e;
+		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
+		
+		IMatrix cn = e.getCartesianNodalCoordsMatrix();
+
+		//Nodal angles
+		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
+		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
+
+		IMatrix t = anl.getTransformationMatrix(null, cn);
+		IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
+		IVector aux = new IVector(v.getSize());
+		r.transpose();
+		aux.mul(r, v);
+		IVector aux1 = new IVector(v.getSize());
+		aux1.mul(t, aux);
+		return (aux1);
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getE(Element e) {
@@ -372,7 +410,7 @@ public class Frame extends SolidMech {
 		}
 		return (vec);	
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {
