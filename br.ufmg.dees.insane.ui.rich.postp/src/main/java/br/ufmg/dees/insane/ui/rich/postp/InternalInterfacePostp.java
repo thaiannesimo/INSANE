@@ -97,6 +97,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.AnimationStartStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.AnimationStopStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.DiagramSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.DisplayCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.EdgesSettingsCommand;
@@ -180,6 +181,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
 	private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
 	private final Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
+	private final Command diagramCmd = new DiagramSelectionCommand(this);
 	private final Command discontinuosElementsPlotContoursCmd = new DiscontinuosElementsContourSelectionCommand(this);
 	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
 	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
@@ -398,6 +400,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton elementsVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VectorElement.gif")));
 	private static CmdButton elementsTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
 	private static CmdButton elementsDiscontinuousResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressDicon.gif")));
+	private static CmdButton diagramResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
 	private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MeshState.gif")));
 	private static CmdButton graphButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/graph.gif")));
 	private static CmdButton infoButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListInformation.gif")));
@@ -506,7 +509,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 * The method sets the default visualizable.
 	 */
 	public void setDefault() {
-
 		((PostpViewState) this.view.getViewState()).getMeshVisualizable().setIsOn(false);
 		((PostpViewState) this.view.getViewState()).getMeshVisualizable().setMeshOnOff(true);
 		((PostpViewState) this.view.getViewState()).getMeshVisualizable().setMeshStateOnOff(false);
@@ -531,10 +533,12 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		((PostpViewState) this.view.getViewState()).getDegenerationVisualizable().setIsOn(false);
 
 		((PostpViewState) this.view.getViewState()).getElementsPlotContoursViewState().setIsOn(false);
+		
+		((PostpViewState) this.view.getViewState()).getDiagramViewState().setIsOn(false);
+		((PostpViewState) this.view.getViewState()).getDiagramViewState().setDiagramOnOff(false);
 
 		((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState().setIsOn(false);
 		((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-
 	}
 
 	/**
@@ -1067,6 +1071,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		elementsDiscontinuousResultsButton.setCommand(discontinuosElementsPlotContoursCmd);
 		elementsDiscontinuousResultsButton.removeListeners();
 		elementsDiscontinuousResultsButton.addActionListener(this);
+		
+		resultsToolBar.add(diagramResultsButton);
+		setDimensionButtons(diagramResultsButton);
+		diagramResultsButton.setToolTipText("Discontinuous Results");
+		diagramResultsButton.setCommand(diagramCmd);
+		diagramResultsButton.removeListeners();
+		diagramResultsButton.addActionListener(this);
 
 		resultsToolBar.add(meshStateButton);
 		setDimensionButtons(meshStateButton);

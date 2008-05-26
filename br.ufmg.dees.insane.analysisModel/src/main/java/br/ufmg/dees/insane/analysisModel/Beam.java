@@ -26,8 +26,10 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -447,4 +449,17 @@ public class Beam extends FrameElmAnalysis {
 		dB.addDoublePointValue(1, rzA + dRz);
 		return dB;
 	}	
+	
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<IPoint3d> getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
+		ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");
+		ArrayList<IPoint3d> deform = new ArrayList<IPoint3d>();
+		for (int i = 0; i < dy.size(); i++) {
+			IPoint3d p = new IPoint3d(dy.get(i).getX(), dy.get(i).getY(), 0);
+			deform.add(p);
+		}
+		return deform;
+	}
+	
 }

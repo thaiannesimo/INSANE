@@ -81,6 +81,7 @@ public class PostpController extends Controller {
 	private ArrayList<Edge> visibleEdgesList = new ArrayList<Edge>();
 
 	private String key = "";
+	private String keyDiagram = "";
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
 
 	private ScaleColorsVisualizable scaleColorsVisualizable;
@@ -94,6 +95,7 @@ public class PostpController extends Controller {
 	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	private ContoursElementResultsComposer contoursElementResultsComposer;
+	private DiagramsComposer diagramsComposer;
 	private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
@@ -152,6 +154,9 @@ public class PostpController extends Controller {
 
 		contoursElementResultsComposer = new ContoursElementResultsComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
 		this.addComposer(contoursElementResultsComposer);
+		
+		diagramsComposer = new DiagramsComposer(this.view, this.modelFemMesh);
+		this.addComposer(diagramsComposer);
 
 		edgesComposer = new EdgesComposer(this.view, this.edges);
 		this.addComposer(edgesComposer);
@@ -1383,6 +1388,34 @@ public class PostpController extends Controller {
 	 */
 	public void setMeshTriangleComposer(MeshTriangleComposer meshTriangleComposer) {
 		this.meshTriangleComposer = meshTriangleComposer;
+	}
+
+	/**
+	 * @return the diagramsComposer
+	 */
+	public DiagramsComposer getDiagramsComposer() {
+		return diagramsComposer;
+	}
+
+	/**
+	 * @param diagramsComposer the diagramsComposer to set
+	 */
+	public void setDiagramsComposer(DiagramsComposer diagramsComposer) {
+		this.diagramsComposer = diagramsComposer;
+	}
+
+	/**
+	 * @return the keyDiagram
+	 */
+	public String getKeyDiagram() {
+		return keyDiagram;
+	}
+
+	/**
+	 * @param keyDiagram the keyDiagram to set
+	 */
+	public void setKeyDiagram(String keyDiagram) {
+		this.keyDiagram = keyDiagram;
 	}
 
 }

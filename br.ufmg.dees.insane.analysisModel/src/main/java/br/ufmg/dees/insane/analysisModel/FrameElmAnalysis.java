@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -446,4 +447,14 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 	 * @return The displacements at a section B of a bar, given the data at section A.
 	 */
 	public  abstract PointValues getLocalSectionDisplacements(double dX, PointValues fA, PointValues fB, IVector dN, PointValues dA, double[] ps);
+
+	/** 
+	 * Returns a list of points in it's final position.
+	 * @param displacementDiagrams The displacements of a set of points.
+	 * @return A list of points in it's final position.
+	 */
+	public abstract ArrayList<IPoint3d> getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams);
+
+
+
 }

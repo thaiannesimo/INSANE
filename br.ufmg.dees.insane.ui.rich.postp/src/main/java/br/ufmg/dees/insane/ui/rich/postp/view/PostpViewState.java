@@ -45,6 +45,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
+	private DiagramVisualizable diagramViewState;
 	private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
 	private ScaleColorsVisualizable scaleColorsViewState;
 	private MeshVisualizable meshVisualizable;
@@ -80,6 +81,7 @@ public class PostpViewState extends ViewState implements Serializable {
 		super.setGrid(true);
 		currentStep = 0;
 		elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
+		diagramViewState = new DiagramVisualizable();
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
 		scaleColorsViewState = new ScaleColorsVisualizable();
 		meshVisualizable = new MeshVisualizable();
@@ -416,6 +418,20 @@ public class PostpViewState extends ViewState implements Serializable {
 	 */
 	public void setMeshTriangleVisualizable(MeshTriangleVisualizable meshTriangleVisualizable) {
 		this.meshTriangleVisualizable = meshTriangleVisualizable;
+	}
+
+	/**
+	 * @return the diagramViewState
+	 */
+	public DiagramVisualizable getDiagramViewState() {
+		return diagramViewState;
+	}
+
+	/**
+	 * @param diagramViewState the diagramViewState to set
+	 */
+	public void setDiagramViewState(DiagramVisualizable diagramViewState) {
+		this.diagramViewState = diagramViewState;
 	}
 
 }

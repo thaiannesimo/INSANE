@@ -40,6 +40,7 @@ public class ParserState implements Serializable {
 	private boolean internalDualVariableOn;
 	private boolean extrapolatedInternalVariableOn;
 	private boolean extrapolatedInternalDualVariableOn;
+	private boolean diagramOn;
 	
 	/**
 	 * The constructor of this class.
@@ -110,6 +111,20 @@ public class ParserState implements Serializable {
 	 */
 	public void setExtrapolatedInternalDualVariableOn(boolean extrapolatedInternalDualVariableOn) {
 		this.extrapolatedInternalDualVariableOn = extrapolatedInternalDualVariableOn;
+	}
+
+	/**
+	 * @return the diagramOn
+	 */
+	public boolean isDiagramOn() {
+		return diagramOn;
+	}
+
+	/**
+	 * @param diagramOn the diagramOn to set
+	 */
+	public void setDiagramOn(boolean diagramOn) {
+		this.diagramOn = diagramOn;
 	}
 
 }

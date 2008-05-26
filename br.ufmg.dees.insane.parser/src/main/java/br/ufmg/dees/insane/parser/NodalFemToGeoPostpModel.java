@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.parser;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
@@ -296,6 +297,21 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			}
 
 			if (element instanceof FrameElement) {
+				HashMap<String, ArrayList<IPoint3d>> forceDiagrams = ((FrameElement) element).getForceDiagrams(0.001);
+				HashMap<String, ArrayList<IPoint3d>> displacementsDiagram = ((FrameElement) element).getDisplacementDiagrams(forceDiagrams);
+				ArrayList<IPoint3d> deformed = ((FrameElement) element).getDeformedShape(displacementsDiagram);
+				
+				for (int l = 0; l < forceDiagrams.size(); l++) {
+					String key = (String) (forceDiagrams.keySet().toArray()[l]);
+					patch.setValue(key + "-Diagram", forceDiagrams.get(key));
+					
+					key = (String) (displacementsDiagram.keySet().toArray()[l]);
+					patch.setValue(key + "-Diagram", displacementsDiagram.get(key));
+				}
+				
+				patch.setValue("Deformed", deformed);
+					
+				
 				// the rotation matrix in this case is the rotation matrix of this element.
 				IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
 				IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();

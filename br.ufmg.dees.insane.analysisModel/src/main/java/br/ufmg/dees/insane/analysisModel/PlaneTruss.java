@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -507,12 +508,12 @@ public class PlaneTruss extends FrameElmAnalysis {
 		double fxA = fa.getDoublePointValue(0);
 		
 		//forces at section B
-		double fxB = fa.getDoublePointValue(0);
+		double fxB = fb.getDoublePointValue(0);
 		
 		//displacements at section A
 		double dxA = da.getDoublePointValue(0);
 		double dyA = da.getDoublePointValue(1);
-		double rzA = da.getDoublePointValue(2);
+		//double rzA = da.getDoublePointValue(2);
 		
 		//section and material properties
 		double l =  ps[0];
@@ -523,19 +524,33 @@ public class PlaneTruss extends FrameElmAnalysis {
 		double d1y = dn.getElement(1);
 		double d2y = dn.getElement(3);
 		
-	    //incremental displacements
-		double dDx = ((fxA + fxB) / (2.0 * e * a)) * dx;
-		double dDy = rzA * dx;
-		
 		//rigid body rotations
 		double rz = (d2y - d1y) / l;
+	    //incremental displacements
+		double dDx = ((fxA + fxB) / (2.0 * e * a)) * dx;
+		double dDy = rz * dx;
+		
+		
 		
 		//Total displacements at section B
 		DoublePointValues dB = new DoublePointValues();
 		dB.addDoublePointValue(0, dxA + dDx);
 		dB.addDoublePointValue(1, dyA + dDy);
-		dB.addDoublePointValue(2, rz);
+		//dB.addDoublePointValue(2, rz);
 		return dB;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<IPoint3d> getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
+		ArrayList<IPoint3d> dx = (ArrayList<IPoint3d>) displacementDiagrams.get("Dx");
+		ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");
+		ArrayList<IPoint3d> deform = new ArrayList<IPoint3d>();
+		for (int i = 0; i < dy.size(); i++) {
+			IPoint3d p = new IPoint3d(dx.get(i).getX() + dx.get(i).getY(), dy.get(i).getY(), 0);
+			deform.add(p);
+		}
+		return deform;
+	}
+	
 }

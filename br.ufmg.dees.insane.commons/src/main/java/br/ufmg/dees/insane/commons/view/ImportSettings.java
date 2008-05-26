@@ -36,6 +36,7 @@ public class ImportSettings {
 	private boolean internalDualVariableOn = true;
 	private boolean extrapolatedInternalVariableOn = false;
 	private boolean extrapolatedInternalDualVariableOn = false;
+	private boolean diagramsOn = true;
 
 	/**
 	 * The constructor of this class.
@@ -109,6 +110,20 @@ public class ImportSettings {
 	 */
 	public void setExtrapolatedInternalDualVariableOn(boolean extrapolatedInternalDualVariableOn) {
 		this.extrapolatedInternalDualVariableOn = extrapolatedInternalDualVariableOn;
+	}
+
+	/**
+	 * @return the diagramsOn
+	 */
+	public boolean isDiagramsOn() {
+		return diagramsOn;
+	}
+
+	/**
+	 * @param diagramsOn the diagramsOn to set
+	 */
+	public void setDiagramsOn(boolean diagramsOn) {
+		this.diagramsOn = diagramsOn;
 	}
 
 }

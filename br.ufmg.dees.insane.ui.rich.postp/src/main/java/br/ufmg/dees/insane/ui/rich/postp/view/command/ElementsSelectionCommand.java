@@ -61,17 +61,6 @@ public class ElementsSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
-//		Color c = new Color(238, 238, 238);
-//		this.state = (PostpViewState) (parent.getView().getViewState());
-//		if (this.state.isElementsSelected()) {
-//			this.state.setElementsSelected(false);
-//			InternalInterfacePostp.getElementSelectionButton().setBackground(c);
-//		} else {
-//			this.state.setElementsSelected(true);
-//			InternalInterfacePostp.getElementSelectionButton().setBackground(Color.cyan);
-//
-//		}
-    	
 		this.state = (PostpViewState) (parent.getView().getViewState());
 		this.state.getFaceVisualizable().setSelectable(true);
 		this.state.getEdgeVisualizable().setSelectable(false);
