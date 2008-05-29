@@ -163,10 +163,16 @@ public class Beam extends FrameElmAnalysis {
 		//"Default" transformation matrix
 		IMatrix t = new IMatrix(3, 3);
 		t.setIdentity();
-
 		return t;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
+		double[] angles = { 0, 0, 0 };
+		return angles;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public StringPointValues getDOFLabels() {

@@ -191,6 +191,52 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
+		double[] angles = { 0, 0, 0 };
+		//Calculating element length, cos and sin
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
+		//double l = point1.distance(point2);
+		double vx = point2.getX() - point1.getX();
+		double vy = point2.getY() - point1.getY();
+		double vz = point2.getZ() - point1.getZ();
+
+		double tol = 0.0000001;
+		if (Math.abs(vx) < tol) {
+			vx = 0.0;
+		}
+		if (Math.abs(vy) < tol) {
+			vy = 0.0;
+		}
+		if (Math.abs(vz) < tol) {
+			vz = 0.0;
+		}
+		
+		angles[0] = 0.0;
+		angles[1] = 0.0;
+		if (vy > 0.0 && vx < 0.0) {
+			angles[2] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
+		} else if (vy < 0.0 && vx < 0.0) {
+			angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
+		} else if (vy < 0.0 && vx > 0.0) {
+			angles[2] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
+		} else if (vx > 0.0 && vy == 0.0) {
+			angles[2] = 0.0;
+		} else if (vx < 0.0 && vy == 0.0) {
+			angles[2] =  Math.PI;
+		} else if (vy > 0.0 && vx == 0.0) {
+			angles[2] = Math.PI / 2.0;
+		} else if (vy < 0.0 && vx == 0.0) {
+			angles[2] = 3.0 * (Math.PI / 2.0);
+		} else {
+			angles[2] = Math.atan(vy / vx);
+		}
+		
+		return angles;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dx");

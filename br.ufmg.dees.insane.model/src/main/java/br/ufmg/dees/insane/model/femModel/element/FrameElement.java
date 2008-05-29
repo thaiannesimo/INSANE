@@ -738,8 +738,7 @@ public class FrameElement extends Element {
 	/**
 	 * Returns this FrameElement's displacement Diagrams.
 	 * 
-	 * @param forceDiagrams
-	 *            The force diagrams
+	 * @param forceDiagrams The force diagrams
 	 * @return This FrameElement's displacement Diagrams.
 	 */
 	public HashMap<String, ArrayList<IPoint3d>> getDisplacementDiagrams(HashMap<String, ArrayList<IPoint3d>> forceDiagrams) {
@@ -798,9 +797,7 @@ public class FrameElement extends Element {
 	/**
 	 * Returns this FrameElement's Force Diagrams.
 	 * 
-	 * @param inc
-	 *            The precision of the diagram related to the bar length (in
-	 *            percent)
+	 * @param inc The precision of the diagram related to the bar length (in percent)
 	 * @return This FrameElement's Force Diagrams.
 	 */
 	@SuppressWarnings("unchecked")
@@ -879,6 +876,34 @@ public class FrameElement extends Element {
 		return diagrams;
 	}
 	
+	/** Transforms a point from local to global coordinate system.
+	 * @param p A point in local coordinate system
+	 * @return The point in global coordinate system.
+	 */
+	public IPoint3d toGlobal(IPoint3d p) {
+		IVector pVector = p.toVector();
+		IPoint3d initialNode = this.getIncidence().get(0).getPoint();
+		IMatrix rotation = this.getAnalysisModel().getRotationMatrix(null, this.getCartesianNodalCoordsMatrix());
+		rotation.transpose();
+		IVector temp = new IVector(pVector.getSize()); 
+		temp.mul(rotation, pVector);
+		temp.add(initialNode.toVector());
+		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
+	}
 	
+	/** Transforms a point from global to local coordinate system.
+	 * @param  p A point in global coordinate system
+	 * @return The point in local coordinate system.
+	 */
+	public IPoint3d toLocal(IPoint3d p) {
+		IVector pVector = p.toVector();
+		IPoint3d initialNode = this.getIncidence().get(0).getPoint();
+		IMatrix rotation = this.getAnalysisModel().getRotationMatrix(null, this.getCartesianNodalCoordsMatrix());
+		IVector aux = initialNode.toVector();
+		aux.scale(-1.0);
+		pVector.add(aux);
+		pVector.mul(rotation, pVector);
+		return (new IPoint3d(pVector.getElement(0), pVector.getElement(1), pVector.getElement(2)));
+	}
 
 }

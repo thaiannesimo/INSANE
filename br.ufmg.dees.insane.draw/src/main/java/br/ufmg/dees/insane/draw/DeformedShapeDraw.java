@@ -161,8 +161,8 @@ public class DeformedShapeDraw extends Draw {
 		for (int i = 0; i < points.size(); i++) {
 			IPoint3d p = points.get(i);
 			//p = translate(p);
-			p = rotate(p);
-			p = translateBack(p);
+			//p = rotate(p);
+			//p = translateBack(p);
 			pointsView.add(this.transform(p));
 		}
 		return pointsView;

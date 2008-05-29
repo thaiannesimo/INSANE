@@ -297,21 +297,38 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			}
 
 			if (element instanceof FrameElement) {
-				HashMap<String, ArrayList<IPoint3d>> forceDiagrams = ((FrameElement) element).getForceDiagrams(0.001);
+				HashMap<String, ArrayList<IPoint3d>> forceDiagrams = ((FrameElement) element).getForceDiagrams(0.0005);
 				HashMap<String, ArrayList<IPoint3d>> displacementsDiagram = ((FrameElement) element).getDisplacementDiagrams(forceDiagrams);
 				ArrayList<IPoint3d> deformed = ((FrameElement) element).getDeformedShape(displacementsDiagram);
 				
 				for (int l = 0; l < forceDiagrams.size(); l++) {
 					String key = (String) (forceDiagrams.keySet().toArray()[l]);
-					patch.setValue(key + "-Diagram", forceDiagrams.get(key));
+					ArrayList<IPoint3d> globalForceDiagram = new ArrayList<IPoint3d>();
+					Iterator it = forceDiagrams.get(key).iterator();
+					while (it.hasNext()) {
+						IPoint3d pt = ((FrameElement) element).toGlobal((IPoint3d) it.next());
+						globalForceDiagram.add(pt);
+					}
+					patch.setValue(key + "-Diagram", globalForceDiagram);
 					
 					key = (String) (displacementsDiagram.keySet().toArray()[l]);
-					patch.setValue(key + "-Diagram", displacementsDiagram.get(key));
+					ArrayList<IPoint3d> globalDisplacementDiagram = new ArrayList<IPoint3d>();
+					it = displacementsDiagram.get(key).iterator();
+					while (it.hasNext()) {
+						IPoint3d pt = ((FrameElement) element).toGlobal((IPoint3d) it.next());
+						globalDisplacementDiagram.add(pt);
+					}
+					patch.setValue(key + "-Diagram", globalDisplacementDiagram);
 				}
 				
-				patch.setValue("Deformed", deformed);
+				ArrayList<IPoint3d> globalDeform = new ArrayList<IPoint3d>();
+				Iterator it = deformed.iterator();
+				while (it.hasNext()) {
+					IPoint3d pt = ((FrameElement) element).toGlobal((IPoint3d) it.next());
+					globalDeform.add(pt);
+				}
+				patch.setValue("Deformed", globalDeform);
 					
-				
 				// the rotation matrix in this case is the rotation matrix of this element.
 				IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
 				IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
