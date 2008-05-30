@@ -64,6 +64,8 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 	private int scaleLocationY = 1;
 	private int infoLocationX = 1;
 	private int infoLocationY = 1;
+	private Double especifiedMax = null;
+	private Double especifiedMin = null;
 
 	/**
 	 * The class constructor.
@@ -490,6 +492,34 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 	 */
 	public void setAllSteps(boolean allSteps) {
 		this.allSteps = allSteps;
+	}
+
+	/**The method return the getEspecifiedMax.
+	 * @return the especifiedMax
+	 */
+	public Double getEspecifiedMax() {
+		return especifiedMax;
+	}
+
+	/**The method sets the double.
+	 * @param especifiedMax the especifiedMax to set
+	 */
+	public void setEspecifiedMax(double especifiedMax) {
+		this.especifiedMax = especifiedMax;
+	}
+
+	/**The method return the getEspecifiedMin.
+	 * @return the especifiedMin
+	 */
+	public Double getEspecifiedMin() {
+		return especifiedMin;
+	}
+
+	/**The method sets the double.
+	 * @param especifiedMin the especifiedMin to set
+	 */
+	public void setEspecifiedMin(double especifiedMin) {
+		this.especifiedMin = especifiedMin;
 	}
 
 }

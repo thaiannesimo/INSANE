@@ -45,8 +45,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.Contour;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContoursNodalResultsVisualizable;
@@ -145,6 +143,17 @@ public class ContoursNodalResultsComposer implements Composable {
 			max = this.findMaxNodeValue();
 		}
 
+		if (this.scaleColorsState.getEspecifiedMax() != null) {
+			if (max > this.scaleColorsState.getEspecifiedMax()) {
+				max = this.scaleColorsState.getEspecifiedMax();
+			}
+		}
+		if (this.scaleColorsState.getEspecifiedMin() != null) {
+			if (min < this.scaleColorsState.getEspecifiedMin()) {
+				min = this.scaleColorsState.getEspecifiedMin();
+			}
+		}
+		
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = faces.get(k);
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
@@ -154,7 +163,19 @@ public class ContoursNodalResultsComposer implements Composable {
 				this.resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
-					calc.addVertex(he.getVertex().getCoords(), (Double) he.getVertex().getValue(key));
+					
+					double value = ((Double) he.getVertex().getValue(key)).doubleValue();
+					if (this.scaleColorsState.getEspecifiedMax() != null) {
+						if (value > this.scaleColorsState.getEspecifiedMax()) {
+							value = this.scaleColorsState.getEspecifiedMax();
+						}
+					}
+					if (this.scaleColorsState.getEspecifiedMin() != null) {
+						if (value < this.scaleColorsState.getEspecifiedMin()) {
+							value = this.scaleColorsState.getEspecifiedMin();
+						}
+					}
+					calc.addVertex(he.getVertex().getCoords(), value);
 				}
 				calc.end();
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -233,6 +254,18 @@ public class ContoursNodalResultsComposer implements Composable {
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
+				
+				if (this.scaleColorsState.getEspecifiedMax() != null) {
+					if (max > this.scaleColorsState.getEspecifiedMax()) {
+						max = this.scaleColorsState.getEspecifiedMax();
+					}
+				}
+				if (this.scaleColorsState.getEspecifiedMin() != null) {
+					if (min < this.scaleColorsState.getEspecifiedMin()) {
+						min = this.scaleColorsState.getEspecifiedMin();
+					}
+				}
+				
 				ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
 				resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
@@ -251,7 +284,20 @@ public class ContoursNodalResultsComposer implements Composable {
 					double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
 					double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 					IPoint3d p = new IPoint3d(x, y, z);
-					calc.addVertex(p, (Double) v.getValue(key));
+					
+					double value = ((Double) v.getValue(key)).doubleValue();
+					if (this.scaleColorsState.getEspecifiedMax() != null) {
+						if (value > this.scaleColorsState.getEspecifiedMax()) {
+							value = this.scaleColorsState.getEspecifiedMax();
+						}
+					}
+					if (this.scaleColorsState.getEspecifiedMin() != null) {
+						if (value < this.scaleColorsState.getEspecifiedMin()) {
+							value = this.scaleColorsState.getEspecifiedMin();
+						}
+					}
+					
+					calc.addVertex(p, value);
 				}
 				calc.end();
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -289,6 +335,18 @@ public class ContoursNodalResultsComposer implements Composable {
 			Face t = modelFemMesh.getFace(faces.get(k).getId());
 			Loop loop = t.getLoopList().get(0);
 			ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
+			
+			if (this.scaleColorsState.getEspecifiedMax() != null) {
+				if (max > this.scaleColorsState.getEspecifiedMax()) {
+					max = this.scaleColorsState.getEspecifiedMax();
+				}
+			}
+			if (this.scaleColorsState.getEspecifiedMin() != null) {
+				if (min < this.scaleColorsState.getEspecifiedMin()) {
+					min = this.scaleColorsState.getEspecifiedMin();
+				}
+			}
+			
 			ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
 			resLimits = calc.getRespLimits();
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
@@ -307,7 +365,20 @@ public class ContoursNodalResultsComposer implements Composable {
 				double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
 				double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 				IPoint3d p = new IPoint3d(x, y, z);
-				calc.addVertex(p, (Double) v.getValue(key));
+				
+				double value = ((Double) v.getValue(key)).doubleValue();
+				if (this.scaleColorsState.getEspecifiedMax() != null) {
+					if (value > this.scaleColorsState.getEspecifiedMax()) {
+						value = this.scaleColorsState.getEspecifiedMax();
+					}
+				}
+				if (this.scaleColorsState.getEspecifiedMin() != null) {
+					if (value < this.scaleColorsState.getEspecifiedMin()) {
+						value = this.scaleColorsState.getEspecifiedMin();
+					}
+				}
+				
+				calc.addVertex(p, value);
 			}
 			calc.end();
 			LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -443,9 +514,9 @@ public class ContoursNodalResultsComposer implements Composable {
 			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
 		}
 
-		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -472,9 +543,9 @@ public class ContoursNodalResultsComposer implements Composable {
 			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
 		}
 
-		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -543,9 +614,9 @@ public class ContoursNodalResultsComposer implements Composable {
 		} else {
 			vMax = (Double) (((PostpController) this.view.getController()).getVisibleVerticesList().get(1)).getValue(key);
 		}
-		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < ((PostpController) this.view.getController()).getVisibleVerticesList().size(); i++) {
 				Vertex temp = (((PostpController) this.view.getController()).getVisibleVerticesList().get(i));
 				PointModel pm = geoPostpModel.getPointModel(temp.getId());
@@ -571,9 +642,9 @@ public class ContoursNodalResultsComposer implements Composable {
 		} else {
 			vMin = (Double) (((PostpController) this.view.getController()).getVisibleVerticesList().get(1)).getValue(key);
 		}
-		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < ((PostpController) this.view.getController()).getVisibleVerticesList().size(); i++) {
 				Vertex temp = (((PostpController) this.view.getController()).getVisibleVerticesList().get(i));
 				PointModel pm = geoPostpModel.getPointModel(temp.getId());
