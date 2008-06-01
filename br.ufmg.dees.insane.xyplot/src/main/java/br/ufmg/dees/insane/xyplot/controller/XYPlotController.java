@@ -45,9 +45,9 @@ import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.XYTitleDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.xyplot.model.Axis;
-import br.ufmg.dees.insane.xyplot.model.ISequence;
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.util.plotModel.Axis;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyplot.view.AxisViewState;
 import br.ufmg.dees.insane.xyplot.view.CaptionState;
 import br.ufmg.dees.insane.xyplot.view.SequenceViewState;
@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
  */
 public class XYPlotController extends Controller {
 
-	private XYPlot xyPlotModel;
+	private PlotModel xyPlotModel;
 	private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
 	private ArrayList<Axis> axis = new ArrayList<Axis>();
 	private IView view;
@@ -119,7 +119,7 @@ public class XYPlotController extends Controller {
 	 * The method set XYPlot model.
 	 * @param xyPlotModel a new xyPlotModel model
 	 */
-	public void setModel(XYPlot xyPlotModel) {
+	public void setModel(PlotModel xyPlotModel) {
 		this.xyPlotModel = xyPlotModel;
 		this.sequences = xyPlotModel.getSequencesList();
 		this.axis = xyPlotModel.getAxisList();
@@ -179,7 +179,7 @@ public class XYPlotController extends Controller {
 	/**
 	 * @return Returns the model.
 	 */
-	public XYPlot getModel() {
+	public PlotModel getModel() {
 		return xyPlotModel;
 	}
 

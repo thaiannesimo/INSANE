@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.xyplot.view;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 
 /**
  * A class representing the state of the model.
@@ -40,7 +40,7 @@ public class FileSave implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private XYPlot model;
+	private PlotModel model;
 	private XYPlotViewState state;
 
 	/**
@@ -53,7 +53,7 @@ public class FileSave implements Serializable {
 	 * Returns model.
 	 * @return model
 	 */
-	public XYPlot getModel() {
+	public PlotModel getModel() {
 		return model;
 	}
 
@@ -61,7 +61,7 @@ public class FileSave implements Serializable {
 	 * Sets model.
 	 * @param model XYPlot
 	 */
-	public void setModel(XYPlot model) {
+	public void setModel(PlotModel model) {
 		this.model = model;
 	}
 

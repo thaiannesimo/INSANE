@@ -37,16 +37,15 @@ import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
+import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadFemModelBinFileDialog;
 
 /**
- * This command calls a dialog to set processor parameters. from the Geometric
- * Model.
- * 
- * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * This command load the post-processor module.  
+ * @author Samuel Penna & Pitangueira, Roque
  * @since 08/02/2008
- * @version 08/02/2008
  */
 
 public class PostProcessorCommand implements Command {
@@ -59,9 +58,7 @@ public class PostProcessorCommand implements Command {
 
 	/**
 	 * This constructor receives frame.
-	 * 
-	 * @param owner
-	 *            The owner InsaneInterface
+	 * @param owner The owner InsaneInterface
 	 */
 	public PostProcessorCommand(InsaneInterface owner) {
 		this.frame = owner;
@@ -76,45 +73,49 @@ public class PostProcessorCommand implements Command {
 		FemModel femModel = (FemModel) ((StepModel) frame.getStepModel()).getModel();
 		Solution solution = ((StepModel) frame.getStepModel()).getSolution();
 
-		ParserState parserState = new ParserState();
-		parserState.setInternalVariableOn(frame.getImportSettings().isInternalVariableOn());
-		parserState.setInternalDualVariableOn(frame.getImportSettings().isInternalDualVariableOn());
-		parserState.setExtrapolatedInternalVariableOn(frame.getImportSettings().isExtrapolatedInternalVariableOn());
-		parserState.setExtrapolatedInternalDualVariableOn(frame.getImportSettings().isExtrapolatedInternalDualVariableOn());
+		if (solution instanceof SteadyState) {
+			ParserState parserState = new ParserState();
+			parserState.setInternalVariableOn(frame.getImportSettings().isInternalVariableOn());
+			parserState.setInternalDualVariableOn(frame.getImportSettings().isInternalDualVariableOn());
+			parserState.setExtrapolatedInternalVariableOn(frame.getImportSettings().isExtrapolatedInternalVariableOn());
+			parserState.setExtrapolatedInternalDualVariableOn(frame.getImportSettings().isExtrapolatedInternalDualVariableOn());
 
-		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-		parserPostpModel.setParserState(parserState);
+			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+			parserPostpModel.setParserState(parserState);
 
-		postpModelMesh = new PostpModel();
-		try {
-			postpModelMesh.addStep(parserPostpModel.getStepPostp());
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		postpModelMesh.setLabel(frame.getMeshName());
+			postpModelMesh = new PostpModel();
+			try {
+				postpModelMesh.addStep(parserPostpModel.getStepPostp());
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+			postpModelMesh.setLabel(frame.getMeshName());
 
-		// Creating the internal frame
-		InternalInterfacePostp intFrame = new InternalInterfacePostp();
-		intFrame.getView().getViewState().setInitialLimits(null);
-		// intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
-		// intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-		intFrame.validate();
-		intFrame.setPostpModel(postpModelMesh);
-		intFrame.setModel(postpModelMesh.getStepList().get(0));
-		intFrame.setTitle(postpModelMesh.getLabel());
-		this.frame.addInternalFrame(intFrame);
-		intFrame.toFront();
-		((PostpController) intFrame.getView().getController()).fit();
+			// Creating the internal frame
+			InternalInterfacePostp intFrame = new InternalInterfacePostp();
+			intFrame.getView().getViewState().setInitialLimits(null);
+			intFrame.validate();
+			intFrame.setPostpModel(postpModelMesh);
+			intFrame.setModel(postpModelMesh.getStepList().get(0));
+			intFrame.setTitle(postpModelMesh.getLabel());
+			this.frame.addInternalFrame(intFrame);
+			intFrame.toFront();
+			((PostpController) intFrame.getView().getController()).fit();
 
-		if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
-			ModelList.getModelList().remove(postpModelMesh.getLabel());
-			ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
-			String message = "A model with same name was found and overrided!";
-			JOptionPane.showMessageDialog(frame, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
+				ModelList.getModelList().remove(postpModelMesh.getLabel());
+				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
+				String message = "A model with same name was found and overrided!";
+				JOptionPane.showMessageDialog(frame, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
+			} else {
+				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
+			}
 		} else {
-			ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
+			LoadFemModelBinFileDialog dlg = new LoadFemModelBinFileDialog(this.frame);
+			dlg.setVisible(true);
 		}
+
 	}
 
 	/** {@inheritDoc} */

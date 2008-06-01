@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.IValue;
@@ -297,37 +298,81 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			}
 
 			if (element instanceof FrameElement) {
+				//Computing the diagrams and deformed shape in local coordinates.
 				HashMap<String, ArrayList<IPoint3d>> forceDiagrams = ((FrameElement) element).getForceDiagrams(0.0005);
 				HashMap<String, ArrayList<IPoint3d>> displacementsDiagram = ((FrameElement) element).getDisplacementDiagrams(forceDiagrams);
 				ArrayList<IPoint3d> deformed = ((FrameElement) element).getDeformedShape(displacementsDiagram);
-				
+				double max;
+				double min;
+				//Sets the diagrams in the face map.
 				for (int l = 0; l < forceDiagrams.size(); l++) {
+					//Transforming the diagram to global coordinates
+					// and finding min and max values
+					// This first is the force diagrams
 					String key = (String) (forceDiagrams.keySet().toArray()[l]);
 					ArrayList<IPoint3d> globalForceDiagram = new ArrayList<IPoint3d>();
+					max = ((IPoint3d) forceDiagrams.get(key).get(0)).getY();
+					min = ((IPoint3d) forceDiagrams.get(key).get(0)).getY();
 					Iterator it = forceDiagrams.get(key).iterator();
 					while (it.hasNext()) {
-						IPoint3d pt = ((FrameElement) element).toGlobal((IPoint3d) it.next());
+						IPoint3d pt = ((IPoint3d) it.next());
+						if (pt.getY() >= max) {
+							max = pt.getY();
+						}
+						if (pt.getY() <= min) {
+							min = pt.getY();
+						}
 						globalForceDiagram.add(pt);
 					}
-					patch.setValue(key + "-Diagram", globalForceDiagram);
-					
+					ISequence diagram = new ISequence(key, globalForceDiagram, null, null);
+					diagram.setMax(max);
+					diagram.setMin(min);
+					patch.setValue(key + "-Diagram", diagram);
+
+					// Transforming the diagram to global coordinates
+					// and finding min and max values
+					// This second is the displacemet diagrams
 					key = (String) (displacementsDiagram.keySet().toArray()[l]);
 					ArrayList<IPoint3d> globalDisplacementDiagram = new ArrayList<IPoint3d>();
+					max = ((IPoint3d) displacementsDiagram.get(key).get(0)).getY();
+					min = ((IPoint3d) displacementsDiagram.get(key).get(0)).getY();
 					it = displacementsDiagram.get(key).iterator();
 					while (it.hasNext()) {
-						IPoint3d pt = ((FrameElement) element).toGlobal((IPoint3d) it.next());
+						IPoint3d pt = ((IPoint3d) it.next());
+						if (pt.getY() >= max) {
+							max = Math.abs(pt.getY());
+						}
+						if (pt.getY() <= min) {
+							min = pt.getY();
+						}
 						globalDisplacementDiagram.add(pt);
 					}
-					patch.setValue(key + "-Diagram", globalDisplacementDiagram);
+					diagram = new ISequence(key, globalDisplacementDiagram, null, null);
+					diagram.setMax(max);
+					diagram.setMin(min);
+					patch.setValue(key + "-Diagram", diagram);
 				}
 				
+				//Transforming the deformed shape to global coordinates
+				// and finding min and max values
 				ArrayList<IPoint3d> globalDeform = new ArrayList<IPoint3d>();
+				 max = ((IPoint3d) deformed.get(0)).getY();
+				 min = ((IPoint3d) deformed.get(0)).getY();
 				Iterator it = deformed.iterator();
 				while (it.hasNext()) {
-					IPoint3d pt = ((FrameElement) element).toGlobal((IPoint3d) it.next());
+					IPoint3d pt = ((IPoint3d) it.next());
+					if (pt.getY() >= max) {
+						max = pt.getY();
+					}
+					if (Math.abs(pt.getY()) <= Math.abs(min)) {
+						min = pt.getY();
+					}
 					globalDeform.add(pt);
 				}
-				patch.setValue("Deformed", globalDeform);
+				ISequence deformedShape = new ISequence("DeformedShape", globalDeform, null, null);
+				deformedShape.setMax(max);
+				deformedShape.setMin(min);
+				patch.setValue("DeformedShape", deformedShape);
 					
 				// the rotation matrix in this case is the rotation matrix of this element.
 				IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();

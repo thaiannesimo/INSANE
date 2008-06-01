@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 
 /**
@@ -148,8 +148,8 @@ public class ImportFemBinCommand implements Command {
 				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
 			}
 
-		} else if (objAux instanceof XYPlot) {
-			XYPlot xyPlot = (XYPlot) objAux;
+		} else if (objAux instanceof PlotModel) {
+			PlotModel xyPlot = (PlotModel) objAux;
 			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
 			intFrame.validate();
 			intFrame.setModel(xyPlot);

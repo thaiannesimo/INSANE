@@ -31,8 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * 
- * @author Roque Pitangueira
+ * @author Samuel Silva Penna
  *
  */
 public class IValue implements Serializable {
@@ -103,9 +102,9 @@ public class IValue implements Serializable {
 	}
 
 	
+	
 	/**
-	 * 
-	 * @author Roque Pitangueira
+	 * @author Samuel Silva Penna
 	 *
 	 */
 	public static class PontualValue extends IValue implements Serializable {

@@ -32,9 +32,9 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalNotepad;
-import br.ufmg.dees.insane.xyplot.model.Axis;
-import br.ufmg.dees.insane.xyplot.model.ISequence;
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.util.plotModel.Axis;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 
@@ -78,7 +78,7 @@ public class ListDataCommand implements Command {
 	 * @param xyPlot XYPlot
 	 * @return a string containing data
 	 */
-	private String getData(XYPlot xyPlot) {
+	private String getData(PlotModel xyPlot) {
 		DecimalFormat numberFormat = new DecimalFormat();
 		numberFormat.setDecimalSeparatorAlwaysShown(false);
 		numberFormat.setGroupingUsed(true);

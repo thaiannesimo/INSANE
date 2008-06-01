@@ -79,9 +79,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 	private String solutionId;
 
 	
-//  ****************************************************************************
-	
-	
 	/**
 	 * The default constructor.
 	 * @param parent the active InternalInterfaceMesh.
@@ -100,8 +97,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
         this.setVisible(true);
 	}
 	
-//	****************************************************************************     
-    
     /** Initializes the components of the dialog. */
     public void init() { 
         container = getContentPane();
@@ -109,8 +104,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
 	
-//  ****************************************************************************  
-    
     /**
      * Gets the main panel.
      * @return mainPanel
@@ -127,8 +120,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 	    
 	    return mainPanel;
     }   
-    
-//  ****************************************************************************
     
     /**
      * Returns the analysis model panel.
@@ -155,8 +146,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 	    return solutionTypePanel;
     }  
     
-//  ****************************************************************************     
-	
     /**
      * Returns the analysis model panel.
      * @return elemAnalysisPanel
@@ -201,41 +190,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 	    return procModelPanel;
     }
     
-    
-//  ****************************************************************************
-    
-//    /**
-//     * Returns the persistence panel.
-//     * @return persistencePanel
-//     */
-//    private JPanel getPersistenceModePanel() {
-//        
-//    	Dimension dimPersistPanel  = new Dimension(w, 55);
-//    	Dimension dimCheckBox      = new Dimension(110, 25);
-//    	
-//    	JPanel persistencePanel = new JPanel();
-//    	persistencePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
-//    	persistencePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg5")));
-//    	this.setDimensionComponent(persistencePanel, dimPersistPanel);  
-//    	
-//    	chkBin = new JCheckBox();
-//    	chkBin.setText(bundle.getString("dlgProcessor_msg7"));
-//    	chkBin.setSelected(true);
-//    	this.setDimensionComponent(chkBin, dimCheckBox);
-//    	
-//    	chkXml = new JCheckBox();
-//    	chkXml.setText(bundle.getString("dlgProcessor_msg8"));
-//    	chkXml.setSelected(true);
-//    	this.setDimensionComponent(chkXml, dimCheckBox);
-//    	
-//    	persistencePanel.add(chkBin);
-//    	persistencePanel.add(chkXml);
-//    	
-//	    return persistencePanel;
-//    }
-
-//  ****************************************************************************    
-    
     /**
      * Returns the buttons panel.
      * @return panelButtons
@@ -262,8 +216,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     	return panelButtons;
     } 	    
     
-//  ****************************************************************************
-	
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
     	
@@ -307,8 +259,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     	} 
 	}
 
-//  ****************************************************************************
-	
     /** 
      * Sets the dimensions for the components.
      * @param comp the component that will be dimensioned.
@@ -320,8 +270,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     	comp.setMinimumSize(dim);
     	comp.setMaximumSize(dim);
     }   
-    
-//  ****************************************************************************
     
     /** 
      * Returns the option_button.
@@ -359,7 +307,5 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 	public JCheckBox getChkXml() {
 		return chkXml;
 	}
-	
 
-//  ****************************************************************************
 }

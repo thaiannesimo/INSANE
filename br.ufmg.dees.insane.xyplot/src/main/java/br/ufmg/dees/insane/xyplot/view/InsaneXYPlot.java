@@ -31,9 +31,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.xyplot.model.Axis;
-import br.ufmg.dees.insane.xyplot.model.ISequence;
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.util.plotModel.Axis;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 
 /**
  * InsaneXYPlot.
@@ -108,7 +108,7 @@ public class InsaneXYPlot {
 	 * Creates sequence.
 	 * @return array of XYPlot
 	 */
-	private static XYPlot[] createSequence() {
+	private static PlotModel[] createSequence() {
 		// creating axis    
 		IPoint3d originX = new IPoint3d(1.0, 1.0);
 		IPoint3d endX = new IPoint3d(15.0, 1.0);
@@ -214,10 +214,10 @@ public class InsaneXYPlot {
 			seqList.add(seq);
 		}
 
-		XYPlot[] graphicTest = new XYPlot[10];
+		PlotModel[] graphicTest = new PlotModel[10];
 
 		// adding a graphic
-		graphicTest[0] = new XYPlot("XyPlot:", "Exemplos", axis, seqList);
+		graphicTest[0] = new PlotModel("XyPlot:", "Exemplos", axis, seqList);
 
 		return graphicTest;
 	}
@@ -226,7 +226,7 @@ public class InsaneXYPlot {
 	 * Creates model.
 	 * @return XYPlot
 	 */
-	private static XYPlot createModel() {
+	private static PlotModel createModel() {
 		IPoint3d originX = new IPoint3d(1.0, 1.0);
 		IPoint3d endX = new IPoint3d(8.0, 1.0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
@@ -275,7 +275,7 @@ public class InsaneXYPlot {
 		sequenceList.add(sequenceOne);
 		sequenceList.add(sequenceTwo);
 
-		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
+		PlotModel graphicTest = new PlotModel("XyPlot:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -285,7 +285,7 @@ public class InsaneXYPlot {
 	 * Creates polynomium.
 	 * @return XYPlot.
 	 */
-	private static XYPlot createPolynomium() {
+	private static PlotModel createPolynomium() {
 		IPoint3d originX = new IPoint3d(-4, 0);
 		IPoint3d endX = new IPoint3d(6, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
@@ -325,7 +325,7 @@ public class InsaneXYPlot {
 
 		sequenceList.add(sequenceOne);
 
-		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
+		PlotModel graphicTest = new PlotModel("XyPlot:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -335,7 +335,7 @@ public class InsaneXYPlot {
 	 * Creates polynomium.
 	 * @return XYPlot
 	 */
-	private static XYPlot createPolynomiumTwo() {
+	private static PlotModel createPolynomiumTwo() {
 		IPoint3d originX = new IPoint3d(-5, 0);
 		IPoint3d endX = new IPoint3d(5, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
@@ -375,7 +375,7 @@ public class InsaneXYPlot {
 
 		sequenceList.add(sequenceOne);
 
-		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
+		PlotModel graphicTest = new PlotModel("PlotModel:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -383,9 +383,9 @@ public class InsaneXYPlot {
 
 	/**
 	 * Creates Trigon.
-	 * @return XYPlot
+	 * @return PlotModel
 	 */
-	private static XYPlot createTrigonTwo() {
+	private static PlotModel createTrigonTwo() {
 		IPoint3d originX = new IPoint3d(-10, 0);
 		IPoint3d endX = new IPoint3d(11, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
@@ -432,7 +432,7 @@ public class InsaneXYPlot {
 		sequenceList.add(sequenceOne);
 		sequenceList.add(sequenceTwo);
 
-		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
+		PlotModel graphicTest = new PlotModel("PlotModel:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -440,9 +440,9 @@ public class InsaneXYPlot {
 
 	/**
 	 * Creates Trigon.
-	 * @return XYPlot
+	 * @return PlotModel
 	 */
-	private static XYPlot createTrigon() {
+	private static PlotModel createTrigon() {
 		IPoint3d originX = new IPoint3d(-10, 0);
 		IPoint3d endX = new IPoint3d(8, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
@@ -482,7 +482,7 @@ public class InsaneXYPlot {
 
 		sequenceList.add(sequenceOne);
 
-		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
+		PlotModel graphicTest = new PlotModel("PlotModel:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -490,9 +490,9 @@ public class InsaneXYPlot {
 
 	/**
 	 * Creates non linear.
-	 * @return XYPlot
+	 * @return PlotModel
 	 */
-	private static XYPlot nonLinear() {
+	private static PlotModel nonLinear() {
 		IPoint3d originX = new IPoint3d(0, 0);
 		IPoint3d endX = new IPoint3d(2, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
@@ -587,7 +587,7 @@ public class InsaneXYPlot {
 		sequenceList.add(sequenceSix);
 		sequenceList.add(sequenceSeven);
 
-		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
+		PlotModel graphicTest = new PlotModel("PlotModel:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 

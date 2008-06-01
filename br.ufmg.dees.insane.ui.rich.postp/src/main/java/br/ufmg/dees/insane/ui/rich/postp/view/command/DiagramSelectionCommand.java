@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.DiagramResultsSelectionDialog;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 
 /**
  * Command to set the element result dialog.
@@ -68,8 +69,10 @@ public class DiagramSelectionCommand implements Command {
 					String key = (String) (p.getValues()).keySet().toArray()[j];
 					// add the keys if only the keys wasn't add yet.
 					if (!this.checkKey(keys, key)) {
-						//System.out.println(key);
-						keys.add(key);
+						if (p.getValue(key) instanceof ISequence) {
+							keys.add(key);
+						}
+
 					}
 				}
 			}
@@ -104,13 +107,13 @@ public class DiagramSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void undo() {
-		
+
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void redo() {
-		
+
 	}
 
 	/**

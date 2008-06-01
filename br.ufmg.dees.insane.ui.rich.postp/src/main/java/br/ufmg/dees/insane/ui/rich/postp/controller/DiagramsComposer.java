@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.DiagramVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 
 /**
  * The class compose the element values.
@@ -83,21 +85,24 @@ public class DiagramsComposer implements Composable {
 	}
 
 	/**
-	 * The method compose the element values.
+	 * The method compose the diagrams.
 	 */
 	@SuppressWarnings("unchecked")
 	private void diagramCompose() {
 		diagramDraw = new ArrayList<Draw>();
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		Iterator<Face> it = faces.iterator();
-		
-		if (!diagramVisualizable.getKeyValue().equals("Deformed")) {
+		double maxAbsValue = findMaxAbsValue(diagramVisualizable.getKeyValue());
+		if (!diagramVisualizable.getKeyValue().equals("DeformedShape")) {
 			while (it.hasNext()) {
 				Face face = it.next();
 				Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
 				Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
-				DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) face.getValue(diagramVisualizable.getKeyValue()), vi.getCoords(), vf.getCoords(), this.view);
-				draw.setAngles((double[]) face.getValue("Angles"));
+				ISequence diagram = ((ISequence) face.getValue(diagramVisualizable.getKeyValue()));
+				DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
+				draw.setRepresents(diagram);
+				draw.setFactor(maxAbsValue);
+				draw.setRotationMatrix((IMatrix) face.getValue("RotationMatrix"));
 				diagramDraw.add(draw);
 			}
 		} else {
@@ -105,16 +110,48 @@ public class DiagramsComposer implements Composable {
 				Face face = it.next();
 				Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
 				Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
-				DeformedShapeDraw draw = new DeformedShapeDraw((ArrayList<IPoint3d>) face.getValue(diagramVisualizable.getKeyValue()), vi.getCoords(), vf.getCoords(), this.view);
-				draw.setAngles((double[]) face.getValue("Angles"));
+				ISequence deformedShape = ((ISequence) face.getValue(diagramVisualizable.getKeyValue()));
+				DeformedShapeDraw draw = new DeformedShapeDraw((ArrayList<IPoint3d>) deformedShape.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
+				draw.setRepresents(deformedShape);
+				draw.setFactor(maxAbsValue);
+				draw.setRotationMatrix((IMatrix) face.getValue("RotationMatrix"));
 				diagramDraw.add(draw);
 			}
 		}
-		
-		
+
 	}
-	
-	
+
+	/**
+	 * Find min and max of a specified diagram.
+	 * @param key The label of the value of the diagram.
+	 * @return the max and min values.
+	 */
+	private double findMaxAbsValue(String key) {
+		double maxAbsValue = 1.0;
+		double max = Math.abs(((ISequence) this.modelFemMesh.getFacesList().get(0).getValue(key)).getMax());
+		double min = Math.abs(((ISequence) this.modelFemMesh.getFacesList().get(0).getValue(key)).getMin());
+		Iterator<Face> it = this.modelFemMesh.getFacesList().iterator();
+		while (it.hasNext()) {
+			Face face = it.next();
+			double fmax = Math.abs(((ISequence) face.getValue(key)).getMax());
+			double fmin = Math.abs(((ISequence) face.getValue(key)).getMin());
+			if (fmax > max) {
+				max = fmax;
+			}
+			if (fmin < min) {
+				min = fmin;
+			}
+		}
+		if (max >= min) {
+			maxAbsValue = max;
+		}
+		if (min >= max) {
+			maxAbsValue = min;
+		}
+
+		return maxAbsValue;
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public void draw(Graphics2D g) {

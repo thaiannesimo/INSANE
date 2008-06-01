@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpFile;
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyplot.view.FileSave;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
@@ -133,7 +133,7 @@ public class OpenCommand implements Command {
 			}
 
 		} else if (objAux instanceof FileSave) {
-			XYPlot xyPlot = ((FileSave) objAux).getModel();
+			PlotModel xyPlot = ((FileSave) objAux).getModel();
 			XYPlotViewState state = ((FileSave) objAux).getState();
 			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
 			intFrame.validate();

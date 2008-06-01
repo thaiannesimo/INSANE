@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.xyplot.model.Axis;
+import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.xyplot.view.GridVisualizable;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 

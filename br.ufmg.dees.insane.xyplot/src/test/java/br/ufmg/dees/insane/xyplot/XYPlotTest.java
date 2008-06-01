@@ -30,9 +30,9 @@ import java.util.List;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.xyplot.model.Axis;
-import br.ufmg.dees.insane.xyplot.model.ISequence;
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.util.plotModel.Axis;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 
 /**
  * XYPlotTest.
@@ -55,7 +55,7 @@ public class XYPlotTest extends TestCase {
 	private IPoint3d pt7;
 	private ISequence sequenceOne;
 	private ISequence sequenceTwo;
-	private XYPlot graphicTest;
+	private PlotModel graphicTest;
 	private ArrayList<Axis> axisList;
 	private List<IPoint3d> pointsListOne;
 	private List<IPoint3d> pointsListTwo;
@@ -129,7 +129,7 @@ public class XYPlotTest extends TestCase {
 		sequenceList.add(sequenceTwo);
 
 		// creating graphical model
-		graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
+		graphicTest = new PlotModel("PlotModel:", "Examples", axisList, sequenceList);
 	}
 
 	/**
@@ -210,9 +210,9 @@ public class XYPlotTest extends TestCase {
 	}
 
 	/**
-	 * Tests XYPlot.
+	 * Tests PlotModel.
 	 */
-	public void testXYPlot() {
+	public void testPlotModel() {
 
 	}
 

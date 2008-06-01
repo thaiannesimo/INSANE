@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Flavio Fonseca, Roque Pitangueira
- * @since June 2004
+ * @author Samuel Penna, Roque Pitangueira
+ * @since March 2007
  */
 public class AxisDrawLocal extends Draw {
 

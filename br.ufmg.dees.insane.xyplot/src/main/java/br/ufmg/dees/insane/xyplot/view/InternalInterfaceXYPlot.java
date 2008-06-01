@@ -66,8 +66,8 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.PrintableGridCanvas;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyplot.controller.XYPlotController;
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
 import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsNewCommand;
 import br.ufmg.dees.insane.xyplot.view.command.CaptionCommand;
@@ -86,7 +86,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 
 	private final XYPlotView view = new XYPlotView(this);
 	private final InsaneProperties properties = new InsaneProperties();
-	private XYPlot model;
+	private PlotModel model;
 	private NumberFormat numberFormat;
 	private static Locale currentLocale;
 
@@ -195,7 +195,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	 * Sets the Model.
 	 * @param mdl The Model to be set.
 	 */
-	public void setModel(XYPlot mdl) {
+	public void setModel(PlotModel mdl) {
 		this.model = mdl;
 		for (int i = 0; i < mdl.getSequencesList().size(); i++) {
 			((XYPlotViewState) this.view.getViewState()).addSequenceState(new SequenceViewState());
@@ -339,7 +339,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public XYPlot getModel() {
+	public PlotModel getModel() {
 		return model;
 	}
 

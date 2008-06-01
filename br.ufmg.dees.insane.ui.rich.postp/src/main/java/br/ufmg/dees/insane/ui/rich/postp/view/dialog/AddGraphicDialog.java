@@ -60,9 +60,9 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.xyplot.model.Axis;
-import br.ufmg.dees.insane.xyplot.model.ISequence;
-import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.util.plotModel.Axis;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 
@@ -602,7 +602,7 @@ public class AddGraphicDialog extends JDialog {
 			axis.add(yy);
 
 			// Creating a XYPLot
-			XYPlot graphicTest = new XYPlot(postpModel.getLabel(), (yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
+			PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
 
 			InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
 			xyPlotIntFrame.validate();
@@ -666,7 +666,7 @@ public class AddGraphicDialog extends JDialog {
 		axis.add(yy);
 
 		// Creating a XYPLot
-		XYPlot graphicTest = new XYPlot(postpModel.getLabel(), (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
+		PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
 		InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
 		xyPlotIntFrame.validate();
 		xyPlotIntFrame.show();

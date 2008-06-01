@@ -40,9 +40,8 @@ import br.ufmg.dees.insane.util.scalarFunction.IValue;
 
 /**
  * This class makes a load line draw.
- * @author Penna, Samuel && Ferreira, Reginaldo
+ * @author Penna, Samuel
  * @since October 2007
- * @version 16/01/2008
  */
 public class ElementLineLoadDraw extends Draw {
 

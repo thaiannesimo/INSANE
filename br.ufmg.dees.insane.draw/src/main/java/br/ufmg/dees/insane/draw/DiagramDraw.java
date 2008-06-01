@@ -30,25 +30,18 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Locale;
 import java.util.Vector;
 
-import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * This class makes a load line draw.
- * @author Penna, Samuel && Ferreira, Reginaldo
- * @since October 2007
- * @version 16/01/2008
+ * @author Penna, Samuel
+ * @since May 2008
  */
 public class DiagramDraw extends Draw {
 
@@ -56,9 +49,11 @@ public class DiagramDraw extends Draw {
 	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 	private IPoint3d vi;
 	private IPoint3d vf;
-	private double[] angles = { 0, 0, 0 };
-	private double[] minMax;
-	private NumberFormat nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+	/** Factor used to compute the scale of this draw. */
+	private double factor;
+	private IMatrix rotationMatrix;
+	private int size = 25;
+	private double delta;
 
 	/**
 	 * @param points points
@@ -73,109 +68,69 @@ public class DiagramDraw extends Draw {
 		this.vi = vi;
 		this.vf = vf;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void draw(Graphics2D g) {
-
-		minMax = this.computeScaleFactor();
-		nf.setMaximumFractionDigits(3);
-		nf.setMinimumFractionDigits(3);
-
-		ArrayList<Point> pointsView = this.toLocal(points);
-
-		Point pi = this.transform(vi);
-		Point pf = this.transform(vf);
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
+		Point auxView2 = new Point(auxView.x + size, auxView.y + size);
+		IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
+		delta = aux2.distance(aux);
+		
+		ArrayList<Point> pointsView = this.toView(points);
+		IPoint3d pwi = new IPoint3d(vi.getX(), vi.getY(), vi.getZ());
+		IPoint3d pwf = new IPoint3d(vf.getX(), vf.getY(), vf.getZ());
+		Point pi = transform(pwi);
+		Point pf = transform(pwf);
 
 		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g.setColor(this.color);
-		
 		g.drawLine(pi.x, pi.y, pointsView.get(0).x, pointsView.get(0).y);
 		for (int i = 0; i < pointsView.size() - 1; i++) {
 			Point p1 = pointsView.get(i);
 			Point p2 = pointsView.get(i + 1);
 			g.drawLine(p1.x, p1.y, p2.x, p2.y);
-
 		}
 		g.drawLine(pointsView.get(pointsView.size() - 1).x, pointsView.get(pointsView.size() - 1).y, pf.x, pf.y);
 
 	}
-
-	/**
-	 * Translates.
-	 * 
-	 * @param p p
-	 * @return translated point
+	
+	/** Transforms a point from local to global coordinate system.
+	 * @param point A point in local coordinate system
+	 * @return The point in global coordinate system.
 	 */
-	protected IPoint3d translate(IPoint3d p) {
-		IPoint3d pt = new IPoint3d(p.getX() - this.vi.getX(), p.getY() - this.vi.getY(), p.getZ() - this.vi.getZ());
-		return pt;
+	public IPoint3d toGlobal(IPoint3d point) {
+		double scale = 1.0;
+		if (Math.abs(factor) > 0.00000000001) {
+			scale = delta / Math.abs(factor);
+		}
+		IPoint3d p = new IPoint3d(point.getX(), point.getY() * scale, point.getZ());
+		IVector pVector = p.toVector();
+		IPoint3d initialNode = new IPoint3d(vi);
+		IMatrix rot = new IMatrix(this.getRotationMatrix());
+		rot.transpose();
+		IVector temp = new IVector(pVector.getSize()); 
+		temp.mul(rot, pVector);
+		IVector ini = initialNode.toVector();
+		temp.add(ini);
+		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
 	}
-
+	
 	/**
-	 * Translates back.
-	 * 
-	 * @param p p
-	 * @return back translated point
-	 */
-	protected IPoint3d translateBack(IPoint3d p) {
-		IPoint3d pt = new IPoint3d(p.getX() + this.vi.getX(), p.getY() + this.vi.getY(), p.getZ() + this.vi.getZ());
-		return pt;
-	}
-
-	/**
-	 * Rotates.
-	 * 
-	 * @param p3d p3d
-	 * @return rotated point
-	 */
-	protected IPoint3d rotate(IPoint3d p3d) {
-		GeometricTransformation trans = new GeometricTransformation();
-		trans.addTransformation(new RotationInX(angles[0] * 180 / Math.PI));
-		trans.addTransformation(new RotationInY(angles[1] * 180 / Math.PI));
-		trans.addTransformation(new RotationInZ(angles[2] * 180 / Math.PI));
-
-		IMatrix m = trans.getMatrix();
-		IMatrix pt = new IMatrix(1, 4);
-		pt.setElement(0, 0, p3d.getX());
-		pt.setElement(0, 1, p3d.getY());
-		pt.setElement(0, 2, p3d.getZ());
-		pt.setElement(0, 3, 1);
-		pt.mul(m);
-		double x = pt.getElement(0, 0);
-		double y = pt.getElement(0, 1);
-		double z = pt.getElement(0, 2);
-		IPoint3d p = new IPoint3d(x, y, z);
-
-		return p;
-	}
-
-	/**
-	 * To local.
-	 * 
+	 * To view.
 	 * @param points points.
 	 * @return to local points
 	 */
-	protected ArrayList<Point> toLocal(ArrayList<IPoint3d> points) {
+	protected ArrayList<Point> toView(ArrayList<IPoint3d> points) {
 		ArrayList<Point> pointsView = new ArrayList<Point>();
 		for (int i = 0; i < points.size(); i++) {
-			IPoint3d p = points.get(i);
-			//p = translate(p);
-			//p = rotate(p);
-			//p = translateBack(p);
+			IPoint3d p = toGlobal(points.get(i));
 			pointsView.add(this.transform(p));
 		}
 		return pointsView;
 	}
-
-	/**
-	 * Computes scale factor.
-	 * @return scale factor
-	 */
-	private double[] computeScaleFactor() {
-		return null;
-	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public Rectangle getBounds() {
@@ -189,19 +144,35 @@ public class DiagramDraw extends Draw {
 	}
 
 	/**
-	 * Returns angles.
-	 * @return angles
+	 * The method return the rotationMatrix.
+	 * @return the rotationMatrix.
 	 */
-	public double[] getAngles() {
-		return angles;
+	public IMatrix getRotationMatrix() {
+		return rotationMatrix;
 	}
 
 	/**
-	 * Sets angles.
-	 * @param angles angles
+	 * Set the rotationMatrix to rotationMatrix. 
+	 * @param rotationMatrix the rotationMatrix to set
 	 */
-	public void setAngles(double[] angles) {
-		this.angles = angles;
+	public void setRotationMatrix(IMatrix rotationMatrix) {
+		this.rotationMatrix = rotationMatrix;
+	}
+
+	/**
+	 * The method return the factor.
+	 * @return the factor.
+	 */
+	public double getFactor() {
+		return factor;
+	}
+
+	/**
+	 * Set the factor to factor. 
+	 * @param factor the factor to set
+	 */
+	public void setFactor(double factor) {
+		this.factor = factor;
 	}
 
 }

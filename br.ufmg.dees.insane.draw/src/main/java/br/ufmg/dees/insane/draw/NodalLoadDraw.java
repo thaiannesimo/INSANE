@@ -963,8 +963,7 @@ public abstract class NodalLoadDraw extends Draw {
 		int xc, yc;
 
 		g2.setColor(this.getLabelColor());
-		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
-				.getLabelSize()));
+		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
 
 		if (this.getAngle() == 0) {
 			FontMetrics metrics = g2.getFontMetrics();
@@ -977,9 +976,7 @@ public abstract class NodalLoadDraw extends Draw {
 		}
 
 		AffineTransform saved = g2.getTransform();
-		AffineTransform rotate = AffineTransform.getRotateInstance(this
-				.getLabelAngle()
-				* -1, x, y);
+		AffineTransform rotate = AffineTransform.getRotateInstance(this.getLabelAngle() * -1, x, y);
 		g2.transform(rotate);
 		g2.drawString(this.getLabel(), xc, yc);
 		g2.setTransform(saved);
@@ -988,14 +985,12 @@ public abstract class NodalLoadDraw extends Draw {
 			NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
 			nf.setMaximumFractionDigits(2);
 			nf.setMinimumFractionDigits(2);
-			String coords = " (" + nf.format(vo.getX()) + ","
-			+ nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
+			String coords = " (" + nf.format(vo.getX()) + "," + nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
 			FontMetrics metrics = g2.getFontMetrics();
 			int txtWidth = metrics.stringWidth(coords);
 			int xc2 = x - (txtWidth / 2);
 			int yc2 = y + 15;
-			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
-					.getCoordsSize()));
+			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getCoordsSize()));
 			g2.drawString(coords, xc2, yc2);
 		}
 	}

@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.XYPlotSequenceDraw;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.xyplot.model.ISequence;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.xyplot.view.SequenceViewState;
 import br.ufmg.dees.insane.xyplot.view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;

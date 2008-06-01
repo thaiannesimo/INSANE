@@ -38,8 +38,6 @@ import br.ufmg.dees.insane.util.scalarFunction.IValue;
 /**
  * @author Samuel Penna
  * @since October 2007
- * 
- * Changed at 11/01/2008 by Reginaldo (see draw.setLoadColor() )
  */
 public class ElementLoadDraw extends Draw {
 
