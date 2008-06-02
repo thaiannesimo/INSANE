@@ -169,7 +169,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMnuInquiry", "Inquiry"},
 		{"uiDistance", "Verify distance between vertices"},
 		{"uiSelectElement", "Information about the selected object"},
-		{"uiPlanarSubdivision", "List the model's data structure..."},
+		{"uiPlanarSubdivision", "List the model's data..."},
 
 		//Menu Window
 		{"uiMnuWindow", "Window"},
