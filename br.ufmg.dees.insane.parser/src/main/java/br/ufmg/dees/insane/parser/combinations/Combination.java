@@ -240,12 +240,6 @@ public abstract class Combination {
 	public abstract String toString();
 
 	/**
-	 * Returns a string that describes this combination.
-	 * @return A string that describes this combination
-	 */
-	public abstract String getDescription();
-
-	/**
 	 * @return the oneDimensionalAnalysisModel
 	 */
 	public AnalysisModel getOneDimensionalAnalysisModel() {

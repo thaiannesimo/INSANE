@@ -886,7 +886,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 				
 				double xR = xA + dX / 2.0;
 				double xT = xA + (2.0 / 3.0) * dX;
-				my += pointForceA.getDoublePointValue(5) * dX * (x - xR);
+				my += pointForceA.getDoublePointValue(2) * dX * (x - xR);
 				my += dfz * dX / 2.0 * (x - xT);
 				mz -= pointForceA.getDoublePointValue(1) * dX * (x - xR);
 				mz -= dfy * dX / 2.0 * (x - xT);
@@ -898,8 +898,8 @@ public class SpaceFrame extends FrameElmAnalysis {
 		f.setElement(1, fy);
 		f.setElement(2, fz);
 		f.setElement(3, mx);
-		f.setElement(4, my);
-		f.setElement(5, mz);
+		f.setElement(4, -my);
+		f.setElement(5, -mz);
 		f.scale(-1.0);
 		return f;
 	}
@@ -910,14 +910,14 @@ public class SpaceFrame extends FrameElmAnalysis {
 		//forces at section A
 		double fxA = fa.getDoublePointValue(0);
 		double mxA = fa.getDoublePointValue(3);
-		double myA = fa.getDoublePointValue(4);
-		double mzA = fa.getDoublePointValue(5);
+		double myA = -fa.getDoublePointValue(4);
+		double mzA = -fa.getDoublePointValue(5);
 		
 		//forces at section B
-		double fxB = fa.getDoublePointValue(0);
-		double mxB = fa.getDoublePointValue(3);
-		double myB = fa.getDoublePointValue(4);
-		double mzB = fa.getDoublePointValue(5);
+		double fxB = fb.getDoublePointValue(0);
+		double mxB = fb.getDoublePointValue(3);
+		double myB = -fb.getDoublePointValue(4);
+		double mzB = -fb.getDoublePointValue(5);
 		
 		//displacements at section A
 		double dxA = da.getDoublePointValue(0);
@@ -938,7 +938,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 	    //incremental displacements
 		double dDx = ((fxA + fxB) / (2.0 * e * a)) * dx;
 		double dDy = (rzA + ((2 * mzA + mzB) * dx) / (6 * e * iz)) * dx;
-		double dDz = (ryA + ((2 * myA + myB) * dx) / (6 * e * iy)) * dx;
+		double dDz = -1.0 * (ryA + ((2 * myA + myB) * dx) / (6 * e * iy)) * dx;
 		double dRx = ((mxA + mxB) / (2.0 * g * ix)) * dx;
 		double dRy = ((myA + myB) / (2.0 * e * iy)) * dx;
 		double dRz = ((mzA + mzB) / (2.0 * e * iz)) * dx;

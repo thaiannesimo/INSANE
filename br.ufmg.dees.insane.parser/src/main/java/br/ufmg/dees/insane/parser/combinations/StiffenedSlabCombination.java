@@ -49,12 +49,6 @@ public final class StiffenedSlabCombination extends Combination {
 	
 	/** {@inheritDoc} */
 	@Override
-	public String getDescription() {
-		return "A combination of Plane Stress with Plane Frame";
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public String toString() {
 		return "Stiffned Slab";
 	}

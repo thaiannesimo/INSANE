@@ -687,7 +687,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		double fxA = fa.getDoublePointValue(0);
 		
 		//forces at section B
-		double fxB = fa.getDoublePointValue(0);
+		double fxB = fb.getDoublePointValue(0);
 		
 		//displacements at section A
 		double dxA = da.getDoublePointValue(0);

@@ -534,7 +534,7 @@ public class Grid extends FrameElmAnalysis {
 		IVector f = new IVector(3);
 		f.setElement(0, fy);
 		f.setElement(1, mx);
-		f.setElement(2, mz);
+		f.setElement(2, -mz);
 		f.scale(-1.0);
 		return f;
 	}
@@ -544,11 +544,11 @@ public class Grid extends FrameElmAnalysis {
 	public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
 		//forces at section A
 		double mxA = fa.getDoublePointValue(1);
-		double mzA = fa.getDoublePointValue(2);
+		double mzA = -fa.getDoublePointValue(2);
 		
 		//forces at section B
-		double mxB = fa.getDoublePointValue(1);
-		double mzB = fa.getDoublePointValue(2);
+		double mxB = fb.getDoublePointValue(1);
+		double mzB = -fb.getDoublePointValue(2);
 		
 		//displacements at section A
 		double dyA = da.getDoublePointValue(0);

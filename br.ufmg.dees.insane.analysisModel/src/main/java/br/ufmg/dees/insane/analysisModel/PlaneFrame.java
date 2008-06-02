@@ -635,7 +635,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		IVector f = new IVector(3);
 		f.setElement(0, fx);
 		f.setElement(1, fy);
-		f.setElement(2, mz);
+		f.setElement(2, -mz);
 		f.scale(-1.0);
 		return f;
 	}
@@ -645,11 +645,11 @@ public class PlaneFrame extends FrameElmAnalysis {
 	public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
 		//forces at section A
 		double fxA = fa.getDoublePointValue(0);
-		double mzA = fa.getDoublePointValue(2);
+		double mzA = -fa.getDoublePointValue(2);
 		
 		//forces at section B
-		double fxB = fa.getDoublePointValue(0);
-		double mzB = fa.getDoublePointValue(2);
+		double fxB = fb.getDoublePointValue(0);
+		double mzB = -fb.getDoublePointValue(2);
 		
 		//displacements at section A
 		double dxA = da.getDoublePointValue(0);

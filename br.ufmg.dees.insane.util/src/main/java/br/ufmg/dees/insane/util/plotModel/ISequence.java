@@ -46,10 +46,7 @@ public class ISequence implements Serializable {
 	private List<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 	
 	/** An ArrayList containing all Points of this Sequence. */
-	private List<IPoint3d> xList = new ArrayList<IPoint3d>();
-	
-	/** An ArrayList containing all Points of this Sequence. */
-	private List<IPoint3d> yList = new ArrayList<IPoint3d>();
+	private List<IPoint3d> deltaList = new ArrayList<IPoint3d>();
 
 	/** The max value of this sequence. */
 	private double max;
@@ -281,35 +278,19 @@ public class ISequence implements Serializable {
 	}
 
 	/**
-	 * The method return the xList.
-	 * @return the xList.
+	 * @return the deltaList
 	 */
-	public List<IPoint3d> getXList() {
-		return xList;
+	public List<IPoint3d> getDeltaList() {
+		return deltaList;
 	}
 
 	/**
-	 * Set the list to xList. 
-	 * @param list the xList to set
+	 * @param deltaList the deltaList to set
 	 */
-	public void setXList(List<IPoint3d> list) {
-		xList = list;
+	public void setDeltaList(List<IPoint3d> deltaList) {
+		this.deltaList = deltaList;
 	}
 
-	/**
-	 * The method return the yList.
-	 * @return the yList.
-	 */
-	public List<IPoint3d> getYList() {
-		return yList;
-	}
-
-	/**
-	 * Set the list to yList. 
-	 * @param list the yList to set
-	 */
-	public void setYList(List<IPoint3d> list) {
-		yList = list;
-	}
+	
 
 }

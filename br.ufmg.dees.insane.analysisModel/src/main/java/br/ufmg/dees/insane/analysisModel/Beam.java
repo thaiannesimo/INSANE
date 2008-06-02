@@ -423,7 +423,7 @@ public class Beam extends FrameElmAnalysis {
 		
 		IVector f = new IVector(2);
 		f.setElement(0, fy);
-		f.setElement(1, mz);
+		f.setElement(1, -mz);
 		f.scale(-1.0);
 		return f;
 	}
@@ -432,10 +432,10 @@ public class Beam extends FrameElmAnalysis {
 	@Override
 	public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
 		//forces at section A
-		double mzA = fa.getDoublePointValue(1);
+		double mzA = -fa.getDoublePointValue(1);
 		
 		//forces at section B
-		double mzB = fa.getDoublePointValue(1);
+		double mzB = -fb.getDoublePointValue(1);
 		
 		//displacements at section A
 		double dyA = da.getDoublePointValue(0);

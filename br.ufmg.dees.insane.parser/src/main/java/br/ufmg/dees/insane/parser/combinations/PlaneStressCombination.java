@@ -46,12 +46,6 @@ public final class PlaneStressCombination extends Combination {
 
 	/** {@inheritDoc} */
 	@Override
-	public String getDescription() {
-		return "Plane Stress Analysis";
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public String toString() {
 		return "Plane Stress";
 	}
