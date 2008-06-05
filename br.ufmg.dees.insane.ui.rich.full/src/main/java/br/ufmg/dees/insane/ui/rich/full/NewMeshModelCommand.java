@@ -33,8 +33,10 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
@@ -100,7 +102,8 @@ public class NewMeshModelCommand implements Command {
 		// Getting the GeoDataStructure. 
 		GeoPrepModel geoModel = ((InternalInterfaceGeo) intFrame).getModel();
 		HalfEdgeDataStructure geoDataStructure = geoModel.getDataStructure();
-
+		
+		
 		// Verifying if exist edges in the GeoDataStructure that represents a circle.
 		ArrayList<Curve> circleList = new ArrayList<Curve>();
 		LinkedList<Edge> edgeList = geoDataStructure.getEdgesList();
@@ -153,6 +156,19 @@ public class NewMeshModelCommand implements Command {
 				newIntFrame.setMeshModel(meshModel);
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
 				newIntFrame.setName("v1");
+				
+				// Getting the geoViewState and setting the mesh visualizables
+				IView geoView = intFrame.getView();
+				IView meshView = newIntFrame.getView();
+				ViewState geoViewState =  geoView.getViewState();
+				ViewState meshViewState = meshView.getViewState();
+				
+				newIntFrame.getView().getDrawingArea().setBackground(geoView.getDrawingArea().getBackground());
+				newIntFrame.getView().getDrawingArea().setGridColor(geoView.getDrawingArea().getGridColor());
+				
+				meshViewState.getVertexVisualizable().setColor(geoViewState.getVertexVisualizable().getColor());
+				meshViewState.getEdgeVisualizable().setColor(geoViewState.getEdgeVisualizable().getColor());
+				meshViewState.getFaceVisualizable().setColor(geoViewState.getFaceVisualizable().getColor());
 				
 				// Adding the observer and the internal frame.
 				meshModel.addObserver(newIntFrame);

@@ -273,6 +273,7 @@ public class EdgesComposer implements Composable {
 			drawLine.setLabelOn(false);
 			drawLine.setColor(this.edgeViewState.getColor());
 			drawLine.setWidth(this.edgeViewState.getWidth());
+			drawLine.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawLine.draw(g);
 			if (view.getController().getSelection().contains(drawLine.getRepresents())) {
 				drawLine.setSelected(true);
@@ -350,6 +351,7 @@ public class EdgesComposer implements Composable {
 			drawQuad.setLabelOn(false);
 			drawQuad.setColor(this.edgeViewState.getColor());
 			drawQuad.setWidth(this.edgeViewState.getWidth());
+			drawQuad.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawQuad.draw(g);
 			if (view.getController().getSelection().contains(drawQuad.getRepresents())) {
 				drawQuad.setSelected(true);
@@ -393,6 +395,7 @@ public class EdgesComposer implements Composable {
 			drawCubic.setLabelOn(false);
 			drawCubic.setColor(this.edgeViewState.getColor());
 			drawCubic.setWidth(this.edgeViewState.getWidth());
+			drawCubic.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawCubic.draw(g);
 			if (view.getController().getSelection().contains(drawCubic.getRepresents())) {
 				drawCubic.setSelected(true);
@@ -434,6 +437,7 @@ public class EdgesComposer implements Composable {
 			drawCircle.setLabelOn(false);
 			drawCircle.setColor(this.edgeViewState.getColor());
 			drawCircle.setWidth(this.edgeViewState.getWidth());
+			drawCircle.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawCircle.draw(g);
 			if (view.getController().getSelection().contains(drawCircle.getRepresents())) {
 				drawCircle.setSelected(true);
@@ -473,6 +477,7 @@ public class EdgesComposer implements Composable {
 			drawArc.setLabelOn(false);
 			drawArc.setColor(this.edgeViewState.getColor());
 			drawArc.setWidth(this.edgeViewState.getWidth());
+			drawArc.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawArc.draw(g);
 			if (view.getController().getSelection().contains(drawArc.getRepresents())) {
 				drawArc.setSelected(true);
@@ -505,6 +510,7 @@ public class EdgesComposer implements Composable {
 			while (ctr.hasNext()) {
 				MarkDraw markCtrl = (MarkDraw) ctr.next();
 				markCtrl.setMarkColor(vertexViewState.getCtrlPtsColor());
+				markCtrl.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				markCtrl.draw(g);
 			}
 		}
@@ -529,21 +535,25 @@ public class EdgesComposer implements Composable {
 				QuadCurveDraw cdr = (QuadCurveDraw) curveDraw;
 				cdr.setColor(color);
 				cdr.setWidth(width);
+				cdr.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				cdr.draw(g);
 			} else if (curveDraw instanceof CubicCurveDraw) {
 				CubicCurveDraw cdr = (CubicCurveDraw) curveDraw;
 				cdr.setColor(color);
 				cdr.setWidth(width);
+				cdr.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				cdr.draw(g);
 			} else if (curveDraw instanceof CircleDraw) {
 				CircleDraw cdr = (CircleDraw) curveDraw;
 				cdr.setColor(color);
 				cdr.setWidth(width);
+				cdr.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				cdr.draw(g);
 			} else if (curveDraw instanceof ArcDraw) {
 				ArcDraw cdr = (ArcDraw) curveDraw;
 				cdr.setColor(color);
 				cdr.setWidth(width);
+				cdr.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				cdr.draw(g);
 			}
 		}

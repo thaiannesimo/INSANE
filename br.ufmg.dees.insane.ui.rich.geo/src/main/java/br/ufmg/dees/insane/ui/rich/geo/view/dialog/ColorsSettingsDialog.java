@@ -1,9 +1,28 @@
-/**
- * Criado em 14/07/2005
- * Revisado em 20/04/2007
- * @author Reginaldo Lopes Ferreira
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.geo.view.dialog;
 
 import java.awt.BorderLayout;
@@ -49,14 +68,17 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 	private final ResourceBundle bundle;
 	private final PrepViewState state;
 	private final String dlgColorTitle;
-	private JButton btn_ColorV, btn_ColorE, btn_ColorF, btn_ColorFid, btn_ColorGrid, 
-	                btn_ColorDA, btn_ColorCtrl;
+	private JButton btnColorV, btnColorE, btnColorF, btnColorFid, btnColorGrid, 
+	                btnColorDA, btnColorCtrl, btnColorSelect;
 
-	// -----------------------------------------------------------------------------
-	// Construtor
-	// -----------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
+// Construtor
+// -----------------------------------------------------------------------------
 
-	/** The default Constructor. */
+	/**
+	 * Default constructor.
+	 * @param parent The JInternalFrame
+	 */
 	public ColorsSettingsDialog(JInternalFrame parent) {
 		this.intFrame = (InternalInterfaceGeo) parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
@@ -67,7 +89,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 
 		initialize();
 
-		this.setDimensionComponent(this, new Dimension(280, 325));
+		this.setDimensionComponent(this, new Dimension(280, 355));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		this.setVisible(true);
@@ -89,90 +111,104 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 
 		Dimension dimBtnColors = new Dimension(100, 25);
 
-		btn_ColorV = new JButton();
-		btn_ColorV.setBackground(state.getVertexVisualizable().getColor());
-		this.setDimensionComponent(btn_ColorV, dimBtnColors);
-		btn_ColorV.addActionListener(new ActionListener() {
+		btnColorV = new JButton();
+		btnColorV.setBackground(state.getVertexVisualizable().getColor());
+		this.setDimensionComponent(btnColorV, dimBtnColors);
+		btnColorV.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btn_ColorV.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorV.getBackground()));
-				state.getVertexVisualizable().setColor(btn_ColorV.getBackground());
-				state.getVertexVisualizable().setLabelColor(btn_ColorV.getBackground());
+				btnColorV.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorV.getBackground()));
+				state.getVertexVisualizable().setColor(btnColorV.getBackground());
+				state.getVertexVisualizable().setLabelColor(btnColorV.getBackground());
 				intFrame.getView().getDrawingArea().repaint();
 				setVisible(true);
 			}
 		});
 
-		btn_ColorCtrl = new JButton();
-		btn_ColorCtrl.setBackground(state.getVertexVisualizable().getCtrlPtsColor());
-		this.setDimensionComponent(btn_ColorCtrl, dimBtnColors);
-		btn_ColorCtrl.addActionListener(new ActionListener() {
+		btnColorCtrl = new JButton();
+		btnColorCtrl.setBackground(state.getVertexVisualizable().getCtrlPtsColor());
+		this.setDimensionComponent(btnColorCtrl, dimBtnColors);
+		btnColorCtrl.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btn_ColorCtrl.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorCtrl.getBackground()));
-				state.getVertexVisualizable().setCtrlPtsColor(btn_ColorCtrl.getBackground());
+				btnColorCtrl.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorCtrl.getBackground()));
+				state.getVertexVisualizable().setCtrlPtsColor(btnColorCtrl.getBackground());
 				intFrame.getView().getDrawingArea().repaint();
 				setVisible(true);
 			}
 		});
 
-		btn_ColorE = new JButton();
-		btn_ColorE.setBackground(state.getEdgeVisualizable().getColor());
-		this.setDimensionComponent(btn_ColorE, dimBtnColors);
-		btn_ColorE.addActionListener(new ActionListener() {
+		btnColorE = new JButton();
+		btnColorE.setBackground(state.getEdgeVisualizable().getColor());
+		this.setDimensionComponent(btnColorE, dimBtnColors);
+		btnColorE.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btn_ColorE.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorE.getBackground()));
-				state.getEdgeVisualizable().setColor(btn_ColorE.getBackground());
-				state.getEdgeVisualizable().setLabelColor(btn_ColorE.getBackground());
+				btnColorE.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorE.getBackground()));
+				state.getEdgeVisualizable().setColor(btnColorE.getBackground());
+				state.getEdgeVisualizable().setLabelColor(btnColorE.getBackground());
 				intFrame.getController().compose();
 				intFrame.getView().getDrawingArea().repaint();
 				setVisible(true);
 			}
 		});
 
-		btn_ColorF = new JButton();
-		btn_ColorF.setBackground(state.getFaceVisualizable().getColor());
-		this.setDimensionComponent(btn_ColorF, dimBtnColors);
-		btn_ColorF.addActionListener(new ActionListener() {
+		btnColorF = new JButton();
+		btnColorF.setBackground(state.getFaceVisualizable().getColor());
+		this.setDimensionComponent(btnColorF, dimBtnColors);
+		btnColorF.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btn_ColorF.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorF.getBackground()));
-				state.getFaceVisualizable().setColor(btn_ColorF.getBackground());
+				btnColorF.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorF.getBackground()));
+				state.getFaceVisualizable().setColor(btnColorF.getBackground());
 				intFrame.getView().getDrawingArea().repaint();
 				setVisible(true);
 			}
 		});
 
-		btn_ColorFid = new JButton();
-		btn_ColorFid.setBackground(state.getFaceVisualizable().getLabelColor());
-		this.setDimensionComponent(btn_ColorFid, dimBtnColors);
-		btn_ColorFid.addActionListener(new ActionListener() {
+		btnColorFid = new JButton();
+		btnColorFid.setBackground(state.getFaceVisualizable().getLabelColor());
+		this.setDimensionComponent(btnColorFid, dimBtnColors);
+		btnColorFid.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btn_ColorFid.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorFid.getBackground()));
-				state.getFaceVisualizable().setLabelColor(btn_ColorFid.getBackground());
+				btnColorFid.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorFid.getBackground()));
+				state.getFaceVisualizable().setLabelColor(btnColorFid.getBackground());
+				intFrame.getView().getDrawingArea().repaint();
+				setVisible(true);
+			}
+		});
+		
+		
+		btnColorSelect = new JButton();
+		btnColorSelect.setBackground(state.getGeneralVisualizable().getSelectColor());
+		this.setDimensionComponent(btnColorSelect, dimBtnColors);
+		btnColorSelect.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorSelect.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorSelect.getBackground()));
+				state.getGeneralVisualizable().setSelectColor(btnColorSelect.getBackground());
+				intFrame.getView().getDrawingArea().repaint();
+				setVisible(true);
+			}
+		});
+		
+		
+		btnColorDA = new JButton();
+		btnColorDA.setBackground(state.getBgcolor());
+		this.setDimensionComponent(btnColorDA, dimBtnColors);
+		btnColorDA.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorDA.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorDA.getBackground()));
+				state.setBgcolor(btnColorDA.getBackground());
+				intFrame.getView().getDrawingArea().setBackground(btnColorDA.getBackground());
 				intFrame.getView().getDrawingArea().repaint();
 				setVisible(true);
 			}
 		});
 
-		btn_ColorDA = new JButton();
-		btn_ColorDA.setBackground(state.getBgcolor());
-		this.setDimensionComponent(btn_ColorDA, dimBtnColors);
-		btn_ColorDA.addActionListener(new ActionListener() {
+		btnColorGrid = new JButton();
+		btnColorGrid.setBackground(state.getGridColor());
+		this.setDimensionComponent(btnColorGrid, dimBtnColors);
+		btnColorGrid.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btn_ColorDA.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorDA.getBackground()));
-				state.setBgcolor(btn_ColorDA.getBackground());
-				intFrame.getView().getDrawingArea().setBackground(btn_ColorDA.getBackground());
-				intFrame.getView().getDrawingArea().repaint();
-				setVisible(true);
-			}
-		});
-
-		btn_ColorGrid = new JButton();
-		btn_ColorGrid.setBackground(state.getGridColor());
-		this.setDimensionComponent(btn_ColorGrid, dimBtnColors);
-		btn_ColorGrid.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				btn_ColorGrid.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorGrid.getBackground()));
-				state.setGridColor(btn_ColorGrid.getBackground());
-				intFrame.getView().getDrawingArea().setGridColor(btn_ColorGrid.getBackground());
+				btnColorGrid.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorGrid.getBackground()));
+				state.setGridColor(btnColorGrid.getBackground());
+				intFrame.getView().getDrawingArea().setGridColor(btnColorGrid.getBackground());
 				intFrame.getView().getDrawingArea().repaint();
 				setVisible(true);
 			}
@@ -182,35 +218,38 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		// panel ScaleFactor
 		JPanel panelColors = new JPanel();
 		panelColors.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgColors_msg3")));
-		panelColors.setLayout(new GridLayout(7, 2, 0, 5));
-		this.setDimensionComponent(panelColors, new Dimension(305, 250));
+		panelColors.setLayout(new GridLayout(8, 2, 0, 5));
+		this.setDimensionComponent(panelColors, new Dimension(305, 280));
 
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg4")));
-		panelColors.add(btn_ColorV);
+		panelColors.add(btnColorV);
 
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg5")));
-		panelColors.add(btn_ColorCtrl);
+		panelColors.add(btnColorCtrl);
 
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg6")));
-		panelColors.add(btn_ColorE);
+		panelColors.add(btnColorE);
 
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg7")));
-		panelColors.add(btn_ColorF);
+		panelColors.add(btnColorF);
 
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg8")));
-		panelColors.add(btn_ColorFid);
+		panelColors.add(btnColorFid);
 
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg9")));
-		panelColors.add(btn_ColorDA);
+		panelColors.add(btnColorDA);
 
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg10")));
-		panelColors.add(btn_ColorGrid);
+		panelColors.add(btnColorGrid);
+		
+		panelColors.add(new JLabel(bundle.getString("dlgColors_msg11")));
+		panelColors.add(btnColorSelect);
 
 		// ----------------------------------------------------------------------
 		// panelNorth
 		JPanel panelNorth = new JPanel();
 		panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelNorth, new Dimension(305, 250));
+		this.setDimensionComponent(panelNorth, new Dimension(305, 280));
 		panelNorth.add(panelColors);
 
 		// ----------------------------------------------------------------------
@@ -232,7 +271,11 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 
 	// ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -242,7 +285,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 
 	// ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnClose) {
@@ -252,4 +295,3 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 
 	// ****************************************************************************
 } // end
-

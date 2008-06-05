@@ -70,7 +70,10 @@ public class DrawRegionCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** The defalut Constructor */
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo
+	 */
 	public DrawRegionCommand(InternalInterfaceGeo parent) {
 		this.intFrame = parent;
 	}
@@ -228,7 +231,10 @@ public class DrawRegionCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Gets the half-edges that form the face's loop. */
+	/** 
+	 * Gets the half-edges that form the face's loop. 
+	 * @return heList
+	 */
 	private LinkedList<HalfEdge> getHalfEdgeList() {
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
@@ -294,7 +300,10 @@ public class DrawRegionCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Prints in the desktop text area the half-edges of a face. */
+	/** 
+	 * Prints in the desktop text area the half-edges of a face.
+	 * @param heList The LinkedList
+	 */
 	private void printFaceHalfEdge(LinkedList<HalfEdge> heList) {
 		HalfEdge he;
 		String msg = "Face " + face.getId() + "  [  ";
@@ -324,7 +333,9 @@ public class DrawRegionCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** It prints a message in a desktop text area and in a message dialog. */
+	/** It prints a message in a desktop text area and in a message dialog.
+	 * @param msg The String
+	 */
 	private void printMessage(String msg) {
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(msg);
 		JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
@@ -352,8 +363,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Clone this command. */
-	@Override
+	/** {@inheritDoc} */
 	public Object clone() {
 		try {
 			DrawRegionCommand cmd = (DrawRegionCommand) super.clone();

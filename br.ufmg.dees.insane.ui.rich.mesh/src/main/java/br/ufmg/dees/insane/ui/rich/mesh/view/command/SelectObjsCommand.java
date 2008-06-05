@@ -32,94 +32,86 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /**
- * This class is an implementation of Command interface.
- * Its "execute" method gets the current point of DrawingArea
- * and calls the "select" method of Controller.
- *
- * It does exists to be set as a command of the DrawingArea to do
- * selection on runtime.
- *
- * <br>Example:<br>
+ * This class is an implementation of Command interface. Its "execute" method
+ * gets the current point of DrawingArea and calls the "select" method of
+ * Controller. It does exists to be set as a command of the DrawingArea to do
+ * selection on runtime. <br>
+ * Example:<br>
+ * 
  * <pre>
  * SelectCommand selectCmd = new SelectCommandCommand(parent);
  * drawingArea.setClickedCommand(selectCmd);
  *</pre>
- *
- * @author Fonseca, Flavio & Pitangueira, Roque
- * & Penna, Samuel  & Ferreira, Reginaldo
- * @see    DrawingArea#getViewPoint
+ * 
+ * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel & Ferreira,
+ * Reginaldo
+ * @see DrawingArea#getViewPoint
  */
 public class SelectObjsCommand implements Command {
-    
-    private InternalInterfaceMesh intFrame;
-    private InsaneInterface frame;
-    private MeshPrepController controller;
-    
-//*****************************************************************************
-	
-    /**
-     * Creates new SelectCommand and gets the
-     * DrawingArea from parent.
-     *
-     * @param   parent The parent JFrame
-     * @see    Interface#getDrawing
-     */
-    public SelectObjsCommand(InternalInterfaceMesh parent) {
-        this.intFrame = parent;
-    }
-	
-    /**
-     * Gets the DrawingArea current view point and calls
-     * the "select" method on Controller.
-     * Repaints drawing in order to color selection.
-     *
-     * @see    Interface#getController
-     */
-    public void execute() {
-        try {
-        	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        	frame = (InsaneInterface) intFrame.getOwner();       	
-        	controller = this.intFrame.getController();    	
-            Point p = intFrame.getView().getDrawingArea().getViewPoint();
-            controller.select(p);
-            
+
+	private InternalInterfaceMesh	intFrame;
+	private InsaneInterface			frame;
+	private MeshPrepController		controller;
+
+// *****************************************************************************
+
+	/**
+	 * Creates new SelectCommand and gets the DrawingArea from parent.
+	 * @param parent The parent JFrame
+	 * @see Interface#getDrawing
+	 */
+	public SelectObjsCommand(InternalInterfaceMesh parent) {
+		this.intFrame = parent;
+	}
+
+	/**
+	 * Gets the DrawingArea current view point and calls the "select" method on
+	 * Controller. Repaints drawing in order to color selection.
+	 * @see Interface#getController
+	 */
+	public void execute() {
+		try {
+			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+			frame = (InsaneInterface) intFrame.getOwner();
+			controller = this.intFrame.getController();
+			Point p = intFrame.getView().getDrawingArea().getViewPoint();
+			controller.select(p);
+
 			// {"cmdSelect_msg36", "[ Right Button = Remove selection. ]"},
-			// {"cmdSelect_msg13", "Select objects:  "},
+			// {"cmdSelect_msg13", "Select objects: "},
 			// {"cmdSelect_msg14", " selected)"},
-            String msg = controller.getSelection().size() + bundle.getString("cmdSelect_msg14");
-            
-            frame.getStatusBar().addText(bundle.getString("cmdSelect_msg13") + msg + "  " + bundle.getString("cmdSelect_msg36"));
-            
-            intFrame.getView().getDrawingArea().repaint();
-        } catch (Exception e) {
-            Toolkit.getDefaultToolkit().beep();
-            System.out.print(e.toString());
-            JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {	
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {
-    }
-    
-//*****************************************************************************
+			String msg = controller.getSelection().size() + bundle.getString("cmdSelect_msg14");
+
+			frame.getStatusBar().addText(bundle.getString("cmdSelect_msg13") + msg + "  " + bundle.getString("cmdSelect_msg36"));
+
+			intFrame.getView().getDrawingArea().repaint();
+		} catch (Exception e) {
+			Toolkit.getDefaultToolkit().beep();
+			System.out.print(e.toString());
+			JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+// *****************************************************************************
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {
+	}
+
+// *****************************************************************************
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {
+	}
+
+// *****************************************************************************
 }

@@ -470,11 +470,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgColors_msg4",  " Vertex"},
 		{"dlgColors_msg5",  " Control Points"},
 		{"dlgColors_msg6",  " Edges"},
-		{"dlgColors_msg7",  " Faces"},
+		{"dlgColors_msg7",  " Closed Faces"},
 		{"dlgColors_msg8",  " Id Faces"},
 		{"dlgColors_msg9",  " Drawing Area"},
 		{"dlgColors_msg10", " Grid"},
 		{"dlgColors_msg11", " Selections"},
+		{"dlgColors_msg12", " Open Faces"},
 
 
 

@@ -154,7 +154,9 @@ public class FacesComposer implements Composable {
 				areaDraw.setFillType((byte) 3);
 			}
 
+			areaDraw.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			areaDraw.draw(g);
+			
 			if (view.getController().getSelection().contains(face)) {
 				areaDraw.setSelected(true);
 			}

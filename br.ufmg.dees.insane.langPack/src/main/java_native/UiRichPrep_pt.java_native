@@ -471,11 +471,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgColors_msg4",  " V\u00e9rtices"},
 		{"dlgColors_msg5",  " Pontos de Controle"},
 		{"dlgColors_msg6",  " Arestas"},
-		{"dlgColors_msg7",  " Faces"},
+		{"dlgColors_msg7",  " Faces Fechadas"},
 		{"dlgColors_msg8",  " Id Faces"},
 		{"dlgColors_msg9",  " \u00c1rea de desenho"},
 		{"dlgColors_msg10", " Grade"},
 		{"dlgColors_msg11", " Seleções"},
+		{"dlgColors_msg12", " Faces Abertas"},
 		
 		
 		// BreakAt Dialog

@@ -67,7 +67,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 	private final ResourceBundle		bundle;
 	private final PrepViewState			state;
 	private final String				dlgColorTitle;
-	private JButton						btnColorV, btnColorE, btnColorF;
+	private JButton						btnColorV, btnColorE, btnColorF, btnColorOpenF;
 	private JButton                     btnColorFid, btnColorGrid, btnColorDA;
 	private JButton                     btnColorCtrl, btnColorSelect;
 
@@ -90,7 +90,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 
 		initialize();
 
-		this.setDimensionComponent(this, new Dimension(280, 375));
+		this.setDimensionComponent(this, new Dimension(280, 405));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		this.setVisible(true);
@@ -161,6 +161,18 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 			}
 		});
 		
+		btnColorOpenF = new JButton();
+		btnColorOpenF.setBackground(state.getFaceVisualizable().getOpenFaceColor());
+		this.setDimensionComponent(btnColorOpenF, dimBtnColors);
+		btnColorOpenF.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorOpenF.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btnColorOpenF.getBackground()));
+				state.getFaceVisualizable().setOpenFaceColor(btnColorOpenF.getBackground());
+				intFrame.getView().getDrawingArea().repaint();
+				setVisible(true);
+			}
+		});
+		
 		
 		btnColorSelect = new JButton();
 		btnColorSelect.setBackground(state.getGeneralVisualizable().getSelectColor());
@@ -218,8 +230,8 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		// panel ScaleFactor
 		JPanel panelColors = new JPanel();
 		panelColors.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgColors_msg3")));
-		panelColors.setLayout(new GridLayout(8, 2, 0, 5));
-		this.setDimensionComponent(panelColors, new Dimension(305, 300));
+		panelColors.setLayout(new GridLayout(9, 2, 0, 5));
+		this.setDimensionComponent(panelColors, new Dimension(305, 330));
 
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg4")));
 		panelColors.add(btnColorV);
@@ -230,6 +242,9 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg6")));
 		panelColors.add(btnColorE);
 
+		panelColors.add(new JLabel(bundle.getString("dlgColors_msg12")));
+		panelColors.add(btnColorOpenF);
+		
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg7")));
 		panelColors.add(btnColorF);
 
@@ -249,7 +264,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		// panelNorth
 		JPanel panelNorth = new JPanel();
 		panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelNorth, new Dimension(305, 300));
+		this.setDimensionComponent(panelNorth, new Dimension(305, 330));
 		panelNorth.add(panelColors);
 
 		// ----------------------------------------------------------------------
