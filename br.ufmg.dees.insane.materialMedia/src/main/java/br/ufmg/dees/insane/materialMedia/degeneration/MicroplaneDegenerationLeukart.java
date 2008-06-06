@@ -25,8 +25,10 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import java.text.NumberFormat;
 import java.util.HashMap;
 import java.util.ListIterator;
+import java.util.Locale;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelLeukart;
@@ -69,11 +71,33 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			this.damageMultiplier(mpt.getLabel());
 			mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariablesMap(), mpt.getPreviousVariablesMap());
 		}
-		IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(v, this.getMaterialPoint(0).getMaterial().getPs());
+		IMatrix def = this.getRepresentation().getAnalysisModel().toTensor(v);
 		Tensor strain = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(def);
 		Tensor cs = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(this.mountCs());
+		
+		NumberFormat format;
+		format = NumberFormat.getNumberInstance(Locale.UK);
+		format.setMaximumFractionDigits(8);
+		format.setMinimumFractionDigits(8);
+		Tensor temp = new Tensor(4);
+		for (int i = 0; i < 9; i++) {
+			for (int j = 0; j < 9; j++) {
+				String s = format.format(cs.getElement(i, j));
+				s = s.replace(",", "");
+				temp.setElement(i, j, Double.parseDouble(s));
+			}
+		}
+		cs = temp;
+		
+		
 		Tensor s = cs.ijklDOTkl(strain);
 		IMatrix st = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(s);
+		
+		IMatrix sttranspopse = new IMatrix(3, 3);
+		sttranspopse.transpose(st);
+		st.add(st, sttranspopse);
+		st.scale(0.5);
+		
 		stress =  this.getRepresentation().getAnalysisModel().toVector(st);
 		return stress;	
 		}
@@ -101,9 +125,26 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 				mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.NORMAL, normal);
 				Tensor aux2 = mpt.getCm().mountConstTan(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 				Tensor aux3 = aux2.scale(mpt.getWgt());
-				aux1 = aux1.add(aux3);
+				aux1.add(aux3);
 			}
 			Tensor aux4 = aux1.scale(factor);
+			
+			NumberFormat format;
+			format = NumberFormat.getNumberInstance(Locale.UK);
+			format.setMaximumFractionDigits(8);
+			format.setMinimumFractionDigits(8);
+			Tensor temp = new Tensor(4);
+			for (int i = 0; i < 9; i++) {
+				for (int j = 0; j < 9; j++) {
+					String s = format.format(aux4.getElement(i, j));
+					s = s.replace(",", "");
+					temp.setElement(i, j, Double.parseDouble(s));
+				}
+			}
+			aux4 = temp;
+			
+			
+			
 			IMatrix aux5 = this.symmetrizationTensor(aux4);
 			ct = this.getRepresentation().getAnalysisModel().reducedTensor(aux5);
 			return ct;
@@ -117,7 +158,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs() throws Exception {
-			//IMatrix cs = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 			IMatrix cs = new IMatrix(9, 9);
 			cs.setZero();
 			Tensor aux1 = new Tensor(4); 
@@ -129,12 +169,10 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 				mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.NORMAL, normal);
 				Tensor aux2 = mpt.getCm().mountConstSec(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 				Tensor aux3 = aux2.scale(mpt.getWgt());
-				aux1 = aux1.add(aux3);
+				aux1.add(aux3);
 			}
-			Tensor aux4 = aux1.scale(factor);
+			Tensor aux4 = aux1.scale(factor);			
 			cs = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux4);
-			//IMatrix aux5 = this.symmetrizationTensor(aux4);
-			//cs = this.getRepresentation().getAnalysisModel().reducedTensor(aux5);
 			return cs;
 	}
 
@@ -172,7 +210,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
 		Tensor v = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-		IMatrix aux = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, mp.getMaterial().getPs());
+		IMatrix aux = this.getRepresentation().getAnalysisModel().toTensor(dgintvar);
 		Tensor e = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toTensor(aux);
 		Tensor ev = v.ijDOTij(e);
 		Tensor dev = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);

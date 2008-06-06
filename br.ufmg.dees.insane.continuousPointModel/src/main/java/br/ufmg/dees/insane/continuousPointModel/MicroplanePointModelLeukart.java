@@ -97,6 +97,22 @@ public class MicroplanePointModelLeukart extends MicroplanePointModel {
 	}
 	
 	/** 
+	 * Returns a matrix representing a deviatoric projection transpose third order tensor.
+	 * @param normal A vector representing the normal to microplane.
+	 * @return A matrix representing a deviatoric projection transpose third order tensor.
+	 */
+	public Tensor getDevTransposeInternalVariableOperator(IVector normal) {
+		Tensor devt = new Tensor(3);
+		Tensor n = new Tensor(1);
+		n.setElement(0, 0, normal.getElement(0));
+		n.setElement(1, 0, normal.getElement(1));
+		n.setElement(2, 0, normal.getElement(2));
+		Tensor iDev = devt.deviatoricIdentity();
+		devt = devt.ijklDOTl(iDev, n);		
+		return devt;
+	}
+	
+	/** 
 	 * Returns the volumetric projection tensor.
 	 * @return The volumetric projection tensor.
 	 */

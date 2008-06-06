@@ -181,6 +181,34 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * Returns the scalar product of a fourth order tensor with another one of first order, resulting in a third order tensor.
+	 * @param m1 The fourth order tensor.
+	 * @param m2 The first order tensor.
+	 * @return the third order tensor.
+	 */
+	public Tensor ijklDOTl(Tensor m1, Tensor m2) {
+		IMatrix b = new IMatrix(9, 3);
+		b.setZero();
+		b.setElement(0, 0, m2.getElement(0, 0));
+		b.setElement(1, 0, m2.getElement(1, 0));
+		b.setElement(2, 0, m2.getElement(2, 0));
+		b.setElement(3, 1, m2.getElement(0, 0));
+		b.setElement(4, 1, m2.getElement(1, 0));
+		b.setElement(5, 1, m2.getElement(2, 0));
+		b.setElement(6, 2, m2.getElement(0, 0));
+		b.setElement(7, 2, m2.getElement(1, 0));
+		b.setElement(8, 2, m2.getElement(2, 0));		
+		IMatrix a = m1.toMatrix(m1);
+		IMatrix ab = new IMatrix(9, 3);
+		ab.setZero();
+		ab.mul(a, b);
+		IMatrix result = new IMatrix(3, 9);
+		result.transpose(ab);		
+		return this.toTensor(result);
+		
+	}
+	
+	/**
 	 * Returns the scalar product of a third order tensor (this) with another one of first order, resulting in a second order tensor.
 	 * @param m2 The first order tensor.
 	 * @return the second order tensor.
@@ -488,12 +516,22 @@ public class Tensor implements Serializable {
 	 * @param t2 the second tensor
 	 * @return the sum of this tensor and t2.
 	 */
-	public final Tensor add(Tensor t2) {
+	public final Tensor add2(Tensor t2) {
 		IMatrix aux1 = this.toMatrix(this);
 		IMatrix aux2 = this.toMatrix(t2);
 		IMatrix aux3 = new IMatrix(aux1.getNumRow(), aux1.getNumCol());
 		aux3.add(aux1, aux2);
 		return this.toTensor(aux3);
+	}
+	
+	/**
+	 *  Sets the value of this tensor to the sum of this tensor and t2.
+	 * @param t2 the second tensor
+	 */
+	public final void add(Tensor t2) {
+		IMatrix aux1 = this.toMatrix(this);
+		IMatrix aux2 = this.toMatrix(t2);
+		this.tensor.add(aux1, aux2);
 	}
 	
 	

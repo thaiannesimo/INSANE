@@ -59,7 +59,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	public static final String DMIC = "DMIC";
 	
 	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-6;
+	private final double zero = 1.0e-10;
 
 	/** The maximum volumetric strain.*/ 
 	public static final String VOLSTRAIN_MAX = "VOLSTRAIN_MAX"; 
@@ -125,8 +125,6 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		this.check(am, mat);
 		Tensor ct = new Tensor(4);
 		Tensor cs = this.mountConstSec(am, mat, cv);
-		// compressao linear - tirar
-		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			return cs; 
 		} else {
@@ -138,7 +136,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 			devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(2));
 			devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(3));
 			Tensor aux1 = dev.ijkTransposeDOTi(devStress);	
-			Tensor aux2 = (v.scale(((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0)).add(aux1)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)));
+			Tensor aux2 = (v.scale(((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0)).add2(aux1)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)));
 			double aux3 = (3.0 * ((Leukart) mat).getK0K1()) + ((9.0 * Math.pow(((Leukart) mat).getK0K1(), 2.0) * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0)) / ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) - 3.0 * ((Leukart) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0)));
 			double aux4 = (3.0 * ((Leukart) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) - 3.0 * ((Leukart) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0))); 
 			Tensor devStrain = new Tensor(1);
@@ -146,7 +144,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 			devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
 			devStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
 			Tensor aux5 = devStrain.iDOTijk(dev);
-			Tensor aux6 = v.scale(aux3).add(aux5.scale(aux4));
+			Tensor aux6 = v.scale(aux3).add2(aux5.scale(aux4));
 			Tensor aux7 = aux2.kroneckerProduct(aux6);
 			Tensor aux8 = aux7.scale(derived);
 			ct = ct.sub(cs, aux8);
@@ -163,7 +161,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		Tensor aux1 = (v.kroneckerProduct(v)).scale(((MicroplaneNonLinearMaterial) mat).getEvo());
 		Tensor dev = ((MicroplanePointModelLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
 		Tensor aux2 = (dev.ijkDOTimn(dev)).scale(((MicroplaneNonLinearMaterial) mat).getEdo());	
-		cs = (aux1.add(aux2)).scale(1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC));
+		cs = (aux1.add2(aux2)).scale(1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC));
 		return cs;
 	}
 
@@ -270,15 +268,14 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	 */
 	public void checkDamageLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)) - ((Double) previous.get(MicroplaneConstModelLeukart.KMIC)));
-		// compressao linear - tirar
-		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			cv.put(MicroplaneConstModelLeukart.DMIC, 0.0);
 		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
 			double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / (Double) cv.get(MicroplaneConstModelLeukart.KMIC);
 			double aux2 = mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - (Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
-			cv.put(MicroplaneConstModelLeukart.DMIC, 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2));
-		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
+			double aux3 = 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2);
+			cv.put(MicroplaneConstModelLeukart.DMIC, aux3);
+		} else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
 			cv.put(MicroplaneConstModelLeukart.DMIC, previous.get(MicroplaneConstModelLeukart.DMIC));
 		}
 	}
@@ -292,21 +289,12 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	public void checkVolLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double volStress = 0.0;
 		double ev = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0);
-		// compressao linear - tirar
-		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)  || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
 		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
 			volStress = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
-		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
-			// tension
-			if (ev > 0.0) {
-				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * (ev - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.VOLSTRAIN_MAX));
-			}
-			// compression
-			if (ev < 0.0) {
-				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * (ev - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.VOLSTRAIN_MIN));
-			}
+		} else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
+			volStress = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
 		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(0, volStress);
 	}
@@ -320,21 +308,12 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	public void checkDev1Loading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double devStress1 = 0.0;
 		double ed1 = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1);
-		// compressao linear - tirar
-		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
 		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
 			devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
-		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
-			// tension
-			if (ed1 > 0.0) {
-				devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed1 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_1));
-			}
-			// compression
-			if (ed1 < 0.0) {
-				devStress1 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed1 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_1));				
-			}
+		} else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
+			devStress1 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed1;
 		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(1, devStress1);
 	}
@@ -348,21 +327,12 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	public void checkDev2Loading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double devStress2 = 0.0;
 		double ed2 = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2);
-		// compressao linear - tirar
-		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
 		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
 			devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
-		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
-			// tension
-			if (ed2 > 0.0) {					
-				devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed2 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_2));				
-			}
-			// compression
-			if (ed2 < 0.0) {	
-				devStress2 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed2 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_2));
-			}
+		} else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
+			devStress2 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed2;
 		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(2, devStress2);
 	}
@@ -376,21 +346,12 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	public void checkDev3Loading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double devStress3 = 0.0;
 		double ed3 = ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3);
-		// compressao linear - tirar
-		//if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO) || ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0) < 0.0) {
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
 		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) > 0.0) {
 			devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
-		} else if ((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC) <= this.zero) {
-			// tension
-			if (ed3 > 0.0) {
-				devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed3 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MAX_3));
-			}
-			// compression
-			if (ed3 < 0.0) {
-				devStress3 = ((MicroplaneNonLinearMaterial) mat).getEdo() * (ed3 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC) * (Double) previous.get(MicroplaneConstModelLeukart.DEVSTRAIN_MIN_3));
-			}
+		} else if (Math.abs((Double) cv.get(MicroplaneConstModelLeukart.DELTA_KMIC)) <= this.zero) {
+			devStress3 = (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo() * ed3;
 		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(3, devStress3);
 	}
