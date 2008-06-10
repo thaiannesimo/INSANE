@@ -113,13 +113,19 @@ public class PlaneStrain extends Plane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		return toTensor(a); 	
+		return getActiveInternalVariablesTensor(a); 	
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		return toTensor(a);   
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2));
+		tensor.setElement(1, 1, a.getElement(1));
+		tensor.setElement(1, 0, a.getElement(2));
+		tensor.setElement(2, 2, a.getElement(3));
+		return tensor;
 	}
 
 	/** {@inheritDoc} */
@@ -135,13 +141,25 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix toTensor(IVector a) {
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(1, 0, a.getElement(2) / 2.0);
-		tensor.setElement(2, 2, a.getElement(3));
+		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2));
+		tensor.setElement(1, 1, a.getElement(1));
+		tensor.setElement(1, 0, a.getElement(2));
 		return tensor;
 	}
 
@@ -158,18 +176,29 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector toVector(IMatrix a) {
-		IVector vector = new IVector(4);
+	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
+		IVector vector = new IVector(6);
 		vector.setElement(0, a.getElement(0, 0));
 		vector.setElement(1, a.getElement(1, 1));
-		vector.setElement(2, a.getElement(0, 1));
-		vector.setElement(3, a.getElement(2, 2));
+		vector.setElement(2, a.getElement(2, 2));
+		vector.setElement(3, a.getElement(0, 1) * 2.0);
+		return vector;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
+		IVector vector = new IVector(6);
+		vector.setElement(0, a.getElement(0, 0));
+		vector.setElement(1, a.getElement(1, 1));
+		vector.setElement(2, a.getElement(2, 2));
+		vector.setElement(3, a.getElement(0, 1));
 		return vector;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix expandTensor(IMatrix a) {
+	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
 		IMatrix tensor = new IMatrix(6, 6);
 		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
@@ -182,7 +211,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reducedTensor(IMatrix a) {
+	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		IMatrix tensor = new IMatrix(4, 4);
 		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));

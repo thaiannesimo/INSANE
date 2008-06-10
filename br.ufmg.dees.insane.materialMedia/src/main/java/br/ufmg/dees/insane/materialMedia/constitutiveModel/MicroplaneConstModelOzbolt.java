@@ -329,7 +329,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	 * @param cv  The map with the constitutive variables
 	 * @param previous  The map with the previous constitutive variables
 	 */
-	public void checkVolLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	private void checkVolLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
 		double volStress = 0.0;
 		double evTan = 0.0;
@@ -383,7 +383,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	 * @param cv  The map with the constitutive variables
 	 * @param previous  The map with the previous constitutive variables
 	 */
-	public void checkDevLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	private void checkDevLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double devStress = 0.0;
 		double edTan = 0.0;
 		double tol = 700;
@@ -436,7 +436,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	 * @param cv  The map with the constitutive variables
 	 * @param previous  The map with the previous constitutive variables
 	 */
-	public void checkCompMLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	private void checkCompMLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double tanCompMStress = 0.0;
 		double eMTan = 0.0;
 		double tol = 700;
@@ -496,7 +496,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	 * @param cv  The map with the constitutive variables
 	 * @param previous  The map with the previous constitutive variables
 	 */
-	public void checkCompLLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	private void checkCompLLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
 		double tanCompLStress = 0.0;
 		double eLTan = 0.0;

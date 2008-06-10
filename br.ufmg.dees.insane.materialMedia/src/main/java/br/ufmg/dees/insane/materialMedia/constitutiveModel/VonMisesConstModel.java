@@ -71,7 +71,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {
+	public IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm, Material mat) {
 		double j2 = am.getJ2(s);
 		double seq = Math.sqrt(3.0 * j2);
 		double seq3 = seq * seq * seq;
@@ -116,7 +116,11 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 			IMatrix rowt = new IMatrix(3, 3);
 			rowt.setZero();
 			rowt = rowt.vecTensor3D(ai);
-			IVector rowv = am.toVector(rowt);
+			
+			IVector aux = am.getDualInternalVariablesVector(rowt, mat.getPt());
+			IVector rowv = am.reducedVector(aux);
+			
+			//IVector rowv = am.toVector(rowt);
 			for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
 				b.setElement(i, j, rowv.getElement(j));
 			}
@@ -128,7 +132,12 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 			IMatrix rowt = new IMatrix(3, 3);
 			rowt.setZero();
 			rowt = rowt.vecTensor3D(ai);
-			IVector rowv = am.toVector(rowt);
+			
+			IVector aux1 = am.getDualInternalVariablesVector(rowt, mat.getPt());
+			IVector rowv = am.reducedVector(aux1);
+			
+			
+			//IVector rowv = am.toVector(rowt);
 			for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
 				b.setElement(i, j, rowv.getElement(j));
 			}

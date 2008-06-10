@@ -304,16 +304,16 @@ public class KirchhoffPlateTest extends TestCase {
     /**
      * 
      */
-    public void testExpandTensor() {
+    public void testGetActiveInternalVariablesTensor() {
     	IMatrix m = new IMatrix(3, 3);
     	m.setZero();
     	
-    	m.setElement(0, 0, 1);
-    	m.setElement(0, 1, 3);
-    	m.setElement(1, 0, 3);
-    	m.setElement(1, 1, 2);
+    	m.setElement(0, 0, 1.0);
+    	m.setElement(0, 1, 3.0 / 2.0);
+    	m.setElement(1, 0, 3.0 / 2.0);
+    	m.setElement(1, 1, 2.0);
     	
-    	assertEquals(m, kP.toTensor(iV));
+    	assertEquals(m, kP.getActiveInternalVariablesTensor(iV));
     }
     
     /**
@@ -332,13 +332,13 @@ public class KirchhoffPlateTest extends TestCase {
     /**
      * 
      */
-    public void testReduceTensor() {
-    	IVector v = new IVector(3);
+    public void testGetInternalVariablesVector() {
+    	IVector v = new IVector(6);
     	
-    	v.setElement(0, 1);
-    	v.setElement(1, 2);
-    	v.setElement(2, 3);
+    	v.setElement(0, 1.0);
+    	v.setElement(1, 2.0);
+    	v.setElement(3, 3.0 * 2.0);
     
-    	assertEquals(v, kP.toVector(a1));
+    	assertEquals(v, kP.getInternalVariablesVector(a1, null));
     }
 }

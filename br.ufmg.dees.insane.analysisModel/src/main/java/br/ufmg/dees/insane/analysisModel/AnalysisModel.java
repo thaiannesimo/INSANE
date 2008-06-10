@@ -121,8 +121,8 @@ public abstract class AnalysisModel {
 
 	/** 
 	 * Mounts the Geometric operator matrix accordingly to the AnalysisModel.
-	 * The geometric operator is a matrix that transforms the nodal coordinates into a given point coordinates
-	 * @param n1 A IVector containing the shape functions values.
+	 * The geometric operator is a matrix that multiplies the nodal coordinates to obtain the coordinates of a given point.
+	 * @param n1 A IVector containing the shape functions values at the given point.
 	 * @return The Geometric operator matrix accordingly to the AnalysisModel type.
 	 */
 	public abstract IMatrix getGeometricOperator(IVector n1);
@@ -186,14 +186,14 @@ public abstract class AnalysisModel {
 	 * @param a The tensor containing internal variables of the point.
 	 * @return The tensor(6x6) according this Analysis Model.
 	 */
-	public abstract IMatrix expandTensor(IMatrix a);
+	public abstract IMatrix expandDualInternalVariablesOperator(IMatrix a);
 
 	/** 
 	 * Reduces the matrix(6x6) to the matrix containing internal variables. 
 	 * @param a The matrix(6x6) containing internal variables of the point.
 	 * @return The matrix according this Analysis Model.
 	 */
-	public abstract IMatrix reducedTensor(IMatrix a);
+	public abstract IMatrix reducedDualInternalVariablesOperator(IMatrix a);
 
 	/** 
 	 * Reduces the vector(6) to the vector containing internal variables. 
@@ -203,18 +203,34 @@ public abstract class AnalysisModel {
 	public abstract IVector reducedVector(IVector a);
 
 	/** 
-	 * Expands the vector containing internal variables to a tensor(3x3). 
+	 * Expands the vector containing internal variables to a tensor(3x3), only with the energetically active variables. 
 	 * @param a The IVector containing internal variables of the point.
 	 * @return The IMatrix(3x3) according this Analysis Model.
 	 */
-	public abstract IMatrix toTensor(IVector a);
-
-	/**
-	 * Reduces the Tensor(3x3) to the vector containing internal variables. 
-	 * @param a The IMatrix(3x3) containing internal variables of the point.
-	 * @return The IVector according this Analysis Model.
+	public abstract IMatrix getActiveInternalVariablesTensor(IVector a);
+	
+	/** 
+	 * Expands the vector containing internal dual variables to a tensor(3x3), only with the energetically active variables. 
+	 * @param a The IVector containing internal dual variables of the point.
+	 * @return The IMatrix(3x3) according this Analysis Model.
 	 */
-	public abstract IVector toVector(IMatrix a);
+	public abstract IMatrix getActiveDualInternalVariablesTensor(IVector a);
+	
+	/**
+	 * Transforms the Tensor(3x3) into a vector(6) containing internal variables, also the energetically inactive ones.
+	 * @param a The IMatrix(3x3) containing internal variables of the point.
+	 * @param b The Material that will be used to obtain material properties.
+	 * @return The IVector(6) according this Analysis Model.
+	 */
+	public abstract IVector getInternalVariablesVector(IMatrix a, IMatrix b);
+	
+	/**
+	 * Transforms the Tensor(3x3) into a vector(6) containing dual internal variables, also the energetically inactive ones.
+	 * @param a The IMatrix(3x3) containing dual internal variables of the point.
+	 * @param b The Material that will be used to obtain material properties.
+	 * @return The IVector(6) according this Analysis Model.
+	 */
+	public abstract IVector getDualInternalVariablesVector(IMatrix a, IMatrix b);
 
 	/** 
 	 * Returns the type of this Analysis Model.
@@ -251,11 +267,7 @@ public abstract class AnalysisModel {
 	 * @param cN The matrix containing the nodal coordinates in cartesian system.
 	 * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
 	 */
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
-		transf.setIdentity();
-		return transf;
-	}
+	public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
 
 	/**
 	 * Returns the rotation matrix for a frame in the space.

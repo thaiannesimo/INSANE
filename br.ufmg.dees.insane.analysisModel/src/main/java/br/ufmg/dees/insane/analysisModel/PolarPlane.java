@@ -33,14 +33,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** 
- * A class representing a PolarPlaneStrain.
+ * A class representing a PolarPlane.
  * @author Jamile Fuina
  * @since 17/11/2005
  */
 public abstract class PolarPlane extends AnalysisModel {
 
 	/**
-	 * Constructs a Polar Plane Analysis Model.
+	 * Constructs a Polar Plane Analysis Model to Cosserat continuum.
 	 */
 	public PolarPlane() {
 	}

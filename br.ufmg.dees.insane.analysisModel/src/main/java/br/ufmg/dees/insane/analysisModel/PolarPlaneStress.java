@@ -122,7 +122,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		strainVector.setElement(1, a.getElement(1));
 		strainVector.setElement(2, a.getElement(2));
 		strainVector.setElement(3, a.getElement(3));
-		strainVector.setElement(4, (-b.getElement(2, 0) / (1 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(3)));
+		strainVector.setElement(4, (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(3)));
 		strainVector.setElement(5, a.getElement(4));
 		strainVector.setElement(6, a.getElement(5));
 		return strainVector;
@@ -147,7 +147,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		tensor.setElement(0, 1, a.getElement(1));
 		tensor.setElement(1, 0, a.getElement(2));
 		tensor.setElement(1, 1, a.getElement(3));
-		tensor.setElement(2, 2, (-b.getElement(2, 0) / (1 - b.getElement(2 , 0))) * (a.getElement(0) + a.getElement(3)));
+		tensor.setElement(2, 2, (-b.getElement(2, 0) / (1.0 - b.getElement(2 , 0))) * (a.getElement(0) + a.getElement(3)));
 		tensor.setElement(3, 5, a.getElement(4));
 		tensor.setElement(4, 5, a.getElement(5));        
 		return tensor;
@@ -156,7 +156,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		return toTensor(a);
+		return getActiveDualInternalVariablesTensor(a);
 	}
 
 	/** {@inheritDoc} */
@@ -188,7 +188,21 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix toTensor(IVector a) {
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(6, 6);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(1));
+		tensor.setElement(1, 0, a.getElement(2));
+		tensor.setElement(1, 1, a.getElement(3));
+		tensor.setElement(3, 5, a.getElement(4));
+		tensor.setElement(4, 5, a.getElement(5));
+		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(6, 6);
 		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
@@ -215,7 +229,20 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector toVector(IMatrix a) {
+	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
+		IVector vector = new IVector(6);
+		vector.setElement(0, a.getElement(0, 0));
+		vector.setElement(1, a.getElement(0, 1));
+		vector.setElement(2, a.getElement(1, 0));
+		vector.setElement(3, a.getElement(1, 1));
+		vector.setElement(4, a.getElement(3, 5));
+		vector.setElement(5, a.getElement(4, 5));
+		return vector;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
 		IVector vector = new IVector(6);
 		vector.setElement(0, a.getElement(0, 0));
 		vector.setElement(1, a.getElement(0, 1));
@@ -228,7 +255,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix expandTensor(IMatrix a) {
+	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
 		IMatrix tensor = new IMatrix(12, 12);
 		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
@@ -242,7 +269,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reducedTensor(IMatrix a) {
+	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		IMatrix tensor = new IMatrix(6, 6);
 		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));

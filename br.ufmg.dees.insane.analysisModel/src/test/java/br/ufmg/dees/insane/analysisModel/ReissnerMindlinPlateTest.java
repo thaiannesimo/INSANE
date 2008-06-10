@@ -311,20 +311,20 @@ public class ReissnerMindlinPlateTest extends TestCase {
     /**
      * 
      */
-    public void testExpandTensor() {
+    public void testGetActiveInternalVariablesTensor() {
     	IMatrix m = new IMatrix(3, 3);
     	m.setZero();
     	
-    	m.setElement(0, 0, 1);
-    	m.setElement(0, 1, 3);
-    	m.setElement(0, 2, 4);
-    	m.setElement(1, 0, 3);
-    	m.setElement(1, 1, 2);
-    	m.setElement(1, 2, 5);
-    	m.setElement(2, 0, 4);
-    	m.setElement(2, 1, 5);
+    	m.setElement(0, 0, 1.0);
+    	m.setElement(0, 1, 3.0 / 2.0);
+    	m.setElement(0, 2, 4.0);
+    	m.setElement(1, 0, 3.0 / 2.0);
+    	m.setElement(1, 1, 2.0);
+    	m.setElement(1, 2, 5.0);
+    	m.setElement(2, 0, 4.0);
+    	m.setElement(2, 1, 5.0);
     	
-    	assertEquals(m, rMP.toTensor(iV));
+    	assertEquals(m, rMP.getActiveInternalVariablesTensor(iV));
     }
     
     /**
@@ -345,15 +345,15 @@ public class ReissnerMindlinPlateTest extends TestCase {
     /**
      * 
      */
-    public void testReduceTensor() {
-    	IVector v = new IVector(5);
+    public void testGetInternalVariablesVector() {
+    	IVector v = new IVector(6);
     	
-    	v.setElement(0, 1);
-    	v.setElement(1, 2);
-    	v.setElement(2, 3);
-    	v.setElement(3, 4);
-    	v.setElement(4, 5);
+    	v.setElement(0, 1.0);
+    	v.setElement(1, 2.0);
+    	v.setElement(2, 3.0 * 2.0);
+    	v.setElement(3, 4.0);
+    	v.setElement(4, 5.0);
     
-    	assertEquals(v, rMP.toVector(a1));
+    	assertEquals(v, rMP.getInternalVariablesVector(a1, null));
     }
 }

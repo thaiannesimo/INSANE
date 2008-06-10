@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 
 /**
  * A class representing PolarMaterial.
@@ -50,11 +51,21 @@ public abstract class PolarMaterial extends LinearElasticIsotropic {
 	/** Characteristic length of the Material to the torsion. */
 	public static final String LENGTH_TORSION = "LENGTH_TORSION";
 	
+	/** Proportionality coefficient among the microstress and the increment of microstretch. */
+	public static final String H = "H";
+	
+	/** The parameter that relates the normal strains with the microstretch. */
+	public static final String C = "C";
+	
+	/** Characteristic length of the Material to the tension. */
+	public static final String LENGTH_TENSION = "LENGTH_TENSION";
+	
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel a) {
 		if (a instanceof PolarPlaneStress 
-				|| a instanceof PolarPlaneStrain) {
+				|| a instanceof PolarPlaneStrain
+				|| a instanceof StretchPolarPlaneStress) {
 			return true;
 		}
 		return false;

@@ -168,13 +168,13 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		return toTensor(a);	
+		return getActiveInternalVariablesTensor(a);	
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		return toTensor(a);
+		return getActiveDualInternalVariablesTensor(a);
 	}
 
 	/** {@inheritDoc} */
@@ -203,7 +203,19 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix toTensor(IVector a) {
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2) / 2.0);
+		tensor.setElement(1, 0, a.getElement(2) / 2.0);
+		tensor.setElement(1, 1, a.getElement(1));
+		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
@@ -225,11 +237,21 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector toVector(IMatrix a) {
-		IVector vector = new IVector(3);
+	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
+		IVector vector = new IVector(6);
 		vector.setElement(0, a.getElement(0, 0));
 		vector.setElement(1, a.getElement(1, 1));
-		vector.setElement(2, a.getElement(0, 1));
+		vector.setElement(3, a.getElement(0, 1) * 2.0);
+		return vector;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
+		IVector vector = new IVector(6);
+		vector.setElement(0, a.getElement(0, 0));
+		vector.setElement(1, a.getElement(1, 1));
+		vector.setElement(3, a.getElement(0, 1));
 		return vector;
 	}
 
@@ -402,14 +424,14 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix expandTensor(IMatrix a) {
+	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reducedTensor(IMatrix a) {
+	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}

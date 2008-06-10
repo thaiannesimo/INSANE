@@ -156,6 +156,14 @@ public abstract class Plane extends AnalysisModel {
 		b.setScale(1.0 / a.determinantLU());
 		return b;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+	IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
+	transf.setIdentity();
+	return transf;
+}
 
 	/** {@inheritDoc} */
 	@Override

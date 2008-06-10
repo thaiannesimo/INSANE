@@ -141,7 +141,7 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 				IVector normal = mpt.getNormal();
 				mpt.setConstitutiveVariables(MicroplaneConstModelOzbolt.NORMAL, normal);
 				IMatrix aux = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
-				IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
+				IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux);
 				aux1.scale(mpt.getWgt());
 				ct.add(aux1);
 			}

@@ -86,7 +86,6 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 		this.setMaterialValues(PolarMaterial.ETA, eta);
 		this.setMaterialValues(PolarMaterial.LENGTH_BENDING, lf);
 		this.setMaterialValues(PolarMaterial.LENGTH_TORSION, lt);
-		this.setMaterialValues(Material.SHEAR_MODULUS, this.getShearModulus());
 	}
 
 	/**
@@ -110,7 +109,6 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 		this.setMaterialValues(PolarMaterial.ETA, eta);
 		this.setMaterialValues(PolarMaterial.LENGTH_BENDING, lf);
 		this.setMaterialValues(PolarMaterial.LENGTH_TORSION, lt);
-		this.setMaterialValues(Material.SHEAR_MODULUS, this.getShearModulus());
 	}
 
 	/** {@inheritDoc} */
@@ -154,38 +152,7 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt(IMatrix e) {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setZero();
-		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(2, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus());
-		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 4, this.getShearModulus());
-		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus());
+		IMatrix pt = this.getPt();
 		return pt;
 	}
 
@@ -230,38 +197,7 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix e) {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setZero();
-		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(2, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus());
-		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 4, this.getShearModulus());
-		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus());
+		IMatrix pt = this.getPt();
 		return pt;
 	}
 

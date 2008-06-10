@@ -245,7 +245,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			d = plasticModuli(alpha, mat, hm);
 			d1 = d.inverse();
 			a.setZero();
-			a = yieldHessian(stress, q, am, hm);
+			a = yieldHessian(stress, q, am, hm, mat);
 			a.scale(((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue());
 			for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
 				for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
@@ -436,9 +436,10 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 	 * @param q The internal variables in stress space.
 	 * @param am am
 	 * @param hm hm
+	 * @param mat mat
 	 * @return Returns the Hessian of yield surface.
 	 */
-	public abstract IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm);        
+	public abstract IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm, Material mat);        
 
 	/** 
 	 * Returns the gradient of yield surface w.r.t. internal variables in stress space.

@@ -71,7 +71,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			this.damageMultiplier(mpt.getLabel());
 			mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariablesMap(), mpt.getPreviousVariablesMap());
 		}
-		IMatrix def = this.getRepresentation().getAnalysisModel().toTensor(v);
+		IMatrix def = this.getRepresentation().getAnalysisModel().getActiveInternalVariablesTensor(v);
 		Tensor strain = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(def);
 		Tensor cs = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(this.mountCs());
 		
@@ -97,8 +97,8 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		sttranspopse.transpose(st);
 		st.add(st, sttranspopse);
 		st.scale(0.5);
-		
-		stress =  this.getRepresentation().getAnalysisModel().toVector(st);
+		IVector aux = this.getRepresentation().getAnalysisModel().getDualInternalVariablesVector(st, this.getMaterialPoint(0).getMaterial().getPt());
+		stress =  this.getRepresentation().getAnalysisModel().reducedVector(aux);
 		return stress;	
 		}
 
@@ -146,7 +146,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			
 			
 			IMatrix aux5 = this.symmetrizationTensor(aux4);
-			ct = this.getRepresentation().getAnalysisModel().reducedTensor(aux5);
+			ct = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux5);
 			return ct;
 		} else {
 			this.iterationFirst = 0;
@@ -210,7 +210,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
 		Tensor v = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-		IMatrix aux = this.getRepresentation().getAnalysisModel().toTensor(dgintvar);
+		IMatrix aux = this.getRepresentation().getAnalysisModel().getActiveInternalVariablesTensor(dgintvar);
 		Tensor e = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toTensor(aux);
 		Tensor ev = v.ijDOTij(e);
 		Tensor dev = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);

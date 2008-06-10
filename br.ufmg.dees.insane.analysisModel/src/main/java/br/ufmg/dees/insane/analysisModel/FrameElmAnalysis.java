@@ -261,7 +261,14 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix toTensor(IVector a) {
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -380,7 +387,14 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector toVector(IMatrix a) {
+	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -394,14 +408,14 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix expandTensor(IMatrix a) {
+	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reducedTensor(IMatrix a) {
+	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}

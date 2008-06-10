@@ -316,8 +316,15 @@ public class EulerSpaceFrameTest extends TestCase {
 	 /**
 	  * 
 	  */
-	 public void testReduceTensor() {
-		 assertEquals(v4, euler.toVector(tensor));
+	 public void testGetInternalVariablesVector() {
+		 IVector result = new IVector(6);
+		 result.setElement(0, 100.0);
+		 result.setElement(1, 0.0);
+		 result.setElement(2, 0.0);
+		 result.setElement(3, 400.0);
+		 result.setElement(4, 500.0);
+		 result.setElement(5, 600.0);
+		 assertEquals(result, euler.getInternalVariablesVector(tensor, null));
 	 }
 
 	 /**

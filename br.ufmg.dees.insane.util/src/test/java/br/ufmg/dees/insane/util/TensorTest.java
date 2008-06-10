@@ -83,11 +83,15 @@ public class TensorTest extends TestCase {
 		
 		Tensor result = dev.ijkTransposeDOTi(devStress);
 		
-//		for (int i = 0; i < 3; i++) {
-//			for (int j = 0; j < 3; j++) {
-		//	assertEquals("error", -2.364817042 , result.getElement(0, 0), 0.000000001);
-//		}
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+			assertEquals("error", -2.364817042 , result.getElement(0, 0), 0.000000001);
+		}
 
 	}
+		
+	}
+	
 
 }
+	
