@@ -45,9 +45,6 @@ public class ISequence implements Serializable {
 	/** An ArrayList containing all Points of this Sequence. */
 	private List<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 	
-	/** An ArrayList containing all Points of this Sequence. */
-	private List<IPoint3d> deltaList = new ArrayList<IPoint3d>();
-
 	/** The max value of this sequence. */
 	private double max;
 	
@@ -276,21 +273,5 @@ public class ISequence implements Serializable {
 	public void setMin(double min) {
 		this.min = min;
 	}
-
-	/**
-	 * @return the deltaList
-	 */
-	public List<IPoint3d> getDeltaList() {
-		return deltaList;
-	}
-
-	/**
-	 * @param deltaList the deltaList to set
-	 */
-	public void setDeltaList(List<IPoint3d> deltaList) {
-		this.deltaList = deltaList;
-	}
-
 	
-
 }

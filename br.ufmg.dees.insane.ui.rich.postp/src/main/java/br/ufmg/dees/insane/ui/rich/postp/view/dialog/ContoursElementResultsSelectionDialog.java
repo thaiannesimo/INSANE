@@ -103,7 +103,7 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
 		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
 		this.state = (PostpViewState) parent.getView().getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
 		new Thread(new Runnable() {
 
 			public void run() {
@@ -225,23 +225,23 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
 		contentPane.setLayout(null);
 		addComponent(contentPane, listPane, 5, 5, 240, 240);
 		addComponent(contentPane, new JLabel(bundle.getString("dlgElementResultsValue")), 365, 15, 50, 25);
-		addComponent(contentPane, copyButton1, 255, 45, 100, 25);
-		addComponent(contentPane, textField1, 365, 41, 100, 33);
-		addComponent(contentPane, setColorsButton, 255, 100, 100, 25);
-		addComponent(contentPane, viewButton, 365, 100, 100, 25);
+		addComponent(contentPane, copyButton1, 255, 45, 115, 25);
+		addComponent(contentPane, textField1, 380, 41, 115, 33);
+		addComponent(contentPane, setColorsButton, 255, 100, 115, 25);
+		addComponent(contentPane, viewButton, 380, 100, 115, 25);
 		addComponent(contentPane, new JLabel(bundle.getString("dlgElementResultsPrecision")), 255, 140, 75, 25);
 		addComponent(contentPane, precision, 350, 140, 120, 25);
-		addComponent(contentPane, onGaussCheckBox, 275, 175, 200, 20);
-		addComponent(contentPane, onFullMeshCheckBox, 275, 200, 200, 20);
-		addComponent(contentPane, onMeshCheckBox, 275, 225, 200, 20);
+		addComponent(contentPane, onGaussCheckBox, 255, 175, 225, 20);
+		addComponent(contentPane, onFullMeshCheckBox, 255, 200, 225, 20);
+		addComponent(contentPane, onMeshCheckBox, 255, 225, 225, 20);
 		addComponent(contentPane, openNewWindowCheckBox, 10, 260, 200, 20);
-		addComponent(contentPane, okButton, 255, 260, 100, 25);
-		addComponent(contentPane, cancelButton, 365, 260, 100, 25);
+		addComponent(contentPane, okButton, 280, 260, 100, 25);
+		addComponent(contentPane, cancelButton, 390, 260, 100, 25);
 
-		this.setSize(485, 325);
+		this.setSize(510, 325);
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
-		// this.setAlwaysOnTop(true);
+		this.setAlwaysOnTop(true);
 		this.setVisible(true);
 		this.repaint();
 

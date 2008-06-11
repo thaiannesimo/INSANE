@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.IValue;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * This class fill a PostpModel from a FemModel.
@@ -301,7 +302,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				//Computing the diagrams and deformed shape in local coordinates.
 				HashMap<String, ArrayList<IPoint3d>> forceDiagrams = ((FrameElement) element).getForceDiagrams(0.0005);
 				HashMap<String, ArrayList<IPoint3d>> displacementsDiagram = ((FrameElement) element).getDisplacementDiagrams(forceDiagrams);
-				ArrayList<IPoint3d> deformed = ((FrameElement) element).getDeformedShape(displacementsDiagram);
+				Increment deformed = ((FrameElement) element).getDeformedShape(displacementsDiagram);
 				double max;
 				double min;
 				//Sets the diagrams in the face map.
@@ -327,7 +328,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					ISequence diagram = new ISequence(key, globalForceDiagram, null, null);
 					diagram.setMax(max);
 					diagram.setMin(min);
-					patch.setValue(key + "-Diagram", diagram);
+					patch.setValue("DIAGRAM_" + key, diagram);
 
 					// Transforming the diagram to global coordinates
 					// and finding min and max values
@@ -350,29 +351,29 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					diagram = new ISequence(key, globalDisplacementDiagram, null, null);
 					diagram.setMax(max);
 					diagram.setMin(min);
-					patch.setValue(key + "-Diagram", diagram);
+					patch.setValue("DIAGRAM_" + key, diagram);
 				}
 				
 				//Transforming the deformed shape to global coordinates
 				// and finding min and max values
-				ArrayList<IPoint3d> globalDeform = new ArrayList<IPoint3d>();
-				 max = ((IPoint3d) deformed.get(0)).getY();
-				 min = ((IPoint3d) deformed.get(0)).getY();
-				Iterator it = deformed.iterator();
-				while (it.hasNext()) {
-					IPoint3d pt = ((IPoint3d) it.next());
-					if (pt.getY() >= max) {
-						max = pt.getY();
-					}
-					if (Math.abs(pt.getY()) <= Math.abs(min)) {
-						min = pt.getY();
-					}
-					globalDeform.add(pt);
-				}
-				ISequence deformedShape = new ISequence("DeformedShape", globalDeform, null, null);
-				deformedShape.setMax(max);
-				deformedShape.setMin(min);
-				patch.setValue("DeformedShape", deformedShape);
+//				ArrayList<IPoint3d> globalDeform = new ArrayList<IPoint3d>();
+//				 max = ((IPoint3d) deformed.get(0)).getY();
+//				 min = ((IPoint3d) deformed.get(0)).getY();
+//				Iterator it = deformed.iterator();
+//				while (it.hasNext()) {
+//					IPoint3d pt = ((IPoint3d) it.next());
+//					if (pt.getY() >= max) {
+//						max = pt.getY();
+//					}
+//					if (Math.abs(pt.getY()) <= Math.abs(min)) {
+//						min = pt.getY();
+//					}
+//					globalDeform.add(pt);
+//				}
+				//ISequence deformedShape = new ISequence("DeformedShape", globalDeform, null, null);
+				//deformedShape.setMax(max);
+				//deformedShape.setMin(min);
+				patch.setValue("DeformedShape", deformed);
 					
 				// the rotation matrix in this case is the rotation matrix of this element.
 				IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
@@ -444,32 +445,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			Loading loading = this.getFem().getLoading(loadCaseLabel);
 
 			Patch patch = new Patch();
-//			//Fill the elements point dual variable
-//			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
-//				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
-//				patch = getPatch(element.getLabel(), patches);
-//
-//				if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
-//					StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-//					ArrayList<PointLoad> loads = loading.getElmPointLoad(element);
-//					ArrayList<IValue> values = new ArrayList<IValue>();
-//					for (int l = 0; l < loads.size(); l++) {
-//						PointLoad pointload = loads.get(l);
-//						for (int k = 0; k < pointload.getSize(); k++) {
-//							IValue value = new IValue.PontualValue(doflabels.getStringPointValue(k), pointload.getCoord(), pointload.getLoad(k));
-//							values.add(value);
-//						}
-//					}
-//					if (!containsKey(Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel, elmPointLodasKey)) {
-//						elmPointLodasKey.add((Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel));
-//					}
-//					patch.setValue((Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel), values);
-//				}
-//
-//				patch.setValue((Element.POINT_DUAL_VARIABLE + "-Keys"), elmPointLodasKey);
-//			}
-
-			
 			//Fill the elements point dual variable
 			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
 				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);

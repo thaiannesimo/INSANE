@@ -47,24 +47,25 @@ public class DeformedShapeDraw extends Draw {
 
 	private Color color = Color.red;
 	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+	private ArrayList<IPoint3d> deltaList = new ArrayList<IPoint3d>();
 	private IPoint3d vi;
 	private IPoint3d vf;
-	/** Factor used to compute the scale of this draw. */
-	private double factor;
-//	private int size = 25;
-//	private double delta;
 	private IMatrix rotationMatrix;
+	private double[] deformedScale = { 1.0, 1.0, 1.0 };
+	private float width = 1.0f;
 
 	/**
 	 * @param points points
+	 * @param deltaList deltaList
 	 * @param vi point i
 	 * @param vf point f
 	 * @param view view
 	 */
-	public DeformedShapeDraw(ArrayList<IPoint3d> points, IPoint3d vi, IPoint3d vf, IView view) {
+	public DeformedShapeDraw(ArrayList<IPoint3d> points, ArrayList<IPoint3d> deltaList, IPoint3d vi, IPoint3d vf, IView view) {
 		this.setView(view);
 		this.setRepresents(points);
 		this.points = points;
+		this.deltaList = deltaList;
 		this.vi = vi;
 		this.vf = vf;
 	}
@@ -72,16 +73,11 @@ public class DeformedShapeDraw extends Draw {
 	/** {@inheritDoc} */
 	@Override
 	public void draw(Graphics2D g) {
-//		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-//		Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
-//		Point auxView2 = new Point(auxView.x + size, auxView.y + size);
-//		IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-//		delta = aux2.distance(aux);
+		ArrayList<Point> pointsView = this.toView(computeDeformedDraw());
 
-		ArrayList<Point> pointsView = this.toView(points);
-
-		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		g.setStroke(new BasicStroke(width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g.setColor(this.color);
+		
 		for (int i = 0; i < pointsView.size() - 1; i++) {
 			Point p1 = pointsView.get(i);
 			Point p2 = pointsView.get(i + 1);
@@ -89,25 +85,28 @@ public class DeformedShapeDraw extends Draw {
 		}
 	}
 
-	/** Transforms a point from local to global coordinate system.
-	 * @param point A point in local coordinate system
+	/**
+	 * Transforms a point from local to global coordinate system.
 	 * @return The point in global coordinate system.
 	 */
-	public IPoint3d toGlobal(IPoint3d point) {
-//		double scale = 1.0;
-//		if (Math.abs(factor) > 0.00000000001) {
-//			scale = delta / Math.abs(factor);
-//		}
-		IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
-		IVector pVector = p.toVector();
-		IPoint3d initialNode = new IPoint3d(vi);
-		IMatrix rot = new IMatrix(this.getRotationMatrix());
-		rot.transpose();
-		IVector temp = new IVector(pVector.getSize());
-		temp.mul(rot, pVector);
-		IVector ini = initialNode.toVector();
-		temp.add(ini);
-		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
+	public ArrayList<IPoint3d> computeDeformedDraw() {
+		ArrayList<IPoint3d> deformed = new ArrayList<IPoint3d>();
+		for (int i = 0; i < points.size(); i++) {
+			IPoint3d po = new IPoint3d(points.get(i).getX(), points.get(i).getY(), points.get(i).getZ());
+			IPoint3d pd = new IPoint3d(deltaList.get(i).getX() * deformedScale[0], deltaList.get(i).getY() * deformedScale[1], deltaList.get(i).getZ() * deformedScale[2]);
+			IVector poVector = po.toVector();
+			IVector pdVector = pd.toVector();
+			poVector.add(pdVector);
+			IPoint3d initialNode = new IPoint3d(vi);
+			IMatrix rot = new IMatrix(this.getRotationMatrix());
+			rot.transpose();
+			IVector vo = new IVector(poVector.getSize());
+			vo.mul(rot, poVector);
+			IVector ini = initialNode.toVector();
+			vo.add(ini);
+			deformed.add(new IPoint3d(vo.getElement(0), vo.getElement(1), vo.getElement(2)));
+		}
+		return deformed;
 	}
 
 	/**
@@ -118,8 +117,7 @@ public class DeformedShapeDraw extends Draw {
 	protected ArrayList<Point> toView(ArrayList<IPoint3d> points) {
 		ArrayList<Point> pointsView = new ArrayList<Point>();
 		for (int i = 0; i < points.size(); i++) {
-			IPoint3d p = toGlobal(points.get(i));
-			pointsView.add(this.transform(p));
+			pointsView.add(this.transform(points.get(i)));
 		}
 		return pointsView;
 	}
@@ -151,23 +149,7 @@ public class DeformedShapeDraw extends Draw {
 	public void setRotationMatrix(IMatrix rotationMatrix) {
 		this.rotationMatrix = rotationMatrix;
 	}
-
-	/**
-	 * The method return the factor.
-	 * @return the factor.
-	 */
-	public double getFactor() {
-		return factor;
-	}
-
-	/**
-	 * Set the factor to factor.
-	 * @param factor the factor to set
-	 */
-	public void setFactor(double factor) {
-		this.factor = factor;
-	}
-
+	
 	/**
 	 * The method return the vi.
 	 * @return the vi.
@@ -177,7 +159,7 @@ public class DeformedShapeDraw extends Draw {
 	}
 
 	/**
-	 * Set the vi to vi. 
+	 * Set the vi to vi.
 	 * @param vi the vi to set
 	 */
 	public void setVi(IPoint3d vi) {
@@ -193,11 +175,59 @@ public class DeformedShapeDraw extends Draw {
 	}
 
 	/**
-	 * Set the vf to vf. 
+	 * Set the vf to vf.
 	 * @param vf the vf to set
 	 */
 	public void setVf(IPoint3d vf) {
 		this.vf = vf;
+	}
+
+	/**
+	 * The method return the deformedScale.
+	 * @return the deformedScale.
+	 */
+	public double[] getDeformedScale() {
+		return deformedScale;
+	}
+
+	/**
+	 * Set the deformedScale to deformedScale. 
+	 * @param deformedScale the deformedScale to set
+	 */
+	public void setDeformedScale(double[] deformedScale) {
+		this.deformedScale = deformedScale;
+	}
+
+	/**
+	 * The method return the color.
+	 * @return the color.
+	 */
+	public Color getColor() {
+		return color;
+	}
+
+	/**
+	 * Set the color to color. 
+	 * @param color the color to set
+	 */
+	public void setColor(Color color) {
+		this.color = color;
+	}
+
+	/**
+	 * The method return the width.
+	 * @return the width.
+	 */
+	public float getWidth() {
+		return width;
+	}
+
+	/**
+	 * Set the width to width. 
+	 * @param width the width to set
+	 */
+	public void setWidth(float width) {
+		this.width = width;
 	}
 
 }

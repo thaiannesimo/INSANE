@@ -59,19 +59,19 @@ public final class MeshStateScalesDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	
-	private final ResourceBundle bundle;
-	private final InsaneInterface parent;
-	private final JPanel mainPane = new JPanel();
+	private ResourceBundle bundle;
+	private InsaneInterface parent;
+	private JPanel mainPane = new JPanel();
 
-	private final DecimalField xScaleField;
-	private final DecimalField yScaleField;
-	private final DecimalField zScaleField;
+	private DecimalField xScaleField;
+	private DecimalField yScaleField;
+	private DecimalField zScaleField;
 
-	private final JButton viewButton;
-	private final JButton resetButton;
-	private final JButton okButton;
-	private final JButton cancelButton;
-	private final MeshVisualizable meshVisualizable;
+	private JButton viewButton;
+	private JButton resetButton;
+	private JButton okButton;
+	private JButton cancelButton;
+	private MeshVisualizable meshVisualizable;
 	private NumberFormat numberFormat;
 
 	/**
@@ -164,7 +164,7 @@ public final class MeshStateScalesDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				approvedPerform();
+				view();
 				close();
 			}
 		});
@@ -218,21 +218,6 @@ public final class MeshStateScalesDialog extends JDialog {
 		meshVisualizable.setZScale(1);
 		((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
 		((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
-	}
-
-	/**
-	 * This method is executed on OK button click.
-	 */
-	public void approvedPerform() {
-		try {
-			meshVisualizable.setXScale(this.xScaleField.getValue());
-			meshVisualizable.setYScale(this.yScaleField.getValue());
-			meshVisualizable.setZScale(this.zScaleField.getValue());
-			((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
-		} catch (Exception err) {
-			Toolkit.getDefaultToolkit().beep();
-			this.setVisible(false);
-		}
 	}
 
 	/**

@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class representing a PlaneTruss analysis model of a FrameElement.
@@ -588,14 +589,19 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<IPoint3d> getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
+	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
 		ArrayList<IPoint3d> dx = (ArrayList<IPoint3d>) displacementDiagrams.get("Dx");
 		ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");
-		ArrayList<IPoint3d> deform = new ArrayList<IPoint3d>();
+		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+		ArrayList<IPoint3d> delta = new ArrayList<IPoint3d>();
 		for (int i = 0; i < dy.size(); i++) {
-			IPoint3d p = new IPoint3d(dx.get(i).getX() + dx.get(i).getY(), dy.get(i).getY(), 0);
-			deform.add(p);
+			IPoint3d pd = new IPoint3d(dx.get(i).getY(), dy.get(i).getY(), 0.0);
+			IPoint3d po = new IPoint3d(dx.get(i).getX(), 0.0, 0.0);
+			delta.add(pd);
+			points.add(po);
 		}
+		Increment deform = new Increment("DeformedShape", points, delta);
+
 		return deform;
 	}
 	

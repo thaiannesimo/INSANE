@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.ui.rich.postp.view;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
@@ -40,22 +42,42 @@ public class DiagramVisualizable implements Visualizable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private Color color = Color.YELLOW;
+	private Color color = Color.GRAY;
 	private String label = "";
-	private Color labelColor = Color.RED;
+	private Color labelColor = Color.GRAY;
 	private String labelFontType = "Arial";
 	private int labelSize = 10;
 	private byte labelStyle = Font.PLAIN;
 	private boolean isLabelOn = false;
 	private boolean isOn = true;
-	private String keyValue = "";
+	private boolean isLineOn = true;
+	private boolean isFillOn = false;
+	private ArrayList<String> keyValues = new ArrayList<String>();
+	private HashMap<String, Color> colorsMap = new HashMap<String, Color>();
+	private double[] deformedScale = { 1.0, 1.0, 1.0 };
+	private int diagramSize = 50;
+	private float width = 1.0f;
 	private boolean isDiagramOnOff = false;
 
 	/**
 	 * The class constructor.
 	 */
 	public DiagramVisualizable() {
+		colorsMap.put("DIAGRAM_Nx", new Color(102, 255, 255));
+		colorsMap.put("DIAGRAM_Vy", new Color(255, 153, 0));
+		colorsMap.put("DIAGRAM_Vz", new Color(204, 0, 204));
+		colorsMap.put("DIAGRAM_Tx", new Color(255, 255, 0));
+		colorsMap.put("DIAGRAM_My", new Color(0, 204, 0));
+		colorsMap.put("DIAGRAM_Mz", new Color(0, 153, 255));
+
+		colorsMap.put("DIAGRAM_Dx", new Color(0, 153, 153));
+		colorsMap.put("DIAGRAM_Dy", new Color(255, 51, 0));
+		colorsMap.put("DIAGRAM_Dz", new Color(153, 51, 255));
+		colorsMap.put("DIAGRAM_Rx", new Color(153, 153, 0));
+		colorsMap.put("DIAGRAM_Ry", new Color(102, 255, 102));
+		colorsMap.put("DIAGRAM_Rz", new Color(0, 0, 255));
 		
+		colorsMap.put("DeformedShape", new Color(255, 0, 0));
 	}
 
 	/** {@inheritDoc} */
@@ -190,22 +212,6 @@ public class DiagramVisualizable implements Visualizable, Serializable {
 	public void setOn(boolean isOn) {
 		this.isOn = isOn;
 	}
-
-	/**
-	 * The method return the keyValue.
-	 * @return the keyValue
-	 */
-	public String getKeyValue() {
-		return keyValue;
-	}
-
-	/**
-	 * The method sets the keyValue to keyValue.  
-	 * @param keyValue the keyValue to set
-	 */
-	public void setKeyValue(String keyValue) {
-		this.keyValue = keyValue;
-	}
 	
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
@@ -225,6 +231,118 @@ public class DiagramVisualizable implements Visualizable, Serializable {
 	 */
 	public void setDiagramOnOff(boolean isDiagramOnOff) {
 		this.isDiagramOnOff = isDiagramOnOff;
+	}
+
+	/**
+	 * The method return the keyValues.
+	 * @return the keyValues.
+	 */
+	public ArrayList<String> getKeyValues() {
+		return keyValues;
+	}
+
+	/**
+	 * Set the keyValues to keyValues. 
+	 * @param keyValues the keyValues to set
+	 */
+	public void setKeyValues(ArrayList<String> keyValues) {
+		this.keyValues = keyValues;
+	}
+
+	/**
+	 * The method return the deformedScale.
+	 * @return the deformedScale.
+	 */
+	public double[] getDeformedScale() {
+		return deformedScale;
+	}
+
+	/**
+	 * Set the deformedScale to deformedScale. 
+	 * @param deformedScale the deformedScale to set
+	 */
+	public void setDeformedScale(double[] deformedScale) {
+		this.deformedScale = deformedScale;
+	}
+
+	/**
+	 * The method return the diagramSize.
+	 * @return the diagramSize.
+	 */
+	public int getDiagramSize() {
+		return diagramSize;
+	}
+
+	/**
+	 * Set the diagramSize to diagramSize. 
+	 * @param diagramSize the diagramSize to set
+	 */
+	public void setDiagramSize(int diagramSize) {
+		this.diagramSize = diagramSize;
+	}
+
+	/**
+	 * The method return the colorsMap.
+	 * @return the colorsMap.
+	 */
+	public HashMap<String, Color> getColorsMap() {
+		return colorsMap;
+	}
+
+	/**
+	 * Set the colorsMap to colorsMap. 
+	 * @param colorsMap the colorsMap to set
+	 */
+	public void setColorsMap(HashMap<String, Color> colorsMap) {
+		this.colorsMap = colorsMap;
+	}
+
+	/**
+	 * The method return the width.
+	 * @return the width.
+	 */
+	public float getWidth() {
+		return width;
+	}
+
+	/**
+	 * Set the width to width. 
+	 * @param width the width to set
+	 */
+	public void setWidth(float width) {
+		this.width = width;
+	}
+
+	/**
+	 * The method return the isLineOn.
+	 * @return the isLineOn.
+	 */
+	public boolean isLineOn() {
+		return isLineOn;
+	}
+
+	/**
+	 * Set the isLineOn to isLineOn. 
+	 * @param isLineOn the isLineOn to set
+	 */
+	public void setLineOn(boolean isLineOn) {
+		this.isLineOn = isLineOn;
+	}
+
+	/**
+	 * The method return the isFillOn.
+	 * @return the isFillOn.
+	 */
+	public boolean isFillOn() {
+		return isFillOn;
+	}
+
+	/**
+	 * Set the isFillOn to isFillOn. 
+	 * @param isFillOn the isFillOn to set
+	 */
+	public void setFillOn(boolean isFillOn) {
+		this.isFillOn = isFillOn;
 	}
 
 }

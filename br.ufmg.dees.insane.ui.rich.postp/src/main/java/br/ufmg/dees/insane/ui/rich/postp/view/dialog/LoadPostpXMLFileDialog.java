@@ -39,6 +39,7 @@ import java.io.File;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -70,15 +71,16 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 public final class LoadPostpXMLFileDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	private final InsaneInterface owner;
+	private ResourceBundle bundle;
+	private InsaneInterface owner;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-	private final JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
+	private JFileChooser fileChooser = new JFileChooser();
+	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
 	private Container container;
 	private GridBagLayout layout;
 	private GridBagConstraints constraints;
-	private final JCheckBox allStepsCheckBox = new JCheckBox("");;
+	private JCheckBox allStepsCheckBox = new JCheckBox("");;
 	private DecimalField stepField;
 	private JButton loadButton = new JButton("Load File");
 	private JButton okButton;
@@ -89,7 +91,7 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 	private NumberFormat numberFormat;
 	private PostpViewState viewState;
 	private int step;
-	private final LoadPostpXMLFileDialog thisDialog;
+	private LoadPostpXMLFileDialog thisDialog;
 
 	/**
 	 * The constructor of this class.
@@ -100,6 +102,7 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 		viewState = new PostpViewState();
 		fileChooser.setFileFilter(filter);
 		this.thisDialog = this;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
 		this.init();
 	}
 

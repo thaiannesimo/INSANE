@@ -31,6 +31,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -50,8 +51,9 @@ public class DisplayDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
-	private final InternalInterfacePostp intFrame;
-	private final PostpViewState state;
+	private ResourceBundle bundle;
+	private InternalInterfacePostp intFrame;
+	private PostpViewState state;
 	private JButton viewButton;
 	private JButton okButton;
 	private JCheckBox meshOnOffCheckBox;
@@ -87,6 +89,7 @@ public class DisplayDialog extends JDialog {
 	public DisplayDialog(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 		this.state = (PostpViewState) this.intFrame.getView().getViewState();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -94,14 +97,15 @@ public class DisplayDialog extends JDialog {
 	 * This method is called from within the constructor to initialize the form.
 	 */
 	private void initComponents() {
-
-		this.setSize(new Dimension(385, 440));
-		this.setPreferredSize(new Dimension(385, 440));
-		this.setMaximumSize(new Dimension(385, 440));
-		this.setMinimumSize(new Dimension(385, 440));
+		this.setSize(new Dimension(640, 440));
+		this.setPreferredSize(new Dimension(640, 440));
+		this.setMaximumSize(new Dimension(640, 440));
+		this.setMinimumSize(new Dimension(640, 440));
 		this.setResizable(false);
-		this.setTitle("Display " + this.intFrame.getPostpModel().getLabel());
-		this.setLocationRelativeTo(this.intFrame.getOwner());
+		this.setAlwaysOnTop(true);
+		this.setTitle(bundle.getString("dlgDisplayTitle") + this.intFrame.getPostpModel().getLabel());
+		//this.setLocationRelativeTo(this.intFrame.getOwner());
+		this.setLocation(0, 0);
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		getContentPane().setLayout(null);
@@ -109,150 +113,150 @@ public class DisplayDialog extends JDialog {
 
 		mainPanel = new JPanel();
 		mainPanel.setLayout(null);
-		mainPanel.setBorder(BorderFactory.createTitledBorder("Set to Display"));
+		mainPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgDisplayBorder")));
 
 		// Setting the meshPanel
 		meshPanel = new JPanel();
 		meshPanel.setLayout(null);
-		meshPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), "Mesh"));
+		meshPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), bundle.getString("dlgDisplayMesh")));
 
 		meshOnOffCheckBox = new JCheckBox();
-		meshOnOffCheckBox.setText("Mesh On/Off");
+		meshOnOffCheckBox.setText(bundle.getString("dlgDisplayMeshOnOff"));
 		meshPanel.add(meshOnOffCheckBox);
-		meshOnOffCheckBox.setBounds(10, 20, 120, 15);
+		meshOnOffCheckBox.setBounds(10, 20, 200, 15);
 
 		meshStateOnOffCheckBox = new JCheckBox();
-		meshStateOnOffCheckBox.setText("Mesh State On/Off");
+		meshStateOnOffCheckBox.setText(bundle.getString("dlgDisplayMeshStateOnOff"));
 		meshPanel.add(meshStateOnOffCheckBox);
-		meshStateOnOffCheckBox.setBounds(200, 20, 140, 15);
+		meshStateOnOffCheckBox.setBounds(305, 20, 250, 15);
 
 		// Setting the nodesAndGaussPanel
 		nodesAndGaussPanel = new JPanel();
 		nodesAndGaussPanel.setLayout(null);
-		nodesAndGaussPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), "Nodes and Gauss Points"));
+		nodesAndGaussPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), bundle.getString("dlgDisplayNodesDegenerationBorder")));
 
 		nodesOnOffCheckBox = new JCheckBox();
-		nodesOnOffCheckBox.setText("Nodes On/Off");
+		nodesOnOffCheckBox.setText(bundle.getString("dlgDisplayNodesOnOff"));
 		nodesAndGaussPanel.add(nodesOnOffCheckBox);
-		nodesOnOffCheckBox.setBounds(10, 20, 150, 15);
+		nodesOnOffCheckBox.setBounds(10, 20, 200, 15);
 
 		nodesCoordsCheckBox = new JCheckBox();
 		nodeLabelsCheckBox = new JCheckBox();
-		nodeLabelsCheckBox.setText("Nodes Labels On/Off");
+		nodeLabelsCheckBox.setText(bundle.getString("dlgDisplayNodeLabelsOnOff"));
 		nodesAndGaussPanel.add(nodeLabelsCheckBox);
-		nodeLabelsCheckBox.setBounds(10, 40, 170, 15);
+		nodeLabelsCheckBox.setBounds(10, 40, 200, 15);
 
-		nodesCoordsCheckBox.setText("Nodes Coords On/Off");
+		nodesCoordsCheckBox.setText(bundle.getString("dlgDisplayNodeCoordsOnOff"));
 		nodesAndGaussPanel.add(nodesCoordsCheckBox);
-		nodesCoordsCheckBox.setBounds(10, 60, 170, 15);
+		nodesCoordsCheckBox.setBounds(10, 60, 250, 15);
 
 		nodeStatesCheckBox = new JCheckBox();
-		nodeStatesCheckBox.setText("State On/Off");
+		nodeStatesCheckBox.setText(bundle.getString("dlgDisplayNodesStateOnOff"));
 		nodesAndGaussPanel.add(nodeStatesCheckBox);
-		nodeStatesCheckBox.setBounds(200, 20, 140, 15);
+		nodeStatesCheckBox.setBounds(305, 20, 200, 15);
 		
 		gaussMarksOnOffCheckBox = new JCheckBox();
-		gaussMarksOnOffCheckBox.setText("Gauss Marks On/Off");
+		gaussMarksOnOffCheckBox.setText(bundle.getString("dlgDisplayGaussMarksOnOff"));
 		nodesAndGaussPanel.add(gaussMarksOnOffCheckBox);
-		gaussMarksOnOffCheckBox.setBounds(200, 40, 140, 15);
+		gaussMarksOnOffCheckBox.setBounds(305, 40, 250, 15);
 
 		// Setting the elementPanel
 		elementsPanel = new JPanel();
 		elementsPanel.setLayout(null);
-		elementsPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), "Elements"));
+		elementsPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), bundle.getString("dlgDisplayElementsBorder")));
 
 		elementsLabelsCheckBox = new JCheckBox();
-		elementsLabelsCheckBox.setText("Elements Labels On/Off");
+		elementsLabelsCheckBox.setText(bundle.getString("dlgDisplayElementLabelsOnOff"));
 		elementsPanel.add(elementsLabelsCheckBox);
-		elementsLabelsCheckBox.setBounds(10, 20, 170, 15);
+		elementsLabelsCheckBox.setBounds(10, 20, 250, 15);
 
 		fillOnOffCheckBox = new JCheckBox();
-		fillOnOffCheckBox.setText("Fill On/Off");
+		fillOnOffCheckBox.setText(bundle.getString("dlgDisplayFillOnOff"));
 		elementsPanel.add(fillOnOffCheckBox);
-		fillOnOffCheckBox.setBounds(200, 20, 140, 15);
+		fillOnOffCheckBox.setBounds(305, 20, 250, 15);
 
 		fillStateOnOffCheckBox = new JCheckBox();
-		fillStateOnOffCheckBox.setText("State On/Off");
+		fillStateOnOffCheckBox.setText(bundle.getString("dlgDisplayElementStateOnOff"));
 		elementsPanel.add(fillStateOnOffCheckBox);
-		fillStateOnOffCheckBox.setBounds(200, 40, 140, 15);
+		fillStateOnOffCheckBox.setBounds(305, 40, 200, 15);
 		
 		// Setting resultsPanel
 		resultsPanel = new JPanel();
 		resultsPanel.setLayout(null);
-		resultsPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), "Results"));
+		resultsPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), bundle.getString("dlgDisplayResultsBorder")));
 
 		meshContoursCheckBox = new JCheckBox();
-		meshContoursCheckBox.setText("Mesh Contours On/Off");
+		meshContoursCheckBox.setText(bundle.getString("dlgDisplayMeshContoursOnOff"));
 		resultsPanel.add(meshContoursCheckBox);
-		meshContoursCheckBox.setBounds(10, 20, 170, 15);
+		meshContoursCheckBox.setBounds(10, 20, 250, 15);
 
 		meshContoursStateCheckBox = new JCheckBox();
-		meshContoursStateCheckBox.setText("Mesh State Contours On/Off");
+		meshContoursStateCheckBox.setText(bundle.getString("dlgDisplayMeshStateContoursOnOff"));
 		resultsPanel.add(meshContoursStateCheckBox);
-		meshContoursStateCheckBox.setBounds(10, 40, 180, 15);
+		meshContoursStateCheckBox.setBounds(10, 40, 295, 15);
 
 		discontinuosContoursCheckBox = new JCheckBox();
-		discontinuosContoursCheckBox.setText("Discontinuos Contours On/Off");
+		discontinuosContoursCheckBox.setText(bundle.getString("dlgDisplayDiscontinuosContoursOnOff"));
 		resultsPanel.add(discontinuosContoursCheckBox);
-		discontinuosContoursCheckBox.setBounds(200, 20, 140, 15);
+		discontinuosContoursCheckBox.setBounds(305, 20, 250, 15);
 
 		rangeScaleCheckBox = new JCheckBox();
-		rangeScaleCheckBox.setText("Range Scale On/Off");
+		rangeScaleCheckBox.setText(bundle.getString("dlgDisplayScaleOnOff"));
 		resultsPanel.add(rangeScaleCheckBox);
-		rangeScaleCheckBox.setBounds(200, 40, 140, 15);
+		rangeScaleCheckBox.setBounds(305, 40, 250, 15);
 
 		// Settings the attributePanel
 		attributesPanel = new JPanel();
 		attributesPanel.setLayout(null);
-		attributesPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), "Attributes"));
+		attributesPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), bundle.getString("dlgDisplayAttributesBorder")));
 
 		nodalsLoadsCheckBox = new JCheckBox();
-		nodalsLoadsCheckBox.setText("Nodals Loads");
+		nodalsLoadsCheckBox.setText(bundle.getString("dlgDisplayNodalLoadsOnOff"));
 		attributesPanel.add(nodalsLoadsCheckBox);
-		nodalsLoadsCheckBox.setBounds(10, 20, 150, 15);
+		nodalsLoadsCheckBox.setBounds(10, 20, 250, 15);
 
 		elementsLoadsCheckBox = new JCheckBox();
-		elementsLoadsCheckBox.setText("Element Loads");
+		elementsLoadsCheckBox.setText(bundle.getString("dlgDisplayElementLoadsOnOff"));
 		attributesPanel.add(elementsLoadsCheckBox);
-		elementsLoadsCheckBox.setBounds(10, 40, 150, 15);
+		elementsLoadsCheckBox.setBounds(10, 40, 250, 15);
 
 		restraintsCheckBox = new JCheckBox();
-		restraintsCheckBox.setText("Restraints");
+		restraintsCheckBox.setText(bundle.getString("dlgDisplayRestraintsOnOff"));
 		attributesPanel.add(restraintsCheckBox);
-		restraintsCheckBox.setBounds(200, 20, 140, 15);
+		restraintsCheckBox.setBounds(305, 20, 250, 15);
 		
 		restraintsStateCheckBox = new JCheckBox();
-		restraintsStateCheckBox.setText("Restraints State");
+		restraintsStateCheckBox.setText(bundle.getString("dlgDisplayRestraintsStateOnOff"));
 		attributesPanel.add(restraintsStateCheckBox);
-		restraintsStateCheckBox.setBounds(200, 40, 140, 15);
+		restraintsStateCheckBox.setBounds(305, 40, 300, 15);
 
 		// Setting the mainPanel
 		mainPanel.add(meshPanel);
-		meshPanel.setBounds(10, 20, 350, 40);
+		meshPanel.setBounds(5, 20, 610, 40);
 
 		mainPanel.add(nodesAndGaussPanel);
-		nodesAndGaussPanel.setBounds(10, 60, 350, 90);
+		nodesAndGaussPanel.setBounds(5, 60, 610, 90);
 
 		mainPanel.add(elementsPanel);
-		elementsPanel.setBounds(10, 150, 350, 70);
+		elementsPanel.setBounds(5, 150, 610, 70);
 
 		mainPanel.add(resultsPanel);
-		resultsPanel.setBounds(10, 220, 350, 70);
+		resultsPanel.setBounds(5, 220, 610, 70);
 
 		mainPanel.add(attributesPanel);
-		attributesPanel.setBounds(10, 290, 350, 60);
+		attributesPanel.setBounds(5, 290, 610, 60);
 
 		getContentPane().add(mainPanel);
-		mainPanel.setBounds(5, 0, 370, 360);
+		mainPanel.setBounds(5, 0, 620, 360);
 
 		// Setting the buttons
 		viewButton = new JButton();
-		viewButton.setText("View");
+		viewButton.setText(bundle.getString("dlgDisplayView"));
 		getContentPane().add(viewButton);
 		viewButton.setBounds(110, 365, 80, 25);
 
 		okButton = new JButton();
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgOK1"));
 		getContentPane().add(okButton);
 		okButton.setBounds(195, 365, 80, 25);
 

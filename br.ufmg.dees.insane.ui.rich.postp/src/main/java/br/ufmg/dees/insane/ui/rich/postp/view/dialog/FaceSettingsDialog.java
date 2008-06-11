@@ -33,6 +33,7 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -60,6 +61,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 public class FaceSettingsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 	// Variables declaration - do not modify
 	private JButton faceColorChooseButton;
 	private JButton faceStateColorChooseButton;
@@ -107,6 +109,7 @@ public class FaceSettingsDialog extends JDialog {
 	 */
 	public FaceSettingsDialog(Frame parent, boolean modal) {
 		super(parent, modal);
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -119,6 +122,7 @@ public class FaceSettingsDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (PostpViewState) this.intFrame.getView().getViewState();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -128,14 +132,14 @@ public class FaceSettingsDialog extends JDialog {
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		
-		this.setSize(new Dimension(350, 445));
-		this.setPreferredSize(new Dimension(350, 445));
-		this.setMaximumSize(new Dimension(350, 445));
-		this.setMinimumSize(new Dimension(350, 445));
-
+		Dimension dim = new Dimension(380, 410);
+		this.setSize(dim);
+		this.setPreferredSize(dim);
+		this.setMaximumSize(dim);
+		this.setMinimumSize(dim);
+		this.setAlwaysOnTop(true);
 		this.setResizable(false);
-		this.setTitle("Faces Settings Dialogs");
+		this.setTitle(bundle.getString("dlgFaceSettingsTitle") + this.intFrame.getPostpModel().getLabel());
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -178,32 +182,32 @@ public class FaceSettingsDialog extends JDialog {
 
 		// Label Panel
 		labelPanel.setLayout(null);
-		labelPanel.setBorder(BorderFactory.createTitledBorder(null, "Label Settings", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		labelPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgFaceSettingsLabelBorder"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 
-		jLabel1.setText("Font");
+		jLabel1.setText(bundle.getString("dlgFaceSettingsFont"));
 		jLabel1.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelPanel.add(jLabel1);
-		jLabel1.setBounds(10, 20, 22, 25);
+		jLabel1.setBounds(10, 20, 35, 25);
 
 		fontComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
 		fontComboBox.setSelectedItem(this.state.getFaceVisualizable().getLabelFontType());
 		fontComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelPanel.add(fontComboBox);
-		fontComboBox.setBounds(50, 20, 140, 25);
+		fontComboBox.setBounds(50, 20, 120, 25);
 
-		jLabel2.setText("Size");
+		jLabel2.setText(bundle.getString("dlgFaceSettingsSize"));
 		jLabel2.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelPanel.add(jLabel2);
-		jLabel2.setBounds(210, 20, 80, 25);
+		jLabel2.setBounds(220, 20, 50, 25);
 
 		fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "16", "18" }));
 		fontSizeComboBox.setSelectedItem(this.state.getFaceVisualizable().getLabelSize() + "");
 		fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		fontSizeComboBox.setEditable(true);
 		labelPanel.add(fontSizeComboBox);
-		fontSizeComboBox.setBounds(240, 20, 90, 25);
+		fontSizeComboBox.setBounds(270, 20, 60, 25);
 
-		plainRadioButton.setText("Plain");
+		plainRadioButton.setText(bundle.getString("dlgFaceSettingsStylePlain"));
 		plainRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		plainRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		plainRadioButton.addActionListener(new ActionListener() {
@@ -220,14 +224,14 @@ public class FaceSettingsDialog extends JDialog {
 		labelPanel.add(plainRadioButton);
 		plainRadioButton.setBounds(10, 60, 50, 20);
 
-		italicRadioButton.setText("Italic");
+		italicRadioButton.setText(bundle.getString("dlgFaceSettingsStyleItalic"));
 		italicRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		italicRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		italicRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		labelPanel.add(italicRadioButton);
-		italicRadioButton.setBounds(65, 60, 50, 20);
+		italicRadioButton.setBounds(70, 60, 50, 20);
 
-		boldRadioButton.setText("Bold");
+		boldRadioButton.setText(bundle.getString("dlgFaceSettingsStyleBold"));
 		boldRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		boldRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		boldRadioButton.setMargin(new Insets(0, 0, 0, 0));
@@ -242,7 +246,7 @@ public class FaceSettingsDialog extends JDialog {
 			}
 		});
 		labelPanel.add(boldRadioButton);
-		boldRadioButton.setBounds(120, 60, 50, 20);
+		boldRadioButton.setBounds(125, 60, 60, 20);
 
 		if (this.state.getFaceVisualizable().getLabelStyle() == 0) {
 			plainRadioButton.setSelected(true);
@@ -265,7 +269,7 @@ public class FaceSettingsDialog extends JDialog {
 			italicRadioButton.setSelected(true);
 		}
 
-		labelOnCheckBox.setText("Label On");
+		labelOnCheckBox.setText(bundle.getString("dlgFaceSettingsLabelOn"));
 		labelOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
@@ -281,9 +285,9 @@ public class FaceSettingsDialog extends JDialog {
 			}
 		});
 		labelPanel.add(labelOnCheckBox);
-		labelOnCheckBox.setBounds(195, 60, 60, 20);
+		labelOnCheckBox.setBounds(200, 60, 60, 20);
 
-		labelOffCheckBox.setText("Label Off");
+		labelOffCheckBox.setText(bundle.getString("dlgFaceSettingsLabelOff"));
 		labelOffCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelOffCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOffCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
@@ -299,15 +303,14 @@ public class FaceSettingsDialog extends JDialog {
 			}
 		});
 		labelPanel.add(labelOffCheckBox);
-		labelOffCheckBox.setBounds(265, 60, 65, 20);
+		labelOffCheckBox.setBounds(270, 60, 85, 20);
 
-		labelColorTextField.setText("");
-		labelColorTextField.setEditable(false);
-		labelColorTextField.setBackground(this.state.getFaceVisualizable().getLabelColor());
-		labelPanel.add(labelColorTextField);
-		labelColorTextField.setBounds(250, 90, 80, 25);
+		jLabel9.setText(bundle.getString("dlgFaceSettingsLabelColor"));
+		jLabel9.setFont(new Font("Arial", Font.PLAIN, 11));
+		labelPanel.add(jLabel9);
+		jLabel9.setBounds(115, 90, 90, 25);
 
-		labelColorChooseButton.setText("Choose");
+		labelColorChooseButton.setText(bundle.getString("dlgFaceSettingsChoose"));
 		labelColorChooseButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelPanel.add(labelColorChooseButton);
 		labelColorChooseButton.addActionListener(new ActionListener() {
@@ -316,24 +319,25 @@ public class FaceSettingsDialog extends JDialog {
 				faceLabelsColorActionPerformed(e);
 			}
 		});
-		labelColorChooseButton.setBounds(170, 90, 73, 25);
+		labelColorChooseButton.setBounds(190, 90, 80, 25);
 
-		jLabel9.setText("Label Color");
-		jLabel9.setFont(new Font("Arial", Font.PLAIN, 11));
-		labelPanel.add(jLabel9);
-		jLabel9.setBounds(100, 90, 80, 25);
-
+		labelColorTextField.setText("");
+		labelColorTextField.setEditable(false);
+		labelColorTextField.setBackground(this.state.getFaceVisualizable().getLabelColor());
+		labelPanel.add(labelColorTextField);
+		labelColorTextField.setBounds(275, 90, 80, 25);
+		
 		getContentPane().add(labelPanel);
-		labelPanel.setBounds(0, 0, 340, 130);
+		labelPanel.setBounds(0, 0, 370, 125);
 
 		// Face settings Panel
 		faceSettingsPanel.setLayout(null);
-		faceSettingsPanel.setBorder(BorderFactory.createTitledBorder(null, "Face Settings", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		faceSettingsPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgFaceSettingsFaceBorder"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 
-		jLabel3.setText("Fill Type");
+		jLabel3.setText(bundle.getString("dlgFaceSettingsFillType"));
 		jLabel3.setFont(new Font("Arial", 0, 11));
 		faceSettingsPanel.add(jLabel3);
-		jLabel3.setBounds(10, 20, 50, 25);
+		jLabel3.setBounds(10, 20, 80, 25);
 
 		fillTypeFaceComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NONE", "TRANSPARENT", "OPAQUE" }));
 		fillTypeFaceComboBox.setFont(new Font("Arial", 0, 11));
@@ -349,12 +353,12 @@ public class FaceSettingsDialog extends JDialog {
 				}
 			}
 		});
-		fillTypeFaceComboBox.setBounds(60, 20, 110, 25);
+		fillTypeFaceComboBox.setBounds(100, 20, 110, 25);
 
-		jLabel5.setText("Intensity");
+		jLabel5.setText(bundle.getString("dlgFaceSettingsIntensity"));
 		jLabel5.setFont(new Font("Arial", 0, 11));
 		faceSettingsPanel.add(jLabel5);
-		jLabel5.setBounds(195, 20, 50, 25);
+		jLabel5.setBounds(240, 20, 65, 25);
 
 		intensityFillFaceTextField.setText(this.state.getFaceVisualizable().getIntensity() + "");
 		if (fillTypeFaceComboBox.getSelectedItem() == "TRANSPARENT") {
@@ -364,21 +368,14 @@ public class FaceSettingsDialog extends JDialog {
 		}
 		intensityFillFaceTextField.setFont(new Font("Arial", 0, 11));
 		faceSettingsPanel.add(intensityFillFaceTextField);
-		intensityFillFaceTextField.setBounds(250, 20, 83, 25);
+		intensityFillFaceTextField.setBounds(300, 20, 60, 25);
 
-		jLabel4.setText("Face Color");
+		jLabel4.setText(bundle.getString("dlgFaceSettingsFaceColor"));
 		jLabel4.setFont(new Font("Arial", 0, 11));
 		faceSettingsPanel.add(jLabel4);
-		jLabel4.setBounds(100, 60, 60, 25);
+		jLabel4.setBounds(115, 60, 90, 25);
 
-		faceColorTextField.setText("");
-		faceColorTextField.setEditable(false);
-		faceColorTextField.setBackground(this.state.getFaceVisualizable().getColor());
-		faceColorChooseButton.setFont(new Font("Arial", 0, 11));
-		faceSettingsPanel.add(faceColorTextField);
-		faceColorTextField.setBounds(250, 60, 80, 25);
-
-		faceColorChooseButton.setText("Choose");
+		faceColorChooseButton.setText(bundle.getString("dlgFaceSettingsChoose"));
 		faceColorChooseButton.setFont(new Font("Arial", 0, 11));
 		faceSettingsPanel.add(faceColorChooseButton);
 		faceColorChooseButton.addActionListener(new ActionListener() {
@@ -387,19 +384,26 @@ public class FaceSettingsDialog extends JDialog {
 				faceColorActionPerformed(e);
 			}
 		});
-		faceColorChooseButton.setBounds(170, 60, 73, 25);
+		faceColorChooseButton.setBounds(190, 60, 80, 25);
 
+		faceColorTextField.setText("");
+		faceColorTextField.setEditable(false);
+		faceColorTextField.setBackground(this.state.getFaceVisualizable().getColor());
+		faceColorChooseButton.setFont(new Font("Arial", 0, 11));
+		faceSettingsPanel.add(faceColorTextField);
+		faceColorTextField.setBounds(275, 60, 80, 25);
+		
 		getContentPane().add(faceSettingsPanel);
-		faceSettingsPanel.setBounds(0, 130, 340, 100);
+		faceSettingsPanel.setBounds(0, 125, 370, 95);
 
 		// State Settings Panel
 		stateFacePanel.setLayout(null);
-		stateFacePanel.setBorder(BorderFactory.createTitledBorder(null, "State Settings", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		stateFacePanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgFaceSettingsStateBorder"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 
-		jLabel6.setText("Fill Type");
+		jLabel6.setText(bundle.getString("dlgFaceSettingsFillType"));
 		jLabel6.setFont(new Font("Arial", 0, 11));
 		stateFacePanel.add(jLabel6);
-		jLabel6.setBounds(10, 20, 50, 25);
+		jLabel6.setBounds(10, 20, 80, 25);
 
 		fillTypeStateFaceComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NONE", "TRANSPARENT", "OPAQUE" }));
 		fillTypeStateFaceComboBox.setSelectedItem(this.state.getFaceStateVisualizable().getFillType());
@@ -414,17 +418,12 @@ public class FaceSettingsDialog extends JDialog {
 				}
 			}
 		});
-		fillTypeStateFaceComboBox.setBounds(60, 20, 110, 25);
+		fillTypeStateFaceComboBox.setBounds(100, 20, 110, 25);
 
-		jLabel8.setText("Intensity");
+		jLabel8.setText(bundle.getString("dlgFaceSettingsIntensity"));
 		jLabel8.setFont(new Font("Arial", 0, 11));
 		stateFacePanel.add(jLabel8);
-		jLabel8.setBounds(200, 20, 50, 25);
-
-		jLabel7.setText("Face Color");
-		jLabel7.setFont(new Font("Arial", 0, 11));
-		stateFacePanel.add(jLabel7);
-		jLabel7.setBounds(110, 60, 60, 25);
+		jLabel8.setBounds(240, 20, 65, 25);
 
 		intensityFillStateFaceTextField.setText(this.state.getFaceVisualizable().getIntensity() + "");
 		if (fillTypeStateFaceComboBox.getSelectedItem() == "TRANSPARENT") {
@@ -434,9 +433,14 @@ public class FaceSettingsDialog extends JDialog {
 		}
 		intensityFillStateFaceTextField.setFont(new Font("Arial", 0, 11));
 		stateFacePanel.add(intensityFillStateFaceTextField);
-		intensityFillStateFaceTextField.setBounds(250, 20, 83, 25);
+		intensityFillStateFaceTextField.setBounds(300, 20, 60, 25);
 
-		faceStateColorChooseButton.setText("Choose");
+		jLabel7.setText(bundle.getString("dlgFaceSettingsStateColor"));
+		jLabel7.setFont(new Font("Arial", 0, 11));
+		stateFacePanel.add(jLabel7);
+		jLabel7.setBounds(115, 60, 90, 25);
+		
+		faceStateColorChooseButton.setText(bundle.getString("dlgFaceSettingsChoose"));
 		faceStateColorChooseButton.setFont(new Font("Arial", 0, 11));
 		stateFacePanel.add(faceStateColorChooseButton);
 		faceStateColorChooseButton.addActionListener(new ActionListener() {
@@ -445,35 +449,20 @@ public class FaceSettingsDialog extends JDialog {
 				faceStateColorActionPerformed(e);
 			}
 		});
-		faceStateColorChooseButton.setBounds(170, 60, 73, 25);
+		faceStateColorChooseButton.setBounds(190, 60, 80, 25);
 
 		faceStateColorTextField.setText("");
 		faceStateColorTextField.setEditable(false);
 		faceStateColorTextField.setBackground(this.state.getFaceStateVisualizable().getColor());
 		faceStateColorTextField.setFont(new Font("Arial", 0, 11));
 		stateFacePanel.add(faceStateColorTextField);
-		faceStateColorTextField.setBounds(250, 60, 80, 25);
+		faceStateColorTextField.setBounds(275, 60, 80, 25);
 
 		getContentPane().add(stateFacePanel);
-		stateFacePanel.setBounds(0, 230, 340, 100);
+		stateFacePanel.setBounds(0, 220, 370, 95);
 
 		// Setting buttons
-		viewButton.setText("View");
-		viewButton.setFont(new Font("Arial", 0, 11));
-		getContentPane().add(viewButton);
-		viewButton.setBounds(10, 380, 70, 25);
-
-		cancelButton.setText("Cancel");
-		cancelButton.setFont(new Font("Arial", 0, 11));
-		getContentPane().add(cancelButton);
-		cancelButton.setBounds(260, 380, 70, 25);
-
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", 0, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(185, 380, 70, 25);
-
-		modifyAllCheckBox.setText("Modify all windows");
+		modifyAllCheckBox.setText(bundle.getString("dlgFaceSettingsModifyAll"));
 		modifyAllCheckBox.setFont(new Font("Arial", 0, 11));
 		modifyAllCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		modifyAllCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
@@ -487,9 +476,9 @@ public class FaceSettingsDialog extends JDialog {
 			}
 		});
 		getContentPane().add(modifyAllCheckBox);
-		modifyAllCheckBox.setBounds(10, 340, 120, 25);
+		modifyAllCheckBox.setBounds(10, 315, 150, 25);
 
-		modifySelectedCheckBox.setText("Modify selected window");
+		modifySelectedCheckBox.setText(bundle.getString("dlgFaceSettingsModifySelected"));
 		modifySelectedCheckBox.setFont(new Font("Arial", 0, 11));
 		modifySelectedCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		modifySelectedCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
@@ -504,8 +493,23 @@ public class FaceSettingsDialog extends JDialog {
 			}
 		});
 		getContentPane().add(modifySelectedCheckBox);
-		modifySelectedCheckBox.setBounds(140, 340, 140, 25);
+		modifySelectedCheckBox.setBounds(165, 315, 170, 25);
 
+		viewButton.setText(bundle.getString("dlgFaceSettingsView"));
+		viewButton.setFont(new Font("Arial", 0, 11));
+		getContentPane().add(viewButton);
+		viewButton.setBounds(10, 350, 70, 25);
+
+		okButton.setText(bundle.getString("dlgFaceSettingsOK"));
+		okButton.setFont(new Font("Arial", 0, 11));
+		getContentPane().add(okButton);
+		okButton.setBounds(205, 350, 80, 25);
+		
+		cancelButton.setText(bundle.getString("dlgFaceSettingsCancel"));
+		cancelButton.setFont(new Font("Arial", 0, 11));
+		getContentPane().add(cancelButton);
+		cancelButton.setBounds(290, 350, 80, 25);
+		
 		viewButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -640,7 +644,7 @@ public class FaceSettingsDialog extends JDialog {
 	 * @param e the event
 	 */
 	private void faceLabelsColorActionPerformed(ActionEvent e) {
-		labelColorTextField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", labelColorTextField.getBackground()));
+		labelColorTextField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgFaceSettingsChooseLabelColor"), labelColorTextField.getBackground()));
 	}
 
 	/**
@@ -648,7 +652,7 @@ public class FaceSettingsDialog extends JDialog {
 	 * @param e the event
 	 */
 	private void faceColorActionPerformed(ActionEvent e) {
-		faceColorTextField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", faceColorTextField.getBackground()));
+		faceColorTextField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgFaceSettingsChooseLabelColor"), faceColorTextField.getBackground()));
 	}
 
 	/**
@@ -656,7 +660,7 @@ public class FaceSettingsDialog extends JDialog {
 	 * @param e the event
 	 */
 	private void faceStateColorActionPerformed(ActionEvent e) {
-		faceStateColorTextField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", faceStateColorTextField.getBackground()));
+		faceStateColorTextField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgFaceSettingsChooseLabelColor"), faceStateColorTextField.getBackground()));
 	}
 
 	/**

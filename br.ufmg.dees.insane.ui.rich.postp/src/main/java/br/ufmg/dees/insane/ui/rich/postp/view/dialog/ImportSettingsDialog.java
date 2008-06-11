@@ -30,11 +30,13 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
@@ -48,17 +50,17 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 public final class ImportSettingsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	private final InsaneInterface owner;
+	private InsaneInterface owner;
 
+	private ResourceBundle bundle;
 	// Variables declaration - do not modify
-	private javax.swing.JButton okButton;
-	private javax.swing.JButton cancelButton;
-	private javax.swing.JCheckBox internalVariableCheckBox;
-	private javax.swing.JCheckBox internalDualVariableCheckBox;
-	private javax.swing.JCheckBox extrapolatedInternalVariableCheckBox;
-	private javax.swing.JCheckBox extrapolatedInternalDualVariableCheckBox;
-	private javax.swing.JPanel importSettingsPanel;
-
+	private JButton okButton;
+	private JButton cancelButton;
+	private JCheckBox internalVariableCheckBox;
+	private JCheckBox internalDualVariableCheckBox;
+	private JCheckBox extrapolatedInternalVariableCheckBox;
+	private JCheckBox extrapolatedInternalDualVariableCheckBox;
+	private JPanel importSettingsPanel;
 	// End of variables declaration
 
 	/**
@@ -67,6 +69,7 @@ public final class ImportSettingsDialog extends JDialog {
 	 */
 	public ImportSettingsDialog(InsaneInterface parent) {
 		this.owner = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
 		initComponents();
 	}
 
@@ -79,13 +82,15 @@ public final class ImportSettingsDialog extends JDialog {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		
-		Dimension dim = new Dimension(426, 170);
+		Dimension dim = new Dimension(432, 160);
 		this.setSize(dim);
 		this.setMinimumSize(dim);
 		this.setMaximumSize(dim);
 		this.setPreferredSize(dim);
 		this.setLocationRelativeTo(owner);
-		this.setTitle("Import Settings");
+		this.setResizable(false);
+		this.setAlwaysOnTop(true);
+		this.setTitle(bundle.getString("dlgImportSettingsTitle"));
 
 		okButton = new JButton();
 		cancelButton = new JButton();
@@ -98,7 +103,7 @@ public final class ImportSettingsDialog extends JDialog {
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		getContentPane().setLayout(null);
 
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgImportSettingsOK"));
 		getContentPane().add(okButton);
 		okButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
@@ -106,42 +111,51 @@ public final class ImportSettingsDialog extends JDialog {
 				dispose();
 			}
 		});
-		okButton.setBounds(118, 105, 85, 30);
+		okButton.setBounds(130, 105, 85, 25);
 
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgImportSettingsCancel"));
 		getContentPane().add(cancelButton);
 		cancelButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				dispose();
 			}
 		});
-		cancelButton.setBounds(213, 105, 85, 30);
+		cancelButton.setBounds(220, 105, 85, 25);
 
-		importSettingsPanel.setBorder(BorderFactory.createTitledBorder("Import Settings"));
+		importSettingsPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgImportSettingsBorder")));
 		importSettingsPanel.setLayout(null);
 
-		internalVariableCheckBox.setText("Internal Variable");
+		JLabel label1 = new JLabel(bundle.getString("dlgImportSettingsIV"));
+		label1.setBounds(30, 20, 130, 30);
+		importSettingsPanel.add(label1);
 		internalVariableCheckBox.setSelected(owner.getImportSettings().isInternalVariableOn());
 		importSettingsPanel.add(internalVariableCheckBox);
-		internalVariableCheckBox.setBounds(10, 20, 130, 30);
+		internalVariableCheckBox.setBounds(10, 20, 18, 30);
 
-		internalDualVariableCheckBox.setText("Internal Dual Variable");
+		JLabel label2 = new JLabel(bundle.getString("dlgImportSettingsIDV"));
+		label2.setBounds(30, 50, 175, 30);
+		importSettingsPanel.add(label2);
 		internalDualVariableCheckBox.setSelected(owner.getImportSettings().isInternalDualVariableOn());
 		importSettingsPanel.add(internalDualVariableCheckBox);
-		internalDualVariableCheckBox.setBounds(10, 50, 150, 30);
+		internalDualVariableCheckBox.setBounds(10, 50, 18, 30);
 
-		extrapolatedInternalVariableCheckBox.setText("Extrapolated Internal Variable");
+		JLabel label3 = new JLabel(bundle.getString("dlgImportSettingsEIDV"));
+		label3.setBounds(205, 20, 215, 30);
+		importSettingsPanel.add(label3);
 		extrapolatedInternalVariableCheckBox.setSelected(owner.getImportSettings().isExtrapolatedInternalVariableOn());
 		importSettingsPanel.add(extrapolatedInternalVariableCheckBox);
-		extrapolatedInternalVariableCheckBox.setBounds(175, 20, 200, 30);
+		extrapolatedInternalVariableCheckBox.setBounds(185, 20, 18, 30);
 
-		extrapolatedInternalDualVariableCheckBox.setText("Extrapolated Internal Dual Variable");
+		JLabel label4 = new JLabel(bundle.getString("dlgImportSettingsEIDV"));
+		label4.setBounds(205, 50, 215, 30);
+		importSettingsPanel.add(label4);
+		extrapolatedInternalDualVariableCheckBox.setText(bundle.getString("dlgImportSettingsEIDV"));
 		extrapolatedInternalDualVariableCheckBox.setSelected(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
 		importSettingsPanel.add(extrapolatedInternalDualVariableCheckBox);
-		extrapolatedInternalDualVariableCheckBox.setBounds(175, 50, 225, 30);
+		extrapolatedInternalDualVariableCheckBox.setBounds(185, 50, 18, 30);
 
 		getContentPane().add(importSettingsPanel);
-		importSettingsPanel.setBounds(0, 0, 415, 100);
+		importSettingsPanel.setBounds(0, 0, 425, 100);
 
 		pack();
 	}

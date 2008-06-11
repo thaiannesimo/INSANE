@@ -381,7 +381,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgTranslationSetScale", "Atribuir escala"},
 		
 		//VerticesSettingsDialog
-		{"dlgVerticesSettingsTitle", "Atribuição de Vertices"},
+		{"dlgVerticesSettingsTitle", "Configuração de Vertices"},
 		{"dlgVerticesSettingsBorder1", "Atribuições da Fonte"},
 		{"dlgVerticesSettingsFont", "Fonte"},
 		{"dlgVerticesSettingsSize", "Tamanho"},
@@ -405,39 +405,94 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgOK9", "OK"},
 		{"dlgCancel9", "Cancelar"},
 		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+		//DisplayDialog
+		{"dlgDisplayTitle", "Exibir - "},
+		{"dlgDisplayBorder", "Atribuir exibição"},
+		{"dlgDisplayMesh", "Malha"},
+		{"dlgDisplayMeshOnOff", "Malha ligado/desligado"},
+		{"dlgDisplayMeshStateOnOff", "Estado da malha ligado/desligado"},
+		{"dlgDisplayNodesDegenerationBorder", "Nós e Degenerações"},
+		{"dlgDisplayNodesOnOff", "Nós ligado/desligado"},
+		{"dlgDisplayNodeLabelsOnOff", "Id. dos nós ligado/desligado"},
+		{"dlgDisplayNodeCoordsOnOff", "Coords. dos nós ligado/desligado"},
+		{"dlgDisplayNodesStateOnOff", "Estado ligado/desligado"},
+		{"dlgDisplayGaussMarksOnOff", "Marcas de Gauss ligado/desligado"},
+		{"dlgDisplayElementsBorder", "Elementos"},
+		{"dlgDisplayElementLabelsOnOff", "Id. dos elementos ligado/desligado"},
+		{"dlgDisplayFillOnOff", "Preenchimento ligado/desligado"},
+		{"dlgDisplayElementStateOnOff", "Estado ligado/desligado"},
+		{"dlgDisplayResultsBorder", "Resultados"},
+		{"dlgDisplayMeshContoursOnOff", "Contornos na malha ligado/desligado"},
+		{"dlgDisplayMeshStateContoursOnOff", "Contornos no estado da malha ligado/desligado"},
+		{"dlgDisplayDiscontinuosContoursOnOff", "Descontínos ligado/desligado"},
+		{"dlgDisplayScaleOnOff", "Escala ligado/desligado"},
+		{"dlgDisplayDiagramsOnOff", "Diagramas ligado/desligado"},
+		{"dlgDisplayAttributesBorder", "Atributos"},
+		{"dlgDisplayNodalLoadsOnOff", "Cargas nodais ligado/desligado"},
+		{"dlgDisplayElementLoadsOnOff", "Cargas nos elementos ligado/desligado"},
+		{"dlgDisplayRestraintsOnOff", "Restrições ligado/desligado"},
+		{"dlgDisplayRestraintsStateOnOff", "Restrições no estado da malha ligado/desligado"},
+		{"dlgDisplayView", "Ver"},
+				
+		//EdgesSttingsDialog
+		{"dlgEdgesSettingsTitle", "Configuração de Arestas - "},
+		{"dlgEdgesSettingsLabelBorder", "Atribuição de id."},
+		{"dlgEdgesSettingsSize", "Tamanho"},
+		{"dlgEdgesSettingsFont", "Fonte"},
+		{"dlgEdgesSettingsStylePlain", "Normal"},
+		{"dlgEdgesSettingsStyleItalic", "Italico"},
+		{"dlgEdgesSettingsStyleBold", "Negrito"},
+		{"dlgEdgesSettingsLabelOn", "Id. ligado"},
+		{"dlgEdgesSettingsLabelOff", "Id. desligado"},
+		{"dlgEdgesSettingsChoose", "Escolher"},
+		{"dlgEdgesSettingsLabelColor", "Cor de id."},
+		{"dlgEdgesSettingsEdgesBorder", "Atribuição de arestas"},
+		{"dlgEdgesSettingsEdgesColor", "Cor"},
+		{"dlgEdgesSettingsLineWidth", "Espessura"},
+		{"dlgEdgesSettingsEdgesStateBorder", "Estado das Arestas"},
+		{"dlgEdgesSettingsStateColor", "Cor"},
+		{"dlgEdgesSettingsStateWidth", "Espessura"},
+		{"dlgEdgesSettingsModifyAll", "Modificar todas as janelas"},
+		{"dlgEdgesSettingsModifySelected", "Modificar janela selecionada"},
+		{"dlgEdgesSettingsOK", "OK"},
+		{"dlgEdgesSettingsCancel", "Cancelar"},
+		{"dlgEdgesSettingsView", "Ver"},
+		{"dlgEdgesSettingsChooseLabelColor", "Escolher cor"},		
+				
+		//FaceSettingsDialog
+		{"dlgFaceSettingsTitle", "Configuração de faces - "},
+		{"dlgFaceSettingsLabelBorder", "Atribuição de id."},
+		{"dlgFaceSettingsFont", "Fonte"},
+		{"dlgFaceSettingsSize", "Tamanho"},
+		{"dlgFaceSettingsStylePlain", "Normal"},
+		{"dlgFaceSettingsStyleItalic", "Italico"},
+		{"dlgFaceSettingsStyleBold", "Negrito"},
+		{"dlgFaceSettingsLabelOn", "Id. ligado"},
+		{"dlgFaceSettingsLabelOff", "Id. desligado"},
+		{"dlgFaceSettingsChoose", "Escolher"},
+		{"dlgFaceSettingsLabelColor", "Cor do id."},
+		{"dlgFaceSettingsFaceBorder", "Atribuição de faces"},
+		{"dlgFaceSettingsFillType", "Preenchimento"},
+		{"dlgFaceSettingsIntensity", "Intensidade"},
+		{"dlgFaceSettingsFaceColor", "Cor da face"},
+		{"dlgFaceSettingsStateBorder", "Estado das faces"},
+		{"dlgFaceSettingsStateColor", "Cor do estado"},
+		{"dlgFaceSettingsView", "Ver"},
+		{"dlgFaceSettingsCancel", "Cancelar"},
+		{"dlgFaceSettingsOK", "OK"},
+		{"dlgFaceSettingsModifyAll", "Modificar todas as janelas"},
+		{"dlgFaceSettingsModifySelected", "Modificar janelas selecionadas"},
+		{"dlgFaceSettingsChooseLabelColor", "Escolher cor"},
+				
+		//Import Setting Dialog
+		{"dlgImportSettingsTitle", "Atributos de Importação"},
+		{"dlgImportSettingsCancel", "Cancelar"},
+		{"dlgImportSettingsOK", "OK"},
+		{"dlgImportSettingsBorder", "Configurações"},
+		{"dlgImportSettingsIV", "Variáveis internas"},
+		{"dlgImportSettingsIDV", "Variáveis internas duais"},
+		{"dlgImportSettingsEIV", "Variáveis internas extrapoladas"},
+		{"dlgImportSettingsEIDV", "Variáveis internas extrapoladas duais"},
+				
 	}; // END OF LOCALIZED KEY/VALUE PAIRS
 }

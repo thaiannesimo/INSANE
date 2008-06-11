@@ -74,9 +74,9 @@ public class AddGraphicDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
-	private final ResourceBundle bundle;
-	private final InternalInterfacePostp intFrame;
-	private final XYPlotViewState xyPlotViewState;
+	private ResourceBundle bundle;
+	private InternalInterfacePostp intFrame;
+	private XYPlotViewState xyPlotViewState;
 	private PostpModel postpModel;
 	private JList createdSequencesList;
 	private JTextField nodeLabelField;
@@ -357,10 +357,10 @@ public class AddGraphicDialog extends JDialog {
 		contentPane.setLayout(null);
 		addComponent(contentPane, createPane, 5, 5, 310, 175);
 		addComponent(contentPane, newButton, 25, 185, 80, 25);
-		addComponent(contentPane, addButton, 215, 185, 80, 25);
+		addComponent(contentPane, addButton, 205, 185, 95, 25);
 		addComponent(contentPane, createdSequencesPane, 320, 5, 240, 175);
-		addComponent(contentPane, modifySequenceButton, 340, 185, 80, 25);
-		addComponent(contentPane, deleteSequenceButton, 460, 185, 80, 25);
+		addComponent(contentPane, modifySequenceButton, 340, 185, 95, 25);
+		addComponent(contentPane, deleteSequenceButton, 445, 185, 95, 25);
 		addComponent(contentPane, viewSequenceButton, 580, 30, 125, 25);
 		addComponent(contentPane, clearSelectionButton, 580, 60, 125, 25);
 
@@ -369,10 +369,10 @@ public class AddGraphicDialog extends JDialog {
 		addComponent(contentPane, initialStepField, 580, 120, 75, 25);
 		addComponent(contentPane, finalStepField, 655, 120, 75, 25);
 
-		addComponent(contentPane, okButton, 580, 185, 75, 25);
-		addComponent(contentPane, cancelButton, 660, 185, 75, 25);
+		addComponent(contentPane, okButton, 580, 185, 85, 25);
+		addComponent(contentPane, cancelButton, 670, 185, 85, 25);
 
-		this.setSize(new Dimension(755, 255));
+		this.setSize(new Dimension(780, 255));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);

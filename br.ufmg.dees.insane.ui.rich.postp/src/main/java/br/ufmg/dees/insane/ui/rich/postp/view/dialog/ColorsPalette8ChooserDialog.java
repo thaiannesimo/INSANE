@@ -74,7 +74,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 	public ColorsPalette8ChooserDialog(InternalInterfacePostp parent, ViewState vs) {
 		this.parent = parent;
 		this.state = vs;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setSize(new Dimension(500, 500));
@@ -94,8 +94,8 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 		grayScale8ColorsPaletteCheckBox.setText(bundle.getString("dlgGray8PaletteCheckBox"));
 		grayScale8ColorsPaletteCheckBox.addActionListener(list3);
 
-		okButton = new JButton("    OK    ");
-		cancelButton = new JButton("Cancel");
+		okButton = new JButton(bundle.getString("dlgOK2"));
+		cancelButton = new JButton(bundle.getString("dlgCancel2"));
 
 		ColorsPalete8Panel colors = new ColorsPalete8Panel();
 		Line8ColorsPanel line = new Line8ColorsPanel();
@@ -119,8 +119,8 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 		addComponent(contentPane, this.bwr8ColorsPaletteCheckBox, 160, 210, 130, 30);
 		addComponent(contentPane, this.grayScale8ColorsPaletteCheckBox, 300, 210, 130, 30);
 		addComponent(contentPane, line, 0, 250, 500, 10);
-		addComponent(contentPane, okButton, 115, 265, 80, 30);
-		addComponent(contentPane, cancelButton, 205, 265, 80, 30);
+		addComponent(contentPane, okButton, 110, 265, 80, 30);
+		addComponent(contentPane, cancelButton, 200, 265, 85, 30);
 
 		if (((PostpViewState) this.state).getScaleColorsViewState().getPalette().equals("BWR8Colors")) {
 			this.bwr8ColorsPaletteCheckBox.setSelected(true);
@@ -131,6 +131,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 		}
 		this.setVisible(true);
 		this.setSize(new Dimension(410, 340));
+		this.setAlwaysOnTop(true);
 		this.setResizable(true);
 
 	}

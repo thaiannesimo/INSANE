@@ -46,10 +46,8 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
-import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.TileViewCommand;
 
 /**
  * A class representing the main window on the screen and the manager of the program.<br>
@@ -298,7 +296,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		intFrame.setMaximizable(true);
 		intFrame.setClosable(true);
 		intFrame.pack();
-		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 5), this.getHeight() - (this.jMenuBar.getHeight() + (this.toolPanelN.getHeight()) + 95));
+		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 6), this.getHeight() - (this.jMenuBar.getHeight() + (this.toolPanelN.getHeight()) + 87));
 		intFrame.addInternalFrameListener(this);
 
 		desktop.add(intFrame);
@@ -319,13 +317,13 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
 		intFrame.toFront();
 
-		if (this.getNumVisibleInternalFrames() <= 6) {
-			TileViewCommand cmd = new TileViewCommand(this.getDesktop().getSelectedFrame());
-			cmd.execute();
-		} else {
-			CascadeViewCommand cmd = new CascadeViewCommand(this.getDesktop().getSelectedFrame());
-			cmd.execute();
-		}
+//		if (this.getNumVisibleInternalFrames() <= 6) {
+//			TileViewCommand cmd = new TileViewCommand(this.getDesktop().getSelectedFrame());
+//			cmd.execute();
+//		} else {
+//			CascadeViewCommand cmd = new CascadeViewCommand(this.getDesktop().getSelectedFrame());
+//			cmd.execute();
+//		}
 
 	}
 

@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class representing an analysis model of a FrameElement.
@@ -490,7 +491,7 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 	 * @param displacementDiagrams The displacements of a set of points.
 	 * @return A list of points in it's final position.
 	 */
-	public abstract ArrayList<IPoint3d> getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams);
+	public abstract Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams);
 
 
 

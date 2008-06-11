@@ -102,7 +102,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 		}
 		this.keysList[keysList.length - 1] = "";
 		this.state = (PostpViewState) this.intFrame.getView().getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
 		new Thread(new Runnable() {
 
 			public void run() {
@@ -210,17 +210,17 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 		contentPane.setLayout(null);
 		addComponent(contentPane, listPane, 5, 5, 240, 240);
 		addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsValue")), 365, 15, 50, 25);
-		addComponent(contentPane, copyButton1, 255, 45, 100, 25);
-		addComponent(contentPane, textField1, 365, 41, 100, 33);
-		addComponent(contentPane, setColorsButton, 255, 100, 100, 25);
-		addComponent(contentPane, viewButton, 365, 100, 100, 25);
+		addComponent(contentPane, copyButton1, 255, 45, 115, 25);
+		addComponent(contentPane, textField1, 380, 41, 115, 33);
+		addComponent(contentPane, setColorsButton, 255, 100, 115, 25);
+		addComponent(contentPane, viewButton, 380, 100, 115, 25);
 		addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsPrecision")), 255, 140, 75, 25);
 		addComponent(contentPane, precision, 350, 140, 120, 25);
-		addComponent(contentPane, openNewWindowCheckBox, 275, 190, 200, 20);
-		addComponent(contentPane, okButton, 255, 220, 100, 25);
-		addComponent(contentPane, cancelButton, 365, 220, 100, 25);
+		addComponent(contentPane, openNewWindowCheckBox, 255, 190, 200, 20);
+		addComponent(contentPane, okButton, 280, 220, 100, 25);
+		addComponent(contentPane, cancelButton, 390, 220, 100, 25);
 
-		this.setSize(485, 285);
+		this.setSize(510, 285);
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);

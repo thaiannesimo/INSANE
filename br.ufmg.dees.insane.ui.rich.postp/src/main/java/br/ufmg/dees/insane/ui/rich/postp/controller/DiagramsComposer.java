@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.controller;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.util.ArrayList;
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * The class compose the element values.
@@ -91,33 +93,55 @@ public class DiagramsComposer implements Composable {
 	private void diagramCompose() {
 		diagramDraw = new ArrayList<Draw>();
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
-		Iterator<Face> it = faces.iterator();
-		double maxAbsValue = findMaxAbsValue(diagramVisualizable.getKeyValue());
-		if (!diagramVisualizable.getKeyValue().equals("DeformedShape")) {
-			while (it.hasNext()) {
-				Face face = it.next();
-				Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
-				Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
-				ISequence diagram = ((ISequence) face.getValue(diagramVisualizable.getKeyValue()));
-				DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
-				draw.setRepresents(diagram);
-				draw.setFactor(maxAbsValue);
-				draw.setRotationMatrix((IMatrix) face.getValue("RotationMatrix"));
-				diagramDraw.add(draw);
+
+		for (int i = 0; i < diagramVisualizable.getKeyValues().size(); i++) {
+			Iterator<Face> it = faces.iterator();
+			String key = diagramVisualizable.getKeyValues().get(i);
+			Color color = diagramVisualizable.getColorsMap().get(key);
+			
+			
+			double maxAbsValue = 0.0;
+			if (!key.equals("DeformedShape")) {
+				maxAbsValue = findMaxAbsValue(key);
 			}
-		} else {
-			while (it.hasNext()) {
-				Face face = it.next();
-				Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
-				Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
-				ISequence deformedShape = ((ISequence) face.getValue(diagramVisualizable.getKeyValue()));
-				DeformedShapeDraw draw = new DeformedShapeDraw((ArrayList<IPoint3d>) deformedShape.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
-				draw.setRepresents(deformedShape);
-				draw.setFactor(maxAbsValue);
-				draw.setRotationMatrix((IMatrix) face.getValue("RotationMatrix"));
-				diagramDraw.add(draw);
+			if (!key.equals("DeformedShape")) {
+				while (it.hasNext()) {
+					Face face = it.next();
+					Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
+					Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
+					ISequence diagram = ((ISequence) face.getValue(key));
+					DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
+					draw.setWidth(diagramVisualizable.getWidth());
+					draw.setColor(color);
+					draw.setLineOnOff(diagramVisualizable.isLineOn());
+					draw.setFillOnOff(diagramVisualizable.isFillOn());
+					draw.setPixelSize(diagramVisualizable.getDiagramSize());
+					draw.setRepresents(diagram);
+					draw.setFactor(maxAbsValue);
+					draw.setRotationMatrix((IMatrix) face.getValue("RotationMatrix"));
+					diagramDraw.add(draw);
+				}
+			} else {
+				while (it.hasNext()) {
+					Face face = it.next();
+					Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
+					Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
+					Increment deformedShape = ((Increment) face.getValue(key));
+					DeformedShapeDraw draw = new DeformedShapeDraw((ArrayList<IPoint3d>) deformedShape.getPointsList(), (ArrayList<IPoint3d>) deformedShape.getDeltaList(), vi.getCoords(), vf.getCoords(), this.view);
+					draw.setWidth(diagramVisualizable.getWidth());
+					draw.setColor(color);
+					draw.setDeformedScale(diagramVisualizable.getDeformedScale());
+					draw.setRepresents(deformedShape);
+					draw.setRotationMatrix((IMatrix) face.getValue("RotationMatrix"));
+					diagramDraw.add(draw);
+				}
 			}
+			
+			
 		}
+		
+		
+		
 
 	}
 

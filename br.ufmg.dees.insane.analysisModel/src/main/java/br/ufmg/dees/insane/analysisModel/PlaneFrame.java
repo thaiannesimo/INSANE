@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class representing a PlaneTruss analysis model of a FrameElement.
@@ -57,7 +58,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	public int getDominion() {
 		return 2;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
@@ -138,14 +139,14 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy, GAMAz
-		String[] dLabels = {"\u03b5a", "\u03b3y", "\u03baz"};
+		String[] dLabels = { "\u03b5a", "\u03b3y", "\u03baz" };
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Nx", "Vy", "Mz"};
+		String[] dLabels = { "Nx", "Vy", "Mz" };
 		return dLabels;
 	}
 
@@ -201,7 +202,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		t.setElement(2, 2, 1.0);
 		return t;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
@@ -224,7 +225,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		if (Math.abs(vz) < tol) {
 			vz = 0.0;
 		}
-		
+
 		angles[0] = 0.0;
 		angles[1] = 0.0;
 		if (vy > 0.0 && vx < 0.0) {
@@ -236,7 +237,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		} else if (vx > 0.0 && vy == 0.0) {
 			angles[2] = 0.0;
 		} else if (vx < 0.0 && vy == 0.0) {
-			angles[2] =  Math.PI;
+			angles[2] = Math.PI;
 		} else if (vy > 0.0 && vx == 0.0) {
 			angles[2] = Math.PI / 2.0;
 		} else if (vy < 0.0 && vx == 0.0) {
@@ -244,7 +245,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		} else {
 			angles[2] = Math.atan(vy / vx);
 		}
-		
+
 		return angles;
 	}
 
@@ -257,7 +258,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		spv.addPointValue("Rz");
 		return spv;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
@@ -268,7 +269,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		}
 		return al;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getDOFindex(String s) {
@@ -282,32 +283,30 @@ public class PlaneFrame extends FrameElmAnalysis {
 			return -1;
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean containsDOFlabel(String s) {
 		boolean b = false;
-		if (s.trim().equals("Dx") 
-				|| s.trim().equals("Dy")
-				|| s.trim().equals("Rz")) {
+		if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Rz")) {
 			b = true;
 		}
 		return b;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDOF(int n) {
 		return 3 * n;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
-		double l = properties [0];
+		double l = properties[0];
 		double e = properties[1];
 		double iz = properties[6];
 		double a = properties[7];
@@ -351,7 +350,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
-		double l = properties [0];
+		double l = properties[0];
 		double a = properties[7];
 		double rho = properties[11];
 
@@ -361,17 +360,17 @@ public class PlaneFrame extends FrameElmAnalysis {
 		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 140);
 		mat.setElement(0, 3, 70);
-		
+
 		mat.setElement(1, 1, 156);
 		mat.setElement(1, 2, 22 * l);
 		mat.setElement(1, 4, 54);
 		mat.setElement(1, 5, -13 * l);
-		
+
 		mat.setElement(2, 1, 22 * l);
 		mat.setElement(2, 2, 4 * l * l);
 		mat.setElement(2, 4, 13 * l);
 		mat.setElement(2, 5, -3 * l * l);
-		
+
 		mat.setElement(3, 0, 70);
 		mat.setElement(3, 3, 140);
 
@@ -379,14 +378,14 @@ public class PlaneFrame extends FrameElmAnalysis {
 		mat.setElement(4, 2, 13 * l);
 		mat.setElement(4, 4, 156);
 		mat.setElement(4, 5, -22 * l);
-		
+
 		mat.setElement(5, 1, -13 * l);
 		mat.setElement(5, 2, -3 * l * l);
 		mat.setElement(5, 4, -22 * l);
 		mat.setElement(5, 5, 4 * l * l);
 
 		mat.scale(factor);
-		
+
 		return (mat);
 	}
 
@@ -396,7 +395,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
-		double l = properties [0];
+		double l = properties[0];
 		double a = properties[7];
 		double damp = properties[12];
 
@@ -406,17 +405,17 @@ public class PlaneFrame extends FrameElmAnalysis {
 		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 140);
 		mat.setElement(0, 3, 70);
-		
+
 		mat.setElement(1, 1, 156);
 		mat.setElement(1, 2, 22 * l);
 		mat.setElement(1, 4, 54);
 		mat.setElement(1, 5, -13 * l);
-		
+
 		mat.setElement(2, 1, 22 * l);
 		mat.setElement(2, 2, 4 * l * l);
 		mat.setElement(2, 4, 13 * l);
 		mat.setElement(2, 5, -3 * l * l);
-		
+
 		mat.setElement(3, 0, 70);
 		mat.setElement(3, 3, 140);
 
@@ -424,7 +423,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		mat.setElement(4, 2, 13 * l);
 		mat.setElement(4, 4, 156);
 		mat.setElement(4, 5, -22 * l);
-		
+
 		mat.setElement(5, 1, -13 * l);
 		mat.setElement(5, 2, -3 * l * l);
 		mat.setElement(5, 4, -22 * l);
@@ -458,55 +457,55 @@ public class PlaneFrame extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
-		double l = properties [0];
+		double l = properties[0];
 		double iz = properties[6];
 		double a = properties[7];
-		
+
 		double l2 = l * l;
 		double l3 = l * l * l;
-		
+
 		double mza = f.getElement(2);
 		double fxb = f.getElement(3);
 		double mzb = f.getElement(5);
-		
+
 		mat.setElement(0, 0, fxb / l);
 		mat.setElement(0, 2, -mza / l);
 		mat.setElement(0, 3, -fxb / l);
 		mat.setElement(0, 5, -mzb / l);
-		
+
 		mat.setElement(1, 1, 6 * fxb / (5 * l) + 12 * iz * fxb / (a * l3));
 		mat.setElement(1, 2, fxb / 10 + 6 * iz * fxb / (a * l2));
 		mat.setElement(1, 4, -6 * fxb / (5 * l) - 12 * iz * fxb / (a * l3));
 		mat.setElement(1, 5, fxb / 10 + 6 * iz * fxb / (a * l2));
-		
+
 		mat.setElement(2, 0, -mza / l);
 		mat.setElement(2, 1, fxb / 10 + 6 * iz * fxb / (a * l2));
 		mat.setElement(2, 2, 2 * l * fxb / 15 + 4 * iz * fxb / (a * l));
 		mat.setElement(2, 3, mza / l);
 		mat.setElement(2, 4, -fxb / 10 - 6 * iz * fxb / (a * l2));
 		mat.setElement(2, 5, -l * fxb / 30 + 2 * iz * fxb / (a * l));
-		
+
 		mat.setElement(3, 0, -fxb / l);
 		mat.setElement(3, 2, mza / l);
 		mat.setElement(3, 3, fxb / l);
 		mat.setElement(3, 5, mzb / l);
-		
+
 		mat.setElement(4, 1, -6 * fxb / (5 * l) - 12 * iz * fxb / (a * l3));
 		mat.setElement(4, 2, -fxb / 10 - 6 * iz * fxb / (a * l2));
 		mat.setElement(4, 4, 6 * fxb / (5 * l) + 12 * iz * fxb / (a * l3));
 		mat.setElement(4, 5, -fxb / 10 - 6 * iz * fxb / (a * l2));
-		
+
 		mat.setElement(5, 0, -mzb / l);
 		mat.setElement(5, 1, fxb / 10 + 6 * iz * fxb / (a * l2));
 		mat.setElement(5, 2, -l * fxb / 30 + 2 * iz * fxb / (a * l));
 		mat.setElement(5, 3, mzb / l);
 		mat.setElement(5, 4, -fxb / 10 - 6 * iz * fxb / (a * l2));
 		mat.setElement(5, 5, 2 * l * fxb / 15 + 4 * iz * fxb / (a * l));
-		
+
 		// Adding linear stiffness matrix
 		IMatrix ke = this.getLocalStiffnessMatrix(properties);
 		mat.add(ke);
-		
+
 		return mat;
 	}
 
@@ -514,18 +513,18 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 		IVector f1 = new IVector(6);
-		double l = properties [0];
+		double l = properties[0];
 		double l2 = l * l;
 		double mza = f.getElement(2);
 		double fxb = f.getElement(3);
 		double mzb = f.getElement(5);
-		
+
 		IVector deltaU = u;
 		//IVector deltaU = new IVector(6);
 		//deltaU.sub(u, prevU);
-		
+
 		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
-		
+
 		IMatrix kge = new IMatrix(6, 6);
 		kge.setZero();
 		kge.setElement(0, 1, (mza + mzb) / l2);
@@ -540,11 +539,11 @@ public class PlaneFrame extends FrameElmAnalysis {
 		kge.setElement(4, 1, -fxb / l);
 		kge.setElement(4, 3, (mza + mzb) / l2);
 		kge.setElement(4, 4, fxb / l);
-		
+
 		k.sub(kge);
 		f1.mul(k, deltaU);
 		//f1.add(prevF);
-		
+
 		return f1;
 	}
 
@@ -553,35 +552,35 @@ public class PlaneFrame extends FrameElmAnalysis {
 	public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 		IVector f1 = new IVector(6);
 		f1.zero();
-		double l = properties [0];
+		double l = properties[0];
 		//double l = properties [0] + prevU.getElement(3) - prevU.getElement(0);
-		
+
 		//IVector deltaU = new IVector(6);
 		//deltaU.sub(u, prevU);
 		IVector deltaU = u;
-		
+
 		IVector un = new IVector(6);
 		un.zero();
-		
+
 		double dU = deltaU.getElement(3) - deltaU.getElement(0);
 		double dV = deltaU.getElement(4) - deltaU.getElement(1);
 		double thetaR = Math.atan(dV / (l + dU));
-		
+
 		double ub = (2 * l * dU + dU * dU + dV * dV) / (2 * l);
 		double thetaA = deltaU.getElement(2) - thetaR;
 		double thetaB = deltaU.getElement(5) - thetaR;
-		
+
 		un.setElement(2, thetaA);
 		un.setElement(3, ub);
 		un.setElement(5, thetaB);
-		
+
 		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
 		f1.mul(k, un);
 		//System.out.println("prevF = " + prevF);
 		//System.out.println("dF = " + f1);
 		//f1.add(prevF);
 		//System.out.println("F = " + f1);
-		
+
 		return f1;
 	}
 
@@ -592,7 +591,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		double fx = ifs.getElement(0);
 		double fy = ifs.getElement(1);
 		double mz = ifs.getElement(2) - fy * x;
-		
+
 		//Adding the point loads
 		for (int i = 0; i < pfs.size(); i++) {
 			PointValues pointForce = pfs.get(i);
@@ -604,34 +603,34 @@ public class PlaneFrame extends FrameElmAnalysis {
 				mz -= pointForce.getDoublePointValue(1) * (x - xP);
 			}
 		}
-		
+
 		//Adding the line loads (only linear)
 		for (int i = 0; i < lfs.size(); i++) {
-			PointValueArray  lineForces = lfs.get(i);
+			PointValueArray lineForces = lfs.get(i);
 			PointValues pointForceA = lineForces.getPointValuesArray().get(0);
 			double xA = pointForceA.getPoint().getX();
 			if (xA < x) {
 				PointValues pointForceB = lineForces.getPointValuesArray().get(1);
 				double xB = pointForceB.getPoint().getX();
-				double dX =  xB - xA;
+				double dX = xB - xA;
 				if (xB > x) {
 					dX = x - xA;
 				}
-				
-				double dfx = (pointForceB.getDoublePointValue(0) -  pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
-				double dfy = (pointForceB.getDoublePointValue(1) -  pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
-				double dmz = (pointForceB.getDoublePointValue(2) -  pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
+
+				double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+				double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
+				double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
 				fx += pointForceA.getDoublePointValue(0) * dX + dfx * dX / 2.0;
 				fy += pointForceA.getDoublePointValue(1) * dX + dfy * dX / 2.0;
 				mz += pointForceA.getDoublePointValue(2) * dX + dmz * dX / 2.0;
-				
+
 				double xR = xA + dX / 2.0;
 				double xT = xA + (2.0 / 3.0) * dX;
 				mz -= pointForceA.getDoublePointValue(1) * dX * (x - xR);
 				mz -= dfy * dX / 2.0 * (x - xT);
 			}
 		}
-		
+
 		IVector f = new IVector(3);
 		f.setElement(0, fx);
 		f.setElement(1, fy);
@@ -646,45 +645,50 @@ public class PlaneFrame extends FrameElmAnalysis {
 		//forces at section A
 		double fxA = fa.getDoublePointValue(0);
 		double mzA = -fa.getDoublePointValue(2);
-		
+
 		//forces at section B
 		double fxB = fb.getDoublePointValue(0);
 		double mzB = -fb.getDoublePointValue(2);
-		
+
 		//displacements at section A
 		double dxA = da.getDoublePointValue(0);
 		double dyA = da.getDoublePointValue(1);
 		double rzA = da.getDoublePointValue(2);
-		
+
 		//section and material properties
-		double e  = ps[1];
+		double e = ps[1];
 		double iz = ps[6];
-		double a  = ps[7];
-	
-	    //incremental displacements
+		double a = ps[7];
+
+		//incremental displacements
 		double dDx = ((fxA + fxB) / (2.0 * e * a)) * dx;
 		double dDy = (rzA + ((2 * mzA + mzB) * dx) / (6 * e * iz)) * dx;
 		double dRz = ((mzA + mzB) / (2.0 * e * iz)) * dx;
-		
+
 		//Total displacements at section B
 		DoublePointValues dB = new DoublePointValues();
 		dB.addDoublePointValue(0, dxA + dDx);
 		dB.addDoublePointValue(1, dyA + dDy);
 		dB.addDoublePointValue(2, rzA + dRz);
 		return dB;
-	}	
-	
+	}
+
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<IPoint3d> getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
+	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
 		ArrayList<IPoint3d> dx = (ArrayList<IPoint3d>) displacementDiagrams.get("Dx");
 		ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");
-		ArrayList<IPoint3d> deform = new ArrayList<IPoint3d>();
+		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+		ArrayList<IPoint3d> delta = new ArrayList<IPoint3d>();
 		for (int i = 0; i < dy.size(); i++) {
-			IPoint3d p = new IPoint3d(dx.get(i).getX() + dx.get(i).getY(), dy.get(i).getY(), 0);
-			deform.add(p);
+			IPoint3d pd = new IPoint3d(dx.get(i).getY(), dy.get(i).getY(), 0.0);
+			IPoint3d po = new IPoint3d(dx.get(i).getX(), 0.0, 0.0);
+			delta.add(pd);
+			points.add(po);
 		}
+		Increment deform = new Increment("DeformedShape", points, delta);
+
 		return deform;
 	}
-	
+
 }

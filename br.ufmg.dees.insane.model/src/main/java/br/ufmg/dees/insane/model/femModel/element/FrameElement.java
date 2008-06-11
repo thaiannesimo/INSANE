@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class representing a frame element.
@@ -730,7 +731,7 @@ public class FrameElement extends Element {
 	 * @param displacementDiagrams the displacement diagrams.
 	 * @return This FrameElement's deformed shape.
 	 */
-	public ArrayList<IPoint3d> getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
+	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
 		return ((FrameElmAnalysis) this.getAnalysisModel()).getDeformedShape(displacementDiagrams);
 	}
 	

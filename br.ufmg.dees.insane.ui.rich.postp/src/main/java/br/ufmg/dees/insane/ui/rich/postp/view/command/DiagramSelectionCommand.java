@@ -34,8 +34,9 @@ import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.dialog.DiagramResultsSelectionDialog;
+import br.ufmg.dees.insane.ui.rich.postp.view.dialog.DiagramSelectionDialog;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * Command to set the element result dialog.
@@ -69,7 +70,7 @@ public class DiagramSelectionCommand implements Command {
 					String key = (String) (p.getValues()).keySet().toArray()[j];
 					// add the keys if only the keys wasn't add yet.
 					if (!this.checkKey(keys, key)) {
-						if (p.getValue(key) instanceof ISequence) {
+						if (p.getValue(key) instanceof ISequence || p.getValue(key) instanceof Increment) {
 							keys.add(key);
 						}
 
@@ -80,9 +81,9 @@ public class DiagramSelectionCommand implements Command {
 			for (int k = 0; k < keys.size(); k++) {
 				keysString[k] = keys.get(k);
 			}
-			DiagramResultsSelectionDialog dlg = new DiagramResultsSelectionDialog(parent, keysString);
-			dlg.setPostpModel(this.postpModel);
-			dlg.setStePostp(this.model);
+			DiagramSelectionDialog dlg = new DiagramSelectionDialog(parent, keysString);
+		    dlg.setPostpModel(this.postpModel);
+			dlg.setStepPostp(this.model);
 		} else {
 			String message = "Select a Frame!";
 			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);

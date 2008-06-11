@@ -30,6 +30,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.Vector;
 
@@ -52,8 +53,11 @@ public class DiagramDraw extends Draw {
 	/** Factor used to compute the scale of this draw. */
 	private double factor;
 	private IMatrix rotationMatrix;
-	private int size = 25;
+	private int pixelSize;
 	private double delta;
+	private float width = 1.0f;
+	private boolean fillOnOff = false;
+	private boolean lineOnOff = true;
 
 	/**
 	 * @param points points
@@ -74,7 +78,7 @@ public class DiagramDraw extends Draw {
 	public void draw(Graphics2D g) {
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
-		Point auxView2 = new Point(auxView.x + size, auxView.y + size);
+		Point auxView2 = new Point(auxView.x + pixelSize, auxView.y + pixelSize);
 		IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
 		delta = aux2.distance(aux);
 		
@@ -84,16 +88,26 @@ public class DiagramDraw extends Draw {
 		Point pi = transform(pwi);
 		Point pf = transform(pwf);
 
-		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		g.setStroke(new BasicStroke(width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g.setColor(this.color);
-		g.drawLine(pi.x, pi.y, pointsView.get(0).x, pointsView.get(0).y);
-		for (int i = 0; i < pointsView.size() - 1; i++) {
-			Point p1 = pointsView.get(i);
-			Point p2 = pointsView.get(i + 1);
-			g.drawLine(p1.x, p1.y, p2.x, p2.y);
+		
+		GeneralPath path = new GeneralPath();
+		path.moveTo(pi.x, pi.y);
+		for (int i = 0; i < pointsView.size(); i++) {
+			Point p = pointsView.get(i);
+			path.lineTo(p.x, p.y);
 		}
-		g.drawLine(pointsView.get(pointsView.size() - 1).x, pointsView.get(pointsView.size() - 1).y, pf.x, pf.y);
+		path.lineTo(pf.x, pf.y);
 
+		if (lineOnOff) {
+			g.draw(path);
+		}
+		if (fillOnOff) {
+			Color c = new Color(color.getRed() / 255f, color.getGreen() / 255f, color.getBlue() / 255f, 0.4f);
+			g.setColor(c);
+			g.fill(path);
+		}
+		
 	}
 	
 	/** Transforms a point from local to global coordinate system.
@@ -173,6 +187,86 @@ public class DiagramDraw extends Draw {
 	 */
 	public void setFactor(double factor) {
 		this.factor = factor;
+	}
+
+	/**
+	 * The method return the size.
+	 * @return the size.
+	 */
+	public int getPixelSize() {
+		return pixelSize;
+	}
+
+	/**
+	 * Set the size to size. 
+	 * @param size the size to set
+	 */
+	public void setPixelSize(int size) {
+		this.pixelSize = size;
+	}
+
+	/**
+	 * The method return the color.
+	 * @return the color.
+	 */
+	public Color getColor() {
+		return color;
+	}
+
+	/**
+	 * Set the color to color. 
+	 * @param color the color to set
+	 */
+	public void setColor(Color color) {
+		this.color = color;
+	}
+
+	/**
+	 * The method return the width.
+	 * @return the width.
+	 */
+	public float getWidth() {
+		return width;
+	}
+
+	/**
+	 * Set the width to width. 
+	 * @param width the width to set
+	 */
+	public void setWidth(float width) {
+		this.width = width;
+	}
+
+	/**
+	 * The method return the fillOnOff.
+	 * @return the fillOnOff.
+	 */
+	public boolean isFillOnOff() {
+		return fillOnOff;
+	}
+
+	/**
+	 * Set the fillOnOff to fillOnOff. 
+	 * @param fillOnOff the fillOnOff to set
+	 */
+	public void setFillOnOff(boolean fillOnOff) {
+		this.fillOnOff = fillOnOff;
+	}
+
+	/**
+	 * The method return the lineOnOff.
+	 * @return the lineOnOff.
+	 */
+	public boolean isLineOnOff() {
+		return lineOnOff;
+	}
+
+	/**
+	 * Set the lineOnOff to lineOnOff. 
+	 * @param lineOnOff the lineOnOff to set
+	 */
+	public void setLineOnOff(boolean lineOnOff) {
+		this.lineOnOff = lineOnOff;
 	}
 
 }
