@@ -378,80 +378,10 @@ public class TimoSpaceFrame extends AnalysisModel implements Serializable {
 		return angles;
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public double getJ2(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdJ2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getJ3(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdJ3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI1(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdI1dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI2(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdI2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI3(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
 	
 	/** {@inheritDoc} */
 	@Override
-	public IVector getdI3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
 		return e;
 	}
 
@@ -520,68 +450,5 @@ public class TimoSpaceFrame extends AnalysisModel implements Serializable {
 		return 6 * n;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getPrincipalDualInternalVariables(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	
 }
+

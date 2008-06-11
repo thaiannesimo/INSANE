@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva
  * @since September 2004, last modified October 2007
  */
-public class Solid extends  AnalysisModel implements Serializable {
+public class Solid extends AnalysisModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -671,13 +671,6 @@ public class Solid extends  AnalysisModel implements Serializable {
 	@Override
 	public int getNumberOfDOF(int n) {
 		return 3 * n;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	/** {@inheritDoc} */

@@ -127,40 +127,5 @@ public class Line_1D extends Line {
 		
 		return b;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// Geometrically non-linear analysis not possible 
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-		// Geometrically non-linear analysis not possible
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		// Geometrically non-linear analysis not possible
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
 }

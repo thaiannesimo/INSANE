@@ -87,13 +87,6 @@ public abstract class PolarPlane extends AnalysisModel {
 		}
 		return matrixN;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
 	/** {@inheritDoc} */
 	@Override
@@ -225,41 +218,6 @@ public abstract class PolarPlane extends AnalysisModel {
 	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		return s;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 	
 	/** {@inheritDoc} */

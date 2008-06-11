@@ -59,18 +59,10 @@ public abstract class AnalysisModel {
 	 * @param u The vector containing the nodal state variables
 	 * @return The matrix representing the transformation between internal variable and state variable (B)
 	 */
-	public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
-
-	/** 
-	 * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
-	 * @param d The matrix containing local derivates of shape functions.
-	 * @param d2 The matrix containing local second derivates of shape functions.
-	 * @param n The vector containing shape functions in natural coordinates.
-	 * @param c The matrix containing nodal coordinates in cartesian system.
-	 * @return The matrix representing the transformation between internal variable and state variable (B) 
-	 */
-	public abstract IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
-
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	/** 
 	 * Mounts the matrix of the material properties for the analysis model type.
 	 * @param e The matrix of material properties.
@@ -84,15 +76,9 @@ public abstract class AnalysisModel {
 	 * @param p The matrix of material properties.
 	 * @return The matrix B modified.
 	 */
-	public abstract IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p);
-
-	/** 
-	 * Modifies matrix of the Non-Linear Internal Variable Operator for the analysis model type.
-	 * @param e The matrix representing the transformation between internal variable and state variable (B).
-	 * @param p The matrix of material properties.
-	 * @return The matrix B modified.
-	 */
-	public abstract IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p);
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
 
 	/** 
 	 * Modifies matrix of the Dual Internal Variable Operator for the analysis model type.
@@ -140,29 +126,6 @@ public abstract class AnalysisModel {
 	public abstract int getNumberOfDualInternalVariables();
 
 	/** 
-	 * Returns the non zero internal variables tensor that performs in one point. 
-	 * @param a The IVector containing internal variables of the point.
-	 * @param b The Material that will be used to obtain material properties.
-	 * @return The internal variable tensor.
-	 */
-	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
-
-	/** 
-	 * Returns the non zero internal dual variables tensor that performs in one point. 
-	 * @param a The IVector containing dual internal variables tensor of the point.
-	 * @param b The Material that will be used to obtain material properties.
-	 * @return The IVector according this Analysis Model.
-	 */
-	public abstract IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b);
-
-	/** 
-	 * Returns the dual internal variables matrix for a point used in non-linear analysis. 
-	 * @param a The IVector containing dual internal variables in the point.
-	 * @return The dual internal variables matrix for a point used in non-linear analysis.
-	 */
-	public abstract IMatrix getNonLinearDualInternalVariablesMatrix(IVector a);
-
-	/** 
 	 * Returns the String representing the non zero internal variables labels of this Analysis Model.
 	 * @return The string containing the label of non zero internal labels direction of this Analysis Model.
 	 */
@@ -174,64 +137,7 @@ public abstract class AnalysisModel {
 	 */
 	public abstract String[] getDualInternalVariablesLabels();
 
-	/** 
-	 * Expands the vector containing internal variables to a vector(6). 
-	 * @param a The IVector containing internal variables of the point.
-	 * @return The IVector(6) according this Analysis Model.
-	 */
-	public abstract IVector expandVector(IVector a);
-
-	/** 
-	 * Expands the tensor containing internal variables to a tensor(6x6). 
-	 * @param a The tensor containing internal variables of the point.
-	 * @return The tensor(6x6) according this Analysis Model.
-	 */
-	public abstract IMatrix expandDualInternalVariablesOperator(IMatrix a);
-
-	/** 
-	 * Reduces the matrix(6x6) to the matrix containing internal variables. 
-	 * @param a The matrix(6x6) containing internal variables of the point.
-	 * @return The matrix according this Analysis Model.
-	 */
-	public abstract IMatrix reducedDualInternalVariablesOperator(IMatrix a);
-
-	/** 
-	 * Reduces the vector(6) to the vector containing internal variables. 
-	 * @param a The IVector(6) containing internal variables of the point.
-	 * @return The IVector according this Analysis Model.
-	 */
-	public abstract IVector reducedVector(IVector a);
-
-	/** 
-	 * Expands the vector containing internal variables to a tensor(3x3), only with the energetically active variables. 
-	 * @param a The IVector containing internal variables of the point.
-	 * @return The IMatrix(3x3) according this Analysis Model.
-	 */
-	public abstract IMatrix getActiveInternalVariablesTensor(IVector a);
 	
-	/** 
-	 * Expands the vector containing internal dual variables to a tensor(3x3), only with the energetically active variables. 
-	 * @param a The IVector containing internal dual variables of the point.
-	 * @return The IMatrix(3x3) according this Analysis Model.
-	 */
-	public abstract IMatrix getActiveDualInternalVariablesTensor(IVector a);
-	
-	/**
-	 * Transforms the Tensor(3x3) into a vector(6) containing internal variables, also the energetically inactive ones.
-	 * @param a The IMatrix(3x3) containing internal variables of the point.
-	 * @param b The Material that will be used to obtain material properties.
-	 * @return The IVector(6) according this Analysis Model.
-	 */
-	public abstract IVector getInternalVariablesVector(IMatrix a, IMatrix b);
-	
-	/**
-	 * Transforms the Tensor(3x3) into a vector(6) containing dual internal variables, also the energetically inactive ones.
-	 * @param a The IMatrix(3x3) containing dual internal variables of the point.
-	 * @param b The Material that will be used to obtain material properties.
-	 * @return The IVector(6) according this Analysis Model.
-	 */
-	public abstract IVector getDualInternalVariablesVector(IMatrix a, IMatrix b);
-
 	/** 
 	 * Returns the type of this Analysis Model.
 	 * @return The type of this Analysis Model.
@@ -251,7 +157,9 @@ public abstract class AnalysisModel {
 	 * @param gps The GeometricProperties of Degeneration.
 	 * @return The integration factor according to analysis model type.
 	 */
-	public abstract double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps);
+	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** 
 	 * Returns the jacobian transformation according to analysis model type.
@@ -259,7 +167,9 @@ public abstract class AnalysisModel {
 	 * @param cN The matrix containing the nodal coordinates in cartesian system.
 	 * @return The jacobian transformation according to analysis model type.
 	 */
-	public abstract double getJacobianTransformation(IMatrix dl, IMatrix cN);
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** 
 	 * Returns the transformation matrix between local and global axis accordingly to this AnalysisModel type.
@@ -292,78 +202,7 @@ public abstract class AnalysisModel {
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
 	public abstract double[] getSpaceAngles(IMatrix dl, IMatrix cN);
-
-
-	/** 
-	 * Returns the second invariant of deviatoric stress of a given stress tensor.
-	 * @param s The stress tensor.
-	 * @return the second invariant of deviatoric stress of a given stress tensor.
-	 */
-	public abstract double getJ2(IVector s);
-
-	/** 
-	 * Returns the derivative of the second invariant of deviatoric stresses w.r.t. the stress components.
-	 * @param s The stress tensor.
-	 * @return The derivative of the second invariant of deviatoric stresses.
-	 */
-	public abstract IVector getdJ2dSIG(IVector s);
-
-	/** 
-	 * Returns the third invariant of deviatoric stress of a given stress tensor.
-	 * @param s The stress tensor.
-	 * @return the third invariant of deviatoric stress of a given stress tensor.
-	 */
-	public abstract double getJ3(IVector s);
-
-	/** 
-	 * Returns the derivative of the third invariant of deviatoric stresses w.r.t. the stress components.
-	 * @param s The stress tensor.
-	 * @return The derivative of the third invariant of deviatoric stresses.
-	 */
-	public abstract IVector getdJ3dSIG(IVector s);
-
-	/** 
-	 * Returns the first invariant of stress of a given stress tensor.
-	 * @param s The stress tensor.
-	 * @return the first invariant of stress of a given stress tensor.
-	 */
-	public abstract double getI1(IVector s);
-
-	/** 
-	 * Returns the derivative of the first invariant of stresses w.r.t. the stress components.
-	 * @param s The stress tensor.
-	 * @return The derivative of the first invariant of stresses.
-	 */
-	public abstract IVector getdI1dSIG(IVector s);
-
-	/** 
-	 * Returns the second invariant of stress of a given stress tensor.
-	 * @param s The stress tensor.
-	 * @return the first invariant of stress of a given stress tensor.
-	 */
-	public abstract double getI2(IVector s);
-
-	/** 
-	 * Returns the derivative of the second invariant of stresses w.r.t. the stress components.
-	 * @param s The stress tensor.
-	 * @return The derivative of the second invariant of stresses.
-	 */
-	public abstract IVector getdI2dSIG(IVector s);
-
-	/** 
-	 * Returns the third invariant of stress of a given stress tensor.
-	 * @param s The stress tensor.
-	 * @return the third invariant of stress of a given stress tensor.
-	 */
-	public abstract double getI3(IVector s);
-
-	/** 
-	 * Returns the derivative of the third invariant of stresses w.r.t. the stress components.
-	 * @param s The stress tensor.
-	 * @return The derivative of the third invariant of stresses.
-	 */
-	public abstract IVector getdI3dSIG(IVector s);
-
+	
 	/** 
 	 * Returns the labels of this analysis model degrees of freedom.
 	 * @return the labels of this analysis model degrees of freedom.
@@ -390,42 +229,7 @@ public abstract class AnalysisModel {
 	 * @return the index of the DOF label.
 	 */
 	public abstract int getDOFindex(String s);
-
-	/** 
-	 * Returns the P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
-	 * @return The P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
-	 */
-	public abstract IMatrix getPMatrix();
-
-	/** 
-	 * Returns the Almansi Internal Variables.
-	 * @param d The matrix containing derivates of the shape functions.
-	 * @param d2 The matrix containing local second derivates of shape functions.
-	 * @param n The vector containing shape functions.
-	 * @param c The matrix containing nodal coordinates.
-	 * @param u The vector containing the nodal state variables
-	 * @return the Almansi Internal Variables 
-	 */
-	public abstract IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
-
-	/** 
-	 * Returns the Almansi Internal Variables.
-	 * @param d The matrix containing derivates of the shape functions.
-	 * @param d2 The matrix containing local second derivates of shape functions.
-	 * @param n The vector containing shape functions.
-	 * @param c The matrix containing nodal coordinates.
-	 * @param u The vector containing the nodal state variables
-	 * @return the Almansi Internal Variables 
-	 */
-	public abstract IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
-
-	/** 
-	 * Returns the Principal Dual Internal Variables.
-	 * @param s The vector containing the dual internal variables.
-	 * @return the Principal Dual Internal Variables. 
-	 */
-	public abstract IVector getPrincipalDualInternalVariables(IVector s);
-
+	
 	/** 
 	 * Checks if the analysisModel contains a DOF label.
 	 * @param d The dof label to be checked.
@@ -567,5 +371,271 @@ public abstract class AnalysisModel {
 			}
 		}
 		return null;
+	}
+	
+	// Methods for invariants
+	/** 
+	 * Returns the second invariant of deviatoric stress of a given stress tensor.
+	 * @param s The stress tensor.
+	 * @return the second invariant of deviatoric stress of a given stress tensor.
+	 */
+	public double getJ2(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the derivative of the second invariant of deviatoric stresses w.r.t. the stress components.
+	 * @param s The stress tensor.
+	 * @return The derivative of the second invariant of deviatoric stresses.
+	 */
+	public IVector getdJ2dSIG(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the third invariant of deviatoric stress of a given stress tensor.
+	 * @param s The stress tensor.
+	 * @return the third invariant of deviatoric stress of a given stress tensor.
+	 */
+	public double getJ3(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the derivative of the third invariant of deviatoric stresses w.r.t. the stress components.
+	 * @param s The stress tensor.
+	 * @return The derivative of the third invariant of deviatoric stresses.
+	 */
+	public IVector getdJ3dSIG(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the first invariant of stress of a given stress tensor.
+	 * @param s The stress tensor.
+	 * @return the first invariant of stress of a given stress tensor.
+	 */
+	public double getI1(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the derivative of the first invariant of stresses w.r.t. the stress components.
+	 * @param s The stress tensor.
+	 * @return The derivative of the first invariant of stresses.
+	 */
+	public IVector getdI1dSIG(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	
+	/** 
+	 * Returns the second invariant of stress of a given stress tensor.
+	 * @param s The stress tensor.
+	 * @return the first invariant of stress of a given stress tensor.
+	 */
+	public double getI2(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the derivative of the second invariant of stresses w.r.t. the stress components.
+	 * @param s The stress tensor.
+	 * @return The derivative of the second invariant of stresses.
+	 */
+	public IVector getdI2dSIG(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the third invariant of stress of a given stress tensor.
+	 * @param s The stress tensor.
+	 * @return the third invariant of stress of a given stress tensor.	 
+	 */
+	public double getI3(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the derivative of the third invariant of stresses w.r.t. the stress components.
+	 * @param s The stress tensor.
+	 * @return The derivative of the third invariant of stresses.	 
+	 */
+	public IVector getdI3dSIG(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the Principal Dual Internal Variables.
+	 * @param s The vector containing the dual internal variables.
+	 * @return the Principal Dual Internal Variables. 	 
+	 */
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	// Methods for tensorial analysis
+	
+	/** 
+	 * Returns the non zero internal variables tensor that performs in one point. 
+	 * @param a The IVector containing internal variables of the point.
+	 * @param b The Material that will be used to obtain material properties.
+	 * @return The internal variable tensor.	 
+	 */
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the non zero internal dual variables tensor that performs in one point. 
+	 * @param a The IVector containing dual internal variables of the point.
+	 * @param b The Material that will be used to obtain material properties.
+	 * @return The IVector according this Analysis Model.	 
+	 */
+	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Expands the vector containing internal variables to a vector(6). 
+	 * @param a The IVector containing internal variables of the point.
+	 * @return The IVector(6) according this Analysis Model.	 
+	 */
+	public IVector expandVector(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Reduces the vector(6) to the vector containing internal variables. 
+	 * @param a The IVector(6) containing internal variables of the point.
+	 * @return The IVector according this Analysis Model.	 
+	 */
+	public IVector reducedVector(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Expands the tensor containing internal variables to a tensor(6x6). 
+	 * @param a The tensor containing internal variables of the point.
+	 * @return The tensor(6x6) according this Analysis Model.	 
+	 */
+	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Reduces the matrix(6x6) to the matrix containing internal variables. 
+	 * @param a The matrix(6x6) containing internal variables of the point.
+	 * @return The matrix according this Analysis Model.	 
+	 */
+	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+
+	/** 
+	 * Expands the vector containing internal variables to a tensor(3x3), only with the energetically active variables. 
+	 * @param a The IVector containing internal variables of the point.
+	 * @return The IMatrix(3x3) according this Analysis Model.	 
+	 */
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Expands the vector containing internal dual variables to a tensor(3x3), only with the energetically active variables. 
+	 * @param a The IVector containing internal dual variables of the point.
+	 * @return The IMatrix(3x3) according this Analysis Model.	 
+	 */
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Transforms the Tensor(3x3) into a vector(6) containing internal variables, also the energetically inactive ones.
+	 * @param a The IMatrix(3x3) containing internal variables of the point.
+	 * @param b The Material that will be used to obtain material properties.
+	 * @return The IVector(6) according this Analysis Model.	 
+	 */
+	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Transforms the Tensor(3x3) into a vector(6) containing dual internal variables, also the energetically inactive ones.
+	 * @param a The IMatrix(3x3) containing dual internal variables of the point.
+	 * @param b The Material that will be used to obtain material properties.
+	 * @return The IVector(6) according this Analysis Model.	 
+	 */
+	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	// Methods for nonlinear analysis
+	
+	/** 
+	 * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
+	 * @param d The matrix containing local derivates of shape functions.
+	 * @param d2 The matrix containing local second derivates of shape functions.
+	 * @param n The vector containing shape functions in natural coordinates.
+	 * @param c The matrix containing nodal coordinates in cartesian system.
+	 * @return The matrix representing the transformation between internal variable and state variable (B) 	 
+	 */
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Modifies matrix of the Non-Linear Internal Variable Operator for the analysis model type.
+	 * @param e The matrix representing the transformation between internal variable and state variable (B).
+	 * @param p The matrix of material properties.
+	 * @return The matrix B modified.	 
+	 */
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the dual internal variables matrix for a point used in non-linear analysis. 
+	 * @param a The IVector containing dual internal variables in the point.
+	 * @return The dual internal variables matrix for a point used in non-linear analysis.
+	 */
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the Almansi Internal Variables.
+	 * @param d The matrix containing derivates of the shape functions.
+	 * @param d2 The matrix containing local second derivates of shape functions.
+	 * @param n The vector containing shape functions.
+	 * @param c The matrix containing nodal coordinates.
+	 * @param u The vector containing the nodal state variables
+	 * @return the Almansi Internal Variables 	 
+	 */
+	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** 
+	 * Returns the Almansi Internal Variables.
+	 * @param d The matrix containing derivates of the shape functions.
+	 * @param d2 The matrix containing local second derivates of shape functions.
+	 * @param n The vector containing shape functions.
+	 * @param c The matrix containing nodal coordinates.
+	 * @param u The vector containing the nodal state variables
+	 * @return the Almansi Internal Variables 	 
+	 */
+	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	// Methods for micromorphic continua
+	
+	/**
+	 * Returns the P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity.
+	 * @return The P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity.
+	 */
+	public IMatrix getPMatrix() {
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 }

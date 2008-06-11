@@ -941,6 +941,6 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		} else {
 			return y;
 		}
-	}
+	}	
 	
 }

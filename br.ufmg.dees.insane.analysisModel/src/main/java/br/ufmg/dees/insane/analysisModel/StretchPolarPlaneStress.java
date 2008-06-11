@@ -349,69 +349,7 @@ public class StretchPolarPlaneStress extends StretchPolarPlane implements Serial
 		return j2;
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdJ2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getJ3(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdJ3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI1(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdI1dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI2(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdI2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI3(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdI3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
+		
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPMatrix() {
@@ -429,5 +367,5 @@ public class StretchPolarPlaneStress extends StretchPolarPlane implements Serial
 		p.setElement(5, 5, 1.0);
 		return p;
 	}
-	
+		
 }

@@ -321,13 +321,6 @@ public abstract class Plane extends AnalysisModel {
 		return linearIntVar;
 		
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
 	/** {@inheritDoc} */
 	@Override

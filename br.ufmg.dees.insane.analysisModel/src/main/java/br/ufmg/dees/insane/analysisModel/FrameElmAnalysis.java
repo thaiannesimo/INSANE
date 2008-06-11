@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -42,7 +41,7 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since September 2003, last modified October 2007
  */
-public abstract class FrameElmAnalysis  extends AnalysisModel implements Serializable {
+public abstract class FrameElmAnalysis extends AnalysisModel implements Serializable {
 
 	/**
 	 * Returns the local stiffness matrix for the type of FrameAnalysisModel.
@@ -58,7 +57,9 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 	 * @param f A vector containing actions at extremities.
 	 * @return The local geometrically non-linear stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public abstract IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f);
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the local mass matrix for the type of FrameAnalysisModel.
@@ -83,7 +84,9 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 	 * @param prevF A vector containing actions at extremities.
 	 * @return The local internal force vector for the type of FrameAnalysisModel.
 	 */
-	public abstract IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f);
+	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the transformation matrix for the type of FrameAnalysisModel.
@@ -258,210 +261,7 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 		geoOp.setElement(1, 4, n1.getElement(3));
 		geoOp.setElement(2, 5, n1.getElement(3));
 		return geoOp;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector expandVector(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI1(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI2(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getI3(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getJ2(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getJ3(IVector s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getJacobianTransformation(IMatrix dl, IMatrix cn) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdI1dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdI2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdI3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdJ2dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getdJ3dSIG(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector reducedVector(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getPrincipalDualInternalVariables(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	}	
 	
 	/** 
 	 * Returns the forces in a cross section of a bar, accordingly to this AnalysisModel type.
@@ -492,7 +292,5 @@ public abstract class FrameElmAnalysis  extends AnalysisModel implements Seriali
 	 * @return A list of points in it's final position.
 	 */
 	public abstract Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams);
-
-
-
+	
 }
