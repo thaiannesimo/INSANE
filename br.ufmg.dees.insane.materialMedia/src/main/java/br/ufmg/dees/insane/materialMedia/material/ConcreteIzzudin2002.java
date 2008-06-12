@@ -28,35 +28,27 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing ConcreteIzzudin2002.
- * @author Marcos Fonseca, Flavio Fonseca
- * @since 07/12/2005, last modified September 2007
+ * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
+ * @since 07/12/2005, last modified June 2008
  */
 public class ConcreteIzzudin2002  extends Concrete implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The label of this Material.*/
-	private String label;
-
 	/** The zero value of this Material.*/
 	private static final double ZERO = 0.0001; 
-
-	/** The values of this Material. */
-	private final HashMap<String, Double> materialValues;
 
 	/**
 	 * Constructs a ConcreteIzzudin2002 Material and sets its poisson to 0.2 
 	 * and its shear factor to 1.
 	 */
 	public ConcreteIzzudin2002() {
-		this.label = "ConcreteIzzudin2002";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("ConcreteIzzudin2002");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
@@ -70,32 +62,13 @@ public class ConcreteIzzudin2002  extends Concrete implements Serializable {
 	 * @param shearfactor shearfactor
 	 */
 	public ConcreteIzzudin2002(double fc, double ec0, double ni, double shearfactor) {
-		this.label = "ConcreteIzzudin2002";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("ConcreteIzzudin2002");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Concrete.F_C, fc);
 		this.setMaterialValues(Concrete.E_C0, ec0);
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}	
-
-	/** {@inheritDoc} */
-	@Override
-	public Double getMaterialValues(String key) {
-		return materialValues.get(key);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean materialValuesContainsKey(String key) {
-		return materialValues.containsKey(key);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setMaterialValues(String key, double d) {
-		Double od = new Double(d);
-		materialValues.put(key, od);
-	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -171,31 +144,6 @@ public class ConcreteIzzudin2002  extends Concrete implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getPs() {
-		IMatrix ps = new IMatrix(6, 6);
-		ps.setElement(0, 0, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
-		ps.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(1, 1, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
-		ps.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		ps.setElement(2, 2, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
-		ps.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		ps.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		ps.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		ps.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		ps.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return ps;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IMatrix getPs(IMatrix e) {
 		IMatrix ps = new IMatrix(6, 6);
 		ps.setElement(0, 0, getPs(e.getElement(0, 0)));
@@ -239,54 +187,6 @@ public class ConcreteIzzudin2002  extends Concrete implements Serializable {
 			x = (this.getMaterialValues(Concrete.F_C).doubleValue()) / -e11;
 		}
 		return x;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload() {
-		IMatrix unload = new IMatrix(6, 6);
-		unload.setElement(0, 0, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
-		unload.setElement(1, 1, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
-		unload.setElement(2, 2, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
-		unload.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		unload.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		unload.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-		unload.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return unload;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload(IMatrix e) {
-		return this.getUnload();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return label;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setLabel(String m) {
-		this.label = m;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, Double> getMaterialValues() {
-		return this.materialValues;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		return new OnePointConstModel();
-	}
+	}	
+	
 }

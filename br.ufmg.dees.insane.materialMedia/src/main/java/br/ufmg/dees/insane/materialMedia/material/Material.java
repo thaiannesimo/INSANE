@@ -36,10 +36,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * A class representing Material.
  *
  * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca
- * @since 04/05/2005, last modified September 2007
+ * @since 04/05/2005, last modified June 2008
  */
 public abstract class Material {
 
+	/** The label of this Material.*/
+	private String label;
+
+	/** The values of this Material. */
+	private HashMap<String, Double> materialValues;
+	
 	/* The keys for the map */
 
 	/** The modulus of elasticity11 of this Material.*/
@@ -85,106 +91,124 @@ public abstract class Material {
 	public static final String SHEAR_MODULUS13 = "SHEAR_MODULUS13";
 
 	/** The shear modulus G_23 of this Material.*/
-	public static final String SHEAR_MODULUS23 = "SHEAR_MODULUS23";
-
-	/** The yielding stress of this Material.*/
-	public static final String YIELDING = "YIELDING";
+	public static final String SHEAR_MODULUS23 = "SHEAR_MODULUS23";	
 
 	/** The density of this Material.*/
 	public static final String DENSITY = "DENSITY";
 
 	/** The damping factor of this Material.*/
 	public static final String DAMPING_FACTOR = "DAMPING_FACTOR";
-
-	/** Returns the label of this Material.
-	 * @return a The label of this Material.
-	 */
-	public abstract String getLabel();
-
-	/** 
-	 * Sets the label of this Material.
-	 * @param m The label of this Material.
-	 */
-	public abstract void setLabel(String m);
-
-	/** 
-	 * Returns the material values.
-	 * @return The material values.
-	 */
-	public abstract HashMap<String, Double> getMaterialValues();
-
-	/** 
-	 * Returns the material value.
-	 * @param key The key of the material value.
-	 * @return The material value.
-	 */
-	public abstract Double getMaterialValues(String key);
-
-	/** 
-	 * Returns true if the material has the material values for the key.
-	 * @param key The key of the material values.
-	 * @return True if the material has the material values for the key.
-	 */
-	public abstract boolean materialValuesContainsKey(String key);
-
-	/** 
-	 * Sets a material value at a key of material Values.
-	 * @param key The key to set the material values.
-	 * @param d The values to set.
-	 */
-	public abstract void setMaterialValues(String key, double d);
-
+	
 	/** 
 	 * Returns a matrix with the tangent material properties at zero internal variable.
 	 * @return a matrix with the tangent material properties at zero internal variable.
 	 */
-	public abstract IMatrix getPt();
+	public IMatrix getPt() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** 
 	 * Returns a matrix with the tangent material properties at the informed internal variable e.
 	 * @param e a matrix representing the material point internal variable.
 	 * @return a matrix with the tangent material properties at the informed internal variable e.
 	 */
-	public abstract IMatrix getPt(IMatrix e);
-
-	/** 
-	 * Returns a matrix with the secant material properties at zero internal variable.
-	 * @return a matrix with the secant material properties at zero internal variable.
-	 */
-	public abstract IMatrix getPs();
-
+	public IMatrix getPt(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	/** 
 	 * Returns a matrix with the secant material properties at the informed internal variable e.
 	 * @param e a matrix representing the material point internal variable.
 	 * @return a matrix with the secant material properties at the informed internal variable e.
 	 */
-	public abstract IMatrix getPs(IMatrix e);
-
-	/** 
-	 * Returns the matrix with the material properties for unloading path of this Material at the informed internal variable e.
-	 * @param e matrix
-	 * @return a The matrix with the material properties for unloading path of this Material at the informed internal variable e.
-	 */
-	public abstract IMatrix getUnload(IMatrix e);
-
-	/** 
-	 * Returns the matrix with the material properties for unloading path of this Material at zero internal variable e.
-	 * @return a The matrix with the material properties for unloading path of this Material at zero internal variable e.
-	 */
-	public abstract IMatrix getUnload();
-
+	public IMatrix getPs(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+	
 	/** 
 	 * Checks if an given analysisModel is combinable with this material.
 	 * @param a The analysis model to be checked.
 	 * @return Returns true if the analysis model is combinable with this material.
 	 */
-	public abstract boolean isCombinable(AnalysisModel a);
+	public boolean isCombinable(AnalysisModel a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** 
 	 * Returns an instance of Constitutive Model corresponding to this material.
 	 * @return An instance of Constitutive Model corresponding to this material.
 	 */
-	public abstract ConstitutiveModel getConstitutiveModel();
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the material value.
+	 * @param key The key of the material value.
+	 * @return The material value.
+	 */
+	public Double getMaterialValues(String key) {
+		return materialValues.get(key);
+	}
+
+	/** 
+	 * Returns true if the material has the material values for the key.
+	 * @param key The key of the material values.
+	 * @return True if the material has the material values for the key.
+	 */
+	public boolean materialValuesContainsKey(String key) {
+		return materialValues.containsKey(key);
+	}
+
+	/** 
+	 * Sets a material value at a key of material Values.
+	 * @param key The key to set the material values.
+	 * @param d The values to set.
+	 */
+	public void setMaterialValues(String key, double d) {
+		Double od = new Double(d);
+		materialValues.put(key, od);
+	}
+	
+	/** Returns the label of this Material.
+	 * @return a The label of this Material.
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/** 
+	 * Sets the label of this Material.
+	 * @param m The label of this Material.
+	 */
+	public void setLabel(String m) {
+		this.label = m;
+	}
+
+	/** 
+	 * Returns the material values.
+	 * @return The material values.
+	 */
+	public HashMap<String, Double> getMaterialValues() {
+		return materialValues;
+	}	
+	
+	/** 
+	 * Returns a matrix with the secant material properties at zero internal variable.
+	 * @return a matrix with the secant material properties at zero internal variable.
+	 */
+	public IMatrix getPs() {
+		return this.getPt();
+	}
+	
+	/** 
+	 * Returns the shear modulus of this Material.
+	 * @return The shear modulus.
+	 */
+	public double getShearModulus() {
+		double shearModulus = this.getMaterialValues(VonMises.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		return shearModulus;
+	}
 	
 	
 	/**
@@ -242,6 +266,13 @@ public abstract class Material {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * @param materialValues the materialValues to set
+	 */
+	public void setMaterialValues(HashMap<String, Double> materialValues) {
+		this.materialValues = materialValues;
 	}
 
 }

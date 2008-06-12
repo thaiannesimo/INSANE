@@ -28,120 +28,23 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-
 /**
  * A class representing an anisotropic material.
  *
- * @author Flavio Fonseca, Roque Pitangueira
- * @since June 2004, last modified September 2007
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
+ * @since June 2004, last modified June 2008.
  */
 
-public class Anisotropic extends Material implements Serializable {
+public class Anisotropic extends LinearMaterial implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private String label = "Anisotropic";
-
-	/** The values of this Material. */
-	private HashMap<String, Double> materialValues;
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		// TODO Auto-generated method stub
-		return label;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setLabel(String m) {
-		this.label = m;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Double getMaterialValues(String key) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean materialValuesContainsKey(String key) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setMaterialValues(String key, double d) {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, Double> getMaterialValues() {
-		return this.materialValues;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		// TODO Auto-generated method stub
-		return null;
+	/**
+	 * Constructs a Linear Anisotropic Material and sets its type to "Anisotropic".
+	 */
+	public Anisotropic() {
+		this.setLabel("Anisotropic");
+		this.setMaterialValues(new HashMap<String, Double>(1));
 	}
 
 }

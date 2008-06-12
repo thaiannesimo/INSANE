@@ -676,19 +676,24 @@ public class Solid extends AnalysisModel implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
-		IMatrix b = new IMatrix(6, 6);
-		b.setZero();
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				b.setElement(i, j, a.getElement(i, j));
-			}
-		}
-		return b;
+		return a;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
+		return a;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix expandMatrix(IMatrix a) {
+		return a;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reducedMatrix(IMatrix a) {
 		return a;
 	}
 

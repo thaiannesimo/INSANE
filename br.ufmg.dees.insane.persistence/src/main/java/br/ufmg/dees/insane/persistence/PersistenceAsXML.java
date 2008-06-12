@@ -76,14 +76,13 @@ import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelLeukart;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelOzbolt;
-import br.ufmg.dees.insane.continuousPointModel.PlaneStressPoint;
-import br.ufmg.dees.insane.continuousPointModel.PolarPlaneStressPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -105,16 +104,18 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Ozbolt;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.PolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
+import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
@@ -818,6 +819,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 						globAnl = new PolarPlaneStress();
 						model.add(globAnl);
 					}
+				} else if (text.equals("StretchPolarPlaneStress")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new StretchPolarPlaneStress();
+						model.add(globAnl);
+					}
 				} else if (text.equals("PlaneStrain")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PlaneStrain();
@@ -1263,13 +1269,32 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Material.YIELDING, Double.parseDouble(text));
+							mat.setMaterialValues(Steel.YIELDING, Double.parseDouble(text));
 						}
+						
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
+						}
+						
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicromorphicMaterial.YIELDING, Double.parseDouble(text));
+						}
+						
 						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(VonMises.HARDENING_MODULUS, Double.parseDouble(text));
+							mat.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
+						}
+						
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicromorphicMaterial.HARDENING_MODULUS, Double.parseDouble(text));
 						}
 						// Read "<Fck ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fck"));
@@ -1329,25 +1354,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Alpha"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(PolarMaterial.ALPHA, Double.parseDouble(text));
+							mat.setMaterialValues(MicromorphicMaterial.ALPHA, Double.parseDouble(text));
 						}
 						// Read "<Eta ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Eta"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(PolarMaterial.ETA, Double.parseDouble(text));
+							mat.setMaterialValues(MicromorphicMaterial.ETA, Double.parseDouble(text));
 						}
 						// Read "<LengthBending ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthBending"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(PolarMaterial.LENGTH_BENDING, Double.parseDouble(text));
+							mat.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, Double.parseDouble(text));
 						}
 						// Read "<LengthTorsion ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthTorsion"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(PolarMaterial.LENGTH_TORSION, Double.parseDouble(text));
+							mat.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, Double.parseDouble(text));
 						}
 						// Read "<a1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a1"));
@@ -1584,16 +1609,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 									} else if (text.equals("EulerPoint")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new EulerPoint();
-											model.add(cpm);
-										}
-									} else if (text.equals("PlaneStressPoint")) {
-										if (model.getAnalysisModel(text) == null) {
-											cpm = new PlaneStressPoint();
-											model.add(cpm);
-										}
-									} else if (text.equals("PolarPlaneStressPoint")) {
-										if (model.getAnalysisModel(text) == null) {
-											cpm = new PolarPlaneStressPoint();
 											model.add(cpm);
 										}
 									} else if (text.equals("ReissnerMindlinPlatePoint")) {
@@ -2206,6 +2221,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("PolarPlaneStress")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PolarPlaneStress();
+									model.add(anl);
+								}
+							} else if (text.equals("StretchPolarPlaneStress")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new StretchPolarPlaneStress();
 									model.add(anl);
 								}
 							} else if (text.equals("PlaneTruss")) {
@@ -3127,17 +3147,38 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmDamping);
 				}
 
-				if (material.getMaterialValues().containsKey(Material.YIELDING)) {
+				if (material.getMaterialValues().containsKey(Steel.YIELDING)) {
 					// Creating element "Yielding"
 					OMElement elmYielding = fac.createOMElement("Yielding", null);
-					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.YIELDING))));
+					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.YIELDING))));
+					elmMaterial.addChild(elmYielding);
+				}
+				
+				if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.YIELDING)) {
+					// Creating element "Yielding"
+					OMElement elmYielding = fac.createOMElement("Yielding", null);
+					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
+					elmMaterial.addChild(elmYielding);
+				}
+				
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.YIELDING)) {
+					// Creating element "Yielding"
+					OMElement elmYielding = fac.createOMElement("Yielding", null);
+					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.YIELDING))));
 					elmMaterial.addChild(elmYielding);
 				}
 
-				if (material.getMaterialValues().containsKey(VonMises.HARDENING_MODULUS)) {
+				if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.HARDENING_MODULUS)) {
 					// Creating element "HardeningModulus"
 					OMElement elmHardeningModulus = fac.createOMElement("HardeningModulus", null);
-					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(VonMises.HARDENING_MODULUS))));
+					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS))));
+					elmMaterial.addChild(elmHardeningModulus);
+				}
+				
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.HARDENING_MODULUS)) {
+					// Creating element "HardeningModulus"
+					OMElement elmHardeningModulus = fac.createOMElement("HardeningModulus", null);
+					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS))));
 					elmMaterial.addChild(elmHardeningModulus);
 				}
 
@@ -3236,31 +3277,31 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmDcu);
 				}
 
-				if (material.getMaterialValues().containsKey(PolarMaterial.LENGTH_BENDING)) {
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_BENDING)) {
 					// Creating element "LengthBending"
 					OMElement elmLengthBending = fac.createOMElement("LengthBending", null);
-					elmLengthBending.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMaterial.LENGTH_BENDING))));
+					elmLengthBending.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING))));
 					elmMaterial.addChild(elmLengthBending);
 				}
 
-				if (material.getMaterialValues().containsKey(PolarMaterial.LENGTH_TORSION)) {
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_TORSION)) {
 					// Creating element "LengthTorsion"
 					OMElement elmLengthTorsion = fac.createOMElement("LengthTorsion", null);
-					elmLengthTorsion.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMaterial.LENGTH_TORSION))));
+					elmLengthTorsion.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))));
 					elmMaterial.addChild(elmLengthTorsion);
 				}
 
-				if (material.getMaterialValues().containsKey(PolarMaterial.ALPHA)) {
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.ALPHA)) {
 					// Creating element "Alpha"
 					OMElement elmAlpha = fac.createOMElement("Alpha", null);
-					elmAlpha.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMaterial.ALPHA))));
+					elmAlpha.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.ALPHA))));
 					elmMaterial.addChild(elmAlpha);
 				}
 
-				if (material.getMaterialValues().containsKey(PolarMaterial.ETA)) {
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.ETA)) {
 					// Creating element "Eta"
 					OMElement elmEta = fac.createOMElement("Eta", null);
-					elmEta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMaterial.ETA))));
+					elmEta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.ETA))));
 					elmMaterial.addChild(elmEta);
 				}
 

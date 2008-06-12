@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Marcos Fonseca
  * @since 31/05/2005, last modified October 2007
  */
-public class TimoPoint implements ContinuousPointModel, Serializable  {
+public class TimoPoint extends ContinuousPointModel implements Serializable  {
 
 	private static final long serialVersionUID = 1L;
 

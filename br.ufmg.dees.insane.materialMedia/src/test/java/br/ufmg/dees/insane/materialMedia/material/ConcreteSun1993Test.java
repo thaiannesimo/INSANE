@@ -557,27 +557,6 @@ public class ConcreteSun1993Test extends TestCase {
 		resp1.setElement(5, 3, 6);
 		resp1.setElement(5, 4, 6);
 		assertEquals(resp1, mat.getPs(ep0));
-	}
-
-	/**
-	 * Class under test for IMatrix getUnload().
-	 * @throws Exception An Exception can be thrown
-	 */
-	public void testGetUnload() throws Exception {
-		IMatrix resp = new IMatrix(6, 6);
-		resp.setElement(0, 0, 16000);
-		resp.setElement(1, 1, 16000);
-		resp.setElement(2, 2, 16000);
-		resp.setElement(3, 3, 6666.6666666666666);
-		resp.setElement(4, 4, 6666.6666666666666);
-		resp.setElement(5, 5, 6666.6666666666666);
-		resp.setElement(3, 4, 6);
-		resp.setElement(3, 5, 6);
-		resp.setElement(4, 3, 6);
-		resp.setElement(4, 5, 6);
-		resp.setElement(5, 3, 6);
-		resp.setElement(5, 4, 6);
-		assertEquals(resp, mat.getUnload());
-	}
+	}	
 	
 }

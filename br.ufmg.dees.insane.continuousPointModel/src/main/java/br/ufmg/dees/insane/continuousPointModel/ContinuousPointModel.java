@@ -29,11 +29,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * A class representing an analysis model for a point.
+ * A class representing an analysis model for a material point.
  * @author Roque Pitangueira, Marcos Fonseca, Jamile Fuina
  * @since September 2006, last modified October 2007
  */
-public interface ContinuousPointModel {
+public abstract class ContinuousPointModel {
 
 	/**
 	 * Obtains the matrix that transform the state variable to internal variable.  
@@ -43,14 +43,18 @@ public interface ContinuousPointModel {
 	 * @param c The matrix with the coordinates
 	 * @return The matrix that transform the state variable to internal variable
 	 */
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Obtains the matrix that transform the internal variable to dual internal variable.  
 	 * @param e The material properties
 	 * @return The matrix that transform the internal variable to dual internal variable. 
 	 */
-	public IMatrix getDualInternalVariableOperator(IMatrix e);
+	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Modifies the internal variable operator accordingly the material properties.
@@ -58,65 +62,69 @@ public interface ContinuousPointModel {
 	 * @param p The geometric properties
 	 * @return The modified internal variable operator accordingly the material properties
 	 */
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p);
+	public abstract IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p);
 
 	/**
 	 * Returns the number of internal variables.
 	 * @return The number of internal variables
 	 */
-	public int getNumberOfInternalVariables();
+	public abstract int getNumberOfInternalVariables();
 
 	/**
 	 * Returns the number of dual internal variables.
 	 * @return The number of dual internal variables
 	 */
-	public int getNumberOfDualInternalVariables();
+	public abstract int getNumberOfDualInternalVariables();
 
 	/**
 	 * Returns the labels of the internal variables.
 	 * @return The labels of the internal variables
 	 */
-	public String[] getInternalVariablesLabels();
+	public abstract String[] getInternalVariablesLabels();
 
 	/**
 	 * Returns the labels of the dual internal variables.
 	 * @return The labels of the dual internal variables
 	 */
-	public String[] getDualInternalVariablesLabels();
+	public abstract String[] getDualInternalVariablesLabels();
 
 	/**
 	 * Expands a variable vector to the 3D size.
 	 * @param a A variable vector to be expanded
 	 * @return The expanded vector
 	 */
-	public IVector expandVector(IVector a);
+	public abstract IVector expandVector(IVector a);
 
 	/**
 	 * Put a variable into a Tensor format.
 	 * @param a A variable in the vector format 
 	 * @return The tensor format
 	 */
-	public IMatrix toTensor(IVector a);
+	public IMatrix toTensor(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Reduces a variable vector to the smaller size.
 	 * @param a The 3D vector to be reduced
 	 * @return The reduced vector
 	 */
-	public IVector reducedVector(IVector a);
+	public abstract IVector reducedVector(IVector a);
 
 	/**
 	 * Put a variable into a Vector format.
 	 * @param a A variable in the Tensor format 
 	 * @return The vector format
 	 */
-	public IVector toVector(IMatrix a);
+	public IVector toVector(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the Label of the point model.
 	 * @return The Label of the point model
 	 */
-	public String getLabel();
+	public abstract String getLabel();
 
 	/**
 	 * Obtains the internal variable in tensor format.
@@ -124,6 +132,6 @@ public interface ContinuousPointModel {
 	 * @param b The Material that will be used to obtain material properties.
 	 * @return The internal variable tensor
 	 */
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
+	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 
 }

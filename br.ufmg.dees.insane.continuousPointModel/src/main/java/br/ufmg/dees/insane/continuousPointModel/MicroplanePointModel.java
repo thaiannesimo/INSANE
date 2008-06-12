@@ -35,21 +35,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Jamile Fuina
  * @since 26/09/2007, last modified October 2007
  */
-public abstract class MicroplanePointModel implements ContinuousPointModel, Serializable {
+public abstract class MicroplanePointModel extends ContinuousPointModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	/** {@inheritDoc} */ 
-	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		return null;
-	}
-
-	/** {@inheritDoc} */ 
-	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		return null;
-	}
 
 	/** {@inheritDoc} */ 
 	@Override
@@ -71,20 +59,8 @@ public abstract class MicroplanePointModel implements ContinuousPointModel, Seri
 
 	/** {@inheritDoc} */ 
 	@Override
-	public IMatrix toTensor(IVector a) {
-		return null;
-	}
-
-	/** {@inheritDoc} */ 
-	@Override
 	public IVector reducedVector(IVector a) {
 		return a;
-	}
-
-	/** {@inheritDoc} */ 
-	@Override
-	public IVector toVector(IMatrix a) {
-		return null;
 	}
 	
 	/** {@inheritDoc} */ 

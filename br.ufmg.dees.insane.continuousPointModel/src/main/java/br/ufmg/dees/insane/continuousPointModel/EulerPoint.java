@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Marcos Fonseca
  * @since 14/12/2005, last modified October 2007
  */
-public class EulerPoint implements ContinuousPointModel, Serializable {
+public class EulerPoint extends ContinuousPointModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

@@ -422,25 +422,5 @@ public class LinearPlasticIsotropicTest extends TestCase {
 		assertEquals(mat.getPt(ep), ps);
 	}
 
-	/**
-	 * Class under test for IMatrix getUnload().
-	 * @throws Exception An Exception can be thrown
-	 */
-	public void testGetUnload() throws Exception {
-		IMatrix resp = new IMatrix(6, 6);
-		resp.setElement(0, 0, 10);
-		resp.setElement(1, 1, 10);
-		resp.setElement(2, 2, 10);
-		resp.setElement(3, 3, 5);
-		resp.setElement(4, 4, 5);
-		resp.setElement(5, 5, 5);
-		resp.setElement(3, 4, 6);
-		resp.setElement(3, 5, 6);
-		resp.setElement(4, 3, 6);
-		resp.setElement(4, 5, 6);
-		resp.setElement(5, 3, 6);
-		resp.setElement(5, 4, 6);
-		assertEquals(resp, mat.getUnload());
-	}
 	
 }

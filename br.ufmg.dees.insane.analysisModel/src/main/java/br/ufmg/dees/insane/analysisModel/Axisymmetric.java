@@ -463,33 +463,7 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 4;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
-		IMatrix b = new IMatrix(6, 6);
-		b.setZero();
-		b.setElement(0, 0, a.getElement(0, 0));
-		b.setElement(1, 1, a.getElement(1, 1));
-		b.setElement(2, 2, a.getElement(2, 2));
-		b.setElement(0, 1, a.getElement(0, 1));
-		b.setElement(1, 0, a.getElement(1, 0));
-		return b;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
-		IMatrix b = new IMatrix(3, 3);
-		b.setZero();
-		b.setElement(0, 0, a.getElement(0, 0));
-		b.setElement(1, 1, a.getElement(1, 1));
-		b.setElement(2, 2, a.getElement(2, 2));
-		b.setElement(0, 1, a.getElement(0, 1));
-		b.setElement(1, 0, a.getElement(1, 0));
-		return b;
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override

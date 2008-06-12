@@ -497,27 +497,6 @@ public class ConcreteCarreiraTest extends TestCase {
 		resp1.setElement(5, 3, 6);
 		resp1.setElement(5, 4, 6);
 		assertEquals(resp1, mat.getPt(ep6));
-	}
-
-	/**
-	 * Class under test for IMatrix getUnload().
-	 * @throws Exception An Exception can be thrown
-	 */
-	public void testGetUnload() throws Exception {
-		IMatrix resp = new IMatrix(6, 6);
-		resp.setElement(0, 0, 20000);
-		resp.setElement(1, 1, 20000);
-		resp.setElement(2, 2, 20000);
-		resp.setElement(3, 3, 8333.3333333333333);
-		resp.setElement(4, 4, 8333.3333333333333);
-		resp.setElement(5, 5, 8333.3333333333333);
-		resp.setElement(3, 4, 6);
-		resp.setElement(3, 5, 6);
-		resp.setElement(4, 3, 6);
-		resp.setElement(4, 5, 6);
-		resp.setElement(5, 3, 6);
-		resp.setElement(5, 4, 6);
-		assertEquals(resp, mat.getUnload());
-	}
+	}	
 	
 }

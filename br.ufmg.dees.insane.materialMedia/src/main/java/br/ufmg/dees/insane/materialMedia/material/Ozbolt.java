@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -34,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina
  * @since 30/01/2008
  */
-public class Ozbolt extends MicroplaneNonLinearMaterial {
+public class Ozbolt extends MicroplaneMaterial {
 
 	private static final long serialVersionUID = 1L;
 
@@ -42,8 +45,8 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 	 * Constructs a material used in the microplane constitutive model and sets its type to "Ozbolt".
 	 */
 	public Ozbolt() {
-		super();
 		this.setLabel("Ozbolt");
+		this.setMaterialValues(new HashMap<String, Double>(13));
 	}
 
 	/**
@@ -66,8 +69,8 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 	 * @param a30 Parameter of the tangential law.
 	 */
 	public Ozbolt(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3, double etaO, double ka, double a30) {
-		super();
 		this.setLabel("Ozbolt");
+		this.setMaterialValues(new HashMap<String, Double>(13));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.POISSON, nu);
 		this.setMaterialValues(MicroplaneMaterial.ETAO, etaO);
@@ -244,49 +247,7 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 	public double getEto() {
 		double eto = 1.0 / 3.0 * this.getEvo() * (((5.0 * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON))) / (1.0 + this.getMaterialValues(Material.POISSON))) - (2.0 * this.getMaterialValues(MicroplaneMaterial.ETAO)));
 		return eto;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(MicroplaneMaterial.A1).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(MicroplaneMaterial.A2).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(MicroplaneMaterial.A30).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(MicroplaneMaterial.P1).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(MicroplaneMaterial.P2).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(MicroplaneMaterial.P3).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(2, 3, (this.getMaterialValues(MicroplaneMaterial.A).doubleValue()));
-		pt.setElement(2, 4, (this.getMaterialValues(MicroplaneMaterial.B).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(MicroplaneMaterial.P).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(MicroplaneMaterial.A1).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.P1).doubleValue()));
-		pt.setElement(3, 2, (this.getMaterialValues(MicroplaneMaterial.A).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(3, 4, this.getMaterialValues(MicroplaneMaterial.Q).doubleValue());
-		pt.setElement(3, 5, this.getMaterialValues(MicroplaneMaterial.ETAO).doubleValue());
-		pt.setElement(4, 0, (this.getMaterialValues(MicroplaneMaterial.A2).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(MicroplaneMaterial.P2).doubleValue()));
-		pt.setElement(4, 2, (this.getMaterialValues(MicroplaneMaterial.B).doubleValue()));
-		pt.setElement(4, 3, this.getMaterialValues(MicroplaneMaterial.Q).doubleValue());
-		pt.setElement(4, 4, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(4, 5, (this.getMaterialValues(MicroplaneMaterial.KA).doubleValue()));
-		pt.setElement(5, 0, (this.getMaterialValues(MicroplaneMaterial.A30).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(MicroplaneMaterial.P3).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(MicroplaneMaterial.P).doubleValue()));
-		pt.setElement(5, 4, (this.getMaterialValues(MicroplaneMaterial.KA).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
-		return pt;
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override
@@ -314,26 +275,28 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		pt.setElement(3, 0, (this.getMaterialValues(MicroplaneMaterial.A1).doubleValue()));
 		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.P1).doubleValue()));
 		pt.setElement(3, 2, (this.getMaterialValues(MicroplaneMaterial.A).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(3, 3, this.getShearModulus());
 		pt.setElement(3, 4, this.getMaterialValues(MicroplaneMaterial.Q).doubleValue());
 		pt.setElement(3, 5, this.getMaterialValues(MicroplaneMaterial.ETAO).doubleValue());
 		pt.setElement(4, 0, (this.getMaterialValues(MicroplaneMaterial.A2).doubleValue()));
 		pt.setElement(4, 1, (this.getMaterialValues(MicroplaneMaterial.P2).doubleValue()));
 		pt.setElement(4, 2, (this.getMaterialValues(MicroplaneMaterial.B).doubleValue()));
 		pt.setElement(4, 3, this.getMaterialValues(MicroplaneMaterial.Q).doubleValue());
-		pt.setElement(4, 4, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(4, 4, this.getShearModulus());
 		pt.setElement(4, 5, (this.getMaterialValues(MicroplaneMaterial.KA).doubleValue()));
 		pt.setElement(5, 0, (this.getMaterialValues(MicroplaneMaterial.A30).doubleValue()));
 		pt.setElement(5, 1, (this.getMaterialValues(MicroplaneMaterial.P3).doubleValue()));
 		pt.setElement(5, 2, (this.getMaterialValues(MicroplaneMaterial.P).doubleValue()));
 		pt.setElement(5, 4, (this.getMaterialValues(MicroplaneMaterial.KA).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(5, 5, this.getShearModulus());
 		return pt;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		return new MicroplaneConstModelOzbolt();
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new MicroplaneConstModelOzbolt());
+		return al;		
 	}
 }

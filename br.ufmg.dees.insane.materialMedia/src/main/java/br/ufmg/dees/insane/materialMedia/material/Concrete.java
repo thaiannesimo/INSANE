@@ -25,15 +25,19 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 
 /**
  * A class representing MicroplaneMaterial.
  *
- * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2007
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
+ * @since September 2007, last modified June 2008
  */
 public abstract class Concrete extends Material {
 	
@@ -94,5 +98,13 @@ public abstract class Concrete extends Material {
 			return true;
 		}
 		return false;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new OnePointConstModel());
+		return al;	
 	}
 }

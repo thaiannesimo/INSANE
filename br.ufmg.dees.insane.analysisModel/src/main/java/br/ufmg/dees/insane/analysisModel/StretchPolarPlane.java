@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Jamile Fuina
  * @since 09/06/2008
  */
-public abstract class StretchPolarPlane extends PolarPlane {
+public abstract class StretchPolarPlane extends MicromorphicPlane {
 
 	/**
 	 * Constructs a Stretch Plane Analysis Model to continuum with microstretch.

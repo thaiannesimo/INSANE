@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelOzbolt;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MicroplaneNonLinearMaterial;
+import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -255,7 +255,7 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 		}
 		// Deviatoric component
 		if ((ed < 0.0) && (ev > 0.0) && (princStress1 > princS1Min)) {
-			double a = Math.pow(Math.abs(f * ev / mat.getMaterialValues(MicroplaneNonLinearMaterial.A1)), mat.getMaterialValues(MicroplaneNonLinearMaterial.P1));
+			double a = Math.pow(Math.abs(f * ev / mat.getMaterialValues(MicroplaneMaterial.A1)), mat.getMaterialValues(MicroplaneMaterial.P1));
 			if (a > 700) {
 				a = 700;
 			}
@@ -266,7 +266,7 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 		}
 		// Shear component
 		if ((ev > 0.0) && (princStress1 > princS1Min)) {
-			double a = Math.pow(Math.abs(f * ev / mat.getMaterialValues(MicroplaneNonLinearMaterial.A1)), mat.getMaterialValues(MicroplaneNonLinearMaterial.P1));
+			double a = Math.pow(Math.abs(f * ev / mat.getMaterialValues(MicroplaneMaterial.A1)), mat.getMaterialValues(MicroplaneMaterial.P1));
 			if (a > 700) {
 				a = 700;
 			}

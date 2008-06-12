@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Samir Silva
  * @since 19/09/2006, last modified October 2007
  */
-public class KirchhoffPlatePoint implements ContinuousPointModel, Serializable  {
+public class KirchhoffPlatePoint extends ContinuousPointModel implements Serializable  {
 
 	private static final long serialVersionUID = 1L;
 

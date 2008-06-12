@@ -33,12 +33,13 @@ import br.ufmg.dees.insane.analysisModel.Line_3D;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class representing MicroplaneMaterial.
  *
- * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2007
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
+ * @since September 2007, last modified June 2008
  */
 public abstract class MicroplaneMaterial extends Material {
 	
@@ -93,7 +94,19 @@ public abstract class MicroplaneMaterial extends Material {
 	public static final String KO = "ko";
 	
 	/** Parameter that represents the ratio between the uniaxial compressive and tensile strength.*/
-	public static final String RATIO = "ratio";
+	public static final String RATIO = "ratio";	
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPt(IMatrix e) {
+		return this.getPt();        
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPs(IMatrix e) {
+		return this.getPs();
+	}		
 	
 	/** {@inheritDoc} */
 	@Override
@@ -109,4 +122,25 @@ public abstract class MicroplaneMaterial extends Material {
 		}
 		return false;
 	}
+	
+	/** 
+	 * Returns the initial volumetric elasticity module.
+	 * @return the initial volumetric elasticity module.
+	 */
+	public abstract double getEvo();
+
+	/** 
+	 * Returns the initial deviatoric elasticity module.
+	 * @return the initial deviatoric elasticity module.
+	 */
+	public abstract double getEdo();
+
+	/** 
+	 * Returns the initial tangential elasticity module.
+	 * @return the initial tangential elasticity module.
+	 */
+	public double getEto() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
 }

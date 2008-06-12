@@ -29,32 +29,24 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing LinearElasticIsotropic.
- * @author Marcos Fonseca, Flavio Fonseca
- * @since 04/05/2005, last modified September 2007
+ * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
+ * @since 04/05/2005, last modified June 2008
  */
-public class LinearElasticIsotropic extends Material implements Serializable {
+public class LinearElasticIsotropic extends LinearMaterial implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	/** The label of this Material.*/
-	private String label;
-
-	/** The values of this Material. */
-	private HashMap<String, Double> materialValues;
 
 	/**
 	 * Constructs a Linear Elastic Isotropic Material and sets its label to 
 	 * "LinearElasticIsotropic" and its shear factor to 1.
 	 */
 	public LinearElasticIsotropic() {
-		this.label = "LinearElasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("LinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
 
@@ -68,8 +60,8 @@ public class LinearElasticIsotropic extends Material implements Serializable {
 	 * @param ni ni
 	 */
 	public LinearElasticIsotropic(double elast, double shearmod, double ni) {
-		this.label = "LinearElasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("LinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
@@ -86,8 +78,8 @@ public class LinearElasticIsotropic extends Material implements Serializable {
 	 * @param shearfactor shearfactor
 	 */
 	public LinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor) {
-		this.label = "LinearElasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(8);
+		this.setLabel("LinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
@@ -105,33 +97,15 @@ public class LinearElasticIsotropic extends Material implements Serializable {
 	 * @param thermalcoeff thermalcoeff
 	 */
 	public LinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor, double thermalcoeff) {
-		this.label = "LinearElasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(8);
+		this.setLabel("LinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Double getMaterialValues(String key) {
-		return materialValues.get(key);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean materialValuesContainsKey(String key) {
-		return materialValues.containsKey(key);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setMaterialValues(String key, double d) {
-		Double od = new Double(d);
-		materialValues.put(key, od);
-	}
+	
 
 	/** {@inheritDoc} */
 	@Override
@@ -186,13 +160,7 @@ public class LinearElasticIsotropic extends Material implements Serializable {
 	@Override
 	public IMatrix getPt(IMatrix e) {
 		return this.getPt();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		return this.getPt();
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override
@@ -200,82 +168,12 @@ public class LinearElasticIsotropic extends Material implements Serializable {
 		return this.getPt();
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload() {
-		// Checking if the values are set
-		// Some problems do not require all material attributes to be set
-		// Ex.: A PlaneTruss needs only the elasticity
-		double elasticity = 0;
-		double shearModulus = 0;
-		double shearFactor = 0;
-		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
-			elasticity = this.getMaterialValues(Material.ELASTICITY);
-		}
-		if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
-			shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
-		}
-		if (this.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
-			shearFactor = this.getMaterialValues(Material.SHEAR_FACTOR);
-		}
-
-		IMatrix unload = new IMatrix(6, 6);
-		unload.setElement(0, 0, elasticity);
-		unload.setElement(1, 1, elasticity);
-		unload.setElement(2, 2, elasticity);
-		unload.setElement(3, 3, shearModulus);
-		unload.setElement(4, 4, shearModulus);
-		unload.setElement(5, 5, shearModulus);
-		unload.setElement(3, 4, shearFactor);
-		unload.setElement(3, 5, shearFactor);
-		unload.setElement(4, 3, shearFactor);
-		unload.setElement(4, 5, shearFactor);
-		unload.setElement(5, 3, shearFactor);
-		unload.setElement(5, 4, shearFactor);
-		return unload;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload(IMatrix e) {
-		return this.getUnload();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return label;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setLabel(String m) {
-		this.label = m;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, Double> getMaterialValues() {
-		return this.materialValues;
-	}
-
-	/**
-	 * @param materialValues the materialValues to set
-	 */
-	public void setMaterialValues(HashMap<String, Double> materialValues) {
-		this.materialValues = materialValues;
-	}
+	
 
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel a) {
 		return true;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		return new LinearElasticConstModel();
 	}
 
 }

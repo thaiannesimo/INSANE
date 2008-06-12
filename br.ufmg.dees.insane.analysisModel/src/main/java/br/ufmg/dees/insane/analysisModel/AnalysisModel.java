@@ -513,20 +513,40 @@ public abstract class AnalysisModel {
 	public IVector reducedVector(IVector a) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	/** 
+	 * Expands a matrix with the lines and columns corresponding to the dual internal variables
+	 * of this analysis model to a matrix 6x6 (solid case with symmetry). 
+	 * @param a The matrix with the lines and columns corresponding to the dual internal variables.
+	 * @return The matrix 6x6 (solid case with symmetry).	 
+	 */
+	public IMatrix expandMatrix(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Reduces the matrix 6x6 (solid case with symmetry) to a matrix with the lines and columns
+	 * corresponding to the dual internal variables.
+	 * @param a The matrix(6x6).
+	 * @return The matrix according this Analysis Model.	 
+	 */
+	public IMatrix reducedMatrix(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** 
-	 * Expands the tensor containing internal variables to a tensor(6x6). 
-	 * @param a The tensor containing internal variables of the point.
-	 * @return The tensor(6x6) according this Analysis Model.	 
+	 * Expands the dual internal variables operator in accordance with the Analysis Model to a matrix(6x6). 
+	 * @param a The dual internal variables operator corresponding to the Analysis Model. 
+	 * @return The dual internal variables operator represented in a matrix(6x6).	 
 	 */
 	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
 	/** 
-	 * Reduces the matrix(6x6) to the matrix containing internal variables. 
-	 * @param a The matrix(6x6) containing internal variables of the point.
-	 * @return The matrix according this Analysis Model.	 
+	 * Reduces the matrix(6x6) representing to the dual internal variables operator.
+	 * @param a The matrix(6x6) representing to the dual internal variables operator.
+	 * @return The dual internal variables operator according this Analysis Model.	 
 	 */
 	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		throw new UnsupportedOperationException("Operation not supported");	

@@ -29,7 +29,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.VonMises;
+import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -61,7 +61,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 	/** {@inheritDoc} */
 	@Override
 	public int getNumInternalVar(Material mat) {
-		double h = (mat.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue());
+		double h = (mat.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue());
 		if (h == 0) {
 			return 0;
 		} else {
@@ -212,7 +212,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 		if (this.getNumInternalVar(mat) == 0) {
 			return null;
 		}
-		double h = (mat.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue());
+		double h = (mat.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue());
 		IVector q = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
 		q.scale(-h, alpha);
 		return q;
@@ -222,7 +222,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 	@Override
 	public double yieldFunction(IVector s, IVector q, AnalysisModel am, Material mat) {
 		double j2 = am.getJ2(s);
-		double fy = mat.getMaterialValues(VonMises.YIELDING).doubleValue();
+		double fy = mat.getMaterialValues(MicromorphicMaterial.YIELDING).doubleValue();
 		double f = Math.sqrt(3.0 * j2) - fy;
 		if (this.getNumInternalVar(mat) > 0) {
 			f += q.getElement(0);
@@ -238,7 +238,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 			d.setZero();
 			return d;
 		}
-		double h = mat.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		double h = mat.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue();
 		IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
 		d.setElement(0, 0, h);
 		return d;

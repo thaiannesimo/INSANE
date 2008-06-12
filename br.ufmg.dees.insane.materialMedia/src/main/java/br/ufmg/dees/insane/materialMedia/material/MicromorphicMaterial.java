@@ -33,10 +33,10 @@ import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 /**
  * A class representing PolarMaterial.
  *
- * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2007
+ * @author Jamile Fuina
+ * @since 12/06/2008
  */
-public abstract class PolarMaterial extends LinearElasticIsotropic {
+public abstract class MicromorphicMaterial extends Material {
 	
 	/* The keys for the Map. */
     /** Proportionality coefficient among strain and stress antisymmetric tensors.*/
@@ -59,6 +59,12 @@ public abstract class PolarMaterial extends LinearElasticIsotropic {
 	
 	/** Characteristic length of the Material to the tension. */
 	public static final String LENGTH_TENSION = "LENGTH_TENSION";
+	
+	/** The yielding stress of this Material.*/
+	public static final String YIELDING = "YIELDING";
+	
+	/** The isotropic hardening modulus of this Material.*/
+	public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
 	
 	/** {@inheritDoc} */
 	@Override

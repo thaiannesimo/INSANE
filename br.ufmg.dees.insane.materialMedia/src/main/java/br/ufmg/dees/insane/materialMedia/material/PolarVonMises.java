@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -32,9 +35,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** 
  * A class representing Material's Polar Von Mises.
  * @author Jamile Fuina, Flavio Fonseca
- * @since 15/11/2005, last modified September 2007
+ * @since 15/11/2005, last modified June 2008
  */
-public class PolarVonMises extends PolarMaterial {
+public class PolarVonMises extends MicromorphicMaterial {
 
 	private static final long serialVersionUID = 1L;
 
@@ -44,6 +47,7 @@ public class PolarVonMises extends PolarMaterial {
 	public PolarVonMises() {
 		super();
 		this.setLabel("PolarVonMises");	
+		this.setMaterialValues(new HashMap<String, Double>(11));
 	}
 
 	/**
@@ -60,14 +64,15 @@ public class PolarVonMises extends PolarMaterial {
 	public PolarVonMises(double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt) {
 		super();
 		this.setLabel("PolarVonMises");
+		this.setMaterialValues(new HashMap<String, Double>(11));
 		this.setMaterialValues(VonMises.ELASTICITY, elast);
-		this.setMaterialValues(VonMises.HARDENING_MODULUS, hardening);
+		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
 		this.setMaterialValues(VonMises.POISSON, ni);
-		this.setMaterialValues(VonMises.YIELDING, fy);
-		this.setMaterialValues(PolarMaterial.ALPHA, alpha);
-		this.setMaterialValues(PolarMaterial.ETA, eta);
-		this.setMaterialValues(PolarMaterial.LENGTH_BENDING, lf);
-		this.setMaterialValues(PolarMaterial.LENGTH_TORSION, lt);
+		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
+		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
+		this.setMaterialValues(MicromorphicMaterial.ETA, eta);
+		this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, lf);
+		this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, lt);
 	}
 
 	/** {@inheritDoc} */
@@ -77,76 +82,41 @@ public class PolarVonMises extends PolarMaterial {
 		pt.setElement(0, 0, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
 		pt.setElement(0, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
 		pt.setElement(0, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(0, 3, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(0, 4, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
+		pt.setElement(0, 5, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
 		pt.setElement(1, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
 		pt.setElement(1, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(1, 3, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
+		pt.setElement(1, 4, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(1, 5, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
 		pt.setElement(2, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		pt.setElement(2, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(2, 3, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
+		pt.setElement(2, 4, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
+		pt.setElement(2, 5, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(3, 0, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(3, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
+		pt.setElement(3, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(3, 3, this.getMaterialValues(VonMises.SHEAR_MODULUS));
-		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(4, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
+		pt.setElement(4, 1, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(4, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(4, 4, this.getMaterialValues(VonMises.SHEAR_MODULUS));
-		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(5, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
+		pt.setElement(5, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
+		pt.setElement(5, 2, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(5, 5, this.getMaterialValues(VonMises.SHEAR_MODULUS));
 		return pt;
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getPs() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		pt.setElement(2, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 3, this.getMaterialValues(VonMises.SHEAR_MODULUS));
-		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 4, this.getMaterialValues(VonMises.SHEAR_MODULUS));
-		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(5, 5, this.getMaterialValues(VonMises.SHEAR_MODULUS));
-		return pt;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		return new PolarVonMisesConstModel();
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new PolarVonMisesConstModel());
+		return al;
 	}
 }

@@ -25,9 +25,6 @@
  */
 package br.ufmg.dees.insane.analysisModel;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -37,42 +34,12 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Jamile Fuina
  * @since 17/11/2005
  */
-public abstract class PolarPlane extends AnalysisModel {
+public abstract class PolarPlane extends MicromorphicPlane {
 
 	/**
 	 * Constructs a Polar Plane Analysis Model to Cosserat continuum.
 	 */
 	public PolarPlane() {
-	}
-
-	/** 
-	 * Returns the jacobian matrix.
-	 * @param dl The matrix of local derivates.
-	 * @param cN The matrix of nodal coordinates.
-	 * @return dl * cN The jacobian matrix.
-	 */
-	protected IMatrix getJacobian(IMatrix dl, IMatrix cN) {
-		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
-		jacobian.mul(dl, cN);
-		return jacobian;
-	}
-
-	/** 
-	 * Returns the inverse of jacobian matrix.
-	 * @param a The jacobian matrix.
-	 * @return the inverse of jacobian matrix.
-	 */
-	protected IMatrix invertJacobian(IMatrix a)	{
-		IMatrix b = new IMatrix(2, 2);
-		b.setZero();
-		b.setElement(0, 0, a.getElement(1, 1));
-		b.setElement(0, 1, ((-1) * (a.getElement(1, 0))));
-		b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
-		b.setElement(1, 1, a.getElement(0, 0));
-		b.transpose();
-		b.setScale(1.0 / a.determinantLU());
-		return (b);
 	}
 
 	/** {@inheritDoc} */
@@ -99,29 +66,7 @@ public abstract class PolarPlane extends AnalysisModel {
 			}
 		}
 		return matrixN;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getDominion() {
-		return 2;
-	}	    
-
-	/** {@inheritDoc} */
-	@Override
-	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		return (gps.getThickness());
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
-		jacobian.mul(dl, cN);
-		double detJ = jacobian.determinantLU();
-		return detJ;
-	}
+	} 
 
 	/** {@inheritDoc} */
 	@Override
@@ -146,14 +91,7 @@ public abstract class PolarPlane extends AnalysisModel {
 		r.setZero();
 		return r;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-		double[] angles = {0, 0, 0};
-		return angles;
-	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public StringPointValues getDOFLabels() {
@@ -161,20 +99,8 @@ public abstract class PolarPlane extends AnalysisModel {
 		spv.addPointValue("Dx");
 		spv.addPointValue("Dy");
 		spv.addPointValue("MRz");
-
 		return spv;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-		StringPointValues spv = this.getDOFLabels();
-		for (int i = 0; i < n; i++) {
-			al.add(i, spv);
-		}
-		return al;
-	}
+	}	
 	
 	/** {@inheritDoc} */
 	@Override
@@ -207,26 +133,5 @@ public abstract class PolarPlane extends AnalysisModel {
 	public int getNumberOfDOF(int n) {
 		return 3 * n;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-		return s;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getPrincipalDualInternalVariables(IVector s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	
 	
 }

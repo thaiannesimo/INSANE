@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -32,9 +35,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** 
  * A class representing PolarLinearElasticIsotropic.
  * @author Jamile Fuina, Flavio Fonseca
- * @since 15/11/2005, last modified September 2007
+ * @since 15/11/2005, last modified June 2008
  */
-public class PolarLinearElasticIsotropic extends PolarMaterial {
+public class PolarLinearElasticIsotropic extends MicromorphicMaterial {
 
 	private static final long serialVersionUID = 1L;
 
@@ -44,6 +47,7 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 	public PolarLinearElasticIsotropic() {
 		super();
 		this.setLabel("PolarLinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(11));
 	}
 
 	/** 
@@ -58,12 +62,13 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 	public PolarLinearElasticIsotropic(double elast, double ni, double alpha, double eta, double lf, double lt) {
 		super();
 		this.setLabel("PolarLinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(11));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(PolarMaterial.ALPHA, alpha);
-		this.setMaterialValues(PolarMaterial.ETA, eta);
-		this.setMaterialValues(PolarMaterial.LENGTH_BENDING, lf);
-		this.setMaterialValues(PolarMaterial.LENGTH_TORSION, lt);
+		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
+		this.setMaterialValues(MicromorphicMaterial.ETA, eta);
+		this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, lf);
+		this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, lt);
 		this.setMaterialValues(Material.SHEAR_MODULUS, this.getShearModulus());
 	}
 
@@ -79,13 +84,14 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 	 */
 	public PolarLinearElasticIsotropic(double elast, double shearmod, double ni, double alpha, double eta, double lf, double lt) {
 		this.setLabel("PolarLinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(11));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(PolarMaterial.ALPHA, alpha);
-		this.setMaterialValues(PolarMaterial.ETA, eta);
-		this.setMaterialValues(PolarMaterial.LENGTH_BENDING, lf);
-		this.setMaterialValues(PolarMaterial.LENGTH_TORSION, lt);
+		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
+		this.setMaterialValues(MicromorphicMaterial.ETA, eta);
+		this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, lf);
+		this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, lt);
 	}
 
 	/**
@@ -101,14 +107,15 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 	 */
 	public PolarLinearElasticIsotropic(double elast, double shearmod, double ni, double thermalcoeff, double alpha, double eta, double lf, double lt) {
 		this.setLabel("PolarLinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(11));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
-		this.setMaterialValues(PolarMaterial.ALPHA, alpha);
-		this.setMaterialValues(PolarMaterial.ETA, eta);
-		this.setMaterialValues(PolarMaterial.LENGTH_BENDING, lf);
-		this.setMaterialValues(PolarMaterial.LENGTH_TORSION, lt);
+		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
+		this.setMaterialValues(MicromorphicMaterial.ETA, eta);
+		this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, lf);
+		this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, lt);
 	}
 
 	/** {@inheritDoc} */
@@ -119,32 +126,32 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(0, 3, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(0, 4, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
+		pt.setElement(0, 5, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(1, 3, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
+		pt.setElement(1, 4, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(1, 5, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
 		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(2, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(2, 3, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
+		pt.setElement(2, 4, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
+		pt.setElement(2, 5, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(3, 0, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(3, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
+		pt.setElement(3, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(3, 3, this.getShearModulus());
-		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(4, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
+		pt.setElement(4, 1, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(4, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(4, 4, this.getShearModulus());
-		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(5, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
+		pt.setElement(5, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
+		pt.setElement(5, 2, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(5, 5, this.getShearModulus());
 		return pt;
 	}
@@ -154,45 +161,7 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 	public IMatrix getPt(IMatrix e) {
 		IMatrix pt = this.getPt();
 		return pt;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setZero();
-		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(2, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus());
-		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 4, this.getShearModulus());
-		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus());
-		return pt;
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override
@@ -201,18 +170,11 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 		return pt;
 	}
 
-	/** 
-	 * Returns the shear modulus of this Material.
-	 * @return The shear modulus.
-	 */
-	protected double getShearModulus() {
-		double shearModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
-		return shearModulus;
-	}
-
 	/** {@inheritDoc} */
 	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		return new LinearElasticConstModel();
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new LinearElasticConstModel());
+		return al;
 	}
 }

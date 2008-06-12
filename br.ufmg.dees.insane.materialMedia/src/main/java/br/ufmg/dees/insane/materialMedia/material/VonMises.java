@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -43,28 +44,19 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** 
  * A class representing Material's Von Mises.
  * @author Jamile Fuina, Flavio Fonseca
- * @since 04/10/2005, last modified September 2007
+ * @since 04/10/2005, last modified June 2008
  */
-public class VonMises extends Material implements Serializable {
+public class VonMises extends ElastoPlasticMaterial implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-
-	/** The label of this Material.*/
-	private String label;
-
-	/** The values of this Material. */
-	private final HashMap<String, Double> materialValues;
-
-	/* The keys for the Map. */
-	/** The isotropic hardening modulus of this Material.*/
-	public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
-
+	private static final long serialVersionUID = 1L;	
+	
+	
 	/**
 	 * Constructs a Von Mises Material and sets its type to "VonMises".
 	 */
 	public VonMises() {
-		label = "VonMises";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("VonMises");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 	}
 
 	/**
@@ -77,59 +69,12 @@ public class VonMises extends Material implements Serializable {
 	 * @param fy fy
 	 */
 	public VonMises(double elast, double hardening, double ni, double fy) {
-		label = "VonMises";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("VonMises");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(VonMises.ELASTICITY, elast);
-		this.setMaterialValues(VonMises.HARDENING_MODULUS, hardening);
+		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
 		this.setMaterialValues(VonMises.POISSON, ni);
-		this.setMaterialValues(VonMises.YIELDING, fy);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Double getMaterialValues(String key) {
-		return materialValues.get(key);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean materialValuesContainsKey(String key) {
-		return materialValues.containsKey(key);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setMaterialValues(String key, double d) {
-		Double od = new Double(d);
-		materialValues.put(key, od);
-	}
-
-	/** 
-	 * Returns the shear modulus of this Material.
-	 * @return The shear modulus.
-	 */
-	protected double getShearModulus() {
-		double shearModulus = this.getMaterialValues(VonMises.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		return shearModulus;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		pt.setElement(0, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(0, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(1, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(1, 1, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		pt.setElement(1, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 2, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		pt.setElement(3, 3, this.getShearModulus());
-		pt.setElement(4, 4, this.getShearModulus());
-		pt.setElement(5, 5, this.getShearModulus());
-		return pt;
+		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
 	}
 
 	/** {@inheritDoc} */
@@ -158,14 +103,14 @@ public class VonMises extends Material implements Serializable {
 	 */
 	private double getPt11(double e11) {
 		double x = 0;
-		if (e11 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
 		}
-		if (e11 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+		if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
 			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e11 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
 		}
 		return x;
 	}
@@ -204,14 +149,14 @@ public class VonMises extends Material implements Serializable {
 	 */
 	private double getPt22(double e22) {
 		double x = 0;
-		if (e22 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
 		}
-		if (e22 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e22 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+		if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
 			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e22 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
 		}
 		return x;
 	}
@@ -250,14 +195,14 @@ public class VonMises extends Material implements Serializable {
 	 */
 	private double getPt33(double e33) {
 		double x = 0;
-		if (e33 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
 		}
-		if (e33 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e33 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+		if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
 			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e33 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
 		}
 		return x;
 	}
@@ -291,25 +236,6 @@ public class VonMises extends Material implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getPs() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		pt.setElement(0, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(0, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(1, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(1, 1, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		pt.setElement(1, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 2, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		pt.setElement(3, 3, this.getShearModulus());
-		pt.setElement(4, 4, this.getShearModulus());
-		pt.setElement(5, 5, this.getShearModulus());
-		return pt;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IMatrix getPs(IMatrix e) {
 		IMatrix pt = new IMatrix(6, 6);
 		pt.setElement(0, 0, getPs11(e.getElement(0, 0)));
@@ -334,14 +260,14 @@ public class VonMises extends Material implements Serializable {
 	 */
 	private double getPs11(double e11) {
 		double x = 0;
-		if (e11 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e11 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e11;
+		if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue() * (e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e11;
 		}
-		if (e11 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+		if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
 			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e11 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (-e11 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / -e11;
+		if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue() * (-e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / -e11;
 		}
 		return x;
 	}
@@ -380,14 +306,14 @@ public class VonMises extends Material implements Serializable {
 	 */
 	private double getPs22(double e22) {
 		double x = 0;
-		if (e22 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e22 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e22;
+		if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue() * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e22;
 		}
-		if (e22 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e22 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+		if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
 			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e22 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e22 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e22;
+		if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue() * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e22;
 		}
 		return x;
 	}
@@ -426,55 +352,19 @@ public class VonMises extends Material implements Serializable {
 	 */
 	private double getPs33(double e33) {
 		double x = 0;
-		if (e33 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e33 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e33;
+		if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue() * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e33;
 		}
-		if (e33 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e33 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+		if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
 			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e33 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
-			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e33 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e33;
+		if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue() * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e33;
 		}
 		return x;
-	}
+	}	
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload() {
-		IMatrix unload = new IMatrix(6, 6);
-		unload.setElement(0, 0, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		unload.setElement(1, 1, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		unload.setElement(2, 2, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		unload.setElement(3, 3, this.getShearModulus());
-		unload.setElement(4, 4, this.getShearModulus());
-		unload.setElement(5, 5, this.getShearModulus());
-		return unload;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload(IMatrix e) {
-		return this.getUnload();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return label;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setLabel(String m) {
-		this.label = m;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, Double> getMaterialValues() {
-		return this.materialValues;
-	}
-	/** {@inheritDoc} */
+		/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel a) {
 		if (a instanceof PlaneStress 
@@ -491,8 +381,11 @@ public class VonMises extends Material implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		return new VonMisesConstModel();
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new VonMisesConstModel());
+		return al;
+		
 	}
 
 }

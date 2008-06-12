@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -34,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina
  * @since 15/04/2008
  */
-public class Leukart extends MicroplaneNonLinearMaterial {
+public class Leukart extends MicroplaneMaterial {
 
 	private static final long serialVersionUID = 1L;
 
@@ -42,8 +45,8 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 	 * Constructs a material used in the microplane constitutive model and sets its type to "Leukart".
 	 */
 	public Leukart() {
-		super();
 		this.setLabel("Leukart");
+		this.setMaterialValues(new HashMap<String, Double>(13));
 	}
 
 	/**
@@ -56,8 +59,8 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 	 * @param ratio Parameter that represents the ratio between the uniaxial compressive and tensile strength.
 	 */
 	public Leukart(double elast, double nu, double alfa, double beta, double ko, double ratio) {
-		super();
 		this.setLabel("Leukart");
+		this.setMaterialValues(new HashMap<String, Double>(13));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.POISSON, nu);
 		this.setMaterialValues(MicroplaneMaterial.ALFA, alfa);
@@ -65,9 +68,6 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		this.setMaterialValues(MicroplaneMaterial.KO, ko);
 		this.setMaterialValues(MicroplaneMaterial.RATIO, ratio);
 	}
-
-
-
 
 	/** {@inheritDoc} */
 	@Override
@@ -82,41 +82,7 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		double edo = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
 		return edo;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double getEto() {
-		return 0.0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setZero();
-		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(MicroplaneMaterial.ALFA).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(MicroplaneMaterial.BETA).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(MicroplaneMaterial.KO).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(MicroplaneMaterial.ALFA).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(4, 0, (this.getMaterialValues(MicroplaneMaterial.BETA).doubleValue()));
-		pt.setElement(4, 4, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(5, 0, (this.getMaterialValues(MicroplaneMaterial.KO).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
-		return pt;
-	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
@@ -137,11 +103,11 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(3, 0, (this.getMaterialValues(MicroplaneMaterial.ALFA).doubleValue()));
 		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(3, 3, this.getShearModulus());
 		pt.setElement(4, 0, (this.getMaterialValues(MicroplaneMaterial.BETA).doubleValue()));
-		pt.setElement(4, 4, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(4, 4, this.getShearModulus());
 		pt.setElement(5, 0, (this.getMaterialValues(MicroplaneMaterial.KO).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(5, 5, this.getShearModulus());
 		return pt;
 	}
 
@@ -165,8 +131,10 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 
 	/** {@inheritDoc} */
 	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		return new MicroplaneConstModelLeukart();
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new MicroplaneConstModelLeukart());
+		return al;
 	}
 
 }

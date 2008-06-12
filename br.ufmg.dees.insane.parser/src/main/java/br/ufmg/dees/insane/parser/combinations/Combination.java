@@ -348,7 +348,7 @@ public abstract class Combination {
 	 * @param m The material 
 	 * @return An instance of Constitutive Model according with the material.
 	 */
-	public ConstitutiveModel getConstitutiveModel(Material m) {
-		return m.getConstitutiveModel();
+	public ArrayList<ConstitutiveModel> getConstitutiveModel(Material m) {
+		return m.getConstitutiveModels();
 	}
 }

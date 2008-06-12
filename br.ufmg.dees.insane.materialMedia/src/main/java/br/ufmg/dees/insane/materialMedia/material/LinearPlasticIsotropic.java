@@ -28,38 +28,27 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing LinearPlasticIsotropic.
- * @author Marcos Fonseca, Flavio Fonseca
- * @since 13/06/2005, last modified September 2007
+ * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
+ * @since 13/06/2005, last modified June 2008
  */
-public class LinearPlasticIsotropic extends Material implements Serializable {
+public class LinearPlasticIsotropic extends Steel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The label of this Material.*/
-	private String label;
-
 	/** The zero value of this Material.*/
 	private static final double ZERO = 0.0001;
-
-	/** The values of this Material. */
-	private final HashMap<String, Double> materialValues;
 
 	/**
 	 * Constructs a Linear Plastic Isotropic Material and sets its type to 
 	 * "LinearPlasticIsotropic" and its shear factor to 1.
 	 */
 	public LinearPlasticIsotropic() {
-		label = "LinearPlasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("LinearPlasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
 
@@ -74,12 +63,12 @@ public class LinearPlasticIsotropic extends Material implements Serializable {
 	 * @param fy fy
 	 */
 	public LinearPlasticIsotropic(double elast, double shearmod, double ni, double fy) {
-		label = "LinearPlasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("LinearPlasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(Material.YIELDING, fy);
+		this.setMaterialValues(Steel.YIELDING, fy);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
 
@@ -95,12 +84,12 @@ public class LinearPlasticIsotropic extends Material implements Serializable {
 	 * @param shearfactor shearfactor
 	 */
 	public LinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double shearfactor) {
-		label = "LinearPlasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(5);
+		this.setLabel("LinearPlasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(5));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(Material.YIELDING, fy);
+		this.setMaterialValues(Steel.YIELDING, fy);
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
 	}
 
@@ -116,34 +105,15 @@ public class LinearPlasticIsotropic extends Material implements Serializable {
 	 * @param shearfactor shearfactor
 	 */
 	public LinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff, double shearfactor) {
-		label = "LinearPlasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(5);
+		this.setLabel("LinearPlasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(5));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(Material.YIELDING, fy);
+		this.setMaterialValues(Steel.YIELDING, fy);
 		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Double getMaterialValues(String key) {
-		return materialValues.get(key);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean materialValuesContainsKey(String key) {
-		return materialValues.containsKey(key);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setMaterialValues(String key, double d) {
-		Double od = new Double(d);
-		materialValues.put(key, od);
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override
@@ -202,41 +172,16 @@ public class LinearPlasticIsotropic extends Material implements Serializable {
 	 */
 	private double getPt11(double e11) {
 		double x = 0;
-		if (e11 > this.getMaterialValues(Material.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+		if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
 			x = ZERO;
 		}
-		if (e11 >= -this.getMaterialValues(Material.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(Material.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+		if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
 			x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		}
-		if (e11 < -this.getMaterialValues(Material.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+		if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
 			x = ZERO;
 		}
 		return x;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		pt.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(1, 1, this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		pt.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-		pt.setElement(2, 2, this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		pt.setElement(3, 3, this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		pt.setElement(4, 4, this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		pt.setElement(5, 5, this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		pt.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return pt;
 	}
 
 	/** {@inheritDoc} */
@@ -271,73 +216,18 @@ public class LinearPlasticIsotropic extends Material implements Serializable {
 	 */
 	private double getPs11(double e11) {
 		double x = 0;
-		if (e11 > this.getMaterialValues(Material.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-			x = this.getMaterialValues(Material.YIELDING).doubleValue() / e11;
+		if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(Steel.YIELDING).doubleValue() / e11;
 		}
-		if (e11 >= -this.getMaterialValues(Material.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(Material.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+		if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
 			x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		}
-		if (e11 < -this.getMaterialValues(Material.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-			x = this.getMaterialValues(Material.YIELDING).doubleValue() / -e11;
+		if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(Steel.YIELDING).doubleValue() / -e11;
 		}
 		return x;
-	}
+	}	
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload() {
-		IMatrix unload = new IMatrix(6, 6);
-		unload.setElement(0, 0, this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		unload.setElement(1, 1, this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		unload.setElement(2, 2, this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		unload.setElement(3, 3, this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		unload.setElement(4, 4, this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		unload.setElement(5, 5, this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue());
-		unload.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(4, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(5, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		unload.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
-		return unload;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getUnload(IMatrix e) {
-		return this.getUnload();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return label;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setLabel(String m) {
-		this.label = m;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, Double> getMaterialValues() {
-		return this.materialValues;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		if (a instanceof TimoSpaceFrame || a instanceof EulerSpaceFrame) {
-			return true;
-		}
-		return false;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public ConstitutiveModel getConstitutiveModel() {
-		return new OnePointConstModel();
-	}
+	
+	
 }

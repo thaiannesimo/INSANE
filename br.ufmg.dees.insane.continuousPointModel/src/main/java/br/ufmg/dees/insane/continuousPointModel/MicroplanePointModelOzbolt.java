@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.continuousPointModel;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
-
 /** 
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina
