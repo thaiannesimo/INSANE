@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** 
  * A class representing TimoSpaceFrame.
- * @author Marcos Fonseca, Roque Pitangueira
- * @since 31/05/2005
+ * @author Marcos Fonseca, Roque Pitangueira, Jamile Fuina
+ * @since 31/05/2005, last modified June 2008
  */
 public class TimoSpaceFrame extends AnalysisModel implements Serializable {
 
@@ -227,6 +227,19 @@ public class TimoSpaceFrame extends AnalysisModel implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(6);
+		vec.setElement(0, a.getElement(0, 1));
+		vec.setElement(1, a.getElement(0, 2));
+		vec.setElement(2, a.getElement(1, 2));
+		vec.setElement(3, a.getElement(0, 0));
+		vec.setElement(4, a.getElement(1, 1));
+		vec.setElement(5, a.getElement(2, 2));
+		return vec; 
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setZero();
@@ -240,6 +253,19 @@ public class TimoSpaceFrame extends AnalysisModel implements Serializable {
 		tensor.setElement(2, 1, a.getElement(2));
 		tensor.setElement(2, 2, a.getElement(5));
 		return tensor; 
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(6);
+		vec.setElement(0, a.getElement(0, 1));
+		vec.setElement(1, a.getElement(0, 2));
+		vec.setElement(2, a.getElement(1, 2));
+		vec.setElement(3, a.getElement(0, 0));
+		vec.setElement(4, a.getElement(1, 1));
+		vec.setElement(5, a.getElement(2, 2));
+		return vec; 
 	}
 
 	/** {@inheritDoc} */

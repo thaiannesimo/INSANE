@@ -1209,26 +1209,7 @@ public class IMatrix implements Serializable, Cloneable {
 				matU.setElement(k, j, (this.matrix[k][j] - soma) / matL.getElement(k, k));
 			}
 		}
-	}
-
-	/**
-	 * Expands a vector(6x1) to a tensor(3x3).
-	 * @param a The IVector(6x1)
-	 * @return The IMatrix(3x3).
-	 */
-	public IMatrix vecTensor3D(IVector a) {
-		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(1, 1, a.getElement(1));
-		tensor.setElement(2, 2, a.getElement(2));
-		tensor.setElement(0, 1, a.getElement(3));
-		tensor.setElement(1, 0, a.getElement(3));
-		tensor.setElement(0, 2, a.getElement(4));
-		tensor.setElement(2, 0, a.getElement(4));
-		tensor.setElement(1, 2, a.getElement(5));
-		tensor.setElement(2, 1, a.getElement(5));
-		return tensor;
-	}
+	}	
 
 	/**
 	 * Returns the kronecker product between this matrix and the matrix b. The kronecker product creates higher dimensional objects.

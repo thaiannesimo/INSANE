@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -46,7 +45,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina, Flavio Fonseca
  * @since 04/10/2005, last modified June 2008
  */
-public class VonMises extends ElastoPlasticMaterial implements Serializable {
+public class VonMises extends ElastoPlasticMaterial {
 
 	private static final long serialVersionUID = 1L;	
 	
@@ -71,9 +70,9 @@ public class VonMises extends ElastoPlasticMaterial implements Serializable {
 	public VonMises(double elast, double hardening, double ni, double fy) {
 		this.setLabel("VonMises");
 		this.setMaterialValues(new HashMap<String, Double>(4));
-		this.setMaterialValues(VonMises.ELASTICITY, elast);
+		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
-		this.setMaterialValues(VonMises.POISSON, ni);
+		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
 	}
 

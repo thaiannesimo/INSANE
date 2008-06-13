@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a solid analysis model of a ParametricElement.
- * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva
- * @since September 2004, last modified October 2007
+ * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva, Jamile Fuina
+ * @since September 2004, last modified June 2008
  */
 public class Solid extends AnalysisModel implements Serializable {
 
@@ -344,6 +344,19 @@ public class Solid extends AnalysisModel implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(6);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(2, 2));
+		vec.setElement(3, a.getElement(0, 1) * 2.0);
+		vec.setElement(4, a.getElement(0, 2) * 2.0);
+		vec.setElement(5, a.getElement(1, 2) * 2.0);
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setElement(0, 0, a.getElement(0));
@@ -359,6 +372,19 @@ public class Solid extends AnalysisModel implements Serializable {
 		tensor.setElement(2, 2, a.getElement(2));
 
 		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(6);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(2, 2));
+		vec.setElement(3, a.getElement(0, 1));
+		vec.setElement(4, a.getElement(0, 2));
+		vec.setElement(5, a.getElement(1, 2));
+		return vec;
 	}
 
 	/** {@inheritDoc} */

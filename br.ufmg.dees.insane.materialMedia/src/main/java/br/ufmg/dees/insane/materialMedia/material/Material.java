@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -38,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca
  * @since 04/05/2005, last modified June 2008
  */
-public abstract class Material {
+public abstract class Material implements Serializable {
 
 	/** The label of this Material.*/
 	private String label;
@@ -206,7 +207,7 @@ public abstract class Material {
 	 * @return The shear modulus.
 	 */
 	public double getShearModulus() {
-		double shearModulus = this.getMaterialValues(VonMises.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		double shearModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
 		return shearModulus;
 	}
 	

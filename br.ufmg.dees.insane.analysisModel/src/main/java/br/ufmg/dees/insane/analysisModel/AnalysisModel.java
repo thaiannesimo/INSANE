@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing an analysis model.
  * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina, Samuel Penna
- * @since September 2003, last modified November 2007
+ * @since September 2003, last modified June 2008
  */
 
 public abstract class AnalysisModel {
@@ -567,6 +567,24 @@ public abstract class AnalysisModel {
 	 * @return The IMatrix(3x3) according this Analysis Model.	 
 	 */
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Reduces the tensor(3x3) to a vector containing internal variables, only with the energetically active variables. 
+	 * @param a The IMatrix containing internal variables of the point.
+	 * @return The IVector according this Analysis Model.	 
+	 */
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Reduces the tensor(3x3) to a vector containing dual internal variables, only with the energetically active variables. 
+	 * @param a The IMatrix containing internal dual variables of the point.
+	 * @return The IVector according this Analysis Model.	 
+	 */
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	

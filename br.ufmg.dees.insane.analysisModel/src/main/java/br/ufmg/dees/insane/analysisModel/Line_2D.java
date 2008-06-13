@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a line analysis model in 2D.
- * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
- * @since September 2004, last modified December 2007
+ * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
+ * @since September 2004, last modified June 2008
  */
 public class Line_2D extends Line {
 

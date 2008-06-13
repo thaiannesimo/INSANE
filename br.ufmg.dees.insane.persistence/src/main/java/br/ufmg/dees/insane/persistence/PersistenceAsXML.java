@@ -116,6 +116,7 @@ import br.ufmg.dees.insane.materialMedia.material.Ozbolt;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
+import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
@@ -1104,6 +1105,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new LinearElasticIsotropic();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarLinearElasticIsotropic")) {
 							mat = new PolarLinearElasticIsotropic();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("StretchPolarLinearElasticIsotropic")) {
+							mat = new StretchPolarLinearElasticIsotropic();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticOrthotropic")) {
 							mat = new LinearElasticOrthotropic();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearPlasticIsotropic")) {
@@ -1475,6 +1478,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicroplaneMaterial.RATIO, Double.parseDouble(text));
+						}
+						// Read "<C ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicromorphicMaterial.C, Double.parseDouble(text));
+						}
+						// Read "<H ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "H"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicromorphicMaterial.H, Double.parseDouble(text));
+						}
+						// Read "<LengthTension ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthTension"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicromorphicMaterial.LENGTH_TENSION, Double.parseDouble(text));
 						}
 
 						model.add(mat);
@@ -3422,6 +3443,27 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmratio = fac.createOMElement("Ratio", null);
 					elmratio.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.RATIO))));
 					elmMaterial.addChild(elmratio);
+				}
+				
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.C)) {
+					// Creating element "C"
+					OMElement elmC = fac.createOMElement("C", null);
+					elmC.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.C))));
+					elmMaterial.addChild(elmC);
+				}
+				
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.H)) {
+					// Creating element "H"
+					OMElement elmH = fac.createOMElement("H", null);
+					elmH.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.H))));
+					elmMaterial.addChild(elmH);
+				}
+				
+				if (material.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_TENSION)) {
+					// Creating element "LengthTension"
+					OMElement elmLengthTension = fac.createOMElement("LengthTension", null);
+					elmLengthTension.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.LENGTH_TENSION))));
+					elmMaterial.addChild(elmLengthTension);
 				}
 
 			}

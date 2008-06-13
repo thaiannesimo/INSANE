@@ -196,6 +196,9 @@
 				<xs:element minOccurs="0" ref="Beta"/>
 				<xs:element minOccurs="0" ref="K0"/>
 				<xs:element minOccurs="0" ref="Ratio"/>
+				<xs:element minOccurs="0" ref="C"/>
+				<xs:element minOccurs="0" ref="H"/>
+				<xs:element minOccurs="0" ref="LengthTension"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -252,6 +255,9 @@
 	<xs:element name="Beta" type="xs:double"/>
 	<xs:element name="K0" type="xs:double"/>
 	<xs:element name="Ratio" type="xs:double"/>	
+	<xs:element name="C" type="xs:double"/>
+	<xs:element name="H" type="xs:double"/>
+	<xs:element name="LengthTension" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	

@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a line analysis model.
- * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
- * @since September 2004, last modified December 2007
+ * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
+ * @since September 2004, last modified June 2008
  */
 public abstract class Line extends AnalysisModel implements Serializable {
 

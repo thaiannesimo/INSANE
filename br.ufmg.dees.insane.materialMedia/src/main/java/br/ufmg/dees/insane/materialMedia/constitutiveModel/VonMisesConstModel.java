@@ -77,14 +77,13 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 		double seq3 = seq * seq * seq;
 		IMatrix a = new IMatrix(6, 6);
 		a.setZero();
-		IMatrix b = new IMatrix(6, 6);
+		IMatrix b = new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables());
 		b.setZero();
 		IMatrix h = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
 		h.setZero();
-		IVector ai = new IVector(6);
 		IMatrix t = new IMatrix(3, 3);
 		t.setZero();
-		t = t.vecTensor3D(am.expandVector(s));
+		t = am.getDualInternalVariablesTensor(s, mat.getPt());
 		a.setElement(0, 0, -Math.pow(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2), 2.0) / (4.0 * seq3) + 1.0 / seq);
 		a.setElement(1, 0, -(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
 		a.setElement(2, 0, -(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * (2.0 * t.getElement(2, 2) - t.getElement(0, 0) - t.getElement(1, 1)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
@@ -111,37 +110,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 				a.setElement(i, j, a.getElement(j, i));
 			}
 		}
-		for (int i = 0; i < 6; i++) {
-			a.getRow(i, ai);
-			IMatrix rowt = new IMatrix(3, 3);
-			rowt.setZero();
-			rowt = rowt.vecTensor3D(ai);
-			
-			IVector aux = am.getDualInternalVariablesVector(rowt, mat.getPt());
-			IVector rowv = am.reducedVector(aux);
-			
-			//IVector rowv = am.toVector(rowt);
-			for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
-				b.setElement(i, j, rowv.getElement(j));
-			}
-		}
-		a.setZero();
-		a.transpose(b);
-		for (int i = 0; i < 6; i++) {
-			a.getRow(i, ai);
-			IMatrix rowt = new IMatrix(3, 3);
-			rowt.setZero();
-			rowt = rowt.vecTensor3D(ai);
-			
-			IVector aux1 = am.getDualInternalVariablesVector(rowt, mat.getPt());
-			IVector rowv = am.reducedVector(aux1);
-			
-			
-			//IVector rowv = am.toVector(rowt);
-			for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
-				b.setElement(i, j, rowv.getElement(j));
-			}
-		}
+		b = am.reducedMatrix(a);
 		for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
 			for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
 				h.setElement(i, j, b.getElement(i, j));

@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
  */
 public class Steel extends Material {
 	
+	
+	private static final long serialVersionUID = 1L;
 	/** The yielding stress of this Material.*/
 	public static final String YIELDING = "YIELDING";
 	

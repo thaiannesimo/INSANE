@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** 
  * A class representing analysis model referring to the
  * elements of Kirchhoff Plate.
- * @author Samir Silva
- * @since 30/05/2006
+ * @author Samir Silva, Jamile Fuina
+ * @since 30/05/2006, last modified June 2008
  */
 public abstract class KirchhoffPlate extends AnalysisModel {
 
@@ -215,6 +215,16 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	
 	/** {@inheritDoc} */
 	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(3);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1) * 2.0);
+		return vec; 
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setZero();
@@ -223,6 +233,16 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 		tensor.setElement(1, 0, a.getElement(2));
 		tensor.setElement(1, 1, a.getElement(1));
 		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(3);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1));
+		return vec; 
 	}
 
 	/** {@inheritDoc} */

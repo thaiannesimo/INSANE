@@ -37,6 +37,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public class ElastoPlasticMaterial extends Material {
 	
+	
+	private static final long serialVersionUID = 1L;
+
 	/* The keys for the Map. */
 	/** The isotropic hardening modulus of this Material.*/
 	public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
@@ -48,15 +51,15 @@ public class ElastoPlasticMaterial extends Material {
 	@Override
 	public IMatrix getPt() {
 		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		pt.setElement(0, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(0, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(1, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(1, 1, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		pt.setElement(1, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
-		pt.setElement(2, 2, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		pt.setElement(0, 0, this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		pt.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+		pt.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+		pt.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+		pt.setElement(1, 1, this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		pt.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+		pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+		pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+		pt.setElement(2, 2, this.getMaterialValues(Material.ELASTICITY).doubleValue());
 		pt.setElement(3, 3, this.getShearModulus());
 		pt.setElement(4, 4, this.getShearModulus());
 		pt.setElement(5, 5, this.getShearModulus());

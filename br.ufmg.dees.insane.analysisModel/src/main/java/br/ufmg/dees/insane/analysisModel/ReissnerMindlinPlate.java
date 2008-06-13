@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** 
  * A class representing analysis model referring to the elements of Reissner-Mindlin Plate.
- * @author Samir Silva
- * @since 18/05/2006
+ * @author Samir Silva, Jamile Fuina
+ * @since 18/05/2006, last modified June 2008
  */
 public class ReissnerMindlinPlate extends AnalysisModel implements Serializable {
 
@@ -266,6 +266,18 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	
 	/** {@inheritDoc} */
 	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(5);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1) * 2.0);
+		vec.setElement(3, a.getElement(0, 2));
+		vec.setElement(4, a.getElement(1, 2));
+		return vec; 
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setZero();
@@ -278,6 +290,18 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 		tensor.setElement(2, 0, a.getElement(3));
 		tensor.setElement(2, 1, a.getElement(4));
 		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(5);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1));
+		vec.setElement(3, a.getElement(0, 2));
+		vec.setElement(4, a.getElement(1, 2));
+		return vec; 
 	}
 
 	/** {@inheritDoc} */

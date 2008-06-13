@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class representing a PlaneTruss analysis model of a FrameElement.
- * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2003, last modified September 2007
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
+ * @since September 2003, last modified June 2008
  */
 public class PlaneFrame extends FrameElmAnalysis {
 

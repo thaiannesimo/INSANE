@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * 
  * @author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira,
  *         Ramon Silva, Jamile Fuina
- * @since September 2004, last modified October 2007
+ * @since September 2004, last modified June 2008
  */
 public class Axisymmetric extends Plane implements Serializable {
 
@@ -258,6 +258,17 @@ public class Axisymmetric extends Plane implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(4);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(2, 2));
+		vec.setElement(3, a.getElement(0, 1) * 2.0);
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setZero();
@@ -267,6 +278,17 @@ public class Axisymmetric extends Plane implements Serializable {
 		tensor.setElement(0, 1, a.getElement(3));
 		tensor.setElement(1, 0, a.getElement(3));
 		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(4);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(2, 2));
+		vec.setElement(3, a.getElement(0, 1));
+		return vec;
 	}
 
 	/** {@inheritDoc} */

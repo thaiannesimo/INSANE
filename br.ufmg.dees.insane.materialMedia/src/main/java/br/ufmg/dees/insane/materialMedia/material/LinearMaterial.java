@@ -39,6 +39,9 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstMod
  */
 public class LinearMaterial extends Material {
 	
+	
+	private static final long serialVersionUID = 1L;
+
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
