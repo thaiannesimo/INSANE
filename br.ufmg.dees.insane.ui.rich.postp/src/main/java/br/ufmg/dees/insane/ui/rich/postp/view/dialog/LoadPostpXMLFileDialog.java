@@ -39,7 +39,6 @@ import java.io.File;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -71,7 +70,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 public final class LoadPostpXMLFileDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	private ResourceBundle bundle;
+	//private ResourceBundle bundle;
 	private InsaneInterface owner;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
@@ -102,7 +101,7 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 		viewState = new PostpViewState();
 		fileChooser.setFileFilter(filter);
 		this.thisDialog = this;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
+	//	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
 		this.init();
 	}
 
