@@ -57,17 +57,17 @@ public class StretchPolarPlaneStress extends StretchPolarPlane implements Serial
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {
-			b.setElement(0, (3 * i), dG.getElement(0, i));
-			b.setElement(1, ((3 * i) + 1), dG.getElement(0, i));
-			b.setElement(1, ((3 * i) + 2), -n.getElement(i));
-			b.setElement(2, (3 * i), dG.getElement(1, i));
-			b.setElement(2, ((3 * i) + 2), n.getElement(i));
-			b.setElement(3, ((3 * i) + 1), dG.getElement(1, i));
-			b.setElement(4, ((3 * i) + 3), n.getElement(i));
-			b.setElement(5, ((3 * i) + 3), dG.getElement(0, i));
-			b.setElement(6, ((3 * i) + 3), dG.getElement(1, i));
-			b.setElement(7, ((3 * i) + 2), dG.getElement(0, i));
-			b.setElement(8, ((3 * i) + 2), dG.getElement(1, i));
+			b.setElement(0, (4 * i), dG.getElement(0, i));
+			b.setElement(1, ((4 * i) + 1), dG.getElement(0, i));
+			b.setElement(1, ((4 * i) + 2), -n.getElement(i));
+			b.setElement(2, (4 * i), dG.getElement(1, i));
+			b.setElement(2, ((4 * i) + 2), n.getElement(i));
+			b.setElement(3, ((4 * i) + 1), dG.getElement(1, i));
+			b.setElement(4, ((4 * i) + 3), n.getElement(i));
+			b.setElement(5, ((4 * i) + 3), dG.getElement(0, i));
+			b.setElement(6, ((4 * i) + 3), dG.getElement(1, i));
+			b.setElement(7, ((4 * i) + 2), dG.getElement(0, i));
+			b.setElement(8, ((4 * i) + 2), dG.getElement(1, i));
 		}
 		return b;
 	}
@@ -79,10 +79,10 @@ public class StretchPolarPlaneStress extends StretchPolarPlane implements Serial
 		double la = p.getElement(4, 5);
 		int nNos = (e.getNumCol()) / 4;
 		for (int i = 0; i < nNos; i++) {
-			e.setElement(5, ((3 * i) + 3), la * (e.getElement(5, ((3 * i) + 3))));
-			e.setElement(6, ((3 * i) + 3), la * (e.getElement(6, ((3 * i) + 3))));
-			e.setElement(7, ((3 * i) + 2), lf * (e.getElement(7, ((3 * i) + 2))));
-			e.setElement(8, ((3 * i) + 2), lf * (e.getElement(8, ((3 * i) + 2))));
+			e.setElement(5, ((4 * i) + 3), la * (e.getElement(5, ((4 * i) + 3))));
+			e.setElement(6, ((4 * i) + 3), la * (e.getElement(6, ((4 * i) + 3))));
+			e.setElement(7, ((4 * i) + 2), lf * (e.getElement(7, ((4 * i) + 2))));
+			e.setElement(8, ((4 * i) + 2), lf * (e.getElement(8, ((4 * i) + 2))));
 		}
 		return e;
 	}

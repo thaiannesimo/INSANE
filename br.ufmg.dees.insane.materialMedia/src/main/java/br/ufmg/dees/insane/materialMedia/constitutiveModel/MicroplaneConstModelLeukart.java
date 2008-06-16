@@ -120,10 +120,10 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	}
 
 	/** {@inheritDoc} */
-	public Tensor mountConstTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
 		Tensor ct = new Tensor(4);
-		Tensor cs = this.mountConstSec(am, mat, cv);
+		Tensor cs = this.mountCsTensor(am, mat, cv);
 		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
 			return cs; 
 		} else {
@@ -153,7 +153,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	}
 
 	/** {@inheritDoc} */
-	public Tensor mountConstSec(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public Tensor mountCsTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		Tensor cs = new Tensor(4);
 		Tensor v = ((MicroplanePointModelLeukart) am).getVolInternalVariableOperator();

@@ -108,10 +108,19 @@ public abstract class AnalysisModel {
 	/** 
 	 * Mounts the Geometric operator matrix accordingly to the AnalysisModel.
 	 * The geometric operator is a matrix that multiplies the nodal coordinates to obtain the coordinates of a given point.
-	 * @param n1 A IVector containing the shape functions values at the given point.
+	 * @param n A IVector containing the shape functions values at the given point.
 	 * @return The Geometric operator matrix accordingly to the AnalysisModel type.
 	 */
-	public abstract IMatrix getGeometricOperator(IVector n1);
+	public IMatrix getGeometricOperator(IVector n) { 
+		IMatrix matrixN = new IMatrix(3, 3 * n.getSize());
+		matrixN.setZero();
+		for (int i = 0; i < (n.getSize()); i++) {
+			for (int j = 0; j < 3; j++) {
+				matrixN.setElement(j, (3 * i) + j, n.getElement(i));
+			}
+		}
+		return matrixN;
+	}
 
 	/** 
 	 * Returns the number of internal variables according to this Analysis model type.
@@ -185,7 +194,9 @@ public abstract class AnalysisModel {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public abstract IMatrix getRotationMatrix(IMatrix dl, IMatrix cN);
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the translation matrix for a frame in the space.
@@ -193,7 +204,9 @@ public abstract class AnalysisModel {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public abstract IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN);
+	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the angles necessaries to rotate the element local values in the space.

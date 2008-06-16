@@ -141,7 +141,7 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
 		pt.setElement(3, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(3, 3, this.getShearModulus());
 		pt.setElement(3, 4, (this.getMaterialValues(MicromorphicMaterial.H).doubleValue()));
-//		pt.setElement(3, 5, (this.getMaterialValues(PolarMaterial.C).doubleValue()));
+		pt.setElement(3, 5, (this.getMaterialValues(MicromorphicMaterial.C).doubleValue()));
 		pt.setElement(4, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(4, 1, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(4, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));

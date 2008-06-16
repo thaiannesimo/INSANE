@@ -123,7 +123,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 				IVector normal = mpt.getNormal();
 				mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.NORMAL, normal);
-				Tensor aux2 = mpt.getCm().mountConstTan(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+				Tensor aux2 = mpt.getCm().mountCtTensor(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 				Tensor aux3 = aux2.scale(mpt.getWgt());
 				aux1.add(aux3);
 			}
@@ -167,7 +167,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 				IVector normal = mpt.getNormal();
 				mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.NORMAL, normal);
-				Tensor aux2 = mpt.getCm().mountConstSec(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+				Tensor aux2 = mpt.getCm().mountCsTensor(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 				Tensor aux3 = aux2.scale(mpt.getWgt());
 				aux1.add(aux3);
 			}

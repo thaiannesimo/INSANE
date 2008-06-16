@@ -78,7 +78,7 @@ public abstract class ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public Tensor mountConst(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public Tensor mountCTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -119,7 +119,7 @@ public abstract class ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public Tensor mountConstTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -158,7 +158,7 @@ public abstract class ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public Tensor mountConstSec(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public Tensor mountCsTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 

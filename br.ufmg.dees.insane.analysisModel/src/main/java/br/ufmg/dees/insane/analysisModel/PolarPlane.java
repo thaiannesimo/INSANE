@@ -53,20 +53,7 @@ public abstract class PolarPlane extends MicromorphicPlane {
 			}
 		}
 		return matrixN;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getGeometricOperator(IVector n1) {    	
-		IMatrix matrixN = new IMatrix(3, (3 * (n1.getSize())));
-		matrixN.setZero();
-		for (int i = 0; i < (n1.getSize()); i++) {
-			for (int j = 0; j < 3; j++) {
-				matrixN.setElement(j, (3 * i) + j, (n1.getElement(i)));
-			}
-		}
-		return matrixN;
-	} 
+	}	
 
 	/** {@inheritDoc} */
 	@Override
