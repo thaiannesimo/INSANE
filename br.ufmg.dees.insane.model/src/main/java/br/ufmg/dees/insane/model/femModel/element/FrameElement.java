@@ -31,6 +31,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
+import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -509,63 +511,6 @@ public class FrameElement extends Element {
 		return (new IPoint3d(ksi, 0.0, 0.0));
 	}
 
-	// /** {@inheritDoc} */
-	// @Override
-	// public IPoint3d toLocal(IPoint3d p) {
-	// //Cartesian coordinates matrix
-	// IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
-	// IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
-	// IMatrix cn = new IMatrix(3, 3);
-	// cn.setZero();
-	// cn.setElement(0, 0, point1.getX());
-	// cn.setElement(0, 1, point1.getY());
-	// cn.setElement(0, 2, point1.getZ());
-	// cn.setElement(1, 0, point2.getX());
-	// cn.setElement(1, 1, point2.getY());
-	// cn.setElement(1, 2, point2.getZ());
-
-	// IMatrix r = this.getAnalysisModel().getRotationMatrix(null, cn);
-	// IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
-
-	// double[] aux = {p.getX(), p.getY(), p.getZ()};
-	// IVector v = new IVector(aux);
-	// IVector temp = r.mul(v);
-	// IVector res = t.mul(temp);
-	// IPoint3d pRes = new IPoint3d(res.getElement(0), res.getElement(1),
-	// res.getElement(2));
-
-	// return pRes;
-	// }
-
-	// /** {@inheritDoc} */
-	// @Override
-	// public IPoint3d toGlobal(IPoint3d p) {
-	// //Cartesian coordinates matrix
-	// IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
-	// IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
-	// IMatrix cn = new IMatrix(2, 3);
-	// cn.setZero();
-	// cn.setElement(0, 0, point1.getX());
-	// cn.setElement(0, 1, point1.getY());
-	// cn.setElement(0, 2, point1.getZ());
-	// cn.setElement(1, 0, point2.getX());
-	// cn.setElement(1, 1, point2.getY());
-	// cn.setElement(1, 2, point2.getZ());
-
-	// IMatrix rt = ((FrameElmAnalysis)
-	// this.getAnalysisModel()).getRotationMatrix(null, cn);
-	// rt.transpose();
-	// IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
-
-	// double[] aux = {p.getX(), p.getY(), p.getZ()};
-	// IVector v = new IVector(aux);
-	// IVector temp = rt.mul(v);
-	// IPoint3d pRes = new IPoint3d(t.getElement(0, 0) + temp.getElement(0),
-	// t.getElement(1, 1) + temp.getElement(1),
-	// t.getElement(2, 2) + temp.getElement(2));
-	// return pRes;
-	// }
-
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getCartesianNodalCoordsMatrix() {
@@ -734,8 +679,8 @@ public class FrameElement extends Element {
 	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
 		return ((FrameElmAnalysis) this.getAnalysisModel()).getDeformedShape(displacementDiagrams);
 	}
-	
-	
+
+
 	/**
 	 * Returns this FrameElement's displacement Diagrams.
 	 * 
@@ -754,41 +699,69 @@ public class FrameElement extends Element {
 		IVector localDisp = new IVector(t.getNumRow());
 		localDisp.mul(t, globalDisp);
 
-		// initializes displacements at section B as the initial node
-		// displacements
-		PointValues displacementsB = new DoublePointValues();
-		for (int i = 0; i < numberOfDisplacements; i++) {
-			displacementsB.addPointValue(localDisp.getElement(i));
-		}
-
-		// Initializing the output map
 		HashMap<String, ArrayList<IPoint3d>> dispDiagrams = new HashMap<String, ArrayList<IPoint3d>>();
-		for (int i = 0; i < numberOfDisplacements; i++) {
-			dispDiagrams.put(displacementLabels.getStringPointValue(i), new ArrayList<IPoint3d>());
-			IPoint3d pt = new IPoint3d(0.0, displacementsB.getDoublePointValue(i), 0.0);
-			dispDiagrams.get(displacementLabels.getStringPointValue(i)).add(pt);
-		}
+		if (this.getAnalysisModel() instanceof PlaneTruss) {
+			double l = this.getPropertiesArray()[0];
+			dispDiagrams.put(displacementLabels.getStringPointValue(0), new ArrayList<IPoint3d>());
+			dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(0.0, localDisp.getElement(0), 0.0));
+			dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(l, localDisp.getElement(2), 0.0));
+ 		
+			dispDiagrams.put(displacementLabels.getStringPointValue(1), new ArrayList<IPoint3d>());
+			dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(0.0, localDisp.getElement(1), 0.0));
+			dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(l, localDisp.getElement(3), 0.0));
+ 		
+		} else if (this.getAnalysisModel() instanceof SpaceTruss) {
+			double l = this.getPropertiesArray()[0];
+			dispDiagrams.put(displacementLabels.getStringPointValue(0), new ArrayList<IPoint3d>());
+			dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(0.0, localDisp.getElement(0), 0.0));
+			dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(l, localDisp.getElement(3), 0.0));
+ 		
+			dispDiagrams.put(displacementLabels.getStringPointValue(1), new ArrayList<IPoint3d>());
+			dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(0.0, localDisp.getElement(1), 0.0));
+			dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(l, localDisp.getElement(4), 0.0));
 
-		// calculates the displacements at section B, given the forces at A and
-		// B and the displacements at A
-		for (int i = 0; i < forceDiagrams.get(forceLabels[0]).size() - 1; i++) {
-			PointValues forcesA = new DoublePointValues();
-			PointValues forcesB = new DoublePointValues();
-			PointValues displacementsA = displacementsB;
-			for (int j = 0; j < numberOfForces; j++) {
-				ArrayList<IPoint3d> force = forceDiagrams.get(forceLabels[j]);
-				forcesA.addPointValue(force.get(i).getY());
-				forcesA.setPoint(force.get(i));
-				forcesB.addPointValue(force.get(i + 1).getY());
-				forcesB.setPoint(force.get(i + 1));
+			dispDiagrams.put(displacementLabels.getStringPointValue(2), new ArrayList<IPoint3d>());
+			dispDiagrams.get(displacementLabels.getStringPointValue(2)).add(new IPoint3d(0.0, localDisp.getElement(2), 0.0));
+			dispDiagrams.get(displacementLabels.getStringPointValue(2)).add(new IPoint3d(l, localDisp.getElement(5), 0.0));
+
+		} else {
+
+			// initializes displacements at section B as the initial node
+			// displacements
+			PointValues displacementsB = new DoublePointValues();
+			for (int i = 0; i < numberOfDisplacements; i++) {
+				displacementsB.addPointValue(localDisp.getElement(i));
 			}
-			double dX = forcesB.getPoint().getX() - forcesA.getPoint().getX();
-			displacementsB = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionDisplacements(dX, forcesA, forcesB, localDisp, displacementsA, this.getPropertiesArray());
 
-			// put the displacements into the map
-			for (int k = 0; k < displacementsB.getSize(); k++) {
-				IPoint3d pt = new IPoint3d(forcesB.getPoint().getX(), displacementsB.getDoublePointValue(k), 0.0);
-				dispDiagrams.get(displacementLabels.getStringPointValue(k)).add(pt);
+			// Initializing the output map
+
+			for (int i = 0; i < numberOfDisplacements; i++) {
+				dispDiagrams.put(displacementLabels.getStringPointValue(i), new ArrayList<IPoint3d>());
+				IPoint3d pt = new IPoint3d(0.0, displacementsB.getDoublePointValue(i), 0.0);
+				dispDiagrams.get(displacementLabels.getStringPointValue(i)).add(pt);
+			}
+
+			// calculates the displacements at section B, given the forces at A and
+			// B and the displacements at A
+			for (int i = 0; i < forceDiagrams.get(forceLabels[0]).size() - 1; i++) {
+				PointValues forcesA = new DoublePointValues();
+				PointValues forcesB = new DoublePointValues();
+				PointValues displacementsA = displacementsB;
+				for (int j = 0; j < numberOfForces; j++) {
+					ArrayList<IPoint3d> force = forceDiagrams.get(forceLabels[j]);
+					forcesA.addPointValue(force.get(i).getY());
+					forcesA.setPoint(force.get(i));
+					forcesB.addPointValue(force.get(i + 1).getY());
+					forcesB.setPoint(force.get(i + 1));
+				}
+				double dX = forcesB.getPoint().getX() - forcesA.getPoint().getX();
+				displacementsB = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionDisplacements(dX, forcesA, forcesB, localDisp, displacementsA, this.getPropertiesArray());
+
+				// put the displacements into the map
+				for (int k = 0; k < displacementsB.getSize(); k++) {
+					IPoint3d pt = new IPoint3d(forcesB.getPoint().getX(), displacementsB.getDoublePointValue(k), 0.0);
+					dispDiagrams.get(displacementLabels.getStringPointValue(k)).add(pt);
+				}
 			}
 		}
 
@@ -876,7 +849,7 @@ public class FrameElement extends Element {
 
 		return diagrams;
 	}
-	
+
 	/** Transforms a point from local to global coordinate system.
 	 * @param p A point in local coordinate system
 	 * @return The point in global coordinate system.
@@ -891,7 +864,7 @@ public class FrameElement extends Element {
 		temp.add(initialNode.toVector());
 		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
 	}
-	
+
 	/** Transforms a point from global to local coordinate system.
 	 * @param  p A point in global coordinate system
 	 * @return The point in local coordinate system.

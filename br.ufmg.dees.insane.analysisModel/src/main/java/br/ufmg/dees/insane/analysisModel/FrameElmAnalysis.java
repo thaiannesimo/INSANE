@@ -116,118 +116,6 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements Serializ
 		return r;
 	}
 
-	
-	
-//	/** {@inheritDoc} */
-//	@Override
-//	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-//		double[] angles = { 0, 0, 0 };
-//		//Calculating element length, cos and sin
-//		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-//		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
-//		//double l = point1.distance(point2);
-//		double vx = point2.getX() - point1.getX();
-//		double vy = point2.getY() - point1.getY();
-//		double vz = point2.getZ() - point1.getZ();
-//
-//		double tol = 0.0000001;
-//		if (Math.abs(vx) < tol) {
-//			vx = 0.0;
-//		}
-//		if (Math.abs(vy) < tol) {
-//			vy = 0.0;
-//		}
-//		if (Math.abs(vz) < tol) {
-//			vz = 0.0;
-//		}
-//		
-//		if (vz == 0) {
-//			// In XY plane
-//			angles[0] = 0;
-//			angles[1] = 0;
-//			if (vy > 0 && vx < 0) {
-//				angles[2] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-//			} else if (vy < 0 && vx < 0) {
-//				angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
-//			} else if (vy < 0 && vx > 0) {
-//				angles[2] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-//			} else {
-//				angles[2] = Math.atan(vy / vx);
-//			}
-//		} else if (vy == 0) {
-//			// In XZ plane
-//			angles[0] = 0;
-//			if (vz > 0.0 && vx < 0.0) {
-//				angles[1] = Math.PI + Math.atan(Math.abs(vz / vx));
-//			} else if (vz < 0.0 && vx < 0.0) {
-//				angles[1] = (Math.PI / 2.0) + Math.atan(Math.abs(vz / vx));
-//			} else if (vz < 0.0 && vx > 0.0) {
-//				angles[1] = Math.atan(Math.abs(vz / vx));
-//			} else if (vx > 0.0 && vz == 0.0) {
-//				angles[1] = 0.0;
-//			} else if (vx < 0.0 && vz == 0.0) {
-//				angles[1] = Math.PI;
-//			} else if (vz < 0.0 && vx == 0.0) {
-//				angles[1] = (Math.PI / 2.0);
-//			} else if (vz > 0.0 && vx == 0.0) {
-//				angles[1] =  3.0 * (Math.PI / 2.0);
-//			} else {
-//				angles[1] = 3.0 * (Math.PI / 2.0) + Math.atan(vx / vz);
-//			}
-//			angles[2] = 0;
-//		} else if (vx == 0) {
-//			//In ZY plane
-//			if (vy > 0 && vz < 0) {
-//				angles[0] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vy / vz));
-//			} else if (vy < 0 && vz < 0) {
-//				angles[0] = Math.PI + Math.atan(Math.abs(vz / vy));
-//			} else if (vy < 0 && vz > 0) {
-//				angles[0] = (Math.PI / 2.0) + Math.atan(Math.abs(vy / vz));
-//			} else {
-//				angles[0] = Math.atan(vz / vy);
-//			}
-//			angles[1] = 0;
-//			angles[2] = 0;
-//			
-//		} else {
-//			//in the space
-//			//In ZY plane
-//			if (vy > 0 && vz < 0) {
-//				angles[0] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vy / vz));
-//			} else if (vy < 0 && vz < 0) {
-//				angles[0] = Math.PI + Math.atan(Math.abs(vz / vy));
-//			} else if (vy < 0 && vz > 0) {
-//				angles[0] = (Math.PI / 2.0) + Math.atan(Math.abs(vy / vz));
-//			} else {
-//				angles[0] = Math.atan(vz / vy);
-//			}
-//
-//			// In XZ plane
-//			if (vz > 0 && vx < 0) {
-//				angles[1] = Math.PI + Math.atan(Math.abs(vz / vx));
-//			} else if (vz < 0 && vx < 0) {
-//				angles[1] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vz));
-//			} else if (vz < 0 && vx > 0) {
-//				angles[1] = Math.atan(Math.abs(vz / vx));
-//			} else {
-//				angles[1] = 3.0 * (Math.PI / 2.0) + Math.atan(vx / vz);
-//			}
-//
-//			// In XY plane
-//			if (vy > 0 && vx < 0) {
-//				angles[2] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-//			} else if (vy < 0 && vx < 0) {
-//				angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
-//			} else if (vy < 0 && vx > 0) {
-//				angles[2] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-//			} else {
-//				angles[2] = Math.atan(vy / vx);
-//			}
-// 		}
-//		
-//		return angles;
-//	}
-
 	/** 
 	 * Returns the nodal rotation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	 * @param angle1 The angle of the initial node.
@@ -284,8 +172,11 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements Serializ
 	 * @param ps The geometric and material properties of the bar
 	 * @return The displacements at a section B of a bar, given the data at section A.
 	 */
-	public  abstract PointValues getLocalSectionDisplacements(double dX, PointValues fA, PointValues fB, IVector dN, PointValues dA, double[] ps);
-
+	public PointValues getLocalSectionDisplacements(double dX, PointValues fA, PointValues fB, IVector dN, PointValues dA, double[] ps) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	
 	/** 
 	 * Returns a list of points in it's final position.
 	 * @param displacementDiagrams The displacements of a set of points.

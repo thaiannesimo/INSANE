@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -679,52 +678,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 		f.setElement(2, fz);
 		f.scale(-1.0);
 		return f;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
-		//forces at section A
-		double fxA = fa.getDoublePointValue(0);
-		
-		//forces at section B
-		double fxB = fb.getDoublePointValue(0);
-		
-		//displacements at section A
-		double dxA = da.getDoublePointValue(0);
-		double dyA = da.getDoublePointValue(1);
-		double dzA = da.getDoublePointValue(2);
-		double ryA = da.getDoublePointValue(3);
-		double rzA = da.getDoublePointValue(4);
-		
-		//section and material properties
-		double l =  ps[0];
-		double e  = ps[1];
-		double a  = ps[7];
-	    
-		//nodal local displacements
-		double d1y = dn.getElement(1);
-		double d1z = dn.getElement(2);
-		double d2y = dn.getElement(4);
-		double d2z = dn.getElement(5);
-		
-	    //incremental displacements
-		double dDx = ((fxA + fxB) / (2.0 * e * a)) * dx;
-		double dDy = rzA * dx;
-		double dDz = ryA * dx;
-		
-		//rigid body rotations
-		double ry = (d2z - d1z) / l;
-		double rz = (d2y - d1y) / l;
-		
-		//Total displacements at section B
-		DoublePointValues dB = new DoublePointValues();
-		dB.addDoublePointValue(0, dxA + dDx);
-		dB.addDoublePointValue(1, dyA + dDy);
-		dB.addDoublePointValue(2, dzA + dDz);
-		dB.addDoublePointValue(3, ry);
-		dB.addDoublePointValue(4, rz);
-		return dB;
 	}
 	
 	/** {@inheritDoc} */
