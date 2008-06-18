@@ -26,10 +26,6 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.shape;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-
 
 /**
  * A class representing a Moving Least Square shape function.
@@ -41,67 +37,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 public interface MlsShape extends MfreeShape {
 
-	/** Get the degree of approximation for this shape.
-	 * @return The degree of the approximation.
+	/*
+	 * Every shape function has to implement some basis function.
 	 */
-	public int getDegree();
-	
-	/** Set the degree of the approximation for this shape.
-	 * It also sets internal parameters, such as the number of monomials (nm)
-	 * corresponding to a 1D, and the number of basis functions (nbf) for this shape.
-	 * @param degree Order of the approximation (1=linear, 2=quadratic, ...)
-	 */
-	public void setDegree(int degree);
-
-	/** Get the number of monomials for this shape.
-	 * @return Returns the number of monomials.
-	 */
-	public int getNumberOfMonomials();
-	
-	/** Set the number of monomials for this shape according to the degree of the approximation.
-	 * @param degree Order of approximation (1=linear, 2=quadratic, ...)
-	 */
-	//public void setNumberOfMonomials();
-
-	/** Get the number of basis functions for this shape according
-	 * to the degree of approximation.
-	 * @return nbf The number of basis functions for this shape.
-	 */
-	public int getNumberOfBasisFunctions();
-
-	/** Set the number of basis functions for this shape according 
-	 *  to the degree of approximation.
-	 */
-//	public void setNumberOfBasisFunctions();
-
-	/** 
-	 * Returns the IVector containing the values of the basis function evaluated at node xq.
-	 * @param xq The node at which the basis function will evaluated.
-	 * @return The IVector containing the values of the basis function evaluated in provided points.
-	 */
-	public abstract IVector computeBasis(IPoint3d xq);
-
-	/** 
-	 * Returns the IMatrix containing the values of the basis function first derivative evaluated at node xq.
-	 * @param xq The node at which the basis function will evaluated.
-	 * @return The IVector containing the values of the basis function evaluated in provided points.
-	 */
-	public abstract IMatrix computeBasisFirstDerivative(IPoint3d xq);
-	
-	/** 
-	 * Returns the IMatrix containing the values of the basis function evaluated at node xI.
-	 * @param xI The array containing the Cartesian coordinates at which the basis function will be evaluated.
-	 * @param cN The matrix containing nodal coordinates in Cartesian system.
-	 * @return A Matrix A=p^T W p.
-	 */
-//	public abstract IMatrix getMatrixA();
-
-	/** 
-	 * Returns the IMatrix containing the values of the basis function evaluated at node xI.
-	 * @param xI The array containing the Cartesian coordinates at which the basis function will be evaluated.
-	 * @param cN The matrix containing nodal coordinates in Cartesian system.
-	 * @return B Matrix B=p^T W.
-	 */
-//	public abstract IMatrix getMatrixB();
+	//public final BasisFunction bf;
+//private Polynomial bf;
+//public BasisFunction getBf();
 
 }

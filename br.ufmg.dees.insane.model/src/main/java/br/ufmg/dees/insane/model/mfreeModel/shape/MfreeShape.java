@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * A class representing a Mesh Free nodal shape.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified April 2008
+ * @since April 2008, last modified June 2008
  *
  */
 

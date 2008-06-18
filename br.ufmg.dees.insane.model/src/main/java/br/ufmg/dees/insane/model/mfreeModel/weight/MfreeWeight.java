@@ -59,23 +59,6 @@ public abstract class MfreeWeight {
 		return this.wf;
 	}	
 	
-//	/**
-//	 * Calculates the weight function value at the given point r.
-//	 * @param r r=abs(x-xI)/ds
-//	 * @return the weight function value.
-//	 */
-//	public double getWeightValue(double r) {
-//		return this.wf.getValue(r);
-//	}
-//
-//	/** 
-//	 * Calculates the first derivative at the given point r.
-//	 * @param r r=abs(x-xI)/ds
-//	 * @return the value of dwdr(r) 
-//	 */	
-//	public double getWeightFirstDerivativeValue(double r) {
-//		return wf.getFirstDerivativeValue(r);
-//	}
 	
 	/** The support domain at which the weight function is evaluated.
 	 */
@@ -93,7 +76,6 @@ public abstract class MfreeWeight {
 	 * @param sd The support domain. 
 	 */
 	public void setSupportDomain(IVector sd) {
-		//this.supportDomain.setSupportDomain(sd);
 		supportDomain = sd;
 	}
 

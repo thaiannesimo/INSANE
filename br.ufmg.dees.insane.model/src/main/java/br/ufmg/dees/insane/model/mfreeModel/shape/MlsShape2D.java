@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.model.mfreeModel.shape;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.mfreeModel.basis.Poly2d;
+import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -37,56 +39,33 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * A class representing a Moving Least Square shape function in 2D space.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified April 2008
+ * @since April 2008, last modified June 2008
  *
  */
 
-public class MlsShape2D implements MlsShape {
+public class MlsShape2D implements MfreeShape {
 
-	/** The number of monomials for this shape. **/
-	private int nm;
+	/** Every MLS shape function has a polynomial basis function. */
+	private Polynomial bf;
 	
-	/** The number of basis functions for this shape. **/
-	private int nbf;
-
-	/** The degree of the approximation for this shape. **/
-	private int degree;
-	
-	/** {@inheritDoc} */
-	public int getDegree() {
-		return (degree);
+	/**
+	 *  Constructor for moving least square shape function in 2D space.
+	 *  @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
+	 */
+	public MlsShape2D(int order) {
+		this.bf = new Poly2d(order);  
 	}
 	
-	/** {@inheritDoc} */
-	public void setDegree(int order) {
-		degree = order;
-		nm = degree + 1;			// number of monomials
-		nbf = nm * (nm + 1) / 2;	// number of basis functions
+	/** Get the basis function.
+	 * @return The polynomial basis function.
+	 */
+	public Polynomial getBf() {
+		return this.bf;
 	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfBasisFunctions() {
-		return nbf;
-	}
-
-	///** {@inheritDoc} */
-	//public void setNumberOfBasisFunctions() {
-	//	nbf = getDegree() * (getDegree() + 1) /2;
-	//}
-		
-	/** {@inheritDoc} */
-	public int getNumberOfMonomials() {
-		return nm;
-	}
-
-	///** {@inheritDoc} */
-	//public void setNumberOfMonomials() {
-	//	nm = this.degree + 1;
-	//}
-
+	
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes) {
-		int m = getNumberOfBasisFunctions();
+		int m = bf.getNumberOfBasisFunctions();
 		int nNodes = nodes.size();
 		IMatrix a = new IMatrix(m, m);			// moment matrix
 		a.setZero();
@@ -107,7 +86,7 @@ public class MlsShape2D implements MlsShape {
 			//xI.setElement(0, node.getX());
 			//xI.setElement(1, node.getY());
 			w = node.getNodeWeight(xq);
-			p = computeBasis(node.getPoint());
+			p = bf.computeBasis(node.getPoint());
 
 			// compute the moment matrix A
 			aux.mul(p, p);			// [p]^T . [p]
@@ -121,7 +100,7 @@ public class MlsShape2D implements MlsShape {
 
 		// compute the shape function
 		IVector phi = new IVector(nodes.size());
-		p = computeBasis(xq);
+		p = bf.computeBasis(xq);
 		gamma.mul(p, a.inverse());	// [gamma] =  [A]^-1 . [p]^T
 		bt.transpose(b);
 		phi.mul(bt, gamma);			// [phi]^T = [B]^T . [gamma]
@@ -130,7 +109,7 @@ public class MlsShape2D implements MlsShape {
 
 	/** {@inheritDoc} */	
 	public IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes) {
-		int m = getNumberOfBasisFunctions();
+		int m = bf.getNumberOfBasisFunctions();
 		int nNodes = nodes.size();
 		IMatrix a = new IMatrix(m, m);				// moment matrix
 		a.setZero();
@@ -159,7 +138,7 @@ public class MlsShape2D implements MlsShape {
 				
 		for (int i = 0; i < nNodes; i++) {
 			node = nodes.get(i);
-			p  = computeBasis(node.getPoint());
+			p  = bf.computeBasis(node.getPoint());
 			w  = node.getNodeWeight(xq);
 			dw = node.getNodeWeightFirstDerivative(xq);
 			
@@ -192,8 +171,8 @@ public class MlsShape2D implements MlsShape {
 		}
 
 		// compute the shape function first derivative
-		p = computeBasis(xq);
-		dp = computeBasisFirstDerivative(xq);
+		p = bf.computeBasis(xq);
+		dp = bf.computeBasisFirstDerivative(xq);
 		IVector phi = new IVector(nodes.size());
 		IMatrix dphi = new IMatrix(nodes.size(), 2);
 		
@@ -232,81 +211,4 @@ public class MlsShape2D implements MlsShape {
 		return dphi;
 	}		
 		
-
-	/** {@inheritDoc} */	
-	public IVector computeBasis(IPoint3d xq) {
-		int m = getNumberOfBasisFunctions();
-		int nm = getNumberOfMonomials();
-		int n = getDegree();
-		double x = xq.getX();
-		double y = xq.getY();
-		IVector p = new IVector(m);
-		
-		int k = 0;
-		for (int i = 0; i < nm; i++) {
-			for (int j = 0; j < nm; j++) {
-				if ((i + j) <= n) {
-					p.setElement(k, Math.pow(x, j) * Math.pow(y, i));
-					k++;
-				}
-			}
-		}
-		System.out.println();
-		return p;
-	}
-
-	/** {@inheritDoc} */	
-	public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
-		int m = getNumberOfBasisFunctions();
-		int nm = getNumberOfMonomials();
-		int n = getDegree();
-		double x = xq.getX();
-		double y = xq.getY();
-		IMatrix dp = new IMatrix(m, 2);
-		
-		// dp/dx
-		int k = 0;
-		for (int i = 0; i < nm; i++) {
-			for (int j = 0; j < nm; j++) {
-				if ((i + j) <= n) {
-					if ((x == 0) && (j == 0)) {
-						dp.setElement(k, 0, 0.0);
-					} else {
-						dp.setElement(k, 0, (j * Math.pow(x, (j - 1)))
-								* Math.pow(y, i));
-					}
-					k++;
-				}
-			}
-		}
-		
-		// dp/dy
-		k = 0;
-		for (int i = 0; i < nm; i++) {
-			for (int j = 0; j < nm; j++) {
-				if ((i + j) <= n) {
-					if ((y == 0) && (i == 0)) {
-						dp.setElement(k, 1, 0.0);
-					} else {
-						dp.setElement(k, 1, Math.pow(x, j)
-								* (i * Math.pow(y, (i - 1))));
-					}
-					k++;
-				}
-			}
-		}
-		return dp;
-	}
-	
-//	/** {@inheritDoc} */	
-//	public IMatrix getMatrixA() {
-//		IMatrix A;
-//		return A;
-//	}
-//
-//	/** {@inheritDoc} */	
-//	public IMatrix getMatrixB() {
-//		IMatrix B;
-//		return B;
-//	}
 }
