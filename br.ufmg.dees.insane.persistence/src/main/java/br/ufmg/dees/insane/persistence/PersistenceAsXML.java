@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
+import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
 import br.ufmg.dees.insane.analysisModel.Line_3D;
@@ -823,6 +824,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				} else if (text.equals("StretchPolarPlaneStress")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new StretchPolarPlaneStress();
+						model.add(globAnl);
+					}
+				} else if (text.equals("LineStretch")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new LineStretch();
 						model.add(globAnl);
 					}
 				} else if (text.equals("PlaneStrain")) {
@@ -2247,6 +2253,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("StretchPolarPlaneStress")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new StretchPolarPlaneStress();
+									model.add(anl);
+								}
+							} else if (text.equals("LineStretch")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new LineStretch();
 									model.add(anl);
 								}
 							} else if (text.equals("PlaneTruss")) {

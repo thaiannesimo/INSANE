@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.analysisModel;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
@@ -38,7 +39,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since September 2003, last modified June 2008
  */
 
-public abstract class AnalysisModel {
+public abstract class AnalysisModel implements Serializable {
 
 	/** 
 	 * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
@@ -214,7 +215,9 @@ public abstract class AnalysisModel {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public abstract double[] getSpaceAngles(IMatrix dl, IMatrix cN);
+	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/** 
 	 * Returns the labels of this analysis model degrees of freedom.

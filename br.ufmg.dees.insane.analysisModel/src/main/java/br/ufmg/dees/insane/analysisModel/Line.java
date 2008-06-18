@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.analysisModel;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -36,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
-public abstract class Line extends AnalysisModel implements Serializable {
+public abstract class Line extends AnalysisModel {
 
 	private static final long serialVersionUID = 1L;
 
