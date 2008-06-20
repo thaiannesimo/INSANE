@@ -118,7 +118,7 @@ public class UiRichFull_pt extends ListResourceBundle {
 
 		//AboutDialog
 		{"aboutClose", "Fechar"},
-		{"aboutTitle", "Sobre o INSANE"},
+		{"aboutTitle", "Sobre o INSANE"}
 
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

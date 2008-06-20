@@ -88,13 +88,15 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	/** The constructor
 	 * Constructs a PostpModel from a FemModel.
 	 * @param fem The fem model to be passed as parameter
+	 * @param solution solution.
 	 * @param parserState The parser state to be passed as parameter
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public NodalFemToGeoPostpModel(FemModel fem, ParserState parserState) throws Exception {
+	public NodalFemToGeoPostpModel(FemModel fem, Solution solution, ParserState parserState) throws Exception {
 		this.fem = fem;
 		this.parserState = parserState;
+		this.solution = solution;
 		this.fem.initKeys();
 		this.fillPostpModel();
 	}
