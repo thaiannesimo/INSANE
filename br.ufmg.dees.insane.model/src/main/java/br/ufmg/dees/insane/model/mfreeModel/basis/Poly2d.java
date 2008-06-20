@@ -38,61 +38,17 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  *
  */
 
-public class Poly2d  implements Polynomial {
+public class Poly2d extends Polynomial {
 
-	/** The number of monomials for this shape. **/
-	private int nm;
-	
-	/** The number of basis functions for this shape. **/
-	private int nbf;
-
-	/** The degree of the approximation for this shape. **/
-	private int degree;
-
-	/** {@inheritDoc} */
-	public int getDegree() {
-		return (degree);
-	}
-	
 	/**
 	 *  Constructor for a polynomial in 2D space.
 	 *  @param order The polynomial's order (1=linear, 2=quadratic, ...)
 	 */
 	public Poly2d(int order) {
 		setDegree(order);
+		setNumberOfMonomials();
+		setNumberOfBasisFunctions(getNumberOfMonomials() * (getNumberOfMonomials() + 1) / 2);
 	}
-
-//	/** {@inheritDoc} */
-//	public Polynomial getBf() {
-//		return this.bf;
-//	}
-	
-	/** {@inheritDoc} */
-	public void setDegree(int order) {
-		degree = order;
-		nm = degree + 1;			// number of monomials
-		nbf = nm * (nm + 1) / 2;	// number of basis functions
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfBasisFunctions() {
-		return nbf;
-	}
-
-	///** {@inheritDoc} */
-	//public void setNumberOfBasisFunctions() {
-	//	nbf = getDegree() * (getDegree() + 1) /2;
-	//}
-		
-	/** {@inheritDoc} */
-	public int getNumberOfMonomials() {
-		return nm;
-	}
-
-	///** {@inheritDoc} */
-	//public void setNumberOfMonomials() {
-	//	nm = this.degree + 1;
-	//}
 
 	/** {@inheritDoc} */	
 	public IVector computeBasis(IPoint3d xq) {

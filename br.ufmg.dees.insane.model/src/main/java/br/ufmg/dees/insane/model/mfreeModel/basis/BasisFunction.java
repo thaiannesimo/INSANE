@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  *
  */
 
-public interface BasisFunction {
+public abstract class BasisFunction {
 
 	/** 
 	 * Returns the IVector containing the values of the basis function evaluated at node xq.
@@ -54,3 +54,4 @@ public interface BasisFunction {
 	 */
 	public abstract IMatrix computeBasisFirstDerivative(IPoint3d xq);
 }
+

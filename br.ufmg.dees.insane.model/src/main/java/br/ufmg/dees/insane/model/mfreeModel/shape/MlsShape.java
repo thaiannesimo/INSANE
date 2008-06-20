@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.mfreeModel.shape;
 
 
+
 /**
  * A class representing a Moving Least Square shape function.
  *
@@ -35,13 +36,8 @@ package br.ufmg.dees.insane.model.mfreeModel.shape;
  *
  */
 
-public interface MlsShape extends MfreeShape {
+public abstract class MlsShape extends MfreeShape {
 
-	/*
-	 * Every shape function has to implement some basis function.
-	 */
-	//public final BasisFunction bf;
-//private Polynomial bf;
-//public BasisFunction getBf();
-
+	//public abstract IVector getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes);
+	//public abstract IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes);
 }

@@ -43,29 +43,19 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  *
  */
 
-public class MlsShape2D implements MfreeShape {
+public class MlsShape2D extends MfreeShape {
 
-	/** Every MLS shape function has a polynomial basis function. */
-	private Polynomial bf;
-	
 	/**
 	 *  Constructor for moving least square shape function in 2D space.
 	 *  @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
 	 */
 	public MlsShape2D(int order) {
-		this.bf = new Poly2d(order);  
+		setBf(new Poly2d(order));
 	}
-	
-	/** Get the basis function.
-	 * @return The polynomial basis function.
-	 */
-	public Polynomial getBf() {
-		return this.bf;
-	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes) {
-		int m = bf.getNumberOfBasisFunctions();
+		int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
 		int nNodes = nodes.size();
 		IMatrix a = new IMatrix(m, m);			// moment matrix
 		a.setZero();
@@ -86,7 +76,7 @@ public class MlsShape2D implements MfreeShape {
 			//xI.setElement(0, node.getX());
 			//xI.setElement(1, node.getY());
 			w = node.getNodeWeight(xq);
-			p = bf.computeBasis(node.getPoint());
+			p = ((Polynomial) getBf()).computeBasis(node.getPoint());
 
 			// compute the moment matrix A
 			aux.mul(p, p);			// [p]^T . [p]
@@ -100,7 +90,7 @@ public class MlsShape2D implements MfreeShape {
 
 		// compute the shape function
 		IVector phi = new IVector(nodes.size());
-		p = bf.computeBasis(xq);
+		p = ((Polynomial) getBf()).computeBasis(xq);
 		gamma.mul(p, a.inverse());	// [gamma] =  [A]^-1 . [p]^T
 		bt.transpose(b);
 		phi.mul(bt, gamma);			// [phi]^T = [B]^T . [gamma]
@@ -109,7 +99,7 @@ public class MlsShape2D implements MfreeShape {
 
 	/** {@inheritDoc} */	
 	public IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes) {
-		int m = bf.getNumberOfBasisFunctions();
+		int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
 		int nNodes = nodes.size();
 		IMatrix a = new IMatrix(m, m);				// moment matrix
 		a.setZero();
@@ -138,7 +128,7 @@ public class MlsShape2D implements MfreeShape {
 				
 		for (int i = 0; i < nNodes; i++) {
 			node = nodes.get(i);
-			p  = bf.computeBasis(node.getPoint());
+			p  = ((Polynomial) getBf()).computeBasis(node.getPoint());
 			w  = node.getNodeWeight(xq);
 			dw = node.getNodeWeightFirstDerivative(xq);
 			
@@ -171,8 +161,8 @@ public class MlsShape2D implements MfreeShape {
 		}
 
 		// compute the shape function first derivative
-		p = bf.computeBasis(xq);
-		dp = bf.computeBasisFirstDerivative(xq);
+		p = ((Polynomial) getBf()).computeBasis(xq);
+		dp = ((Polynomial) getBf()).computeBasisFirstDerivative(xq);
 		IVector phi = new IVector(nodes.size());
 		IMatrix dphi = new IMatrix(nodes.size(), 2);
 		

@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.mfreeModel.shape;
 import java.util.ArrayList;
 
 import junit.framework.TestCase;
+import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.weight.MfreeWeight;
 import br.ufmg.dees.insane.model.mfreeModel.weight.Tensorial;
@@ -64,11 +65,11 @@ public class MlsShape2DTest extends TestCase {
 	 **/
 	public final void testGetNumberOfBasisFunctions() {
 		shape = new MlsShape2D(1);
-		assertEquals("*** Error: getNumberOfBasisFunctions(degree=1) ***", 3, shape.getBf().getNumberOfBasisFunctions());
+		assertEquals("*** Error: getNumberOfBasisFunctions(degree=1) ***", 3, ((Polynomial) shape.getBf()).getNumberOfBasisFunctions());
 		shape = new MlsShape2D(2);
-		assertEquals("*** Error: getNumberOfBasisFunctions(degree=2) ***", 6, shape.getBf().getNumberOfBasisFunctions());
+		assertEquals("*** Error: getNumberOfBasisFunctions(degree=2) ***", 6, ((Polynomial) shape.getBf()).getNumberOfBasisFunctions());
 		shape = new MlsShape2D(3);
-		assertEquals("*** Error: getNumberOfBasisFunctions(degree=3) ***", 10, shape.getBf().getNumberOfBasisFunctions());
+		assertEquals("*** Error: getNumberOfBasisFunctions(degree=3) ***", 10, ((Polynomial) shape.getBf()).getNumberOfBasisFunctions());
 	}
 
 	/** 
@@ -76,11 +77,11 @@ public class MlsShape2DTest extends TestCase {
 	 **/
 	public final void testGetNumberOfMonomials() {
 		shape = new MlsShape2D(1);
-		assertEquals("** Error: getNumberOfMonomials(degree=1) ***", 2, shape.getBf().getNumberOfMonomials());
+		assertEquals("** Error: getNumberOfMonomials(degree=1) ***", 2, ((Polynomial) shape.getBf()).getNumberOfMonomials());
 		shape = new MlsShape2D(2);
-		assertEquals("** Error: getNumberOfMonomials(degree=2) ***", 3, shape.getBf().getNumberOfMonomials());
+		assertEquals("** Error: getNumberOfMonomials(degree=2) ***", 3, ((Polynomial) shape.getBf()).getNumberOfMonomials());
 		shape = new MlsShape2D(3);
-		assertEquals("** Error: getNumberOfMonomials(degree=3) ***", 4, shape.getBf().getNumberOfMonomials());
+		assertEquals("** Error: getNumberOfMonomials(degree=3) ***", 4, ((Polynomial) shape.getBf()).getNumberOfMonomials());
 	}
 
 	/**
@@ -332,9 +333,6 @@ public class MlsShape2DTest extends TestCase {
 		assertEquals("*** Error: getShapeFunction at xq(1,1) node 25 ***",  0.86155, phi.getElement(24), 0.001);
 		
 	} // end test	
-//	public final void testGetDerivedShapeFunction() {
-//		fail("Not yet implemented"); // TODO
-//	}
 
 	/**
 	 * Unit test for class computeBasis.
@@ -351,7 +349,7 @@ public class MlsShape2DTest extends TestCase {
 		p.setElement(0, 1.0); p.setElement(1, x); p.setElement(2, y);
 		pt = new IVector(3);
 		pt = shape.getBf().computeBasis(xI);
-		for (int i = 0; i < shape.getBf().getNumberOfBasisFunctions(); i++) {
+		for (int i = 0; i < ((Polynomial) shape.getBf()).getNumberOfBasisFunctions(); i++) {
 		  assertEquals("*** Error: computeBasis / degree=1 ***", p.getElement(i), pt.getElement(i));
 		}
 		
@@ -361,7 +359,7 @@ public class MlsShape2DTest extends TestCase {
 		p.setElement(3, y); p.setElement(4, x * y); p.setElement(5, y * y);
 		pt.setSize(6);
 		pt = shape.getBf().computeBasis(xI);
-		for (int i = 0; i < shape.getBf().getNumberOfBasisFunctions(); i++) {
+		for (int i = 0; i < ((Polynomial) shape.getBf()).getNumberOfBasisFunctions(); i++) {
 		  assertEquals("*** Error: computeBasis / degree=2 ***", p.getElement(i), pt.getElement(i));
 		}
 
@@ -383,7 +381,7 @@ public class MlsShape2DTest extends TestCase {
 		dp.setElement(0, 1, 0.0); dp.setElement(1, 1, 0.0); dp.setElement(2, 1, 1.0);
 		dpt = new IMatrix(3, 2);
 		dpt = shape.getBf().computeBasisFirstDerivative(xI);
-		for (int i = 0; i < shape.getBf().getNumberOfBasisFunctions(); i++) {
+		for (int i = 0; i < ((Polynomial) shape.getBf()).getNumberOfBasisFunctions(); i++) {
 		  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@x / degree=1 ***", dp.getElement(i, 0), dpt.getElement(i, 0));
 		  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@y / degree=1 ***", dp.getElement(i, 1), dpt.getElement(i, 1));
 		}
@@ -396,7 +394,7 @@ public class MlsShape2DTest extends TestCase {
 		dp.setElement(3, 1, 1.0); dp.setElement(4, 1, x);   dp.setElement(5, 1, 2 * y);
 		dpt.setSize(6, 2);
 		dpt = shape.getBf().computeBasisFirstDerivative(xI);
-		for (int i = 0; i < shape.getBf().getNumberOfBasisFunctions(); i++) {
+		for (int i = 0; i < ((Polynomial) shape.getBf()).getNumberOfBasisFunctions(); i++) {
 			  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@x / degree=2 ***", dp.getElement(i, 0), dpt.getElement(i, 0));
 			  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@y / degree=2 ***", dp.getElement(i, 1), dpt.getElement(i, 1));
 		}

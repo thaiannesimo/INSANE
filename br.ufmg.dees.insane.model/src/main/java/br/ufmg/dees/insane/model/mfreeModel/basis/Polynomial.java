@@ -34,44 +34,60 @@ package br.ufmg.dees.insane.model.mfreeModel.basis;
  *
  */
 
-public interface Polynomial extends BasisFunction {
+public abstract class Polynomial extends BasisFunction {
 
-//	/** Get the basis function.
-//	 * @return The polynomial basis function.
-//	 */
-//	public Polynomial getBf();
+	/** The number of monomials for this shape. **/
+	private int nm;
+	
+	/** The number of basis functions for this shape. **/
+	private int nbf;
+
+	/** The degree of the approximation for this shape. **/
+	private int degree;
 
 	/** Get the degree of approximation for this shape.
 	 * @return The degree of the approximation.
 	 */
-	public int getDegree();
+	public int getDegree() {
+		return degree;
+	}
 	
 	/** Set the degree of the approximation for this shape.
 	 * It also sets internal parameters, such as the number of monomials (nm)
 	 * corresponding to a 1D, and the number of basis functions (nbf) for this shape.
-	 * @param degree Order of the approximation (1=linear, 2=quadratic, ...)
+	 * @param order The order of the approximation (1=linear, 2=quadratic, ...)
 	 */
-	public void setDegree(int degree);
+	public void setDegree(int order) {
+		degree = order;
+	}
 
 	/** Get the number of monomials for this shape.
 	 * @return Returns the number of monomials.
 	 */
-	public int getNumberOfMonomials();
+	public int getNumberOfMonomials() {
+		return nm;
+	}
 	
 	/** Set the number of monomials for this shape according to the degree of the approximation.
-	 * @param degree Order of approximation (1=linear, 2=quadratic, ...)
 	 */
-	//public void setNumberOfMonomials();
+	public void setNumberOfMonomials() {
+		nm = getDegree() + 1;
+	}
 
 	/** Get the number of basis functions for this shape according
 	 * to the degree of approximation.
 	 * @return nbf The number of basis functions for this shape.
 	 */
-	public int getNumberOfBasisFunctions();
+	public int getNumberOfBasisFunctions() {
+		return nbf;
+	}
 
 	/** Set the number of basis functions for this shape according 
 	 *  to the degree of approximation.
+	 *  @param n The number of basis functions to be set.
 	 */
-//	public void setNumberOfBasisFunctions();
+	public void setNumberOfBasisFunctions(int n) {
+		nbf = n;
+	}
 
 }

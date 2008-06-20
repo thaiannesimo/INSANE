@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.mfreeModel.shape;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.mfreeModel.basis.BasisFunction;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -41,8 +42,25 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  *
  */
 
-public interface MfreeShape {
+public abstract class MfreeShape {
 
+	/** Every MLS shape function has one basis function. */
+	private BasisFunction bf;
+
+	/** Get the basis function.
+	 * @return This basis function.
+	 */
+	public BasisFunction getBf() {
+		return bf;
+	}
+	
+	/** Set the basis function.
+	 * @param bf The basis function.
+	 */
+	public void setBf(BasisFunction bf) {
+		this.bf = bf;
+	}
+	
 	/** 
 	 * Returns the IVector containing the values of shape function evaluated in provided points.
 	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
