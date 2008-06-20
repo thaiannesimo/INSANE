@@ -492,7 +492,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgImportSettingsIV", "Variáveis internas"},
 		{"dlgImportSettingsIDV", "Variáveis internas duais"},
 		{"dlgImportSettingsEIV", "Variáveis internas extrapoladas"},
-		{"dlgImportSettingsEIDV", "Variáveis internas extrapoladas duais"},
+		{"dlgImportSettingsEIDV", "Variáveis internas extrapoladas duais"}
 				
 	}; // END OF LOCALIZED KEY/VALUE PAIRS
 }

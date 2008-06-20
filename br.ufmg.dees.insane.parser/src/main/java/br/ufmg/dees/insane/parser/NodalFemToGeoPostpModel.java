@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.parser.parserValues.ParserElementLineValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementPontualValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementVolumeValue;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -238,7 +239,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 						}
 
 						if (parserState.isExtrapolatedInternalVariableOn()) {
-							String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m] + "-Extrapolated";
+							String keySE = (element).getAnalysisModel().getInternalVariablesLabels()[m] + "-Extrapolated";
 							if (pointModel.getValues().containsKey(keySE)) {
 								Integer cont = ((Integer) pointModel.getCont(keySE) + 1);
 								pointModel.putCont(keySE, cont);
@@ -250,11 +251,11 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 								double value = intvarExtra.getElement(m);
 								pointModel.putValue(keySE, value);
 							}
-							patch.setValue(keySE, ((Element) element).getExtrapolatedNodalPointInternalVariables().getRow(m));
+							patch.setValue(keySE, (element).getExtrapolatedNodalPointInternalVariables().getRow(m));
 						}
 
 						if (parserState.isExtrapolatedInternalVariableOn()) {
-							String keyTE = ((Element) element).getAnalysisModel().getDualInternalVariablesLabels()[m] + "-Extrapolated";
+							String keyTE = (element).getAnalysisModel().getDualInternalVariablesLabels()[m] + "-Extrapolated";
 							if (pointModel.getValues().containsKey(keyTE)) {
 								Integer cont = ((Integer) pointModel.getCont(keyTE) + 1);
 								pointModel.putCont(keyTE, cont);
@@ -267,7 +268,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 								pointModel.putValue(keyTE, value);
 							}
 
-							patch.setValue(keyTE, ((Element) element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
+							patch.setValue(keyTE, (element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
 						}
 
 					} //end of internal variables values
@@ -299,81 +300,69 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			}
 
 			if (element instanceof FrameElement) {
-				//Computing the diagrams and deformed shape in local coordinates.
-				HashMap<String, ArrayList<IPoint3d>> forceDiagrams = ((FrameElement) element).getForceDiagrams(0.0005);
-				HashMap<String, ArrayList<IPoint3d>> displacementsDiagram = ((FrameElement) element).getDisplacementDiagrams(forceDiagrams);
-				Increment deformed = ((FrameElement) element).getDeformedShape(displacementsDiagram);
-				double max;
-				double min;
-				//Sets the diagrams in the face map.
-				for (int l = 0; l < forceDiagrams.size(); l++) {
-					//Transforming the diagram to global coordinates
-					// and finding min and max values
-					// This first is the force diagrams
-					String key = (String) (forceDiagrams.keySet().toArray()[l]);
-					ArrayList<IPoint3d> globalForceDiagram = new ArrayList<IPoint3d>();
-					max = ((IPoint3d) forceDiagrams.get(key).get(0)).getY();
-					min = ((IPoint3d) forceDiagrams.get(key).get(0)).getY();
-					Iterator it = forceDiagrams.get(key).iterator();
-					while (it.hasNext()) {
-						IPoint3d pt = ((IPoint3d) it.next());
-						if (pt.getY() >= max) {
-							max = pt.getY();
+				
+				
+				if (solution instanceof SteadyState) {
+					//Computing the diagrams and deformed shape in local coordinates.
+					HashMap<String, ArrayList<IPoint3d>> forceDiagrams = ((FrameElement) element).getForceDiagrams(0.0005);
+					HashMap<String, ArrayList<IPoint3d>> displacementsDiagram = ((FrameElement) element).getDisplacementDiagrams(forceDiagrams);
+					Increment deformed = ((FrameElement) element).getDeformedShape(displacementsDiagram);
+					double max;
+					double min;
+					//Sets the diagrams in the face map.
+					for (int l = 0; l < forceDiagrams.size(); l++) {
+						//Transforming the diagram to global coordinates
+						// and finding min and max values
+						// This first is the force diagrams
+						String key = (String) (forceDiagrams.keySet().toArray()[l]);
+						ArrayList<IPoint3d> globalForceDiagram = new ArrayList<IPoint3d>();
+						max = (forceDiagrams.get(key).get(0)).getY();
+						min = (forceDiagrams.get(key).get(0)).getY();
+						Iterator it = forceDiagrams.get(key).iterator();
+						while (it.hasNext()) {
+							IPoint3d pt = ((IPoint3d) it.next());
+							if (pt.getY() >= max) {
+								max = pt.getY();
+							}
+							if (pt.getY() <= min) {
+								min = pt.getY();
+							}
+							globalForceDiagram.add(pt);
 						}
-						if (pt.getY() <= min) {
-							min = pt.getY();
-						}
-						globalForceDiagram.add(pt);
-					}
-					ISequence diagram = new ISequence(key, globalForceDiagram, null, null);
-					diagram.setMax(max);
-					diagram.setMin(min);
-					patch.setValue("DIAGRAM_" + key, diagram);
+						ISequence diagram = new ISequence(key, globalForceDiagram, null, null);
+						diagram.setMax(max);
+						diagram.setMin(min);
+						patch.setValue("DIAGRAM_" + key, diagram);
 
-					// Transforming the diagram to global coordinates
-					// and finding min and max values
-					// This second is the displacemet diagrams
-					key = (String) (displacementsDiagram.keySet().toArray()[l]);
-					ArrayList<IPoint3d> globalDisplacementDiagram = new ArrayList<IPoint3d>();
-					max = ((IPoint3d) displacementsDiagram.get(key).get(0)).getY();
-					min = ((IPoint3d) displacementsDiagram.get(key).get(0)).getY();
-					it = displacementsDiagram.get(key).iterator();
-					while (it.hasNext()) {
-						IPoint3d pt = ((IPoint3d) it.next());
-						if (pt.getY() >= max) {
-							max = Math.abs(pt.getY());
+						// Transforming the diagram to global coordinates
+						// and finding min and max values
+						// This second is the displacemet diagrams
+						key = (String) (displacementsDiagram.keySet().toArray()[l]);
+						ArrayList<IPoint3d> globalDisplacementDiagram = new ArrayList<IPoint3d>();
+						max = (displacementsDiagram.get(key).get(0)).getY();
+						min = (displacementsDiagram.get(key).get(0)).getY();
+						it = displacementsDiagram.get(key).iterator();
+						while (it.hasNext()) {
+							IPoint3d pt = ((IPoint3d) it.next());
+							if (pt.getY() >= max) {
+								max = Math.abs(pt.getY());
+							}
+							if (pt.getY() <= min) {
+								min = pt.getY();
+							}
+							globalDisplacementDiagram.add(pt);
 						}
-						if (pt.getY() <= min) {
-							min = pt.getY();
-						}
-						globalDisplacementDiagram.add(pt);
+						diagram = new ISequence(key, globalDisplacementDiagram, null, null);
+						diagram.setMax(max);
+						diagram.setMin(min);
+						patch.setValue("DIAGRAM_" + key, diagram);
 					}
-					diagram = new ISequence(key, globalDisplacementDiagram, null, null);
-					diagram.setMax(max);
-					diagram.setMin(min);
-					patch.setValue("DIAGRAM_" + key, diagram);
+					
+					//Setting deformed shape 
+					patch.setValue("DeformedShape", deformed);
 				}
 				
-				//Transforming the deformed shape to global coordinates
-				// and finding min and max values
-//				ArrayList<IPoint3d> globalDeform = new ArrayList<IPoint3d>();
-//				 max = ((IPoint3d) deformed.get(0)).getY();
-//				 min = ((IPoint3d) deformed.get(0)).getY();
-//				Iterator it = deformed.iterator();
-//				while (it.hasNext()) {
-//					IPoint3d pt = ((IPoint3d) it.next());
-//					if (pt.getY() >= max) {
-//						max = pt.getY();
-//					}
-//					if (Math.abs(pt.getY()) <= Math.abs(min)) {
-//						min = pt.getY();
-//					}
-//					globalDeform.add(pt);
-//				}
-				//ISequence deformedShape = new ISequence("DeformedShape", globalDeform, null, null);
-				//deformedShape.setMax(max);
-				//deformedShape.setMin(min);
-				patch.setValue("DeformedShape", deformed);
+			
 					
 				// the rotation matrix in this case is the rotation matrix of this element.
 				IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
@@ -453,7 +442,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
 					ParserElementPontualValue parserElementPontualValue = new ParserElementPontualValue(loading.getElmPointLoad(element));
 					//parserElementPontualValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
-					parserElementPontualValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
+					parserElementPontualValue.setDoflabels(element.getIncidence().get(0).getDofLables());
 					parserElementPontualValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementPontualValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementPontualValue.computeValues();
@@ -473,7 +462,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
 					ParserElementLineValue parserElementLineValue = new ParserElementLineValue(loading.getElmLineLoad(element));
 					//parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
-					parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
+					parserElementLineValue.setDoflabels(element.getIncidence().get(0).getDofLables());
 					parserElementLineValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementLineValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementLineValue.computeValues();
@@ -493,7 +482,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
 					ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(loading.getElmAreaLoad(element));
 					//parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
-					parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
+					parserElementAreaValue.setDoflabels(element.getIncidence().get(0).getDofLables());
 					parserElementAreaValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementAreaValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementAreaValue.computeValues();
@@ -513,7 +502,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
 					ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue(loading.getElmVolumeLoad(element));
 					//parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
-					parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
+					parserElementVolumeValue.setDoflabels(element.getIncidence().get(0).getDofLables());
 					parserElementVolumeValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementVolumeValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementVolumeValue.computeValues();
