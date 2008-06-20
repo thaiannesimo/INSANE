@@ -510,8 +510,9 @@ public class PlaneFrame extends FrameElmAnalysis {
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
+	public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
+		//External stiffness approach
+		
 		IVector f1 = new IVector(6);
 		double l = properties[0];
 		double l2 = l * l;
@@ -548,12 +549,14 @@ public class PlaneFrame extends FrameElmAnalysis {
 	}
 
 	/** {@inheritDoc} */
-	//@Override
-	public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
+	@Override
+	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
+		//Natural deformation approach
+		
 		IVector f1 = new IVector(6);
 		f1.zero();
-		double l = properties[0];
-		//double l = properties [0] + prevU.getElement(3) - prevU.getElement(0);
+		//double l = properties[0];
+		double l = properties [0] + prevU.getElement(3) - prevU.getElement(0);
 
 		//IVector deltaU = new IVector(6);
 		//deltaU.sub(u, prevU);
@@ -576,11 +579,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
 		f1.mul(k, un);
-		//System.out.println("prevF = " + prevF);
-		//System.out.println("dF = " + f1);
-		//f1.add(prevF);
-		//System.out.println("F = " + f1);
-
+		
 		return f1;
 	}
 
@@ -676,8 +675,8 @@ public class PlaneFrame extends FrameElmAnalysis {
 	/** {@inheritDoc} */
 	@Override
 	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
-		ArrayList<IPoint3d> dx = (ArrayList<IPoint3d>) displacementDiagrams.get("Dx");
-		ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");
+		ArrayList<IPoint3d> dx = displacementDiagrams.get("Dx");
+		ArrayList<IPoint3d> dy = displacementDiagrams.get("Dy");
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<IPoint3d> delta = new ArrayList<IPoint3d>();
 		for (int i = 0; i < dy.size(); i++) {

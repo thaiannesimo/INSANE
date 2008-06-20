@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * Problem driver for geometrically non-linear analysis of frame elements.
  * @author Flavio Fonseca, Roque Pitangueira
- * @since November 2007
+ * @since November 2007, last modified June 2008
  */
 public class FrameGeometricallyNonLinear extends Frame {
 
