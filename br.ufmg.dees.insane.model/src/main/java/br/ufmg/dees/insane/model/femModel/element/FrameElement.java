@@ -219,22 +219,16 @@ public class FrameElement extends Element {
 	}
 
 	/**
-	 * Returns this FrameElement's PrescribedDegeneration's Form Factor for Z
-	 * direction.
-	 * 
-	 * @return This FrameElement's PrescribedDegeneration's Form Factor for Z
-	 *         direction
+	 * Returns this FrameElement's PrescribedDegeneration's Form Factor for Z direction.
+	 * @return This FrameElement's PrescribedDegeneration's Form Factor for Z direction
 	 */
 	public double getFormFactorZ() {
 		return (((PrescribedDegeneration) this.getDegenerations().get(0)).getFormFactorZ());
 	}
 
 	/**
-	 * Returns this FrameElement's PrescribedDegeneration's Material's
-	 * Elasticity.
-	 * 
-	 * @return This FrameElement's PrescribedDegeneration's Material's
-	 *         Elasticity
+	 * Returns this FrameElement's PrescribedDegeneration's Material's Elasticity.
+	 * @return This FrameElement's PrescribedDegeneration's Material's Elasticity
 	 */
 	public double getElasticity() {
 		if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.ELASTICITY) != null) {
@@ -245,11 +239,8 @@ public class FrameElement extends Element {
 	}
 
 	/**
-	 * Returns this FrameElement's PrescribedDegeneration's Material's Shear
-	 * Modulus.
-	 * 
-	 * @return This FrameElement's PrescribedDegeneration's Material's Shear
-	 *         Modulus
+	 * Returns this FrameElement's PrescribedDegeneration's Material's Shear Modulus.
+	 * @return This FrameElement's PrescribedDegeneration's Material's Shear Modulus
 	 */
 	public double getShearModulus() {
 		if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.SHEAR_MODULUS) != null) {
@@ -260,11 +251,8 @@ public class FrameElement extends Element {
 	}
 
 	/**
-	 * Returns this FrameElement's PrescribedDegeneration's Material's Thermal
-	 * Coefficient.
-	 * 
-	 * @return This FrameElement's PrescribedDegeneration's Material's Thermal
-	 *         Coefficient
+	 * Returns this FrameElement's PrescribedDegeneration's Material's Thermal Coefficient.
+	 * @return This FrameElement's PrescribedDegeneration's Material's Thermal Coefficient
 	 */
 	public double getThermalCoefficient() {
 		if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.THERMAL_COEFF) != null) {
@@ -276,7 +264,6 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Material's density.
-	 * 
 	 * @return This FrameElement's PrescribedDegeneration's Material's density
 	 */
 	public double getDensity() {
@@ -288,11 +275,8 @@ public class FrameElement extends Element {
 	}
 
 	/**
-	 * Returns this FrameElement's PrescribedDegeneration's Material's damping
-	 * factor.
-	 * 
-	 * @return This FrameElement's PrescribedDegeneration's Material's damping
-	 *         factor
+	 * Returns this FrameElement's PrescribedDegeneration's Material's damping factor.
+	 * @return This FrameElement's PrescribedDegeneration's Material's damping factor
 	 */
 	public double getDampingFactor() {
 		if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.DAMPING_FACTOR) != null) {
@@ -304,7 +288,6 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns this FrameElement's liberations.
-	 * 
 	 * @return This FrameElement's liberations
 	 */
 	public boolean[] getLiberations() {
@@ -329,9 +312,7 @@ public class FrameElement extends Element {
 	/**
 	 * Returns true if this FrameElement has liberations at its extremities<br>
 	 * or false if it doesn't have.
-	 * 
-	 * @return true if this FrameElement has liberations at its extremities or
-	 *         false if it doesn't have
+	 * @return true if this FrameElement has liberations at its extremities or false if it doesn't have
 	 */
 	public boolean hasLiberations() {
 		boolean answer = false;
@@ -349,7 +330,6 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns this FrameElement's initial equivalent nodal forces.
-	 * 
 	 * @return This FrameElement's initial equivalent nodal forces
 	 */
 	public double[] getInitialEquivalentNodalForces() {
@@ -372,12 +352,9 @@ public class FrameElement extends Element {
 	}
 
 	/**
-	 * Returns true if this FrameElement has initial equivalent nodal forces at
-	 * its extremities<br>
+	 * Returns true if this FrameElement has initial equivalent nodal forces at its extremities<br>
 	 * or false if it doesn't have.
-	 * 
-	 * @return true if this FrameElement has initial equivalent nodal forces at
-	 *         its extremities or false if it doesn't have
+	 * @return true if this FrameElement has initial equivalent nodal forces at its extremities or false if it doesn't have
 	 */
 	public boolean hasInitialEquivalentNodalForces() {
 		boolean answer = false;
@@ -395,7 +372,6 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns this FrameElement's pre-displacements.
-	 * 
 	 * @return This FrameElement's pre-displacements
 	 */
 	public IVector getElmPreDisplacements() {
@@ -418,12 +394,9 @@ public class FrameElement extends Element {
 	}
 
 	/**
-	 * Returns true if this FrameElement has initial equivalent nodal forces at
-	 * its extremities<br>
+	 * Returns true if this FrameElement has initial equivalent nodal forces at its extremities<br>
 	 * or false if it doesn't have.
-	 * 
-	 * @return true if this FrameElement has initial equivalent nodal forces at
-	 *         its extremities or false if it doesn't have
+	 * @return true if this FrameElement has initial equivalent nodal forces at its extremities or false if it doesn't have
 	 */
 	public boolean hasElmPreDisplacements() {
 		boolean answer = false;
@@ -441,7 +414,6 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns an array with this FrameElement's properties.
-	 * 
 	 * @return An array with this FrameElement's properties
 	 */
 	public double[] getPropertiesArray() {
@@ -493,9 +465,7 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns the given point in natural coordinates.
-	 * 
-	 * @param cartCoord
-	 *            The cartesian coordinates of the point.
+	 * @param cartCoord The cartesian coordinates of the point.
 	 * @return natCoord The natural coordinates of the point.
 	 */
 	@Override
@@ -597,7 +567,6 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns this Frame Element's actions at extremities.
-	 * 
 	 * @return An IVector containing the actions at extremities
 	 */
 	public IVector getActionsAtExtremities() {
@@ -635,6 +604,7 @@ public class FrameElement extends Element {
 	@Override
 	public void setStepConvergenceTrue() {
 		this.setActionsAtExtremitiesPreviousStep();
+		this.setPreviousCartesianNodalDisplacementsVector();
 	}
 
 	/**
@@ -653,13 +623,17 @@ public class FrameElement extends Element {
 
 	/**
 	 * Sets this Frame Element's previous cartesian nodal displacements vector.
-	 * 
-	 * @param pd
-	 *            An IVector containing the previous cartesian nodal
-	 *            displacements vector
+	 * @param pd An IVector containing the previous cartesian nodal displacements vector
 	 */
 	public void setPreviousCartesianNodalDisplacementsVector(IVector pd) {
 		this.setElementValues(FrameElement.STATE_VARIABLE_PREVIOUS, pd);
+	}
+	
+	/**
+	 * Sets this Frame Element's previous cartesian nodal displacements vector.
+	 */
+	public void setPreviousCartesianNodalDisplacementsVector() {
+		this.setElementValues(FrameElement.STATE_VARIABLE_PREVIOUS, this.getCartesianNodalCoordsVector());
 	}
 
 	/** {@inheritDoc} */
@@ -683,7 +657,6 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns this FrameElement's displacement Diagrams.
-	 * 
 	 * @param forceDiagrams The force diagrams
 	 * @return This FrameElement's displacement Diagrams.
 	 */
@@ -770,7 +743,6 @@ public class FrameElement extends Element {
 
 	/**
 	 * Returns this FrameElement's Force Diagrams.
-	 * 
 	 * @param inc The precision of the diagram related to the bar length (in percent)
 	 * @return This FrameElement's Force Diagrams.
 	 */
@@ -850,7 +822,8 @@ public class FrameElement extends Element {
 		return diagrams;
 	}
 
-	/** Transforms a point from local to global coordinate system.
+	/** 
+	 * Transforms a point from local to global coordinate system.
 	 * @param p A point in local coordinate system
 	 * @return The point in global coordinate system.
 	 */
@@ -865,7 +838,8 @@ public class FrameElement extends Element {
 		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
 	}
 
-	/** Transforms a point from global to local coordinate system.
+	/** 
+	 * Transforms a point from global to local coordinate system.
 	 * @param  p A point in global coordinate system
 	 * @return The point in local coordinate system.
 	 */

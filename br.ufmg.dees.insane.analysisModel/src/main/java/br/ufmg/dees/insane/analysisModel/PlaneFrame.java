@@ -510,7 +510,8 @@ public class PlaneFrame extends FrameElmAnalysis {
 	}
 
 	/** {@inheritDoc} */
-	public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
+	@Override
+	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 		//External stiffness approach
 		
 		IVector f1 = new IVector(6);
@@ -524,7 +525,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 		//IVector deltaU = new IVector(6);
 		//deltaU.sub(u, prevU);
 
-		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
+		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF);
 
 		IMatrix kge = new IMatrix(6, 6);
 		kge.setZero();
@@ -549,13 +550,11 @@ public class PlaneFrame extends FrameElmAnalysis {
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
+	public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 		//Natural deformation approach
 		
 		IVector f1 = new IVector(6);
 		f1.zero();
-		//double l = properties[0];
 		double l = properties [0] + prevU.getElement(3) - prevU.getElement(0);
 
 		//IVector deltaU = new IVector(6);
@@ -577,8 +576,10 @@ public class PlaneFrame extends FrameElmAnalysis {
 		un.setElement(3, ub);
 		un.setElement(5, thetaB);
 
-		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
+		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF);
 		f1.mul(k, un);
+		
+		//f1.add(prevF);
 		
 		return f1;
 	}
