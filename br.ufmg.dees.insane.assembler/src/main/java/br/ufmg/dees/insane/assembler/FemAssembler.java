@@ -2695,11 +2695,11 @@ public class FemAssembler implements Assembler, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void setStepConvergenceTrue() {
+	public void setIterationEnd() {
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			element.setStepConvergenceTrue();
+			element.setIterationEnd();
 		}
 	}
 }

@@ -626,7 +626,7 @@ public abstract class Element implements java.io.Serializable {
 		StringPointValues newDOFs = new StringPointValues();
 		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
-			newDOFs = (StringPointValues) nodalDOFlabels.get(i);
+			newDOFs = nodalDOFlabels.get(i);
 			node.setDofLables(newDOFs);
 			if (node.getNodeValues(Node.DOF_LABELS) == null) {
 				this.getNode(i).init(newDOFs);
@@ -1044,12 +1044,12 @@ public abstract class Element implements java.io.Serializable {
 	}
 
 	/**
-	 * Tells the element that the non-linear analysis step has reached
-	 * convergence. Then, the element makes what he is supposed to do (default:
+	 * Tells the element that the non-linear analysis iteration has
+	 * ended. Then, the element makes what he is supposed to do (default:
 	 * does nothing).<br>
 	 * Used in FrameElement non-linear analysis.
 	 */
-	public void setStepConvergenceTrue() {
+	public void setIterationEnd() {
 	}
 
 	/**

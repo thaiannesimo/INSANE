@@ -188,11 +188,11 @@ public abstract class ParametricElement extends Element {
 	
 	/** {@inheritDoc} */
 	@Override
-	public void setStepConvergenceTrue() {
+	public void setIterationEnd() {
 		ListIterator<Degeneration> mps = getDegenerations().listIterator();
 		while (mps.hasNext()) {
 			Degeneration degeneration = mps.next();
-			degeneration.setStepConvergenceTrue();
+			degeneration.setIterationEnd();
 		}
 	}
 

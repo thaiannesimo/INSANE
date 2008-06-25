@@ -321,10 +321,10 @@ public abstract class Degeneration implements Serializable {
 	}
 	
 	/**
-	 * Tells the degeneration that the non-linear analysis step has reached convergence.
+	 * Tells the degeneration that the non-linear analysis iteration has ended.
 	 * Then, the degeneration makes what it is supposed to do (default: does nothing).<br>
 	 */
-	public void setStepConvergenceTrue() {
+	public void setIterationEnd() {
 	}
 	
 	/** 

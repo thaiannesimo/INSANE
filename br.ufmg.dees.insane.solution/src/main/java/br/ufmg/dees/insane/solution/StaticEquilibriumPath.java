@@ -76,7 +76,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		step.setLabel(this.getCurrentStep());
 		step.update();
 		step.getAssembler().update();
-		step.getAssembler().setStepConvergenceTrue();
 		this.setCurrentStep(1);
 
 		step.getAssembler().addLoading(loadCombination);
@@ -88,13 +87,13 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 			iterativeStrategy[cont].setStep(step);
 			step.setLabel(this.getCurrentStep());
 			step.execute();
+			step.getAssembler().setIterationEnd();
 			if (!(step.getConvergence())) {
 				break;
 			} else {
 				LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
 				step.getAssembler().addLoading(lcomb);
 				step.getAssembler().update();
-				step.getAssembler().setStepConvergenceTrue();
 				this.setCurrentStep(this.getCurrentStep() + 1);
 			}
 		}

@@ -457,10 +457,11 @@ public class PlaneFrame extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
-		double l = properties[0];
+		//double l = properties[0];
+		double l = properties[0] + u.getElement(3) - u.getElement(0);
 		double iz = properties[6];
 		double a = properties[7];
-
+		
 		double l2 = l * l;
 		double l3 = l * l * l;
 
@@ -515,17 +516,17 @@ public class PlaneFrame extends FrameElmAnalysis {
 		//External stiffness approach
 		
 		IVector f1 = new IVector(6);
-		double l = properties[0];
+		double l = properties[0] + u.getElement(3) - u.getElement(0);
 		double l2 = l * l;
-		double mza = f.getElement(2);
-		double fxb = f.getElement(3);
-		double mzb = f.getElement(5);
+		double mza = prevF.getElement(2);
+		double fxb = prevF.getElement(3);
+		double mzb = prevF.getElement(5);
 
-		IVector deltaU = u;
-		//IVector deltaU = new IVector(6);
-		//deltaU.sub(u, prevU);
-
-		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF);
+		//IVector deltaU = u;
+		IVector deltaU = new IVector(6);
+		deltaU.sub(u, prevU);
+		
+		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, prevU, prevF);
 
 		IMatrix kge = new IMatrix(6, 6);
 		kge.setZero();
@@ -544,7 +545,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 		k.sub(kge);
 		f1.mul(k, deltaU);
-		//f1.add(prevF);
+		f1.add(prevF);
 
 		return f1;
 	}
@@ -557,9 +558,9 @@ public class PlaneFrame extends FrameElmAnalysis {
 		f1.zero();
 		double l = properties [0] + prevU.getElement(3) - prevU.getElement(0);
 
-		//IVector deltaU = new IVector(6);
-		//deltaU.sub(u, prevU);
-		IVector deltaU = u;
+		IVector deltaU = new IVector(6);
+		deltaU.sub(u, prevU);
+		//IVector deltaU = u;
 
 		IVector un = new IVector(6);
 		un.zero();
@@ -576,10 +577,10 @@ public class PlaneFrame extends FrameElmAnalysis {
 		un.setElement(3, ub);
 		un.setElement(5, thetaB);
 
-		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF);
+		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, prevU, prevF);
 		f1.mul(k, un);
 		
-		//f1.add(prevF);
+		f1.add(prevF);
 		
 		return f1;
 	}

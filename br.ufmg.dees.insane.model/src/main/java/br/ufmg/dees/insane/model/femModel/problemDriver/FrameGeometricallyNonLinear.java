@@ -130,7 +130,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 		
 		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
-		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u, elm.getActionsAtExtremitiesPreviousStep());
+		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u, elm.getActionsAtExtremitiesPreviousIteration());
 
 		if (elm.hasLiberations()) {
 
@@ -173,20 +173,20 @@ public class FrameGeometricallyNonLinear extends Frame {
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		double[] prop = elm.getPropertiesArray();
 		
-		IVector prevF = elm.getActionsAtExtremitiesPreviousStep();
+		IVector prevF = elm.getActionsAtExtremitiesPreviousIteration();
 		IVector f = elm.getActionsAtExtremities();
-		IVector prevU = elm.getPreviousCartesianNodalDisplacementsVector();
-		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
+		IVector prevU = this.toPreviousLocal(elm, elm.getCartesianNodalDisplacementsVectorPreviousIteration());
+		IVector u = this.toPreviousLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
-		IVector vec = anl.getLocalInternalForceVector(prop, prevU, u, f, prevF);
-
+		IVector vec = anl.getLocalInternalForceVector(prop, prevU, u, prevF, f);
+		
 		if (elm.hasLiberations()) {
 			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
 
 			IVector vec2 = new IVector(ndf);
 
 			IMatrix mat = new IMatrix(ndf, ndf);
-			mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop, u, elm.getActionsAtExtremitiesPreviousStep());
+			mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop, u, prevF);
 
 			IMatrix mat2 = new IMatrix(ndf, ndf);
 			mat2.setZero();
@@ -244,5 +244,40 @@ public class FrameGeometricallyNonLinear extends Frame {
 		aux1.mul(t, aux);
 		return (aux1);
 	}
-	
+
+	/**
+	 * Rotates given vector to given element's previous updated local axis.
+	 * @param e element defining local axis
+	 * @param v the vector to be rotated
+	 * @return rotated vector
+	 */
+	public IVector toPreviousLocal(FrameElement e, IVector v) {
+		FrameElement e1 = e;
+		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
+		
+		IMatrix ucn = e.getCartesianNodalCoordsMatrix();
+		
+		IVector pd = e.getCartesianNodalDisplacementsVectorPreviousIteration();
+		
+		ucn.setElement(0, 0, ucn.getElement(0, 0) + pd.getElement(0));
+		ucn.setElement(0, 1, ucn.getElement(0, 1) + pd.getElement(1));
+		ucn.setElement(0, 2, ucn.getElement(0, 2) + pd.getElement(2));
+		ucn.setElement(1, 0, ucn.getElement(1, 0) + pd.getElement(3));
+		ucn.setElement(1, 1, ucn.getElement(1, 1) + pd.getElement(4));
+		ucn.setElement(1, 2, ucn.getElement(1, 2) + pd.getElement(5));
+		
+		//Nodal angles
+		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
+		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
+
+		IMatrix t = anl.getTransformationMatrix(null, ucn);
+		IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
+		IVector aux = new IVector(v.getSize());
+		r.transpose();
+		aux.mul(r, v);
+		IVector aux1 = new IVector(v.getSize());
+		aux1.mul(t, aux);
+		return (aux1);
+	}
+
 }
