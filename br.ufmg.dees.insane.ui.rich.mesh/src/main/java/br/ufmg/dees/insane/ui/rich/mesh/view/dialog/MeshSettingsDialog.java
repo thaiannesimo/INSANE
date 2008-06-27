@@ -86,7 +86,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 	private Container				container;
 	private InternalInterface		intFrame;
 	private PrepViewState			state;
-	private static final Dimension	dimPanel = new Dimension(170, 70);
+	private static final Dimension	DIMPANEL = new Dimension(170, 70);
 	private ResourceBundle			bundle;
 
 
@@ -205,7 +205,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 		btnColorV = new JButton();
 		btnColorV.setPreferredSize(new Dimension(70, 20));
-		btnColorV.setBackground(state.getVertexVisualizable().getLabelColor());
+		btnColorV.setBackground(state.getVertexVisualizable().getColor());
 		btnColorV.addActionListener(this);
 
 		btnColorE = new JButton();
@@ -291,6 +291,9 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getPanelButtons() {
 		JPanel panelButtons = new JPanel();
 		FlowLayout flow1 = new FlowLayout();
@@ -306,11 +309,15 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	
+	/**
+	 * @return panelVertex
+	 */
 	private JPanel getPanelVertex() {
 		JPanel panelVertex = new JPanel();
 		panelVertex.setLayout(new BoxLayout(panelVertex, BoxLayout.Y_AXIS));
 		panelVertex.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg1")));
-		panelVertex.setPreferredSize(dimPanel);
+		panelVertex.setPreferredSize(DIMPANEL);
 
 		FlowLayout flow1 = new FlowLayout();
 		flow1.setAlignment(FlowLayout.LEFT);
@@ -351,11 +358,15 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	
+	/**
+	 * @return panelEdge
+	 */
 	private JPanel getPanelEdge() {
 		JPanel panelEdge = new JPanel();
 		panelEdge.setLayout(new BoxLayout(panelEdge, BoxLayout.Y_AXIS));
 		panelEdge.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg2")));
-		panelEdge.setPreferredSize(dimPanel);
+		panelEdge.setPreferredSize(DIMPANEL);
 
 		FlowLayout flow2 = new FlowLayout();
 		flow2.setAlignment(FlowLayout.LEFT);
@@ -395,11 +406,15 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	
+	/**
+	 * @return panelFace
+	 */
 	private JPanel getPanelFace() {
 		JPanel panelFace = new JPanel();
 		panelFace.setLayout(new BoxLayout(panelFace, BoxLayout.Y_AXIS));
 		panelFace.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg3")));
-		panelFace.setPreferredSize(dimPanel);
+		panelFace.setPreferredSize(DIMPANEL);
 
 		FlowLayout flow3 = new FlowLayout();
 		flow3.setAlignment(FlowLayout.LEFT);
@@ -440,6 +455,9 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelMain
+	 */
 	private JPanel getPanelMain() {
 		JPanel panelMain = new JPanel();
 		panelMain.setLayout(new BoxLayout(panelMain, BoxLayout.X_AXIS));
@@ -452,6 +470,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {
@@ -469,10 +488,14 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 		} else {
 			this.setVisible(false);
 		}
-	}// fim do m�todo actionPerformed
+	} // fim do m�todo actionPerformed
 
 // ****************************************************************************
 
+	
+	/**
+	 *  Applies the settings.
+	 */
 	private void applySettings() {
 		try {
 			state.getVertexVisualizable().setSelectable(chkVertexSel.isSelected());
@@ -537,12 +560,5 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 	}
 
 // ****************************************************************************
-
-	/** The main method to test this dialog. */
-	public static void main(String[] args) {
-		new MeshSettingsDialog(null);
-	}
-
-// ****************************************************************************
-}// end of this class
+}
 

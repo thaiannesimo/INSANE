@@ -67,8 +67,10 @@ import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.dialogs.LimitsSettingsDialog;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
@@ -90,7 +92,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
 	
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
-    private CmdButton btn_Close;
+    private CmdButton btnClose;
 	private InsaneInterface frame;
 	private JPanel panelModel = new JPanel();
 	private JPanel panelView = new JPanel();
@@ -243,16 +245,16 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
         // -------------------------------------------------------------------		
     	Dimension dimButtons = new Dimension(120,25);
     	
-        btn_Close = new CmdButton(bundle.getString("btnClose"));
-        this.setDimensionComponent(btn_Close, dimButtons);
-        btn_Close.addActionListener(this);
+        btnClose = new CmdButton(bundle.getString("btnClose"));
+        this.setDimensionComponent(btnClose, dimButtons);
+        btnClose.addActionListener(this);
         
         JPanel panelButtons2 = new JPanel();
 		FlowLayout layout = new FlowLayout(FlowLayout.CENTER);
 		layout.setHgap(20);
         panelButtons2.setLayout(layout);
         this.setDimensionComponent(panelButtons2, new Dimension(370,35));
-        panelButtons2.add(btn_Close);
+        panelButtons2.add(btnClose);
 		
 		//-------------------------------------------------------------------
         JPanel panelButtons = new JPanel();
@@ -403,12 +405,11 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
 
     		if (view_name != null)
     		{
-
     			InternalInterfaceGeo intFrame = new InternalInterfaceGeo();
     			intFrame.setModel(current);
     			intFrame.setTitle(bundle.getString("gIntFrameGeo") + current.getName() + " - " + view_name);
     			intFrame.setName(view_name);
-
+    			
     			current.addObserver(intFrame);
 
     			frame.addInternalFrame(intFrame);
@@ -445,7 +446,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
         if(e.getSource() == closeModelBtn) 	    { this.closeModel(); }
         if(e.getSource() == closeViewBtn)   	{ this.closeView(); }
         if(e.getSource() == newModelBtn) 	    { this.newModel(); }
-        if(e.getSource() == btn_Close) 	    	{ this.setVisible(false); }
+        if(e.getSource() == btnClose) 	    	{ this.setVisible(false); }
     }    
     
 //  ****************************************************************************  

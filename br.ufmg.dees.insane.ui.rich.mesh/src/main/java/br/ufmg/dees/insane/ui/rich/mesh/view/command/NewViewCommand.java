@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
@@ -66,6 +68,23 @@ public class NewViewCommand implements Command {
 		newIntFrame.setMeshModel(mdlAtual);
 		newIntFrame.setTitle(mdlName + " - " + viewName);
 		newIntFrame.setName(viewName);
+		
+		
+		// Coping the ViewState
+		IView meshView = intFrame.getView();
+		ViewState meshViewState =  meshView.getViewState();
+		IView newMeshView = newIntFrame.getView();
+		ViewState newMeshViewState = newMeshView.getViewState();
+		
+		newMeshView.getDrawingArea().setBackground(meshView.getDrawingArea().getBackground());
+		newMeshView.getDrawingArea().setGridColor(meshView.getDrawingArea().getGridColor());
+	
+		newMeshViewState.getVertexVisualizable().setColor(meshViewState.getVertexVisualizable().getColor());
+		newMeshViewState.getEdgeVisualizable().setColor(meshViewState.getEdgeVisualizable().getColor());
+		newMeshViewState.getFaceVisualizable().setColor(meshViewState.getFaceVisualizable().getColor());
+		newMeshViewState.getGeneralVisualizable().setSelectColor(meshViewState.getGeneralVisualizable().getSelectColor());
+		
+		
 		mdlAtual.addObserver(newIntFrame);
 		intFrame.getOwner().addInternalFrame(newIntFrame);
 

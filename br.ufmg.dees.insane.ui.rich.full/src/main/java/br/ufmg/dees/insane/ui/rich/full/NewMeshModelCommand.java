@@ -169,6 +169,7 @@ public class NewMeshModelCommand implements Command {
 				meshViewState.getVertexVisualizable().setColor(geoViewState.getVertexVisualizable().getColor());
 				meshViewState.getEdgeVisualizable().setColor(geoViewState.getEdgeVisualizable().getColor());
 				meshViewState.getFaceVisualizable().setColor(geoViewState.getFaceVisualizable().getColor());
+				meshViewState.getGeneralVisualizable().setSelectColor(geoViewState.getGeneralVisualizable().getSelectColor());
 				
 				// Adding the observer and the internal frame.
 				meshModel.addObserver(newIntFrame);
