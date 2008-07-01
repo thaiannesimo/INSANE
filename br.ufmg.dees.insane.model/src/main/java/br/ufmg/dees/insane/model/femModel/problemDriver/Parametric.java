@@ -67,8 +67,6 @@ public class Parametric extends SolidMech {
 	@Override
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
@@ -83,8 +81,10 @@ public class Parametric extends SolidMech {
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
+			stiffnessMatrix.setZero();
 			IMatrix matrixC = degeneration.mountC();
-			IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
+			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
 			stiffnessMatrix.mul(k1, matrixB);
 			double weight = degeneration.getRepresentation().getWeight();

@@ -73,6 +73,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlaneShell;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
@@ -876,6 +877,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 						globAnl = new Solid();
 						model.add(globAnl);
 					}
+				} else if (text.equals("ReissnerMindlinPlaneShell")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new ReissnerMindlinPlaneShell();
+						model.add(globAnl);
+					}
 				} else {
 					throw new Exception("Invalid GlobalAnalysisModel");
 				}
@@ -1041,7 +1047,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 									node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
 								} // end of Read "<PreDisplacements ...>"
-								
+
 								// Read "<PreVelocities ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "PreVelocities"));
 								if (!(xmlElement == null)) {
@@ -1280,26 +1286,26 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Steel.YIELDING, Double.parseDouble(text));
 						}
-						
+
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
 						}
-						
+
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicromorphicMaterial.YIELDING, Double.parseDouble(text));
 						}
-						
+
 						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
 						}
-						
+
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -1793,7 +1799,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								((MicroplaneDegenerationLeukart) dg).setRadius(Double.parseDouble(text));
 							}
 						} // end of Read "<radius ...>"
-						
+
 						// Read "<thickness ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
 						if (!(xmlElement == null)) {
@@ -2310,6 +2316,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 									anl = new Line_3D();
 									model.add(anl);
 								}
+							} else if (text.equals("ReissnerMindlinPlaneShell")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new ReissnerMindlinPlaneShell();
+									model.add(anl);
+								}
 							} else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}
@@ -2672,19 +2683,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							((RampFunction) scalarFunction).setDuration(Double.parseDouble(xmlElement.getText().trim()));
 						} // end of Read "<Duration>"
-						
+
 						// Read "<FunctionStart>"
 						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionStart"));
 						if (!(xmlElement == null)) {
 							scalarFunction.setStart(Double.parseDouble(xmlElement.getText().trim()));
 						} // end of Read "<FunctionStart>"
-						
+
 						// Read "<FunctionEnd>"
 						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionEnd"));
 						if (!(xmlElement == null)) {
 							scalarFunction.setEnd(Double.parseDouble(xmlElement.getText().trim()));
 						} // end of Read "<FunctionEnd>"
-						
+
 						model.add(scalarFunction);
 					} // end of read each ScalarFunction
 				} // end of while (scalarFunctionsIter.hasNext())
@@ -2979,7 +2990,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			elmModel = fac.createOMElement("Model", null);
 			elmModel.addAttribute("class", "" + model.getClass().getSimpleName(), null);
 			root.addChild(elmModel);
-			
+
 			docOutput = root;
 
 		} catch (Exception e) {
@@ -2993,7 +3004,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 */
 	public void fillFileFromProblemDriver() {
 		try {
-			
+
 			// Creating element "ProblemDriver"
 			OMElement elmProblemDriver = fac.createOMElement("ProblemDriver", null);
 			elmProblemDriver.addChild(fac.createOMText(String.valueOf(model.getProblemDriver().getClass().getSimpleName())));
@@ -3006,7 +3017,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		}
 
 	}
-	
+
 	/**
 	 * This Method fill a xml file with model atributes data.
 	 */
@@ -3185,14 +3196,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.YIELDING))));
 					elmMaterial.addChild(elmYielding);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.YIELDING)) {
 					// Creating element "Yielding"
 					OMElement elmYielding = fac.createOMElement("Yielding", null);
 					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
 					elmMaterial.addChild(elmYielding);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicromorphicMaterial.YIELDING)) {
 					// Creating element "Yielding"
 					OMElement elmYielding = fac.createOMElement("Yielding", null);
@@ -3206,7 +3217,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS))));
 					elmMaterial.addChild(elmHardeningModulus);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicromorphicMaterial.HARDENING_MODULUS)) {
 					// Creating element "HardeningModulus"
 					OMElement elmHardeningModulus = fac.createOMElement("HardeningModulus", null);
@@ -3427,49 +3438,49 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elma3O.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A30))));
 					elmMaterial.addChild(elma3O);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicroplaneMaterial.ALFA)) {
 					// Creating element "alfa"
 					OMElement elmalfa = fac.createOMElement("Alfa", null);
 					elmalfa.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.ALFA))));
 					elmMaterial.addChild(elmalfa);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicroplaneMaterial.BETA)) {
 					// Creating element "beta"
 					OMElement elmbeta = fac.createOMElement("Beta", null);
 					elmbeta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.BETA))));
 					elmMaterial.addChild(elmbeta);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicroplaneMaterial.KO)) {
 					// Creating element "k0"
 					OMElement elmk0 = fac.createOMElement("K0", null);
 					elmk0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.KO))));
 					elmMaterial.addChild(elmk0);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicroplaneMaterial.RATIO)) {
 					// Creating element "ratio"
 					OMElement elmratio = fac.createOMElement("Ratio", null);
 					elmratio.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.RATIO))));
 					elmMaterial.addChild(elmratio);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicromorphicMaterial.C)) {
 					// Creating element "C"
 					OMElement elmC = fac.createOMElement("C", null);
 					elmC.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.C))));
 					elmMaterial.addChild(elmC);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicromorphicMaterial.H)) {
 					// Creating element "H"
 					OMElement elmH = fac.createOMElement("H", null);
 					elmH.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.H))));
 					elmMaterial.addChild(elmH);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_TENSION)) {
 					// Creating element "LengthTension"
 					OMElement elmLengthTension = fac.createOMElement("LengthTension", null);
@@ -3647,7 +3658,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationOzbolt) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
-					
+
 					// Creating elements "thickness"
 					if (((MicroplaneDegenerationOzbolt) dg).getThickness() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", null);
@@ -3677,7 +3688,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationLeukart) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
-					
+
 					// Creating elements "thickness"
 					if (((MicroplaneDegenerationLeukart) dg).getThickness() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", null);
@@ -3857,7 +3868,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmPreDisplacements);
 				}
-				
+
 				// Creating elements "PreVelocities"
 				if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
 					OMElement elmPreVelocities = fac.createOMElement("PreVelocities", null);
@@ -3870,7 +3881,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmPreVelocities);
 				}
-				
+
 			} // End of creating element "Node"
 
 			docOutput = root;
@@ -4005,7 +4016,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmPreDisplacements);
 				}
-				
+
 				// Creating elements "PreVelocities"
 				if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
 					OMElement elmPreVelocities = fac.createOMElement("PreVelocities", null);
@@ -4018,7 +4029,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmPreVelocities);
 				}
-				
+
 				// Creating elements "Displacements"
 				if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
 					OMElement elmDisplacements = fac.createOMElement("Displacements", null);
@@ -4759,14 +4770,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmFunctionStart.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getStart()))));
 					elmScalarFunction.addChild(elmFunctionStart);
 				}
-				
+
 				// Creating element "FunctionEnd"
 				if (scalarFunction.getEnd() != 0) {
 					OMElement elmFunctionEnd = fac.createOMElement("FunctionEnd", null);
 					elmFunctionEnd.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getEnd()))));
 					elmScalarFunction.addChild(elmFunctionEnd);
 				}
-				
+
 				elmScalarFunctions.addChild(elmScalarFunction);
 			}
 
