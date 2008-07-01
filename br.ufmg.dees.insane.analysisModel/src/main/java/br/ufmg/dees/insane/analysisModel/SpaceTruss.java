@@ -629,6 +629,17 @@ public class SpaceTruss extends FrameElmAnalysis {
 		f1.scale(fxb);
 		
 		return f1;
+		
+		/*
+		IVector f1 = new IVector(6);
+		IVector deltaU = new IVector(6);
+		deltaU.sub(u, prevU);
+		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF);
+		f1.mul(k, deltaU);
+		f1.add(prevF);
+		
+		return f1;
+		*/
 	}
 
 	/** {@inheritDoc} */
@@ -683,9 +694,9 @@ public class SpaceTruss extends FrameElmAnalysis {
 	/** {@inheritDoc} */
 	@Override
 	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
-		ArrayList<IPoint3d> dx = (ArrayList<IPoint3d>) displacementDiagrams.get("Dx");
-		ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");
-		ArrayList<IPoint3d> dz = (ArrayList<IPoint3d>) displacementDiagrams.get("Dz");
+		ArrayList<IPoint3d> dx = displacementDiagrams.get("Dx");
+		ArrayList<IPoint3d> dy = displacementDiagrams.get("Dy");
+		ArrayList<IPoint3d> dz = displacementDiagrams.get("Dz");
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<IPoint3d> delta = new ArrayList<IPoint3d>();
 		for (int i = 0; i < dy.size(); i++) {
