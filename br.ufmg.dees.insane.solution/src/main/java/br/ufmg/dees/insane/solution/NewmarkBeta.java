@@ -63,7 +63,7 @@ public class NewmarkBeta extends DirectIntegration {
 	public void execute() throws Exception {
 		if (this.getAssembler().getSizeOfXu() != 0) {
 
-			this.setCuu(this.getAssembler().getCuu());
+			this.setCuu();
 			this.setAuu(this.getAssembler().getAuu());
 			this.setCpu(this.getAssembler().getCpu());
 
@@ -174,8 +174,9 @@ public class NewmarkBeta extends DirectIntegration {
 
 	/** 
 	 * Solves the kinematic problems of the driver.
+	 * @throws Exception An Exception can be thrown.
 	 */
-	private void kinematicSolver() {
+	protected void kinematicSolver() throws Exception {
 		IVector deltaF = new IVector(getForces().getColumn(1));
 		deltaF.sub(getForces().getColumn(0));
 		double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
@@ -206,7 +207,7 @@ public class NewmarkBeta extends DirectIntegration {
 	 * Returns the Q vector of this solution.
 	 * @param deltaT the time length of the current integration step.
 	 */
-	private void qVector(double deltaT) {
+	protected void qVector(double deltaT) {
 		qVector = new IVector(this.getDerivedX());
 		qVector.scale(1 / newmarkFactor / deltaT);
 		IVector aux = new IVector(this.getSecondDerivedX());
@@ -218,7 +219,7 @@ public class NewmarkBeta extends DirectIntegration {
 	 * Returns the R vector of this solution.
 	 * @param deltaT the time length of the current integration step.
 	 */
-	private void rVector(double deltaT) {
+	protected void rVector(double deltaT) {
 		rVector = new IVector(this.getDerivedX());
 		rVector.scale(numericalDampingFactor / newmarkFactor);
 		IVector aux = new IVector(this.getSecondDerivedX());
@@ -232,7 +233,7 @@ public class NewmarkBeta extends DirectIntegration {
 	 * @param deltaT the time length of the current integration step.
 	 * @return The deltaFTilde vector
 	 */
-	private IVector deltaFTilde(IVector deltaF, double deltaT) {
+	protected IVector deltaFTilde(IVector deltaF, double deltaT) {
 		IVector aux = new IVector(deltaF.getSize()); 
 		IVector deltaFTilde = new IVector(deltaF);
 		aux.mul(this.getAuu(), qVector);
@@ -250,7 +251,7 @@ public class NewmarkBeta extends DirectIntegration {
 	 * @param deltaT the time length of the current integration step.
 	 * @return The kTilde vector
 	 */
-	private IMatrix kTilde(double deltaT) {
+	protected IMatrix kTilde(double deltaT) {
 		IMatrix kTilde = new IMatrix(this.getCuu());
 		kTilde.scale(1 + hilberFactor);
 		IMatrix aux = new IMatrix(this.getAuu());
@@ -278,6 +279,16 @@ public class NewmarkBeta extends DirectIntegration {
 		this.getAuu().lud(lu, p);
 		aux.ludBackSolve(lu, f, p);
 		this.setSecondDerivedX(new IVector(aux));
+	}
+	
+	/**
+	 * Sets the cuu matrix to be used in this analysis.<br>
+	 * cuu = assembler.getCuu() for linear analysis.<br>
+	 * cuu = assembler.getIncrementalCuu() for non-linear analysis.
+	 * @throws Exception Exception
+	 */
+	protected void setCuu() throws Exception {
+		this.setCuu(this.getAssembler().getCuu());
 	}
 	
 	/**
@@ -320,6 +331,48 @@ public class NewmarkBeta extends DirectIntegration {
 	 */
 	public void setHilberFactor(double hilberFactor) {
 		this.hilberFactor = hilberFactor;
+	}
+	
+	/**
+	 * @return the deltaX
+	 */
+	public IVector getDeltaX() {
+		return deltaX;
+	}
+
+	/**
+	 * @param deltaX the deltaX to set
+	 */
+	public void setDeltaX(IVector deltaX) {
+		this.deltaX = deltaX;
+	}
+
+	/**
+	 * @return the qVector
+	 */
+	public IVector getQVector() {
+		return qVector;
+	}
+
+	/**
+	 * @param vector the qVector to set
+	 */
+	public void setQVector(IVector vector) {
+		qVector = vector;
+	}
+
+	/**
+	 * @return the rVector
+	 */
+	public IVector getRVector() {
+		return rVector;
+	}
+
+	/**
+	 * @param vector the rVector to set
+	 */
+	public void setRVector(IVector vector) {
+		rVector = vector;
 	}
 	
 }
