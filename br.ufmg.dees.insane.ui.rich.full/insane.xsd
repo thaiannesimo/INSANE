@@ -33,6 +33,9 @@
                 	<xs:element minOccurs="0" ref="NumericalDampingFactor"/>
                 	<xs:element minOccurs="0" ref="ThetaFactor"/>
                 	<xs:element minOccurs="0" ref="DampingType"/>
+                	<xs:element minOccurs="0" ref="IterationMethod"/>
+                	<xs:element minOccurs="0" ref="NumMaxIterations"/>
+                	<xs:element minOccurs="0" ref="Tolerance"/>
                 	
 	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
@@ -96,6 +99,7 @@
 	    <xs:element name="NewmarkFactor" type="xs:double"/>
 	    <xs:element name="NumericalDampingFactor" type="xs:double"/>
 	    <xs:element name="ThetaFactor" type="xs:double"/>
+	    <xs:element name="IterationMethod" type="xs:string"/>
 	    
 	    <xs:element name="DampingType">
 	        <xs:complexType>

@@ -37,11 +37,13 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 
 	private static final long serialVersionUID = 1L;
 	
-	public static final String STANDARD_NEWTON_RAPHSON = "STANDARD_NEWTON_RAPHSON";
-	public static final String MODIFIED_NEWTON_RAPHSON = "MODIFIED_NEWTON_RAPHSON";
+	public static final String STANDARD_NEWTON_RAPHSON = "StandardNewtonRaphson";
+	public static final String MODIFIED_NEWTON_RAPHSON = "ModifiedNewtonRaphson";
 	
 	private String iterationMethod;
 	private double tolerance;
+	private int currentIteration = 0;
+	private int numMaxIterations = 0;
 	
 	/** {@inheritDoc} */
 	@Override
@@ -57,7 +59,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 		this.rVector(deltaT);		//initializes the R vector
 
 		if (iterationMethod.equals(NonLinearNewmarkBeta.STANDARD_NEWTON_RAPHSON)) {
-			//this.standardNewtonRaphsonSolver(deltaT);
+			this.standardNewtonRaphsonSolver(deltaT);
 		} else if (iterationMethod.equals(NonLinearNewmarkBeta.MODIFIED_NEWTON_RAPHSON)) {
 			this.modifiedNewtonRaphsonSolver(deltaT);
 		} else {
@@ -98,10 +100,10 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 		
 		IVector x = this.getAssembler().getXu();
 		IMatrix k = this.getAssembler().getCuu();
-		this.setCurrentStep(this.getCurrentStep() + 1);
+		this.setCurrentIteration(1);
 		
 		//perfoming iterations
-		while (this.getCurrentStep() <= this.getNumMaxSteps()) {
+		while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
 			
 			//calculating dx
 			boolean convergence = false;
@@ -128,8 +130,67 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 				dR0 = new IVector(dR1);
 				fs0 = new IVector(fs1);
 				this.getAssembler().setXu(x);
-				//this.getAssembler().update();
-				this.setCurrentStep(this.getCurrentStep() + 1);
+				this.setCurrentIteration(this.getCurrentIteration() + 1);
+			}
+		}
+	}
+	
+	/**
+	 * Solves the problem for displacements, using the standard Newton-Raphson scheme.
+	 * @param deltaT the time interval of each time step
+	 * @throws Exception An Exception can be thrown
+	 */
+	private void standardNewtonRaphsonSolver(double deltaT) throws Exception {
+		
+		this.setCuu();
+		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
+		IVector deltaF = new IVector(getForces().getColumn(1));
+		deltaF.sub(getForces().getColumn(0));
+		IVector dR0 = this.deltaFTilde(deltaF, deltaT);
+		IVector dx = new IVector(dR0.getSize());
+		
+		IVector dF = new IVector(dR0.getSize());
+		IVector fs0 = new IVector(dR0.getSize());
+		IVector fs1 = new IVector(dR0.getSize());
+		
+		IVector dR1 = new IVector(dR0.getSize());
+		
+		IVector x = this.getAssembler().getXu();
+		IMatrix k = this.getAssembler().getCuu();
+		this.setCurrentIteration(1);
+		
+		//perfoming iterations
+		while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
+			
+			this.setCuu();
+			kTilde = new IMatrix(this.kTilde(deltaT));
+			
+			//calculating dx
+			boolean convergence = false;
+			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
+			IVector p = new IVector(kTilde.getNumRow());
+			kTilde.lud(lu, p);
+			dx.ludBackSolve(lu, dR0, p);
+			this.getDeltaX().add(dx);
+			
+			//testing convergence
+			fs1 = this.getAssembler().getFp();
+			dF.add(fs0);
+			dF.sub(fs1);
+			IMatrix kaux = new IMatrix(kTilde);
+			kaux.sub(k);
+			dF.add(kaux.mul(dx));
+			dR1.sub(dR0, dF);
+			convergence = this.checkConvergence(dR1, dR0);
+			
+			if (!convergence) {
+				break;
+			} else {
+				x.add(x, this.getDeltaX());
+				dR0 = new IVector(dR1);
+				fs0 = new IVector(fs1);
+				this.getAssembler().setXu(x);
+				this.setCurrentIteration(this.getCurrentIteration() + 1);
 			}
 		}
 	}
@@ -161,8 +222,6 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 		aux1 = Math.sqrt(aux1);
 		aux2 = Math.sqrt(aux2);
 
-		//this.error = aux1 / aux2;
-
 		return (aux1 < (aux2 * this.getTolerance()));
 	}
 
@@ -178,6 +237,34 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 	 */
 	public void setTolerance(double tolerance) {
 		this.tolerance = tolerance;
+	}
+
+	/**
+	 * @return the currentIteration
+	 */
+	public int getCurrentIteration() {
+		return currentIteration;
+	}
+
+	/**
+	 * @param currentIteration the currentIteration to set
+	 */
+	public void setCurrentIteration(int currentIteration) {
+		this.currentIteration = currentIteration;
+	}
+
+	/**
+	 * @return the numMaxIterations
+	 */
+	public int getNumMaxIterations() {
+		return numMaxIterations;
+	}
+
+	/**
+	 * @param numMaxIterations the numMaxIterations to set
+	 */
+	public void setNumMaxIterations(int numMaxIterations) {
+		this.numMaxIterations = numMaxIterations;
 	}
 	
 }
