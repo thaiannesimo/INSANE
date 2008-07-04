@@ -216,7 +216,7 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
 	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-		throw new UnsupportedOperationException("Operation not supported");
+		return new double[3];
 	}
 	
 	/** 

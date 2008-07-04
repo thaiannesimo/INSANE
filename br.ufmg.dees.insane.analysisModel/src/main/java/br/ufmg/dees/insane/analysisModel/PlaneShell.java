@@ -38,10 +38,10 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since 20/05/2008
  */
 public abstract class PlaneShell extends AnalysisModel {
-	
+
 	private AnalysisModel planeAnalysisModel = new PlaneStress();
 	private AnalysisModel plateAnalysisModel = null;
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
@@ -57,34 +57,34 @@ public abstract class PlaneShell extends AnalysisModel {
 		double xm = cN.getElement(m, 0);
 		double ym = cN.getElement(m, 1);
 		double zm = cN.getElement(m, 2);
-		
+
 		//Calculo dos cossenos de x local
 		double xij = xj - xi;
 		double yij = yj - yi;
 		double zij = zj - zi;
-		double lij = Math.sqrt(xij*xij + yij*yij + zij*zij);
-		double lxx = xij/lij;
-		double lxy = yij/lij;
-		double lxz = zij/lij;
-		
+		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
+		double lxx = xij / lij;
+		double lxy = yij / lij;
+		double lxz = zij / lij;
+
 		//calculo dos cossenos de z local
 		double xim = xm - xi;
 		double yim = ym - yi;
 		double zim = zm - zi;
-		double lzx = yij*zim - zij*yim;
-		double lzy = yim*zij - zim*xij;
-		double lzz = xij*yim - yij*xim;
-		double dz = Math.sqrt(lzx*lzx + lzy*lzy + lzz*lzz);
+		double lzx = yij * zim - zij * yim;
+		double lzy = yim * zij - zim * xij;
+		double lzz = xij * yim - yij * xim;
+		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
 		lzx /= dz;
 		lzy /= dz;
 		lzz /= dz;
-		
+
 		//calculo dos cossenos de y local
-		double lyx = lzy*lxz - lxy*lzz;
-		double lyy = lxx*lzz - lzx*lxz;
-		double lyz = lzx*lxy - lzy*lxx;
-		
-		IMatrix l =  new IMatrix(5, 6);
+		double lyx = lzy * lxz - lxy * lzz;
+		double lyy = lxx * lzz - lzx * lxz;
+		double lyz = lzx * lxy - lzy * lxx;
+
+		IMatrix l = new IMatrix(5, 6);
 		l.setZero();
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);
@@ -101,7 +101,7 @@ public abstract class PlaneShell extends AnalysisModel {
 		l.setElement(4, 3, lxx);
 		l.setElement(4, 4, lxy);
 		l.setElement(4, 5, lxz);
-		
+
 		int nNos = cN.getNumRow();
 		IMatrix transf = new IMatrix(nNos * 5, nNos * 6);
 		transf.setZero();
@@ -112,103 +112,120 @@ public abstract class PlaneShell extends AnalysisModel {
 		return (transf);
 	}
 
+	/**
+	 * Gets the plane analysis model of this shell.
+	 * @return The plane analysis model of this shell
+	 */
 	public AnalysisModel getPlaneAnalysisModel() {
 		return planeAnalysisModel;
 	}
 
-
+	/**
+	 * Gets the plate analysis model of this shell.
+	 * @return The plate analysis model of this shell
+	 */
 	public AnalysisModel getPlateAnalysisModel() {
 		return plateAnalysisModel;
 	}
 
+	/**
+	 * Sets the plate analysis model to be included in this shell.
+	 * @param plateAnalysisModel The plate analysis model to be set.
+	 */
 	public void setPlateAnalysisModel(AnalysisModel plateAnalysisModel) {
 		this.plateAnalysisModel = plateAnalysisModel;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		
+
 		IMatrix dm = this.getPlaneAnalysisModel().getDualInternalVariablesOperator(e);
 		IMatrix df = this.getPlateAnalysisModel().getDualInternalVariablesOperator(e);
-		
+
 		IMatrix d = new IMatrix(dm.getNumRow() + df.getNumRow(), dm.getNumCol() + df.getNumCol());
 		d.setZero();
-		
+
 		dm.copySubMatrix(0, 0, dm.getNumRow(), dm.getNumCol(), 0, 0, d);
 		df.copySubMatrix(0, 0, df.getNumRow(), df.getNumCol(), dm.getNumRow(), dm.getNumCol(), d);
-		
-		return d; 
+
+		return d;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyDualInternalVariablesOperator(IMatrix e,
-			GeometricProperties gps) {
-		
-		int sizeOfDm = this.getPlaneAnalysisModel().getNumberOfDualInternalVariables();		
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+
+		int sizeOfDm = this.getPlaneAnalysisModel().getNumberOfDualInternalVariables();
 		int sizeOfDf = this.getPlateAnalysisModel().getNumberOfDualInternalVariables();
-		
-		IMatrix df = new IMatrix (sizeOfDf,sizeOfDf);
+
+		IMatrix df = new IMatrix(sizeOfDf, sizeOfDf);
 		e.copySubMatrix(sizeOfDm, sizeOfDm, sizeOfDf, sizeOfDf, 0, 0, df);
 		this.getPlateAnalysisModel().modifyDualInternalVariablesOperator(df, gps);
-		
+
 		df.copySubMatrix(0, 0, sizeOfDf, sizeOfDf, sizeOfDm, sizeOfDm, e);
-		
+
 		return e;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		IMatrix cl = this.getLocalCoords(this.getRotationMatrix(dl, cN), cN);
 		return this.getPlaneAnalysisModel().getJacobianTransformation(dl, cl);
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
-		
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+
 		IMatrix cl = this.getLocalCoords(this.getRotationMatrix(d, c), c);
 		IMatrix bm = this.getPlaneAnalysisModel().getInternalVariablesOperator(d, d2, n, cl);
 		IMatrix bf = this.getPlateAnalysisModel().getInternalVariablesOperator(d, d2, n, cl);
 		int numberOfMembraneDOF = this.getPlaneAnalysisModel().getDOFLabels().getSize();
 		int numberOfPlateDOF = this.getPlateAnalysisModel().getDOFLabels().getSize();
-		
-		IMatrix b = new IMatrix(bm.getNumRow() + bf.getNumRow(), bm.getNumCol() + bf.getNumCol() );
+
+		IMatrix b = new IMatrix(bm.getNumRow() + bf.getNumRow(), bm.getNumCol() + bf.getNumCol());
 		b.setZero();
-		
+
 		int contM = 0;
 		int contF = 0;
 		for (int i = 0; i < c.getNumRow(); i++) {
 			bm.copySubMatrix(0, contM, bm.getNumRow(), numberOfMembraneDOF, 0, contM + contF, b);
-			bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(), numberOfMembraneDOF + contF, b);
+			//bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(), numberOfMembraneDOF + contF, b);
+			bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(), numberOfMembraneDOF + contM + contF, b);
+
 			contM = contM + numberOfMembraneDOF;
 			contF = contF + numberOfPlateDOF;
-		} 
-			
-		return b; 
+		}
+
+		return b;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c, IMatrix u) {
-		
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+
 		IMatrix bm = this.getPlaneAnalysisModel().getInternalVariablesOperator(d, d2, n, c);
 		IMatrix bf = this.getPlateAnalysisModel().getInternalVariablesOperator(d, d2, n, c);
-		
-		IMatrix b = new IMatrix(bm.getNumRow() + bf.getNumRow(), bm.getNumCol() );
+
+		IMatrix b = new IMatrix(bm.getNumRow() + bf.getNumRow(), bm.getNumCol());
 		b.setZero();
-		
+
 		bm.copySubMatrix(0, 0, bm.getNumRow(), bm.getNumCol(), 0, 0, b);
 		bf.copySubMatrix(0, 0, bf.getNumRow(), bf.getNumCol(), bm.getNumRow(), 0, b);
-		
-		return b; 
+
+		return b;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public boolean containsDOFlabel(String s) {		
+	public boolean containsDOFlabel(String s) {
 		return (this.getPlaneAnalysisModel().containsDOFlabel(s) || this.getPlateAnalysisModel().containsDOFlabel(s));
 
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
@@ -218,10 +235,11 @@ public abstract class PlaneShell extends AnalysisModel {
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
 		spv.addPointValue("Rz");
-		
+
 		return spv;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -232,6 +250,7 @@ public abstract class PlaneShell extends AnalysisModel {
 		return al;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getDOFindex(String s) {
 		if (s.trim().equals("Dx")) {
@@ -250,54 +269,57 @@ public abstract class PlaneShell extends AnalysisModel {
 			return -1;
 		}
 	}
-		
+
+	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
-		return 3; 
+		return 3;
 	}
-	
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		
+
 		String[] planeLabels = this.getPlaneAnalysisModel().getInternalVariablesLabels();
 		String[] plateLabels = this.getPlateAnalysisModel().getInternalVariablesLabels();
-		
+
 		String[] dLabels = new String[planeLabels.length + plateLabels.length];
-		
-		for (int i = 0; i < planeLabels.length ; i++) {
+
+		for (int i = 0; i < planeLabels.length; i++) {
 			dLabels[i] = planeLabels[i];
-		} 
-		
-		for (int i = 0; i < plateLabels.length ; i++) {
+		}
+
+		for (int i = 0; i < plateLabels.length; i++) {
 			dLabels[i + planeLabels.length] = plateLabels[i];
-		} 
-		
+		}
+
 		return dLabels;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return this.getPlaneAnalysisModel().getNumberOfDualInternalVariables() + this.getPlateAnalysisModel().getNumberOfDualInternalVariables();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
 		return this.getPlaneAnalysisModel().getNumberOfInternalVariables() + this.getPlateAnalysisModel().getNumberOfInternalVariables();
 	}
-	
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-		
+
 		IMatrix nm = this.getPlaneAnalysisModel().getStateVariablesOperator(d, n, c);
 		IMatrix nf = this.getPlateAnalysisModel().getStateVariablesOperator(d, n, c);
 		int numberOfMembraneDOF = this.getPlaneAnalysisModel().getDOFLabels().getSize();
 		int numberOfPlateDOF = this.getPlateAnalysisModel().getDOFLabels().getSize();
-		
-		IMatrix matrixN = new IMatrix(nm.getNumRow() + nf.getNumRow(), nm.getNumCol() + nf.getNumCol() );
+
+		IMatrix matrixN = new IMatrix(nm.getNumRow() + nf.getNumRow(), nm.getNumCol() + nf.getNumCol());
 		matrixN.setZero();
-		
+
 		int contM = 0;
 		int contF = 0;
 		for (int i = 0; i < c.getNumRow(); i++) {
@@ -305,45 +327,48 @@ public abstract class PlaneShell extends AnalysisModel {
 			nf.copySubMatrix(0, contF, nf.getNumRow(), numberOfPlateDOF, nm.getNumRow(), numberOfMembraneDOF + contF, matrixN);
 			contM = contM + numberOfMembraneDOF;
 			contF = contF + numberOfPlateDOF;
-		} 
+		}
 		return matrixN;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public IVector modifyDualInternalVariablesVector(IVector s,
-			GeometricProperties gps) {
-		
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+
 		double t = gps.getThickness();
 		double cf = t * t / 12;
 		for (int i = 3; i < s.getSize(); i++) {
 			s.setElement(i, s.getElement(i) * cf);
 		}
 		return s;
-				
+
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		return this.getPlateAnalysisModel().getGeometricOperator(n1);
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public double getIntegrationFactor(IVector n, IMatrix cn,
-			GeometricProperties gps) {
+	public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
 		return gps.getThickness();
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDOF(int n) {
 		return 6 * n;
 	}
-		
+
+	/** {@inheritDoc} */
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
 		int i = 0;
 		int j = 1;
@@ -357,34 +382,34 @@ public abstract class PlaneShell extends AnalysisModel {
 		double xm = cN.getElement(m, 0);
 		double ym = cN.getElement(m, 1);
 		double zm = cN.getElement(m, 2);
-		
+
 		//Calculo dos cossenos de x local
 		double xij = xj - xi;
 		double yij = yj - yi;
 		double zij = zj - zi;
-		double lij = Math.sqrt(xij*xij + yij*yij + zij*zij);
-		double lxx = xij/lij;
-		double lxy = yij/lij;
-		double lxz = zij/lij;
-		
+		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
+		double lxx = xij / lij;
+		double lxy = yij / lij;
+		double lxz = zij / lij;
+
 		//calculo dos cossenos de z local
 		double xim = xm - xi;
 		double yim = ym - yi;
 		double zim = zm - zi;
-		double lzx = yij*zim - zij*yim;
-		double lzy = yim*zij - zim*xij;
-		double lzz = xij*yim - yij*xim;
-		double dz = Math.sqrt(lzx*lzx + lzy*lzy + lzz*lzz);
+		double lzx = yij * zim - zij * yim;
+		double lzy = yim * zij - zim * xij;
+		double lzz = xij * yim - yij * xim;
+		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
 		lzx /= dz;
 		lzy /= dz;
 		lzz /= dz;
-		
+
 		//calculo dos cossenos de y local
-		double lyx = lzy*lxz - lxy*lzz;
-		double lyy = lxx*lzz - lzx*lxz;
-		double lyz = lzx*lxy - lzy*lxx;
-		
-		IMatrix l =  new IMatrix(3, 3);
+		double lyx = lzy * lxz - lxy * lzz;
+		double lyy = lxx * lzz - lzx * lxz;
+		double lyz = lzx * lxy - lzy * lxx;
+
+		IMatrix l = new IMatrix(3, 3);
 		l.setZero();
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);
@@ -395,11 +420,18 @@ public abstract class PlaneShell extends AnalysisModel {
 		l.setElement(2, 0, lzx);
 		l.setElement(2, 1, lzy);
 		l.setElement(2, 2, lzz);
-	
+
 		return l;
 	}
+
 	
-	private IMatrix getLocalCoords(IMatrix r, IMatrix c){
+	/**
+	 * Returns a A matrix with the local coordinates.
+	 * @param r The rotation matrix
+	 * @param c The global coordinates matrix
+	 * @return A matrix with the local coordinates
+	 */
+	private IMatrix getLocalCoords(IMatrix r, IMatrix c) {
 		int nNos = c.getNumRow();
 		IMatrix localCoords = new IMatrix(nNos, 2);
 		for (int i = 0; i < nNos; i++) {
@@ -413,4 +445,3 @@ public abstract class PlaneShell extends AnalysisModel {
 		return localCoords;
 	}
 }
-	

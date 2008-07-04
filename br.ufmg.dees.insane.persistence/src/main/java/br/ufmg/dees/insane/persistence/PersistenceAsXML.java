@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlaneShell;
 import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
@@ -66,6 +67,7 @@ import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
 import br.ufmg.dees.insane.analysisModel.Line_3D;
+import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlaneShell;
 import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
@@ -908,6 +910,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 				} else if (text.equals("ReissnerMindlinPlaneShell")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new ReissnerMindlinPlaneShell();
+						model.add(globAnl);
+					}
+				} else if (text.equals("MZCKirchhoffPlaneShell")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new MZCKirchhoffPlaneShell();
+						model.add(globAnl);
+					}
+				} else if (text.equals("CKZKirchhoffPlaneShell")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new CKZKirchhoffPlaneShell();
 						model.add(globAnl);
 					}
 				} else {
@@ -2347,6 +2359,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("ReissnerMindlinPlaneShell")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new ReissnerMindlinPlaneShell();
+									model.add(anl);
+								}
+							} else if (text.equals("MZCKirchhoffPlaneShell")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new MZCKirchhoffPlaneShell();
+									model.add(anl);
+								}
+							} else if (text.equals("CKZKirchhoffPlaneShell")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new CKZKirchhoffPlaneShell();
 									model.add(anl);
 								}
 							} else {
