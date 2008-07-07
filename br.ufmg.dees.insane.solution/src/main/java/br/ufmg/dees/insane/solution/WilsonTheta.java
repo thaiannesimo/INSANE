@@ -51,7 +51,7 @@ public class WilsonTheta extends DirectIntegration {
 	public void execute() throws Exception {
 		if (this.getAssembler().getSizeOfXu() != 0) {
 			
-			this.setCuu(this.getAssembler().getCuu());
+			this.setCuu();
 			this.setAuu(this.getAssembler().getAuu());
 			this.setCpu(this.getAssembler().getCpu());
 
@@ -162,8 +162,9 @@ public class WilsonTheta extends DirectIntegration {
 
 	/** 
 	 * Solves the kinematic problems of the driver.
+	 * @throws Exception An Exception can be thrown.
 	 */
-	private void kinematicSolver() {
+	protected void kinematicSolver() throws Exception {
 		IVector deltaF = new IVector(this.getForces().getColumn(1));
 		deltaF.sub(this.getForces().getColumn(0));
 		double deltaT = (this.getTimeVector()[1] - this.getTimeVector()[0]);
@@ -212,7 +213,7 @@ public class WilsonTheta extends DirectIntegration {
 	 * @param thetaDeltaT the time length of the current integration step.
 	 * @return The deltaFTilde vector
 	 */
-	private IVector deltaFTilde(IVector deltaF, double thetaDeltaT) {
+	protected IVector deltaFTilde(IVector deltaF, double thetaDeltaT) {
 		IVector deltaFTilde = new IVector(deltaF);
 		deltaFTilde.scale(thetaFactor);
 		IVector aux = new IVector(deltaF.getSize());
@@ -239,7 +240,7 @@ public class WilsonTheta extends DirectIntegration {
 	 * @param thetaDeltaT the time length of the current integration step.
 	 * @return The kTilde vector
 	 */
-	private IMatrix kTilde(double thetaDeltaT) {
+	protected IMatrix kTilde(double thetaDeltaT) {
 		IMatrix kTilde = new IMatrix(this.getCuu());
 		IMatrix aux = new IMatrix(this.getAuu());
 		aux.scale(6.0 / (thetaDeltaT * thetaDeltaT));
@@ -269,6 +270,16 @@ public class WilsonTheta extends DirectIntegration {
 	}
 
 	/**
+	 * Sets the cuu matrix to be used in this analysis.<br>
+	 * cuu = assembler.getCuu() for linear analysis.<br>
+	 * cuu = assembler.getIncrementalCuu() for non-linear analysis.
+	 * @throws Exception Exception
+	 */
+	protected void setCuu() throws Exception {
+		this.setCuu(this.getAssembler().getCuu());
+	}
+	
+	/**
 	 * @return the theta factor.
 	 */
 	public double getThetaFactor() {
@@ -280,6 +291,20 @@ public class WilsonTheta extends DirectIntegration {
 	 */
 	public void setThetaFactor(double thetaFactor) {
 		this.thetaFactor = thetaFactor;
+	}
+
+	/**
+	 * @return the deltaX
+	 */
+	public IVector getDeltaX() {
+		return deltaX;
+	}
+
+	/**
+	 * @param deltaX the deltaX to set
+	 */
+	public void setDeltaX(IVector deltaX) {
+		this.deltaX = deltaX;
 	}
 	
 }

@@ -30,15 +30,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class defining a Newmark-Beta Dynamic Solution.
- * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
+ * @author Flavio Fonseca, Roque Pitangueira
  * @since January 2005, last modified February 2008
  */
-public class NonLinearNewmarkBeta extends NewmarkBeta {
+public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinearSolution {
 
 	private static final long serialVersionUID = 1L;
-	
-	public static final String STANDARD_NEWTON_RAPHSON = "StandardNewtonRaphson";
-	public static final String MODIFIED_NEWTON_RAPHSON = "ModifiedNewtonRaphson";
 	
 	private String iterationMethod;
 	private double tolerance;
@@ -58,9 +55,9 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 		this.qVector(deltaT);		//initializes the Q vector
 		this.rVector(deltaT);		//initializes the R vector
 
-		if (iterationMethod.equals(NonLinearNewmarkBeta.STANDARD_NEWTON_RAPHSON)) {
+		if (iterationMethod.equals(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON)) {
 			this.standardNewtonRaphsonSolver(deltaT);
-		} else if (iterationMethod.equals(NonLinearNewmarkBeta.MODIFIED_NEWTON_RAPHSON)) {
+		} else if (iterationMethod.equals(DynamicNonLinearSolution.MODIFIED_NEWTON_RAPHSON)) {
 			this.modifiedNewtonRaphsonSolver(deltaT);
 		} else {
 			throw new Exception("Invalid iteration method.");
@@ -86,6 +83,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 	 */
 	private void modifiedNewtonRaphsonSolver(double deltaT) throws Exception {
 		
+		this.setCuu();
 		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
 		IVector deltaF = new IVector(getForces().getColumn(1));
 		deltaF.sub(getForces().getColumn(0));
@@ -195,16 +193,14 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 		}
 	}
 	
-	/**
-	 * @return the iterationMethod
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public String getIterationMethod() {
 		return iterationMethod;
 	}
 
-	/**
-	 * @param iterationMethod the iterationMethod to set
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setIterationMethod(String iterationMethod) {
 		this.iterationMethod = iterationMethod;
 	}
@@ -215,7 +211,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 	 * @param v2 second vector
 	 * @return if the convergence occurs
 	 */
-	public boolean checkConvergence(IVector v1, IVector v2) {
+	private boolean checkConvergence(IVector v1, IVector v2) {
 		double aux1 = v1.dot(v1);		
 		double aux2 = v2.dot(v2);
 
@@ -225,44 +221,38 @@ public class NonLinearNewmarkBeta extends NewmarkBeta {
 		return (aux1 < (aux2 * this.getTolerance()));
 	}
 
-	/**
-	 * @return the tolerance
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public double getTolerance() {
 		return tolerance;
 	}
 
-	/**
-	 * @param tolerance the tolerance to set
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setTolerance(double tolerance) {
 		this.tolerance = tolerance;
 	}
 
-	/**
-	 * @return the currentIteration
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public int getCurrentIteration() {
 		return currentIteration;
 	}
 
-	/**
-	 * @param currentIteration the currentIteration to set
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setCurrentIteration(int currentIteration) {
 		this.currentIteration = currentIteration;
 	}
 
-	/**
-	 * @return the numMaxIterations
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public int getNumMaxIterations() {
 		return numMaxIterations;
 	}
 
-	/**
-	 * @param numMaxIterations the numMaxIterations to set
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setNumMaxIterations(int numMaxIterations) {
 		this.numMaxIterations = numMaxIterations;
 	}

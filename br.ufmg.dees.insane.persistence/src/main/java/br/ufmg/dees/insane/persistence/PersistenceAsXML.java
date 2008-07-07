@@ -189,12 +189,14 @@ import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
+import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.NonLinearNewmarkBeta;
+import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -380,6 +382,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				solution = new WilsonTheta();
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearNewmarkBeta")) {
 				solution = new NonLinearNewmarkBeta();
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearWilsonTheta")) {
+				solution = new NonLinearWilsonTheta();
 			} else {
 				throw new Exception("Invalid Solution Class");
 			}
@@ -589,10 +593,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "IterationMethod"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText();
-				if (text.equals(NonLinearNewmarkBeta.STANDARD_NEWTON_RAPHSON)) {
-					((NonLinearNewmarkBeta) solution).setIterationMethod(NonLinearNewmarkBeta.STANDARD_NEWTON_RAPHSON);
-				} else if (text.equals(NonLinearNewmarkBeta.MODIFIED_NEWTON_RAPHSON)) {
-					((NonLinearNewmarkBeta) solution).setIterationMethod(NonLinearNewmarkBeta.MODIFIED_NEWTON_RAPHSON);
+				if (text.equals(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON)) {
+					((DynamicNonLinearSolution) solution).setIterationMethod(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON);
+				} else if (text.equals(DynamicNonLinearSolution.MODIFIED_NEWTON_RAPHSON)) {
+					((DynamicNonLinearSolution) solution).setIterationMethod(DynamicNonLinearSolution.MODIFIED_NEWTON_RAPHSON);
 				}
 			}
 			
@@ -600,14 +604,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxIterations"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				((NonLinearNewmarkBeta) solution).setNumMaxIterations(Integer.parseInt(text));
+				((DynamicNonLinearSolution) solution).setNumMaxIterations(Integer.parseInt(text));
 			}
 			
 			// Read "<Tolerance ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "Tolerance"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				((NonLinearNewmarkBeta) solution).setTolerance(Double.parseDouble(text));
+				((DynamicNonLinearSolution) solution).setTolerance(Double.parseDouble(text));
 			}
 			
 			// Read "<DampingType ...>"
@@ -2990,21 +2994,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmSolution.addChild(elmThetaFactor);
 				}
 				
-				if (solution instanceof NonLinearNewmarkBeta) {
+				if (solution instanceof DynamicNonLinearSolution) {
 
 					// Creating element "IterationMethod"
 					OMElement elmIterationMethod = fac.createOMElement("IterationMethod", null);
-					elmIterationMethod.addChild(fac.createOMText(((NonLinearNewmarkBeta) solution).getIterationMethod()));
+					elmIterationMethod.addChild(fac.createOMText(((DynamicNonLinearSolution) solution).getIterationMethod()));
 					elmSolution.addChild(elmIterationMethod);
 
 					// Creating element "NumMaxIterations"
 					OMElement elmNumMaxIterations = fac.createOMElement("NumMaxIterations", null);
-					elmNumMaxIterations.addChild(fac.createOMText(String.valueOf(((NonLinearNewmarkBeta) solution).getNumMaxIterations())));
+					elmNumMaxIterations.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getNumMaxIterations())));
 					elmSolution.addChild(elmNumMaxIterations);
 
 					// Creating element "Tolerance"
 					OMElement elmTolerance = fac.createOMElement("Tolerance", null);
-					elmTolerance.addChild(fac.createOMText(String.valueOf(((NonLinearNewmarkBeta) solution).getTolerance())));
+					elmTolerance.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getTolerance())));
 					elmSolution.addChild(elmTolerance);
 
 				}
