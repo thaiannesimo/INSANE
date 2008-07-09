@@ -41,6 +41,8 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 	private double tolerance;
 	private int currentIteration = 0;
 	private int numMaxIterations = 0;
+	private boolean convergence = false;
+	private double error = 0.0;
 	
 	/** {@inheritDoc} */
 	@Override
@@ -59,8 +61,6 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 			this.standardNewtonRaphsonSolver(deltaT);
 		} else if (iterationMethod.equals(DynamicNonLinearSolution.MODIFIED_NEWTON_RAPHSON)) {
 			this.modifiedNewtonRaphsonSolver(deltaT);
-		} else {
-			throw new Exception("Invalid iteration method.");
 		}
 		
 		IVector deltaVelocities = new IVector(this.getDeltaX());
@@ -104,7 +104,6 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 		while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
 			
 			//calculating dx
-			boolean convergence = false;
 			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 			IVector p = new IVector(kTilde.getNumRow());
 			kTilde.lud(lu, p);
@@ -121,14 +120,18 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 			dR1.sub(dR0, dF);
 			convergence = this.checkConvergence(dR1, dR0);
 			
+			System.out.println("Iteracao " + this.getCurrentIteration() + "\t ERRO: " + this.getError());
+			
+			dR0 = new IVector(dR1);
+			fs0 = new IVector(fs1);
+			
 			if (!convergence) {
-				break;
+				this.setCurrentIteration(this.getCurrentIteration() + 1);
 			} else {
 				x.add(x, this.getDeltaX());
-				dR0 = new IVector(dR1);
-				fs0 = new IVector(fs1);
 				this.getAssembler().setXu(x);
-				this.setCurrentIteration(this.getCurrentIteration() + 1);
+				this.setCurrentIteration(0);
+				break;
 			}
 		}
 	}
@@ -144,14 +147,14 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
 		IVector deltaF = new IVector(getForces().getColumn(1));
 		deltaF.sub(getForces().getColumn(0));
-		IVector dR0 = this.deltaFTilde(deltaF, deltaT);
-		IVector dx = new IVector(dR0.getSize());
+		IVector dR1 = this.deltaFTilde(deltaF, deltaT);
+		IVector dx = new IVector(dR1.getSize());
 		
-		IVector dF = new IVector(dR0.getSize());
-		IVector fs0 = new IVector(dR0.getSize());
-		IVector fs1 = new IVector(dR0.getSize());
+		IVector dF = new IVector(dR1.getSize());
+		IVector fs0 = this.getAssembler().getFp();
+		IVector fs1 = new IVector(dR1.getSize());
 		
-		IVector dR1 = new IVector(dR0.getSize());
+		IVector dR2 = new IVector(dR1.getSize());
 		
 		IVector x = this.getAssembler().getXu();
 		IMatrix k = this.getAssembler().getCuu();
@@ -164,30 +167,41 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 			kTilde = new IMatrix(this.kTilde(deltaT));
 			
 			//calculating dx
-			boolean convergence = false;
 			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 			IVector p = new IVector(kTilde.getNumRow());
 			kTilde.lud(lu, p);
-			dx.ludBackSolve(lu, dR0, p);
+			dx.ludBackSolve(lu, dR1, p);
 			this.getDeltaX().add(dx);
 			
 			//testing convergence
 			fs1 = this.getAssembler().getFp();
-			dF.add(fs0);
-			dF.sub(fs1);
+			dF.set(fs1);
+			dF.sub(fs0);
 			IMatrix kaux = new IMatrix(kTilde);
 			kaux.sub(k);
 			dF.add(kaux.mul(dx));
-			dR1.sub(dR0, dF);
-			convergence = this.checkConvergence(dR1, dR0);
+			dR2.sub(dR1, dF);
+			convergence = this.checkConvergence(dR2, dR1);
 			
-			if (!convergence) {
-				break;
-			} else {
+			System.out.println("Iteracao " + this.getCurrentIteration() + "\t ERRO: " + this.getError());
+			
+			//this.hasChanged();
+			//this.setChanged();
+			//this.notifyObservers(this);
+			
+			dR1 = new IVector(dR2);
+			fs0 = new IVector(fs1);
+			
+			if (convergence) {
 				x.add(x, this.getDeltaX());
-				dR0 = new IVector(dR1);
-				fs0 = new IVector(fs1);
 				this.getAssembler().setXu(x);
+				this.setCurrentIteration(0);
+				return;
+			} else {
+				//x.add(x, this.getDeltaX());
+				//dR0 = new IVector(dR1);
+				//fs0 = new IVector(fs1);
+				//this.getAssembler().setXu(x);
 				this.setCurrentIteration(this.getCurrentIteration() + 1);
 			}
 		}
@@ -217,6 +231,8 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 
 		aux1 = Math.sqrt(aux1);
 		aux2 = Math.sqrt(aux2);
+		
+		this.error = aux1 / aux2;
 
 		return (aux1 < (aux2 * this.getTolerance()));
 	}
@@ -255,6 +271,17 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 	@Override
 	public void setNumMaxIterations(int numMaxIterations) {
 		this.numMaxIterations = numMaxIterations;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean getConvergence() {
+		return convergence;		
+	}
+
+	/** {@inheritDoc} */
+	public double getError() {
+		return this.error;
 	}
 	
 }

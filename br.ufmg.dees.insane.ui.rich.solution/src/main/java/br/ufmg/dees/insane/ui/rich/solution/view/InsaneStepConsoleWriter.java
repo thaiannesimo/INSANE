@@ -201,7 +201,35 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 				e.printStackTrace();
 			}
 
-		} else if (arg instanceof DynamicEquilibriumPath) {
+/*		} else if (arg instanceof DynamicNonLinearSolution) {
+			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
+			String nbLc = ((DynamicEquilibriumPath) arg).getLoadCombination().getLabel();
+
+			s = "";
+			if (cont == 0) {
+				s += bundle.getString("swNonLinearDynamicEqPath") + " \n\n";
+			}
+			
+			if (((DynamicNonLinearSolution) arg).getCurrentIteration() == 0) {
+				s += bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + nbLc;
+				s += "\t" + bundle.getString("swStep") + "-" + nbStep;
+				s += "\n";
+			}
+			
+			s += bundle.getString("swIteration") + "-" + String.valueOf(fmt2.format(((DynamicNonLinearSolution) arg).getCurrentIteration()));
+			s += "\t" + bundle.getString("swError") + "=" + String.valueOf(fmt.format(((DynamicNonLinearSolution) arg).getError()));
+			s += "\n";
+			
+			if (((DynamicNonLinearSolution) arg).getConvergence()) {
+				s += "*** " + bundle.getString("swConvergence") + " ***\n";
+				s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+			}
+			
+			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
+			this.textArea.append(s);
+			cont++;
+
+*/		} else if (arg instanceof DynamicEquilibriumPath) {
 			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
 			String nbLc = ((DynamicEquilibriumPath) arg).getLoadCombination().getLabel();
 

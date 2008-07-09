@@ -84,6 +84,7 @@ public class UiRichSolution extends ListResourceBundle {
 		{"swError", "ERROR"},
 		{"swConvergence", "CONVERGENCE"},
 		{"swDynamicEqPath", "Dynamic Equilibrium Path"},
+		{"swNonLinearDynamicEqPath", "Non-Linear Dynamic Equilibrium Path"},
 		{"swLoadComb", "Load Combination"},
 		{"swNo", "N\u00ba"},
 		{"swModalVibration", "Modal Vibration"},

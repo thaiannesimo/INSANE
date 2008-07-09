@@ -75,4 +75,15 @@ public interface DynamicNonLinearSolution {
 	 * @param numMaxIterations the numMaxIterations to set
 	 */
 	public void setNumMaxIterations(int numMaxIterations);
+	
+	/**
+	 * @return if convergence was reached
+	 */
+	public boolean getConvergence();
+	
+	/**
+	 * @return last iteration error
+	 */
+	public double getError();
+	
 }

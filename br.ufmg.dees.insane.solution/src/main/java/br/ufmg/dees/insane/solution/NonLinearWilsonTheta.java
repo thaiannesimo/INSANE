@@ -41,6 +41,8 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 	private double tolerance;
 	private int currentIteration = 0;
 	private int numMaxIterations = 0;
+	private boolean convergence = false;
+	private double error = 0.0;
 	
 	/** {@inheritDoc} */
 	@Override
@@ -129,7 +131,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 		while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
 			
 			//calculating dx
-			boolean convergence = false;
+			convergence = false;
 			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 			IVector p = new IVector(kTilde.getNumRow());
 			kTilde.lud(lu, p);
@@ -189,7 +191,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 			kTilde = new IMatrix(this.kTilde(deltaT));
 			
 			//calculating dx
-			boolean convergence = false;
+			convergence = false;
 			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 			IVector p = new IVector(kTilde.getNumRow());
 			kTilde.lud(lu, p);
@@ -243,6 +245,8 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 		aux1 = Math.sqrt(aux1);
 		aux2 = Math.sqrt(aux2);
 
+		this.error = aux1 / aux2;
+		
 		return (aux1 < (aux2 * this.getTolerance()));
 	}
 
@@ -280,6 +284,17 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 	@Override
 	public void setNumMaxIterations(int numMaxIterations) {
 		this.numMaxIterations = numMaxIterations;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean getConvergence() {
+		return convergence;		
+	}
+
+	/** {@inheritDoc} */
+	public double getError() {
+		return this.error;
 	}
 	
 }

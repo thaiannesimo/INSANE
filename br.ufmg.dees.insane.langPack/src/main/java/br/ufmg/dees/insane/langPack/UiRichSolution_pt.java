@@ -84,6 +84,7 @@ public class UiRichSolution_pt extends ListResourceBundle {
 		{"swError", "ERRO"},
 		{"swConvergence", "CONVERG\u00caNCIA"},
 		{"swDynamicEqPath", "Trajet\u00f3ria de Equil\u00edbrio Din\u00e2mica"},
+		{"swNonLinearDynamicEqPath", "Trajet\u00f3ria de Equil\u00edbrio Din\u00e2mica N\u00e3o-Linear"},
 		{"swLoadComb", "Combina\u00e7\u00e3o de Carga"},
 		{"swNo", "N\u00ba"},
 		{"swModalVibration", "Vibra\u00e7\u00e3o Modal"},
