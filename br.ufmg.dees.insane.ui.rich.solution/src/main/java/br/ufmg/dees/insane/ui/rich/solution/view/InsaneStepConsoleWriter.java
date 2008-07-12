@@ -229,7 +229,8 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 			this.textArea.append(s);
 			cont++;
 
-*/		} else if (arg instanceof DynamicEquilibriumPath) {
+*/		
+		} else if (arg instanceof DynamicEquilibriumPath) {
 			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
 			String nbLc = ((DynamicEquilibriumPath) arg).getLoadCombination().getLabel();
 
