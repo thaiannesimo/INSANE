@@ -211,6 +211,10 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 				s += bundle.getString("swNonLinearDynamicEqPath") + " \n\n";
 			}
 			
+			if (((DynamicEquilibriumPath) arg).getCurrentStep() == 0) {
+				s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+			}
+			
 			if (((DynamicNonLinearSolution) arg).getCurrentIteration() == 1) {
 				s += bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + nbLc;
 				s += "\t" + bundle.getString("swStep") + "-" + nbStep;

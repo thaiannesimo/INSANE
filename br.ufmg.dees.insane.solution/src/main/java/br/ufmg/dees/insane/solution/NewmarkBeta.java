@@ -94,12 +94,13 @@ public class NewmarkBeta extends DirectIntegration {
 
 			IVector aux = new IVector(this.getAssembler().getSizeOfXu());
 			this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
-			deltaX = new IVector(this.getAssembler().getSizeOfXu());
+			this.deltaX = new IVector(this.getAssembler().getSizeOfXu());
 			this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
 
 			//The first step is performed out of the "for" loop in order to initialize the acceleration
 			this.getTimeVector()[0] = 0.0;
 			this.getTimeVector()[1] = this.getTimeStepLength();
+			this.setCurrentStep(1);
 
 			this.getAssembler().initLoading();
 			this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
@@ -127,7 +128,6 @@ public class NewmarkBeta extends DirectIntegration {
 			
 			this.staticSolver();
 
-			this.setCurrentStep(1);
 			this.getAssembler().update();
 			this.hasChanged();
 			this.setChanged();
