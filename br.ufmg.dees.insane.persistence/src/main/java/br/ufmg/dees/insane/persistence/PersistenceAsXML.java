@@ -614,6 +614,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 				((DynamicNonLinearSolution) solution).setTolerance(Double.parseDouble(text));
 			}
 			
+			// Read "<ConvergenceType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ConvergenceType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((DynamicNonLinearSolution) solution).setConvType(Byte.parseByte(text));
+			}
+			
 			// Read "<DampingType ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "DampingType"));
 			if (!(xmlElement == null)) {
@@ -3005,7 +3012,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmNumMaxIterations = fac.createOMElement("NumMaxIterations", null);
 					elmNumMaxIterations.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getNumMaxIterations())));
 					elmSolution.addChild(elmNumMaxIterations);
-
+					
+					// Creating element "ConvergenceType"
+					OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", null);
+					elmConvergenceType.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getConvType())));
+					elmSolution.addChild(elmConvergenceType);
+					
 					// Creating element "Tolerance"
 					OMElement elmTolerance = fac.createOMElement("Tolerance", null);
 					elmTolerance.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getTolerance())));

@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
+import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -201,7 +202,7 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 				e.printStackTrace();
 			}
 
-/*		} else if (arg instanceof DynamicNonLinearSolution) {
+		} else if (arg instanceof DynamicNonLinearSolution) {
 			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
 			String nbLc = ((DynamicEquilibriumPath) arg).getLoadCombination().getLabel();
 
@@ -229,7 +230,6 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 			this.textArea.append(s);
 			cont++;
 
-*/		
 		} else if (arg instanceof DynamicEquilibriumPath) {
 			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
 			String nbLc = ((DynamicEquilibriumPath) arg).getLoadCombination().getLabel();

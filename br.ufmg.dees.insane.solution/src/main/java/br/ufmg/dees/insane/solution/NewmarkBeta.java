@@ -63,7 +63,7 @@ public class NewmarkBeta extends DirectIntegration {
 	public void execute() throws Exception {
 		if (this.getAssembler().getSizeOfXu() != 0) {
 
-			this.setCuu();
+			this.setCuu(this.getAssembler().getCuu());
 			this.setAuu(this.getAssembler().getAuu());
 			this.setCpu(this.getAssembler().getCpu());
 
@@ -265,13 +265,14 @@ public class NewmarkBeta extends DirectIntegration {
 
 	/**
 	 * Calculates the first acceleration of this solution.
+	 * @throws Exception An Exception can be thrown
 	 */
-	private void initialAcceleration() {
+	private void initialAcceleration() throws Exception {
 		IVector f = new IVector(getForces().getColumn(0));
 		IVector aux = new IVector(f.getSize());
 		aux.mul(this.getBuu(), this.getDerivedX());
 		f.sub(aux);
-		aux.mul(this.getCuu(), this.getX());
+		aux.mul(this.getAssembler().getCuu(), this.getX());
 		f.sub(aux);
 
 		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
@@ -280,17 +281,7 @@ public class NewmarkBeta extends DirectIntegration {
 		aux.ludBackSolve(lu, f, p);
 		this.setSecondDerivedX(new IVector(aux));
 	}
-	
-	/**
-	 * Sets the cuu matrix to be used in this analysis.<br>
-	 * cuu = assembler.getCuu() for linear analysis.<br>
-	 * cuu = assembler.getIncrementalCuu() for non-linear analysis.
-	 * @throws Exception Exception
-	 */
-	protected void setCuu() throws Exception {
-		this.setCuu(this.getAssembler().getCuu());
-	}
-	
+		
 	/**
 	 * @return the newmarkFactor
 	 */
@@ -347,6 +338,13 @@ public class NewmarkBeta extends DirectIntegration {
 		this.deltaX = deltaX;
 	}
 
+	/**
+	 * @param dx the vector to add
+	 */
+	public void addToDeltaX(IVector dx) {
+		this.deltaX.add(dx);
+	}
+	
 	/**
 	 * @return the qVector
 	 */

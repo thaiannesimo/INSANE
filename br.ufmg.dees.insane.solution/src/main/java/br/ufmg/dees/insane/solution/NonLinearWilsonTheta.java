@@ -41,6 +41,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 	private double tolerance;
 	private int currentIteration = 0;
 	private int numMaxIterations = 0;
+	private byte convType;
 	private boolean convergence = false;
 	private double error = 0.0;
 	
@@ -293,8 +294,21 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public double getError() {
 		return this.error;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public byte getConvType() {
+		return convType;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setConvType(byte convType) {
+		this.convType = convType;
 	}
 	
 }

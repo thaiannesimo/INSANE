@@ -35,7 +35,11 @@ public interface DynamicNonLinearSolution {
 
 	public static final String STANDARD_NEWTON_RAPHSON = "StandardNewtonRaphson";
 	public static final String MODIFIED_NEWTON_RAPHSON = "ModifiedNewtonRaphson";
-		
+	
+	public static final byte FORCE = 1;
+	public static final byte DISPLACEMENT = 2;
+	public static final byte BOTH = 3;
+	
 	/**
 	 * @return the iterationMethod
 	 */
@@ -85,5 +89,14 @@ public interface DynamicNonLinearSolution {
 	 * @return last iteration error
 	 */
 	public double getError();
-	
+
+	/**
+	 * @return the convType
+	 */
+	public byte getConvType();
+
+	/**
+	 * @param convType the convType to set
+	 */
+	public void setConvType(byte convType);
 }
