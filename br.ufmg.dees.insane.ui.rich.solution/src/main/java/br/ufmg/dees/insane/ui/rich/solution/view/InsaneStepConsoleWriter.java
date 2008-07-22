@@ -211,17 +211,19 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 				s += bundle.getString("swNonLinearDynamicEqPath") + " \n\n";
 			}
 			
-			if (((DynamicNonLinearSolution) arg).getCurrentIteration() == 0) {
+			if (((DynamicNonLinearSolution) arg).getCurrentIteration() == 1) {
 				s += bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + nbLc;
 				s += "\t" + bundle.getString("swStep") + "-" + nbStep;
 				s += "\n";
 			}
 			
-			s += bundle.getString("swIteration") + "-" + String.valueOf(fmt2.format(((DynamicNonLinearSolution) arg).getCurrentIteration()));
-			s += "\t" + bundle.getString("swError") + "=" + String.valueOf(fmt.format(((DynamicNonLinearSolution) arg).getError()));
-			s += "\n";
+			if (((DynamicNonLinearSolution) arg).getCurrentIteration() != 0) {
+				s += bundle.getString("swIteration") + "-" + String.valueOf(fmt2.format(((DynamicNonLinearSolution) arg).getCurrentIteration()));
+				s += "\t" + bundle.getString("swError") + "=" + String.valueOf(fmt.format(((DynamicNonLinearSolution) arg).getError()));
+				s += "\n";
+			}
 			
-			if (((DynamicNonLinearSolution) arg).getConvergence()) {
+			if (((DynamicNonLinearSolution) arg).getConvergence() && ((DynamicNonLinearSolution) arg).getCurrentIteration() == 0) {
 				s += "*** " + bundle.getString("swConvergence") + " ***\n";
 				s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 			}

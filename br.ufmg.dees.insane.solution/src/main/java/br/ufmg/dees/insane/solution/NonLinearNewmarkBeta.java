@@ -50,8 +50,8 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 	@Override
 	protected void kinematicSolver() throws Exception {
 		double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
-		this.qVector(deltaT);		//initializes the Q vector
-		this.rVector(deltaT);		//initializes the R vector
+//		this.qVector(deltaT);		//initializes the Q vector
+//		this.rVector(deltaT);		//initializes the R vector
 
 		if (iterationMethod.equals(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON)) {
 			this.standardNewtonRaphsonSolver(deltaT);
@@ -118,7 +118,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 
 			fs1 = new IVector(fs0);
 			IVector faux = new IVector(fs0.getSize());
-			faux.mul(cuut, dx);
+			faux.mul(this.getCuut(), dx);
 			fs1.add(faux);
 			dF.set(fs1);
 			dF.sub(fs0);
@@ -143,7 +143,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 			fs0 = new IVector(fs1);
 
 			if (convergence) {
-				System.out.println("Iteracoes: " + this.getCurrentIteration());
+				//System.out.println("Iteracoes: " + this.getCurrentIteration());
 				this.setCurrentIteration(0);
 				return;
 			} else {
@@ -223,7 +223,7 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 			fs0 = new IVector(fs1);
 
 			if (convergence) {
-				System.out.println("Iteracoes: " + this.getCurrentIteration());
+				//System.out.println("Iteracoes: " + this.getCurrentIteration());
 				this.setCurrentIteration(0);
 				return;
 			} else {
