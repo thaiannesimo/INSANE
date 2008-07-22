@@ -41,6 +41,15 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 public abstract class AnalysisModel implements Serializable {
 
+	/**
+	 * Returns the IVector containing dual internal variables of the point.
+	 * @param s The IVector containing dual internal variables of the point.
+	 * @return The IVector containing deviatoric dual internal variables of the point.
+	 */
+	public IVector getDeviatoricDualInternalVariable(IVector s) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	/** 
 	 * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
 	 * @param d The matrix containing local derivates of shape functions.
@@ -692,4 +701,6 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix getPMatrix() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	
 }

@@ -89,12 +89,6 @@ public abstract class Plane extends AnalysisModel {
 		return e;
 	}
 	
-	/**
-	 * completar.
-	 * @param s completar
-	 * @return completar
-	 */
-	public abstract IVector getDeviatoricDualInternalVariable(IVector s);
 
 	/**
 	 * completar.

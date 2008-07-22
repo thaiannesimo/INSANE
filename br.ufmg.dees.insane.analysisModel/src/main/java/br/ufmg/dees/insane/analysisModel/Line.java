@@ -211,5 +211,39 @@ public abstract class Line extends AnalysisModel {
 	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getDeviatoricDualInternalVariable(IVector s) {
+		IVector deviatoric = new IVector(1);
+		double p = s.getElement(0) / 3.0;
+		deviatoric.setElement(0, s.getElement(0) - p);		
+		return deviatoric;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public double getJ2(IVector s) {
+		IVector dev = this.getDeviatoricDualInternalVariable(s);
+		double j2  = (dev.getElement(0) * dev.getElement(0)) / 2.0;
+		return j2;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getdJ2dSIG(IVector s) {
+		IVector derivate = new IVector(2);
+		derivate.setElement(0, (4.0 * s.getElement(0)) / 9.0);
+		return derivate;
+	} 
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
+		IMatrix tensor = new IMatrix(1, 1);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		return tensor;
+	}
 			
 }
