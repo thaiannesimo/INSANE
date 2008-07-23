@@ -215,9 +215,11 @@ public abstract class Line extends AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getDeviatoricDualInternalVariable(IVector s) {
-		IVector deviatoric = new IVector(1);
+		IVector deviatoric = new IVector(3);
 		double p = s.getElement(0) / 3.0;
 		deviatoric.setElement(0, s.getElement(0) - p);		
+		deviatoric.setElement(1, -p);
+		deviatoric.setElement(2, -p);
 		return deviatoric;
 	}
 	
@@ -225,24 +227,32 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public double getJ2(IVector s) {
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
-		double j2  = (dev.getElement(0) * dev.getElement(0)) / 2.0;
+		double j2  = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(2) * dev.getElement(2)) / 2.0;
 		return j2;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getdJ2dSIG(IVector s) {
-		IVector derivate = new IVector(2);
-		derivate.setElement(0, (4.0 * s.getElement(0)) / 9.0);
+		IVector derivate = new IVector(1);
+		derivate.setElement(0, (2.0 * s.getElement(0)) / 3.0);
 		return derivate;
 	} 
 	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
-		IMatrix tensor = new IMatrix(1, 1);
+		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
+		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reducedMatrix(IMatrix a) {
+		IMatrix tensor = new IMatrix(1, 1);
+		tensor.setElement(0, 0, a.getElement(0, 0));
 		return tensor;
 	}
 			
