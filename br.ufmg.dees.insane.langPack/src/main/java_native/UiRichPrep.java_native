@@ -38,6 +38,7 @@ import java.util.ListResourceBundle;
 public class UiRichPrep extends ListResourceBundle {
 
 	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
@@ -969,10 +970,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg104", "Parameters"},
 		
 		{"dlgSolution_msg301", "This Solution Type is not possible" 
-			               + "\nto the chosen Analysis Model."},
+								+ "\nto the chosen Analysis Model."},
 			               
-	    {"dlgSolution_msg302", "The solution is possible." +
-                             "\nVerify parameters to define."},
+	    {"dlgSolution_msg302", "The solution is possible."
+			            	   + "\nVerify parameters to define."},
                              
         {"dlgSolution_msg303", "The combination [ "}, 
         {"dlgSolution_msg304", " ] has not incremental load."},
@@ -1326,8 +1327,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "Number of elements"},
 		{"cmdMakeRegion_msg7", "Linear divisor"},
 		{"cmdMakeRegion_msg8", "Image"},
-		{"cmdMakeRegion_msg9", "The mesh has been generated!" +
-        					 "\nThe selected object isn't a region."},
+		{"cmdMakeRegion_msg9", "The mesh has been generated!" 
+								+ "\nThe selected object isn't a region."},
 		
 		
 		// Check Model

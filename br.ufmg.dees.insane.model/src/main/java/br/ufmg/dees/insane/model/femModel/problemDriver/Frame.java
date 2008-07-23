@@ -92,19 +92,18 @@ public class Frame extends SolidMech {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getF(Element e) throws Exception {
-		IMatrix k = this.getC((FrameElement) e);
+		IMatrix k = this.getC(e);
 		IVector d = ((FrameElement) e).getCartesianNodalDisplacementsVector();
-		IVector feq = this.getE((FrameElement) e);
+		IVector feq = this.getE(e);
 		IVector p = new IVector(((FrameElement) e).getNumberOfDegreesOfFreedom());
 		p.mul(k, d);
-		feq.scale(-1.0);
-		p.add(feq);
+		p.sub(feq);
 		return p;
 	}
 
 	/** {@inheritDoc} */
 	public IVector getLocalF(Element e) throws Exception {	
-		IVector p = this.getF((FrameElement) e);
+		IVector p = this.getF(e);
 		return this.toOriginalLocal((FrameElement) e, p);
 	}
 	
@@ -468,8 +467,7 @@ public class Frame extends SolidMech {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		return this.getC(e);
 	}
 
 	/** {@inheritDoc} */

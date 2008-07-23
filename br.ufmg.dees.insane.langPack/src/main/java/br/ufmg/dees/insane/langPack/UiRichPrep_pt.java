@@ -38,6 +38,7 @@ import java.util.ListResourceBundle;
 public class UiRichPrep_pt extends ListResourceBundle {
 	
 	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
@@ -975,8 +976,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSolution_msg301", "Esse Tipo de Solu\u00e7\u00e3o n\u00e3o \u00e9 poss\u00edvel" 
             + "\npara o Modelo de An\u00e1lise adotado."},
             
-        {"dlgSolution_msg302", "A solu\u00e7\u00e3o \u00e9 poss\u00edvel." +
-        		             "\nVerifique parametros a definir."},   
+        {"dlgSolution_msg302", "A solu\u00e7\u00e3o \u00e9 poss\u00edvel." 
+            	+ "\nVerifique parametros a definir."},   
         		             
        {"dlgSolution_msg303", "A combina\u00e7\u00e3o [ "}, 
        {"dlgSolution_msg304", " ] n\u00e3o possui carregamento incremental."}, 
@@ -1338,8 +1339,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "N\u00famero de elementos"},
 		{"cmdMakeRegion_msg7", "Divisor linear"},
 		{"cmdMakeRegion_msg8", "Imagem"},
-		{"cmdMakeRegion_msg9", "A malha j\u00e1 foi gerada!" +
-				             "\nO objeto selecionado n\u00e3o \u00e9 uma regi\u00e3o."},
+		{"cmdMakeRegion_msg9", "A malha j\u00e1 foi gerada!" 
+			+ "\nO objeto selecionado n\u00e3o \u00e9 uma regi\u00e3o."},
 		
 		// Check Model
 		{"cmdCheckModel_msg1", "\nVerificando os dados do modelo:"},
