@@ -192,28 +192,11 @@ public abstract class PlaneShell extends AnalysisModel {
 		int contF = 0;
 		for (int i = 0; i < c.getNumRow(); i++) {
 			bm.copySubMatrix(0, contM, bm.getNumRow(), numberOfMembraneDOF, 0, contM + contF, b);
-			//bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(), numberOfMembraneDOF + contF, b);
 			bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(), numberOfMembraneDOF + contM + contF, b);
 
 			contM = contM + numberOfMembraneDOF;
 			contF = contF + numberOfPlateDOF;
 		}
-
-		return b;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-
-		IMatrix bm = this.getPlaneAnalysisModel().getInternalVariablesOperator(d, d2, n, c);
-		IMatrix bf = this.getPlateAnalysisModel().getInternalVariablesOperator(d, d2, n, c);
-
-		IMatrix b = new IMatrix(bm.getNumRow() + bf.getNumRow(), bm.getNumCol());
-		b.setZero();
-
-		bm.copySubMatrix(0, 0, bm.getNumRow(), bm.getNumCol(), 0, 0, b);
-		bf.copySubMatrix(0, 0, bf.getNumRow(), bf.getNumCol(), bm.getNumRow(), 0, b);
 
 		return b;
 	}
