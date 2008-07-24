@@ -58,6 +58,8 @@ public class NewmarkBeta extends DirectIntegration {
 	/**The R vector of the direct integration solution.*/
 	private IVector rVector;
 	
+	protected IVector fs0; //used in non-linear analysis
+	
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
@@ -97,6 +99,8 @@ public class NewmarkBeta extends DirectIntegration {
 			this.deltaX = new IVector(this.getAssembler().getSizeOfXu());
 			this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
 
+			this.fs0 = new IVector(this.getAssembler().getSizeOfXu());
+			
 			//The first step is performed out of the "for" loop in order to initialize the acceleration
 			this.getTimeVector()[0] = 0.0;
 			this.getTimeVector()[1] = this.getTimeStepLength();
