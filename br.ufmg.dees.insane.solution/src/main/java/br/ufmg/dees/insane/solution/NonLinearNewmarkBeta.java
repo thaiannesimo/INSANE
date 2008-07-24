@@ -46,60 +46,31 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 	private double error = 0.0;
 	private IMatrix cuut;
 
-	private IVector fi0;
-	private IVector fi;
-	
-	private IVector displacements;
-	private IVector velocities;
-	private IVector accelerations;
-	
-	private double a0 = 0;
-	private double a1 = 0;
-	private double a2 = 0;
-	private double a3 = 0;
-	private double a4 = 0;
-	private double a5 = 0;
-	/*
-	private double a6 = 0;
-	private double a7 = 0;
-	private double a8 = 0;
-	private double a9 = 0;
-	private double a10 = 0;
-	*/
-	
 	/** {@inheritDoc} */
 	@Override
 	protected void kinematicSolver() throws Exception {
-		
 		double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
-		a0 = 1.0 / this.getNewmarkFactor() / deltaT / deltaT;
-		a1 = this.getNumericalDampingFactor() / this.getNewmarkFactor() / deltaT;
-		a2 = 1.0 / this.getNewmarkFactor() / deltaT;
-		a3 = 0.5 / this.getNewmarkFactor() / deltaT - 1;
-		a4 = this.getNumericalDampingFactor() / this.getNewmarkFactor() - 1;
-		a5 = 0.5 * deltaT * (this.getNumericalDampingFactor() / this.getNewmarkFactor() - 2);
-		/*
-		a6 = a0;
-		a7 = -a2;
-		a8 = -a3;
-		a9 = deltaT * (1 - this.getNumericalDampingFactor());
-		a10 = deltaT * this.getNumericalDampingFactor();
-		*/
-		
+		this.qVector(deltaT);		//initializes the Q vector
+		this.rVector(deltaT);		//initializes the R vector
+
 		if (iterationMethod.equals(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON)) {
 			this.standardNewtonRaphsonSolver(deltaT);
 		} else if (iterationMethod.equals(DynamicNonLinearSolution.MODIFIED_NEWTON_RAPHSON)) {
 			this.modifiedNewtonRaphsonSolver(deltaT);
 		}
-		
-	}
 
-	/**
-	 * Solves the problem for displacements, using the standard Newton-Raphson scheme.
-	 * @param deltaT the time interval of each time step
-	 * @throws Exception An Exception can be thrown
-	 */
-	private void standardNewtonRaphsonSolver(double deltaT) throws Exception {
+		IVector deltaVelocities = new IVector(this.getDeltaX());
+		deltaVelocities.scale(this.getNumericalDampingFactor() / this.getNewmarkFactor() / deltaT);
+		deltaVelocities.sub(this.getRVector());
+
+		IVector deltaAccelerations = new IVector(this.getDeltaX());
+		deltaAccelerations.scale(1 / this.getNewmarkFactor() / deltaT / deltaT);
+		deltaAccelerations.sub(this.getQVector());
+
+		this.getX().add(this.getDeltaX());
+		this.getDerivedX().add(deltaVelocities);
+		this.getSecondDerivedX().add(deltaAccelerations);
+		
 	}
 
 	/**
@@ -108,68 +79,154 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 	 * @throws Exception An Exception can be thrown
 	 */
 	private void modifiedNewtonRaphsonSolver(double deltaT) throws Exception {
-
-		this.setCuut(this.getAssembler().getIncrementalCuu());
-		IMatrix kTilde;
+		this.setCuut(this.getAssembler().getIncrementalCuu());	//initializes the cuut matrix
+		this.updateDampingMatrix();								//updates damping matrix
+		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));		//initializes the kTilde matrix
+		this.qVector(deltaT);									//initializes the Q vector
+		this.rVector(deltaT);									//initializes the R vector
+//		IMatrix kTilde;
 		this.getDeltaX().zero();
-		this.fi0 = this.getAssembler().getFp();
+		IVector deltaF = new IVector(getForces().getColumn(1));
+		deltaF.sub(getForces().getColumn(0));
+		IVector dR1 = this.deltaFTilde(deltaF, deltaT);
+
+		IVector dF = new IVector(dR1.getSize());
+		//IVector fs0 = new IVector(dR1.getSize());
+		IVector fs1 = new IVector(dR1.getSize());
+
+		IVector dR2 = new IVector(dR1.getSize());
+
+		IVector dx = new IVector(dR1.getSize());
 		this.setCurrentIteration(1);
 
-		kTilde = this.kTilde(deltaT);
-		IVector fTilde = this.fTilde(deltaT);
-		
-		IVector dx = new IVector(this.getDeltaX().getSize());
-		fi = new IVector(this.getDeltaX().getSize());
-		
-		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-		IVector p = new IVector(kTilde.getNumRow());
-		kTilde.lud(lu, p);
-		this.getDeltaX().ludBackSolve(lu, fTilde, p);
-		
 		//perfoming iterations
 		while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
-			
-			this.updateStateVariables(deltaT);
-			
-			IVector dfi = new IVector(fi0.getSize());
-			dfi.mul(cuut, this.getDeltaX());
-			fi.add(fi0, dfi);
-			
-			fTilde = new IVector(this.getForces().getColumn(1));
-			IVector auxVec = new IVector(fTilde.getSize());
-			auxVec.mul(this.getAuu(), this.getSecondDerivedX());
-			fTilde.sub(auxVec);
-			auxVec.mul(this.getBuu(), this.getDerivedX());
-			fTilde.sub(auxVec);
-			fTilde.sub(fi);
-			
-			lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-			p = new IVector(kTilde.getNumRow());
+
+			//this.setCuut(this.getAssembler().getIncrementalCuu());	//updates de cuut matrix
+			//this.updateDampingMatrix();								//updates damping matrix
+//			kTilde = new IMatrix(this.kTilde(deltaT));				//updates de kTilde matrix
+//			this.qVector(deltaT);									//updates the Q vector
+//			this.rVector(deltaT);									//updates the R vector
+
+			//calculating dx
+			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
+			IVector p = new IVector(kTilde.getNumRow());
 			kTilde.lud(lu, p);
-			dx.ludBackSolve(lu, fTilde, p);
-			
+			dx.ludBackSolve(lu, dR1, p);
 			this.getDeltaX().add(dx);
+			//this.updateStateVariables(deltaT);
+
+			fs1 = new IVector(fs0);
+			IVector faux = new IVector(fs0.getSize());
+			faux.mul(cuut, dx);
+			fs1.add(faux);
+			dF.set(fs1);
+			dF.sub(fs0);
+			IMatrix kaux = new IMatrix(kTilde);
+			kaux.sub(this.getCuut());
+			dF.add(kaux.mul(dx));
+			dR2.sub(dR1, dF);
 			
 			if (convType == DynamicNonLinearSolution.FORCE) {
-				//convergence = this.checkConvergence(dR2, dF);
+				//convergence = this.checkConvergence(dR2, dR1);
+				convergence = this.checkConvergence(dR2, dF);
 			} else if (convType == DynamicNonLinearSolution.DISPLACEMENT) {
-				IVector xTotal = new IVector(this.getDeltaX());
-				xTotal.add(this.getX());
-				convergence = this.checkConvergence(this.getDeltaX(), xTotal);
+				convergence = this.checkConvergence(dx, this.getDeltaX());
 			} else if (convType == DynamicNonLinearSolution.BOTH) {
-				//convergence = this.checkConvergence(dR2, dR1) && this.checkConvergence(dx, this.getDeltaX());
+				convergence = this.checkConvergence(dR2, dR1) && this.checkConvergence(dx, this.getDeltaX());
 			}
 
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers(this);
 
+			dR1 = new IVector(dR2);
+			fs0 = new IVector(fs1);
+
 			if (convergence) {
-				//System.out.println("Iteracoes: " + this.getCurrentIteration());
-				fi0.add(fi);
-				this.setX(displacements);
-				this.setDerivedX(velocities);
-				this.setSecondDerivedX(accelerations);
+				System.out.println("Iteracoes: " + this.getCurrentIteration());
+				this.setCurrentIteration(0);
+				return;
+			} else {
+				this.setCurrentIteration(this.getCurrentIteration() + 1);
+			}
+		}
+	}
+
+	/**
+	 * Solves the problem for displacements, using the standard Newton-Raphson scheme.
+	 * @param deltaT the time interval of each time step
+	 * @throws Exception An Exception can be thrown
+	 */
+	private void standardNewtonRaphsonSolver(double deltaT) throws Exception {
+
+		this.setCuut(this.getAssembler().getIncrementalCuu());	//initializes the cuut matrix
+//		this.updateDampingMatrix();								//updates damping matrix
+//		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));		//initializes the kTilde matrix
+		this.qVector(deltaT);									//initializes the Q vector
+		this.rVector(deltaT);									//initializes the R vector
+		IMatrix kTilde;
+		this.getDeltaX().zero();
+		IVector deltaF = new IVector(getForces().getColumn(1));
+		deltaF.sub(getForces().getColumn(0));
+		IVector dR1 = this.deltaFTilde(deltaF, deltaT);
+
+		IVector dF = new IVector(dR1.getSize());
+		//IVector fs0 = new IVector(dR1.getSize());
+		IVector fs1 = new IVector(dR1.getSize());
+
+		IVector dR2 = new IVector(dR1.getSize());
+
+		IVector dx = new IVector(dR1.getSize());
+		this.setCurrentIteration(1);
+
+		//perfoming iterations
+		while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
+
+			this.setCuut(this.getAssembler().getIncrementalCuu());	//updates de cuut matrix
+			this.updateDampingMatrix();								//updates damping matrix
+			kTilde = new IMatrix(this.kTilde(deltaT));				//updates de kTilde matrix
+			this.qVector(deltaT);									//updates the Q vector
+			this.rVector(deltaT);									//updates the R vector
+
+			//calculating dx
+			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
+			IVector p = new IVector(kTilde.getNumRow());
+			kTilde.lud(lu, p);
+			dx.ludBackSolve(lu, dR1, p);
+			this.getDeltaX().add(dx);
+			//this.updateStateVariables(deltaT);
+
+			fs1 = new IVector(fs0);
+			IVector faux = new IVector(fs0.getSize());
+			faux.mul(cuut, dx);
+			fs1.add(faux);
+			dF.set(fs1);
+			dF.sub(fs0);
+			IMatrix kaux = new IMatrix(kTilde);
+			kaux.sub(this.getCuut());
+			dF.add(kaux.mul(dx));
+			dR2.sub(dR1, dF);
+			
+			if (convType == DynamicNonLinearSolution.FORCE) {
+				//convergence = this.checkConvergence(dR2, this.getForces().getColumn(1));
+				//convergence = this.checkConvergence(dR2, dR1);
+				convergence = this.checkConvergence(dR2, dF);
+			} else if (convType == DynamicNonLinearSolution.DISPLACEMENT) {
+				convergence = this.checkConvergence(dx, this.getDeltaX());
+			} else if (convType == DynamicNonLinearSolution.BOTH) {
+				convergence = this.checkConvergence(dR2, dR1) && this.checkConvergence(dx, this.getDeltaX());
+			}
+
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers(this);
+
+			dR1 = new IVector(dR2);
+			fs0 = new IVector(fs1);
+
+			if (convergence) {
+				System.out.println("Iteracoes: " + this.getCurrentIteration());
 				this.setCurrentIteration(0);
 				return;
 			} else {
@@ -214,73 +271,51 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 		IMatrix kTilde = new IMatrix(this.getCuut());
 		kTilde.scale(1 + this.getHilberFactor());
 		IMatrix aux = new IMatrix(this.getAuu());
-		aux.scale(a0);
+		aux.scale(1 / this.getNewmarkFactor() / deltaT / deltaT);
 		kTilde.add(aux);
 		aux = new IMatrix(this.getBuu());
-		aux.scale(a1);
+		aux.scale(this.getNumericalDampingFactor() / this.getNewmarkFactor() / deltaT);
 		kTilde.add(aux);
 		return kTilde;
 	}
 
 	/** {@inheritDoc} */
-	protected IVector fTilde(double deltaT) {
-		IVector fTilde = new IVector(this.getForces().getColumn(1));
-		
-		IVector auxVec1 = new IVector(this.getDerivedX());
-		auxVec1.scale(a2);
-		IVector auxVec2 = new IVector(this.getSecondDerivedX());
-		auxVec2.scale(a3);
-		IVector auxVec3 = new IVector(fTilde.getSize());
-		auxVec3.add(auxVec1, auxVec2);
-		auxVec3.mul(this.getAuu(), auxVec3);
-		fTilde.add(auxVec3);
-		
-		auxVec1 = new IVector(this.getDerivedX());
-		auxVec1.scale(a4);
-		auxVec2 = new IVector(this.getSecondDerivedX());
-		auxVec2.scale(a5);
-		auxVec3.add(auxVec1, auxVec2);
-		auxVec3.mul(this.getBuu(), auxVec3);
-		fTilde.add(auxVec3);
-		
-		fTilde.sub(fi0);
-		
-		return fTilde;
+	@Override
+	protected IVector deltaFTilde(IVector deltaF, double deltaT) {
+		IVector aux = new IVector(deltaF.getSize()); 
+		IVector deltaFTilde = new IVector(deltaF);
+		aux.mul(this.getAuu(), this.getQVector());
+		deltaFTilde.add(aux);
+		aux.mul(this.getBuu(), this.getRVector());
+		deltaFTilde.add(aux);
+		this.getDeltaX().scale(this.getHilberFactor());
+		aux.mul(this.getCuut(), this.getDeltaX());
+		deltaFTilde.add(aux);
+		return deltaFTilde;
 	}
 
 	/**
 	 * Updates the state variables.
 	 * @param deltaT The time interval of this time step
 	 */
-	private void updateStateVariables(double deltaT) {
-		IVector auxVec1;
-		
-		velocities = new IVector(this.getDeltaX());
-		velocities.scale(a0);
-		auxVec1 = new IVector(this.getDerivedX());
-		auxVec1.scale(a2);
-		velocities.sub(auxVec1);
-		auxVec1 = new IVector(this.getSecondDerivedX());
-		auxVec1.scale(a3);
-		velocities.sub(auxVec1);
-		
-		accelerations = new IVector(this.getDeltaX());
-		accelerations.scale(a1);
-		auxVec1 = new IVector(this.getDerivedX());
-		auxVec1.scale(a4);
-		accelerations.sub(auxVec1);
-		auxVec1 = new IVector(this.getSecondDerivedX());
-		auxVec1.scale(a5);
-		accelerations.sub(auxVec1);
-		
-		displacements = new IVector(this.getDeltaX());
-		displacements.add(this.getX()); 
+/*	private void updateStateVariables(double deltaT) {
+		IVector deltaVelocities = new IVector(this.getDeltaX());
+		deltaVelocities.scale(this.getNumericalDampingFactor() / this.getNewmarkFactor() / deltaT);
+		deltaVelocities.sub(this.getRVector());
+
+		IVector deltaAccelerations = new IVector(this.getDeltaX());
+		deltaAccelerations.scale(1 / this.getNewmarkFactor() / deltaT / deltaT);
+		deltaAccelerations.sub(this.getQVector());
+
+		this.getX().add(this.getDeltaX());
+		this.getDerivedX().add(deltaVelocities);
+		this.getSecondDerivedX().add(deltaAccelerations);
 	}
+*/
 	
 	/**
 	 * Updates damping matrix.
 	 */
-	/*
 	private void updateDampingMatrix() {
 		if (this.getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
 			IMatrix aux = new IMatrix(this.getAuu());
@@ -291,7 +326,6 @@ public class NonLinearNewmarkBeta extends NewmarkBeta implements DynamicNonLinea
 			this.setBuu(aux);
 		}
 	}
-	*/
 	
 	/** {@inheritDoc} */
 	@Override
