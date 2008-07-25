@@ -42,16 +42,16 @@ public class WilsonTheta extends DirectIntegration {
 
 	/**The theta factor of this solution.*/
 	private double thetaFactor;
-	
+
 	/**The displacement variation of previous integration step of this solution.*/
 	private IVector deltaX;
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
 		if (this.getAssembler().getSizeOfXu() != 0) {
-			
-			this.setCuu();
+
+			this.setCuu(this.getAssembler().getCuu());
 			this.setAuu(this.getAssembler().getAuu());
 			this.setCpu(this.getAssembler().getCpu());
 
@@ -101,18 +101,18 @@ public class WilsonTheta extends DirectIntegration {
 			aux.add(this.getAssembler().getEp());
 			aux.add(this.getPrescribedStateVarEqForces());
 			this.getForces().setColumn(1, aux);
-			
+
 			this.setX(this.getAssembler().getXu());
 			this.setDerivedX(this.getAssembler().getDerivedXu());
 			//initializes the acceleration in the first step only
 			this.initialAcceleration();
-			
+
 			this.kinematicSolver();
 
 			this.getAssembler().setXu(this.getX());
 			this.getAssembler().setDerivedXu(this.getDerivedX());
 			this.getAssembler().setSecondDerivedXu(this.getSecondDerivedX());
-			
+
 			this.staticSolver();
 
 			this.setCurrentStep(1);
@@ -122,7 +122,7 @@ public class WilsonTheta extends DirectIntegration {
 			this.notifyObservers(this);
 			//End of the first integration step
 
-			for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1))	{
+			for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1)) {
 				this.getTimeVector()[0] = this.getTimeVector()[1];
 				this.getTimeVector()[1] = this.getCurrentStep() * this.getTimeStepLength();
 
@@ -162,7 +162,7 @@ public class WilsonTheta extends DirectIntegration {
 
 	/** 
 	 * Solves the kinematic problems of the driver.
-	 * @throws Exception An Exception can be thrown.
+	 * @throws Exception An Exception can be thrown
 	 */
 	protected void kinematicSolver() throws Exception {
 		IVector deltaF = new IVector(this.getForces().getColumn(1));
@@ -176,7 +176,7 @@ public class WilsonTheta extends DirectIntegration {
 		IVector p = new IVector(kTilde.getNumRow());
 		kTilde.lud(lu, p);
 		deltaX.ludBackSolve(lu, deltaFTilde, p);
-		
+
 		IVector deltaAccelerations = new IVector(deltaX);
 		deltaAccelerations.scale(6.0 / (thetaDeltaT * thetaDeltaT));
 		IVector aux = new IVector(deltaF.getSize());
@@ -185,13 +185,13 @@ public class WilsonTheta extends DirectIntegration {
 		aux.scale(3.0, this.getSecondDerivedX());
 		deltaAccelerations.sub(aux);
 		deltaAccelerations.scale(1.0 / thetaFactor);
-		
+
 		IVector deltaVelocities = new IVector(deltaAccelerations);
 		deltaVelocities.scale(0.5 * deltaT);
 		aux = new IVector(this.getSecondDerivedX());
 		aux.scale(deltaT);
 		deltaVelocities.add(aux);
-		
+
 		IVector deltaDisplacements = new IVector(deltaAccelerations);
 		deltaDisplacements.scale((deltaT * deltaT) / 6.0);
 		aux = new IVector(this.getSecondDerivedX());
@@ -200,13 +200,13 @@ public class WilsonTheta extends DirectIntegration {
 		aux = new IVector(this.getDerivedX());
 		aux.scale(deltaT);
 		deltaDisplacements.add(aux);
-		
+
 		this.getSecondDerivedX().add(deltaAccelerations);
 		this.getDerivedX().add(deltaVelocities);
 		this.getX().add(deltaDisplacements);
-		
+
 	}
-	
+
 	/**
 	 * Returns the deltaF~ vector of this solution.
 	 * @param deltaF the force variation within the current time step.
@@ -219,19 +219,19 @@ public class WilsonTheta extends DirectIntegration {
 		IVector aux = new IVector(deltaF.getSize());
 		IMatrix aux1 = new IMatrix(deltaF.getSize(), deltaF.getSize());
 		IMatrix aux2 = new IMatrix(deltaF.getSize(), deltaF.getSize());
-		
+
 		aux1.scale(6.0 / thetaDeltaT, this.getAuu());
 		aux2.scale(3.0, this.getBuu());
 		aux1.add(aux2);
 		aux.mul(aux1, this.getDerivedX());
 		deltaFTilde.add(aux);
-		
+
 		aux1.scale(3.0, this.getAuu());
 		aux2.scale(0.5 * thetaDeltaT, this.getBuu());
 		aux1.add(aux2);
 		aux.mul(aux1, this.getSecondDerivedX());
 		deltaFTilde.add(aux);
-		
+
 		return deltaFTilde;
 	}
 
@@ -261,7 +261,7 @@ public class WilsonTheta extends DirectIntegration {
 		f.sub(aux);
 		aux.mul(this.getCuu(), this.getX());
 		f.sub(aux);
-		
+
 		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
 		IVector p = new IVector(this.getAuu().getNumRow());
 		this.getAuu().lud(lu, p);
@@ -269,16 +269,6 @@ public class WilsonTheta extends DirectIntegration {
 		this.setSecondDerivedX(new IVector(aux));
 	}
 
-	/**
-	 * Sets the cuu matrix to be used in this analysis.<br>
-	 * cuu = assembler.getCuu() for linear analysis.<br>
-	 * cuu = assembler.getIncrementalCuu() for non-linear analysis.
-	 * @throws Exception Exception
-	 */
-	protected void setCuu() throws Exception {
-		this.setCuu(this.getAssembler().getCuu());
-	}
-	
 	/**
 	 * @return the theta factor.
 	 */
@@ -306,5 +296,5 @@ public class WilsonTheta extends DirectIntegration {
 	public void setDeltaX(IVector deltaX) {
 		this.deltaX = deltaX;
 	}
-	
+
 }

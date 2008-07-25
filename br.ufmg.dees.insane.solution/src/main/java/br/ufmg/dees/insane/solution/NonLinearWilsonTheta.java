@@ -44,39 +44,25 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 	private byte convType;
 	private boolean convergence = false;
 	private double error = 0.0;
-	
-	/** {@inheritDoc} */
-	@Override
-	protected void setCuu() throws Exception {
-		this.setCuu(this.getAssembler().getIncrementalCuu());
-	}
+	private IMatrix cuut;
 	
 	/** {@inheritDoc} */
 	@Override
 	protected void kinematicSolver() throws Exception {
-		IVector deltaF = new IVector(this.getForces().getColumn(1));
-		deltaF.sub(this.getForces().getColumn(0));
 		double deltaT = (this.getTimeVector()[1] - this.getTimeVector()[0]);
 		double thetaDeltaT = this.getThetaFactor() * deltaT;
-		/*
-		IMatrix kTilde = new IMatrix(this.kTilde(thetaDeltaT));
-		IVector deltaFTilde = this.deltaFTilde(deltaF, thetaDeltaT);
-		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-		IVector p = new IVector(kTilde.getNumRow());
-		kTilde.lud(lu, p);
-		deltaX.ludBackSolve(lu, deltaFTilde, p);
-		*/
+		
 		if (iterationMethod.equals(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON)) {
-			this.standardNewtonRaphsonSolver(deltaT);
+			this.standardNewtonRaphsonSolver(thetaDeltaT);
 		} else if (iterationMethod.equals(DynamicNonLinearSolution.MODIFIED_NEWTON_RAPHSON)) {
-			this.modifiedNewtonRaphsonSolver(deltaT);
+			this.modifiedNewtonRaphsonSolver(thetaDeltaT);
 		} else {
 			throw new Exception("Invalid iteration method.");
 		}
 		
 		IVector deltaAccelerations = new IVector(this.getDeltaX());
 		deltaAccelerations.scale(6.0 / (thetaDeltaT * thetaDeltaT));
-		IVector aux = new IVector(deltaF.getSize());
+		IVector aux = new IVector(this.getDeltaX().getSize());
 		aux.scale(6.0 / thetaDeltaT, this.getDerivedX());
 		deltaAccelerations.sub(aux);
 		aux.scale(3.0, this.getSecondDerivedX());
@@ -106,26 +92,22 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 
 	/**
 	 * Solves the problem for displacements, using the modified Newton-Raphson scheme.
-	 * @param deltaT the time interval of each time step
+	 * @param thetaDeltaT the time interval of each time step multiplied by theta
 	 * @throws Exception An Exception can be thrown
 	 */
-	private void modifiedNewtonRaphsonSolver(double deltaT) throws Exception {
-		
-		this.setCuu();
-		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
+	private void modifiedNewtonRaphsonSolver(double thetaDeltaT) throws Exception {
+		this.setCuut(this.getAssembler().getIncrementalCuu());
+		this.updateDampingMatrix();
+		this.getDeltaX().zero();
+		IMatrix kTilde = new IMatrix(this.kTilde(thetaDeltaT));
 		IVector deltaF = new IVector(getForces().getColumn(1));
 		deltaF.sub(getForces().getColumn(0));
-		IVector dR0 = this.deltaFTilde(deltaF, deltaT);
-		IVector dx = new IVector(dR0.getSize());
+		IVector deltaFTilde = this.deltaFTilde(deltaF, thetaDeltaT);
+		IVector dR1 = new IVector(deltaFTilde);
 		
-		IVector dF = new IVector(dR0.getSize());
-		IVector fs0 = new IVector(dR0.getSize());
-		IVector fs1 = new IVector(dR0.getSize());
+		IVector dR2 = new IVector(dR1.getSize());
+		IVector dx = new IVector(dR1.getSize());
 		
-		IVector dR1 = new IVector(dR0.getSize());
-		
-		IVector x = this.getAssembler().getXu();
-		IMatrix k = this.getAssembler().getCuu();
 		this.setCurrentIteration(1);
 		
 		//perfoming iterations
@@ -136,26 +118,34 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 			IVector p = new IVector(kTilde.getNumRow());
 			kTilde.lud(lu, p);
-			dx.ludBackSolve(lu, dR0, p);
+			dx.ludBackSolve(lu, dR1, p);
 			this.getDeltaX().add(dx);
 			
-			//testing convergence
-			fs1 = this.getAssembler().getFp();
-			dF.add(fs0);
-			dF.sub(fs1);
+			IVector dF = new IVector(dR1.getSize());
+			dF.mul(cuut, dx);
 			IMatrix kaux = new IMatrix(kTilde);
-			kaux.sub(k);
+			kaux.sub(this.getCuut());
 			dF.add(kaux.mul(dx));
-			dR1.sub(dR0, dF);
-			convergence = this.checkConvergence(dR1, dR0);
+			dR2.sub(dR1, dF);
 			
-			if (!convergence) {
-				break;
+			if (convType == DynamicNonLinearSolution.FORCE) {
+				convergence = this.checkConvergence(dR2, deltaFTilde);
+			} else if (convType == DynamicNonLinearSolution.DISPLACEMENT) {
+				convergence = this.checkConvergence(dx, this.getDeltaX());
+			} else if (convType == DynamicNonLinearSolution.BOTH) {
+				convergence = this.checkConvergence(dR2, deltaFTilde) && this.checkConvergence(dx, this.getDeltaX());
+			}
+
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers(this);
+
+			dR1 = new IVector(dR2);
+			
+			if (convergence) {
+				this.setCurrentIteration(0);
+				return;
 			} else {
-				x.add(x, this.getDeltaX());
-				dR0 = new IVector(dR1);
-				fs0 = new IVector(fs1);
-				this.getAssembler().setXu(x);
 				this.setCurrentIteration(this.getCurrentIteration() + 1);
 			}
 		}
@@ -163,62 +153,79 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 	
 	/**
 	 * Solves the problem for displacements, using the standard Newton-Raphson scheme.
-	 * @param deltaT the time interval of each time step
+	 * @param thetaDeltaT the time interval of each time step multiplied by theta
 	 * @throws Exception An Exception can be thrown
 	 */
-	private void standardNewtonRaphsonSolver(double deltaT) throws Exception {
-		
-		this.setCuu();
-		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
+	private void standardNewtonRaphsonSolver(double thetaDeltaT) throws Exception {
+		this.setCuut(this.getAssembler().getIncrementalCuu());
+		this.updateDampingMatrix();
+		this.getDeltaX().zero();
+		IMatrix kTilde = new IMatrix(this.kTilde(thetaDeltaT));
 		IVector deltaF = new IVector(getForces().getColumn(1));
 		deltaF.sub(getForces().getColumn(0));
-		IVector dR0 = this.deltaFTilde(deltaF, deltaT);
-		IVector dx = new IVector(dR0.getSize());
+		IVector deltaFTilde = this.deltaFTilde(deltaF, thetaDeltaT);
+		IVector dR1 = new IVector(deltaFTilde);
 		
-		IVector dF = new IVector(dR0.getSize());
-		IVector fs0 = new IVector(dR0.getSize());
-		IVector fs1 = new IVector(dR0.getSize());
+		IVector dR2 = new IVector(dR1.getSize());
+		IVector dx = new IVector(dR1.getSize());
 		
-		IVector dR1 = new IVector(dR0.getSize());
-		
-		IVector x = this.getAssembler().getXu();
-		IMatrix k = this.getAssembler().getCuu();
 		this.setCurrentIteration(1);
 		
 		//perfoming iterations
 		while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
-			
-			this.setCuu();
-			kTilde = new IMatrix(this.kTilde(deltaT));
+			this.setCuut(this.getAssembler().getIncrementalCuu());
+			kTilde = new IMatrix(this.kTilde(thetaDeltaT));
+			this.updateDampingMatrix();	
 			
 			//calculating dx
 			convergence = false;
 			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 			IVector p = new IVector(kTilde.getNumRow());
 			kTilde.lud(lu, p);
-			dx.ludBackSolve(lu, dR0, p);
+			dx.ludBackSolve(lu, dR1, p);
 			this.getDeltaX().add(dx);
 			
-			//testing convergence
-			fs1 = this.getAssembler().getFp();
-			dF.add(fs0);
-			dF.sub(fs1);
+			IVector dF = new IVector(dR1.getSize());
+			dF.mul(cuut, dx);
 			IMatrix kaux = new IMatrix(kTilde);
-			kaux.sub(k);
+			kaux.sub(this.getCuut());
 			dF.add(kaux.mul(dx));
-			dR1.sub(dR0, dF);
-			convergence = this.checkConvergence(dR1, dR0);
+			dR2.sub(dR1, dF);
 			
-			if (!convergence) {
-				break;
+			if (convType == DynamicNonLinearSolution.FORCE) {
+				convergence = this.checkConvergence(dR2, deltaFTilde);
+			} else if (convType == DynamicNonLinearSolution.DISPLACEMENT) {
+				convergence = this.checkConvergence(dx, this.getDeltaX());
+			} else if (convType == DynamicNonLinearSolution.BOTH) {
+				convergence = this.checkConvergence(dR2, deltaFTilde) && this.checkConvergence(dx, this.getDeltaX());
+			}
+
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers(this);
+
+			dR1 = new IVector(dR2);
+			
+			if (convergence) {
+				this.setCurrentIteration(0);
+				return;
 			} else {
-				x.add(x, this.getDeltaX());
-				dR0 = new IVector(dR1);
-				fs0 = new IVector(fs1);
-				this.getAssembler().setXu(x);
 				this.setCurrentIteration(this.getCurrentIteration() + 1);
 			}
 		}
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	protected IMatrix kTilde(double thetaDeltaT) {
+		IMatrix kTilde = new IMatrix(this.getCuut());
+		IMatrix aux = new IMatrix(this.getAuu());
+		aux.scale(6.0 / (thetaDeltaT * thetaDeltaT));
+		kTilde.add(aux);
+		aux = new IMatrix(this.getBuu());
+		aux.scale(3.0 / thetaDeltaT);
+		kTilde.add(aux);
+		return kTilde;
 	}
 	
 	/** {@inheritDoc} */
@@ -251,6 +258,34 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
 		return (aux1 < (aux2 * this.getTolerance()));
 	}
 
+	/**
+	 * Updates damping matrix.
+	 */
+	private void updateDampingMatrix() {
+		if (this.getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+			IMatrix aux = new IMatrix(this.getAuu());
+			aux.scale(this.getRayleighCoefficientA());
+			IMatrix aux1 = new IMatrix(this.getCuut());
+			aux1.scale(this.getRayleighCoefficientB());
+			aux.add(aux1);
+			this.setBuu(aux);
+		}
+	}
+	
+	/**
+	 * @return the cuut
+	 */
+	public IMatrix getCuut() {
+		return cuut;
+	}
+
+	/**
+	 * @param cuut the cuut to set
+	 */
+	public void setCuut(IMatrix cuut) {
+		this.cuut = cuut;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public double getTolerance() {
