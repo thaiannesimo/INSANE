@@ -34,7 +34,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
 
-import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -108,20 +107,20 @@ public class Basic2Dialog extends JDialog implements ActionListener {
     /**
      * @return The panel1.
      */
-    private JPanel getPanel1() {
-    	Dimension dimPanel1      = new Dimension(w, 270);
-    	Dimension dimPanelLine  = new Dimension(w - 20, 25);
-    	Dimension dimLbl        = new Dimension(220, 20);
-    	
-    	JPanel panel1 = new JPanel();
-    	panel1.setLayout(new BoxLayout(panel1, BoxLayout.Y_AXIS));
-    	panel1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg2")));
-  		this.setDimensionComponent(panel1, dimPanel1);
-    
-  		//panel1.add(null);
-        
-    	return panel1;
-    }
+//    private JPanel getPanel1() {
+//    	Dimension dimPanel1      = new Dimension(w, 270);
+//    	Dimension dimPanelLine  = new Dimension(w - 20, 25);
+//    	Dimension dimLbl        = new Dimension(220, 20);
+//    	
+//    	JPanel panel1 = new JPanel();
+//    	panel1.setLayout(new BoxLayout(panel1, BoxLayout.Y_AXIS));
+//    	panel1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg2")));
+//  		this.setDimensionComponent(panel1, dimPanel1);
+//    
+//  		//panel1.add(null);
+//        
+//    	return panel1;
+//    }
         
 //  ****************************************************************************    
     

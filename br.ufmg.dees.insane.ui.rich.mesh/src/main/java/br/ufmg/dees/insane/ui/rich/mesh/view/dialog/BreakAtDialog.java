@@ -50,8 +50,9 @@ import javax.swing.SwingConstants;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * @author Reginaldo
- *
+ * Thios class represents a dialog to the Break At Command. <br>
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since October/2007
  */
 public class BreakAtDialog extends JDialog implements ActionListener {
 
@@ -98,7 +99,11 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 
 	private ResourceBundle		bundle;
 
-
+/**
+ * 
+ * Default constructor.
+ * @param parent The InternalInterface
+ */
 	public BreakAtDialog(InternalInterface parent) {
 		this.intFrame = parent;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
@@ -125,7 +130,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes mainPanel
+	 * This method initializes mainPanel.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getMainPanel() {
@@ -140,7 +145,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelBarInfo
+	 * This method initializes panelBarInfo.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelBarInfo() {
@@ -158,7 +163,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelFeatures
+	 * This method initializes panelFeatures.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelFeatures() {
@@ -175,7 +180,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelButtons
+	 * This method initializes panelButtons.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelButtons() {
@@ -192,7 +197,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes btnOk
+	 * This method initializes btnOk.
 	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnOk() {
@@ -207,7 +212,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes btnCancel
+	 * This method initializes btnCancel.
 	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnCancel() {
@@ -221,7 +226,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelInfo1
+	 * This method initializes panelInfo1.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelInfo1() {
@@ -243,7 +248,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelInfo2
+	 * This method initializes panelInfo2.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelInfo2() {
@@ -265,7 +270,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelInfo3
+	 * This method initializes panelInfo3.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelInfo3() {
@@ -287,7 +292,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelDistance
+	 * This method initializes panelDistance.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelDistance() {
@@ -310,7 +315,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes chkMidPoint
+	 * This method initializes chkMidPoint.
 	 * @return javax.swing.JCheckBox
 	 */
 	private JCheckBox getChkMidPoint() {
@@ -327,7 +332,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelRelative
+	 * This method initializes panelRelative.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelRelative() {
@@ -342,9 +347,9 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			panelRelative.setLayout(flowLayout5);
 			panelRelative.setPreferredSize(new Dimension(300, 30));
 			panelRelative.add(lblRelative, null);
-			ButtonGroup btn_grupo = new ButtonGroup();
-			btn_grupo.add(getRdbVStart());
-			btn_grupo.add(getRdbVEnd());
+			ButtonGroup btnGrupo = new ButtonGroup();
+			btnGrupo.add(getRdbVStart());
+			btnGrupo.add(getRdbVEnd());
 			panelRelative.add(getRdbVStart(), null);
 			panelRelative.add(getRdbVEnd(), null);
 		}
@@ -352,7 +357,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfLenght
+	 * This method initializes txtfLenght.
 	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfLenght() {
@@ -367,7 +372,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfStart
+	 * This method initializes txtfStart.
 	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfStart() {
@@ -381,7 +386,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfEnd
+	 * This method initializes txtfEnd.
 	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfEnd() {
@@ -395,7 +400,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfDistance
+	 * This method initializes txtfDistance.
 	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfDistance() {
@@ -410,7 +415,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rdbVStart
+	 * This method initializes rdbVStart.
 	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRdbVStart() {
@@ -425,7 +430,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rdbVEnd
+	 * This method initializes rdbVEnd.
 	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRdbVEnd() {
@@ -440,6 +445,7 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {
@@ -484,52 +490,76 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the relative distance. */
+	/** 
+	 * Return the relative distance.
+	 * @return dist
+	 */
 	public double getRelativeDistance() {
 		return this.dist;
 	}
 
 // ****************************************************************************
 
-	/** Return the reference vertex option. */
+	/** 
+	 * Return the reference vertex option. 
+	 * @return vertexReference
+	 */
 	public int getReferenceVertex() {
 		return this.vertexReference;
 	}
 
 // ****************************************************************************
 
-	/** Return the button (Ok or Cancel) that was pressed. */
+	/** 
+	 * Return the button (Ok or Cancel) that was pressed. 
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
 		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** Return the break option. */
+	/** 
+	 * Return the break option.
+	 * @return chkMidPoint
+	 */
 	public JCheckBox getMidPointOption() {
 		return this.chkMidPoint;
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @param len The string Lenght.
+	 */
 	public void setEdgeLenght(String len) {
 		this.txtfLenght.setText(len);
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @param vS The string vS.
+	 */
 	public void setEdgeVStart(String vS) {
 		this.txtfStart.setText(vS);
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @param vE The string vE.
+	 */
 	public void setEdgeVEnd(String vE) {
 		this.txtfEnd.setText(vE);
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @param args xxx
+	 */
 	public static void main(String[] args) {
 		BreakAtDialog dlg = new BreakAtDialog(null);
 		dlg.setVisible(true);

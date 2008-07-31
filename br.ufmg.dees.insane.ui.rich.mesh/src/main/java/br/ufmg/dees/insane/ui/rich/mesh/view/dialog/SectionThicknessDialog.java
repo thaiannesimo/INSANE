@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -44,12 +69,12 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 	private static final long	serialVersionUID	= 1L;
 	public static final int		OK_OPTION			= 0;
 	public static final int		CANCEL_OPTION		= 1;
-	private int					option_Button		= CANCEL_OPTION;
+	private int					optionButton		= CANCEL_OPTION;
 
-	private JButton				btn_Ok, btn_Cancel;
-	private JLabel				lbl_t;
-	private JTextField			txtf_t;
-	private JTextField			txtf_Name;
+	private JButton				btnOk, btnCancel;
+	private JLabel				lblt;
+	private JTextField			txtft;
+	private JTextField			txtfName;
 
 	private int					w;
 	private Container			container;
@@ -59,10 +84,17 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 	private ArrayList<String>	listNames;
 	private JPanel				materialPanel;
 	private MeshThicknessSection	currentSection, newSection;
-	private JComboBox				cmb_Material;
+	private JComboBox				cmbMaterial;
 
 // ****************************************************************************
 
+	
+	/**
+	 * Default constructor.
+	 * @param frame The frame
+	 * @param meshModel The MeshPrepModel
+	 * @param currentSection The MeshSection
+	 */
 	public SectionThicknessDialog(InsaneInterface frame, MeshPrepModel meshModel, MeshSection currentSection) {
 		this.currentSection = (MeshThicknessSection) currentSection;
 		this.meshModel = meshModel;
@@ -90,7 +122,10 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the main panel. */
+	/** 
+	 * Return the main panel. 
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		this.setDimensionComponent(mainPanel, new Dimension(w, 325));
@@ -105,7 +140,10 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Initializes the components of the dialog. */
+	/** 
+	 * Initializes the components of the dialog. 
+	 * @return namePanel
+	 */
 	public JPanel getNamePanel() {
 		Dimension dimPanel = new Dimension(w, 55);
 		Dimension dimTxtf = new Dimension(w - 20, 25);
@@ -115,16 +153,19 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 		namePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg4")));
 		this.setDimensionComponent(namePanel, dimPanel);
 
-		txtf_Name = new JTextField();
-		this.setDimensionComponent(txtf_Name, dimTxtf);
+		txtfName = new JTextField();
+		this.setDimensionComponent(txtfName, dimTxtf);
 
-		namePanel.add(txtf_Name);
+		namePanel.add(txtfName);
 
 		return namePanel;
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @return sectionPanel
+	 */
 	private JPanel getSectionPanel() {
 		Dimension dimPanel = new Dimension(w, 270);
 		Dimension dimPanelLine = new Dimension(w - 20, 25);
@@ -136,11 +177,11 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 		sectionPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg2")));
 		this.setDimensionComponent(sectionPanel, dimPanel);
 
-		lbl_t = new JLabel(bundle.getString("dlgSecThickness_msg1"));
-		this.setDimensionComponent(lbl_t, dimLbl);
+		lblt = new JLabel(bundle.getString("dlgSecThickness_msg1"));
+		this.setDimensionComponent(lblt, dimLbl);
 
-		txtf_t = new JTextField("");
-		this.setDimensionComponent(txtf_t, dimTxtf);
+		txtft = new JTextField("");
+		this.setDimensionComponent(txtft, dimTxtf);
 
 		// ----------------------------------------------------------------------
 
@@ -153,8 +194,8 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 		JPanel panelL1 = new JPanel();
 		this.setDimensionComponent(panelL1, dimPanelLine);
 		panelL1.setLayout(flow1);
-		panelL1.add(lbl_t);
-		panelL1.add(txtf_t);
+		panelL1.add(lblt);
+		panelL1.add(txtft);
 
 		JPanel panelL2 = new JPanel();
 		this.setDimensionComponent(panelL2, new Dimension(280, 65));
@@ -169,6 +210,9 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(85, 25);
 
@@ -176,49 +220,56 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
 
-		btn_Ok = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btn_Ok, dimButtons);
-		btn_Ok.addActionListener(this);
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
 
-		btn_Cancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btn_Cancel, dimButtons);
-		btn_Cancel.addActionListener(this);
-		getRootPane().setDefaultButton(btn_Cancel);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
+		getRootPane().setDefaultButton(btnCancel);
 
-		panelButtons.add(btn_Ok);
-		panelButtons.add(btn_Cancel);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @return materialPanel
+	 */
 	private JPanel initMaterialPanel() {
 		materialPanel = new JPanel();
 		materialPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg0")));
 		materialPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
 		this.setDimensionComponent(materialPanel, new Dimension(275, 55));
 
-		cmb_Material = new JComboBox();
+		cmbMaterial = new JComboBox();
 
 		if (meshModel.getMaterialsList().size() != 0) {
 			for (int i = 0; i < meshModel.getMaterialsList().size(); i++) {
-				cmb_Material.addItem(meshModel.getMaterialsList().get(i).getLabel());
+				cmbMaterial.addItem(meshModel.getMaterialsList().get(i).getLabel());
 			}
 		} else {
-			cmb_Material.addItem(bundle.getString("dlgMaterial_msg12"));
+			cmbMaterial.addItem(bundle.getString("dlgMaterial_msg12"));
 		}
 
-		cmb_Material.setPreferredSize(new Dimension(255, 25));
-		cmb_Material.setSelectedIndex(0);
-		materialPanel.add(cmb_Material);
+		cmbMaterial.setPreferredSize(new Dimension(255, 25));
+		cmbMaterial.setSelectedIndex(0);
+		materialPanel.add(cmbMaterial);
 
 		return materialPanel;
 	}
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -228,17 +279,17 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btn_Ok) {
+		if (e.getSource() == btnOk) {
 			try {
 				String currentLabel = newSection.getLabel();
-				String newLabel = txtf_Name.getText();
-				
+				String newLabel = txtfName.getText();
+
 				if (!currentLabel.equals(newLabel)) {
 					LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
-					
+
 					ListIterator<Face> itr = faceList.listIterator();
 					while (itr.hasNext()) {
 						Face face = itr.next();
@@ -248,15 +299,15 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 						}
 					}
 				}
-				
-				newSection.setLabel(newLabel);
-				newSection.setThickness(Double.valueOf(this.txtf_t.getText()));
 
-				MeshMaterial mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
+				newSection.setLabel(newLabel);
+				newSection.setThickness(Double.valueOf(this.txtft.getText()));
+
+				MeshMaterial mat = meshModel.getMaterialsList().get(this.cmbMaterial.getSelectedIndex());
 				newSection.setMaterial(mat);
 
 				this.setVisible(false);
-				this.option_Button = OK_OPTION;
+				this.optionButton = OK_OPTION;
 			} catch (Exception ex) {
 				Toolkit.getDefaultToolkit().beep();
 				String msg = bundle.getString("dlgAlertMsg2");
@@ -268,7 +319,7 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 				meshModel.getSectionsList().remove(newSection);
 			}
 			this.setVisible(false);
-			this.option_Button = CANCEL_OPTION;
+			this.optionButton = CANCEL_OPTION;
 		}
 	}
 
@@ -287,35 +338,33 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 			newSection.setType(bundle.getString("dlgCrossSec_msg13")); // Thickness
 			newSection.setMaterial(meshModel.getMaterialsList().get(0));
 			meshModel.getSectionsList().add(newSection);
-			txtf_Name.setText(label);
-			txtf_t.setText(nf.format(0.10));
+			txtfName.setText(label);
+			txtft.setText(nf.format(0.10));
 		} else {
 			newSection = currentSection;
-			txtf_Name.setText(currentSection.getLabel());
-			txtf_t.setText(nf.format(currentSection.getThickness()));
-			cmb_Material.setSelectedItem(currentSection.getMaterial().getLabel());
+			txtfName.setText(currentSection.getLabel());
+			txtft.setText(nf.format(currentSection.getThickness()));
+			cmbMaterial.setSelectedItem(currentSection.getMaterial().getLabel());
 		}
 	}
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+	/** 
+	 * Returns the option_button.
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
-		return this.option_Button;
+		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** Returns the section name. */
+	/** Returns the section name. 
+	 * @return txtfName
+	 */
 	public String getSectionName() {
-		return this.txtf_Name.getText();
-	}
-
-// ****************************************************************************
-
-	/** The main method to test this dialog. */
-	public static void main(String[] args) {
-		new SectionThicknessDialog(null, null, null);
+		return this.txtfName.getText();
 	}
 
 // ****************************************************************************

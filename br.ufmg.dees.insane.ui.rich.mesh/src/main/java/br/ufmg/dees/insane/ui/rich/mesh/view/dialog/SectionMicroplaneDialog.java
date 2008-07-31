@@ -120,7 +120,10 @@ public class SectionMicroplaneDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the main panel. */
+	/** 
+	 * Return the main panel. 
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		this.setDimensionComponent(mainPanel, new Dimension(w, 325));
@@ -135,7 +138,10 @@ public class SectionMicroplaneDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Initializes the components of the dialog. */
+	/** 
+	 * Initializes the components of the dialog. 
+	 * @return namePanel
+	 */
 	public JPanel getNamePanel() {
 		Dimension dimPanel = new Dimension(w, 55);
 		Dimension dimTxtf = new Dimension(w - 20, 25);
@@ -155,6 +161,9 @@ public class SectionMicroplaneDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return sectionPanel
+	 */
 	private JPanel getSectionPanel() {
 		Dimension dimPanel = new Dimension(w, 270);
 		Dimension dimPanelLine = new Dimension(w - 20, 25);
@@ -225,6 +234,9 @@ public class SectionMicroplaneDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(85, 25);
 
@@ -249,6 +261,9 @@ public class SectionMicroplaneDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return materialPanel
+	 */
 	private JPanel initMaterialPanel() {
 		materialPanel = new JPanel();
 		materialPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg0")));
@@ -274,7 +289,11 @@ public class SectionMicroplaneDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -284,7 +303,7 @@ public class SectionMicroplaneDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {
@@ -361,14 +380,19 @@ public class SectionMicroplaneDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+	/** 
+	 * Returns the option_button.
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
 		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** Returns the section name. */
+	/** Returns the section name. 
+	 * @return txtfName
+	 */
 	public String getSectionName() {
 		return this.txtfName.getText();
 	}

@@ -107,7 +107,9 @@ public class MeshISection extends MeshSection implements Serializable {
 
 	/** {@inheritDoc} */
 	public double getIx() {
-		double ix = 0.0;
+		h1 = d - 2 * tf;
+		double soma = (2 * (bf * Math.pow(tf, 3))) + (h1 * Math.pow(tw, 3));
+		double ix = soma / 3;
 		return ix;
 	}
 

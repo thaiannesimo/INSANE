@@ -377,7 +377,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		if ((firstVertex.getValue("RESTRAINTS") != null) && (firstVertex.getValue("COEFFICIENTS_C") != null)) {
 			BooleanPointValues bpv = (BooleanPointValues) firstVertex.getValue("RESTRAINTS");
 			DoublePointValues dpv  = (DoublePointValues) firstVertex.getValue("COEFFICIENTS_C");
-			DoublePointValues ang  = (DoublePointValues) firstVertex.getValue("ANGLE");
+			//DoublePointValues ang  = (DoublePointValues) firstVertex.getValue("ANGLE");
 
 			txtfKx.setText(nf.format(dpv.getDoublePointValue(0)));
 			txtfKy.setText(nf.format(dpv.getDoublePointValue(1)));

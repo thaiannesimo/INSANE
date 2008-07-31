@@ -1,20 +1,28 @@
 /*
- * > /* > * INSANE - Interactive Structural Analysis Environment > * > *
- * Copyright (C) 2003-2004 > * Universidade Federal de Minas Gerais > * Escola
- * de Engenharia > * Departamento de Engenharia de Estruturas > * > * Author's
- * email : insane@dees.ufmg.br > * Author's Website :
- * http://www.dees.ufmg.br/insane > * > * This program is free software; you can
- * redistribute it and/or > * modify it under the terms of the GNU General
- * Public License > * as published by the Free Software Foundation; either
- * version 2 > * of the License, or any later version. > * > * This program is
- * distributed in the hope that it will be useful, > * but WITHOUT ANY WARRANTY;
- * without even the implied warranty of > * MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the > * GNU General Public License for more details. > * > *
- * You should have received a copy of the GNU General Public License > * along
- * with this program; if not, write to the Free Software > * Foundation, Inc.,
- * 59 Temple Place - Suite 330, Boston, MA 02111- > 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -65,13 +73,13 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveOnExitCommand;
 public final class MeshModelListDialog extends JDialog implements ActionListener {
 
 	/**
-	 * Comment for <code>serialVersionUID</code>
+	 * Comment for <code>serialVersionUID.</code>
 	 */
 	private static final long	serialVersionUID	= 1L;
 
 	public static final int		OK_OPTION			= 0;
 	public static final int		CANCEL_OPTION		= 1;
-	private CmdButton			btn_Close;
+	private CmdButton			btnClose;
 	private InsaneInterface		frame;
 	private JPanel				panelModel			= new JPanel();
 	private JPanel				panelView			= new JPanel();
@@ -81,16 +89,15 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 	private int					nViewsDtk, nViewsMdl, nModels;
 	private String[]			modelNames, modelViewsName;
 	private MeshPrepModel		current;
-	private JInternalFrame		desktopViews[];
+	private JInternalFrame[]	desktopViews;
 	private ResourceBundle		bundle;
 	private Container			container;
 
 // ****************************************************************************
 
 	/**
-	 * Constructor method, calling super with the especific title.
-	 * @param parent The parent of the class.
-	 * @see gui.Interface
+	 * Default constructor.
+	 * @param owner The JFrame
 	 */
 	public MeshModelListDialog(JFrame owner) {
 		super(owner, null, true);
@@ -100,11 +107,11 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 		this.setTitle(bundle.getString("dlgMdlSelect_msg1"));
 
-		if (ModelList.getMeshModelList().size() == 0)
+		if (ModelList.getMeshModelList().size() == 0) {
 			current = null;
-		else
+		} else {
 			current = ModelList.getMeshModelList().get(0);
-
+		}
 		initialize();
 	}
 
@@ -125,7 +132,10 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Makes the Model panel. */
+	/** 
+	 * Makes the Model panel.
+	 * @return panelModel
+	 */
 	private JPanel getPanelModel() {
 		panelModel.setLayout(new GridLayout(1, 1, 1, 1));
 		this.setDimensionComponent(panelModel, new Dimension(185, 150));
@@ -164,7 +174,10 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Makes the View panel. */
+	/** 
+	 * Makes the View panel.
+	 * @return panelView
+	 */
 	private JPanel getPanelView() {
 		panelView.setLayout(new GridLayout(1, 1, 1, 1));
 		this.setDimensionComponent(panelView, new Dimension(185, 150));
@@ -187,7 +200,10 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Makes the Buttons panel. */
+	/** 
+	 * Makes the Buttons panel.
+	 * @return panelButtons
+	 */
 	private JPanel getPanelButtons() {
 		addViewBtn = new JButton(bundle.getString("dlgMdlSelect_btn1"));
 		addViewBtn.addActionListener(this);
@@ -214,16 +230,16 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 		// -------------------------------------------------------------------
 		Dimension dimButtons = new Dimension(120, 25);
 
-		btn_Close = new CmdButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btn_Close, dimButtons);
-		btn_Close.addActionListener(this);
+		btnClose = new CmdButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnClose, dimButtons);
+		btnClose.addActionListener(this);
 
 		JPanel panelButtons2 = new JPanel();
 		FlowLayout layout = new FlowLayout(FlowLayout.CENTER);
 		layout.setHgap(20);
 		panelButtons2.setLayout(layout);
 		this.setDimensionComponent(panelButtons2, new Dimension(370, 35));
-		panelButtons2.add(btn_Close);
+		panelButtons2.add(btnClose);
 
 		// -------------------------------------------------------------------
 		JPanel panelButtons = new JPanel();
@@ -241,7 +257,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 	private void closeView() {
 		if (panelViewList.getSelectedValues().length != 0) {
 			int i = panelViewList.getSelectedIndex();
-			String mdl_vn = modelViewsName[i];
+			String mdlvn = modelViewsName[i];
 
 			InternalInterface view;
 
@@ -252,7 +268,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 				if (view instanceof InternalInterfaceMesh) {
 					model = ((InternalInterfaceMesh) view).getController().getMeshModel();
-					if (mdl_vn.equalsIgnoreCase(view.getName()) == true) {
+					if (mdlvn.equalsIgnoreCase(view.getName())) {
 						frame.getDesktop().remove(view);
 						frame.getDesktop().repaint();
 						model.deleteObserver(view);
@@ -278,11 +294,11 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 		if (panelModelList.getSelectedValues().length != 0) {
 			closeModel(current);
 
-			if (ModelList.getMeshModelList().size() == 0)
+			if (ModelList.getMeshModelList().size() == 0) {
 				current = null;
-			else
+			} else {
 				current = ModelList.getMeshModelList().get(0);
-
+			}
 			updateModelNames();
 			panelModelList.setListData(modelNames);
 			panelModelList.repaint();
@@ -333,14 +349,14 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 	/** Method called from the button AddView. */
 	private void addNewView() {
 		if (panelModelList.getSelectedValues().length != 0) {
-			String view_name = JOptionPane.showInputDialog(frame, bundle.getString("dlgMdlSelect_msg2") + current.getName(), bundle.getString("dlgMdlSelect_msg3"), JOptionPane.QUESTION_MESSAGE);
+			String viewName = JOptionPane.showInputDialog(frame, bundle.getString("dlgMdlSelect_msg2") + current.getName(), bundle.getString("dlgMdlSelect_msg3"), JOptionPane.QUESTION_MESSAGE);
 
-			if (view_name != null) {
+			if (viewName != null) {
 
 				InternalInterfaceMesh intFrame = new InternalInterfaceMesh();
 				intFrame.setMeshModel(current);
-				intFrame.setTitle(bundle.getString("gIntFrameMesh") + current.getName() + " - " + view_name);
-				intFrame.setName(view_name);
+				intFrame.setTitle(bundle.getString("gIntFrameMesh") + current.getName() + " - " + viewName);
+				intFrame.setName(viewName);
 
 				current.addObserver(intFrame);
 
@@ -356,7 +372,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 				panelViewList.repaint();
 				panelView.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMdlSelect_msg4") + " [ " + nViewsMdl + " ]"));
 
-				frame.getStatusBar().addText(bundle.getString("dlgMdlSelect_msg5") + "  [ " + view_name + " ]  " + bundle.getString("dlgMdlSelect_msg6") + "  [ " + current.getName() + " ]. ");
+				frame.getStatusBar().addText(bundle.getString("dlgMdlSelect_msg5") + "  [ " + viewName + " ]  " + bundle.getString("dlgMdlSelect_msg6") + "  [ " + current.getName() + " ]. ");
 			}
 		} else {
 			String message = bundle.getString("dlgMdlSelect_msg7");
@@ -366,7 +382,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == addViewBtn) {
@@ -381,7 +397,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 		if (e.getSource() == newModelBtn) {
 			this.newModel();
 		}
-		if (e.getSource() == btn_Close) {
+		if (e.getSource() == btnClose) {
 			this.setVisible(false);
 		}
 	}
@@ -410,11 +426,11 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 		nViewsDtk = desktopViews.length;
 
 		// gets all observers of the current model
-		if (current != null)
+		if (current != null) {
 			nViewsMdl = current.countObservers();
-		else
+		} else {
 			nViewsMdl = 0;
-
+		}
 		modelViewsName = new String[nViewsMdl];
 
 		int j = 0;
@@ -424,7 +440,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 			view = ((InternalInterface) desktopViews[k]);
 
 			if (view instanceof InternalInterfaceMesh) {
-				if (((InternalInterfaceMesh) view).getController().getMeshModel().equals(current) == true) {
+				if (((InternalInterfaceMesh) view).getController().getMeshModel().equals(current)) {
 					modelViewsName[j] = view.getName();
 					j++;
 				}
@@ -434,7 +450,11 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -444,9 +464,11 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Closes the Model. */
+	/**
+	 * @param model The MeshPrepModel
+	 */
 	private void closeModel(MeshPrepModel model) {
-		if (model.isModified() == true) {
+		if (model.isModified()) {
 			int value = 10;
 			value = JOptionPane.showConfirmDialog(frame, "Save the changes in " + model.getName() + " before close it ?", "Save changes and Close", JOptionPane.YES_NO_OPTION,
 					JOptionPane.QUESTION_MESSAGE);
@@ -468,7 +490,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 			if (view instanceof InternalInterfaceMesh) {
 				if (((InternalInterfaceMesh) view).getController().getMeshModel().equals(model)) {
 					frame.getDesktop().remove(view);
-				}		
+				}
 			}
 		}
 		model.deleteObservers();

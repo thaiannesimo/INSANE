@@ -1,4 +1,30 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
+
 import java.awt.BorderLayout;
 import java.awt.ComponentOrientation;
 import java.awt.Dimension;
@@ -23,61 +49,64 @@ import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-/** This class represents a dialog to set the coordinates to the point load.
+/**
+ * This class represents a dialog to set the coordinates to the point load.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 27/10/2007
  * @version 08/01/2008
  */
 public class ReferencePointDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-    public static final int CANCEL_OPTION = 1;
+	private static final long	serialVersionUID	= 1L;
+	public static final int		OK_OPTION			= 0;
+	public static final int		CANCEL_OPTION		= 1;
 
-	private JPanel mainPanel = null;
-	private JPanel panelBarInfo = null;
-	private JPanel panelFeatures = null;
-	private JPanel panelButtons = null;
-	private JPanel panelInfo1 = null;
-	private JPanel panelInfo2 = null;
-	private JPanel panelInfo3 = null;
-	private JPanel panelDistance = null;
-	private JPanel panelRelative = null;
-	
-	private JButton btnOk = null;
-	private JButton btnCancel = null;
-	
-	private int optionButton = CANCEL_OPTION;
+	private JPanel				mainPanel			= null;
+	private JPanel				panelBarInfo		= null;
+	private JPanel				panelFeatures		= null;
+	private JPanel				panelButtons		= null;
+	private JPanel				panelInfo1			= null;
+	private JPanel				panelInfo2			= null;
+	private JPanel				panelInfo3			= null;
+	private JPanel				panelDistance		= null;
+	private JPanel				panelRelative		= null;
 
-	private JLabel lblLenght = null;
-	private JLabel lblStart = null;
-	private JLabel lblEnd = null;
-	private JLabel lblDistance = null;
-	private JLabel lblRelative = null;
+	private JButton				btnOk				= null;
+	private JButton				btnCancel			= null;
 
-	private JTextField txtfLenght = null;
-	private JTextField txtfStart = null;
-	private JTextField txtfEnd = null;
-	private JTextField txtfDistance = null;
-	
-	private JCheckBox chkMidPoint = null;
+	private int					optionButton		= CANCEL_OPTION;
 
-	private JRadioButton rdbNodeStart = null;
-	private JRadioButton rdbNodeEnd = null;
-	
-	private InternalInterface intFrame;
-	
-	private int vertexReference = 1;
-	
-	private double dist;
-	
-	private ResourceBundle bundle;
-	
-	/**
-	 * @param owner
-	 */
-	public ReferencePointDialog(InternalInterface parent, JDialog dlg)
-	{
+	private JLabel				lblLenght			= null;
+	private JLabel				lblStart			= null;
+	private JLabel				lblEnd				= null;
+	private JLabel				lblDistance			= null;
+	private JLabel				lblRelative			= null;
+
+	private JTextField			txtfLenght			= null;
+	private JTextField			txtfStart			= null;
+	private JTextField			txtfEnd				= null;
+	private JTextField			txtfDistance		= null;
+
+	private JCheckBox			chkMidPoint			= null;
+
+	private JRadioButton		rdbNodeStart		= null;
+	private JRadioButton		rdbNodeEnd			= null;
+
+	private InternalInterface	intFrame;
+
+	private int					vertexReference		= 1;
+
+	private double				dist;
+
+	private ResourceBundle		bundle;
+
+/**
+ * 
+ * Default constructor.
+ * @param parent The InternalInterface
+ * @param dlg The JDialog
+ */
+	public ReferencePointDialog(InternalInterface parent, JDialog dlg) {
 		this.intFrame = parent;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.setSize(300, 270);
@@ -93,10 +122,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 		txtfDistance.requestFocus();
 	}
 
-
 	/**
-	 * This method initializes mainPanel
-	 * 
+	 * This method initializes mainPanel.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getMainPanel() {
@@ -111,9 +138,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelBarInfo	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelBarInfo.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelBarInfo() {
 		if (panelBarInfo == null) {
@@ -129,15 +155,14 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelFeatures	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelFeatures.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelFeatures() {
 		if (panelFeatures == null) {
 			panelFeatures = new JPanel();
 			panelFeatures.setLayout(new BoxLayout(getPanelFeatures(), BoxLayout.Y_AXIS));
-			panelFeatures.setPreferredSize(new Dimension(300, 60));			
+			panelFeatures.setPreferredSize(new Dimension(300, 60));
 			panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgRefPoint_msg3")));
 			panelFeatures.add(getPanelRelative(), null);
 			panelFeatures.add(getPanelDistance(), null);
@@ -147,9 +172,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelButtons	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelButtons.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelButtons() {
 		if (panelButtons == null) {
@@ -165,9 +189,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes btnOk	
-	 * 	
-	 * @return javax.swing.JButton	
+	 * This method initializes btnOk.
+	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnOk() {
 		if (btnOk == null) {
@@ -175,15 +198,14 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 			btnOk.setPreferredSize(new Dimension(85, 25));
 			btnOk.setText(bundle.getString("btnOk"));
 			btnOk.addActionListener(this);
-	        getRootPane().setDefaultButton(btnOk);
+			getRootPane().setDefaultButton(btnOk);
 		}
 		return btnOk;
 	}
 
 	/**
-	 * This method initializes btnCancel	
-	 * 	
-	 * @return javax.swing.JButton	
+	 * This method initializes btnCancel.
+	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnCancel() {
 		if (btnCancel == null) {
@@ -196,15 +218,14 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelInfo1	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelInfo1.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelInfo1() {
 		if (panelInfo1 == null) {
 			FlowLayout flowLayout1 = new FlowLayout();
 			flowLayout1.setAlignment(FlowLayout.LEFT);
-			lblLenght = new JLabel();			
+			lblLenght = new JLabel();
 			lblLenght.setText(bundle.getString("dlgRefPoint_msg4"));
 			lblLenght.setPreferredSize(new Dimension(80, 20));
 			lblLenght.setHorizontalAlignment(SwingConstants.LEFT);
@@ -218,15 +239,14 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelInfo2	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelInfo2.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelInfo2() {
 		if (panelInfo2 == null) {
 			FlowLayout flowLayout2 = new FlowLayout();
 			flowLayout2.setAlignment(FlowLayout.LEFT);
-			lblStart = new JLabel();			
+			lblStart = new JLabel();
 			lblStart.setText(bundle.getString("dlgRefPoint_msg5"));
 			lblStart.setPreferredSize(new Dimension(80, 20));
 			lblStart.setHorizontalAlignment(SwingConstants.LEFT);
@@ -240,9 +260,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelInfo3	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelInfo3.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelInfo3() {
 		if (panelInfo3 == null) {
@@ -262,9 +281,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelDistance	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelDistance.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelDistance() {
 		if (panelDistance == null) {
@@ -283,12 +301,10 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 		}
 		return panelDistance;
 	}
-	
-	
+
 	/**
-	 * This method initializes chkMidPoint
-	 * 	
-	 * @return javax.swing.JCheckBox	
+	 * This method initializes chkMidPoint.
+	 * @return javax.swing.JCheckBox
 	 */
 	private JCheckBox getChkMidPoint() {
 		if (chkMidPoint == null) {
@@ -300,12 +316,11 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 			chkMidPoint.addActionListener(this);
 		}
 		return chkMidPoint;
-	}	
+	}
 
 	/**
-	 * This method initializes panelRelative	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelRelative.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelRelative() {
 		if (panelRelative == null) {
@@ -318,9 +333,9 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 			panelRelative.setLayout(flowLayout5);
 			panelRelative.setPreferredSize(new Dimension(300, 30));
 			panelRelative.add(lblRelative, null);
-	        ButtonGroup btn_grupo = new ButtonGroup();
-            btn_grupo.add(getRdbVStart());
-            btn_grupo.add(getRdbVEnd());
+			ButtonGroup btnGrupo = new ButtonGroup();
+			btnGrupo.add(getRdbVStart());
+			btnGrupo.add(getRdbVEnd());
 			panelRelative.add(getRdbVStart(), null);
 			panelRelative.add(getRdbVEnd(), null);
 		}
@@ -328,9 +343,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfLenght	
-	 * 	
-	 * @return javax.swing.JTextField	
+	 * This method initializes txtfLenght.
+	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfLenght() {
 		if (txtfLenght == null) {
@@ -344,9 +358,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfStart	
-	 * 	
-	 * @return javax.swing.JTextField	
+	 * This method initializes txtfStart.
+	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfStart() {
 		if (txtfStart == null) {
@@ -359,9 +372,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfEnd	
-	 * 	
-	 * @return javax.swing.JTextField	
+	 * This method initializes txtfEnd.
+	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfEnd() {
 		if (txtfEnd == null) {
@@ -374,9 +386,8 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfDistance	
-	 * 	
-	 * @return javax.swing.JTextField	
+	 * This method initializes txtfDistance.
+	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfDistance() {
 		if (txtfDistance == null) {
@@ -390,13 +401,12 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rdbVStart	
-	 * 	
-	 * @return javax.swing.JRadioButton	
+	 * This method initializes rdbVStart.
+	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRdbVStart() {
 		if (rdbNodeStart == null) {
-			rdbNodeStart = new JRadioButton();			
+			rdbNodeStart = new JRadioButton();
 			rdbNodeStart.setText(bundle.getString("dlgRefPoint_msg10"));
 			rdbNodeStart.setSelected(true);
 			rdbNodeStart.addActionListener(this);
@@ -405,131 +415,124 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rdbVEnd	
-	 * 	
-	 * @return javax.swing.JRadioButton	
+	 * This method initializes rdbVEnd.
+	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRdbVEnd() {
 		if (rdbNodeEnd == null) {
-			rdbNodeEnd = new JRadioButton();	
+			rdbNodeEnd = new JRadioButton();
 			rdbNodeEnd.setText(bundle.getString("dlgRefPoint_msg11"));
 			rdbNodeEnd.addActionListener(this);
 		}
 		return rdbNodeEnd;
 	}
-	
-//  ****************************************************************************	
-    
-	public void actionPerformed(ActionEvent e) {
-        
-        if(e.getSource() == btnOk)
-        {
-    		try 
-    		{
-    			dist = Double.valueOf(this.txtfDistance.getText());
-    			double max = Double.valueOf(this.txtfLenght.getText());
-    			if (dist > max)
-    			{
-    				this.setVisible(true);
-        			String msg = bundle.getString("dlgRefPoint_msg12");
-        			JOptionPane.showMessageDialog(this, msg,
-        					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-    				txtfDistance.requestFocus();
-    			}
-    			else
-    			{
-					this.optionButton = OK_OPTION;
-    				this.setVisible(false);
-    			}
-    			
-    		}
-    		catch (Exception exc) 
-    		{
-    			String msg = bundle.getString("dlgRefPoint_msg13");
-    			JOptionPane.showMessageDialog(this, msg,
-    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-    			txtfDistance.requestFocus();
-    		}
-        }
-        else if (e.getSource() == rdbNodeStart)
-        {
-        	this.vertexReference = 1;
-        }
-        else if (e.getSource() == rdbNodeEnd)
-        {
-        	this.vertexReference = 2;
-        }
-        else if (e.getSource() == chkMidPoint)
-        {
-        	if (chkMidPoint.isSelected())
-        	{
-        		double mid = Double.valueOf(this.txtfLenght.getText()) / 2;
-        		txtfDistance.setText(Double.toString(mid));
-        	}
-        	else
-        	{
-        		txtfDistance.setText("1.0");
-        	}
-        }
-        else
-        {
-        	this.optionButton = CANCEL_OPTION;
-        	this.setVisible(false);
-        }
-    }	
-	
-//  ****************************************************************************
 
-	/** Return the relative distance. */
-	public double getRelativeDistance()
-	{
+// ****************************************************************************
+
+	/** {@inheritDoc} */
+	public void actionPerformed(ActionEvent e) {
+
+		if (e.getSource() == btnOk) {
+			try {
+				dist = Double.valueOf(this.txtfDistance.getText());
+				double max = Double.valueOf(this.txtfLenght.getText());
+				if (dist > max) {
+					this.setVisible(true);
+					String msg = bundle.getString("dlgRefPoint_msg12");
+					JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+					txtfDistance.requestFocus();
+				} else {
+					this.optionButton = OK_OPTION;
+					this.setVisible(false);
+				}
+
+			} catch (Exception exc) {
+				String msg = bundle.getString("dlgRefPoint_msg13");
+				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				txtfDistance.requestFocus();
+			}
+		} else if (e.getSource() == rdbNodeStart) {
+			this.vertexReference = 1;
+		} else if (e.getSource() == rdbNodeEnd) {
+			this.vertexReference = 2;
+		} else if (e.getSource() == chkMidPoint) {
+			if (chkMidPoint.isSelected()) {
+				double mid = Double.valueOf(this.txtfLenght.getText()) / 2;
+				txtfDistance.setText(Double.toString(mid));
+			} else {
+				txtfDistance.setText("1.0");
+			}
+		} else {
+			this.optionButton = CANCEL_OPTION;
+			this.setVisible(false);
+		}
+	}
+
+// ****************************************************************************
+
+	/** Return the relative distance. 
+	 * @return dist
+	 */
+	public double getRelativeDistance() {
 		return this.dist;
 	}
-	
-//  ****************************************************************************
 
-	/** Return the reference vertex option. */
-	public int getReferenceNode()
-	{
+// ****************************************************************************
+
+	/** 
+	 * Return the reference vertex option. 
+	 * @return vertexReference
+	 */
+	public int getReferenceNode() {
 		return this.vertexReference;
-	}	
-	
-//	****************************************************************************
-	
-	/** Return the button (Ok or Cancel) that was pressed. */
-    public int getOptionButton()
-    {
-    	return this.optionButton;
-    }
-    
-//	****************************************************************************
-	
-	/** Return the break option. */
-    public JCheckBox getMidPointOption()
-    {
-    	return this.chkMidPoint;
-    }
-    
-//	****************************************************************************
-    
-    public void setElementLenght(String len)
-    {
-    	this.txtfLenght.setText(len);
-    }
-    
-//	****************************************************************************
-    
-    public void setStartNode(String sn)
-    {
-    	this.txtfStart.setText(sn);
-    }
-    
-//	****************************************************************************    
-	
-    public void setEndNode(String en)
-    {
-    	this.txtfEnd.setText(en);
-    }
-    
-//  ****************************************************************************	    
+	}
+
+// ****************************************************************************
+
+	/** 
+	 * Return the button (Ok or Cancel) that was pressed. 
+	 * @return optionButton
+	 */
+	public int getOptionButton() {
+		return this.optionButton;
+	}
+
+// ****************************************************************************
+
+	/** 
+	 * Return the break option. 
+	 * @return chkMidPoint
+	 */
+	public JCheckBox getMidPointOption() {
+		return this.chkMidPoint;
+	}
+
+// ****************************************************************************
+
+	/**
+	 * @param len The String len
+	 */
+	public void setElementLenght(String len) {
+		this.txtfLenght.setText(len);
+	}
+
+// ****************************************************************************
+
+	/**
+	 * @param sn The String sn
+	 */
+	public void setStartNode(String sn) {
+		this.txtfStart.setText(sn);
+	}
+
+// ****************************************************************************
+
+	/**
+	 * @param en The String en
+	 */
+	public void setEndNode(String en) {
+		this.txtfEnd.setText(en);
+	}
+
+// ****************************************************************************
 }

@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -43,26 +68,26 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 	private static final long	serialVersionUID	= 1L;
 	public static final int		OK_OPTION			= 0;
 	public static final int		CANCEL_OPTION		= 1;
-	private int					option_Button		= CANCEL_OPTION;
+	private int					optionButton		= CANCEL_OPTION;
 
-	private JButton				btn_Ok, btn_Cancel;
+	private JButton				btnOk, btnCancel;
 
-	private JLabel				lbl_Area;
-	private JLabel				lbl_Ix;
-	private JLabel				lbl_Iy;
-	private JLabel				lbl_Iz;
-	private JLabel				lbl_H;
-	private JLabel				lbl_FormFactorY;
-	private JLabel				lbl_FormFactorZ;
+	private JLabel				lblArea;
+	private JLabel				lblIx;
+	private JLabel				lblIy;
+	private JLabel				lblIz;
+	private JLabel				lblH;
+	private JLabel				lblFormFactorY;
+	private JLabel				lblFormFactorZ;
 
-	private JTextField			txtf_Area;
-	private JTextField			txtf_Ix;
-	private JTextField			txtf_Iy;
-	private JTextField			txtf_Iz;
-	private JTextField			txtf_H;
-	private JTextField			txtf_FormFactorY;
-	private JTextField			txtf_FormFactorZ;
-	private JTextField			txtf_Name;
+	private JTextField			txtfArea;
+	private JTextField			txtfIx;
+	private JTextField			txtfIy;
+	private JTextField			txtfIz;
+	private JTextField			txtfH;
+	private JTextField			txtfFormFactorY;
+	private JTextField			txtfFormFactorZ;
+	private JTextField			txtfName;
 
 	private int					w;
 	private Container			container;
@@ -72,7 +97,7 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 	private ArrayList<String>	listNames;
 	private JPanel				materialPanel;
 	private MeshSection			currentSection, newSection;
-	private JComboBox			cmb_Material;
+	private JComboBox			cmbMaterial;
 
 // ****************************************************************************
 
@@ -80,7 +105,7 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 	 * Default constructor.
 	 * @param frame The InsaneInterface.
 	 * @param meshModel The MeshPrepModel.
-	 * @param currentDegen The current MeshSection.
+	 * @param currentSec The current MeshSection.
 	 */
 	public SectionGenericDialog(InsaneInterface frame, MeshPrepModel meshModel, MeshSection currentSec) {
 		this.currentSection = currentSec;
@@ -109,7 +134,10 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the main panel. */
+	/** 
+	 * Return the main panel. 
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		this.setDimensionComponent(mainPanel, new Dimension(w, 325));
@@ -124,7 +152,10 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Initializes the components of the dialog. */
+	/** 
+	 * Initializes the components of the dialog. 
+	 * @return namePanel
+	 */
 	public JPanel getNamePanel() {
 		Dimension dimPanel = new Dimension(w, 55);
 		Dimension dimTxtf = new Dimension(w - 20, 25);
@@ -134,16 +165,19 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 		namePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg4")));
 		this.setDimensionComponent(namePanel, dimPanel);
 
-		txtf_Name = new JTextField();
-		this.setDimensionComponent(txtf_Name, dimTxtf);
+		txtfName = new JTextField();
+		this.setDimensionComponent(txtfName, dimTxtf);
 
-		namePanel.add(txtf_Name);
+		namePanel.add(txtfName);
 
 		return namePanel;
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @return sectionPanel
+	 */
 	private JPanel getSectionPanel() {
 		Dimension dimPanel = new Dimension(w, 270);
 		Dimension dimPanelLine = new Dimension(w - 20, 25);
@@ -155,47 +189,47 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 		sectionPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg2")));
 		this.setDimensionComponent(sectionPanel, dimPanel);
 
-		lbl_Area = new JLabel(bundle.getString("dlgSecGeneric_msg1"));
-		this.setDimensionComponent(lbl_Area, dimLbl);
+		lblArea = new JLabel(bundle.getString("dlgSecGeneric_msg1"));
+		this.setDimensionComponent(lblArea, dimLbl);
 
-		lbl_Ix = new JLabel(bundle.getString("dlgSecGeneric_msg2"));
-		this.setDimensionComponent(lbl_Ix, dimLbl);
+		lblIx = new JLabel(bundle.getString("dlgSecGeneric_msg2"));
+		this.setDimensionComponent(lblIx, dimLbl);
 
-		lbl_Iy = new JLabel(bundle.getString("dlgSecGeneric_msg3"));
-		this.setDimensionComponent(lbl_Iy, dimLbl);
+		lblIy = new JLabel(bundle.getString("dlgSecGeneric_msg3"));
+		this.setDimensionComponent(lblIy, dimLbl);
 
-		lbl_Iz = new JLabel(bundle.getString("dlgSecGeneric_msg4"));
-		this.setDimensionComponent(lbl_Iz, dimLbl);
+		lblIz = new JLabel(bundle.getString("dlgSecGeneric_msg4"));
+		this.setDimensionComponent(lblIz, dimLbl);
 
-		lbl_H = new JLabel(bundle.getString("dlgSecGeneric_msg5"));
-		this.setDimensionComponent(lbl_H, dimLbl);
+		lblH = new JLabel(bundle.getString("dlgSecGeneric_msg5"));
+		this.setDimensionComponent(lblH, dimLbl);
 
-		lbl_FormFactorY = new JLabel(bundle.getString("dlgSecGeneric_msg6"));
-		this.setDimensionComponent(lbl_FormFactorY, dimLbl);
+		lblFormFactorY = new JLabel(bundle.getString("dlgSecGeneric_msg6"));
+		this.setDimensionComponent(lblFormFactorY, dimLbl);
 
-		lbl_FormFactorZ = new JLabel(bundle.getString("dlgSecGeneric_msg7"));
-		this.setDimensionComponent(lbl_FormFactorZ, dimLbl);
+		lblFormFactorZ = new JLabel(bundle.getString("dlgSecGeneric_msg7"));
+		this.setDimensionComponent(lblFormFactorZ, dimLbl);
 
-		txtf_Area = new JTextField("");
-		this.setDimensionComponent(txtf_Area, dimTxtf);
+		txtfArea = new JTextField("");
+		this.setDimensionComponent(txtfArea, dimTxtf);
 
-		txtf_Ix = new JTextField("");
-		this.setDimensionComponent(txtf_Ix, dimTxtf);
+		txtfIx = new JTextField("");
+		this.setDimensionComponent(txtfIx, dimTxtf);
 
-		txtf_Iy = new JTextField("");
-		this.setDimensionComponent(txtf_Iy, dimTxtf);
+		txtfIy = new JTextField("");
+		this.setDimensionComponent(txtfIy, dimTxtf);
 
-		txtf_Iz = new JTextField("");
-		this.setDimensionComponent(txtf_Iz, dimTxtf);
+		txtfIz = new JTextField("");
+		this.setDimensionComponent(txtfIz, dimTxtf);
 
-		txtf_H = new JTextField("");
-		this.setDimensionComponent(txtf_H, dimTxtf);
+		txtfH = new JTextField("");
+		this.setDimensionComponent(txtfH, dimTxtf);
 
-		txtf_FormFactorY = new JTextField("");
-		this.setDimensionComponent(txtf_FormFactorY, dimTxtf);
+		txtfFormFactorY = new JTextField("");
+		this.setDimensionComponent(txtfFormFactorY, dimTxtf);
 
-		txtf_FormFactorZ = new JTextField("");
-		this.setDimensionComponent(txtf_FormFactorZ, dimTxtf);
+		txtfFormFactorZ = new JTextField("");
+		this.setDimensionComponent(txtfFormFactorZ, dimTxtf);
 
 		// ----------------------------------------------------------------------
 
@@ -208,44 +242,44 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 		JPanel panelL1 = new JPanel();
 		this.setDimensionComponent(panelL1, dimPanelLine);
 		panelL1.setLayout(flow1);
-		panelL1.add(lbl_Area);
-		panelL1.add(txtf_Area);
+		panelL1.add(lblArea);
+		panelL1.add(txtfArea);
 
 		JPanel panelL2 = new JPanel();
 		this.setDimensionComponent(panelL2, dimPanelLine);
 		panelL2.setLayout(flow1);
-		panelL2.add(lbl_Ix);
-		panelL2.add(txtf_Ix);
+		panelL2.add(lblIx);
+		panelL2.add(txtfIx);
 
 		JPanel panelL3 = new JPanel();
 		this.setDimensionComponent(panelL3, dimPanelLine);
 		panelL3.setLayout(flow1);
-		panelL3.add(lbl_Iy);
-		panelL3.add(txtf_Iy);
+		panelL3.add(lblIy);
+		panelL3.add(txtfIy);
 
 		JPanel panelL4 = new JPanel();
 		this.setDimensionComponent(panelL4, dimPanelLine);
 		panelL4.setLayout(flow1);
-		panelL4.add(lbl_Iz);
-		panelL4.add(txtf_Iz);
+		panelL4.add(lblIz);
+		panelL4.add(txtfIz);
 
 		JPanel panelL5 = new JPanel();
 		this.setDimensionComponent(panelL5, dimPanelLine);
 		panelL5.setLayout(flow1);
-		panelL5.add(lbl_H);
-		panelL5.add(txtf_H);
+		panelL5.add(lblH);
+		panelL5.add(txtfH);
 
 		JPanel panelL6 = new JPanel();
 		this.setDimensionComponent(panelL6, dimPanelLine);
 		panelL6.setLayout(flow1);
-		panelL6.add(lbl_FormFactorY);
-		panelL6.add(txtf_FormFactorY);
+		panelL6.add(lblFormFactorY);
+		panelL6.add(txtfFormFactorY);
 
 		JPanel panelL7 = new JPanel();
 		this.setDimensionComponent(panelL7, dimPanelLine);
 		panelL7.setLayout(flow1);
-		panelL7.add(lbl_FormFactorZ);
-		panelL7.add(txtf_FormFactorZ);
+		panelL7.add(lblFormFactorZ);
+		panelL7.add(txtfFormFactorZ);
 
 		JPanel panelL8 = new JPanel();
 		this.setDimensionComponent(panelL8, new Dimension(280, 65));
@@ -266,6 +300,9 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(85, 25);
 
@@ -273,49 +310,56 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
 
-		btn_Ok = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btn_Ok, dimButtons);
-		btn_Ok.addActionListener(this);
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
 
-		btn_Cancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btn_Cancel, dimButtons);
-		btn_Cancel.addActionListener(this);
-		getRootPane().setDefaultButton(btn_Cancel);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
+		getRootPane().setDefaultButton(btnCancel);
 
-		panelButtons.add(btn_Ok);
-		panelButtons.add(btn_Cancel);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @return materialPanel
+	 */
 	private JPanel initMaterialPanel() {
 		materialPanel = new JPanel();
 		materialPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg0")));
 		materialPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
 		this.setDimensionComponent(materialPanel, new Dimension(275, 55));
 
-		cmb_Material = new JComboBox();
+		cmbMaterial = new JComboBox();
 
 		if (meshModel.getMaterialsList().size() != 0) {
 			for (int i = 0; i < meshModel.getMaterialsList().size(); i++) {
-				cmb_Material.addItem(meshModel.getMaterialsList().get(i).getLabel());
+				cmbMaterial.addItem(meshModel.getMaterialsList().get(i).getLabel());
 			}
 		} else {
-			cmb_Material.addItem(bundle.getString("dlgMaterial_msg12"));
+			cmbMaterial.addItem(bundle.getString("dlgMaterial_msg12"));
 		}
 
-		cmb_Material.setPreferredSize(new Dimension(255, 25));
-		cmb_Material.setSelectedIndex(0);
-		materialPanel.add(cmb_Material);
+		cmbMaterial.setPreferredSize(new Dimension(255, 25));
+		cmbMaterial.setSelectedIndex(0);
+		materialPanel.add(cmbMaterial);
 
 		return materialPanel;
 	}
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -325,17 +369,17 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btn_Ok) {
+		if (e.getSource() == btnOk) {
 			try {
 				String currentLabel = newSection.getLabel();
-				String newLabel = txtf_Name.getText();
-				
+				String newLabel = txtfName.getText();
+
 				if (!currentLabel.equals(newLabel)) {
 					LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
-					
+
 					ListIterator<Face> itr = faceList.listIterator();
 					while (itr.hasNext()) {
 						Face face = itr.next();
@@ -345,21 +389,21 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 						}
 					}
 				}
-				
-				newSection.setLabel(newLabel);
-				newSection.setArea(Double.valueOf(this.txtf_Area.getText()));
-				newSection.setIx(Double.valueOf(this.txtf_Ix.getText()));
-				newSection.setIy(Double.valueOf(this.txtf_Iy.getText()));
-				newSection.setIz(Double.valueOf(this.txtf_Iz.getText()));
-				newSection.setHeight(Double.valueOf(this.txtf_H.getText()));
-				newSection.setFormFactorY(Double.valueOf(this.txtf_FormFactorY.getText()));
-				newSection.setFormFactorZ(Double.valueOf(this.txtf_FormFactorZ.getText()));
 
-				MeshMaterial mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
+				newSection.setLabel(newLabel);
+				newSection.setArea(Double.valueOf(this.txtfArea.getText()));
+				newSection.setIx(Double.valueOf(this.txtfIx.getText()));
+				newSection.setIy(Double.valueOf(this.txtfIy.getText()));
+				newSection.setIz(Double.valueOf(this.txtfIz.getText()));
+				newSection.setHeight(Double.valueOf(this.txtfH.getText()));
+				newSection.setFormFactorY(Double.valueOf(this.txtfFormFactorY.getText()));
+				newSection.setFormFactorZ(Double.valueOf(this.txtfFormFactorZ.getText()));
+
+				MeshMaterial mat = meshModel.getMaterialsList().get(this.cmbMaterial.getSelectedIndex());
 				newSection.setMaterial(mat);
 
 				this.setVisible(false);
-				this.option_Button = OK_OPTION;
+				this.optionButton = OK_OPTION;
 			} catch (Exception ex) {
 				Toolkit.getDefaultToolkit().beep();
 				String msg = bundle.getString("dlgAlertMsg2");
@@ -371,7 +415,7 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 				meshModel.getSectionsList().remove(newSection);
 			}
 			this.setVisible(false);
-			this.option_Button = CANCEL_OPTION;
+			this.optionButton = CANCEL_OPTION;
 		}
 	}
 
@@ -390,40 +434,46 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 			newSection.setType(bundle.getString("dlgCrossSec_msg10")); // Generic
 			newSection.setMaterial(meshModel.getMaterialsList().get(0));
 			meshModel.getSectionsList().add(newSection);
-			txtf_Name.setText(label);
-			txtf_Area.setText(nf.format(1.0));
-			txtf_Ix.setText(nf.format(1.0));
-			txtf_Iy.setText(nf.format(1.0));
-			txtf_Iz.setText(nf.format(1.0));
-			txtf_H.setText(nf.format(1.0));
-			txtf_FormFactorY.setText(nf.format(1.0));
-			txtf_FormFactorZ.setText(nf.format(1.0));
+			txtfName.setText(label);
+			txtfArea.setText(nf.format(1.0));
+			txtfIx.setText(nf.format(1.0));
+			txtfIy.setText(nf.format(1.0));
+			txtfIz.setText(nf.format(1.0));
+			txtfH.setText(nf.format(1.0));
+			txtfFormFactorY.setText(nf.format(1.0));
+			txtfFormFactorZ.setText(nf.format(1.0));
 		} else {
 			newSection = currentSection;
-			txtf_Name.setText(currentSection.getLabel());
-			txtf_Area.setText(nf.format(currentSection.getArea()));
-			txtf_Ix.setText(nf.format(currentSection.getIx()));
-			txtf_Iy.setText(nf.format(currentSection.getIy()));
-			txtf_Iz.setText(nf.format(currentSection.getIz()));
-			txtf_H.setText(nf.format(currentSection.getHeight()));
-			txtf_FormFactorY.setText(nf.format(currentSection.getFormFactorY()));
-			txtf_FormFactorZ.setText(nf.format(currentSection.getFormFactorZ()));
-			cmb_Material.setSelectedItem(currentSection.getMaterial().getLabel());
+			txtfName.setText(currentSection.getLabel());
+			txtfArea.setText(nf.format(currentSection.getArea()));
+			txtfIx.setText(nf.format(currentSection.getIx()));
+			txtfIy.setText(nf.format(currentSection.getIy()));
+			txtfIz.setText(nf.format(currentSection.getIz()));
+			txtfH.setText(nf.format(currentSection.getHeight()));
+			txtfFormFactorY.setText(nf.format(currentSection.getFormFactorY()));
+			txtfFormFactorZ.setText(nf.format(currentSection.getFormFactorZ()));
+			cmbMaterial.setSelectedItem(currentSection.getMaterial().getLabel());
 		}
 	}
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+	/** 
+	 * Returns the option_button.
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
-		return this.option_Button;
+		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** Returns the section name. */
+	/** 
+	 * Returns the section name. 
+	 * @return xxx
+	 */
 	public String getSectionName() {
-		return this.txtf_Name.getText();
+		return this.txtfName.getText();
 	}
 
 // ****************************************************************************

@@ -1,4 +1,30 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
+
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -25,51 +51,51 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class DivideEdgesDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-    public static final int CANCEL_OPTION = 1;
+	private static final long	serialVersionUID	= 1L;
+	public static final int		OK_OPTION			= 0;
+	public static final int		CANCEL_OPTION		= 1;
 
-	private JPanel panelMain = null;
-	private JPanel panelButtons = null;
-	private JPanel panelFeatures = null;
-	private JPanel panelDivide = null;
+	private JPanel				panelMain			= null;
+	private JPanel				panelButtons		= null;
+	private JPanel				panelFeatures		= null;
+	private JPanel				panelDivide			= null;
 
-	private JButton btnOk = null;
-	private JButton btnCancel = null;
-	private int option_Button = CANCEL_OPTION;
+	private JButton				btnOk				= null;
+	private JButton				btnCancel			= null;
+	private int					optionButton		= CANCEL_OPTION;
 
-	private JLabel lblDivide = null;
-	private JLabel lblSegments = null;
+	private JLabel				lblDivide			= null;
+	private JLabel				lblSegments			= null;
 
-	private JTextField txtfParts = null;
+	private JTextField			txtfParts			= null;
 
-	private int nParts;
-	
-	private InternalInterface intFrame;
-	
-	private ResourceBundle bundle;
+	private int					nParts;
 
-//  ****************************************************************************	
-	
-	/** The default constructor. */
-	public DivideEdgesDialog(InternalInterface parent)
-	{
+	private InternalInterface	intFrame;
+
+	private ResourceBundle		bundle;
+
+// ****************************************************************************
+
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterface
+	 */
+	public DivideEdgesDialog(InternalInterface parent) {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initialize();
 	}
 
 	/**
-	 * This method initializes this
-	 * 
-	 * @return void
+	 * This method initializes this.
 	 */
 	private void initialize() {
 		this.setResizable(false);
 		this.setSize(new Dimension(210, 120));
 		this.setLocation(new Point(0, 0));
 		this.setModal(true);
-	    // {"dlgDivide_msg1", "Dividir"},
+		// {"dlgDivide_msg1", "Dividir"},
 		this.setTitle(bundle.getString("dlgDivide_msg1"));
 		this.setMaximumSize(new Dimension(210, 120));
 		this.setPreferredSize(new Dimension(210, 120));
@@ -82,8 +108,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelMain
-	 * 
+	 * This method initializes panelMain.
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelMain() {
@@ -98,9 +123,8 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelButtons	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelButtons.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelButtons() {
 		if (panelButtons == null) {
@@ -116,9 +140,8 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes btnOk	
-	 * 	
-	 * @return javax.swing.JButton	
+	 * This method initializes btnOk.
+	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnOk() {
 		if (btnOk == null) {
@@ -126,15 +149,14 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 			btnOk.setPreferredSize(new Dimension(85, 25));
 			btnOk.setText(bundle.getString("btnOk"));
 			btnOk.addActionListener(this);
-	        getRootPane().setDefaultButton(btnOk);
+			getRootPane().setDefaultButton(btnOk);
 		}
 		return btnOk;
 	}
 
 	/**
-	 * This method initializes btnCancel	
-	 * 	
-	 * @return javax.swing.JButton	
+	 * This method initializes btnCancel.
+	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnCancel() {
 		if (btnCancel == null) {
@@ -147,9 +169,8 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelFeatures	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelFeatures.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelFeatures() {
 		if (panelFeatures == null) {
@@ -172,9 +193,8 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfParts	
-	 * 	
-	 * @return javax.swing.JTextField	
+	 * This method initializes txtfParts.
+	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfParts() {
 		if (txtfParts == null) {
@@ -186,9 +206,8 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelDivide	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelDivide.
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelDivide() {
 		if (panelDivide == null) {
@@ -205,59 +224,60 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		return panelDivide;
 	}
 
-//  ****************************************************************************	
-    
+// ****************************************************************************
+
+	
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
-        
-        if(e.getSource() == btnOk)
-        {
-    		try 
-    		{
-    			nParts = Integer.valueOf(this.txtfParts.getText());
-    			this.option_Button = OK_OPTION;
-    			this.setVisible(false);
-    		}
-    		catch (Exception exc) 
-    		{
-    			String msg = bundle.getString("dlgAlertMsg7");
-    			JOptionPane.showMessageDialog(this, msg,
-    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-    			txtfParts.requestFocus();
-    		}
-        }
-        else
-        {
-        	this.option_Button = CANCEL_OPTION;
-        	this.nParts = 0;
-        	this.setVisible(false);
-        }
-    }
-	
-//	****************************************************************************
-	
-	/** Return the button (Ok or Cancel) that was pressed. */
-    public int getOptionButton()
-    {
-    	return this.option_Button;
-    }   	
-	
-//  ****************************************************************************	
-	
-	/** Return the number of divisions. */
-	public int getNumDivisions()
-	{
+
+		if (e.getSource() == btnOk) {
+			try {
+				nParts = Integer.valueOf(this.txtfParts.getText());
+				this.optionButton = OK_OPTION;
+				this.setVisible(false);
+			} catch (Exception exc) {
+				String msg = bundle.getString("dlgAlertMsg7");
+				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				txtfParts.requestFocus();
+			}
+		} else {
+			this.optionButton = CANCEL_OPTION;
+			this.nParts = 0;
+			this.setVisible(false);
+		}
+	}
+
+// ****************************************************************************
+
+	/** 
+	 * Return the button (Ok or Cancel) that was pressed. 
+	 * @return optionButton
+	 */
+	public int getOptionButton() {
+		return this.optionButton;
+	}
+
+// ****************************************************************************
+
+	/** 
+	 * Return the number of divisions.
+	 * @return nParts
+	 */
+	public int getNumDivisions() {
 		return this.nParts;
-	}	
-	
-//  ****************************************************************************
-	
-	/** The main method to test this dialog. */
-    public static void main(String[]args)
-    {
-    	DivideEdgesDialog app = new DivideEdgesDialog(null);
-    	app.validate();
-    	app.setVisible(true);
-    }
-    
-//  ****************************************************************************
-}// end of this class
+	}
+
+// ****************************************************************************
+
+	/** 
+	 * The main method to test this dialog.
+	 * @param args The String
+	 */
+	public static void main(String[] args) {
+		DivideEdgesDialog app = new DivideEdgesDialog(null);
+		app.validate();
+		app.setVisible(true);
+	}
+
+// ****************************************************************************
+} // end of this class

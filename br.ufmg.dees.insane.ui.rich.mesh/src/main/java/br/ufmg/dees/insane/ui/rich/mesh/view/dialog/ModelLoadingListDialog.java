@@ -101,6 +101,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
 	public ModelLoadingListDialog(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
@@ -134,7 +138,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the main panel. */
+	/** 
+	 * Return the main panel.
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		this.setDimensionComponent(mainPanel, new Dimension(w, 490));
@@ -151,7 +158,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the loading panel. */
+	/** 
+	 * Return the loading panel. 
+	 * @return loadingPanel
+	 */
 	private JPanel getLoadingPanel() {
 		JPanel loadingPanel = new JPanel();
 		this.setDimensionComponent(loadingPanel, new Dimension(w, 190));
@@ -165,6 +175,9 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return loadingPanel1
+	 */
 	private JPanel getLoadingPanel1() {
 		Dimension dimLoadingPanel1 = new Dimension(w, 40);
 		Dimension dimLoadingComboBox = new Dimension(160, 25);
@@ -199,6 +212,9 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return loadingPanel2
+	 */
 	private JPanel getLoadingPanel2() {
 		Dimension dimLoadingPanel2 		= new Dimension(w, 120);
 
@@ -301,7 +317,9 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the combination panel. */
+	/** Return the combination panel. 
+	 * @return combinationPanel
+	 */
 	private JPanel getCombinationPanel() {
 		Dimension dimCombPanel1 = new Dimension(w, 150);
 
@@ -396,7 +414,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the combination panel. */
+	/** 
+	 * Return the combination panel. 
+	 * @return loadCasePanel
+	 */
 	private JPanel getLoadCasePanel() {
 		Dimension dimLoadCasePanel1 = new Dimension(w, 150);
 
@@ -457,6 +478,9 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(100, 25);
 
@@ -476,25 +500,27 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 // ****************************************************************************
 
 	/** Updates the name of the loadings. */
-	private void updateLoadingList() {
-		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
-		if (!loadingList.isEmpty()) {
-			int nL = loadingList.size();
-			Object[] newLine = new Object[3];
-			
-			for (int i = 0; i < nL; i++) {
-				newLine[0] = loadingList.get(i).getLabel();
-				newLine[1] = "";
-				newLine[2] = "";
-				this.loadingTabModel.addRow(newLine);
-			}
-			this.setDimensionComponent(tableLoading, new Dimension(255, nL * 20));
-		}
-	}
+//	private void updateLoadingList() {
+//		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+//		if (!loadingList.isEmpty()) {
+//			int nL = loadingList.size();
+//			Object[] newLine = new Object[3];
+//			
+//			for (int i = 0; i < nL; i++) {
+//				newLine[0] = loadingList.get(i).getLabel();
+//				newLine[1] = "";
+//				newLine[2] = "";
+//				this.loadingTabModel.addRow(newLine);
+//			}
+//			this.setDimensionComponent(tableLoading, new Dimension(255, nL * 20));
+//		}
+//	}
 
 // ****************************************************************************
 
-	/** Updates the name of the combinations. */
+	/** Updates the name of the combinations. 
+	 * @return combNames
+	 */
 	private String[] updateCombinationList() {
 		ArrayList<MeshLoadCombination> combList = meshModel.getLoadCombinationsList();
 
@@ -510,7 +536,9 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Updates the name of the load cases by combination. */
+	/** 
+	 * Updates the name of the load cases by combination. 
+	 */
 	private void updateLoadCaseTable() {
 		if (!meshModel.getLoadCombinationsList().isEmpty()) {
 			MeshLoadCombination currentComb = meshModel.getLoadCombinationsList().get(this.combIndex);
@@ -574,7 +602,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Adds a new loading to a FEM Model */
+	/** Adds a new loading to a FEM Model. */
 	private void addLoading() {
 		
 		String label = this.txtfLoadingName.getText();
@@ -609,7 +637,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Removes a loading from the FEM Model */
+	/** Removes a loading from the FEM Model. */
 	private void removeLoading() {
 		int loadingIndex = tableLoading.getSelectedRow();
 		
@@ -656,7 +684,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Adds a new combination to a FEM Model */
+	/** Adds a new combination to a FEM Model. */
 	private void addCombination() {
 		ArrayList<MeshLoadCombination> combList = meshModel.getLoadCombinationsList();
 
@@ -686,7 +714,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Removes a combination from the FEM Model */
+	/** Removes a combination from the FEM Model. */
 	private void removeCombination() {
 		if (combinationList.getSelectedValues().length != 0) {
 			String loadingLabel = meshModel.getLoadCombinationsList().get(combIndex).getLabel();
@@ -809,7 +837,11 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -819,7 +851,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == this.cmbLoadType) {
@@ -849,7 +881,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return a JLabel called space and put it between the buttons. */
+	/** 
+	 * Return a JLabel called space and put it between the buttons. 
+	 * @return space
+	 */
 	private JLabel includeSpace() {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
