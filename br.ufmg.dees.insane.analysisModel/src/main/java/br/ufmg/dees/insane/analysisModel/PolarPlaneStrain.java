@@ -109,12 +109,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 7;
-	}
-
-	/** {@inheritDoc} */
-	public IVector getInternalVariablesVector(IVector a, IMatrix b) {
-		return a;
-	}
+	}	
 	
 	/** {@inheritDoc} */
 	public IVector getDualInternalVariablesVector(IVector a, IMatrix b) {
@@ -146,13 +141,29 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IVector expandVector(IVector a) {
-		return a;
+		IVector vector = new IVector(18);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(3, a.getElement(2));
+		vector.setElement(4, a.getElement(3));
+		vector.setElement(8, a.getElement(4));
+		vector.setElement(11, a.getElement(5));
+		vector.setElement(14, a.getElement(6));
+		return vector;
 	}	
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector reducedVector(IVector a) {
-		return a;
+		IVector vector = new IVector(7);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(3));
+		vector.setElement(3, a.getElement(4));
+		vector.setElement(4, a.getElement(8));
+		vector.setElement(5, a.getElement(11));
+		vector.setElement(6, a.getElement(14));
+		return vector;
 	}	
 
 	/** {@inheritDoc} */

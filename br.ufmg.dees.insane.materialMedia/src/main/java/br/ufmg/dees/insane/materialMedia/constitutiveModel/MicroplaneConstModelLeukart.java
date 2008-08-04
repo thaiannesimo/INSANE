@@ -29,7 +29,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelLeukart;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
@@ -96,7 +96,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 
 	/** {@inheritDoc} */
 	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
-		if (!(am instanceof MicroplanePointModelLeukart)) {
+		if (!(am instanceof MicroplanePointLeukart)) {
 			throw new ContinuousPointModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
 	}
@@ -128,8 +128,8 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 			return cs; 
 		} else {
 			double derived = this.derivedDamageFunction(mat, cv);
-			Tensor v = ((MicroplanePointModelLeukart) am).getVolInternalVariableOperator();
-			Tensor dev = ((MicroplanePointModelLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
+			Tensor v = ((MicroplanePointLeukart) am).getVolInternalVariableOperator();
+			Tensor dev = ((MicroplanePointLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
 			Tensor devStress = new Tensor(1);
 			devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(1));
 			devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(2));
@@ -156,9 +156,9 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	public Tensor mountCsTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		Tensor cs = new Tensor(4);
-		Tensor v = ((MicroplanePointModelLeukart) am).getVolInternalVariableOperator();
+		Tensor v = ((MicroplanePointLeukart) am).getVolInternalVariableOperator();
 		Tensor aux1 = (v.kroneckerProduct(v)).scale(((MicroplaneMaterial) mat).getEvo());
-		Tensor dev = ((MicroplanePointModelLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
+		Tensor dev = ((MicroplanePointLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
 		Tensor aux2 = (dev.ijkDOTimn(dev)).scale(((MicroplaneMaterial) mat).getEdo());	
 		cs = (aux1.add2(aux2)).scale(1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC));
 		return cs;

@@ -25,103 +25,43 @@
  */
 package br.ufmg.dees.insane.continuousPointModel;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
-
-
 /** 
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina
- * @since 15/04/2008
+ * @since 26/09/2007, last modified October 2007
  */
-public class MicroplanePointModelLeukart extends MicroplanePointModel {
+public abstract class MicroplanePoint extends ContinuousPointModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a Microplane Point Analysis Model.
-	 */
-	public MicroplanePointModelLeukart() {
+	/** {@inheritDoc} */ 
+	@Override
+	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
+		return e;
 	}
 
 	/** {@inheritDoc} */ 
 	@Override
-	public int getNumberOfInternalVariables() {
-		return 4;
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+		return this.toTensor(a); 
 	}
 
 	/** {@inheritDoc} */ 
 	@Override
-	public int getNumberOfDualInternalVariables() {
-		return 4;
-	}
-	
-	/** {@inheritDoc} */ 
-	@Override
-	public String[] getInternalVariablesLabels() {
-		//EPSILONvol, EPSILONdev, EPSILONtan1, EPSILONtan2, EPSILONtan3
-		String[] dlabels = {"\u03b5vol", "\u03b5dev1", "\u03b5dev2", "\u03b5dev3"};
-		return dlabels;
+	public IVector expandVector(IVector a) {
+		return a;
 	}
 
 	/** {@inheritDoc} */ 
 	@Override
-	public String[] getDualInternalVariablesLabels() {
-		//SIGMAvol, SIGMAdev, SIGMAtan1, SIGMAtan2, SIGMAtan3
-		String[] tlabels =  {"\u03c3vol", "\u03c3dev1", "\u03c3dev2", "\u03c3dev3"};
-		return tlabels;
-	}
-	
-	/** {@inheritDoc} */ 
-	@Override
-	public String getLabel() {
-		return "MicroplanePointModelLeukart";
-	}
-	
-	/** 
-	 * Returns a matrix representing a deviatoric projection third order tensor.
-	 * @param normal A vector representing the normal to microplane.
-	 * @return A matrix representing a deviatoric projection third order tensor.
-	 */
-	public Tensor getDevInternalVariableOperator(IVector normal) {
-		Tensor dev = new Tensor(3);
-		Tensor n = new Tensor(1);
-		n.setElement(0, 0, normal.getElement(0));
-		n.setElement(1, 0, normal.getElement(1));
-		n.setElement(2, 0, normal.getElement(2));
-		Tensor iDev = dev.deviatoricIdentity();
-		dev = dev.iDOTimno(n, iDev);		
-		return dev;
-	}
-	
-	/** 
-	 * Returns a matrix representing a deviatoric projection transpose third order tensor.
-	 * @param normal A vector representing the normal to microplane.
-	 * @return A matrix representing a deviatoric projection transpose third order tensor.
-	 */
-	public Tensor getDevTransposeInternalVariableOperator(IVector normal) {
-		Tensor devt = new Tensor(3);
-		Tensor n = new Tensor(1);
-		n.setElement(0, 0, normal.getElement(0));
-		n.setElement(1, 0, normal.getElement(1));
-		n.setElement(2, 0, normal.getElement(2));
-		Tensor iDev = devt.deviatoricIdentity();
-		devt = devt.ijklDOTl(iDev, n);		
-		return devt;
-	}
-	
-	/** 
-	 * Returns the volumetric projection tensor.
-	 * @return The volumetric projection tensor.
-	 */
-	public Tensor getVolInternalVariableOperator() {
-		Tensor v = new Tensor(2);
-		v.setElement(0, 0, 1.0 / 3.0); //s11
-		v.setElement(1, 1, 1.0 / 3.0); //s22
-		v.setElement(2, 2, 1.0 / 3.0); //s33
-		return v;
+	public IVector reducedVector(IVector a) {
+		return a;
 	}
 	
 	/**
@@ -212,6 +152,30 @@ public class MicroplanePointModelLeukart extends MicroplanePointModel {
 		return t;
 		
 	}
-	
 
-	}
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public abstract int getNumberOfInternalVariables();
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public abstract int getNumberOfDualInternalVariables();
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public abstract String[] getInternalVariablesLabels();
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public abstract String[] getDualInternalVariablesLabels();
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public abstract String getLabel();
+	
+	
+	
+	
+	
+}

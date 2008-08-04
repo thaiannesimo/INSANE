@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 
 /**
- * A class representing PolarMaterial.
+ * A class representing MicromorphicMaterial.
  *
  * @author Jamile Fuina
  * @since 12/06/2008

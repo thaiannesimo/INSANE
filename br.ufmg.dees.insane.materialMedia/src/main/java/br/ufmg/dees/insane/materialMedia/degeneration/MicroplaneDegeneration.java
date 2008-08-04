@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.analysisModel.Line_3D;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
@@ -71,7 +71,7 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 	private MicroplaneConstModel microplaneCM;
 
 	/** The analysis model of this Degeneration.*/
-	private MicroplanePointModel microplanePM;
+	private MicroplanePoint microplanePM;
 
 	/**
 	 * @return the constitutive model of this Degeneration.
@@ -90,14 +90,14 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 	/**
 	 * @return the analysis model of this Degeneration.
 	 */
-	public MicroplanePointModel getMicroplanePM() {
+	public MicroplanePoint getMicroplanePM() {
 		return microplanePM;
 	}
 
 	/**
 	 * @param microplanePM the analysis model to set
 	 */
-	public void setMicroplanePM(MicroplanePointModel microplanePM) {
+	public void setMicroplanePM(MicroplanePoint microplanePM) {
 		this.microplanePM = microplanePM;
 	}
 

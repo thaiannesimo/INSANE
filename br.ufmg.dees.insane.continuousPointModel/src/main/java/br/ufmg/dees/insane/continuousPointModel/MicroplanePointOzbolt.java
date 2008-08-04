@@ -32,14 +32,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Jamile Fuina
  * @since 26/09/2007, last modified October 2007
  */
-public class MicroplanePointModelOzbolt extends MicroplanePointModel {
+public class MicroplanePointOzbolt extends MicroplanePoint {
 
 	private static final long serialVersionUID = 1L;
 
 	/**
 	 * Constructs a Microplane Point Analysis Model.
 	 */
-	public MicroplanePointModelOzbolt() {
+	public MicroplanePointOzbolt() {
 	}
 
 	/** {@inheritDoc} */ 

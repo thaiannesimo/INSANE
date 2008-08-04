@@ -31,7 +31,7 @@ import java.util.ListIterator;
 import java.util.Locale;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelLeukart;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
@@ -56,7 +56,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	 */
 	public MicroplaneDegenerationLeukart() {
 		this.setMicroplaneCM(new MicroplaneConstModelLeukart());
-		this.setMicroplanePM(new MicroplanePointModelLeukart());
+		this.setMicroplanePM(new MicroplanePointLeukart());
 	}
 	
 	/** {@inheritDoc} */
@@ -72,8 +72,8 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariablesMap(), mpt.getPreviousVariablesMap());
 		}
 		IMatrix def = this.getRepresentation().getAnalysisModel().getActiveInternalVariablesTensor(v);
-		Tensor strain = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(def);
-		Tensor cs = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(this.mountCs());
+		Tensor strain = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(def);
+		Tensor cs = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(this.mountCs());
 		
 		NumberFormat format;
 		format = NumberFormat.getNumberInstance(Locale.UK);
@@ -91,7 +91,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		
 		
 		Tensor s = cs.ijklDOTkl(strain);
-		IMatrix st = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(s);
+		IMatrix st = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(s);
 		
 		IMatrix sttranspopse = new IMatrix(3, 3);
 		sttranspopse.transpose(st);
@@ -172,7 +172,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 				aux1.add(aux3);
 			}
 			Tensor aux4 = aux1.scale(factor);			
-			cs = ((MicroplanePointModelLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux4);
+			cs = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux4);
 			return cs;
 	}
 
@@ -209,16 +209,16 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		IVector mpintvar = new IVector(4);
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
-		Tensor v = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
+		Tensor v = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
 		IMatrix aux = this.getRepresentation().getAnalysisModel().getActiveInternalVariablesTensor(dgintvar);
-		Tensor e = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toTensor(aux);
+		Tensor e = ((MicroplanePointLeukart) mp.getContinuousPointModel()).toTensor(aux);
 		Tensor ev = v.ijDOTij(e);
-		Tensor dev = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
+		Tensor dev = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
 		Tensor ed = dev.ijkDOTij(e);
-		mpintvar.setElement(0, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ev).getElement(0, 0));
-		mpintvar.setElement(1, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(0, 0));
-		mpintvar.setElement(2, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(1, 0));
-		mpintvar.setElement(3, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(2, 0));
+		mpintvar.setElement(0, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ev).getElement(0, 0));
+		mpintvar.setElement(1, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(0, 0));
+		mpintvar.setElement(2, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(1, 0));
+		mpintvar.setElement(3, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(2, 0));
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS, mpintvar);
 		Tensor aux1 = ev.scale(3.0 * ((Leukart) mp.getMaterial()).getK0K1());
 		Tensor aux2 = (ed.iDOTi(ed)).scale(1.5 * ((Leukart) mp.getMaterial()).getK2());

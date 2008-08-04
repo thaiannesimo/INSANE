@@ -481,6 +481,28 @@ public class Tensor implements Serializable {
 		return iSym;
 		
 	}
+	
+	/**
+	 * Returns the fourth order antisymmetric identity tensor.
+	 * @return the fourth order antisymmetric identity tensor.
+	 */
+	public Tensor antiSymmetricIdentity() {
+		Tensor iAntiSym = new Tensor(4);
+		iAntiSym.setElement(0, 4, 0.5);
+		iAntiSym.setElement(0, 8, 0.5);
+		iAntiSym.setElement(1, 3, -0.5);
+		iAntiSym.setElement(2, 6, -0.5);
+		iAntiSym.setElement(3, 1, -0.5);
+		iAntiSym.setElement(4, 0, 0.5);
+		iAntiSym.setElement(4, 8, 0.5);
+		iAntiSym.setElement(5, 7, -0.5);
+		iAntiSym.setElement(6, 2, -0.5);
+		iAntiSym.setElement(7, 5, -0.5);
+		iAntiSym.setElement(8, 0, 0.5);
+		iAntiSym.setElement(8, 4, 0.5);
+		return iAntiSym;
+		
+	}
 
 	/**
 	 * Returns the volumetric part of the fourth order identity tensor.
@@ -532,6 +554,16 @@ public class Tensor implements Serializable {
 		IMatrix aux1 = this.toMatrix(this);
 		IMatrix aux2 = this.toMatrix(t2);
 		this.tensor.add(aux1, aux2);
+	}
+	
+	/**
+	 *  Sets the value of this tensor to the difference of this tensor and t2.
+	 * @param t2 the second tensor
+	 */
+	public final void sub2(Tensor t2) {
+		IMatrix aux1 = this.toMatrix(this);
+		IMatrix aux2 = this.toMatrix(t2);
+		this.tensor.sub(aux1, aux2);
 	}
 	
 	

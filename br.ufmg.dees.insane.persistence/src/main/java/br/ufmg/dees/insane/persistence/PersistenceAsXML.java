@@ -85,8 +85,8 @@ import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelLeukart;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelOzbolt;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -1707,12 +1707,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 										}
 									} else if (text.equals("MicroplanePointModelOzbolt")) {
 										if (model.getAnalysisModel(text) == null) {
-											cpm = new MicroplanePointModelOzbolt();
+											cpm = new MicroplanePointOzbolt();
 											model.add(cpm);
 										}
 									} else if (text.equals("MicroplanePointModelLeukart")) {
 										if (model.getAnalysisModel(text) == null) {
-											cpm = new MicroplanePointModelLeukart();
+											cpm = new MicroplanePointLeukart();
 											model.add(cpm);
 										}
 									} else {
@@ -1871,14 +1871,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 								((MicroplaneDegenerationOzbolt) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
 								for (int i = 0; i < nmp; i++) {
-									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelOzbolt(), new MicroplanePointModelOzbolt()));
+									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelOzbolt(), new MicroplanePointOzbolt()));
 								}
 							} 
 							if (dg instanceof MicroplaneDegenerationLeukart) {
 								((MicroplaneDegenerationLeukart) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
 								for (int i = 0; i < nmp; i++) {
-									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelLeukart(), new MicroplanePointModelLeukart()));
+									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelLeukart(), new MicroplanePointLeukart()));
 								}
 							} 
 						} // end of Read "<pmaterial ...>"

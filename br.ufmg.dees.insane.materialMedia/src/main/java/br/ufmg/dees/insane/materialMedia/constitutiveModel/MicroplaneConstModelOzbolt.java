@@ -29,7 +29,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelOzbolt;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Ozbolt;
@@ -137,7 +137,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 
 	/** {@inheritDoc} */
 	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
-		if (!(am instanceof MicroplanePointModelOzbolt)) {
+		if (!(am instanceof MicroplanePointOzbolt)) {
 			throw new ContinuousPointModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
 	}

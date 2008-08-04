@@ -29,7 +29,7 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelOzbolt;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
@@ -57,7 +57,7 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 	 */
 	public MicroplaneDegenerationOzbolt() {
 		this.setMicroplaneCM(new MicroplaneConstModelOzbolt());
-		this.setMicroplanePM(new MicroplanePointModelOzbolt());
+		this.setMicroplanePM(new MicroplanePointOzbolt());
 	}
 	
 	/** {@inheritDoc} */
@@ -196,10 +196,10 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 		IVector aux = this.getRepresentation().getAnalysisModel().expandVector(dgintvar);
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
-		IVector v = this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointModelOzbolt) mp.getContinuousPointModel()).getVolInternalVariableOperator());
+		IVector v = this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointOzbolt) mp.getContinuousPointModel()).getVolInternalVariableOperator());
 		double defVol = v.dot(dgintvar);
 		mpintvar.setElement(0, defVol);
-		IVector d = this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointModelOzbolt) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal));
+		IVector d = this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointOzbolt) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal));
 		double defDev = d.dot(dgintvar);
 		IVector psi = this.discontinuityFunction(defDev, defVol, mp.getMaterial());
 		mpintvar.setElement(1, defDev * psi.getElement(0));
