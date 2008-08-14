@@ -59,6 +59,15 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * Constructs a zero order Tensor with the parameter value.
+	 * @param t0 the element of the constructed tensor.
+	 */
+	public Tensor(double t0) {
+		this.initTensor(0);
+		this.tensor.setElement(0, 0, t0);
+	}
+	
+	/**
 	 * Constructs a new Tensor with the indicated order.
 	 * @param order the order of the constructed tensor.
 	 */
@@ -547,6 +556,19 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * Returns the difference of this tensor and t2.
+	 * @param t2 the second tensor
+	 * @return the difference of this tensor and t2.
+	 */
+	public final Tensor sub3(Tensor t2) {
+		IMatrix aux1 = this.toMatrix(this);
+		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux3 = new IMatrix(aux1.getNumRow(), aux1.getNumCol());
+		aux3.sub(aux1, aux2);
+		return this.toTensor(aux3);
+	}
+	
+	/**
 	 *  Sets the value of this tensor to the sum of this tensor and t2.
 	 * @param t2 the second tensor
 	 */
@@ -564,6 +586,22 @@ public class Tensor implements Serializable {
 		IMatrix aux1 = this.toMatrix(this);
 		IMatrix aux2 = this.toMatrix(t2);
 		this.tensor.sub(aux1, aux2);
+	}
+	
+	/**
+	 * Negates the value of this tensor: this = -this.
+	 */
+	public final void negate() {
+		this.tensor.negate();
+	}
+	
+	/**
+	 * Sets the value of this tensor equal to the negation of the Tensor parameter.
+	 * @param t1 The source tensor.
+	 * @return the negation of the tensor t1.
+	 */
+	public final Tensor negate(Tensor t1) {
+		return this.negate(t1);
 	}
 	
 	
@@ -635,5 +673,22 @@ public class Tensor implements Serializable {
 		return this.toTensor(aux1);
 	}
 	
+	
+	/**
+	 * Returns the scalar product of a second order tensor (this) with another one of first order, resulting in a first order tensor.
+	 * @param m2 The first order tensor.
+	 * @return the first order tensor.
+	 */
+	public Tensor ijDOTj(Tensor m2) {
+		IMatrix aux1 = this.toMatrix(this);
+		IMatrix aux2 = this.toMatrix(m2);
+		IMatrix aux3 = new IMatrix(3, 1);
+		aux3.mul(aux1, aux2);		
+		Tensor result = new Tensor(1);
+		result.setElement(0, 0, aux3.getElement(0, 0));
+		result.setElement(1, 0, aux3.getElement(1, 0));
+		result.setElement(2, 0, aux3.getElement(2, 0));
+		return result;
+	}
 	
 }

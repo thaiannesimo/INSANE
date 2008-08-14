@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Jamile Fuina
  * @since 18/06/2008
  */
-public class LineStretch extends AnalysisModel {
+public class LineStretch extends Micromorphic {
 
 	private static final long serialVersionUID = 1L;
 

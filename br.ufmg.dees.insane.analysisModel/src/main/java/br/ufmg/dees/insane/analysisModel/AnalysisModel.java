@@ -691,16 +691,6 @@ public abstract class AnalysisModel implements Serializable {
 	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-
-	// Methods for micromorphic continua
-	
-	/**
-	 * Returns the P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity.
-	 * @return The P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity.
-	 */
-	public IMatrix getPMatrix() {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
 	
 	
 }

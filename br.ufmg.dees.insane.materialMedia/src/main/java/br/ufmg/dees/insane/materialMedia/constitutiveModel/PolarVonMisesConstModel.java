@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Micromorphic;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -85,7 +86,7 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
 		IMatrix h1 = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
 		IMatrix h = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
 		double coeff = 1.5 * ((Double) hm.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue() / (((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.YIELDING).doubleValue() + ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue() * ((Double) hm.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue());
-		IMatrix p = am.getPMatrix();
+		IMatrix p = ((Micromorphic) am).getPMatrix();
 		h1.setZero();
 		p.scale(coeff);
 		h1.add(c1, p);
@@ -226,7 +227,7 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
 	 */
 	private double yieldFunction(IVector s, AnalysisModel am, Material mat, HashMap<Object, Object> mp) {
 		double j2 = 0.0;
-		IMatrix p = am.getPMatrix();
+		IMatrix p = ((Micromorphic) am).getPMatrix();
 		for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
 			for (int j = 0; j < am.getNumberOfInternalVariables(); j++) {
 				j2 += s.getElement(i) * p.getElement(i, j) * s.getElement(j);
@@ -245,7 +246,7 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
 	 */
 	private void yieldGrad(IVector s, AnalysisModel am, HashMap<Object, Object> mp) {
 		double j2 = 0.0;
-		IMatrix p = am.getPMatrix();
+		IMatrix p = ((Micromorphic) am).getPMatrix();
 		for (int i = 0; i < am.getNumberOfInternalVariables(); i++) {
 			for (int j = 0; j < am.getNumberOfInternalVariables(); j++) {
 				j2 += s.getElement(i) * p.getElement(i, j) * s.getElement(j);

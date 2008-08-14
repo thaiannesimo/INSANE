@@ -52,14 +52,7 @@ public class Solid extends Degeneration {
 	public IMatrix mountC() throws Exception {
 		// TODO
 		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs() throws Exception {
-		// TODO
-		return null;
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override

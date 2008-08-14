@@ -204,6 +204,21 @@
 				<xs:element minOccurs="0" ref="C"/>
 				<xs:element minOccurs="0" ref="H"/>
 				<xs:element minOccurs="0" ref="LengthTension"/>
+				<xs:element minOccurs="0" ref="AlfaStrain"/>
+				<xs:element minOccurs="0" ref="AlfaCurvature"/>
+				<xs:element minOccurs="0" ref="AlfaMicroexpansion"/>
+				<xs:element minOccurs="0" ref="AlfaMicroexpansionGrad"/>
+				<xs:element minOccurs="0" ref="AlfaMicroexpansionStrain"/>
+				<xs:element minOccurs="0" ref="BetaStrain"/>
+				<xs:element minOccurs="0" ref="BetaCurvature"/>
+				<xs:element minOccurs="0" ref="BetaMicroexpansion"/>
+				<xs:element minOccurs="0" ref="BetaMicroexpansionGrad"/>
+				<xs:element minOccurs="0" ref="BetaMicroexpansionStrain"/>
+				<xs:element minOccurs="0" ref="k0Strain"/>
+				<xs:element minOccurs="0" ref="k0Curvature"/>
+				<xs:element minOccurs="0" ref="k0Microexpansion"/>
+				<xs:element minOccurs="0" ref="k0MicroexpansionGrad"/>
+				<xs:element minOccurs="0" ref="k0MicroexpansionStrain"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -263,6 +278,21 @@
 	<xs:element name="C" type="xs:double"/>
 	<xs:element name="H" type="xs:double"/>
 	<xs:element name="LengthTension" type="xs:double"/>
+	<xs:element name="AlfaStrain" type="xs:double"/>
+	<xs:element name="AlfaCurvature" type="xs:double"/>
+	<xs:element name="AlfaMicroexpansion" type="xs:double"/>
+	<xs:element name="AlfaMicroexpansionGrad" type="xs:double"/>
+	<xs:element name="AlfaMicroexpansionStrain" type="xs:double"/>
+	<xs:element name="BetaStrain" type="xs:double"/>
+	<xs:element name="BetaCurvature" type="xs:double"/>
+	<xs:element name="BetaMicroexpansion" type="xs:double"/>
+	<xs:element name="BetaMicroexpansionGrad" type="xs:double"/>
+	<xs:element name="BetaMicroexpansionStrain" type="xs:double"/>
+	<xs:element name="k0Strain" type="xs:double"/>
+	<xs:element name="k0Curvature" type="xs:double"/>
+	<xs:element name="k0Microexpansion" type="xs:double"/>
+	<xs:element name="k0MicroexpansionGrad" type="xs:double"/>
+	<xs:element name="k0MicroexpansionStrain" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	

@@ -96,11 +96,11 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 	}
 	
 	/** 
-	 * Returns the tangential antisymmetric projection third order tensor.
+	 * Returns the tangential  skew-symmetric projection third order tensor.
 	 * @param normal A vector representing the normal to microplane.
-	 * @return The tangential antisymmetric projection third order tensor.
+	 * @return The tangential  skew-symmetric projection third order tensor.
 	 */
-	public Tensor getTanAntiSymInternalVariableOperator(IVector normal) {
+	public Tensor getTanSkewSymInternalVariableOperator(IVector normal) {
 		Tensor tanAntiSym = new Tensor(3);
 		Tensor n = new Tensor(1);
 		n.setElement(0, 0, normal.getElement(0));

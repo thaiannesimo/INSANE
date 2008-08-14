@@ -62,7 +62,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS, v);
 		IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
@@ -123,7 +122,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 				IVector normal = mpt.getNormal();
 				mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.NORMAL, normal);
-				Tensor aux2 = mpt.getCm().mountCtTensor(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+				Tensor aux2 = mpt.getCm().mountCtTensor(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 				Tensor aux3 = aux2.scale(mpt.getWgt());
 				aux1.add(aux3);
 			}
@@ -145,7 +144,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			
 			
 			
-			IMatrix aux5 = this.symmetrizationTensor(aux4);
+			IMatrix aux5 = this.fourthOrderTensorToMatrix6x6(aux4);
 			ct = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux5);
 			return ct;
 		} else {
@@ -182,8 +181,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		this.iterationFirst = 1;
 		this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(2));
 		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(2));
-		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
-		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();
@@ -194,7 +191,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	/** {@inheritDoc} */
 	@Override
 	public void update() {
-		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();

@@ -152,13 +152,7 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 			return this.mountC();
 		}
 
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs() throws Exception {
-		return null;
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override

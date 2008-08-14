@@ -233,7 +233,9 @@ public abstract class Degeneration implements Serializable {
 	 * @return The secant constitutive matrix.
 	 * @throws Exception An Exception can be thrown
 	 */
-	public abstract IMatrix mountCs() throws Exception;
+	public IMatrix mountCs() throws Exception {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** 
 	 * Mounts the DualInternalVariable Vector.
@@ -386,13 +388,17 @@ public abstract class Degeneration implements Serializable {
 	 * Returns the degeneration values.
 	 * @return The degeneration values.
 	 */
-	public abstract HashMap<String, Double> getDegenerationValues();
+	public HashMap<String, Double> getDegenerationValues()  {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/** 
 	 * Stores a value into the degeneration map.
 	 * @param key The key of the map
 	 * @param d The value to be stored
 	 */
-	public abstract void setDegenerationValues(String key, double d);
+	public void setDegenerationValues(String key, double d)  {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 }

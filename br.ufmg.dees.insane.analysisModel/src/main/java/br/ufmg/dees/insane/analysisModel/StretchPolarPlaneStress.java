@@ -185,6 +185,31 @@ public class StretchPolarPlaneStress extends StretchPolarPlane implements Serial
 	public String getLabel() {
 		return "StretchPolarPlaneStress";
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
+		IMatrix m = new IMatrix(9, 9);
+		m.setZero();
+		m.setElement(0, 0, a.getElement(0, 0));
+		m.setElement(0, 3, a.getElement(0, 4));
+		m.setElement(0, 4, a.getElement(0, 18));
+		m.setElement(1, 1, a.getElement(1, 1));
+		m.setElement(1, 2, a.getElement(1, 3));
+		m.setElement(2, 1, a.getElement(3, 1));
+		m.setElement(2, 2, a.getElement(3, 3));
+		m.setElement(3, 0, a.getElement(4, 0));
+		m.setElement(3, 3, a.getElement(4, 4));
+		m.setElement(3, 4, a.getElement(4, 18));
+		m.setElement(4, 0, a.getElement(18, 0));
+		m.setElement(4, 3, a.getElement(18, 4));
+		m.setElement(4, 4, a.getElement(18, 18));
+		m.setElement(5, 5, a.getElement(19, 19));
+		m.setElement(6, 6, a.getElement(20, 20));
+		m.setElement(7, 7, a.getElement(11, 11));
+		m.setElement(8, 8, a.getElement(14, 14));		
+		return m;
+	}
 
 		
 }

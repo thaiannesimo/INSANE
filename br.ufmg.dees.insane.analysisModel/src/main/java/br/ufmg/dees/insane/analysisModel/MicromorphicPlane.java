@@ -25,12 +25,9 @@
  */
 package br.ufmg.dees.insane.analysisModel;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 
 /** 
@@ -38,7 +35,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Jamile Fuina
  * @since 12/06/2008
  */
-public abstract class MicromorphicPlane extends AnalysisModel {
+public abstract class MicromorphicPlane extends Micromorphic {
 
 	/**
 	 * Constructs a Plane Analysis Model to Micromorphic continuum.
@@ -46,18 +43,6 @@ public abstract class MicromorphicPlane extends AnalysisModel {
 	public MicromorphicPlane() {
 	}
 	
-	/** 
-	 * Returns the jacobian matrix.
-	 * @param dl The matrix of local derivates.
-	 * @param cN The matrix of nodal coordinates.
-	 * @return dl * cN The jacobian matrix.
-	 */
-	protected IMatrix getJacobian(IMatrix dl, IMatrix cN) {
-		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
-		jacobian.mul(dl, cN);
-		return jacobian;
-	}
 
 	/** 
 	 * Returns the inverse of jacobian matrix.
@@ -86,46 +71,6 @@ public abstract class MicromorphicPlane extends AnalysisModel {
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
 		return (gps.getThickness());
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
-		jacobian.mul(dl, cN);
-		double detJ = jacobian.determinantLU();
-		return detJ;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-		double[] angles = {0, 0, 0};
-		return angles;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-		StringPointValues spv = this.getDOFLabels();
-		for (int i = 0; i < n; i++) {
-			al.add(i, spv);
-		}
-		return al;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-		return s;
 	}	
 
 
