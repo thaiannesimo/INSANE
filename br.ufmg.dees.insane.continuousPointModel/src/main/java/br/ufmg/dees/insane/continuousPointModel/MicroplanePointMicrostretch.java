@@ -122,7 +122,7 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 		n.setElement(0, 0, normal.getElement(0));
 		n.setElement(1, 0, normal.getElement(1));
 		n.setElement(2, 0, normal.getElement(2));
-		nn = (n.kroneckerProduct(n)).kroneckerProduct(n);
+		nn = n.kroneckerProduct(n);
 		return nn;
 	}
 }

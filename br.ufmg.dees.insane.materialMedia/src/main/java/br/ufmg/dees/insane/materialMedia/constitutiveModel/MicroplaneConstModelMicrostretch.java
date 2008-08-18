@@ -425,7 +425,7 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		Tensor csU = new Tensor(4);
 		Tensor csSIGMAEXP = new Tensor(2);
 		Tensor csPHI = new Tensor(4);
-		double csMICROSTRESS = 0.0;
+		Tensor csMICROSTRESS = new Tensor(0);
 		Tensor csMICROFORCE = new Tensor(2);
 		IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);		
 		Tensor nn = ((MicroplanePointMicrostretch) am).getNormalInternalVariableOperator(normal);
@@ -444,7 +444,7 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		Tensor aux7 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSkw());
 		csPHI = (aux5.add2(aux6)).add2(aux7).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE));
 		cv.put(MicroplaneConstModelMicrostretch.EPHI_SECANT, csPHI);
-		csMICROSTRESS = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION)) * ((StretchPolarMicroplaneDamage) mat).getEphi();
+		csMICROSTRESS.setElement(0, 0, (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION)) * ((StretchPolarMicroplaneDamage) mat).getEphi());
 		cv.put(MicroplaneConstModelMicrostretch.EMICROSTRESS_SECANT, csMICROSTRESS);
 		Tensor aux8 = (nn).scale(((StretchPolarMicroplaneDamage) mat).getEphiGrad());
 		csMICROFORCE = (aux8).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD));

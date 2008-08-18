@@ -88,10 +88,11 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 			this.damageMultiplier(mpt.getLabel());			
 			mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariablesMap(), mpt.getPreviousVariablesMap());
 		}
-		Tensor strain = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getStressOrStrainTensor(v);
-		Tensor curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getCoupleStressOrCurvaturesTensor(v);
-		Tensor microexpansion = new Tensor(v.getElement(18));		
-		Tensor gradMicroexpansion = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getMicroforceOrGradMicroexpansionTensor(v);
+		IVector aux2 =  this.getRepresentation().getAnalysisModel().expandVector(v);
+		Tensor strain = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getStressOrStrainTensor(aux2);
+		Tensor curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getCoupleStressOrCurvaturesTensor(aux2);
+		Tensor microexpansion = new Tensor(aux2.getElement(18));		
+		Tensor gradMicroexpansion = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getMicroforceOrGradMicroexpansionTensor(aux2);
 		this.mountModulusSecant();
 		Tensor sigma = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EU_SECANT)).ijklDOTkl(strain);
 		sigma = sigma.add2(((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.ESIGMAEXP_SECANT)).scale(microexpansion.getElement(0, 0)));
@@ -114,7 +115,7 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 		aux.setElement(15, coupleStress.getElement(2, 0) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
 		aux.setElement(16, coupleStress.getElement(2, 1) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
 		aux.setElement(17, coupleStress.getElement(2, 2) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));		
-		Tensor microstress = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EPHI_SECANT)).scale(microexpansion.getElement(0, 0));
+		Tensor microstress = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EMICROSTRESS_SECANT)).scale(microexpansion.getElement(0, 0));
 		microstress = microstress.add2(((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.ESIGMAEXP_SECANT)).ijDOTij(strain));
 		aux.setElement(18, microstress.getElement(0, 0));
 		Tensor microforce = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EMICROFORCE_SECANT)).ijDOTj(gradMicroexpansion);

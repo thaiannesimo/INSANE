@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysisModel.PolarPlane;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretch;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
@@ -85,6 +86,21 @@ public class Quadrilateral extends ParametricElement {
 			MicroplaneDegenerationLeukart dgn = (MicroplaneDegenerationLeukart) dg;
 			try {
 				dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
+				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+					try {
+						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+					} catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+			} catch (CloneNotSupportedException e1) {
+				e1.printStackTrace();
+			}
+			this.getDegenerations().add(dgn);
+		} else if (dg instanceof MicroplaneDegenerationMicrostretch)  {
+			MicroplaneDegenerationMicrostretch dgn = (MicroplaneDegenerationMicrostretch) dg;
+			try {
+				dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
 				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
 					try {
 						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());

@@ -447,8 +447,25 @@ public class Tensor implements Serializable {
 					t.setElement(i, j, m.getElement(i, j));
 				}
 			}
+		} else if (m.getNumRow() == 9 && m.getNumCol() == 1) {
+			t = new Tensor(2);
+			int cont = 0;
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 3; j++) {
+					t.setElement(i, j, m.getElement(cont, 0));
+					cont++;
+				}
+			}
 		} else if (m.getNumRow() == 3 && m.getNumCol() == 9) {
 			t = new Tensor(3);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 9; j++) {
+					t.setElement(i, j, m.getElement(i, j));
+				}
+			}
+		} else if (m.getNumRow() == 9 && m.getNumCol() == 3) {
+			t = new Tensor(3);
+			m.transpose();
 			for (int i = 0; i < 3; i++) {
 				for (int j = 0; j < 9; j++) {
 					t.setElement(i, j, m.getElement(i, j));
@@ -601,7 +618,9 @@ public class Tensor implements Serializable {
 	 * @return the negation of the tensor t1.
 	 */
 	public final Tensor negate(Tensor t1) {
-		return this.negate(t1);
+		IMatrix aux1 = this.toMatrix(t1);
+		aux1.negate();
+		return this.toTensor(aux1);
 	}
 	
 	

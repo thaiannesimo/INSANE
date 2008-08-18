@@ -116,7 +116,7 @@ public abstract class Micromorphic extends AnalysisModel {
 	 * @return The second order tensor containing strain or stress associated to change of dimensions and distortion. 	 
 	 */
 	public Tensor getStressOrStrainTensor(IVector a) {
-		Tensor aux = new Tensor(3);
+		Tensor aux = new Tensor(2);
 		aux.setElement(0, 0, a.getElement(0));
 		aux.setElement(0, 1, a.getElement(1));
 		aux.setElement(0, 2, a.getElement(2));
@@ -136,7 +136,7 @@ public abstract class Micromorphic extends AnalysisModel {
 	 * @return The second order tensor containing curvatures or couple-stress associated to curvatures and twist of microstructure. 	 
 	 */
 	public Tensor getCoupleStressOrCurvaturesTensor(IVector a) {
-		Tensor aux = new Tensor(3);
+		Tensor aux = new Tensor(2);
 		aux.setElement(0, 0, a.getElement(9));
 		aux.setElement(0, 1, a.getElement(10));
 		aux.setElement(0, 2, a.getElement(11));
