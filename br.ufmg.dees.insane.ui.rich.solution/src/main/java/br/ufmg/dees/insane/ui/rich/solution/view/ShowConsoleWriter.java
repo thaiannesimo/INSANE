@@ -41,6 +41,7 @@ public class ShowConsoleWriter implements Runnable {
 	private final PersistenceAsXML p;
 	private final Interface parent;
 	private InsaneStepConsoleWriter console;
+	private Thread currentThread;
 
 	/**
 	 * Constructor method.
@@ -68,6 +69,7 @@ public class ShowConsoleWriter implements Runnable {
 			} else {
 				this.p.getModel().addObserver(console);
 			}
+			console.setCurrentThread(currentThread);
 			console.toFront();
 
 		} catch (Exception e) {
@@ -87,6 +89,20 @@ public class ShowConsoleWriter implements Runnable {
 	 */
 	public void setConsole(InsaneStepConsoleWriter console) {
 		this.console = console;
+	}
+
+	/**The method return the getCurrentThread.
+	 * @return the currentThread
+	 */
+	public Thread getCurrentThread() {
+		return currentThread;
+	}
+
+	/**The method sets the Thread.
+	 * @param currentThread the currentThread to set
+	 */
+	public void setCurrentThread(Thread currentThread) {
+		this.currentThread = currentThread;
 	}
 
 }

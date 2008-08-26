@@ -39,8 +39,8 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
-import javax.swing.JDialog;
 import javax.swing.JFileChooser;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
  * @since 2005, last modified May 2008
  */
-public class SolverInterface extends JDialog {
+public class SolverInterface extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
@@ -89,7 +89,7 @@ public class SolverInterface extends JDialog {
 	private Thread t2 = new Thread();
 	private boolean t2Runs = false;
 	private final SolverInterface solverInterface;
-	private final ResourceBundle bundle; 
+	private final ResourceBundle bundle;
 
 	/**
 	 * Creates new SolverInterface.
@@ -305,8 +305,12 @@ public class SolverInterface extends JDialog {
 	 * Closes.
 	 * @param event ActionEvent
 	 */
+	@SuppressWarnings("deprecation")
 	public void close(ActionEvent event) {
 		t2Runs = false;
+		if (t2.isAlive()) {
+			t2.stop();
+		}
 		this.dispose();
 	}
 
@@ -336,6 +340,7 @@ public class SolverInterface extends JDialog {
 				solver.setXML(true);
 				Thread t1 = new Thread(console);
 				t2 = new Thread(solver);
+				console.setCurrentThread(t2);
 				t1.start();
 				t2.start();
 				Thread n = new Thread() {

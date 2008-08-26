@@ -41,7 +41,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
  * @author Samuel Penna, Flavio Fonseca
  * @since 2006, last modified May 2008
  */
-public class InsaneStepConsoleWriter extends JDialog implements Observer {
+public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
 	private static final long serialVersionUID = 1L;
 	private JButton closeButton;
@@ -73,6 +73,21 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 	private int cont;
 	private final Interface parent;
 	private ResourceBundle bundle;
+	private Thread currentThread;
+
+	/**The method return the getCurrentThread.
+	 * @return the currentThread
+	 */
+	public Thread getCurrentThread() {
+		return currentThread;
+	}
+
+	/**The method sets the Thread.
+	 * @param currentThread the currentThread to set
+	 */
+	public void setCurrentThread(Thread currentThread) {
+		this.currentThread = currentThread;
+	}
 
 	/**
 	 * Creates new form ConsoleWriter.
@@ -135,8 +150,10 @@ public class InsaneStepConsoleWriter extends JDialog implements Observer {
 		getContentPane().add(closeButton);
 		closeButton.setBounds(280, 290, 70, 23);
 		closeButton.addActionListener(new ActionListener() {
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 				close(event);
+				currentThread.stop();
 			}
 		});
 

@@ -147,6 +147,7 @@ public class ProcessorCommand implements Command {
 		final Solver solver = new Solver(pXML);
 		final Thread t1 = new Thread(console);
 		final Thread t2 = new Thread(solver);
+		console.setCurrentThread(t2);
 		t1.start();
 		t2.start();
 		Thread n = new Thread() {

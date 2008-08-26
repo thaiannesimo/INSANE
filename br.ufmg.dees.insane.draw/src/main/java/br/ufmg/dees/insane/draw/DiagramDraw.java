@@ -58,6 +58,7 @@ public class DiagramDraw extends Draw {
 	private float width = 1.0f;
 	private boolean fillOnOff = false;
 	private boolean lineOnOff = true;
+	private GeneralPath path;
 
 	/**
 	 * @param points points
@@ -91,7 +92,7 @@ public class DiagramDraw extends Draw {
 		g.setStroke(new BasicStroke(width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g.setColor(this.color);
 		
-		GeneralPath path = new GeneralPath();
+		path = new GeneralPath();
 		path.moveTo(pi.x, pi.y);
 		for (int i = 0; i < pointsView.size(); i++) {
 			Point p = pointsView.get(i);

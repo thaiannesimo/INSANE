@@ -127,7 +127,7 @@ public class DiagramsComposer implements Composable {
 					Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
 					Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
 					Increment deformedShape = ((Increment) face.getValue(key));
-					DeformedShapeDraw draw = new DeformedShapeDraw((ArrayList<IPoint3d>) deformedShape.getPointsList(), (ArrayList<IPoint3d>) deformedShape.getDeltaList(), vi.getCoords(), vf.getCoords(), this.view);
+					DeformedShapeDraw draw = new DeformedShapeDraw(deformedShape.getPointsList(), deformedShape.getDeltaList(), vi.getCoords(), vf.getCoords(), this.view);
 					draw.setWidth(diagramVisualizable.getWidth());
 					draw.setColor(color);
 					draw.setDeformedScale(diagramVisualizable.getDeformedScale());
@@ -199,6 +199,20 @@ public class DiagramsComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void select(Point p) {
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 
 	}
 

@@ -219,6 +219,11 @@
 				<xs:element minOccurs="0" ref="k0Microexpansion"/>
 				<xs:element minOccurs="0" ref="k0MicroexpansionGrad"/>
 				<xs:element minOccurs="0" ref="k0MicroexpansionStrain"/>
+				
+				<xs:element minOccurs="0" ref="LC"/>
+				<xs:element minOccurs="0" ref="Bth"/>
+				<xs:element minOccurs="0" ref="E2"/>
+				
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -293,6 +298,10 @@
 	<xs:element name="k0Microexpansion" type="xs:double"/>
 	<xs:element name="k0MicroexpansionGrad" type="xs:double"/>
 	<xs:element name="k0MicroexpansionStrain" type="xs:double"/>
+	
+	<xs:element name="LC" type="xs:double"/>
+	<xs:element name="Bth" type="xs:double"/>
+	<xs:element name="E2" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	
