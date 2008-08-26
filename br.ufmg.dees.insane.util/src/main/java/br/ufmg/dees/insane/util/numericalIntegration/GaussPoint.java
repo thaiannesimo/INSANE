@@ -37,7 +37,7 @@ public class GaussPoint extends IntegrationPoint {
 		// 1 point
 		{ 0.0 },
 		// 2 points
-		{ -0.5773502692, 0.5773502692 },
+		{ -Math.sqrt(1.0 / 3.0), Math.sqrt(1.0 / 3.0) },
 		// 3 points
 		{ -0.7745966692, 0.0, 0.7745966692 },
 		// 4 points

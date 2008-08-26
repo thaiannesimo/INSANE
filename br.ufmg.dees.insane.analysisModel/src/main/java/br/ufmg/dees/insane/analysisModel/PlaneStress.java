@@ -82,6 +82,60 @@ public class PlaneStress extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
+	public IMatrix getConstitutiveMatrix(IMatrix e, double eo, double poisson) {
+		IMatrix c = new IMatrix(3, 3);
+		c.setZero();
+
+		double e1 = e.getElement(0, 0);
+		double e2 = e.getElement(1, 1);
+		double e0 = eo;
+		double v = poisson;
+		double g12 = e.getElement(3, 3);
+
+		double coef = 1 / (1 - ((e1 * e2 * v * v) / (e0 * e0)));
+
+		c.setElement(0, 0, e1);
+		c.setElement(0, 1, (v * e1 * e2) / e0);
+		c.setElement(0, 2, 0.0);
+		c.setElement(1, 0, (v * e1 * e2) / e0);
+		c.setElement(1, 1, e2);
+		c.setElement(1, 2, 0.0);
+		c.setElement(2, 0, 0.0);
+		c.setElement(2, 1, 0.0);
+		c.setElement(2, 2, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
+
+		c.scale(coef);
+
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getCompliance(IMatrix e, double eo, double poisson) {
+		IMatrix c = new IMatrix(3, 3);
+		c.setZero();
+
+		double ex  = e.getElement(0, 0);
+		double ey  = e.getElement(1, 1);
+		double e0  = eo;
+		double v  = poisson;
+		double gxy = e.getElement(3, 3);
+
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(0, 1, -v / e0);
+		c.setElement(0, 2, 0.0);
+		c.setElement(1, 0, -v / e0);
+		c.setElement(1, 1, 1.0 / ey);
+		c.setElement(1, 2, 0.0);
+		c.setElement(2, 0, 0.0);
+		c.setElement(2, 1, 0.0);
+		c.setElement(2, 2, 1.0 / gxy);
+		return c;
+	}
+	
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setZero();

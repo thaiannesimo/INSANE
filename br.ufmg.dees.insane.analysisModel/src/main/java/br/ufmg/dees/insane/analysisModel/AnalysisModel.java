@@ -79,7 +79,29 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
 	 */
 	public abstract IMatrix getDualInternalVariablesOperator(IMatrix e);
-
+	
+	/** 
+	 * Mounts the compliance matrix of the material properties for the analysis model type.
+	 * @param e The matrix of material properties.
+	 * @param eo Young modulus.
+	 * @param poisson Poisson modulus.
+	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
+	 */
+	public IMatrix getCompliance(IMatrix e, double eo, double poisson) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+	
+	/** 
+	 * Mounts the constitutive matrix of the material properties for the analysis model type.
+	 * @param e The matrix of material properties.
+	 * @param eo Young modulus.
+	 * @param poisson Poisson modulus.
+	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
+	 */
+	public IMatrix getConstitutiveMatrix(IMatrix e, double eo, double poisson) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+	
 	/** 
 	 * Modifies matrix of the Internal Variable Operator for the analysis model type.
 	 * @param e The matrix representing the transformation between internal variable and state variable (B).
@@ -197,7 +219,56 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
 	 */
 	public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
+	
+	/** 
+	 * Returns the transformation matrix between local and global axis accordingly to this AnalysisModel type.
+	 * 				  [ l1  m1  n1 ]
+	 * eigenvectors = [ l2  m2  n2 ]
+	 * 				  [ l3  m3  n3 ]
+	 * @param eigenVectors the matrix containing the eigenVectors.
+	 * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
+	 */
+	public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+	
+	/**
+	 * Return an IVector containing the stress or strain principal values.
+	 * @param s The values. 
+	 * @return the principal values.
+	 */
+	public IVector getPrincipalValues(IVector s)  {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
 
+	/**
+	 * Return the angle of principal direction in plane case.
+	 * @param s The values of stress or strain. 
+	 * @return the angle.
+	 */
+	public double getPrincipalDirection(IVector s)  {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+	
+	
+	/**
+	 * Return the strain transformation matrix in plane case.
+	 * @param angle The angle of the transform direction. 
+	 * @return the transformation matrix.
+	 */
+	public IMatrix getStrainTransformationMatrix(double angle) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+	
+	/** 
+	 * Returns the transformation matrix between local and global axis accordingly to this AnalysisModel type.
+	 * @param  eigenVectors the matrix containing the eigenVectors.
+	 * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
+	 */
+	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+	
 	/**
 	 * Returns the rotation matrix for a frame in the space.
 	 * @param dl The matrix containing the values of shape function derived and evalueted in provided points.

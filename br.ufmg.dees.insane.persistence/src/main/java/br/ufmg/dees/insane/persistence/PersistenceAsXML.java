@@ -97,6 +97,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFixedDirectionConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRotationalDirectionConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -112,6 +114,10 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialMedia.material.FMBMBilinear;
+import br.ufmg.dees.insane.materialMedia.material.FMBMCarreira;
+import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngrafea;
+import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
@@ -1200,6 +1206,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new Leukart();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("StretchPolarMicroplaneDamage")) {
 							mat = new StretchPolarMicroplaneDamage();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinear")) {
+							mat = new FMBMBilinear();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreiraIngrafea")) {
+							mat = new FMBMCarreiraIngrafea();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreira")) {
+							mat = new FMBMCarreira();
 						} else {
 							throw new Exception("Invalid Material Class");
 						}
@@ -1657,6 +1669,27 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN, Double.parseDouble(text));
 						}
 
+						// Read "<LC ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LC"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
+						}
+						
+						// Read "<Bth ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Bth"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.BTH , Double.parseDouble(text));
+						}
+						
+						// Read "<LengthTension ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.E2, Double.parseDouble(text));
+						}
+						
 						model.add(mat);
 					} // end of read each Material
 				} // end of while (materialListIter.hasNext())
@@ -1778,6 +1811,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 									} else if (text.equals("MicroplaneConstModelMicrostretch")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new MicroplaneConstModelMicrostretch();
+											model.add(cm);
+										}
+									} else if (text.equals("SCFixedDirectionConstitutiveModel")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new SCFixedDirectionConstitutiveModel();
+											model.add(cm);
+										}
+									} else if (text.equals("SCRotationalDirectionConstitutiveModel")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new SCRotationalDirectionConstitutiveModel();
 											model.add(cm);
 										}
 									} else {
@@ -2348,6 +2391,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("PolarVonMisesConstModel")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new PolarVonMisesConstModel();
+									model.add(cm);
+								}
+							} else if (text.equals("SCFixedDirectionConstitutiveModel")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new SCFixedDirectionConstitutiveModel();
+									model.add(cm);
+								}
+							} else if (text.equals("SCRotationalDirectionConstitutiveModel")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new SCRotationalDirectionConstitutiveModel();
 									model.add(cm);
 								}
 							} else {

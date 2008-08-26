@@ -106,6 +106,9 @@ public class IMatrix implements Serializable, Cloneable {
 		this.setIdentity();
 	}
 
+
+	
+	
 	/**
 	 * Sets the value of this matrix to sum of itself and matrix m1.
 	 * @param m1 the other matrix
@@ -1072,6 +1075,10 @@ public class IMatrix implements Serializable, Cloneable {
 		IMatrix matU1 = matU.inverseTriangleUpper();
 		IMatrix matL1 = matL.inverseTriangleLower();
 		inverse.mul(matU1, matL1);
+		
+		
+		//inverse = format(inverse);
+		
 		return inverse;
 	}
 
@@ -1380,6 +1387,20 @@ public class IMatrix implements Serializable, Cloneable {
 				k++;
 			}
 		}
+	}
+
+	/**The method return the getMatrix.
+	 * @return the matrix
+	 */
+	public double[][] getMatrix() {
+		return matrix;
+	}
+
+	/**The method sets the double[][].
+	 * @param matrix the matrix to set
+	 */
+	public void setMatrix(double[][] matrix) {
+		this.matrix = matrix;
 	}
 
 }

@@ -141,10 +141,154 @@ public abstract class Plane extends AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-	IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
-	transf.setIdentity();
-	return transf;
-}
+		IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
+		transf.setIdentity();
+		return transf;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getPrincipalValues(IVector s) {
+		double ex = s.getElement(0);
+		double ey = s.getElement(1);
+		double exy = s.getElement(2) * 0.5;
+
+		double em = (ex + ey) * 0.5;
+		
+		double p1 = Math.pow((ex - ey) * 0.5, 2);
+		double p2 = exy * exy;
+		double rr = Math.sqrt(p1 + p2);
+		
+		double e1 = em + rr;
+		double e2 = em - rr;
+		
+		double[] r = new double[2];
+		r[0] = e1;
+		r[1] = e2;
+		IVector res = new IVector(r);
+
+		return res;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public double getPrincipalDirection(IVector s) {
+		double ex = s.getElement(0);
+		double ey = s.getElement(1);
+		double exy = s.getElement(2);
+		double angle = 0.0;
+		
+		if (Math.abs(ex) < 0.00000000001) {
+			ex = 0.0;
+		}
+		if (Math.abs(ey) < 0.00000000001) {
+			ey = 0.0;
+		}
+		if (Math.abs(exy) < 0.0000000001) {
+			exy = 0.0;
+		}
+		
+		if (exy > 0.0 && ex > ey) {
+			angle = 0.5 * Math.atan(exy / (ex - ey));
+		} else if (exy < 0.0 && ex > ey) {
+			angle = -0.5 * Math.atan(exy / (ex - ey));
+		} else if (exy > 0.0 && ex < ey) {
+			angle = 0.5 * Math.atan(exy / (ex - ey));
+		} else if (exy < 0.0 && ex < ey) {
+			angle = -0.5 * Math.atan(exy / (ex - ey));
+		} else if (exy == 0.0 && ex > ey) {
+			angle = 0.0;
+		} else if (exy == 0.0 && ex < ey) {
+			angle = 0.5 * Math.PI;
+		} 
+		
+		return angle;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getStrainTransformationMatrix(double angle) {
+
+		//                [   c*c       s*s      s*c   ]
+		// eigenvectors = [   s*s       c*c     -s*c   ]
+		// 				  [ -2*s*c     2*s*c   c*c-s*s ]
+
+		double c = Math.cos(angle);
+		double s = Math.sin(angle);
+
+		if (Math.abs(c) < 0.000000001) {
+			c = 0.0;
+		}
+		if (Math.abs(s) < 0.000000001) {
+			s = 0.0;
+		}
+		
+		IMatrix te = new IMatrix(3, 3);
+		te.setZero();
+		te.setElement(0, 0, c * c);
+		te.setElement(0, 1, s * s);
+		te.setElement(0, 2, s * c);
+
+		te.setElement(1, 0, s * s);
+		te.setElement(1, 1, c * c);
+		te.setElement(1, 2, -s * c);
+
+		te.setElement(2, 0, -2 * c * s);
+		te.setElement(2, 1, 2 * c * s);
+		te.setElement(2, 2, c * c - s * s);
+		
+		return te;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+ 
+		//                [ l1*l1        m1*m1       l1*m1   ]
+		// eigenvectors = [ l2*l2        m2*m2       l2*m2   ]
+		// 				  [ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
+
+		IMatrix te = new IMatrix(3, 3);
+		te.setZero();
+		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+		te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+
+		te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+		te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+
+		te.setElement(2, 0, 2 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(2, 1, 2 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+		te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+
+		return te;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
+
+		//                [  l1*l1       m1*m1       l1*m1    ]
+		// eigenvectors = [  l2*l2       m2*m2       l2*m2    ]
+		// 				  [ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
+
+		IMatrix ts = new IMatrix(3, 3);
+		ts.setZero();
+		ts.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+		ts.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+		ts.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+
+		ts.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+		ts.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+		ts.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+
+		ts.setElement(2, 0, 2 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+		ts.setElement(2, 1, 2 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+		ts.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+
+		return ts;
+	}
 
 	/** {@inheritDoc} */
 	@Override
