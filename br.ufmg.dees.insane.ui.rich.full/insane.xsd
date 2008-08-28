@@ -33,10 +33,6 @@
                 	<xs:element minOccurs="0" ref="NumericalDampingFactor"/>
                 	<xs:element minOccurs="0" ref="ThetaFactor"/>
                 	<xs:element minOccurs="0" ref="DampingType"/>
-                	<xs:element minOccurs="0" ref="IterationMethod"/>
-                	<xs:element minOccurs="0" ref="NumMaxIterations"/>
-                	<xs:element minOccurs="0" ref="ConvergenceType"/>
-                	<xs:element minOccurs="0" ref="Tolerance"/>
                 	
 	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
@@ -100,7 +96,6 @@
 	    <xs:element name="NewmarkFactor" type="xs:double"/>
 	    <xs:element name="NumericalDampingFactor" type="xs:double"/>
 	    <xs:element name="ThetaFactor" type="xs:double"/>
-	    <xs:element name="IterationMethod" type="xs:string"/>
 	    
 	    <xs:element name="DampingType">
 	        <xs:complexType>
@@ -204,25 +199,8 @@
 				<xs:element minOccurs="0" ref="C"/>
 				<xs:element minOccurs="0" ref="H"/>
 				<xs:element minOccurs="0" ref="LengthTension"/>
-				<xs:element minOccurs="0" ref="AlfaStrainVol"/>
-				<xs:element minOccurs="0" ref="AlfaStrainDev"/>
-				<xs:element minOccurs="0" ref="AlfaStrainTan"/>
-				<xs:element minOccurs="0" ref="AlfaCurvature"/>
-				<xs:element minOccurs="0" ref="AlfaMicroexpansionGrad"/>				
-				<xs:element minOccurs="0" ref="BetaStrainVol"/>
-				<xs:element minOccurs="0" ref="BetaStrainDev"/>
-				<xs:element minOccurs="0" ref="BetaStrainTan"/>
-				<xs:element minOccurs="0" ref="BetaCurvature"/>
-				<xs:element minOccurs="0" ref="BetaMicroexpansionGrad"/>
-				<xs:element minOccurs="0" ref="k0StrainVol"/>
-				<xs:element minOccurs="0" ref="k0StrainDev"/>
-				<xs:element minOccurs="0" ref="k0StrainTan"/>
-				<xs:element minOccurs="0" ref="k0Curvature"/>
-				<xs:element minOccurs="0" ref="k0MicroexpansionGrad"/>
 				<xs:element minOccurs="0" ref="LC"/>
-				<xs:element minOccurs="0" ref="Bth"/>
 				<xs:element minOccurs="0" ref="E2"/>
-				
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -282,23 +260,7 @@
 	<xs:element name="C" type="xs:double"/>
 	<xs:element name="H" type="xs:double"/>
 	<xs:element name="LengthTension" type="xs:double"/>
-	<xs:element name="AlfaStrainVol" type="xs:double"/>
-	<xs:element name="AlfaStrainDev" type="xs:double"/>
-	<xs:element name="AlfaStrainTan" type="xs:double"/>
-	<xs:element name="AlfaCurvature" type="xs:double"/>
-	<xs:element name="AlfaMicroexpansionGrad" type="xs:double"/>
-	<xs:element name="BetaStrainVol" type="xs:double"/>
-	<xs:element name="BetaStrainDev" type="xs:double"/>
-	<xs:element name="BetaStrainTan" type="xs:double"/>
-	<xs:element name="BetaCurvature" type="xs:double"/>
-	<xs:element name="BetaMicroexpansionGrad" type="xs:double"/>
-	<xs:element name="k0StrainVol" type="xs:double"/>
-	<xs:element name="k0StrainDev" type="xs:double"/>
-	<xs:element name="k0StrainTan type="xs:double"/>
-	<xs:element name="k0Curvature" type="xs:double"/>
-	<xs:element name="k0MicroexpansionGrad" type="xs:double"/>
 	<xs:element name="LC" type="xs:double"/>
-	<xs:element name="Bth" type="xs:double"/>
 	<xs:element name="E2" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
