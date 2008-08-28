@@ -1578,71 +1578,83 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicromorphicMaterial.LENGTH_TENSION, Double.parseDouble(text));
 						}
-						// Read "<AlfaStrain ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrain"));
+						// Read "<AlfaStrainVol ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrainVol"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN, Double.parseDouble(text));
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC, Double.parseDouble(text));
+						}
+						// Read "<AlfaStrainDev ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrainDev"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_DEVIATORIC, Double.parseDouble(text));
+						}
+						// Read "<AlfaStrainTan ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrainTan"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL, Double.parseDouble(text));
 						}
 						// Read "<AlfaCurvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaCurvature"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_CURVATURE, Double.parseDouble(text));
-						}
-						// Read "<AlfaMicroexpansion ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaMicroexpansion"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION, Double.parseDouble(text));
-						}
+						}						
 						// Read "<AlfaMicroexpansionGrad ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaMicroexpansionGrad"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD, Double.parseDouble(text));
-						}
-						// Read "<AlfaMicroexpansionStrain ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaMicroexpansionStrain"));
+						}						
+						// Read "<BetaStrainVol ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrainVol"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN, Double.parseDouble(text));
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC, Double.parseDouble(text));
 						}
-						// Read "<BetaStrain ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrain"));
+						// Read "<BetaStrainDev ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrainDev"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN, Double.parseDouble(text));
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_DEVIATORIC, Double.parseDouble(text));
+						}
+						// Read "<BetaStrainTan ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrainTan"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_TANGENTIAL, Double.parseDouble(text));
 						}
 						// Read "<BetaCurvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaCurvature"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_CURVATURE, Double.parseDouble(text));
-						}
-						// Read "<BetaMicroexpansion ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaMicroexpansion"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION, Double.parseDouble(text));
-						}
+						}						
 						// Read "<BetaMicroexpansionGrad ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaMicroexpansionGrad"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD, Double.parseDouble(text));
-						}
-						// Read "<BetaMicroexpansionStrain ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaMicroexpansionStrain"));
+						}						
+						// Read "<k0StrainVol ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0StrainVol"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_STRAIN, Double.parseDouble(text));
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC, Double.parseDouble(text));
 						}
-						// Read "<k0Strain ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Strain"));
+						// Read "<k0StrainDev ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0StrainDev"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN, Double.parseDouble(text));
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC, Double.parseDouble(text));
+						}
+						// Read "<k0StrainTan ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0StrainTan"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL, Double.parseDouble(text));
 						}
 						// Read "<k0Curvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Curvature"));
@@ -1650,25 +1662,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE, Double.parseDouble(text));
 						}
-						// Read "<k0Microexpansion ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Microexpansion"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION, Double.parseDouble(text));
-						}
 						// Read "<k0MicroexpansionGrad ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0MicroexpansionGrad"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD, Double.parseDouble(text));
 						}
-						// Read "<k0MicroexpansionStrain ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0MicroexpansionStrain"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN, Double.parseDouble(text));
-						}
-
+						
 						// Read "<LC ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LC"));
 						if (!(xmlElement == null)) {
@@ -3752,10 +3752,22 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmLengthTension.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.LENGTH_TENSION))));
 					elmMaterial.addChild(elmLengthTension);
 				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_STRAIN)) {
-					// Creating element "AlfaStrain"
-					OMElement elmAlfaStrain = fac.createOMElement("AlfaStrain", null);
-					elmAlfaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN))));
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC)) {
+					// Creating element "AlfaStrainVol"
+					OMElement elmAlfaStrain = fac.createOMElement("AlfaStrainVol", null);
+					elmAlfaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC))));
+					elmMaterial.addChild(elmAlfaStrain);
+				}
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_STRAIN_DEVIATORIC)) {
+					// Creating element "AlfaStrainDev"
+					OMElement elmAlfaStrain = fac.createOMElement("AlfaStrainDev", null);
+					elmAlfaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_DEVIATORIC))));
+					elmMaterial.addChild(elmAlfaStrain);
+				}
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL)) {
+					// Creating element "AlfaStrainTan"
+					OMElement elmAlfaStrain = fac.createOMElement("AlfaStrainTan", null);
+					elmAlfaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL))));
 					elmMaterial.addChild(elmAlfaStrain);
 				}
 				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_CURVATURE)) {
@@ -3763,29 +3775,29 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmAlfaCurvature = fac.createOMElement("AlfaCurvature", null);
 					elmAlfaCurvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_CURVATURE))));
 					elmMaterial.addChild(elmAlfaCurvature);
-				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION)) {
-					// Creating element "AlfaMicroexpansion"
-					OMElement elmAlfaMicroexpansion = fac.createOMElement("AlfaMicroexpansion", null);
-					elmAlfaMicroexpansion.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION))));
-					elmMaterial.addChild(elmAlfaMicroexpansion);
-				}
+				}				
 				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD)) {
 					// Creating element "AlfaMicroexpansionGrad"
 					OMElement elmAlfaMicroexpansionGrad = fac.createOMElement("AlfaMicroexpansionGrad", null);
 					elmAlfaMicroexpansionGrad.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD))));
 					elmMaterial.addChild(elmAlfaMicroexpansionGrad);
+				}				
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC)) {
+					// Creating element "BetaStrainVol"
+					OMElement elmBetaStrain = fac.createOMElement("BetaStrainVol", null);
+					elmBetaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC))));
+					elmMaterial.addChild(elmBetaStrain);
 				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN)) {
-					// Creating element "AlfaMicroexpansionStrain"
-					OMElement elmAlfaMicroexpansionStrain = fac.createOMElement("AlfaMicroexpansionStrain", null);
-					elmAlfaMicroexpansionStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN))));
-					elmMaterial.addChild(elmAlfaMicroexpansionStrain);
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_STRAIN_DEVIATORIC)) {
+					// Creating element "BetaStrainDev"
+					OMElement elmBetaStrain = fac.createOMElement("BetaStrainDev", null);
+					elmBetaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_DEVIATORIC))));
+					elmMaterial.addChild(elmBetaStrain);
 				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_STRAIN)) {
-					// Creating element "BetaStrain"
-					OMElement elmBetaStrain = fac.createOMElement("BetaStrain", null);
-					elmBetaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN))));
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_STRAIN_TANGENTIAL)) {
+					// Creating element "BetaStrainTan"
+					OMElement elmBetaStrain = fac.createOMElement("BetaStrainTan", null);
+					elmBetaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_TANGENTIAL))));
 					elmMaterial.addChild(elmBetaStrain);
 				}
 				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_CURVATURE)) {
@@ -3793,29 +3805,29 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmBetaCurvature = fac.createOMElement("BetaCurvature", null);
 					elmBetaCurvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_CURVATURE))));
 					elmMaterial.addChild(elmBetaCurvature);
-				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION)) {
-					// Creating element "BetaMicroexpansion"
-					OMElement elmBetaMicroexpansion = fac.createOMElement("BetaMicroexpansion", null);
-					elmBetaMicroexpansion.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION))));
-					elmMaterial.addChild(elmBetaMicroexpansion);
-				}
+				}				
 				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD)) {
 					// Creating element "BetaMicroexpansionGrad"
 					OMElement elmBetaMicroexpansionGrad = fac.createOMElement("BetaMicroexpansionGrad", null);
 					elmBetaMicroexpansionGrad.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD))));
 					elmMaterial.addChild(elmBetaMicroexpansionGrad);
+				}				
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)) {
+					// Creating element "k0StrainVol"
+					OMElement elmk0Strain = fac.createOMElement("k0StrainVol", null);
+					elmk0Strain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC))));
+					elmMaterial.addChild(elmk0Strain);
 				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_STRAIN)) {
-					// Creating element "BetaMicroexpansionStrain"
-					OMElement elmBetaMicroexpansionStrain = fac.createOMElement("BetaMicroexpansionStrain", null);
-					elmBetaMicroexpansionStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_STRAIN))));
-					elmMaterial.addChild(elmBetaMicroexpansionStrain);
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC)) {
+					// Creating element "k0StrainDev"
+					OMElement elmk0Strain = fac.createOMElement("k0StrainDev", null);
+					elmk0Strain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC))));
+					elmMaterial.addChild(elmk0Strain);
 				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_STRAIN)) {
-					// Creating element "k0Strain"
-					OMElement elmk0Strain = fac.createOMElement("k0Strain", null);
-					elmk0Strain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN))));
+				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL)) {
+					// Creating element "k0StrainTan"
+					OMElement elmk0Strain = fac.createOMElement("k0StrainTan", null);
+					elmk0Strain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL))));
 					elmMaterial.addChild(elmk0Strain);
 				}
 				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_CURVATURE)) {
@@ -3823,26 +3835,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmk0Curvature = fac.createOMElement("k0Curvature", null);
 					elmk0Curvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE))));
 					elmMaterial.addChild(elmk0Curvature);
-				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_MICROEXPANSION)) {
-					// Creating element "k0Microexpansion"
-					OMElement elmk0Microexpansion = fac.createOMElement("k0Microexpansion", null);
-					elmk0Microexpansion.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION))));
-					elmMaterial.addChild(elmk0Microexpansion);
-				}
+				}				
 				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)) {
 					// Creating element "k0MicroexpansionGrad"
 					OMElement elmk0MicroexpansionGrad = fac.createOMElement("k0MicroexpansionGrad", null);
 					elmk0MicroexpansionGrad.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD))));
 					elmMaterial.addChild(elmk0MicroexpansionGrad);
 				}
-				if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN)) {
-					// Creating element "k0MicroexpansionStrain"
-					OMElement elmk0MicroexpansionStrain = fac.createOMElement("k0MicroexpansionStrain", null);
-					elmk0MicroexpansionStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN))));
-					elmMaterial.addChild(elmk0MicroexpansionStrain);
-				}
-
+				
 			}
 
 			docOutput = root;

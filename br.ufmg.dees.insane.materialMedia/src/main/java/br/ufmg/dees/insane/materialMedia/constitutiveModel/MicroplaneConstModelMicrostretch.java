@@ -40,71 +40,71 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** A class representing a MicroplaneConstModel.
  * @author Jamile Fuina
- * 30/01/2007
+ * 27/08/2008
  */
 public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 
 	private static final long serialVersionUID = 1L;
 	
-	/** The equivalent strain described for Simo & Ju (1987) related with the translatory motions.*/ 
-	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
+	/** The equivalent volumetric strain described for Simo & Ju (1987) related with the translatory motions and with the volumetric microexpansion.*/ 
+	public static final String EQUIVALENT_STRAIN_VOLUMETRIC = "EQUIVALENT_STRAIN_VOLUMETRIC";
+	
+	/** The equivalent deviatoric strain described for Simo & Ju (1987) related with the translatory motions.*/ 
+	public static final String EQUIVALENT_STRAIN_DEVIATORIC = "EQUIVALENT_STRAIN_DEVIATORIC";
+	
+	/** The equivalent tangential strain described for Simo & Ju (1987) related with the translatory motions.*/ 
+	public static final String EQUIVALENT_STRAIN_TANGENTIAL = "EQUIVALENT_STRAIN_TANGENTIAL";
 	
 	/** The equivalent strain described for Simo & Ju (1987) related with the micropolar rotations.*/ 
 	public static final String EQUIVALENT_CURVATURE = "EQUIVALENT_CURVATURE";
 	
-	/** The equivalent strain described for Simo & Ju (1987) related with the volumetric microexpansion.*/ 
-	public static final String EQUIVALENT_MICROEXPANSION = "EQUIVALENT_MICROEXPANSION";
-	
 	/** The equivalent strain described for Simo & Ju (1987) related with the gradient of the volumetric microexpansion.*/ 
 	public static final String EQUIVALENT_MICROEXPANSION_GRAD = "EQUIVALENT_MICROEXPANSION_GRAD";
 	
-	/** The equivalent strain described for Simo & Ju (1987) related with the translatory motions and volumetric microexpansion.*/ 
-	public static final String EQUIVALENT_MICROEXPANSION_STRAIN = "EQUIVALENT_MICROEXPANSION_STRAIN";
-
-	/** The damage multiplier related with the translatory motions .*/ 
-	public static final String KMIC_STRAIN = "KMIC_STRAIN";
+	/** The damage multiplier related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.*/ 
+	public static final String KMIC_STRAIN_VOLUMETRIC = "KMIC_STRAIN_VOLUMETRIC";
+	
+	/** The damage multiplier related with the deriving deviatoric strain of the translatory motions .*/ 
+	public static final String KMIC_STRAIN_DEVIATORIC = "KMIC_STRAIN_DEVIATORIC";
+	
+	/** The damage multiplier related with the deriving tangential strain of the translatory motions .*/ 
+	public static final String KMIC_STRAIN_TANGENTIAL = "KMIC_STRAIN_TANGENTIAL";
 	
 	/** The damage multiplier related with the micropolar rotations.*/ 
 	public static final String KMIC_CURVATURE = "KMIC_CURVATURE";
 	
-	/** The damage multiplier related with the volumetric microexpansion.*/ 
-	public static final String KMIC_MICROEXPANSION = "KMIC_MICROEXPANSION";
-	
 	/** The damage multiplier related with the gradient of the volumetric microexpansion.*/ 
 	public static final String KMIC_MICROEXPANSION_GRAD = "KMIC_MICROEXPANSION_GRAD";
 	
-	/** The damage multiplier related with the translatory motions and volumetric microexpansion.*/ 
-	public static final String KMIC_MICROEXPANSION_STRAIN = "KMIC_MICROEXPANSION_STRAIN";
+	/** The damage multiplier increment related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.*/ 
+	public static final String D_KMIC_STRAIN_VOLUMETRIC = "D_KMIC_STRAIN_VOLUMETRIC";
 	
-	/** The damage multiplier increment related with the translatory motions .*/ 
-	public static final String D_KMIC_STRAIN = "D_KMIC_STRAIN";
+	/** The damage multiplier increment related with the deriving deviatoric strain of the translatory motions.*/ 
+	public static final String D_KMIC_STRAIN_DEVIATORIC = "D_KMIC_STRAIN_DEVIATORIC";
+	
+	/** The damage multiplier increment related with the deriving tangential strain of the translatory motions.*/ 
+	public static final String D_KMIC_STRAIN_TANGENTIAL = "D_KMIC_STRAIN_TANGENTIAL";
 	
 	/** The damage multiplier increment related with the micropolar rotations.*/ 
 	public static final String D_KMIC_CURVATURE = "D_KMIC_CURVATURE";
 	
-	/** The damage multiplier increment related with the volumetric microexpansion.*/ 
-	public static final String D_KMIC_MICROEXPANSION = "D_KMIC_MICROEXPANSION";
-	
 	/** The damage multiplier increment related with the gradient of the volumetric microexpansion.*/ 
 	public static final String D_KMIC_MICROEXPANSION_GRAD = "D_KMIC_MICROEXPANSION_GRAD";
 	
-	/** The damage multiplier increment related with the translatory motions and volumetric microexpansion.*/ 
-	public static final String D_KMIC_MICROEXPANSION_STRAIN = "D_KMIC_MICROEXPANSION_STRAIN";	
+	/** The damage variable related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.*/ 
+	public static final String DMIC_STRAIN_VOLUMETRIC = "DMIC_STRAIN_VOLUMETRIC";
 	
-	/** The damage variable related with the translatory motions .*/ 
-	public static final String DMIC_STRAIN = "DMIC_STRAIN";
+	/** The damage variable related with the deriving deviatoric strain of the translatory motions.*/ 
+	public static final String DMIC_STRAIN_DEVIATORIC = "DMIC_STRAIN_DEVIATORIC";
+	
+	/** The damage variable related with the deriving tangential strain of the translatory motions.*/ 
+	public static final String DMIC_STRAIN_TANGENTIAL = "DMIC_STRAIN_TANGENTIAL";
 	
 	/** The damage variable related with the micropolar rotations.*/ 
 	public static final String DMIC_CURVATURE = "DMIC_CURVATURE";
 	
-	/** The damage variable related with the volumetric microexpansion.*/ 
-	public static final String DMIC_MICROEXPANSION = "DMIC_MICROEXPANSION";
-	
 	/** The damage variable related with the gradient of the volumetric microexpansion.*/ 
 	public static final String DMIC_MICROEXPANSION_GRAD = "DMIC_MICROEXPANSION_GRAD";
-	
-	/** The damage variable related with the translatory motions and volumetric microexpansion.*/ 
-	public static final String DMIC_MICROEXPANSION_STRAIN = "DMIC_MICROEXPANSION_STRAIN";
 	
 	/** The secant constitutive modulus related with the translatory motions.*/
 	public static final String EU_SECANT = "EU_SECANT";
@@ -171,45 +171,14 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 */
 	public Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor aux14 = new Tensor(4);
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN)) {
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)) {
 			return aux14;
 		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
-			IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);
-			Tensor nn = ((MicroplanePointMicrostretch) am).getNormalInternalVariableOperator(normal);
-			Tensor tanSym = ((MicroplanePointMicrostretch) am).getTanSymInternalVariableOperator(normal);
-			Tensor tanSkewSym = ((MicroplanePointMicrostretch) am).getTanSkewSymInternalVariableOperator(normal);
-			Tensor tanSymStress = new Tensor(1);
-			tanSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(1));
-			tanSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(2));
-			tanSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(3));
-			Tensor tanSkewSymStress = new Tensor(1);
-			tanSkewSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(4));
-			tanSkewSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(5));
-			tanSkewSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(6));			
-			Tensor aux1 = tanSym.ijkTransposeDOTi(tanSymStress);			
-			Tensor aux2 = tanSkewSym.ijkTransposeDOTi(tanSkewSymStress);
-			Tensor aux3 = nn.scale(((StretchPolarMicroplaneDamage) mat).getEnu() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0));
-			Tensor aux4 = aux1.scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)));
-			Tensor aux5 = aux2.scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)));
-			Tensor aux6 = aux3.add2(aux4).sub3(aux5);			
-			Tensor aux7 = nn.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEnu() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN)));
-			Tensor tanSymStrain = new Tensor(1);
-			tanSymStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(1));
-			tanSymStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(2));
-			tanSymStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(3));
-			Tensor aux8 = tanSymStrain.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEtuSym() / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN)));
-			Tensor aux9 = aux8.iDOTijk(tanSym);
-			Tensor tanSkewSymStrain = new Tensor(1);
-			tanSkewSymStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(4));
-			tanSkewSymStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(5));
-			tanSkewSymStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(6));
-			Tensor aux10 = tanSkewSymStrain.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEtuSkw() / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN)));
-			Tensor aux11 = aux10.iDOTijk(tanSkewSym);
-			Tensor aux12 = aux7.add2(aux9).sub3(aux11);
-			Tensor aux13 = aux6.kroneckerProduct(aux12);
-			aux14 = aux13.scale(derived);			
-			return aux14;	
+			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC).doubleValue());
+			double aux1 = (3.0 * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(0)) / (((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)));
+			Tensor v = ((MicroplanePointMicrostretch) am).getVolInternalVariableOperator();			
+			Tensor aux2 = (v.kroneckerProduct(v)).scale(((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(0) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)));
+			return (aux2.scale(derived * aux1));
 		} 
 		 		
 	}
@@ -225,17 +194,54 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 */
 	public Tensor mount3TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor aux4 = new Tensor(4);
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN)) {
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC)) {
 			return aux4;
 		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN).doubleValue());
+			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_DEVIATORIC).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_DEVIATORIC).doubleValue());
+			double aux1 = (3.0 * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(1)) / (((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC)));
 			IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);
-			Tensor nn = ((MicroplanePointMicrostretch) am).getNormalInternalVariableOperator(normal);
-			Tensor aux1 = nn.kroneckerProduct(nn);
-			Tensor aux2 = aux1.scale(((StretchPolarMicroplaneDamage) mat).getEphiGamma() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14));
-			Tensor aux3 = aux2.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEphiGamma() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN)));
-			aux4 = aux3.scale(derived);			
-			return aux4;	
+			Tensor d = ((MicroplanePointMicrostretch) am).getDevInternalVariableOperator(normal);
+			Tensor aux2 = (d.kroneckerProduct(d)).scale(((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(1) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC)));
+			return (aux2.scale(derived * aux1));
+			
+		} 
+		 		
+	}
+	
+	/** 
+	 * Mounts the fourth term of the tangent constitutive modulus related with the translatory motions (stress x strain).
+	 * @param am The continuous point model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The fourth term of the tangent constitutive modulus related with the translatory motions.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public Tensor mount4TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		Tensor aux4 = new Tensor(4);
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC)) {
+			return aux4;
+		} else {
+			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_TANGENTIAL).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL).doubleValue());
+			IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);
+			Tensor tanSym = ((MicroplanePointMicrostretch) am).getTanSymInternalVariableOperator(normal);
+			Tensor tanSkewSym = ((MicroplanePointMicrostretch) am).getTanSkewSymInternalVariableOperator(normal);
+			Tensor tanSymStress = new Tensor(1);
+			tanSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(2));
+			tanSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(3));
+			tanSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(4));
+			Tensor tanSkewSymStress = new Tensor(1);
+			tanSkewSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(5));
+			tanSkewSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(6));
+			tanSkewSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(7));
+			Tensor aux1 = (tanSym.ijkTransposeDOTi(tanSymStress)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)));			
+			Tensor aux2 = (tanSkewSym.ijkTransposeDOTi(tanSkewSymStress)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)));
+			Tensor aux3 = (aux1.sub3(aux2)).scale(derived);
+			double aux5 = 3.0 / (((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_TANGENTIAL)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)));
+			Tensor aux6 = tanSymStress.scale(aux5);
+			Tensor aux7 = tanSkewSymStress.scale(aux5);
+			Tensor aux8 = (aux6.iDOTijk(tanSym)).sub3(aux7.iDOTijk(tanSkewSym));
+			return (aux3.kroneckerProduct(aux8));
 		} 
 		 		
 	}
@@ -251,16 +257,14 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 */
 	public Tensor mountEstressPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor aux3 = new Tensor(2);
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN)) {
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)) {
 			return aux3;
 		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN).doubleValue());
-			IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);
-			Tensor nn = ((MicroplanePointMicrostretch) am).getNormalInternalVariableOperator(normal);
-			Tensor aux1 = nn.scale(((StretchPolarMicroplaneDamage) mat).getEphiGamma() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14));
-			Tensor aux2 = aux1.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEphiGamma() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN)));
-			aux3 = aux2.scale(derived);			
-			return aux3;	
+			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC).doubleValue());
+			double aux1 = (3.0 * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(15)) / (((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)));
+			Tensor v = ((MicroplanePointMicrostretch) am).getVolInternalVariableOperator();			
+			Tensor aux2 = v.scale(((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(0) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)));
+			return (aux2.scale(derived * aux1));
 		} 
 		 		
 	}
@@ -275,9 +279,9 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 * by web Service - substitution of system.exit)
 	 */
 	public Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor aux14 = new Tensor(4);
+		Tensor aux15 = new Tensor(4);
 		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE)) {
-			return aux14;
+			return aux15;
 		} else {
 			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_CURVATURE), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_CURVATURE).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_CURVATURE).doubleValue());
 			IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);
@@ -285,83 +289,54 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 			Tensor tanSym = ((MicroplanePointMicrostretch) am).getTanSymInternalVariableOperator(normal);
 			Tensor tanSkewSym = ((MicroplanePointMicrostretch) am).getTanSkewSymInternalVariableOperator(normal);
 			Tensor tanSymCoupleStress = new Tensor(1);
-			tanSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(8));
-			tanSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(9));
-			tanSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(10));
+			tanSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(9));
+			tanSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(10));
+			tanSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(11));
 			Tensor tanSkewSymCoupleStress = new Tensor(1);
-			tanSkewSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(11));
-			tanSkewSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(12));
-			tanSkewSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(13));			
+			tanSkewSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(12));
+			tanSkewSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(13));
+			tanSkewSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(14));			
 			Tensor aux1 = tanSym.ijkTransposeDOTi(tanSymCoupleStress);			
 			Tensor aux2 = tanSkewSym.ijkTransposeDOTi(tanSkewSymCoupleStress);			
-			Tensor aux3 = nn.scale(((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(7) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)));			
+			Tensor aux3 = nn.scale(((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(8) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)));			
 			Tensor aux4 = aux1.scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)));
 			Tensor aux5 = aux2.scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)));
 			Tensor aux6 = aux3.add2(aux4).sub3(aux5);	
-			Tensor aux7 = nn.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEnphi() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(7) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE)));
-			Tensor tanSymCurvature = new Tensor(1);
-			tanSymCurvature.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(8));
-			tanSymCurvature.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(9));
-			tanSymCurvature.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(10));
-			Tensor aux8 = tanSymCurvature.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEtphiSym() / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE)));
-			Tensor aux9 = aux8.iDOTijk(tanSym);
-			Tensor tanSkewSymCurvature = new Tensor(1);
-			tanSkewSymCurvature.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(11));
-			tanSkewSymCurvature.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(12));
-			tanSkewSymCurvature.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(13));
-			Tensor aux10 = tanSkewSymCurvature.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEtphiSkw() / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE)));
-			Tensor aux11 = aux10.iDOTijk(tanSkewSym);
-			Tensor aux12 = aux7.add2(aux9).sub3(aux11);
-			Tensor aux13 = aux6.kroneckerProduct(aux12);
-			aux14 = aux13.scale(derived);			
-			return aux14;	
+			double aux7 = 3.0 / (((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)));
+			Tensor aux8 = nn.scale(aux7 * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(8));
+			Tensor aux9 = tanSymCoupleStress.scale(aux7);			
+			Tensor aux10 = aux9.iDOTijk(tanSym);			
+			Tensor aux11 = tanSkewSymCoupleStress.scale(aux7);			
+			Tensor aux12 = aux11.iDOTijk(tanSkewSym);
+			Tensor aux13 = aux8.add2(aux10).sub3(aux12);
+			Tensor aux14 = aux6.kroneckerProduct(aux13);
+			aux15 = aux14.scale(derived);			
+			return aux15;	
 		} 
 		 		
 	}
 	
 	/** 
-	 * Mounts the second term of the tangent constitutive modulus related with the volumetric microexpansion (microstress x microexpansion).
+	 * Mounts the tangent constitutive modulus related with the volumetric microexpansion (microstress x microexpansion).
 	 * @param am The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The second term of the tangent constitutive modulus related with the volumetric microexpansion.
+	 * @return The tangent constitutive modulus related with the volumetric microexpansion.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public double mount2TermEMicrostressTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		double aux2 = 0.0;
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION)) {
-			return aux2;
+	public double mountEMicrostressTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		double aux3 = 0.0;
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)) {
+			return aux3;
 		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION).doubleValue());
-			double aux1 = 3.0 * ((StretchPolarMicroplaneDamage) mat).getEphi() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION));
-			aux2 = derived * aux1 * ((StretchPolarMicroplaneDamage) mat).getEphi() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14);
-			return aux2;	
-		} 
+			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC).doubleValue());
+			double aux1 = (3.0 * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(15)) / (((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)));
+			double aux2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(15) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC));
+			return (derived * aux1 * aux2);
+		}  
 		 		
-	}
-	
-	/** 
-	 * Mounts the third term of the tangent constitutive modulus related with the volumetric microexpansion (microstress x microexpansion).
-	 * @param am The continuous point model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The third term of the tangent constitutive modulus related with the volumetric microexpansion.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 */
-	public double mount3TermEMicrostressTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		double aux2 = 0.0;
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN)) {
-			return aux2;
-		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN).doubleValue());
-			double aux1 = 3.0 * ((StretchPolarMicroplaneDamage) mat).getEphiGamma() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN));
-			aux2 = derived * aux1 * ((StretchPolarMicroplaneDamage) mat).getEphiGamma() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
-			return aux2;	
-		} 
-		 		
-	}
+	}	
 	
 	/** 
 	 * Mounts the tangent constitutive modulus related with the translatory motions and volumetric microexpansion and used to calculate the microstress related with the volumetric microexpansion.
@@ -374,17 +349,15 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 */
 	public Tensor mountEmicrostressGammaTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor aux3 = new Tensor(2);
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN)) {
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)) {
 			return aux3;
 		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN).doubleValue());
-			IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);
-			Tensor nn = ((MicroplanePointMicrostretch) am).getNormalInternalVariableOperator(normal);
-			Tensor aux1 = nn.scale(((StretchPolarMicroplaneDamage) mat).getEphiGamma() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0));
-			Tensor aux2 = aux1.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEphiGamma() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN)));
-			aux3 = aux2.scale(derived);			
-			return aux3;	
-		} 
+			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC).doubleValue());
+			double aux1 = (3.0 * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(0)) / (((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)));
+			Tensor v = ((MicroplanePointMicrostretch) am).getVolInternalVariableOperator();			
+			Tensor aux2 = v.scale(((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(15) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)));
+			return (aux2.scale(derived * aux1));
+		}  
 		 		
 	}
 	
@@ -405,8 +378,8 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD).doubleValue());
 			IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);
 			Tensor nn = ((MicroplanePointMicrostretch) am).getNormalInternalVariableOperator(normal);
-			Tensor aux2 = 	nn.scale(((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(15) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD)));
-			Tensor aux3 = aux2.scale(3.0 * ((StretchPolarMicroplaneDamage) mat).getEphiGrad() * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(15) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_GRAD)));
+			Tensor aux2 = 	nn.scale(((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(16) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD)));
+			Tensor aux3 = aux2.scale(3.0 * ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(16) / (Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_GRAD) * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD)));
 			aux4 = aux3.scale(derived);			
 			return aux4;	
 		} 
@@ -427,27 +400,30 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		Tensor csPHI = new Tensor(4);
 		Tensor csMICROSTRESS = new Tensor(0);
 		Tensor csMICROFORCE = new Tensor(2);
-		IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);		
+		IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);	
+		Tensor v = ((MicroplanePointMicrostretch) am).getVolInternalVariableOperator();
+		Tensor d = ((MicroplanePointMicrostretch) am).getDevInternalVariableOperator(normal);
 		Tensor nn = ((MicroplanePointMicrostretch) am).getNormalInternalVariableOperator(normal);
-		Tensor aux1 = (nn.kroneckerProduct(nn)).scale(((StretchPolarMicroplaneDamage) mat).getEnu());
+		Tensor aux1 = (v.kroneckerProduct(v)).scale(((StretchPolarMicroplaneDamage) mat).getEvu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)));
+		Tensor aux2 = (d.kroneckerProduct(d)).scale(((StretchPolarMicroplaneDamage) mat).getEdu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC)));
 		Tensor tanSym = ((MicroplanePointMicrostretch) am).getTanSymInternalVariableOperator(normal);
-		Tensor aux2 = (tanSym.ijkDOTimn(tanSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtuSym());
+		Tensor aux3 = (tanSym.ijkDOTimn(tanSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtuSym() * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)));
 		Tensor tanSkewSym = ((MicroplanePointMicrostretch) am).getTanSkewSymInternalVariableOperator(normal);
-		Tensor aux3 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtuSkw());
-		csU = (aux1.add2(aux2)).add2(aux3).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN));
+		Tensor aux4 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtuSkw() * (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)));
+		csU = (aux1.add2(aux2)).add2(aux3).add2(aux4);
 		cv.put(MicroplaneConstModelMicrostretch.EU_SECANT, csU);
-		Tensor aux4 = (nn).scale(((StretchPolarMicroplaneDamage) mat).getEphiGamma());
-		csSIGMAEXP = (aux4).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN));
+		Tensor aux5 = (v).scale(((StretchPolarMicroplaneDamage) mat).getEphiGamma());
+		csSIGMAEXP = (aux5).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC));
 		cv.put(MicroplaneConstModelMicrostretch.ESIGMAEXP_SECANT, csSIGMAEXP);
-		Tensor aux5 = (nn.kroneckerProduct(nn)).scale(((StretchPolarMicroplaneDamage) mat).getEnphi());
-		Tensor aux6 = (tanSym.ijkDOTimn(tanSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSym());
-		Tensor aux7 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSkw());
-		csPHI = (aux5.add2(aux6)).add2(aux7).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE));
+		Tensor aux6 = (nn.kroneckerProduct(nn)).scale(((StretchPolarMicroplaneDamage) mat).getEnphi());
+		Tensor aux7 = (tanSym.ijkDOTimn(tanSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSym());
+		Tensor aux8 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((StretchPolarMicroplaneDamage) mat).getEtphiSkw());
+		csPHI = (aux6.add2(aux7)).add2(aux8).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE));
 		cv.put(MicroplaneConstModelMicrostretch.EPHI_SECANT, csPHI);
-		csMICROSTRESS.setElement(0, 0, (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION)) * ((StretchPolarMicroplaneDamage) mat).getEphi());
+		csMICROSTRESS.setElement(0, 0, (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)) * ((StretchPolarMicroplaneDamage) mat).getEphi());
 		cv.put(MicroplaneConstModelMicrostretch.EMICROSTRESS_SECANT, csMICROSTRESS);
-		Tensor aux8 = (nn).scale(((StretchPolarMicroplaneDamage) mat).getEphiGrad());
-		csMICROFORCE = (aux8).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD));
+		Tensor aux9 = (nn).scale(((StretchPolarMicroplaneDamage) mat).getEphiGrad());
+		csMICROFORCE = (aux9).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD));
 		cv.put(MicroplaneConstModelMicrostretch.EMICROFORCE_SECANT, csMICROFORCE);
 	}
 
@@ -469,40 +445,40 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		} catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		previous.put(MicroplaneConstModelMicrostretch.STRAINS, new IVector(16));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN)));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_CURVATURE, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE)));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION)));
+		previous.put(MicroplaneConstModelMicrostretch.STRAINS, new IVector(17));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE)));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_CURVATURE, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)));
 		previous.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN)));
-		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN, new Double(0.0));
+		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC, new Double(0.0));
+		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC, new Double(0.0));
+		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL, new Double(0.0));
 		previous.put(MicroplaneConstModelMicrostretch.DMIC_CURVATURE, new Double(0.0));
-		previous.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION, new Double(0.0));
 		previous.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD, new Double(0.0));
-		previous.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.STRAINS, new IVector(16));
-		cv.put(MicroplaneConstModelMicrostretch.STRESS, new IVector(16));
+		cv.put(MicroplaneConstModelMicrostretch.STRAINS, new IVector(17));
+		cv.put(MicroplaneConstModelMicrostretch.STRESS, new IVector(17));
 		cv.put(MicroplaneConstModelMicrostretch.NORMAL, new IVector(3));
-		cv.put(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_TANGENTIAL, new Double(0.0));
 		cv.put(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION, new Double(0.0));
 		cv.put(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_GRAD, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN)));
+		cv.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)));
+		cv.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC)));
+		cv.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL)));
 		cv.put(MicroplaneConstModelMicrostretch.KMIC_CURVATURE, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE)));
-		cv.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION)));
 		cv.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)));
-		cv.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN)));
-		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_VOLUMETRIC, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_DEVIATORIC, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_TANGENTIAL, new Double(0.0));
 		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_CURVATURE, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION, new Double(0.0));
 		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_GRAD, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_STRAIN, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC, new Double(0.0));
+		cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL, new Double(0.0));
 		cv.put(MicroplaneConstModelMicrostretch.DMIC_CURVATURE, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION, new Double(0.0));
 		cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD, new Double(0.0));
-		cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN, new Double(0.0));
 		cv.put(MicroplaneConstModelMicrostretch.EU_SECANT, new Tensor(4));
 		cv.put(MicroplaneConstModelMicrostretch.ESIGMAEXP_SECANT, new Tensor(2));
 		cv.put(MicroplaneConstModelMicrostretch.EPHI_SECANT, new Tensor(4));
@@ -514,16 +490,16 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(MicroplaneConstModelMicrostretch.STRAINS, cv.get(MicroplaneConstModelMicrostretch.STRAINS));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN, cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC, cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC, cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL, cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL));
 		previous.put(MicroplaneConstModelMicrostretch.KMIC_CURVATURE, cv.get(MicroplaneConstModelMicrostretch.KMIC_CURVATURE));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION, cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION));
 		previous.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD, cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN, cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN));
-		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN, cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN));
+		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC, cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC));
+		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC, cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC));
+		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL, cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL));
 		previous.put(MicroplaneConstModelMicrostretch.DMIC_CURVATURE, cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE));
-		previous.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION, cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION));
 		previous.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD, cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD));
-		previous.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN, cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN));
 		
 	}
 
@@ -558,20 +534,42 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 * @param previous  The map with the previous constitutive variables
 	 */
 	private void checkDamageLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN)));
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN)) {
-			cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN, 0.0);
-		} else if ((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN) > 0.0) {
-			double aux1 = mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN) / (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN);
-			double aux2 = mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN) * Math.exp(mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN) * (mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN) - (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN)));
-			double aux3 = 1.0 - aux1 * (1.0 - mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN) + aux2);
-			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN, aux3);
-		} else if (Math.abs((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN)) <= this.zero) {
-			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN, previous.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN));
+		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_VOLUMETRIC, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC)));
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)) {
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC, 0.0);
+		} else if ((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_VOLUMETRIC) > 0.0) {
+			double aux1 = mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC) / (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC);
+			double aux2 = mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC) * Math.exp(mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC) * (mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC) - (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC)));
+			double aux3 = 1.0 - aux1 * (1.0 - mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC) + aux2);
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC, aux3);
+		} else if (Math.abs((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_VOLUMETRIC)) <= this.zero) {
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC, previous.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC));
+		}
+		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_DEVIATORIC, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC)));
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC)) {
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC, 0.0);
+		} else if ((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_DEVIATORIC) > 0.0) {
+			double aux1 = mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC) / (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC);
+			double aux2 = mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_DEVIATORIC) * Math.exp(mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_DEVIATORIC) * (mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC) - (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC)));
+			double aux3 = 1.0 - aux1 * (1.0 - mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_DEVIATORIC) + aux2);
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC, aux3);
+		} else if (Math.abs((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_DEVIATORIC)) <= this.zero) {
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC, previous.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC));
+		}
+		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_TANGENTIAL, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL)));
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_TANGENTIAL) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL)) {
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL, 0.0);
+		} else if ((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_TANGENTIAL) > 0.0) {
+			double aux1 = mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL) / (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL);
+			double aux2 = mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL) * Math.exp(mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_TANGENTIAL) * (mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL) - (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL)));
+			double aux3 = 1.0 - aux1 * (1.0 - mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL) + aux2);
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL, aux3);
+		} else if (Math.abs((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_STRAIN_TANGENTIAL)) <= this.zero) {
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL, previous.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL));
 		}
 		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_CURVATURE, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_CURVATURE)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_CURVATURE)));
 		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE)) {
-			cv.put(MicroplaneConstModelMicrostretch.D_KMIC_CURVATURE, 0.0);
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_CURVATURE, 0.0);
 		} else if ((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_CURVATURE) > 0.0) {
 			double aux4 = mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE) / (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_CURVATURE);
 			double aux5 = mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_CURVATURE) * Math.exp(mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_CURVATURE) * (mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE) - (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_CURVATURE)));
@@ -579,18 +577,7 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 			cv.put(MicroplaneConstModelMicrostretch.DMIC_CURVATURE, aux6);
 		} else if (Math.abs((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_CURVATURE)) <= this.zero) {
 			cv.put(MicroplaneConstModelMicrostretch.DMIC_CURVATURE, previous.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE));
-		}
-		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION)));
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION)) {
-			cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION, 0.0);
-		} else if ((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION) > 0.0) {
-			double aux7 = mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION) / (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION);
-			double aux8 = mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION) * Math.exp(mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION) * (mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION) - (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION)));
-			double aux9 = 1.0 - aux7 * (1.0 - mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION) + aux8);
-			cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION, aux9);
-		} else if (Math.abs((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION)) <= this.zero) {
-			cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION, previous.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION));
-		}
+		}		
 		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_GRAD, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD)));
 		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_GRAD) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)) {
 			cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_GRAD, 0.0);
@@ -602,17 +589,7 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		} else if (Math.abs((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_GRAD)) <= this.zero) {
 			cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD, previous.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD));
 		}
-		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_STRAIN, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN)));
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_STRAIN) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN)) {
-			cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_STRAIN, 0.0);
-		} else if ((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_STRAIN) > 0.0) {
-			double aux13 = mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN) / (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN);
-			double aux14 = mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN) * Math.exp(mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_STRAIN) * (mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_STRAIN) - (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_STRAIN)));
-			double aux15 = 1.0 - aux13 * (1.0 - mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_STRAIN) + aux14);
-			cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN, aux15);
-		} else if (Math.abs((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_STRAIN)) <= this.zero) {
-			cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN, previous.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN));
-		}
+		
 	}
 	
 	/** 
@@ -622,35 +599,39 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 * @param previous  The map with the previous constitutive variables
 	 */
 	private void getStress(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double stressNormal = 0.0;
+		double stressVolumetric = 0.0;
+		double stressDeviatoric = 0.0;
 		double stressTanSym1 = 0.0;
 		double stressTanSym2 = 0.0;
 		double stressTanSym3 = 0.0;
 		double stressTanSkewSym1 = 0.0;
 		double stressTanSkewSym2 = 0.0;
 		double stressTanSkewSym3 = 0.0;
-		double strainNormal = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
-		double strainTanSym1 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(1);
-		double strainTanSym2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(2);
-		double strainTanSym3 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(3);
-		double strainTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(4);
-		double strainTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(5);
-		double strainTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(6);
-		double microexpansion = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14);		
-		stressNormal = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)) * (((StretchPolarMicroplaneDamage) mat).getEnu() * strainNormal) + (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN)) * (((StretchPolarMicroplaneDamage) mat).getEphiGamma() * microexpansion);
-		stressTanSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)) * ((StretchPolarMicroplaneDamage) mat).getEtuSym() * strainTanSym1;
-		stressTanSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)) * ((StretchPolarMicroplaneDamage) mat).getEtuSym() * strainTanSym2;
-		stressTanSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)) * ((StretchPolarMicroplaneDamage) mat).getEtuSym() * strainTanSym3;
-		stressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)) * ((StretchPolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym1;
-		stressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)) * ((StretchPolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym2;
-		stressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN)) * ((StretchPolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym3;
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(0, stressNormal);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(1, stressTanSym1);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(2, stressTanSym2);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(3, stressTanSym3);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(4, stressTanSkewSym1);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(5, stressTanSkewSym2);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(6, stressTanSkewSym3);			
+		double strainVolumetric = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
+		double strainDeviatoric = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(1);
+		double strainTanSym1 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(2);
+		double strainTanSym2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(3);
+		double strainTanSym3 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(4);
+		double strainTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(5);
+		double strainTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(6);
+		double strainTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(7);
+		double microexpansion = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(15);		
+		stressVolumetric = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)) * (((StretchPolarMicroplaneDamage) mat).getEvu() * strainVolumetric + (((StretchPolarMicroplaneDamage) mat).getEphiGamma() * microexpansion));
+		stressDeviatoric = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC)) * (((StretchPolarMicroplaneDamage) mat).getEdu() * strainDeviatoric);
+		stressTanSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)) * ((StretchPolarMicroplaneDamage) mat).getEtuSym() * strainTanSym1;
+		stressTanSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)) * ((StretchPolarMicroplaneDamage) mat).getEtuSym() * strainTanSym2;
+		stressTanSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)) * ((StretchPolarMicroplaneDamage) mat).getEtuSym() * strainTanSym3;
+		stressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)) * ((StretchPolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym1;
+		stressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)) * ((StretchPolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym2;
+		stressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_TANGENTIAL)) * ((StretchPolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym3;
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(0, stressVolumetric);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(1, stressDeviatoric);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(2, stressTanSym1);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(3, stressTanSym2);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(4, stressTanSym3);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(5, stressTanSkewSym1);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(6, stressTanSkewSym2);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(7, stressTanSkewSym3);			
 	}
 	
 	/** 
@@ -667,13 +648,13 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		double coupleStressTanSkewSym1 = 0.0;
 		double coupleStressTanSkewSym2 = 0.0;
 		double coupleStressTanSkewSym3 = 0.0;
-		double curvatureNormal = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(7);
-		double curvatureTanSym1 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(8);
-		double curvatureTanSym2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(9);
-		double curvatureTanSym3 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(10);
-		double curvatureTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(11);
-		double curvatureTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(12);
-		double curvatureTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(13);
+		double curvatureNormal = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(8);
+		double curvatureTanSym1 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(9);
+		double curvatureTanSym2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(10);
+		double curvatureTanSym3 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(11);
+		double curvatureTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(12);
+		double curvatureTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(13);
+		double curvatureTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14);
 		coupleStressNormal = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)) * ((StretchPolarMicroplaneDamage) mat).getEnphi() * curvatureNormal;
 		coupleStressTanSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)) * ((StretchPolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym1;
 		coupleStressTanSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)) * ((StretchPolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym2;
@@ -681,13 +662,13 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		coupleStressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)) * ((StretchPolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym1;
 		coupleStressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)) * ((StretchPolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym2;
 		coupleStressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_CURVATURE)) * ((StretchPolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym3;
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(7, coupleStressNormal);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(8, coupleStressTanSym1);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(9, coupleStressTanSym2);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(10, coupleStressTanSym3);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(11, coupleStressTanSkewSym1);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(12, coupleStressTanSkewSym2);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(13, coupleStressTanSkewSym3);			
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(8, coupleStressNormal);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(9, coupleStressTanSym1);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(10, coupleStressTanSym2);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(11, coupleStressTanSym3);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(12, coupleStressTanSkewSym1);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(13, coupleStressTanSkewSym2);
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(14, coupleStressTanSkewSym3);			
 	}
 	
 	/** 
@@ -698,10 +679,10 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 */
 	private void getMicrostress(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double microstress = 0.0;
-		double strainNormal = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
-		double microexpansion = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14);
-		microstress = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION)) * (((StretchPolarMicroplaneDamage) mat).getEphi() * microexpansion) + (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_STRAIN)) * (((StretchPolarMicroplaneDamage) mat).getEphiGamma() * strainNormal);
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(14, microstress);
+		double strainVolumetric = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
+		double microexpansion = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(15);
+		microstress = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC)) * (((StretchPolarMicroplaneDamage) mat).getEphi() * microexpansion + (((StretchPolarMicroplaneDamage) mat).getEphiGamma() * strainVolumetric));
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(15, microstress);
 					
 	}
 	
@@ -713,9 +694,9 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 */
 	private void getMicroforce(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double microforce = 0.0;
-		double microexpansionGrad = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(15);
+		double microexpansionGrad = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(16);
 		microforce = (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD)) * ((StretchPolarMicroplaneDamage) mat).getEphiGrad() * microexpansionGrad;			
-		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(15, microforce);					
+		((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).setElement(16, microforce);					
 	}
 	
 	/** {@inheritDoc} */
