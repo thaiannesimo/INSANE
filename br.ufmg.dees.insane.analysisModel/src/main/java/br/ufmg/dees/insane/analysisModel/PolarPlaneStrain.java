@@ -208,4 +208,27 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		return p;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
+		IMatrix m = new IMatrix(7, 7);
+		m.setZero();
+		m.setElement(0, 0, a.getElement(0, 0));
+		m.setElement(0, 3, a.getElement(0, 4));
+		m.setElement(0, 4, a.getElement(0, 8));
+		m.setElement(1, 1, a.getElement(1, 1));
+		m.setElement(1, 2, a.getElement(1, 3));
+		m.setElement(2, 1, a.getElement(3, 1));
+		m.setElement(2, 2, a.getElement(3, 3));
+		m.setElement(3, 0, a.getElement(4, 0));
+		m.setElement(3, 3, a.getElement(4, 4));
+		m.setElement(3, 4, a.getElement(4, 8));
+		m.setElement(4, 0, a.getElement(8, 0));
+		m.setElement(4, 3, a.getElement(8, 4));
+		m.setElement(4, 4, a.getElement(8, 8));
+		m.setElement(5, 5, a.getElement(11, 11));
+		m.setElement(6, 6, a.getElement(14, 14));		
+		return m;
+	}
+	
 }

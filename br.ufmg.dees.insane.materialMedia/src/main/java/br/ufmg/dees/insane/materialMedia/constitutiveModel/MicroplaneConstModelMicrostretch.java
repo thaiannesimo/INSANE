@@ -219,7 +219,7 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	 */
 	public Tensor mount4TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor aux4 = new Tensor(4);
-		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC)) {
+		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_TANGENTIAL) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL)) {
 			return aux4;
 		} else {
 			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_TANGENTIAL).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL).doubleValue());
@@ -447,9 +447,9 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		}
 		previous.put(MicroplaneConstModelMicrostretch.STRAINS, new IVector(17));
 		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC)));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE)));
-		previous.put(MicroplaneConstModelMicrostretch.KMIC_CURVATURE, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC)));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL)));
+		previous.put(MicroplaneConstModelMicrostretch.KMIC_CURVATURE, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE)));
 		previous.put(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD, new Double(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)));
 		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_VOLUMETRIC, new Double(0.0));
 		previous.put(MicroplaneConstModelMicrostretch.DMIC_STRAIN_DEVIATORIC, new Double(0.0));

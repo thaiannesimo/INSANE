@@ -137,6 +137,7 @@ public class StretchPolarPlaneStress extends StretchPolarPlane implements Serial
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
+		//GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, PHI, PHIx*La,  PHIy*La, KAPPAxz*Lf, KAPPAyz*Lf
 		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf", "\u03bayzLf"};
 		return dLabels;
 	}
@@ -144,6 +145,7 @@ public class StretchPolarPlaneStress extends StretchPolarPlane implements Serial
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
+		//SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, PSI, LAMBDAx/La,  LAMBDAy/La, MUxz/Lf, MUyz/Lf
 		String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf", "\u03bcyz/Lf"};
 		return dLabels;
 	}

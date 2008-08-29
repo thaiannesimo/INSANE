@@ -203,6 +203,7 @@ public class LineStretch extends Micromorphic {
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
+		//GAMMAxx, PHI, PHIx*La
 		String[] dLabels = {"\u03b3xx", "\u03c6", "\u03c6xLa"};
 		return dLabels;
 	}
@@ -210,6 +211,7 @@ public class LineStretch extends Micromorphic {
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
+		//SIGMAxx, PSI, LAMBDAx/La
 		String[] dLabels = {"\u03c3xx", "\u03c8", "\u03bbx/La"};
 		return dLabels;
 	}	

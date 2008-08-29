@@ -995,8 +995,8 @@ public class IMatrix implements Serializable, Cloneable {
 		for (int i = 0; i < this.getNumRow(); i++) {
 			for (int j = 0; j < this.getNumCol(); j++) {
 				v.setElement(cont, this.getElement(i, j));
-			}
-			cont++;
+				cont++;
+			}			
 		}
 		return v;
 	}
@@ -1011,8 +1011,8 @@ public class IMatrix implements Serializable, Cloneable {
 		for (int i = 0; i < this.getNumCol(); i++) {
 			for (int j = 0; j < this.getNumRow(); j++) {
 				v.setElement(cont, this.getElement(j, i));
-			}
-			cont++;
+				cont++;
+			}			
 		}
 		return v;
 	}
