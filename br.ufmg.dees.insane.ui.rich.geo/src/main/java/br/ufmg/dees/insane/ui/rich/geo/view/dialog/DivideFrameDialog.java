@@ -1,4 +1,30 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.geo.view.dialog;
+
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -28,39 +54,38 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class DivideFrameDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-    public static final int CANCEL_OPTION = 1;
+	private static final long	serialVersionUID	= 1L;
+	public static final int		OK_OPTION			= 0;
+	public static final int		CANCEL_OPTION		= 1;
 
-	private JPanel panelMain = null;
-	private JPanel panelButtons = null;
-	private JPanel panelFeatures = null;
-	private JPanel panelDivide = null;
-	private JPanel panelRadioButtons = null;
+	private JPanel				panelMain			= null;
+	private JPanel				panelButtons		= null;
+	private JPanel				panelFeatures		= null;
+	private JPanel				panelDivide			= null;
+	private JPanel				panelRadioButtons	= null;
 
-	private JButton btnOk = null;
-	private JButton btnCancel = null;
-	private int option_Button = CANCEL_OPTION;
+	private JButton				btnOk				= null;
+	private JButton				btnCancel			= null;
+	private int					option_Button		= CANCEL_OPTION;
 
-	private JLabel lblDivide = null;
-	private JLabel lblSegments = null;
+	private JLabel				lblDivide			= null;
+	private JLabel				lblSegments			= null;
 
-	private JTextField txtfParts = null;
+	private JTextField			txtfParts			= null;
 
-	private JRadioButton rbtnDivide = null;
-	private JRadioButton rbtnBreak = null;
-	
-	private int nParts, divideOption;
-	
-	private InternalInterface intFrame;
-	
-	private ResourceBundle bundle;
+	private JRadioButton		rbtnDivide			= null;
+	private JRadioButton		rbtnBreak			= null;
 
-//  ****************************************************************************	
-	
+	private int					nParts, divideOption;
+
+	private InternalInterface	intFrame;
+
+	private ResourceBundle		bundle;
+
+// ****************************************************************************
+
 	/** The default constructor. */
-	public DivideFrameDialog(InternalInterface parent)
-	{
+	public DivideFrameDialog(InternalInterface parent) {
 		this.intFrame = parent;
 		this.divideOption = 2;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
@@ -69,7 +94,6 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method initializes this
-	 * 
 	 * @return void
 	 */
 	private void initialize() {
@@ -77,7 +101,7 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 		this.setSize(new Dimension(210, 190));
 		this.setLocation(new Point(0, 0));
 		this.setModal(true);
-	    // {"dlgDivide_msg1", "Dividir"},
+		// {"dlgDivide_msg1", "Dividir"},
 		this.setTitle(bundle.getString("dlgDivide_msg1"));
 		this.setMaximumSize(new Dimension(210, 190));
 		this.setPreferredSize(new Dimension(210, 190));
@@ -91,7 +115,6 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method initializes panelMain
-	 * 
 	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelMain() {
@@ -106,9 +129,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelButtons	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelButtons
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelButtons() {
 		if (panelButtons == null) {
@@ -124,9 +146,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes btnOk	
-	 * 	
-	 * @return javax.swing.JButton	
+	 * This method initializes btnOk
+	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnOk() {
 		if (btnOk == null) {
@@ -134,15 +155,14 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 			btnOk.setPreferredSize(new Dimension(85, 25));
 			btnOk.setText(bundle.getString("btnOk"));
 			btnOk.addActionListener(this);
-	        getRootPane().setDefaultButton(btnOk);
+			getRootPane().setDefaultButton(btnOk);
 		}
 		return btnOk;
 	}
 
 	/**
-	 * This method initializes btnCancel	
-	 * 	
-	 * @return javax.swing.JButton	
+	 * This method initializes btnCancel
+	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnCancel() {
 		if (btnCancel == null) {
@@ -155,9 +175,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelFeatures	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelFeatures
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelFeatures() {
 		if (panelFeatures == null) {
@@ -181,9 +200,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfParts	
-	 * 	
-	 * @return javax.swing.JTextField	
+	 * This method initializes txtfParts
+	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfParts() {
 		if (txtfParts == null) {
@@ -195,9 +213,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelDivide	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelDivide
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelDivide() {
 		if (panelDivide == null) {
@@ -215,9 +232,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelRadioButtons	
-	 * 	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelRadioButtons
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelRadioButtons() {
 		if (panelRadioButtons == null) {
@@ -227,9 +243,9 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 			panelRadioButtons = new JPanel();
 			panelRadioButtons.setPreferredSize(new Dimension(150, 40));
 			panelRadioButtons.setLayout(gridLayout);
-	        ButtonGroup btn_grupo = new ButtonGroup();
-            btn_grupo.add(getRbtnDivide());
-            btn_grupo.add(getRbtnBreak());
+			ButtonGroup btn_grupo = new ButtonGroup();
+			btn_grupo.add(getRbtnDivide());
+			btn_grupo.add(getRbtnBreak());
 			panelRadioButtons.add(getRbtnDivide(), null);
 			panelRadioButtons.add(getRbtnBreak(), null);
 		}
@@ -237,9 +253,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rbtnDivide	
-	 * 	
-	 * @return javax.swing.JRadioButton	
+	 * This method initializes rbtnDivide
+	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRbtnDivide() {
 		if (rbtnDivide == null) {
@@ -253,9 +268,8 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rbtnBreak	
-	 * 	
-	 * @return javax.swing.JRadioButton	
+	 * This method initializes rbtnBreak
+	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRbtnBreak() {
 		if (rbtnBreak == null) {
@@ -268,77 +282,62 @@ public class DivideFrameDialog extends JDialog implements ActionListener {
 		}
 		return rbtnBreak;
 	}
-	
-//  ****************************************************************************	
-    
+
+// ****************************************************************************
+
 	public void actionPerformed(ActionEvent e) {
-        
-        if(e.getSource() == btnOk)
-        {
-    		try 
-    		{
-    			nParts = Integer.valueOf(this.txtfParts.getText());
-    			this.option_Button = OK_OPTION;
-    			this.setVisible(false);
-    		}
-    		catch (Exception exc) 
-    		{
-    			// {"dlgDivide_msg7", "O valor n�o � um inteiro."},
-    			String msg = bundle.getString("dlgAlertMsg7");
-    			JOptionPane.showMessageDialog(this, msg,
-    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-    			txtfParts.requestFocus();
-    		}
-        }
-        else if (e.getSource() == rbtnDivide)
-        {
-        	this.divideOption = 1;
-        }
-        else if (e.getSource() == rbtnBreak)
-        {
-        	this.divideOption = 2;
-        }
-        else
-        {
-        	this.option_Button = CANCEL_OPTION;
-        	this.nParts = 0;
-        	this.setVisible(false);
-        }
-    }
-	
-//	****************************************************************************
-	
+
+		if (e.getSource() == btnOk) {
+			try {
+				nParts = Integer.valueOf(this.txtfParts.getText());
+				this.option_Button = OK_OPTION;
+				this.setVisible(false);
+			} catch (Exception exc) {
+				// {"dlgDivide_msg7", "O valor n�o � um inteiro."},
+				String msg = bundle.getString("dlgAlertMsg7");
+				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				txtfParts.requestFocus();
+			}
+		} else if (e.getSource() == rbtnDivide) {
+			this.divideOption = 1;
+		} else if (e.getSource() == rbtnBreak) {
+			this.divideOption = 2;
+		} else {
+			this.option_Button = CANCEL_OPTION;
+			this.nParts = 0;
+			this.setVisible(false);
+		}
+	}
+
+// ****************************************************************************
+
 	/** Return the button (Ok or Cancel) that was pressed. */
-    public int getOptionButton()
-    {
-    	return this.option_Button;
-    }   	
-	
-//  ****************************************************************************	
-	
+	public int getOptionButton() {
+		return this.option_Button;
+	}
+
+// ****************************************************************************
+
 	/** Return the number of divisions. */
-	public int getNumDivisions()
-	{
+	public int getNumDivisions() {
 		return this.nParts;
-	}	
-	
-//  ****************************************************************************	
-	
+	}
+
+// ****************************************************************************
+
 	/** Retun the division type: divide only or divide and break. */
-	public int getDivideType()
-	{
+	public int getDivideType() {
 		return this.divideOption;
 	}
 
-//  ****************************************************************************
-	
+// ****************************************************************************
+
 	/** The main method to test this dialog. */
-    public static void main(String[]args)
-    {
-    	DivideFrameDialog app = new DivideFrameDialog(null);
-    	app.validate();
-    	app.setVisible(true);
-    }
-    
-//  ****************************************************************************
+	public static void main(String[] args) {
+		DivideFrameDialog app = new DivideFrameDialog(null);
+		app.validate();
+		app.setVisible(true);
+	}
+
+// ****************************************************************************
 }// end of this class

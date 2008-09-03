@@ -1,4 +1,30 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.geo.view.dialog;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -27,46 +53,44 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 08/03/2007
  * @version 12/07/2007
- */ 
+ */
 public class OffsetDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-    public static final int CANCEL_OPTION = 1;
+	private static final long	serialVersionUID	= 1L;
+	public static final int		OK_OPTION			= 0;
+	public static final int		CANCEL_OPTION		= 1;
 
-	private JPanel paneMain = null;
-	private JPanel paneRadioBtn = null;
-	private JPanel panelImput = null;
-	private JPanel panelButtons = null;
+	private JPanel				paneMain			= null;
+	private JPanel				paneRadioBtn		= null;
+	private JPanel				panelImput			= null;
+	private JPanel				panelButtons		= null;
 
-	private JRadioButton rbtnAxisX = null;
-	private JRadioButton rbtnAxisY = null;
-	private JRadioButton rbtnAxisZ = null;
+	private JRadioButton		rbtnAxisX			= null;
+	private JRadioButton		rbtnAxisY			= null;
+	private JRadioButton		rbtnAxisZ			= null;
 
-	private JTextField txtfNumCopies = null;
-	private JTextField txtfDistance = null;
+	private JTextField			txtfNumCopies		= null;
+	private JTextField			txtfDistance		= null;
 
-	private JButton btnOk = null;
-	private JButton btnCancel = null;
-	private int option_Button = CANCEL_OPTION;
-	
-	private JLabel lblNumCopy = null;
-	private JLabel lblDistance = null;
-	
-	private int ncopy;
-	private String axisDir;
-	private double dist;
-	
-	private ResourceBundle bundle;
-	
-	private InternalInterface intFrame;
+	private JButton				btnOk				= null;
+	private JButton				btnCancel			= null;
+	private int					option_Button		= CANCEL_OPTION;
 
+	private JLabel				lblNumCopy			= null;
+	private JLabel				lblDistance			= null;
 
-//  ****************************************************************************
-	
+	private int					ncopy;
+	private String				axisDir;
+	private double				dist;
+
+	private ResourceBundle		bundle;
+
+	private InternalInterface	intFrame;
+
+// ****************************************************************************
+
 	/** The default constructor. */
-	public OffsetDialog(InternalInterface parent)
-	{
+	public OffsetDialog(InternalInterface parent) {
 		this.intFrame = parent;
 		this.axisDir = "Z";
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
@@ -77,8 +101,7 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	 * This method initializes this
 	 * @return void
 	 */
-	private void initialize() 
-	{
+	private void initialize() {
 		// {"dlgOffSet_msg1", "Cópia Paralela"},
 		this.setTitle(bundle.getString("dlgOffSet_msg1"));
 		this.setResizable(false);
@@ -112,8 +135,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes paneRadioBtn	
-	 * @return javax.swing.JPanel	
+	 * This method initializes paneRadioBtn
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPaneRadioBtn() {
 		if (paneRadioBtn == null) {
@@ -125,10 +148,10 @@ public class OffsetDialog extends JDialog implements ActionListener {
 			paneRadioBtn.setLayout(flowLayout);
 			// {"dlgOffSet_msg8", "Eixo"},
 			paneRadioBtn.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgOffSet_msg8")));
-	        ButtonGroup btn_grupo = new ButtonGroup();
-            btn_grupo.add(getRbtnAxisX());
-            btn_grupo.add(getRbtnAxisY());
-            btn_grupo.add(getRbtnAxisZ());
+			ButtonGroup btn_grupo = new ButtonGroup();
+			btn_grupo.add(getRbtnAxisX());
+			btn_grupo.add(getRbtnAxisY());
+			btn_grupo.add(getRbtnAxisZ());
 			paneRadioBtn.add(getRbtnAxisX(), null);
 			paneRadioBtn.add(getRbtnAxisY(), null);
 			paneRadioBtn.add(getRbtnAxisZ(), null);
@@ -137,8 +160,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rbtnAxisX	
-	 * @return javax.swing.JRadioButton	
+	 * This method initializes rbtnAxisX
+	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRbtnAxisX() {
 		if (rbtnAxisX == null) {
@@ -150,8 +173,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rbtnAxisY	
-	 * @return javax.swing.JRadioButton	
+	 * This method initializes rbtnAxisY
+	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRbtnAxisY() {
 		if (rbtnAxisY == null) {
@@ -163,8 +186,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes rbtnAxisZ	
-	 * @return javax.swing.JRadioButton	
+	 * This method initializes rbtnAxisZ
+	 * @return javax.swing.JRadioButton
 	 */
 	private JRadioButton getRbtnAxisZ() {
 		if (rbtnAxisZ == null) {
@@ -177,8 +200,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelImput	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelImput
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelImput() {
 		if (panelImput == null) {
@@ -194,7 +217,7 @@ public class OffsetDialog extends JDialog implements ActionListener {
 			lblDistance.setHorizontalTextPosition(SwingConstants.LEFT);
 			lblDistance.setPreferredSize(new Dimension(80, 20));
 			lblNumCopy = new JLabel();
-			// {"dlgOffSet_msg3", "Num. de cópias"},			
+			// {"dlgOffSet_msg3", "Num. de cópias"},
 			lblNumCopy.setText(bundle.getString("dlgOffSet_msg3"));
 			lblNumCopy.setPreferredSize(new Dimension(80, 20));
 			lblNumCopy.setHorizontalAlignment(SwingConstants.LEFT);
@@ -215,8 +238,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfNumCopies	
-	 * @return javax.swing.JTextField	
+	 * This method initializes txtfNumCopies
+	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfNumCopies() {
 		if (txtfNumCopies == null) {
@@ -228,8 +251,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes panelButtons	
-	 * @return javax.swing.JPanel	
+	 * This method initializes panelButtons
+	 * @return javax.swing.JPanel
 	 */
 	private JPanel getPanelButtons() {
 		if (panelButtons == null) {
@@ -247,24 +270,23 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes btnOk	
-	 * @return javax.swing.JButton	
+	 * This method initializes btnOk
+	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnOk() {
 		if (btnOk == null) {
 			btnOk = new JButton();
-			btnOk.setPreferredSize(new Dimension(80, 25));
 			btnOk.setText(bundle.getString("btnOk"));
 			btnOk.setPreferredSize(new Dimension(85, 25));
 			btnOk.addActionListener(this);
-	        getRootPane().setDefaultButton(btnOk);
+			getRootPane().setDefaultButton(btnOk);
 		}
 		return btnOk;
 	}
 
 	/**
-	 * This method initializes btnCancel	
-	 * @return javax.swing.JButton	
+	 * This method initializes btnCancel
+	 * @return javax.swing.JButton
 	 */
 	private JButton getBtnCancel() {
 		if (btnCancel == null) {
@@ -277,8 +299,8 @@ public class OffsetDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method initializes txtfDistance	
-	 * @return javax.swing.JTextField	
+	 * This method initializes txtfDistance
+	 * @return javax.swing.JTextField
 	 */
 	private JTextField getTxtfDistance() {
 		if (txtfDistance == null) {
@@ -288,85 +310,65 @@ public class OffsetDialog extends JDialog implements ActionListener {
 		}
 		return txtfDistance;
 	}
-	
-//  ****************************************************************************	
-    
-	public void actionPerformed(ActionEvent e) {
-        
-        if(e.getSource() == btnOk)
-        {
-    		try 
-    		{
-    			ncopy = Integer.valueOf(this.txtfNumCopies.getText());
-    			dist = Double.valueOf(this.txtfDistance.getText());
-    			this.option_Button = OK_OPTION;
-    			this.setVisible(false);
-    		}
-    		catch (Exception exc) 
-    		{
-    			JOptionPane.showMessageDialog(this, bundle.getString("dlgAlertMsg2"),
-    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-    			txtfNumCopies.requestFocus();
-    		}
-        }
-        else if (e.getSource() == rbtnAxisX)
-        {
-        	this.axisDir = "X";
-        }
-        else if (e.getSource() == rbtnAxisY)
-        {
-        	this.axisDir = "Y";
-        }
-        else if (e.getSource() == rbtnAxisZ)
-        {
-        	this.axisDir = "Z";
-        }
-        else
-        {
-        	this.option_Button = CANCEL_OPTION;
-        	this.ncopy = 0;
-        	this.dist = 0;
-        	this.setVisible(false);
-        }
-    }
-	
-//	****************************************************************************
-	
-	/** Return the button (Ok or Cancel) that was pressed. */
-    public int getOptionButton()
-    {
-    	return this.option_Button;
-    }	
-	
-//	**************************************************************************** 
-    
-	/** Closes the dialog. */
-    public void windowClosing (WindowEvent e)
-    { 
-    	System.exit(0); 
-    } 
 
-//  ****************************************************************************	
-	
+// ****************************************************************************
+
+	public void actionPerformed(ActionEvent e) {
+
+		if (e.getSource() == btnOk) {
+			try {
+				ncopy = Integer.valueOf(this.txtfNumCopies.getText());
+				dist = Double.valueOf(this.txtfDistance.getText());
+				this.option_Button = OK_OPTION;
+				this.setVisible(false);
+			} catch (Exception exc) {
+				JOptionPane.showMessageDialog(this, bundle.getString("dlgAlertMsg2"), bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				txtfNumCopies.requestFocus();
+			}
+		} else if (e.getSource() == rbtnAxisX) {
+			this.axisDir = "X";
+		} else if (e.getSource() == rbtnAxisY) {
+			this.axisDir = "Y";
+		} else if (e.getSource() == rbtnAxisZ) {
+			this.axisDir = "Z";
+		} else {
+			this.option_Button = CANCEL_OPTION;
+			this.ncopy = 0;
+			this.dist = 0;
+			this.setVisible(false);
+		}
+	}
+
+// ****************************************************************************
+
+	/** Return the button (Ok or Cancel) that was pressed. */
+	public int getOptionButton() {
+		return this.option_Button;
+	}
+
+// ****************************************************************************
+
+	/** Closes the dialog. */
+	public void windowClosing(WindowEvent e) {
+		System.exit(0);
+	}
+
+// ****************************************************************************
+
 	/** Return the number of copies. */
-	public int getNumCopies()
-	{
+	public int getNumCopies() {
 		return this.ncopy;
 	}
-	
-	
+
 	/** Return the distance between the copies. */
-	public double getDistance()
-	{
+	public double getDistance() {
 		return this.dist;
 	}
-	
-	
+
 	/** Return the axis direction of the copie. */
-	public String getAxisDirecion()
-	{
+	public String getAxisDirecion() {
 		return this.axisDir;
-	}	
-    
-//  ****************************************************************************
+	}
+
+// ****************************************************************************
 }// end of this class

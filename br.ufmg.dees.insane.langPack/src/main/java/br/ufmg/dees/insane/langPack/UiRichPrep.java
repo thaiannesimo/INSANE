@@ -627,6 +627,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgVEF_msg15", "Color of the Edes / Frames"},
 		{"dlgVEF_msg16", "Color of the Faces / Elements"},
 		{"dlgVEF_msg17", "Any font size is not valid. Verify."},
+		{"dlgVEF_msg18", "Increments"},
 
 		// Node Attributes Dialog
 		{"dlgNodeAttr_msg0", "Node Attributes"},

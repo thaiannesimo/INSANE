@@ -148,7 +148,7 @@ public class Commons_pt extends ListResourceBundle {
 
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},
-		{"dlgGrid_msg2", "Dimens\u00f5es do grid"},
+		{"dlgGrid_msg2", "Dimens\u00f5es da grade"},
 		{"dlgGrid_msg3", "Cor"},
 		{"dlgGrid_msg4", "Largura"},
 		{"dlgGrid_msg5", "Altura"},

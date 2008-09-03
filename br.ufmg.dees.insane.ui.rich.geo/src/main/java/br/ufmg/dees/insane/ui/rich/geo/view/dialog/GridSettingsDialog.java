@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.geo.view.dialog;
 
 import java.awt.BorderLayout;
@@ -24,33 +49,33 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
- * A dialog to Grid Commanad  <br>
+ * A dialog to Grid Commanad <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/06/2007
  * @version 22/06/2007
  */
 public class GridSettingsDialog extends JDialog implements ActionListener {
 
-	//-----------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------
 	// Campos
-	//-----------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-	public static final int CANCEL_OPTION = 1;
-	private JButton btn_Ok, btn_Cancel, btn_GridColor;
-	private int option_Button = CANCEL_OPTION;
-	private Container container;
-	private final InternalInterface intFrame;
-	private final ResourceBundle bundle;
-	private JTextField txtf_gw, txtf_gh;
-	private JLabel lbl_gw, lbl_gh;
-	private double gridw, gridh;
-	private final PrepViewState state;
+	private static final long		serialVersionUID	= 1L;
+	public static final int			OK_OPTION			= 0;
+	public static final int			CANCEL_OPTION		= 1;
+	private JButton					btn_Ok, btn_Cancel, btn_GridColor;
+	private int						option_Button		= CANCEL_OPTION;
+	private Container				container;
+	private final InternalInterface	intFrame;
+	private final ResourceBundle	bundle;
+	private JTextField				txtf_gw, txtf_gh;
+	private JLabel					lbl_gw, lbl_gh;
+	private double					gridw, gridh;
+	private final PrepViewState		state;
 
-	//-----------------------------------------------------------------------------
-	//  Construtor
-	//-----------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------
+	// Construtor
+	// -----------------------------------------------------------------------------
 
 	/** The default Constructor. */
 	public GridSettingsDialog(JInternalFrame parent) {
@@ -69,11 +94,11 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		this.validate();
 	}
 
-	//  ****************************************************************************     
+	// ****************************************************************************
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 		// TextFields
 		Dimension dimTxtFields = new Dimension(30, 25);
 
@@ -83,8 +108,8 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		txtf_gh = new JTextField("" + state.getGridYInc());
 		this.setDimensionComponent(txtf_gh, dimTxtFields);
 
-		//----------------------------------------------------------------------
-		// Labels 
+		// ----------------------------------------------------------------------
+		// Labels
 
 		lbl_gw = new JLabel(bundle.getString("dlgGrid_msg4"));
 		this.setDimensionComponent(lbl_gw, new Dimension(45, 25));
@@ -92,7 +117,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		lbl_gh = new JLabel(bundle.getString("dlgGrid_msg5"));
 		this.setDimensionComponent(lbl_gh, new Dimension(40, 25));
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 		// Buttons
 		Dimension dimButtons = new Dimension(85, 25);
 
@@ -110,7 +135,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		btn_GridColor.setBackground(state.getGridColor());
 		btn_GridColor.addActionListener(this);
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 		// panel GridSpacing
 		FlowLayout layout1 = new FlowLayout(FlowLayout.CENTER);
 		layout1.setHgap(15);
@@ -124,24 +149,24 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		panelGridSpacing.add(lbl_gh);
 		panelGridSpacing.add(txtf_gh);
 
-		//----------------------------------------------------------------------
-		// panel GridColor        
+		// ----------------------------------------------------------------------
+		// panel GridColor
 		JPanel panelGridColor = new JPanel();
 		panelGridColor.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgGrid_msg3")));
 		panelGridColor.setLayout(new FlowLayout(FlowLayout.CENTER));
 		this.setDimensionComponent(panelGridColor, new Dimension(240, 60));
 		panelGridColor.add(btn_GridColor);
 
-		//----------------------------------------------------------------------
-		// panelNorth 
+		// ----------------------------------------------------------------------
+		// panelNorth
 		JPanel panelNorth = new JPanel();
 		panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(panelNorth, new Dimension(240, 150));
 		panelNorth.add(panelGridSpacing);
 		panelNorth.add(panelGridColor);
 
-		//----------------------------------------------------------------------
-		// panelButtons 
+		// ----------------------------------------------------------------------
+		// panelButtons
 		JPanel panelButtons = new JPanel();
 		FlowLayout layout2 = new FlowLayout(FlowLayout.CENTER);
 		layout2.setHgap(20);
@@ -150,7 +175,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		panelButtons.add(btn_Ok);
 		panelButtons.add(btn_Cancel);
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 		// The Container
 		container = getContentPane();
 		container.setLayout(new BorderLayout());
@@ -158,7 +183,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
 
-	//  ****************************************************************************
+	// ****************************************************************************
 
 	/** Sets the dimensions for the components. */
 	private void setDimensionComponent(Component comp, Dimension dim) {
@@ -168,14 +193,14 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-	//  ****************************************************************************
+	// ****************************************************************************
 
 	/** Returns the option_button. */
 	public int getOptionButton() {
 		return this.option_Button;
 	}
 
-	//  ****************************************************************************
+	// ****************************************************************************
 
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
@@ -195,7 +220,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		}
 	}
 
-	//	****************************************************************************
+	// ****************************************************************************
 
 	/** Apply the chooses. */
 	private void applySettings() {
@@ -212,6 +237,6 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		}
 	}
 
-	//  ****************************************************************************    
-} //end       
+	// ****************************************************************************
+} // end
 

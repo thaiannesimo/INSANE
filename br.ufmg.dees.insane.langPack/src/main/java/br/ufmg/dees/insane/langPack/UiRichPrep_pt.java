@@ -626,6 +626,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgVEF_msg15", "Cor das Arestas / Barras"},
 		{"dlgVEF_msg16", "Cor das Faces / Elementos"},
 		{"dlgVEF_msg17", "Algum tamanho de fonte n\u00e3o \u00e9 v\u00e1lido. Verifique."},
+		{"dlgVEF_msg18", "Incrementos"},
 		
 		// Node Attributes Dialog
 		{"dlgNodeAttr_msg0", "Atributos dos N\u00f3s"},

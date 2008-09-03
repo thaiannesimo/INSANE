@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.geo.view.dialog;
 
 import java.awt.BorderLayout;
@@ -31,37 +56,41 @@ import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
-/** A dialog to read the beam's dimension. <br>
+/**
+ * A dialog to read the beam's dimension. <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 25/10/2007
  * @version 26/10/2007
  */
 public class BeamGeneratorDialog extends JDialog implements ActionListener {
 
-	//-----------------------------------------------------------------------------
-	// Fields
-	//-----------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
+// Fields
+// -----------------------------------------------------------------------------
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-	public static final int CANCEL_OPTION = 1;
-	private JButton btn_Ok, btn_Cancel;
-	private JButton btn_Add, btn_Remove;
-	private int option_Button = CANCEL_OPTION;
-	private Container container;
-	private ResourceBundle bundle;
-	private int w;
-	private DTableModel beanTabModel;
-	private JTable tableBeam;
-	private JTextField txtf_x, txtf_y, txtf_z;
-	private ArrayList<Double> comprVaos;
-	public double Xini, Yini, Zini;
+	private static final long	serialVersionUID	= 1L;
+	public static final int		OK_OPTION			= 0;
+	public static final int		CANCEL_OPTION		= 1;
+	private JButton				btnOk, btnCancel;
+	private JButton				btnAdd, btnRemove;
+	private int					optionButton		= CANCEL_OPTION;
+	private Container			container;
+	private ResourceBundle		bundle;
+	private int					w;
+	private DTableModel			beanTabModel;
+	private JTable				tableBeam;
+	private JTextField			txtfXx, txtfYy, txtfZz;
+	private ArrayList<Double>	comprVaos;
+	private double				xini, yini, zini;
 
-	//-----------------------------------------------------------------------------
-	// Constructor
-	//-----------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
+// Constructor
+// -----------------------------------------------------------------------------
 
-	/** The default Constructor. */
+	/**
+	 * Default constructor.
+	 * @param intFrame The InternalInterfaceGeo
+	 */
 	public BeamGeneratorDialog(InternalInterfaceGeo intFrame) {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 300;
@@ -74,7 +103,7 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		this.setVisible(true);
 	}
 
-	//	****************************************************************************     
+// ****************************************************************************
 
 	/** Initializes the components of the dialog. */
 	public void init() {
@@ -83,9 +112,12 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, getButtonsPanel());
 	}
 
-	//  ****************************************************************************  
+// ****************************************************************************
 
-	/** Return the main panel. */
+	/** 
+	 * Return the main panel. 
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		this.setDimensionComponent(mainPanel, new Dimension(w, 320));
@@ -97,8 +129,11 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		return mainPanel;
 	}
 
-	//  ****************************************************************************     
+// ****************************************************************************
 
+	/**
+	 * @return imagePanel
+	 */
 	public JPanel getImagePanel() {
 		Dimension dimPanel = new Dimension(w, 130);
 		Dimension dimPanel1a = new Dimension(w - 20, 100);
@@ -120,8 +155,11 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		return imagePanel;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
+	/**
+	 * @return beanPanel
+	 */
 	private JPanel getBeanPanel() {
 		Dimension dimBeanPanel1 = new Dimension(w, 190);
 
@@ -140,7 +178,7 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		beanPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgBeanGenerator_msg2")));
 		this.setDimensionComponent(beanPanel, dimBeanPanel1);
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 
 		String[] columnName = { "L", bundle.getString("dlgBeanGenerator_msg5") };
 		Object[][] cells = new Object[0][2];
@@ -157,9 +195,9 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		tableBeam.getColumnModel().getColumn(1).setPreferredWidth(70);
 		this.setDimensionComponent(tableBeam, dimTable);
 
-		JTextField txtf_bay = new JTextField("");
+		JTextField txtfBay = new JTextField("");
 		TableColumnModel columnModel = tableBeam.getColumnModel();
-		columnModel.getColumn(1).setCellEditor(new DefaultCellEditor(txtf_bay));
+		columnModel.getColumn(1).setCellEditor(new DefaultCellEditor(txtfBay));
 
 		JScrollPane scrollPanel = new JScrollPane(tableBeam);
 
@@ -167,39 +205,39 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		scrollPanel.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 		this.setDimensionComponent(scrollPanel, dimBeanScrollPanel);
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 
 		JPanel beanPanel1a = new JPanel();
 		beanPanel1a.setLayout(new BoxLayout(beanPanel1a, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(beanPanel1a, dimBeanPanel1a);
 
-		btn_Add = new JButton(bundle.getString("dlgBeanGenerator_msg3"));
-		this.setDimensionComponent(btn_Add, dimBeanButtons);
-		btn_Add.addActionListener(this);
+		btnAdd = new JButton(bundle.getString("dlgBeanGenerator_msg3"));
+		this.setDimensionComponent(btnAdd, dimBeanButtons);
+		btnAdd.addActionListener(this);
 
-		btn_Remove = new JButton(bundle.getString("dlgBeanGenerator_msg4"));
-		this.setDimensionComponent(btn_Remove, dimBeanButtons);
-		btn_Remove.addActionListener(this);
+		btnRemove = new JButton(bundle.getString("dlgBeanGenerator_msg4"));
+		this.setDimensionComponent(btnRemove, dimBeanButtons);
+		btnRemove.addActionListener(this);
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 
-		JLabel lbl_x = new JLabel(" X_ini = ");
-		this.setDimensionComponent(lbl_x, dimLbl);
+		JLabel lblX = new JLabel(" X_ini = ");
+		this.setDimensionComponent(lblX, dimLbl);
 
-		txtf_x = new JTextField("3.0");
-		this.setDimensionComponent(txtf_x, dimTxtf);
+		txtfXx = new JTextField("3.0");
+		this.setDimensionComponent(txtfXx, dimTxtf);
 
-		JLabel lbl_y = new JLabel(" Y_ini = ");
-		this.setDimensionComponent(lbl_y, dimLbl);
+		JLabel lblY = new JLabel(" Y_ini = ");
+		this.setDimensionComponent(lblY, dimLbl);
 
-		txtf_y = new JTextField("5.0");
-		this.setDimensionComponent(txtf_y, dimTxtf);
+		txtfYy = new JTextField("5.0");
+		this.setDimensionComponent(txtfYy, dimTxtf);
 
-		JLabel lbl_z = new JLabel(" Z_ini = ");
-		this.setDimensionComponent(lbl_z, dimLbl);
+		JLabel lblZ = new JLabel(" Z_ini = ");
+		this.setDimensionComponent(lblZ, dimLbl);
 
-		txtf_z = new JTextField("0.0");
-		this.setDimensionComponent(txtf_z, dimTxtf);
+		txtfZz = new JTextField("0.0");
+		this.setDimensionComponent(txtfZz, dimTxtf);
 
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
@@ -210,32 +248,32 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		JPanel panelL1 = new JPanel();
 		this.setDimensionComponent(panelL1, dimPanelLine);
 		panelL1.setLayout(flow1);
-		panelL1.add(lbl_x);
-		panelL1.add(txtf_x);
+		panelL1.add(lblX);
+		panelL1.add(txtfXx);
 
 		JPanel panelL2 = new JPanel();
 		this.setDimensionComponent(panelL2, dimPanelLine);
 		panelL2.setLayout(flow1);
-		panelL2.add(lbl_y);
-		panelL2.add(txtf_y);
+		panelL2.add(lblY);
+		panelL2.add(txtfYy);
 
 		JPanel panelL3 = new JPanel();
 		this.setDimensionComponent(panelL3, dimPanelLine);
 		panelL3.setLayout(flow1);
-		panelL3.add(lbl_z);
-		panelL3.add(txtf_z);
+		panelL3.add(lblZ);
+		panelL3.add(txtfZz);
 
 		JPanel panelL4 = new JPanel();
 		this.setDimensionComponent(panelL4, dimPanelLine);
 		panelL4.setLayout(flow1);
-		panelL4.add(btn_Add);
+		panelL4.add(btnAdd);
 
 		JPanel panelL5 = new JPanel();
 		this.setDimensionComponent(panelL5, dimPanelLine);
 		panelL5.setLayout(flow1);
-		panelL5.add(btn_Remove);
+		panelL5.add(btnRemove);
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 
 		beanPanel1a.add(panelL4);
 		beanPanel1a.add(this.includeSpace());
@@ -246,7 +284,7 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		beanPanel1a.add(panelL2);
 		beanPanel1a.add(panelL3);
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 
 		beanPanel.add(scrollPanel);
 		beanPanel.add(beanPanel1a);
@@ -254,8 +292,12 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		return beanPanel;
 	}
 
-	//  ****************************************************************************    
+// ****************************************************************************
 
+	
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(85, 25);
 
@@ -263,24 +305,28 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 3));
 
-		btn_Ok = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btn_Ok, dimButtons);
-		btn_Ok.addActionListener(this);
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
 
-		btn_Cancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btn_Cancel, dimButtons);
-		btn_Cancel.addActionListener(this);
-		getRootPane().setDefaultButton(btn_Cancel);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
+		getRootPane().setDefaultButton(btnCancel);
 
-		panelButtons.add(btn_Ok);
-		panelButtons.add(btn_Cancel);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -288,19 +334,22 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
-	/** Returns the option_button. */
+	/** 
+	 * Returns the option_button.
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
-		return this.option_Button;
+		return this.optionButton;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btn_Ok) {
+		if (e.getSource() == btnOk) {
 			TableColumnModel columnModel = tableBeam.getColumnModel();
 			columnModel.getColumn(1).getCellEditor().stopCellEditing();
 
@@ -312,32 +361,32 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 					double compr = Double.parseDouble((String) tableBeam.getModel().getValueAt(i, 1));
 					comprVaos.add(compr);
 				}
-				Xini = Double.valueOf(txtf_x.getText());
-				Yini = Double.valueOf(txtf_y.getText());
-				Zini = Double.valueOf(txtf_z.getText());
+				xini = Double.valueOf(txtfXx.getText());
+				yini = Double.valueOf(txtfYy.getText());
+				zini = Double.valueOf(txtfZz.getText());
 
 				this.setVisible(false);
-				this.option_Button = OK_OPTION;
+				this.optionButton = OK_OPTION;
 			} catch (Exception ex) {
 				Toolkit.getDefaultToolkit().beep();
 				String msg = bundle.getString("dlgAlertMsg2");
 				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				this.setVisible(true);
 			}
-		} else if (e.getSource() == btn_Add) {
+		} else if (e.getSource() == btnAdd) {
 			this.addBay();
-		} else if (e.getSource() == btn_Remove) {
+		} else if (e.getSource() == btnRemove) {
 			this.removeBay();
 		} else {
 			this.setVisible(false);
-			this.option_Button = CANCEL_OPTION;
+			this.optionButton = CANCEL_OPTION;
 			this.dispose();
 		}
 	}
 
-	//  ****************************************************************************    
+// ****************************************************************************
 
-	/** Adds a new line at load cases table */
+	/** Adds a new line at load cases table. */
 	private void addBay() {
 		Object[] newLine = new Object[2];
 		newLine[0] = tableBeam.getRowCount() + 1;
@@ -345,9 +394,9 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		this.beanTabModel.addRow(newLine);
 	}
 
-	//  **************************************************************************** 
+// ****************************************************************************
 
-	/** Removes the selected line at load cases table */
+	/** Removes the selected line at load cases table. */
 	private void removeBay() {
 		TableColumnModel columnModel = tableBeam.getColumnModel();
 		columnModel.getColumn(1).getCellEditor().stopCellEditing();
@@ -363,7 +412,7 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		}
 	}
 
-	//	****************************************************************************    
+// ****************************************************************************
 
 	/**
 	 * @return the comprVaos
@@ -372,42 +421,98 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener {
 		return comprVaos;
 	}
 
-	//	****************************************************************************
+// ****************************************************************************
 
-	/** Return a JLabel called space and put it between the buttons. */
+	/** 
+	 * Return a JLabel called space and put it between the buttons. 
+	 * @return space
+	 */
 	private JLabel includeSpace() {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
 		return space;
 	}
 
-	//	****************************************************************************
+// ****************************************************************************
 
-	/** The main method to test this dialog. */
+	/** The main method to test this dialog. 
+	 * @param args String[]
+	 */
 	public static void main(String[] args) {
 		new BeamGeneratorDialog(null);
 	}
+	
+	/**
+	 * @return the xini
+	 */
+	public double getXini() {
+		return xini;
+	}
 
-	//	****************************************************************************  
+	/**
+	 * @param xini the xini to set
+	 */
+	public void setXini(double xini) {
+		this.xini = xini;
+	}
+
+	/**
+	 * @return the yini
+	 */
+	public double getYini() {
+		return yini;
+	}
+
+	/**
+	 * @param yini the yini to set
+	 */
+	public void setYini(double yini) {
+		this.yini = yini;
+	}
+
+	/**
+	 * @return the zini
+	 */
+	public double getZini() {
+		return zini;
+	}
+
+	/**
+	 * @param zini the zini to set
+	 */
+	public void setZini(double zini) {
+		this.zini = zini;
+	}
+	
+
+// ****************************************************************************
 
 	/** This class represents a table model. */
 	private class DTableModel extends DefaultTableModel {
 
-		private static final long serialVersionUID = 1L;
+		private static final long	serialVersionUID	= 1L;
 
+		/**
+		 * 
+		 * Default constructor.
+		 * @param nRows the number of rows
+		 * @param nColumns The number of Columns
+		 */
 		public DTableModel(int nRows, int nColumns) {
 			super.setRowCount(nRows);
 			super.setColumnCount(nColumns);
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public boolean isCellEditable(int row, int col) {
 			if (col == 0) {
 				return false;
-			} else {
-				return true;
 			}
+			return true;
+
 		}
 	}
-
-} //end       
+} // end
 
