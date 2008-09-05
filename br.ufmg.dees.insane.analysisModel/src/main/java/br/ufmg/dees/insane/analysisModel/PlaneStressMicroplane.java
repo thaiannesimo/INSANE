@@ -330,4 +330,53 @@ public class PlaneStressMicroplane extends Plane implements Serializable {
 		return dLabels;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public double getI1(IVector s) {
+		return (s.getElement(0) + s.getElement(1));
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public double getI2(IVector s) {
+		return (s.getElement(0) * s.getElement(1) - s.getElement(2) * s.getElement(2));
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public double getI3(IVector s) {
+		return 0.0;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getDeviatoricDualInternalVariable(IVector s) {
+		IVector deviatoric = new IVector(4);
+		double p = (s.getElement(0) + s.getElement(1) + s.getElement(3)) / 3.0;
+		deviatoric.setElement(0, s.getElement(0) - p);
+		deviatoric.setElement(1, s.getElement(1) - p);
+		deviatoric.setElement(2, s.getElement(2));
+		deviatoric.setElement(3, s.getElement(3) - p);
+		return deviatoric;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public double getJ2(IVector s) {
+		IVector dev = this.getDeviatoricDualInternalVariable(s);
+		double j2  = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
+		return j2;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getdJ2dSIG(IVector s) {
+		IVector derivate = new IVector(4);
+		derivate.setElement(0, (2.0 * s.getElement(0) - s.getElement(1) - s.getElement(3)) / 3.0);
+		derivate.setElement(1, (2.0 * s.getElement(1) - s.getElement(0) - s.getElement(3)) / 3.0);        
+		derivate.setElement(2, 2.0 * s.getElement(2));
+		derivate.setElement(3, (2.0 * s.getElement(3) - s.getElement(1) - s.getElement(0)) / 3.0);
+		return derivate;
+	}
+	
 }

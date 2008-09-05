@@ -456,6 +456,9 @@ public abstract class Plane extends AnalysisModel {
 		double a = -this.getI1(s);
 		double b = this.getI2(s);
 		double c = -this.getI3(s);
+		if (a == 0.0 & b == 0.0 & c == 0.0) {
+			return principalStress;
+		}	
 		LinearEquationSystems sel = new LinearEquationSystems();
 		principalStress = sel.cardanMethod(a, b, c);
 		return principalStress;
