@@ -162,6 +162,5 @@ public abstract class Micromorphic extends AnalysisModel {
 		aux.setElement(2, 0, a.getElement(21));
 		return aux;
 	}
-
-
-	}
+	
+}

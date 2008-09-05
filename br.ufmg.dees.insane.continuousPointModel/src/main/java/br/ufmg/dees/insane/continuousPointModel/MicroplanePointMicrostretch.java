@@ -145,7 +145,7 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 	 */
 	public Tensor getDevInternalVariableOperator(IVector normal) {
 		Tensor dev = new Tensor(2);
-		dev.sub(this.getNormalInternalVariableOperator(normal), this.getVolInternalVariableOperator());		
+		dev = dev.sub(this.getNormalInternalVariableOperator(normal), this.getVolInternalVariableOperator());		
 		return dev;
 	}
 }

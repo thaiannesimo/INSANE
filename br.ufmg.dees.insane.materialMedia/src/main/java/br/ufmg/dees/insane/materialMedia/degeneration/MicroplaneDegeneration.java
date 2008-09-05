@@ -174,7 +174,7 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 	@Override
 	public IMatrix internalVariableOperatorModifier(IMatrix b) {
 		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
-	}
+	}	
 	
 	/** 
 	 * Returns the GeometricProperties of this Degeneration.
@@ -217,6 +217,31 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 							m.setElement(omj[auxL], omj[auxC], t.getElement(3 * a + c, 3 * b + d));
 					}
 				}
+			}
+		}
+		return m;
+	}
+	
+	/** 
+	 * It returns the fourth order tensor in a matrix 9 x 9.
+	 * @param t The fourth order tensor.
+	 * @return the fourth order tensor in a matrix 9 x 9.
+	 */
+	public IMatrix fourthOrderTensorToMatrix9x9(Tensor t) {
+		IMatrix m = new IMatrix(9, 9);
+		m.setZero();
+		int aux = 0;
+		for (int a = 0; a < 3; a++) {
+			for (int b = 0; b < 3; b++) {
+				int cont = 0;
+				for (int c = 0; c < 3; c++) {
+					for (int d = 0; d < 3; d++) {
+						m.setElement(aux, cont, t.getElement(3 * a + c, 3 * b + d));
+						cont++;
+						
+					}
+				}
+				aux++;				
 			}
 		}
 		return m;

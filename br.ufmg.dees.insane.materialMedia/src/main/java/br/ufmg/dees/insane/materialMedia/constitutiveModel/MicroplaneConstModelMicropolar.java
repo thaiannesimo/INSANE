@@ -29,7 +29,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicropolar;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -252,13 +252,13 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		} catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		previous.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(17));
+		previous.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(15));
 		previous.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)));
 		previous.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)));
 		previous.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, new Double(0.0));
 		previous.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, new Double(0.0));
-		cv.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(17));
-		cv.put(MicroplaneConstModelMicropolar.STRESS, new IVector(17));
+		cv.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(15));
+		cv.put(MicroplaneConstModelMicropolar.STRESS, new IVector(15));
 		cv.put(MicroplaneConstModelMicropolar.NORMAL, new IVector(3));
 		cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE, new Double(0.0));
@@ -418,7 +418,7 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof PolarPlaneStrain 
-			|| am instanceof PolarPlaneStress) {
+			|| am instanceof PolarPlaneStressMicroplane) {
 			return true;
 		}
 		return false;

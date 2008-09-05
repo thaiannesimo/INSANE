@@ -111,6 +111,17 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		throw new UnsupportedOperationException("Operation not supported");	
 	}
+	
+	/** 
+	 * Modifies vector of the Internal Variable for the analysis model type.
+	 * @param e The vector representing the internal variables.
+	 * @param p The matrix of material properties.
+	 * @return The modified vector of the Internal Variable.
+	 */
+	public IVector modifyInternalVariablesVector(IVector e, IMatrix p) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+
 
 	/** 
 	 * Modifies matrix of the Dual Internal Variable Operator for the analysis model type.

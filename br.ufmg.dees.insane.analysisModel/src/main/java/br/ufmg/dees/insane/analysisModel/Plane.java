@@ -96,7 +96,9 @@ public abstract class Plane extends AnalysisModel {
 	 * @param b completar
 	 * @return completar
 	 */
-	public abstract IVector getDeviatoricInternalVariables(IVector e, IMatrix b);
+	public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** {@inheritDoc} */
 	@Override

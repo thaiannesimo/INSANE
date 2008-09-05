@@ -147,11 +147,13 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 				mpt.setConstitutiveVariables(MicroplaneConstModelMicrostretch.NORMAL, normal);			
 			}
 			Tensor euTan = this.mountEuTangent();
-			IMatrix euTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(euTan);
+			//IMatrix euTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(euTan);
+			IMatrix euTanM = this.fourthOrderTensorToMatrix9x9(euTan);
 			Tensor eSigmaPhiTan = this.mountEsigmaPhiTan();
 			IMatrix eSigmaPhiTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(eSigmaPhiTan);
 			Tensor ePhiTan = this.mountEPhiTangent();
-			IMatrix ePhiTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(ePhiTan);
+		//	IMatrix ePhiTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(ePhiTan);
+			IMatrix ePhiTanM = this.fourthOrderTensorToMatrix9x9(ePhiTan);
 			double eMicrostressTan = this.mountEmicrostressTangent();
 			Tensor eMicrostressGammaTan = this.mountEmicrostressGammaTan();
 			IMatrix eMicrostressGammaTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(eMicrostressGammaTan);

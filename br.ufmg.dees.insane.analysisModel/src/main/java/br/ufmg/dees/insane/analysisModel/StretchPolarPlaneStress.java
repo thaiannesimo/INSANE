@@ -212,6 +212,5 @@ public class StretchPolarPlaneStress extends StretchPolarPlane implements Serial
 		m.setElement(8, 8, a.getElement(14, 14));		
 		return m;
 	}
-
 		
 }

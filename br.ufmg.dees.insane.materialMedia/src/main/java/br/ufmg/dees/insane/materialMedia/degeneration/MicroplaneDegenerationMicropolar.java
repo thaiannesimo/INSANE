@@ -68,6 +68,7 @@ public class MicroplaneDegenerationMicropolar extends MicroplaneDegeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+		
 		IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		IVector aux = new IVector(18);
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
@@ -81,7 +82,8 @@ public class MicroplaneDegenerationMicropolar extends MicroplaneDegeneration {
 		Tensor strain = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getStressOrStrainTensor(aux2);
 		Tensor curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getCoupleStressOrCurvaturesTensor(aux2);
 		this.mountModulusSecant();
-		Tensor sigma = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicropolar.EU_SECANT)).ijklDOTkl(strain);
+		Tensor csStress = (Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicropolar.EU_SECANT);
+		Tensor sigma = csStress.ijklDOTkl(strain);
 		aux.setElement(0, sigma.getElement(0, 0));
 		aux.setElement(1, sigma.getElement(0, 1));
 		aux.setElement(2, sigma.getElement(0, 2));
@@ -91,7 +93,8 @@ public class MicroplaneDegenerationMicropolar extends MicroplaneDegeneration {
 		aux.setElement(6, sigma.getElement(2, 0));
 		aux.setElement(7, sigma.getElement(2, 1));
 		aux.setElement(8, sigma.getElement(2, 2));
-		Tensor coupleStress = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicropolar.EPHI_SECANT)).ijklDOTkl(curvature);
+		Tensor csCoupleStress = (Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicropolar.EPHI_SECANT);
+		Tensor coupleStress = csCoupleStress.ijklDOTkl(curvature);
 		aux.setElement(9, coupleStress.getElement(0, 0) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
 		aux.setElement(10, coupleStress.getElement(0, 1) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
 		aux.setElement(11, coupleStress.getElement(0, 2) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
@@ -126,9 +129,9 @@ public class MicroplaneDegenerationMicropolar extends MicroplaneDegeneration {
 				mpt.setConstitutiveVariables(MicroplaneConstModelMicropolar.NORMAL, normal);			
 			}
 			Tensor euTan = this.mountEuTangent();
-			IMatrix euTanM = ((MicroplanePointMicropolar) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(euTan);
+			IMatrix euTanM = this.fourthOrderTensorToMatrix9x9(euTan);
 			Tensor ePhiTan = this.mountEPhiTangent();
-			IMatrix ePhiTanM = ((MicroplanePointMicropolar) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(ePhiTan);
+			IMatrix ePhiTanM = this.fourthOrderTensorToMatrix9x9(ePhiTan);
 			IMatrix aux = new IMatrix(18, 18);
 			aux.setZero();
 			euTanM.copySubMatrix(0, 0, 9, 9, 0, 0, aux);

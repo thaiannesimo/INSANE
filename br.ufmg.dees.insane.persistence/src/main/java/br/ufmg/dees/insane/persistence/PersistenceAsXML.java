@@ -72,9 +72,11 @@ import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlaneShell;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
@@ -82,6 +84,7 @@ import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
@@ -878,6 +881,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 						globAnl = new PolarPlaneStress();
 						model.add(globAnl);
 					}
+				} else if (text.equals("PolarPlaneStressMicroplane")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new PolarPlaneStressMicroplane();
+						model.add(globAnl);
+					}
+				} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new StretchPolarPlaneStressMicroplane();
+						model.add(globAnl);
+					}
 				} else if (text.equals("StretchPolarPlaneStress")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new StretchPolarPlaneStress();
@@ -901,6 +914,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				} else if (text.equals("PlaneStress")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PlaneStress();
+						model.add(globAnl);
+					}
+				} else if (text.equals("PlaneStressMicroplane")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new PlaneStressMicroplane();
 						model.add(globAnl);
 					}
 				} else if (text.equals("PlaneTruss")) {
@@ -2518,6 +2536,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 									anl = new PlaneStress();
 									model.add(anl);
 								}
+							} else if (text.equals("PlaneStressMicroplane")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new PlaneStressMicroplane();
+									model.add(anl);
+								}
 							} else if (text.equals("PlaneStrain")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PlaneStrain();
@@ -2561,6 +2584,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("PolarPlaneStress")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PolarPlaneStress();
+									model.add(anl);
+								}
+							} else if (text.equals("PolarPlaneStressMicroplane")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new PolarPlaneStressMicroplane();
+									model.add(anl);
+								}
+							} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new StretchPolarPlaneStressMicroplane();
 									model.add(anl);
 								}
 							} else if (text.equals("StretchPolarPlaneStress")) {

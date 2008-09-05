@@ -84,6 +84,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		double alpha = e.getElement(3, 1);
 		d.setElement(0, 0, (2.0 * g * (1.0 - ni)) / (1.0 - 2.0 * ni));
 		d.setElement(0, 3, (2.0 * g * ni) / (1.0 - 2.0 * ni));
+		d.setElement(0, 4, (2.0 * g * ni) / (1.0 - 2.0 * ni));
 		d.setElement(1, 1, g + alpha);
 		d.setElement(1, 2, g - alpha);
 		d.setElement(2, 1, g - alpha);
@@ -111,19 +112,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		return 7;
 	}	
 	
-	/** {@inheritDoc} */
-	public IVector getDualInternalVariablesVector(IVector a, IMatrix b) {
-		IVector stressVector = new IVector(7);
-		stressVector.setElement(0, a.getElement(0)); 
-		stressVector.setElement(1, a.getElement(1));
-		stressVector.setElement(2, a.getElement(2)); 
-		stressVector.setElement(3, a.getElement(3));
-		stressVector.setElement(4, b.getElement(2, 0) * (a.getElement(0) + a.getElement(3)));
-		stressVector.setElement(5, a.getElement(5));
-		stressVector.setElement(6, a.getElement(6));
-		return stressVector;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
