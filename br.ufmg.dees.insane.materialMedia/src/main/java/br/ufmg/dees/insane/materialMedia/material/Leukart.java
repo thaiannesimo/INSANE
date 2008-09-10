@@ -29,7 +29,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -133,7 +134,8 @@ public class Leukart extends MicroplaneMaterial {
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
 		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
-		al.add(new MicroplaneConstModelLeukart());
+		al.add(new MicroplaneConstModelLeukartVree());
+		al.add(new MicroplaneConstModelLeukartSimo());
 		return al;
 	}
 

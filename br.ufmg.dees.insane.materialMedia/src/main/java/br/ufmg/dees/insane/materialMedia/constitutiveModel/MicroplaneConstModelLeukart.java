@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Jamile Fuina
  * 30/01/2007
  */
-public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
+public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -59,17 +59,13 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	
 	/** The value of used zero to verify the loading.*/
 	private final double zero = 1.0e-10;
-
-
-	/**Constructs this Constitutive Model.*/
-	public MicroplaneConstModelLeukart() {
-
-	}
-
+	
+	
 	/** {@inheritDoc} */
-	public String getLabel() {
-		return "MicroplaneConstModelLeukart";
-	}
+	public abstract String getLabel();
+	
+	/** {@inheritDoc} */
+	public abstract Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
 
 	/** {@inheritDoc} */
 	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
@@ -94,40 +90,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		this.checkDev2Loading(mat, cv, previous);
 		this.checkDev3Loading(mat, cv, previous);
 		return ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS));
-	}
-
-	/** {@inheritDoc} */
-	public Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		Tensor ct = new Tensor(4);
-		Tensor cs = this.mountCsTensor(am, mat, cv);
-		if ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) < mat.getMaterialValues(MicroplaneMaterial.KO)) {
-			return cs; 
-		} else {
-			double derived = this.derivedDamageFunction(mat, cv);
-			Tensor v = ((MicroplanePointLeukart) am).getVolInternalVariableOperator();
-			Tensor dev = ((MicroplanePointLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
-			Tensor devStress = new Tensor(1);
-			devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(1));
-			devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(2));
-			devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(3));
-			Tensor aux1 = dev.ijkTransposeDOTi(devStress);	
-			Tensor aux2 = (v.scale(((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0)).add2(aux1)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)));
-			double aux3 = (3.0 * ((Leukart) mat).getK0K1()) + ((9.0 * Math.pow(((Leukart) mat).getK0K1(), 2.0) * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0)) / ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) - 3.0 * ((Leukart) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0)));
-			double aux4 = (3.0 * ((Leukart) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) - 3.0 * ((Leukart) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0))); 
-			Tensor devStrain = new Tensor(1);
-			devStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1));
-			devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
-			devStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
-			Tensor aux5 = devStrain.iDOTijk(dev);
-			Tensor aux6 = v.scale(aux3).add2(aux5.scale(aux4));
-			Tensor aux7 = aux2.kroneckerProduct(aux6);
-			Tensor aux8 = aux7.scale(derived);
-			ct = ct.sub(cs, aux8);
-			return ct;	
-		} 
-		 		
-	}
+	}	
 
 	/** {@inheritDoc} */
 	public Tensor mountCsTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
@@ -194,7 +157,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	 * @param cv  The map with the constitutive variables
 	 * @return the partial derivative of the damage loading function w.r.t. their history parameters.
 	 */
-	private double derivedDamageFunction(Material mat, HashMap<Object, Object> cv) {
+	public double derivedDamageFunction(Material mat, HashMap<Object, Object> cv) {
 		double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / ((Double) cv.get(MicroplaneConstModelLeukart.KMIC));
 		double aux2 = (1.0 / ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)));
 		double aux3 = (mat.getMaterialValues(MicroplaneMaterial.ALFA) / ((Double) cv.get(MicroplaneConstModelLeukart.KMIC)));

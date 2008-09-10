@@ -360,7 +360,8 @@ public abstract class Degeneration implements Serializable {
 	public static ArrayList<Degeneration> getInstanciables() {
 		ArrayList<Degeneration> idgs = new ArrayList<Degeneration>();
 		idgs.add(new CrossSection());
-		idgs.add(new MicroplaneDegenerationLeukart());
+		idgs.add(new MicroplaneDegenerationLeukartVree());
+		idgs.add(new MicroplaneDegenerationLeukartSimo());
 		idgs.add(new MicroplaneDegenerationOzbolt());
 		idgs.add(new PrescribedDegeneration());
 		idgs.add(new Solid());

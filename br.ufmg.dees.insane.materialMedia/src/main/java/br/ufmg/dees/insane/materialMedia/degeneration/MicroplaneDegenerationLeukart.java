@@ -31,7 +31,6 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
-import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -42,20 +41,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Jamile Fuina, Roque Pitangueira
  * 15/04/2008
  */
-public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
+public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 
 	private static final long serialVersionUID = 1L;
 
 	/** It indicates if is the first iteration of first step of process incremental iterative.*/
 	private int iterationFirst;
 	
-	/** 
-	 * The constructor.
-	 */
-	public MicroplaneDegenerationLeukart() {
-		this.setMicroplaneCM(new MicroplaneConstModelLeukart());
-		this.setMicroplanePM(new MicroplanePointLeukart());
-	}
+	
 	
 	/** {@inheritDoc} */
 	@Override
@@ -195,46 +188,6 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			mp.update();
 		}
 	}
-
-	
-	/** {@inheritDoc} */	
-	@Override
-	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {	
-		IVector mpintvar = new IVector(4);
-		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
-		IVector normal = mp.getNormal();
-		Tensor v = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-		IMatrix aux = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, mp.getMaterial().getPt());
-		Tensor e = ((MicroplanePointLeukart) mp.getContinuousPointModel()).toTensor(aux);
-		Tensor ev = v.ijDOTij(e);
-		Tensor dev = ((MicroplanePointLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
-		Tensor ed = dev.ijkDOTij(e);
-		mpintvar.setElement(0, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ev).getElement(0, 0));
-		mpintvar.setElement(1, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(0, 0));
-		mpintvar.setElement(2, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(1, 0));
-		mpintvar.setElement(3, ((MicroplanePointLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(2, 0));
-		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS, mpintvar);
-		Tensor aux1 = ev.scale(3.0 * ((Leukart) mp.getMaterial()).getK0K1());
-		Tensor aux2 = (ed.iDOTi(ed)).scale(1.5 * ((Leukart) mp.getMaterial()).getK2());
-		double aux3 = aux1.getElement(0, 0) + Math.sqrt(aux1.getElement(0, 0) * aux1.getElement(0, 0) + aux2.getElement(0, 0));
-		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, aux3);
-		return mpintvar;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Object clone() throws CloneNotSupportedException {
-		MicroplaneDegenerationLeukart mpdg = new MicroplaneDegenerationLeukart();
-		mpdg.setLabel(this.getLabel());
-		mpdg.setOriginalLabel(this.getOriginalLabel());
-		mpdg.setRepresentation(this.getRepresentation());
-		mpdg.setMaterial(this.getMaterial());
-		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
-		mpdg.setRadius(this.getRadius());
-		mpdg.setThickness(this.getThickness());
-		return mpdg;
-	}
-
 	
 	/** It calculates a history variable which corresponds to the maximum value of equivalent strain reached
 	 * in the previous history of the material.
@@ -251,4 +204,16 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.KMIC, kmic);
 	}
 
+
+	
+	/** {@inheritDoc} */	
+	@Override
+	public abstract IVector getMPInternalVariables(String mplabel, IVector dgintvar);
+
+	/** {@inheritDoc} */
+	@Override
+	public abstract Object clone()  throws CloneNotSupportedException;
+
+	
+	
 }

@@ -34,6 +34,8 @@ import br.ufmg.dees.insane.analysisModel.PolarPlane;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartSimo;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartVree;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicropolar;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretch;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
@@ -83,7 +85,7 @@ public class Quadrilateral extends ParametricElement {
 				e1.printStackTrace();
 			}
 			this.getDegenerations().add(dgn);
-		} else if (dg instanceof MicroplaneDegenerationLeukart)  {
+		} else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
 			MicroplaneDegenerationLeukart dgn = (MicroplaneDegenerationLeukart) dg;
 			try {
 				dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();

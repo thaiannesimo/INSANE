@@ -296,7 +296,8 @@ public abstract class ConstitutiveModel {
 	public static ArrayList<ConstitutiveModel> getInstanciables() {
 		ArrayList<ConstitutiveModel> icms = new ArrayList<ConstitutiveModel>();
 		icms.add(new LinearElasticConstModel());
-		icms.add(new MicroplaneConstModelLeukart());
+		icms.add(new MicroplaneConstModelLeukartVree());
+		icms.add(new MicroplaneConstModelLeukartSimo());
 		icms.add(new MicroplaneConstModelOzbolt());
 		icms.add(new OnePointConstModel());
 		icms.add(new PolarVonMisesConstModel());
