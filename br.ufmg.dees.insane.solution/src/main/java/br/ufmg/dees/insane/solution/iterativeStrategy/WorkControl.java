@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** 
  * A class defining a Work Control.
  *
- * @author Jamile Fuina, Roque Pitangueira
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
 public class WorkControl implements IterativeStrategy {

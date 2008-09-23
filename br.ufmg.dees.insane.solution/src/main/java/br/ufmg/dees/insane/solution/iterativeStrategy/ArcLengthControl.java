@@ -72,14 +72,14 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 		lambda = this.arcLength / Math.sqrt(xp.dot(xp));
 
 		double sign = 1.0;
-		if (signControl == null) {
-			signControl = new StepIncrementSignControl(this.step, this.stepIncX);
-			sign = signControl.getSign();
-		} else if (signControl instanceof StepIncrementSignControl) {
+		if (signControl instanceof StepIncrementSignControl) {
 			signControl = new StepIncrementSignControl(this.step, this.stepIncX);
 			sign = signControl.getSign();
 		} else if (signControl instanceof PivotSignControl) {
 			signControl = new PivotSignControl(this.step.getCuu());
+			sign = signControl.getSign();
+		} else if (signControl == null) {
+			signControl = new StepIncrementSignControl(this.step, this.stepIncX);
 			sign = signControl.getSign();
 		}
 		lambda = lambda * sign;

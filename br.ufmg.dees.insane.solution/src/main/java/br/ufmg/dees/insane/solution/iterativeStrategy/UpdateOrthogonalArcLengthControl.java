@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** 
  * A class defining an Update Orthogonal Arc Length Control.
  *
- * @author Jamile Fuina, Roque Pitangueira
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
 public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
