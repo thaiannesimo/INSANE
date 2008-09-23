@@ -29,6 +29,7 @@ import java.util.Observer;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
@@ -74,7 +75,7 @@ public interface Step {
 	 * @return unbalanced X
 	 * @throws Exception An Exception can be thrown
 	 */
-	public IVector getUnbalancedX() throws Exception;
+	public IVector getXQ() throws Exception;
 
 	/**
 	 * Assigns step state.
@@ -223,5 +224,25 @@ public interface Step {
 	 * @param constantLoad the constantLoad to set
 	 */
 	public void setConstantLoad(IVector constantLoad);
+	
+	/**
+	 * @return the dxp
+	 */
+	public IVector getDxp();
+	
+	/**
+	 * @return the dxq
+	 */
+	public IVector getDxq();
+	
+	/**
+	 * @return the cuu
+	 */
+	public IMatrix getCuu();
+	
+	/**
+	 * @return the dx
+	 */
+	public IVector getDx(); 
 	
 }

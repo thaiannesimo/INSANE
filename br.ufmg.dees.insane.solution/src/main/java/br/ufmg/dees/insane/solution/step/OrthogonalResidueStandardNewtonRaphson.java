@@ -82,7 +82,7 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getUnbalancedX() throws Exception {
+	public IVector getXQ() throws Exception {
 		this.setF(this.getAssembler().getFp());
 		IVector aux1 = new IVector(this.getNumEq());
 		aux1.sub(this.getR(), this.getF());
@@ -90,8 +90,8 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 		double aux3 = incR.dot(incX);
 		csi = -aux2 / aux3;
 		incR.scale(csi);
-		this.getUnbalancedForce().add(aux1, incR);
-		this.setDx(this.getSel().solverX(this.getAssembler().getIncrementalCuu(), this.getUnbalancedForce()));
+		this.getQ().add(aux1, incR);
+		this.setDx(this.getSel().solverX(this.getAssembler().getIncrementalCuu(), this.getQ()));
 		this.correct(this.getDx());
 		return this.getDx();
 	}
@@ -140,7 +140,7 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 		this.setR(new IVector(this.getNumEq()));
 		this.setP(new IVector(this.getNumEq()));
 		this.setF(new IVector(this.getNumEq()));
-		this.setUnbalancedForce(new IVector(this.getNumEq()));
+		this.setQ(new IVector(this.getNumEq()));
 		this.setX(this.getAssembler().getXu());
 		
 		this.incX = new IVector(this.getNumEq());
@@ -161,13 +161,13 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 			this.getXP();
 			if (this.getCurrentIteration() == 1) {
 				this.assignStepState(this.getIs().getPredictor());
-				this.getUnbalancedX();
+				this.getXQ();
 			}
 			if (this.getCurrentIteration() == 1) {
 				this.assignStepState(this.getIs().getPredictor());
-				this.getUnbalancedX();
+				this.getXQ();
 			} else {
-				this.getUnbalancedX();
+				this.getXQ();
 			}
 			lFactor = this.getIs().getCorrector();
 			this.getX().add(this.getX(), this.getDx());

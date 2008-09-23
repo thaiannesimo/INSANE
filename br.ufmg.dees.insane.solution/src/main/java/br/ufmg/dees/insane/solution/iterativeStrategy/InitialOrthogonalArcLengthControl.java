@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.solution.iterativeStrategy;
 /** 
  * A class defining an Initial Orthogonal Arc Length Control.
  *
- * @author Jamile Fuina, Roque Pitangueira
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
 public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
@@ -52,7 +52,8 @@ public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
 	/** {@inheritDoc} */
 	@Override
 	public double getCorrector() throws Exception {
-		this.setLambda(-this.getIncXinicial().dot(this.getStep().getUnbalancedX()) / this.getIncXinicial().dot(this.getStep().getXP()));
+		this.setLambda(-this.getIncXinicial().dot(this.getStep().getDxq()) / this.getIncXinicial().dot(this.getStep().getDxp()));
+		this.getStepIncX().add(this.getStep().getDx());
 		return this.getLambda();
 	}
 

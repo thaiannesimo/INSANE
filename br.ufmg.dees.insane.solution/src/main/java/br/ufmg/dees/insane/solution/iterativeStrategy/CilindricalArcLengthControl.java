@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** 
  * A class defining a Cilindrical Arc Length Control.
  *
- * @author Jamile Fuina, Roque Pitangueira
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
 public class CilindricalArcLengthControl extends ArcLengthControl {
@@ -63,9 +63,9 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 		double theta1, theta2;
 		double lr;
 		double d1, d2;
-		IVector xp = this.getStep().getXP();
-		IVector unbalancedX = this.getStep().getUnbalancedX();
-		aux.add(this.getIncX(), this.getStep().getUnbalancedX());
+		IVector xp = this.getStep().getDxp();
+		IVector unbalancedX = this.getStep().getDxq();
+		aux.add(this.getIncX(), this.getStep().getDxq());
 		a = xp.dot(xp);
 		b = 2 * aux.dot(xp);
 		c = aux.dot(aux) - this.getArcLength() * this.getArcLength();
@@ -101,6 +101,9 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 		aux2.scale(this.getLambda(), xp);
 		aux3.add(aux2, unbalancedX);
 		this.getIncX().add(this.getIncX(), aux3);
+		
+		this.getStepIncX().add(this.getStep().getDx());
+		
 		return this.getLambda();
 	}
 

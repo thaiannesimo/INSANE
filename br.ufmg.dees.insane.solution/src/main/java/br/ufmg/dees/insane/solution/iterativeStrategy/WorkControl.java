@@ -62,11 +62,11 @@ public class WorkControl implements IterativeStrategy {
 	@Override
 	public double getPredictor() throws Exception {
 		if (q == 1) {
-			this.workValue = this.loadFactor * this.loadFactor * this.step.getXP().dot(this.step.getProportionalLoad());
+			this.workValue = this.loadFactor * this.loadFactor * this.step.getDxp().dot(this.step.getProportionalLoad());
 		}
 
-		lambda = Math.sqrt(Math.abs(this.workValue / this.step.getXP().dot(this.step.getProportionalLoad()))); 
-		lambda = this.getPivot(this.step.getAssembler().getIncrementalCuu()) *  lambda;
+		lambda = Math.sqrt(Math.abs(this.workValue / this.step.getDxp().dot(this.step.getProportionalLoad()))); 
+		lambda = this.getPivot(this.step.getCuu()) *  lambda;
 		q++;
 		return lambda;			
 	}	
@@ -74,7 +74,7 @@ public class WorkControl implements IterativeStrategy {
 	/** {@inheritDoc} */
 	@Override
 	public double getCorrector() throws Exception {		
-		lambda = -(this.step.getUnbalancedX().dot(this.step.getProportionalLoad()) / this.step.getXP().dot(this.step.getProportionalLoad()));
+		lambda = -(this.step.getDxq().dot(this.step.getProportionalLoad()) / this.step.getDxp().dot(this.step.getProportionalLoad()));
 		return lambda;
 	}
 

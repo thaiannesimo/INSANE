@@ -3142,7 +3142,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
 		fillFileFromNodesOutputData();
-		fillFileFromElementsOutputData();
+	//	fillFileFromElementsOutputData();
 		fillFileFromLoadings();
 	}
 

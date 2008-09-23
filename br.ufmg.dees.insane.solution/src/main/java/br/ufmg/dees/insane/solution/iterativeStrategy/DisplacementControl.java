@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** 
  * A class defining a Displacement Control.
  *
- * @author Jamile Fuina, Roque Pitangueira
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
 public class DisplacementControl implements IterativeStrategy, Serializable {
@@ -76,7 +76,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	@Override
 	public double getPredictor() {
 		eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-		IVector xp = this.step.getXP();
+		IVector xp = this.step.getDxp();
 		lambda = loadFactor / xp.getElement(eqCtrl - 1);
 		return lambda;			
 	}	
@@ -85,7 +85,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	@Override
 	public double getCorrector() throws Exception {
 		eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-		lambda = -this.step.getUnbalancedX().getElement(eqCtrl - 1) / this.step.getXP().getElement(eqCtrl - 1);
+		lambda = -this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1);
 		return lambda;
 	}
 

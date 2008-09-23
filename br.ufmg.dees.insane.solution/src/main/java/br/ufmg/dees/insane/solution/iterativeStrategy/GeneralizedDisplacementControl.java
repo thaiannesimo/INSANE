@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** 
  * A class defining a Generalized Displacement Control.
  *
- * @author Jamile Fuina, Roque Pitangueira
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
 public class GeneralizedDisplacementControl implements IterativeStrategy {    
@@ -63,7 +63,7 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	@Override
 	public double getPredictor() {
 		if (q == 1) {
-			IVector xp = this.step.getXP();
+			IVector xp = this.step.getDxp();
 			sumdx = new IVector(step.getAssembler().getSizeOfXu()); 
 			dxi = new IVector(step.getAssembler().getSizeOfXu());
 			dxi1 = new IVector(step.getAssembler().getSizeOfXu());
@@ -72,16 +72,16 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 			aux1 = xp.dot(xp);
 			lambda = this.loadFactor;
 		} else {
-			IVector xp = this.step.getXP();
+			IVector xp = this.step.getDxp();
 			dxi1 = dxi;
-			dxi = this.step.getXP();
+			dxi = this.step.getDxp();
 			double gsp = aux1 / dxi1.dot(xp);
 			lambda = this.loadFactor * Math.sqrt(Math.abs(gsp));
 			if ((sumdx.dot(xp)) < 0.0) {
 				lambda *= -1;	
 			}
 		}
-		sumdx.scale(lambda, this.step.getXP());
+		sumdx.scale(lambda, this.step.getDxp());
 		q++;
 		return lambda;			
 	}	
@@ -89,8 +89,8 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	/** {@inheritDoc} */
 	@Override
 	public double getCorrector() throws Exception {
-		IVector unbalancedX = this.step.getUnbalancedX();
-		IVector xp = this.step.getXP();
+		IVector unbalancedX = this.step.getDxq();
+		IVector xp = this.step.getDxp();
 		lambda = -dxi1.dot(unbalancedX) / dxi1.dot(xp);
 		IVector aux2 = new IVector(this.step.getAssembler().getSizeOfXu());
 		IVector aux3 = new IVector(this.step.getAssembler().getSizeOfXu());

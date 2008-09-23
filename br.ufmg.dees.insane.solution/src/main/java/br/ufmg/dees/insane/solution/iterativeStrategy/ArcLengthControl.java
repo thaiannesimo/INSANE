@@ -26,13 +26,12 @@
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class defining an Arc Length Control.
  *
- * @author Jamile Fuina, Roque Pitangueira
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
 public abstract class ArcLengthControl implements IterativeStrategy {
@@ -43,38 +42,57 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	private double lambda;
 	private IVector incXinicial;
 	private IVector incX;
+	private IVector stepIncX;
 	private int q = 1;
+	private SignControl signControl;
 
 	/**
 	 * Constructor method.
 	 */
 	public ArcLengthControl() {
-	} 
+	}
 
 	/**
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
 	 */
 	public ArcLengthControl(double loadFactor) {
 		this.loadFactor = loadFactor;
-	}  
-	
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public double getPredictor() throws Exception {
 		incXinicial = new IVector(this.step.getAssembler().getSizeOfXu());
 		incX = new IVector(this.step.getAssembler().getSizeOfXu());
-		IVector xp = this.step.getXP();
+		IVector xp = this.step.getDxp();
 		if (q == 1) {
 			this.arcLength = this.loadFactor * Math.sqrt(xp.dot(xp));
 		}
 
-		lambda = this.arcLength / Math.sqrt(xp.dot(xp));  
-		lambda = this.getPivot(this.step.getAssembler().getIncrementalCuu()) *  lambda;
+		lambda = this.arcLength / Math.sqrt(xp.dot(xp));
+
+		double sign = 1.0;
+		if (signControl == null) {
+			signControl = new StepIncrementSignControl(this.step, this.stepIncX);
+			sign = signControl.getSign();
+		} else if (signControl instanceof StepIncrementSignControl) {
+			signControl = new StepIncrementSignControl(this.step, this.stepIncX);
+			sign = signControl.getSign();
+		} else if (signControl instanceof PivotSignControl) {
+			signControl = new PivotSignControl(this.step.getCuu());
+			sign = signControl.getSign();
+		}
+		lambda = lambda * sign;
+
 		incXinicial.scale(lambda, xp);
 		incX.add(incX, incXinicial);
 		q++;
-		return lambda;			
-	}	
+
+		stepIncX = new IVector(step.getAssembler().getSizeOfXu());
+		stepIncX.zero();
+
+		return lambda;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -99,32 +117,11 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Step getStep() {
 		return step;
-	}
-
-	/**
-	 * Returns pivot.
-	 * @param c the matrix
-	 * @return the pivot
-	 */
-	private double getPivot(IMatrix c) {
-		double min = c.getElement(0, 0);
-		for (int i = 1; i < this.step.getAssembler().getSizeOfXu(); i++) {
-			if (c.getElement(i, i) < min) {
-				min = c.getElement(i, i);
-			}
-		}
-		if (min < 0.0) {
-			min = -1.0;
-		} else {
-			min = 1.0;
-		}
-
-		return min;
 	}
 
 	/**
@@ -188,6 +185,34 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	 */
 	public void setLambda(double lambda) {
 		this.lambda = lambda;
+	}
+
+	/**The method return the getStepIncX.
+	 * @return the stepIncX
+	 */
+	public IVector getStepIncX() {
+		return stepIncX;
+	}
+
+	/**The method sets the IVector.
+	 * @param stepIncX the stepIncX to set
+	 */
+	public void setStepIncX(IVector stepIncX) {
+		this.stepIncX = stepIncX;
+	}
+
+	/**The method return the getSignControl.
+	 * @return the signControl
+	 */
+	public SignControl getSignControl() {
+		return signControl;
+	}
+
+	/**The method sets the SignControl.
+	 * @param signControl the signControl to set
+	 */
+	public void setSignControl(SignControl signControl) {
+		this.signControl = signControl;
 	}
 
 }
