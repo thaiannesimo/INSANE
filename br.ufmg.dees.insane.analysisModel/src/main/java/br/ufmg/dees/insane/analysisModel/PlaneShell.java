@@ -39,7 +39,15 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class PlaneShell extends AnalysisModel {
 
+	/**
+	 * @uml.property  name="planeAnalysisModel"
+	 * @uml.associationEnd  multiplicity="(1 1)"
+	 */
 	private AnalysisModel planeAnalysisModel = new PlaneStress();
+	/**
+	 * @uml.property  name="plateAnalysisModel"
+	 * @uml.associationEnd  
+	 */
 	private AnalysisModel plateAnalysisModel = null;
 
 	/** {@inheritDoc} */
@@ -114,7 +122,8 @@ public abstract class PlaneShell extends AnalysisModel {
 
 	/**
 	 * Gets the plane analysis model of this shell.
-	 * @return The plane analysis model of this shell
+	 * @return  The plane analysis model of this shell
+	 * @uml.property  name="planeAnalysisModel"
 	 */
 	public AnalysisModel getPlaneAnalysisModel() {
 		return planeAnalysisModel;
@@ -122,7 +131,8 @@ public abstract class PlaneShell extends AnalysisModel {
 
 	/**
 	 * Gets the plate analysis model of this shell.
-	 * @return The plate analysis model of this shell
+	 * @return  The plate analysis model of this shell
+	 * @uml.property  name="plateAnalysisModel"
 	 */
 	public AnalysisModel getPlateAnalysisModel() {
 		return plateAnalysisModel;
@@ -130,7 +140,8 @@ public abstract class PlaneShell extends AnalysisModel {
 
 	/**
 	 * Sets the plate analysis model to be included in this shell.
-	 * @param plateAnalysisModel The plate analysis model to be set.
+	 * @param plateAnalysisModel  The plate analysis model to be set.
+	 * @uml.property  name="plateAnalysisModel"
 	 */
 	public void setPlateAnalysisModel(AnalysisModel plateAnalysisModel) {
 		this.plateAnalysisModel = plateAnalysisModel;

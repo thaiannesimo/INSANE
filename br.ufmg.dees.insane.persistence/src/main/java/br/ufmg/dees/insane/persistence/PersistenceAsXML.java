@@ -153,6 +153,7 @@ import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femModel.element.QuadrilateralFlatShell;
 import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
@@ -2316,6 +2317,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("BFS"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.QuadrilateralFlatShell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
+							if (model.getShape("Q4") == null) {
+								shp = new Q4();
+								model.add(shp);
+							}
+							elm = new QuadrilateralFlatShell();
+							elm.setShape(model.getShape("Q4"));
+							((QuadrilateralFlatShell) elm).setBendingShapeFunction(new RMCIQ4());
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
 							if (model.getShape("T3") == null) {
