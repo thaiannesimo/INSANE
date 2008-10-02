@@ -125,6 +125,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	/** The shear tangent modulu of the component L.*/ 
 	public static final String ELTAN = "ELTAN";
 	
+	
 	/**Constructs this Constitutive Model.*/
 	public MicroplaneConstModelOzbolt() {
 
@@ -184,6 +185,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		double n1 = ((IVector) cv.get(MicroplaneConstModelOzbolt.NORMAL)).getElement(0);
 		double n2 = ((IVector) cv.get(MicroplaneConstModelOzbolt.NORMAL)).getElement(1);
 		double n3 = ((IVector) cv.get(MicroplaneConstModelOzbolt.NORMAL)).getElement(2);
+		
 		ct.setElement(0, 0, (devGrad * (n1 * n1 * n1 * n1) + (1.0 / 3.0) * n1 * n1 * (volGrad - devGrad) + (m1 * m1 * n1 * n1) * tanMGrad + (k1 * k1 * n1 * n1) * tanLGrad));
 		ct.setElement(1, 1, (devGrad * (n2 * n2 * n2 * n2) + (1.0 / 3.0) * n2 * n2 * (volGrad - devGrad) + (m2 * m2 * n2 * n2) * tanMGrad + (k2 * k2 * n2 * n2) * tanLGrad));
 		ct.setElement(2, 2, (devGrad * (n3 * n3 * n3 * n3) + (1.0 / 3.0) * n3 * n3 * (volGrad - devGrad) + (m3 * m3 * n3 * n3) * tanMGrad + (k3 * k3 * n3 * n3) * tanLGrad));
@@ -219,7 +221,8 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		ct.setElement(5, 3, (devGrad * (n1 * n2 * n2 * n3) + (m2 * n3 + m3 * n2) * (m1 * n2 + m2 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n2 + k2 * n1) * (tanLGrad / 4.0)));
 		ct.setElement(3, 5, (devGrad * (n1 * n2 * n2 * n3) + (m2 * n3 + m3 * n2) * (m1 * n2 + m2 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n2 + k2 * n1) * (tanLGrad / 4.0)));
 		ct.setElement(5, 4, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(4, 5, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4.0)));
+		ct.setElement(4, 5, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4.0)));				
+		
 		return ct;
 	}
 
@@ -276,6 +279,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(MicroplaneConstModelOzbolt.STRAINS, cv.get(MicroplaneConstModelOzbolt.STRAINS));
+		
 		if (((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(0) > (Double) previous.get(MicroplaneConstModelOzbolt.VOLSTRAIN_MAX)) {
 			previous.put(MicroplaneConstModelOzbolt.VOLSTRAIN_MAX, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(0));
 			previous.put(MicroplaneConstModelOzbolt.STRESS_VOLSTRAIN_MAX, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).getElement(0));
@@ -308,6 +312,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 			previous.put(MicroplaneConstModelOzbolt.STRAIN_L_MIN, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(3));
 			previous.put(MicroplaneConstModelOzbolt.STRESS_LSTRAIN_MIN, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).getElement(3));
 		}
+		
 
 	}
 
@@ -329,7 +334,6 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	 * @param previous  The map with the previous constitutive variables
 	 */
 	private void checkVolLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-
 		double volStress = 0.0;
 		double evTan = 0.0;
 		double tol = 700;
@@ -374,6 +378,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(0, volStress);
 		cv.put(MicroplaneConstModelOzbolt.EVTAN, evTan);
 	}
+
 
 	/** 
 	 * Returns the deviatoric stress and the constitutive module tangent deviatoric.

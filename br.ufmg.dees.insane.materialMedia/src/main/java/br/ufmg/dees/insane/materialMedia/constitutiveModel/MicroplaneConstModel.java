@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysisModel.Line_1D;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
 import br.ufmg.dees.insane.analysisModel.Line_3D;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
@@ -74,7 +75,8 @@ public abstract class MicroplaneConstModel  extends ConstitutiveModel implements
 			|| am instanceof Line_3D
 			|| am instanceof Solid 
 			|| am instanceof Axisymmetric
-			|| am instanceof PlaneStressMicroplane) {
+			|| am instanceof PlaneStressMicroplane
+			|| am instanceof PlaneStress) {
 			return true;
 		}
 		return false;

@@ -25,8 +25,10 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import java.text.NumberFormat;
 import java.util.HashMap;
 import java.util.ListIterator;
+import java.util.Locale;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
@@ -63,6 +65,17 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+		
+		NumberFormat format;
+		format = NumberFormat.getNumberInstance(Locale.UK);
+		format.setMaximumFractionDigits(14);
+		format.setMinimumFractionDigits(14);
+		IVector temp = new IVector(v.getSize());
+		for (int i = 0; i < v.getSize(); i++) {
+			temp.setElement(i, Double.parseDouble(format.format(v.getElement(i))));
+		}
+		v = temp;		
+		
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzbolt.GENERALIZED_STRAINS, v);
 		IVector aux1 = new IVector(6);
 		IVector aux2 = new IVector(6);
@@ -143,9 +156,9 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 				IMatrix aux = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 				IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux);
 				aux1.scale(mpt.getWgt());
+				aux1.scale(factor);
 				ct.add(aux1);
-			}
-			ct.scale(factor);
+			}			
 			return ct;
 		} else {
 			this.iterationFirst = 0;
@@ -254,7 +267,7 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 				a = 700;
 			}
 			psiDev = Math.exp(-a);
-		} 
+		}
 		if (ed >= 0.0) {
 			psiDev = 1.0;
 		}
@@ -309,5 +322,5 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 		tanStrainComponents.setElement(1, eL);
 		return tanStrainComponents;
 	}
-
 }
+
