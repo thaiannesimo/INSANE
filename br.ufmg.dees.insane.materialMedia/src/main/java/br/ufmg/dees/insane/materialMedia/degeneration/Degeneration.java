@@ -335,6 +335,14 @@ public abstract class Degeneration implements Serializable {
 	 * @return Returns true if the analysis model is combinable with this constitutive model.
 	 */
 	public abstract boolean isCombinable(AnalysisModel a);
+	
+	/** 
+	 * Checks if the table of microplanes is symmetrical or not.
+	 * @return Returns true if the table of microplanes is symmetrical.
+	 */
+	public boolean isSymmetricMicroplanes() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Generates a list of the constitutive models that combine with a given analysis model.

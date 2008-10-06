@@ -327,6 +327,7 @@
                 <xs:element minOccurs="0" ref="FormFactorY"/>
                 <xs:element minOccurs="0" ref="FormFactorZ"/>
                 <xs:element minOccurs="0" ref="numMaxMicroplanes"/>
+                <xs:element minOccurs="0" ref="symmetric"/>
                 <xs:element minOccurs="0" ref="radius"/>
                 <xs:element minOccurs="0" ref="MPmaterial"/>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="DegenerationPoint"/>
@@ -346,6 +347,7 @@
     <xs:element name="FormFactorY" type="xs:double"/>
     <xs:element name="FormFactorZ" type="xs:double"/>
     <xs:element name="numMaxMicroplanes" type="xs:int"/>
+    <xs:element name="symmetric" type="xs:boolean"/>
     <xs:element name="radius" type="xs:double"/>
     <xs:element name="MPmaterial" type="xs:string"/>
 	<xs:element name="DegenerationPoint">

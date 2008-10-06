@@ -2072,7 +2072,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
-								((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+								((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));							
 
 							}
 							if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
@@ -2088,6 +2088,30 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 							}
 						} // end of Read "<numMaxMicroplanes ...>"
+						
+						// Read "<symmetric ...>"
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "symmetric"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							if (Boolean.parseBoolean(text)) {
+								if (dg instanceof MicroplaneDegenerationOzbolt) {
+								((MicroplaneDegenerationOzbolt) dg).setSymmetric(true);							
+
+								}
+								if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+								((MicroplaneDegenerationLeukart) dg).setSymmetric(true);
+
+								}							
+								if (dg instanceof MicroplaneDegenerationMicrostretch) {
+								((MicroplaneDegenerationMicrostretch) dg).setSymmetric(true);
+
+								}
+								if (dg instanceof MicroplaneDegenerationMicropolar) {
+								((MicroplaneDegenerationMicropolar) dg).setSymmetric(true);
+
+								}
+							}
+						} // end of Read "<symmetric ...>"
 
 						// Read "<radius ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
@@ -2132,36 +2156,41 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
+								boolean sym = dg.isSymmetricMicroplanes();
 								for (int i = 0; i < nmp; i++) {
-									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelOzbolt(), new MicroplanePointOzbolt()));
+									dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelOzbolt(), new MicroplanePointOzbolt()));
 								}
 							} 
 							if (dg instanceof MicroplaneDegenerationLeukartVree) {
 								((MicroplaneDegenerationLeukartVree) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
+								boolean sym = dg.isSymmetricMicroplanes();
 								for (int i = 0; i < nmp; i++) {
-									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelLeukartVree(), new MicroplanePointLeukart()));
+									dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelLeukartVree(), new MicroplanePointLeukart()));
 								}
 							} 
 							if (dg instanceof MicroplaneDegenerationLeukartSimo) {
 								((MicroplaneDegenerationLeukartSimo) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
+								boolean sym = dg.isSymmetricMicroplanes();
 								for (int i = 0; i < nmp; i++) {
-									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelLeukartSimo(), new MicroplanePointLeukart()));
+									dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelLeukartSimo(), new MicroplanePointLeukart()));
 								}
 							}
 							if (dg instanceof MicroplaneDegenerationMicrostretch) {
 								((MicroplaneDegenerationMicrostretch) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
+								boolean sym = dg.isSymmetricMicroplanes();
 								for (int i = 0; i < nmp; i++) {
-									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelMicrostretch(), new MicroplanePointMicrostretch()));
+									dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicrostretch(), new MicroplanePointMicrostretch()));
 								}
 							}
 							if (dg instanceof MicroplaneDegenerationMicropolar) {
 								((MicroplaneDegenerationMicropolar) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
+								boolean sym = dg.isSymmetricMicroplanes();
 								for (int i = 0; i < nmp; i++) {
-									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelMicropolar(), new MicroplanePointMicropolar()));
+									dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicropolar(), new MicroplanePointMicropolar()));
 								}
 							} 
 						} // end of Read "<pmaterial ...>"
@@ -4182,6 +4211,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 						OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", null);
 						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationOzbolt) dg).getNumMaxMicroplanes())));
 						elmDegeneration.addChild(elmNumMaxMicroplanes);
+					}
+					
+					// Creating elements "symmetric"
+					if (((MicroplaneDegenerationOzbolt) dg).getSymmetric()) {
+						OMElement elmSymmetric = fac.createOMElement("symmetric", null);
+						elmSymmetric.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationOzbolt) dg).getSymmetric())));
+						elmDegeneration.addChild(elmSymmetric);
 					}
 
 					// Creating elements "radius"

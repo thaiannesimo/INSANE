@@ -59,6 +59,9 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
 	/** The maximum number of microplanes.*/
 	private int numMaxMicroplanes;
+	
+	/** It says if the table of microplanes is symmetrical or not.*/
+	private boolean symmetric = false;
 
 	/** The radius of the sphere of microplanes.*/
 	private double radius;
@@ -117,6 +120,22 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 	 */
 	public void setNumMaxMicroplanes(int a) {
 		numMaxMicroplanes = a;
+	}
+	
+	/** 
+	 * Returns if the table of microplanes is symmetrical or not.
+	 * @return If the table of microplanes is symmetrical or not.
+	 */
+	public boolean getSymmetric() {
+		return (symmetric);
+	}
+	
+	/** 
+	 * Sets if the table of microplanes is symmetrical or not. 
+	 * @param a If the table of microplanes is symmetrical or not
+	 */
+	public void setSymmetric(boolean a) {
+		symmetric = a;
 	}
 	
 	/** 
@@ -263,6 +282,10 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 			return true;
 		}
 		return false;
+	}
+	/** {@inheritDoc} */
+	public boolean isSymmetricMicroplanes() {
+		return this.symmetric;
 	}
 	
 }
