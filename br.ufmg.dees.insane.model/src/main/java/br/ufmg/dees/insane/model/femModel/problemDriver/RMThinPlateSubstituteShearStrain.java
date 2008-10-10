@@ -81,7 +81,8 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 			stiffnessMatrix.mul(k1, matrixB);
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			double coeff = e.getElmCoefficient();
+			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
+			double coeff = e.getElmCoefficient()*integrationFactor;
 			stiffnessMatrix.setScale(weight * jac * coeff);
 			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			stiffnessMatrix.mul(matrixT);

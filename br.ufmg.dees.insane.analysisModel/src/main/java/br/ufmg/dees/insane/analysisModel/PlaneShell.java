@@ -103,13 +103,25 @@ public abstract class PlaneShell extends AnalysisModel {
 		l.setElement(2, 0, lzx);
 		l.setElement(2, 1, lzy);
 		l.setElement(2, 2, lzz);
-		l.setElement(3, 3, -lyx);
-		l.setElement(3, 4, -lyy);
-		l.setElement(3, 5, -lyz);
-		l.setElement(4, 3, lxx);
-		l.setElement(4, 4, lxy);
-		l.setElement(4, 5, lxz);
+//		l.setElement(3, 3, -lyx);
+//		l.setElement(3, 4, -lyy);
+//		l.setElement(3, 5, -lyz);
+		
+//		l.setElement(3, 3, lyx);
+//		l.setElement(3, 4, lyy);
+//		l.setElement(3, 5, lyz);
+//		l.setElement(4, 3, lxx);
+//		l.setElement(4, 4, lxy);
+//		l.setElement(4, 5, lxz);
 
+		
+		l.setElement(4, 3, lyx);
+		l.setElement(4, 4, lyy);
+		l.setElement(4, 5, lyz);
+		l.setElement(3, 3, lxx);
+		l.setElement(3, 4, lxy);
+		l.setElement(3, 5, lxz);
+		
 		int nNos = cN.getNumRow();
 		IMatrix transf = new IMatrix(nNos * 5, nNos * 6);
 		transf.setZero();

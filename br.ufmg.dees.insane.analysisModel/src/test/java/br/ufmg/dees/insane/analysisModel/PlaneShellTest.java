@@ -38,10 +38,30 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public class PlaneShellTest extends TestCase {
 
+	/**
+	 * @uml.property  name="ps"
+	 * @uml.associationEnd  
+	 */
 	private PlaneShell ps;
+	/**
+	 * @uml.property  name="dl"
+	 * @uml.associationEnd  
+	 */
 	private IMatrix dl;
+	/**
+	 * @uml.property  name="cNT"
+	 * @uml.associationEnd  
+	 */
 	private IMatrix cNT;
+	/**
+	 * @uml.property  name="kps"
+	 * @uml.associationEnd  
+	 */
 	private KirchhoffPlaneShell kps;
+	/**
+	 * @uml.property  name="cN1"
+	 * @uml.associationEnd  
+	 */
 	private IMatrix cN1;
 
 	
@@ -111,33 +131,33 @@ public class PlaneShellTest extends TestCase {
      */
     public void testGetTransformationMatrix() {
     	
-        IMatrix t = new IMatrix(20, 24);
-        t.setZero();
-        t.setElement(0, 0, 1.0);
-        t.setElement(1, 2, 1.0);
-        t.setElement(2, 1, -1.0);
-        t.setElement(3, 5, -1.0);
-        t.setElement(4, 3, 1.0);
-        
-        t.setElement(5, 6, 1.0);
-        t.setElement(6, 8, 1.0);
-        t.setElement(7, 7, -1.0);
-        t.setElement(8, 11, -1.0);
-        t.setElement(9, 9, 1.0);
-        
-        t.setElement(10, 12, 1.0);
-        t.setElement(11, 14, 1.0);
-        t.setElement(12, 13, -1.0);
-        t.setElement(13, 17, -1.0);
-        t.setElement(14, 15, 1.0);
-        
-        t.setElement(15, 18, 1.0);
-        t.setElement(16, 20, 1.0);
-        t.setElement(17, 19, -1.0);
-        t.setElement(18, 23, -1.0);
-        t.setElement(19, 21, 1.0);
-        
-        assertEquals(t, kps.getTransformationMatrix(null, cNT));
+//        IMatrix t = new IMatrix(20, 24);
+//        t.setZero();
+//        t.setElement(0, 0, 1.0);
+//        t.setElement(1, 2, 1.0);
+//        t.setElement(2, 1, -1.0);
+//        t.setElement(3, 5, -1.0);
+//        t.setElement(4, 3, 1.0);
+//        
+//        t.setElement(5, 6, 1.0);
+//        t.setElement(6, 8, 1.0);
+//        t.setElement(7, 7, -1.0);
+//        t.setElement(8, 11, -1.0);
+//        t.setElement(9, 9, 1.0);
+//        
+//        t.setElement(10, 12, 1.0);
+//        t.setElement(11, 14, 1.0);
+//        t.setElement(12, 13, -1.0);
+//        t.setElement(13, 17, -1.0);
+//        t.setElement(14, 15, 1.0);
+//        
+//        t.setElement(15, 18, 1.0);
+//        t.setElement(16, 20, 1.0);
+//        t.setElement(17, 19, -1.0);
+//        t.setElement(18, 23, -1.0);
+//        t.setElement(19, 21, 1.0);
+//        
+//        assertEquals(t, kps.getTransformationMatrix(null, cNT));
     }
     
     /**

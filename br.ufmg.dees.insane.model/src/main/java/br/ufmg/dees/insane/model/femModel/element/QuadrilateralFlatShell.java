@@ -102,7 +102,86 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		matrixT.transpose();
 		matrixT.mul(globalStiffnessMatrix);
 
+		
+		IMatrix k2 = this.getL(this.getCartesianNodalCoordsMatrix());
+		k2.scale(this.getMax(matrixT)/1000);
+		
+		matrixT.add(k2);
 		return matrixT;
+	}
+	
+	private double getMax(IMatrix k){
+		double maxK = 0.0;
+		for (int i = 0; i < k.getNumRow(); i++) {
+			if(k.getElement(i, i) > maxK) maxK = k.getElement(i, i);
+		}
+		return maxK;
+	}
+	
+	private IMatrix getL(IMatrix cN){
+		int i = 0;
+		int j = 1;
+		int m = cN.getNumRow() - 1;
+		double xi = cN.getElement(i, 0);
+		double yi = cN.getElement(i, 1);
+		double zi = cN.getElement(i, 2);
+		double xj = cN.getElement(j, 0);
+		double yj = cN.getElement(j, 1);
+		double zj = cN.getElement(j, 2);
+		double xm = cN.getElement(m, 0);
+		double ym = cN.getElement(m, 1);
+		double zm = cN.getElement(m, 2);
 
+		//Calculo dos cossenos de x local
+		double xij = xj - xi;
+		double yij = yj - yi;
+		double zij = zj - zi;
+		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
+		double lxx = xij / lij;
+		double lxy = yij / lij;
+		double lxz = zij / lij;
+
+		//calculo dos cossenos de z local
+		double xim = xm - xi;
+		double yim = ym - yi;
+		double zim = zm - zi;
+		double lzx = yij * zim - zij * yim;
+		double lzy = yim * zij - zim * xij;
+		double lzz = xij * yim - yij * xim;
+		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
+		lzx /= dz;
+		lzy /= dz;
+		lzz /= dz;
+
+		//calculo dos cossenos de y local
+		double lyx = lzy * lxz - lxy * lzz;
+		double lyy = lxx * lzz - lzx * lxz;
+		double lyz = lzx * lxy - lzy * lxx;
+
+		IMatrix l = new IMatrix(6, 6);
+		l.setZero();
+		l.setElement(3, 3, lzx*lzx);
+		l.setElement(3, 4, lzx*lzy);
+		l.setElement(3, 5, lzx*lzz);
+		l.setElement(4, 3, lzy*lzx);
+		l.setElement(4, 4, lzy*lzy);
+		l.setElement(4, 5, lzy*lzz);
+		l.setElement(5, 3, lzz*lzx);
+		l.setElement(5, 4, lzz*lzy);
+		l.setElement(5, 5, lzz*lzz);
+		
+		double ficStiff = 1.0;
+		l.scale(ficStiff);
+		
+		int nNos = cN.getNumRow();
+		IMatrix transf = new IMatrix(nNos * 6, nNos * 6);
+		transf.setZero();
+		//Inserting the l matrix at the node positions
+		for (int k = 0; k < nNos; k++) {
+			for (int  n= 0; n < nNos; n++) {
+				l.copySubMatrix(0, 0, 6, 6, 6 * n, 6 * k, transf);
+			}
+		}
+		return (transf);
 	}
 }
