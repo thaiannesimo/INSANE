@@ -37,7 +37,6 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -49,23 +48,22 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DiscreteCrossSectionController extends ControllerJOGL {
 
 	private DiscreteCrossSectionView view;
-	
+
 	private DiscreteCrossSectionModel model = new DiscreteCrossSectionModel();
-    
+
 	private DiscretizationComposer discretizationComposer;
-	
+
 	GLAutoDrawable drawable;
-	
-	
+
 	public DiscreteCrossSectionController(DiscreteCrossSectionView vs) {
 		this.view = vs;
-		        
+
 	}
-	
+
 	@Override
 	public void add(Object obj) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
@@ -78,7 +76,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 				composable.compose();
 			}
 		}
-		
+
 	}
 
 	@Override
@@ -93,42 +91,42 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		return false;
 	}
 
+	@Override
 	public void display(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 		GL gl = drawable.getGL();
-	                                                                           	
+
 		/* clear all pixels  */
-		gl.glClear (GL.GL_COLOR_BUFFER_BIT);
+		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
-        gl.glDepthFunc(GL.GL_LEQUAL);
-        gl.glEnable(GL.GL_DEPTH_TEST);
-		
-        Iterator<Composable> it = this.getComposers().iterator();
+		gl.glDepthFunc(GL.GL_LEQUAL);
+		gl.glEnable(GL.GL_DEPTH_TEST);
+
+		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
 			if (composable.getVisualizable().isOn()) {
 				composable.display(drawable);
 			}
 		}
-        
-        
-        if(((DiscreteCrossSectionViewState)this.view.getViewStateJOGL()).isLimitsHasChanged()){
-        	((DiscreteCrossSectionViewState)this.view.getViewStateJOGL()).setLimitsHasChanged(false);
-        	double dimX = this.view.getViewStateJOGL().getLimits()[3];
-        	double dimY = this.view.getViewStateJOGL().getLimits()[4];
-        	double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-        	
-        	this.view.getDrawingAreaJOGL().setLimits(dimX,dimY,dimZ);
-        	//this.setlimits(gl, dimX,dimY, dimZ);
-        	this.view.getDrawingAreaJOGL().init(drawable);
-        	        	
-        }
+
+		if (((DiscreteCrossSectionViewState) this.view.getViewStateJOGL()).isLimitsHasChanged()) {
+			((DiscreteCrossSectionViewState) this.view.getViewStateJOGL()).setLimitsHasChanged(false);
+			double dimX = this.view.getViewStateJOGL().getLimits()[3];
+			double dimY = this.view.getViewStateJOGL().getLimits()[4];
+			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
+
+			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
+			//this.setlimits(gl, dimX,dimY, dimZ);
+			this.view.getDrawingAreaJOGL().init(drawable);
+
+		}
 	}
 
 	@Override
 	public void fit() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
@@ -145,10 +143,9 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 	@Override
 	public void init() {
-			discretizationComposer = new DiscretizationComposer(view,model);
-			this.getComposers().add(discretizationComposer);
-		
-		
+		discretizationComposer = new DiscretizationComposer(view, model);
+		this.getComposers().add(discretizationComposer);
+
 	}
 
 	@Override
@@ -166,13 +163,13 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	@Override
 	public void remove(Object obj) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void removeAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
@@ -184,24 +181,25 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	@Override
 	public void select(Point p) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void selectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/**
 	 * @return the view
-	 */	
+	 */
+	@Override
 	public DiscreteCrossSectionView getView() {
 		return view;
 	}
@@ -237,8 +235,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	/**
 	 * @param discretizationComposer the discretizationComposer to set
 	 */
-	public void setDiscretizationComposer(
-			DiscretizationComposer discretizationComposer) {
+	public void setDiscretizationComposer(DiscretizationComposer discretizationComposer) {
 		this.discretizationComposer = discretizationComposer;
 	}
 

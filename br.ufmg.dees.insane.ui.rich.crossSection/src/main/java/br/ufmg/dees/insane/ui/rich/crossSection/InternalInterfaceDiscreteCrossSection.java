@@ -46,8 +46,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionC
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 
-public class InternalInterfaceDiscreteCrossSection extends
-		InsaneInternalInterface {
+public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterface {
 
 	/**
 	 * 
@@ -61,22 +60,21 @@ public class InternalInterfaceDiscreteCrossSection extends
 	private NumberFormat numberFormat;
 	private DiscreteCrossSectionModel model;
 
-	public InternalInterfaceDiscreteCrossSection(){
+	public InternalInterfaceDiscreteCrossSection() {
 		try {
 			init();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
-	
+
 	/**
 	 *  It's called by the constructor. <br>
 	 *  Sets Panels, components and provides a window listener.
 	 */
 	private void init() throws Exception {
 		setUpFormat();
-		this.setTitle("INSANE Discrete Cross Section "
-				+ InsaneProperties.getVersion());
+		this.setTitle("INSANE Discrete Cross Section " + InsaneProperties.getVersion());
 		this.setFonts();
 		this.setMaximizable(true);
 		this.setClosable(true);
@@ -99,9 +97,8 @@ public class InternalInterfaceDiscreteCrossSection extends
 	 * @param model the model to set
 	 */
 	public void setModel(DiscreteCrossSectionModel model) {
-		
-		this.setTitle("INSANE Discrete Cross Section "
-				+ InsaneProperties.getVersion());
+
+		this.setTitle("INSANE Discrete Cross Section " + InsaneProperties.getVersion());
 		this.setFonts();
 		this.setMaximizable(true);
 		this.setClosable(true);
@@ -113,13 +110,13 @@ public class InternalInterfaceDiscreteCrossSection extends
 		this.drawArea.add(this.view.getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
-		((DiscreteCrossSectionController)this.view.getControllerJOGL()).setModel(model);
-		
+		((DiscreteCrossSectionController) this.view.getControllerJOGL()).setModel(model);
+
 		//this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
 		this.view.getControllerJOGL().init();
 		(this.view.getDrawingAreaJOGL()).setLimits(50, 50, 50);
-		
+
 		this.model = model;
 	}
 
@@ -129,7 +126,7 @@ public class InternalInterfaceDiscreteCrossSection extends
 	public DiscreteCrossSectionModel getModel() {
 		return model;
 	}
-	
+
 	@Override
 	public int getModule() {
 		// TODO Auto-generated method stub
@@ -221,7 +218,7 @@ public class InternalInterfaceDiscreteCrossSection extends
 	public void setViewGL(IViewJOGL viewGL) {
 		this.view = viewGL;
 	}
-	
+
 	@Override
 	public void setInitialInterface() {
 		// TODO Auto-generated method stub
@@ -234,7 +231,6 @@ public class InternalInterfaceDiscreteCrossSection extends
 
 	}
 
-	
 	public void setAllLabels(Locale currentLocale) {
 		// TODO Auto-generated method stub
 
@@ -248,7 +244,6 @@ public class InternalInterfaceDiscreteCrossSection extends
 		// this.messageField.setText(str);
 	}
 
-	
 	/**
 	 * Sets the Status Bar coord text.
 	 * @param x The first "X" coordinate.
@@ -274,5 +269,5 @@ public class InternalInterfaceDiscreteCrossSection extends
 		frame.getStatusBar().getKeyBoardButton().setEnabled(false);
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
-	
+
 }

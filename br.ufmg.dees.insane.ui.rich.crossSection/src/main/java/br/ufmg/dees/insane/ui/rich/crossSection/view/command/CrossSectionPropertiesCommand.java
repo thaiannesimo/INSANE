@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
@@ -50,7 +51,7 @@ public class CrossSectionPropertiesCommand implements Command {
 
 	public void execute() {
 		
-	CrossSectionGeometricModel model = ((CrossSectionController)parent.getViewGL().getControllerJOGL()).getCrossSection();
+	CrossSectionGeometricModel model = ((CrossSectionController)((IViewJOGL)parent.getView()).getControllerJOGL()).getCrossSection();
 	prescribedDegeneration = model.calculateProperties();
    
 	model.setDegeneration(prescribedDegeneration);

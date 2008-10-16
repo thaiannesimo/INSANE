@@ -20,6 +20,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -55,7 +56,7 @@ public class ChangeColorDialog extends JDialog {
 	public ChangeColorDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState)this.intFrame.getViewGL().getViewStateJOGL();
+		this.state = (CrossSectionViewState)((IViewJOGL)this.intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -106,7 +107,7 @@ public class ChangeColorDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorLine.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
 				state.getPolygonVisualizable().setColorLine(btnColorLine.getBackground());
-				intFrame.getViewGL().getDrawingAreaJOGL().recompose();
+				((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
 		});
@@ -119,7 +120,7 @@ public class ChangeColorDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
 				state.getPolygonVisualizable().setColorBody(btnColorBody.getBackground());
-				intFrame.getViewGL().getDrawingAreaJOGL().recompose();
+				((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
 		});

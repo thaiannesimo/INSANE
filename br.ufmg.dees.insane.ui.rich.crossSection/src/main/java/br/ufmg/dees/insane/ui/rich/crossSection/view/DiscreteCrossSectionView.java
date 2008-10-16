@@ -63,4 +63,10 @@ public class DiscreteCrossSectionView extends IViewJOGL {
 		return parent;
 	}
 
+	@Override
+	public void setCoord(String x, String y) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

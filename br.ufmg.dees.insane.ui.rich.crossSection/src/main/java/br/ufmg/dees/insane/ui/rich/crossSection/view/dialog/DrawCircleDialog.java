@@ -16,11 +16,11 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CircularCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 public class DrawCircleDialog extends JDialog {
@@ -55,7 +55,7 @@ public class DrawCircleDialog extends JDialog {
 		public DrawCircleDialog(InternalInterfaceCrossSection parent, boolean modal) {
 			super(parent.getOwner(), modal);
 			this.intFrame = parent;
-			this.state = (CrossSectionViewState) this.intFrame.getViewGL().getViewStateJOGL();
+			this.state = (CrossSectionViewState)((IViewJOGL)intFrame.getView()).getViewStateJOGL();
 			//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 			initComponents();
 		}
@@ -161,15 +161,15 @@ public class DrawCircleDialog extends JDialog {
 				
 				CircularCrossSectionGeometricModel CS = new CircularCrossSectionGeometricModel(P, R);
 				
-				((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).setCrossSection(CS);
-			   	((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-			   	((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).fit();			
+				((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
+			   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
+			   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();			
 				
 //				intFrame.getViewGL().getViewStateJOGL().setLimits(P.getX(), P.getY(), P.getZ(),2*R, 2*R, 60.0 );
 //				intFrame.getViewGL().getDrawingAreaJOGL().setLimits(P.getX(), P.getY(), P.getZ(), 2*R, 2*R, 60.0);		
 //				intFrame.getViewGL().getViewStateJOGL().setLimitsHasChanged(true);
 				
-				intFrame.getViewGL().getDrawingAreaJOGL().recompose();
+			   	((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
 								
 	    		System.out.println(" I draw polygons!");
 	    		

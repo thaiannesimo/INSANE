@@ -43,6 +43,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
@@ -85,7 +86,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 	public DiscretizeCrossSectionDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) this.intFrame.getViewGL().getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL)intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -164,7 +165,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 							
 				ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 				
-				pointList = ((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).
+				pointList = ((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).
 				getPolygonComposer().getCrossSection().getPointList();
 				
 				GeneralPath gp = new GeneralPath();
@@ -234,7 +235,6 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 					}									
 				}
 				
-				//((DiscreteCrossSectionController)intFrame.getViewGL().getControllerJOGL()).getDiscretizationComposer().setPolyList(polyList);
 				
 				DiscreteCrossSectionModel DCS = new DiscreteCrossSectionModel();
 				DCS.getDG().setMaterialPoints(materialPointList);
@@ -248,9 +248,9 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 			InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
 			discreteIntFrame.setModel(DCS);
 						
-			discreteIntFrame.getViewGL().getViewStateJOGL().setLimits(intFrame.getViewGL().getViewStateJOGL().getLimits());	
-			discreteIntFrame.getViewGL().getViewStateJOGL().setLimitsHasChanged(true);
-			discreteIntFrame.getViewGL().getDrawingAreaJOGL().recompose();
+			((IViewJOGL)discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL)intFrame.getView()).getViewStateJOGL().getLimits());	
+			((IViewJOGL)discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+			((IViewJOGL)discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();
 					
 			
 			close();

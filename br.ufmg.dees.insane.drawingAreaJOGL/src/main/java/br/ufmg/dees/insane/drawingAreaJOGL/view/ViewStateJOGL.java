@@ -24,7 +24,6 @@
 * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 *
 */
-
 package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
 import java.awt.Color;
@@ -34,10 +33,7 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the view.
- * @author  	Penna, Samuel & Pitangueira, Roque
- * @see xyplot_view.InterfaceXYPlot
- * @see xyplot_view.DrawingArea
- * @since    april 2005
+ * @author Penna, Samuel & Pitangueira, Roque
  */
 public class ViewStateJOGL implements Serializable {
 	
@@ -144,10 +140,7 @@ public class ViewStateJOGL implements Serializable {
         System.out.println(" oX: " + oX + " oY: " + oY );
     }
     
-    /**
-     * @param x
-     * @param y
-     */
+    
     public void setLimits(double width,double height,double depth) {
         vwidth = width;
         vheight = height;

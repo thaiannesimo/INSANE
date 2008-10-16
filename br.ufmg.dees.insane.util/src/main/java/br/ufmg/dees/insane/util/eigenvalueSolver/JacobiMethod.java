@@ -198,10 +198,10 @@ public class JacobiMethod {
 			}
 		} else {
 			
-			if(Math.abs(this.apq) == 0.0){
+			if (Math.abs(this.apq) == 0.0) {
 				this.pMatrix.setZero();
 				this.bMatrix = new IMatrix(this.aMatrix);
-			}else{
+			} else {
 				this.pMatrix.setIdentity();
 				this.bMatrix = new IMatrix(this.aMatrix);
 			}

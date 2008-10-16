@@ -169,9 +169,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-	private final JPanel drawArea = new JPanel();
+	private JPanel drawArea = new JPanel();
 	private NumberFormat numberFormat;
-	private final InternalInterfacePostp intFrame = this;
+	private InternalInterfacePostp intFrame = this;
 
 	// Commands
 
@@ -1544,8 +1544,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	/** {@inheritDoc} */
 	@Override
 	public void setInitialInterface() {
-		((PostpViewState) this.view.getViewState()).setDistort(true);
-		(this.view).getDrawingArea().setDistort(true);
+		((PostpViewState) this.view.getViewState()).setDistort(false);
+		(this.view).getDrawingArea().setDistort(false);
 		(this.view).getDrawingArea().setRepainting(true);
 		(this.view).getDrawingArea().repaint();
 		drawArea.removeAll();

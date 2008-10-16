@@ -65,6 +65,11 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	public static final String MIN_STRESS_EIGENVALUE_1 = "MIN_STRESS_EIGENVALUE_1";
 	public static final String MIN_STRESS_EIGENVALUE_2 = "MIN_STRESS_EIGENVALUE_2";
 	
+	public static final String LOADING_1 = "LOADING_1";
+	public static final String LOADING_2 = "LOADING_2";
+	public static final String UNLOADING_1 = "UNLOADING_1";
+	public static final String UNLOADING_2 = "UNLOADING_2";
+	
 	/** The strains matrix.*/
 	public static final String STRAINS = "STRAINS";
 	
@@ -79,9 +84,11 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	
 	public static final double ZERO = 0.00000001;
 
+	public static final String IS_CRACKED = "IS_CRACKED";
+
 	/** The variable is set to true if the crack appear during the process.*/
 	private boolean isCracked = false;
-
+	
 	/**Constructs this Constitutive Model.*/
 	public SmearedCrackingConstitutiveModel() {
 
@@ -387,20 +394,6 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 	
-	/**The method return the isCracked.
-	 * @return the isCracked
-	 */
-	public boolean isCracked() {
-		return isCracked;
-	}
-
-	/**The method sets the boolean.
-	 * @param isCracked the isCracked to set
-	 */
-	public void setCracked(boolean isCracked) {
-		this.isCracked = isCracked;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
@@ -413,6 +406,20 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	public int getNumberOfVariables() {
 		// TODO Auto-generated method stub
 		return 0;
+	}
+
+	/**The method return the isCracked.
+	 * @return the isCracked
+	 */
+	public boolean isCracked() {
+		return isCracked;
+	}
+
+	/**The method sets the boolean.
+	 * @param isCracked the isCracked to set
+	 */
+	public void setCracked(boolean isCracked) {
+		this.isCracked = isCracked;
 	}
 
 }

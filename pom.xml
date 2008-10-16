@@ -16,7 +16,7 @@
 	<module>br.ufmg.dees.insane.continuousPointModel</module>
 	<module>br.ufmg.dees.insane.draw</module>
 	<module>br.ufmg.dees.insane.geometry</module>
-	<module>br.ufmg.dees.insane.help</module>
+	<!--<module>br.ufmg.dees.insane.help</module>-->
 	<module>br.ufmg.dees.insane.images</module>
 	<module>br.ufmg.dees.insane.langPack</module>
 	<module>br.ufmg.dees.insane.materialMedia</module>
@@ -208,13 +208,20 @@
     <pluginRepository>
       <id>central</id>
       <name>Maven Plugin Repository</name>
-      <url>http://repo1.maven.org/maven2</url>
+	  <url>http://repo1.maven.org/maven2</url>
+      <layout>default</layout>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+      <releases>
+        <updatePolicy>never</updatePolicy>
+      </releases>
     </pluginRepository>
     <pluginRepository>
-       <id>insane-repo</id>
-       <name>Insane Maven2 Repository</name>
-       <url>http://www.insane.dees.ufmg.br/maven-repo</url>
-    </pluginRepository>
+    	<id>agilejava</id>
+    	<name>AgileJava</name>
+    	<url>http://agilejava.com/maven</url>
+  	</pluginRepository>
   </pluginRepositories>
   
   <!-- Other project properties-->

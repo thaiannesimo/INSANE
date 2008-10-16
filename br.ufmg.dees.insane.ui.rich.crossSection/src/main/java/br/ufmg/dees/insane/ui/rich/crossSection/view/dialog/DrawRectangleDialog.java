@@ -17,6 +17,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.RectangularCrossSectionGeometricModel;
@@ -53,7 +54,7 @@ public class DrawRectangleDialog extends JDialog {
 	public DrawRectangleDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) this.intFrame.getViewGL().getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL)intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -125,10 +126,10 @@ public class DrawRectangleDialog extends JDialog {
 				
 				RectangularCrossSectionGeometricModel CS = new RectangularCrossSectionGeometricModel(b, h);
 				
-				((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).setCrossSection(CS);
-			   	((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-				((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).fit();			
-				intFrame.getViewGL().getDrawingAreaJOGL().recompose();
+				((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
+			   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
+				((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();			
+				((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
 			    //test		
 			    System.out.println(" I draw polygons!");

@@ -59,30 +59,22 @@ public class CrossSectionController extends ControllerJOGL {
 
 	private PolygonComposer polygonComposer;
 
-	GLAutoDrawable drawable;
+	private GLAutoDrawable drawable;
 
 	private NumberFormat numberFormat;
 
-	/**
-	 * The constructor method xyplot_controller, inicializes xymodel
-	 * @param model a model
-	 * @see XYPlotInterface
-	 */
 	public CrossSectionController() {
 		setUpFormat();
 	}
 
-	/**
-	 * The constructor method EquationsController, inicializes IView 
-	 * @param vs a IView
-	 * @see Interface
-	 */
 	public CrossSectionController(CrossSectionView vs) {
 		this.view = vs;
 		setUpFormat();
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public synchronized void init() {
 		this.clearComposers();
 
@@ -94,10 +86,9 @@ public class CrossSectionController extends ControllerJOGL {
 
 	}
 
-	/**
-	 * The method set LearnView 
-	 * @param newView a new LearnView 
-	 */
+	
+	/** {@inheritDoc} */
+	@Override
 	public IViewJOGL getView() {
 		return this.view;
 	}
@@ -110,6 +101,8 @@ public class CrossSectionController extends ControllerJOGL {
 		this.view = newView;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void add(Object arg0) {
 		// TODO Auto-generated method stub
 
@@ -120,6 +113,8 @@ public class CrossSectionController extends ControllerJOGL {
 		numberFormat.setMaximumFractionDigits(10);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void compose() {
 
 		Iterator<Composable> it = this.getComposers().iterator();
@@ -132,16 +127,22 @@ public class CrossSectionController extends ControllerJOGL {
 
 	}//end of compose
 
+	/** {@inheritDoc} */
+	@Override
 	public boolean contains(Point2D arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void display(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 		GL gl = drawable.getGL();
@@ -160,7 +161,7 @@ public class CrossSectionController extends ControllerJOGL {
 			}
 		}
 
-		if ( this.view.getViewStateJOGL().isLimitsHasChanged()) {
+		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
 			double dimX = this.view.getViewStateJOGL().getLimits()[3];
 			double dimY = this.view.getViewStateJOGL().getLimits()[4];
@@ -172,18 +173,18 @@ public class CrossSectionController extends ControllerJOGL {
 
 		}
 		gl.glBegin(GL.GL_POINTS);
-        gl.glColor3f(1.0f,1.0f,1.0f);
-        gl.glVertex3d(0.0, 0.0, 0.0);
-        gl.glEnd();
-        
+		gl.glColor3f(1.0f, 1.0f, 1.0f);
+		gl.glVertex3d(0.0, 0.0, 0.0);
+		gl.glEnd();
+
 		/* clear the modeling stack matrix */
 		//  gl.glLoadIdentity();
 		//	    gl.glRotatef(20, 0, 0, 1);
 		//	    gl.glRotatef(45, 1, 0, 1);
 		//	    gl.glRotatef(20, 0, 1, 1);
-
 	}
-//para q serve?
+
+	//para q serve?
 	private void setlimits(GL gl, double xDim, double yDim, double zDim) {
 		double xMin = 0.0;
 		double xMax = 0.0;
@@ -226,124 +227,139 @@ public class CrossSectionController extends ControllerJOGL {
 			System.out.println("2 - " + "yMin: " + yMin + " yMax: " + yMax);
 		}
 	}
-	
-	public void fit() {
-		    
-			double maxX = calculeMaxX(model.getPointList());
-			double minX = calculeMinX(model.getPointList());
-			double maxY = calculeMaxY(model.getPointList());
-			double minY = calculeMinY(model.getPointList());
-			
 
-			//sets the appropriate scale
-			double limX = 1.05*Math.abs(maxX - minX);
-			double limY = 1.05*Math.abs(maxY - minY);
-			double limZ = 50;
-			double oX = limX/ 2;
-			double oY = limY/ 2;
-			double oZ = 0.0;
-			
-			System.out.println("limX:" + limX + "limY:" + limY);
-			
-			this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-			this.view.getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);		
-			this.view.getViewStateJOGL().setLimitsHasChanged(true);
-			
-			System.out.println("FIT!!!!");
-		
+	/** {@inheritDoc} */
+	@Override
+	public void fit() {
+
+		double maxX = calculeMaxX(model.getPointList());
+		double minX = calculeMinX(model.getPointList());
+		double maxY = calculeMaxY(model.getPointList());
+		double minY = calculeMinY(model.getPointList());
+
+		//sets the appropriate scale
+		double limX = 1.05 * Math.abs(maxX - minX);
+		double limY = 1.05 * Math.abs(maxY - minY);
+		double limZ = 50;
+		double oX = limX / 2;
+		double oY = limY / 2;
+		double oZ = 0.0;
+
+		System.out.println("limX:" + limX + "limY:" + limY);
+
+		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+
+		System.out.println("FIT!!!!");
+
 	}
-	
-		public double calculeMaxX(ArrayList<IPoint3d> pointList){
-			double maxX = pointList.get(0).getX();
-			for (int i = 0; i < pointList.size(); i++) {
-				
-				if (pointList.get(i).getX() >= maxX) {
-										
-				    maxX = pointList.get(i).getX();
-										
-				}//end of if
-			}// end of for
-			System.out.println("maxX:" + maxX );
-			return maxX;
-		}// end of cauculeMaxX
-		
-		public double calculeMaxY(ArrayList<IPoint3d> pointList){
-			double maxY = pointList.get(0).getY();
-			for (int i = 0; i < pointList.size(); i++) {
-				
-				if (pointList.get(i).getY() >= maxY) {
-										
-				    maxY = pointList.get(i).getY();
-										
-				}//end of if
-			}// end of for
-			System.out.println("maxY:" + maxY );
-			return maxY;
-		}// end of cauculeMaxY
-		
-		public double calculeMinX(ArrayList<IPoint3d> pointList){
-			double minX = pointList.get(0).getX();
-			for (int i = 0; i < pointList.size(); i++) {
-				
-				if (pointList.get(i).getX() <= minX) {
-										
-				    minX = pointList.get(i).getX();
-										
-				}//end of if
-			}// end of for
-			System.out.println("minX:" + minX );
-			return minX;
-		}// end of cauculeMinX
-		
-		public double calculeMinY(ArrayList<IPoint3d> pointList){
-			double minY = pointList.get(0).getY();
-			for (int i = 0; i < pointList.size(); i++) {
-				
-				if (pointList.get(i).getY() <= minY) {
-										
-				    minY = pointList.get(i).getY();
-										
-				}//end of if
-			}// end of for
-			System.out.println("minY:" + minY );
-			return minY;
-		}// end of cauculeMinY
-		
+
+	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
+		double maxX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() >= maxX) {
+
+				maxX = pointList.get(i).getX();
+
+			}//end of if
+		}// end of for
+		System.out.println("maxX:" + maxX);
+		return maxX;
+	}// end of cauculeMaxX
+
+	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
+		double maxY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() >= maxY) {
+
+				maxY = pointList.get(i).getY();
+
+			}//end of if
+		}// end of for
+		System.out.println("maxY:" + maxY);
+		return maxY;
+	}// end of cauculeMaxY
+
+	public double calculeMinX(ArrayList<IPoint3d> pointList) {
+		double minX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() <= minX) {
+
+				minX = pointList.get(i).getX();
+
+			}//end of if
+		}// end of for
+		System.out.println("minX:" + minX);
+		return minX;
+	}// end of cauculeMinX
+
+	public double calculeMinY(ArrayList<IPoint3d> pointList) {
+		double minY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() <= minY) {
+
+				minY = pointList.get(i).getY();
+
+			}//end of if
+		}// end of for
+		System.out.println("minY:" + minY);
+		return minY;
+	}// end of cauculeMinY
+
 	public synchronized Rectangle2D.Double findMinMax() {
 
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public Object get(Point2D arg0) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public ArrayList getSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public Point pick(Point arg0) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void remove(Object arg0) {
 		// TODO Auto-generated method stub
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void removeAll() {
 		// TODO Auto-generated method stub
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public List removeSelection() {
 		// TODO Auto-generated method stub
 		return null;
@@ -353,20 +369,28 @@ public class CrossSectionController extends ControllerJOGL {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void setView(IViewJOGL view) {
 		this.view = (CrossSectionView) view;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point p) {
 		// TODO Auto-generated method stub
 

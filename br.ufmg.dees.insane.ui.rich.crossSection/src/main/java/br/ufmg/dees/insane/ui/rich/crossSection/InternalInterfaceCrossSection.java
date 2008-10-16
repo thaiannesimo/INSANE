@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.view.CmdButton;
+import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -68,124 +69,109 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
  * @since 29/05/2007
  *
  */
-public class InternalInterfaceCrossSection extends InsaneInternalInterface{
+public class InternalInterfaceCrossSection extends InsaneInternalInterface implements InternalFrameListener {
 
 	private static final long serialVersionUID = 1L;
-	private IViewJOGL view = new CrossSectionView(this);
+
+	private Locale currentLocale;
+	private IView view = new CrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	private JPanel drawArea = new JPanel();
 	//private ArrayList<Command> undoList = new ArrayList<Command>();
 	private static JToolBar northtoolBar = new JToolBar();
 	private static JToolBar toolBar = new JToolBar();
-	
-	
+
 	//undo
-  //private static CmdButton undoButton = new CmdButton("U");
-  //private Command undoCmd = new UndoCommand(this.getOwner());
-	
+	//private static CmdButton undoButton = new CmdButton("U");
+	//private Command undoCmd = new UndoCommand(this.getOwner());
+
 	//change color
-	private static CmdButton changeColor = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 	private Command addCmdC = new ChangeColorCommand(this);
-	
+
 	//set limits
-	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private Command addCmdL = new SetLimitsCommand(this);
-	
+
 	//fit
-	private static CmdButton fitLimitisCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton fitLimitisCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private Command addCmdF = new FitLimitsCommand(this);
-	
+
 	//get properties
-	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
-	
+
 	//discretize
-	private static CmdButton DiscretizeCrossSectionCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton DiscretizeCrossSectionCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
-	
-	
+
 	//draw rectangle
-    private static CmdButton drawRectangleCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
+	private static CmdButton drawRectangleCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private Command addCmdR = new DrawRectangleCommand(this);
-	
+
 	//draw polygon
-	private static CmdButton drawPolygonCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
+	private static CmdButton drawPolygonCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private Command addCmdP = new DrawPolygonCommand(this);
 
 	//draw circle
-	private static CmdButton drawCircleCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
+	private static CmdButton drawCircleCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
 	private Command addCmdCircle = new DrawCircleCommand(this);
-	
+
 	//draw universal beam (I-beam)
-	private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdIbeam = new DrawUniversalBeamCommand(this);
 
 	//draw T-beam
-	private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdTbeam = new DrawTBeamCommand(this);
 
 	//draw L-beam
-	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdLbeam = new DrawLBeamCommand(this);
 
 	//draw C-beam
-	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(
-			ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdCbeam = new DrawCBeamCommand(this);
-	
-	public InternalInterfaceCrossSection(){
-		try{
+
+	public InternalInterfaceCrossSection() {
+		try {
 			init();
-		}catch(Exception e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
-	
+
 	/**
 	 *  It's called by the constructor. <br>
 	 *  Sets Panels, components and provides a window listener.
 	 */
 	private void init() throws Exception {
-		//setUpFormat();
-		this.setTitle("INSANE Cross Section " + InsaneProperties.getVersion());
+		setUpFormat();
 		this.setFonts();
+		this.setTitle("INSANE Cross Section " + InsaneProperties.getVersion());
 		this.setMaximizable(true);
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.getContentPane().setLayout(new BorderLayout());
-		
-		this.drawArea.setLayout(new BorderLayout());
-		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0,0,0,0));
-		this.drawArea.add(this.view.getDrawingAreaJOGL(),BorderLayout.CENTER);
-		this.getContentPane().add(drawArea, BorderLayout.CENTER);
-		this.addInternalFrameListener(new IntFrameListner());
-		this.setInitialInterface();
-		this.view.getControllerJOGL().init();
-		this.view.getViewStateJOGL().setLimits(50,50,50);
-	    this.view.getDrawingAreaJOGL().setLimits(this.view.getViewStateJOGL().getWidth(),this.view.getViewStateJOGL().getHeight(),this.view.getViewStateJOGL().getDepth());
-		
-	}
-	
 
-	
+		this.drawArea.setLayout(new BorderLayout());
+		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.getContentPane().add(drawArea, BorderLayout.CENTER);
+		this.addInternalFrameListener(this);
+		this.setInitialInterface();
+
+		((IViewJOGL) this.view).getControllerJOGL().init();
+		//this.view.getViewStateJOGL().setLimits(50, 50, 50);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+
+	}
+
 	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_PROCESSOR;
 	}
-
-	
 
 	/** Returns the properties.
 	 *@return The properties.
@@ -197,8 +183,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface{
 	@Override
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-				
-		
+
 		return menus;
 	}
 
@@ -209,42 +194,42 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface{
 
 		northtoolBar.removeAll();
 		northtoolBar.setFloatable(false);
-		
-//		northtoolBar.add(undoButton);
-//		setDimensionButtons(undoButton);
-//		undoButton.setToolTipText("Undo");
-//		undoButton.setCommand(((InsaneInterface) this.getOwner()).getUndoCmd());
-//		undoButton.removeListeners();
-//		undoButton.addActionListener(this);
-		
+
+		//		northtoolBar.add(undoButton);
+		//		setDimensionButtons(undoButton);
+		//		undoButton.setToolTipText("Undo");
+		//		undoButton.setCommand(((InsaneInterface) this.getOwner()).getUndoCmd());
+		//		undoButton.removeListeners();
+		//		undoButton.addActionListener(this);
+
 		northtoolBar.add(setLimitsCommand);
 		setDimensionButtons(setLimitsCommand);
 		setLimitsCommand.setToolTipText("Sets Limits");
 		setLimitsCommand.setCommand(addCmdL);
 		setLimitsCommand.removeListeners();
 		setLimitsCommand.addActionListener(this);
-		
+
 		northtoolBar.add(fitLimitisCommand);
 		setDimensionButtons(fitLimitisCommand);
 		fitLimitisCommand.setToolTipText("Fits Limits");
 		fitLimitisCommand.setCommand(addCmdF);
 		fitLimitisCommand.removeListeners();
 		fitLimitisCommand.addActionListener(this);
-		
+
 		northtoolBar.add(crossSectionPropertiesCommand);
 		setDimensionButtons(crossSectionPropertiesCommand);
 		crossSectionPropertiesCommand.setToolTipText("Gives the cross section properties");
 		crossSectionPropertiesCommand.setCommand(addCmdProp);
 		crossSectionPropertiesCommand.removeListeners();
 		crossSectionPropertiesCommand.addActionListener(this);
-						
+
 		northtoolBar.add(DiscretizeCrossSectionCommand);
 		setDimensionButtons(DiscretizeCrossSectionCommand);
 		DiscretizeCrossSectionCommand.setToolTipText("Discretizes the cross section");
 		DiscretizeCrossSectionCommand.setCommand(addCmdD);
 		DiscretizeCrossSectionCommand.removeListeners();
 		DiscretizeCrossSectionCommand.addActionListener(this);
-		
+
 		tbs.add(northtoolBar);
 		return tbs;
 	}
@@ -252,67 +237,66 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface{
 	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-		
 
 		toolBar.removeAll();
 		toolBar.setFloatable(false);
-	
+
 		toolBar.add(drawRectangleCommand);
 		setDimensionButtons(drawRectangleCommand);
 		drawRectangleCommand.setToolTipText("Draws Rectangle");
 		drawRectangleCommand.setCommand(addCmdR);
 		drawRectangleCommand.removeListeners();
 		drawRectangleCommand.addActionListener(this);
-		
+
 		toolBar.add(drawPolygonCommand);
 		setDimensionButtons(drawPolygonCommand);
 		drawPolygonCommand.setToolTipText("Draws Polygon");
 		drawPolygonCommand.setCommand(addCmdP);
 		drawPolygonCommand.removeListeners();
 		drawPolygonCommand.addActionListener(this);
-		
+
 		toolBar.add(drawCircleCommand);
 		setDimensionButtons(drawCircleCommand);
 		drawCircleCommand.setToolTipText("Draws Circle");
 		drawCircleCommand.setCommand(addCmdCircle);
 		drawCircleCommand.removeListeners();
 		drawCircleCommand.addActionListener(this);
-		
+
 		toolBar.add(changeColor);
 		setDimensionButtons(changeColor);
 		changeColor.setToolTipText("Changes Color");
 		changeColor.setCommand(addCmdC);
 		changeColor.removeListeners();
 		changeColor.addActionListener(this);
-		
+
 		toolBar.add(drawUniversalBeamCommand);
 		setDimensionButtons(drawUniversalBeamCommand);
 		drawUniversalBeamCommand.setToolTipText("Draws Universal Beam");
 		drawUniversalBeamCommand.setCommand(addCmdIbeam);
 		drawUniversalBeamCommand.removeListeners();
 		drawUniversalBeamCommand.addActionListener(this);
-		
+
 		toolBar.add(drawTBeamCommand);
 		setDimensionButtons(drawTBeamCommand);
 		drawTBeamCommand.setToolTipText("Draws T-Beam");
 		drawTBeamCommand.setCommand(addCmdTbeam);
 		drawTBeamCommand.removeListeners();
 		drawTBeamCommand.addActionListener(this);
-		
+
 		toolBar.add(drawLBeamCommand);
 		setDimensionButtons(drawLBeamCommand);
 		drawLBeamCommand.setToolTipText("Draws L-Beam");
 		drawLBeamCommand.setCommand(addCmdLbeam);
 		drawLBeamCommand.removeListeners();
 		drawLBeamCommand.addActionListener(this);
-				
+
 		toolBar.add(drawCBeamCommand);
 		setDimensionButtons(drawCBeamCommand);
 		drawCBeamCommand.setToolTipText("Draws C-Beam");
 		drawCBeamCommand.setCommand(addCmdCbeam);
 		drawCBeamCommand.removeListeners();
 		drawCBeamCommand.addActionListener(this);
-		
+
 		tbs.add(toolBar);
 		return tbs;
 	}
@@ -321,19 +305,16 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface{
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
-
 		return tbs;
 	}
 
 	@Override
 	public void setInitialInterface() {
 
-		
 	}
 
 	public void setAllLabels(Locale arg0) {
-		
-		
+
 	}
 
 	/** Adds a Command to the undoList.
@@ -366,7 +347,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface{
 	 * @param y The second "Y" coordinate.
 	 */
 	public void setCoord(String x, String y) {
-    	InsaneInterface owner = ((InsaneInterface)this.getOwner());
+		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		owner.setCoord("", "", "");
 	}
 
@@ -389,8 +370,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface{
 	/** Method which executes the desired action to each command.*/
 	@Override
 	public void actionPerformed(ActionEvent evt) {
-		
-		CommandHolder obj = (CommandHolder)evt.getSource();
+
+		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
 
@@ -410,75 +391,76 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface{
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
 
-	@SuppressWarnings("unused")
-	private void setDimensionButtons(CmdButton btn){
-		Dimension dim = new Dimension(40,30);
+	private void setDimensionButtons(CmdButton btn) {
+		Dimension dim = new Dimension(40, 30);
 		btn.setSize(dim);
 		btn.setPreferredSize(dim);
 		btn.setMinimumSize(dim);
 		btn.setMaximumSize(dim);
 	}
 
-	
-	class IntFrameListner implements InternalFrameListener {
-
-		public void internalFrameOpened(InternalFrameEvent e) {
-
-		}
-
-		public void internalFrameClosing(InternalFrameEvent e) {
-
-		}
-
-		public void internalFrameClosed(InternalFrameEvent e) {
-
-		}
-
-		public void internalFrameIconified(InternalFrameEvent e) {
-
-		}
-
-		public void internalFrameDeiconified(InternalFrameEvent e) {
-
-		}
-
-		public void internalFrameActivated(InternalFrameEvent e) {
-
-		}
-
-		public void internalFrameDeactivated(InternalFrameEvent e) {
-
-		}
-
-	}// end of this class
-	
-	public IViewJOGL getViewGL() {
+	@Override
+	public IView getView() {
 		return view;
 	}
 
-	public void setViewGL(IViewJOGL viewGL) {
+	public void setViewL(IView viewGL) {
 		this.view = viewGL;
 	}
 
 	@Override
 	public void setStateUndoRedo() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-//	/**
-//	 * @return the undoList
-//	 */
-//	public ArrayList<Command> getUndoList() {
-//		return undoList;
-//	}
-//
-//	/**
-//	 * @param undoList the undoList to set
-//	 */
-//	public void setUndoList(ArrayList<Command> undoList) {
-//		this.undoList = undoList;
-//	}
+	public void internalFrameActivated(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
 
-	
+	}
+
+	public void internalFrameClosed(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void internalFrameClosing(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void internalFrameDeactivated(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void internalFrameDeiconified(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void internalFrameIconified(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void internalFrameOpened(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	//	/**
+	//	 * @return the undoList
+	//	 */
+	//	public ArrayList<Command> getUndoList() {
+	//		return undoList;
+	//	}
+	//
+	//	/**
+	//	 * @param undoList the undoList to set
+	//	 */
+	//	public void setUndoList(ArrayList<Command> undoList) {
+	//		this.undoList = undoList;
+	//	}
+
 }//end of this class

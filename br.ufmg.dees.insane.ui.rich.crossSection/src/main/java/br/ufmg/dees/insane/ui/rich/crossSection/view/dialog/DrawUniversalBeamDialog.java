@@ -42,9 +42,9 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -88,7 +88,7 @@ public class DrawUniversalBeamDialog extends JDialog {
 	public DrawUniversalBeamDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) this.intFrame.getViewGL().getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL)intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -194,11 +194,11 @@ public class DrawUniversalBeamDialog extends JDialog {
 			
 			System.out.println("I draw universal beams!");
 			
-			((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).setCrossSection(CS);
-		   	((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-		   	((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).fit();
+			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
+		   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
+		   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();
 			
-			intFrame.getViewGL().getDrawingAreaJOGL().recompose();
+			((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
 			
 			close();
 									

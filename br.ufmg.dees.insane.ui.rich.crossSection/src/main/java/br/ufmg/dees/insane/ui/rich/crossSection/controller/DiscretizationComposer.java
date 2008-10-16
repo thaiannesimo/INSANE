@@ -40,101 +40,87 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewSta
 import br.ufmg.dees.insane.ui.rich.crossSection.view.MaterialPointVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-public class DiscretizationComposer implements Composable{
+public class DiscretizationComposer implements Composable {
 
-	
 	private ArrayList<PolygonDraw> polyList;
 	private MaterialPointVisualizable matPointVisualizable;
 	private DiscreteCrossSectionModel discreteCrossSection;
-		
 
 	/**
 	 * @param polyList
 	 * @param matPointVisualizable
 	 * @param discreteCrossSection
 	 */
-	public DiscretizationComposer(IViewJOGL view,
-			DiscreteCrossSectionModel discreteCrossSection) {
-		this.matPointVisualizable = ((DiscreteCrossSectionViewState)view.getViewStateJOGL()).getMatPVisualizable();
+	public DiscretizationComposer(IViewJOGL view, DiscreteCrossSectionModel discreteCrossSection) {
+		this.matPointVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getMatPVisualizable();
 		this.discreteCrossSection = discreteCrossSection;
 	}
 
-	
 	public void compose() {
 		polyList = new ArrayList<PolygonDraw>();
-		for(int i = 0; i < discreteCrossSection.getPolyList().size(); i++){
+		for (int i = 0; i < discreteCrossSection.getPolyList().size(); i++) {
 			ArrayList<IPoint3d> PList = discreteCrossSection.getPolyList().get(i).getPointsList();
 			PolygonDraw PD = new PolygonDraw(PList);
 			polyList.add(PD);
 		}
 	}
-	
-	
+
 	public boolean contains(IPoint3d p3d) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-	
 	public void display(GLAutoDrawable drawable) {
-        GL gl = drawable.getGL();
-		
+		GL gl = drawable.getGL();
+
 		for (int i = 0; i < polyList.size(); i++) {
-			
+
 			PolygonDraw PD = polyList.get(i);
 			PD.setColorB(matPointVisualizable.getColorBody());
 			PD.setColorL(matPointVisualizable.getColorLine());
 			PD.draw(gl);
-			
+
 		}
 	}
 
-	
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	
 	public Visualizable getVisualizable() {
 		return matPointVisualizable;
 	}
 
-	
 	public boolean isOn() {
 		return true;
 	}
 
-	
 	public void select(Point p) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void selectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setVisualizable(Visualizable visualizable) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
+
 	/**
 	 * @return the polyList
 	 */
@@ -159,8 +145,7 @@ public class DiscretizationComposer implements Composable{
 	/**
 	 * @param matPointVisualizable the matPointVisualizable to set
 	 */
-	public void setMatPointVisualizable(
-			MaterialPointVisualizable matPointVisualizable) {
+	public void setMatPointVisualizable(MaterialPointVisualizable matPointVisualizable) {
 		this.matPointVisualizable = matPointVisualizable;
 	}
 
@@ -174,10 +159,8 @@ public class DiscretizationComposer implements Composable{
 	/**
 	 * @param discreteCrossSection the discreteCrossSection to set
 	 */
-	public void setDiscreteCrossSection(
-			DiscreteCrossSectionModel discreteCrossSection) {
+	public void setDiscreteCrossSection(DiscreteCrossSectionModel discreteCrossSection) {
 		this.discreteCrossSection = discreteCrossSection;
 	}
-	
 
 }

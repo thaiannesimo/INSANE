@@ -6,13 +6,15 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 
 /**
  * @author roque TODO To change the template for this generated type comment go
  *         to Window - Preferences - Java - Code Style - Code Templates
  */
-public abstract class IViewJOGL {
+public abstract class IViewJOGL extends IView {
 
 	private DrawingAreaJOGL drawingAreaJOGL;
 
@@ -24,39 +26,37 @@ public abstract class IViewJOGL {
 
 	}
 
-    
-    public DrawingAreaJOGL getDrawingAreaJOGL(){
-        return drawingAreaJOGL;
-    }
+	public DrawingAreaJOGL getDrawingAreaJOGL() {
+		return drawingAreaJOGL;
+	}
 
-    
-    public void setDrawingAreaJOGL(DrawingAreaJOGL drawingAreaJOGL){
-        this.drawingAreaJOGL = drawingAreaJOGL;
-    }
+	public void setDrawingAreaJOGL(DrawingAreaJOGL drawingAreaJOGL) {
+		this.drawingAreaJOGL = drawingAreaJOGL;
+	}
 
-    
-    public ViewStateJOGL getViewStateJOGL(){
-        return viewStateJOGL;
-    }
+	public ViewStateJOGL getViewStateJOGL() {
+		return viewStateJOGL;
+	}
 
-    
-    public void setViewStateJOGL(ViewStateJOGL viewStateJOGL){
-        this.viewStateJOGL = viewStateJOGL;
-    }
+	public void setViewStateJOGL(ViewStateJOGL viewStateJOGL) {
+		this.viewStateJOGL = viewStateJOGL;
+	}
 
-    
-    public ControllerJOGL getControllerJOGL(){
-        return controllerJOGL;
-    }
+	public ControllerJOGL getControllerJOGL() {
+		return controllerJOGL;
+	}
 
-    
-    public void setControllerJOGL(ControllerJOGL controllerJOGL){
-        this.controllerJOGL = controllerJOGL;
-    }
+	public void setControllerJOGL(ControllerJOGL controllerJOGL) {
+		this.controllerJOGL = controllerJOGL;
+	}
 
+	/**
+	 * @return vs
+	 */
+	@Override
+	public ViewState getViewState() {
+		return new ViewState();
+	}
 	
-
 	
-
-//***************************************************************************************************
-}//end of this class
+} 

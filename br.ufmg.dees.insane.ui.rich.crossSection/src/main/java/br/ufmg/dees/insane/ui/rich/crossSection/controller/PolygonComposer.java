@@ -45,60 +45,48 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 * @since 2008
 */
 
-public class PolygonComposer implements Composable{
+public class PolygonComposer implements Composable {
 
-	
 	private ArrayList<PolygonDraw> polyList;
-	private PolygonVisualizable polygonVisualizable;                                                                   
+	private PolygonVisualizable polygonVisualizable;
 	private CrossSectionGeometricModel crossSection;
-	
+
 	public PolygonComposer(CrossSectionView view, CrossSectionGeometricModel crossSection) {
-		this.polygonVisualizable = ((CrossSectionViewState)view.getViewStateJOGL()).getPolygonVisualizable();
-		this.crossSection= crossSection;
+		this.polygonVisualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable();
+		this.crossSection = crossSection;
 	}
-	
-	
+
 	public void compose() {
 		polyList = new ArrayList<PolygonDraw>();
-			ArrayList<IPoint3d> PList = crossSection.getPointList();
-			PolygonDraw PD = new PolygonDraw(PList);
-			polyList.add(PD);
-			
+		ArrayList<IPoint3d> PList = crossSection.getPointList();
+		PolygonDraw PD = new PolygonDraw(PList);
+		polyList.add(PD);
 
 	}
 
-	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-	
-
-	
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	
-
-	
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void selectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-		
+
 		for (int i = 0; i < polyList.size(); i++) {
 			PolygonDraw PD = polyList.get(i);
 			PD.setColorB(polygonVisualizable.getColorBody());
@@ -107,32 +95,26 @@ public class PolygonComposer implements Composable{
 		}
 	}
 
-	
 	public boolean isOn() {
 		return true;
 	}
 
-	
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public Visualizable getVisualizable() {
 		return polygonVisualizable;
 	}
 
-	
 	public void setVisualizable(Visualizable arg0) {
-		
-		
+
 	}
 
 	/**

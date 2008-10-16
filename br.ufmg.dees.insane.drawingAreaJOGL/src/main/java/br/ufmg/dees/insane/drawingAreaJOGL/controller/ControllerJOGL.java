@@ -63,21 +63,15 @@ public abstract class ControllerJOGL {
      */
     public abstract void display(GLAutoDrawable drawable);
 
-    // *****************************************************************************
-
     /**
      * Fits the space to the drawing boundaries.
      */
     public abstract void fit();
 
-    // *****************************************************************************
-
     /**
      * Adds a Draw to the draws list and the necessary part to the model.
      */
     public abstract void add(Object obj);
-
-    // *****************************************************************************
 
     /**
      * Receives a Draw object and removes it from the draws list and removes the
@@ -85,75 +79,53 @@ public abstract class ControllerJOGL {
      */
     public abstract void remove(Object obj);
 
-    // *****************************************************************************
-
     /**
      * Remove all items from the draws list and the model.
      */
     public abstract void removeAll();
-
-    // *****************************************************************************
 
     /**
      * Selects a draw that contains the given point.
      */
     public abstract void select(Point p);
 
-    // *****************************************************************************
-
     /**
      * Selects all draw in the draws list.
      */
     public abstract void selectAll();
-
-    // *****************************************************************************
 
     /**
      * Unselects all draw in the draws list.
      */
     public abstract void unSelectAll();
 
-    // *****************************************************************************
-
     /**
      * Removes all the selected draw in the list and the referent part of the
      * model.
      */
-    public abstract List removeSelection();
-
-    // *****************************************************************************
+    public abstract List<Object> removeSelection();
 
     /**
      * Returns true if there is any selected draw in the list.
      */
     public abstract boolean isSelected();
 
-    // *****************************************************************************
-
     /**
      * Returns true if some draw of the list contains the given point.
      */
     public abstract boolean contains(Point2D po);
-
-    // *****************************************************************************
 
     /**
      * Returns true if some draw of the list contains the given point.
      */
     public abstract boolean contains(IPoint3d po);
 
-    // *****************************************************************************
-
     public abstract Object get(Point2D po);
-
-    // *****************************************************************************
 
     /**
      * Returns the list of a draw selected.
      */
-    public abstract ArrayList getSelection();
-
-    // *****************************************************************************
+    public abstract ArrayList<Object> getSelection();
 
     /**
      * Returns the location of a draw that contains the given point.
