@@ -79,7 +79,7 @@ public class VerticesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public synchronized void compose() {
 		if (vertexVisualizable.isOn()) {
 			if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
@@ -143,7 +143,7 @@ public class VerticesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public synchronized void draw(Graphics2D g) {
 		if (this.vertexVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			verticesDraw(g);
@@ -191,7 +191,7 @@ public class VerticesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void select(Point p) {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		Draw draw;
@@ -221,26 +221,26 @@ public class VerticesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabel() {
 		return VerticesComposer.VERTICES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void deSelectAll() {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		ListIterator<Draw> pts = verticesDraw.listIterator();
@@ -268,14 +268,14 @@ public class VerticesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return vertexVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;
 	}

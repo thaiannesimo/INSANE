@@ -64,7 +64,6 @@ public class RideSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		state = (PostpViewState) parent.getView().getViewState();
 		ArrayList<Object> selections = parent.getView().getController().getSelection();
@@ -85,7 +84,7 @@ public class RideSelectionCommand implements Command {
 				dtSt.setPlanarSubdivision(pln);
 				LinkedList<Edge> edges = dtSt.getEdges((Face) obj);
 				for (Iterator<Edge> iterator = edges.iterator(); iterator.hasNext();) {
-					Edge ed = (Edge) iterator.next();
+					Edge ed = iterator.next();
 					if (!state.getEdgeVisualizable().getInvisibleList().contains(ed)) {
 						state.getEdgeVisualizable().getInvisibleList().add(ed);
 					}
@@ -93,7 +92,7 @@ public class RideSelectionCommand implements Command {
 
 				LinkedList<Vertex> vertices = dtSt.getVerticesFace((Face) obj);
 				for (Iterator<Vertex> iterator = vertices.iterator(); iterator.hasNext();) {
-					Vertex v = (Vertex) iterator.next();
+					Vertex v = iterator.next();
 					if (!state.getVertexVisualizable().getInvisibleList().contains(v)) {
 						state.getVertexVisualizable().getInvisibleList().add(v);
 					}
@@ -108,13 +107,11 @@ public class RideSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 
 	}

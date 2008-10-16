@@ -63,14 +63,14 @@ public class ScaleColorsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public synchronized void compose() {
 
 	}
 
 	
 	/** {@inheritDoc} */
-	@Override
+	
 	public synchronized void draw(Graphics2D g) {
 		
 	}
@@ -85,39 +85,39 @@ public class ScaleColorsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabel() {
 		return ScaleColorsComposer.SCALE_COLORS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void deSelectAll() {
 		
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return visualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setVisualizable(Visualizable visualizable) {
 		this.visualizable =  visualizable;
 	}

@@ -65,7 +65,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setDefault() {
 		color = new Color(153, 255, 153);
 		openFaceColor = Color.CYAN;

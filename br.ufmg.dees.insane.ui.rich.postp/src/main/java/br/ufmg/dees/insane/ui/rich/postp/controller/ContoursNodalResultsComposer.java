@@ -99,7 +99,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void compose() {
 		// drawing the nodal plot contours
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()) {
@@ -389,7 +389,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void draw(Graphics2D g) {
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.postpViewState.isInAction()) {
 			IMatrix m = geoTransform.getMatrix();
@@ -660,45 +660,45 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabel() {
 		return ContoursNodalResultsComposer.CONTOURS_NODAL_RESULTS;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return nodalsPlotContoursState;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setVisualizable(Visualizable visualizable) {
 		this.nodalsPlotContoursState = (ContoursNodalResultsVisualizable) visualizable;
 

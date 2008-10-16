@@ -64,22 +64,19 @@ public class SetStepCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		int index = InternalInterfacePostp.getSetStepField().getSelectedIndex();
-		StepPostp current = (StepPostp) (this.parent.getPostpModel().getStep(this.parent.getStepLabels()[index]));
+		StepPostp current = (this.parent.getPostpModel().getStep(this.parent.getStepLabels()[index]));
 		this.parent.setStep(current);
 		InternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 
 	}

@@ -64,7 +64,7 @@ public class StepBackwardCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
 			StepPostp current = (this.parent.getModel());
@@ -91,13 +91,13 @@ public class StepBackwardCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 
 	}

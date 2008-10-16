@@ -58,7 +58,6 @@ public class SetSelectCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		parent.getView().getViewState().getFaceVisualizable().setSelectable(true);
 		parent.getView().getViewState().getDegenerationVisualizable().setSelectable(true);
@@ -74,12 +73,10 @@ public class SetSelectCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 

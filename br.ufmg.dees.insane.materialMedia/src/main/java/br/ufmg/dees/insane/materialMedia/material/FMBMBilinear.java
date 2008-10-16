@@ -113,7 +113,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
-		return  getPs();
+		return getPs();
 	}
 
 	/** {@inheritDoc} */
@@ -128,25 +128,28 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
+		double g0 = e0 / (2.0 * (1.0 + v));
 
-//		if (this.isC12()) {
-//			g12 = this.getG12TCS();
-//		} else {
-//			this.setG12TCS(g12);
-//		}
-//
-//		if (this.isC13()) {
-//			g13 = this.getG13TCS();
-//		} else {
-//			this.setG13TCS(g13);
-//		}
-//
-//		if (this.isC23()) {
-//			g23 = this.getG23TCS();
-//		} else {
-//			this.setG23TCS(g23);
-//		}
-		
+		double beta;
+		if (this.getMaterialValues(FractureMechanicsBasedMaterials.BTH) != null) {
+			beta = this.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
+		} else {
+			beta = 0.02;
+		}
+
+		if (Math.abs(g12) < beta * g0) {
+			g12 = beta * g0;
+			this.setC12(true);
+		}
+		if (Math.abs(g13) < beta * g0) {
+			g13 = beta * g0;
+			this.setC13(true);
+		}
+		if (Math.abs(g23) < beta * g0) {
+			g23 = beta * g0;
+			this.setC23(true);
+		}
+
 		pt.setElement(0, 0, e1);
 		pt.setElement(0, 1, v);
 		pt.setElement(0, 2, v);
@@ -159,7 +162,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		pt.setElement(3, 3, g12);
 		pt.setElement(4, 4, g13);
 		pt.setElement(5, 5, g23);
-		
+
 		return pt;
 	}
 
@@ -227,7 +230,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
-		
+
 		ps.setElement(0, 0, e1);
 		ps.setElement(0, 1, v);
 		ps.setElement(0, 2, v);
@@ -240,7 +243,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		ps.setElement(3, 3, g12);
 		ps.setElement(4, 4, g13);
 		ps.setElement(5, 5, g23);
-		
+
 		return ps;
 	}
 
@@ -253,12 +256,18 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		double e3 = getPs(e.getElement(2, 2));
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double v = this.getMaterialValues(FractureMechanicsBasedMaterials.POISSON).doubleValue();
-		double g0 = e0 / (2.0 * (1.0 + v));
 		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
-		
-		double beta = 0.05;
+		double g0 = e0 / (2.0 * (1.0 + v));
+
+		double beta;
+		if (this.getMaterialValues(FractureMechanicsBasedMaterials.BTH) != null) {
+			beta = this.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
+		} else {
+			beta = 0.02;
+		}
+
 		if (Math.abs(g12) < beta * g0) {
 			g12 = beta * g0;
 			this.setC12(true);
@@ -284,7 +293,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		ps.setElement(3, 3, g12);
 		ps.setElement(4, 4, g13);
 		ps.setElement(5, 5, g23);
-		
+
 		return ps;
 	}
 

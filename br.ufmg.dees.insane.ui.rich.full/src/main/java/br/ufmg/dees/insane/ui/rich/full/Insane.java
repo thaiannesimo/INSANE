@@ -38,6 +38,7 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;
@@ -98,6 +99,7 @@ public class Insane {
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
 		frame.getItemOpenMesh().setCommand(new OpenMeshModuleCommand(frame));
+		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 
 		frame.getitemLearnSolutionXMLFiles().setCommand(new ImportLearnCommand(frame));
 		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));

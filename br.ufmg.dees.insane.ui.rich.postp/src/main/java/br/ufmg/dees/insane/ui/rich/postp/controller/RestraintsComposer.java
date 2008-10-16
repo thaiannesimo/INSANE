@@ -78,7 +78,7 @@ public class RestraintsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void compose() {
 		if (this.restraintsVisualizable.isOn() && !this.postpViewState.isInAction()) {
 			if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
@@ -262,7 +262,7 @@ public class RestraintsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void draw(Graphics2D g) {
 		if (this.restraintsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
@@ -278,44 +278,44 @@ public class RestraintsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void selectAll() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabel() {
 		return RestraintsComposer.RESTRAINTS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Visualizable getVisualizable() {
 		return restraintsVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setVisualizable(Visualizable visualizable) {
 		this.restraintsVisualizable = (RestraintsVisualizable) visualizable;
 	}

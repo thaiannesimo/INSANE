@@ -52,20 +52,20 @@ public class VerticesSettingsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		VerticesSettingsDialog dlg = new VerticesSettingsDialog(intFrame, true);
 		dlg.setVisible(true);
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 
 	}

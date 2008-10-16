@@ -101,7 +101,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void fillInsaneFromFile(String file) {
 		try {
 			FileInputStream fin = new FileInputStream(file);
@@ -130,7 +130,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void fillFileFromModelOutputData() {
 		try {
 			FileOutputStream serialStream = new FileOutputStream(fileName);
@@ -150,11 +150,10 @@ public class PersistenceAsInsane implements Persistence, Observer {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void update(Observable o, Object arg) {
 		if (path.equals("")) {
 			File newdir0 = new File("RESULTS");

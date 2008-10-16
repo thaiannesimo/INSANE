@@ -174,7 +174,7 @@ public class RestraintsVisualizable implements Visualizable, Serializable {
 	}
 	
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setIsOn(boolean isOn) {
 		this.isOn = isOn;
 		

@@ -60,7 +60,6 @@ public class SetRotationZCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		PostpController controller = ((PostpController) parent.getView().getController());
 
@@ -82,13 +81,11 @@ public class SetRotationZCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	
 	}

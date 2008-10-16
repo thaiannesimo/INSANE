@@ -48,19 +48,19 @@ public class TextBoxSettingsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		TextBoxSettingsDialog dlg = new TextBoxSettingsDialog(parent, parent.getView().getViewState());
 		dlg.showDialog();
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	}
 

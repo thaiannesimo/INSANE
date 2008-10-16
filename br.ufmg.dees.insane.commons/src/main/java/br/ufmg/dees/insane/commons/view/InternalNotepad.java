@@ -411,7 +411,7 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setAllLabels(Locale currentLocale) {
 		InternalNotepad.currentLocale = currentLocale;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", InternalNotepad.currentLocale);

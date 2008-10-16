@@ -48,7 +48,7 @@ public class ViewGlobalAxisCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		PostpViewState state = ((PostpViewState) this.intFrame.getView().getViewState());
 		if (state.isGlobalAxisOn()) {
@@ -60,13 +60,13 @@ public class ViewGlobalAxisCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 
 	}

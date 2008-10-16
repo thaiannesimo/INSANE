@@ -177,7 +177,7 @@ public class MarkComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void select(Point p) {
 
 		ArrayList<Object> selections = this.view.getController().getSelection();
@@ -213,24 +213,24 @@ public class MarkComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void selectAll() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabel() {
 		return MarkComposer.MARK_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void deSelectAll() {
 	}
 
@@ -243,13 +243,13 @@ public class MarkComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Visualizable getVisualizable() {
 		return vertexVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;
 

@@ -47,7 +47,7 @@ public class GridCommand implements Command {
     }
 
 	/** {@inheritDoc} */
-	@Override
+	
     public void execute() {
 
         if (parent.getView().getViewState().isGridOn()) {
@@ -62,12 +62,12 @@ public class GridCommand implements Command {
     }
 
 	/** {@inheritDoc} */
-	@Override
+	
     public void undo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
+	
     public void redo() {
     }
 

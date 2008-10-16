@@ -60,7 +60,7 @@ public class ShowNodesLabelsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		Color c = new Color(238, 238, 238);
 		this.controller = this.intFrame.getController();
@@ -77,13 +77,13 @@ public class ShowNodesLabelsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 		
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 		
 	}

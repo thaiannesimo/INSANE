@@ -53,7 +53,6 @@ public class InformationCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		InternalInterfacePostp intFrame = parent;
 		ArrayList<Object> selection = intFrame.getView().getController().getSelection();
@@ -77,13 +76,11 @@ public class InformationCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	
 	}

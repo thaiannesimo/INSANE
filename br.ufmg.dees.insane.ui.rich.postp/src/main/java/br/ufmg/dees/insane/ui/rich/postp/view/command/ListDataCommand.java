@@ -54,7 +54,6 @@ public class ListDataCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		Thread r = new Thread() {
 			@Override
@@ -134,13 +133,11 @@ public class ListDataCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 
 	}

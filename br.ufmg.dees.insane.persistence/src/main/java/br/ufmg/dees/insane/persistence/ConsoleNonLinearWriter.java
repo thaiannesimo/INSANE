@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 public class ConsoleNonLinearWriter implements Observer {
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void update(Observable o, Object arg) {
 
 		DecimalFormat fmt = new DecimalFormat();

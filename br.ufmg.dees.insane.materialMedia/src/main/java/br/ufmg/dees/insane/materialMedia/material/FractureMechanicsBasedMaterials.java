@@ -54,8 +54,14 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 	/**The characteristic length of this Material .*/
 	public static final String H = "h";
 	
-	/**The characteristic length of this Material .*/
+	
 	public static final String BTH = "Bth";
+	
+	
+	public static final String KC = "KC";
+	
+	
+	public static final String KT = "KT";
 	
 	/** The Concrete Fc. */
 	public static final String F_C = "Fc";

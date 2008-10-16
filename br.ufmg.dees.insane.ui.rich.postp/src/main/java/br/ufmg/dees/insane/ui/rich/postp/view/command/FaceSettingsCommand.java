@@ -50,18 +50,15 @@ public class FaceSettingsCommand implements Command {
 		this.intFrame = parent;
 	}
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		FaceSettingsDialog dlg = new FaceSettingsDialog(this.intFrame, true);
 		dlg.setVisible(true);
 	}
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	
 	}
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	
 	}

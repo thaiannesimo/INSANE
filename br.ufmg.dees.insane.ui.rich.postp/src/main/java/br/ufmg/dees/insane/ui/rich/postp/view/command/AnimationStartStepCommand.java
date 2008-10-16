@@ -64,7 +64,6 @@ public class AnimationStartStepCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public synchronized void execute() {
 		if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
 			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "StaticEquilibriumPath") {
@@ -97,12 +96,10 @@ public class AnimationStartStepCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 
@@ -159,7 +156,6 @@ class StartStaticEquilibriumPath implements Runnable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public synchronized void run() {
 		int index = 0;
 		int cont = 0;

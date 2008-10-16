@@ -65,7 +65,7 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public IMatrix getAPT(double[] g, IMatrix cN) {
 		IMatrix apt = new IMatrix(2, 12);
 		apt.setZero();
@@ -86,7 +86,7 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public IMatrix samplingPoints() {
 		IMatrix sp = new IMatrix(6, 2);
 		sp.setZero();

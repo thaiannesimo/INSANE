@@ -68,7 +68,7 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setDefault() {
 		color = Color.BLUE;
 		label = "";

@@ -80,7 +80,7 @@ public class SolverInterface extends JFrame {
 	private JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
 	private String path;
-	private String parentPath;
+	private String parentPath = "";
 	private String name;
 	private String savePath;
 	private String saveName;
@@ -180,10 +180,12 @@ public class SolverInterface extends JFrame {
 						e.printStackTrace();
 					}
 				}
-
+				//InsaneInterface.setSolverPath(parentPath);
 			}
 		});
 
+		
+		
 		loadPathTextField.setText("");
 		loadPanel.add(loadPathTextField);
 		loadPathTextField.setBounds(110, 20, 615, 25);

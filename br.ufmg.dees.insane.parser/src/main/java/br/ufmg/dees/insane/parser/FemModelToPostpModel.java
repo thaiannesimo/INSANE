@@ -128,7 +128,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 
 	// This class observe the femModel and is Observerd by parserHalfEdge
 	/** {@inheritDoc} */
-	@Override
+	
 	public void update(Observable o, Object arg) {
 		fem = (FemModel) o;
 		step = new StepPostp();

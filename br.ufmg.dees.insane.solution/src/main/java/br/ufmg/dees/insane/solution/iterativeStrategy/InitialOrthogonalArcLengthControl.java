@@ -50,7 +50,7 @@ public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getCorrector() throws Exception {
 		this.setLambda(-this.getIncXinicial().dot(this.getStep().getDxq()) / this.getIncXinicial().dot(this.getStep().getDxp()));
 		this.getStepIncX().add(this.getStep().getDx());

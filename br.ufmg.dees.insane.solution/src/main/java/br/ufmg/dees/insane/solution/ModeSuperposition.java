@@ -563,37 +563,37 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public EigenvalueSolver getModalSolver() {
 		return myModal;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setModalSolver(EigenvalueSolver aux) {
 		myModal = aux;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public int getNumberOfModes() {
 		return myModal.getNumOfModes();
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getPrecision() {
 		return myModal.getPrecision();
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setNumberOfModes(int numberOfModes) {
 		myModal.setNumOfModes(numberOfModes);		
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setPrecision(double precision) {
 		myModal.setPrecision(precision);
 	}

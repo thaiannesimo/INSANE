@@ -47,7 +47,7 @@ public class BoundaryCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 
 		if (parent.getView().getViewState().isBoundaryOn()) {
@@ -61,12 +61,12 @@ public class BoundaryCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	}
 

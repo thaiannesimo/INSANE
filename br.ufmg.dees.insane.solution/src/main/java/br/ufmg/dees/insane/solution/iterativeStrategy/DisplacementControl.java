@@ -73,7 +73,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	}  
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getPredictor() {
 		eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
 		IVector xp = this.step.getDxp();
@@ -82,7 +82,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	}	
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getCorrector() throws Exception {
 		eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
 		lambda = -this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1);
@@ -90,19 +90,19 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getLambda() {
 		return lambda;
 	}
@@ -138,13 +138,13 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Step getStep() {
 		return step;
 	}

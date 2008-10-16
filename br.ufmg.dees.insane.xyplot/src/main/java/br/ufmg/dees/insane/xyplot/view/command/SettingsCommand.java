@@ -49,19 +49,19 @@ public class SettingsCommand implements Command {
 	}
 	
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		StateSettingsDialog dlg = new StateSettingsDialog(parent, (XYPlotViewState) parent.getView().getViewState());
 		dlg.showDialog();
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	}
 

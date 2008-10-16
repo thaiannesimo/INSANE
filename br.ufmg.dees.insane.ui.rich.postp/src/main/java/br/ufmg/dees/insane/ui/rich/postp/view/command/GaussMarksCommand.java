@@ -47,7 +47,6 @@ public class GaussMarksCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		if (((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().isOn()) {
 			((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().setIsOn(false);
@@ -61,13 +60,11 @@ public class GaussMarksCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 
 	}

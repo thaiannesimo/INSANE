@@ -50,7 +50,6 @@ public class ScaleContourCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		if (((PostpViewState) parent.getView().getViewState()).getElementsPlotContoursViewState().isContourOnOff() || ((PostpViewState) parent.getView().getViewState()).getNodalsPlotContoursViewState().isContourOnOff()) {
 			if (((PostpViewState) parent.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff()) {
@@ -76,13 +75,11 @@ public class ScaleContourCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	
 	}

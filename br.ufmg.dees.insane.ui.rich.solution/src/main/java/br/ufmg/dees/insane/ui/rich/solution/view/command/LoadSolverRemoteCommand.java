@@ -65,7 +65,7 @@ public class LoadSolverRemoteCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", intFrame.getOwner().getCurrentLocale());
 		validFile = false;
@@ -95,13 +95,13 @@ public class LoadSolverRemoteCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 
 	}

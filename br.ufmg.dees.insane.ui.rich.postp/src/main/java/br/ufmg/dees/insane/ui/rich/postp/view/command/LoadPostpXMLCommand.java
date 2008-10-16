@@ -73,7 +73,6 @@ public class LoadPostpXMLCommand implements Command {
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public void run() {
 			LoadPostpXMLFileDialog dlg = new LoadPostpXMLFileDialog(this.parent);
 			dlg.setVisible(true);
@@ -81,12 +80,10 @@ public class LoadPostpXMLCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 

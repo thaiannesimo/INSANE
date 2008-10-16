@@ -71,7 +71,7 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
 		this.setChanged();

@@ -50,19 +50,19 @@ public class AxisSettingsNewCommand implements Command {
     }
     
 	/** {@inheritDoc} */
-	@Override
+	
     public void execute() {
         AxisSettingsDialog dlg = new AxisSettingsDialog(parent, parent.getView().getViewState());
         dlg.setVisible(true);
     }
 
 	/** {@inheritDoc} */
-	@Override
+	
     public void undo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
+	
     public void redo() {
     }
     

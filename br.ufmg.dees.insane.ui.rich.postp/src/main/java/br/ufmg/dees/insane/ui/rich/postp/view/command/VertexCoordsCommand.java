@@ -48,7 +48,7 @@ public class VertexCoordsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		if (((PostpViewState) parent.getView().getViewState()).getVertexVisualizable().isCoordsOn()) {
 			((PostpViewState) parent.getView().getViewState()).getVertexVisualizable().setCoordsOn(false);
@@ -64,13 +64,13 @@ public class VertexCoordsCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 	}
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	
 	}

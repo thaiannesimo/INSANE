@@ -59,7 +59,6 @@ public class GraphicCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override 
 	public void execute() {
 		if (this.intFrame != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -161,13 +160,11 @@ public class GraphicCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 		
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 		
 	}

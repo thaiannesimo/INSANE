@@ -26,9 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.io.Serializable;
-import java.text.NumberFormat;
 import java.util.HashMap;
-import java.util.Locale;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
@@ -44,6 +42,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	private boolean tensionLoading = true;
+	private boolean tensionUnloading = false;
+	private boolean compLoading = true;
+	private boolean compUnloading = false;
 
 	/**Constructs this Constitutive Model.*/
 	public SCFixedDirectionConstitutiveModel() {
@@ -61,7 +63,7 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	public int getNumberOfVariables() {
 		return 8;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
@@ -78,7 +80,7 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
 		//Local derived secant matrix 
 		IMatrix derivedMatrix = getDerivedParcelLocal(am, mat, cv);
-		 
+
 		// Computing the local tangent matrix
 		dSL.add(derivedMatrix);
 		IMatrix dTL = new IMatrix(dSL);
@@ -92,24 +94,24 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		//Operation local to global
 		tet.mul(dTL);
 		tet.mul(te);
-		
+
 		IMatrix temp = new IMatrix(tet);
 		temp.transpose();
 		temp.add(tet);
 		temp.scale(0.5);
-		
+
 		return temp;
-		
+
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-		
+
 		//Local secant matrix
 		IMatrix dSL = mountCsLocal(am, mat, cv);
-		
+
 		//the strains transformation matrix
 		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
 
@@ -120,15 +122,14 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		tet.mul(dSL);
 		tet.mul(te);
 
-		
 		IMatrix temp = new IMatrix(tet);
 		temp.transpose();
 		temp.add(tet);
 		temp.scale(0.5);
-		
+
 		return temp;
 	}
-	
+
 	/**
 	 * @param am am
 	 * @param mat mat
@@ -138,14 +139,14 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	 */
 	private IMatrix mountCsLocal(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-		
+
 		//matrix containing the secant material's properties
 		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
-		
+
 		//Local matrix
 		//IMatrix dSL = am.getCompliance(matPs, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0), mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON)).inverse();
 		IMatrix dSL = am.getConstitutiveMatrix(matPs, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0), mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON));
-		
+
 		return dSL;
 	}
 
@@ -153,35 +154,24 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
-		
-		NumberFormat format;
-		format = NumberFormat.getNumberInstance(Locale.UK);
-		format.setGroupingUsed(false);
-		format.setMaximumFractionDigits(14);
-		format.setMinimumFractionDigits(14);
-		IVector temp = new IVector(e.getSize());
-		for (int i = 0; i < e.getSize(); i++) {
-			temp.setElement(i, Double.parseDouble(format.format(e.getElement(i))));
-		}
-		e = temp;
-		
+
+		//		NumberFormat format;
+		//		format = NumberFormat.getNumberInstance(Locale.UK);
+		//		format.setGroupingUsed(false);
+		//		format.setMaximumFractionDigits(14);
+		//		format.setMinimumFractionDigits(14);
+		//		IVector temp = new IVector(e.getSize());
+		//		for (int i = 0; i < e.getSize(); i++) {
+		//			temp.setElement(i, Double.parseDouble(format.format(e.getElement(i))));
+		//		}
+		//		e = temp;
+
 		IVector eigenvalues = am.getPrincipalValues(e);
 		IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
-
-//		IMatrix eivc = new IMatrix(2,2);
-//		eivc.setZero();
-//		
-//		IMatrix aux = am.getActiveInternalVariablesTensor(e);
-//		aux.trim(2,2);
-//		
-//		IVector eigenvalues = new IVector(this.getPrincipalValues(aux, eivc));
-//		
-//		IMatrix transMatrix = am.getStrainTransformationMatrix(eivc);
-		
-		
 		cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
 
-		
+		computeStrainMaxMin(eigenvalues, cv, previous);
+
 		//check the cracking initiation
 		if (Math.abs(mat.getMaterialValues(FractureMechanicsBasedMaterials.F_T) / mat.getMaterialValues(FractureMechanicsBasedMaterials.E0)) < Math.abs(eigenvalues.getElement(0))) {
 			this.setCracked(true);
@@ -196,20 +186,106 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		} else {
 			cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
 		}
-		
+
 		this.unLoadLaw(eigenvalues, am, mat, cv, previous);
-		
+
 		IMatrix dCS = mountCs(am, mat, cv);
 		IVector res = dCS.mul(e);
-		
-		temp = new IVector(e.getSize());
-		for (int i = 0; i < e.getSize(); i++) {
-			temp.setElement(i, Double.parseDouble(format.format(res.getElement(i))));
-		}
-		res = temp;
-		
-		
+
+		//computeStressMaxMin(res, cv, previous);
+
 		return res;
+	}
+
+	/**
+	 * The method computes the unload law.
+	 * @param eigenvalues strain eigenvalues.
+	 * @param am analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @param previous constitutive variables. 
+	 */
+	protected void unLoadLaw1(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IVector previouStrainEigenvalues = (IVector) previous.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES);
+
+		IVector ev = new IVector(eigenvalues);
+		ev.setSize(3);
+		ev.setElement(2, 0.0);
+
+		//matrix containing the secant material's properties
+		IMatrix matPs = mat.getPs(this.diagonalize(ev));
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+
+		//matrix containing the secant material's properties
+		IMatrix matPt = mat.getPt(this.diagonalize(ev));
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+
+		double aux1Secant = matPs.getElement(0, 0);
+		double aux2Secant = matPs.getElement(1, 1);
+		
+		double aux1Tan = matPt.getElement(0, 0);
+		double aux2Tan = matPt.getElement(1, 1);
+
+		double delta1 = eigenvalues.getElement(0) - previouStrainEigenvalues.getElement(0);
+		double delta2 = eigenvalues.getElement(1) - previouStrainEigenvalues.getElement(1);
+
+		double delta1E = delta1 * eigenvalues.getElement(0);
+		double delta2E = delta2 * eigenvalues.getElement(1);
+
+		double maxE1 = ((Double) cv.get(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1)).doubleValue();
+		double maxE2 = ((Double) cv.get(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2)).doubleValue();
+
+		double minE1 = ((Double) cv.get(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1)).doubleValue();
+		double minE2 = ((Double) cv.get(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2)).doubleValue();
+
+		double case1 = (eigenvalues.getElement(0) - maxE1) * (eigenvalues.getElement(0) - minE1);
+		double case2 = (eigenvalues.getElement(1) - maxE2) * (eigenvalues.getElement(1) - minE2);
+
+		if (Math.abs(delta1E) < SmearedCrackingConstitutiveModel.ZERO) {
+			delta1E = 0.0;
+		}
+
+		if (Math.abs(delta2E) < SmearedCrackingConstitutiveModel.ZERO) {
+			delta2E = 0.0;
+		}
+
+		if (Math.abs(case1) < SmearedCrackingConstitutiveModel.ZERO) {
+			case1 = 0.0;
+		}
+
+		if (Math.abs(case2) < SmearedCrackingConstitutiveModel.ZERO) {
+			case2 = 0.0;
+		}
+		
+		IMatrix previousMatPs = (IMatrix) previous.get(SmearedCrackingConstitutiveModel.MAT_CS);
+		if (delta1E < 0.0 && case1 < 0.0) {
+			aux1Secant = previousMatPs.getElement(0, 0);
+			aux1Tan = previousMatPs.getElement(0, 0);
+			System.out.println("Descarregou em 1 !");
+		} else if (delta1E >= 0.0 && case1 < 0.0) {
+			aux1Secant = previousMatPs.getElement(0, 0);
+			aux1Tan = previousMatPs.getElement(0, 0);
+			System.out.println("Recarregou em 1 !");
+		}
+
+		if (delta2E < 0.0 && case2 < 0.0) {
+			aux2Secant = previousMatPs.getElement(1, 1);
+			aux2Tan = previousMatPs.getElement(1, 1);
+			System.out.println("Descarregou em 2 !");
+		} else if (delta2E >= 0.0 && case2 < 0.0) {
+			aux2Secant = previousMatPs.getElement(1, 1);
+			aux2Tan = previousMatPs.getElement(1, 1);
+			System.out.println("Recarregou em 2 !");
+		}
+		
+		matPs.setElement(0, 0, aux1Secant);
+		matPs.setElement(1, 1, aux2Secant);
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+
+		matPt.setElement(0, 0, aux1Tan);
+		matPt.setElement(1, 1, aux2Tan);
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+		
 	}
 
 	/**
@@ -228,58 +304,151 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		ev.setSize(3);
 		ev.setElement(2, 0.0);
 
-		//Test the first eigenvalue.
-		if (Math.abs(previouStrainEigenvalues.getElement(0)) <= Math.abs(eigenvalues.getElement(0))) {
-			//matrix containing the secant material's properties
-			IMatrix matPs = mat.getPs(this.diagonalize(ev));
-			cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+		//matrix containing the secant material's properties
+		IMatrix matPs = mat.getPs(this.diagonalize(ev));
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
 
-			//matrix containing the secant material's properties
-			IMatrix matPt = mat.getPt(this.diagonalize(ev));
-			cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+		//matrix containing the secant material's properties
+		IMatrix matPt = mat.getPt(this.diagonalize(ev));
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
 
-		} else {
-			//matrix containing the secant material's properties
-			IMatrix matPs = mat.getPs(this.diagonalize(ev));
-
-			IMatrix previousMatPs = (IMatrix) previous.get(SmearedCrackingConstitutiveModel.MAT_CS);
-			matPs.setElement(0, 0, previousMatPs.getElement(0, 0));
-			cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
-
-			//matrix containing the tangent material's properties
-			IMatrix matPt = mat.getPt(this.diagonalize(ev));
-			//matPt.setElement(0, 0, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0));
-			matPt.setElement(0, 0, previousMatPs.getElement(0, 0));
-			cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+		if (tensionLoading) {
+			if (Math.abs(previouStrainEigenvalues.getElement(0)) <= Math.abs(eigenvalues.getElement(0))) {
+				tensionLoading = true;
+				tensionUnloading = false;
+			} else {
+				tensionLoading = false;
+				tensionUnloading = true;
+			}
 		}
 
-		//Test the second eigenvalue.
-		if (Math.abs(previouStrainEigenvalues.getElement(1)) <= Math.abs(eigenvalues.getElement(1))) {
-			//matrix containing the secant material's properties
-			IMatrix matPs = mat.getPs(this.diagonalize(ev));
-			cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+		if (compLoading) {
+			if (Math.abs(previouStrainEigenvalues.getElement(1)) <= Math.abs(eigenvalues.getElement(1))) {
+				compLoading = true;
+				compUnloading = false;
+			} else {
+				compLoading = false;
+				compUnloading = true;
+			}
+		}
 
-			//matrix containing the secant material's properties
-			IMatrix matPt = mat.getPt(this.diagonalize(ev));
-			cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+		double aux1Secant = matPs.getElement(0, 0);
+		double aux2Secant = matPs.getElement(1, 1);
+		
+		double aux1Tan = matPt.getElement(0, 0);
+		double aux2Tan = matPt.getElement(1, 1);
 
-		} else {
-			//matrix containing the secant material's properties
-			IMatrix matPs = mat.getPs(this.diagonalize(ev));
-
+		if (tensionUnloading) {
 			IMatrix previousMatPs = (IMatrix) previous.get(SmearedCrackingConstitutiveModel.MAT_CS);
-			matPs.setElement(1, 1, previousMatPs.getElement(1, 1));
-			cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+			aux1Secant = previousMatPs.getElement(0, 0);
+			aux1Tan = previousMatPs.getElement(0, 0);
+		}
 
-			//matrix containing the secant material's properties
-			IMatrix matPt = mat.getPt(this.diagonalize(ev));
-			//matPt.setElement(0, 0, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0));
-			matPt.setElement(1, 1, previousMatPs.getElement(1, 1));
-			cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+		if (compUnloading) {
+			IMatrix previousMatPs = (IMatrix) previous.get(SmearedCrackingConstitutiveModel.MAT_CS);
+			aux2Secant = previousMatPs.getElement(1, 1);
+			aux2Tan = previousMatPs.getElement(1, 1);
+		}
+
+		matPs.setElement(0, 0, aux1Secant);
+		matPs.setElement(1, 1, aux2Secant);
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+
+		matPt.setElement(0, 0, aux1Tan);
+		matPt.setElement(1, 1, aux2Tan);
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+	}
+
+	/**
+	 * @param eigenvalues eigenvalues.
+	 * @param cv current constitutive variables.
+	 * @param previous previous constitutive variables.
+	 */
+	private void computeStrainMaxMin(IVector eigenvalues, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		
+		double pmaxS1 = ((Double) previous.get(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1)).doubleValue();
+		double pmaxS2 = ((Double) previous.get(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2)).doubleValue();
+		double pminS1 = ((Double) previous.get(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1)).doubleValue();
+		double pminS2 = ((Double) previous.get(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2)).doubleValue();
+		
+		
+		
+		double maxS1 = eigenvalues.getElement(0);
+		double maxS2 = eigenvalues.getElement(1);
+		double minS1 = eigenvalues.getElement(0);
+		double minS2 = eigenvalues.getElement(1);
+
+		if (Math.abs(maxS1) >= Math.abs(pmaxS1)) {
+			previous.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1, new Double(maxS1));
+			cv.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1, new Double(maxS1));
+		} else {
+			cv.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1, new Double(pmaxS1));
+		}
+
+		if (Math.abs(maxS2) >= Math.abs(pmaxS2)) {
+			previous.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2, new Double(maxS2));
+			cv.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2, new Double(maxS2));
+		} else {
+			cv.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2, new Double(pmaxS2));
+		}
+
+		if (Math.abs(minS1) <= Math.abs(pminS1)) {
+			previous.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1, new Double(minS1));
+			cv.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1, new Double(minS1));
+		} else {
+			cv.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1,  new Double(pminS1));
+		}
+
+		if (Math.abs(minS2) <= Math.abs(pminS2)) {
+			previous.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2, new Double(minS2));
+			cv.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2, new Double(minS2));
+		} else {
+			cv.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2,  new Double(pminS2));
 		}
 
 	}
-	
+
+	/**
+	 * @param eigenvalues eigenvalues.
+	 * @param cv current constitutive variables.
+	 * @param previous previous constitutive variables.
+	 */
+	private void computeStressMaxMin(IVector eigenvalues, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double maxS1 = eigenvalues.getElement(0);
+		double maxS2 = eigenvalues.getElement(1);
+
+		double minS1 = eigenvalues.getElement(0);
+		double minS2 = eigenvalues.getElement(1);
+
+		if (maxS1 >= ((Double) previous.get(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1)).doubleValue()) {
+			previous.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1, new Double(maxS1));
+			cv.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1, new Double(maxS1));
+		} else {
+			cv.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1, ((Double) previous.get(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1)).doubleValue());
+		}
+
+		if (maxS2 >= ((Double) previous.get(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_2)).doubleValue()) {
+			previous.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_2, new Double(maxS2));
+			cv.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_2, new Double(maxS2));
+		} else {
+			cv.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2, ((Double) previous.get(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_2)).doubleValue());
+		}
+
+		if (minS1 <= ((Double) previous.get(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1)).doubleValue()) {
+			previous.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1, new Double(minS1));
+			cv.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1, new Double(minS1));
+		} else {
+			cv.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1, ((Double) previous.get(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1)).doubleValue());
+		}
+
+		if (minS2 <= ((Double) previous.get(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2)).doubleValue()) {
+			previous.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2, new Double(minS2));
+			cv.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2, new Double(minS2));
+		} else {
+			cv.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2, ((Double) previous.get(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2)).doubleValue());
+		}
+	}
+
 	/**
 	 * @param am am
 	 * @param mat mat
@@ -292,7 +461,7 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		derivedMatrix.setZero();
 
 		derivedMatrix = this.getDerivedParcelLocal(am, mat, cv);
-		
+
 		//the strains transformation matrix
 		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
 		IMatrix tet = new IMatrix(te);
@@ -301,7 +470,7 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		//the operation local to global
 		tet.mul(derivedMatrix);
 		tet.mul(te);
-		
+
 		return tet;
 	}
 
@@ -329,7 +498,7 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
 		double e1 = matPs.getElement(0, 0);
 		double e2 = matPs.getElement(1, 1);
-		
+
 		//if (!(Math.abs(strainsEigenvalues.getElement(0)) < 0.0000000000001) && !(Math.abs(strainsEigenvalues.getElement(1)) < 0.00000000001)) {
 		double e1l = 0.0;
 		if (Math.abs(strainsEigenvalues.getElement(0)) > 0.000000000001) {
@@ -360,15 +529,27 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		temp.transpose();
 		temp.add(derivedMatrix);
 		temp.scale(0.5);
-		
+
 		return temp;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(am.getNumberOfInternalVariables()));
 		previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables()));
+
+		previous.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1, new Double(0.0));
+		previous.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2, new Double(0.0));
+
+		previous.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1, new Double(0.0));
+		previous.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2, new Double(0.0));
+
+		previous.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1, new Double(0.0));
+		previous.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_2, new Double(0.0));
+
+		previous.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1, new Double(0.0));
+		previous.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2, new Double(0.0));
 
 		IMatrix e1 = new IMatrix(3, 3);
 		e1.setZero();
@@ -380,6 +561,18 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
 		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, mat.getPs(e1));
 		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, mat.getPs(e1));
+
+		cv.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1, new Double(0.0));
+		cv.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2, new Double(0.0));
+
+		cv.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1, new Double(0.0));
+		cv.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2, new Double(0.0));
+
+		cv.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1, new Double(0.0));
+		cv.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_2, new Double(0.0));
+
+		cv.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1, new Double(0.0));
+		cv.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2, new Double(0.0));
 	}
 
 	/** {@inheritDoc} */
@@ -389,6 +582,18 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX));
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CS, cv.get(SmearedCrackingConstitutiveModel.MAT_CS));
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CT, cv.get(SmearedCrackingConstitutiveModel.MAT_CT));
+
+		previous.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1, cv.get(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_1));
+		previous.put(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2, cv.get(SmearedCrackingConstitutiveModel.MAX_STRAIN_EIGENVALUE_2));
+
+		previous.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1, cv.get(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_1));
+		previous.put(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2, cv.get(SmearedCrackingConstitutiveModel.MIN_STRAIN_EIGENVALUE_2));
+
+		previous.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1, cv.get(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_1));
+		previous.put(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_2, cv.get(SmearedCrackingConstitutiveModel.MAX_STRESS_EIGENVALUE_2));
+
+		previous.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1, cv.get(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_1));
+		previous.put(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2, cv.get(SmearedCrackingConstitutiveModel.MIN_STRESS_EIGENVALUE_2));
 	}
 
 }

@@ -55,20 +55,18 @@ public class GeneralSettingsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		GeneralSettingsDialog dlg = new GeneralSettingsDialog(this.vs, parent);
 		dlg.setDesktop((InsaneInterface) this.parent.getOwner());
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 		
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	
 	}

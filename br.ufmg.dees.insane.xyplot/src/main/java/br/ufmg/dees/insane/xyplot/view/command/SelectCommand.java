@@ -63,7 +63,7 @@ public class SelectCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		try {
 			Point p = parent.getView().getDrawingArea().getViewPoint();
@@ -77,12 +77,12 @@ public class SelectCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	}
 

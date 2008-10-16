@@ -60,7 +60,7 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	}  
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getPredictor() {
 		if (q == 1) {
 			IVector xp = this.step.getDxp();
@@ -87,7 +87,7 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	}	
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getCorrector() throws Exception {
 		IVector unbalancedX = this.step.getDxq();
 		IVector xp = this.step.getDxp();
@@ -101,31 +101,31 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getLambda() {
 		return lambda;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Step getStep() {
 		return step;
 	}

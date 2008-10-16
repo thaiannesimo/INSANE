@@ -177,7 +177,7 @@ public class DiagramsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void draw(Graphics2D g) {
 		diagramDraw(g);
 	}
@@ -197,7 +197,7 @@ public class DiagramsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void select(Point p) {
 		
 		
@@ -217,40 +217,40 @@ public class DiagramsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabel() {
 		return DiagramsComposer.DIAGRAM_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return diagramVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setVisualizable(Visualizable visualizable) {
 		this.diagramVisualizable = (DiagramVisualizable) visualizable;
 

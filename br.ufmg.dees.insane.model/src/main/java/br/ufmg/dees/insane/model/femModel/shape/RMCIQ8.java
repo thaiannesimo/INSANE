@@ -49,7 +49,7 @@ public class RMCIQ8 extends Q8 implements Colocation, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public IMatrix getAPT(double[] g, IMatrix cN) {
 		IMatrix apt = new IMatrix(2, 20);
 		apt.setZero();
@@ -85,7 +85,7 @@ public class RMCIQ8 extends Q8 implements Colocation, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public IMatrix samplingPoints() {
 		IMatrix sp = new IMatrix(10, 2);
 		sp.setZero();

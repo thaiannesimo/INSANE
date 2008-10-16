@@ -79,7 +79,7 @@ public class EdgesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public synchronized void compose() {
 		if (meshVisualizable.isMeshOnOff()) {
 			if (((PostpController) view.getController()).getVisibleEdgesList().size() == 0) {
@@ -119,7 +119,7 @@ public class EdgesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public synchronized void draw(Graphics2D g) {
 		if (this.edgeVisualizable.isOn()) {
 			Draw draw;
@@ -136,48 +136,48 @@ public class EdgesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabel() {
 		return EdgesComposer.EDGES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return edgeVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setVisualizable(Visualizable visualizable) {
 		this.edgeVisualizable = (EdgeVisualizable) visualizable;
 

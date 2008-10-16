@@ -59,7 +59,6 @@ public class ElementsSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		this.state = (PostpViewState) (parent.getView().getViewState());
 		this.state.getFaceVisualizable().setSelectable(true);
@@ -76,13 +75,11 @@ public class ElementsSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	
 	}

@@ -57,7 +57,6 @@ public class GaussSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 //		Color c = new Color(238, 238, 238);
 //		this.state = (PostpViewState) (parent.getView().getViewState());
@@ -84,13 +83,11 @@ public class GaussSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 		
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 		
 	}

@@ -536,13 +536,13 @@ public class AxisComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void deSelectAll() {
 
 	}
@@ -556,13 +556,13 @@ public class AxisComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Visualizable getVisualizable() {
 		return axisVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setVisualizable(Visualizable visualizable) {
 		this.axisVisualizable = (AxisVisualizable) visualizable;
 

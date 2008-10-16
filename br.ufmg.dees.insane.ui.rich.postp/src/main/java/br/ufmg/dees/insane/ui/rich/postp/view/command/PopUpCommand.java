@@ -63,19 +63,16 @@ public class PopUpCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	
 	}

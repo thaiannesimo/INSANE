@@ -1,0 +1,107 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.crossSection.model;
+
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * @author Débora Cordeiro
+ * @since 2008
+ */
+public class RectangularCrossSectionGeometricModel extends CrossSectionGeometricModel {
+	//height
+	private double h; 
+	//base
+	private double b; 
+	
+	
+	public RectangularCrossSectionGeometricModel() {
+		this.setDegeneration(new PrescribedDegeneration());
+	}
+	
+	public RectangularCrossSectionGeometricModel(double b, double h) {
+		this.b = b;
+		this.h = h;
+		computePoints();
+	}
+	
+	public void computePoints() {
+		
+		// Generates the points
+		IPoint3d p0 = new IPoint3d(-b/2,-h/2,0);
+		IPoint3d p1 = new IPoint3d(b/2,-h/2,0);
+		IPoint3d p2 = new IPoint3d(b/2,h/2,0);
+		IPoint3d p3 = new IPoint3d(-b/2,h/2,0);
+	
+		//Adds points to list
+		this.getPointList().add(p0);
+		this.getPointList().add(p1);
+		this.getPointList().add(p2);
+		this.getPointList().add(p3);
+		
+		
+	
+	}
+
+	public PrescribedDegeneration calculateProperties() {
+		((PrescribedDegeneration) this.getDegeneration()).setArea(b * h);
+		((PrescribedDegeneration) this.getDegeneration()).setIx((1 / 12) * b * Math.pow(h, 3));
+		((PrescribedDegeneration) this.getDegeneration()).setIy((1 / 12) * Math.pow(b, 3) * h);
+		((PrescribedDegeneration) this.getDegeneration()).setIz((1 / 12) * b * h * (b * b + h * h));
+		return ((PrescribedDegeneration) this.getDegeneration());
+	}
+
+	/**
+	 * @return the h
+	 */
+	public double getH() {
+		return h;
+	}
+
+	/**
+	 * @param h the h to set
+	 */
+	public void setH(double h) {
+		this.h = h;
+	}
+
+	/**
+	 * @return the b
+	 */
+	public double getB() {
+		return b;
+	}
+
+	/**
+	 * @param b the b to set
+	 */
+	public void setB(double b) {
+		this.b = b;
+	}
+
+	
+}

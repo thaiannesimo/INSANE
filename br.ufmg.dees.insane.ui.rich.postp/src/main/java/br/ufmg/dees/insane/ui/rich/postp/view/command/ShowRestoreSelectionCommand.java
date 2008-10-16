@@ -61,7 +61,7 @@ public class ShowRestoreSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		state = (PostpViewState) parent.getView().getViewState();
 		state.getVertexVisualizable().setInvisibleList(new ArrayList<Object>());
@@ -77,13 +77,13 @@ public class ShowRestoreSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 
 	}

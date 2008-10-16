@@ -96,7 +96,7 @@ public class ReaderFemXMLPersistence implements Persistence, Observer {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void fillInsaneFromFile(String file) {
 
 		//Creating and configuring the SAXParser
@@ -597,7 +597,7 @@ public class ReaderFemXMLPersistence implements Persistence, Observer {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void update(Observable arg0, Object arg) {
 		String label = stepPostp.getLabel();
 		try {

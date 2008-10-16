@@ -65,7 +65,7 @@ public class ShowSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		state = (PostpViewState) parent.getView().getViewState();
 		ArrayList<Object> selections = parent.getView().getController().getSelection();
@@ -113,13 +113,13 @@ public class ShowSelectionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 
 	}

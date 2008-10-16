@@ -64,7 +64,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setDefault() {
 		color = Color.WHITE;
 		label = "";
@@ -81,97 +81,97 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Color getColor() {
 		return color;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setColor(Color color) {
 		this.color = color;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabel() {
 		return label;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLabel(String label) {
 		this.label = label;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Color getLabelColor() {
 		return labelColor;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLabelColor(Color labelColor) {
 		this.labelColor = labelColor;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public String getLabelFontType() {
 		return labelFontType;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLabelFontType(String labelFontType) {
 		this.labelFontType = labelFontType;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public int getLabelSize() {
 		return labelSize;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLabelSize(int labelSize) {
 		this.labelSize = labelSize;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public byte getLabelStyle() {
 		return labelStyle;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLabelStyle(byte labelStyle) {
 		this.labelStyle = labelStyle;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean isLabelOn() {
 		return isLabelOn;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLabelOn(boolean isLabelOn) {
 		this.isLabelOn = isLabelOn;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean isOn() {
 		return isOn;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setIsOn(boolean isOn) {
 		this.isOn = isOn;
 	}

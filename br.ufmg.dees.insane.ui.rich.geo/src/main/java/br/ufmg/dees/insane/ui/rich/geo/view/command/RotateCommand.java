@@ -330,7 +330,7 @@ public class RotateCommand implements Command, Cloneable {
 //  ****************************************************************************    
     
     /** Clone this command. */
-	@Override
+	
 	public Object clone() {
         try {
         	RotateCommand cmd = (RotateCommand)super.clone();

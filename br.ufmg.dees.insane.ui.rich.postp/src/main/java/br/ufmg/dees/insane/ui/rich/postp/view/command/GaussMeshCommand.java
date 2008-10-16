@@ -48,7 +48,6 @@ public class GaussMeshCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		if (((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().isMeshOn()) {
 			((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().setMeshOn(false);
@@ -63,13 +62,11 @@ public class GaussMeshCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 		
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 

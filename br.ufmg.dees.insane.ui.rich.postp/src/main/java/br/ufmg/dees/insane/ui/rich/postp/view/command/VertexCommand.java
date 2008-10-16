@@ -48,7 +48,7 @@ public class VertexCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		if (((PostpViewState) parent.getView().getViewState()).getVertexVisualizable().isOn()) {
 			((PostpViewState) parent.getView().getViewState()).getVertexVisualizable().setIsOn(false);
@@ -62,13 +62,13 @@ public class VertexCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	
 	}

@@ -1,0 +1,227 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.crossSection.view.dialog;
+
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+ 
+/**This is the dialog box for the DrawPolygonCommand. 
+* @author Débora Cordeiro
+* @since 2008
+*/
+public class DrawPolygonDialog extends JDialog {
+	
+	//Variables declaration
+	
+	//fields
+	private DecimalField fieldForX;
+	private DecimalField fieldForY;
+	private DecimalField fieldForZ;
+	//labels
+	private JLabel labelX;
+	private JLabel labelY;
+	private JLabel labelZ;
+	//buttons
+	private JButton addPointButton;
+	private JButton okButton;
+	private JButton cancelButton;
+	
+	private JPanel panel;
+	private InternalInterfaceCrossSection intFrame;
+	private CrossSectionViewState state;
+	
+	private ArrayList<IPoint3d> pointList= new ArrayList<IPoint3d>();
+
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the parent
+	 * @param modal the modal
+	 */
+	public DrawPolygonDialog(InternalInterfaceCrossSection parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.state = (CrossSectionViewState) this.intFrame.getViewGL().getViewStateJOGL();
+		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		initComponents();
+	}
+	
+	private void initComponents() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+		
+		this.setSize(new Dimension(250, 190));
+		this.setPreferredSize(new Dimension(250, 190));
+		this.setMaximumSize(new Dimension(250, 190));
+		this.setMinimumSize(new Dimension(250, 190));
+
+		this.setResizable(false);
+		this.setTitle("Draw Polygon Dialog");
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+	
+		getContentPane().setLayout(null);
+		
+		panel = new JPanel();
+		panel.setLayout(null);
+		panel.setBorder(BorderFactory.createTitledBorder(null,"Point's Coordinates",
+				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBounds(5, 5, 100, 115);
+		getContentPane().add(panel);
+		
+		//labels
+		// x
+		labelX = new JLabel();
+		labelX.setText("X");
+		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelX);
+		labelX.setBounds(10, 20, 20, 25);
+		// y
+		labelY = new JLabel();
+		labelY.setText("Y");
+		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelY);
+		labelY.setBounds(10, 50, 20, 25);
+		// z
+		labelZ = new JLabel();
+		labelZ.setText("Z");
+		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelZ);
+		labelZ.setBounds(10, 80, 20, 25);
+		
+		//fields
+		fieldForX = new DecimalField();
+		fieldForX.setText("0.0");
+		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(fieldForX);
+		fieldForX.setBounds(30, 20, 50, 25);
+		
+		fieldForY = new DecimalField();
+		fieldForY.setText("0.0");
+		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(fieldForY);
+		fieldForY.setBounds(30, 50, 50, 25);
+		
+		fieldForZ = new DecimalField();
+		fieldForZ.setText("0.0");
+		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(fieldForZ);
+		fieldForZ.setBounds(30, 80, 50, 25);
+		
+		// addPoint button
+        addPointButton = new JButton();
+		
+        addPointButton.setText("Add Point");
+        addPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(addPointButton);
+		addPointButton.setBounds(15, 125, 80, 25);
+		addPointButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+
+				IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()),Double.parseDouble(fieldForY.getText()),
+						     Double.parseDouble(fieldForY.getText()));
+				pointList.add(p);
+				
+				System.out.println("I add points!");
+				System.out.println("X: "+p.getX()+" Y: "+p.getY()+" Z: "+p.getZ());
+				fieldForX.setText("0.0");
+			    fieldForY.setText("0.0");
+				fieldForZ.setText("0.0");
+				fieldForX.repaint();
+
+							
+			}
+		});
+		
+		// OK button
+		okButton = new JButton();
+		
+		okButton.setText("OK");
+		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(okButton);
+		okButton.setBounds(125, 40, 80, 25);
+		okButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				
+			GenericPolygonCrossSectionGeometricModel CS = new GenericPolygonCrossSectionGeometricModel();
+			CS.setPointList(pointList);
+			((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).setCrossSection(CS);
+		   	((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).fit();
+			((CrossSectionController)intFrame.getViewGL().getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
+			intFrame.getViewGL().getDrawingAreaJOGL().recompose();
+			
+			System.out.println(" I draw polygons!");
+			
+			close();
+				
+			}
+		});
+		
+		// Cancel button
+        cancelButton = new JButton();
+		cancelButton.setText("Cancel");
+		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(cancelButton);
+		cancelButton.setBounds(125, 80, 80, 25);
+		cancelButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close();
+			}
+		});
+				
+	}//end of initComponents
+	
+	/**
+	 * The method disposes this dialog.
+	 */
+	private void close() {
+		this.dispose();
+	}
+	
+}

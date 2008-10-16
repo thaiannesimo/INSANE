@@ -54,7 +54,6 @@ public class SelectClearCommand implements Command {
     }
 	
     /** {@inheritDoc} */
-	@Override
     public void execute() {
     	parent.getView().getController().deSelectAll();
     	parent.getView().getDrawingArea().repaint();
@@ -72,13 +71,11 @@ public class SelectClearCommand implements Command {
     }
     
     /** {@inheritDoc} */
-	@Override
     public void undo() {
 
     }
 	
     /** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 

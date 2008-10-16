@@ -53,7 +53,7 @@ public class LoadSolverCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		SolverInterface dlg = new SolverInterface(intFrame.getOwner());
 		dlg.setVisible(true);
@@ -61,13 +61,13 @@ public class LoadSolverCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 
 	}

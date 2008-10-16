@@ -74,6 +74,8 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	private static JToolBar solverBar = new JToolBar();
 	private static CmdButton loadSolverButton = new CmdButton();
 	private static CmdButton openLearnButton = new CmdButton();
+	private String currentPath; 
+	
 	
 	/**
 	 * Constructor method.
@@ -277,6 +279,20 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		openLearnButton.setToolTipText(bundle.getString("uiOpenLearn"));
 		loadSolverButton.setToolTipText(bundle.getString("uiLoadSolver"));
 		
+	}
+
+	/**The method return the getCurrentPath.
+	 * @return the currentPath
+	 */
+	public String getCurrentPath() {
+		return currentPath;
+	}
+
+	/**The method sets the String.
+	 * @param currentPath the currentPath to set
+	 */
+	public void setCurrentPath(String currentPath) {
+		this.currentPath = currentPath;
 	}
 	
 }

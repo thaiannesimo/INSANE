@@ -16,7 +16,7 @@
 	<module>br.ufmg.dees.insane.continuousPointModel</module>
 	<module>br.ufmg.dees.insane.draw</module>
 	<module>br.ufmg.dees.insane.geometry</module>
-	<!--<module>br.ufmg.dees.insane.help</module>-->
+	<module>br.ufmg.dees.insane.help</module>
 	<module>br.ufmg.dees.insane.images</module>
 	<module>br.ufmg.dees.insane.langPack</module>
 	<module>br.ufmg.dees.insane.materialMedia</module>
@@ -34,10 +34,13 @@
 	<module>br.ufmg.dees.insane.ui.rich.mesh</module>
 	<module>br.ufmg.dees.insane.ui.rich.geo</module>
 	<module>br.ufmg.dees.insane.ui.rich.postp</module>
-	<!-- <module>br.ufmg.dees.insane.ui.web</module>-->
+	<module>br.ufmg.dees.insane.ui.web</module>
 	<module>br.ufmg.dees.insane.util</module>
 	<module>br.ufmg.dees.insane.webServiceClient</module>
 	<module>br.ufmg.dees.insane.xyplot</module>
+	<module>br.ufmg.dees.insane.drawingAreaJOGL</module>
+	<module>br.ufmg.dees.insane.drawJOGL</module>
+	<module>br.ufmg.dees.insane.ui.rich.crossSection</module>
   </modules>
   
   <!-- Build properties -->
@@ -197,7 +200,7 @@
     	<id>agilejava</id>
     	<name>AgileJava</name>
     	<url>http://agilejava.com/maven</url>
-  	</repository>
+    </repository>
   </repositories>
 
   <!-- Plugin repositories -->

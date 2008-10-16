@@ -1752,11 +1752,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.BTH , Double.parseDouble(text));
 						}
 						
-						// Read "<LengthTension ...>"
+						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.E2, Double.parseDouble(text));
+						}
+						
+						// Read "<Kc ...>" used in materials FMBMCarreira
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KC"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.KC , Double.parseDouble(text));
+						}
+						
+						// Read "<Kt ...>" used in materials FMBMCarreira
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KT"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.KT , Double.parseDouble(text));
 						}
 						
 						model.add(mat);

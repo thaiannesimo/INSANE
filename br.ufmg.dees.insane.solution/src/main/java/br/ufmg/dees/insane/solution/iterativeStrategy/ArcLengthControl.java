@@ -60,7 +60,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getPredictor() throws Exception {
 		incXinicial = new IVector(this.step.getAssembler().getSizeOfXu());
 		incX = new IVector(this.step.getAssembler().getSizeOfXu());
@@ -95,31 +95,31 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public double getLambda() {
 		return lambda;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public Step getStep() {
 		return step;
 	}

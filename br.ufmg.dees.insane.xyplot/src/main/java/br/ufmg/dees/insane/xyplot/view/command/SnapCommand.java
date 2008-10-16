@@ -47,7 +47,7 @@ public class SnapCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		if (parent.getView().getViewState().isSnapOn()) {
 			parent.getView().getViewState().setSnap(false);
@@ -61,12 +61,12 @@ public class SnapCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	}
 

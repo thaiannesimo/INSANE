@@ -47,21 +47,21 @@ public class SelectAllCommand implements Command {
     }
     
 	/** {@inheritDoc} */
-	@Override
+	
     public void execute() {
         parent.getView().getController().selectAll();
         parent.getView().getDrawingArea().repaint();
     }
 
 	/** {@inheritDoc} */
-	@Override
+	
     public void undo() {
         parent.getView().getController().deSelectAll();
         parent.getView().getDrawingArea().repaint();
     }
 
 	/** {@inheritDoc} */
-	@Override
+	
     public void redo() {
 		this.execute();
     }

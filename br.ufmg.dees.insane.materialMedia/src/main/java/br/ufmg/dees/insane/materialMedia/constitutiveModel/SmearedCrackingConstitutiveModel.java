@@ -56,6 +56,15 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	/** The strain eigenvalues matrix.*/
 	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
 	
+	public static final String MAX_STRAIN_EIGENVALUE_1 = "MAX_STRAIN_EIGENVALUE_1";
+	public static final String MAX_STRAIN_EIGENVALUE_2 = "MAX_STRAIN_EIGENVALUE_2";
+	public static final String MIN_STRAIN_EIGENVALUE_1 = "MIN_STRAIN_EIGENVALUE_1";
+	public static final String MIN_STRAIN_EIGENVALUE_2 = "MIN_STRAIN_EIGENVALUE_2";
+	public static final String MAX_STRESS_EIGENVALUE_1 = "MAX_STRESS_EIGENVALUE_1";
+	public static final String MAX_STRESS_EIGENVALUE_2 = "MAX_STRESS_EIGENVALUE_2";
+	public static final String MIN_STRESS_EIGENVALUE_1 = "MIN_STRESS_EIGENVALUE_1";
+	public static final String MIN_STRESS_EIGENVALUE_2 = "MIN_STRESS_EIGENVALUE_2";
+	
 	/** The strains matrix.*/
 	public static final String STRAINS = "STRAINS";
 	
@@ -67,6 +76,8 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	
 	/** The tangent material properties.*/
 	public static final String MAT_CT = "MAT_CT";
+	
+	public static final double ZERO = 0.00000001;
 
 	/** The variable is set to true if the crack appear during the process.*/
 	private boolean isCracked = false;

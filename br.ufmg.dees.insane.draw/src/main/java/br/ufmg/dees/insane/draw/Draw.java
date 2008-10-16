@@ -313,25 +313,25 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean isSelected() {
 		return selected;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setSelected(boolean sel) {
 		selected = sel;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public boolean isSelectable() {
 		return selectable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void setSelectable(boolean sel) {
 		selectable = sel;
 	}

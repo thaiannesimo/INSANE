@@ -48,19 +48,19 @@ public class CaptionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void execute() {
 		CaptionSettingsDialog dlg = new CaptionSettingsDialog(parent, parent.getView().getViewState());
 		dlg.showDialog();
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
+	
 	public void redo() {
 	}
 

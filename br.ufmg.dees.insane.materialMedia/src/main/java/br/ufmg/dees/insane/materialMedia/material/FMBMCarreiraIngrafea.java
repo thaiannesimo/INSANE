@@ -59,7 +59,6 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		this.label = "FMBMCarreiraIngrafea";
 		this.materialValues = new HashMap<String, Double>(6, 1);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.POISSON, 0.2);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, 0.05);
 	}
 
 	/**
@@ -78,7 +77,7 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
 		this.setMaterialValues(Material.POISSON, ni);
-	}	
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -95,7 +94,7 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
-		return  getPs();
+		return getPs();
 	}
 
 	/** {@inheritDoc} */
@@ -110,25 +109,28 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
+		double g0 = e0 / (2.0 * (1.0 + v));
 
-//		if (this.isC12()) {
-//			g12 = this.getG12TCS();
-//		} else {
-//			this.setG12TCS(g12);
-//		}
-//
-//		if (this.isC13()) {
-//			g13 = this.getG13TCS();
-//		} else {
-//			this.setG13TCS(g13);
-//		}
-//
-//		if (this.isC23()) {
-//			g23 = this.getG23TCS();
-//		} else {
-//			this.setG23TCS(g23);
-//		}
-		
+		double beta;
+		if (this.getMaterialValues(FractureMechanicsBasedMaterials.BTH) != null) {
+			beta = this.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
+		} else {
+			beta = 0.02;
+		}
+
+		if (Math.abs(g12) < beta * g0) {
+			g12 = beta * g0;
+			this.setC12(true);
+		}
+		if (Math.abs(g13) < beta * g0) {
+			g13 = beta * g0;
+			this.setC13(true);
+		}
+		if (Math.abs(g23) < beta * g0) {
+			g23 = beta * g0;
+			this.setC23(true);
+		}
+
 		pt.setElement(0, 0, e1);
 		pt.setElement(0, 1, v);
 		pt.setElement(0, 2, v);
@@ -141,7 +143,7 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		pt.setElement(3, 3, g12);
 		pt.setElement(4, 4, g13);
 		pt.setElement(5, 5, g23);
-		
+
 		return pt;
 	}
 
@@ -158,9 +160,15 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
 		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double k = (h * ft) / gf;
-		double kc = 1.0 / (1.0 - (fc / (e0 * ec)));
 		double x = 0.0;
 		double et = ft / e0;
+
+		double kc;
+		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
+			kc = 1.0 / (1.0 - (fc / (e0 * ec)));
+		} else {
+			kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
+		}
 		
 		//Ingrafea
 		if (e11 > 0.0) {
@@ -170,22 +178,22 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 			if (e11 >= ft / e0) {
 				x = -k * ft * Math.exp(-k * (e11 - et));
 			}
-		} 
-		
+		}
+
 		// Carreira
 		if (e11 < 0) {
 			x = ((fc * kc) / (ec * (kc - 1.0 + kc * Math.pow(-e11 / ec, kc)))) - ((-e11 * fc * Math.pow(kc, 3) * Math.pow(-e11 / ec, kc - 1.0)) / (Math.pow(ec, 2) * Math.pow(kc - 1.0 + kc * Math.pow(-e11 / ec, kc), 2)));
 			//x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0)) + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
 		}
-		
+
 		if (Math.abs(e11) < ZERO) {
 			x = e0;
 		}
-		
+
 		if (Math.abs(x) < ZERO) {
 			x = ZERO;
 		}
-		
+
 		return x;
 	}
 
@@ -201,7 +209,7 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
-		
+
 		ps.setElement(0, 0, e1);
 		ps.setElement(0, 1, v);
 		ps.setElement(0, 2, v);
@@ -214,7 +222,7 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		ps.setElement(3, 3, g12);
 		ps.setElement(4, 4, g13);
 		ps.setElement(5, 5, g23);
-		
+
 		return ps;
 	}
 
@@ -227,12 +235,18 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		double e3 = getPs(e.getElement(2, 2));
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double v = this.getMaterialValues(FractureMechanicsBasedMaterials.POISSON).doubleValue();
-		double g0 = e0 / (2.0 * (1.0 + v));
 		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
-		double beta = this.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
-		
+		double g0 = e0 / (2.0 * (1.0 + v));
+
+		double beta;
+		if (this.getMaterialValues(FractureMechanicsBasedMaterials.BTH) != null) {
+			beta = this.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
+		} else {
+			beta = 0.02;
+		}
+
 		if (Math.abs(g12) < beta * g0) {
 			g12 = beta * g0;
 			this.setC12(true);
@@ -258,7 +272,7 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		ps.setElement(3, 3, g12);
 		ps.setElement(4, 4, g13);
 		ps.setElement(5, 5, g23);
-		
+
 		return ps;
 	}
 
@@ -274,10 +288,16 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
 		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-		double kc = 1.0 / (1.0 - (fc / (e0 * ec)));
 		double k = (h * ft) / gf;
 		double x = 0.0;
 		double et = ft / e0;
+
+		double kc;
+		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
+			kc = 1.0 / (1.0 - (fc / (e0 * ec)));
+		} else {
+			kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
+		}
 		
 		//tension law Ingrafea
 		if (e11 > 0.0) {
@@ -287,21 +307,21 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 			if (e11 >= ft / e0) {
 				x = (ft * Math.exp(-k * (e11 - et))) / e11;
 			}
-		} 
+		}
 
 		//Carreira
 		if (e11 < 0.0) {
 			x = ((fc * kc * (-e11 / ec)) / (kc - 1.0 + Math.pow((-e11 / ec), kc))) / -e11;
 		}
-		
+
 		if (Math.abs(e11) < ZERO) {
 			x = e0;
 		}
-		
+
 		if (Math.abs(x) < ZERO) {
 			x = ZERO;
 		}
-		
+
 		return x;
 	}
 
@@ -323,7 +343,7 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		Double od = new Double(d);
 		materialValues.put(key, od);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public HashMap<String, Double> getMaterialValues() {
@@ -337,5 +357,5 @@ public class FMBMCarreiraIngrafea extends FractureMechanicsBasedMaterials implem
 		constModels.add(new SmearedCrackingConstitutiveModel());
 		return constModels;
 	}
-	
+
 }

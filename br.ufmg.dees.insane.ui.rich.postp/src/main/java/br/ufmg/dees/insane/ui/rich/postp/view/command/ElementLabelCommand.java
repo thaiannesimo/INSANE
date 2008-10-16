@@ -47,7 +47,6 @@ public class ElementLabelCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		if (((PostpViewState) parent.getView().getViewState()).getFaceVisualizable().isLabelOn()) {
 			((PostpViewState) parent.getView().getViewState()).getFaceVisualizable().setLabelOn(false);
@@ -61,13 +60,11 @@ public class ElementLabelCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	
 	}

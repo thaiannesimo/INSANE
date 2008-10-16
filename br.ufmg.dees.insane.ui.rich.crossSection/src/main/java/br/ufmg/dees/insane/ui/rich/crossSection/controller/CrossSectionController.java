@@ -1,0 +1,416 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.crossSection.controller;
+
+import java.awt.Point;
+import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+
+import javax.media.opengl.GL;
+import javax.media.opengl.GLAutoDrawable;
+
+import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * The controller for this application.
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since April 2008
+ */
+
+public class CrossSectionController extends ControllerJOGL {
+
+	private CrossSectionView view;
+
+	private CrossSectionGeometricModel model;
+
+	private PolygonComposer polygonComposer;
+
+	GLAutoDrawable drawable;
+
+	private NumberFormat numberFormat;
+
+	/**
+	 * The constructor method xyplot_controller, inicializes xymodel
+	 * @param model a model
+	 * @see XYPlotInterface
+	 */
+	public CrossSectionController() {
+		setUpFormat();
+	}
+
+	/**
+	 * The constructor method EquationsController, inicializes IView 
+	 * @param vs a IView
+	 * @see Interface
+	 */
+	public CrossSectionController(CrossSectionView vs) {
+		this.view = vs;
+		setUpFormat();
+
+	}
+
+	public synchronized void init() {
+		this.clearComposers();
+
+		polygonComposer = new PolygonComposer(view, model);
+		this.getComposers().add(polygonComposer);
+	}
+
+	public void setModel() {
+
+	}
+
+	/**
+	 * The method set LearnView 
+	 * @param newView a new LearnView 
+	 */
+	public IViewJOGL getView() {
+		return this.view;
+	}
+
+	/**
+	 * The method get LearnView 
+	 * @param newView a new LearnView 
+	 */
+	public void setView(CrossSectionView newView) {
+		this.view = newView;
+	}
+
+	public void add(Object arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	private void setUpFormat() {
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(10);
+	}
+
+	public void compose() {
+
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.compose();
+			}
+		}
+
+	}//end of compose
+
+	public boolean contains(Point2D arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	public void display(GLAutoDrawable drawable) {
+		this.drawable = drawable;
+		GL gl = drawable.getGL();
+
+		/* clear all pixels  */
+		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
+		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
+		gl.glDepthFunc(GL.GL_LEQUAL);
+		gl.glEnable(GL.GL_DEPTH_TEST);
+
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.display(drawable);
+			}
+		}
+
+		if ( this.view.getViewStateJOGL().isLimitsHasChanged()) {
+			this.view.getViewStateJOGL().setLimitsHasChanged(false);
+			double dimX = this.view.getViewStateJOGL().getLimits()[3];
+			double dimY = this.view.getViewStateJOGL().getLimits()[4];
+			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
+
+			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
+			//this.setlimits(gl, dimX,dimY, dimZ);
+			this.view.getDrawingAreaJOGL().init(drawable);
+
+		}
+		gl.glBegin(GL.GL_POINTS);
+        gl.glColor3f(1.0f,1.0f,1.0f);
+        gl.glVertex3d(0.0, 0.0, 0.0);
+        gl.glEnd();
+        
+		/* clear the modeling stack matrix */
+		//  gl.glLoadIdentity();
+		//	    gl.glRotatef(20, 0, 0, 1);
+		//	    gl.glRotatef(45, 1, 0, 1);
+		//	    gl.glRotatef(20, 0, 1, 1);
+
+	}
+//para q serve?
+	private void setlimits(GL gl, double xDim, double yDim, double zDim) {
+		double xMin = 0.0;
+		double xMax = 0.0;
+		double yMin = 0.0;
+		double yMax = 0.0;
+		double zMin = 0.0;
+		double zMax = 0.0;
+
+		if (xDim / 2 > yDim / 2) {
+			xMin = -xDim / 2;
+			xMax = xDim / 2;
+			yMin = -xDim / 2;
+			yMax = xDim / 2;
+			zMin = -zDim / 2;
+			zMax = zDim / 2;
+			this.view.getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, xDim, xDim));
+		} else {
+			xMin = -yDim / 2;
+			xMax = yDim / 2;
+			yMin = -yDim / 2;
+			yMax = yDim / 2;
+			zMin = -zDim / 2;
+			zMax = zDim / 2;
+			this.view.getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, yDim, yDim));
+		}
+
+		int w = this.view.getDrawingAreaJOGL().getBounds().width;
+		int h = this.view.getDrawingAreaJOGL().getBounds().height;
+		if (w <= h) {
+			gl.glOrtho(xMin, xMax, yMin * h / w, yMax * h / w, zMin, zMax);
+			System.out.println("Passou Ortho");
+			System.out.println("1 - " + "xMin: " + xMin + " xMax: " + xMax);
+			System.out.println("1 - " + "yMin: " + yMin + " yMax: " + yMax);
+
+		} else {
+			gl.glOrtho(xMin * w / h, xMax * w / h, yMin, yMax, zMin, zMax);
+
+			System.out.println("Passou Ortho");
+			//System.out.println(intFrame.getViewGL().getDrawingAreaJOGL().recompose(); "2 - " + "xMin: " + xMin + " xMax: " + xMax);
+			System.out.println("2 - " + "yMin: " + yMin + " yMax: " + yMax);
+		}
+	}
+	
+	public void fit() {
+		    
+			double maxX = calculeMaxX(model.getPointList());
+			double minX = calculeMinX(model.getPointList());
+			double maxY = calculeMaxY(model.getPointList());
+			double minY = calculeMinY(model.getPointList());
+			
+
+			//sets the appropriate scale
+			double limX = 1.05*Math.abs(maxX - minX);
+			double limY = 1.05*Math.abs(maxY - minY);
+			double limZ = 50;
+			double oX = limX/ 2;
+			double oY = limY/ 2;
+			double oZ = 0.0;
+			
+			System.out.println("limX:" + limX + "limY:" + limY);
+			
+			this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+			this.view.getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);		
+			this.view.getViewStateJOGL().setLimitsHasChanged(true);
+			
+			System.out.println("FIT!!!!");
+		
+	}
+	
+		public double calculeMaxX(ArrayList<IPoint3d> pointList){
+			double maxX = pointList.get(0).getX();
+			for (int i = 0; i < pointList.size(); i++) {
+				
+				if (pointList.get(i).getX() >= maxX) {
+										
+				    maxX = pointList.get(i).getX();
+										
+				}//end of if
+			}// end of for
+			System.out.println("maxX:" + maxX );
+			return maxX;
+		}// end of cauculeMaxX
+		
+		public double calculeMaxY(ArrayList<IPoint3d> pointList){
+			double maxY = pointList.get(0).getY();
+			for (int i = 0; i < pointList.size(); i++) {
+				
+				if (pointList.get(i).getY() >= maxY) {
+										
+				    maxY = pointList.get(i).getY();
+										
+				}//end of if
+			}// end of for
+			System.out.println("maxY:" + maxY );
+			return maxY;
+		}// end of cauculeMaxY
+		
+		public double calculeMinX(ArrayList<IPoint3d> pointList){
+			double minX = pointList.get(0).getX();
+			for (int i = 0; i < pointList.size(); i++) {
+				
+				if (pointList.get(i).getX() <= minX) {
+										
+				    minX = pointList.get(i).getX();
+										
+				}//end of if
+			}// end of for
+			System.out.println("minX:" + minX );
+			return minX;
+		}// end of cauculeMinX
+		
+		public double calculeMinY(ArrayList<IPoint3d> pointList){
+			double minY = pointList.get(0).getY();
+			for (int i = 0; i < pointList.size(); i++) {
+				
+				if (pointList.get(i).getY() <= minY) {
+										
+				    minY = pointList.get(i).getY();
+										
+				}//end of if
+			}// end of for
+			System.out.println("minY:" + minY );
+			return minY;
+		}// end of cauculeMinY
+		
+	public synchronized Rectangle2D.Double findMinMax() {
+
+		return null;
+	}
+
+	public Object get(Point2D arg0) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public ArrayList getSelection() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public boolean isSelected() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	public Point pick(Point arg0) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void remove(Object arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void removeAll() {
+		// TODO Auto-generated method stub
+
+	}
+
+	public List removeSelection() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void select(Point2D p) {
+
+	}
+
+	public void selectAll() {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void setView(IViewJOGL view) {
+		this.view = (CrossSectionView) view;
+	}
+
+	public void select(Point p) {
+		// TODO Auto-generated method stub
+
+	}
+
+	/**
+	 * @return the crossSection
+	 */
+	public CrossSectionGeometricModel getCrossSection() {
+		return model;
+	}
+
+	/**
+	 * @param crossSection the crossSection to set
+	 */
+	public void setCrossSection(CrossSectionGeometricModel model) {
+		this.model = model;
+	}
+
+	/**
+	 * @return the polygonComposer
+	 */
+	public PolygonComposer getPolygonComposer() {
+		return polygonComposer;
+	}
+
+	/**
+	 * @param polygonComposer the polygonComposer to set
+	 */
+	public void setPolygonComposer(PolygonComposer polygonComposer) {
+		this.polygonComposer = polygonComposer;
+	}
+
+	/**
+	 * @return the drawable
+	 */
+	public GLAutoDrawable getDrawable() {
+		return drawable;
+	}
+
+	/**
+	 * @param drawable the drawable to set
+	 */
+	public void setDrawable(GLAutoDrawable drawable) {
+		this.drawable = drawable;
+	}
+}
