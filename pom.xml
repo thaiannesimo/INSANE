@@ -208,20 +208,13 @@
     <pluginRepository>
       <id>central</id>
       <name>Maven Plugin Repository</name>
-	  <url>http://repo1.maven.org/maven2</url>
-      <layout>default</layout>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-      <releases>
-        <updatePolicy>never</updatePolicy>
-      </releases>
+      <url>http://repo1.maven.org/maven2</url>
     </pluginRepository>
     <pluginRepository>
-    	<id>agilejava</id>
-    	<name>AgileJava</name>
-    	<url>http://agilejava.com/maven</url>
-  	</pluginRepository>
+       <id>insane-repo</id>
+       <name>Insane Maven2 Repository</name>
+       <url>http://www.insane.dees.ufmg.br/maven-repo</url>
+    </pluginRepository>
   </pluginRepositories>
   
   <!-- Other project properties-->
