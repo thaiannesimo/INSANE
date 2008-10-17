@@ -81,10 +81,12 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements
     protected boolean drawRect = false;
     protected IViewJOGL view;
     
-    // *****************************************************************************
-
-    /** The constructor method */
-    public PrintableGridCanvasJOGL(GLCapabilities caps,IViewJOGL view) {
+    /** The constructor method.
+     * @param caps caps.
+     * @param view view.
+     */
+	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
+    	//super(caps);
     	this.view = view;
     	this.addMouseListener(this);
         this.addMouseMotionListener(this);
@@ -98,20 +100,14 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements
         this.addMouseMotionListener(this);
     }
 
-    // *****************************************************************************
-
     public void setPrecision(int precision) {
         transform.setPrecision(precision);
         this.recompose();
     }
 
-    // *****************************************************************************
-
     public int getPrecision() {
         return transform.getPrecision();
     }
-
-    // *****************************************************************************
 
     /**
      * This method will be executed on any trasform change, it must be
@@ -119,8 +115,6 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements
      * new trasform.
      */
     public abstract void recompose();
-
-    // *****************************************************************************
 
     public void setZoom(Rectangle2D rec) {
 

@@ -39,6 +39,7 @@ import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -52,7 +53,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	private IViewJOGL view = new DiscreteCrossSectionView(this);
+	private IView view = new DiscreteCrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private JPanel drawArea = new JPanel();
 	private static JToolBar northtoolBar = new JToolBar();
@@ -83,13 +84,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(this.view.getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IViewJOGL)this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-		this.view.getControllerJOGL().init();
-		(this.view.getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		((IViewJOGL)this.view).getControllerJOGL().init();
+		(((IViewJOGL)this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 
 	}
 
@@ -107,15 +108,15 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(this.view.getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IViewJOGL)this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
-		((DiscreteCrossSectionController) this.view.getControllerJOGL()).setModel(model);
+		((DiscreteCrossSectionController) ((IViewJOGL)this.view).getControllerJOGL()).setModel(model);
 
 		//this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-		this.view.getControllerJOGL().init();
-		(this.view.getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		((IViewJOGL)this.view).getControllerJOGL().init();
+		(((IViewJOGL)this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 
 		this.model = model;
 	}
@@ -211,12 +212,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 	}
 
-	public IViewJOGL getViewGL() {
+	public IView getView() {
 		return view;
 	}
 
-	public void setViewGL(IViewJOGL viewGL) {
-		this.view = viewGL;
+	public void setView(IView view) {
+		this.view = view;
 	}
 
 	@Override

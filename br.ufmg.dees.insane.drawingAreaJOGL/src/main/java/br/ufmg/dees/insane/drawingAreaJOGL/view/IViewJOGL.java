@@ -57,6 +57,5 @@ public abstract class IViewJOGL extends IView {
 	public ViewState getViewState() {
 		return new ViewState();
 	}
-	
-	
-} 
+
+}
