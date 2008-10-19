@@ -11,8 +11,8 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 
 /**
- * @author roque TODO To change the template for this generated type comment go
- *         to Window - Preferences - Java - Code Style - Code Templates
+ * @author Samuel Penna, Roque Pitangueira.
+ * @since October 2008.
  */
 public abstract class IViewJOGL extends IView {
 
