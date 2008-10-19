@@ -33,6 +33,8 @@ package br.ufmg.dees.insane.util.scalarFunction;
  */
 public abstract class ScalarFunction implements java.io.Serializable {
 
+	private static final long serialVersionUID = 1L;
+
 	/** The label of this function. */
 	private String label;
 

@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
  */
 public abstract class MicromorphicMaterial extends Material {
 	
+	private static final long serialVersionUID = 1L;
+	
 	/* The keys for the Map. */
     /** Proportionality coefficient among strain and stress antisymmetric tensors.*/
 	public static final String ALPHA = "ALPHA";

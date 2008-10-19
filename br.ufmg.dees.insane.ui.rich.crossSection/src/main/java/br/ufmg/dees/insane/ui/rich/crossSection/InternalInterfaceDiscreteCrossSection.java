@@ -84,13 +84,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL)this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IViewJOGL)view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-		((IViewJOGL)this.view).getControllerJOGL().init();
-		(((IViewJOGL)this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		((IViewJOGL)view).getControllerJOGL().init();
+		(((IViewJOGL)view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 
 	}
 
@@ -108,15 +108,15 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL)this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IViewJOGL)view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
-		((DiscreteCrossSectionController) ((IViewJOGL)this.view).getControllerJOGL()).setModel(model);
+		((DiscreteCrossSectionController) ((IViewJOGL)view).getControllerJOGL()).setModel(model);
 
 		//this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-		((IViewJOGL)this.view).getControllerJOGL().init();
-		(((IViewJOGL)this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		((IViewJOGL)view).getControllerJOGL().init();
+		(((IViewJOGL)view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 
 		this.model = model;
 	}
@@ -216,8 +216,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		return view;
 	}
 
-	public void setView(IView view) {
-		this.view = view;
+	public void setView(IView viewGL) {
+		this.view = viewGL;
 	}
 
 	@Override

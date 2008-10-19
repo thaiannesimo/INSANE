@@ -51,6 +51,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class Element implements java.io.Serializable {
 
+	private static final long serialVersionUID = 1L;
+
 	/** The label of this Element. */
 	private String label;
 

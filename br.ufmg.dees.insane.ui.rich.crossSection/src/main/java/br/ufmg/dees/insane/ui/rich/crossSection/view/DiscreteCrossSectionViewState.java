@@ -47,9 +47,6 @@ public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Seri
 	     * The class constructor 
 	     */
 	    public DiscreteCrossSectionViewState() {   
-	        bgcolor = Color.BLACK;
-	        gridColor = Color.GRAY;
-	        setGridIncrements(0.5,0.5);
 	        setSnap(false);
 	        setGrid(false);
 	    }

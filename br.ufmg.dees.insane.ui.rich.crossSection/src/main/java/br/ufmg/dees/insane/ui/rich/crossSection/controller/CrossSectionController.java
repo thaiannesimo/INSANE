@@ -163,11 +163,12 @@ public class CrossSectionController extends ControllerJOGL {
 
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-			double dimX = this.view.getViewStateJOGL().getLimits()[3];
-			double dimY = this.view.getViewStateJOGL().getLimits()[4];
-			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-
-			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
+//			double dimX = this.view.getViewStateJOGL().getLimits()[3];
+//			double dimY = this.view.getViewStateJOGL().getLimits()[4];
+//			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
+			double[] limits =this.view.getViewStateJOGL().getLimits();
+			this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
+			//this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
 			//this.setlimits(gl, dimX,dimY, dimZ);
 			this.view.getDrawingAreaJOGL().init(drawable);
 
@@ -176,83 +177,54 @@ public class CrossSectionController extends ControllerJOGL {
 		gl.glColor3f(1.0f, 1.0f, 1.0f);
 		gl.glVertex3d(0.0, 0.0, 0.0);
 		gl.glEnd();
-
+	    gl.glFlush();
+		
 		/* clear the modeling stack matrix */
-		//  gl.glLoadIdentity();
-		//	    gl.glRotatef(20, 0, 0, 1);
-		//	    gl.glRotatef(45, 1, 0, 1);
-		//	    gl.glRotatef(20, 0, 1, 1);
-	}
-
-	//para q serve?
-	private void setlimits(GL gl, double xDim, double yDim, double zDim) {
-		double xMin = 0.0;
-		double xMax = 0.0;
-		double yMin = 0.0;
-		double yMax = 0.0;
-		double zMin = 0.0;
-		double zMax = 0.0;
-
-		if (xDim / 2 > yDim / 2) {
-			xMin = -xDim / 2;
-			xMax = xDim / 2;
-			yMin = -xDim / 2;
-			yMax = xDim / 2;
-			zMin = -zDim / 2;
-			zMax = zDim / 2;
-			this.view.getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, xDim, xDim));
-		} else {
-			xMin = -yDim / 2;
-			xMax = yDim / 2;
-			yMin = -yDim / 2;
-			yMax = yDim / 2;
-			zMin = -zDim / 2;
-			zMax = zDim / 2;
-			this.view.getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, yDim, yDim));
-		}
-
-		int w = this.view.getDrawingAreaJOGL().getBounds().width;
-		int h = this.view.getDrawingAreaJOGL().getBounds().height;
-		if (w <= h) {
-			gl.glOrtho(xMin, xMax, yMin * h / w, yMax * h / w, zMin, zMax);
-			System.out.println("Passou Ortho");
-			System.out.println("1 - " + "xMin: " + xMin + " xMax: " + xMax);
-			System.out.println("1 - " + "yMin: " + yMin + " yMax: " + yMax);
-
-		} else {
-			gl.glOrtho(xMin * w / h, xMax * w / h, yMin, yMax, zMin, zMax);
-
-			System.out.println("Passou Ortho");
-			//System.out.println(intFrame.getViewGL().getDrawingAreaJOGL().recompose(); "2 - " + "xMin: " + xMin + " xMax: " + xMax);
-			System.out.println("2 - " + "yMin: " + yMin + " yMax: " + yMax);
-		}
+//	    gl.glPushMatrix();
+//		        gl.glLoadIdentity();
+//			    gl.glRotatef(20, 0, 0, 1);
+//			    gl.glRotatef(45, 1, 0, 1);
+//			    gl.glRotatef(20, 0, 1, 1);
+//			    
+//			    gl.glBegin(GL.GL_LINE);
+//				gl.glColor3f(0.0f, 1.0f, 0.0f);
+//				gl.glVertex3d(0.0, 0.0, 0.0);
+//				gl.glVertex3d(0.0, 10.0, 0.0);
+//				gl.glEnd();
+//				
+//				gl.glBegin(GL.GL_LINE);
+//				gl.glColor3f(0.0f, 1.0f, 0.0f);
+//				gl.glVertex3d(0.0, 0.0, 0.0);
+//				gl.glVertex3d(10.0, 0.0, 0.0);
+//				gl.glEnd();
+//		gl.glPopMatrix();
+//		gl.glFlush();	    
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
-
 		double maxX = calculeMaxX(model.getPointList());
 		double minX = calculeMinX(model.getPointList());
 		double maxY = calculeMaxY(model.getPointList());
 		double minY = calculeMinY(model.getPointList());
-
+		
 		//sets the appropriate scale
-		double limX = 1.05 * Math.abs(maxX - minX);
-		double limY = 1.05 * Math.abs(maxY - minY);
+		double limX = Math.abs(maxX - minX);
+		double limY = Math.abs(maxY - minY);
 		double limZ = 50;
-		double oX = limX / 2;
-		double oY = limY / 2;
+		double oX = maxX - limX / 2;
+		double oY = maxX - limY / 2;
 		double oZ = 0.0;
-
-		System.out.println("limX:" + limX + "limY:" + limY);
-
+		
+		System.out.println("limX: " + limX + " limY: " + limY);
+		System.out.println("maxX: " + maxX + " maxY: " + maxY);
+		System.out.println("minX: " + minX + " minY:" + minY);
+		System.out.println("ox: " + oX + " oy: " + oY);
+		
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		this.view.getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		//this.view.getViewStateJOGL().setLimits(minX, minY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
-
-		System.out.println("FIT!!!!");
-
 	}
 
 	public double calculeMaxX(ArrayList<IPoint3d> pointList) {

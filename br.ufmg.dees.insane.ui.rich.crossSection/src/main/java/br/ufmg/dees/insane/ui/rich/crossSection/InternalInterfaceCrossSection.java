@@ -27,11 +27,13 @@ package br.ufmg.dees.insane.ui.rich.crossSection;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 
+import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
@@ -77,7 +79,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private IView view = new CrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
-	private JPanel drawArea = new JPanel();
+	private GLJPanel drawArea = new GLJPanel();
 	//private ArrayList<Command> undoList = new ArrayList<Command>();
 	private static JToolBar northtoolBar = new JToolBar();
 	private static JToolBar toolBar = new JToolBar();
@@ -155,7 +157,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.getContentPane().setLayout(new BorderLayout());
 
-		this.drawArea.setLayout(new BorderLayout());
+		this.drawArea.setLayout(new GridLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
@@ -163,7 +165,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		this.setInitialInterface();
 
 		((IViewJOGL) this.view).getControllerJOGL().init();
-		//this.view.getViewStateJOGL().setLimits(50, 50, 50);
+		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 
 	}

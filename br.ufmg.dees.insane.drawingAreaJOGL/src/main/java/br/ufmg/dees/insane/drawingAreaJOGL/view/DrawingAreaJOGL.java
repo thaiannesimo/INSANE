@@ -31,14 +31,11 @@ package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
 import java.awt.Cursor;
 import java.awt.Event;
-import java.awt.Graphics;
 import java.awt.Point;
 import java.awt.Shape;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.awt.print.PageFormat;
-import java.awt.print.PrinterException;
 import java.text.NumberFormat;
 
 import javax.media.opengl.GL;
@@ -54,84 +51,96 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 
-	protected IViewJOGL view;
+	private IViewJOGL view;
+
 	private Command mouseMovedCmd;
 	private Command mouseDraggedCmd;
+	private Command mouseWheelDraggedCmd;
+	private Command mouseRightDraggedCmd;
 	private Command mouseClickedCmd;
+	private Command wheelMouseClickedCmd;
 	private Command rigthMouseClickedCmd;
 	private Command mouseEnteredCmd;
 	private Command mouseExitedCmd;
 	private Command mousePressedCmd;
+	private Command wheelMousePressedCmd;
+	private Command rigthMousePressedCmd;
 	private Command mouseReleasedCmd;
+	private Command mouseWheelReleasedCmd;
+	private Command mouseRightReleasedCmd;
+	private Command mouseWheelMovedCmd;
+
 	private boolean repainting = false;
+
 	private Shape shp;
-	//mouse cursor dragged coords
+
+	// mouse wheel rotation (1 for Down or -1 for UP)
+	private int wheelRotantion;
+	
+	// mouse cursor dragged coords
 	private int dCX;
 	private int dCY;
-	//mouse cursor pressed coords
+	// mouse cursor pressed coords
 	private int pCX;
 	private int pCY;
-	//mouse cursor released coords
+	// mouse cursor released coords
 	private int rCX;
 	private int rCY;
-	//World coordinates system
-	 @SuppressWarnings("unused")
+	
+	// World dimesions
 	private double xDim;
-	 @SuppressWarnings("unused")
 	private double yDim;
-	 @SuppressWarnings("unused")
 	private double zDim;
-	 
-	private double oX; 
+	// World origin
+	private double oX;
 	private double oY;
 	private double oZ;
-	
-	//Dimesoes do mundo mantendo a escala;
+	// World max and min coords ;
 	private double xMin;
 	private double xMax;
 	private double yMin;
 	private double yMax;
 	private double zMin;
 	private double zMax;
-		
 
 	/**
-	 * The constructor method
+	 * The constructor method.
+	 * @param v iview
+	 * @param caps capabilities
 	 */
-	public DrawingAreaJOGL(IViewJOGL v,GLCapabilities caps) {
-		super(caps,v);
+	public DrawingAreaJOGL(IViewJOGL v, GLCapabilities caps) {
+		super(caps, v);
 		view = v;
 	}
 
-	public void setRepainting(boolean on) {
-		repainting = on;
+	/**
+	 * Sets whell command.
+	 * @param cmd command
+	 */
+	public void setWheelCommand(Command cmd) {
+		mouseWheelMovedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
 	}
 
-	public boolean isRepainting() {
-		return repainting;
-	}
-
-	public void setShape(Shape s) {
-		shp = s;
-	}
-
-	public Shape getShape() {
-		return shp;
-	}
-
+	/**
+	 * Sets whell moved command.
+	 * @param cmd command
+	 */
 	public void setMovedCommand(Command cmd) {
 		mouseMovedCmd = cmd;
 		setRepainting(false);
 		setShape(null);
 		this.repaint();
-
 	}
 
+	/**
+	 * Sets dragged command.
+	 * @param cmd command
+	 */
 	public void setDraggedCommand(Command cmd) {
 		mouseDraggedCmd = cmd;
 		setRepainting(false);
@@ -139,6 +148,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.repaint();
 	}
 
+	/**
+	 * Sets clicked command.
+	 * @param cmd command
+	 */
 	public void setClickedCommand(Command cmd) {
 		mouseClickedCmd = cmd;
 		setRepainting(false);
@@ -146,10 +159,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.repaint();
 	}
 
+	/**
+	 * Returns clicked command.
+	 * @return clicked command
+	 */
 	public Command getClickedCommand() {
 		return mouseClickedCmd;
-	};
+	}
 
+	/**
+	 * Sets right clicked command.
+	 * @param cmd command
+	 */
 	public void setRightClickedCommand(Command cmd) {
 		rigthMouseClickedCmd = cmd;
 		setRepainting(false);
@@ -157,6 +178,21 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.repaint();
 	}
 
+	/**
+	 * Sets whell clicked command.
+	 * @param cmd command
+	 */
+	public void setWheelClickedCommand(Command cmd) {
+		wheelMouseClickedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
+
+	/**
+	 * Sets entered command.
+	 * @param cmd command
+	 */
 	public void setEnteredCommand(Command cmd) {
 		mouseEnteredCmd = cmd;
 		setRepainting(false);
@@ -164,6 +200,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.repaint();
 	}
 
+	/**
+	 * Sets exited command.
+	 * @param cmd command
+	 */
 	public void setExitedCommand(Command cmd) {
 		mouseExitedCmd = cmd;
 		setRepainting(false);
@@ -171,6 +211,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.repaint();
 	}
 
+	/**
+	 * Sets pressed command.
+	 * @param cmd command
+	 */
 	public void setPressedCommand(Command cmd) {
 		mousePressedCmd = cmd;
 		setRepainting(false);
@@ -178,6 +222,21 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.repaint();
 	}
 
+	/**
+	 * Sets whell mouse pressed command.
+	 * @param cmd command
+	 */
+	public void setWheelMousePressedCommand(Command cmd) {
+		wheelMousePressedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
+
+	/**
+	 * Sets released command.
+	 * @param cmd command
+	 */
 	public void setReleasedCommand(Command cmd) {
 		mouseReleasedCmd = cmd;
 		setRepainting(false);
@@ -185,11 +244,17 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.repaint();
 	}
 
+	/**
+	 * Removes all commands.
+	 */
 	public void removeAllCommands() {
 		mouseMovedCmd = null;
 		mouseDraggedCmd = null;
-		mouseClickedCmd = null;
+		mouseRightDraggedCmd = null;
+		mouseRightReleasedCmd = null;
+		rigthMousePressedCmd = null;
 		rigthMouseClickedCmd = null;
+		mouseClickedCmd = null;
 		mouseEnteredCmd = null;
 		mouseExitedCmd = null;
 		mousePressedCmd = null;
@@ -199,33 +264,38 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.repaint();
 	}
 
+	/**
+	 * Sets cursor.
+	 */
 	public void setCursor() {
 		this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
 	}
 
+	/**
+	 * Sets user cursor.
+	 * @param userCursor The integer that represents a user cursor
+	 */
+	public void setUserCursor(Cursor userCursor) {
+		this.setCursor(userCursor);
+	}
+
+	/**{@inheritDoc}*/
 	@Override
 	public void recompose() {
 		try {
 			view.getControllerJOGL().compose();
-		}
-		catch (NullPointerException e) {
-			//System.out.println("Null Controller");
-			// There is always null controller before setToGeometry() in program
-			// initialization
+		} catch (NullPointerException e) {
+			System.out.println("Null Controller");
 		}
 		this.display();
 	}
 
-
 	/**
-	 * Gets the mouse coords, transform and sets the message field on Interface
-	 * (The parent) status bar according to that.
-	 * 
-	 * @param e
-	 *            The mouse event.
+	 * Gets the mouse coords, transform and sets the message field on Interface (The parent) status
+	 * bar according to that.
+	 * @param e The mouse event.
 	 */
 	public void mouseMoved(MouseEvent e) {
-		//super.mouseMoved(e);
 		if (isRepainting()) {
 			repaint();
 		}
@@ -233,6 +303,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
+		Point p = new Point(e.getX(), e.getY());
+		System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
+
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 		nf.setMaximumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
@@ -240,28 +313,22 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
-	 * 
-	 * @param e
-	 *            The mouse event.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
-		Point p = new  Point(e.getX(),e.getY());
-		 @SuppressWarnings("unused")
+		Point p = new Point(e.getX(), e.getY());
+		@SuppressWarnings("unused")
 		double xw = 0;
-		 @SuppressWarnings("unused")
+		@SuppressWarnings("unused")
 		double yw = 0;
-		if(this.getBounds().width<=this.getBounds().height){
-			xw = (p.x-this.getBounds().getMinX())*((this.xMax-this.xMin)/(this.getBounds().getMaxX()-this.getBounds().getMinX()))+(this.xMin);
-			yw = -(this.getBounds().getHeight()/this.getBounds().getWidth())*((p.y-this.getBounds().getMinY())*((this.yMax-this.yMin)/(this.getBounds().getMaxY()-this.getBounds().getMinY()))+(this.yMin));
-			//System.out.println("X: "+xw+" Y: "+yw);
-		}else{
-			xw = (this.getBounds().getWidth()/this.getBounds().getHeight())*((p.x-this.getBounds().getMinX())*((this.xMax-this.xMin)/(this.getBounds().getMaxX()-this.getBounds().getMinX()))+(this.xMin));
-			yw = -((p.y-this.getBounds().getMinY())*((this.yMax-this.yMin)/(this.getBounds().getMaxY()-this.getBounds().getMinY()))+(this.yMin));
-		//	System.out.println("X: "+xw+" Y: "+yw);
+		if (this.getBounds().width <= this.getBounds().height) {
+			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
+			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		} else {
+			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
+			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
 		}
-		
 		if (mouseDraggedCmd != null) {
 			dCX = e.getX();
 			dCY = e.getY();
@@ -269,59 +336,56 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
-	public Point2D getWorldPoint(){
-		Point p = new Point(pCX,pCY);
+	public Point2D getWorldPoint() {
+		Point p = new Point(pCX, pCY);
 		double xw = 0;
 		double yw = 0;
-		if(this.getBounds().width<=this.getBounds().height){
-			xw = (p.x-this.getBounds().getMinX())*((this.xMax-this.xMin)/(this.getBounds().getMaxX()-this.getBounds().getMinX()))+(this.xMin);
-			yw = -(this.getBounds().getHeight()/this.getBounds().getWidth())*((p.y-this.getBounds().getMinY())*((this.yMax-this.yMin)/(this.getBounds().getMaxY()-this.getBounds().getMinY()))+(this.yMin));
-		}else{
-			xw = (this.getBounds().getWidth()/this.getBounds().getHeight())*((p.x-this.getBounds().getMinX())*((this.xMax-this.xMin)/(this.getBounds().getMaxX()-this.getBounds().getMinX()))+(this.xMin));
-			yw = -((p.y-this.getBounds().getMinY())*((this.yMax-this.yMin)/(this.getBounds().getMaxY()-this.getBounds().getMinY()))+(this.yMin));
+		if (this.getBounds().width <= this.getBounds().height) {
+			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
+			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		} else {
+			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
+			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
 		}
-		return new Point2D.Double(xw,yw);
+		return new Point2D.Double(xw, yw);
 	}
-	
-	public Point2D getWorldPoint(Point p){
+
+	public Point2D getWorldPoint(Point p) {
 		double xw = 0;
 		double yw = 0;
-		if(this.getBounds().width<=this.getBounds().height){
-			xw = (p.x-this.getBounds().getMinX())*((this.xMax-this.xMin)/(this.getBounds().getMaxX()-this.getBounds().getMinX()))+(this.xMin);
-			yw = -(this.getBounds().getHeight()/this.getBounds().getWidth())*((p.y-this.getBounds().getMinY())*((this.yMax-this.yMin)/(this.getBounds().getMaxY()-this.getBounds().getMinY()))+(this.yMin));
-		}else{
-			xw = (this.getBounds().getWidth()/this.getBounds().getHeight())*((p.x-this.getBounds().getMinX())*((this.xMax-this.xMin)/(this.getBounds().getMaxX()-this.getBounds().getMinX()))+(this.xMin));
-			yw = -((p.y-this.getBounds().getMinY())*((this.yMax-this.yMin)/(this.getBounds().getMaxY()-this.getBounds().getMinY()))+(this.yMin));
+		if (this.getBounds().width <= this.getBounds().height) {
+			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
+			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		} else {
+			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
+			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
 		}
-		return new Point2D.Double(xw,yw);
+		return new Point2D.Double(xw, yw);
 	}
-	
+
+	/**{@inheritDoc}*/
 	@Override
-	public Point getViewPoint(){
-		Point p = new Point(pCX,pCY);
+	public Point getViewPoint() {
+		Point p = new Point(pCX, pCY);
 		return p;
 	}
-	
-	public Point getViewPoint(IPoint3d pw){
-		int xv = (int)((pw.getX()-this.xMin)*((this.getBounds().getMaxX()-this.getBounds().getMinX())/(this.xMax-this.xMin))+(this.getBounds().getMinX()));
-		int yv = (int)((pw.getY()-this.yMin)*((this.getBounds().getMaxY()-this.getBounds().getMinY())/(this.yMax-this.yMin))+(this.getBounds().getMinY()));
-		return new Point(xv,yv);
+
+	public Point getViewPoint(IPoint3d pw) {
+		int xv = (int) ((pw.getX() - this.xMin) * ((this.getBounds().getMaxX() - this.getBounds().getMinX()) / (this.xMax - this.xMin)) + (this.getBounds().getMinX()));
+		int yv = (int) ((pw.getY() - this.yMin) * ((this.getBounds().getMaxY() - this.getBounds().getMinY()) / (this.yMax - this.yMin)) + (this.getBounds().getMinY()));
+		return new Point(xv, yv);
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
-	 * 
-	 * @param e
-	 *            The mouse event.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
 		if ((e.getModifiers() & Event.META_MASK) != 0) {
 			if (rigthMouseClickedCmd != null) {
 				rigthMouseClickedCmd.execute();
 			}
-		}
-		else {
+		} else {
 			if (mouseClickedCmd != null) {
 				mouseClickedCmd.execute();
 			}
@@ -329,11 +393,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
-	 * 
-	 * @param e
-	 *            The mouse event.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * @param e The mouse event.
 	 */
 	public void mouseEntered(MouseEvent e) {
 		if (mouseEnteredCmd != null) {
@@ -342,11 +403,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
-	 * 
-	 * @param e
-	 *            The mouse event.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * @param e The mouse event.
 	 */
 	public void mouseExited(MouseEvent e) {
 		if (mouseExitedCmd != null) {
@@ -355,18 +413,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrote by
-	 * subclasses.
-	 * 
-	 * @param e
-	 *            The mouse event.
+	 * A method necessary from implementation. It must be overwrote by subclasses.
+	 * @param e The mouse event.
 	 */
 	public void mousePressed(MouseEvent e) {
-	//	Point p = new  Point(e.getX(),e.getY());
-	//	double xw = (p.x-this.getBounds().getMinX())*((this.xMax-this.xMin)/(this.getBounds().getMaxX()-this.getBounds().getMinX()))+(this.xMin);
-	//	double yw = -((p.y-this.getBounds().getMinY())*((this.yMax-this.yMin)/(this.getBounds().getMaxY()-this.getBounds().getMinY()))+(this.yMin));
-	//	System.out.println("px = "+p.getX()+" py = "+p.getY());
-	//	System.out.println("p2dx = "+xw+" p2dy = "+yw);
 		pCX = e.getX();
 		pCY = e.getY();
 		if (mousePressedCmd != null) {
@@ -375,11 +425,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
-	 * 
-	 * @param e
-	 *            The mouse event.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
 		rCX = e.getX();
@@ -389,206 +436,363 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
-	public Command getMouseDraggedCmd() {
-		return mouseDraggedCmd;
-	}
-
-	public void setMouseDraggedCmd(Command mouseDraggedCmd) {
-		this.mouseDraggedCmd = mouseDraggedCmd;
-	}
-
-	public Command getMouseReleasedCmd() {
-		return mouseReleasedCmd;
-	}
-
-	public void setMouseReleasedCmd(Command mouseReleasedCmd) {
-		this.mouseReleasedCmd = mouseReleasedCmd;
-	}
-
+	/**
+	 * Returns dcx.
+	 * @return dcx
+	 */
 	public int getDCX() {
 		return dCX;
 	}
 
+	/**
+	 * Returns dcy.
+	 * @return dcy
+	 */
 	public int getDCY() {
 		return dCY;
 	}
 
+	/**
+	 * Returns pcx.
+	 * @return pcx
+	 */
 	public int getPCX() {
 		return pCX;
 	}
 
+	/**
+	 * Returns pcy.
+	 * @return pcy
+	 */
 	public int getPCY() {
 		return pCY;
 	}
 
+	/**
+	 * Returns rcx.
+	 * @return rcx
+	 */
 	public int getRCX() {
 		return rCX;
 	}
 
+	/**
+	 * Returns rcy.
+	 * @return rcy
+	 */
 	public int getRCY() {
 		return rCY;
 	}
 
-	public void displayChanged(GLAutoDrawable e, boolean arg1, boolean arg2) {
-		
+	/**
+	 * Returns if is repainting.
+	 * @return if is repainting
+	 */
+	public boolean isRepainting() {
+		return repainting;
+	}
+
+	/**
+	 * Sets repainting.
+	 * @param on repainting
+	 */
+	public void setRepainting(boolean on) {
+		repainting = on;
+	}
+
+	/**
+	 * Sets shape.
+	 * @param s shape
+	 */
+	public void setShape(Shape s) {
+		shp = s;
+	}
+
+	/**
+	 * Returns shape.
+	 * @return shape
+	 */
+	public Shape getShape() {
+		return shp;
+	}
+
+	/**
+	 * @return the mouseMovedCmd
+	 */
+	public Command getMouseMovedCmd() {
+		return mouseMovedCmd;
+	}
+
+	/**
+	 * @param mouseMovedCmd the mouseMovedCmd to set
+	 */
+	public void setMouseMovedCmd(Command mouseMovedCmd) {
+		this.mouseMovedCmd = mouseMovedCmd;
+	}
+
+	/**
+	 * @return the mouseWheelDraggedCmd
+	 */
+	public Command getMouseWheelDraggedCmd() {
+		return mouseWheelDraggedCmd;
+	}
+
+	/**
+	 * @param mouseWheelDraggedCmd the mouseWheelDraggedCmd to set
+	 */
+	public void setMouseWheelDraggedCmd(Command mouseWheelDraggedCmd) {
+		this.mouseWheelDraggedCmd = mouseWheelDraggedCmd;
+	}
+
+	/**
+	 * Return whell rotation.
+	 * @return whell rotation
+	 */
+	public int getWheelRotation() {
+		return wheelRotantion;
 	}
 	
-	public void setLimits(double oX, double oY, double oZ, double xDim, double yDim, double zDim){
+	/**
+	 * @return the mouseRightDraggedCmd
+	 */
+	public Command getMouseRightDraggedCmd() {
+		return mouseRightDraggedCmd;
+	}
+
+	/**
+	 * @param mouseRightDraggedCmd the mouseRightDraggedCmd to set
+	 */
+	public void setMouseRightDraggedCmd(Command mouseRightDraggedCmd) {
+		this.mouseRightDraggedCmd = mouseRightDraggedCmd;
+	}
+
+	/**
+	 * @return the mouseClickedCmd
+	 */
+	public Command getMouseClickedCmd() {
+		return mouseClickedCmd;
+	}
+
+	/**
+	 * @param mouseClickedCmd the mouseClickedCmd to set
+	 */
+	public void setMouseClickedCmd(Command mouseClickedCmd) {
+		this.mouseClickedCmd = mouseClickedCmd;
+	}
+
+	/**
+	 * @return the wheelMouseClickedCmd
+	 */
+	public Command getWheelMouseClickedCmd() {
+		return wheelMouseClickedCmd;
+	}
+
+	/**
+	 * @param wheelMouseClickedCmd the wheelMouseClickedCmd to set
+	 */
+	public void setWheelMouseClickedCmd(Command wheelMouseClickedCmd) {
+		this.wheelMouseClickedCmd = wheelMouseClickedCmd;
+	}
+
+	/**
+	 * @return the rigthMouseClickedCmd
+	 */
+	public Command getRigthMouseClickedCmd() {
+		return rigthMouseClickedCmd;
+	}
+
+	/**
+	 * @param rigthMouseClickedCmd the rigthMouseClickedCmd to set
+	 */
+	public void setRigthMouseClickedCmd(Command rigthMouseClickedCmd) {
+		this.rigthMouseClickedCmd = rigthMouseClickedCmd;
+	}
+
+	/**
+	 * @return the mouseEnteredCmd
+	 */
+	public Command getMouseEnteredCmd() {
+		return mouseEnteredCmd;
+	}
+
+	/**
+	 * @param mouseEnteredCmd the mouseEnteredCmd to set
+	 */
+	public void setMouseEnteredCmd(Command mouseEnteredCmd) {
+		this.mouseEnteredCmd = mouseEnteredCmd;
+	}
+
+	/**
+	 * @return the mouseExitedCmd
+	 */
+	public Command getMouseExitedCmd() {
+		return mouseExitedCmd;
+	}
+
+	/**
+	 * @param mouseExitedCmd the mouseExitedCmd to set
+	 */
+	public void setMouseExitedCmd(Command mouseExitedCmd) {
+		this.mouseExitedCmd = mouseExitedCmd;
+	}
+
+	/**
+	 * @return the mousePressedCmd
+	 */
+	public Command getMousePressedCmd() {
+		return mousePressedCmd;
+	}
+
+	/**
+	 * @param mousePressedCmd the mousePressedCmd to set
+	 */
+	public void setMousePressedCmd(Command mousePressedCmd) {
+		this.mousePressedCmd = mousePressedCmd;
+	}
+
+	/**
+	 * @return the wheelMousePressedCmd
+	 */
+	public Command getWheelMousePressedCmd() {
+		return wheelMousePressedCmd;
+	}
+
+	/**
+	 * @param wheelMousePressedCmd the wheelMousePressedCmd to set
+	 */
+	public void setWheelMousePressedCmd(Command wheelMousePressedCmd) {
+		this.wheelMousePressedCmd = wheelMousePressedCmd;
+	}
+
+	/**
+	 * @return the rigthMousePressedCmd
+	 */
+	public Command getRigthMousePressedCmd() {
+		return rigthMousePressedCmd;
+	}
+
+	/**
+	 * @param rigthMousePressedCmd the rigthMousePressedCmd to set
+	 */
+	public void setRigthMousePressedCmd(Command rigthMousePressedCmd) {
+		this.rigthMousePressedCmd = rigthMousePressedCmd;
+	}
+
+	/**
+	 * @return the mouseWheelReleasedCmd
+	 */
+	public Command getMouseWheelReleasedCmd() {
+		return mouseWheelReleasedCmd;
+	}
+
+	/**
+	 * @param mouseWheelReleasedCmd the mouseWheelReleasedCmd to set
+	 */
+	public void setMouseWheelReleasedCmd(Command mouseWheelReleasedCmd) {
+		this.mouseWheelReleasedCmd = mouseWheelReleasedCmd;
+	}
+
+	/**
+	 * @return the mouseRightReleasedCmd
+	 */
+	public Command getMouseRightReleasedCmd() {
+		return mouseRightReleasedCmd;
+	}
+
+	/**
+	 * @param mouseRightReleasedCmd the mouseRightReleasedCmd to set
+	 */
+	public void setMouseRightReleasedCmd(Command mouseRightReleasedCmd) {
+		this.mouseRightReleasedCmd = mouseRightReleasedCmd;
+	}
+
+	/**
+	 * @return the mouseWheelMovedCmd
+	 */
+	public Command getMouseWheelMovedCmd() {
+		return mouseWheelMovedCmd;
+	}
+
+	/**
+	 * @param mouseWheelMovedCmd the mouseWheelMovedCmd to set
+	 */
+	public void setMouseWheelMovedCmd(Command mouseWheelMovedCmd) {
+		this.mouseWheelMovedCmd = mouseWheelMovedCmd;
+	}
+
+	/** {@inheritDoc} */
+	public void displayChanged(GLAutoDrawable e, boolean arg1, boolean arg2) {
+
+	}
+
+	public void setLimits(double oX, double oY, double oZ, double xDim, double yDim, double zDim) {
 		this.oX = oX;
 		this.oY = oY;
 		this.oZ = oZ;
 		this.xDim = xDim;
 		this.yDim = yDim;
 		this.zDim = zDim;
-		
-	//	if(xDim/2.0>yDim/2.0){
-			xMin = oX - xDim/2.0;
-			xMax = oX + xDim/2.0;
-			yMin = oY - yDim/2.0;
-			yMax = oY + yDim/2.0;
-			zMin = oZ - zDim/2.0;
-			zMax = oZ + zDim/2.0;
-			//setZoom(new Rectangle2D.Double(xMin,yMin,xDim,xDim));
-//			System.out.println("Passou Limits NEW");
-//		}else{
-//			xMin = oX - xDim/2;
-//			xMax = oX + xDim/2;
-//			yMin = oY - yDim/2;
-//			yMax = oY + yDim/2;
-//			zMin = oZ - zDim/2;
-//			zMax = oZ + zDim/2;
-//			//setZoom(new Rectangle2D.Double(xMin,yMin,yDim,yDim));
-//			System.out.println("Passou Limits NEW");
-//		}
+
+		xMin = oX - xDim / 2.0;
+		xMax = oX + xDim / 2.0;
+		yMin = oY - yDim / 2.0;
+		yMax = oY + yDim / 2.0;
+		zMin = oZ - zDim / 2.0;
+		zMax = oZ + zDim / 2.0;
 	}
-	
-	public void setLimits(double xDim, double yDim, double zDim){
+
+	public void setLimits(double xDim, double yDim, double zDim) {
 		this.xDim = xDim;
 		this.yDim = yDim;
 		this.zDim = zDim;
-		if(xDim/2>yDim/2){
-			xMin = -xDim/2;
-			xMax = xDim/2;
-			yMin = -xDim/2;
-			yMax = xDim/2;
-			zMin = -zDim/2;
-			zMax = zDim/2;
-			setZoom(new Rectangle2D.Double(xMin,yMin,xDim,xDim));
-			System.out.println("Passou Limits");
-		}else{
-			xMin = -yDim/2;
-			xMax = yDim/2;
-			yMin = -yDim/2;
-			yMax = yDim/2;
-			zMin = -zDim/2;
-			zMax = zDim/2;
-			setZoom(new Rectangle2D.Double(xMin,yMin,yDim,yDim));
-			System.out.println("Passou Limits");
+		if (xDim / 2 > yDim / 2) {
+			xMin = -xDim / 2;
+			xMax = xDim / 2;
+			yMin = -xDim / 2;
+			yMax = xDim / 2;
+			zMin = -zDim / 2;
+			zMax = zDim / 2;
+			setZoom(new Rectangle2D.Double(xMin, yMin, xDim, xDim));
+		} else {
+			xMin = -yDim / 2;
+			xMax = yDim / 2;
+			yMin = -yDim / 2;
+			yMax = yDim / 2;
+			zMin = -zDim / 2;
+			zMax = zDim / 2;
+			setZoom(new Rectangle2D.Double(xMin, yMin, yDim, yDim));
 		}
 	}
-	
-	
-	
-//	
-//	private void setWorld(){
-//		double rW = ((double)this.getBounds().height)/((double)this.getBounds().width);
-//		double rH = ((double)this.getBounds().width)/((double)this.getBounds().height);
-//		System.out.println("rW: "+rW+" rH: "+rH);
-//		System.out.println("W: "+this.getBounds().width+" H: "+this.getBounds().height);
-//		
-////		
-////		if(this.wXMin<this.wYMin){
-////			this.wYMin = this.wXMin;
-////		}else{
-////			this.wXMin=this.wYMin;
-////		}
-//		if ((double)this.getBounds().width <= (double)this.getBounds().height){
-//			this.xMin = this.wXMin;
-//			this.xMax = this.wXMax;
-//			this.yMin = this.wYMin*rW;
-//			this.yMax = this.wYMax*rW;
-//			this.zMin = this.wZMin;
-//			this.zMax = this.wZMax;
-//		}else{
-//			this.xMin = this.wXMin*rH;
-//			this.xMax = this.wXMax*rH;
-//			this.yMin = this.wYMin;
-//			this.yMax = this.wYMax;
-//			this.zMin = this.wZMin;
-//			this.zMax = this.wZMax;
-//		}
-//	}
-	
-	
-	
 
-	
+	/** {@inheritDoc} */
 	public void init(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 		gl.glClearColor(0, 0, 0, 0);
 		gl.glMatrixMode(GL.GL_PROJECTION);
-		// gl.glFrustum (-20f, 20f, -20f, 20f, 1.5f, 20.0f);
 		gl.glLoadIdentity();
-		gl.glViewport(0,0,this.getBounds().width,this.getBounds().height);
-		
-		if (this.getBounds().width <= this.getBounds().height){
-			
-			gl.glOrtho(this.xMin,this.xMax,
-					   this.yMin*this.getBounds().height/this.getBounds().width,
-					   this.yMax*this.getBounds().height/this.getBounds().width,
-					   this.zMin,this.zMax);
-		System.out.println("Passou Ortho");
-		System.out.println("1 - "+"xMin: "+xMin+" xMax: "+xMax);
-		System.out.println("1 - "+"yMin: "+yMin+" yMax: "+yMax);
-		}else{
-			gl.glOrtho(this.xMin*this.getBounds().width/this.getBounds().height,
-					   this.xMax*this.getBounds().width/this.getBounds().height,
-					   this.yMin,this.yMax,this.zMin,this.zMax);
-			
-			System.out.println("Passou Ortho");
-			System.out.println("2 - "+"xMin: "+xMin+" xMax: "+xMax);
-			System.out.println("2 - "+"yMin: "+yMin+" yMax: "+yMax);
+		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
+		if (this.getBounds().width <= this.getBounds().height) {
+			double xmn = this.xMin;
+			double xmx = this.xMax;
+			double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+			double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+			double zmn = this.zMin;
+			double zmx = this.zMax;
+			gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+		} else {
+			double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+			double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+			double ymn = this.yMin;
+			double ymx = this.yMax;
+			double zmn = this.zMin;
+			double zmx = this.zMax;
+			gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
 		}
-		
-		
-		gl.glMatrixMode (GL.GL_MODELVIEW);
-		 System.out.println("init()");
-
-		   
-
-//		    System.err.println("INIT GL IS: " + gl.getClass().getName());
-//		    System.err.println("GL_VENDOR: " + gl.glGetString(GL.GL_VENDOR));
-//		    System.err.println("GL_RENDERER: " + gl.glGetString(GL.GL_RENDERER));
-//		    System.err.println("GL_VERSION: " + gl.glGetString(GL.GL_VERSION));
-//
-//		    /* select clearing color 	*/
-//			gl.glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
-//
-//			/* set polygon drawing mode to the front and back face */
-//			/* gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_LINE); */
-//			
-//		    /* initialize viewing values  */
-//			//gl.glMatrixMode(GL.GL_PROJECTION);
-//			/* clear the projection stack matrix */
-//			gl.glLoadIdentity();
-//		    gl.glFrustum (-20f, 20f, -20f, 20f, 1.5f, 20.0f);
-//		    
-//		    /* restore the modeling matrix mode */
-//		    gl.glMatrixMode (GL.GL_MODELVIEW);  
-//		    
-//		    /* add the key listener */
-//		   // drawable.addKeyListener(this);
 	}
 
+	/** {@inheritDoc} */
 	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
-		init(dr);
+		// init(dr);
 	}
-
 	
-	public int print(Graphics graphics, PageFormat pageFormat, int pageIndex) throws PrinterException {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	
-}// End of the Class
+} // End of the Class

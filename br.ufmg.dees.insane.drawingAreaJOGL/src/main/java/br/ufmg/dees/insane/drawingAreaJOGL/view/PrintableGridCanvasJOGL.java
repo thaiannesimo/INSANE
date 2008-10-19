@@ -31,6 +31,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Graphics;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.event.MouseListener;
@@ -38,6 +39,7 @@ import java.awt.event.MouseMotionListener;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
+import java.awt.print.PageFormat;
 import java.awt.print.Printable;
 
 import javax.media.opengl.GL;
@@ -46,10 +48,7 @@ import javax.media.opengl.GLCapabilities;
 import javax.media.opengl.GLEventListener;
 import javax.media.opengl.GLJPanel;
 
-/**
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since January 2004
- */
+
 public abstract class PrintableGridCanvasJOGL extends GLJPanel implements
         Printable, MouseListener, MouseMotionListener, GLEventListener {
 
@@ -81,12 +80,9 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements
     protected boolean drawRect = false;
     protected IViewJOGL view;
     
-    /** The constructor method.
-     * @param caps caps.
-     * @param view view.
-     */
-	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-    	//super(caps);
+    /** The constructor method */
+    public PrintableGridCanvasJOGL(GLCapabilities caps,IViewJOGL view) {
+    	super(caps);
     	this.view = view;
     	this.addMouseListener(this);
         this.addMouseMotionListener(this);
@@ -108,6 +104,7 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements
     public int getPrecision() {
         return transform.getPrecision();
     }
+
 
     /**
      * This method will be executed on any trasform change, it must be
@@ -215,16 +212,14 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements
 
     // *****************************************************************************
 
-//    public int print(Graphics g, PageFormat pf, int pageIndex) {
-//
-//    	this.view.getControllerJOGL().draw(g);
-//    	
-//    	
-//        return 0;
-//    }
+    public int print(Graphics g, PageFormat pf, int pageIndex) {
 
-    // *****************************************************************************
-    
+    	this.display();
+    	
+    	
+        return 0;
+    }
+
     public void display(GLAutoDrawable dr) {
     	 GL gl = dr.getGL();
     	 gl.glClear(GL.GL_COLOR_BUFFER_BIT);

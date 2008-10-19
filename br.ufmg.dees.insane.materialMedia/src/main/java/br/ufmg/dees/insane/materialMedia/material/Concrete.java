@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
  */
 public abstract class Concrete extends Material {
 	
+	private static final long serialVersionUID = 1L;
+	
 	/* The keys for the Map. */
 	
 	/** The Concrete Fck (MPa). */

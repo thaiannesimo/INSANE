@@ -70,7 +70,6 @@ public class PostpController extends Controller {
 	private HalfEdgeDataStructure modelDegenerationMesh;
 	private IView view;
 
-	@SuppressWarnings("unused")
 	private LinkedList<Face> faces;
 	private LinkedList<Edge> edges;
 	private LinkedList<Vertex> vertices;

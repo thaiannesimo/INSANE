@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public abstract class EigenvalueSolver implements Serializable, Cloneable {
 	
+	private static final long serialVersionUID = 1L;
+
 	/** A vector to store the eigenvalues. */
 	private IVector lambda;
 

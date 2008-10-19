@@ -151,8 +151,6 @@ public class ParserMeshToFem {
 	private int parserErrorCont = 0;
 	private final MeshAnalysisModel meshAnalisysModel;
 
-//  ****************************************************************************
-	
 	/**
 	 * Default constructor.
 	 * @param model The mesh model.
@@ -891,7 +889,6 @@ public class ParserMeshToFem {
 	 * @param anModel The AnalysisModel
 	 * @return parElem
 	 */
-	@SuppressWarnings({ "unchecked", "unused" })
 	private ParametricElement makeElemTypeParametric(Face face, AnalysisModel anModel) {
 		String cmTxt		            = (String) face.getValue("CONSTMODEL");
 		String shapeTxt 				= (String) face.getValue("SHAPE");
@@ -940,7 +937,6 @@ public class ParserMeshToFem {
 	 * @param anModel The AnalysisModel
 	 * @return parElem
 	 */
-	@SuppressWarnings({ "unchecked", "unused" })
 	private ParametricElement makeElemTypeBar(Face face, AnalysisModel anModel) {
 		String cmTxt		            = (String) face.getValue("CONSTMODEL");
 		String shapeTxt 				= (String) face.getValue("SHAPE");
@@ -1184,7 +1180,6 @@ public class ParserMeshToFem {
 	 * @param elementType The String
 	 * @return parElem
 	 */
-	@SuppressWarnings({ "unchecked", "unused" })
 	private Element makeElemTypeKirchhofThinPlate(Face face, AnalysisModel anModel, String elementType) {
 		String cmTxt		            = (String) face.getValue("CONSTMODEL");
 		String shapeTxt 				= (String) face.getValue("SHAPE");

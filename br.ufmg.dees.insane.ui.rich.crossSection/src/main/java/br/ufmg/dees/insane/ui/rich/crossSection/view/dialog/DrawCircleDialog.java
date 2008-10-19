@@ -163,7 +163,7 @@ public class DrawCircleDialog extends JDialog {
 				
 				((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
 			   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-			   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();			
+			   //	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();			
 				
 //				intFrame.getViewGL().getViewStateJOGL().setLimits(P.getX(), P.getY(), P.getZ(),2*R, 2*R, 60.0 );
 //				intFrame.getViewGL().getDrawingAreaJOGL().setLimits(P.getX(), P.getY(), P.getZ(), 2*R, 2*R, 60.0);		

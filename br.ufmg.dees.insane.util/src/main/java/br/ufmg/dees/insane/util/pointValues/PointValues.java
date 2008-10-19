@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public abstract class PointValues implements Serializable {
 	
+	private static final long serialVersionUID = 1L;
+
 	private IPoint3d point = new IPoint3d();
 	
 	/**

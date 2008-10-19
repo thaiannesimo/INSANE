@@ -35,6 +35,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public abstract class Oblique extends Parallels {
 
+	private static final long serialVersionUID = 1L;
+
 	/** {@inheritDoc} */
 	@Override
 	public abstract IMatrix getMatrix();

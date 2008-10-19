@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public abstract class ArcLengthControl implements IterativeStrategy {
 
+	private static final long serialVersionUID = 1L;
+
 	private Step step;
 	private double loadFactor;
 	private double arcLength;

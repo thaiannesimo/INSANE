@@ -420,7 +420,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @param patches The patch to be set.
 	 * @return The patch model List with loading data.
 	 */
-	@SuppressWarnings("unchecked")
 	private ArrayList<Patch> fillLoadCases(FemModel fem, ArrayList<Patch> patches) {
 		LoadCombination loadComb = fem.getLoadCombination(fem.getCurrentLoadCombination());
 

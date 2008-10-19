@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public abstract class Material implements Serializable {
 
+	private static final long serialVersionUID = 1L;
+	
 	/** The label of this Material.*/
 	private String label;
 

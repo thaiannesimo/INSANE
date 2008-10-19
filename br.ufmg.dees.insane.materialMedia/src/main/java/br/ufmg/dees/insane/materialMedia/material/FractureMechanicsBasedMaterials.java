@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
  */
 public abstract class FractureMechanicsBasedMaterials extends Material {
 	
+	private static final long serialVersionUID = 1L;
+	
 	/* The keys for the Map. */
 	
 	/** The initial modulus of elasticity of this Material.*/

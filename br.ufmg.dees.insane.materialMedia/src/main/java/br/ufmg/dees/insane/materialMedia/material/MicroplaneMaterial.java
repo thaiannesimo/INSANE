@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public abstract class MicroplaneMaterial extends Material {
 	
+	private static final long serialVersionUID = 1L;
+	
 	/* The keys for the Map. */
 	
 	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/

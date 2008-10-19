@@ -26,14 +26,18 @@
 
 package br.ufmg.dees.insane.util.weightFunction;
 
+import java.io.Serializable;
+
 /**
  * A class representing a weight function for use
  * with the Moving Least Squares in Mesh Free methods.
  * @author Ramon Silva, Roque Pitangueira
  * @since April 2008, last modified May 2008
  */
-public abstract class WeightFunction implements java.io.Serializable {
+public abstract class WeightFunction implements Serializable {
 
+	private static final long serialVersionUID = 1L;
+	
 	/** The label of this function. */
 	private String label;
 

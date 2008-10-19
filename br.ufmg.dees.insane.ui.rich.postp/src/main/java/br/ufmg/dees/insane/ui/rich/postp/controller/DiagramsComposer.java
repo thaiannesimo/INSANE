@@ -89,7 +89,6 @@ public class DiagramsComposer implements Composable {
 	/**
 	 * The method compose the diagrams.
 	 */
-	@SuppressWarnings("unchecked")
 	private void diagramCompose() {
 		diagramDraw = new ArrayList<Draw>();
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();

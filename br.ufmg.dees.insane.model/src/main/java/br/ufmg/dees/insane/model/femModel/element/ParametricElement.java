@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public abstract class ParametricElement extends Element {
 
+	private static final long serialVersionUID = 1L;
+	
 	/** The Integration Order of this Element. */
 	private int[] integrationOrder;
 

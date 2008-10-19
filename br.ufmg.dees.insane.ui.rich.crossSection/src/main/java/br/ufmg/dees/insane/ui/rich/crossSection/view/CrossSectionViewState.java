@@ -54,10 +54,7 @@ public class CrossSectionViewState extends ViewStateJOGL implements Serializable
     /**
      * The class constructor 
      */
-    public CrossSectionViewState() {   
-        bgcolor = Color.BLACK;
-        gridColor = Color.GRAY;
-        setGridIncrements(0.5,0.5);
+    public CrossSectionViewState() {
         setSnap(false);
         setGrid(false);
     }
