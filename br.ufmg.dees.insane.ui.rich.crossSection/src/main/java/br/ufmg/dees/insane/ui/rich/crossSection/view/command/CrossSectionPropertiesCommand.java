@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -42,7 +44,7 @@ public class CrossSectionPropertiesCommand implements Command {
 	private PrescribedDegeneration prescribedDegeneration;
 
 	/**
-	 * 
+	 * @param parent
 	 */
 	public CrossSectionPropertiesCommand(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
@@ -51,16 +53,23 @@ public class CrossSectionPropertiesCommand implements Command {
 
 	public void execute() {
 		
-	CrossSectionGeometricModel model = ((CrossSectionController)((IViewJOGL)parent.getView()).getControllerJOGL()).getCrossSection();
+	CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection(); 
 	prescribedDegeneration = model.calculateProperties();
    
 	model.setDegeneration(prescribedDegeneration);
     
 	double a = prescribedDegeneration.getArea();
-	double Ix = prescribedDegeneration.getIx();
-	double Iy = prescribedDegeneration.getIy();
-	double Iz = prescribedDegeneration.getIz();
-	System.out.println("Area:"+"\t" + a +  "\n" + "Ix:" +"\t" +  Ix + "\n" + Iy + "Iz:" +"\t" +  Iz);		
+	double ix = prescribedDegeneration.getIx();
+	double iy = prescribedDegeneration.getIy();
+	double iz = prescribedDegeneration.getIz();
+	double f = prescribedDegeneration.getFormFactorY();
+	
+	
+	JOptionPane.showMessageDialog(null, 
+			"Area:" + "\t" + a +  "\n" + "Ix:" + "\t" + ix + "\n" + "Iy:"
+			+ "\t" + iy + "\n" + "Iz:" + "\t" +  iz + "\n" + "f:" + "\t" +  f, "Cross Section Properties",
+			   JOptionPane.INFORMATION_MESSAGE);
+	//System.out.println("Area:" + "\t" + a +  "\n" + "Ix:" +"\t" + ix + "\n" + "Iy:" +"\t" + iy + "\n" + "Iz:" + "\t" +  iz);		
 	}
 
 	/**

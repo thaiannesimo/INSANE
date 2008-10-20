@@ -78,7 +78,7 @@ public class DrawTBeamDialog extends JDialog {
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
 	
-	private ArrayList<IPoint3d> pointList= new ArrayList<IPoint3d>();
+	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 
 	/**
 	 * The Constructor method for this class.
@@ -190,12 +190,12 @@ public class DrawTBeamDialog extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 								
-				TCrossSectionGeometricModel CS = new TCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
+				TCrossSectionGeometricModel cS = new TCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 								
 														
-			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
-		   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();
-			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
+		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
 			
 			System.out.println("I draw T-beams!");
 			

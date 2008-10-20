@@ -34,25 +34,26 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel {
     
-	private IPoint3d P;
-	private double R;
+	private IPoint3d p;
+	private double r;
 	
 	public CircularCrossSectionGeometricModel() {
-		
+		this.setDegeneration(new PrescribedDegeneration());
 	}
 	
 	public CircularCrossSectionGeometricModel(IPoint3d P, double R) {
-		this.P = P;
-		this.R = R;
+		this.setDegeneration(new PrescribedDegeneration());
+		this.p = P;
+		this.r = R;
 		computePoints();
 	}
 	
 	public void computePoints() {
 		
-		for (double A = 0; A < 2 * Math.PI; A += 2 * Math.PI /100 ) {
+		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
 		
-			double x = R * Math.cos(A) + P.getX();
-			double y = R * Math.sin(A) + P.getY();
+			double x = r * Math.cos(a) + p.getX();
+			double y = r * Math.sin(a) + p.getY();
 			
 			IPoint3d point = new IPoint3d();
 			
@@ -68,33 +69,42 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	 * @return the p
 	 */
 	public IPoint3d getP() {
-		return P;
+		return p;
 	}
 
 	/**
 	 * @param p the p to set
 	 */
 	public void setP(IPoint3d p) {
-		P = p;
+		this.p = p;
 	}
 
 	/**
 	 * @return the r
 	 */
 	public double getR() {
-		return R;
+		return r;
 	}
 
 	/**
 	 * @param r the r to set
 	 */
 	public void setR(double r) {
-		R = r;
+		this.r = r;
 	}
 
 	@Override
 	public PrescribedDegeneration calculateProperties() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.PI * r * r);
+		
+		double i = 1.0 / 4.0 * Math.PI * r * r;
+						
+		((PrescribedDegeneration) this.getDegeneration()).setIz(i);
+		((PrescribedDegeneration) this.getDegeneration()).setIy(i);
+		((PrescribedDegeneration) this.getDegeneration()).setIx(2.0 * i);
+		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(0.0);
+		
+		return (PrescribedDegeneration) this.getDegeneration();	
+	
+		}
 }

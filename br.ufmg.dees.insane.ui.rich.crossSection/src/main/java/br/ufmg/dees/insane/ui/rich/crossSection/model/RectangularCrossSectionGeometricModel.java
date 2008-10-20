@@ -44,34 +44,42 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 	}
 	
 	public RectangularCrossSectionGeometricModel(double b, double h) {
+		this.setDegeneration(new PrescribedDegeneration());
 		this.b = b;
 		this.h = h;
 		computePoints();
 	}
 	
+	/**
+	 * 
+	 */
 	public void computePoints() {
 		
 		// Generates the points
-		IPoint3d p0 = new IPoint3d(-b/2,-h/2,0);
-		IPoint3d p1 = new IPoint3d(b/2,-h/2,0);
-		IPoint3d p2 = new IPoint3d(b/2,h/2,0);
-		IPoint3d p3 = new IPoint3d(-b/2,h/2,0);
+		IPoint3d p0 = new IPoint3d(-b / 2, -h / 2, 0);
+		IPoint3d p1 = new IPoint3d(b / 2, -h / 2, 0);
+		IPoint3d p2 = new IPoint3d(b / 2, h / 2, 0);
+		IPoint3d p3 = new IPoint3d(-b / 2, h / 2, 0);
 	
 		//Adds points to list
 		this.getPointList().add(p0);
 		this.getPointList().add(p1);
 		this.getPointList().add(p2);
 		this.getPointList().add(p3);
-		
-		
-	
 	}
 
 	public PrescribedDegeneration calculateProperties() {
+		
 		((PrescribedDegeneration) this.getDegeneration()).setArea(b * h);
-		((PrescribedDegeneration) this.getDegeneration()).setIx((1 / 12) * b * Math.pow(h, 3));
-		((PrescribedDegeneration) this.getDegeneration()).setIy((1 / 12) * Math.pow(b, 3) * h);
-		((PrescribedDegeneration) this.getDegeneration()).setIz((1 / 12) * b * h * (b * b + h * h));
+		
+		double iz = (1.0 / 12.0) * b * Math.pow(h, 3);
+		double iy = (1.0 / 12.0) * Math.pow(b, 3) * h;
+		
+		((PrescribedDegeneration) this.getDegeneration()).setIz(iz);
+		((PrescribedDegeneration) this.getDegeneration()).setIy(iy);
+		((PrescribedDegeneration) this.getDegeneration()).setIx(iz + iy);
+		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(6.0 / 5.0);
+		
 		return ((PrescribedDegeneration) this.getDegeneration());
 	}
 

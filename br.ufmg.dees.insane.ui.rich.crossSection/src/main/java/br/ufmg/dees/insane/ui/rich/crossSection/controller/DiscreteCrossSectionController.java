@@ -117,7 +117,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
 
 			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
-			//this.setlimits(gl, dimX,dimY, dimZ);
 			this.view.getDrawingAreaJOGL().init(drawable);
 
 		}

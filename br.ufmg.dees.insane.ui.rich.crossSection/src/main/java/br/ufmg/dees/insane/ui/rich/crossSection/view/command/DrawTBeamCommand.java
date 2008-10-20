@@ -36,13 +36,13 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog;
  */
 public class DrawTBeamCommand implements Command {
 
-	InternalInterfaceCrossSection parent;
+	private InternalInterfaceCrossSection parent;
 
 	/**
 	 * 
 	 */
 	public DrawTBeamCommand(InternalInterfaceCrossSection parent) {
-		this.parent=parent;
+		this.parent = parent;
 	
 	}
 
@@ -65,6 +65,20 @@ public class DrawTBeamCommand implements Command {
 	 * Impossible to redo - not implemented.
 	 */
 	public void redo() {
+	}
+
+	/**
+	 * @return the parent
+	 */
+	public InternalInterfaceCrossSection getParent() {
+		return parent;
+	}
+
+	/**
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfaceCrossSection parent) {
+		this.parent = parent;
 	}
 
 }

@@ -43,10 +43,11 @@ public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	private double fLen;
 	
 	public TCrossSectionGeometricModel() {
-		
+		this.setDegeneration(new PrescribedDegeneration());
 	}
 	
 	public TCrossSectionGeometricModel(double wThic, double fThic, double wLen, double fLen) {
+		this.setDegeneration(new PrescribedDegeneration());
 		this.wThic = wThic;
 		this.fThic = fThic;
 		this.wLen = wLen;
@@ -81,11 +82,29 @@ public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	}
 
 	public PrescribedDegeneration calculateProperties(){
+		//iz
+		double a = (fLen * fThic) + (wLen * wThic);
+		double yB = ((0.5 * fLen * fThic * fThic) + (wThic * wLen * (0.5 * wLen +fThic))) / a;
 		
-		PrescribedDegeneration PD = new PrescribedDegeneration();
-		PD.setArea((fLen*fThic) + (wLen*wThic));
-	
-		return PD;	
+		double i1 = fLen * Math.pow(fThic, 3) / 12.0; 
+		double d1 = (yB - 0.5 * fThic);
+		double I1 = i1 + a * d1 * d1;
+		
+		double i2 = wThic * Math.pow(wLen, 3) / 12.0;
+		double d2 = 0.5 * wLen +fThic -yB;
+		double I2 = i2 + a * d2 * d2;
+		
+		double iz = I1 + I2;
+		//iy
+		double iy = (fThic * Math.pow(fLen, 3) + wLen * Math.pow(wThic, 3)) / 12.0;
+		
+		((PrescribedDegeneration) this.getDegeneration()).setArea(a);
+		((PrescribedDegeneration) this.getDegeneration()).setIz(iz);
+		((PrescribedDegeneration) this.getDegeneration()).setIy(iy);
+		((PrescribedDegeneration) this.getDegeneration()).setIx(iz + iy);
+		//((PrescribedDegeneration) this.getDegeneration()).setFormFactorY();
+			
+		return (PrescribedDegeneration) this.getDegeneration();	
 	}
 
 	/**
