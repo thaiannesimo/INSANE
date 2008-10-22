@@ -1,0 +1,74 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * This class represents the Euler operator MVFS (Make Vertex, Face, Planar Subdivision).
+ * @author Vilela, Carlos Henrique Belém
+ * @since 15 out 2008
+ */
+public class EulerOperatorMVFS {
+
+	private HalfEdgeDataStructure dataStructure;
+	private Face face;
+	private Vertex vertex;
+	
+	/**
+	 * This class constructor.
+	 * @param dataStructure the half-edge data structure
+	 * @param id the vertex id
+	 * @param p the vertex coords
+	 */
+	public EulerOperatorMVFS(HalfEdgeDataStructure dataStructure, String id, IPoint3d p) {
+		this.dataStructure = dataStructure;
+		int aux = dataStructure.getPlanarSubdivision().getFaceList().size();
+		this.vertex = new Vertex((aux + 1) + "", p);
+		this.face = new Face();
+
+		dataStructure.getPlanarSubdivision().getFaceList().add(face);
+		dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
+		
+	}
+
+	/**
+	 * @return planarSubdivision the planar subdivision
+	 */
+	public PlanarSubdivision getPlanarSubdivision() {
+		return dataStructure.getPlanarSubdivision();
+	}
+
+	/**
+	 * @param planarSubdivision the planar subdivision
+	 */
+	public void setPlanarSubdivision(PlanarSubdivision planarSubdivision) {
+		this.dataStructure.setPlanarSubdivision(planarSubdivision);
+	}
+
+
+	
+}
