@@ -58,21 +58,21 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel {
 	
 	public void computePoints() {
 		
-		IPoint3d p0 = new IPoint3d(- wThic / 2, - wLen / 2, 0);
-		IPoint3d p1 = new IPoint3d(-fLen / 2,-wLen / 2,0);
-		IPoint3d p2 = new IPoint3d(-fLen / 2,-(wLen / 2)-fThic, 0);
+		IPoint3d p0 = new IPoint3d(-wThic / 2, -wLen / 2, 0.0);
+		IPoint3d p1 = new IPoint3d(-fLen / 2, -wLen / 2, 0.0);
+		IPoint3d p2 = new IPoint3d(-fLen / 2, -(wLen / 2) - fThic, 0.0);
 		
-		IPoint3d p3 = new IPoint3d(fLen / 2,-(wLen / 2) -fThic, 0);
-		IPoint3d p4 = new IPoint3d(fLen / 2,-wLen / 2, 0);
-		IPoint3d p5 = new IPoint3d(wThic / 2,-wLen / 2, 0);
+		IPoint3d p3 = new IPoint3d(fLen / 2, -(wLen / 2) - fThic, 0.0);
+		IPoint3d p4 = new IPoint3d(fLen / 2, -wLen / 2, 0);
+		IPoint3d p5 = new IPoint3d(wThic / 2, -wLen / 2, 0);
 		
-		IPoint3d p6 = new IPoint3d(wThic / 2,wLen / 2, 0);
-		IPoint3d p7 = new IPoint3d(fLen / 2,wLen / 2, 0);
-		IPoint3d p8 = new IPoint3d(fLen / 2,(wLen / 2) +fThic, 0);
+		IPoint3d p6 = new IPoint3d(wThic / 2, wLen / 2, 0);
+		IPoint3d p7 = new IPoint3d(fLen / 2, wLen / 2, 0);
+		IPoint3d p8 = new IPoint3d(fLen / 2, (wLen / 2) + fThic, 0.0);
 		
-		IPoint3d p9 = new IPoint3d(-fLen / 2,(wLen / 2) +fThic,0);
-		IPoint3d p10 = new IPoint3d(-fLen / 2,wLen / 2,0);
-		IPoint3d p11 = new IPoint3d(-wThic / 2,wLen / 2,0);
+		IPoint3d p9 = new IPoint3d(-fLen / 2, (wLen / 2) + fThic, 0.0);
+		IPoint3d p10 = new IPoint3d(-fLen / 2, wLen / 2, 0.0);
+		IPoint3d p11 = new IPoint3d(-wThic / 2, wLen / 2, 0.0);
 		
 		//Adds points to list
 		this.getPointList().add(p0);
@@ -83,16 +83,15 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel {
 		this.getPointList().add(p5);
 		this.getPointList().add(p6);
 		this.getPointList().add(p7);
-		this.getPointList().add(p8);
+		this.getPointList().add(p8);	
 		this.getPointList().add(p9);
 		this.getPointList().add(p10);
 		this.getPointList().add(p11);
 		
-	
 	}
 
 	public PrescribedDegeneration calculateProperties(){
-		
+		//conferir!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		//iz
 		double a = 2.0 * (fLen * fThic) + (wLen * wThic);
 			

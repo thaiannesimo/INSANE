@@ -36,13 +36,13 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawPolygonDialog;
  */
 public class DrawPolygonCommand implements Command {
 
-	InternalInterfaceCrossSection parent;
+	private InternalInterfaceCrossSection parent;
 
 	/**
 	 * 
 	 */
 	public DrawPolygonCommand(InternalInterfaceCrossSection parent) {
-		this.parent=parent;
+		this.parent = parent;
 	
 	}
 

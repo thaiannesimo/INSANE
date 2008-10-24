@@ -165,15 +165,15 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 							
 				ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 				
-				pointList = ((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).
+				pointList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).
 				getPolygonComposer().getCrossSection().getPointList();
 				
 				GeneralPath gp = new GeneralPath();
 				gp.moveTo(pointList.get(0).getX(), pointList.get(0).getY());
 				
-				for(int i = 1; i < pointList.size(); i++){
+				for (int i = 1; i < pointList.size(); i++) {
 					IPoint3d aux = pointList.get(i);
-					gp.lineTo(aux.getX(),aux.getY());
+					gp.lineTo(aux.getX(), aux.getY());
 				}
 				
 				gp.closePath();
@@ -248,9 +248,9 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 			InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
 			discreteIntFrame.setModel(DCS);
 						
-			((IViewJOGL)discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL)intFrame.getView()).getViewStateJOGL().getLimits());	
-			((IViewJOGL)discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-			((IViewJOGL)discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());	
+			((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+			((IViewJOGL) discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();
 					
 			
 			close();

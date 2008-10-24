@@ -88,11 +88,14 @@ public class DrawTBeamDialog extends JDialog {
 	public DrawTBeamDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IViewJOGL)intFrame.getView()).getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
+	/**
+	 * This method initializes the dialog.
+	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -111,14 +114,14 @@ public class DrawTBeamDialog extends JDialog {
 		
 		panel1 = new JPanel();
 		panel1.setLayout(null);
-		panel1.setBorder(BorderFactory.createTitledBorder(null,"Thickness",
+		panel1.setBorder(BorderFactory.createTitledBorder(null, "Thickness",
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel1.setBounds(5, 5, 110, 80);
 		getContentPane().add(panel1);
 		
 		panel2 = new JPanel();
 		panel2.setLayout(null);
-		panel2.setBorder(BorderFactory.createTitledBorder(null,"Length",
+		panel2.setBorder(BorderFactory.createTitledBorder(null, "Length",
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel2.setBounds(125, 5, 110, 80);
 		getContentPane().add(panel2);
@@ -218,7 +221,7 @@ public class DrawTBeamDialog extends JDialog {
 			}
 		});
 				
-	}//end of initComponents
+	} //end of initComponents
 	
 	/**
 	 * The method disposes this dialog.

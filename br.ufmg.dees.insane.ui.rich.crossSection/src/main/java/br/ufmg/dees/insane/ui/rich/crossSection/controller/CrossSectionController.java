@@ -166,7 +166,7 @@ public class CrossSectionController extends ControllerJOGL {
 //			double dimX = this.view.getViewStateJOGL().getLimits()[3];
 //			double dimY = this.view.getViewStateJOGL().getLimits()[4];
 //			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-			double[] limits =this.view.getViewStateJOGL().getLimits();
+			double[] limits = this.view.getViewStateJOGL().getLimits();
 			this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
 			//this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
 			//this.setlimits(gl, dimX,dimY, dimZ);
@@ -210,11 +210,11 @@ public class CrossSectionController extends ControllerJOGL {
 		double minY = calculeMinY(model.getPointList());
 		
 		//sets the appropriate scale
-		double limX = Math.abs(maxX - minX);
-		double limY = Math.abs(maxY - minY);
+		double limX = 1.05 * Math.abs(maxX - minX);
+		double limY = 1.05 * Math.abs(maxY - minY);
 		double limZ = 50;
-		double oX = maxX - limX / 2;
-		double oY = maxX - limY / 2;
+		double oX = 1.05 * maxX - limX / 2;
+		double oY = 1.05 * maxX - limY / 2;
 		double oZ = 0.0;
 		
 		System.out.println("limX: " + limX + " limY: " + limY);
@@ -235,11 +235,11 @@ public class CrossSectionController extends ControllerJOGL {
 
 				maxX = pointList.get(i).getX();
 
-			}//end of if
-		}// end of for
+			} //end of if
+		} // end of for
 		System.out.println("maxX:" + maxX);
 		return maxX;
-	}// end of cauculeMaxX
+	} // end of cauculeMaxX
 
 	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
 		double maxY = pointList.get(0).getY();
@@ -249,11 +249,11 @@ public class CrossSectionController extends ControllerJOGL {
 
 				maxY = pointList.get(i).getY();
 
-			}//end of if
-		}// end of for
+			} //end of if
+		} // end of for
 		System.out.println("maxY:" + maxY);
 		return maxY;
-	}// end of cauculeMaxY
+	} // end of cauculeMaxY
 
 	public double calculeMinX(ArrayList<IPoint3d> pointList) {
 		double minX = pointList.get(0).getX();
@@ -263,11 +263,11 @@ public class CrossSectionController extends ControllerJOGL {
 
 				minX = pointList.get(i).getX();
 
-			}//end of if
-		}// end of for
+			} //end of if
+		} // end of for
 		System.out.println("minX:" + minX);
 		return minX;
-	}// end of cauculeMinX
+	} // end of cauculeMinX
 
 	public double calculeMinY(ArrayList<IPoint3d> pointList) {
 		double minY = pointList.get(0).getY();
@@ -277,11 +277,11 @@ public class CrossSectionController extends ControllerJOGL {
 
 				minY = pointList.get(i).getY();
 
-			}//end of if
-		}// end of for
+			} //end of if
+		} // end of for
 		System.out.println("minY:" + minY);
 		return minY;
-	}// end of cauculeMinY
+	} // end of cauculeMinY
 
 	public synchronized Rectangle2D.Double findMinMax() {
 

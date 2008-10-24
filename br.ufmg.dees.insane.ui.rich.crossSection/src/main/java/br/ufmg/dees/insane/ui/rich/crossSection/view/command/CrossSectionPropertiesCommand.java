@@ -66,8 +66,8 @@ public class CrossSectionPropertiesCommand implements Command {
 	
 	
 	JOptionPane.showMessageDialog(null, 
-			"Area:" + "\t" + a +  "\n" + "Ix:" + "\t" + ix + "\n" + "Iy:"
-			+ "\t" + iy + "\n" + "Iz:" + "\t" +  iz + "\n" + "f:" + "\t" +  f, "Cross Section Properties",
+			"Area:" + "\t" + a +  "\n" + "Iz:" + "\t" + iz + "\n" + "Iy:"
+			+ "\t" + iy + "\n" + "Ix:" + "\t" +  ix + "\n" + "f:" + "\t" +  f + ("don't know yet"), "Cross Section Properties",
 			   JOptionPane.INFORMATION_MESSAGE);
 	//System.out.println("Area:" + "\t" + a +  "\n" + "Ix:" +"\t" + ix + "\n" + "Iy:" +"\t" + iy + "\n" + "Iz:" + "\t" +  iz);		
 	}

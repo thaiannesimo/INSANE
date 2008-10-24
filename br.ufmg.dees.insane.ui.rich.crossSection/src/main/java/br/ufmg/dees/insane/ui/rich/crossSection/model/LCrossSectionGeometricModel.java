@@ -34,38 +34,48 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	//web thickness	
-	private double wThic; 
+	private double wThic;
 	//flange thickness
-	private double fThic; 
+	private double fThic;
 	//web length
-	private double wLen; 
+	private double wLen;
 	//flange length
 	private double fLen;
-	
+
 	public LCrossSectionGeometricModel() {
 		this.setDegeneration(new PrescribedDegeneration());
 	}
-	
+
+	/**
+	 * 
+	 * @param wThic
+	 * @param fThic
+	 * @param wLen
+	 * @param fLen
+	 */
 	public LCrossSectionGeometricModel(double wThic, double fThic, double wLen, double fLen) {
 		this.setDegeneration(new PrescribedDegeneration());
 		this.wThic = wThic;
 		this.fThic = fThic;
 		this.wLen = wLen;
 		this.fLen = fLen;
-		
+
 		computePoints();
 	}
-	
+
+	/**
+	 * 
+	 */
 	public void computePoints() {
-		
+
 		// Generates the points
-		IPoint3d p0 = new IPoint3d(-fLen/2,wLen/2+fThic/2,0);
-		IPoint3d p1 = new IPoint3d(-fLen/2,-(wLen/2)-fThic+fThic/2,0);
-		IPoint3d p2 = new IPoint3d(fLen/2,-(wLen/2)-fThic+fThic/2,0);
-		IPoint3d p3 = new IPoint3d(fLen/2,-wLen/2+fThic/2,0);
-		IPoint3d p4 = new IPoint3d(-(fLen/2)+wThic,-wLen/2+fThic/2,0);
-		IPoint3d p5 = new IPoint3d(-(fLen/2)+wThic,wLen/2+fThic/2,0);
-				
+		IPoint3d p0 = new IPoint3d(-fLen / 2, wLen / 2 + fThic / 2, 0);
+		IPoint3d p1 = new IPoint3d(-fLen / 2, -(wLen / 2) - fThic + fThic / 2, 0);
+		IPoint3d p2 = new IPoint3d(fLen / 2, -(wLen / 2) - fThic + fThic / 2, 0);
+		IPoint3d p3 = new IPoint3d(fLen / 2, -wLen / 2 + fThic / 2, 0);
+		IPoint3d p4 = new IPoint3d(-(fLen / 2) + wThic, -wLen / 2 + fThic / 2, 0);
+		IPoint3d p5 = new IPoint3d(-(fLen / 2) + wThic, wLen / 2 + fThic / 2, 0);
+
 		//Adds points to list
 		this.getPointList().add(p0);
 		this.getPointList().add(p1);
@@ -73,32 +83,45 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		this.getPointList().add(p3);
 		this.getPointList().add(p4);
 		this.getPointList().add(p5);
-			
+
 	}
 
-	public PrescribedDegeneration calculateProperties(){
+	public PrescribedDegeneration calculateProperties() {
+		//conferir!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+		
 		//iz
 		double a = (fLen * fThic) + (wLen * wThic);
-		double yB = ((0.5 * fLen * fThic * fThic) + (wThic * wLen * (0.5 * wLen + fThic))) / a;
-		
-		double i1 = fLen * Math.pow(fThic, 3) / 12.0; 
-		double d1 = (yB - 0.5 * fThic);
-		double I1 = i1 + a * d1 * d1;
-		
-		double i2 = wThic * Math.pow(wLen, 3) / 12.0;
-		double d2 = 0.5 * wLen + fThic - yB;
-		double I2 = i2 + a * d2 * d2;
-		
-		double iz = I1 + I2;
+		double yC = ((0.5 * fLen * fThic * fThic) + (wThic * wLen * (0.5 * wLen + fThic))) / a;
+
+		double i1z = fLen * Math.pow(fThic, 3) / 12.0;
+		double d1 = (yC - 0.5 * fThic);
+		double I1z = i1z + a * d1 * d1;
+
+		double i2z = wThic * Math.pow(wLen, 3) / 12.0;
+		double d2 = 0.5 * wLen + fThic - yC;
+		double I2z = i2z + a * d2 * d2;
+
+		double iz = I1z + I2z;
+
 		//iy
-		double iy = (fThic * Math.pow(fLen, 3.0) + wLen * Math.pow(wThic, 3.0)) / 12.0;
-		
+		double xC = 0.5 * (wLen * wThic * wThic + fThic * fLen * fLen) / a;
+
+		double i1y = (2.0 * fThic * Math.pow(fLen, 3.0)) / 12.0;
+		double d1x = fLen / 2.0 - xC;
+		double I1y = i1y + d1x * d1x * a;
+
+		double i2y = (wLen * Math.pow(wThic, 3.0)) / 12.0;
+		double d2x = xC - (wThic / 2.0);
+		double I2y = i2y + d2x * d2x * a;
+
+		double iy = I2y + I1y;
+
 		((PrescribedDegeneration) this.getDegeneration()).setArea(a);
 		((PrescribedDegeneration) this.getDegeneration()).setIz(iz);
 		((PrescribedDegeneration) this.getDegeneration()).setIy(iy);
 		((PrescribedDegeneration) this.getDegeneration()).setIx(iz + iy);
 		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(0.0);
-			
+
 		return (PrescribedDegeneration) this.getDegeneration();
 	}
 
@@ -157,5 +180,5 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	public void setFLen(double len) {
 		fLen = len;
 	}
-	
+
 }

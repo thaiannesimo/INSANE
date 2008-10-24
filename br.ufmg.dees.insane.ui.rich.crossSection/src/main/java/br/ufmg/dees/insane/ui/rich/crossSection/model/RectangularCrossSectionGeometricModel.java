@@ -54,7 +54,7 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 	 * 
 	 */
 	public void computePoints() {
-		
+		//conferir!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		// Generates the points
 		IPoint3d p0 = new IPoint3d(-b / 2, -h / 2, 0);
 		IPoint3d p1 = new IPoint3d(b / 2, -h / 2, 0);

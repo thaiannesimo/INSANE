@@ -82,6 +82,7 @@ public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	}
 
 	public PrescribedDegeneration calculateProperties(){
+		//conferir!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		//iz
 		double a = (fLen * fThic) + (wLen * wThic);
 		double yB = ((0.5 * fLen * fThic * fThic) + (wThic * wLen * (0.5 * wLen +fThic))) / a;

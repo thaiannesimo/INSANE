@@ -78,7 +78,7 @@ public class DrawLBeamDialog extends JDialog {
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
 	
-	private ArrayList<IPoint3d> pointList= new ArrayList<IPoint3d>();
+	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 
 	/**
 	 * The Constructor method for this class.
@@ -88,11 +88,14 @@ public class DrawLBeamDialog extends JDialog {
 	public DrawLBeamDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IViewJOGL)intFrame.getView()).getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
+	/**
+	 * This method initializes the dialog.
+	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -111,14 +114,14 @@ public class DrawLBeamDialog extends JDialog {
 		
 		panel1 = new JPanel();
 		panel1.setLayout(null);
-		panel1.setBorder(BorderFactory.createTitledBorder(null,"Thickness",
+		panel1.setBorder(BorderFactory.createTitledBorder(null, "Thickness",
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel1.setBounds(5, 5, 110, 80);
 		getContentPane().add(panel1);
 		
 		panel2 = new JPanel();
 		panel2.setLayout(null);
-		panel2.setBorder(BorderFactory.createTitledBorder(null,"Length",
+		panel2.setBorder(BorderFactory.createTitledBorder(null, "Length",
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel2.setBounds(125, 5, 110, 80);
 		getContentPane().add(panel2);
@@ -184,23 +187,19 @@ public class DrawLBeamDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-//				approvedPerform();
-//				close();
-				
+
 				double wThic = Double.parseDouble(fieldForWebThickness.getText());
 				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
-								
-				
 												
-			LCrossSectionGeometricModel CS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
+			LCrossSectionGeometricModel cS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 			
-			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
-			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
 			
-			((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 						
 			System.out.println("I draw L-beams!");
 			
@@ -224,7 +223,7 @@ public class DrawLBeamDialog extends JDialog {
 			}
 		});
 				
-	}//end of initComponents
+	} //end of initComponents
 	
 	/**
 	 * The method disposes this dialog.

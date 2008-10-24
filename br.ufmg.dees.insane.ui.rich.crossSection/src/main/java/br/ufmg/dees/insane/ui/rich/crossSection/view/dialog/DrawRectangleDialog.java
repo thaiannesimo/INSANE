@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.crossSection.view.dialog;
 
 import java.awt.Dimension;
@@ -24,6 +50,10 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.RectangularCrossSectionGeo
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+/** This is the dialog box for the DrawRectangle Command. 
+ * @author Débora Cordeiro
+ * @since 2008
+ */
 public class DrawRectangleDialog extends JDialog {
 
 	//Variables declaration
@@ -44,7 +74,7 @@ public class DrawRectangleDialog extends JDialog {
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
 	
-	private ArrayList<IPoint3d> pointList= new ArrayList<IPoint3d>();
+	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 
 	/**
 	 * The Constructor method for this class.
@@ -54,19 +84,21 @@ public class DrawRectangleDialog extends JDialog {
 	public DrawRectangleDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IViewJOGL)intFrame.getView()).getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
-	
+	/**
+	 * This method initializes the dialog.
+	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		
-		this.setSize(new Dimension(250, 150));
-		this.setPreferredSize(new Dimension(250, 150));
-		this.setMaximumSize(new Dimension(250, 150));
-		this.setMinimumSize(new Dimension(250, 150));
+		this.setSize(new Dimension(250, 105));
+		this.setPreferredSize(new Dimension(250, 105));
+		this.setMaximumSize(new Dimension(250, 105));
+		this.setMinimumSize(new Dimension(250, 105));
 
 		this.setResizable(false);
 		this.setTitle("Draw Rectangle Dialog");
@@ -77,7 +109,7 @@ public class DrawRectangleDialog extends JDialog {
 		
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null,"",
+		panel.setBorder(BorderFactory.createTitledBorder(null, "",
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 230, 40);
 		getContentPane().add(panel);
@@ -116,7 +148,7 @@ public class DrawRectangleDialog extends JDialog {
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(15, 50, 80, 25);
+		okButton.setBounds(30, 50, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -124,12 +156,12 @@ public class DrawRectangleDialog extends JDialog {
 				double b = Double.parseDouble(fieldForBase.getText());
 				double h = Double.parseDouble(fieldForHeight.getText());
 				
-				RectangularCrossSectionGeometricModel CS = new RectangularCrossSectionGeometricModel(b, h);
+				RectangularCrossSectionGeometricModel cS = new RectangularCrossSectionGeometricModel(b, h);
 				
-				((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
-			   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-				((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();			
-				((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
+			   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();			
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
 			    //test		
 			    System.out.println(" I draw polygons!");
@@ -143,7 +175,7 @@ public class DrawRectangleDialog extends JDialog {
 		cancelButton.setText("Cancel");
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
-		cancelButton.setBounds(125, 50, 80, 25);
+		cancelButton.setBounds(140, 50, 80, 25);
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -151,7 +183,7 @@ public class DrawRectangleDialog extends JDialog {
 			}
 		});
 				
-	}//end of initComponents
+	} //end of initComponents
 	
 	/**
 	 * The method disposes this dialog.

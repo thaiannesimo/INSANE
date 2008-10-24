@@ -75,7 +75,7 @@ public class DrawPolygonDialog extends JDialog {
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
 	
-	private ArrayList<IPoint3d> pointList= new ArrayList<IPoint3d>();
+	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 
 	/**
 	 * The Constructor method for this class.
@@ -85,11 +85,13 @@ public class DrawPolygonDialog extends JDialog {
 	public DrawPolygonDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState)((IViewJOGL)intFrame.getView()).getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
-	
+	/**
+	 * This method initializes the dialog.
+	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -108,7 +110,7 @@ public class DrawPolygonDialog extends JDialog {
 		
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null,"Point's Coordinates",
+		panel.setBorder(BorderFactory.createTitledBorder(null, "Point's Coordinates",
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 100, 115);
 		getContentPane().add(panel);
@@ -161,14 +163,14 @@ public class DrawPolygonDialog extends JDialog {
 		addPointButton.setBounds(15, 125, 80, 25);
 		addPointButton.addActionListener(new ActionListener() {
 
+			
 			public void actionPerformed(ActionEvent event) {
 
-				IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()),Double.parseDouble(fieldForY.getText()),
-						     Double.parseDouble(fieldForY.getText()));
+				IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()), Double.parseDouble(fieldForY.getText()), Double.parseDouble(fieldForZ.getText()));
 				pointList.add(p);
 				
 				System.out.println("I add points!");
-				System.out.println("X: "+p.getX()+" Y: "+p.getY()+" Z: "+p.getZ());
+				System.out.println("X: " + p.getX() + " Y: " + p.getY() + " Z: " + p.getZ());
 				fieldForX.setText("0.0");
 			    fieldForY.setText("0.0");
 				fieldForZ.setText("0.0");
@@ -189,12 +191,14 @@ public class DrawPolygonDialog extends JDialog {
 
 			public void actionPerformed(ActionEvent event) {
 				
-			GenericPolygonCrossSectionGeometricModel CS = new GenericPolygonCrossSectionGeometricModel();
-			CS.setPointList(pointList);
-			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
-		   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();
-			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-			((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
+			GenericPolygonCrossSectionGeometricModel cS = new GenericPolygonCrossSectionGeometricModel();
+			cS.setPointList(pointList);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
+		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
+		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
+			
+		   	
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			
 			System.out.println(" I draw polygons!");
 			
@@ -216,7 +220,7 @@ public class DrawPolygonDialog extends JDialog {
 			}
 		});
 				
-	}//end of initComponents
+	} //end of initComponents
 	
 	/**
 	 * The method disposes this dialog.

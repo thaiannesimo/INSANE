@@ -59,7 +59,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	
 	public void computePoints() {
 		// Generates the points
-		IPoint3d p0 = new IPoint3d(-fLen/2,(wLen/2)+fThic,0);
+		IPoint3d p0 = new IPoint3d(-fLen / 2, (wLen / 2) + fThic, 0);
 		IPoint3d p1 = new IPoint3d(-fLen/2,-(wLen/2)-fThic,0);
 		IPoint3d p2 = new IPoint3d(fLen/2,-(wLen/2)-fThic,0);
 		IPoint3d p3 = new IPoint3d(fLen/2,-wLen/2,0);
@@ -86,22 +86,30 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	 * @return the PD
 	 */
 	public PrescribedDegeneration calculateProperties() {
-		
+		//conferir!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		//iz
 		double a = 2.0 * (fLen * fThic) + (wLen * wThic);
 			
-		double i1 = fLen * Math.pow(fThic, 3.0) / 12.0; 
+		double i1z = fLen * Math.pow(fThic, 3.0) / 12.0; 
 		double d = 0.5 * (fThic + wLen);
-		double I1 = i1 + a * d * d;
+		double I1z = i1z + a * d * d;
 		
-		double I2 = wThic * Math.pow(wLen, 3.0) / 12.0;
+		double I2z = wThic * Math.pow(wLen, 3.0) / 12.0;
 		
-		double iz = 2.0 * I1 + I2;
-		//terminar!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
+		double iz = 2.0 * I1z + I2z;
+		
 		//iy
-		double xB = 0.5 * (wLen * wThic * wThic + fThic * fLen * fLen) / a;
+		double xC = 0.5 * (wLen * wThic * wThic + 2 * fThic * fLen * fLen) / a;
 		
-		double iy = (2.0 * fThic * Math.pow(fLen, 3.0) + wLen * Math.pow(wThic, 3.0)) / 12.0;
+		double i1y = (2.0 * fThic * Math.pow(fLen, 3.0)) / 12.0; 
+		double d1 = fLen / 2.0 - xC;
+		double I1y = i1y + d1 * d1 * a;
+		
+		double i2y = (wLen * Math.pow(wThic, 3.0)) / 12.0;
+		double d2 = xC - (wThic / 2.0);
+		double I2y = i2y + d2 * d2 * a;
+		
+		double iy = I2y + 2 * I1y;
 		
 		((PrescribedDegeneration) this.getDegeneration()).setArea(a);
 		((PrescribedDegeneration) this.getDegeneration()).setIz(iz);

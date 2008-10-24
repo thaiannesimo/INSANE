@@ -26,7 +26,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DrawCircleDialog extends JDialog {
 	
 		//Variables declaration
-		
+	
 		//fields
 		private DecimalField fieldForX;
 		private DecimalField fieldForY;
@@ -55,7 +55,7 @@ public class DrawCircleDialog extends JDialog {
 		public DrawCircleDialog(InternalInterfaceCrossSection parent, boolean modal) {
 			super(parent.getOwner(), modal);
 			this.intFrame = parent;
-			this.state = (CrossSectionViewState)((IViewJOGL)intFrame.getView()).getViewStateJOGL();
+			this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 			//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 			initComponents();
 		}
@@ -78,14 +78,14 @@ public class DrawCircleDialog extends JDialog {
 			
 			panel1 = new JPanel();
 			panel1.setLayout(null);
-			panel1.setBorder(BorderFactory.createTitledBorder(null,"Center Point",
+			panel1.setBorder(BorderFactory.createTitledBorder(null, "Center Point", 
 					TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 			panel1.setBounds(5, 5, 100, 115);
 			getContentPane().add(panel1);
 			
 			panel2 = new JPanel();
 			panel2.setLayout(null);
-			panel2.setBorder(BorderFactory.createTitledBorder(null,"",
+			panel2.setBorder(BorderFactory.createTitledBorder(null, "",
 					TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 			panel2.setBounds(125, 5, 100, 115);
 			getContentPane().add(panel2);
@@ -114,7 +114,7 @@ public class DrawCircleDialog extends JDialog {
 			labelRay = new JLabel();
 			labelRay .setText("Ray");
 			labelRay .setFont(new Font("Arial", Font.PLAIN, 11));
-			panel2.add(labelRay );
+			panel2.add(labelRay);
 			labelRay .setBounds(10, 20, 20, 25);
 			
 			//fields
@@ -154,26 +154,21 @@ public class DrawCircleDialog extends JDialog {
 				public void actionPerformed(ActionEvent event) {
 
 				//center
-				IPoint3d P = new IPoint3d(Double.parseDouble(fieldForX.getText()),Double.parseDouble(fieldForY.getText()),
+				IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()), Double.parseDouble(fieldForY.getText()),
 						Double.parseDouble(fieldForZ.getText()));
 				//ray
-				double R = Double.parseDouble(fieldForRay.getText());
+				double r = Double.parseDouble(fieldForRay.getText());
 				
-				CircularCrossSectionGeometricModel CS = new CircularCrossSectionGeometricModel(P, R);
+				CircularCrossSectionGeometricModel cS = new CircularCrossSectionGeometricModel(p, r);
 				
-				((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
-			   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-			   //	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();			
-				
-//				intFrame.getViewGL().getViewStateJOGL().setLimits(P.getX(), P.getY(), P.getZ(),2*R, 2*R, 60.0 );
-//				intFrame.getViewGL().getDrawingAreaJOGL().setLimits(P.getX(), P.getY(), P.getZ(), 2*R, 2*R, 60.0);		
-//				intFrame.getViewGL().getViewStateJOGL().setLimitsHasChanged(true);
-				
-			   	((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
-								
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
+			   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
+			    ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();			
+			  	((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			  	((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+												
 	    		System.out.println(" I draw polygons!");
-	    		
-				
+	    					
 				close();
 					
 				}
@@ -192,7 +187,7 @@ public class DrawCircleDialog extends JDialog {
 				}
 			});
 					
-		}//end of initComponents
+		} //end of initComponents
 		
 		/**
 		 * The method disposes this dialog.

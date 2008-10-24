@@ -25,19 +25,94 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import java.util.ArrayList;
 
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * @author Débora Cordeiro
+ * @since 2008
+ */
 public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	
 		
 	public GenericPolygonCrossSectionGeometricModel() {
-		
+		this.setDegeneration(new PrescribedDegeneration());
 	}
 
 	public PrescribedDegeneration calculateProperties(){
+		ArrayList<IPoint3d> pointList = this.getPointList();
+		double size = pointList.size();
 		
-		return null;
+		IPoint3d p = this.getPointList().get(0);
+		pointList.add(p);
+		double auxArea = 0.0;
+		double auxIz = 0.0;
+		double auxIy = 0.0;
+		double auxQy = 0.0;
+		double auxQx = 0.0;
+		
+		//only works if the points are given in counter-clock-wise sense.
+		for (int i = 0; i < size; i++) {
+		
+			IPoint3d p1 = this.getPointList().get(i);
+			IPoint3d p2 = this.getPointList().get(i + 1);
+		
+			//straight-line parametric equations
+			//x = xi + t*(xf - xi)
+			//y = yi + t*(yf - yi)
+		
+			double xi = p1.getX();
+			double yi = p1.getY();
+			double xf = p2.getX();
+			double yf = p2.getY();
+			
+			//area
+			//applying Green's Theorem... t = [0,1]
+			double c =  xi * (yf - yi) - yi * (xf - xi);
+			auxArea = auxArea + c;	
+						
+			//geometric center
+			double qy = ((yf - yi) * (xf * xf + xf * xi + xi * xi)) / 6.0; 
+			auxQy = auxQy + qy;
+			double qx = ((xi - xf) * (yf * yf + yf * yi + yi * yi)) / 6.0; 
+			auxQx = auxQx + qx;
+						
+			//iz
+			//applying Green's Theorem... t = [0,1]
+			double z = ((xi - xf) * (yf + yi) * (yf * yf + yi * yi)) / 12.0;
+			auxIz = auxIz + z;
+			//iy
+			//applying Green's Theorem... t = [0,1]
+			double y = ((yf - yi) * (xf + xi) * (xf * xf + xi * xi)) / 12.0;
+			auxIy = auxIy + y;	
+			
+		}
+		
+		//area
+		double area = 0.5 * auxArea;
+		
+		//geometric center
+		double xC = auxQy / area;
+		double yC = auxQx / area;
+		
+		//Moment of inertia (0.0 ,0.0)
+		double iz = auxIz;
+		double iy = auxIy;
+		
+		//Moment of inertia (xC, yC)
+		//applying Parallel Axis Theorem... (iC = i - area * d * d)
+		double iCZ = iz - area * yC * yC;
+		double iCY = iy - area * xC * xC;
+		
+		((PrescribedDegeneration) this.getDegeneration()).setArea(area);
+		((PrescribedDegeneration) this.getDegeneration()).setIz(iCZ);
+		((PrescribedDegeneration) this.getDegeneration()).setIy(iCY);
+		((PrescribedDegeneration) this.getDegeneration()).setIx(iCZ + iCY);
+				
+		return ((PrescribedDegeneration) this.getDegeneration());
 	}
-
 	
 }
+	
