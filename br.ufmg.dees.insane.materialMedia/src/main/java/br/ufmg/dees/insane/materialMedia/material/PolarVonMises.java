@@ -100,15 +100,15 @@ public class PolarVonMises extends MicromorphicMaterial {
 		pt.setElement(3, 0, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(3, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(3, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 3, this.getMaterialValues(VonMises.SHEAR_MODULUS));
+		pt.setElement(3, 3, this.getShearModulus());
 		pt.setElement(4, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(4, 1, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(4, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 4, this.getMaterialValues(VonMises.SHEAR_MODULUS));
+		pt.setElement(4, 4, this.getShearModulus());
 		pt.setElement(5, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(5, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(5, 2, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(5, 5, this.getMaterialValues(VonMises.SHEAR_MODULUS));
+		pt.setElement(5, 5, this.getShearModulus());
 		return pt;
 	}	
 
