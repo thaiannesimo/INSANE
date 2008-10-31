@@ -35,7 +35,9 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -55,8 +57,6 @@ public class EdgesComposer implements Composable {
 	private ArrayList<LineDraw> edgesList;
 	private PolygonVisualizable polygonVisualizable;
 	private HalfEdgeDataStructure dataStructure;
-	private String vertexStartID;
-	private String vertexEndID;
 	private GeoJOGLView view;
 
 	/**
@@ -71,16 +71,8 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void compose() {
-		IPoint3d coordStart = this.dataStructure.getVertex(vertexStartID).getCoords();
-		IPoint3d coordEnd = this.dataStructure.getVertex(vertexEndID).getCoords();
-		Vertex vStart = this.dataStructure.getVertex(coordStart);
-		Vertex vEnd = this.dataStructure.getVertex(coordEnd);
-
-		LinkedList<Edge> eList = this.dataStructure.getEdgesList();
-		Edge aux = new Edge(vStart, vEnd);
-		eList.add(aux);
-
 		edgesList = new ArrayList<LineDraw>();
+		LinkedList<Edge> eList = this.dataStructure.getEdgesList();
 		for (int i = 0; i < eList.size(); i++) {
 			IPoint3d coord1 = eList.get(i).getVStart().getCoords();
 			IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
@@ -88,7 +80,7 @@ public class EdgesComposer implements Composable {
 			edgesList.add(lD);
 		}
 	}
-
+	
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub

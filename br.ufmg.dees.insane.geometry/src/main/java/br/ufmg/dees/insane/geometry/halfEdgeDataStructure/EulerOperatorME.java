@@ -51,10 +51,25 @@ public class EulerOperatorME {
 	 * @param v2 the second vertex
 	 */
 	public void addEdge(Vertex v1, Vertex v2) {
-		this.edge = new Edge(v1, v2);
-		int aux = dataStructure.getPlanarSubdivision().getEdgeList().size();
-		this.edge.setId((aux + 1) + "");
-		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		boolean control = true;
+		
+		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+			Edge auxE = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+			if (((auxE.getVEnd() == v1) & (auxE.getVStart() == v2)) | ((auxE.getVEnd() == v2) & (auxE.getVStart() == v1))) {
+				control = false;
+			}
+		}
+		
+		if (control) {
+			this.edge = new Edge(v1, v2);
+			int aux = dataStructure.getPlanarSubdivision().getEdgeList().size();
+			this.edge.setId((aux + 1) + "");
+			this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		} else {
+			System.out.println("A aresta de vértices (" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
+					+ v1.getCoords().getZ() + ") e (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
+					+ v2.getCoords().getZ() + ") já existe!");
+		}
 	}
 
 	/**

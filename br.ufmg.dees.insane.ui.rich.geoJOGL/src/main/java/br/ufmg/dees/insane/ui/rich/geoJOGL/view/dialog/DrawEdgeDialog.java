@@ -32,6 +32,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -77,8 +78,8 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLViewState state;
 
-	private String vStartId;
-	private String vEndId;
+	private String vertexStartId;
+	private String vertexEndId;
 	private Vertex vStart;
 	private Vertex vEnd;
 
@@ -167,14 +168,14 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 				int vStartIdNum = (int) (Double.parseDouble(fieldForV1Id.getText()));
 				int vEndIdNum = (int) (Double.parseDouble(fieldForV2Id.getText()));
 
-				vStartId = (String) (vStartIdNum + "");
-				vEndId = (String) (vEndIdNum + "");
+				vertexStartId = (String) (vStartIdNum + "");
+				vertexEndId = (String) (vEndIdNum + "");
 
 				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vStartId.trim())) {
+					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexStartId.trim())) {
 						vStart = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 					}
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vEndId.trim())) {
+					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexEndId.trim())) {
 						vEnd = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 					}
 				}
@@ -187,11 +188,20 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
 					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				} else {
-					if (vStart == null | vEnd == null | (vStart == null & vEnd == null) | vStart == vEnd) {
-						System.out.println("ERROR!!!");
+					if (vStart == null) {
+						System.out.println("O vértice [ID = " + vertexStartId + "] não existe!");
+					}
+					if (vEnd == null) {
+						System.out.println("O vértice [ID = " + vertexEndId + "] não existe!");
+					}
+					if ((vEnd == null) & (vStart == null)) {
+						System.out.println("Os vértices [ID = " + vertexEndId + "] não existem!");
+					}
+					if (vStart == vEnd) {
+						System.out.println("Os vértices [ID = " + vertexStartId + "] são iguais!");
 					}
 				}
-
+				
 				close();
 
 			}

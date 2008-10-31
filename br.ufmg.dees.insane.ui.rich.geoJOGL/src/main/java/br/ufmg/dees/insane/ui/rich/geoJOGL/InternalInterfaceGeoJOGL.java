@@ -74,18 +74,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JToolBar northToolBar = new JToolBar();
 	private static JToolBar eastToolBar = new JToolBar();
 	private static JToolBar westToolBar = new JToolBar();
-
-	//undo
-	private static CmdButton undoCommand = new CmdButton("U");
-	private Command undoCmd = new UndoCommand(this.getOwner());
-
-	//redo
-	private static CmdButton redoCommand = new CmdButton("R");
-	private Command redoCmd = new RedoCommand(this.getOwner());
-
-	//select
-	private static CmdButton selectCommand = new CmdButton("sel");
-	private Command selectCmd = new SelectVertexCommand(this);
 	
 	//draw vertex
 	private static CmdButton drawVertexCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
@@ -155,30 +143,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 		northToolBar.removeAll();
 		northToolBar.setFloatable(false);
-
-		//Undo
-		northToolBar.add(undoCommand);
-		setDimensionButtons(undoCommand);
-		undoCommand.setToolTipText("Undo");
-		undoCommand.setCommand(undoCmd);
-		undoCommand.removeListeners();
-		undoCommand.addActionListener(this);
-
-		//Redo		
-		northToolBar.add(redoCommand);
-		setDimensionButtons(redoCommand);
-		redoCommand.setToolTipText("Redo");
-		redoCommand.setCommand(redoCmd);
-		redoCommand.removeListeners();
-		redoCommand.addActionListener(this);
-
-		//Select
-//		northToolBar.add(selectCommand);
-		setDimensionButtons(selectCommand);
-		selectCommand.setToolTipText("Select");
-		selectCommand.setCommand(selectCmd);
-		selectCommand.removeListeners();
-		selectCommand.addActionListener(this);
 		
 		//Draw Vertex
 		northToolBar.add(drawVertexCommand);
