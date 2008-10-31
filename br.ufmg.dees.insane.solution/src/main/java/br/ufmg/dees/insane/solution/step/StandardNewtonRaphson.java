@@ -421,17 +421,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		currentIteration = 1;
 		for (int j = 0; j < numMaxIterations; j++) {
 			
-			
-			if (j > 20) {
-				tolerance = tolerance * 2.0;
-			} else if (j < 20) {
-				tolerance = 0.0001;
-			}
-			if (tolerance > 0.01) {
-				tolerance = 0.01;
-			}
-			
-			
+//			if (j > 20) {
+//				tolerance = tolerance * 2.0;
+//			} else if (j < 20) {
+//				tolerance = 0.0001;
+//			}
+//			if (tolerance > 0.01) {
+//				tolerance = 0.01;
+//			}
 			
 			this.cuu = assembler.getIncrementalCuu();
 			this.getXP();

@@ -97,7 +97,7 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu itemOpenSolution = new CmdMenu("Solution");
 	private final CmdMenu itemOpenResults = new CmdMenu("Results");
 	private final CmdMenu itemOpenCrossSection = new CmdMenu("Cross Section");
-	private final CmdMenu itemOpenJOGLResults = new CmdMenu("Cross Section");
+	private final CmdMenu itemOpenJOGLResults = new CmdMenu("JOGL Results");
 	private final CmdMenu itemSave = new CmdMenu("Save", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private final CmdMenu itemSaveAs = new CmdMenu("Save as", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private final JMenu menuImport = new JMenu("Import");
@@ -919,8 +919,18 @@ public class InsaneInterface extends Interface {
 		return itemOpenCrossSection;
 	}
 
+	/**
+	 * @return the itemOpenGeometryJOGL.
+	 */
 	public CmdMenu getItemOpenGeometryJOGL() {
 		return itemOpenGeometryJOGL;
+	}
+
+	/**The method return the getItemOpenJOGLResults.
+	 * @return the itemOpenJOGLResults
+	 */
+	public CmdMenu getItemOpenJOGLResults() {
+		return itemOpenJOGLResults;
 	}
 
 }
