@@ -69,10 +69,10 @@ public class ViewStateJOGL implements Serializable {
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 
-	private boolean isTranslating = false;
-	private double movX = 0.0;
-	private double movY = 0.0;
-	private double movZ = 0.0;
+	private boolean isTranslating;
+	private double movX;
+	private double movY;
+	private double movZ;
 	
 	// the model file path
 	private transient String path = new String();

@@ -334,7 +334,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			mouseMovedCmd.execute();
 		}
 		Point p = new Point(e.getX(), e.getY());
-		System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
+		//System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
 
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());

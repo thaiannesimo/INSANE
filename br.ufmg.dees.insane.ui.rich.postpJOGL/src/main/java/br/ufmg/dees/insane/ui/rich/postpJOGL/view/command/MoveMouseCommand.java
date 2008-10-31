@@ -53,7 +53,7 @@ public class MoveMouseCommand implements Command {
 	 * @param parent The parent InternalInterface
 	 */
 	public MoveMouseCommand(InternalInterface parent) {
-		this.intFrame = (InternalInterfacePostpJOGL)parent;
+		this.intFrame = (InternalInterfacePostpJOGL) parent;
 	}
 
 	/** {@inheritDoc} */
@@ -61,63 +61,59 @@ public class MoveMouseCommand implements Command {
 		IPoint3d p = new IPoint3d();
 		double th = p.getX();
 		double tv = p.getY();
-		
+
 		if (first) {
 
-			IPoint3d pIni = new IPoint3d( ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point( ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getPCX(),
-							((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getPCY())));
+			IPoint3d pIni = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
+					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getPCX(), 
+							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getPCY())));
 
 			iniX = pIni.getX();
 			iniY = pIni.getY();
 
-			p = new IPoint3d(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCX(),
-							((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
+					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
+							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			p = new IPoint3d(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCX(),
-							((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
+					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
+							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			iniX = p.getX();
 			iniY = p.getY();
-
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setTranslating(true);
+			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(false);
+			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setTranslating(true);
 			first = false;
 		} else {
-			p = new IPoint3d(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCX(),
-							((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
+					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
+							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
-			
-			//double xMin = ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getLimits()[0];
-		//	double xMax = ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getLimits()[1];
-		//	double yMin = ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getLimits()[2];
-		//	double yMax = ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getLimits()[3];
-		
-			double movX = -(iniX - th);
-			double movY = -(iniY - tv);
+
+			double movX = -iniX + th;
+			double movY = -iniY + tv;
 			// Using limits and reseting zoom
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setMovX(movX);
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setMovY(movY);
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setMovZ(0.0);
-			
-		//	((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setLimits(
-		//			xMin+movX, xMax+movX, yMin+movY, yMax+movY, 0, 0,null);
-			
-			p = new IPoint3d(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
-							((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setMovX(movX);
+			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setMovY(movY);
+			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setMovZ(0.0);
+
+			// ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setLimits(
+			// xMin+movX, xMax+movX, yMin+movY, yMax+movY, 0, 0,null);
+
+			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
+					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
+							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 			iniX = p.getX();
 			iniY = p.getY();
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setTranslating(true);
+
+			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setTranslating(true);
 		}
-		((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().display();
+		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/**

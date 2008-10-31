@@ -216,12 +216,6 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 	}
 
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
-		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
-
-		gl.glMatrixMode(GL.GL_MODELVIEW);
-		gl.glLoadIdentity();
-
 		transform.setView(this.getBounds());
 		this.view.getControllerJOGL().display(dr);
 	}

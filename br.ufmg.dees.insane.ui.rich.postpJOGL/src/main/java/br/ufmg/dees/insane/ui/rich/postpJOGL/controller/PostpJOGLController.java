@@ -243,14 +243,7 @@ public class PostpJOGLController extends ControllerJOGL {
 			float xMov = (float) this.view.getViewStateJOGL().getMovX();
 			float yMov = (float) this.view.getViewStateJOGL().getMovY();
 			float zMov = (float) this.view.getViewStateJOGL().getMovZ();
-			// gl.glLoadIdentity();
-
-			System.out.println("x: " + xMov + " y: " + yMov + " z:" + zMov);
-
-			System.out.println("aergsaerg");
-
 			gl.glTranslatef(xMov, yMov, zMov);
-			// gl.glFlush();
 		}
 
 		Iterator<Composable> it = this.getComposers().iterator();
@@ -336,11 +329,11 @@ public class PostpJOGLController extends ControllerJOGL {
 
 				maxX = pointList.get(i).getX();
 
-			}// end of if
-		}// end of for
+			} // end of if
+		} // end of for
 		System.out.println("maxX:" + maxX);
 		return maxX;
-	}// end of cauculeMaxX
+	} // end of cauculeMaxX
 
 	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
 		double maxY = pointList.get(0).getY();
@@ -350,11 +343,11 @@ public class PostpJOGLController extends ControllerJOGL {
 
 				maxY = pointList.get(i).getY();
 
-			}// end of if
-		}// end of for
+			} // end of if
+		} // end of for
 		System.out.println("maxY:" + maxY);
 		return maxY;
-	}// end of cauculeMaxY
+	} // end of cauculeMaxY
 
 	public double calculeMinX(ArrayList<IPoint3d> pointList) {
 		double minX = pointList.get(0).getX();
