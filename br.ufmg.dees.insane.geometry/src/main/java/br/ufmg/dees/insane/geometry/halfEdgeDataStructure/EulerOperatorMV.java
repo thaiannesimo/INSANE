@@ -48,12 +48,13 @@ public class EulerOperatorMV {
 
 	/**
 	 * Adds a vertex into the planar subdivision.
-	 * @param id the vertex id
 	 * @param p the vertex coords
 	 */
-	public void add(String id, IPoint3d p) {
-		int aux = dataStructure.getPlanarSubdivision().getFaceList().size();
-		this.vertex = new Vertex((aux + 1) + "", p);
+	public void addVertex(IPoint3d p) {
+		int num = dataStructure.getPlanarSubdivision().getVertexList().size();
+		int numId = num + 1;
+		String aux = new String(numId + "");
+		this.vertex = new Vertex(aux.trim(), p);
 		this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
 	}
 

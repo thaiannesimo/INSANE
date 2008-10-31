@@ -50,9 +50,9 @@ public class EulerOperatorME {
 	 * @param v1 the first vertex
 	 * @param v2 the second vertex
 	 */
-	public void add(Vertex v1, Vertex v2) {
+	public void addEdge(Vertex v1, Vertex v2) {
 		this.edge = new Edge(v1, v2);
-		int aux = dataStructure.getPlanarSubdivision().getFaceList().size();
+		int aux = dataStructure.getPlanarSubdivision().getEdgeList().size();
 		this.edge.setId((aux + 1) + "");
 		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
 	}

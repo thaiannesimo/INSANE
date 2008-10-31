@@ -41,18 +41,38 @@ public class EulerOperatorMVFS {
 	/**
 	 * This class constructor.
 	 * @param dataStructure the half-edge data structure
-	 * @param id the vertex id
+	 */
+	public EulerOperatorMVFS(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = dataStructure;
+
+	}
+
+	/**
+	 * Adds the first vertex into the planar subdivision.
 	 * @param p the vertex coords
 	 */
-	public EulerOperatorMVFS(HalfEdgeDataStructure dataStructure, String id, IPoint3d p) {
-		this.dataStructure = dataStructure;
-		int aux = dataStructure.getPlanarSubdivision().getFaceList().size();
-		this.vertex = new Vertex((aux + 1) + "", p);
+	public void addVertex(IPoint3d p) {
+		String aux = new String("1");
+		this.vertex = new Vertex(aux.trim(), p);
 		this.face = new Face();
-
-		dataStructure.getPlanarSubdivision().getFaceList().add(face);
-		dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
 		
+		this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
+		this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
+		
+	}
+	
+	/**
+	 * @return the vertex
+	 */
+	public Vertex getVertex() {
+		return vertex;
+	}
+
+	/**
+	 * @param vertex the vertex
+	 */
+	public void setVertex(Vertex vertex) {
+		this.vertex = vertex;
 	}
 
 	/**

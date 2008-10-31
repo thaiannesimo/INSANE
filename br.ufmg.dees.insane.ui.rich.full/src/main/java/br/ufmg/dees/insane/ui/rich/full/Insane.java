@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshModuleCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportFemBinCommand;
@@ -97,6 +98,7 @@ public class Insane {
 	private void initMenuFileCommands(InsaneInterface frame) {
 		frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
 		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
+		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
 		frame.getItemOpenJOGLResults().setCommand(new ImportFemBinCommandJOGL(frame));

@@ -92,6 +92,7 @@ public class InsaneInterface extends Interface {
 	private final JMenu menuOpen = new JMenu("Open");
 	private final CmdMenu itemNew = new CmdMenu("New", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
 	private final CmdMenu itemOpenGeometry = new CmdMenu("Geometry");
+	private final CmdMenu itemOpenGeometryJOGL = new CmdMenu("JOGL Geometry");	
 	private final CmdMenu itemOpenMesh = new CmdMenu("Mesh");
 	private final CmdMenu itemOpenSolution = new CmdMenu("Solution");
 	private final CmdMenu itemOpenResults = new CmdMenu("Results");
@@ -474,6 +475,11 @@ public class InsaneInterface extends Interface {
 		itemOpenGeometry.removeListeners();
 		itemOpenGeometry.addActionListener(this);
 		itemOpenGeometry.setMnemonic(KeyEvent.VK_G);
+		
+		menuOpen.add(itemOpenGeometryJOGL);
+		itemOpenGeometryJOGL.removeListeners();
+		itemOpenGeometryJOGL.addActionListener(this);
+		itemOpenGeometryJOGL.setMnemonic(KeyEvent.VK_G);
 
 		menuOpen.add(itemOpenMesh);
 		itemOpenMesh.removeListeners();
@@ -913,11 +919,8 @@ public class InsaneInterface extends Interface {
 		return itemOpenCrossSection;
 	}
 
-	/**
-	 * @return the itemOpenJOGLResults
-	 */
-	public CmdMenu getItemOpenJOGLResults() {
-		return itemOpenJOGLResults;
+	public CmdMenu getItemOpenGeometryJOGL() {
+		return itemOpenGeometryJOGL;
 	}
 
 }
