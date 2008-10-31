@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.eigenvalueSolver.JacobiMethod;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -52,43 +51,26 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 
 	/** The strain eigenvalues matrix.*/
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
-	
+
 	/** The strain eigenvalues matrix.*/
 	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
-	
-	public static final String MAX_STRAIN_EIGENVALUE_1 = "MAX_STRAIN_EIGENVALUE_1";
-	public static final String MAX_STRAIN_EIGENVALUE_2 = "MAX_STRAIN_EIGENVALUE_2";
-	public static final String MIN_STRAIN_EIGENVALUE_1 = "MIN_STRAIN_EIGENVALUE_1";
-	public static final String MIN_STRAIN_EIGENVALUE_2 = "MIN_STRAIN_EIGENVALUE_2";
-	public static final String MAX_STRESS_EIGENVALUE_1 = "MAX_STRESS_EIGENVALUE_1";
-	public static final String MAX_STRESS_EIGENVALUE_2 = "MAX_STRESS_EIGENVALUE_2";
-	public static final String MIN_STRESS_EIGENVALUE_1 = "MIN_STRESS_EIGENVALUE_1";
-	public static final String MIN_STRESS_EIGENVALUE_2 = "MIN_STRESS_EIGENVALUE_2";
-	
-	public static final String LOADING_1 = "LOADING_1";
-	public static final String LOADING_2 = "LOADING_2";
-	public static final String UNLOADING_1 = "UNLOADING_1";
-	public static final String UNLOADING_2 = "UNLOADING_2";
-	
+
 	/** The strains matrix.*/
 	public static final String STRAINS = "STRAINS";
-	
+
 	/** The stresses matrix.*/
 	public static final String STRESSES = "STRESSES";
 
 	/** The secant material properties.*/
 	public static final String MAT_CS = "MAT_CS";
-	
+
 	/** The tangent material properties.*/
 	public static final String MAT_CT = "MAT_CT";
-	
-	public static final double ZERO = 0.00000001;
+
+	public static final double ZERO = 0.000000001;
 
 	public static final String IS_CRACKED = "IS_CRACKED";
 
-	/** The variable is set to true if the crack appear during the process.*/
-	private boolean isCracked = false;
-	
 	/**Constructs this Constitutive Model.*/
 	public SmearedCrackingConstitutiveModel() {
 
@@ -126,204 +108,99 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	}
 
 	/**
-	 * Return the principal values and the eigenvectors put in a matrix passed as parameters.
-	 * @param eigenvectors a matrix to be filled with the directions.
-	 * @param values the values to compute the principal values.
-	 * @return The principal values.
+	 * The method computes the unload law.
+	 * @param eigenvalues strain eigenvalues.
+	 * @param am analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @param previous constitutive variables. 
 	 */
-	public IVector getPrincipalValues(IMatrix values, IMatrix eigenvectors) {
-		eigenvectors.setZero();
-		
-		JacobiMethod j = new JacobiMethod(values);
-		j.setNumMaxIterations(20);
-		j.solve();
-		IVector eigenvalues = new IVector(j.getEigenvalues());
-		eigenvectors.setMatrix(j.getEigenvectors().getMatrix());
-		
-		
-//		EigenvalueSolver solver = new InverseIteration();
-//		IMatrix identity = new IMatrix(values.getNumRow(), values.getNumCol());
-//		solver.setModalProblem(values, identity);
-//		solver.setNumOfModes(2);
-//		solver.setPrecision(0.0000000001);
-//		solver.modalSolver();
-//		
-//		IVector eigenvalues = solver.getEigenValues();
-//		eigenvectors.setMatrix(solver.getEigenVectors().getMatrix());
-		
-		sortValues(eigenvalues, eigenvectors);
-		return eigenvalues;
-	}
+	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IVector previouStrainEigenvalues = (IVector) previous.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES);
+		IMatrix previousMatPs = (IMatrix) previous.get(SmearedCrackingConstitutiveModel.MAT_CS);
 
-//	/**
-//	 * Return the principal values and the eigenvectors ordering.
-//	 * @param eigenvectors a matrix to be filled with the directions.
-//	 * @param eigenvalues the eigenvalues to be sorted.
-//	 */
-//	public void sortValues(IVector eigenvalues, IMatrix eigenvectors) {
-//		double temp1 = eigenvalues.getElement(0);
-//		double temp2 = eigenvalues.getElement(1);
-//		double temp3 = eigenvalues.getElement(2);
-//		
-//		IVector auxV = new IVector(eigenvalues.getSize());
-//		IMatrix auxM = new IMatrix(eigenvectors.getNumRow(), eigenvectors.getNumCol());
-//		
-//		if (temp1 > temp2 && temp1 > temp3) { 
-//			if (temp2 > temp3) {
-//				auxV.setElement(0, temp1);
-//				auxV.setElement(1, temp2);
-//				auxV.setElement(2, temp3);
-//				
-//				double[] ev1 = new double[3];
-//				eigenvectors.getRow(0, ev1);
-//				auxM.setRow(0, ev1);
-//
-//				double[] ev2 = new double[3];
-//				eigenvectors.getRow(1, ev2);
-//				auxM.setRow(1, ev2);
-//
-//				double[] ev3 = new double[3];
-//				eigenvectors.getRow(2, ev3);
-//				auxM.setRow(2, ev3);
-//				
-//			} else {
-//				auxV.setElement(0, temp1);
-//				auxV.setElement(1, temp3);
-//				auxV.setElement(2, temp2);
-//				
-//				double[] ev1 = new double[3];
-//				eigenvectors.getRow(0, ev1);
-//				auxM.setRow(0, ev1);
-//
-//				double[] ev2 = new double[3];
-//				eigenvectors.getRow(2, ev2);
-//				auxM.setRow(1, ev2);
-//
-//				double[] ev3 = new double[3];
-//				eigenvectors.getRow(1, ev3);
-//				auxM.setRow(2, ev3);
-//			}
-//		} else if (temp2 > temp1 && temp2 > temp3) {
-//			if (temp1 > temp3) {
-//				auxV.setElement(0, temp2);
-//				auxV.setElement(1, temp1);
-//				auxV.setElement(2, temp3);
-//				
-//				double[] ev1 = new double[3];
-//				eigenvectors.getRow(1, ev1);
-//				auxM.setRow(0, ev1);
-//
-//				double[] ev2 = new double[3];
-//				eigenvectors.getRow(0, ev2);
-//				auxM.setRow(1, ev2);
-//
-//				double[] ev3 = new double[3];
-//				eigenvectors.getRow(2, ev3);
-//				auxM.setRow(2, ev3);
-//				
-//			} else {
-//				auxV.setElement(0, temp2);
-//				auxV.setElement(1, temp3);
-//				auxV.setElement(2, temp1);
-//				
-//				double[] ev1 = new double[3];
-//				eigenvectors.getRow(1, ev1);
-//				auxM.setRow(0, ev1);
-//
-//				double[] ev2 = new double[3];
-//				eigenvectors.getRow(2, ev2);
-//				auxM.setRow(1, ev2);
-//
-//				double[] ev3 = new double[3];
-//				eigenvectors.getRow(0, ev3);
-//				auxM.setRow(2, ev3);
-//			}
-//		} else if (temp3 > temp1 && temp3 > temp2) {
-//			if (temp1 > temp2) {
-//				auxV.setElement(0, temp3);
-//				auxV.setElement(1, temp1);
-//				auxV.setElement(2, temp2);
-//				
-//				double[] ev1 = new double[3];
-//				eigenvectors.getRow(2, ev1);
-//				auxM.setRow(0, ev1);
-//
-//				double[] ev2 = new double[3];
-//				eigenvectors.getRow(0, ev2);
-//				auxM.setRow(1, ev2);
-//
-//				double[] ev3 = new double[3];
-//				eigenvectors.getRow(1, ev3);
-//				auxM.setRow(2, ev3);
-//				
-//			} else {
-//				auxV.setElement(0, temp3);
-//				auxV.setElement(1, temp2);
-//				auxV.setElement(2, temp1);
-//				
-//				double[] ev1 = new double[3];
-//				eigenvectors.getRow(2, ev1);
-//				auxM.setRow(0, ev1);
-//
-//				double[] ev2 = new double[3];
-//				eigenvectors.getRow(1, ev2);
-//				auxM.setRow(1, ev2);
-//
-//				double[] ev3 = new double[3];
-//				eigenvectors.getRow(0, ev3);
-//				auxM.setRow(2, ev3);
-//			}
-//		}
-//		eigenvalues.set(auxV);
-//		eigenvectors.setMatrix(auxM.getMatrix());
-//	}
-	
-	/**
-	 * Return the principal values and the eigenvectors ordering.
-	 * @param eigenvectors a matrix to be filled with the directions.
-	 * @param eigenvalues the eigenvalues to be sorted.
-	 */
-	public void sortValues(IVector eigenvalues, IMatrix eigenvectors) {
-		double temp1 = eigenvalues.getElement(0);
-		double temp2 = eigenvalues.getElement(1);
+		IVector ev = new IVector(eigenvalues);
+		ev.setSize(3);
+		ev.setElement(2, 0.0);
 
-		IVector auxV = new IVector(eigenvalues.getSize());
-		IMatrix auxM = new IMatrix(eigenvectors.getNumRow(), eigenvectors.getNumCol());
+		//matrix containing the secant material's properties
+		IMatrix matPs = mat.getPs(this.diagonalize(ev));
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
 
-		if (temp1 > temp2) {
-			auxV.setElement(0, temp1);
-			auxV.setElement(1, temp2);
+		//matrix containing the tangent material's properties
+		IMatrix matPt = mat.getPt(this.diagonalize(ev));
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
 
-			double[] ev1 = new double[2];
-			eigenvectors.getRow(0, ev1);
-			auxM.setRow(0, ev1);
+		double aux1Secant = matPs.getElement(0, 0);
+		double aux2Secant = matPs.getElement(1, 1);
 
-			double[] ev2 = new double[2];
-			eigenvectors.getRow(1, ev2);
-			auxM.setRow(1, ev2);
+		double aux1Tan = matPt.getElement(0, 0);
+		double aux2Tan = matPt.getElement(1, 1);
 
+		//Test the first eigenvalue.
+		if (Math.abs(eigenvalues.getElement(0)) - Math.abs(previouStrainEigenvalues.getElement(0)) < SmearedCrackingConstitutiveModel.ZERO) {
+			aux1Secant = previousMatPs.getElement(0, 0);
+			aux1Tan = previousMatPs.getElement(0, 0);
 		} else {
-			auxV.setElement(0, temp2);
-			auxV.setElement(1, temp1);
-
-			double[] ev1 = new double[2];
-			eigenvectors.getRow(1, ev1);
-			auxM.setRow(0, ev1);
-
-			double[] ev2 = new double[2];
-			eigenvectors.getRow(0, ev2);
-			auxM.setRow(1, ev2);
-
+			double dam = matPs.getElement(0, 0) / mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+			double eCur = matPs.getElement(0, 0);
+			double ePre = previousMatPs.getElement(0, 0);
+			if (Math.abs(eCur - ePre) <= SmearedCrackingConstitutiveModel.ZERO) {
+				eCur = ePre;
+			}
+			if ((eCur - ePre) > SmearedCrackingConstitutiveModel.ZERO && dam > SmearedCrackingConstitutiveModel.ZERO) {
+				aux1Secant = ePre;
+				aux1Tan = ePre;
+			}
 		}
-		eigenvalues.set(auxV);
-		eigenvectors.setMatrix(auxM.getMatrix());
+
+		//Test the second eigenvalue.
+		if (Math.abs(eigenvalues.getElement(1)) - Math.abs(previouStrainEigenvalues.getElement(1)) < SmearedCrackingConstitutiveModel.ZERO) {
+			aux2Secant = previousMatPs.getElement(1, 1);
+			aux2Tan = previousMatPs.getElement(1, 1);
+		} else {
+			double dam = matPs.getElement(1, 1) / mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+			double eCur = matPs.getElement(1, 1);
+			double ePre = previousMatPs.getElement(1, 1);
+			if (Math.abs(eCur - ePre) <= SmearedCrackingConstitutiveModel.ZERO) {
+				eCur = ePre;
+			}
+			if ((eCur - ePre) > SmearedCrackingConstitutiveModel.ZERO && dam > SmearedCrackingConstitutiveModel.ZERO) {
+				aux2Secant = ePre;
+				aux2Tan = ePre;
+			}
+		}
+
+		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double bth = mat.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
+		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON).doubleValue();
+		double g0 = e0 / (2.0 * (1.0 + v));
+
+		double e1s = aux1Secant;
+		double e2s = aux2Secant;
+		double g12s = (e0 * e1s * e2s) / (e0 * e1s + e0 * e2s + 2.0 * v * e1s * e2s);
+
+		if (g12s < bth * g0) {
+			g12s = bth * g0;
+		}
+
+		matPs.setElement(0, 0, aux1Secant);
+		matPs.setElement(1, 1, aux2Secant);
+		matPs.setElement(3, 3, g12s);
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+
+		matPt.setElement(0, 0, aux1Tan);
+		matPt.setElement(1, 1, aux2Tan);
+		matPt.setElement(3, 3, 0.0);
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+
 	}
-	
+
 	/**
 	 * @param eigenvalues a vector containing the eigenvalues.
 	 * @return the eigenvalues in a diagonal matrix.
 	 */
-	public IMatrix diagonalize(IVector eigenvalues) {
+	protected IMatrix diagonalize(IVector eigenvalues) {
 		IMatrix diag = new IMatrix(eigenvalues.getSize(), eigenvalues.getSize());
 		diag.setZero();
 		for (int i = 0; i < diag.getNumRow(); i++) {
@@ -335,7 +212,7 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 		}
 		return diag;
 	}
-	
+
 	/** 
 	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
 	 * @param am The AnalysisModel to check.
@@ -393,7 +270,7 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
@@ -406,20 +283,6 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	public int getNumberOfVariables() {
 		// TODO Auto-generated method stub
 		return 0;
-	}
-
-	/**The method return the isCracked.
-	 * @return the isCracked
-	 */
-	public boolean isCracked() {
-		return isCracked;
-	}
-
-	/**The method sets the boolean.
-	 * @param isCracked the isCracked to set
-	 */
-	public void setCracked(boolean isCracked) {
-		this.isCracked = isCracked;
 	}
 
 }

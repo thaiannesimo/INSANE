@@ -26,9 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.io.Serializable;
-import java.text.NumberFormat;
 import java.util.HashMap;
-import java.util.Locale;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -40,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Samuel Silva Penna  
  * @since 12/06/2008
  */
-public class SCRotationalDirectionConstitutiveModel extends SCFixedDirectionConstitutiveModel implements Serializable {
+public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -63,50 +61,9 @@ public class SCRotationalDirectionConstitutiveModel extends SCFixedDirectionCons
 
 	/** {@inheritDoc} */
 	@Override
-	public String getLabel() {
-		return "SCRotationalDirectionConstitutiveModel";
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-
-		//Global secant matrix
-		IMatrix dSL = mountCs(am, mat, cv);
-
-		//Global secant matrix differentiation
-		IMatrix derivedMatrix = getDerivedParcel(am, mat, cv);
-		dSL.add(derivedMatrix);
-		
-		IMatrix rotationalMatrix = rotationalParcel(am, mat, cv); 
-		dSL.add(rotationalMatrix);
-		
-		IMatrix dTL = new IMatrix(dSL);
-
-		IMatrix rot = rotationalParcel(am, mat, cv);
-
-		dTL.add(rot);
-
-		return dTL;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
 		
-		NumberFormat format;
-		format = NumberFormat.getNumberInstance(Locale.UK);
-		format.setGroupingUsed(false);
-		format.setMaximumFractionDigits(14);
-		format.setMinimumFractionDigits(14);
-		IVector temp = new IVector(e.getSize());
-		for (int i = 0; i < e.getSize(); i++) {
-			temp.setElement(i, Double.parseDouble(format.format(e.getElement(i))));
-		}
-		e = temp;
-
 		cv.put(SmearedCrackingConstitutiveModel.STRAINS, e);
 		
 		IVector strainsEigenvalues = am.getPrincipalValues(e);
@@ -133,7 +90,7 @@ public class SCRotationalDirectionConstitutiveModel extends SCFixedDirectionCons
 	 * @param cv cv
 	 * @return the rotational matrix
 	 */
-	private IMatrix rotationalParcel(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	protected IMatrix rotationalParcel(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
 		IMatrix r = new IMatrix(3, 3);
 		
@@ -145,14 +102,14 @@ public class SCRotationalDirectionConstitutiveModel extends SCFixedDirectionCons
 		double exy = strains.getElement(2);
 		double w = 0.0;
 		
-		if (Math.abs(exy) > 0.0000000000000001) {
+		if (Math.abs(exy) > SmearedCrackingConstitutiveModel.ZERO) {
 			w = (ex - ey) / exy;
 		}
 		
 		double coef = (Math.pow(ex - ey, 2) + Math.pow(exy, 2));
 		double a = 0.0;
 		
-		if (Math.abs(coef) > 0.0000000000000001) {
+		if (Math.abs(coef) > SmearedCrackingConstitutiveModel.ZERO) {
 			a = (0.5 * (exy) * exy) / coef;
 		}
 
@@ -175,7 +132,7 @@ public class SCRotationalDirectionConstitutiveModel extends SCFixedDirectionCons
 
 		return r;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
