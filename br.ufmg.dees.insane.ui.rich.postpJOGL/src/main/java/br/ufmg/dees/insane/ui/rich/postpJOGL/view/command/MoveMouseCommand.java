@@ -85,7 +85,7 @@ public class MoveMouseCommand implements Command {
 			iniX = p.getX();
 			iniY = p.getY();
 
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setIsTanslating(true);
+			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setTranslating(true);
 			first = false;
 		} else {
 			p = new IPoint3d(((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
@@ -103,9 +103,9 @@ public class MoveMouseCommand implements Command {
 			double movX = -(iniX - th);
 			double movY = -(iniY - tv);
 			// Using limits and reseting zoom
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setXMov(movX);
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setYMov(movY);
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setZMov(0.0);
+			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setMovX(movX);
+			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setMovY(movY);
+			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setMovZ(0.0);
 			
 		//	((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setLimits(
 		//			xMin+movX, xMax+movX, yMin+movY, yMax+movY, 0, 0,null);
@@ -115,7 +115,7 @@ public class MoveMouseCommand implements Command {
 							((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 			iniX = p.getX();
 			iniY = p.getY();
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setIsTanslating(true);
+			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setTranslating(true);
 		}
 		((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().display();
 	}

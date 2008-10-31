@@ -262,6 +262,39 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
+	 * Returns mouse released command.
+	 * @return mouse released command
+	 */
+	public Command getMouseReleasedCmd() {
+		return mouseReleasedCmd;
+	}
+
+	/**
+	 * sets mouse released command.
+	 * @param mouseReleasedCmd command
+	 */
+	public void setMouseReleasedCmd(Command mouseReleasedCmd) {
+		this.mouseReleasedCmd = mouseReleasedCmd;
+	}
+	
+
+	/**
+	 * Return mouse dragged command.
+	 * @return mouse dragged command
+	 */
+	public Command getMouseDraggedCmd() {
+		return mouseDraggedCmd;
+	}
+	
+	/**
+	 * Sets mouse dragged command.
+	 * @param mouseDraggedCmd command
+	 */
+	public void setMouseDraggedCmd(Command mouseDraggedCmd) {
+		this.mouseDraggedCmd = mouseDraggedCmd;
+	}
+	
+	/**
 	 * Sets cursor.
 	 */
 	public void setCursor() {

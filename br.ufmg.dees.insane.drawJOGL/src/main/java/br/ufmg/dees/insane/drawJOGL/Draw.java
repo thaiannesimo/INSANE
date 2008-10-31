@@ -51,6 +51,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	private String labelFont = "Arial";
 	private Color labelColor = Color.RED;
 	private Color selectColor = Color.YELLOW;
+	private Color color = Color.WHITE;
 	private Object represents;
 	private Point location = new Point(0, 0);
 	private Point control = new Point(0, 0);
@@ -481,5 +482,21 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	 */
 	public void setSelectColor(Color selectColor) {
 		this.selectColor = selectColor;
-	}	
+	}
+
+	/**
+	 * @return the color
+	 */
+	public Color getColor() {
+		return color;
+	}
+
+	/**
+	 * @param color the color to set
+	 */
+	public void setColor(Color color) {
+		this.color = color;
+	}
+	
 }
+

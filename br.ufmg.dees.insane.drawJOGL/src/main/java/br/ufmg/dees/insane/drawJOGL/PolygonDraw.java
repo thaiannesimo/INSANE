@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Débora Cordeiro
  * @since  2008
  */
-public class PolygonDraw {
+public class PolygonDraw extends Draw{
 	
     
 	ArrayList<IPoint3d> pointsList;

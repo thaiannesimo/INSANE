@@ -69,6 +69,11 @@ public class ViewStateJOGL implements Serializable {
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 
+	private boolean isTranslating = false;
+	private double movX = 0.0;
+	private double movY = 0.0;
+	private double movZ = 0.0;
+	
 	// the model file path
 	private transient String path = new String();
 	private String name = new String("untitled.isn");
@@ -744,6 +749,62 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setGridColor(Color gridColor) {
 		this.gridColor = gridColor;
+	}
+	
+	/**
+	 * @return the isTranslating
+	 */
+	public boolean isTranslating() {
+		return isTranslating;
+	}
+
+	/**
+	 * @param isTranslating the isTranslating to set
+	 */
+	public void setTranslating(boolean isTranslating) {
+		this.isTranslating = isTranslating;
+	}
+
+	/**
+	 * @return the movX
+	 */
+	public double getMovX() {
+		return movX;
+	}
+
+	/**
+	 * @param movX the movX to set
+	 */
+	public void setMovX(double movX) {
+		this.movX = movX;
+	}
+
+	/**
+	 * @return the movY
+	 */
+	public double getMovY() {
+		return movY;
+	}
+
+	/**
+	 * @param movY the movY to set
+	 */
+	public void setMovY(double movY) {
+		this.movY = movY;
+	}
+
+	/**
+	 * @return the movZ
+	 */
+	public double getMovZ() {
+		return movZ;
+	}
+
+	/**
+	 * @param movZ the movZ to set
+	 */
+	public void setMovZ(double movZ) {
+		this.movZ = movZ;
 	}
 
 }

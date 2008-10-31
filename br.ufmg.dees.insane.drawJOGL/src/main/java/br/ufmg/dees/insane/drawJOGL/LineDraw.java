@@ -7,11 +7,12 @@ import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+
 /**
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since	April 2004
+ * @author Samuel Silva Penna
+ *
  */
-public class LineDraw {
+public class LineDraw extends Draw {
     
 	
 	IPoint3d pi;

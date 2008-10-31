@@ -126,7 +126,7 @@ public class EdgesComposer implements Composable {
 			ListIterator<Draw> sts = edgesDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
-				((LineDraw) draw).setColor(this.edgeVisualizable.getColor());
+				draw.setColor(this.edgeVisualizable.getColor());
 				//((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
 				draw.draw(gl.getGL());
 			}
