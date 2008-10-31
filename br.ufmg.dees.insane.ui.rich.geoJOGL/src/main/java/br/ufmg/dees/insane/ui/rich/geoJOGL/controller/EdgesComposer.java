@@ -1,0 +1,167 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
+
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.LinkedList;
+
+import javax.media.opengl.GL;
+import javax.media.opengl.GLAutoDrawable;
+
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * This class composes an edge. IMPORTANT: THE EDGES COMPOSED ARE EXCLUSIVELY
+ * STRAIGH!
+ * @author Vilela, Carlos Henrique Belém
+ * @since 17 out 2008
+ */
+public class EdgesComposer implements Composable {
+
+	private ArrayList<LineDraw> edgesList;
+	private PolygonVisualizable polygonVisualizable;
+	private HalfEdgeDataStructure dataStructure;
+	private String vertexStartID;
+	private String vertexEndID;
+	private GeoJOGLView view;
+
+	/**
+	 * @param view the view
+	 * @param dataStructure the data structure
+	 */
+	public EdgesComposer(GeoJOGLView view, HalfEdgeDataStructure dataStructure) {
+		this.view = view;
+		this.polygonVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getPolygonVisualizable();
+		this.dataStructure = dataStructure;
+	}
+
+	/** {@inheritDoc} */
+	public void compose() {
+		IPoint3d coordStart = this.dataStructure.getVertex(vertexStartID).getCoords();
+		IPoint3d coordEnd = this.dataStructure.getVertex(vertexEndID).getCoords();
+		Vertex vStart = this.dataStructure.getVertex(coordStart);
+		Vertex vEnd = this.dataStructure.getVertex(coordEnd);
+
+		LinkedList<Edge> eList = this.dataStructure.getEdgesList();
+		Edge aux = new Edge(vStart, vEnd);
+		eList.add(aux);
+
+		edgesList = new ArrayList<LineDraw>();
+		for (int i = 0; i < eList.size(); i++) {
+			IPoint3d coord1 = eList.get(i).getVStart().getCoords();
+			IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
+			LineDraw lD = new LineDraw(coord1, coord2);
+			edgesList.add(lD);
+		}
+	}
+
+	/** {@inheritDoc} */
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	public String getLabel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public void select(Point arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	/** {@inheritDoc} */
+	public void selectAll() {
+		// TODO Auto-generated method stub
+
+	}
+
+	/** {@inheritDoc} */
+	public void display(GLAutoDrawable drawable) {
+		GL gl = drawable.getGL();
+
+		for (int i = 0; i < edgesList.size(); i++) {
+			LineDraw lD = edgesList.get(i);
+			lD.draw(gl);
+		}
+	}
+
+	/** {@inheritDoc} */
+	public boolean isOn() {
+		return true;
+	}
+
+	/** {@inheritDoc} */
+	public void setIsOn(boolean arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	/** {@inheritDoc} */
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+
+	}
+
+	/** {@inheritDoc} */
+	public Visualizable getVisualizable() {
+		return polygonVisualizable;
+	}
+
+	/** {@inheritDoc} */
+	public void setVisualizable(Visualizable arg0) {
+
+	}
+
+	/**
+	 * @return the data structure
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return dataStructure;
+	}
+
+	/**
+	 * @param dataStructure the data structure to set
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = dataStructure;
+	}
+
+}

@@ -1,0 +1,386 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.ui.rich.geoJOGL;
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.Locale;
+
+import javax.media.opengl.GLJPanel;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JMenu;
+import javax.swing.JToolBar;
+import javax.swing.WindowConstants;
+import javax.swing.event.InternalFrameEvent;
+import javax.swing.event.InternalFrameListener;
+
+import br.ufmg.dees.insane.commons.InsaneConstants;
+import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.RedoCommand;
+import br.ufmg.dees.insane.commons.command.UndoCommand;
+import br.ufmg.dees.insane.commons.view.CmdButton;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawEdgeCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectVertexCommand;
+
+/**
+ * @author Vilela, Carlos Henrique Belém
+ * @since 17 out 2008
+ */
+public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
+
+	private static final long serialVersionUID = 1L;
+	private IView view = new GeoJOGLView(this);
+	private InsaneProperties properties = new InsaneProperties();
+	private NumberFormat numberFormat;
+	private GLJPanel drawArea = new GLJPanel();
+	private ArrayList<Command> undoList = new ArrayList<Command>();
+
+	private static JToolBar northToolBar = new JToolBar();
+	private static JToolBar eastToolBar = new JToolBar();
+	private static JToolBar westToolBar = new JToolBar();
+
+	//undo
+	private static CmdButton undoCommand = new CmdButton("U");
+	private Command undoCmd = new UndoCommand(this.getOwner());
+
+	//redo
+	private static CmdButton redoCommand = new CmdButton("R");
+	private Command redoCmd = new RedoCommand(this.getOwner());
+
+	//select
+	private static CmdButton selectCommand = new CmdButton("sel");
+	private Command selectCmd = new SelectVertexCommand(this);
+	
+	//draw vertex
+	private static CmdButton drawVertexCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
+	private Command addCmdV = new DrawVertexCommand(this);
+
+	//draw edge
+	private static CmdButton drawEdgeCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
+	private Command addCmdE = new DrawEdgeCommand(this);
+	
+	/**
+	 * 
+	 */
+	public InternalInterfaceGeoJOGL() {
+		try {
+			init();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 *  It's called by the constructor. <br>
+	 *  Sets Panels, components and provides a window listener.
+	 *  @throws Exception an exception
+	 */
+	private void init() throws Exception {
+		setUpFormat();
+		this.setTitle("INSANE Geometry " + InsaneProperties.getVersion());
+		this.setFonts();
+		this.setMaximizable(true);
+		this.setClosable(true);
+		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+		this.getContentPane().setLayout(new BorderLayout());
+
+		this.drawArea.setLayout(new BorderLayout());
+		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.getContentPane().add(drawArea, BorderLayout.CENTER);
+		this.addInternalFrameListener(new IntFrameListner());
+		this.setInitialInterface();
+		((IViewJOGL) this.view).getControllerJOGL().init();
+		(((IViewJOGL) this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+
+	}
+
+	/** {@inheritDoc} */
+	public int getModule() {
+		return InsaneConstants.MODULE_PROCESSOR;
+	}
+
+	/** {@inheritDoc} */
+	public InsaneProperties getProperties() {
+		return properties;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<JMenu> getMenuList() {
+		ArrayList<JMenu> menus = new ArrayList<JMenu>();
+
+		return menus;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<JToolBar> getNorthToolBarList() {
+		//Setting tools
+		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+		northToolBar.removeAll();
+		northToolBar.setFloatable(false);
+
+		//Undo
+		northToolBar.add(undoCommand);
+		setDimensionButtons(undoCommand);
+		undoCommand.setToolTipText("Undo");
+		undoCommand.setCommand(undoCmd);
+		undoCommand.removeListeners();
+		undoCommand.addActionListener(this);
+
+		//Redo		
+		northToolBar.add(redoCommand);
+		setDimensionButtons(redoCommand);
+		redoCommand.setToolTipText("Redo");
+		redoCommand.setCommand(redoCmd);
+		redoCommand.removeListeners();
+		redoCommand.addActionListener(this);
+
+		//Select
+//		northToolBar.add(selectCommand);
+		setDimensionButtons(selectCommand);
+		selectCommand.setToolTipText("Select");
+		selectCommand.setCommand(selectCmd);
+		selectCommand.removeListeners();
+		selectCommand.addActionListener(this);
+		
+		//Draw Vertex
+		northToolBar.add(drawVertexCommand);
+		setDimensionButtons(drawVertexCommand);
+		drawVertexCommand.setToolTipText("Draw Vertex");
+		drawVertexCommand.setCommand(addCmdV);
+		drawVertexCommand.removeListeners();
+		drawVertexCommand.addActionListener(this);
+
+		//Draw Edge
+		northToolBar.add(drawEdgeCommand);
+		setDimensionButtons(drawEdgeCommand);
+		drawEdgeCommand.setToolTipText("Draw Edge");
+		drawEdgeCommand.setCommand(addCmdE);
+		drawEdgeCommand.removeListeners();
+		drawEdgeCommand.addActionListener(this);
+		
+		tbs.add(northToolBar);
+		return tbs;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<JToolBar> getEastToolBarList() {
+		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+		eastToolBar.removeAll();
+		eastToolBar.setFloatable(false);
+
+		tbs.add(eastToolBar);
+		return tbs;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<JToolBar> getWestToolBarList() {
+		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+		westToolBar.removeAll();
+		westToolBar.setFloatable(false);
+
+		tbs.add(westToolBar);
+		return tbs;
+	}
+
+	/** {@inheritDoc} */
+	public void setInitialInterface() {
+
+	}
+
+	/**
+	 * @param arg0 the argument
+	 */
+	public void setAllLabels(Locale arg0) {
+
+	}
+
+	/** Adds a Command to the undoList.
+	 * @param cmd a the desired command
+	 **/
+	public void addToUndo(Command cmd) {
+
+	}
+
+	/** Adds a Command to the redoList.
+	 * @param cmd a the desired command
+	 */
+	public void addToRedo(Command cmd) {
+
+	}
+
+	/** Disables the redo command.*/
+	public void nothingToRedo() {
+
+	}
+
+	/** Disables the undo command.*/
+	public void nothingToUndo() {
+
+	}
+
+	/**
+	 * Sets the Status Bar coord text.
+	 * @param x The "X" coord
+	 * @param y The "Y" coord
+	 */
+	public void setCoord(String x, String y) {
+		InsaneInterface owner = ((InsaneInterface) this.getOwner());
+		owner.setCoord("", "", "");
+	}
+
+	/**
+	 * Sets the Status Bar message.
+	 * @param str The text to be shown
+	 */
+	public void setMessage(String str) {
+		//	this.messageField.setText(str);
+	}
+
+	/**
+	 * Sets the number formatter.
+	 */
+	private void setUpFormat() {
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(0);
+	}
+
+	/** Method which executes the desired action to each command.
+	 * @param evt the action event 
+	 */
+	public void actionPerformed(ActionEvent evt) {
+
+		CommandHolder obj = (CommandHolder) evt.getSource();
+		obj.getCommand().execute();
+	}
+
+	/** Sets the StateButtons of this Interface. */
+	public void setStateButtons() {
+		InsaneInterface frame = (InsaneInterface) this.getOwner();
+		frame.getStatusBar().enableStateButtons();
+		frame.getStatusBar().setStateButtons();
+
+		frame.getStatusBar().getGridButton().setEnabled(true);
+		frame.getStatusBar().getGridButton().setSelected(false);
+
+		frame.getStatusBar().getSnapButton().setEnabled(false);
+		frame.getStatusBar().getSnapButton().setSelected(false);
+
+		frame.getStatusBar().getKeyBoardButton().setEnabled(false);
+		frame.getStatusBar().getKeyBoardButton().setSelected(false);
+	}
+
+	@SuppressWarnings("unused")
+	private void setDimensionButtons(CmdButton btn) {
+		Dimension dim = new Dimension(40, 30);
+		btn.setSize(dim);
+		btn.setPreferredSize(dim);
+		btn.setMinimumSize(dim);
+		btn.setMaximumSize(dim);
+	}
+
+	/**
+	 * This class adds an internal frame listener on this internal interface.
+	 * @author Penna, Samuel
+	 *
+	 */
+	class IntFrameListner implements InternalFrameListener {
+
+		public void internalFrameOpened(InternalFrameEvent e) {
+
+		}
+
+		public void internalFrameClosing(InternalFrameEvent e) {
+
+		}
+
+		public void internalFrameClosed(InternalFrameEvent e) {
+
+		}
+
+		public void internalFrameIconified(InternalFrameEvent e) {
+
+		}
+
+		public void internalFrameDeiconified(InternalFrameEvent e) {
+
+		}
+
+		public void internalFrameActivated(InternalFrameEvent e) {
+
+		}
+
+		public void internalFrameDeactivated(InternalFrameEvent e) {
+
+		}
+
+	}// end of this class
+
+	public IView getView() {
+		return view;
+	}
+
+	public void setViewGL(IView viewGL) {
+		this.view = (IViewJOGL) viewGL;
+	}
+
+	@Override
+	public void setStateUndoRedo() {
+		// TODO Auto-generated method stub
+
+	}
+
+	/**
+	 * @return the undoList
+	 */
+	public ArrayList<Command> getUndoList() {
+		return undoList;
+	}
+
+	/**
+	 * @param undoList the undoList to set
+	 */
+	public void setUndoList(ArrayList<Command> undoList) {
+		this.undoList = undoList;
+	}
+
+} //end of this class
