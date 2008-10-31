@@ -357,6 +357,52 @@ public class XYPlotController extends Controller {
 		return limits;
 
 	}
+	
+	
+	/**
+	 * @return the axis limits.
+	 */
+	public Rectangle2D.Double findAxisSize() {
+		double xMin = this.xyPlotModel.getAxis(0).getP1().getX();
+		double yMin = this.xyPlotModel.getAxis(0).getP1().getY();
+		double xMax = this.xyPlotModel.getAxis(0).getP1().getX();
+		double yMax = this.xyPlotModel.getAxis(0).getP1().getY();
+
+		ISequence s;
+		ListIterator<ISequence> sq = xyPlotModel.getSequencesList().listIterator();
+
+		while (sq.hasNext()) {
+			s = sq.next();
+			int np = s.getNumberOfPoints();
+			for (int i = 0; i < np; i++) {
+				if (s.getPoint(i).getX() <= xMin) {
+					xMin = s.getPoint(i).getX();
+				}
+				if (s.getPoint(i).getY() <= yMin) {
+					yMin = s.getPoint(i).getY();
+				}
+				if (s.getPoint(i).getX() >= xMax) {
+					xMax = s.getPoint(i).getX();
+				}
+				if (s.getPoint(i).getY() >= yMax) {
+					yMax = s.getPoint(i).getY();
+				}
+			}
+		}
+
+		if (yMax == yMin) {
+			yMin -= 0.1;
+			yMax += 0.1;
+		}
+		if (xMax == xMin) {
+			xMin -= 0.1;
+			xMax += 0.1;
+		}
+
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+		return limits;
+
+	}
 
 	/**
 	 * method to set the default plot view.

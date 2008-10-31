@@ -225,6 +225,8 @@
 				<xs:element minOccurs="0" ref="LC"/>
 				<xs:element minOccurs="0" ref="Bth"/>
 				<xs:element minOccurs="0" ref="E2"/>
+				<xs:element minOccurs="0" ref="KC"/>
+				<xs:element minOccurs="0" ref="KT"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -305,6 +307,8 @@
 	<xs:element name="LC" type="xs:double"/>
 	<xs:element name="Bth" type="xs:double"/>
 	<xs:element name="E2" type="xs:double"/>
+	<xs:element name="KC" type="xs:double"/>
+	<xs:element name="KT" type="xs:double"/>
 <!-- XML Schema for DEGENERATION_LIST -->
 	
 	<xs:element name="DegenerationList">

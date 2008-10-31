@@ -68,12 +68,14 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.PrintableGridCanvas;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyplot.controller.XYPlotController;
+import br.ufmg.dees.insane.xyplot.view.command.AddSequencesCommand;
 import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsNewCommand;
 import br.ufmg.dees.insane.xyplot.view.command.CaptionCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GridSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.ListDataCommand;
+import br.ufmg.dees.insane.xyplot.view.command.SaveSequencesAsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.SelectCommand;
 import br.ufmg.dees.insane.xyplot.view.command.SequenceSettingsCommand;
 
@@ -110,6 +112,9 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private final Command axisSettingsCmd = new AxisSettingsCommand(this);
 	private final Command axisSettingsNewCmd = new AxisSettingsNewCommand(this);
 	private final Command listDataCmd = new ListDataCommand(this);
+	
+	private final Command saveSequencesAsCommandCmd = new SaveSequencesAsCommand(this);
+	private final Command addSequencesCommandCmd = new AddSequencesCommand(this);
 
 	//Menu
 	private static JMenu menuView = new JMenu("View");
@@ -143,6 +148,8 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 
 	private static JToolBar settingsBar = new JToolBar();
 
+	private static CmdButton saveSeqs = new CmdButton("SaveSeqs");
+	private static CmdButton addSeqs = new CmdButton("LoadSeqs");
 	private static CmdButton generalSettings = new CmdButton("GenSets");
 	private static CmdButton sequenceSettings = new CmdButton("Sequences");
 	private static CmdButton captionSettings = new CmdButton("Caption");
@@ -473,6 +480,26 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 
 		//Setting settings bar
 		settingsBar.removeAll();
+		
+		
+		settingsBar.add(saveSeqs);
+		saveSeqs.setToolTipText("Save Sequences");
+		saveSeqs.setCommand(saveSequencesAsCommandCmd);
+		saveSeqs.removeListeners();
+		saveSeqs.addActionListener(this);
+		
+		settingsBar.add(addSeqs);
+		addSeqs.setToolTipText("Add Sequences");
+		addSeqs.setCommand(addSequencesCommandCmd);
+		addSeqs.removeListeners();
+		addSeqs.addActionListener(this);
+		
+		settingsBar.add(generalSettings);
+		generalSettings.setToolTipText("General Settings");
+		generalSettings.setCommand(genSettingsCmd);
+		generalSettings.removeListeners();
+		generalSettings.addActionListener(this);
+		
 		settingsBar.add(generalSettings);
 		generalSettings.setToolTipText("General Settings");
 		generalSettings.setCommand(genSettingsCmd);

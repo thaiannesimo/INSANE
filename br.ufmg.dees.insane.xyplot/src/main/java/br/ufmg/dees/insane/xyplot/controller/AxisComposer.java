@@ -78,6 +78,18 @@ public class AxisComposer implements Composable {
 		Point p1;
 		Point p2;
 
+//		Rectangle2D.Double limits = ((XYPlotController) this.view.getController()).findAxisSize();
+//
+//		axis.get(0).getP1().setX(limits.getMinX());
+//		axis.get(0).getP1().setY(limits.getMinY());
+//		axis.get(0).getP2().setX(limits.getMaxX());
+//		axis.get(0).getP2().setY(limits.getMinY());
+//		
+//		axis.get(1).getP1().setX(limits.getMinX());
+//		axis.get(1).getP1().setY(limits.getMinY());
+//		axis.get(1).getP2().setX(limits.getMinX());
+//		axis.get(1).getP2().setY(limits.getMaxY());
+
 		// X Axis
 		p1 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(((axis.get(0))).getP1().getX(), ((axis.get(0))).getP1().getY());
 		p2 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(((axis.get(0))).getP2().getX(), ((axis.get(0))).getP2().getY());
@@ -118,19 +130,19 @@ public class AxisComposer implements Composable {
 				DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 				fsym.setDecimalSeparator('.');
 				nf.setDecimalFormatSymbols(fsym);
-				
+
 				double stepX = this.axis.get(0).getMainMark();
 				double x = this.axis.get(0).getP1().getX();
 				double y = this.axis.get(0).getP1().getY();
 				double xe = this.axis.get(0).getP2().getX();
 				double ye = this.axis.get(0).getP2().getY();
-				
+
 				if (xe < 0.0001 || xe > 1000) {
 					nf.applyPattern("0.0########E0");
 				}
 				nf.setMinimumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
 				nf.setMaximumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
-				
+
 				if (stepX == 0) {
 					stepX = Math.abs((this.axis.get(0).getP2().getX() - this.axis.get(0).getP1().getX()) / 10);
 				}
@@ -298,22 +310,22 @@ public class AxisComposer implements Composable {
 
 			}
 
-//			// drawing the X axis title //
-//
-//			if (((XYPlotViewState) this.view.getViewState()).getXAxisViewState().isTitleOn()) {
-//				g.setColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisTitleColor());
-//				double xCentreX = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleXCenter();
-//				double xCentreY = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleYCenter();
-//				Point locX = ((XYPlotView) this.view).getDrawingArea().getViewPoint(xCentreX, xCentreY);
-//				StringDraw strX = new StringDraw(locX);
-//				strX.setString(this.axis.get(0).getLabel());
-//				strX.setAngle(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextAngle());
-//				strX.setCentre(locX);
-//				strX.setLocation(locX);
-//				strX.setFont(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextFont(), ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextSize(), ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextStyle());
-//				draw = strX;
-//				draw.draw(g);
-//			}
+			//			// drawing the X axis title //
+			//
+			//			if (((XYPlotViewState) this.view.getViewState()).getXAxisViewState().isTitleOn()) {
+			//				g.setColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisTitleColor());
+			//				double xCentreX = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleXCenter();
+			//				double xCentreY = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleYCenter();
+			//				Point locX = ((XYPlotView) this.view).getDrawingArea().getViewPoint(xCentreX, xCentreY);
+			//				StringDraw strX = new StringDraw(locX);
+			//				strX.setString(this.axis.get(0).getLabel());
+			//				strX.setAngle(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextAngle());
+			//				strX.setCentre(locX);
+			//				strX.setLocation(locX);
+			//				strX.setFont(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextFont(), ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextSize(), ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextStyle());
+			//				draw = strX;
+			//				draw.draw(g);
+			//			}
 		}
 
 		//      ************** Draws the plot Y axis *************************************************
@@ -329,19 +341,19 @@ public class AxisComposer implements Composable {
 				DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 				fsym.setDecimalSeparator('.');
 				nf.setDecimalFormatSymbols(fsym);
-				
+
 				double stepY = this.axis.get(1).getMainMark();
 				double x = this.axis.get(1).getP1().getX();
 				double y = this.axis.get(1).getP1().getY();
 				double xe = this.axis.get(1).getP2().getX();
 				double ye = this.axis.get(1).getP2().getY();
-				
+
 				if (ye < 0.0001 || ye > 1000) {
 					nf.applyPattern("0.0########E0");
 				}
 				nf.setMinimumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
 				nf.setMaximumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
-				
+
 				if (stepY == 0) {
 					stepY = Math.abs((this.axis.get(1).getP2().getY() - this.axis.get(1).getP1().getY()) / 10);
 				}
@@ -536,17 +548,17 @@ public class AxisComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void deSelectAll() {
 
 	}
-	
+
 	/**
 	 * Returns if is selected.
 	 * @return if is selected
@@ -556,13 +568,13 @@ public class AxisComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Visualizable getVisualizable() {
 		return axisVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setVisualizable(Visualizable visualizable) {
 		this.axisVisualizable = (AxisVisualizable) visualizable;
 

@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing PlaneStress.
- * @author Jamile Fuina
+ * @author Jamile Fuina, Samuel Penna
  * @since 05/05/2005
  */
 public class PlaneStress extends Plane implements Serializable {
@@ -108,6 +108,63 @@ public class PlaneStress extends Plane implements Serializable {
 
 		return c;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getDerivedConstitutiveMatrix(IMatrix e, IMatrix et, double poisson, double[] def) {
+		double E1, E2, Nu, E12, E1t, E2t;
+		double dE1, dE2;
+		double e1, e2;
+		double dD11de1, dD11de2, dD22de1, dD22de2, dD12de1, dD12de2;
+
+		IMatrix dD = new IMatrix(3, 3);
+		dD.setZero();
+
+		E1 = e.getElement(0, 0);
+		E2 = e.getElement(1, 1);
+		Nu = poisson;
+		E12 = e.getElement(3, 3);
+		E1t = et.getElement(0, 0);
+		E2t = et.getElement(1, 1);
+		e1 = def[0];
+		e2 = def[1];
+
+		//Computes Derivatives of Secant Modulus
+		dE1 = dE2 = 0.0;
+		if (e1 != 0.0) {
+			dE1 = (E1t - E1) / e1;
+		}
+		if (e2 != 0.0) {
+			dE2 = (E2t - E2) / e2;
+		}
+		//Computes Derivatives of Secant Matrix Elements
+		double coef;
+		coef = 1.0 / (1.0 - (Nu * Nu * E1 * E2) / (E12 * E12));
+		coef = coef * coef;
+
+		dD11de1 = coef * dE1;
+		dD11de2 = coef * Nu * Nu * (E1 / E12) * (E1 / E12) * dE2;
+
+		dD22de1 = coef * Nu * Nu * (E2 / E12) * (E2 / E12) * dE1;
+		dD22de2 = coef * dE2;
+
+		dD12de1 = coef * Nu * (E2 / E12) * dE1;
+		dD12de2 = coef * Nu * (E1 / E12) * dE2;
+
+		//Computes dD matrix;
+		dD.setElement(0, 0, dD11de1 * e1 + dD12de1 * e2);
+		dD.setElement(0, 1, dD11de2 * e1 + dD12de2 * e2);
+		dD.setElement(1, 0, dD12de1 * e1 + dD22de1 * e2);
+		dD.setElement(1, 1, dD12de2 * e1 + dD22de2 * e2);
+
+		//Symetrizes dD matrix
+		double aux = 0.5 * (dD.getElement(0, 1) + dD.getElement(1, 0));
+		dD.setElement(0, 1, aux);
+		dD.setElement(1, 0, aux);
+		
+		return dD;
+
+	} //End of DerivInvComplianceMatrix
 	
 	/** {@inheritDoc} */
 	@Override
@@ -499,8 +556,5 @@ public class PlaneStress extends Plane implements Serializable {
 		mat.setElement(3, 2, a.getElement(2));
 		return mat;
 	}
-	
-	
-	
 	
 }

@@ -70,7 +70,10 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public static final byte FORCE = 1;
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
-
+	//private double curTol;
+	
+	
+	
 	/**
 	 * Constructor method.
 	 */
@@ -78,6 +81,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();             
 		this.convResult = false;
+		//curTol = tolerance;
 	}    
 
 	/**
@@ -93,6 +97,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();				
 		this.convResult = false;
+		//curTol = tolerance;
 	}    
 
 	/** {@inheritDoc} */
@@ -103,14 +108,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 	
 	/** {@inheritDoc} */
-	
 	public IVector getXQ() throws Exception {
 		dxq = sel.solverX(this.cuu, q);
 		return dxq;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void assignStepState(double lambda) {
 		loadFactorTotal += lambda;
 		IVector aux1 = new IVector(this.numEq);
@@ -120,29 +123,15 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);
-		
-		/*
-		NumberFormat format;
-		format = NumberFormat.getNumberInstance(Locale.UK);
-		format.setMaximumFractionDigits(14);
-		format.setMinimumFractionDigits(14);
-		IVector temp = new IVector(x.getSize());
-		for (int i = 0; i < x.getSize(); i++) {
-			temp.setElement(i, Double.parseDouble(format.format(x.getElement(i))));
-		}
-		x = temp;
-		*/
 		assembler.setXu(x);
 	}
 
 	/** {@inheritDoc} */
-	
 	public boolean getConvergence() {
 		return convResult;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setConvergence() {
 		Convergence conv = new Convergence(tolerance);
 
@@ -158,19 +147,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** {@inheritDoc} */
-	
 	public int getCurrentIteration() {
 		return currentIteration;	
 	}
 
 	/** {@inheritDoc} */
-	
 	public int getNumMaxIterations() {
 		return numMaxIterations;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setNumMaxIterations(int numMI) {
 		numMaxIterations = numMI;
 	}
@@ -379,98 +365,41 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setAssembler(Assembler ass) {
 		ass.init();
 		this.assembler = ass;
 	}
 
 	/** {@inheritDoc} */
-	
 	public Assembler getAssembler() {
 		return this.assembler;
 	}
 
 	/** {@inheritDoc} */
-	
 	public LinearEquationSystems getLES() {
 		return this.sel;
 	}
 
 	/** {@inheritDoc} */
-	
 	public double getTolerance() {
 		return tolerance;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setTolerance(double tol) {
 		tolerance = tol;
 	}    
 
 	/** {@inheritDoc} */
-	
 	public void setIterativeStrategy(IterativeStrategy itestr) {
 		is = itestr;
 	}
 
 	/** {@inheritDoc} */
-	
 	public IterativeStrategy getIterativeStrategy() {
 		return this.is;
 	}
 
-//	/** {@inheritDoc} */
-//	@Override
-//	public void execute() throws Exception {
-//		this.numEq = assembler.getSizeOfXu();
-//		this.dxq = new IVector(numEq);
-//		this.dxp = new IVector(numEq);
-//		this.dx = new IVector(numEq);
-//		this.r = new IVector(numEq);
-//		this.p = new IVector(numEq);
-//		this.f = new IVector(numEq);
-//		this.unbalancedForce = new IVector(numEq);
-//		this.x = this.assembler.getXu();
-//		this.initialX = this.x;
-//
-//		this.p = this.getProportionalLoad();
-//		this.r.scale(this.loadFactorTotal, p);
-//		this.r.add(this.getConstantLoad());
-//
-//		dxq.zero();
-//		currentIteration = 1;
-//		for (int j = 0; j < numMaxIterations; j++) {
-//
-//			this.cuu = assembler.getIncrementalCuu();
-//			this.getXP();
-//			if (currentIteration == 1) {
-//				this.assignStepState(is.getPredictor());
-//				this.f = assembler.getFp(); 
-//				this.cuu = assembler.getIncrementalCuu();
-//				this.getUnbalancedX(); 
-//			} else {
-//				this.getUnbalancedX(); 
-//			}
-//			this.assignStepState(is.getCorrector());
-//			this.f = assembler.getFp();
-//			setConvergence();
-//			this.hasChanged();
-//			this.setChanged();
-//			this.notifyObservers();
-//			if (!convResult) {
-//				currentIteration++;
-//			} else {
-//				this.initialLoadFactor = this.loadFactorTotal;
-//				this.initialX = this.x;
-//				return;
-//			}
-//		}
-//		this.loadFactorTotal = this.initialLoadFactor;
-//		this.assembler.setXu(this.initialX);
-//		this.f = assembler.getFp();
-//	}
 	
 	/** {@inheritDoc} */
 	
@@ -491,6 +420,19 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		dxq.zero();
 		currentIteration = 1;
 		for (int j = 0; j < numMaxIterations; j++) {
+			
+			
+			if (j > 20) {
+				tolerance = tolerance * 2.0;
+			} else if (j < 20) {
+				tolerance = 0.0001;
+			}
+			if (tolerance > 0.01) {
+				tolerance = 0.01;
+			}
+			
+			
+			
 			this.cuu = assembler.getIncrementalCuu();
 			this.getXP();
 			this.getXQ();
@@ -518,90 +460,32 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 	
 	
-//	/** {@inheritDoc} */
-//	@Override
-//	public void execute() throws Exception {
-//		this.numEq = assembler.getSizeOfXu();
-//		this.dxq = new IVector(numEq);
-//		this.dxp = new IVector(numEq);
-//		this.dx = new IVector(numEq);
-//		this.r = new IVector(numEq);
-//		this.p = new IVector(numEq);
-//		this.f = new IVector(numEq);
-//		this.unbalancedForce = new IVector(numEq);
-//		this.x = this.assembler.getXu();
-//		this.initialX = this.x;
-//
-//		this.p = this.getProportionalLoad();
-//		this.r.scale(this.loadFactorTotal, p);
-//		this.r.add(this.getConstantLoad());
-//
-//		dxq.zero();
-//		currentIteration = 1;
-//		for (int j = 0; j < numMaxIterations; j++) {
-//			
-//			if (currentIteration == 1) {
-//				this.cuu = assembler.getIncrementalCuu();
-//				this.getXP();
-//				this.assignStepState(is.getPredictor());
-//				this.f = assembler.getFp(); 
-//				this.cuu = assembler.getIncrementalCuu();
-//				this.getXQ(); 
-//			} else {
-//				this.getXP();
-//				this.f = assembler.getFp(); 
-//				this.getXQ(); 
-//			}
-//			this.assignStepState(is.getCorrector());
-//			setConvergence();
-//			this.hasChanged();
-//			this.setChanged();
-//			this.notifyObservers();
-//			if (!convResult) {
-//				currentIteration++;
-//			} else {
-//				this.initialLoadFactor = this.loadFactorTotal;
-//				this.initialX = this.x;
-//				return;
-//			}
-//		}
-//		this.loadFactorTotal = this.initialLoadFactor;
-//		this.assembler.setXu(this.initialX);
-//		this.f = assembler.getFp();
-//	}
-
 	/** {@inheritDoc} */
-	
 	public int getLabel() {
 		return this.label;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setLabel(int lb) {
 		this.label = lb;
 	}
 
 	/** {@inheritDoc} */
-	
 	public double getLoadFactorTotal() {
 		return loadFactorTotal;
 	}
 
 	/** {@inheritDoc} */
-	
 	public byte getConvType() {
 		return convType;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setConvType(byte convType) {
 		this.convType = convType;
 	}
 
 	/** {@inheritDoc} */
-	
 	public double getCurrentError() {
 		return currentError;
 	}
@@ -613,43 +497,36 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setInitialLoadFactor(double initialLoadFactor) {
 		this.initialLoadFactor = initialLoadFactor;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setLoadFactorTotal(double loadFactorTotal) {
 		this.loadFactorTotal = loadFactorTotal;
 	}
 
 	/** {@inheritDoc} */
-	
 	public IVector getProportionalLoad() {
 		return p;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setProportionalLoad(IVector proportionalLoad) {
 		this.p = proportionalLoad;
 	}
 
 	/** {@inheritDoc} */
-	
 	public IVector getConstantLoad() {
 		return constantLoad;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setConstantLoad(IVector constantLoad) {
 		this.constantLoad = constantLoad;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void update() {
 		this.hasChanged();
 		this.setChanged();

@@ -50,9 +50,9 @@ public class SequenceViewState implements Serializable {
 	private boolean isMarkOn = true;
 	private boolean isMarkTextOn = false;
 	private byte markType = MarkDraw.NONE;
-	private int markNumber = 10;
+	private int markNumber = 1000;
 	private byte markTextPlace = MarkDraw.NORTH;
-	private int markSize = 10;
+	private int markSize = 5;
 	private int markTextSize = 0;
 	private String markTextFont = "Monospaced";
 	private byte markTextStyle = Font.BOLD;
