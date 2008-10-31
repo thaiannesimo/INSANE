@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>ui.rich.crossSection</name>
+	<comment>Insane Rich Interface InsaneGL</comment>
+	<projects>
+		<project>analysisModel</project>
+		<project>assembler</project>
+		<project>commons</project>
+		<project>continuousPointModel</project>
+		<project>drawingAreaJOGL</project>
+		<project>drawJOGL</project>
+		<project>geometry</project>
+		<project>images</project>
+		<project>langPack</project>
+		<project>materialMedia</project>
+		<project>model</project>
+		<project>model.learn</project>
+		<project>model.postp</project>
+		<project>model.prep</project>
+		<project>parser</project>
+		<project>persistence</project>
+		<project>solution</project>
+		<project>util</project>
+	</projects>
+	<buildSpec>
+		<buildCommand>
+			<name>org.eclipse.jdt.core.javabuilder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+	</buildSpec>
+	<natures>
+		<nature>org.eclipse.jdt.core.javanature</nature>
+	</natures>
+</projectDescription>

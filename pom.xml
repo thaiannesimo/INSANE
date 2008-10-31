@@ -41,6 +41,7 @@
 	<module>br.ufmg.dees.insane.drawingAreaJOGL</module>
 	<module>br.ufmg.dees.insane.drawJOGL</module>
 	<module>br.ufmg.dees.insane.ui.rich.crossSection</module>
+	<module>br.ufmg.dees.insane.ui.rich.postpJOGL</module>
   </modules>
   
   <!-- Build properties -->
