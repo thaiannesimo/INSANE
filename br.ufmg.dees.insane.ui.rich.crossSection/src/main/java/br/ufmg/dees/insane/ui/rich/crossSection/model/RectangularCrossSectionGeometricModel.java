@@ -33,16 +33,24 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 2008
  */
 public class RectangularCrossSectionGeometricModel extends CrossSectionGeometricModel {
+	
 	//height
 	private double h; 
 	//base
 	private double b; 
 	
-	
+	/**
+	 * The Constructor method for this class.
+	 */
 	public RectangularCrossSectionGeometricModel() {
 		this.setDegeneration(new PrescribedDegeneration());
 	}
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param b the base
+	 * @param h the height
+	 */
 	public RectangularCrossSectionGeometricModel(double b, double h) {
 		this.setDegeneration(new PrescribedDegeneration());
 		this.b = b;
@@ -51,10 +59,10 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 	}
 	
 	/**
-	 * 
+	 *
 	 */
 	public void computePoints() {
-		//conferir!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+		
 		// Generates the points
 		IPoint3d p0 = new IPoint3d(-b / 2, -h / 2, 0);
 		IPoint3d p1 = new IPoint3d(b / 2, -h / 2, 0);
@@ -67,17 +75,21 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 		this.getPointList().add(p2);
 		this.getPointList().add(p3);
 	}
-
+	
+	/**
+	 * This method calculates the cross section properties.
+	 * @return ((PrescribedDegeneration) this.getDegeneration())
+	 */
 	public PrescribedDegeneration calculateProperties() {
 		
 		((PrescribedDegeneration) this.getDegeneration()).setArea(b * h);
 		
-		double iz = (1.0 / 12.0) * b * Math.pow(h, 3);
+		double ix = (1.0 / 12.0) * b * Math.pow(h, 3);
 		double iy = (1.0 / 12.0) * Math.pow(b, 3) * h;
 		
-		((PrescribedDegeneration) this.getDegeneration()).setIz(iz);
+		((PrescribedDegeneration) this.getDegeneration()).setIx(ix);
 		((PrescribedDegeneration) this.getDegeneration()).setIy(iy);
-		((PrescribedDegeneration) this.getDegeneration()).setIx(iz + iy);
+		((PrescribedDegeneration) this.getDegeneration()).setIz(ix + iy);
 		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(6.0 / 5.0);
 		
 		return ((PrescribedDegeneration) this.getDegeneration());

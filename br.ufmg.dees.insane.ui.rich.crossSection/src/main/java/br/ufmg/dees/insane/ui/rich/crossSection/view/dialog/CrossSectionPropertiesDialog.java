@@ -32,8 +32,6 @@ import java.awt.TextField;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.geom.GeneralPath;
-import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -44,41 +42,52 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 
 /**This is the dialog box for the DiscretizeCrossSectionCommand. 
  * @author Débora Cordeiro
  * @since 2008 
  */
 public class CrossSectionPropertiesDialog extends JDialog {
+	//Variables declaration
 
-//Variables declaration
-	
 	private static final long serialVersionUID = 1L;
+	
 	//fields
-	private TextField fieldForA;
-	private TextField fieldForIx;
-	private TextField fieldForIy;
-	private TextField fieldForIz;
+	private TextField fieldForArea;
+	private TextField fieldForIX;
+	private TextField fieldForIY;
+	private TextField fieldForIZ;
+	private TextField fieldForFormFactorY;
+	private TextField fieldForFormFactorX;
+	
 	//labels
-	private JLabel labelA;
-	private JLabel labelIx;
-	private JLabel labelIy;
-	private JLabel labelIz;
+	private JLabel labelArea;
+	private JLabel labelZ;
+	private JLabel labelY;
+	private JLabel labelX;
+	private JLabel labelFormFactorY;
+	private JLabel labelFormFactorX;
+	
 	//buttons
 	private JButton okButton;
-
-	private JPanel panel;
+	
+	//panels
+	private JPanel panelArea;
+	private JPanel panelInertia;
+	private JPanel panelFormFactors;
+	
+	
 	private InternalInterfaceCrossSection intFrame;
+	private PrescribedDegeneration prescribedDegeneration;
 	private CrossSectionViewState state;
 
+	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent
@@ -92,101 +101,163 @@ public class CrossSectionPropertiesDialog extends JDialog {
 		initComponents();
 	}
 	
+	/**
+	 * The method initializes this dialog.
+	 */
 	private void initComponents() {
+		
+		CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection(); 
+		prescribedDegeneration = model.calculateProperties();
+	   	model.setDegeneration(prescribedDegeneration);
+	    
+		double a = prescribedDegeneration.getArea();
+		double iz = prescribedDegeneration.getIz();
+		double iy = prescribedDegeneration.getIy();
+		double ix = prescribedDegeneration.getIx();
+		double fy = prescribedDegeneration.getFormFactorY();
+		double fx = prescribedDegeneration.getFormFactorZ();
+	
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		this.setSize(new Dimension(250, 190));
-		this.setPreferredSize(new Dimension(250, 190));
-		this.setMaximumSize(new Dimension(250, 190));
-		this.setMinimumSize(new Dimension(250, 190));
+		this.setSize(new Dimension(250, 355));
+		this.setPreferredSize(new Dimension(250, 355));
+		this.setMaximumSize(new Dimension(250, 355));
+		this.setMinimumSize(new Dimension(250, 355));
 
 		this.setResizable(false);
-		this.setTitle("Cross Section Properties");
+		this.setTitle("Properties");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-	
+
 		getContentPane().setLayout(null);
 		
-		panel = new JPanel();
-		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null,"Information",
-				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(5, 5, 230, 115);
-		getContentPane().add(panel);
+		// panel area
+		panelArea = new JPanel();
+		panelArea.setLayout(null);
+		panelArea.setBorder(BorderFactory.createTitledBorder(null, "Area", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelArea.setBounds(5, 5, 230, 60);
+		getContentPane().add(panelArea);
 		
-		//labels
+		// panel inertia
+		panelInertia = new JPanel();
+		panelInertia.setLayout(null);
+		panelInertia.setBorder(BorderFactory.createTitledBorder(null, "Moments of Inertia", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelInertia.setBounds(5, 70, 230, 120);
+		getContentPane().add(panelInertia);		
+		
+		// panel form factors
+		panelFormFactors = new JPanel();
+		panelFormFactors.setLayout(null);
+		panelFormFactors.setBorder(BorderFactory.createTitledBorder(null, "Form Factors", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelFormFactors.setBounds(5, 195, 230, 90);
+		getContentPane().add(panelFormFactors);
+		
 		// area
-		labelA = new JLabel();
-		labelA.setText("Area: ");
-		labelA.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelA);
-		labelA.setBounds(10, 20, 100, 25);
-		// Ix
-		labelIx = new JLabel();
-		labelIx.setText("Ix: ");
-		labelIx.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelIx);
-		labelIx.setBounds(10, 50, 100, 25);
-		// Iy
-		labelIy = new JLabel();
-		labelIy.setText("Iy: ");
-		labelIy.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelIy);
-		labelIy.setBounds(10, 80, 100, 25);
-		// Iz
-		labelIz = new JLabel();
-		labelIz.setText("Iz: ");
-		labelIz.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelIy);
-		labelIz.setBounds(10, 80, 100, 25);
+		labelArea = new JLabel();
+		labelArea.setText("area: ");
+		labelArea.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelArea.add(labelArea);
+		labelArea.setBounds(10, 20, 50, 25);
 	
-		//fields
-		fieldForA = new TextField();
-		fieldForA.setText("");
-		fieldForA.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForA);
-		fieldForA.setBounds(110, 20, 50, 25);
+		fieldForArea = new TextField();
+		fieldForArea.setText("" + a);
+		fieldForArea.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelArea.add(fieldForArea);
+		fieldForArea.setBounds(60, 20, 130, 25);
+		fieldForArea.setEditable(false);
 		
-		fieldForIx = new TextField();
-		fieldForIx.setText("");
-		fieldForIx.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForIx);
-		fieldForIx.setBounds(110, 50, 50, 25);
+		//inertia
+		// Ix
+		labelX = new JLabel();
+		labelX.setText("Ix: ");
+		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInertia.add(labelX);
+		labelX.setBounds(10, 20, 50, 25);
 		
-		fieldForIy = new TextField();
-		fieldForIy.setText("");
-		fieldForIy.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForIy);
-		fieldForIy.setBounds(110, 80, 50, 25);
+		fieldForIX = new TextField();
+		fieldForIX.setText("" + ix);
+		fieldForIX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInertia.add(fieldForIX);
+		fieldForIX.setBounds(60, 20, 130, 25);
+		fieldForIX.setEditable(false);
 		
-		fieldForIy = new TextField();
-		fieldForIy.setText("");
-		fieldForIy.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForIy);
-		fieldForIy.setBounds(110, 80, 50, 25);
+		// Iy
+		labelY = new JLabel();
+		labelY.setText("Iy: ");
+		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInertia.add(labelY);
+		labelY.setBounds(10, 50, 50, 25);
+		
+		fieldForIY = new TextField();
+		fieldForIY.setText("" + iy);
+		fieldForIY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInertia.add(fieldForIY);
+		fieldForIY.setBounds(60, 50, 130, 25);
+		fieldForIY.setEditable(false);
+		
+		// Iz
+		labelZ = new JLabel();
+		labelZ.setText("Iz: ");
+		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInertia.add(labelZ);
+		labelZ.setBounds(10, 80, 50, 25);
+		
+		fieldForIZ = new TextField();
+		fieldForIZ.setText("" + iz);
+		fieldForIZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInertia.add(fieldForIZ);
+		fieldForIZ.setBounds(60, 80, 130, 25);
+		fieldForIZ.setEditable(false);
+		
+		// form factors
+		// Y
+		labelFormFactorY = new JLabel();
+		labelFormFactorY.setText("Y: ");
+		labelFormFactorY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelFormFactors.add(labelFormFactorY);
+		labelFormFactorY.setBounds(10, 20, 50, 25);
+		
+		fieldForFormFactorY = new TextField();
+		fieldForFormFactorY.setText("" + fy);
+		fieldForFormFactorY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelFormFactors.add(fieldForFormFactorY);
+		fieldForFormFactorY.setBounds(60, 20, 130, 25);
+		fieldForFormFactorY.setEditable(false);
+		
+		// X
+		labelFormFactorX = new JLabel();
+		labelFormFactorX.setText("X: ");
+		labelFormFactorX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelFormFactors.add(labelFormFactorX);
+		labelFormFactorX.setBounds(10, 50, 50, 25);
+		
+		fieldForFormFactorX = new TextField();
+		fieldForFormFactorX.setText("" + fx);
+		fieldForFormFactorX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelFormFactors.add(fieldForFormFactorX);
+		fieldForFormFactorX.setBounds(60, 50, 130, 25);
+		fieldForFormFactorX.setEditable(false);
 		
 		// OK button
 		okButton = new JButton();
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(30, 130, 80, 25);
+		okButton.setBounds(85, 295, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-			
-			close();
-				
-			}	
+				close();
+			}
 		});
-			
+
 	} //end of initComponents
-	
+
 	/**
 	 * The method disposes this dialog.
 	 */
 	private void close() {
 		this.dispose();
 	}
-	
+
 }

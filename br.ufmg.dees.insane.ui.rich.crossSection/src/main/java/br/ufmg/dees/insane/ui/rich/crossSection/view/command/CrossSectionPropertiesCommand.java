@@ -25,14 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CrossSectionPropertiesDialog;
 
 /**
  * @author Débora Cordeiro
@@ -41,8 +36,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel
 public class CrossSectionPropertiesCommand implements Command {
 
 	private InternalInterfaceCrossSection parent;
-	private PrescribedDegeneration prescribedDegeneration;
-
+	
 	/**
 	 * @param parent
 	 */
@@ -52,24 +46,27 @@ public class CrossSectionPropertiesCommand implements Command {
 	}
 
 	public void execute() {
+		CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog(parent, false);
+		dlg.setVisible(true);
 		
-	CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection(); 
-	prescribedDegeneration = model.calculateProperties();
-   
-	model.setDegeneration(prescribedDegeneration);
-    
-	double a = prescribedDegeneration.getArea();
-	double ix = prescribedDegeneration.getIx();
-	double iy = prescribedDegeneration.getIy();
-	double iz = prescribedDegeneration.getIz();
-	double f = prescribedDegeneration.getFormFactorY();
-	
-	
-	JOptionPane.showMessageDialog(null, 
-			"Area:" + "\t" + a +  "\n" + "Iz:" + "\t" + iz + "\n" + "Iy:"
-			+ "\t" + iy + "\n" + "Ix:" + "\t" +  ix + "\n" + "f:" + "\t" +  f + ("don't know yet"), "Cross Section Properties",
-			   JOptionPane.INFORMATION_MESSAGE);
-	//System.out.println("Area:" + "\t" + a +  "\n" + "Ix:" +"\t" + ix + "\n" + "Iy:" +"\t" + iy + "\n" + "Iz:" + "\t" +  iz);		
+		
+//	CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection(); 
+//	prescribedDegeneration = model.calculateProperties();
+//   
+//	model.setDegeneration(prescribedDegeneration);
+//    
+//	double a = prescribedDegeneration.getArea();
+//	double ix = prescribedDegeneration.getIx();
+//	double iy = prescribedDegeneration.getIy();
+//	double iz = prescribedDegeneration.getIz();
+//	double f = prescribedDegeneration.getFormFactorY();
+//	
+//	
+//	JOptionPane.showMessageDialog(null, 
+//			"Area:" + "\t" + a +  "\n" + "Iz:" + "\t" + iz + "\n" + "Iy:"
+//			+ "\t" + iy + "\n" + "Ix:" + "\t" +  ix + "\n" + "f:" + "\t" +  f + ("don't know yet"), "Cross Section Properties",
+//			   JOptionPane.INFORMATION_MESSAGE);
+//	//System.out.println("Area:" + "\t" + a +  "\n" + "Ix:" +"\t" + ix + "\n" + "Iy:" +"\t" + iy + "\n" + "Iz:" + "\t" +  iz);		
 	}
 
 	/**
@@ -84,18 +81,5 @@ public class CrossSectionPropertiesCommand implements Command {
 	public void redo() {
 	}
 
-	/**
-	 * @return the prescibedDegenaration
-	 */
-	public PrescribedDegeneration getPrescibedDegeneration() {
-		return prescribedDegeneration;
-	}
-
-	/**
-	 * @param prescibedDegenaration the prescibedDegenaration to set
-	 */
-	public void setPrescibedDegenaration(PrescribedDegeneration prescibedDegenaration) {
-		this.prescribedDegeneration = prescibedDegenaration;
-	}
 
 }

@@ -37,18 +37,19 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawRectangleDialog;
  */
 public class DrawRectangleCommand implements Command {
 
-	InternalInterfaceCrossSection parent;
+	private InternalInterfaceCrossSection parent;
 
 	/**
-	 * 
+	 * The constructor.
+	 * @param parent the InternalInterfaceCrossSection
 	 */
 	public DrawRectangleCommand(InternalInterfaceCrossSection parent) {
-		this.parent=parent;
-	
+		this.parent = parent;
+
 	}
 
 	/**
-	 * 	
+	 *The execute method for this command. It calls the dialog box.
 	 */
 	public void execute() {
 		DrawRectangleDialog dlg = new DrawRectangleDialog(parent, false);
@@ -59,7 +60,7 @@ public class DrawRectangleCommand implements Command {
 	 * Impossible to undo - not implemented.
 	 */
 	public void undo() {
-		
+
 	}
 
 	/**

@@ -52,6 +52,8 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	private DiscreteCrossSectionModel model = new DiscreteCrossSectionModel();
 
 	private DiscretizationComposer discretizationComposer;
+	
+	private MaterialPointComposer materialPointComposer;
 
 	GLAutoDrawable drawable;
 
@@ -144,7 +146,9 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void init() {
 		discretizationComposer = new DiscretizationComposer(view, model);
 		this.getComposers().add(discretizationComposer);
-
+		materialPointComposer = new MaterialPointComposer(view, model);
+		this.getComposers().add(materialPointComposer);
+		
 	}
 
 	@Override
@@ -238,6 +242,21 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		this.discretizationComposer = discretizationComposer;
 	}
 
+
+	/**
+	 * @return the materialPointComposer
+	 */
+	public MaterialPointComposer getMaterialPointComposer() {
+		return materialPointComposer;
+	}
+
+	/**
+	 * @param materialPointComposer the materialPointComposer to set
+	 */
+	public void setMaterialPointComposer(MaterialPointComposer materialPointComposer) {
+		this.materialPointComposer = materialPointComposer;
+	}
+	
 	/**
 	 * @return the drawable
 	 */
@@ -251,5 +270,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 	}
+
 
 }

@@ -36,19 +36,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	
-		
+	/**
+	 * The Constructor method for this class.
+	 */
 	public GenericPolygonCrossSectionGeometricModel() {
 		this.setDegeneration(new PrescribedDegeneration());
 	}
 
-	public PrescribedDegeneration calculateProperties(){
+	/**
+	 * This method calculates the cross section properties by using green's theorem.
+	 * @return ((PrescribedDegeneration) this.getDegeneration())
+	 */
+	public PrescribedDegeneration calculateProperties() {
 		ArrayList<IPoint3d> pointList = this.getPointList();
 		double size = pointList.size();
 		
 		IPoint3d p = this.getPointList().get(0);
 		pointList.add(p);
 		double auxArea = 0.0;
-		double auxIz = 0.0;
+		double auxIx = 0.0;
 		double auxIy = 0.0;
 		double auxQy = 0.0;
 		double auxQx = 0.0;
@@ -79,14 +85,14 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 			double qx = ((xi - xf) * (yf * yf + yf * yi + yi * yi)) / 6.0; 
 			auxQx = auxQx + qx;
 						
-			//iz
+			//ix
 			//applying Green's Theorem... t = [0,1]
-			double z = ((xi - xf) * (yf + yi) * (yf * yf + yi * yi)) / 12.0;
-			auxIz = auxIz + z;
+			double x = ((xi - xf) * (yf + yi) * (yf * yf + yi * yi)) / 12.0;
+			auxIx += x;
 			//iy
 			//applying Green's Theorem... t = [0,1]
 			double y = ((yf - yi) * (xf + xi) * (xf * xf + xi * xi)) / 12.0;
-			auxIy = auxIy + y;	
+			auxIy += y;	
 			
 		}
 		
@@ -98,18 +104,18 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		double yC = auxQx / area;
 		
 		//Moment of inertia (0.0 ,0.0)
-		double iz = auxIz;
+		double ix = auxIx;
 		double iy = auxIy;
 		
 		//Moment of inertia (xC, yC)
 		//applying Parallel Axis Theorem... (iC = i - area * d * d)
-		double iCZ = iz - area * yC * yC;
+		double iCX = ix - area * yC * yC;
 		double iCY = iy - area * xC * xC;
 		
 		((PrescribedDegeneration) this.getDegeneration()).setArea(area);
-		((PrescribedDegeneration) this.getDegeneration()).setIz(iCZ);
+		((PrescribedDegeneration) this.getDegeneration()).setIx(iCX);
 		((PrescribedDegeneration) this.getDegeneration()).setIy(iCY);
-		((PrescribedDegeneration) this.getDegeneration()).setIx(iCZ + iCY);
+		((PrescribedDegeneration) this.getDegeneration()).setIz(iCX + iCY);
 				
 		return ((PrescribedDegeneration) this.getDegeneration());
 	}

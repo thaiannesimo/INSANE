@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
-import java.awt.Color;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -39,12 +38,12 @@ public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Seri
 	 private MaterialPointVisualizable matPVisualizable = new MaterialPointVisualizable();
 	 
 		/**
-		 * Comment for <code>serialVersionUID</code>
+		 * Comment for <code>serialVersionUID</code>.
 		 */
 		private static final long serialVersionUID = 1L;
 		
 	    /**
-	     * The class constructor 
+	     * The class constructor. 
 	     */
 	    public DiscreteCrossSectionViewState() {   
 	        setSnap(false);

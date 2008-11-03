@@ -39,11 +39,10 @@ public class DrawTBeamCommand implements Command {
 	private InternalInterfaceCrossSection parent;
 
 	/**
-	 * 
+	 * @param parent
 	 */
 	public DrawTBeamCommand(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
-	
 	}
 
 	/**

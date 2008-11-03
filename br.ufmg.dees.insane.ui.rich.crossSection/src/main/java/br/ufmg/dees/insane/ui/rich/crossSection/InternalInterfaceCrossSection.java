@@ -26,7 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.crossSection;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.text.NumberFormat;
@@ -36,8 +38,10 @@ import java.util.Locale;
 import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
-import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
@@ -47,6 +51,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -69,7 +74,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 /**
  * @author Penna, Samuel
  * @since 29/05/2007
- *
+ * 
  */
 public class InternalInterfaceCrossSection extends InsaneInternalInterface implements InternalFrameListener {
 
@@ -80,62 +85,152 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	private GLJPanel drawArea = new GLJPanel();
-	//private ArrayList<Command> undoList = new ArrayList<Command>();
+
+	// Select ToolBar 
+	private static JToolBar selectToolBar = new JToolBar();
+
+	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+	private static CmdButton nodeSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdButton elementSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdButton degenerationSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GaussPoint.gif")));
+	private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+
+	// ToolBar Show
+	private static JToolBar showToolBar = new JToolBar();
+
+	private static CmdButton showNodesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
+	private static CmdButton showElementsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
+	private static CmdButton showDegenerationsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowGaussPoint.gif")));
+	private static CmdButton showMeshButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowMesh.gif")));
+	private static CmdButton showRestraintsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowRestraint.gif")));
+	private static CmdButton showNodalLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
+	private static CmdButton showElementLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
+	private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+	private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+	private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+	private static CmdButton showAllButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+	private static CmdButton showDefaultButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowDefault.gif")));
+	private static CmdButton showSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
+	private static CmdButton showRestoreSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
+	private static CmdButton hideSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
+	private static CmdButton distortButton = new CmdButton("Ds");
+
+	// zoom Tool bar
+	private static JToolBar zoomToolBar = new JToolBar();
+
+	private static CmdButton fit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+	private static CmdButton zoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+	private static CmdButton zoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+	private static CmdButton zoomOut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+	private static CmdButton zoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+	private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+	private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+
+	// view Tool Bar
+	private static JToolBar viewToolBar = new JToolBar();
+
+	private static CmdButton xyPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
+	private static CmdButton xzPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
+	private static CmdButton yzPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
+	private static CmdButton isoSEButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
+	private static CmdButton isoSWButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
+	private static CmdButton perspectiveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton xRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
+	private static CmdButton yRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
+	private static CmdButton zRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
+	private static DecimalField setAngleStepField = new DecimalField();
+	private static DecimalField setMoveStepField = new DecimalField();
+
+	
+	// mouse Tool Bar
+	private static JToolBar mouseToolBar = new JToolBar();
+
+	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	private static CmdButton scaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+	private static CmdButton spinButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+	private static CmdButton rotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
+	
+	// file tool Bar
+	private static JToolBar fileToolBar = new JToolBar();
+
+	private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
+	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
+	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
+	
+	// settings tool Bar
+	private static JToolBar settingsToolBar = new JToolBar();
+
+	private static CmdButton genSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GenSettings.gif")));
+	private static CmdButton faceSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceSettings.gif")));
+	private static CmdButton edgesSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EdgesSettings.gif")));
+	private static CmdButton vertexSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VertexSettings.gif")));
+	private static CmdButton scaleColorsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleColorsSettings.gif")));
+	private static CmdButton limitsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
+
+	private static JLabel angle = new JLabel("Angle:");
+	// private ArrayList<Command> undoList = new ArrayList<Command>();
+
 	private static JToolBar northtoolBar = new JToolBar();
-	private static JToolBar toolBar = new JToolBar();
 
-	//undo
-	//private static CmdButton undoButton = new CmdButton("U");
-	//private Command undoCmd = new UndoCommand(this.getOwner());
+	// draw Tool Bar
+	private static JToolBar drawToolBar = new JToolBar();
 
-	//change color
-	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
-	private Command addCmdC = new ChangeColorCommand(this);
-
-	//set limits
-	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private Command addCmdL = new SetLimitsCommand(this);
-
-	//fit
-	private static CmdButton fitLimitisCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private Command addCmdF = new FitLimitsCommand(this);
-
-	//get properties
-	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
-
-	//discretize
-	private static CmdButton DiscretizeCrossSectionCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
-
-	//draw rectangle
+	// draw rectangle
 	private static CmdButton drawRectangleCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private Command addCmdR = new DrawRectangleCommand(this);
 
-	//draw polygon
+	// draw polygon
 	private static CmdButton drawPolygonCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private Command addCmdP = new DrawPolygonCommand(this);
 
-	//draw circle
+	// draw circle
 	private static CmdButton drawCircleCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
 	private Command addCmdCircle = new DrawCircleCommand(this);
 
-	//draw universal beam (I-beam)
+	// draw universal beam (I-beam)
 	private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdIbeam = new DrawUniversalBeamCommand(this);
 
-	//draw T-beam
+	// draw T-beam
 	private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdTbeam = new DrawTBeamCommand(this);
 
-	//draw L-beam
+	// draw L-beam
 	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdLbeam = new DrawLBeamCommand(this);
 
-	//draw C-beam
+	// draw C-beam
 	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdCbeam = new DrawCBeamCommand(this);
 
+	// undo
+	// private static CmdButton undoButton = new CmdButton("U");
+	// private Command undoCmd = new UndoCommand(this.getOwner());
+
+	// change color
+	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private Command addCmdC = new ChangeColorCommand(this);
+
+	// set limits
+	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private Command addCmdL = new SetLimitsCommand(this);
+
+	// fit
+	private static CmdButton fitLimitisCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private Command addCmdF = new FitLimitsCommand(this);
+
+	// get properties
+	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
+
+	// discretize
+	private static CmdButton discretizeCrossSectionCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
+	
+	/**
+	 * The constructor. 
+	 */
 	public InternalInterfaceCrossSection() {
 		try {
 			init();
@@ -145,8 +240,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	}
 
 	/**
-	 *  It's called by the constructor. <br>
-	 *  Sets Panels, components and provides a window listener.
+	 * It's called by the constructor. <br>
+	 * Sets Panels, components and provides a window listener.
 	 */
 	private void init() throws Exception {
 		setUpFormat();
@@ -175,8 +270,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		return InsaneConstants.MODULE_PROCESSOR;
 	}
 
-	/** Returns the properties.
-	 *@return The properties.
+	/**
+	 * Returns the properties.
+	 * @return The properties.
 	 */
 	public InsaneProperties getProperties() {
 		return properties;
@@ -191,18 +287,98 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
-		//Setting tools
+		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+		
+		// Setting file tool bar
+		fileToolBar.removeAll();
+		fileToolBar.setFloatable(true);
 
+		fileToolBar.add(open);
+		setDimensionButtons(open);
+		open.setToolTipText("Open Model");
+		//open.setCommand(openCmd);
+		open.removeListeners();
+		open.addActionListener(this);
+
+		fileToolBar.add(save);
+		setDimensionButtons(save);
+		save.setToolTipText("Save Model");
+		//save.setCommand(saveFileCmd);
+		save.removeListeners();
+		save.addActionListener(this);
+
+		fileToolBar.add(saveAs);
+		setDimensionButtons(saveAs);
+		saveAs.setToolTipText("Save Model As");
+		//saveAs.setCommand(saveFileAsCmd);
+		saveAs.removeListeners();
+		saveAs.addActionListener(this);
+
+		fileToolBar.addSeparator();
+
+		fileToolBar.add(modelSelectionButton);
+		setDimensionButtons(modelSelectionButton);
+		modelSelectionButton.setToolTipText("Model Selection");
+		//modelSelectionButton.setCommand(modelSelectionCmd);
+		modelSelectionButton.removeListeners();
+		modelSelectionButton.addActionListener(this);
+		
+		// Setting settings tool bar
+		settingsToolBar.removeAll();
+		settingsToolBar.setFloatable(true);
+
+		settingsToolBar.add(genSettingsBtn);
+		setDimensionButtons(genSettingsBtn);
+		genSettingsBtn.setToolTipText("General Settings");
+		//genSettingsBtn.setCommand(genSettingsCmd);
+		genSettingsBtn.removeListeners();
+		genSettingsBtn.addActionListener(this);
+
+		settingsToolBar.add(faceSettingsBtn);
+		setDimensionButtons(faceSettingsBtn);
+		faceSettingsBtn.setToolTipText("Face Settings");
+		//faceSettingsBtn.setCommand(faceSettingsCmd);
+		faceSettingsBtn.removeListeners();
+		faceSettingsBtn.addActionListener(this);
+
+		settingsToolBar.add(edgesSettingsBtn);
+		setDimensionButtons(edgesSettingsBtn);
+		edgesSettingsBtn.setToolTipText("Edges Settings");
+		//edgesSettingsBtn.setCommand(edgeSettingsCmd);
+		edgesSettingsBtn.removeListeners();
+		edgesSettingsBtn.addActionListener(this);
+
+		settingsToolBar.add(vertexSettingsBtn);
+		setDimensionButtons(vertexSettingsBtn);
+		vertexSettingsBtn.setToolTipText("Vertices Settings");
+		//vertexSettingsBtn.setCommand(verticesSettingsCmd);
+		vertexSettingsBtn.removeListeners();
+		vertexSettingsBtn.addActionListener(this);
+
+		settingsToolBar.add(scaleColorsSettingsBtn);
+		setDimensionButtons(scaleColorsSettingsBtn);
+		scaleColorsSettingsBtn.setToolTipText("Bounds Settings");
+		//scaleColorsSettingsBtn.setCommand(scaleColorsSettingsCmd);
+		scaleColorsSettingsBtn.removeListeners();
+		scaleColorsSettingsBtn.addActionListener(this);
+
+		settingsToolBar.add(limitsSettingsBtn);
+		setDimensionButtons(limitsSettingsBtn);
+		limitsSettingsBtn.setToolTipText("Drawing Area Settings");
+		//limitsSettingsBtn.setCommand(limitsSettingsCmd);
+		limitsSettingsBtn.removeListeners();
+		limitsSettingsBtn.addActionListener(this);
 		northtoolBar.removeAll();
 		northtoolBar.setFloatable(false);
 
-		//		northtoolBar.add(undoButton);
-		//		setDimensionButtons(undoButton);
-		//		undoButton.setToolTipText("Undo");
-		//		undoButton.setCommand(((InsaneInterface) this.getOwner()).getUndoCmd());
-		//		undoButton.removeListeners();
-		//		undoButton.addActionListener(this);
+		// northtoolBar.add(undoButton);
+		// setDimensionButtons(undoButton);
+		// undoButton.setToolTipText("Undo");
+		// undoButton.setCommand(((InsaneInterface)
+		// this.getOwner()).getUndoCmd());
+		// undoButton.removeListeners();
+		// undoButton.addActionListener(this);
 
 		northtoolBar.add(setLimitsCommand);
 		setDimensionButtons(setLimitsCommand);
@@ -225,14 +401,70 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		crossSectionPropertiesCommand.removeListeners();
 		crossSectionPropertiesCommand.addActionListener(this);
 
-		northtoolBar.add(DiscretizeCrossSectionCommand);
-		setDimensionButtons(DiscretizeCrossSectionCommand);
-		DiscretizeCrossSectionCommand.setToolTipText("Discretizes the cross section");
-		DiscretizeCrossSectionCommand.setCommand(addCmdD);
-		DiscretizeCrossSectionCommand.removeListeners();
-		DiscretizeCrossSectionCommand.addActionListener(this);
+		northtoolBar.add(discretizeCrossSectionCommand);
+		setDimensionButtons(discretizeCrossSectionCommand);
+		discretizeCrossSectionCommand.setToolTipText("Discretizes the cross section");
+		discretizeCrossSectionCommand.setCommand(addCmdD);
+		discretizeCrossSectionCommand.removeListeners();
+		discretizeCrossSectionCommand.addActionListener(this);
 
+		// Setting drawToolBar
+		drawToolBar.removeAll();
+		drawToolBar.setFloatable(true);
+
+		drawToolBar.add(drawRectangleCommand);
+		setDimensionButtons(drawRectangleCommand);
+		drawRectangleCommand.setToolTipText("Draws Rectangle");
+		drawRectangleCommand.setCommand(addCmdR);
+		drawRectangleCommand.removeListeners();
+		drawRectangleCommand.addActionListener(this);
+
+		drawToolBar.add(drawPolygonCommand);
+		setDimensionButtons(drawPolygonCommand);
+		drawPolygonCommand.setToolTipText("Draws Polygon");
+		drawPolygonCommand.setCommand(addCmdP);
+		drawPolygonCommand.removeListeners();
+		drawPolygonCommand.addActionListener(this);
+
+		drawToolBar.add(drawCircleCommand);
+		setDimensionButtons(drawCircleCommand);
+		drawCircleCommand.setToolTipText("Draws Circle");
+		drawCircleCommand.setCommand(addCmdCircle);
+		drawCircleCommand.removeListeners();
+		drawCircleCommand.addActionListener(this);
+
+		drawToolBar.add(drawUniversalBeamCommand);
+		setDimensionButtons(drawUniversalBeamCommand);
+		drawUniversalBeamCommand.setToolTipText("Draws Universal Beam");
+		drawUniversalBeamCommand.setCommand(addCmdIbeam);
+		drawUniversalBeamCommand.removeListeners();
+		drawUniversalBeamCommand.addActionListener(this);
+
+		drawToolBar.add(drawTBeamCommand);
+		setDimensionButtons(drawTBeamCommand);
+		drawTBeamCommand.setToolTipText("Draws T-Beam");
+		drawTBeamCommand.setCommand(addCmdTbeam);
+		drawTBeamCommand.removeListeners();
+		drawTBeamCommand.addActionListener(this);
+
+		drawToolBar.add(drawLBeamCommand);
+		setDimensionButtons(drawLBeamCommand);
+		drawLBeamCommand.setToolTipText("Draws L-Beam");
+		drawLBeamCommand.setCommand(addCmdLbeam);
+		drawLBeamCommand.removeListeners();
+		drawLBeamCommand.addActionListener(this);
+
+		drawToolBar.add(drawCBeamCommand);
+		setDimensionButtons(drawCBeamCommand);
+		drawCBeamCommand.setToolTipText("Draws C-Beam");
+		drawCBeamCommand.setCommand(addCmdCbeam);
+		drawCBeamCommand.removeListeners();
+		drawCBeamCommand.addActionListener(this);
+		
+		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
+		tbs.add(drawToolBar);
+
 		return tbs;
 	}
 
@@ -240,72 +472,355 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
-		toolBar.removeAll();
-		toolBar.setFloatable(false);
+		// Setting Zoom bar
+		zoomToolBar.removeAll();
+		zoomToolBar.setFloatable(true);
 
-		toolBar.add(drawRectangleCommand);
-		setDimensionButtons(drawRectangleCommand);
-		drawRectangleCommand.setToolTipText("Draws Rectangle");
-		drawRectangleCommand.setCommand(addCmdR);
-		drawRectangleCommand.removeListeners();
-		drawRectangleCommand.addActionListener(this);
+		zoomToolBar.add(redraw);
+		setDimensionButtons(redraw);
+		redraw.setToolTipText("Redraw");
+		//redraw.setCommand(redrawCmd);
+		redraw.removeListeners();
+		redraw.addActionListener(this);
 
-		toolBar.add(drawPolygonCommand);
-		setDimensionButtons(drawPolygonCommand);
-		drawPolygonCommand.setToolTipText("Draws Polygon");
-		drawPolygonCommand.setCommand(addCmdP);
-		drawPolygonCommand.removeListeners();
-		drawPolygonCommand.addActionListener(this);
+		zoomToolBar.add(zoom);
+		setDimensionButtons(zoom);
+		zoom.setToolTipText("Zoom Window");
+		//zoom.setCommand(zoomCmd);
+		zoom.removeListeners();
+		zoom.addActionListener(this);
 
-		toolBar.add(drawCircleCommand);
-		setDimensionButtons(drawCircleCommand);
-		drawCircleCommand.setToolTipText("Draws Circle");
-		drawCircleCommand.setCommand(addCmdCircle);
-		drawCircleCommand.removeListeners();
-		drawCircleCommand.addActionListener(this);
+		zoomToolBar.add(zoomIn);
+		setDimensionButtons(zoomIn);
+		zoomIn.setToolTipText("Zoom In");
+		//zoomIn.setCommand(zoomInCmd);
+		zoomIn.removeListeners();
+		zoomIn.addActionListener(this);
 
-		toolBar.add(changeColor);
+		zoomToolBar.add(zoomOut);
+		setDimensionButtons(zoomOut);
+		zoomOut.setToolTipText("Zoom Out");
+		//zoomOut.setCommand(zoomOutCmd);
+		zoomOut.removeListeners();
+		zoomOut.addActionListener(this);
+
+		zoomToolBar.add(zoomAll);
+		setDimensionButtons(zoomAll);
+		zoomAll.setToolTipText("Zoom All");
+		//zoomAll.setCommand(zoomAllCmd);
+		zoomAll.removeListeners();
+		zoomAll.addActionListener(this);
+
+		zoomToolBar.add(fit);
+		setDimensionButtons(fit);
+		fit.setToolTipText("Zoom Extents");
+		//fit.setCommand(fitCmd);
+		fit.removeListeners();
+		fit.addActionListener(this);
+
+		zoomToolBar.add(zoomPrevious);
+		setDimensionButtons(zoomPrevious);
+		zoomPrevious.setToolTipText("Zoom Last");
+		//zoomPrevious.setCommand(lastZoomCmd);
+		zoomPrevious.removeListeners();
+		zoomPrevious.addActionListener(this);
+
+		// Setting the PlanBar
+		viewToolBar.removeAll();
+		viewToolBar.setFloatable(true);
+
+		viewToolBar.add(xyPlanButton);
+		setDimensionButtons(xyPlanButton);
+		xyPlanButton.setToolTipText("XY");
+		//xyPlanButton.setCommand(setPlanXYCmd);
+		xyPlanButton.removeListeners();
+		xyPlanButton.addActionListener(this);
+
+		viewToolBar.add(yzPlanButton);
+		setDimensionButtons(yzPlanButton);
+		yzPlanButton.setToolTipText("YZ");
+		//yzPlanButton.setCommand(setPlanYZCmd);
+		yzPlanButton.removeListeners();
+		yzPlanButton.addActionListener(this);
+
+		viewToolBar.add(xzPlanButton);
+		setDimensionButtons(xzPlanButton);
+		xzPlanButton.setToolTipText("XZ");
+		//xzPlanButton.setCommand(setPlanXZCmd);
+		xzPlanButton.removeListeners();
+		xzPlanButton.addActionListener(this);
+
+		viewToolBar.add(isoSEButton);
+		setDimensionButtons(isoSEButton);
+		isoSEButton.setToolTipText("Perspective SE");
+		//isoSEButton.setCommand(setPerspectiveSECmd);
+		isoSEButton.removeListeners();
+		isoSEButton.addActionListener(this);
+
+		viewToolBar.add(isoSWButton);
+		setDimensionButtons(isoSWButton);
+		isoSWButton.setToolTipText("Perspective SW");
+		//isoSWButton.setCommand(setPerspectiveSWCmd);
+		isoSWButton.removeListeners();
+		isoSWButton.addActionListener(this);
+
+		viewToolBar.add(perspectiveButton);
+		setDimensionButtons(perspectiveButton);
+		perspectiveButton.setToolTipText("Perspective");
+		//perspectiveButton.setCommand(setPerspectiveCmd);
+		perspectiveButton.removeListeners();
+		perspectiveButton.addActionListener(this);
+
+		// Angle text field
+		angle.setFont(new Font("Arial", Font.PLAIN, 9));
+		viewToolBar.add(angle);
+
+		setAngleStepField.setFormat(numberFormat);
+		//setAngleStepField.setValue(((PostpViewState) this.view.getViewState()).getAngleStep());
+		setAngleStepField.setSize(30, 30);
+		setAngleStepField.setMinimumSize(new Dimension(30, 30));
+		setAngleStepField.setMaximumSize(new Dimension(30, 30));
+		setAngleStepField.setPreferredSize(new Dimension(30, 30));
+		setAngleStepField.setEditable(true);
+		setAngleStepField.setBackground(Color.WHITE);
+		setAngleStepField.setAlignmentX(0.0F);
+		setAngleStepField.setAlignmentY(0.0F);
+		setAngleStepField.setHorizontalAlignment(JTextField.CENTER);
+		viewToolBar.add(setAngleStepField);
+		setAngleStepField.setToolTipText("Angle Step");
+		setAngleStepField.removeListeners();
+		setAngleStepField.addActionListener(this);
+
+		viewToolBar.add(xRotationButton);
+		setDimensionButtons(xRotationButton);
+		xRotationButton.setToolTipText("Rotation in X");
+		//xRotationButton.setCommand(setRotationXCmd);
+		xRotationButton.removeListeners();
+		xRotationButton.addActionListener(this);
+
+		viewToolBar.add(yRotationButton);
+		setDimensionButtons(yRotationButton);
+		yRotationButton.setToolTipText("Rotation in Y");
+		//yRotationButton.setCommand(setRotationYCmd);
+		yRotationButton.removeListeners();
+		yRotationButton.addActionListener(this);
+
+		viewToolBar.add(zRotationButton);
+		setDimensionButtons(zRotationButton);
+		zRotationButton.setToolTipText("Rotation in Z");
+		//zRotationButton.setCommand(setRotationZCmd);
+		zRotationButton.removeListeners();
+		zRotationButton.addActionListener(this);
+
+		// Setting tool bar
+		mouseToolBar.removeAll();
+		mouseToolBar.setFloatable(true);
+
+		mouseToolBar.add(scaleButton);
+		setDimensionButtons(scaleButton);
+		scaleButton.setToolTipText("Scale");
+		//scaleButton.setCommand(setScaleMouseCmd);
+		scaleButton.removeListeners();
+		scaleButton.addActionListener(this);
+
+		mouseToolBar.add(spinButton);
+		setDimensionButtons(spinButton);
+		spinButton.setToolTipText("Spin");
+		//spinButton.setCommand(setSpinMouseCmd);
+		spinButton.removeListeners();
+		spinButton.addActionListener(this);
+
+		mouseToolBar.add(rotationButton);
+		setDimensionButtons(rotationButton);
+		rotationButton.setToolTipText("Rotate");
+		//rotationButton.setCommand(setRotationMouseCmd);
+		rotationButton.removeListeners();
+		rotationButton.addActionListener(this);
+
+		mouseToolBar.add(moveButton);
+		setDimensionButtons(moveButton);
+		moveButton.setToolTipText("Move");
+		//moveButton.setCommand(setMoveMouseCmd);
+		moveButton.removeListeners();
+		moveButton.addActionListener(this);
+
+		//toolBar.add(changeColor);
 		setDimensionButtons(changeColor);
 		changeColor.setToolTipText("Changes Color");
 		changeColor.setCommand(addCmdC);
 		changeColor.removeListeners();
 		changeColor.addActionListener(this);
 
-		toolBar.add(drawUniversalBeamCommand);
-		setDimensionButtons(drawUniversalBeamCommand);
-		drawUniversalBeamCommand.setToolTipText("Draws Universal Beam");
-		drawUniversalBeamCommand.setCommand(addCmdIbeam);
-		drawUniversalBeamCommand.removeListeners();
-		drawUniversalBeamCommand.addActionListener(this);
+		tbs.add(zoomToolBar);
+		tbs.add(viewToolBar);
+		tbs.add(mouseToolBar);
 
-		toolBar.add(drawTBeamCommand);
-		setDimensionButtons(drawTBeamCommand);
-		drawTBeamCommand.setToolTipText("Draws T-Beam");
-		drawTBeamCommand.setCommand(addCmdTbeam);
-		drawTBeamCommand.removeListeners();
-		drawTBeamCommand.addActionListener(this);
-
-		toolBar.add(drawLBeamCommand);
-		setDimensionButtons(drawLBeamCommand);
-		drawLBeamCommand.setToolTipText("Draws L-Beam");
-		drawLBeamCommand.setCommand(addCmdLbeam);
-		drawLBeamCommand.removeListeners();
-		drawLBeamCommand.addActionListener(this);
-
-		toolBar.add(drawCBeamCommand);
-		setDimensionButtons(drawCBeamCommand);
-		drawCBeamCommand.setToolTipText("Draws C-Beam");
-		drawCBeamCommand.setCommand(addCmdCbeam);
-		drawCBeamCommand.removeListeners();
-		drawCBeamCommand.addActionListener(this);
-
-		tbs.add(toolBar);
 		return tbs;
 	}
 
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+		
+		selectToolBar.removeAll();
+		selectToolBar.setFloatable(true);
+
+		selectToolBar.add(selectButton);
+		setDimensionButtons(selectButton);
+		selectButton.setToolTipText("Select");
+		//selectButton.setCommand(selectCmd);
+		selectButton.removeListeners();
+		selectButton.addActionListener(this);
+
+		selectToolBar.add(nodeSelectButton);
+		setDimensionButtons(nodeSelectButton);
+		nodeSelectButton.setToolTipText("Select Nodes");
+		//nodeSelectButton.setCommand(nodesSelectionCmd);
+		nodeSelectButton.removeListeners();
+		nodeSelectButton.addActionListener(this);
+
+		selectToolBar.add(elementSelectButton);
+		setDimensionButtons(elementSelectButton);
+		elementSelectButton.setToolTipText("Select Elements");
+		//elementSelectButton.setCommand(elementsSelectionCmd);
+		elementSelectButton.removeListeners();
+		elementSelectButton.addActionListener(this);
+
+		selectToolBar.add(degenerationSelectButton);
+		setDimensionButtons(degenerationSelectButton);
+		degenerationSelectButton.setToolTipText("Select Degenerations");
+		//degenerationSelectButton.setCommand(gaussSelectionCmd);
+		degenerationSelectButton.removeListeners();
+		degenerationSelectButton.addActionListener(this);
+
+		selectToolBar.add(clearSelectionButton);
+		setDimensionButtons(clearSelectionButton);
+		clearSelectionButton.setToolTipText("Clear Selection");
+		//clearSelectionButton.setCommand(clearSelectionCmd);
+		clearSelectionButton.removeListeners();
+		clearSelectionButton.addActionListener(this);
+		
+		// Setting Show tool bar
+		showToolBar.removeAll();
+		showToolBar.setFloatable(true);
+
+		showToolBar.add(showNodesButton);
+		setDimensionButtons(showNodesButton);
+		showNodesButton.setToolTipText("Show Nodes");
+		//showNodesButton.setCommand(showNodesCmd);
+		showNodesButton.removeListeners();
+		showNodesButton.addActionListener(this);
+
+		showToolBar.add(showElementsButton);
+		setDimensionButtons(showElementsButton);
+		showElementsButton.setToolTipText("Show Elements");
+		//showElementsButton.setCommand(showElementsCmd);
+		showElementsButton.removeListeners();
+		showElementsButton.addActionListener(this);
+
+		showToolBar.add(showDegenerationsButton);
+		setDimensionButtons(showDegenerationsButton);
+		showDegenerationsButton.setToolTipText("Show Degenerations");
+		//showDegenerationsButton.setCommand(showDegenerationsCmd);
+		showDegenerationsButton.removeListeners();
+		showDegenerationsButton.addActionListener(this);
+
+		showToolBar.add(showMeshButton);
+		setDimensionButtons(showMeshButton);
+		showMeshButton.setToolTipText("Show Mesh");
+		//showMeshButton.setCommand(showMeshCmd);
+		showMeshButton.removeListeners();
+		showMeshButton.addActionListener(this);
+
+		showToolBar.add(showRestraintsButton);
+		setDimensionButtons(showRestraintsButton);
+		showRestraintsButton.setToolTipText("Show Restraints");
+		//showRestraintsButton.setCommand(showRestraintsCmd);
+		showRestraintsButton.removeListeners();
+		showRestraintsButton.addActionListener(this);
+
+		showToolBar.add(showNodalLoadsButton);
+		setDimensionButtons(showNodalLoadsButton);
+		showNodalLoadsButton.setToolTipText("Show Nodal Loads");
+		//showNodalLoadsButton.setCommand(showNodalLoadsCmd);
+		showNodalLoadsButton.removeListeners();
+		showNodalLoadsButton.addActionListener(this);
+
+		showToolBar.add(showElementLoadsButton);
+		setDimensionButtons(showElementLoadsButton);
+		showElementLoadsButton.setToolTipText("Show Loads");
+		//showElementLoadsButton.setCommand(showElementLoadsCmd);
+		showElementLoadsButton.removeListeners();
+		showElementLoadsButton.addActionListener(this);
+
+		showToolBar.add(showNodesLabelButton);
+		setDimensionButtons(showNodesLabelButton);
+		showNodesLabelButton.setToolTipText("Show Nodes Label");
+		//showNodesLabelButton.setCommand(showNodesLabelsCmd);
+		showNodesLabelButton.removeListeners();
+		showNodesLabelButton.addActionListener(this);
+
+		showToolBar.add(showNodesCoordsButton);
+		setDimensionButtons(showNodesCoordsButton);
+		showNodesCoordsButton.setToolTipText("Show Nodes Coords");
+		//showNodesCoordsButton.setCommand(showNodesCoordsCmd);
+		showNodesCoordsButton.removeListeners();
+		showNodesCoordsButton.addActionListener(this);
+
+		showToolBar.add(showElementsLabelsButton);
+		setDimensionButtons(showElementsLabelsButton);
+		showElementsLabelsButton.setToolTipText("Show Elements Label");
+		//showElementsLabelsButton.setCommand(showElementsLabelsCmd);
+		showElementsLabelsButton.removeListeners();
+		showElementsLabelsButton.addActionListener(this);
+
+		showToolBar.addSeparator();
+
+		showToolBar.add(showAllButton);
+		// showAllButton.setBackground(Color.orange);
+		setDimensionButtons(showAllButton);
+		showAllButton.setToolTipText("Show All");
+		//showAllButton.setCommand(showAllCmd);
+		showAllButton.removeListeners();
+		showAllButton.addActionListener(this);
+
+		showToolBar.add(showDefaultButton);
+		// showDefaultButton.setBackground(Color.orange);
+		setDimensionButtons(showDefaultButton);
+		showDefaultButton.setToolTipText("Show Default");
+		//showDefaultButton.setCommand(showDefaultCmd);
+		showDefaultButton.removeListeners();
+		showDefaultButton.addActionListener(this);
+
+		showToolBar.addSeparator();
+
+		showToolBar.add(showSelectionButton);
+		// showSelectionButton.setBackground(new Color(153, 153, 255));
+		setDimensionButtons(showSelectionButton);
+		showSelectionButton.setToolTipText("Show Selection");
+		//showSelectionButton.setCommand(showSelectionCmd);
+		showSelectionButton.removeListeners();
+		showSelectionButton.addActionListener(this);
+
+		showToolBar.add(showRestoreSelectionButton);
+		// showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
+		setDimensionButtons(showRestoreSelectionButton);
+		showRestoreSelectionButton.setToolTipText("Restore");
+		//showRestoreSelectionButton.setCommand(showRestoreSelectionCmd);
+		showRestoreSelectionButton.removeListeners();
+		showRestoreSelectionButton.addActionListener(this);
+
+		showToolBar.add(hideSelectionButton);
+		// hideSelectionButton.setBackground(new Color(153, 153, 255));
+		setDimensionButtons(hideSelectionButton);
+		hideSelectionButton.setToolTipText("Hide Selection");
+		//hideSelectionButton.setCommand(hideSelectionCmd);
+		hideSelectionButton.removeListeners();
+		hideSelectionButton.addActionListener(this);
+
+		tbs.add(selectToolBar);
+		tbs.add(showToolBar);
+
 
 		return tbs;
 	}
@@ -319,26 +834,28 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	}
 
-	/** Adds a Command to the undoList.
+	/**
+	 * Adds a Command to the undoList.
 	 * @param cmd a the desired command
-	 **/
+	 */
 	public void addToUndo(Command cmd) {
 
 	}
 
-	/** Adds a Command to the redoList.
+	/**
+	 * Adds a Command to the redoList.
 	 * @param cmd a the desired command
 	 */
 	public void addToRedo(Command cmd) {
 
 	}
 
-	/** Disables the redo command.*/
+	/** Disables the redo command. */
 	public void nothingToRedo() {
 
 	}
 
-	/** Disables the undo command.*/
+	/** Disables the undo command. */
 	public void nothingToUndo() {
 
 	}
@@ -358,18 +875,18 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	 * @param str The text to be shown
 	 */
 	public void setMessage(String str) {
-		//	this.messageField.setText(str);
+		// this.messageField.setText(str);
 	}
 
 	/**
-	 * Sets the number formatter
+	 * Sets the number formatter.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
 
-	/** Method which executes the desired action to each command.*/
+	/** Method which executes the desired action to each command. */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
 
@@ -451,18 +968,18 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	}
 
-	//	/**
-	//	 * @return the undoList
-	//	 */
-	//	public ArrayList<Command> getUndoList() {
-	//		return undoList;
-	//	}
+	// /**
+	// * @return the undoList
+	// */
+	// public ArrayList<Command> getUndoList() {
+	// return undoList;
+	// }
 	//
-	//	/**
-	//	 * @param undoList the undoList to set
-	//	 */
-	//	public void setUndoList(ArrayList<Command> undoList) {
-	//		this.undoList = undoList;
-	//	}
+	// /**
+	// * @param undoList the undoList to set
+	// */
+	// public void setUndoList(ArrayList<Command> undoList) {
+	// this.undoList = undoList;
+	// }
 
-}//end of this class
+}// end of this class

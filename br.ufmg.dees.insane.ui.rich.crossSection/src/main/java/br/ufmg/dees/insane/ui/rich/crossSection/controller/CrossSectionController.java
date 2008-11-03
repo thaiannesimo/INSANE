@@ -125,7 +125,7 @@ public class CrossSectionController extends ControllerJOGL {
 			}
 		}
 
-	}//end of compose
+	} //end of compose
 
 	/** {@inheritDoc} */
 	@Override
@@ -173,6 +173,7 @@ public class CrossSectionController extends ControllerJOGL {
 			this.view.getDrawingAreaJOGL().init(drawable);
 
 		}
+		
 		gl.glBegin(GL.GL_POINTS);
 		gl.glColor3f(1.0f, 1.0f, 1.0f);
 		gl.glVertex3d(0.0, 0.0, 0.0);

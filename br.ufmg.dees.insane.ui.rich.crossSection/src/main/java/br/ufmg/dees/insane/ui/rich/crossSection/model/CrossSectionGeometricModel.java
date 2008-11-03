@@ -27,26 +27,32 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 public abstract class CrossSectionGeometricModel {
-	
+
 	private Degeneration degeneration;
 	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-		
+
+	/**
+	 * The Constructor method for this class.
+	 */
 	public CrossSectionGeometricModel() {
-		
+
 	}
-	
+
+	/**
+	 * The Constructor method for this class.
+	 * @param pointList the point list
+	 */
 	public CrossSectionGeometricModel(ArrayList<IPoint3d> pointList) {
 		this.pointList = pointList;
 	}
 
 	public abstract PrescribedDegeneration calculateProperties();
-	
+
 	/**
 	 * @return the pointList
 	 */
@@ -74,5 +80,5 @@ public abstract class CrossSectionGeometricModel {
 	public void setDegeneration(Degeneration degeneration) {
 		this.degeneration = degeneration;
 	}
-	
+
 }

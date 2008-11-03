@@ -26,11 +26,13 @@
 package br.ufmg.dees.insane.ui.rich.crossSection;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
@@ -39,6 +41,8 @@ import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
@@ -46,12 +50,15 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMaterialCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
 
+/**
+ * @author Débora Cordeiro
+ * @since 2008
+ */
 public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterface {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	private IView view = new DiscreteCrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
@@ -60,7 +67,18 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static JToolBar toolBar = new JToolBar();
 	private NumberFormat numberFormat;
 	private DiscreteCrossSectionModel model;
-
+	
+	//get properties (through discretization) 
+	private static CmdButton discreteCrossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private Command addCmdDisProp = new DiscreteCrossSectionPropertiesCommand(this);
+	
+	//Chose material points material 
+	private static CmdButton choseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private Command addCmdCM = new ChoseCrossSectionMaterialCommand(this);
+	
+	/**
+	 * The Constructor method for this class.
+   	 */ 
 	public InternalInterfaceDiscreteCrossSection() {
 		try {
 			init();
@@ -70,8 +88,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	}
 
 	/**
-	 *  It's called by the constructor. <br>
-	 *  Sets Panels, components and provides a window listener.
+	 * It's called by the constructor. <br>
+	 * Sets Panels, components and provides a window listener.
 	 */
 	private void init() throws Exception {
 		setUpFormat();
@@ -84,13 +102,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL)view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IViewJOGL) view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-		((IViewJOGL)view).getControllerJOGL().init();
-		(((IViewJOGL)view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		((IViewJOGL) view) .getControllerJOGL().init();
+		(((IViewJOGL) view) .getDrawingAreaJOGL()).setLimits(50, 50, 50);
 
 	}
 
@@ -108,15 +126,15 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL)view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IViewJOGL) view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
-		((DiscreteCrossSectionController) ((IViewJOGL)view).getControllerJOGL()).setModel(model);
+		((DiscreteCrossSectionController) ((IViewJOGL) view).getControllerJOGL()).setModel(model);
 
-		//this.addInternalFrameListener(new IntFrameListner());
+		// this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-		((IViewJOGL)view).getControllerJOGL().init();
-		(((IViewJOGL)view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		((IViewJOGL) view).getControllerJOGL().init();
+		(((IViewJOGL) view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 
 		this.model = model;
 	}
@@ -154,6 +172,20 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		northtoolBar.removeAll();
 		northtoolBar.setFloatable(false);
+		
+		northtoolBar.add(discreteCrossSectionPropertiesCommand);
+		setDimensionButtons(discreteCrossSectionPropertiesCommand);
+		discreteCrossSectionPropertiesCommand.setToolTipText("Gives the discrete cross section properties");
+		discreteCrossSectionPropertiesCommand.setCommand(addCmdDisProp);
+		discreteCrossSectionPropertiesCommand.removeListeners();
+		discreteCrossSectionPropertiesCommand.addActionListener(this);
+		
+		northtoolBar.add(choseCrossSectionMaterialCommand);
+		setDimensionButtons(choseCrossSectionMaterialCommand);
+		choseCrossSectionMaterialCommand.setToolTipText("Changes materials");
+		choseCrossSectionMaterialCommand.setCommand(addCmdCM);
+		choseCrossSectionMaterialCommand.removeListeners();
+		choseCrossSectionMaterialCommand.addActionListener(this);
 
 		tbs.add(northtoolBar);
 		return tbs;
@@ -175,11 +207,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		numberFormat.setMaximumFractionDigits(0);
 	}
 
-	/**
-	 * This class add a internal frame listener on this internal interface
-	 * @author Penna, Samuel
-	 *
-	 */
 	class IntFrameListner implements InternalFrameListener {
 
 		public void internalFrameOpened(InternalFrameEvent e) {
@@ -269,6 +296,14 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		frame.getStatusBar().getKeyBoardButton().setEnabled(false);
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
+	}
+	
+	private void setDimensionButtons(CmdButton btn) {
+		Dimension dim = new Dimension(40, 30);
+		btn.setSize(dim);
+		btn.setPreferredSize(dim);
+		btn.setMinimumSize(dim);
+		btn.setMaximumSize(dim);
 	}
 
 }

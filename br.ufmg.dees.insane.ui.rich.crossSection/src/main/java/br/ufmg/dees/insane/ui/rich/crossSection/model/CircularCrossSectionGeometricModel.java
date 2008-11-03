@@ -37,14 +37,22 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	private IPoint3d p;
 	private double r;
 	
+	/**
+	 * The Constructor method for this class.
+	 */
 	public CircularCrossSectionGeometricModel() {
 		this.setDegeneration(new PrescribedDegeneration());
 	}
 	
-	public CircularCrossSectionGeometricModel(IPoint3d P, double R) {
+	/**
+	 * The Constructor method for this class.
+	 * @param p the central point
+	 * @param r the ray
+	 */
+	public CircularCrossSectionGeometricModel(IPoint3d p, double r) {
 		this.setDegeneration(new PrescribedDegeneration());
-		this.p = P;
-		this.r = R;
+		this.p = p;
+		this.r = r;
 		computePoints();
 	}
 	
@@ -95,13 +103,14 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 
 	@Override
 	public PrescribedDegeneration calculateProperties() {
+		
 		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.PI * r * r);
 		
 		double i = 1.0 / 4.0 * Math.PI * r * r;
 						
-		((PrescribedDegeneration) this.getDegeneration()).setIz(i);
+		((PrescribedDegeneration) this.getDegeneration()).setIx(i);
 		((PrescribedDegeneration) this.getDegeneration()).setIy(i);
-		((PrescribedDegeneration) this.getDegeneration()).setIx(2.0 * i);
+		((PrescribedDegeneration) this.getDegeneration()).setIz(2.0 * i);
 		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(0.0);
 		
 		return (PrescribedDegeneration) this.getDegeneration();	

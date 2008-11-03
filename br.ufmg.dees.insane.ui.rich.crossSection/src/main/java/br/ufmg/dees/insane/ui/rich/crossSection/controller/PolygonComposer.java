@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 * @since 2008
 */
 
+
 public class PolygonComposer implements Composable {
 
 	private ArrayList<PolygonDraw> polyList;

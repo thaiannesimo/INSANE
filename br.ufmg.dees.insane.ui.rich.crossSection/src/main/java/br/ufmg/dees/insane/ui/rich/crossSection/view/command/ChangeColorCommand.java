@@ -36,24 +36,25 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChangeColorDialog;
  */
 public class ChangeColorCommand implements Command {
 
-	InternalInterfaceCrossSection parent;
+	private InternalInterfaceCrossSection parent;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
-	 * @param parent The JFrame parent.
+	 * @param parent The InternalInterfaceCrossSection
 	 */
 	public ChangeColorCommand(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
 	
 	}
-
+	
+	/**
+	 *The execute method for this command. It calls the dialog box.
+	 */
 	public void execute() {
 		
 		ChangeColorDialog dlg = new ChangeColorDialog(parent, false);
 		dlg.setVisible(true);	
-		
-		
-		
+			
 	}
 
 	/**

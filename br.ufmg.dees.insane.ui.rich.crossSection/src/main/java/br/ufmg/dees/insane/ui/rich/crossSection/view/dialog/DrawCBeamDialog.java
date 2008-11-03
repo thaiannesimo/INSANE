@@ -55,9 +55,13 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 
 public class DrawCBeamDialog extends JDialog {
-	
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	//Variables declaration
-	
+
 	//fields
 	private DecimalField fieldForFlangeThickness;
 	private DecimalField fieldForWebThickness;
@@ -74,11 +78,11 @@ public class DrawCBeamDialog extends JDialog {
 	//panels
 	private JPanel panel1;
 	private JPanel panel2;
-	
+
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
-	
-	private ArrayList<IPoint3d> pointList= new ArrayList<IPoint3d>();
+
+	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 
 	/**
 	 * The Constructor method for this class.
@@ -88,15 +92,18 @@ public class DrawCBeamDialog extends JDialog {
 	public DrawCBeamDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IViewJOGL)intFrame.getView()).getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
-	
+
+	/**
+	 * This method initializes the dialog.
+	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		
+
 		this.setSize(new Dimension(270, 160));
 		this.setPreferredSize(new Dimension(270, 160));
 		this.setMaximumSize(new Dimension(270, 160));
@@ -106,23 +113,21 @@ public class DrawCBeamDialog extends JDialog {
 		this.setTitle("Draw C-Beam Dialog");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-	
+
 		getContentPane().setLayout(null);
-		
+
 		panel1 = new JPanel();
 		panel1.setLayout(null);
-		panel1.setBorder(BorderFactory.createTitledBorder(null,"Thickness",
-				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel1.setBorder(BorderFactory.createTitledBorder(null, "Thickness", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel1.setBounds(5, 5, 110, 80);
 		getContentPane().add(panel1);
-		
+
 		panel2 = new JPanel();
 		panel2.setLayout(null);
-		panel2.setBorder(BorderFactory.createTitledBorder(null,"Length",
-				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel2.setBorder(BorderFactory.createTitledBorder(null, "Length", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel2.setBounds(125, 5, 110, 80);
 		getContentPane().add(panel2);
-		
+
 		//labels
 		//flange thickness
 		labelFlangeThickness = new JLabel();
@@ -148,35 +153,35 @@ public class DrawCBeamDialog extends JDialog {
 		labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelWebLength);
 		labelWebLength.setBounds(10, 50, 40, 25);
-	
+
 		//fields
 		fieldForFlangeThickness = new DecimalField();
 		fieldForFlangeThickness.setText("0.0");
 		fieldForFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(fieldForFlangeThickness);
 		fieldForFlangeThickness.setBounds(50, 20, 50, 25);
-		
+
 		fieldForWebThickness = new DecimalField();
 		fieldForWebThickness.setText("0.0");
 		fieldForWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(fieldForWebThickness);
 		fieldForWebThickness.setBounds(50, 50, 50, 25);
-		
+
 		fieldForFlangeLength = new DecimalField();
 		fieldForFlangeLength.setText("0.0");
 		fieldForFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(fieldForFlangeLength);
 		fieldForFlangeLength.setBounds(50, 20, 50, 25);
-		
+
 		fieldForWebLength = new DecimalField();
 		fieldForWebLength.setText("0.0");
 		fieldForWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(fieldForWebLength);
 		fieldForWebLength.setBounds(50, 50, 50, 25);
-					
+
 		// OK button
 		okButton = new JButton();
-		
+
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
@@ -184,32 +189,30 @@ public class DrawCBeamDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-//				approvedPerform();
-//				close();
-				
+				//				approvedPerform();
+				//				close();
+
 				double wThic = Double.parseDouble(fieldForWebThickness.getText());
 				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
-								
-				
-												
-			CCrossSectionGeometricModel CS = new CCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
-						
-			((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).setCrossSection(CS);
-		   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(CS);
-		   	((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();
-			
-		   	((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
-			System.out.println("I draw C-beams!");
-			
-			close();
-						
+
+				CCrossSectionGeometricModel cS = new CCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
+
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
+
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				System.out.println("I draw C-beams!");
+
+				close();
+
 			}
 		});
-		
+
 		// Cancel button
-        cancelButton = new JButton();
+		cancelButton = new JButton();
 		cancelButton.setText("Cancel");
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
@@ -220,14 +223,14 @@ public class DrawCBeamDialog extends JDialog {
 				close();
 			}
 		});
-				
-	}//end of initComponents
-	
+
+	} //end of initComponents
+
 	/**
 	 * The method disposes this dialog.
 	 */
 	private void close() {
 		this.dispose();
 	}
-	
+
 }

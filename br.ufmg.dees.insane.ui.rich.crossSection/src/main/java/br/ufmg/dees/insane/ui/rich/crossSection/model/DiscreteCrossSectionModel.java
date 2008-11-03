@@ -34,47 +34,39 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * @author Débora Cordeiro
- *
+ * @since 2008
  */
 public class DiscreteCrossSectionModel {
 	
-	Degeneration DG = new CrossSection();
-	ArrayList<IPolygon> polyList = new ArrayList<IPolygon>();
+	private Degeneration dg = new CrossSection();
+	private ArrayList<IPolygon> polyList = new ArrayList<IPolygon>();
 	
+	/**
+	 * The Constructor method for this class.
+	 */
 	public DiscreteCrossSectionModel() {
 		
 	}
 	
 	/**
-	 * @param dg
-	 * @param polyList
+	 * The Constructor method for this class.
+	 * @param dg the degeneration
+	 * @param polyList the polygons list
 	 */
 	public DiscreteCrossSectionModel(Degeneration dg, ArrayList<IPolygon> polyList) {
-		DG = dg;
+		this.dg = dg;
 		this.polyList = polyList;
 	}
 	
 	
 	/**
-	 * @param dg
+	 * @param dg the degeneration
 	 */
 	public DiscreteCrossSectionModel(Degeneration dg) {
-		DG = dg;
+		this.dg = dg;
 	}
 
-	/**
-	 * @return the dG
-	 */
-	public Degeneration getDG() {
-		return DG;
-	}
-
-	/**
-	 * @param dg the dG to set
-	 */
-	public void setDG(Degeneration dg) {
-		DG = dg;
-	}
+	
 	/**
 	 * @return the polyList
 	 */
@@ -86,6 +78,20 @@ public class DiscreteCrossSectionModel {
 	 */
 	public void setPolyList(ArrayList<IPolygon> polyList) {
 		this.polyList = polyList;
+	}
+
+	/**
+	 * @return the dg
+	 */
+	public Degeneration getDg() {
+		return dg;
+	}
+
+	/**
+	 * @param dg the dg to set
+	 */
+	public void setDg(Degeneration dg) {
+		this.dg = dg;
 	}
 	
 }

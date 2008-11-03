@@ -1,5 +1,27 @@
-/**
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
  * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.dialog;
 
@@ -30,23 +52,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 2008 
  */
 public class ChangeColorDialog extends JDialog {
-//Variables declaration
+	//Variables declaration
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	
 	//labels
 	private JLabel labelColorLine;
 	private JLabel labelColorBody;
-	
+
 	//buttons
 	private JButton btnColorLine;
 	private JButton btnColorBody;
-	private JButton okButton;
-	private JButton cancelButton;
 	
 	private JPanel panel;
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
-	
-	private ArrayList<IPoint3d> pointList= new ArrayList<IPoint3d>();
+
 
 	/**
 	 * The Constructor method for this class.
@@ -56,15 +80,18 @@ public class ChangeColorDialog extends JDialog {
 	public ChangeColorDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState)((IViewJOGL)this.intFrame.getView()).getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
+	/**
+	 * The method initializes this dialog.
+	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		
+
 		this.setSize(new Dimension(200, 120));
 		this.setPreferredSize(new Dimension(200, 120));
 		this.setMaximumSize(new Dimension(200, 120));
@@ -74,16 +101,15 @@ public class ChangeColorDialog extends JDialog {
 		this.setTitle("Color Settings");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-	
+
 		getContentPane().setLayout(null);
-		
+
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null,"Elements",
-				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, "Elements", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 180, 80);
 		getContentPane().add(panel);
-		
+
 		//labels
 		// line
 		labelColorLine = new JLabel();
@@ -97,9 +123,9 @@ public class ChangeColorDialog extends JDialog {
 		labelColorBody.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorBody);
 		labelColorBody.setBounds(10, 50, 40, 25);
-			
+
 		// buttons
-		
+
 		btnColorLine = new JButton();
 		btnColorLine.setBackground(state.getPolygonVisualizable().getColorLine());
 		btnColorLine.setBounds(50, 20, 100, 25);
@@ -107,12 +133,12 @@ public class ChangeColorDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorLine.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
 				state.getPolygonVisualizable().setColorLine(btnColorLine.getBackground());
-				((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorLine);
-		
+
 		btnColorBody = new JButton();
 		btnColorBody.setBackground(state.getPolygonVisualizable().getColorBody());
 		btnColorBody.setBounds(50, 50, 100, 25);
@@ -120,18 +146,18 @@ public class ChangeColorDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
 				state.getPolygonVisualizable().setColorBody(btnColorBody.getBackground());
-				((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorBody);
-		
+
 	}
-	
+
 	/**
 	 * The method disposes this dialog.
 	 */
-		
+
 	private void close() {
 		this.dispose();
 	}

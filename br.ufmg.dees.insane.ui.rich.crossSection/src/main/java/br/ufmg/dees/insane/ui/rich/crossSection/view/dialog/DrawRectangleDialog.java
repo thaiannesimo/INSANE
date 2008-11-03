@@ -88,6 +88,7 @@ public class DrawRectangleDialog extends JDialog {
 		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
+	
 	/**
 	 * This method initializes the dialog.
 	 */
