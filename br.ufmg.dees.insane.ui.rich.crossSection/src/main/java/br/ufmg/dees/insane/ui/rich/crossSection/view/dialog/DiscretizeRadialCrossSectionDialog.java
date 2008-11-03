@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
+ * Eu não funciono!!!!
  * @author Débora Cordeiro
  *
  */
@@ -194,7 +195,7 @@ public class DiscretizeRadialCrossSectionDialog extends JDialog {
 				
 				
 				DiscreteCrossSectionModel DCS = new DiscreteCrossSectionModel();
-				DCS.getDG().setMaterialPoints(materialPointList);
+				DCS.getDg().setMaterialPoints(materialPointList);
 				DCS.setPolyList(polyList);
 				
 			
