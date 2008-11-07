@@ -125,8 +125,6 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	/** The shear tangent modulu of the component L.*/ 
 	public static final String ELTAN = "ELTAN";
 	
-	/** The tolerance used to verify zeros.*/ 
-//	private final double zero = 1.0e-14; 
 	
 	/**Constructs this Constitutive Model.*/
 	public MicroplaneConstModelOzbolt() {
@@ -224,44 +222,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		ct.setElement(3, 5, (devGrad * (n1 * n2 * n2 * n3) + (m2 * n3 + m3 * n2) * (m1 * n2 + m2 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n2 + k2 * n1) * (tanLGrad / 4.0)));
 		ct.setElement(5, 4, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4.0)));
 		ct.setElement(4, 5, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4.0)));				
-		/*
-		ct.setElement(0, 0, (devGrad * (n1 * n1 * n1 * n1) + (1.0 / 3.0) * n1 * n1 * (volGrad - devGrad) + (m1 * m1 * n1 * n1) * tanMGrad + (k1 * k1 * n1 * n1) * tanLGrad));
-		ct.setElement(1, 1, (devGrad * (n2 * n2 * n2 * n2) + (1.0 / 3.0) * n2 * n2 * (volGrad - devGrad) + (m2 * m2 * n2 * n2) * tanMGrad + (k2 * k2 * n2 * n2) * tanLGrad));
-		ct.setElement(2, 2, (devGrad * (n3 * n3 * n3 * n3) + (1.0 / 3.0) * n3 * n3 * (volGrad - devGrad) + (m3 * m3 * n3 * n3) * tanMGrad + (k3 * k3 * n3 * n3) * tanLGrad));
-		ct.setElement(3, 3, (devGrad * (n1 * n1 * n2 * n2) + (m1 * n2 + m2 * n1) * (m1 * n2 + m2 * n1) * (tanMGrad / 4.0) + (k1 * n2 + k2 * n1) * (k1 * n2 + k2 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(4, 4, (devGrad * (n1 * n1 * n3 * n3) + (m1 * n3 + m3 * n1) * (m1 * n3 + m3 * n1) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (k1 * n3 + k3 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(5, 5, (devGrad * (n2 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m2 * n3 + m3 * n2) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k2 * n3 + k3 * n2) * (tanLGrad / 4.0)));
-		ct.setElement(0, 1, (devGrad * (n1 * n1 * n2 * n2) + (1.0 / 3.0) * (n1 * n1) * (volGrad - devGrad) + (m1 * m2 * n1 * n2) * tanMGrad + (k1 * k2 * n1 * n2) * tanLGrad));
-		ct.setElement(1, 0, (devGrad * (n1 * n1 * n2 * n2) + (1.0 / 3.0) * (n2 * n2) * (volGrad - devGrad) + (m1 * m2 * n1 * n2) * tanMGrad + (k1 * k2 * n1 * n2) * tanLGrad));
-		ct.setElement(0, 2, (devGrad * (n3 * n3 * n1 * n1) + (1.0 / 3.0) * (n1 * n1) * (volGrad - devGrad) + (m3 * m1 * n3 * n1) * tanMGrad + (k3 * k1 * n3 * n1) * tanLGrad));
-		ct.setElement(2, 0, (devGrad * (n3 * n3 * n1 * n1) + (1.0 / 3.0) * (n3 * n3) * (volGrad - devGrad) + (m3 * m1 * n3 * n1) * tanMGrad + (k3 * k1 * n3 * n1) * tanLGrad));
-		ct.setElement(0, 3, (devGrad * (n1 * n1 * n1 * n2) + (m1 * n2 + m2 * n1) * (2.0 * m1 * n1) * (tanMGrad / 4.0) + (k1 * n2 + k2 * n1) * (2.0 * k1 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(3, 0, (devGrad * (n1 * n1 * n1 * n2) + (1.0 / 3.0) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2.0 * m1 * n1) * (tanMGrad / 4.0) + (k1 * n2 + k2 * n1) * (2.0 * k1 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(0, 4, (devGrad * (n1 * n1 * n1 * n3) + (m1 * n3 + m3 * n1) * (2.0 * m1 * n1) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (2.0 * k1 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(4, 0, (devGrad * (n1 * n1 * n1 * n3) + (1.0 / 3.0) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2.0 * m1 * n1) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (2.0 * k1 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(0, 5, (devGrad * (n1 * n1 * n2 * n3) + (m2 * n3 + m3 * n2) * (2.0 * m1 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (2.0 * k1 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(5, 0, (devGrad * (n1 * n1 * n2 * n3) + (1.0 / 3.0) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2.0 * m1 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (2.0 * k1 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(1, 2, (devGrad * (n3 * n3 * n2 * n2) + (1.0 / 3.0) * (n2 * n2) * (volGrad - devGrad) + (m3 * m2 * n3 * n2) * tanMGrad + (k3 * k2 * n3 * n2) * tanLGrad));
-		ct.setElement(2, 1, (devGrad * (n3 * n3 * n2 * n2) + (1.0 / 3.0) * (n3 * n3) * (volGrad - devGrad) + (m3 * m2 * n3 * n2) * tanMGrad + (k3 * k2 * n3 * n2) * tanLGrad));
-		ct.setElement(1, 3, (devGrad * (n1 * n2 * n2 * n2) + (m1 * n2 + m2 * n1) * (2.0 * m2 * n2) * (tanMGrad / 4.0) + (k1 * n2 + k2 * n1) * (2.0 * k2 * n2) * (tanLGrad / 4.0)));
-		ct.setElement(3, 1, (devGrad * (n1 * n2 * n2 * n2) + (1.0 / 3.0) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2.0 * m2 * n2) * (tanMGrad / 4.0) + (k1 * n2 + k2 * n1) * (2.0 * k2 * n2) * (tanLGrad / 4.0)));
-		ct.setElement(1, 4, (devGrad * (n1 * n2 * n2 * n3) + (m1 * n3 + m3 * n1) * (2.0 * m2 * n2) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (2.0 * k2 * n2) * (tanLGrad / 4.0)));
-		ct.setElement(4, 1, (devGrad * (n1 * n2 * n2 * n3) + (1.0 / 3.0) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2.0 * m2 * n2) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (2.0 * k2 * n2) * (tanLGrad / 4.0)));
-		ct.setElement(1, 5, (devGrad * (n2 * n2 * n2 * n3) + (m2 * n3 + m3 * n2) * (2.0 * m2 * n2) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (2.0 * k2 * n2) * (tanLGrad / 4.0)));
-		ct.setElement(5, 1, (devGrad * (n2 * n2 * n2 * n3) + (1.0 / 3.0) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2.0 * m2 * n2) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (2.0 * k2 * n2) * (tanLGrad / 4.0)));
-		ct.setElement(2, 3, (devGrad * (n1 * n2 * n3 * n3) + (m1 * n2 + m2 * n1) * (2.0 * m3 * n3) * (tanMGrad / 4.0) + (k1 * n2 + k2 * n1) * (2.0 * k3 * n3) * (tanLGrad / 4.0)));
-		ct.setElement(3, 2, (devGrad * (n1 * n2 * n3 * n3) + (1.0 / 3.0) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2.0 * m3 * n3) * (tanMGrad / 4.0) + (k1 * n2 + k2 * n1) * (2.0 * k3 * n3) * (tanLGrad / 4.0)));
-		ct.setElement(2, 4, (devGrad * (n1 * n3 * n3 * n3) + (m1 * n3 + m3 * n1) * (2.0 * m3 * n3) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (2.0 * k3 * n3) * (tanLGrad / 4.0)));
-		ct.setElement(4, 2, (devGrad * (n1 * n3 * n3 * n3) + (1.0 / 3.0) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2.0 * m3 * n3) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (2.0 * k3 * n3) * (tanLGrad / 4.0)));
-		ct.setElement(2, 5, (devGrad * (n2 * n3 * n3 * n3) + (m2 * n3 + m3 * n2) * (2.0 * m3 * n3) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (2.0 * k3 * n3) * (tanLGrad / 4.0)));
-		ct.setElement(5, 2, (devGrad * (n2 * n3 * n3 * n3) + (1.0 / 3.0) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2.0 * m3 * n3) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (2.0 * k3 * n3) * (tanLGrad / 4.0)));
-		ct.setElement(3, 4, (devGrad * (n1 * n1 * n2 * n3) + (m1 * n3 + m3 * n1) * (m1 * n2 + m2 * n1) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (k1 * n2 + k2 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(4, 3, (devGrad * (n1 * n1 * n2 * n3) + (m1 * n3 + m3 * n1) * (m1 * n2 + m2 * n1) * (tanMGrad / 4.0) + (k1 * n3 + k3 * n1) * (k1 * n2 + k2 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(3, 5, (devGrad * (n1 * n2 * n2 * n3) + (m2 * n3 + m3 * n2) * (m1 * n2 + m2 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n2 + k2 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(5, 3, (devGrad * (n1 * n2 * n2 * n3) + (m2 * n3 + m3 * n2) * (m1 * n2 + m2 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n2 + k2 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(4, 5, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4.0)));
-		ct.setElement(5, 4, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4.0) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4.0)));
-		*/
+		
 		return ct;
 	}
 
@@ -378,7 +339,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		double tol = 700;
 		double ev = ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(0);
 		double dEv = ((IVector) cv.get(MicroplaneConstModelOzbolt.INC_STRAINS)).getElement(0);
-		if ((ev * dEv >= 0.0) && ((ev - (Double) previous.get(MicroplaneConstModelOzbolt.VOLSTRAIN_MAX)) * (ev - (Double) previous.get(MicroplaneConstModelOzbolt.VOLSTRAIN_MIN)) >= 0.0)) {
+			if ((ev * dEv >= 0.0) && ((ev - (Double) previous.get(MicroplaneConstModelOzbolt.VOLSTRAIN_MAX)) * (ev - (Double) previous.get(MicroplaneConstModelOzbolt.VOLSTRAIN_MIN)) >= 0.0)) {
 				volStress = ((MicroplaneMaterial) mat).getEvo() * ev * ((Ozbolt) mat).volDamage(ev);
 				evTan = ((MicroplaneMaterial) mat).getEvo() * ((Ozbolt) mat).volDamageGrad(ev);
 			
@@ -413,6 +374,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 				}
 			
 			}
+
 		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(0, volStress);
 		cv.put(MicroplaneConstModelOzbolt.EVTAN, evTan);
 	}
@@ -431,7 +393,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		double tol = 700;
 		double ed = ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(1);
 		double dEd = ((IVector) cv.get(MicroplaneConstModelOzbolt.INC_STRAINS)).getElement(1);
-		if ((ed * dEd >= 0.0) && ((ed - (Double) previous.get(MicroplaneConstModelOzbolt.DEVSTRAIN_MAX)) * (ed - (Double) previous.get(MicroplaneConstModelOzbolt.DEVSTRAIN_MIN)) >= 0.0)) {
+			if ((ed * dEd >= 0.0) && ((ed - (Double) previous.get(MicroplaneConstModelOzbolt.DEVSTRAIN_MAX)) * (ed - (Double) previous.get(MicroplaneConstModelOzbolt.DEVSTRAIN_MIN)) >= 0.0)) {
 				devStress = ((MicroplaneMaterial) mat).getEdo() * ed * ((Ozbolt) mat).devDamage(ed);
 				edTan = ((MicroplaneMaterial) mat).getEdo() * ((Ozbolt) mat).devDamageGrad(ed);
 				
@@ -466,6 +428,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 				}
 			
 			}
+
 		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(1, devStress);
 		cv.put(MicroplaneConstModelOzbolt.EDTAN, edTan);
 	}
@@ -490,7 +453,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		}
 		double eM = ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(2);
 		double deM = ((IVector) cv.get(MicroplaneConstModelOzbolt.INC_STRAINS)).getElement(2);
-		if ((eM * deM >= 0.0) && ((eM - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_M_MAX)) * (eM - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_M_MIN)) >= 0.0)) {
+			if ((eM * deM >= 0.0) && ((eM - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_M_MAX)) * (eM - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_M_MIN)) >= 0.0)) {
 				tanCompMStress = ((MicroplaneMaterial) mat).getEto() * eM * ((Ozbolt) mat).tanDamage(eM, a3);
 				eMTan = ((MicroplaneMaterial) mat).getEto() * ((Ozbolt) mat).shearDamageGrad(eM, a3);
 			
@@ -525,6 +488,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 				}
 			
 			}
+
 		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(2, tanCompMStress);
 		cv.put(MicroplaneConstModelOzbolt.EMTAN, eMTan);
 	}
@@ -550,7 +514,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		}
 		double eL = ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(3);
 		double deL = ((IVector) cv.get(MicroplaneConstModelOzbolt.INC_STRAINS)).getElement(3);
-		if ((eL * deL >= 0.0) && ((eL - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_L_MAX)) * (eL - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_L_MIN)) >= 0.0)) {
+			if ((eL * deL >= 0.0) && ((eL - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_L_MAX)) * (eL - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_L_MIN)) >= 0.0)) {
 				tanCompLStress = ((MicroplaneMaterial) mat).getEto() * eL * ((Ozbolt) mat).tanDamage(eL, a3);
 				eLTan = ((MicroplaneMaterial) mat).getEto() * ((Ozbolt) mat).shearDamageGrad(eL, a3);
 				
@@ -585,6 +549,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 				}
 				
 			}
+
 		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(3, tanCompLStress);
 		cv.put(MicroplaneConstModelOzbolt.ELTAN, eLTan);
 	}
