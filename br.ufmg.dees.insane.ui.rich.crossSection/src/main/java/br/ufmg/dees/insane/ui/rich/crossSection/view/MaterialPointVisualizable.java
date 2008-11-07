@@ -31,11 +31,9 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
 public class MaterialPointVisualizable implements Visualizable {
 	
-	private Color colorLine = new Color(255, 255, 0);
-	private Color colorBody = new Color(255, 0, 0);
 	private Color colorPoint = new Color(255, 255, 255);
 	
-	private boolean isOn = true;
+	private boolean isOn = false;
 
 	public MaterialPointVisualizable() {
 
@@ -123,33 +121,6 @@ public class MaterialPointVisualizable implements Visualizable {
 
 	}
 
-	/**
-	 * @return the colorLine
-	 */
-	public Color getColorLine() {
-		return colorLine;
-	}
-
-	/**
-	 * @param colorLine the colorLine to set
-	 */
-	public void setColorLine(Color colorLine) {
-		this.colorLine = colorLine;
-	}
-
-	/**
-	 * @return the colorBody
-	 */
-	public Color getColorBody() {
-		return colorBody;
-	}
-
-	/**
-	 * @param colorBody the colorBody to set
-	 */
-	public void setColorBody(Color colorBody) {
-		this.colorBody = colorBody;
-	}
 
 	/**
 	 * @return the colorPoint

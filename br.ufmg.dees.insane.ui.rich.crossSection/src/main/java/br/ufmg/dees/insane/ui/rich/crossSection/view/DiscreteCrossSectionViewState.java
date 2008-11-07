@@ -35,7 +35,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
  */
 public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Serializable {
 
-	 private MaterialPointVisualizable matPVisualizable = new MaterialPointVisualizable();
+	 private DiscretizationVisualizable discretizationVisualizable = new DiscretizationVisualizable();
+	 private MaterialPointVisualizable materialPointVisualizable = new MaterialPointVisualizable();
+	 private ComposedVisualizable composedVisualizable = new ComposedVisualizable();
 	 
 		/**
 		 * Comment for <code>serialVersionUID</code>.
@@ -51,16 +53,44 @@ public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Seri
 	    }
 
 		/**
-		 * @return the matPVisualizable
+		 * @return the discretizationVisualizable
 		 */
-		public MaterialPointVisualizable getMatPVisualizable() {
-			return matPVisualizable;
+		public DiscretizationVisualizable getDiscretizationVisualizable() {
+			return discretizationVisualizable;
 		}
 
 		/**
-		 * @param matPVisualizable the matPVisualizable to set
+		 * @param discretizationVisualizable the discretizationVisualizable to set
 		 */
-		public void setMatPVisualizable(MaterialPointVisualizable matPVisualizable) {
-			this.matPVisualizable = matPVisualizable;
+		public void setDiscretizationVisualizable(DiscretizationVisualizable discretizationVisualizable) {
+			this.discretizationVisualizable = discretizationVisualizable;
+		}
+
+		/**
+		 * @return the materialPointVisualizable
+		 */
+		public MaterialPointVisualizable getMaterialPointVisualizable() {
+			return materialPointVisualizable;
+		}
+
+		/**
+		 * @param materialPointVisualizable the materialPointVisualizable to set
+		 */
+		public void setMaterialPointVisualizable(MaterialPointVisualizable materialPointVisualizable) {
+			this.materialPointVisualizable = materialPointVisualizable;
+		}
+
+		/**
+		 * @return the composedVisualizable
+		 */
+		public ComposedVisualizable getComposedVisualizable() {
+			return composedVisualizable;
+		}
+
+		/**
+		 * @param composedVisualizable the composedVisualizable to set
+		 */
+		public void setComposedVisualizable(ComposedVisualizable composedVisualizable) {
+			this.composedVisualizable = composedVisualizable;
 		}
 }

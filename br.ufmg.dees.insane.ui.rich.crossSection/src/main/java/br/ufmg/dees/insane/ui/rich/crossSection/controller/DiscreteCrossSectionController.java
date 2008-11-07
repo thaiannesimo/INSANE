@@ -36,6 +36,7 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteComposedCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
@@ -43,6 +44,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author deboracordeiro
+ * @since 2008
  *
  */
 public class DiscreteCrossSectionController extends ControllerJOGL {
@@ -50,10 +52,12 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	private DiscreteCrossSectionView view;
 
 	private DiscreteCrossSectionModel model = new DiscreteCrossSectionModel();
-
+	
 	private DiscretizationComposer discretizationComposer;
 	
 	private MaterialPointComposer materialPointComposer;
+	
+	private ComposedDiscretizationComposer composedDiscretizationComposer;
 
 	GLAutoDrawable drawable;
 
@@ -148,6 +152,8 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		this.getComposers().add(discretizationComposer);
 		materialPointComposer = new MaterialPointComposer(view, model);
 		this.getComposers().add(materialPointComposer);
+		composedDiscretizationComposer = new ComposedDiscretizationComposer(view, model);
+		this.getComposers().add(composedDiscretizationComposer);		
 		
 	}
 
@@ -258,6 +264,20 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	}
 	
 	/**
+	 * @return the composeddiscretizationComposer
+	 */
+	public ComposedDiscretizationComposer getComposedDiscretizationComposer() {
+		return composedDiscretizationComposer;
+	}
+
+	/**
+	 * @param composeddiscretizationComposer the composeddiscretizationComposer to set
+	 */
+	public void setComposedDiscretizationComposer(ComposedDiscretizationComposer composeddiscretizationComposer) {
+		this.composedDiscretizationComposer = composeddiscretizationComposer;
+	}
+	
+	/**
 	 * @return the drawable
 	 */
 	public GLAutoDrawable getDrawable() {
@@ -270,6 +290,5 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 	}
-
 
 }

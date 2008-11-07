@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChoseCrossSectionMaterialDialog;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChooseCrossSectionMaterialDialog;
 
 public class ChoseCrossSectionMaterialCommand implements Command{
 	
@@ -42,7 +42,7 @@ public class ChoseCrossSectionMaterialCommand implements Command{
 	
 	public void execute() {
 
-		ChoseCrossSectionMaterialDialog dlg = new ChoseCrossSectionMaterialDialog(parent, false);
+		ChooseCrossSectionMaterialDialog dlg = new ChooseCrossSectionMaterialDialog(parent, false);
 		dlg.setVisible(true);	
 		
 	}

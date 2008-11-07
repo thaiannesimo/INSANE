@@ -1,0 +1,153 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.crossSection.view;
+
+import java.awt.Color;
+
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+
+public class DiscretizationVisualizable implements Visualizable {
+	
+	private Color colorLine = new Color(255, 255, 0);
+	private Color colorBody = new Color(255, 0, 0);
+		
+	private boolean isOn = true;
+
+	public DiscretizationVisualizable() {
+
+	}
+
+	public Color getColor() {
+
+		return null;
+	}
+
+	public String getLabel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public Color getLabelColor() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public String getLabelFontType() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public int getLabelSize() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	public byte getLabelStyle() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	public boolean isLabelOn() {
+		return false;
+	}
+
+	public boolean isOn() {
+		return isOn;
+	}
+
+	public void setColor(Color color) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void setDefault() {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void setIsOn(boolean arg0) {
+		this.isOn = arg0;
+	}
+
+	public void setLabel(String arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void setLabelColor(Color arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void setLabelFontType(String arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void setLabelOn(boolean arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void setLabelSize(int arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	public void setLabelStyle(byte arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	/**
+	 * @return the colorLine
+	 */
+	public Color getColorLine() {
+		return colorLine;
+	}
+
+	/**
+	 * @param colorLine the colorLine to set
+	 */
+	public void setColorLine(Color colorLine) {
+		this.colorLine = colorLine;
+	}
+
+	/**
+	 * @return the colorBody
+	 */
+	public Color getColorBody() {
+		return colorBody;
+	}
+
+	/**
+	 * @param colorBody the colorBody to set
+	 */
+	public void setColorBody(Color colorBody) {
+		this.colorBody = colorBody;
+	}
+	
+}

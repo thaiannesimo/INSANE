@@ -144,7 +144,7 @@ public class ChangeColorDialog extends JDialog {
 		btnColorBody.setBounds(50, 50, 100, 25);
 		btnColorBody.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
+				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
 				state.getPolygonVisualizable().setColorBody(btnColorBody.getBackground());
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);

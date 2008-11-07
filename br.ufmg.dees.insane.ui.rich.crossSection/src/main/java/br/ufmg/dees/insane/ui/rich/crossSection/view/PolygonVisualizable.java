@@ -29,15 +29,15 @@ import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
-public class PolygonVisualizable  implements Visualizable{
+public class PolygonVisualizable implements Visualizable {
 
-	Color colorLine = new Color(255,255,0);
-	Color colorBody = new Color(255,0 ,0);
+	private Color colorLine = new Color(255, 255, 0);
+	private Color colorBody = new Color(255, 0, 0);
 
-	public PolygonVisualizable(){
-		
+	public PolygonVisualizable() {
+
 	}
-	
+
 	/**
 	 * @return the colorLine
 	 */
@@ -66,106 +66,87 @@ public class PolygonVisualizable  implements Visualizable{
 		this.colorBody = colorBody;
 	}
 
-	
 	public Color getColor() {
-		
+
 		return null;
 	}
 
-	
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	
 	public Color getLabelColor() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	
 	public String getLabelFontType() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	
 	public int getLabelSize() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	
 	public byte getLabelStyle() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	
 	public boolean isLabelOn() {
 		return false;
 	}
 
-	
 	public boolean isOn() {
 		return true;
 	}
 
-	
 	public void setColor(Color color) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setDefault() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setLabel(String arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setLabelColor(Color arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setLabelFontType(String arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setLabelOn(boolean arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setLabelSize(int arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	public void setLabelStyle(byte arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
-
-
 
 }

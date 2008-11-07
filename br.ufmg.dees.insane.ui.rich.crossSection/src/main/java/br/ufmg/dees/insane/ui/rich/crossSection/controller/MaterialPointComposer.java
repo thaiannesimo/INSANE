@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -42,6 +43,8 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.MaterialPointVisualizable;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import com.sun.opengl.util.j2d.TextRenderer;
+
 /**This is the material point composer. 
 * @author Débora Cordeiro
 * @since 2008
@@ -53,22 +56,20 @@ public class MaterialPointComposer implements Composable {
 	private MaterialPointVisualizable materialPointVisualizable;
 	private DiscreteCrossSectionModel model;
 	
-
-	
 	/**
 	 * The Constructor method for this class.
 	 * @param view the view
 	 * @param model the discrete model
    	 */ 
 	public MaterialPointComposer(DiscreteCrossSectionView view, DiscreteCrossSectionModel model) {
-		this.materialPointVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getMatPVisualizable();
+		this.materialPointVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getMaterialPointVisualizable();
 		this.model = model;
 	}
 
 	public void compose() {
 
 		pointDrawList = new ArrayList<PointDraw>();
-		ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
+		
 		ArrayList<IGeometricPoint> geoPList = model.getDg().getGeometricPoints();
 		
 		for (int i = 0; i < geoPList.size(); i++) {
@@ -76,6 +77,8 @@ public class MaterialPointComposer implements Composable {
 			PointDraw pD = new PointDraw(p);
 			pointDrawList.add(pD);
 		}
+		
+		System.out.println("size:" + pointDrawList.size());
 	}
 
 	public boolean contains(IPoint3d arg0) {
@@ -105,12 +108,17 @@ public class MaterialPointComposer implements Composable {
 			PointDraw pD = pointDrawList.get(i);
 			pD.setColor(Color.green);
 			pD.draw(gl);
+			
+//		    TextRenderer renderer = new TextRenderer(new Font("SansSerif", Font.BOLD, 36));
+//		    renderer.beginRendering(drawable.getWidth(), drawable.getHeight());
+//		    renderer.setColor(1.0f, 0.2f, 0.2f, 0.8f);
+//		    renderer.draw("" + i, model.getDg().getMaterialPoint(i).getGeometricPoint().getX() * 1.20, model.getDg().getMaterialPoint(i).getGeometricPoint().getY() * 1.20);
+//		    renderer.endRendering();
+	        
 		}
 	}
 
-	public boolean isOn() {
-		return false;
-	}
+
 
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
@@ -127,10 +135,14 @@ public class MaterialPointComposer implements Composable {
 	}
 
 	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
 		return materialPointVisualizable;
 	}
 
+	public boolean isOn() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+	
 	/**
 	 * @return the model
 	 */
@@ -144,6 +156,8 @@ public class MaterialPointComposer implements Composable {
 	public void setModel(DiscreteCrossSectionModel model) {
 		this.model = model;
 	}
+
+	
 
 
 

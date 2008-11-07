@@ -51,7 +51,12 @@ public class PolygonComposer implements Composable {
 	private ArrayList<PolygonDraw> polyList;
 	private PolygonVisualizable polygonVisualizable;
 	private CrossSectionGeometricModel crossSection;
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param view the view
+	 * @param crossSection the cross section model
+   	 */ 
 	public PolygonComposer(CrossSectionView view, CrossSectionGeometricModel crossSection) {
 		this.polygonVisualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable();
 		this.crossSection = crossSection;

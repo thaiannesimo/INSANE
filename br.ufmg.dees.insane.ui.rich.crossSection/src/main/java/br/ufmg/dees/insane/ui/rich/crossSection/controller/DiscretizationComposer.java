@@ -37,31 +37,36 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.MaterialPointVisualizable;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+	/**
+	 * @author deboracordeiro
+	 * @since 2008	 
+	 */
 public class DiscretizationComposer implements Composable {
+	
 
 	private ArrayList<PolygonDraw> polyList;
-	private MaterialPointVisualizable matPointVisualizable;
+	private DiscretizationVisualizable discretizationVisualizable;
 	private DiscreteCrossSectionModel discreteCrossSection;
 
 	/**
-	 * @param polyList
-	 * @param matPointVisualizable
-	 * @param discreteCrossSection
+	 * The Constructor method for this class.
+	 * @param view the view
+	 * @param discreteCrossSection the discrete cross section model
 	 */
 	public DiscretizationComposer(IViewJOGL view, DiscreteCrossSectionModel discreteCrossSection) {
-		this.matPointVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getMatPVisualizable();
+		this.discretizationVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getDiscretizationVisualizable();
 		this.discreteCrossSection = discreteCrossSection;
 	}
 
 	public void compose() {
 		polyList = new ArrayList<PolygonDraw>();
 		for (int i = 0; i < discreteCrossSection.getPolyList().size(); i++) {
-			ArrayList<IPoint3d> PList = discreteCrossSection.getPolyList().get(i).getPointsList();
-			PolygonDraw PD = new PolygonDraw(PList);
-			polyList.add(PD);
+			ArrayList<IPoint3d> pList = discreteCrossSection.getPolyList().get(i).getPointsList();
+			PolygonDraw pD = new PolygonDraw(pList);
+			polyList.add(pD);
 		}
 	}
 
@@ -75,10 +80,10 @@ public class DiscretizationComposer implements Composable {
 
 		for (int i = 0; i < polyList.size(); i++) {
 
-			PolygonDraw PD = polyList.get(i);
-			PD.setColorB(matPointVisualizable.getColorBody());
-			PD.setColorL(matPointVisualizable.getColorLine());
-			PD.draw(gl);
+			PolygonDraw pD = polyList.get(i);
+			pD.setColorB(discretizationVisualizable.getColorBody());
+			pD.setColorL(discretizationVisualizable.getColorLine());
+			pD.draw(gl);
 
 		}
 	}
@@ -89,7 +94,7 @@ public class DiscretizationComposer implements Composable {
 	}
 
 	public Visualizable getVisualizable() {
-		return matPointVisualizable;
+		return discretizationVisualizable;
 	}
 
 	public boolean isOn() {
@@ -135,18 +140,20 @@ public class DiscretizationComposer implements Composable {
 		this.polyList = polyList;
 	}
 
+
+
 	/**
-	 * @return the matPointVisualizable
+	 * @return the discretizationVisualizable
 	 */
-	public MaterialPointVisualizable getMatPointVisualizable() {
-		return matPointVisualizable;
+	public DiscretizationVisualizable getDiscretizationVisualizable() {
+		return discretizationVisualizable;
 	}
 
 	/**
-	 * @param matPointVisualizable the matPointVisualizable to set
+	 * @param discretizationVisualizable the discretizationVisualizable to set
 	 */
-	public void setMatPointVisualizable(MaterialPointVisualizable matPointVisualizable) {
-		this.matPointVisualizable = matPointVisualizable;
+	public void setDiscretizationVisualizable(DiscretizationVisualizable discretizationVisualizable) {
+		this.discretizationVisualizable = discretizationVisualizable;
 	}
 
 	/**
