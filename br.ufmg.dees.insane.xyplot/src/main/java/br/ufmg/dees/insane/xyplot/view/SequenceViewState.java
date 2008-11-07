@@ -49,7 +49,7 @@ public class SequenceViewState implements Serializable {
 
 	private boolean isMarkOn = true;
 	private boolean isMarkTextOn = false;
-	private byte markType = MarkDraw.NONE;
+	private byte markType = MarkDraw.CIRC;
 	private int markNumber = 1000;
 	private byte markTextPlace = MarkDraw.NORTH;
 	private int markSize = 5;

@@ -245,4 +245,14 @@ public interface Step {
 	 */
 	public IVector getDx(); 
 	
+	/**
+	 * @return the ToleranceControl.
+	 */
+	public ToleranceControl getToleranceControl();
+	
+	/**
+	 * @param tolCtrl ToleranceControl.
+	 */
+	public void setToleranceControl(ToleranceControl tolCtrl);
+	
 }

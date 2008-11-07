@@ -70,6 +70,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 	public static final byte FORCE = 1;
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
+	private ToleranceControl toleranceControl = new ToleranceControl();
 
 	/**
 	 * Constructor method.
@@ -430,6 +431,9 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		
 		this.cuu = assembler.getIncrementalCuu();
 		for (int j = 0; j < numMaxIterations; j++) {
+			if (toleranceControl.isControled()) {
+				tolerance = toleranceControl.getTolerance(tolerance, j);
+			}
 			this.getXP();
 			this.getXQ();
 			double lf;
@@ -541,4 +545,18 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.notifyObservers();
 	}
 
+	/**The method return the getToleranceControl.
+	 * @return the toleranceControl
+	 */
+	public ToleranceControl getToleranceControl() {
+		return toleranceControl;
+	}
+
+	/**The method sets the ToleranceControl.
+	 * @param toleranceControl the toleranceControl to set
+	 */
+	public void setToleranceControl(ToleranceControl toleranceControl) {
+		this.toleranceControl = toleranceControl;
+	}
+	
 }

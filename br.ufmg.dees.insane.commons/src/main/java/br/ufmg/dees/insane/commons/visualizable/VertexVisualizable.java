@@ -80,7 +80,7 @@ public class VertexVisualizable implements Visualizable, Serializable {
 		isOn = true;
 		isCoordsOn = false;
 		markType = (byte) 9;
-		markSize = 6;
+		markSize = 2;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
 		ctrlPtsColor = Color.MAGENTA;

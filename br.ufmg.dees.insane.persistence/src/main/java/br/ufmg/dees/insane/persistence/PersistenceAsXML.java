@@ -241,6 +241,7 @@ import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
 import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
@@ -273,6 +274,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 	private static Model model;
 
 	private int q = 0;
+
+	private int cont = 0;
+
+	private static int printSteps = 1;
 
 	/** The Solution of this persistence.*/
 	private static Solution solution;
@@ -374,6 +379,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		IterativeStrategy is;
 		IterativeStrategy[] isVector;
 		ArrayList<IterativeStrategy> isList;
+		ToleranceControl toleranceControl;
 
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
@@ -422,6 +428,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 				text = xmlElement.getText().trim();
 				((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
 			}
+
+			// Read "<PrintSteps ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "PrintSteps"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				printSteps = Integer.parseInt(text);
+			} else {
+				printSteps = 1;
+			}
+
 			// ================================ doubt note: ====================================
 			// missing following handlers for insane.xsd elements: "StepNumber"and "FinalLoadFactor"
 			// Should this happen at the results only?
@@ -470,6 +486,37 @@ public class PersistenceAsXML implements Persistence, Observer {
 					((OrthogonalResidueStandardNewtonRaphson) step).setDXmax(Double.parseDouble(text));
 				}
 				((StaticEquilibriumPath) solution).setStep(step);
+			} // end of reading step
+
+			// Read "<ToleranceControl ...>"
+			OMElement toleranceControlElement = solElement.getFirstChildWithName(new QName(ns, "ToleranceControl"));
+			if (!(toleranceControlElement == null)) {
+				toleranceControl = new ToleranceControl();
+				toleranceControl.setCurrentTolerance(((StaticEquilibriumPath) solution).getStep().getTolerance());
+				toleranceControl.setControled(true);
+				
+				// Read "<IncrementalFactor ...>"
+				xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "IncrementalFactor"));
+				if (!(xmlElement == null)) {
+					text = xmlElement.getText().trim();
+					toleranceControl.setIncFactor(Double.parseDouble(text));
+				}
+
+				// Read "<IterationControl ...>"
+				xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "IterationControl"));
+				if (!(xmlElement == null)) {
+					text = xmlElement.getText().trim();
+					toleranceControl.setIterationControl(Integer.parseInt(text));
+				}
+
+				// Read "<ToleranceLimit ...>"
+				xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "ToleranceLimit"));
+				if (!(xmlElement == null)) {
+					text = xmlElement.getText().trim();
+					toleranceControl.setToleranceLimit(Double.parseDouble(text));
+				}
+
+				((StaticEquilibriumPath) solution).getStep().setToleranceControl(toleranceControl);
 			} // end of reading step
 
 			// Read "<IterativeStrategyList ...>"
@@ -717,6 +764,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					throw new Exception("Invalid Model Class");
 				}
 			}
+
 		} catch (Exception e) {
 			System.out.println("Error fill model");
 		}
@@ -5573,6 +5621,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
 			}
 		} else {
+
 			File newdirPath = new File(path);
 			if (newdirPath.mkdir()) {
 			}
@@ -5599,9 +5648,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 			this.fillFileFromModelOutputData();
 			if (solution instanceof StaticEquilibriumPath) {
-				fmt = new DecimalFormat();
-				fmt.applyPattern("000");
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+				if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
+					fmt = new DecimalFormat();
+					fmt.applyPattern("000");
+					this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+					cont += printSteps;
+				}
+
 			} else if (solution instanceof DynamicEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
@@ -5614,6 +5667,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
 			}
+
 		} // end of else
 	} // end of update	
 
@@ -5674,6 +5728,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 */
 	public static void setFileName(String fileName) {
 		PersistenceAsXML.fileName = fileName;
+	}
+
+	/**The method return the getPrintSteps.
+	 * @return the printSteps
+	 */
+	public static int getPrintSteps() {
+		return printSteps;
+	}
+
+	/**The method sets the int.
+	 * @param printSteps the printSteps to set
+	 */
+	public static void setPrintSteps(int printSteps) {
+		PersistenceAsXML.printSteps = printSteps;
 	}
 
 }

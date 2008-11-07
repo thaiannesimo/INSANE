@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 
 public abstract class AnalysisModel implements Serializable {
-
+	
 	/**
 	 * Returns the IVector containing dual internal variables of the point.
 	 * @param s The IVector containing dual internal variables of the point.
@@ -99,10 +99,6 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
 	 */
 	public IMatrix getConstitutiveMatrix(IMatrix e, double eo, double poisson) {
-		throw new UnsupportedOperationException("Operation not supported");	
-	}
-	
-	public IMatrix getDerivedConstitutiveMatrix(IMatrix e, IMatrix et, double poisson, double[] def){
 		throw new UnsupportedOperationException("Operation not supported");	
 	}
 	

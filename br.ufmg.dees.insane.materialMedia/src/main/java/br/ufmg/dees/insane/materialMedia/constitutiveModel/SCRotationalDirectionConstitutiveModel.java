@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -59,6 +60,51 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 		return 4;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		this.check(am, mat);
+
+		//Local secant matrix
+		IMatrix dSL = mountCsLocal(am, mat, cv);
+
+		//the strains transformation matrix
+		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
+
+		IMatrix tet = new IMatrix(te);
+		tet.transpose();
+
+		//Operation local to global
+		tet.mul(dSL);
+		tet.mul(te);
+
+		IMatrix temp = new IMatrix(tet);
+		temp.transpose();
+		temp.add(tet);
+		temp.scale(0.5);
+
+		return temp;
+	}
+	
+	/**
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return The cs local matrix.
+	 * @throws Exception e
+	 */
+	protected IMatrix mountCsLocal(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		this.check(am, mat);
+
+		//matrix containing the secant material's properties
+		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
+
+		//Local matrix
+		IMatrix dSL = am.getConstitutiveMatrix(matPs, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0), mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON));
+
+		return dSL;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
@@ -147,7 +193,9 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CT, mat.getPt(e));
 
 		cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables()));
+		cv.put(SmearedCrackingConstitutiveModel.STRAINS, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES, new IVector(am.getNumberOfInternalVariables()));
 
 		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, mat.getPs(e));
 		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, mat.getPt(e));

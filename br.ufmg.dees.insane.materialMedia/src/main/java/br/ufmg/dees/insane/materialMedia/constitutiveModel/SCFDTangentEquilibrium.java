@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -116,6 +117,9 @@ public class SCFDTangentEquilibrium extends SCFixedDirectionConstitutiveModel im
 
 		//Local secant matrix differentiation
 		IMatrix derivedMatrix = new IMatrix(3, 3);
+		if(am instanceof PlaneStrain){
+			derivedMatrix = new IMatrix(4, 4);
+		}
 		derivedMatrix.setZero();
 
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);

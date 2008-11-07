@@ -70,9 +70,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public static final byte FORCE = 1;
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
-	//private double curTol;
-	
-	
+	private ToleranceControl toleranceControl = new ToleranceControl();
 	
 	/**
 	 * Constructor method.
@@ -420,16 +418,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		dxq.zero();
 		currentIteration = 1;
 		for (int j = 0; j < numMaxIterations; j++) {
-			
-//			if (j > 20) {
-//				tolerance = tolerance * 2.0;
-//			} else if (j < 20) {
-//				tolerance = 0.0001;
-//			}
-//			if (tolerance > 0.01) {
-//				tolerance = 0.01;
-//			}
-			
+			if (toleranceControl.isControled()) {
+				tolerance = toleranceControl.getTolerance(tolerance, j);
+			}
 			this.cuu = assembler.getIncrementalCuu();
 			this.getXP();
 			this.getXQ();
@@ -528,6 +519,20 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.hasChanged();
 		this.setChanged();
 		this.notifyObservers();
+	}
+
+	/**The method return the getToleranceControl.
+	 * @return the toleranceControl
+	 */
+	public ToleranceControl getToleranceControl() {
+		return toleranceControl;
+	}
+
+	/**The method sets the ToleranceControl.
+	 * @param toleranceControl the toleranceControl to set
+	 */
+	public void setToleranceControl(ToleranceControl toleranceControl) {
+		this.toleranceControl = toleranceControl;
 	}
 
 }

@@ -63,6 +63,7 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserState;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
@@ -144,7 +145,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		stepField.setPreferredSize(new Dimension(10, 10));
 		stepField.setMinimumSize(new Dimension(10, 10));
 		stepField.setSize(new Dimension(10, 10));
-		stepField.setValue(1);
+		stepField.setValue(PersistenceAsXML.getPrintSteps());
 		if (allStepsCheckBox.isSelected()) {
 			stepField.setEnabled(false);
 		}

@@ -101,7 +101,6 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
 		//Local matrix
 		IMatrix dSL = am.getConstitutiveMatrix(matPs, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0), mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON));
-		//IMatrix dSL = am.getCompliance(matPs, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0), mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON)).inverse();
 
 		return dSL;
 	}
@@ -165,8 +164,10 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(am.getNumberOfInternalVariables()));
-		previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables()));
+		int nIV = am.getNumberOfInternalVariables();
+				
+		previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
+		previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		previous.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(false));
 
 		IMatrix e1 = new IMatrix(3, 3);
@@ -174,8 +175,8 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CS, mat.getPs(e1));
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CT, mat.getPs(e1));
 
-		cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables()));
-		cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
+		cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
 		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, mat.getPs(e1));
 		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, mat.getPs(e1));
 		cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(false));

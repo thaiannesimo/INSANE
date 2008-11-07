@@ -40,6 +40,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class Plane extends AnalysisModel {
 
+	protected static final double ZERO = 0.000000001;
+	
 	/**
 	 * Constructs a Plane Analysis Model.
 	 */
@@ -180,13 +182,13 @@ public abstract class Plane extends AnalysisModel {
 		double exy = s.getElement(2);
 		double angle = 0.0;
 		
-		if (Math.abs(ex) < 0.00000000001) {
+		if (Math.abs(ex) < Plane.ZERO) {
 			ex = 0.0;
 		}
-		if (Math.abs(ey) < 0.00000000001) {
+		if (Math.abs(ey) < Plane.ZERO) {
 			ey = 0.0;
 		}
-		if (Math.abs(exy) < 0.0000000001) {
+		if (Math.abs(exy) < Plane.ZERO) {
 			exy = 0.0;
 		}
 		
@@ -205,41 +207,6 @@ public abstract class Plane extends AnalysisModel {
 		} 
 		
 		return angle;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getStrainTransformationMatrix(double angle) {
-
-		//                [   c*c       s*s      s*c   ]
-		// eigenvectors = [   s*s       c*c     -s*c   ]
-		// 				  [ -2*s*c     2*s*c   c*c-s*s ]
-
-		double c = Math.cos(angle);
-		double s = Math.sin(angle);
-
-		if (Math.abs(c) < 0.000000001) {
-			c = 0.0;
-		}
-		if (Math.abs(s) < 0.000000001) {
-			s = 0.0;
-		}
-		
-		IMatrix te = new IMatrix(3, 3);
-		te.setZero();
-		te.setElement(0, 0, c * c);
-		te.setElement(0, 1, s * s);
-		te.setElement(0, 2, s * c);
-
-		te.setElement(1, 0, s * s);
-		te.setElement(1, 1, c * c);
-		te.setElement(1, 2, -s * c);
-
-		te.setElement(2, 0, -2 * c * s);
-		te.setElement(2, 1, 2 * c * s);
-		te.setElement(2, 2, c * c - s * s);
-		
-		return te;
 	}
 	
 	/** {@inheritDoc} */

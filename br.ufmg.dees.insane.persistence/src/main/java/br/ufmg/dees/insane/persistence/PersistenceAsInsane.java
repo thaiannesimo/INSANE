@@ -54,6 +54,8 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	private static String simpleName = "model";
 	private StepModel stepModel;
 	private int loadCombinationCounter;
+    private static int cont = 0;
+	private static int printSteps = 1;
 
 	/** The Model of this persistence. */
 	private Model model;
@@ -66,6 +68,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	 */
 	public PersistenceAsInsane() {
 		loadCombinationCounter = 0;
+		printSteps = PersistenceAsXML.getPrintSteps();
 	}
 
 	/**
@@ -215,29 +218,37 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (newdir.mkdir()) {
 			}
 			if (solution instanceof StaticEquilibriumPath) {
-				fmt = new DecimalFormat();
-				fmt.applyPattern("000");
-				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".isn";
+
+				if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
+					fmt = new DecimalFormat();
+					fmt.applyPattern("000");
+					fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".isn";
+					this.fillFileFromModelOutputData();
+					cont += printSteps;
+				}
 			}
 
 			if (solution instanceof DynamicEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
+				this.fillFileFromModelOutputData();
 			}
 
 			if (solution instanceof SteadyState) {
 				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".isn";
 				loadCombinationCounter++;
+				this.fillFileFromModelOutputData();
 			}
 
 			if (solution instanceof ModalVibration) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
+				this.fillFileFromModelOutputData();
 			}
 
-			this.fillFileFromModelOutputData();
+			
 		}
 	}
 

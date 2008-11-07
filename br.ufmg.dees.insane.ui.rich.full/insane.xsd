@@ -19,7 +19,9 @@
 	        <xs:complexType>
 	            <xs:all>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
+	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
+	                <xs:element minOccurs="0" ref="ToleranceControl"/>
                 	<xs:element minOccurs="0" ref="IterativeStrategyList"/>
                 	<xs:element minOccurs="0" ref="StepNumber"/>
                 	<xs:element minOccurs="0" ref="FinalLoadFactor"/>
@@ -37,12 +39,15 @@
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
-                	
+                	<xs:element minOccurs="0" ref="IncrementalFactor"/>
+                	<xs:element minOccurs="0" ref="IterationControl"/>
+                	<xs:element minOccurs="0" ref="ToleranceLimit"/>
 	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
 	    </xs:element>
 	    <xs:element name="NumMaxSteps" type="xs:integer"/>
+	    <xs:element name="PrintSteps" type="xs:integer"/>
 	    <xs:element name="Step">
 	        <xs:complexType>
 	            <xs:all>
@@ -56,6 +61,20 @@
 	    <xs:element name="NumMaxIterations" type="xs:integer"/>
 	    <xs:element name="Tolerance" type="xs:double"/>
 	    <xs:element name="ConvergenceType" type="xs:integer"/>
+	    
+	    <xs:element name="ToleranceControl">
+	        <xs:complexType>
+	            <xs:all>
+	                <xs:element ref="IncrementalFactor"/>
+	                <xs:element ref="IterationControl"/>
+	                <xs:element ref="ToleranceLimit"/>
+	            </xs:all>
+	        </xs:complexType>
+	    </xs:element>
+	    <xs:element name="IncrementalFactor" type="xs:double"/>
+	    <xs:element name="IterationControl" type="xs:integer"/>
+	    <xs:element name="ToleranceLimit" type="xs:double"/>
+	    
 	    <xs:element name="IterativeStrategyList">
 	        <xs:complexType>
 	            <xs:sequence>
