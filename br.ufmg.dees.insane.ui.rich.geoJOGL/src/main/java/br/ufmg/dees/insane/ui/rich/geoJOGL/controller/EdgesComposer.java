@@ -35,20 +35,16 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
-import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * This class composes an edge. IMPORTANT: THE EDGES COMPOSED ARE EXCLUSIVELY
- * STRAIGH!
+ * This class composes an edge. IMPORTANT: THE EDGES COMPOSED ARE EXCLUSIVELY STRAIGH!
  * @author Vilela, Carlos Henrique Belém
  * @since 17 out 2008
  */

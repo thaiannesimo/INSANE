@@ -46,8 +46,6 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.RedoCommand;
-import br.ufmg.dees.insane.commons.command.UndoCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -55,8 +53,10 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawEdgeCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawFaceCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectVertexCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
 
 /**
  * @author Vilela, Carlos Henrique Belém
@@ -75,6 +75,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JToolBar eastToolBar = new JToolBar();
 	private static JToolBar westToolBar = new JToolBar();
 	
+	//objects info
+	private static CmdButton objectsInfoCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
+	private Command addCmdOI = new ObjectsInfoCommand(this);
+	
+	//remove objects
+	private static CmdButton removeObjectsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RemoveElem.gif")));
+	private Command addCmdRO = new RemoveObjectsCommand(this);
+	
 	//draw vertex
 	private static CmdButton drawVertexCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
 	private Command addCmdV = new DrawVertexCommand(this);
@@ -82,6 +90,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	//draw edge
 	private static CmdButton drawEdgeCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
 	private Command addCmdE = new DrawEdgeCommand(this);
+	
+	//draw face
+	private static CmdButton drawFaceCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
+	private Command addCmdF = new DrawFaceCommand(this);
 	
 	/**
 	 * 
@@ -143,7 +155,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 		northToolBar.removeAll();
 		northToolBar.setFloatable(false);
-		
+
 		//Draw Vertex
 		northToolBar.add(drawVertexCommand);
 		setDimensionButtons(drawVertexCommand);
@@ -159,6 +171,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		drawEdgeCommand.setCommand(addCmdE);
 		drawEdgeCommand.removeListeners();
 		drawEdgeCommand.addActionListener(this);
+		
+		//Draw Face
+		northToolBar.add(drawFaceCommand);
+		setDimensionButtons(drawFaceCommand);
+		drawFaceCommand.setToolTipText("Draw Face");
+		drawFaceCommand.setCommand(addCmdF);
+		drawFaceCommand.removeListeners();
+		drawFaceCommand.addActionListener(this);
 		
 		tbs.add(northToolBar);
 		return tbs;
@@ -182,6 +202,22 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		westToolBar.removeAll();
 		westToolBar.setFloatable(false);
 
+		//Remove Objects
+		westToolBar.add(removeObjectsCommand);
+		setDimensionButtons(removeObjectsCommand);
+		removeObjectsCommand.setToolTipText("Objects Info");
+		removeObjectsCommand.setCommand(addCmdRO);
+		removeObjectsCommand.removeListeners();
+		removeObjectsCommand.addActionListener(this);
+		
+		//Objects Info
+		westToolBar.add(objectsInfoCommand);
+		setDimensionButtons(objectsInfoCommand);
+		objectsInfoCommand.setToolTipText("Objects Info");
+		objectsInfoCommand.setCommand(addCmdOI);
+		objectsInfoCommand.removeListeners();
+		objectsInfoCommand.addActionListener(this);
+		
 		tbs.add(westToolBar);
 		return tbs;
 	}

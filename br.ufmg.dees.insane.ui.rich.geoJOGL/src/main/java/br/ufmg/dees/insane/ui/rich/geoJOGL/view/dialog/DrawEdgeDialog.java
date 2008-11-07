@@ -32,7 +32,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -52,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
 /**
- * A dialog to input a point. <br>
+ * A dialog to input a line. <br>
  * @author Vilela, Carlos Henrique Belém
  * @since 21 out 2008
  */
@@ -68,8 +67,8 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	private JLabel labelV2Id;
 
 	// buttons
-	private JButton okButton;
-	private JButton cancelButton;
+	private JButton addButton;
+	private JButton closeButton;
 
 	// panel
 	private JPanel panel;
@@ -155,14 +154,14 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		panel.add(fieldForV2Id);
 		fieldForV2Id.setBounds(75, 45, 50, 25);
 
-		// OK button
-		okButton = new JButton();
+		// add button
+		addButton = new JButton();
 
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(okButton);
-		okButton.setBounds(28, 80, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+		addButton.setText("Add");
+		addButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(addButton);
+		addButton.setBounds(28, 80, 80, 25);
+		addButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 				int vStartIdNum = (int) (Double.parseDouble(fieldForV1Id.getText()));
@@ -185,35 +184,21 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 					opME.addEdge(vStart, vEnd);
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				} else {
-					if (vStart == null) {
-						System.out.println("O vértice [ID = " + vertexStartId + "] não existe!");
-					}
-					if (vEnd == null) {
-						System.out.println("O vértice [ID = " + vertexEndId + "] não existe!");
-					}
-					if ((vEnd == null) & (vStart == null)) {
-						System.out.println("Os vértices [ID = " + vertexEndId + "] não existem!");
-					}
-					if (vStart == vEnd) {
-						System.out.println("Os vértices [ID = " + vertexStartId + "] são iguais!");
-					}
-				}
-				
-				close();
-
+				} 
 			}
 		});
 
-		// Cancel button
-		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
-		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(cancelButton);
-		cancelButton.setBounds(28, 110, 80, 25);
-		cancelButton.addActionListener(new ActionListener() {
+		// close button
+		closeButton = new JButton();
+		closeButton.setText("Close");
+		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(closeButton);
+		closeButton.setBounds(28, 110, 80, 25);
+		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 				close();

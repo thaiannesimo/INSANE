@@ -113,9 +113,9 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		edgesComposer.getVisualizable().setIsOn(true);
 		this.getComposers().add(edgesComposer);
 		
-//		facesComposer = new FacesComposer((GeoJOGLView) view, dataStructure);
-//		facesComposer.getVisualizable().setIsOn(true);
-//		this.getComposers().add(facesComposer);
+		facesComposer = new FacesComposer((GeoJOGLView) view, dataStructure);
+		facesComposer.getVisualizable().setIsOn(true);
+		this.getComposers().add(facesComposer);
 	
 	}
 	
@@ -143,33 +143,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	public void add(Object obj) {
-		
-//		HalfEdgeDataStructure mdlDataStructure = dataStructure;
-//		IPoint3d coord = new IPoint3d();
-//
-//		if (obj instanceof Vertex) {
-//			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-//				EulerOperatorMVFS op1 = new EulerOperatorMVFS(mdlDataStructure);
-//				op1.addVertex(coord);
-//			} else {
-//				EulerOperatorMV op2 = new EulerOperatorMV(mdlDataStructure);
-//				op2.addVertex(coord);				
-//			}
-//		}
-//		
-//		if (obj instanceof Edge) {
-//			EulerOperatorME op3 = new EulerOperatorME(mdlDataStructure);
-//			op3.addEdge(coord);
-//		}
-//
-//		if (obj instanceof Face) {
-//			EulerOperatorMF op4 = new EulerOperatorMF(mdlDataStructure);
-//			op4.addFace(coord);
-//		}
-//
-//		this.renumerate(obj);
-//		this.compose();
-		
+
 	}
 	
 	// ****************************************************************************
@@ -392,11 +366,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 			((GeoJOGLView) this.view).getDrawingAreaJOGL().init(drawable);
 
 		}
-		gl.glBegin(GL.GL_POINTS);
-		gl.glColor3f(1.0f, 1.0f, 1.0f);
-		gl.glVertex3d(0.0, 0.0, 0.0);
-		gl.glEnd();
-	    gl.glFlush();
 		
 		/* clear the modeling stack matrix */
 //	    gl.glPushMatrix();
@@ -630,19 +599,19 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 
 	// ****************************************************************************
 	
-//	/**
-//	 * @return the Faces Composer
-//	 */
-//	public FacesComposer getFacesComposer() {
-//		return facesComposer;
-//	}
-//
-//	/**
-//	 * @param facesComposer the Faces Composer to set
-//	 */
-//	public void setFacesComposer(FacesComposer facesComposer) {
-//		this.facesComposer = facesComposer;
-//	}
+	/**
+	 * @return the Faces Composer
+	 */
+	public FacesComposer getFacesComposer() {
+		return facesComposer;
+	}
+
+	/**
+	 * @param facesComposer the Faces Composer to set
+	 */
+	public void setFacesComposer(FacesComposer facesComposer) {
+		this.facesComposer = facesComposer;
+	}
 	
 	// ****************************************************************************
 	

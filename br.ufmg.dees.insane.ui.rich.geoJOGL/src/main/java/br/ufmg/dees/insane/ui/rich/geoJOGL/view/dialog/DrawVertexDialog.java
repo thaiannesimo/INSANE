@@ -69,8 +69,8 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 	private JLabel labelY;
 	private JLabel labelZ;
 	// buttons
-	private JButton okButton;
-	private JButton cancelButton;
+	private JButton addButton;
+	private JButton closeButton;
 
 	private JPanel panel;
 	private InternalInterfaceGeoJOGL intFrame;
@@ -101,8 +101,6 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		// intFrame.getOwner().getLocale());
 		initComponents();
 	}
-
-	// ****************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
@@ -170,18 +168,16 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(55, 70, 50, 25);
 
-		// OK button
-		okButton = new JButton();
+		// add button
+		addButton = new JButton();
 
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(okButton);
-		okButton.setBounds(25, 110, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+		addButton.setText("Add");
+		addButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(addButton);
+		addButton.setBounds(25, 110, 80, 25);
+		addButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				// approvedPerform();
-				// close();
 				double x = Double.parseDouble(fieldForX.getText());
 				double y = Double.parseDouble(fieldForY.getText());
 				double z = Double.parseDouble(fieldForZ.getText());
@@ -196,25 +192,36 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				} else {
+					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						}	
+					}
+					
 					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 					opMV.addVertex(coords);
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				}
-
-				close();
-
+				
+				fieldForX.setText("0.0");
+				fieldForY.setText("0.0");
+				fieldForZ.setText("0.0");
+				fieldForX.repaint();
+				fieldForY.repaint();
+				fieldForZ.repaint();
+				
 			}
 		});
 
-		// Cancel button
-		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
-		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(cancelButton);
-		cancelButton.setBounds(25, 140, 80, 25);
-		cancelButton.addActionListener(new ActionListener() {
+		// close button
+		closeButton = new JButton();
+		closeButton.setText("Close");
+		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(closeButton);
+		closeButton.setBounds(25, 140, 80, 25);
+		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 				close();

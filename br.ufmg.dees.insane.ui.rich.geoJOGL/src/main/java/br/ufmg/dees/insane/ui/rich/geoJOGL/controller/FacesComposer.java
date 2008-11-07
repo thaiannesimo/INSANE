@@ -34,11 +34,11 @@ import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.PolygonDraw;
+import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
@@ -53,11 +53,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class FacesComposer implements Composable {
 
 	
-	private ArrayList<PolygonDraw> facesList;
+	private ArrayList<FaceDraw> facesList;
 	private PolygonVisualizable polygonVisualizable;
 	private HalfEdgeDataStructure dataStructure;
-	private ArrayList<String> verticesIDs;
-//	private ArrayList<String> edgesIDs;
 	private GeoJOGLView view;
 	
 	/**
@@ -72,36 +70,22 @@ public class FacesComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public void compose() {
-//		IPoint3d coordStart = this.dataStructure.getVertex(vertexStartID).getCoords();
-//		IPoint3d coordEnd = this.dataStructure.getVertex(vertexEndID).getCoords();
-//		Vertex vStart = this.dataStructure.getVertex(coordStart);
-//		Vertex vEnd = this.dataStructure.getVertex(coordEnd);
-//		LinkedList<Edge> eList = this.dataStructure.getEdgesList();
-//		Edge aux = new Edge(vStart, vEnd);
-//		eList.add(aux);
-//		edgesList = new ArrayList<LineDraw>();
+		facesList = new ArrayList<FaceDraw>();
+		LinkedList<Face> fList = dataStructure.getPlanarSubdivision().getFaceList();
 		
 		LinkedList<Vertex> vList = new LinkedList<Vertex>();
-		for (int i = 0; i < verticesIDs.size(); i++) {
-			Vertex aux = this.dataStructure.getVertex(verticesIDs.get(i));
-			vList.add(aux);
+		for (int i = 0; i < fList.size(); i++) {
+			for (int ii = 0; ii < fList.get(i).getLoopList().size(); ii++) {
+				for (int iii = 0; iii < fList.get(i).getLoopList().get(ii).getHalfEdgeList().size(); iii++) {
+					Vertex vertex = fList.get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getVertex();
+					vList.add(vertex);
+				}
+			}
 		}
 		
-//		LinkedList<Face> fList = this.dataStructure.getFacesList();
-//		String id = new String();
-//		Loop loop = new Loop();
-//		Face aux = new Face(id, loop);
-//		fList.add(aux);
-				
-		ArrayList<PolygonDraw> facesList = new ArrayList<PolygonDraw>();
-		facesList = new ArrayList<PolygonDraw>();
-		for (int i = 0; i < vList.size(); i++) {
-			ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
-			pList.add(vList.get(i).getCoords());
-			PolygonDraw pD = new PolygonDraw(pList);
-			facesList.add(pD);		
-		}
-	}
+		FaceDraw fD = new FaceDraw(vList);
+		facesList.add(fD);		
+	}	
 	
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
@@ -136,8 +120,8 @@ public class FacesComposer implements Composable {
 		GL gl = drawable.getGL();
 		
 		for (int i = 0; i < facesList.size(); i++) {
-			PolygonDraw pD = facesList.get(i);
-			pD.draw(gl);
+			FaceDraw fD = facesList.get(i);
+			fD.draw(gl);
 		}
 	}
 
