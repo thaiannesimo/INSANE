@@ -48,12 +48,10 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteComposedCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
@@ -95,7 +93,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private DiscreteCrossSectionViewState state;
 	private ArrayList<MaterialPoint> materialPointList;
 	private ArrayList<Material>  instanciables;	
-	private DiscreteComposedCrossSectionModel composedModel;
+	
 	
 	private String[] pointsLabelList;
 	private String[] selectedPointsLabelList;
@@ -257,14 +255,9 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		applyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				
-				composedModel = new DiscreteComposedCrossSectionModel();
-				composedModel.setDg(intFrame.getModel().getDg());	
-				composedModel.setPolyList(intFrame.getModel().getPolyList());
+							
 				
 				selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getStrings();
-				ArrayList<MaterialPoint> auxMatPList = new ArrayList<MaterialPoint>();   
-				ArrayList<IPolygon> auxPolygonList = new ArrayList<IPolygon>();
 				
 				int index = materialsList.getSelectedIndex();
 				Material material = instanciables.get(index);
