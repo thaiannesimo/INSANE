@@ -183,7 +183,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				if (edgesList.size() != 0) {
 					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-					opMF.addFace(edgesList);
+					//opMF.addFace(edgesList);
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
 					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);

@@ -59,7 +59,6 @@ public class ParserElementPontualValue extends ParserElementValue {
 	 * The call the method getValue() to compute values of each element.
 	 * @return an array of IValues. 
 	 */
-	@SuppressWarnings("unchecked")
 	public ArrayList<IValue> computeValues() {
 		ArrayList<IValue> values = new ArrayList<IValue>();
 		for (int l = 0; l < elementLoadList.size(); l++) {

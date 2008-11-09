@@ -26,60 +26,47 @@
 package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.Shape;
-import java.awt.geom.AffineTransform;
 
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.commons.view.IView;
 
 /**
- * @author Flavio Fonseca, Marco Brugiolo, Roque Pitangueira, Samuel Penna
- * @since April 2004
+ * A class representing a generic draw.
+ * @author Samuel Penna, Flavio Fonseca, Marco Brugiolo, Roque Pitangueira.
+ * @since October 2008
  */
 public abstract class Draw implements Drawable, Cloneable, Constants, Selectable {
 
 	private IView view;
-	private boolean labelOn = false;
-	private byte labelPlace = (byte) 1;
-	private int labelSize = 10;
-	private byte labelStyle = Font.PLAIN;
-	private String labelFont = "Arial";
-	private Color labelColor = Color.RED;
-	private Color selectColor = Color.YELLOW;
-	private Color color = Color.WHITE;
 	private Object represents;
-	private Point location = new Point(0, 0);
-	private Point control = new Point(0, 0);
-	private Point control2 = new Point(0, 0);
-	private Dimension dimension = new Dimension(1, 1);
+	private String label = "";
+	private String font = "Arial";
+	private byte fontStyle = Font.PLAIN;
+	private boolean isLabelOn = false;
+	private int labelSize = 10;
+	private Color labelColor = Color.RED;
+	private Color color = Color.WHITE;
+	private Color selectColor = Color.CYAN;
 	private double scale = 1;
 	private double angle = 0;
-	private int orientation = HORIZONTAL;
 	private boolean selectable = true;
 	private boolean selected = false;
-	private String label = "";
-	private int labelPosition = NORTH_EAST;
-	private boolean isCoordsOn = false;
-	private int coordsSize = 10;
 
 	/**
 	 * Constructor.
 	 */
 	public Draw() {
+
 	}
-
 	
-	 public abstract void draw(GL gl);
-
-	
+	/** {@inheritDoc} */
+	public abstract void draw(GL gl);
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean equals(Object obj) {
 		if (this == obj) {
 			return true;
@@ -88,119 +75,18 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 			return false;
 		}
 		Draw d = (Draw) obj;
-		if (d.getLocation().equals(location) && d.getSize().equals(dimension) && d.getAngle() == angle) {
+		if (d.getAngle() == angle) {
 			return true;
 		}
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int hashCode() {
 		int hash = 5;
-		hash = 21 * hash + (int) this.getLocation().getX();
-		hash = 21 * hash + (int) this.getLocation().getY();
-		hash = 21 * hash + (int) this.getSize().getHeight();
-		hash = 21 * hash + (int) this.getSize().getWidth();
 		hash = 21 * hash + (int) this.getAngle();
 
 		return hash;
-	}
-
-	/**
-	 * Sets the object tha this Draw represents.
-	 * @param obj The desired object to represent
-	 */
-	public void setRepresents(Object obj) {
-		represents = obj;
-	}
-
-	/**
-	 * Returns the object that this Draw represents.
-	 * @return The Object tha this Draw represents
-	 */
-	public Object getRepresents() {
-		return represents;
-	}
-
-	/**
-	 * Sets the orientation. The orientation can be HORIZONTAL or VERTICAL.
-	 * @param orient The orientation.
-	 */
-	public void setOrientation(int orient) {
-		orientation = orient;
-	}
-
-	/**
-	 * Returns the orientation.
-	 * @return the orientation
-	 */
-	public int getOrientation() {
-		return orientation;
-	}
-
-	/**
-	 * Sets the draw position in device coordinates.
-	 * @param loc The new position
-	 */
-	public void setLocation(Point loc) {
-		this.location = loc;
-	}
-
-	/**
-	 * Returns the draw position in device coordinates.
-	 * @return the draw position in device coordinates
-	 */
-	public Point getLocation() {
-		return location;
-	}
-
-	/**
-	 * Sets the control point in device coordinates.
-	 * @param ctrl The control point
-	 */
-	public void setControl(Point ctrl) {
-		this.control = ctrl;
-	}
-
-	/**
-	 * Returns the control point in device coordinates.
-	 * @return the control point in device coordinates
-	 */
-	public Point getControl() {
-		return control;
-	}
-
-	/**
-	 * Sets the second control point in device coordinates.
-	 * @param ctrl The second control point
-	 */
-	public void setControl2(Point ctrl) {
-		this.control2 = ctrl;
-	}
-
-	/**
-	 * Returns the second control point in device coordinates.
-	 * @return the second control point in device coordinates
-	 */
-	public Point getControl2() {
-		return control2;
-	}
-
-	/**
-	 * Sets the draw position in device coordinates.
-	 * @param dim The new Dimension
-	 */
-	public void setSize(Dimension dim) {
-		this.dimension = dim;
-	}
-
-	/**
-	 * Returns the draw dimension in device coordinates.
-	 * @return The draw dimension
-	 */
-	public Dimension getSize() {
-		return dimension;
 	}
 
 	/**
@@ -208,16 +94,6 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	 * @return the draw bounds
 	 */
 	public abstract Rectangle getBounds();
-
-	/**
-	 * Returns the draw bounds in device units.
-	 * @return the draw bounds
-	 */
-	public Shape getRotatedBounds() {
-		AffineTransform rot = new AffineTransform();
-		rot.rotate(this.getAngle() * (-1), location.x, location.y);
-		return rot.createTransformedShape(getBounds());
-	}
 
 	/**
 	 * Returns true if the point is inside draw bounds.
@@ -228,93 +104,30 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 		return getRotatedBounds().contains(p);
 	}
 
-	/**
-	 * Draws at arbitrary rotation.
-	 * @param theta rotation angle.
-	 */
-	public void setAngle(double theta) {
-		this.angle = theta;
-	}
-
-	/**
-	 * Returns draw angle.
-	 * @return The angle of rotation.
-	 */
-	public double getAngle() {
-		return angle;
-	}
-
-	/**
-	 * Sets the draw scale.
-	 * @param scale the scale
-	 */
-	public void setScale(double scale) {
-		this.scale = scale;
-	}
-
-	/**
-	 * Returns the draw scale.
-	 * @return The draw scale.
-	 */
-	public double getScale() {
-		return scale;
-	}
-
 	/** {@inheritDoc} */
-	
 	public boolean isSelected() {
 		return selected;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setSelected(boolean sel) {
 		selected = sel;
 	}
 
 	/** {@inheritDoc} */
-	
 	public boolean isSelectable() {
 		return selectable;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setSelectable(boolean sel) {
 		selectable = sel;
 	}
 
-	/**
-	 * Returns label.
-	 * @return label
-	 */
-	public String getLabel() {
-		return label;
-	}
-
-	/**
-	 * Sets label.
-	 * @param label label
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
-
-	/**
-	 * Sets label position.
-	 * @param pos label position
-	 */
-	public void setLabelPosition(int pos) {
-		this.labelPosition = pos;
-	}
-
 	/** {@inheritDoc} */
-	@Override
 	public Object clone() {
 		try {
 			Draw d = (Draw) super.clone();
-			d.location = (Point) location.clone();
-			d.dimension = (Dimension) dimension.clone();
 			d.label = label;
 			return d;
 		} catch (CloneNotSupportedException e) {
@@ -323,161 +136,159 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	}
 
 	/**
-	 * Returns if label is on.
-	 * @return if label is on
-	 */
-	public boolean isLabelOn() {
-		return labelOn;
-	}
-
-	/**
-	 * Sets if label is on.
-	 * @param labelOn if label is on
-	 */
-	public void setLabelOn(boolean labelOn) {
-		this.labelOn = labelOn;
-	}
-
-	/**
-	 * Returns label place.
-	 * @return label place
-	 */
-	public byte getLabelPlace() {
-		return labelPlace;
-	}
-
-	/**
-	 * Sets label place.
-	 * @param labelPlace label place
-	 */
-	public void setLabelPlace(byte labelPlace) {
-		this.labelPlace = labelPlace;
-	}
-
-	/**
-	 * Returns label size.
-	 * @return label size
-	 */
-	public int getLabelSize() {
-		return labelSize;
-	}
-
-	/**
-	 * Sets label size.
-	 * @param labelSize label size
-	 */
-	public void setLabelSize(int labelSize) {
-		this.labelSize = labelSize;
-	}
-
-	/**
-	 * Returns label style.
-	 * @return label style
-	 */
-	public byte getLabelStyle() {
-		return labelStyle;
-	}
-
-	/**
-	 * Sets label style.
-	 * @param labelStyle label style
-	 */
-	public void setLabelStyle(byte labelStyle) {
-		this.labelStyle = labelStyle;
-	}
-
-	/**
-	 * Returns label font.
-	 * @return label font
-	 */
-	public String getLabelFont() {
-		return labelFont;
-	}
-
-	/**
-	 * Sets label font.
-	 * @param labelFont label font
-	 */
-	public void setLabelFont(String labelFont) {
-		this.labelFont = labelFont;
-	}
-
-	/**
-	 * Returns label color.
-	 * @return label color
-	 */
-	public Color getLabelColor() {
-		return labelColor;
-	}
-
-	/**
-	 * Sets label color.
-	 * @param labelColor label color
-	 */
-	public void setLabelColor(Color labelColor) {
-		this.labelColor = labelColor;
-	}
-
-	/**
-	 * Returns label position.
-	 * @return label position
-	 */
-	public int getLabelPosition() {
-		return labelPosition;
-	}
-
-	/**
-	 * Returns view.
-	 * @return view
+	 * Return the IView.
+	 * @return the view the IView.
 	 */
 	public IView getView() {
 		return view;
 	}
 
 	/**
-	 * Sets view.
-	 * @param view view
+	 * Set the IView to view.
+	 * @param view the view to set
 	 */
 	public void setView(IView view) {
 		this.view = view;
 	}
 
 	/**
-	 * @return the isCoordsOn
+	 * Return the Object.
+	 * @return the represents the Object.
 	 */
-	public boolean isCoordsOn() {
-		return isCoordsOn;
+	public Object getRepresents() {
+		return represents;
 	}
 
 	/**
-	 * @param isCoordsOn the isCoordsOn to set
+	 * Set the Object to represents.
+	 * @param represents the represents to set
 	 */
-	public void setCoordsOn(boolean isCoordsOn) {
-		this.isCoordsOn = isCoordsOn;
+	public void setRepresents(Object represents) {
+		this.represents = represents;
 	}
 
 	/**
-	 * @return the coordsSize
+	 * Return the String.
+	 * @return the label the String.
 	 */
-	public int getCoordsSize() {
-		return coordsSize;
+	public String getLabel() {
+		return label;
 	}
 
 	/**
-	 * @param coordsSize the coordsSize to set
+	 * Set the String to label.
+	 * @param label the label to set
 	 */
-	public void setCoordsSize(int coordsSize) {
-		this.coordsSize = coordsSize;
+	public void setLabel(String label) {
+		this.label = label;
 	}
 
 	/**
-	 * @return the selectColor
+	 * Return the String.
+	 * @return the font the String.
+	 */
+	public String getFont() {
+		return font;
+	}
+
+	/**
+	 * Set the String to font.
+	 * @param font the font to set
+	 */
+	public void setFont(String font) {
+		this.font = font;
+	}
+
+	/**
+	 * Return the byte.
+	 * @return the fontStyle the byte.
+	 */
+	public byte getFontStyle() {
+		return fontStyle;
+	}
+
+	/**
+	 * Set the byte to fontStyle.
+	 * @param fontStyle the fontStyle to set
+	 */
+	public void setFontStyle(byte fontStyle) {
+		this.fontStyle = fontStyle;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isLabelOn the boolean.
+	 */
+	public boolean isLabelOn() {
+		return isLabelOn;
+	}
+
+	/**
+	 * Set the boolean to isLabelOn.
+	 * @param isLabelOn the isLabelOn to set
+	 */
+	public void setLabelOn(boolean isLabelOn) {
+		this.isLabelOn = isLabelOn;
+	}
+
+	/**
+	 * Return the int.
+	 * @return the labelSize the int.
+	 */
+	public int getLabelSize() {
+		return labelSize;
+	}
+
+	/**
+	 * Set the int to labelSize.
+	 * @param labelSize the labelSize to set
+	 */
+	public void setLabelSize(int labelSize) {
+		this.labelSize = labelSize;
+	}
+
+	/**
+	 * Return the Color.
+	 * @return the labelColor the Color.
+	 */
+	public Color getLabelColor() {
+		return labelColor;
+	}
+
+	/**
+	 * Set the Color to labelColor.
+	 * @param labelColor the labelColor to set
+	 */
+	public void setLabelColor(Color labelColor) {
+		this.labelColor = labelColor;
+	}
+
+	/**
+	 * Return the Color.
+	 * @return the color the Color.
+	 */
+	public Color getColor() {
+		return color;
+	}
+
+	/**
+	 * Set the Color to color.
+	 * @param color the color to set
+	 */
+	public void setColor(Color color) {
+		this.color = color;
+	}
+
+	/**
+	 * Return the Color.
+	 * @return the selectColor the Color.
 	 */
 	public Color getSelectColor() {
 		return selectColor;
 	}
 
 	/**
+	 * Set the Color to selectColor.
 	 * @param selectColor the selectColor to set
 	 */
 	public void setSelectColor(Color selectColor) {
@@ -485,18 +296,35 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	}
 
 	/**
-	 * @return the color
+	 * Return the double.
+	 * @return the scale the double.
 	 */
-	public Color getColor() {
-		return color;
+	public double getScale() {
+		return scale;
 	}
 
 	/**
-	 * @param color the color to set
+	 * Set the double to scale.
+	 * @param scale the scale to set
 	 */
-	public void setColor(Color color) {
-		this.color = color;
+	public void setScale(double scale) {
+		this.scale = scale;
 	}
-	
-}
 
+	/**
+	 * Return the double.
+	 * @return the angle the double.
+	 */
+	public double getAngle() {
+		return angle;
+	}
+
+	/**
+	 * Set the double to angle.
+	 * @param angle the angle to set
+	 */
+	public void setAngle(double angle) {
+		this.angle = angle;
+	}
+
+}

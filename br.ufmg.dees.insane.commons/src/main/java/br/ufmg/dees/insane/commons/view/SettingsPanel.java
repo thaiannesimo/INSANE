@@ -34,6 +34,8 @@ import javax.swing.JPanel;
  */
 public abstract class SettingsPanel extends JPanel {
 
+	private static final long serialVersionUID = 1L;
+	
 	private String label = "";
 
 	/**

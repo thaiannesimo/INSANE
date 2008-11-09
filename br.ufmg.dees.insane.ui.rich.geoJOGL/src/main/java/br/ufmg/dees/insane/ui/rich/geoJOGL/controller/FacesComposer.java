@@ -167,4 +167,9 @@ public class FacesComposer implements Composable {
 		this.dataStructure = dataStructure;
 	}
 
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

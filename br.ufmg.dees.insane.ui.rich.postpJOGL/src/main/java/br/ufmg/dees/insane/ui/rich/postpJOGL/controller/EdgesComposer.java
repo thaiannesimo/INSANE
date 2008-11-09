@@ -45,8 +45,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The class compose the edges.
- * @author Samuel Silva Penna
- * @since September 2007
+ * @author Samuel Penna
+ * @since September 2008
  */
 public class EdgesComposer implements Composable {
 
@@ -74,11 +74,11 @@ public class EdgesComposer implements Composable {
 		this.view = view;
 		this.edges = edges;
 		this.edgeVisualizable = view.getViewStateJOGL().getEdgeVisualizable();
-		this.meshVisualizable =  ((PostpJOGLViewState) view.getViewStateJOGL()).getMeshVisualizable();
+		this.meshVisualizable = ((PostpJOGLViewState) view.getViewStateJOGL()).getMeshVisualizable();
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public synchronized void compose() {
 		if (meshVisualizable.isMeshOnOff()) {
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleEdgesList().size() == 0) {
@@ -121,79 +121,81 @@ public class EdgesComposer implements Composable {
 	public void display(GLAutoDrawable gl) {
 		if (this.edgeVisualizable.isOn()) {
 			Draw draw;
-			//g.setColor(Color.GREEN);
-			//g.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			// g.setColor(Color.GREEN);
+			// g.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND,
+			// BasicStroke.JOIN_ROUND));
 			ListIterator<Draw> sts = edgesDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.setColor(this.edgeVisualizable.getColor());
-				//((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
+				// ((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
 				draw.draw(gl.getGL());
 			}
 		}
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public String getLabel() {
 		return EdgesComposer.EDGES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return edgeVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setVisualizable(Visualizable visualizable) {
 		this.edgeVisualizable = (EdgeVisualizable) visualizable;
 
 	}
 
-
+	/**{@inheritDoc}*/
 	public boolean isOn() {
 		return false;
 	}
 
+	/**{@inheritDoc}*/
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
+	/**{@inheritDoc}*/
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
 	}
 
 }

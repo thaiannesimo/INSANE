@@ -41,50 +41,39 @@ import java.text.ParseException;
  */
 public class TransformJOGL {
 
-	/** The unit to represent X world coord. */
-	@SuppressWarnings("unused")
 	private double xUnit = 1;
-
-	/** The unit to represent Y world coord. */
-	@SuppressWarnings("unused")
 	private double yUnit = 1;
-
-	/**
-	 * The precison of the transformation. In number of zeros after coma.
-	 */
 	private int precision = 10;
-
 	private boolean distort = false;
-
 	private AffineTransform transform = new AffineTransform();
-
 	private AffineTransform inverse = new AffineTransform();
-
-	//private AffineTransform aux = new AffineTransform();
-
 	private Rectangle2D limits = new Rectangle2D.Double();
-
 	private Rectangle view = new Rectangle(0, 0, 800, 600);
-
 	private NumberFormat form;
 
-	// *****************************************************************************
-
-	/** Constructor method */
+	/**
+	 * The constructor of this class.
+	 */
 	public TransformJOGL() {
 		setUpFormat();
 	}
 
-	// *****************************************************************************
-
-	/** Constructor method */
+	
+	/**
+	 * The constructor of this class.
+	 * @param view the view.
+	 * @param limits the limits.
+	 */
 	public TransformJOGL(Rectangle view, Rectangle2D limits) {
 		setUpFormat();
 		setTransform(view, limits);
 	}
 
-	// *****************************************************************************
-
+	/**
+	 * Sets thre transform.
+	 * @param view the view.
+	 * @param limits the limits.
+	 */
 	public void setTransform(Rectangle view, Rectangle2D limits) {
 		this.view = view;
 		Rectangle2D.Double lim = (Rectangle2D.Double) limits.clone();
@@ -117,16 +106,22 @@ public class TransformJOGL {
 		this.limits = limits;
 	}
 
-	// *****************************************************************************
-
+	/**
+	 * The view point.
+	 * @param p the point.
+	 * @return the point.
+	 */
 	public Point toView(Point2D p) {
 		Point p2 = new Point();
 		p2 = (Point) inverse.transform(p, p2);
 		return p2;
 	}
 
-	// *****************************************************************************
-
+	/**
+	 * The world point.
+	 * @param p the view point.
+	 * @return the world point.
+	 */
 	public Point2D toWorld(Point p) {
 		Point2D p2 = new Point2D.Double();
 		p2 = transform.transform(p, p2);
@@ -138,63 +133,174 @@ public class TransformJOGL {
 		return p2;
 	}
 
-	// *****************************************************************************
-
-	public Rectangle2D getLimits() {
-		return limits;
-	}
-
-	// *****************************************************************************
-
-	public void setLimits(Rectangle2D rect) {
-		this.setTransform(view, rect);
-	}
-
-	// *****************************************************************************
-
-	public Rectangle getView() {
-		return view;
-	}
-
-	// *****************************************************************************
-
-	public void setView(Rectangle rect) {
-		this.setTransform(rect, limits);
-	}
-
-	// *****************************************************************************
-
-	public void setPrecision(int i) {
-		precision = i;
-		setUpFormat();
-	}
-
-	// *****************************************************************************
-
-	public int getPrecision() {
-		return precision;
-	}
-
-	// *****************************************************************************
-
-	/** Sets the number formater */
+	/**
+	 * Sets the number formater. 
+	 */
 	private void setUpFormat() {
 		form = NumberFormat.getNumberInstance();
 		form.setMaximumFractionDigits(precision);
 	}
 
-	//*****************************************************************************
 
-	public void setDistort(boolean dist) {
-		distort = dist;
-		this.setTransform(view, limits);
+	/**
+	 * Return the double.
+	 * @return the xUnit the double.
+	 */
+	public double getXUnit() {
+		return xUnit;
 	}
 
-	//*****************************************************************************
 
-	public boolean isDistortOn() {
+	/**
+	 * Set the double to unit.
+	 * @param unit the xUnit to set
+	 */
+	public void setXUnit(double unit) {
+		xUnit = unit;
+	}
+
+
+	/**
+	 * Return the double.
+	 * @return the yUnit the double.
+	 */
+	public double getYUnit() {
+		return yUnit;
+	}
+
+
+	/**
+	 * Set the double to unit.
+	 * @param unit the yUnit to set
+	 */
+	public void setYUnit(double unit) {
+		yUnit = unit;
+	}
+
+
+	/**
+	 * Return the int.
+	 * @return the precision the int.
+	 */
+	public int getPrecision() {
+		return precision;
+	}
+
+
+	/**
+	 * Set the int to precision.
+	 * @param precision the precision to set
+	 */
+	public void setPrecision(int precision) {
+		this.precision = precision;
+	}
+
+
+	/**
+	 * Return the boolean.
+	 * @return the distort the boolean.
+	 */
+	public boolean isDistort() {
 		return distort;
 	}
 
-	// *****************************************************************************
+
+	/**
+	 * Set the boolean to distort.
+	 * @param distort the distort to set
+	 */
+	public void setDistort(boolean distort) {
+		this.distort = distort;
+	}
+
+
+	/**
+	 * Return the AffineTransform.
+	 * @return the transform the AffineTransform.
+	 */
+	public AffineTransform getTransform() {
+		return transform;
+	}
+
+
+	/**
+	 * Set the AffineTransform to transform.
+	 * @param transform the transform to set
+	 */
+	public void setTransform(AffineTransform transform) {
+		this.transform = transform;
+	}
+
+
+	/**
+	 * Return the AffineTransform.
+	 * @return the inverse the AffineTransform.
+	 */
+	public AffineTransform getInverse() {
+		return inverse;
+	}
+
+
+	/**
+	 * Set the AffineTransform to inverse.
+	 * @param inverse the inverse to set
+	 */
+	public void setInverse(AffineTransform inverse) {
+		this.inverse = inverse;
+	}
+
+
+	/**
+	 * Return the Rectangle2D.
+	 * @return the limits the Rectangle2D.
+	 */
+	public Rectangle2D getLimits() {
+		return limits;
+	}
+
+
+	/**
+	 * Set the Rectangle2D to limits.
+	 * @param limits the limits to set
+	 */
+	public void setLimits(Rectangle2D limits) {
+		this.limits = limits;
+	}
+
+
+	/**
+	 * Return the Rectangle.
+	 * @return the view the Rectangle.
+	 */
+	public Rectangle getView() {
+		return view;
+	}
+
+
+	/**
+	 * Set the Rectangle to view.
+	 * @param view the view to set
+	 */
+	public void setView(Rectangle view) {
+		this.view = view;
+	}
+
+
+	/**
+	 * Return the NumberFormat.
+	 * @return the form the NumberFormat.
+	 */
+	public NumberFormat getForm() {
+		return form;
+	}
+
+
+	/**
+	 * Set the NumberFormat to form.
+	 * @param form the form to set
+	 */
+	public void setForm(NumberFormat form) {
+		this.form = form;
+	}
+	
 }

@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class PolarPlane extends MicromorphicPlane {
 
+	private static final long serialVersionUID = 1L;
+	
 	/**
 	 * Constructs a Polar Plane Analysis Model to Cosserat continuum.
 	 */

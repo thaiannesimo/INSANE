@@ -32,6 +32,8 @@ package br.ufmg.dees.insane.commons.view;
  */
 public abstract class InsaneInternalInterface extends InternalInterface {
 
+	private static final long serialVersionUID = 1L;
+
 	/** {@inheritDoc} */
 	public void updateOwner() {
 		super.updateOwner();

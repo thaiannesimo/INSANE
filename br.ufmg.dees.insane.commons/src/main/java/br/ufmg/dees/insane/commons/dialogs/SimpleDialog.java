@@ -50,6 +50,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public abstract class SimpleDialog extends JComponent implements ActionListener {
 	
+	private static final long serialVersionUID = 1L;
+	
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
 	private int command;

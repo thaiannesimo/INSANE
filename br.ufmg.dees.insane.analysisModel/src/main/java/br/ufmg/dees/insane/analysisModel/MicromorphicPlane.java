@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public abstract class MicromorphicPlane extends Micromorphic {
 
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * Constructs a Plane Analysis Model to Micromorphic continuum.
 	 */

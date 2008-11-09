@@ -1,62 +1,145 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.drawJOGL;
 
-
+import java.awt.Dimension;
+import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Shape;
 
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-
 /**
- * @author Samuel Silva Penna
- *
+ * @author Samuel Penna, Roque Pitangueira.
+ * @since September 2008
  */
 public class LineDraw extends Draw {
-    
+
+	private IPoint3d pi;
+	private IPoint3d pf;
+
+	/**
+	 * The constructor of this class.
+	 * @param pi the initial point.
+	 * @param pf the final point.
+	 */
+	public LineDraw(IPoint3d pi, IPoint3d pf) {
+		this.pi = pi;
+		this.pf = pf;
+	}
+
+	/** {@inheritDoc} */
+	public void draw(GL gl) {
+		gl.glPushMatrix();
+		gl.glBegin(GL.GL_LINES);
+		gl.glColor3f(1.0f, 1.0f, 0);
+		gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
+		gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
+		gl.glEnd();
+		gl.glFlush();
+		gl.glPopMatrix();
+	}
 	
-	IPoint3d pi;
-	IPoint3d pf;
-//*****************************************************************************
+	/** {@inheritDoc} */
+	public Rectangle getBounds() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
-    public LineDraw(IPoint3d pi,IPoint3d pf) {
-    	this.pi = pi;
-    	this.pf = pf;
-    }
-    
-//*****************************************************************************
+	/** {@inheritDoc} */
+	public Point getLocation() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
-  
-//*****************************************************************************
+	/** {@inheritDoc} */
+	public int getOrientation() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
 	
-    /**
-     * Draws in a given Graphics.
-     *
-     * @see   java.awt.Graphics
-     */
-    public void draw(GL gl) {
-    	gl.glPushMatrix();
-        gl.glBegin(GL.GL_LINES);
-        gl.glColor3f(1.0f,1.0f,0);
-        gl.glVertex3d(pi.getX(),pi.getY(),pi.getZ());
-        gl.glVertex3d(pf.getX(),pf.getY(),pf.getZ());
-        gl.glEnd();
-        gl.glFlush();
-        gl.glPopMatrix();
-    } 
-    
-//*****************************************************************************
+	/** {@inheritDoc} */
+	public Shape getRotatedBounds() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
-    /**
-     * Returns the draw bounds in device units.
-     *
-     * @return the draw bounds
-     */
-    public Rectangle getBounds() {
-        
-        
-        return new Rectangle();
-    }
+	/** {@inheritDoc} */
+	public Dimension getSize() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
-//*****************************************************************************
+	/** {@inheritDoc} */
+	public void setLocation(Point loc) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void setOrientation(int orient) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void setSize(Dimension dim) {
+		// TODO Auto-generated method stub
+	}
+
+	/**
+	 * Return the IPoint3d.
+	 * @return the pi the IPoint3d.
+	 */
+	public IPoint3d getPi() {
+		return pi;
+	}
+
+	/**
+	 * Set the IPoint3d to pi.
+	 * @param pi the pi to set
+	 */
+	public void setPi(IPoint3d pi) {
+		this.pi = pi;
+	}
+
+	/**
+	 * Return the IPoint3d.
+	 * @return the pf the IPoint3d.
+	 */
+	public IPoint3d getPf() {
+		return pf;
+	}
+
+	/**
+	 * Set the IPoint3d to pf.
+	 * @param pf the pf to set
+	 */
+	public void setPf(IPoint3d pf) {
+		this.pf = pf;
+	}
+
 }

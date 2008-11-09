@@ -84,7 +84,7 @@ public class FacesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public synchronized void compose() {
 		if (meshVisualizable.isMeshOnOff()) {
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
@@ -127,6 +127,7 @@ public class FacesComposer implements Composable {
 		}
 	}
 
+	/**{@inheritDoc}*/
 	public void display(GLAutoDrawable gl) {
 		if (meshVisualizable.isMeshOnOff()) {
 			facesDraw(gl);
@@ -135,10 +136,10 @@ public class FacesComposer implements Composable {
 
 	/**
 	 * The method draws the faces.
-	 * @param g the java graphics 2D.
+	 * @param gl the jogl drawable.
 	 */
 	private synchronized void facesDraw(GLAutoDrawable gl) {
-		Draw draw;
+		//Draw draw;
 		// Drawing the faces
 		ArrayList<Face> selectedFaces = new ArrayList<Face>();
 		ArrayList<Draw> selectedFacesDraw = new ArrayList<Draw>();
@@ -153,58 +154,59 @@ public class FacesComposer implements Composable {
 				// drawing the unselected faces
 				face.setColor(faceVisualizable.getColor());
 
-//				if (faceVisualizable.getFillType().equals("NONE")) {
-//					face.setFillType((byte) 1);
-//				}
-//				if (faceVisualizable.getFillType().equals("TRANSPARENT")) {
-//					face.setFillType((byte) 2);
-//					face.setIntensity(faceVisualizable.getIntensity());
-//				}
-//				if (faceVisualizable.getFillType().equals("OPAQUE")) {
-//					face.setFillType((byte) 3);
-//				}
+				// if (faceVisualizable.getFillType().equals("NONE")) {
+				// face.setFillType((byte) 1);
+				// }
+				// if (faceVisualizable.getFillType().equals("TRANSPARENT")) {
+				// face.setFillType((byte) 2);
+				// face.setIntensity(faceVisualizable.getIntensity());
+				// }
+				// if (faceVisualizable.getFillType().equals("OPAQUE")) {
+				// face.setFillType((byte) 3);
+				// }
 				face.draw(gl.getGL());
 			}
 		}
 
-//		// Drawing the selected faces
-//		if (this.view.getController().getSelection().size() != 0) {
-//			for (int k = 0; k < selectedFaces.size(); k++) {
-//				FaceDraw face = ((FaceDraw) selectedFacesDraw.get(k));
-//				face.setFillColor(faceVisualizable.getColor());
-//				if (faceVisualizable.getFillType().equals("NONE")) {
-//					face.setFillType((byte) 1);
-//				}
-//				if (faceVisualizable.getFillType().equals("TRANSPARENT")) {
-//					face.setFillType((byte) 2);
-//					face.setIntensity(faceVisualizable.getIntensity());
-//				}
-//				if (faceVisualizable.getFillType().equals("OPAQUE")) {
-//					face.setFillType((byte) 3);
-//				}
-//				face.draw(g);
-//			}
-//		}
+		// // Drawing the selected faces
+		// if (this.view.getController().getSelection().size() != 0) {
+		// for (int k = 0; k < selectedFaces.size(); k++) {
+		// FaceDraw face = ((FaceDraw) selectedFacesDraw.get(k));
+		// face.setFillColor(faceVisualizable.getColor());
+		// if (faceVisualizable.getFillType().equals("NONE")) {
+		// face.setFillType((byte) 1);
+		// }
+		// if (faceVisualizable.getFillType().equals("TRANSPARENT")) {
+		// face.setFillType((byte) 2);
+		// face.setIntensity(faceVisualizable.getIntensity());
+		// }
+		// if (faceVisualizable.getFillType().equals("OPAQUE")) {
+		// face.setFillType((byte) 3);
+		// }
+		// face.draw(g);
+		// }
+		// }
 
 		// drawing the faces labels
-//		if (this.faceVisualizable.isLabelOn()) {
-//			for (int k = 0; k < faces.size(); k++) {
-//				if (faceVisualizable.isLabelOn()) {
-//					Face face = faces.get(k);
-//					StringDraw label = new StringDraw();
-//					Point locT =  this.view.getDrawingAreaJOGL().getViewPoint(center(face)[0], center(face)[1]);
-//					label.setString(face.getId());
-//					label.setCentre(locT);
-//					label.setLocation(locT);
-//					label.setFontType(faceVisualizable.getLabelFontType());
-//					label.setFontSize(faceVisualizable.getLabelSize());
-//					label.setFontStyle(faceVisualizable.getLabelStyle());
-//					draw = label;
-//					g.setColor(faceVisualizable.getLabelColor());
-//					draw.draw(g);
-//				}
-//			}
-//		}
+		// if (this.faceVisualizable.isLabelOn()) {
+		// for (int k = 0; k < faces.size(); k++) {
+		// if (faceVisualizable.isLabelOn()) {
+		// Face face = faces.get(k);
+		// StringDraw label = new StringDraw();
+		// Point locT = this.view.getDrawingAreaJOGL().getViewPoint(center(face)[0],
+		// center(face)[1]);
+		// label.setString(face.getId());
+		// label.setCentre(locT);
+		// label.setLocation(locT);
+		// label.setFontType(faceVisualizable.getLabelFontType());
+		// label.setFontSize(faceVisualizable.getLabelSize());
+		// label.setFontStyle(faceVisualizable.getLabelStyle());
+		// draw = label;
+		// g.setColor(faceVisualizable.getLabelColor());
+		// draw.draw(g);
+		// }
+		// }
+		// }
 	}
 
 	/**
@@ -212,7 +214,7 @@ public class FacesComposer implements Composable {
 	 * @param f the face.
 	 * @return the coordinates.
 	 */
-	private double[] center(Face f) {
+	public double[] center(Face f) {
 		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 		verticesList = this.modelFemMesh.getVerticesFace(f);
 		double x = 0;
@@ -238,7 +240,7 @@ public class FacesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void select(Point p) {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		Draw draw;
@@ -267,26 +269,26 @@ public class FacesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public String getLabel() {
 		return FacesComposer.FACES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void deSelectAll() {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		ListIterator<Draw> pts = facesDraw.listIterator();
@@ -298,42 +300,47 @@ public class FacesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return faceVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setVisualizable(Visualizable visualizable) {
 		this.faceVisualizable = (FaceVisualizable) visualizable;
 	}
 
-	/**The method return the getSelectedFaces.
+	/**
+	 * The method return the getSelectedFaces.
 	 * @return the selectedFaces
 	 */
 	public LinkedList<Face> getSelectedFaces() {
 		return selectedFaces;
 	}
 
-	/**The method sets the LinkedList.
+	/**
+	 * The method sets the LinkedList.
 	 * @param selectedFaces the selectedFaces to set
 	 */
 	public void setSelectedFaces(LinkedList<Face> selectedFaces) {
 		this.selectedFaces = selectedFaces;
 	}
 
+	/**{@inheritDoc}*/
 	public boolean isOn() {
 		return false;
 	}
 
+	/**{@inheritDoc}*/
 	public void setIsOn(boolean arg0) {
-		
-	}
 
+	}
+	
+	/**{@inheritDoc}*/
 	public void unSelectAll() {
-		
+
 	}
 
 }

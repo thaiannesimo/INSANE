@@ -628,6 +628,12 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 	}
+
+	@Override
+	public Vertex computeBarycenter() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 	// ****************************************************************************
 

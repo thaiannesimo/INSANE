@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public abstract class KirchhoffPlate extends AnalysisModel {
 
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * Constructs a KirchhoffPlate AnalysisModel.
 	 */

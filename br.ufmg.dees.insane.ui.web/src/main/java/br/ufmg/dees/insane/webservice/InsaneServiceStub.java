@@ -7,6 +7,8 @@
         */
         package br.ufmg.dees.insane.webservice;
 
+import java.util.HashMap;
+
         
 
         /*
@@ -19,9 +21,9 @@
         protected org.apache.axis2.description.AxisOperation[] _operations;
 
         //hashmaps to keep the fault mapping
-        private java.util.HashMap faultExeptionNameMap = new java.util.HashMap();
-        private java.util.HashMap faultExeptionClassNameMap = new java.util.HashMap();
-        private java.util.HashMap faultMessageMap = new java.util.HashMap();
+        private HashMap faultExeptionNameMap = new HashMap();
+        private HashMap faultExeptionClassNameMap = new HashMap();
+        private HashMap faultMessageMap = new HashMap();
 
     
     private void populateAxisService() throws org.apache.axis2.AxisFault {

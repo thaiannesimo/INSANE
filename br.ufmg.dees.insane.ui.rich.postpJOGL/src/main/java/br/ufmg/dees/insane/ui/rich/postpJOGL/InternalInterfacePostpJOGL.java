@@ -75,9 +75,9 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetMoveMouseCommandJOGL;
 
 /**
- * @author Penna, Samuel
- * @since 29/05/2007
- *
+ * @author Samuel Penna, Roque Pitangueira
+ * @since 29/10/2008
+ * 
  */
 public class InternalInterfacePostpJOGL extends InsaneInternalInterface implements InternalFrameListener {
 
@@ -93,9 +93,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private StepPostp stepPostp;
 	private InternalInterfacePostpJOGL intFrame = this;
 	private NumberFormat numberFormat;
-	
+
 	private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
-	
+
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
 	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
@@ -254,16 +254,10 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 	private static JLabel angle = new JLabel("Angle:");
 	private String[] stepLabels;
-	
 
-	public String[] getStepLabels() {
-		return stepLabels;
-	}
-
-	public void setStepLabels(String[] stepLabels) {
-		this.stepLabels = stepLabels;
-	}
-
+	/**
+	 * The Constructor.
+	 */
 	public InternalInterfacePostpJOGL() {
 		try {
 			init();
@@ -273,8 +267,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	}
 
 	/**
-	 *  It's called by the constructor. <br>
-	 *  Sets Panels, components and provides a window listener.
+	 * It's called by the constructor. <br>
+	 * Sets Panels, components and provides a window listener.
+	 * @throws Exception exception.
 	 */
 	private void init() throws Exception {
 		setUpFormat();
@@ -307,73 +302,75 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		parser = new ParserHalfEdge(stepPostp);
 		this.halfEdgeModelList = parser.getHalfEdgeList();
 		if (this.halfEdgeModelList != null) {
-			((PostpJOGLController) ((PostpJOGLView)this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
+			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
 		}
-		((PostpJOGLController) ((PostpJOGLView)this.view).getControllerJOGL()).setIntFrame(this);
-		((PostpJOGLController) ((PostpJOGLView)this.view).getControllerJOGL()).setView(((PostpJOGLView)this.view));
-		((PostpJOGLController) ((PostpJOGLView)this.view).getControllerJOGL()).init();
+		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setIntFrame(this);
+		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setView(((PostpJOGLView) this.view));
+		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).init();
 		setDefault();
-		
-		//((PostpJOGLView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
-		//((PostpJOGLView)this.view).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(this));
-		//((PostpJOGLView)this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
-		//((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 
-		((PostpJOGLView)this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState)((PostpJOGLView)this.view).getViewStateJOGL()).getPrecision());
-		((PostpJOGLView)this.view).getDrawingAreaJOGL().setSnap(false);
-		((PostpJOGLView)this.view).getDrawingAreaJOGL().setGridColor(((PostpJOGLView)this.view).getViewStateJOGL().getGridColor());
-		((PostpJOGLView)this.view).getDrawingAreaJOGL().setGrid(false);
-		((PostpJOGLView)this.view).getDrawingAreaJOGL().setGridIncs(((PostpJOGLView)this.view).getViewStateJOGL().getGridXInc(), ((PostpJOGLView)this.view).getViewState().getGridYInc());
-		((PostpJOGLView)this.view).getDrawingAreaJOGL().setBackground(((PostpJOGLView)this.view).getViewStateJOGL().getBgcolor());
-		((PostpJOGLView)this.view).getControllerJOGL().compose();
-		//this.view.getController().fit();
+		// ((PostpJOGLView)this.view).getDrawingArea().setRightClickedCommand(new
+		// PopUpCommand(this));
+		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setClickedCommand(new
+		// SelectCommand(this));
+		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setWheelCommand(new
+		// ZoomWheelCommand(this));
+		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
+		// SetWheelMoveMouseCommand(this));
+
+	//	((PostpJOGLView) this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(false);
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setGridColor(((PostpJOGLView) this.view).getViewStateJOGL().getGridColor());
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setGridOn(false);
+		//((PostpJOGLView) this.view).getDrawingAreaJOGL().setGridIncs(((PostpJOGLView) this.view).getViewStateJOGL().getGridXInc(), ((PostpJOGLView) this.view).getViewState().getGridYInc());
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setBackground(((PostpJOGLView) this.view).getViewStateJOGL().getBgcolor());
+		((PostpJOGLView) this.view).getControllerJOGL().compose();
+		// this.view.getController().fit();
 		this.stepLabels = getStepLabels();
-		
-		
+
 		((IViewJOGL) this.view).getControllerJOGL().init();
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 
-		
 	}
-	
+
 	/**
 	 * The method sets the default visualizable.
 	 */
 	public void setDefault() {
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getMeshVisualizable().setIsOn(false);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getMeshVisualizable().setMeshOnOff(true);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getMeshVisualizable().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getMeshVisualizable().setMeshOnOff(true);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getFaceStateVisualizable().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getFaceStateVisualizable().setIsOn(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getEdgeStateVisualizable().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getEdgeStateVisualizable().setIsOn(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getVertexStateVisualizable().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getVertexStateVisualizable().setIsOn(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getRestraintsVisualizable().setIsOn(true);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getRestraintsStateVisualizable().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getRestraintsVisualizable().setIsOn(true);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getRestraintsStateVisualizable().setIsOn(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(false);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getNodalLoadVisualizable().setStateOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalLoadVisualizable().setStateOn(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getElementLoadVisualizable().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getElementLoadVisualizable().setIsOn(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getDegenerationVisualizable().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getDegenerationVisualizable().setIsOn(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getElementsPlotContoursViewState().setIsOn(false);
-		
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getDiagramViewState().setIsOn(false);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getDiagramViewState().setDiagramOnOff(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getElementsPlotContoursViewState().setIsOn(false);
 
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setIsOn(false);
-		((PostpJOGLViewState) ((PostpJOGLView)this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-	
-		}
-	
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getDiagramViewState().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getDiagramViewState().setDiagramOnOff(false);
+
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setIsOn(false);
+		((PostpJOGLViewState) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+
+	}
+
 	/**
 	 * The method set a stepModel.
 	 * @param stepPostp the step.
@@ -383,11 +380,11 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		parser = new ParserHalfEdge(this.stepPostp);
 		this.halfEdgeModelList = parser.getHalfEdgeList();
 		if (this.halfEdgeModelList != null) {
-			((PostpJOGLController) ((PostpJOGLView)this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
+			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
 		}
 		// ((PostpController) this.view.getController()).setIntFrame(this);
 		// ((PostpController) this.view.getController()).setView(this.view);
-		((PostpJOGLController) ((PostpJOGLView)this.view).getControllerJOGL()).init();
+		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).init();
 		// (this.view).getDrawingArea().setClickedCommand(new
 		// SelectCommand(this));
 		// (this.view).getDrawingArea().setRightClickedCommand(new
@@ -398,16 +395,17 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// SetWheelMoveMouseCommand(this));
 		// this.getView().getViewState().setDistort(false);
 		// this.getView().getDrawingArea().setDistort(false);
-		((PostpJOGLController) ((PostpJOGLView)this.view).getControllerJOGL()).compose();
-		((DrawingAreaJOGL) ((PostpJOGLView)this.view).getDrawingAreaJOGL()).display();
+		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).compose();
+		((DrawingAreaJOGL) ((PostpJOGLView) this.view).getDrawingAreaJOGL()).display();
 	}
-	
-	@Override
+
+	/** {@inheritDoc}*/
 	public int getModule() {
 		return InsaneConstants.MODULE_PROCESSOR;
 	}
 
-	/** Returns the properties.
+	/**
+	 * Returns the properties.
 	 *@return The properties.
 	 */
 	public InsaneProperties getProperties() {
@@ -416,12 +414,12 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
-//		InsaneInterface owner = (InsaneInterface) this.getOwner();
-//		owner.getItemSave().setCommand(saveFileCmd);
-//		owner.getItemSaveAs().setCommand(saveFileAsCmd);
-//		owner.getItemClose().setCommand(closeCmd);
+		// InsaneInterface owner = (InsaneInterface) this.getOwner();
+		// owner.getItemSave().setCommand(saveFileCmd);
+		// owner.getItemSaveAs().setCommand(saveFileAsCmd);
+		// owner.getItemClose().setCommand(closeCmd);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JMenu> getMenuList() {
@@ -434,19 +432,19 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuSettings.setMnemonic(KeyEvent.VK_S);
 
 		menuSettings.add(itemGenSettings);
-		//itemGenSettings.setCommand(genSettingsCmd);
+		// itemGenSettings.setCommand(genSettingsCmd);
 		itemGenSettings.setMnemonic(KeyEvent.VK_G);
 		itemGenSettings.removeListeners();
 		itemGenSettings.addActionListener(this);
 
 		menuSettings.add(itemLimitsSettings);
-		//itemLimitsSettings.setCommand(limitsSettingsCmd);
+		// itemLimitsSettings.setCommand(limitsSettingsCmd);
 		itemLimitsSettings.setMnemonic(KeyEvent.VK_S);
 		itemLimitsSettings.removeListeners();
 		itemLimitsSettings.addActionListener(this);
 
 		menuSettings.add(itemScaleColorsSettings);
-		//itemScaleColorsSettings.setCommand(scaleColorsSettingsCmd);
+		// itemScaleColorsSettings.setCommand(scaleColorsSettingsCmd);
 		itemScaleColorsSettings.setMnemonic(KeyEvent.VK_H);
 		itemScaleColorsSettings.removeListeners();
 		itemScaleColorsSettings.addActionListener(this);
@@ -454,19 +452,19 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuSettings.addSeparator();
 
 		menuSettings.add(itemFaceSettings);
-		//itemFaceSettings.setCommand(faceSettingsCmd);
+		// itemFaceSettings.setCommand(faceSettingsCmd);
 		itemFaceSettings.setMnemonic(KeyEvent.VK_F);
 		itemFaceSettings.removeListeners();
 		itemFaceSettings.addActionListener(this);
 
 		menuSettings.add(itemEdgesSettings);
-		//itemEdgesSettings.setCommand(edgeSettingsCmd);
+		// itemEdgesSettings.setCommand(edgeSettingsCmd);
 		itemEdgesSettings.setMnemonic(KeyEvent.VK_G);
 		itemEdgesSettings.removeListeners();
 		itemEdgesSettings.addActionListener(this);
 
 		menuSettings.add(itemVertexSettings);
-		//itemVertexSettings.setCommand(verticesSettingsCmd);
+		// itemVertexSettings.setCommand(verticesSettingsCmd);
 		itemVertexSettings.setMnemonic(KeyEvent.VK_G);
 		itemVertexSettings.removeListeners();
 		itemVertexSettings.addActionListener(this);
@@ -477,18 +475,18 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		menuResults.add(itemNodalPlotContours);
 		itemNodalPlotContours.setMnemonic(KeyEvent.VK_L);
-	//	itemNodalPlotContours.setCommand(nodalPlotContoursCmd);
+		// itemNodalPlotContours.setCommand(nodalPlotContoursCmd);
 		itemNodalPlotContours.removeListeners();
 		itemNodalPlotContours.addActionListener(this);
 
 		menuResults.add(itemNodalVector);
-		//itemNodalVector.setCommand(vectorsResultsNodalsCmd);
+		// itemNodalVector.setCommand(vectorsResultsNodalsCmd);
 		itemNodalVector.setMnemonic(KeyEvent.VK_I);
 		itemNodalVector.removeListeners();
 		itemNodalVector.addActionListener(this);
 
 		menuResults.add(itemNodalEigenvalues);
-	//	itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
+		// itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
 		itemNodalEigenvalues.setMnemonic(KeyEvent.VK_I);
 		itemNodalEigenvalues.removeListeners();
 		itemNodalEigenvalues.addActionListener(this);
@@ -496,25 +494,25 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuResults.addSeparator();
 
 		menuResults.add(itemElementsPlotContours);
-	//	itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
+		// itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
 		itemElementsPlotContours.setMnemonic(KeyEvent.VK_R);
 		itemElementsPlotContours.removeListeners();
 		itemElementsPlotContours.addActionListener(this);
 
 		menuResults.add(itemDiscontinuousElementsPlotContours);
-	//	itemDiscontinuousElementsPlotContours.setCommand(discontinuosElementsPlotContoursCmd);
+		// itemDiscontinuousElementsPlotContours.setCommand(discontinuosElementsPlotContoursCmd);
 		itemDiscontinuousElementsPlotContours.setMnemonic(KeyEvent.VK_R);
 		itemDiscontinuousElementsPlotContours.removeListeners();
 		itemDiscontinuousElementsPlotContours.addActionListener(this);
 
 		menuResults.add(itemElementEigenvalues);
-	//	itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
+		// itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
 		itemElementEigenvalues.setMnemonic(KeyEvent.VK_R);
 		itemElementEigenvalues.removeListeners();
 		itemElementEigenvalues.addActionListener(this);
 
 		menuResults.add(itemElementVector);
-	//	itemElementVector.setCommand(vectorsResultsElementssCmd);
+		// itemElementVector.setCommand(vectorsResultsElementssCmd);
 		itemElementVector.setMnemonic(KeyEvent.VK_R);
 		itemElementVector.removeListeners();
 		itemElementVector.addActionListener(this);
@@ -522,13 +520,13 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuResults.addSeparator();
 
 		menuResults.add(itemGraph);
-	//	itemGraph.setCommand(graphicCmd);
+		// itemGraph.setCommand(graphicCmd);
 		itemGraph.setMnemonic(KeyEvent.VK_G);
 		itemGraph.removeListeners();
 		itemGraph.addActionListener(this);
 
 		menuResults.add(itemMeshState);
-	//	itemMeshState.setCommand(meshStateListCmd);
+		// itemMeshState.setCommand(meshStateListCmd);
 		itemMeshState.setMnemonic(KeyEvent.VK_D);
 		itemMeshState.removeListeners();
 		itemMeshState.addActionListener(this);
@@ -538,19 +536,19 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuReport.setMnemonic(KeyEvent.VK_R);
 
 		menuReport.add(itemPNG);
-	//	itemPNG.setCommand(exportPNGCmd);
+		// itemPNG.setCommand(exportPNGCmd);
 		itemPNG.setMnemonic(KeyEvent.VK_J);
 		itemPNG.removeListeners();
 		itemPNG.addActionListener(this);
 
 		menuReport.add(itemJPEG);
-	//	itemJPEG.setCommand(exportJPEGCmd);
+		// itemJPEG.setCommand(exportJPEGCmd);
 		itemJPEG.setMnemonic(KeyEvent.VK_J);
 		itemJPEG.removeListeners();
 		itemJPEG.addActionListener(this);
 
 		menuReport.add(itemPS);
-	//	itemPS.setCommand(exportPSCmd);
+		// itemPS.setCommand(exportPSCmd);
 		itemPS.setMnemonic(KeyEvent.VK_P);
 		itemPS.removeListeners();
 		itemPS.addActionListener(this);
@@ -558,7 +556,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuReport.addSeparator();
 
 		menuReport.add(itemXML);
-	//	itemXML.setCommand(exportXMLCmd);
+		// itemXML.setCommand(exportXMLCmd);
 		itemXML.setMnemonic(KeyEvent.VK_X);
 		itemXML.removeListeners();
 		itemXML.addActionListener(this);
@@ -566,29 +564,29 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuReport.addSeparator();
 
 		menuReport.add(itemListData);
-	//	itemListData.setCommand(listDataCmd);
+		// itemListData.setCommand(listDataCmd);
 		itemListData.setMnemonic(KeyEvent.VK_D);
 		itemListData.removeListeners();
 		itemListData.addActionListener(this);
 
 		menuReport.add(itemInformation);
-	//	itemInformation.setCommand(informationCmd);
+		// itemInformation.setCommand(informationCmd);
 		itemInformation.setMnemonic(KeyEvent.VK_D);
 		itemInformation.removeListeners();
 		itemInformation.addActionListener(this);
 
-		//Menu window
+		// Menu window
 
 		menuWindow.removeAll();
 		menuWindow.setMnemonic(KeyEvent.VK_W);
 
 		menuWindow.add(itemCascade);
-	//	itemCascade.setCommand(cascadeViewCmd);
+		// itemCascade.setCommand(cascadeViewCmd);
 		itemCascade.addActionListener(this);
 		itemCascade.setMnemonic(KeyEvent.VK_C);
 
 		menuWindow.add(itemTile);
-	//	itemTile.setCommand(tileViewCmd);
+		// itemTile.setCommand(tileViewCmd);
 		itemTile.addActionListener(this);
 		itemTile.setMnemonic(KeyEvent.VK_T);
 
@@ -613,7 +611,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuView.setMnemonic(KeyEvent.VK_M);
 
 		menuView.add(itemModelsSelection);
-	//	itemModelsSelection.setCommand(modelSelectionCmd);
+		// itemModelsSelection.setCommand(modelSelectionCmd);
 		itemModelsSelection.setMnemonic(KeyEvent.VK_S);
 		itemModelsSelection.removeListeners();
 		itemModelsSelection.addActionListener(this);
@@ -621,7 +619,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuView.addSeparator();
 
 		menuView.add(itemDisplay);
-	//	itemDisplay.setCommand(displayCmd);
+		// itemDisplay.setCommand(displayCmd);
 		itemDisplay.setMnemonic(KeyEvent.VK_S);
 		itemDisplay.removeListeners();
 		itemDisplay.addActionListener(this);
@@ -631,49 +629,49 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuView.add(itemRedraw);
 		itemRedraw.setToolTipText("Redraw");
 		itemRedraw.setText("Redraw");
-	//	itemRedraw.setCommand(redrawCmd);
+		// itemRedraw.setCommand(redrawCmd);
 		itemRedraw.removeListeners();
 		itemRedraw.addActionListener(this);
 
 		menuView.add(itemWindow);
 		itemWindow.setToolTipText("Window");
 		itemWindow.setText("Window");
-	//	itemWindow.setCommand(zoomCmd);
+		// itemWindow.setCommand(zoomCmd);
 		itemWindow.removeListeners();
 		itemWindow.addActionListener(this);
 
 		menuView.add(itemZoomIn);
 		itemZoomIn.setToolTipText("In");
 		itemZoomIn.setText("In");
-	//	itemZoomIn.setCommand(zoomInCmd);
+		// itemZoomIn.setCommand(zoomInCmd);
 		itemZoomIn.removeListeners();
 		itemZoomIn.addActionListener(this);
 
 		menuView.add(itemZoomOut);
 		itemZoomOut.setToolTipText("Out");
 		itemZoomOut.setText("Out");
-	//	itemZoomOut.setCommand(zoomOutCmd);
+		// itemZoomOut.setCommand(zoomOutCmd);
 		itemZoomOut.removeListeners();
 		itemZoomOut.addActionListener(this);
 
 		menuView.add(itemAll);
 		itemAll.setToolTipText("All");
 		itemAll.setText("All");
-	//	itemAll.setCommand(zoomAllCmd);
+		// itemAll.setCommand(zoomAllCmd);
 		itemAll.removeListeners();
 		itemAll.addActionListener(this);
 
 		menuView.add(itemExtents);
 		itemExtents.setToolTipText("Extends");
 		itemExtents.setText("Extends");
-	//	itemExtents.setCommand(fitCmd);
+		// itemExtents.setCommand(fitCmd);
 		itemExtents.removeListeners();
 		itemExtents.addActionListener(this);
 
 		menuView.add(itemLastZoom);
 		itemLastZoom.setToolTipText("Last");
 		itemLastZoom.setText("Last");
-	//	itemLastZoom.setCommand(lastZoomCmd);
+		// itemLastZoom.setCommand(lastZoomCmd);
 		itemLastZoom.removeListeners();
 		itemLastZoom.addActionListener(this);
 
@@ -681,72 +679,72 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		menuView.add(itemShowSelection);
 		itemShowSelection.removeListeners();
-	//	itemShowSelection.setCommand(showSelectionCmd);
+		// itemShowSelection.setCommand(showSelectionCmd);
 		itemShowSelection.addActionListener(this);
 
 		menuView.add(itemHideSelection);
 		itemHideSelection.removeListeners();
-	//	itemHideSelection.setCommand(hideSelectionCmd);
+		// itemHideSelection.setCommand(hideSelectionCmd);
 		itemHideSelection.addActionListener(this);
 
 		menuView.add(itemShowAll);
 		itemShowAll.removeListeners();
-	//	itemShowAll.setCommand(showAllCmd);
+		// itemShowAll.setCommand(showAllCmd);
 		itemShowAll.addActionListener(this);
 
 		menuView.addSeparator();
 
 		menuView.add(itemProjectionXY);
 		itemProjectionXY.removeListeners();
-	//	itemProjectionXY.setCommand(setPlanXYCmd);
+		// itemProjectionXY.setCommand(setPlanXYCmd);
 		itemProjectionXY.addActionListener(this);
 
 		menuView.add(itemProjectionYZ);
 		itemProjectionYZ.removeListeners();
-	//	itemProjectionYZ.setCommand(setPlanYZCmd);
+		// itemProjectionYZ.setCommand(setPlanYZCmd);
 		itemProjectionYZ.addActionListener(this);
 
 		menuView.add(itemProjectionXZ);
 		itemProjectionXZ.removeListeners();
-	//	itemProjectionXZ.setCommand(setPlanXZCmd);
+		// itemProjectionXZ.setCommand(setPlanXZCmd);
 		itemProjectionXZ.addActionListener(this);
 
 		menuView.add(itemPerpectiveSE);
 		itemPerpectiveSE.removeListeners();
-	//	itemPerpectiveSE.setCommand(setPerspectiveSECmd);
+		// itemPerpectiveSE.setCommand(setPerspectiveSECmd);
 		itemPerpectiveSE.addActionListener(this);
 
 		menuView.add(itemPerpectiveSW);
 		itemPerpectiveSW.removeListeners();
-	//	itemPerpectiveSW.setCommand(setPerspectiveSWCmd);
+		// itemPerpectiveSW.setCommand(setPerspectiveSWCmd);
 		itemPerpectiveSW.addActionListener(this);
 
 		menuView.add(itemPerpective);
 		itemPerpective.removeListeners();
-	//	itemPerpective.setCommand(setPerspectiveCmd);
+		// itemPerpective.setCommand(setPerspectiveCmd);
 		itemPerpective.addActionListener(this);
 
 		menuView.addSeparator();
 
 		menuView.add(itemRotationX);
 		itemRotationX.removeListeners();
-	//	itemRotationX.setCommand(setRotationXCmd);
+		// itemRotationX.setCommand(setRotationXCmd);
 		itemRotationX.addActionListener(this);
 
 		menuView.add(itemRotationY);
 		itemRotationY.removeListeners();
-	//	itemRotationY.setCommand(setRotationYCmd);
+		// itemRotationY.setCommand(setRotationYCmd);
 		itemRotationY.addActionListener(this);
 
 		menuView.add(itemRotationZ);
 		itemRotationZ.removeListeners();
-	//	itemRotationZ.setCommand(setRotationZCmd);
+		// itemRotationZ.setCommand(setRotationZCmd);
 		itemRotationZ.addActionListener(this);
 
 		menuView.addSeparator();
 
 		menuView.add(itemMoveDialog);
-	//	itemMoveDialog.setCommand(moveCmd);
+		// itemMoveDialog.setCommand(moveCmd);
 		itemMoveDialog.setMnemonic(KeyEvent.VK_M);
 		itemMoveDialog.removeListeners();
 		itemMoveDialog.addActionListener(this);
@@ -754,13 +752,13 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuView.addSeparator();
 
 		menuView.add(itemViewLocalAxis);
-	//	itemViewLocalAxis.setCommand(viewLocalAxisCmd);
+		// itemViewLocalAxis.setCommand(viewLocalAxisCmd);
 		itemViewLocalAxis.setMnemonic(KeyEvent.VK_M);
 		itemViewLocalAxis.removeListeners();
 		itemViewLocalAxis.addActionListener(this);
 
 		menuView.add(itemViewGlobalAxis);
-	//	itemViewGlobalAxis.setCommand(viewGlobalAxisCmd);
+		// itemViewGlobalAxis.setCommand(viewGlobalAxisCmd);
 		itemViewGlobalAxis.setMnemonic(KeyEvent.VK_M);
 		itemViewGlobalAxis.removeListeners();
 		itemViewGlobalAxis.addActionListener(this);
@@ -781,21 +779,21 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		fileToolBar.add(open);
 		setDimensionButtons(open);
 		open.setToolTipText("Open Model");
-	//	open.setCommand(openCmd);
+		// open.setCommand(openCmd);
 		open.removeListeners();
 		open.addActionListener(this);
 
 		fileToolBar.add(save);
 		setDimensionButtons(save);
 		save.setToolTipText("Save Model");
-	//	save.setCommand(saveFileCmd);
+		// save.setCommand(saveFileCmd);
 		save.removeListeners();
 		save.addActionListener(this);
 
 		fileToolBar.add(saveAs);
 		setDimensionButtons(saveAs);
 		saveAs.setToolTipText("Save Model As");
-	//	saveAs.setCommand(saveFileAsCmd);
+		// saveAs.setCommand(saveFileAsCmd);
 		saveAs.removeListeners();
 		saveAs.addActionListener(this);
 
@@ -804,7 +802,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		fileToolBar.add(modelSelectionButton);
 		setDimensionButtons(modelSelectionButton);
 		modelSelectionButton.setToolTipText("Model Selection");
-	//	modelSelectionButton.setCommand(modelSelectionCmd);
+		// modelSelectionButton.setCommand(modelSelectionCmd);
 		modelSelectionButton.removeListeners();
 		modelSelectionButton.addActionListener(this);
 
@@ -815,42 +813,42 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		settingsToolBar.add(genSettingsBtn);
 		setDimensionButtons(genSettingsBtn);
 		genSettingsBtn.setToolTipText("General Settings");
-	//	genSettingsBtn.setCommand(genSettingsCmd);
+		// genSettingsBtn.setCommand(genSettingsCmd);
 		genSettingsBtn.removeListeners();
 		genSettingsBtn.addActionListener(this);
 
 		settingsToolBar.add(faceSettingsBtn);
 		setDimensionButtons(faceSettingsBtn);
 		faceSettingsBtn.setToolTipText("Face Settings");
-	//	faceSettingsBtn.setCommand(faceSettingsCmd);
+		// faceSettingsBtn.setCommand(faceSettingsCmd);
 		faceSettingsBtn.removeListeners();
 		faceSettingsBtn.addActionListener(this);
 
 		settingsToolBar.add(edgesSettingsBtn);
 		setDimensionButtons(edgesSettingsBtn);
 		edgesSettingsBtn.setToolTipText("Edges Settings");
-	//	edgesSettingsBtn.setCommand(edgeSettingsCmd);
+		// edgesSettingsBtn.setCommand(edgeSettingsCmd);
 		edgesSettingsBtn.removeListeners();
 		edgesSettingsBtn.addActionListener(this);
 
 		settingsToolBar.add(vertexSettingsBtn);
 		setDimensionButtons(vertexSettingsBtn);
 		vertexSettingsBtn.setToolTipText("Vertices Settings");
-	//	vertexSettingsBtn.setCommand(verticesSettingsCmd);
+		// vertexSettingsBtn.setCommand(verticesSettingsCmd);
 		vertexSettingsBtn.removeListeners();
 		vertexSettingsBtn.addActionListener(this);
 
 		settingsToolBar.add(scaleColorsSettingsBtn);
 		setDimensionButtons(scaleColorsSettingsBtn);
 		scaleColorsSettingsBtn.setToolTipText("Bounds Settings");
-	//	scaleColorsSettingsBtn.setCommand(scaleColorsSettingsCmd);
+		// scaleColorsSettingsBtn.setCommand(scaleColorsSettingsCmd);
 		scaleColorsSettingsBtn.removeListeners();
 		scaleColorsSettingsBtn.addActionListener(this);
 
 		settingsToolBar.add(limitsSettingsBtn);
 		setDimensionButtons(limitsSettingsBtn);
 		limitsSettingsBtn.setToolTipText("Drawing Area Settings");
-	//	limitsSettingsBtn.setCommand(limitsSettingsCmd);
+		// limitsSettingsBtn.setCommand(limitsSettingsCmd);
 		limitsSettingsBtn.removeListeners();
 		limitsSettingsBtn.addActionListener(this);
 
@@ -861,21 +859,21 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		resultsToolBar.add(nodalResultsButton);
 		setDimensionButtons(nodalResultsButton);
 		nodalResultsButton.setToolTipText("Nodal Results");
-	//	nodalResultsButton.setCommand(nodalPlotContoursCmd);
+		// nodalResultsButton.setCommand(nodalPlotContoursCmd);
 		nodalResultsButton.removeListeners();
 		nodalResultsButton.addActionListener(this);
 
 		resultsToolBar.add(nodalVectorButton);
 		setDimensionButtons(nodalVectorButton);
 		nodalVectorButton.setToolTipText("Nodal Vector Results");
-	//	nodalVectorButton.setCommand(vectorsResultsNodalsCmd);
+		// nodalVectorButton.setCommand(vectorsResultsNodalsCmd);
 		nodalVectorButton.removeListeners();
 		nodalVectorButton.addActionListener(this);
 
 		resultsToolBar.add(nodalTensorButton);
 		setDimensionButtons(nodalTensorButton);
 		nodalTensorButton.setToolTipText("Nodal Tensor Results");
-	//	nodalTensorButton.setCommand(eigevaluesNodalsCmd);
+		// nodalTensorButton.setCommand(eigevaluesNodalsCmd);
 		nodalTensorButton.removeListeners();
 		nodalTensorButton.addActionListener(this);
 
@@ -884,56 +882,56 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		resultsToolBar.add(elementsResultsButton);
 		setDimensionButtons(elementsResultsButton);
 		elementsResultsButton.setToolTipText("Element Results");
-	//	elementsResultsButton.setCommand(elementsPlotContoursCmd);
+		// elementsResultsButton.setCommand(elementsPlotContoursCmd);
 		elementsResultsButton.removeListeners();
 		elementsResultsButton.addActionListener(this);
 
 		resultsToolBar.add(elementsVectorButton);
 		setDimensionButtons(elementsVectorButton);
 		elementsVectorButton.setToolTipText("Element Results");
-	//	elementsVectorButton.setCommand(vectorsResultsElementssCmd);
+		// elementsVectorButton.setCommand(vectorsResultsElementssCmd);
 		elementsVectorButton.removeListeners();
 		elementsVectorButton.addActionListener(this);
 
 		resultsToolBar.add(elementsTensorButton);
 		setDimensionButtons(elementsTensorButton);
 		elementsTensorButton.setToolTipText("Element Results");
-	//	elementsTensorButton.setCommand(eigevaluesElementsCmd);
+		// elementsTensorButton.setCommand(eigevaluesElementsCmd);
 		elementsTensorButton.removeListeners();
 		elementsTensorButton.addActionListener(this);
 
 		resultsToolBar.add(elementsDiscontinuousResultsButton);
 		setDimensionButtons(elementsDiscontinuousResultsButton);
 		elementsDiscontinuousResultsButton.setToolTipText("Discontinuous Results");
-	//	elementsDiscontinuousResultsButton.setCommand(discontinuosElementsPlotContoursCmd);
+		// elementsDiscontinuousResultsButton.setCommand(discontinuosElementsPlotContoursCmd);
 		elementsDiscontinuousResultsButton.removeListeners();
 		elementsDiscontinuousResultsButton.addActionListener(this);
-		
+
 		resultsToolBar.add(diagramResultsButton);
 		setDimensionButtons(diagramResultsButton);
 		diagramResultsButton.setToolTipText("Discontinuous Results");
-	//	diagramResultsButton.setCommand(diagramCmd);
+		// diagramResultsButton.setCommand(diagramCmd);
 		diagramResultsButton.removeListeners();
 		diagramResultsButton.addActionListener(this);
 
 		resultsToolBar.add(meshStateButton);
 		setDimensionButtons(meshStateButton);
 		meshStateButton.setToolTipText("Mesh State");
-	//	meshStateButton.setCommand(meshStateListCmd);
+		// meshStateButton.setCommand(meshStateListCmd);
 		meshStateButton.removeListeners();
 		meshStateButton.addActionListener(this);
 
 		resultsToolBar.add(graphButton);
 		setDimensionButtons(graphButton);
 		graphButton.setToolTipText("Add graphic");
-	//	graphButton.setCommand(graphicCmd);
+		// graphButton.setCommand(graphicCmd);
 		graphButton.removeListeners();
 		graphButton.addActionListener(this);
 
 		resultsToolBar.add(infoButton);
 		setDimensionButtons(infoButton);
 		infoButton.setToolTipText("Information");
-	//	infoButton.setCommand(informationCmd);
+		// infoButton.setCommand(informationCmd);
 		infoButton.removeListeners();
 		infoButton.addActionListener(this);
 
@@ -948,14 +946,14 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		stepModeToolBar.add(previousStepButton);
 		setDimensionButtons(previousStepButton);
 		previousStepButton.setToolTipText("Backward");
-//		previousStepButton.setCommand(backwardStepCmd);
+		// previousStepButton.setCommand(backwardStepCmd);
 		previousStepButton.setMnemonic(KeyEvent.VK_B);
 		previousStepButton.removeListeners();
 		previousStepButton.addActionListener(this);
 
 		// currentStepField.setColumns(10);
 		currentStepField.setFormat(numberFormat);
-//		currentStepField.setValue(((PostpViewState) this.view.getViewState()).getCurrentStep());
+		// currentStepField.setValue(((PostpViewState) this.view.getViewState()).getCurrentStep());
 		currentStepField.setSize(40, 30);
 		currentStepField.setMinimumSize(new Dimension(40, 30));
 		currentStepField.setMaximumSize(new Dimension(40, 30));
@@ -971,7 +969,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		stepModeToolBar.add(nextStepButton);
 		setDimensionButtons(nextStepButton);
 		nextStepButton.setToolTipText("Next Step");
-//		nextStepButton.setCommand(forwardStepCmd);
+		// nextStepButton.setCommand(forwardStepCmd);
 		nextStepButton.setMnemonic(KeyEvent.VK_F);
 		nextStepButton.removeListeners();
 		nextStepButton.addActionListener(this);
@@ -981,7 +979,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		stepModeToolBar.add(goToStepButton);
 		setDimensionButtons(goToStepButton);
 		goToStepButton.setToolTipText("Set Step");
-//		goToStepButton.setCommand(setStepCmd);
+		// goToStepButton.setCommand(setStepCmd);
 		goToStepButton.removeListeners();
 		goToStepButton.addActionListener(this);
 
@@ -992,7 +990,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		setStepField.setEditable(false);
 		setStepField.setBackground(Color.WHITE);
 		setStepField.setAutoscrolls(true);
-		//setStepField.setModel(new DefaultComboBoxModel(stepLabels));
+		// setStepField.setModel(new DefaultComboBoxModel(stepLabels));
 		stepModeToolBar.add(setStepField);
 		setStepField.setToolTipText("Set Step");
 
@@ -1001,23 +999,23 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		stepModeToolBar.add(startButton);
 		setDimensionButtons(startButton);
 		startButton.setToolTipText("Start");
-//		startButton.setCommand(startAnimationStepCmd);
+		// startButton.setCommand(startAnimationStepCmd);
 		startButton.removeListeners();
 		startButton.addActionListener(this);
 
 		stepModeToolBar.add(stopButton);
 		setDimensionButtons(stopButton);
 		stopButton.setToolTipText("Stop");
-	//	stopButton.setCommand(stopAnimationStepCmd);
+		// stopButton.setCommand(stopAnimationStepCmd);
 		stopButton.removeListeners();
 		stopButton.addActionListener(this);
 
-		//		stepModeToolBar.add(triangulateButton);
-		//		setDimensionButtons(triangulateButton);
-		//		triangulateButton.setToolTipText("T");
-		//		triangulateButton.setCommand(triangulateCmd);
-		//		triangulateButton.removeListeners();
-		//		triangulateButton.addActionListener(this);
+		// stepModeToolBar.add(triangulateButton);
+		// setDimensionButtons(triangulateButton);
+		// triangulateButton.setToolTipText("T");
+		// triangulateButton.setCommand(triangulateCmd);
+		// triangulateButton.removeListeners();
+		// triangulateButton.addActionListener(this);
 
 		tbs.add(fileToolBar);
 		tbs.add(settingsToolBar);
@@ -1039,49 +1037,49 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		zoomToolBar.add(redraw);
 		setDimensionButtons(redraw);
 		redraw.setToolTipText("Redraw");
-//		redraw.setCommand(redrawCmd);
+		// redraw.setCommand(redrawCmd);
 		redraw.removeListeners();
 		redraw.addActionListener(this);
 
 		zoomToolBar.add(zoom);
 		setDimensionButtons(zoom);
 		zoom.setToolTipText("Zoom Window");
-//		zoom.setCommand(zoomCmd);
+		// zoom.setCommand(zoomCmd);
 		zoom.removeListeners();
 		zoom.addActionListener(this);
 
 		zoomToolBar.add(zoomIn);
 		setDimensionButtons(zoomIn);
 		zoomIn.setToolTipText("Zoom In");
-//		zoomIn.setCommand(zoomInCmd);
+		// zoomIn.setCommand(zoomInCmd);
 		zoomIn.removeListeners();
 		zoomIn.addActionListener(this);
 
 		zoomToolBar.add(zoomOut);
 		setDimensionButtons(zoomOut);
 		zoomOut.setToolTipText("Zoom Out");
-//		zoomOut.setCommand(zoomOutCmd);
+		// zoomOut.setCommand(zoomOutCmd);
 		zoomOut.removeListeners();
 		zoomOut.addActionListener(this);
 
 		zoomToolBar.add(zoomAll);
 		setDimensionButtons(zoomAll);
 		zoomAll.setToolTipText("Zoom All");
-//		zoomAll.setCommand(zoomAllCmd);
+		// zoomAll.setCommand(zoomAllCmd);
 		zoomAll.removeListeners();
 		zoomAll.addActionListener(this);
 
 		zoomToolBar.add(fit);
 		setDimensionButtons(fit);
 		fit.setToolTipText("Zoom Extents");
-//		fit.setCommand(fitCmd);
+		// fit.setCommand(fitCmd);
 		fit.removeListeners();
 		fit.addActionListener(this);
 
 		zoomToolBar.add(zoomPrevious);
 		setDimensionButtons(zoomPrevious);
 		zoomPrevious.setToolTipText("Zoom Last");
-//		zoomPrevious.setCommand(lastZoomCmd);
+		// zoomPrevious.setCommand(lastZoomCmd);
 		zoomPrevious.removeListeners();
 		zoomPrevious.addActionListener(this);
 
@@ -1092,42 +1090,42 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		viewToolBar.add(xyPlanButton);
 		setDimensionButtons(xyPlanButton);
 		xyPlanButton.setToolTipText("XY");
-//		xyPlanButton.setCommand(setPlanXYCmd);
+		// xyPlanButton.setCommand(setPlanXYCmd);
 		xyPlanButton.removeListeners();
 		xyPlanButton.addActionListener(this);
 
 		viewToolBar.add(yzPlanButton);
 		setDimensionButtons(yzPlanButton);
 		yzPlanButton.setToolTipText("YZ");
-//		yzPlanButton.setCommand(setPlanYZCmd);
+		// yzPlanButton.setCommand(setPlanYZCmd);
 		yzPlanButton.removeListeners();
 		yzPlanButton.addActionListener(this);
 
 		viewToolBar.add(xzPlanButton);
 		setDimensionButtons(xzPlanButton);
 		xzPlanButton.setToolTipText("XZ");
-//		xzPlanButton.setCommand(setPlanXZCmd);
+		// xzPlanButton.setCommand(setPlanXZCmd);
 		xzPlanButton.removeListeners();
 		xzPlanButton.addActionListener(this);
 
 		viewToolBar.add(isoSEButton);
 		setDimensionButtons(isoSEButton);
 		isoSEButton.setToolTipText("Perspective SE");
-//		isoSEButton.setCommand(setPerspectiveSECmd);
+		// isoSEButton.setCommand(setPerspectiveSECmd);
 		isoSEButton.removeListeners();
 		isoSEButton.addActionListener(this);
 
 		viewToolBar.add(isoSWButton);
 		setDimensionButtons(isoSWButton);
 		isoSWButton.setToolTipText("Perspective SW");
-//		isoSWButton.setCommand(setPerspectiveSWCmd);
+		// isoSWButton.setCommand(setPerspectiveSWCmd);
 		isoSWButton.removeListeners();
 		isoSWButton.addActionListener(this);
 
 		viewToolBar.add(perspectiveButton);
 		setDimensionButtons(perspectiveButton);
 		perspectiveButton.setToolTipText("Perspective");
-//		perspectiveButton.setCommand(setPerspectiveCmd);
+		// perspectiveButton.setCommand(setPerspectiveCmd);
 		perspectiveButton.removeListeners();
 		perspectiveButton.addActionListener(this);
 
@@ -1136,7 +1134,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		viewToolBar.add(angle);
 
 		setAngleStepField.setFormat(numberFormat);
-//		setAngleStepField.setValue(((PostpViewState) this.view.getViewState()).getAngleStep());
+		// setAngleStepField.setValue(((PostpViewState) this.view.getViewState()).getAngleStep());
 		setAngleStepField.setSize(30, 30);
 		setAngleStepField.setMinimumSize(new Dimension(30, 30));
 		setAngleStepField.setMaximumSize(new Dimension(30, 30));
@@ -1154,21 +1152,21 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		viewToolBar.add(xRotationButton);
 		setDimensionButtons(xRotationButton);
 		xRotationButton.setToolTipText("Rotation in X");
-//		xRotationButton.setCommand(setRotationXCmd);
+		// xRotationButton.setCommand(setRotationXCmd);
 		xRotationButton.removeListeners();
 		xRotationButton.addActionListener(this);
 
 		viewToolBar.add(yRotationButton);
 		setDimensionButtons(yRotationButton);
 		yRotationButton.setToolTipText("Rotation in Y");
-//		yRotationButton.setCommand(setRotationYCmd);
+		// yRotationButton.setCommand(setRotationYCmd);
 		yRotationButton.removeListeners();
 		yRotationButton.addActionListener(this);
 
 		viewToolBar.add(zRotationButton);
 		setDimensionButtons(zRotationButton);
 		zRotationButton.setToolTipText("Rotation in Z");
-//		zRotationButton.setCommand(setRotationZCmd);
+		// zRotationButton.setCommand(setRotationZCmd);
 		zRotationButton.removeListeners();
 		zRotationButton.addActionListener(this);
 
@@ -1179,21 +1177,21 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		mouseToolBar.add(scaleButton);
 		setDimensionButtons(scaleButton);
 		scaleButton.setToolTipText("Scale");
-//		scaleButton.setCommand(setScaleMouseCmd);
+		// scaleButton.setCommand(setScaleMouseCmd);
 		scaleButton.removeListeners();
 		scaleButton.addActionListener(this);
 
 		mouseToolBar.add(spinButton);
 		setDimensionButtons(spinButton);
 		spinButton.setToolTipText("Spin");
-//		spinButton.setCommand(setSpinMouseCmd);
+		// spinButton.setCommand(setSpinMouseCmd);
 		spinButton.removeListeners();
 		spinButton.addActionListener(this);
 
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
-//		rotationButton.setCommand(setRotationMouseCmd);
+		// rotationButton.setCommand(setRotationMouseCmd);
 		rotationButton.removeListeners();
 		rotationButton.addActionListener(this);
 
@@ -1222,35 +1220,35 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		selectToolBar.add(selectButton);
 		setDimensionButtons(selectButton);
 		selectButton.setToolTipText("Select");
-//		selectButton.setCommand(selectCmd);
+		// selectButton.setCommand(selectCmd);
 		selectButton.removeListeners();
 		selectButton.addActionListener(this);
 
 		selectToolBar.add(nodeSelectButton);
 		setDimensionButtons(nodeSelectButton);
 		nodeSelectButton.setToolTipText("Select Nodes");
-//		nodeSelectButton.setCommand(nodesSelectionCmd);
+		// nodeSelectButton.setCommand(nodesSelectionCmd);
 		nodeSelectButton.removeListeners();
 		nodeSelectButton.addActionListener(this);
 
 		selectToolBar.add(elementSelectButton);
 		setDimensionButtons(elementSelectButton);
 		elementSelectButton.setToolTipText("Select Elements");
-//		elementSelectButton.setCommand(elementsSelectionCmd);
+		// elementSelectButton.setCommand(elementsSelectionCmd);
 		elementSelectButton.removeListeners();
 		elementSelectButton.addActionListener(this);
 
 		selectToolBar.add(degenerationSelectButton);
 		setDimensionButtons(degenerationSelectButton);
 		degenerationSelectButton.setToolTipText("Select Degenerations");
-//		degenerationSelectButton.setCommand(gaussSelectionCmd);
+		// degenerationSelectButton.setCommand(gaussSelectionCmd);
 		degenerationSelectButton.removeListeners();
 		degenerationSelectButton.addActionListener(this);
 
 		selectToolBar.add(clearSelectionButton);
 		setDimensionButtons(clearSelectionButton);
 		clearSelectionButton.setToolTipText("Clear Selection");
-//		clearSelectionButton.setCommand(clearSelectionCmd);
+		// clearSelectionButton.setCommand(clearSelectionCmd);
 		clearSelectionButton.removeListeners();
 		clearSelectionButton.addActionListener(this);
 
@@ -1261,70 +1259,70 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		showToolBar.add(showNodesButton);
 		setDimensionButtons(showNodesButton);
 		showNodesButton.setToolTipText("Show Nodes");
-//		showNodesButton.setCommand(showNodesCmd);
+		// showNodesButton.setCommand(showNodesCmd);
 		showNodesButton.removeListeners();
 		showNodesButton.addActionListener(this);
 
 		showToolBar.add(showElementsButton);
 		setDimensionButtons(showElementsButton);
 		showElementsButton.setToolTipText("Show Elements");
-//		showElementsButton.setCommand(showElementsCmd);
+		// showElementsButton.setCommand(showElementsCmd);
 		showElementsButton.removeListeners();
 		showElementsButton.addActionListener(this);
 
 		showToolBar.add(showDegenerationsButton);
 		setDimensionButtons(showDegenerationsButton);
 		showDegenerationsButton.setToolTipText("Show Degenerations");
-//		showDegenerationsButton.setCommand(showDegenerationsCmd);
+		// showDegenerationsButton.setCommand(showDegenerationsCmd);
 		showDegenerationsButton.removeListeners();
 		showDegenerationsButton.addActionListener(this);
 
 		showToolBar.add(showMeshButton);
 		setDimensionButtons(showMeshButton);
 		showMeshButton.setToolTipText("Show Mesh");
-//		showMeshButton.setCommand(showMeshCmd);
+		// showMeshButton.setCommand(showMeshCmd);
 		showMeshButton.removeListeners();
 		showMeshButton.addActionListener(this);
 
 		showToolBar.add(showRestraintsButton);
 		setDimensionButtons(showRestraintsButton);
 		showRestraintsButton.setToolTipText("Show Restraints");
-//		showRestraintsButton.setCommand(showRestraintsCmd);
+		// showRestraintsButton.setCommand(showRestraintsCmd);
 		showRestraintsButton.removeListeners();
 		showRestraintsButton.addActionListener(this);
 
 		showToolBar.add(showNodalLoadsButton);
 		setDimensionButtons(showNodalLoadsButton);
 		showNodalLoadsButton.setToolTipText("Show Nodal Loads");
-//		showNodalLoadsButton.setCommand(showNodalLoadsCmd);
+		// showNodalLoadsButton.setCommand(showNodalLoadsCmd);
 		showNodalLoadsButton.removeListeners();
 		showNodalLoadsButton.addActionListener(this);
 
 		showToolBar.add(showElementLoadsButton);
 		setDimensionButtons(showElementLoadsButton);
 		showElementLoadsButton.setToolTipText("Show Loads");
-//		showElementLoadsButton.setCommand(showElementLoadsCmd);
+		// showElementLoadsButton.setCommand(showElementLoadsCmd);
 		showElementLoadsButton.removeListeners();
 		showElementLoadsButton.addActionListener(this);
 
 		showToolBar.add(showNodesLabelButton);
 		setDimensionButtons(showNodesLabelButton);
 		showNodesLabelButton.setToolTipText("Show Nodes Label");
-//		showNodesLabelButton.setCommand(showNodesLabelsCmd);
+		// showNodesLabelButton.setCommand(showNodesLabelsCmd);
 		showNodesLabelButton.removeListeners();
 		showNodesLabelButton.addActionListener(this);
 
 		showToolBar.add(showNodesCoordsButton);
 		setDimensionButtons(showNodesCoordsButton);
 		showNodesCoordsButton.setToolTipText("Show Nodes Coords");
-//		showNodesCoordsButton.setCommand(showNodesCoordsCmd);
+		// showNodesCoordsButton.setCommand(showNodesCoordsCmd);
 		showNodesCoordsButton.removeListeners();
 		showNodesCoordsButton.addActionListener(this);
 
 		showToolBar.add(showElementsLabelsButton);
 		setDimensionButtons(showElementsLabelsButton);
 		showElementsLabelsButton.setToolTipText("Show Elements Label");
-//		showElementsLabelsButton.setCommand(showElementsLabelsCmd);
+		// showElementsLabelsButton.setCommand(showElementsLabelsCmd);
 		showElementsLabelsButton.removeListeners();
 		showElementsLabelsButton.addActionListener(this);
 
@@ -1334,7 +1332,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// showAllButton.setBackground(Color.orange);
 		setDimensionButtons(showAllButton);
 		showAllButton.setToolTipText("Show All");
-//		showAllButton.setCommand(showAllCmd);
+		// showAllButton.setCommand(showAllCmd);
 		showAllButton.removeListeners();
 		showAllButton.addActionListener(this);
 
@@ -1342,7 +1340,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// showDefaultButton.setBackground(Color.orange);
 		setDimensionButtons(showDefaultButton);
 		showDefaultButton.setToolTipText("Show Default");
-//		showDefaultButton.setCommand(showDefaultCmd);
+		// showDefaultButton.setCommand(showDefaultCmd);
 		showDefaultButton.removeListeners();
 		showDefaultButton.addActionListener(this);
 
@@ -1352,7 +1350,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// showSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(showSelectionButton);
 		showSelectionButton.setToolTipText("Show Selection");
-//		showSelectionButton.setCommand(showSelectionCmd);
+		// showSelectionButton.setCommand(showSelectionCmd);
 		showSelectionButton.removeListeners();
 		showSelectionButton.addActionListener(this);
 
@@ -1360,7 +1358,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(showRestoreSelectionButton);
 		showRestoreSelectionButton.setToolTipText("Restore");
-//		showRestoreSelectionButton.setCommand(showRestoreSelectionCmd);
+		// showRestoreSelectionButton.setCommand(showRestoreSelectionCmd);
 		showRestoreSelectionButton.removeListeners();
 		showRestoreSelectionButton.addActionListener(this);
 
@@ -1368,7 +1366,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// hideSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(hideSelectionButton);
 		hideSelectionButton.setToolTipText("Hide Selection");
-//		hideSelectionButton.setCommand(hideSelectionCmd);
+		// hideSelectionButton.setCommand(hideSelectionCmd);
 		hideSelectionButton.removeListeners();
 		hideSelectionButton.addActionListener(this);
 
@@ -1381,12 +1379,12 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	/** {@inheritDoc} */
 	@Override
 	public void setInitialInterface() {
-		((PostpJOGLView)view).getDrawingAreaJOGL().repaint();
+		((PostpJOGLView) view).getDrawingAreaJOGL().repaint();
 		drawArea.removeAll();
-		drawArea.add(((PostpJOGLView)view).getDrawingAreaJOGL(), BorderLayout.CENTER);
-		((PostpJOGLView)view).getDrawingAreaJOGL().removeAllCommands();
-		((PostpJOGLView)view).getDrawingAreaJOGL().setCursor();
-		((PostpJOGLView)view).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(this));
+		drawArea.add(((PostpJOGLView) view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		((PostpJOGLView) view).getDrawingAreaJOGL().removeAllCommands();
+		((PostpJOGLView) view).getDrawingAreaJOGL().setCursor();
+		((PostpJOGLView) view).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(this));
 		drawArea.repaint();
 		drawArea.updateUI();
 		this.repaint();
@@ -1396,52 +1394,97 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	 * The method sets the Interface in use.
 	 */
 	public void setInterfaceCommands() {
-//		((ZoomCommand) this.zoomCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ZoomInCommand) this.zoomInCmd).setParent((InternalInterface) this.getOwner().getDesktop().getSelectedFrame());
-//		((ZoomOutCommand) this.zoomOutCmd).setParent((InternalInterface) this.getOwner().getDesktop().getSelectedFrame());
-//		((FitCommand) this.fitCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ZoomAllCommand) this.zoomAllCmd).setParent((InternalInterface) this.getOwner().getDesktop().getSelectedFrame());
-//		((LastZoomCommand) this.lastZoomCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((RedrawCommand) this.redrawCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//
-//		((SetPlanXYCommand) this.setPlanXYCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetPlanXZCommand) this.setPlanXZCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetPlanYZCommand) this.setPlanYZCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetPerspectiveSECommand) this.setPerspectiveSECmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetPerspectiveSWCommand) this.setPerspectiveSWCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetPerspectiveCommand) this.setPerspectiveCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetRotationXCommand) this.setRotationXCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetRotationYCommand) this.setRotationYCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetRotationZCommand) this.setRotationZCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//
-//		((StepForwardCommand) this.forwardStepCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((StepBackwardCommand) this.backwardStepCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SetStepCommand) this.setStepCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((AnimationStartStepCommand) this.startAnimationStepCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((AnimationStopStepCommand) this.stopAnimationStepCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//
-//		((SetSelectCommand) this.selectCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ElementsSelectionCommand) this.elementsSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((NodesSelectionCommand) this.nodesSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((GaussSelectionCommand) this.gaussSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((SelectClearCommand) this.clearSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//
-//		((ShowNodesCommand) this.showNodesCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowElementsCommand) this.showElementsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowDegenerationsCommand) this.showDegenerationsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowMeshCommand) this.showMeshCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowRestraintsCommand) this.showRestraintsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowNodalLoadsCommand) this.showNodalLoadsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowElementLoadsCommand) this.showElementLoadsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowNodesLabelsCommand) this.showNodesLabelsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowNodesCoordsCommand) this.showNodesCoordsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowElementsLabelsCommand) this.showElementsLabelsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowAllCommand) this.showAllCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowDefaultCommand) this.showDefaultCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowSelectionCommand) this.showSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((ShowRestoreSelectionCommand) this.showRestoreSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((RideSelectionCommand) this.hideSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-//		((DistortCommand) this.distortCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		// ((ZoomCommand) this.zoomCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ZoomInCommand) this.zoomInCmd).setParent((InternalInterface)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ZoomOutCommand) this.zoomOutCmd).setParent((InternalInterface)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((FitCommand) this.fitCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ZoomAllCommand) this.zoomAllCmd).setParent((InternalInterface)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((LastZoomCommand) this.lastZoomCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((RedrawCommand) this.redrawCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		//
+		// ((SetPlanXYCommand) this.setPlanXYCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetPlanXZCommand) this.setPlanXZCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetPlanYZCommand) this.setPlanYZCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetPerspectiveSECommand) this.setPerspectiveSECmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetPerspectiveSWCommand) this.setPerspectiveSWCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetPerspectiveCommand) this.setPerspectiveCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetRotationXCommand) this.setRotationXCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetRotationYCommand) this.setRotationYCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetRotationZCommand) this.setRotationZCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		//
+		// ((StepForwardCommand) this.forwardStepCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((StepBackwardCommand) this.backwardStepCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SetStepCommand) this.setStepCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((AnimationStartStepCommand)
+		// this.startAnimationStepCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((AnimationStopStepCommand) this.stopAnimationStepCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		//
+		// ((SetSelectCommand) this.selectCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ElementsSelectionCommand) this.elementsSelectionCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((NodesSelectionCommand) this.nodesSelectionCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((GaussSelectionCommand) this.gaussSelectionCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((SelectClearCommand) this.clearSelectionCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		//
+		// ((ShowNodesCommand) this.showNodesCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowElementsCommand) this.showElementsCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowDegenerationsCommand) this.showDegenerationsCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowMeshCommand) this.showMeshCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowRestraintsCommand) this.showRestraintsCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowNodalLoadsCommand) this.showNodalLoadsCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowElementLoadsCommand) this.showElementLoadsCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowNodesLabelsCommand) this.showNodesLabelsCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowNodesCoordsCommand) this.showNodesCoordsCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowElementsLabelsCommand)
+		// this.showElementsLabelsCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowAllCommand) this.showAllCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowDefaultCommand) this.showDefaultCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowSelectionCommand) this.showSelectionCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ShowRestoreSelectionCommand)
+		// this.showRestoreSelectionCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((RideSelectionCommand) this.hideSelectionCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((DistortCommand) this.distortCmd).setParent((InternalInterfacePostp)
+		// this.getOwner().getDesktop().getSelectedFrame());
 
 	}
 
@@ -1449,9 +1492,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	public void setAllLabels(Locale currentLoc) {
 		this.currentLocale = currentLoc;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", currentLocale);
-		
+
 		this.setTitle(bundle.getString("postProcessor") + ": " + postpModel.getLabel());
-		
+
 		// Menu View
 		menuView.setText(bundle.getString("uiMenuView"));
 		itemModelsSelection.setText(bundle.getString("uiItemModelSelection"));
@@ -1516,7 +1559,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		itemXML.setText(bundle.getString("uiItemXML"));
 		itemListData.setText(bundle.getString("uiItemListData"));
 
-		//Menu window
+		// Menu window
 		menuWindow.setText(bundle.getString("uiMenuWindow"));
 		itemCascade.setText(bundle.getString("uiItemCascade"));
 		itemTile.setText(bundle.getString("uiItemTile"));
@@ -1712,8 +1755,8 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 	/** Sets the AxisCheckBoxes of this Interface. */
 	public void setAxisCheckBoxes() {
-		itemViewGlobalAxis.setSelected(((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).isGlobalAxisOn());
-		itemViewLocalAxis.setSelected(((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).isLocalAxisOn());
+		itemViewGlobalAxis.setSelected(((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).isGlobalAxisOn());
+		itemViewLocalAxis.setSelected(((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).isLocalAxisOn());
 	}
 
 	/**
@@ -1779,61 +1822,61 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		intFrame.setAxisCheckBoxes();
 		Color c = new Color(238, 238, 238);
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getVertexVisualizable().isOn()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getVertexVisualizable().isOn()) {
 			InternalInterfacePostpJOGL.getShowNodesButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowNodesButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getFaceVisualizable().getFillType() == "TRANSPARENT") {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getFaceVisualizable().getFillType() == "TRANSPARENT") {
 			InternalInterfacePostpJOGL.getShowElementsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowElementsButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getDegenerationVisualizable().isOn()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getDegenerationVisualizable().isOn()) {
 			InternalInterfacePostpJOGL.getShowDegenerationsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowDegenerationsButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getMeshVisualizable().isMeshOnOff()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getMeshVisualizable().isMeshOnOff()) {
 			InternalInterfacePostpJOGL.getShowMeshButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowMeshButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getRestraintsVisualizable().isOn()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getRestraintsVisualizable().isOn()) {
 			InternalInterfacePostpJOGL.getShowRestraintsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowRestraintsButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getNodalLoadVisualizable().isOn()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getNodalLoadVisualizable().isOn()) {
 			InternalInterfacePostpJOGL.getShowNodalLoadsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowNodalLoadsButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getElementLoadVisualizable().isOn()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getElementLoadVisualizable().isOn()) {
 			InternalInterfacePostpJOGL.getShowElementLoadsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowElementLoadsButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getVertexVisualizable().isLabelOn()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getVertexVisualizable().isLabelOn()) {
 			InternalInterfacePostpJOGL.getShowNodesLabelButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowNodesLabelButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getVertexVisualizable().isCoordsOn()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getVertexVisualizable().isCoordsOn()) {
 			InternalInterfacePostpJOGL.getShowNodesCoordsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowNodesCoordsButton().setBackground(c);
 		}
 
-		if (((PostpJOGLViewState) ((PostpJOGLView)view).getViewStateJOGL()).getFaceVisualizable().isLabelOn()) {
+		if (((PostpJOGLViewState) ((PostpJOGLView) view).getViewStateJOGL()).getFaceVisualizable().isLabelOn()) {
 			InternalInterfacePostpJOGL.getShowElementsLabelsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostpJOGL.getShowElementsLabelsButton().setBackground(c);
@@ -2212,7 +2255,19 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	public static void setShowMeshButton(CmdButton showMeshButton) {
 		InternalInterfacePostpJOGL.showMeshButton = showMeshButton;
 	}
-
 	
+	/**
+	 * @return the step labels.
+	 */
+	public String[] getStepLabels() {
+		return stepLabels;
+	}
+
+	/**
+	 * @param stepLabels labels.
+	 */
+	public void setStepLabels(String[] stepLabels) {
+		this.stepLabels = stepLabels;
+	}
 
 } // end of this class

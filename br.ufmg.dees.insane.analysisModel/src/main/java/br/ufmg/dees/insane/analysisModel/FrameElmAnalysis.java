@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
  */
 public abstract class FrameElmAnalysis extends AnalysisModel implements Serializable {
 
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * Returns the local stiffness matrix for the type of FrameAnalysisModel.
 	 * @param properties The properties array for the element.

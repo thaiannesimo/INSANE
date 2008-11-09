@@ -57,9 +57,9 @@ public class SetRelasedMouseCommand implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setReleasedCommand(cmd);
-		((PostpJOGLView)intFrame.getView()).getControllerJOGL().compose();
-		((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().display();
+		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().setReleasedCommand(cmd);
+		((PostpJOGLView) intFrame.getView()).getControllerJOGL().compose();
+		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/** Impossible to undo - not implemented. */

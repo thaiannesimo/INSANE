@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.drawingAreaJOGL.controller;
 
 import java.awt.Point;
@@ -7,30 +32,53 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+/**
+ * An auxiliar interface for the controller classes of the insane system.
+ * @author Penna, Samuel & Pitanguiera, Roque
+ * @since October 2008
+ */
 public interface Composable {
 
-    /**
-     * 
-     */
-    public void compose();
+	/**
+	 * Composes a set of draws representing part of the graphical insane system.
+	 */
+	public void compose();
 
-    public String getLabel();
+	/**
+	 * @return The compose label
+	 */
+	public String getLabel();
 
-    public void display(GLAutoDrawable drawable);
+	/**
+	 * Draws the draw set into the java opengl graphics.
+	 * @param drawable The JOGL Graphics
+	 */
+	public void display(GLAutoDrawable drawable);
 
-    public void select(Point p);
+	/**
+	 * Selects the draws that contains a given point.
+	 * @param p The given point
+	 */
+	public void select(Point p);
 
-    public void selectAll();
-    
-    public void unSelectAll();
+	/**
+	 * Selects all the draw objects of the compose.
+	 */
+	public void selectAll();
 
-    public boolean contains(IPoint3d p3d);
+	/**
+	 * Deselects all the draw objects of the compose.
+	 */
+	public void deSelectAll();
 
-    public boolean isOn();
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p3d The given point
+	 * @return true if contains and false if else
+	 */
+	public boolean contains(IPoint3d p3d);
 
-    public void setIsOn(boolean isOn);
-    
-    /**
+	/**
 	 * Sets the view characteristics of the compose.
 	 * @param visualizable A object representing the view characteristic of the compose
 	 */
@@ -42,4 +90,20 @@ public interface Composable {
 	 */
 	public Visualizable getVisualizable();
 
+	/**
+	 * Unselect all objects.
+	 */
+	public void unSelectAll();
+
+	/**
+	 * @return true or false.
+	 */
+	public boolean isOn();
+
+	/**
+	 * @param isOn set if the composable is on or off.
+	 */
+	public void setIsOn(boolean isOn);
+
 }
+

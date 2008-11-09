@@ -43,8 +43,8 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its "execute" opens a stored model calling a file chooser
- * to get the file.
+ * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
+ * "execute" opens a stored model calling a file chooser to get the file.
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
  * @since 19/10/2008
  * @see gui.command.Command
@@ -112,7 +112,7 @@ public class OpenResultsCommand implements Command {
 				intFrame.getView().setViewState(file.getViewState());
 				owner.addInternalFrame(intFrame);
 				intFrame.toFront();
-				((PostpJOGLView)intFrame.getView()).getControllerJOGL().fit();
+				((PostpJOGLView) intFrame.getView()).getControllerJOGL().fit();
 
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -130,18 +130,18 @@ public class OpenResultsCommand implements Command {
 				intFrame.getView().getController().fit();
 			}
 
-		} 
-//		else if (objAux instanceof FileSave) {
-//			PlotModel xyPlot = ((FileSave) objAux).getModel();
-//			XYPlotViewState state = ((FileSave) objAux).getState();
-//			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
-//			intFrame.validate();
-//			intFrame.setModel(xyPlot);
-//			intFrame.getView().setViewState(state);
-//			owner.addInternalFrame(intFrame);
-//			intFrame.toFront();
-//			intFrame.getView().getController().fit();
-//		}
+		}
+		// else if (objAux instanceof FileSave) {
+		// PlotModel xyPlot = ((FileSave) objAux).getModel();
+		// XYPlotViewState state = ((FileSave) objAux).getState();
+		// InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
+		// intFrame.validate();
+		// intFrame.setModel(xyPlot);
+		// intFrame.getView().setViewState(state);
+		// owner.addInternalFrame(intFrame);
+		// intFrame.toFront();
+		// intFrame.getView().getController().fit();
+		// }
 	}
 
 	/**

@@ -51,9 +51,9 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public abstract class EnhancedDialog extends JDialog {
 
-
+	private static final long serialVersionUID = 1L;
+	
 	private KeyHandler keyHandler;
-
 	
 	/** 
 	 * Creates new EnhancedDialog.

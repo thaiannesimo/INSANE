@@ -30,7 +30,7 @@ import java.io.Serializable;
 /**
  * A class representing the visualization properties.
  * 
- * @author Samuel Penna, Roque Pitangueira & Fernandez, Luiz
+ * @author Samuel Penna, Roque Pitangueira
  * @since October 2007
  */
 public class RestraintsStateVisualizable extends RestraintsVisualizable implements Visualizable, Serializable {

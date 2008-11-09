@@ -170,4 +170,9 @@ public class DiscretizationComposer implements Composable {
 		this.discreteCrossSection = discreteCrossSection;
 	}
 
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

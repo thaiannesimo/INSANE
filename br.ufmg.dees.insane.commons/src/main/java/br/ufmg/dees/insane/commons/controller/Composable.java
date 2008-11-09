@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * An auxiliar interface for the controller classes of the insane system.
- * @author Fernandez, Luiz Henrrique & Penna, Samuel & Pitanguiera, Roque
+ * @author Penna, Samuel & Pitanguiera, Roque
  * @since 12/07/07
  */
 public interface Composable {

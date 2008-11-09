@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D.Double;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -36,6 +37,7 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
@@ -82,12 +84,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 			}
 		}
 
-	}
-
-	@Override
-	public boolean contains(Point2D po) {
-		// TODO Auto-generated method stub
-		return false;
 	}
 
 	@Override
@@ -198,12 +194,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 	}
 
-	@Override
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
-	}
-
 	/**
 	 * @return the view
 	 */
@@ -288,6 +278,18 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	 */
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
+	}
+
+	@Override
+	public Vertex computeBarycenter() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected Double findMinMax() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

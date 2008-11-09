@@ -34,9 +34,7 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 public abstract class IView {
 
 	private DrawingArea da;
-
 	private ViewState vs;
-
 	private Controller controller;
 
 	/**

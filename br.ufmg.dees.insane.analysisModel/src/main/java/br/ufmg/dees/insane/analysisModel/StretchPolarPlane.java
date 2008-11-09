@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class StretchPolarPlane extends MicromorphicPlane {
 
+	private static final long serialVersionUID = 1L;
+	
 	/**
 	 * Constructs a Stretch Plane Analysis Model to continuum with microstretch.
 	 */

@@ -26,7 +26,10 @@
 package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Shape;
 import java.util.LinkedList;
 
 import javax.media.opengl.GL;
@@ -43,20 +46,25 @@ public class FaceDraw extends Draw {
 	private LinkedList<Vertex> vertexList;
 	private Color color = new Color(255, 255, 0);
 
-	public FaceDraw( LinkedList<Vertex> vertexList) {
+	/**
+	 * The constructor of this class.
+	 * @param vertexList the face vertices.
+	 */
+	public FaceDraw(LinkedList<Vertex> vertexList) {
 		this.vertexList = vertexList;
 	}
 
+	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		float[] colors = new float[3];
 		color.getRGBColorComponents(colors);
-		
+
 		gl.glBegin(GL.GL_POLYGON);
-		gl.glColor3f(colors[0], colors[1],colors[2]);
-			for (int i = 0; i < vertexList.size(); i++) {
-				IPoint3d p = ((Vertex)vertexList.get(i)).getCoords();
-				gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-			}
+		gl.glColor3f(colors[0], colors[1], colors[2]);
+		for (int i = 0; i < vertexList.size(); i++) {
+			IPoint3d p = ((Vertex) vertexList.get(i)).getCoords();
+			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+		}
 		gl.glEnd();
 		gl.glFlush();
 	}
@@ -71,16 +79,16 @@ public class FaceDraw extends Draw {
 	}
 
 	/**
-	 * @return the vertexList
+	 * @return the vertexList.
 	 */
-	public  LinkedList<Vertex> getVertexList() {
+	public LinkedList<Vertex> getVertexList() {
 		return vertexList;
 	}
 
 	/**
-	 * @param vertexList the vertexList to set
+	 * @param vertexList the vertexList to set.
 	 */
-	public void setVertexList( LinkedList<Vertex> vertexList) {
+	public void setVertexList(LinkedList<Vertex> vertexList) {
 		this.vertexList = vertexList;
 	}
 
@@ -96,5 +104,44 @@ public class FaceDraw extends Draw {
 	 */
 	public void setColor(Color color) {
 		this.color = color;
+	}
+
+	/** {@inheritDoc} */
+	public Point getLocation() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public int getOrientation() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+	
+	/** {@inheritDoc} */
+	public Shape getRotatedBounds() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public Dimension getSize() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public void setLocation(Point loc) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void setOrientation(int orient) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void setSize(Dimension dim) {
+		// TODO Auto-generated method stub
 	}
 }

@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -126,13 +127,6 @@ public class CrossSectionController extends ControllerJOGL {
 		}
 
 	} //end of compose
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean contains(Point2D arg0) {
-		// TODO Auto-generated method stub
-		return false;
-	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -351,13 +345,6 @@ public class CrossSectionController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public void setView(IViewJOGL view) {
 		this.view = (CrossSectionView) view;
 	}
@@ -409,5 +396,11 @@ public class CrossSectionController extends ControllerJOGL {
 	 */
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
+	}
+
+	@Override
+	public Vertex computeBarycenter() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 }

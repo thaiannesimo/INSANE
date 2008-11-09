@@ -8,7 +8,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 public class DiscreteKirchhoffPlate extends KirchhoffPlate {
 
-	
+	private static final long serialVersionUID = 1L;
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {

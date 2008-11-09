@@ -26,7 +26,10 @@
 package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.Shape;
 import java.util.ArrayList;
 
 import javax.media.opengl.GL;
@@ -34,71 +37,96 @@ import javax.media.opengl.GL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Débora Cordeiro
- * @since  2008
+ * @author Debora Cordeiro
+ * @since 2008
  */
-public class PolygonDraw extends Draw{
-	
-    
-	ArrayList<IPoint3d> pointsList;
-	
-	Color colorL = new Color(255, 255, 0);
-	Color colorB = new Color(255, 0, 0);
-	
-    public PolygonDraw(ArrayList<IPoint3d> pointsList) {
-    	this.pointsList = pointsList;
-    	
-    }
- 
-    public void draw(GL gl) {
-    	gl.glPushMatrix();
-    	gl.glPointSize(5);
-    	
-    	
-        gl.glBegin(GL.GL_POLYGON);
-    	
-         
-    
-        float[] colorsB = new float[3];
-        colorB.getRGBColorComponents(colorsB);
-        gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-         
-        for (int i = 0; i < pointsList.size(); i++) {
-         	gl.glVertex3d(pointsList.get(i).getX(),pointsList.get(i).getY(),pointsList.get(i).getZ());	
- 		}
-                
-        gl.glEnd();
-        
-        gl.glBegin(GL.GL_LINE_LOOP);
-        
-        
-        float[] colorsL = new float[3];
-        colorL.getRGBColorComponents(colorsL);
-        gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
-        
-        for (int i = 0; i < pointsList.size(); i++) {
-        	gl.glVertex3d(pointsList.get(i).getX(),pointsList.get(i).getY(),pointsList.get(i).getZ());	
-		}
-               
-        gl.glEnd();
-        
-    	    
-        
-        gl.glFlush();
-        gl.glPopMatrix();
-    } 
-    
-	
-    /**
-     * Returns the draw bounds in device units.
-     *
-     * @return the draw bounds
-     */
-    public Rectangle getBounds() {
-                
-        return new Rectangle();
-    }
+public class PolygonDraw extends Draw {
 
+	private ArrayList<IPoint3d> pointsList;
+	private Color colorL = new Color(255, 255, 0);
+	private Color colorB = new Color(255, 0, 0);
+
+	/**
+	 * The constructor of this class.
+	 * @param pointsList the list of points.
+	 */
+	public PolygonDraw(ArrayList<IPoint3d> pointsList) {
+		this.pointsList = pointsList;
+
+	}
+	
+	/** {@inheritDoc} */
+	public void draw(GL gl) {
+		gl.glPushMatrix();
+		gl.glPointSize(5);
+
+		gl.glBegin(GL.GL_POLYGON);
+		float[] colorsB = new float[3];
+		colorB.getRGBColorComponents(colorsB);
+		gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+		for (int i = 0; i < pointsList.size(); i++) {
+			gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
+		}
+		gl.glEnd();
+
+		gl.glBegin(GL.GL_LINE_LOOP);
+		float[] colorsL = new float[3];
+		colorL.getRGBColorComponents(colorsL);
+		gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
+		for (int i = 0; i < pointsList.size(); i++) {
+			gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
+		}
+		gl.glEnd();
+
+		gl.glFlush();
+		gl.glPopMatrix();
+	}
+	
+	/** {@inheritDoc} */
+	public Rectangle getBounds() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public Point getLocation() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public int getOrientation() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+	
+	/** {@inheritDoc} */
+	public Shape getRotatedBounds() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public Dimension getSize() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public void setLocation(Point loc) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void setOrientation(int orient) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void setSize(Dimension dim) {
+		// TODO Auto-generated method stub
+	}
+	
 	/**
 	 * @return the colorL
 	 */
@@ -126,4 +154,21 @@ public class PolygonDraw extends Draw{
 	public void setColorB(Color colorB) {
 		this.colorB = colorB;
 	}
+
+	/**
+	 * Return the ArrayList.
+	 * @return the pointsList the ArrayList.
+	 */
+	public ArrayList<IPoint3d> getPointsList() {
+		return pointsList;
+	}
+
+	/**
+	 * Set the ArrayList to pointsList.
+	 * @param pointsList the pointsList to set
+	 */
+	public void setPointsList(ArrayList<IPoint3d> pointsList) {
+		this.pointsList = pointsList;
+	}
+	
 }

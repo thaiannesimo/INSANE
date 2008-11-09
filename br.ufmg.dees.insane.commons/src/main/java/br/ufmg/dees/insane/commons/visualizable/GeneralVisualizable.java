@@ -35,7 +35,6 @@ import java.util.ArrayList;
  * 
  * @author Samuel Penna, Roque Pitangueira & Fernandez, Luiz.
  * @since October 2007
- * @version 03/10/2007 (RLF)
  */
 public class GeneralVisualizable implements Visualizable, Serializable {
 

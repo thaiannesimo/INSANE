@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class Micromorphic extends AnalysisModel {
 
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * Constructs a Plane Analysis Model to Micromorphic continuum.
 	 */

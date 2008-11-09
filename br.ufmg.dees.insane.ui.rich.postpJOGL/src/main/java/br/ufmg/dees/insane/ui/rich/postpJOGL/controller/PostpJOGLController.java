@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
 import java.awt.Point;
 import java.awt.geom.Point2D;
-import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -99,10 +98,17 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	private NumberFormat numberFormat;
 
+	/**
+	 * The Default Constructor.
+	 */
 	public PostpJOGLController() {
 		setUpFormat();
 	}
 
+	/**
+	 * The constructor of this class.
+	 * @param vs The view of this class.
+	 */
 	public PostpJOGLController(PostpJOGLView vs) {
 		this.view = vs;
 		setUpFormat();
@@ -169,6 +175,9 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	}
 
+	/**
+	 * 
+	 */
 	public void setModel() {
 
 	}
@@ -179,14 +188,6 @@ public class PostpJOGLController extends ControllerJOGL {
 		return this.view;
 	}
 
-	/**
-	 * The method get LearnView
-	 * @param newView a new LearnView
-	 */
-	public void setView(PostpJOGLView newView) {
-		this.view = newView;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public void add(Object arg0) {
@@ -194,6 +195,9 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	}
 
+	/**
+	 * Set up the format.
+	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(10);
@@ -211,14 +215,7 @@ public class PostpJOGLController extends ControllerJOGL {
 			}
 		}
 
-	}// end of compose
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean contains(Point2D arg0) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+	} 
 
 	/** {@inheritDoc} */
 	@Override
@@ -298,88 +295,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
-		// double maxX = calculeMaxX(model.getPointList());
-		// double minX = calculeMinX(model.getPointList());
-		// double maxY = calculeMaxY(model.getPointList());
-		// double minY = calculeMinY(model.getPointList());
-		//		
-		// //sets the appropriate scale
-		// double limX = Math.abs(maxX - minX);
-		// double limY = Math.abs(maxY - minY);
-		// double limZ = 50;
-		// double oX = maxX - limX / 2;
-		// double oY = maxX - limY / 2;
-		// double oZ = 0.0;
-		//		
-		// System.out.println("limX: " + limX + " limY: " + limY);
-		// System.out.println("maxX: " + maxX + " maxY: " + maxY);
-		// System.out.println("minX: " + minX + " minY:" + minY);
-		// System.out.println("ox: " + oX + " oy: " + oY);
-		//		
-		// this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		// //this.view.getViewStateJOGL().setLimits(minX, minY, oZ, limX, limY, limZ);
-		// this.view.getViewStateJOGL().setLimitsHasChanged(true);
-	}
-
-	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
-		double maxX = pointList.get(0).getX();
-		for (int i = 0; i < pointList.size(); i++) {
-
-			if (pointList.get(i).getX() >= maxX) {
-
-				maxX = pointList.get(i).getX();
-
-			} // end of if
-		} // end of for
-		System.out.println("maxX:" + maxX);
-		return maxX;
-	} // end of cauculeMaxX
-
-	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
-		double maxY = pointList.get(0).getY();
-		for (int i = 0; i < pointList.size(); i++) {
-
-			if (pointList.get(i).getY() >= maxY) {
-
-				maxY = pointList.get(i).getY();
-
-			} // end of if
-		} // end of for
-		System.out.println("maxY:" + maxY);
-		return maxY;
-	} // end of cauculeMaxY
-
-	public double calculeMinX(ArrayList<IPoint3d> pointList) {
-		double minX = pointList.get(0).getX();
-		for (int i = 0; i < pointList.size(); i++) {
-
-			if (pointList.get(i).getX() <= minX) {
-
-				minX = pointList.get(i).getX();
-
-			}// end of if
-		}// end of for
-		System.out.println("minX:" + minX);
-		return minX;
-	}// end of cauculeMinX
-
-	public double calculeMinY(ArrayList<IPoint3d> pointList) {
-		double minY = pointList.get(0).getY();
-		for (int i = 0; i < pointList.size(); i++) {
-
-			if (pointList.get(i).getY() <= minY) {
-
-				minY = pointList.get(i).getY();
-
-			}// end of if
-		}// end of for
-		System.out.println("minY:" + minY);
-		return minY;
-	}// end of cauculeMinY
-
-	public synchronized Rectangle2D.Double findMinMax() {
-
-		return null;
+		
 	}
 
 	/** {@inheritDoc} */
@@ -424,13 +340,10 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public List<Object> removeSelection() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	/**
+	 * Select the object with the specified point.
+	 * @param p the specified point.
+	 */
 	public void select(Point2D p) {
 
 	}
@@ -438,13 +351,6 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void selectAll() {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
 		// TODO Auto-generated method stub
 
 	}
@@ -699,6 +605,43 @@ public class PostpJOGLController extends ControllerJOGL {
 	 */
 	public void setVisibleEdgesList(ArrayList<Edge> visibleEdgesList) {
 		this.visibleEdgesList = visibleEdgesList;
+	}
+
+	/**
+	 * Return the String.
+	 * @return the keyDiagram the String.
+	 */
+	public String getKeyDiagram() {
+		return keyDiagram;
+	}
+
+	/**
+	 * Set the String to keyDiagram.
+	 * @param keyDiagram the keyDiagram to set
+	 */
+	public void setKeyDiagram(String keyDiagram) {
+		this.keyDiagram = keyDiagram;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public Vertex computeBarycenter() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	protected java.awt.geom.Rectangle2D.Double findMinMax() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public List<ArrayList<Object>> removeSelection() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

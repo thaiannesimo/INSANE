@@ -39,8 +39,7 @@ public class SetMoveMouseCommandJOGL implements Command {
 
 	private InternalInterfacePostpJOGL intFrame;
 
-
-	/** 
+	/**
 	 * This constructor receives a desktop.
 	 * @param parent The parent InternalInterface
 	 */
@@ -48,21 +47,23 @@ public class SetMoveMouseCommandJOGL implements Command {
 		this.intFrame = parent;
 	}
 
-
 	/**
 	 * The execute method.<br>
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-//		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
-//		try {
-//			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-//		} catch (IndexOutOfBoundsException obe) {
-//			System.out.println(obe.toString());
-//		}
-		//((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setPressedCommand(new PanCursorCommand(intFrame));
-		((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setDraggedCommand(new MoveMouseCommand(intFrame));
-		((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setMouseReleasedCmd(new SetMoveMouseCommandJOGL(intFrame));
+		// Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource(
+		// "br/ufmg/dees/insane/images/PanOpenCursor.gif"));
+		// try {
+		// intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().
+		// createCustomCursor(img, new Point(0, 0), new String()));
+		// } catch (IndexOutOfBoundsException obe) {
+		// System.out.println(obe.toString());
+		// }
+		// ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setPressedCommand(new
+		// PanCursorCommand(intFrame));
+		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().setDraggedCommand(new MoveMouseCommand(intFrame));
+		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().setMouseReleasedCmd(new SetMoveMouseCommandJOGL(intFrame));
 		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommandJOGL(intFrame));
 		rlsCmd.execute();
 	}

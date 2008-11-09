@@ -50,6 +50,8 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
  */
 public abstract class InternalInterface extends JInternalFrame implements ActionListener, Observer, InterfaceComponent {
 
+	private static final long serialVersionUID = 1L;
+	
 	private Interface owner;
 	private IView view;
 	private JPanel drawArea = new JPanel();

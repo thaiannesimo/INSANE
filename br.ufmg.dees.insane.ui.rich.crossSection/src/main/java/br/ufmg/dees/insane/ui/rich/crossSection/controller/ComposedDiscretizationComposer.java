@@ -162,4 +162,9 @@ public class ComposedDiscretizationComposer implements Composable {
 		this.model = model;
 	}
 
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

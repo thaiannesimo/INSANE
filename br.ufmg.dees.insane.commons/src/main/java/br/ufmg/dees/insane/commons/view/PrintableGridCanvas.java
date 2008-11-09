@@ -53,36 +53,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public abstract class PrintableGridCanvas extends JComponent implements Printable, MouseListener, MouseMotionListener, MouseWheelListener {
 
+	private static final long serialVersionUID = 1L;
+
 	private IView iView;
-	
 	private Transform transform = new Transform();
-
 	private Point viewPoint = new Point();
-
 	private Point2D worldPoint = new Point2D.Double();
-
 	private Point2D lastWorldPoint = new Point2D.Double();
-
 	private boolean grid = false;
-
 	private Color gridColor = Color.black;
-
 	private double gridIncX = 1;
-
 	private double gridIncY = 1;
-
 	private boolean snap = true;
-
 	private boolean set = true;
-
 	private double[] zoom = new double[32];
-
 	private boolean firstZoom = true;
-
 	private boolean drawRect = false;
 
-	/** 
-	 * The constructor method. 
+	/**
+	 * The constructor method.
 	 */
 	public PrintableGridCanvas() {
 		this.addMouseListener(this);
@@ -109,9 +98,8 @@ public abstract class PrintableGridCanvas extends JComponent implements Printabl
 	}
 
 	/**
-	 * This method will be executed on any trasform change, it must be
-	 * implemented by inherited classes in order to adjust its drawing to the
-	 * new trasform.
+	 * This method will be executed on any trasform change, it must be implemented by inherited
+	 * classes in order to adjust its drawing to the new trasform.
 	 */
 	public abstract void recompose();
 
@@ -419,11 +407,10 @@ public abstract class PrintableGridCanvas extends JComponent implements Printabl
 	}
 
 	/**
-	 * Gets the mouse coords, transform and sets the message field on Interface
-	 * (The parent) status bar according to that.
+	 * Gets the mouse coords, transform and sets the message field on Interface (The parent) status
+	 * bar according to that.
 	 * 
-	 * @param e
-	 *            The mouse event.
+	 * @param e The mouse event.
 	 */
 	public void mouseMoved(MouseEvent e) {
 		Point mouse = new Point(e.getX(), e.getY());

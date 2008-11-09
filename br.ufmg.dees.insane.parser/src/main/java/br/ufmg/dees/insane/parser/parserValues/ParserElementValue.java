@@ -83,7 +83,6 @@ public abstract class ParserElementValue {
 	 * The call the method getValue() to compute values of each element.
 	 * @return an array of IValues. 
 	 */
-	@SuppressWarnings("unchecked")
 	public ArrayList<IValue> computeValues() {
 		ArrayList<ElementLoad> dualVariables = elementLoadList;
 		ArrayList<IValue> values = new ArrayList<IValue>();
@@ -211,7 +210,6 @@ public abstract class ParserElementValue {
 	 * @param p The point to be transformed.
 	 * @return the transformed point.
 	 */
-	@SuppressWarnings("unused")
 	protected IPoint3d transformToLocal(IPoint3d p) {
 		double[] aux = { p.getX(), p.getY(), p.getZ() };
 		IVector v = new IVector(aux);

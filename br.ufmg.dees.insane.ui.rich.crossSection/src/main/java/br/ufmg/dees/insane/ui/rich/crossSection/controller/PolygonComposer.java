@@ -137,4 +137,9 @@ public class PolygonComposer implements Composable {
 		this.crossSection = crossSection;
 	}
 
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

@@ -30,16 +30,14 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Graphics;
 import java.awt.Point;
-import java.awt.Rectangle;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.awt.image.BufferedImage;
 import java.awt.print.PageFormat;
 import java.awt.print.Printable;
+import java.awt.print.PrinterException;
 
-import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.GLCapabilities;
 import javax.media.opengl.GLEventListener;
@@ -51,37 +49,28 @@ import javax.media.opengl.GLJPanel;
  */
 public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printable, MouseListener, MouseMotionListener, GLEventListener {
 
+	private static final long serialVersionUID = 1L;
+
 	private TransformJOGL transform = new TransformJOGL();
-
 	private Point viewPoint = new Point();
-
-	@SuppressWarnings("unused")
-	private Point2D worldPoint = new Point2D.Double();
-	@SuppressWarnings("unused")
-	private Point2D lastWorldPoint = new Point2D.Double();
-
-	protected boolean grid = false;
-
+	private boolean isGridOn = false;
 	private Color gridColor = Color.black;
-
-	protected double gridIncX = 1;
-
-	protected double gridIncY = 1;
-
-	private boolean snap = true;
-
-	// private boolean set = true;
-
+	private double gridIncX = 1;
+	private double gridIncY = 1;
+	private double gridIncZ = 1;
+	private boolean isSnapOn = true;
 	private double[] zoom = new double[32];
-
 	private boolean firstZoom = true;
+	private boolean drawRect = false;
+	private IViewJOGL view;
 
-	protected boolean drawRect = false;
-	protected IViewJOGL view;
-
-	/** The constructor method */
+	/**
+	 * The constructor of this class.
+	 * @param caps the jogl capabilities.
+	 * @param view the view.
+	 */
 	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-		super(caps);
+		//super(caps);
 		this.view = view;
 		this.addMouseListener(this);
 		this.addMouseMotionListener(this);
@@ -89,19 +78,13 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 		setupJOGL();
 	}
 
+	/**
+	 * Set up the jogl configurations.
+	 */
 	private void setupJOGL() {
 		this.addGLEventListener(this);
 		this.addMouseListener(this);
 		this.addMouseMotionListener(this);
-	}
-
-	public void setPrecision(int precision) {
-		transform.setPrecision(precision);
-		this.recompose();
-	}
-
-	public int getPrecision() {
-		return transform.getPrecision();
 	}
 
 	/**
@@ -110,6 +93,9 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 	 */
 	public abstract void recompose();
 
+	/**
+	 * @param rec the area of canvas.
+	 */
 	public void setZoom(Rectangle2D rec) {
 
 		if (firstZoom) {
@@ -139,14 +125,16 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 
 	}
 
-	// *****************************************************************************
-
+	/**
+	 * @return the current zoom.
+	 */
 	public Rectangle2D getCurrentZoom() {
 		return transform.getLimits();
 	}
 
-	// *****************************************************************************
-
+	/**
+	 * The last zoom.
+	 */
 	public void lastZoom() {
 		for (int i = 0; i < 28; i++) {
 			zoom[i] = zoom[i + 4];
@@ -156,135 +144,29 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 		this.recompose();
 	}
 
-	// *****************************************************************************
-
-	public void setGrid(boolean gd) {
-		grid = gd;
-		this.repaint();
-	}
-
-	// *****************************************************************************
-
-	public boolean isGridOn() {
-		return grid;
-	}
-
-	// *****************************************************************************
-
-	public void setGridColor(Color c) {
-		gridColor = c;
-	}
-
-	// *****************************************************************************
-
-	public Color getGridColor() {
-		return gridColor;
-	}
-
-	// *****************************************************************************
-
-	public void setGridIncs(double x, double y) {
-		gridIncX = x;
-		gridIncY = y;
-	}
-
-	// *****************************************************************************
-
-	public void setSnap(boolean snap) {
-		this.snap = snap;
-	}
-
-	// *****************************************************************************
-
-	public boolean isSnapOn() {
-		return snap;
-	}
-
-	// *****************************************************************************
-
-	public BufferedImage getImage() {
-		return null;
-	}
-
-	// *****************************************************************************
-
-	public int print(Graphics g, PageFormat pf, int pageIndex) {
-
-		this.display();
-
-		return 0;
-	}
-
+	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		transform.setView(this.getBounds());
 		this.view.getControllerJOGL().display(dr);
 	}
 
-	// *****************************************************************************
+	/** {@inheritDoc} */
+	public int print(Graphics arg0, PageFormat arg1, int arg2) throws PrinterException {
+		// TODO Auto-generated method stub
+		return 0;
+	}
 
 	/**
-	 * Returns the current mouse position in device coordinates.
+	 * @return  Returns the current mouse position in device coordinates.
 	 */
 	public Point getViewPoint() {
 		return viewPoint;
 	}
 
-	// *****************************************************************************
-
-	// /**
-	// * Returns the device coordinates of a given user point
-	// */
-	// public Point getViewPoint(Point2D p) {
-	// return transform.toView(p);
-	// }
-	//
-	// // *****************************************************************************
-	//
-	// /**
-	// * Returns the device coordinates of a given user point
-	// */
-	// public Point getViewPoint(double x, double y) {
-	// Point2D.Double p = new Point2D.Double(x, y);
-	// return transform.toView(p);
-	// }
-	//
-	// // *****************************************************************************
-	//
-	// /**
-	// * Returns the mouse current position in user coordinates.
-	// */
-	// public Point2D getWorldPoint() {
-	// return worldPoint;
-	// }
-	//
-	// // *****************************************************************************
-	//
-	// /**
-	// * Returns the user coordinates of a given device point.
-	// */
-	// public Point2D getWorldPoint(Point p) {
-	// return transform.toWorld(p);
-	// }
-
-	// *****************************************************************************
-
-	// private void setPoints(Point p) {
-	// viewPoint = p;
-	// worldPoint = transform.toWorld(p);
-	// if (snap) {
-	// worldPoint = snap(worldPoint);
-	// viewPoint = getViewPoint(worldPoint);
-	// if (!worldPoint.equals(lastWorldPoint)) {
-	// this.repaint();
-	// }
-	// lastWorldPoint = worldPoint;
-	// }
-	// }
-
-	// *****************************************************************************
-
 	/**
-	 * Snaps point to Grid
+	 * Snaps point to Grid.
+	 * @param po the view point.
+	 * @return the point.
 	 */
 	protected Point2D snap(Point2D po) {
 
@@ -303,25 +185,188 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 		return p;
 	}
 
-	// *****************************************************************************
-
-	// /**
-	// * Gets the mouse coords, transform and sets the message field on Interface
-	// * (The parent) status bar according to that.
-	// *
-	// * @param e
-	// * The mouse event.
-	// */
-	// public void mouseMoved(MouseEvent e) {
-	// Point mouse = new Point(e.getX(), e.getY());
-	// this.setPoints(mouse);
-	// }
-
-	// *****************************************************************************
-
-	public Rectangle getView() {
-		return this.transform.getView();
+	/**
+	 * Return the TransformJOGL.
+	 * @return the transform the TransformJOGL.
+	 */
+	public TransformJOGL getTransform() {
+		return transform;
 	}
 
-	// *****************************************************************************
+	/**
+	 * Set the TransformJOGL to transform.
+	 * @param transform the transform to set
+	 */
+	public void setTransform(TransformJOGL transform) {
+		this.transform = transform;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isGridOn the boolean.
+	 */
+	public boolean isGridOn() {
+		return isGridOn;
+	}
+
+	/**
+	 * Set the boolean to isGridOn.
+	 * @param isGridOn the isGridOn to set
+	 */
+	public void setGridOn(boolean isGridOn) {
+		this.isGridOn = isGridOn;
+	}
+
+	/**
+	 * Return the Color.
+	 * @return the gridColor the Color.
+	 */
+	public Color getGridColor() {
+		return gridColor;
+	}
+
+	/**
+	 * Set the Color to gridColor.
+	 * @param gridColor the gridColor to set
+	 */
+	public void setGridColor(Color gridColor) {
+		this.gridColor = gridColor;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the gridIncX the double.
+	 */
+	public double getGridIncX() {
+		return gridIncX;
+	}
+
+	/**
+	 * Set the double to gridIncX.
+	 * @param gridIncX the gridIncX to set
+	 */
+	public void setGridIncX(double gridIncX) {
+		this.gridIncX = gridIncX;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the gridIncY the double.
+	 */
+	public double getGridIncY() {
+		return gridIncY;
+	}
+
+	/**
+	 * Set the double to gridIncY.
+	 * @param gridIncY the gridIncY to set
+	 */
+	public void setGridIncY(double gridIncY) {
+		this.gridIncY = gridIncY;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the gridIncZ the double.
+	 */
+	public double getGridIncZ() {
+		return gridIncZ;
+	}
+
+	/**
+	 * Set the double to gridIncZ.
+	 * @param gridIncZ the gridIncZ to set
+	 */
+	public void setGridIncZ(double gridIncZ) {
+		this.gridIncZ = gridIncZ;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isSnapOn the boolean.
+	 */
+	public boolean isSnapOn() {
+		return isSnapOn;
+	}
+
+	/**
+	 * Set the boolean to isSnapOn.
+	 * @param isSnapOn the isSnapOn to set
+	 */
+	public void setSnapOn(boolean isSnapOn) {
+		this.isSnapOn = isSnapOn;
+	}
+
+	/**
+	 * Return the double[].
+	 * @return the zoom the double[].
+	 */
+	public double[] getZoom() {
+		return zoom;
+	}
+
+	/**
+	 * Set the double[] to zoom.
+	 * @param zoom the zoom to set
+	 */
+	public void setZoom(double[] zoom) {
+		this.zoom = zoom;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the firstZoom the boolean.
+	 */
+	public boolean isFirstZoom() {
+		return firstZoom;
+	}
+
+	/**
+	 * Set the boolean to firstZoom.
+	 * @param firstZoom the firstZoom to set
+	 */
+	public void setFirstZoom(boolean firstZoom) {
+		this.firstZoom = firstZoom;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the drawRect the boolean.
+	 */
+	public boolean isDrawRect() {
+		return drawRect;
+	}
+
+	/**
+	 * Set the boolean to drawRect.
+	 * @param drawRect the drawRect to set
+	 */
+	public void setDrawRect(boolean drawRect) {
+		this.drawRect = drawRect;
+	}
+
+	/**
+	 * Return the IViewJOGL.
+	 * @return the view the IViewJOGL.
+	 */
+	public IViewJOGL getView() {
+		return view;
+	}
+
+	/**
+	 * Set the IViewJOGL to view.
+	 * @param view the view to set
+	 */
+	public void setView(IViewJOGL view) {
+		this.view = view;
+	}
+
+	/**
+	 * Set the Point to viewPoint.
+	 * @param viewPoint the viewPoint to set
+	 */
+	public void setViewPoint(Point viewPoint) {
+		this.viewPoint = viewPoint;
+	}
+
 }

@@ -47,9 +47,8 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
- * undo or redo. Its "execute" method fills the current fem model with the data
- * from a XML file in a given file.
+ * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
+ * "execute" method fills the current fem model with the data from a XML file in a given file.
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 19/10/2008
@@ -127,15 +126,15 @@ public class ImportFemBinCommandJOGL implements Command {
 
 			// Creating the internal frame
 			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-			((PostpJOGLView)intFrame.getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
 			intFrame.validate();
 			intFrame.setPostpModel(postpModelMesh);
 			intFrame.setModel(postpModelMesh.getStepList().get(0));
 			intFrame.setTitle(postpModelMesh.getLabel());
 			this.owner.addInternalFrame(intFrame);
 			intFrame.toFront();
-			((PostpJOGLView)intFrame.getView()).getControllerJOGL().fit();
+			((PostpJOGLView) intFrame.getView()).getControllerJOGL().fit();
 
 			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
 				ModelList.getModelList().remove(postpModelMesh.getLabel());
@@ -147,17 +146,17 @@ public class ImportFemBinCommandJOGL implements Command {
 				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
 			}
 
-		} 
-//		else if (objAux instanceof PlotModel) {
-//			PlotModel xyPlot = (PlotModel) objAux;
-//			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
-//			intFrame.validate();
-//			intFrame.setModel(xyPlot);
-//			intFrame.setTitle(xyPlot.getTitle());
-//			this.owner.addInternalFrame(intFrame);
-//			intFrame.toFront();
-//			intFrame.getView().getController().fit();
-//		}
+		}
+		// else if (objAux instanceof PlotModel) {
+		// PlotModel xyPlot = (PlotModel) objAux;
+		// InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
+		// intFrame.validate();
+		// intFrame.setModel(xyPlot);
+		// intFrame.setTitle(xyPlot.getTitle());
+		// this.owner.addInternalFrame(intFrame);
+		// intFrame.toFront();
+		// intFrame.getView().getController().fit();
+		// }
 
 		// this.owner.setInitialInterface();
 
