@@ -50,14 +50,16 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /** This is the dialog box for the Universal Beam Command. 
- * @author Carlos Henrique Belém Vilela
- * @since 2008
+ * @author Carlos Henrique Belém Vilela & Débora Cordeiro
+ * @since September 2008
  */
 
 public class DrawUniversalBeamDialog extends JDialog {
+		
+	private static final long serialVersionUID = 1L;
 	
 	//Variables declaration
-	
+		
 	//fields
 	private DecimalField fieldForFlangeThickness;
 	private DecimalField fieldForWebThickness;

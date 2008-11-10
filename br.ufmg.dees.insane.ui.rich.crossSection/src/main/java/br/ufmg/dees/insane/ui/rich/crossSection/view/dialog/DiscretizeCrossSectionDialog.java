@@ -60,9 +60,8 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 public class DiscretizeCrossSectionDialog extends JDialog {
 
 	//Variables declaration
-	
-	//dialog variables
-	private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;	
+
 	//fields
 	private TextField fieldForX;
 	private TextField fieldForY;
@@ -237,9 +236,6 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
 				dCS.getDg().setMaterialPoints(materialPointList);
 				dCS.setPolyList(polyList);
-
-				//((DiscreteCrossSectionController)intFrame.getViewGL().getControllerJOGL()).getDiscretizationComposer().setDiscreteCrossSection(DCS);
-				//intFrame.getViewGL().getDrawingAreaJOGL().recompose();
 
 				System.out.println(" I Discretize!");
 

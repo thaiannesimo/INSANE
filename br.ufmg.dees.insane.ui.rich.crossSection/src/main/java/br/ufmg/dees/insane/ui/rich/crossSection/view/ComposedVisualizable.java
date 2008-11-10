@@ -26,14 +26,13 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.awt.Color;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
 public class ComposedVisualizable  implements Visualizable{
 	
-	private Color colorLine = new Color(255, 255, 255);
+	private Color colorLine = new Color(255, 255, 0);
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
 	private boolean isOn = false;
 	

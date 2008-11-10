@@ -42,14 +42,21 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+
+/**
+ * This is the discretization composer for a cross section composed of different materials. 
+ * @author Debora Cordeiro
+ * @since November 2008
+ */
+
 public class ComposedDiscretizationComposer implements Composable {
 
 	private ArrayList<PolygonDraw> polyList;
 	private ComposedVisualizable composedVisualizable;
-	//private DiscreteComposedCrossSectionModel model;
 	private DiscreteCrossSectionModel model;
 
-		/**
+	/**
+	 * The constructor.
 	 * @param view the view
 	 * @param model the discrete composed cross section model
 	 */
@@ -57,7 +64,10 @@ public class ComposedDiscretizationComposer implements Composable {
 		this.composedVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getComposedVisualizable();
 		this.model = model;
 	}
-
+	
+	/**
+	 * This method composes the polygons draw list.
+	 */
 	public void compose() {
 		polyList = new ArrayList<PolygonDraw>();
 		for (int j = 0; j < model.getDg().getMaterialPoints().size(); j++) {
@@ -72,7 +82,8 @@ public class ComposedDiscretizationComposer implements Composable {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 
 		GL gl = drawable.getGL();
@@ -89,12 +100,9 @@ public class ComposedDiscretizationComposer implements Composable {
 				pD.setColorL(composedVisualizable.getColorLine());
 				pD.draw(gl);
 			}
-			
-			
 		}
 	}
 	
-
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
@@ -132,6 +140,11 @@ public class ComposedDiscretizationComposer implements Composable {
 		// TODO Auto-generated method stub
 
 	}
+	
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
 
 	
 	/**
@@ -162,9 +175,6 @@ public class ComposedDiscretizationComposer implements Composable {
 		this.model = model;
 	}
 
-	public void deSelectAll() {
-		// TODO Auto-generated method stub
-		
-	}
+	
 
 }

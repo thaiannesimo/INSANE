@@ -31,7 +31,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -45,7 +44,6 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**This is the dialog box for the ChangeColorCommand. 
  * @author Débora Cordeiro
@@ -54,9 +52,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class ChangeColorDialog extends JDialog {
 	//Variables declaration
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	
 	//labels
@@ -81,7 +76,6 @@ public class ChangeColorDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
@@ -153,13 +147,4 @@ public class ChangeColorDialog extends JDialog {
 		panel.add(btnColorBody);
 
 	}
-
-	/**
-	 * The method disposes this dialog.
-	 */
-
-	private void close() {
-		this.dispose();
-	}
-
 }

@@ -45,7 +45,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 * @since 2008
 */
 
-
 public class PolygonComposer implements Composable {
 
 	private ArrayList<PolygonDraw> polyList;
@@ -64,9 +63,9 @@ public class PolygonComposer implements Composable {
 
 	public void compose() {
 		polyList = new ArrayList<PolygonDraw>();
-		ArrayList<IPoint3d> PList = crossSection.getPointList();
-		PolygonDraw PD = new PolygonDraw(PList);
-		polyList.add(PD);
+		ArrayList<IPoint3d> pList = crossSection.getPointList();
+		PolygonDraw pD = new PolygonDraw(pList);
+		polyList.add(pD);
 
 	}
 
@@ -94,10 +93,10 @@ public class PolygonComposer implements Composable {
 		GL gl = drawable.getGL();
 
 		for (int i = 0; i < polyList.size(); i++) {
-			PolygonDraw PD = polyList.get(i);
-			PD.setColorB(polygonVisualizable.getColorBody());
-			PD.setColorL(polygonVisualizable.getColorLine());
-			PD.draw(gl);
+			PolygonDraw pD = polyList.get(i);
+			pD.setColorB(polygonVisualizable.getColorBody());
+			pD.setColorL(polygonVisualizable.getColorLine());
+			pD.draw(gl);
 		}
 	}
 

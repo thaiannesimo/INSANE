@@ -204,10 +204,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private Command addCmdCbeam = new DrawCBeamCommand(this);
 
-	// undo
-	// private static CmdButton undoButton = new CmdButton("U");
-	// private Command undoCmd = new UndoCommand(this.getOwner());
-
 	// change color
 	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 	private Command addCmdC = new ChangeColorCommand(this);
@@ -372,14 +368,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		northtoolBar.removeAll();
 		northtoolBar.setFloatable(false);
 
-		// northtoolBar.add(undoButton);
-		// setDimensionButtons(undoButton);
-		// undoButton.setToolTipText("Undo");
-		// undoButton.setCommand(((InsaneInterface)
-		// this.getOwner()).getUndoCmd());
-		// undoButton.removeListeners();
-		// undoButton.addActionListener(this);
-
 		northtoolBar.add(setLimitsCommand);
 		setDimensionButtons(setLimitsCommand);
 		setLimitsCommand.setToolTipText("Sets Limits");
@@ -407,6 +395,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		discretizeCrossSectionCommand.setCommand(addCmdD);
 		discretizeCrossSectionCommand.removeListeners();
 		discretizeCrossSectionCommand.addActionListener(this);
+		
+		northtoolBar.add(changeColor);
+		setDimensionButtons(changeColor);
+		changeColor.setToolTipText("Changes Color");
+		changeColor.setCommand(addCmdC);
+		changeColor.removeListeners();
+		changeColor.addActionListener(this);
 
 		// Setting drawToolBar
 		drawToolBar.removeAll();
@@ -643,13 +638,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//moveButton.setCommand(setMoveMouseCmd);
 		moveButton.removeListeners();
 		moveButton.addActionListener(this);
-
-		//toolBar.add(changeColor);
-		setDimensionButtons(changeColor);
-		changeColor.setToolTipText("Changes Color");
-		changeColor.setCommand(addCmdC);
-		changeColor.removeListeners();
-		changeColor.addActionListener(this);
 
 		tbs.add(zoomToolBar);
 		tbs.add(viewToolBar);

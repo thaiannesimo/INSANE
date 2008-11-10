@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DrawPolygonDialog extends JDialog {
 	
 	//Variables declaration
-	
+	private static final long serialVersionUID = 1L;
 	//fields
 	private DecimalField fieldForX;
 	private DecimalField fieldForY;

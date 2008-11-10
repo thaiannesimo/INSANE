@@ -64,6 +64,7 @@ public class CrossSectionController extends ControllerJOGL {
 
 	private NumberFormat numberFormat;
 
+	
 	public CrossSectionController() {
 		setUpFormat();
 	}
@@ -157,13 +158,13 @@ public class CrossSectionController extends ControllerJOGL {
 
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-//			double dimX = this.view.getViewStateJOGL().getLimits()[3];
-//			double dimY = this.view.getViewStateJOGL().getLimits()[4];
-//			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-			double[] limits = this.view.getViewStateJOGL().getLimits();
-			this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
-			//this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
-			//this.setlimits(gl, dimX,dimY, dimZ);
+			double dimX = this.view.getViewStateJOGL().getLimits()[3];
+			double dimY = this.view.getViewStateJOGL().getLimits()[4];
+			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
+			//double[] limits = this.view.getViewStateJOGL().getLimits();
+			//this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
+			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
+			//this.setlimits(dimX,dimY, dimZ);
 			this.view.getDrawingAreaJOGL().init(drawable);
 
 		}
@@ -173,27 +174,7 @@ public class CrossSectionController extends ControllerJOGL {
 		gl.glVertex3d(0.0, 0.0, 0.0);
 		gl.glEnd();
 	    gl.glFlush();
-		
-		/* clear the modeling stack matrix */
-//	    gl.glPushMatrix();
-//		        gl.glLoadIdentity();
-//			    gl.glRotatef(20, 0, 0, 1);
-//			    gl.glRotatef(45, 1, 0, 1);
-//			    gl.glRotatef(20, 0, 1, 1);
-//			    
-//			    gl.glBegin(GL.GL_LINE);
-//				gl.glColor3f(0.0f, 1.0f, 0.0f);
-//				gl.glVertex3d(0.0, 0.0, 0.0);
-//				gl.glVertex3d(0.0, 10.0, 0.0);
-//				gl.glEnd();
-//				
-//				gl.glBegin(GL.GL_LINE);
-//				gl.glColor3f(0.0f, 1.0f, 0.0f);
-//				gl.glVertex3d(0.0, 0.0, 0.0);
-//				gl.glVertex3d(10.0, 0.0, 0.0);
-//				gl.glEnd();
-//		gl.glPopMatrix();
-//		gl.glFlush();	    
+    
 	}
 
 	/** {@inheritDoc} */

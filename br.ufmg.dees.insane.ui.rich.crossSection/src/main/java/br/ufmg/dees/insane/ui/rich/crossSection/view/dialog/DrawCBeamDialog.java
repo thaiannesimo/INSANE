@@ -50,18 +50,14 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /** This is the dialog box for the C-Beam Command. 
- * @author Carlos Henrique Belém Vilela
+ * @author Carlos Henrique Belém Vilela & Débora Coelho Cordeiro
  * @since 2008
  */
 
 public class DrawCBeamDialog extends JDialog {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
 	//Variables declaration
-
+	private static final long serialVersionUID = 1L;
 	//fields
 	private DecimalField fieldForFlangeThickness;
 	private DecimalField fieldForWebThickness;
@@ -189,9 +185,7 @@ public class DrawCBeamDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				//				approvedPerform();
-				//				close();
-
+			
 				double wThic = Double.parseDouble(fieldForWebThickness.getText());
 				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
 				double wLen = Double.parseDouble(fieldForWebLength.getText());

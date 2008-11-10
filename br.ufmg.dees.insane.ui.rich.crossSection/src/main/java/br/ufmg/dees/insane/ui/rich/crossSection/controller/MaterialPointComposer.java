@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.Point;
 import java.util.ArrayList;
@@ -106,14 +105,14 @@ public class MaterialPointComposer implements Composable {
 
 		for (int i = 0; i < pointDrawList.size(); i++) {
 			PointDraw pD = pointDrawList.get(i);
-			pD.setColor(Color.green);
+			pD.setColor(materialPointVisualizable.getColor());
 			pD.draw(gl);
 			
-//		    TextRenderer renderer = new TextRenderer(new Font("SansSerif", Font.BOLD, 36));
-//		    renderer.beginRendering(drawable.getWidth(), drawable.getHeight());
-//		    renderer.setColor(1.0f, 0.2f, 0.2f, 0.8f);
-//		    renderer.draw("" + i, model.getDg().getMaterialPoint(i).getGeometricPoint().getX() * 1.20, model.getDg().getMaterialPoint(i).getGeometricPoint().getY() * 1.20);
-//		    renderer.endRendering();
+		    TextRenderer renderer = new TextRenderer(new Font("SansSerif", Font.BOLD, 12));
+		    renderer.beginRendering(drawable.getWidth(), drawable.getHeight());
+		    renderer.setColor(1.0f, 0.2f, 0.2f, 0.8f);
+		    renderer.draw("center", 0, 0);
+		    renderer.endRendering();
 	        
 		}
 	}

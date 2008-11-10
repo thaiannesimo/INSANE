@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSe
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * This dialog allows the user to chose different materials for each material
@@ -64,6 +63,8 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
  */
 public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
+	private static final long serialVersionUID = 1L;
+	
 	//lists
 	private JList pointsList;
 	private JList selectedPointsList;
@@ -80,8 +81,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private JPanel selectedPointsPanel;
 	private JPanel materials;
 	private JPanel materialsPanel;
-	
-		
+			
 	//buttons 
 	private JButton selectButton;
 	private JButton applyButton; 
@@ -93,8 +93,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private DiscreteCrossSectionViewState state;
 	private ArrayList<MaterialPoint> materialPointList;
 	private ArrayList<Material>  instanciables;	
-	
-	
+		
 	private String[] pointsLabelList;
 	private String[] selectedPointsLabelList;
 	private String[] materialsLabelList;
@@ -117,12 +116,12 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	}
 
 	/**
-	 * This method initializes the dialog.
+	 * This method initializes the dialog. It's called by the constructor.
 	 * 
 	 */
 	private void initComponents() {
 		
-		// Redraws the discretized cross section with each material point and it's label.
+		//Redraws the discretized cross section with each material point and it's label.
 		DiscreteCrossSectionModel model = intFrame.getModel();
 		
 		((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getMaterialPointComposer().setModel(model);
@@ -151,7 +150,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		this.setMinimumSize(new Dimension(500, 400));
 
 		this.setResizable(false);
-		this.setTitle("Chose Material");
+		this.setTitle("Choose Material");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -229,7 +228,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		materialsList.setForeground(new Color(0, 255, 0));
 		materialsListScrollPane = new JScrollPane();
 		materialsListScrollPane.setViewportView(materialsList);
-
+		materialsList.setSelectionMode(0);
 		materialsPanel.add(materialsListScrollPane);
 		
 		//Color
@@ -239,7 +238,6 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		btnColorBody.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
-				//state.getComposedVisualizable().getColorBodyList().add(btnColorBody.getBackground());				
 				setVisible(true);
 			}
 		});

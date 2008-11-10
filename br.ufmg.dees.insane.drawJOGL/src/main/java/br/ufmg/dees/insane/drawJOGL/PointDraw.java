@@ -25,12 +25,14 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
 
 import javax.media.opengl.GL;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -40,7 +42,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class PointDraw extends Draw {
 
 	private IPoint3d point;
-
+	private Color color = new Color(255, 255, 0);
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -54,7 +56,11 @@ public class PointDraw extends Draw {
 		gl.glPushMatrix();
 		gl.glPointSize(5);
 		gl.glBegin(GL.GL_POINTS);
-		gl.glColor3f(1.0f, 0, 0);
+		
+//		float[] colors = new float[3];
+//		color.getRGBColorComponents(colors);
+//		gl.glColor3f(colors[0], colors[1], colors[2]);
+		gl.glColor3f(1.0f, 1.0f, 0.0f);
 		gl.glVertex3d(point.getX(), point.getY(), point.getZ());
 		gl.glEnd();
 		gl.glFlush();
@@ -120,6 +126,20 @@ public class PointDraw extends Draw {
 	 */
 	public void setPoint(IPoint3d point) {
 		this.point = point;
+	}
+
+	/**
+	 * @return the color
+	 */
+	public Color getColor() {
+		return color;
+	}
+
+	/**
+	 * @param color the color to set
+	 */
+	public void setColor(Color color) {
+		this.color = color;
 	}
 
 }
