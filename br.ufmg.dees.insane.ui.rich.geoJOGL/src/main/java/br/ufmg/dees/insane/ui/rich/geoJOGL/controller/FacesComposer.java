@@ -73,18 +73,17 @@ public class FacesComposer implements Composable {
 		facesList = new ArrayList<FaceDraw>();
 		LinkedList<Face> fList = dataStructure.getPlanarSubdivision().getFaceList();
 		
-		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		for (int i = 0; i < fList.size(); i++) {
+			LinkedList<Vertex> vList = new LinkedList<Vertex>();
 			for (int ii = 0; ii < fList.get(i).getLoopList().size(); ii++) {
 				for (int iii = 0; iii < fList.get(i).getLoopList().get(ii).getHalfEdgeList().size(); iii++) {
 					Vertex vertex = fList.get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getVertex();
 					vList.add(vertex);
 				}
 			}
+			FaceDraw fD = new FaceDraw(vList);
+			facesList.add(fD);
 		}
-		
-		FaceDraw fD = new FaceDraw(vList);
-		facesList.add(fD);		
 	}	
 	
 	/** {@inheritDoc} */
@@ -165,11 +164,6 @@ public class FacesComposer implements Composable {
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
-	}
-
-	public void deSelectAll() {
-		// TODO Auto-generated method stub
-		
 	}
 
 }

@@ -105,17 +105,17 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public synchronized void init() {
 		this.clearComposers();
 		
-		vertexComposer = new VertexComposer((GeoJOGLView) view, dataStructure);
-		vertexComposer.getVisualizable().setIsOn(true);
-		this.getComposers().add(vertexComposer);
+		facesComposer = new FacesComposer((GeoJOGLView) view, dataStructure);
+		facesComposer.getVisualizable().setIsOn(true);
+		this.getComposers().add(facesComposer);
 		
 		edgesComposer = new EdgesComposer((GeoJOGLView) view, dataStructure);
 		edgesComposer.getVisualizable().setIsOn(true);
 		this.getComposers().add(edgesComposer);
 		
-		facesComposer = new FacesComposer((GeoJOGLView) view, dataStructure);
-		facesComposer.getVisualizable().setIsOn(true);
-		this.getComposers().add(facesComposer);
+		vertexComposer = new VertexComposer((GeoJOGLView) view, dataStructure);
+		vertexComposer.getVisualizable().setIsOn(true);
+		this.getComposers().add(vertexComposer);
 	
 	}
 	
@@ -627,12 +627,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 */
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
-	}
-
-	@Override
-	public Vertex computeBarycenter() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 	
 	// ****************************************************************************

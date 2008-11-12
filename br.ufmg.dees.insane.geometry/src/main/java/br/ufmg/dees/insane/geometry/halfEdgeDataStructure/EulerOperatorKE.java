@@ -25,9 +25,6 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
-import java.util.ArrayList;
-
-
 /**
  * This class represents the Euler operator KE (Kill Edge).
  * @author Vilela, Carlos Henrique Belém
@@ -37,7 +34,7 @@ public class EulerOperatorKE {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Edge edge;
-	private ArrayList<Face> facesWithThisEdge;
+	private Face face;
 	
 	/**
 	 * This class constructor.
@@ -45,7 +42,7 @@ public class EulerOperatorKE {
 	 */
 	public EulerOperatorKE(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
-	
+
 	}
 
 	/**
@@ -55,12 +52,24 @@ public class EulerOperatorKE {
 	 */
 	public void removeEdge(PlanarSubdivision planarSubdivision, String edgeId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
-			edge = new Edge();
-			edge.setId(edgeId);
-			facesWithThisEdge = dataStructure.getFacesWithTheEdge(edge);
-			
-			dataStructure.getPlanarSubdivision().getEdgeList().remove(edge);
-			dataStructure.getPlanarSubdivision().getFaceList().remove(facesWithThisEdge);
+			for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+				if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeId)) {
+					edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+					dataStructure.getPlanarSubdivision().getEdgeList().remove(edge);
+				}
+			}
+
+			for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+				for (int ii = 0; ii < dataStructure.getPlanarSubdivision().getFaceList().size(); ii++) {
+					for (int iii = 0; iii < dataStructure.getPlanarSubdivision().getFaceList().size(); iii++) {
+						if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getEdge()).equals(edge)) {
+							face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+							EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+							opKF.removeFace(planarSubdivision, face.getId());
+						}	
+					}
+				}
+			}
 		}
 	}
 }

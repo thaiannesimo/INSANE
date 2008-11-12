@@ -50,10 +50,13 @@ public class EulerOperatorKF {
 	 * @param faceId the id of the face
 	 */
 	public void removeFace(PlanarSubdivision planarSubdivision, String faceId) {
-		face = new Face();
-		face.setIndex(faceId);
-		
-		dataStructure.getPlanarSubdivision().getFaceList().remove(face);
+		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
+			for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+				if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getId().trim()).equals(faceId)) {
+					face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+					dataStructure.getPlanarSubdivision().getFaceList().remove(face);
+				}
+			}
+		}
 	}
-
 }
