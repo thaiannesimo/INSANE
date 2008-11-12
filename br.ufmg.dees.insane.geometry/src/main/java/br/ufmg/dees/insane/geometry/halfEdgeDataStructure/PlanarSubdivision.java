@@ -41,12 +41,17 @@ public class PlanarSubdivision implements Serializable {
 	private LinkedList<Edge> edgeList = new LinkedList<Edge>();
 	private LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
 	private String id;
+	private int maxNumOfVertices;
+	private int maxNumOfEdges;
+	private int maxNumOfFaces;
 
 	/**
 	 * The constructor of this class.
 	 */
 	public PlanarSubdivision() {
-
+		maxNumOfVertices = 0;
+		maxNumOfEdges = 0;
+		maxNumOfFaces = 0;
 	}
 
 	/**
@@ -111,6 +116,30 @@ public class PlanarSubdivision implements Serializable {
 	 */
 	public void setFaceList(LinkedList<Face> faceList) {
 		this.faceList = faceList;
+	}
+
+	public void setMaxNumOfVertices(int maxNumOfVertices) {
+		this.maxNumOfVertices = maxNumOfVertices;
+	}
+
+	public void setMaxNumOfEdges(int maxNumOfEdges) {
+		this.maxNumOfEdges = maxNumOfEdges;
+	}
+
+	public void setMaxNumOfFaces(int maxNumOfFaces) {
+		this.maxNumOfFaces = maxNumOfFaces;
+	}
+
+	public int getMaxNumOfVertices() {
+		return maxNumOfVertices;
+	}
+
+	public int getMaxNumOfEdges() {
+		return maxNumOfEdges;
+	}
+
+	public int getMaxNumOfFaces() {
+		return maxNumOfFaces;
 	}
 
 }

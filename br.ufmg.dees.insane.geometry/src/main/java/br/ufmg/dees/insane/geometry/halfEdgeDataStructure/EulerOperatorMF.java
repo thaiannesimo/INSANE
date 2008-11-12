@@ -38,6 +38,8 @@ public class EulerOperatorMF {
 	private HalfEdgeDataStructure dataStructure;
 	private Face face;
 	private Loop loop;
+	private String message;
+	private LinkedList<Edge> auxList = new LinkedList<Edge>();
 			
 	/**
 	 * This class constructor.
@@ -50,44 +52,48 @@ public class EulerOperatorMF {
 	
 	/**
 	 * Creates a loop and a face and adds them into the planar subdivision.
-	 * @param edgesList the list of edges of the loop
+	 * @param heList the list of half-edges of the loop
 	 */
-	public void addByEdges(LinkedList<Edge> edgesList) {
-		LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
-		
-		for (int i = 0; i < edgesList.size(); i++) {
-			Edge aux = edgesList.get(i);
-			halfEdgeList.add(aux.getRightHalfEdge());
-		}
-		
-		loop = new Loop("");
-		this.loop.setHalfEdgeList(halfEdgeList);
-		
-		int aux = dataStructure.getPlanarSubdivision().getFaceList().size();
-		this.face = new Face((aux + 1) + "", loop);
-		this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
-
-	}
-
-//	/**
-//	 * Creates a loop and a face and adds them into the planar subdivision.
-//	 * @param verticesList the list of vertices of the loop
-//	 */
-//	public void addByVertices(LinkedList<Vertex> verticesList) {
-//		LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
+	public void addFace(LinkedList<HalfEdge> heList) {
+		boolean control = true;
+//		int cont = 0;
+		message = null;
 //		
-//		for (int i = 0; 1 < verticesList.size(); i++) {
+//		for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+//			for (int ii = 0; ii < dataStructure.getPlanarSubdivision().getFaceList().size(); ii++) {
+//				for (int iii = 0; iii < dataStructure.getPlanarSubdivision().getFaceList().size(); iii++) {
+//					Edge auxE = dataStructure.getPlanarSubdivision().getFaceList().get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getEdge();
+//					auxList.add(auxE);
+//				}
+//			}
 //			
+//			for (int a = 0; a < dataStructure.getPlanarSubdivision().getFaceList().size(); a++) {
+//				for (int b = 0; b < dataStructure.getPlanarSubdivision().getFaceList().size(); b++) {
+//					if (auxList.get(a).getId().trim() == edgesList.get(b).getId().trim()) {
+//						cont++;
+//					}
+//				}	
+//			}
 //		}
 //		
-//		loop = new Loop("");
-//		this.loop.setHalfEdgeList(halfEdgeList);
-//		
-//		int aux = dataStructure.getPlanarSubdivision().getFaceList().size();
-//		this.face = new Face((aux + 1) + "", loop);
-//		this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
-//
-//	}
+//		if (cont/2 > edgesList.size()) {
+//			control = false;
+//		}
+			
+		if (control) {
+			loop = new Loop("");
+			this.loop.setHalfEdgeList(heList);
+
+			int num = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
+			this.face = new Face((num + 1) + "", loop);
+			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
+			this.dataStructure.getPlanarSubdivision().getFaceList().get(num).getLoopList().add(loop);
+			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
+			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);
+		} else {
+			message = "This face already exists!";	
+		}
+	}
 
 	/**
 	 * @return the face
@@ -108,6 +114,10 @@ public class EulerOperatorMF {
 	 */
 	public Loop getLoop() {
 		return loop;
+	}
+
+	public String getMessage() {
+		return message;
 	}
 
 }

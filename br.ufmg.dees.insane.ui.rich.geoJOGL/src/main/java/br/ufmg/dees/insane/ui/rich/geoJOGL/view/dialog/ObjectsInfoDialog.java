@@ -64,6 +64,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 	private JButton vertexInfoButton;
 	private JButton edgeInfoButton;
 	private JButton faceInfoButton;
+	private JButton renumberObjectsButton;
 	private JButton closeButton;
 
 	// panel
@@ -178,6 +179,21 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				//FaceInfoDialog dlg = new FaceInfoDialog(intFrame, false);
 				//dlg.setVisible(true);
+			}
+		});
+		
+		// renumber objects button
+		renumberObjectsButton = new JButton();
+		renumberObjectsButton.setText("#");
+		renumberObjectsButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(renumberObjectsButton);
+		renumberObjectsButton.setBounds(10, 100, 25, 25);
+		renumberObjectsButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+		//		dataStructure.getPlanarSubdivision().setMaxNumOfVertices(dataStructure.getPlanarSubdivision().getVertexList().size());
+		//		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(dataStructure.getPlanarSubdivision().getEdgeList().size());
+		//		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getFaceList().size());
 			}
 		});
 		

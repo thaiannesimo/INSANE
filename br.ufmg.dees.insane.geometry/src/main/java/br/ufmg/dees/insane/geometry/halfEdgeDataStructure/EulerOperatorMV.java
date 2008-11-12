@@ -36,6 +36,7 @@ public class EulerOperatorMV {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Vertex vertex;
+	private String message;
 
 	/**
 	 * This class constructor.
@@ -52,6 +53,7 @@ public class EulerOperatorMV {
 	 */
 	public void addVertex(IPoint3d p) {
 		boolean control = true;
+		message = null;
 
 		for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 			IPoint3d auxC = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
@@ -61,13 +63,13 @@ public class EulerOperatorMV {
 		}
 
 		if (control) {
-			int num = dataStructure.getPlanarSubdivision().getVertexList().size();
-			int numId = num + 1;
-			String aux = new String(numId + "");
-			this.vertex = new Vertex(aux.trim(), p);
+			int num = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
+			this.vertex = new Vertex((num + 1) + "", p);
 			this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
+			int max = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
+			this.dataStructure.getPlanarSubdivision().setMaxNumOfVertices(max + 1);
 		} else {
-			System.out.println("O vértice (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") já existe!");
+			message = "The vertex (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") already exists!";
 		}
 
 	}
@@ -84,6 +86,10 @@ public class EulerOperatorMV {
 	 */
 	public void setVertex(Vertex vertex) {
 		this.vertex = vertex;
+	}
+
+	public String getMessage() {
+		return message;
 	}
 
 }

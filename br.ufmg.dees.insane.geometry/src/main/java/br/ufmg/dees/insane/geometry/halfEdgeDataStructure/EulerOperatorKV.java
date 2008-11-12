@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
-import java.util.LinkedList;
-
 
 /**
  * This class represents the Euler operator KV (Kill Vertex).
@@ -37,16 +35,16 @@ public class EulerOperatorKV {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Vertex vertex;
-	private LinkedList<Edge> edgesWithThisVertex;
-	private LinkedList<Face> facesWithThisVertex;
-	
+	private Edge edge;
+	private Face face;
+
 	/**
 	 * This class constructor.
 	 * @param dataStructure the half-edge data structure.
 	 */
 	public EulerOperatorKV(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
-	
+
 	}
 
 	/**
@@ -56,17 +54,31 @@ public class EulerOperatorKV {
 	 */
 	public void removeVertex(PlanarSubdivision planarSubdivision, String vertexId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
-			vertex = new Vertex();
-			vertex.setId(vertexId);
-			edgesWithThisVertex = dataStructure.getEdges(vertex);
-			facesWithThisVertex = dataStructure.getFaces(vertex, planarSubdivision);
-			
-			dataStructure.getPlanarSubdivision().getVertexList().remove(vertex);
-			dataStructure.getPlanarSubdivision().getEdgeList().remove(edgesWithThisVertex);
-			dataStructure.getPlanarSubdivision().getFaceList().remove(facesWithThisVertex);
-			
+			for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+				if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexId)) {
+					vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+					dataStructure.getPlanarSubdivision().getVertexList().remove(vertex);
+				}
+			}
+
+			for (int a = 0; a < dataStructure.getPlanarSubdivision().getEdgeList().size(); a++) {
+				if ((dataStructure.getPlanarSubdivision().getEdgeList().get(a).getVEnd().equals(vertex)) | (dataStructure.getPlanarSubdivision().getEdgeList().get(a).getVStart().equals(vertex))) {
+					edge = dataStructure.getPlanarSubdivision().getEdgeList().get(a);
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+						for (int ii = 0; ii < dataStructure.getPlanarSubdivision().getFaceList().size(); ii++) {
+							for (int iii = 0; iii < dataStructure.getPlanarSubdivision().getFaceList().size(); iii++) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getEdge()).equals(edge)) {
+									face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+									EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+									opKF.removeFace(planarSubdivision, face.getId());
+								}	
+							}
+						}
+					}
+					EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+					opKE.removeEdge(planarSubdivision, edge.getId());
+				}
+			}
 		}
-
 	}
-
 }

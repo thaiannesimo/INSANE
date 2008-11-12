@@ -159,6 +159,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		getVertexCoordsButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				vertex = null;
 				int vertexIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
 				String vertexID = (String) (vertexIDNum + "");
 				
@@ -168,8 +169,14 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 					} 
 				}
 				
-				if ((vertex.getId().trim()).equals("")) {
-					JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);		
+				if ((vertexIDNum <= 0) | (vertexIDNum > dataStructure.getPlanarSubdivision().getVertexList().size())) {
+					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
+					labelX.setText("X : " + null);
+					labelY.setText("Y : " + null);
+					labelZ.setText("Z : " + null);
+					labelX.repaint();
+					labelY.repaint();
+					labelZ.repaint();
 				} else {
 					labelX.setText("X : " + vertex.getCoords().getX());
 					labelY.setText("Y : " + vertex.getCoords().getY());
@@ -264,6 +271,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		getVertexIDButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				vertex = null;
 				double x = Double.parseDouble(fieldEnterX.getText());
 				double y = Double.parseDouble(fieldEnterY.getText());
 				double z = Double.parseDouble(fieldEnterZ.getText());
@@ -276,8 +284,10 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 					}
 				}
 				
-				if ((vertex.getId().trim()).equals("")) {
-					JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);		
+				if (vertex == null) {
+					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
+					labelID.setText("ID : " + null);
+					labelID.repaint();
 				} else {
 					labelID.setText("ID : " + vertex.getId());
 					labelID.repaint();

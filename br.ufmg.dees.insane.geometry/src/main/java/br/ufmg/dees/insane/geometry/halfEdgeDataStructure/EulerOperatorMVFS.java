@@ -48,17 +48,19 @@ public class EulerOperatorMVFS {
 	}
 
 	/**
-	 * Adds the first vertex into the planar subdivision.
+	 * Adds the first vertex and a null face into the planar subdivision.
 	 * @param p the vertex coords
 	 */
 	public void addVertex(IPoint3d p) {
-		String aux = new String("1");
-		this.vertex = new Vertex(aux.trim(), p);
-		this.face = new Face();
-		
-		this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
+		int num = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
+		this.vertex = new Vertex((num + 1) + "", p);
 		this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfVertices(max + 1);
 		
+		this.face = new Face();
+		this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
+
 	}
 	
 	/**

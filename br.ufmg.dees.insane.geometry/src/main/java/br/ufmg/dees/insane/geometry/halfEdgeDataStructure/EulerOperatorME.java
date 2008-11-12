@@ -35,6 +35,7 @@ public class EulerOperatorME {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Edge edge;
+	private String message;
 		
 	/**
 	 * This class constructor.
@@ -52,6 +53,7 @@ public class EulerOperatorME {
 	 */
 	public void addEdge(Vertex v1, Vertex v2) {
 		boolean control = true;
+		message = null;
 		
 		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 			Edge auxE = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
@@ -62,13 +64,15 @@ public class EulerOperatorME {
 		
 		if (control) {
 			this.edge = new Edge(v1, v2);
-			int aux = dataStructure.getPlanarSubdivision().getEdgeList().size();
-			this.edge.setId((aux + 1) + "");
+			int num = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+			this.edge.setId((num + 1) + "");
 			this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
 		} else {
-			System.out.println("A aresta de vértices (" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
-					+ v1.getCoords().getZ() + ") e (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
-					+ v2.getCoords().getZ() + ") já existe!");
+			message = "The edge which vertices are (" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
+						+ v1.getCoords().getZ() + ") and (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
+						+ v2.getCoords().getZ() + ") already exists!";
 		}
 	}
 
@@ -84,6 +88,10 @@ public class EulerOperatorME {
 	 */
 	public void setEdge(Edge edge) {
 		this.edge = edge;
+	}
+
+	public String getMessage() {
+		return message;
 	}
 
 }

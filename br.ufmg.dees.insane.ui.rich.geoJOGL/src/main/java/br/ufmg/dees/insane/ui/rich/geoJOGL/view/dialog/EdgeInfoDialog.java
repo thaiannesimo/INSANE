@@ -45,6 +45,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
@@ -159,6 +160,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		getVerticesButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				edge = null;
 				int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
 				String edgeID = (String) (edgeIDNum + "");
 				
@@ -168,8 +170,12 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 					} 
 				}
 				
-				if ((edge.getId().trim()).equals("0")) {
-					JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);		
+				if (edge == null) {
+					//JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);
+					labelVStart.setText("Initial Vertex ID : " + null);
+					labelVEnd.setText("Final Vertex ID : " + null);
+					labelVStart.repaint();
+					labelVEnd.repaint();
 				} else {
 					labelVStart.setText("Initial Vertex ID : " + edge.getVStart().getId());
 					labelVEnd.setText("Final Vertex ID : " + edge.getVEnd().getId());
@@ -205,14 +211,36 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		swapVerticesButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-//				Vertex aux = edge.getVEnd(); 
-//				edge.setVEnd(edge.getVStart());
-//				edge.setVEnd(aux);
-//				
-//				labelVStart.setText("Initial Vertex ID : " + edge.getVStart().getId());
-//				labelVEnd.setText("Final Vertex ID : " + edge.getVEnd().getId());
-//				labelVStart.repaint();
-//				labelVEnd.repaint();
+				edge = null;
+				int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
+				String edgeID = (String) (edgeIDNum + "");
+				
+				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
+						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+						Vertex auxVS = edge.getVEnd();
+						Vertex auxVE = edge.getVStart();
+						HalfEdge auxHeR = edge.getLeftHalfEdge();
+						HalfEdge auxHeL = edge.getRightHalfEdge();
+						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setVEnd(auxVE);
+						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setVStart(auxVS);
+						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeL);
+						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeR);
+					} 
+				}
+				
+				if (edge == null) {
+					//JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);
+					labelVStart.setText("Initial Vertex ID : " + null);
+					labelVEnd.setText("Final Vertex ID : " + null);
+					labelVStart.repaint();
+					labelVEnd.repaint();
+				} else {
+					labelVStart.setText("Initial Vertex ID : " + edge.getVStart().getId());
+					labelVEnd.setText("Final Vertex ID : " + edge.getVEnd().getId());
+					labelVStart.repaint();
+					labelVEnd.repaint();
+				}
 			}
 		});
 		
@@ -260,6 +288,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		getEdgeIDButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				edge = null;
 				int vStartIDNum = (int) (Double.parseDouble(fieldEnterVStart.getText()));
 				String vStartID = (String) (vStartIDNum + "");
 				
@@ -267,14 +296,18 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				String vEndID = (String) (vEndIDNum + "");
 				
 				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vStartID.trim())
-							& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vEndID.trim())) {
+					if (((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vStartID.trim())
+							& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
+							| ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vStartID.trim())
+							& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
 						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
 					} 
 				}
 								
-				if ((edge.getId().trim()).equals(null)) {
-					JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);		
+				if (edge == null) {
+					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
+					labelID.setText("ID : " + null);
+					labelID.repaint();
 				} else {
 					labelID.setText("ID : " + edge.getId());
 					labelID.repaint();

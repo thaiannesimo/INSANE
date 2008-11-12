@@ -37,6 +37,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -75,10 +76,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 	private JPanel panel;
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
-	// private final GeoJOGLPrepController controller;
 	private GeoJOGLViewState state;
-	// private GeoJOGLView view = new GeoJOGLView(this.intFrame);
-	// private final DrawingAreaJOGL da;
 
 	private IPoint3d coords;
 	private Vertex vertex;
@@ -96,8 +94,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		// (this.intFrame.getViewGL().getControllerJOGL());
 		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// this.da = this.intFrame.getViewGL().getDrawingAreaJOGL();
-		// this.bundle =
-		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
+		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -200,9 +197,13 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 					
 					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 					opMV.addVertex(coords);
-					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					if (opMV.getMessage() == null) {
+						((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+						((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+					} else {
+						JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+					}
 				}
 				
 				fieldForX.setText("0.0");
