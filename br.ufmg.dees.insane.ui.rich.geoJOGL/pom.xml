@@ -77,12 +77,6 @@
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.prep.view.command.auxiliar</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
   </dependencies>
   
   <!-- More Project Information -->

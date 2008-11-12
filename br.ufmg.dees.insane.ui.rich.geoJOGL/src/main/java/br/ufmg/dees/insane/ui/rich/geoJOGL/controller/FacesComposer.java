@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
@@ -164,6 +163,11 @@ public class FacesComposer implements Composable {
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
+	}
+
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

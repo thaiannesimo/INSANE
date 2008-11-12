@@ -46,10 +46,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
@@ -627,6 +623,12 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 */
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
+	}
+
+	@Override
+	public Vertex computeBarycenter() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
 	// ****************************************************************************

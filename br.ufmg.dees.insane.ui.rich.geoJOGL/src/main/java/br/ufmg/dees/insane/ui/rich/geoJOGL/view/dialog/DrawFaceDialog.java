@@ -35,6 +35,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
@@ -50,14 +51,15 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 
 /**
  * A dialog to input a point. <br>
@@ -210,7 +212,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				if (edgesList.size() > 2) {
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-					heList = FaceTools.getHalfEdgesToFace(edgesList);
+					heList = getHalfEdgesToFace(edgesList);
 										
 					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 					opMF.addFace(heList);
@@ -297,6 +299,120 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 
 	} // end of initComponents
 
+	
+	/**
+	 * Returns the half edges that will be form the face.
+	 * @param edgeList a list of face's edges.
+	 * @return heList
+	 */
+	public LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList) {
+		
+		// ----------------------------------------------------------------------
+		// Step 1: put in order the edgeList.
+		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+
+		Vertex vLast = edgeList.get(0).getVStart();
+		vertexList.add(vLast);
+
+		int maxLoop = edgeList.size();
+
+		for (int i = 0; i < maxLoop; i++) {
+			for (int j = 0; j < edgeList.size(); j++) {
+				Edge ed = edgeList.get(j);
+
+				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
+					if (ed.getVStart().equals(vLast)) {
+						vLast = ed.getVEnd();
+					} else {
+						vLast = ed.getVStart();
+					}
+					if (!edgeSortedList.contains(ed)) {
+						edgeSortedList.add(ed);
+					}
+					if (!vertexList.contains(vLast)) {
+						vertexList.add(vLast);
+					}
+				}
+			}
+			if (edgeSortedList.size() == edgeList.size()) {
+				maxLoop = i + 1;
+			}
+		}
+
+		if (vertexList.size() < edgeList.size() + 1) {
+			vertexList.add(vertexList.get(0));
+		}
+
+		// ----------------------------------------------------------------------
+		// Step 2: make the half-edge list.
+		HalfEdge heL, heR;
+		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
+		Vertex vI, vF;
+		Edge edge;
+		Vertex v1, v2, v3;
+		double deter;
+
+		v1 = vertexList.get(0);
+		v2 = vertexList.get(1);
+		v3 = vertexList.get(2);
+
+		deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
+
+		for (int i = 0; i < vertexList.size() - 1; i++) {
+			vI = vertexList.get(i);
+			vF = vertexList.get(i + 1);
+			for (int j = 0; j < edgeSortedList.size(); j++) {
+				edge = edgeSortedList.get(j);
+				heL = edge.getLeftHalfEdge();
+				heR = edge.getRightHalfEdge();
+
+				if (edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI)) {
+					if (deter >= 0) {
+						if (heL.getVertex().equals(vI)) {
+							heListTemp.add(heL);
+						} else {
+							heListTemp.add(heR);
+						}
+					} else {
+						if (heL.getVertex().equals(vI)) {
+							heListTemp.add(heR);
+						} else {
+							heListTemp.add(heL);
+						}
+					}
+				}
+			} // end for j
+		} // end for i
+
+		 //System.out.println("--------------------------------------------------");
+		 //System.out.print("Face created. ");
+		if (deter >= 0) {
+			 //System.out.println("Deter >= 0 ");
+			heList = heListTemp;
+		} else {
+			 //System.out.println("Deter < 0 ");
+			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
+			while (itr.hasNext()) {
+				heList.add(itr.next());
+			}
+		}
+
+//	 System.out.print("Half-Edges: ");
+//	 for (int i = 0; i < heList.size(); i++) {
+//		 System.out.print(" | " + heList.get(i).getId() + "(" 
+//				 + heList.get(i).getVertex().getId() + ")");
+//	 }
+//	 System.out.println();
+
+		return heList;
+	}
+
+// ****************************************************************************
+
+	
+	
 	/**
 	 * The method disposes this dialog.
 	 */

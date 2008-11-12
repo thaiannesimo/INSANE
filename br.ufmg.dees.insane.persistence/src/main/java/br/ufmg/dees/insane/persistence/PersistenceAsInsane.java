@@ -54,8 +54,8 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	private static String simpleName = "model";
 	private StepModel stepModel;
 	private int loadCombinationCounter;
-    private static int cont = 0;
-	private static int printSteps = 1;
+    private int cont = 0;
+	private int printSteps = 1;
 
 	/** The Model of this persistence. */
 	private Model model;
