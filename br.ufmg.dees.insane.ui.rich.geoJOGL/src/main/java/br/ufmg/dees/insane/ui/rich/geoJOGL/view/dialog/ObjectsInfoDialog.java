@@ -42,15 +42,11 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 
 /**
  * A dialog to list the number of vertices, edges and faces in the planar subdivision. <br>

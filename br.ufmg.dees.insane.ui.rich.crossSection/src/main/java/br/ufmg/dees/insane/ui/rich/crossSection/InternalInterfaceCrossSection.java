@@ -38,7 +38,6 @@ import java.util.Locale;
 import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
@@ -57,6 +56,9 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChangeColorCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CrossSectionPropertiesCommand;
@@ -79,7 +81,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 public class InternalInterfaceCrossSection extends InsaneInternalInterface implements InternalFrameListener {
 
 	private static final long serialVersionUID = 1L;
-
+	private CrossSectionGeometricModel model = new GenericPolygonCrossSectionGeometricModel();
 	private Locale currentLocale;
 	private IView view = new CrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
@@ -254,9 +256,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
-
+		
+		((IViewJOGL) this.view).setControllerJOGL(new CrossSectionController((CrossSectionView) view));
+		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
 		((IViewJOGL) this.view).getControllerJOGL().init();
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 
 	}
@@ -331,42 +336,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		genSettingsBtn.removeListeners();
 		genSettingsBtn.addActionListener(this);
 
-		settingsToolBar.add(faceSettingsBtn);
-		setDimensionButtons(faceSettingsBtn);
-		faceSettingsBtn.setToolTipText("Face Settings");
-		//faceSettingsBtn.setCommand(faceSettingsCmd);
-		faceSettingsBtn.removeListeners();
-		faceSettingsBtn.addActionListener(this);
-
-		settingsToolBar.add(edgesSettingsBtn);
-		setDimensionButtons(edgesSettingsBtn);
-		edgesSettingsBtn.setToolTipText("Edges Settings");
-		//edgesSettingsBtn.setCommand(edgeSettingsCmd);
-		edgesSettingsBtn.removeListeners();
-		edgesSettingsBtn.addActionListener(this);
-
-		settingsToolBar.add(vertexSettingsBtn);
-		setDimensionButtons(vertexSettingsBtn);
-		vertexSettingsBtn.setToolTipText("Vertices Settings");
-		//vertexSettingsBtn.setCommand(verticesSettingsCmd);
-		vertexSettingsBtn.removeListeners();
-		vertexSettingsBtn.addActionListener(this);
-
-		settingsToolBar.add(scaleColorsSettingsBtn);
-		setDimensionButtons(scaleColorsSettingsBtn);
-		scaleColorsSettingsBtn.setToolTipText("Bounds Settings");
-		//scaleColorsSettingsBtn.setCommand(scaleColorsSettingsCmd);
-		scaleColorsSettingsBtn.removeListeners();
-		scaleColorsSettingsBtn.addActionListener(this);
-
-		settingsToolBar.add(limitsSettingsBtn);
-		setDimensionButtons(limitsSettingsBtn);
-		limitsSettingsBtn.setToolTipText("Drawing Area Settings");
-		//limitsSettingsBtn.setCommand(limitsSettingsCmd);
-		limitsSettingsBtn.removeListeners();
-		limitsSettingsBtn.addActionListener(this);
-		northtoolBar.removeAll();
-		northtoolBar.setFloatable(false);
+			
 
 		northtoolBar.add(setLimitsCommand);
 		setDimensionButtons(setLimitsCommand);

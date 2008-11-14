@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**This is the polygon composer. 
-* @author Débora Cordeiro
+* @author Debora Cordeiro
 * @since 2008
 */
 
@@ -122,6 +122,13 @@ public class PolygonComposer implements Composable {
 
 	}
 
+
+
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+	
 	/**
 	 * @return the crossSection
 	 */
@@ -135,10 +142,4 @@ public class PolygonComposer implements Composable {
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
 	}
-
-	public void deSelectAll() {
-		// TODO Auto-generated method stub
-		
-	}
-
 }

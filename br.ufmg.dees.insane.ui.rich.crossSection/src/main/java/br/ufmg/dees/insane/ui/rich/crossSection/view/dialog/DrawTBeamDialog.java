@@ -200,7 +200,7 @@ public class DrawTBeamDialog extends JDialog {
 														
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getILCTComposer().setCrossSection(cS);
 			
 			System.out.println("I draw T-beams!");
 			

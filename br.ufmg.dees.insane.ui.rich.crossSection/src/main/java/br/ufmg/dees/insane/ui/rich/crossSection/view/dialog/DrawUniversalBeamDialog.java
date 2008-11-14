@@ -31,7 +31,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -79,8 +78,7 @@ public class DrawUniversalBeamDialog extends JDialog {
 	
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
-	
-	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+
 
 	/**
 	 * The Constructor method for this class.
@@ -195,9 +193,9 @@ public class DrawUniversalBeamDialog extends JDialog {
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 							
 			ICrossSectionGeometricModel cS = new ICrossSectionGeometricModel(wThic, fThic, wLen, fLen);
-						
+			
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
+		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getILCTComposer().setCrossSection(cS);
 		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			

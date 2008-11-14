@@ -37,7 +37,6 @@ import java.util.Locale;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
-import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -59,16 +58,25 @@ public class CrossSectionController extends ControllerJOGL {
 	private CrossSectionGeometricModel model;
 
 	private PolygonComposer polygonComposer;
+	
+	private ILCTComposer iLCTComposer;
 
 	private GLAutoDrawable drawable;
 
 	private NumberFormat numberFormat;
 
-	
+	/**
+	 * The constructor of this class.
+	 * 
+	 */
 	public CrossSectionController() {
 		setUpFormat();
 	}
-
+	
+	/**
+	 * The constructor of this class.
+	 * @param view the view.
+	 */
 	public CrossSectionController(CrossSectionView vs) {
 		this.view = vs;
 		setUpFormat();
@@ -82,6 +90,9 @@ public class CrossSectionController extends ControllerJOGL {
 
 		polygonComposer = new PolygonComposer(view, model);
 		this.getComposers().add(polygonComposer);
+		iLCTComposer = new ILCTComposer(view, model);
+		this.getComposers().add(iLCTComposer);
+		
 	}
 
 	public void setModel() {
@@ -96,7 +107,7 @@ public class CrossSectionController extends ControllerJOGL {
 	}
 
 	/**
-	 * The method get LearnView 
+	 * The method get LearnView .
 	 * @param newView a new LearnView 
 	 */
 	public void setView(CrossSectionView newView) {
@@ -109,7 +120,9 @@ public class CrossSectionController extends ControllerJOGL {
 		// TODO Auto-generated method stub
 
 	}
-
+	/**
+	 * The method setUpFormat.
+	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(10);
@@ -202,7 +215,12 @@ public class CrossSectionController extends ControllerJOGL {
 		//this.view.getViewStateJOGL().setLimits(minX, minY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
 	}
-
+	
+	/**
+	 * Calculates the maxX. 
+	 * @param pointList the points list.
+	 * @return maxX the maximum x.
+	 */
 	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
 		double maxX = pointList.get(0).getX();
 		for (int i = 0; i < pointList.size(); i++) {
@@ -216,7 +234,12 @@ public class CrossSectionController extends ControllerJOGL {
 		System.out.println("maxX:" + maxX);
 		return maxX;
 	} // end of cauculeMaxX
-
+	
+	/**
+	 * Calculates the maxY. 
+	 * @param pointList the points list.
+	 * @return maxY the maximum y.
+	 */
 	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
 		double maxY = pointList.get(0).getY();
 		for (int i = 0; i < pointList.size(); i++) {
@@ -230,7 +253,12 @@ public class CrossSectionController extends ControllerJOGL {
 		System.out.println("maxY:" + maxY);
 		return maxY;
 	} // end of cauculeMaxY
-
+	
+	/**
+	 * Calculates the minX. 
+	 * @param pointList the points list.
+	 * @return minX the minimum x.
+	 */
 	public double calculeMinX(ArrayList<IPoint3d> pointList) {
 		double minX = pointList.get(0).getX();
 		for (int i = 0; i < pointList.size(); i++) {
@@ -244,7 +272,12 @@ public class CrossSectionController extends ControllerJOGL {
 		System.out.println("minX:" + minX);
 		return minX;
 	} // end of cauculeMinX
-
+	
+	/**
+	 * Calculates the minY. 
+	 * @param pointList the points list.
+	 * @return minY the minimum y.
+	 */
 	public double calculeMinY(ArrayList<IPoint3d> pointList) {
 		double minY = pointList.get(0).getY();
 		for (int i = 0; i < pointList.size(); i++) {
@@ -345,7 +378,7 @@ public class CrossSectionController extends ControllerJOGL {
 	}
 
 	/**
-	 * @param crossSection the crossSection to set
+	 * @param model the crossSection to set
 	 */
 	public void setCrossSection(CrossSectionGeometricModel model) {
 		this.model = model;
@@ -383,5 +416,19 @@ public class CrossSectionController extends ControllerJOGL {
 	public Vertex computeBarycenter() {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	/**
+	 * @return the iLCTComposer
+	 */
+	public ILCTComposer getILCTComposer() {
+		return iLCTComposer;
+	}
+
+	/**
+	 * @param composer the iLCTComposer to set
+	 */
+	public void setLCTComposer(ILCTComposer composer) {
+		iLCTComposer = composer;
 	}
 }

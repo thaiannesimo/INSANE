@@ -1,0 +1,148 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.drawJOGL;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.Shape;
+import java.util.ArrayList;
+
+import javax.media.opengl.GL;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * @author Debora Cordeiro
+ * @since 2008
+ */
+public class CrossSectionDraw extends Draw {
+	//private ArrayList<IPoint3d> pointsList;
+	private Color colorL = new Color(255, 255, 0);
+	private Color colorB = new Color(255, 0, 0);
+
+//	/**
+//	 * The constructor of this class.
+//	 * @param pointsList the list of points.
+//	 */
+//	public CrossSectionDraw(ArrayList<IPoint3d> pointsList) {
+//		this.pointsList = pointsList;	
+//	}
+	
+	/** {@inheritDoc} */
+	public void draw(GL gl) {
+			
+	}
+	
+	/** {@inheritDoc} */
+	public Rectangle getBounds() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public Point getLocation() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public int getOrientation() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+	
+	/** {@inheritDoc} */
+	public Shape getRotatedBounds() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public Dimension getSize() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public void setLocation(Point loc) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void setOrientation(int orient) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void setSize(Dimension dim) {
+		// TODO Auto-generated method stub
+	}
+	
+	/**
+	 * @return the colorL
+	 */
+	public Color getColorL() {
+		return colorL;
+	}
+
+	/**
+	 * @param colorL the colorL to set
+	 */
+	public void setColorL(Color colorL) {
+		this.colorL = colorL;
+	}
+
+	/**
+	 * @return the colorB
+	 */
+	public Color getColorB() {
+		return colorB;
+	}
+
+	/**
+	 * @param colorB the colorB to set
+	 */
+	public void setColorB(Color colorB) {
+		this.colorB = colorB;
+	}
+
+//	/**
+//	 * @return the pointsList
+//	 */
+//	public ArrayList<IPoint3d> getPointsList() {
+//		return pointsList;
+//	}
+//
+//	/**
+//	 * @param pointsList the pointsList to set
+//	 */
+//	public void setPointsList(ArrayList<IPoint3d> pointsList) {
+//		this.pointsList = pointsList;
+//	}
+
+}

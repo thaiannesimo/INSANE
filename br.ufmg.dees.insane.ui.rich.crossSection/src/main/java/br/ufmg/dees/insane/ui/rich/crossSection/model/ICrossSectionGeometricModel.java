@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
+ * The geometric model for the Universal Beam Cross Section. 
  * @author Débora Cordeiro
  * @since 2008
  */
@@ -43,9 +44,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel {
 	private double wLen; 
 	//flange length
 	private double fLen;
-	
-	private ArrayList<ArrayList<IPoint3d>> auxPointsLists;
-	
+		
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -105,29 +104,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel {
 		this.getPointList().add(p10);
 		this.getPointList().add(p11);
 		
-		//Adds points to auxPointList1
-		ArrayList<IPoint3d> auxPointList1 = new ArrayList<IPoint3d>();
-		auxPointList1.add(p1);
-		auxPointList1.add(p2);
-		auxPointList1.add(p3);
-		auxPointList1.add(p4);
-		auxPointsLists.add(auxPointList1);
 		
-		//Adds points to auxPointList2
-		ArrayList<IPoint3d> auxPointList2 = new ArrayList<IPoint3d>();
-		auxPointList1.add(p0);
-		auxPointList1.add(p5);
-		auxPointList1.add(p6);
-		auxPointList1.add(p11);
-		auxPointsLists.add(auxPointList2);
-		
-		//Adds points to auxPointList2
-		ArrayList<IPoint3d> auxPointList3 = new ArrayList<IPoint3d>();
-		auxPointList1.add(p10);
-		auxPointList1.add(p7);
-		auxPointList1.add(p8);
-		auxPointList1.add(p9);
-		auxPointsLists.add(auxPointList3);
 				
 	}
 	/**
@@ -256,20 +233,6 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel {
 	 */
 	public void setFLen(double len) {
 		fLen = len;
-	}
-
-	/**
-	 * @return the auxPointsLists
-	 */
-	public ArrayList<ArrayList<IPoint3d>> getAuxPointsLists() {
-		return auxPointsLists;
-	}
-
-	/**
-	 * @param auxPointsLists the auxPointsLists to set
-	 */
-	public void setAuxPointsLists(ArrayList<ArrayList<IPoint3d>> auxPointsLists) {
-		this.auxPointsLists = auxPointsLists;
 	}
 	
 }

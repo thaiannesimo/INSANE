@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
+ * The geometric model for a Generic Cross Section. 
  * @author Débora Cordeiro
  * @since 2008
  */

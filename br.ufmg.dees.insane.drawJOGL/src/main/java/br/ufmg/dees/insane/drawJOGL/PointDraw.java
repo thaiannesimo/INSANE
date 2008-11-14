@@ -54,12 +54,8 @@ public class PointDraw extends Draw {
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		gl.glPushMatrix();
-		gl.glPointSize(5);
+		gl.glPointSize(1);
 		gl.glBegin(GL.GL_POINTS);
-		
-//		float[] colors = new float[3];
-//		color.getRGBColorComponents(colors);
-//		gl.glColor3f(colors[0], colors[1], colors[2]);
 		gl.glColor3f(1.0f, 1.0f, 0.0f);
 		gl.glVertex3d(point.getX(), point.getY(), point.getZ());
 		gl.glEnd();

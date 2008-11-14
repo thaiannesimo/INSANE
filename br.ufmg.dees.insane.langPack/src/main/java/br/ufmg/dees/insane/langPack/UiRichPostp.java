@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.langPack;
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prostp<br>
- * Default (english) version.
+ * Class containing localized settings for package br.dees.ufmg.insane.ui.rich.prostp<br>
+ * Default (English) version.
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 18/01/2008

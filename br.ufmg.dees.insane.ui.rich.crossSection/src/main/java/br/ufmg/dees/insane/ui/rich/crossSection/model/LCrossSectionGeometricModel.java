@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
+ * The geometric model for the L Cross Section. 
  * @author Débora Cordeiro
  * @since 2008
  */
@@ -69,7 +70,7 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	}
 
 	/**
-	 * 
+	 * Adds the points to the points list.
 	 */
 	public void computePoints() {
 

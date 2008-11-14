@@ -31,10 +31,18 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+/**
+ * This is the CrossSection geometric model. It's composed by a degeneration and a polygons list.
+ * @author deboracordeiro
+ * @since 2008
+ */
 public abstract class CrossSectionGeometricModel {
 
 	private Degeneration degeneration;
 	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+	private ArrayList<ArrayList<IPoint3d>> auxPointsLists = new ArrayList<ArrayList<IPoint3d>>();
+
+	
 
 	/**
 	 * The Constructor method for this class.
@@ -50,7 +58,24 @@ public abstract class CrossSectionGeometricModel {
 	public CrossSectionGeometricModel(ArrayList<IPoint3d> pointList) {
 		this.pointList = pointList;
 	}
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param pointList the point list
+	 * @param auxPointsLists the auxiliary list of points lists (the web and each flange have one points list)
+	 */
+	public CrossSectionGeometricModel(ArrayList<IPoint3d> pointList, ArrayList<ArrayList<IPoint3d>> auxPointsLists) {
+		this.pointList = pointList;
+		this.auxPointsLists = auxPointsLists;
+	}
+	
+	
+	
+	/**
+	 * The abstract method that calculates the cross section properties. 
+	 * Each geometric model has it's own way of calculating it. 
+	 * @return (PrescribedDegeneration) this.getDegeneration()
+	 */
 	public abstract PrescribedDegeneration calculateProperties();
 
 	/**
@@ -80,5 +105,17 @@ public abstract class CrossSectionGeometricModel {
 	public void setDegeneration(Degeneration degeneration) {
 		this.degeneration = degeneration;
 	}
+	/**
+	 * @return the auxPointsList
+	 */
+	public ArrayList<ArrayList<IPoint3d>> getAuxPointsLists() {
+		return auxPointsLists;
+	}
 
+	/**
+	 * @param auxPointsList the auxPointsList to set
+	 */
+	public void setAuxPointsLists(ArrayList<ArrayList<IPoint3d>> auxPointsList) {
+		this.auxPointsLists = auxPointsList;
+	}
 }

@@ -166,9 +166,9 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 
 				ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-
-				pointList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().getCrossSection().getPointList();
-
+				
+				pointList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getPointList();			
+				
 				GeneralPath gp = new GeneralPath();
 				gp.moveTo(pointList.get(0).getX(), pointList.get(0).getY());
 
