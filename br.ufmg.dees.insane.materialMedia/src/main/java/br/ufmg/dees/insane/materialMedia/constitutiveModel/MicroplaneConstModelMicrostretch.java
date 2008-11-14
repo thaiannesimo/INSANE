@@ -30,6 +30,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
@@ -581,7 +582,7 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 		}		
 		cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_GRAD, ((Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD)) - ((Double) previous.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD)));
 		if ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_GRAD) < mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)) {
-			cv.put(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_GRAD, 0.0);
+			cv.put(MicroplaneConstModelMicrostretch.DMIC_MICROEXPANSION_GRAD, 0.0);
 		} else if ((Double) cv.get(MicroplaneConstModelMicrostretch.D_KMIC_MICROEXPANSION_GRAD) > 0.0) {
 			double aux10 = mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD) / (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD);
 			double aux11 = mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD) * Math.exp(mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD) * (mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD) - (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD)));
@@ -704,7 +705,8 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof LineStretch 
 			|| am instanceof StretchPolarPlaneStrain
-			|| am instanceof StretchPolarPlaneStressMicroplane) {
+			|| am instanceof StretchPolarPlaneStressMicroplane
+			|| am instanceof StretchPolarPlaneStress) {
 			return true;
 		}
 		return false;

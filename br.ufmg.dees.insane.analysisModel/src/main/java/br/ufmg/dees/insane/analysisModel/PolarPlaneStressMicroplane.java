@@ -51,7 +51,7 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
-		IMatrix b = new IMatrix(7, (3 * nNos));
+		IMatrix b = new IMatrix(9, (3 * nNos));
 		dG.setZero();
 		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
@@ -67,6 +67,8 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 			b.setElement(4, ((3 * i) + 1), dG.getElement(1, i));
 			b.setElement(5, ((3 * i) + 2), dG.getElement(0, i));
 			b.setElement(6, ((3 * i) + 2), dG.getElement(1, i));
+			b.setElement(7, ((3 * i) + 2), dG.getElement(0, i));
+			b.setElement(8, ((3 * i) + 2), dG.getElement(1, i));
 		}
 		return b;
 	}
@@ -76,12 +78,18 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		double lf = p.getElement(3, 0);
 		double ni = p.getElement(0, 1);
+		double eta = p.getElement(0, 4);
+		double g = p.getElement(3, 3);
+		double c2 = (2.0 * eta * eta) / (2.0 * eta - g * lf * lf);
+		double c3 = (2.0 * eta) * (g * lf * lf - eta) / (2.0 * eta - g * lf * lf);
 		int nNos = (e.getNumCol()) / 3;
 		for (int i = 0; i < nNos; i++) {
 			e.setElement(4, (3 * i), (ni / (ni - 1.0)) * (e.getElement(4, (3 * i))));
 			e.setElement(4, ((3 * i) + 1), (ni / (ni - 1.0)) * (e.getElement(4, ((3 * i) + 1))));
 			e.setElement(5, ((3 * i) + 2), lf * (e.getElement(5, ((3 * i) + 2))));
 			e.setElement(6, ((3 * i) + 2), lf * (e.getElement(6, ((3 * i) + 2))));
+			e.setElement(7, ((3 * i) + 2), (-c3 * lf / c2) * (e.getElement(7, ((3 * i) + 2))));
+			e.setElement(8, ((3 * i) + 2), (-c3 * lf / c2) * (e.getElement(8, ((3 * i) + 2))));
 		}
 		return e;
 	}
@@ -89,13 +97,17 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		IMatrix d = new IMatrix(7, 7);
+		IMatrix d = new IMatrix(9, 9);
 		d.setZero();
 		double g = e.getElement(3, 3);
 		double elast = e.getElement(0, 0);
 		double ni = e.getElement(0, 1);
 		double alpha = e.getElement(3, 1);
-		double lambda =  (elast * ni) / ((1.0 - 2.0 * ni) * (1.0 + ni));		
+		double lambda =  (elast * ni) / ((1.0 - 2.0 * ni) * (1.0 + ni));
+		double eta = e.getElement(0, 4);
+		double lf = e.getElement(3, 0);
+		double a = (2.0 * eta * eta) / (lf * lf * (2.0 * eta - g * lf * lf));
+		double b = (2.0 * eta) * (g * lf * lf - eta) / (lf * lf * (2.0 * eta - g * lf * lf));
 		d.setElement(0, 0, lambda + 2.0 * g);
 		d.setElement(0, 3, lambda);
 		d.setElement(0, 4, lambda);
@@ -109,34 +121,40 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 		d.setElement(4, 0, lambda);
 		d.setElement(4, 3, lambda);       
 		d.setElement(4, 4, lambda + 2.0 * g);
-		d.setElement(5, 5, 2.0 * g);
-		d.setElement(6, 6, 2.0 * g);        
+		d.setElement(5, 5, a);
+		d.setElement(5, 7, b);
+		d.setElement(6, 6, a);
+		d.setElement(6, 8, b);
+		d.setElement(7, 5, b);
+		d.setElement(7, 7, a);
+		d.setElement(8, 6, b);
+		d.setElement(8, 8, a);
 		return d;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
-		return 7;
+		return 9;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDualInternalVariables() {
-		return 7;
+		return 9;
 	}	
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03baxzLf", "\u03bayzLf"};
+		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03baxzLf", "\u03bayzLf", "\u03bazxLf", "\u03bazyLf"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c3zz", "\u03bcxz/Lf", "\u03bcyz/Lf"};
+		String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c3zz", "\u03bcxz/Lf", "\u03bcyz/Lf", "\u03bczx/Lf", "\u03bczy/Lf"};
 		return dLabels;
 	}
 
@@ -151,13 +169,15 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 		vector.setElement(8, a.getElement(4));
 		vector.setElement(11, a.getElement(5));
 		vector.setElement(14, a.getElement(6));
+		vector.setElement(15, a.getElement(7));
+		vector.setElement(16, a.getElement(8));
 		return vector;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector reducedVector(IVector a) {
-		IVector vector = new IVector(7);
+		IVector vector = new IVector(9);
 		vector.setElement(0, a.getElement(0));
 		vector.setElement(1, a.getElement(1));
 		vector.setElement(2, a.getElement(3));
@@ -165,6 +185,8 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 		vector.setElement(4, a.getElement(8));
 		vector.setElement(5, a.getElement(11));
 		vector.setElement(6, a.getElement(14));
+		vector.setElement(7, a.getElement(15));
+		vector.setElement(8, a.getElement(16));
 		return vector;
 	}
 
@@ -173,28 +195,5 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 	public String getLabel() {
 		return "PolarPlaneStressMicroplane";
 	}		
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
-		IMatrix m = new IMatrix(7, 7);
-		m.setZero();
-		m.setElement(0, 0, a.getElement(0, 0));
-		m.setElement(0, 3, a.getElement(0, 4));
-		m.setElement(0, 4, a.getElement(0, 8));
-		m.setElement(1, 1, a.getElement(1, 1));
-		m.setElement(1, 2, a.getElement(1, 3));
-		m.setElement(2, 1, a.getElement(3, 1));
-		m.setElement(2, 2, a.getElement(3, 3));
-		m.setElement(3, 0, a.getElement(4, 0));
-		m.setElement(3, 3, a.getElement(4, 4));
-		m.setElement(3, 4, a.getElement(4, 8));
-		m.setElement(4, 0, a.getElement(8, 0));
-		m.setElement(4, 3, a.getElement(8, 4));
-		m.setElement(4, 4, a.getElement(8, 8));	
-		m.setElement(5, 5, a.getElement(11, 11));
-		m.setElement(6, 6, a.getElement(14, 14));		
-		return m;
-	}	
 	
 }

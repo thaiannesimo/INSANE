@@ -165,4 +165,95 @@ public abstract class Micromorphic extends AnalysisModel {
 		return aux;
 	}
 	
+	/** 
+	 * Place the full vector containing internal variables and dual internal variables of the microstretch continuum to a vector
+	 * containing strain or stress associated to change of dimensions and distortion. 
+	 * @param a The IVector containing internal variables and dual internal variables of the microstretch continuum.
+	 * @return The vector containing strain or stress associated to change of dimensions and distortion. 	 
+	 */
+	public IVector getStressOrStrainVector(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Place the full vector containing internal variables and dual internal variables of the microstretch continuum to a vector
+	 * containing curvatures or couple-stress associated to curvatures and twist of microstructure. 
+	 * @param a The IVector containing internal variables and dual internal variables of the microstretch continuum.
+	 * @return The vector containing curvatures or couple-stress associated to curvatures and twist of microstructure. 	 
+	 */
+	public IVector getCoupleStressOrCurvaturesVector(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Reduces the matrix(9x9) representing to the dual internal variables operator associated to change of dimensions and distortion.
+	 * @param a The matrix(9x9) representing to the dual internal variables operator associated to change of dimensions and distortion.
+	 * @return The dual internal variables operator according this Analysis Model associated to change of dimensions and distortion.	 
+	 */
+	public IMatrix reducedStressOrStrainOperator(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Reduces the matrix(9x9) representing to the dual internal variables operator associated to curvatures and twist of microstructure.
+	 * @param a The matrix(9x9) representing to the dual internal variables operator associated to curvatures and twist of microstructure.
+	 * @return The dual internal variables operator according this Analysis Model associated to curvatures and twist of microstructure.	 
+	 */
+	public IMatrix reducedCoupleStressOrCurvaturesOperator(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the number of dual internal variables associated to change of dimensions and distortion.
+	 * @return the number of dual internal variables associated to change of dimensions and distortion.
+	 */
+	public int getNumberStressOrStrain() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the number of dual internal variables associated to curvatures and twist of microstructure.
+	 * @return the number of dual internal variables associated to curvatures and twist of microstructure.
+	 */
+	public int getNumberCoupleStressOrCurvatures() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the matrix of the couplestress x curvatures operator multiplied by factor.
+	 * @param m The matrix containing the couplestress x curvatures operator.
+	 * @param p The matrix of material properties. 
+	 * @return the matrix of the couplestress x curvatures operator multiplied by factor.
+	 */
+	public IMatrix getFactorCoupleStressXCurvaturesOperator(IMatrix m, IMatrix p) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the internal variables (strain and curvature) or dual internal variables (stress and couplestress) of the microstretch continuum to a only vector.
+	 * @param stress The IVector containing internal variables or dual internal variables of the microstretch continuum associated to change of dimensions and distortion.
+	 * @param couplestress The IVector containing internal variables or dual internal variables of the microstretch continuum associated to curvatures and twist of microstructure.
+	 * @return The internal variables (strain and curvature) or dual internal variables (stress and couplestress) of the microstretch continuum to a only vector.  	 
+	 */
+	public IVector groupVector(IVector stress, IVector couplestress) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the matrix with the dual internal operators (stress and couplestress) of the microstretch continuum to a only matrix.
+	 * @param ctStress The matrix containing dual internal operator of the microstretch continuum associated to change of dimensions and distortion.
+	 * @param ctCouplestress The matrix containing dual internal operator of the microstretch continuum associated to curvatures and twist of microstructure.
+	 * @return The matrix with the dual internal operators (stress and couplestress) of the microstretch continuum to a only matrix.  	 
+	 */
+	public IMatrix groupIMatrix(IMatrix ctStress, IMatrix ctCouplestress) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	
+	
+	
+
+
+
+
 }
