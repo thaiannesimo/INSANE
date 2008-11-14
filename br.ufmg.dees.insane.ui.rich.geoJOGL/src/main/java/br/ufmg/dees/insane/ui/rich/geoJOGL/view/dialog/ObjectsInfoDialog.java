@@ -34,6 +34,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
@@ -41,11 +42,15 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 
 /**
  * A dialog to list the number of vertices, edges and faces in the planar subdivision. <br>
@@ -64,6 +69,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 	private JButton vertexInfoButton;
 	private JButton edgeInfoButton;
 	private JButton faceInfoButton;
+	private JButton refreshButton;
 	private JButton renumberObjectsButton;
 	private JButton closeButton;
 
@@ -177,23 +183,28 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		faceInfoButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				//FaceInfoDialog dlg = new FaceInfoDialog(intFrame, false);
-				//dlg.setVisible(true);
+				FaceInfoDialog dlg = new FaceInfoDialog(intFrame, false);
+				dlg.setVisible(true);
 			}
 		});
 		
-		// renumber objects button
-		renumberObjectsButton = new JButton();
-		renumberObjectsButton.setText("#");
-		renumberObjectsButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(renumberObjectsButton);
-		renumberObjectsButton.setBounds(10, 100, 25, 25);
-		renumberObjectsButton.addActionListener(new ActionListener() {
+
+		// refresh button
+		refreshButton = new JButton();
+		refreshButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+		refreshButton.setToolTipText("Refresh Panel");
+		refreshButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(refreshButton);
+		refreshButton.setBounds(10, 100, 25, 25);
+		refreshButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-		//		dataStructure.getPlanarSubdivision().setMaxNumOfVertices(dataStructure.getPlanarSubdivision().getVertexList().size());
-		//		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(dataStructure.getPlanarSubdivision().getEdgeList().size());
-		//		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getFaceList().size());
+				labelVertices.setText("Number of Vertices: " + dataStructure.getPlanarSubdivision().getVertexList().size());
+				labelVertices.repaint();
+				labelEdges.setText("Number of Edges: " + dataStructure.getPlanarSubdivision().getEdgeList().size());
+				labelEdges.repaint();
+				labelFaces.setText("Number of Faces: " + dataStructure.getPlanarSubdivision().getFaceList().size());
+				labelFaces.repaint();
 			}
 		});
 		
@@ -207,6 +218,34 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				close();
+			}
+		});
+		
+		// renumber objects button
+		renumberObjectsButton = new JButton();
+		renumberObjectsButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+		renumberObjectsButton.setToolTipText("Renumber Objects");
+		renumberObjectsButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(renumberObjectsButton);
+		renumberObjectsButton.setBounds(205, 100, 25, 25);
+		renumberObjectsButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				
+				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+					dataStructure.getPlanarSubdivision().getVertexList().get(i).setId((i + 1) + "");
+				}
+				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+					dataStructure.getPlanarSubdivision().getEdgeList().get(i).setId((i + 1) + "");
+				}
+				for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+					dataStructure.getPlanarSubdivision().getFaceList().get(i).setIndex((i + 1) + "");
+				}
+				
+				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(dataStructure.getPlanarSubdivision().getVertexList().size());
+				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(dataStructure.getPlanarSubdivision().getEdgeList().size());
+				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getFaceList().size());
+				
 			}
 		});
 

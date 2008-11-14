@@ -76,11 +76,11 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JToolBar westToolBar = new JToolBar();
 	
 	//objects info
-	private static CmdButton objectsInfoCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
+	private static CmdButton objectsInfoCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
 	private Command addCmdOI = new ObjectsInfoCommand(this);
 	
 	//remove objects
-	private static CmdButton removeObjectsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RemoveElem.gif")));
+	private static CmdButton removeObjectsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 	private Command addCmdRO = new RemoveObjectsCommand(this);
 	
 	//draw vertex

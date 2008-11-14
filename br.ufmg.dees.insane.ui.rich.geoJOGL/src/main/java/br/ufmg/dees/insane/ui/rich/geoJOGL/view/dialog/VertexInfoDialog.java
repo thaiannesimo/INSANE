@@ -37,7 +37,6 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -169,7 +168,8 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 					} 
 				}
 				
-				if ((vertexIDNum <= 0) | (vertexIDNum > dataStructure.getPlanarSubdivision().getVertexList().size())) {
+				//if ((vertexIDNum <= 0) | (vertexIDNum > dataStructure.getPlanarSubdivision().getMaxNumOfVertices())) {
+				if (vertex == null) {
 					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
 					labelX.setText("X : " + null);
 					labelY.setText("Y : " + null);

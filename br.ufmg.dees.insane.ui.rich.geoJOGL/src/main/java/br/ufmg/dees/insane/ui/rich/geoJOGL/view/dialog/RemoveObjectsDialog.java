@@ -307,27 +307,22 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		removeAllButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				
+				while (dataStructure.getPlanarSubdivision().getVertexList().size() != 0) {
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
+					}
+				}
+
+				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				
 				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
 				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
 				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 				
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-					face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
-					EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-					opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
-				}
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-					EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-					opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
-				}
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
-				}
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			}
 		});
 		

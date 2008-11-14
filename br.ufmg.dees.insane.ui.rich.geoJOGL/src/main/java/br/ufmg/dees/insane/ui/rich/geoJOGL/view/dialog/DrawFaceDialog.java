@@ -169,7 +169,6 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			
 			public void actionPerformed(ActionEvent event) {
 				
-				//int eIdNum = (int) (Double.parseDouble(fieldForEdgeId.getText()));
 				edgeId = fieldForEdgeId.getText().trim();
 				edgesIdsList.add(edgeId);
 						

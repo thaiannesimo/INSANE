@@ -165,11 +165,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		addButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				int vStartIdNum = (int) (Double.parseDouble(fieldForV1Id.getText()));
-				int vEndIdNum = (int) (Double.parseDouble(fieldForV2Id.getText()));
 
-				vertexStartId = (String) (vStartIdNum + "");
-				vertexEndId = (String) (vEndIdNum + "");
+				vertexStartId = fieldForV1Id.getText().trim();
+				vertexEndId = fieldForV2Id.getText().trim();
 
 				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexStartId.trim())) {

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.util.LinkedList;
+import java.util.List;
 
 
 /**
@@ -39,7 +40,7 @@ public class EulerOperatorMF {
 	private Face face;
 	private Loop loop;
 	private String message;
-	private LinkedList<Edge> auxList = new LinkedList<Edge>();
+	private List<HalfEdge> auxHE;
 			
 	/**
 	 * This class constructor.
@@ -56,40 +57,37 @@ public class EulerOperatorMF {
 	 */
 	public void addFace(LinkedList<HalfEdge> heList) {
 		boolean control = true;
-//		int cont = 0;
+		int cont = 0;
 		message = null;
-//		
-//		for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-//			for (int ii = 0; ii < dataStructure.getPlanarSubdivision().getFaceList().size(); ii++) {
-//				for (int iii = 0; iii < dataStructure.getPlanarSubdivision().getFaceList().size(); iii++) {
-//					Edge auxE = dataStructure.getPlanarSubdivision().getFaceList().get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getEdge();
-//					auxList.add(auxE);
-//				}
-//			}
-//			
-//			for (int a = 0; a < dataStructure.getPlanarSubdivision().getFaceList().size(); a++) {
-//				for (int b = 0; b < dataStructure.getPlanarSubdivision().getFaceList().size(); b++) {
-//					if (auxList.get(a).getId().trim() == edgesList.get(b).getId().trim()) {
-//						cont++;
-//					}
-//				}	
-//			}
-//		}
-//		
-//		if (cont/2 > edgesList.size()) {
-//			control = false;
-//		}
-			
-		if (control) {
-			loop = new Loop("");
-			this.loop.setHalfEdgeList(heList);
+		
+		loop = new Loop("");
+		this.loop.setHalfEdgeList(heList);
 
+		for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+			for (int j = 0; j < dataStructure.getPlanarSubdivision().getFaceList().size(); j++) {
+				auxHE = dataStructure.getPlanarSubdivision().getFaceList().get(i).getLoopList().get(j).getHalfEdgeList();
+				for (int a = 0; a < auxHE.size(); a++) {
+					for (int b = 0; b < auxHE.size(); b++) {
+						if (auxHE.get(a) == heList.get(b)) {
+							cont++;
+						}	
+					}
+				}
+			}
+		}
+		
+		if (cont/2 == heList.size()) {
+			control = false;	
+		}
+		
+		
+		if (control) {
 			int num = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.face = new Face((num + 1) + "", loop);
 			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
 			this.dataStructure.getPlanarSubdivision().getFaceList().get(num).getLoopList().add(loop);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
-			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);
+			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);	
 		} else {
 			message = "This face already exists!";	
 		}
