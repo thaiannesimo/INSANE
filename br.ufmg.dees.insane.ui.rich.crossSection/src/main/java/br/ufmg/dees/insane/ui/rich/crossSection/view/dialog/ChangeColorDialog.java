@@ -31,6 +31,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -53,7 +54,7 @@ public class ChangeColorDialog extends JDialog {
 	//Variables declaration
 
 	private static final long serialVersionUID = 1L;
-	
+	private ResourceBundle bundle;
 	//labels
 	private JLabel labelColorLine;
 	private JLabel labelColorBody;
@@ -76,6 +77,7 @@ public class ChangeColorDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	

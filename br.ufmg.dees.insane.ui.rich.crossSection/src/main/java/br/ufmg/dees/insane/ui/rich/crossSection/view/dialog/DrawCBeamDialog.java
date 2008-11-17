@@ -106,7 +106,7 @@ public class DrawCBeamDialog extends JDialog {
 		this.setMinimumSize(new Dimension(270, 160));
 
 		this.setResizable(false);
-		this.setTitle("Draw C-Beam Dialog");
+		this.setTitle("Draw C-Beam");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 

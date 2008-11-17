@@ -43,6 +43,7 @@ import javax.swing.event.InternalFrameListener;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.CmdButton;
+import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
@@ -68,12 +69,20 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private NumberFormat numberFormat;
 	private DiscreteCrossSectionModel model;
 	
+	//menus
+	private static JMenu menu = new JMenu("Discrete Cross Section");
+	
+	private static CmdMenu discreteCrossSectionPropertiesM = new CmdMenu();
+	private static CmdMenu chooseMaterialsM = new CmdMenu();
+	
+	//buttons
 	//get properties (through discretization) 
 	private static CmdButton discreteCrossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private Command addCmdDisProp = new DiscreteCrossSectionPropertiesCommand(this);
-	
 	//Chose material points material 
-	private static CmdButton choseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	
+	//Commands
+	private Command addCmdDisProp = new DiscreteCrossSectionPropertiesCommand(this);
 	private Command addCmdCM = new ChoseCrossSectionMaterialCommand(this);
 	
 	/**
@@ -108,8 +117,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
 		((IViewJOGL) view).getControllerJOGL().init();
-		//(((IViewJOGL)view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
-
 	}
 
 	/**
@@ -162,7 +169,22 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	@Override
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-
+		
+		menu.removeAll();
+		
+		menu.add(discreteCrossSectionPropertiesM);
+		discreteCrossSectionPropertiesM.setCommand(addCmdDisProp);
+		discreteCrossSectionPropertiesM.setText("Discrete Cross Section Properties");
+		discreteCrossSectionPropertiesM.removeListeners();
+		discreteCrossSectionPropertiesM.addActionListener(this);
+		
+		menu.add(chooseMaterialsM);
+		chooseMaterialsM.setCommand(addCmdDisProp);
+		chooseMaterialsM.setText("Choose Materials");
+		chooseMaterialsM.removeListeners();
+		chooseMaterialsM.addActionListener(this);
+		
+		menus.add(menu);
 		return menus;
 	}
 
@@ -180,12 +202,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		discreteCrossSectionPropertiesCommand.removeListeners();
 		discreteCrossSectionPropertiesCommand.addActionListener(this);
 		
-		northtoolBar.add(choseCrossSectionMaterialCommand);
-		setDimensionButtons(choseCrossSectionMaterialCommand);
-		choseCrossSectionMaterialCommand.setToolTipText("Changes materials");
-		choseCrossSectionMaterialCommand.setCommand(addCmdCM);
-		choseCrossSectionMaterialCommand.removeListeners();
-		choseCrossSectionMaterialCommand.addActionListener(this);
+		northtoolBar.add(chooseCrossSectionMaterialCommand);
+		setDimensionButtons(chooseCrossSectionMaterialCommand);
+		chooseCrossSectionMaterialCommand.setToolTipText("Changes materials");
+		chooseCrossSectionMaterialCommand.setCommand(addCmdCM);
+		chooseCrossSectionMaterialCommand.removeListeners();
+		chooseCrossSectionMaterialCommand.addActionListener(this);
 
 		tbs.add(northtoolBar);
 		return tbs;

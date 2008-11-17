@@ -48,7 +48,6 @@ import com.sun.opengl.util.GLUT;
 * @author Débora Cordeiro
 * @since 2008
 */
-
 public class MaterialPointComposer implements Composable {
 
 	private ArrayList<PointDraw> pointDrawList;
@@ -79,9 +78,7 @@ public class MaterialPointComposer implements Composable {
 			PointDraw pD = new PointDraw(p);
 			pD.setRepresents(p);
 			pointDrawList.add(pD);
-			
 		}
-				
 	}
 
 	public boolean contains(IPoint3d arg0) {

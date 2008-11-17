@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 
 /**
- * This dialog allows the user to chose different materials for each material
+ * This dialog allows the user to choose different materials for each material
  * point by giving it's label.
  * @author Débora Cordeiro
  * @since 2008
@@ -98,6 +98,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private String[] selectedPointsLabelList;
 	private String[] materialsLabelList;
 	private InnerListModel listModel = new InnerListModel();
+	private boolean apllyTest = false; 
 			
 	/**
 	 * The Constructor method for this class.
@@ -254,20 +255,10 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 
 			public void actionPerformed(ActionEvent event) {
 							
-				
-				selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getStrings();
-				
-				int index = materialsList.getSelectedIndex();
-				Material material = instanciables.get(index);
-				for (int i = 0; i < selectedPointsLabelList.length; i++) {
-					MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]));
-					p.setLabel(selectedPointsLabelList[i]);
-					p.setMaterial(material);
-				}
-				
-				state.getComposedVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
-				
-				clean();	
+				apllyTest = true;
+				apply();
+				clean();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
 			}
 		});
@@ -284,9 +275,15 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 				state.getDiscretizationVisualizable().setIsOn(false);
 				state.getComposedVisualizable().setIsOn(true);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();		
+				state.getMaterialPointVisualizable().setIsOn(false);
+				
+				if (apllyTest == false) {
+					apply();
+				}
+				
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				
 				close();
-
 			}
 		});
 		
@@ -336,6 +333,22 @@ private void clean() {
 	listModel = new InnerListModel();
 	selectedPointsList.setModel(listModel);
 	
+}
+
+/**
+ * Changes the material.
+ */
+private void apply() {
+selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getStrings();
+
+	int index = materialsList.getSelectedIndex();
+	Material material = instanciables.get(index);
+	for (int i = 0; i < selectedPointsLabelList.length; i++) {
+		MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]));
+		p.setLabel(selectedPointsLabelList[i]);
+		p.setMaterial(material);
+	}
+	state.getComposedVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
 }
 
 } // end of initComponents

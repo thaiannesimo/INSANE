@@ -106,7 +106,7 @@ public class DrawLBeamDialog extends JDialog {
 		this.setMinimumSize(new Dimension(270, 160));
 
 		this.setResizable(false);
-		this.setTitle("Draw L-Beam Dialog");
+		this.setTitle("Draw L-Beam");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 	

@@ -160,14 +160,7 @@ public class CrossSectionController extends ControllerJOGL {
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
 		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
-
-		Iterator<Composable> it = this.getComposers().iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.display(drawable);
-			}
-		}
+		
 
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
@@ -180,6 +173,14 @@ public class CrossSectionController extends ControllerJOGL {
 			//this.setlimits(dimX,dimY, dimZ);
 			this.view.getDrawingAreaJOGL().init(drawable);
 
+		}
+		
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.display(drawable);
+			}
 		}
 		
 		gl.glBegin(GL.GL_POINTS);
@@ -429,6 +430,6 @@ public class CrossSectionController extends ControllerJOGL {
 	 * @param composer the iLCTComposer to set
 	 */
 	public void setLCTComposer(ILCTComposer composer) {
-		iLCTComposer = composer;
+		iLCTComposer = composer;		
 	}
 }
