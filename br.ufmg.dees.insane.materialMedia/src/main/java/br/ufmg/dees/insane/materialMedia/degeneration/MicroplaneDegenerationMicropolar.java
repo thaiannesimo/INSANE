@@ -83,13 +83,13 @@ public class MicroplaneDegenerationMicropolar extends MicroplaneDegeneration {
 		IVector curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getCoupleStressOrCurvaturesVector(aux2);
 		this.mountModulusSecant();
 		IMatrix csStr = this.fourthOrderTensorToMatrix9x9((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicropolar.EU_SECANT));
-		IMatrix csStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressOrStrainOperator(csStr);
+		IMatrix csStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressXStrainOperator(csStr);
 		IMatrix csCoupStr = this.fourthOrderTensorToMatrix9x9((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicropolar.EPHI_SECANT));
-		IMatrix csCoupStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedCoupleStressOrCurvaturesOperator(csCoupStr);
+		IMatrix csCoupStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedCoupleStressXCurvaturesOperator(csCoupStr);
 		IMatrix csCoupStress2 = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getFactorCoupleStressXCurvaturesOperator(csCoupStress, this.getMaterial().getPt());
 		sigma.mul(csStress, strain);
 		coupleStress.mul(csCoupStress2, curvature);
-		stress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).groupVector(sigma, coupleStress);
+		stress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).groupVectorMicropolar(sigma, coupleStress);
 		return stress;	
 		}
 
@@ -117,10 +117,10 @@ public class MicroplaneDegenerationMicropolar extends MicroplaneDegeneration {
 			IMatrix euTanM = this.fourthOrderTensorToMatrix9x9(euTan);
 			Tensor ePhiTan = this.mountEPhiTangent();
 			IMatrix ePhiTanM = this.fourthOrderTensorToMatrix9x9(ePhiTan);
-			IMatrix ctStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressOrStrainOperator(euTanM);
-			IMatrix ctCoupStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedCoupleStressOrCurvaturesOperator(ePhiTanM);
+			IMatrix ctStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressXStrainOperator(euTanM);
+			IMatrix ctCoupStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedCoupleStressXCurvaturesOperator(ePhiTanM);
 			IMatrix csCoupStress2 = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getFactorCoupleStressXCurvaturesOperator(ctCoupStress, this.getMaterial().getPt());
-			ct = ((Micromorphic) this.getRepresentation().getAnalysisModel()).groupIMatrix(ctStress, csCoupStress2);
+			ct = ((Micromorphic) this.getRepresentation().getAnalysisModel()).groupIMatrixMicropolar(ctStress, csCoupStress2);
 			return ct;
 		} else {
 			this.iterationFirst = 0;

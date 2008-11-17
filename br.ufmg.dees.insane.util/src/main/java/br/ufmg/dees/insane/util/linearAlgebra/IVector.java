@@ -31,8 +31,8 @@ import java.text.DecimalFormat;
 /**
  * A double precision, general, dynamically-resizable, one-dimensional vector class.
  * Index numbering begins with zero
- * @author Flavio Fonseca, Roque Pitangueira
- * @since May 2004, last modified October 2007
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
+ * @since May 2004, last modified November 2008
  */
 public class IVector implements Serializable, Cloneable {
 
@@ -425,6 +425,20 @@ public class IVector implements Serializable, Cloneable {
 		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = v1.getElement(i) * s;
 		}
+	}
+	
+	/**
+	 * Returns the vector as the scalar multiplication of the scale factor with this vector.
+	 * @param s the scalar value
+	 * @return The vector as the scalar multiplication of the scale factor with this vector.
+	 */
+	public final IVector scaleVector(double s) {
+		IVector aux = new IVector(this.size);	
+
+		for (int i = 0; i < this.size; i++) {
+			aux.setElement(i, this.vector[i] * s);
+		}
+		return aux;
 	}
 
 	/**

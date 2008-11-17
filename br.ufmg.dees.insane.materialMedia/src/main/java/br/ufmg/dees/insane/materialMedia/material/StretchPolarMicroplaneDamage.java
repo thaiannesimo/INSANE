@@ -249,7 +249,7 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 	 */
 	public double getEphiGrad() {
 		double g = this.getShearModulus();
-		return (2.0 * g * this.getMaterialValues(MicromorphicMaterial.LENGTH_TENSION) * this.getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
+		return (2.0 * g);
 	}
 	
 	

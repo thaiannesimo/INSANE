@@ -30,7 +30,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
@@ -705,8 +704,7 @@ public class MicroplaneConstModelMicrostretch extends MicroplaneConstModel {
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof LineStretch 
 			|| am instanceof StretchPolarPlaneStrain
-			|| am instanceof StretchPolarPlaneStressMicroplane
-			|| am instanceof StretchPolarPlaneStress) {
+			|| am instanceof StretchPolarPlaneStressMicroplane) {
 			return true;
 		}
 		return false;

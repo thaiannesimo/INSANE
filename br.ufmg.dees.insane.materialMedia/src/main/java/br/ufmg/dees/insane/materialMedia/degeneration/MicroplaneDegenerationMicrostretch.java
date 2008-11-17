@@ -80,7 +80,8 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 		IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
-		IVector aux = new IVector(22);
+		IVector sigma =  new IVector (((Micromorphic) this.getRepresentation().getAnalysisModel()).getNumberStressOrStrain());
+		IVector coupleStress =  new IVector (((Micromorphic) this.getRepresentation().getAnalysisModel()).getNumberCoupleStressOrCurvatures());
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();			
@@ -89,40 +90,28 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 			mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariablesMap(), mpt.getPreviousVariablesMap());
 		}
 		IVector aux2 =  this.getRepresentation().getAnalysisModel().expandVector(v);
-		Tensor strain = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getStressOrStrainTensor(aux2);
-		Tensor curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getCoupleStressOrCurvaturesTensor(aux2);
-		Tensor microexpansion = new Tensor(aux2.getElement(18));		
-		Tensor gradMicroexpansion = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getMicroforceOrGradMicroexpansionTensor(aux2);
+		IVector strain = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getStressOrStrainVector(aux2);
+		IVector curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getCoupleStressOrCurvaturesVector(aux2);
+		double microexpansion = aux2.getElement(18);
+		IVector gradMicroexpansion = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getMicroforceOrGradMicroexpansionVector(aux2);
 		this.mountModulusSecant();
-		Tensor sigma = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EU_SECANT)).ijklDOTkl(strain);
-		sigma = sigma.add2(((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.ESIGMAEXP_SECANT)).scale(microexpansion.getElement(0, 0)));
-		aux.setElement(0, sigma.getElement(0, 0));
-		aux.setElement(1, sigma.getElement(0, 1));
-		aux.setElement(2, sigma.getElement(0, 2));
-		aux.setElement(3, sigma.getElement(1, 0));
-		aux.setElement(4, sigma.getElement(1, 1));
-		aux.setElement(5, sigma.getElement(1, 2));
-		aux.setElement(6, sigma.getElement(2, 0));
-		aux.setElement(7, sigma.getElement(2, 1));
-		aux.setElement(8, sigma.getElement(2, 2));
-		Tensor coupleStress = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EPHI_SECANT)).ijklDOTkl(curvature);
-		aux.setElement(9, coupleStress.getElement(0, 0) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
-		aux.setElement(10, coupleStress.getElement(0, 1) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		aux.setElement(11, coupleStress.getElement(0, 2) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		aux.setElement(12, coupleStress.getElement(1, 0) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		aux.setElement(13, coupleStress.getElement(1, 1) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
-		aux.setElement(14, coupleStress.getElement(1, 2) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		aux.setElement(15, coupleStress.getElement(2, 0) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		aux.setElement(16, coupleStress.getElement(2, 1) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		aux.setElement(17, coupleStress.getElement(2, 2) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));		
-		Tensor microstress = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EMICROSTRESS_SECANT)).scale(microexpansion.getElement(0, 0));
-		microstress = microstress.add2(((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.ESIGMAEXP_SECANT)).ijDOTij(strain));
-		aux.setElement(18, microstress.getElement(0, 0));
-		Tensor microforce = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EMICROFORCE_SECANT)).ijDOTj(gradMicroexpansion);
-		aux.setElement(19, microforce.getElement(0, 0) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
-		aux.setElement(20, microforce.getElement(1, 0) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
-		aux.setElement(21, microforce.getElement(2, 0) / this.getMaterialPoint(0).getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
-		stress =  this.getRepresentation().getAnalysisModel().reducedVector(aux);
+		IMatrix csStr = this.fourthOrderTensorToMatrix9x9((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EU_SECANT));
+		IMatrix csStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressXStrainOperator(csStr);
+		IMatrix csCoupStr = this.fourthOrderTensorToMatrix9x9((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EPHI_SECANT));
+		IMatrix csCoupStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedCoupleStressXCurvaturesOperator(csCoupStr);
+		IMatrix csCoupStress2 = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getFactorCoupleStressXCurvaturesOperator(csCoupStress, this.getMaterial().getPt());
+		sigma.mul(csStress, strain);
+		IMatrix csSigmaMicroexp =  ((MicroplanePoint)this.getMaterialPoint(0).getContinuousPointModel()).toMatrix((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.ESIGMAEXP_SECANT));
+		IVector csSigmaMicroexpReduced = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressXMicroexpansionOperator(csSigmaMicroexp);
+		IVector csSM = csSigmaMicroexpReduced.scaleVector(microexpansion);
+		sigma.add(csSM);
+		coupleStress.mul(csCoupStress2, curvature);
+		double microstress = ((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EMICROSTRESS_SECANT)).getElement(0, 0) * microexpansion;
+		microstress = microstress + csSigmaMicroexpReduced.dot(strain);
+		IMatrix csGradMicroexp =  ((MicroplanePoint)this.getMaterialPoint(0).getContinuousPointModel()).toMatrix((Tensor) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationMicrostretch.EMICROFORCE_SECANT));
+		IMatrix csGradMicroexp2 = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedMicroStressXGradMicroexpansionOperator(csGradMicroexp);
+		IVector microforce = csGradMicroexp2.mul(gradMicroexpansion);		
+		stress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).groupVectorMicrostretch(sigma, coupleStress, microstress, microforce);
 		return stress;	
 		}
 
@@ -147,34 +136,23 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 				mpt.setConstitutiveVariables(MicroplaneConstModelMicrostretch.NORMAL, normal);			
 			}
 			Tensor euTan = this.mountEuTangent();
-			//IMatrix euTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(euTan);
 			IMatrix euTanM = this.fourthOrderTensorToMatrix9x9(euTan);
 			Tensor eSigmaPhiTan = this.mountEsigmaPhiTan();
 			IMatrix eSigmaPhiTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(eSigmaPhiTan);
 			Tensor ePhiTan = this.mountEPhiTangent();
-		//	IMatrix ePhiTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(ePhiTan);
 			IMatrix ePhiTanM = this.fourthOrderTensorToMatrix9x9(ePhiTan);
 			double eMicrostressTan = this.mountEmicrostressTangent();
 			Tensor eMicrostressGammaTan = this.mountEmicrostressGammaTan();
 			IMatrix eMicrostressGammaTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(eMicrostressGammaTan);
 			Tensor eLambdaTan = this.mountELambdaTan();
 			IMatrix eLambdaTanM = ((MicroplanePointMicrostretch) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(eLambdaTan);
-			IMatrix aux = new IMatrix(22, 22);
-			aux.setZero();
-			euTanM.copySubMatrix(0, 0, 9, 9, 0, 0, aux);
-			ePhiTanM.copySubMatrix(0, 0, 9, 9, 9, 9, aux);
-			eLambdaTanM.copySubMatrix(0, 0, 3, 3, 19, 19, aux);
-			aux.setElement(18, 18, eMicrostressTan);
-			IVector eMicrostressGammaTanV = eMicrostressGammaTanM.toVectorByRow();
-			eSigmaPhiTanM.transpose();
-			IVector eSigmaPhiTanV = eSigmaPhiTanM.toVectorByColumn();
-			for (int i = 0; i < eMicrostressGammaTanV.getSize(); i++) {
-				aux.setElement(18, i, eMicrostressGammaTanV.getElement(i));
-			}
-			for (int i = 0; i < eSigmaPhiTanV.getSize(); i++) {
-				aux.setElement(i, 18, eSigmaPhiTanV.getElement(i));
-			}
-			ct = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux);
+			IMatrix ctStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressXStrainOperator(euTanM);
+			IVector eSigmaPhiTanV = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressXMicroexpansionOperator(eSigmaPhiTanM);
+			IMatrix ctCoupStress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedCoupleStressXCurvaturesOperator(ePhiTanM);
+			IMatrix csCoupStress2 = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getFactorCoupleStressXCurvaturesOperator(ctCoupStress, this.getMaterial().getPt());
+			IVector eMicrostressGammaTanV = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedStressXMicroexpansionOperator(eMicrostressGammaTanM);
+			IMatrix eLambdaTanM2 = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedMicroStressXGradMicroexpansionOperator(eLambdaTanM);
+			ct = ((Micromorphic) this.getRepresentation().getAnalysisModel()).groupIMatrixMicrostretch(ctStress, eSigmaPhiTanV, csCoupStress2, eMicrostressTan, eMicrostressGammaTanV, eLambdaTanM2);
 			return ct;
 		} else {
 			this.iterationFirst = 0;
@@ -182,7 +160,7 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 		}
 
 	}
-	
+
 	/** 
 	 * Mounts the tangent constitutive modulus related with the translatory motions (stress x strain).
 	 * @return The tangent constitutive modulus related with the translatory motions.

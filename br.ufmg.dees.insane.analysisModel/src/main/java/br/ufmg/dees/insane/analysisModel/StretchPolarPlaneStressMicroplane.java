@@ -51,7 +51,7 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
-		IMatrix b = new IMatrix(10, (4 * nNos));
+		IMatrix b = new IMatrix(12, (4 * nNos));
 		dG.setZero();
 		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
@@ -71,6 +71,8 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 			b.setElement(7, ((4 * i) + 3), dG.getElement(1, i));
 			b.setElement(8, ((4 * i) + 2), dG.getElement(0, i));
 			b.setElement(9, ((4 * i) + 2), dG.getElement(1, i));
+			b.setElement(10, ((4 * i) + 2), dG.getElement(0, i));
+			b.setElement(11, ((4 * i) + 2), dG.getElement(1, i));
 		}
 		return b;
 	}
@@ -88,6 +90,9 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 		double g = p.getElement(3, 3);
 		double aux1 = lambda + (c * c / h);
 		double aux2 = -(aux1 + 2.0 * g);
+		double eta = p.getElement(0, 4);
+		double c2 = (2.0 * eta * eta) / (2.0 * eta - g * lf * lf);
+		double c3 = (2.0 * eta) * (g * lf * lf - eta) / (2.0 * eta - g * lf * lf);
 		int nNos = (e.getNumCol()) / 4;
 		for (int i = 0; i < nNos; i++) {
 			e.setElement(4, (4 * i), (aux1 / aux2) * (e.getElement(4, (4 * i))));
@@ -97,6 +102,8 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 			e.setElement(7, ((4 * i) + 3), la * (e.getElement(7, ((4 * i) + 3))));
 			e.setElement(8, ((4 * i) + 2), lf * (e.getElement(8, ((4 * i) + 2))));
 			e.setElement(9, ((4 * i) + 2), lf * (e.getElement(9, ((4 * i) + 2))));
+			e.setElement(10, ((4 * i) + 2), (-c3 * lf / c2) * (e.getElement(10, ((4 * i) + 2))));
+			e.setElement(11, ((4 * i) + 2), (-c3 * lf / c2) * (e.getElement(11, ((4 * i) + 2))));
 		}
 		return e;
 	}	
@@ -104,7 +111,7 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		IMatrix d = new IMatrix(10, 10);
+		IMatrix d = new IMatrix(12, 12);
 		d.setZero();
 		double g = e.getElement(3, 3);
 		double elast = e.getElement(0, 0);
@@ -115,6 +122,10 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 		double lambda =  (elast * ni) / ((1.0 - 2.0 * ni) * (1.0 + ni));
 		double aux1 = lambda + (c * c / h) + 2.0 * g;
 		double aux2 = lambda + (c * c / h);
+		double lf = e.getElement(3, 0);
+		double eta = e.getElement(0, 4);
+		double a = (2.0 * eta * eta) / (lf * lf * (2.0 * eta - g * lf * lf));
+		double b = (2.0 * eta) * (g * lf * lf - eta) / (lf * lf * (2.0 * eta - g * lf * lf));
 		d.setElement(0, 0, aux1);
 		d.setElement(0, 3, aux2);
 		d.setElement(0, 4, aux2);
@@ -137,36 +148,42 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 		d.setElement(5, 5, h);
 		d.setElement(6, 6, 2.0 * g);        
 		d.setElement(7, 7, 2.0 * g);
-		d.setElement(8, 8, 2.0 * g);
-		d.setElement(9, 9, 2.0 * g);
+		d.setElement(8, 8, a);
+		d.setElement(8, 10, b);
+		d.setElement(9, 9, a);
+		d.setElement(9, 11, b);
+		d.setElement(10, 8, b);
+		d.setElement(10, 10, a);
+		d.setElement(11, 9, b);
+		d.setElement(11, 11, a);
 		return d;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
-		return 10;
+		return 12;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDualInternalVariables() {
-		return 10;
+		return 12;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		//GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La,  PHIy*La, KAPPAxz*Lf, KAPPAyz*Lf
-		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf", "\u03bayzLf"};
+		//GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La,  PHIy*La, KAPPAxz*Lf, KAPPAyz*Lf, KAPPAzx*Lf, KAPPAzy*Lf
+		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf", "\u03bayzLf", "\u03bazxLf", "\u03bazyLf"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		//SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, SIGMAzz, PSI, LAMBDAx/La,  LAMBDAy/La, MUxz/Lf, MUyz/Lf
-		String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c3zz", "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf", "\u03bcyz/Lf"};
+		//SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, SIGMAzz, PSI, LAMBDAx/La,  LAMBDAy/La, MUxz/Lf, MUyz/Lf, MUzx/Lf, MUzy/Lf
+		String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c3zz", "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf", "\u03bcyz/Lf", "\u03bczx/Lf", "\u03bczy/Lf"};
 		return dLabels;
 	}
 
@@ -184,6 +201,8 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 		vector.setElement(20, a.getElement(7));
 		vector.setElement(11, a.getElement(8));
 		vector.setElement(14, a.getElement(9));
+		vector.setElement(15, a.getElement(10));
+		vector.setElement(16, a.getElement(11));
 		return vector;
 	}
 
@@ -201,6 +220,8 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 		vector.setElement(7, a.getElement(20));
 		vector.setElement(8, a.getElement(11));
 		vector.setElement(9, a.getElement(14));
+		vector.setElement(10, a.getElement(15));
+		vector.setElement(11, a.getElement(16));
 		return vector;
 	}
 
@@ -209,40 +230,5 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 	public String getLabel() {
 		return "StretchPolarPlaneStressMicroplane";
 	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
-		IMatrix m = new IMatrix(10, 10);
-		m.setZero();
-		m.setElement(0, 0, a.getElement(0, 0));
-		m.setElement(0, 3, a.getElement(0, 4));
-		m.setElement(0, 4, a.getElement(0, 8));		
-		m.setElement(0, 5, a.getElement(0, 18));
-		m.setElement(1, 1, a.getElement(1, 1));
-		m.setElement(1, 2, a.getElement(1, 3));
-		m.setElement(2, 1, a.getElement(3, 1));
-		m.setElement(2, 2, a.getElement(3, 3));
-		m.setElement(3, 0, a.getElement(4, 0));
-		m.setElement(3, 3, a.getElement(4, 4));
-		m.setElement(3, 4, a.getElement(4, 8));		
-		m.setElement(3, 5, a.getElement(4, 18));
-		m.setElement(4, 0, a.getElement(8, 0));
-		m.setElement(4, 3, a.getElement(8, 4));
-		m.setElement(4, 4, a.getElement(8, 8));		
-		m.setElement(4, 5, a.getElement(8, 18));		
-		m.setElement(5, 0, a.getElement(18, 0));
-		m.setElement(5, 3, a.getElement(18, 4));
-		m.setElement(5, 4, a.getElement(18, 8));		
-		m.setElement(5, 5, a.getElement(18, 18));
-		m.setElement(6, 6, a.getElement(19, 19));
-		m.setElement(7, 7, a.getElement(20, 20));
-		m.setElement(8, 8, a.getElement(11, 11));
-		m.setElement(9, 9, a.getElement(14, 14));		
-		return m;
-	}
-	
-	
-
 		
 }

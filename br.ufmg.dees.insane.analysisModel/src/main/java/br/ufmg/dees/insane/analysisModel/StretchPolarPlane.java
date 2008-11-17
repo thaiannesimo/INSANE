@@ -112,4 +112,58 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
 		return 4 * n;
 	}
 	
+	/** {@inheritDoc} */
+	public IVector reducedStressXMicroexpansionOperator(IMatrix a) {
+		IVector aux = new IVector(5);
+		aux.setElement(0, a.getElement(0, 0));
+		aux.setElement(3, a.getElement(1, 1));
+		aux.setElement(4, a.getElement(2, 2));
+		return aux;	
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix reducedMicroStressXGradMicroexpansionOperator(IMatrix a) {
+		IMatrix m = new IMatrix(2, 2);
+		m.setZero();
+		m.setElement(0, 0, a.getElement(0, 0));
+		m.setElement(1, 1, a.getElement(1, 1));
+		return m;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector groupVectorMicrostretch(IVector stress, IVector couplestress, double microstress, IVector microforce) {
+		IVector group = new IVector(12);
+		group.setElement(0, stress.getElement(0));
+		group.setElement(1, stress.getElement(1));
+		group.setElement(2, stress.getElement(2));
+		group.setElement(3, stress.getElement(3));
+		group.setElement(4, stress.getElement(4));
+		group.setElement(5, microstress);
+		group.setElement(6, microforce.getElement(0));
+		group.setElement(7, microforce.getElement(1));
+		group.setElement(8, couplestress.getElement(0));
+		group.setElement(9, couplestress.getElement(1));
+		group.setElement(10, couplestress.getElement(2));
+		group.setElement(11, couplestress.getElement(3));
+	
+		return group;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix groupIMatrixMicrostretch(IMatrix ctStress, IVector eSigmaPhiTanV, IMatrix ctCouplestress, double eMicrostressTan, IVector eMicrostressGammaTanV, IMatrix eLambdaTanM2) {
+		IMatrix group = new IMatrix(12, 12);
+		group.setZero();
+		ctStress.copySubMatrix(0, 0, 5, 5, 0, 0, group);
+		for (int i = 0; i < eSigmaPhiTanV.getSize(); i++) {
+			group.setElement(i, 5, eSigmaPhiTanV.getElement(i));
+		}
+		for (int i = 0; i < eMicrostressGammaTanV.getSize(); i++) {
+			group.setElement(5, i, eMicrostressGammaTanV.getElement(i));
+		}
+		group.setElement(5, 5, eMicrostressTan);
+		eLambdaTanM2.copySubMatrix(0, 0, 2, 2, 6, 6, group);
+		ctCouplestress.copySubMatrix(0, 0, 4, 4, 8, 8, group);
+		return group;
+	}
+	
 }
