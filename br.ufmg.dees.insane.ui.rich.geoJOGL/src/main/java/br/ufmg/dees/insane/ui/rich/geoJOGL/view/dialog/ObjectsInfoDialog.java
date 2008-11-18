@@ -179,8 +179,8 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		faceInfoButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				FaceInfoDialog dlg = new FaceInfoDialog(intFrame, false);
-				dlg.setVisible(true);
+			//	FaceInfoDialog dlg = new FaceInfoDialog(intFrame, false);
+			//	dlg.setVisible(true);
 			}
 		});
 		

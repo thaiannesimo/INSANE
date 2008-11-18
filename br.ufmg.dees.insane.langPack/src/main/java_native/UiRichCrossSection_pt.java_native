@@ -34,7 +34,7 @@ import java.util.ListResourceBundle;
  * @author Debora Cordeiro
  * @since November 2008
  */
-public class UiRichCrossSection extends ListResourceBundle {
+public class UiRichCrossSection_pt extends ListResourceBundle {
 
 	/** {@inheritDoc} */
 	@Override
@@ -50,8 +50,8 @@ public class UiRichCrossSection extends ListResourceBundle {
 
 		//Menus
 		//Menu Draw
-		{"menuDraw", "Desenhar"}
-		{"textDrawRectangleM", "Desenhar Rectângulo"}
+		{"menuDraw", "Desenhar"},
+		{"textDrawRectangleM", "Desenhar Rectângulo"},
 		{"textDrawPolygonM", "Desenhar Polígono"},		
 		{"textDrawCircleM", "Desenhar Círculo"},	
 		{"textDrawUniversalBeamM", "Desenhar Perfil I"},	
@@ -60,7 +60,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"textDrawCBeamM", "Desenhar Perfil C "},
 		
 		//Menu Cross Section
-		{"menuCrossSection", "Seção Tranversal"}
+		{"menuCrossSection", "Seção Tranversal"},
 		{"textSetLimitsM", "Definir Limites"},
 		{"textFitLimitsM", "Enquadrar Limites"},
 		{"textCrossSectionpropertiesM", "Propiedades"},	

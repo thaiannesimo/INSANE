@@ -50,7 +50,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 
 		//Menus
 		//Menu Draw
-		{"menuDraw", "Draw"}
+		{"menuDraw", "Draw"},
 		{"textDrawRectangleM", "Draw Rectangle"},		
 		{"textDrawPolygonM", "Draw Polygon"},		
 		{"textDrawCircleM", "Draw Circle"},	
@@ -66,7 +66,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"textChangeColorM", "Change Color"},	
 
 		//Menu Cross Section
-		{"menuCrossSection", "CrossSection"}
+		{"menuCrossSection", "CrossSection"},
 		{"textSetLimitsM", "Set Limits"},
 		{"textFitLimitsM", "Fit Limits"},
 		{"textCrossSectionpropertiesM", "Properties"},	
