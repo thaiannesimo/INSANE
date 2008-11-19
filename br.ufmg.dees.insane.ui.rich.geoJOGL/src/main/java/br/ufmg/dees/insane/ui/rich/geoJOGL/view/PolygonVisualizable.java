@@ -30,10 +30,9 @@ import java.awt.Color;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
 /**
- * 
- * @author carlos
- *
+ * @author Vilela, Carlos Henrique Belém
  */
+
 public class PolygonVisualizable  implements Visualizable {
 
 	private Color colorLine = new Color(255, 255, 0);

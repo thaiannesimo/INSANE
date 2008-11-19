@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -70,10 +71,15 @@ public class EdgesComposer implements Composable {
 		edgesList = new ArrayList<LineDraw>();
 		LinkedList<Edge> eList = this.dataStructure.getEdgesList();
 		for (int i = 0; i < eList.size(); i++) {
-			IPoint3d coord1 = eList.get(i).getVStart().getCoords();
-			IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
-			LineDraw lD = new LineDraw(coord1, coord2);
-			edgesList.add(lD);
+			if (eList.get(i).getShapeCurve() == null) {
+				IPoint3d coord1 = eList.get(i).getVStart().getCoords();
+				IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
+				LineDraw lD = new LineDraw(coord1, coord2);
+				edgesList.add(lD);	
+			}
+			if (eList.get(i).getShapeCurve() != null) {
+//				Circle circle = new Circle(center, eList.get(i).getVStart().getCoords());
+			}
 		}
 	}
 	

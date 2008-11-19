@@ -26,68 +26,85 @@
 
 package br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A dialog to list the number of vertices, edges and faces in the planar subdivision. <br>
+ * A dialog to list information about the faces. <br>
  * @author Vilela, Carlos Henrique Belém
- * @since 07 nov 2008
+ * @since 19 nov 2008
  */
 public class FaceInfoDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
-	// labels
-	private JLabel labelEnterID;
-	private JLabel labelVStart;
-	private JLabel labelVEnd;
-	private JLabel labelEnterVStart;
-	private JLabel labelEnterVEnd;
-	private JLabel labelID;
+	// field
+	private DecimalField fieldFaceID;
 
-	// fields
-	private DecimalField fieldEnterID;
-	private DecimalField fieldEnterVStart;
-	private DecimalField fieldEnterVEnd;
-	
+	// label
+	private JLabel labelFaceId;
+
 	// buttons
-	private JButton getVerticesButton;
-	private JButton swapVerticesButton;
-	private JButton getEdgeIDButton;
+	private JButton getInfoButton;
+	private JButton clearButton;
 	private JButton closeButton;
-
+	
 	// panels
+	private JPanel panel;
 	private JPanel panelVertices;
-	private JPanel panelEdgeID;
+	private JPanel panelEdges;
+	
+	//lists
+	private JList vList;
+	private JList eList;
+	
+	//scroll panes
+	private JScrollPane verticesScrollPane;
+	private JScrollPane edgesScrollPane;
 	
 	private IPoint3d zero = new IPoint3d();
 	private Vertex vertex = new Vertex(null, zero);
 	private Edge edge = new Edge(vertex, vertex);
-
+	private Face face = new Face();
+	private String[] verticesLabelList;
+	private String[] edgesLabelList;
+	private String vertexID;
+	private String edgeID;
+	private LinkedList<String> verticesIDsList = new LinkedList<String>();
+	private LinkedList<String> edgesIDsList = new LinkedList<String>();
+	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
+	
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLViewState state;
@@ -100,7 +117,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	public FaceInfoDialog(InternalInterfaceGeoJOGL parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// intFrame.getOwner().getLocale());
@@ -117,225 +134,131 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(280, 230);
+		Dimension dim = new Dimension(337, 180);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Edge Info");
+		this.setTitle("Face Info");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
 
-		// initial and final vertices panel
-		panelVertices = new JPanel();
-		panelVertices.setLayout(null);
-		panelVertices.setBorder(BorderFactory.createTitledBorder(null, "Initial/Final Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelVertices.setBounds(5, 5, 130, 160);
-		getContentPane().add(panelVertices);
+		// main panel
+		panel = new JPanel();
+		panel.setLayout(null);
+		panel.setBorder(BorderFactory.createTitledBorder(null, "Face", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBounds(5, 5, 118, 145);
+		getContentPane().add(panel);
 
-		// enter vertex ID label
-		labelEnterID = new JLabel();
-		labelEnterID.setText("Edge ID");
-		labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertices.add(labelEnterID);
-		labelEnterID.setBounds(10, 15, 50, 25);
-		
-		// enter vertex ID field
-		fieldEnterID = new DecimalField();
-		fieldEnterID.setText("0");
-		fieldEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertices.add(fieldEnterID);
-		fieldEnterID.setBounds(65, 15, 50, 25);
-		
-		// get vertices button
-		getVerticesButton = new JButton();
-		getVerticesButton.setText("get vertices");
-		getVerticesButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertices.add(getVerticesButton);
-		getVerticesButton.setBounds(5, 45, 120, 25);
-		getVerticesButton.addActionListener(new ActionListener() {
+		// label
+		labelFaceId = new JLabel();
+		labelFaceId.setText("Face ID");
+		labelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelFaceId);
+		labelFaceId.setBounds(12, 15, 55, 25);
 
+		// field
+		fieldFaceID = new DecimalField();
+		fieldFaceID.setText("0");
+		fieldFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(fieldFaceID);
+		fieldFaceID.setBounds(65, 15, 44, 25);
+		
+		// get info button
+		getInfoButton = new JButton();
+		getInfoButton.setText("Get Info");
+		getInfoButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(getInfoButton);
+		getInfoButton.setBounds(10, 50, 98, 25);
+		getInfoButton.addActionListener(new ActionListener() {
+			
 			public void actionPerformed(ActionEvent event) {
-				edge = null;
-				int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
-				String edgeID = (String) (edgeIDNum + "");
+				face = null;
+				int faceIDNum = (int) (Double.parseDouble(fieldFaceID.getText()));
+				String faceID = (String) (faceIDNum + "");
 				
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+				for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+					if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getId().trim()).equals(faceID.trim())) {
+						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
 					} 
 				}
 				
-				if (edge == null) {
-					//JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);
-					labelVStart.setText("Initial Vertex ID : " + null);
-					labelVEnd.setText("Final Vertex ID : " + null);
-					labelVStart.repaint();
-					labelVEnd.repaint();
+				if (face != null) {
+					//JOptionPane.showMessageDialog(intFrame, "This face doesn't exist!", "Ooops...", 0);
+					verticesList = dataStructure.getVerticesFace(face);
+					edgesList = dataStructure.getEdges(face);
+					updateLists();
+					repaintAll();
 				} else {
-					labelVStart.setText("Initial Vertex ID : " + edge.getVStart().getId());
-					labelVEnd.setText("Final Vertex ID : " + edge.getVEnd().getId());
-					labelVStart.repaint();
-					labelVEnd.repaint();
-				}
-								
-			}
-		});
-
-		// vertex start label
-		labelVStart = new JLabel();
-		labelVStart.setText("Initial Vertex ID : " + null);
-		labelVStart.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertices.add(labelVStart);
-		labelVStart.setBounds(15, 75, 125, 25);
-		panelVertices.updateUI();
-
-		// vertex end label
-		labelVEnd = new JLabel();
-		labelVEnd.setText("Final Vertex ID : " + null);
-		labelVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertices.add(labelVEnd);
-		labelVEnd.setBounds(15, 100, 125, 25);
-		panelVertices.updateUI();
-		
-		// swap vertices button - not implemented yet!
-		swapVerticesButton = new JButton();
-		swapVerticesButton.setText("swap vertices");
-		swapVerticesButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertices.add(swapVerticesButton);
-		swapVerticesButton.setBounds(5, 130, 120, 25);
-		swapVerticesButton.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent event) {
-				edge = null;
-				int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
-				String edgeID = (String) (edgeIDNum + "");
-				
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-						Vertex auxVS = edge.getVEnd();
-						Vertex auxVE = edge.getVStart();
-						HalfEdge auxHeR = edge.getLeftHalfEdge();
-						HalfEdge auxHeL = edge.getRightHalfEdge();
-						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setVEnd(auxVE);
-						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setVStart(auxVS);
-						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeL);
-						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeR);
-					} 
-				}
-				
-				if (edge == null) {
-					//JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);
-					labelVStart.setText("Initial Vertex ID : " + null);
-					labelVEnd.setText("Final Vertex ID : " + null);
-					labelVStart.repaint();
-					labelVEnd.repaint();
-				} else {
-					labelVStart.setText("Initial Vertex ID : " + edge.getVStart().getId());
-					labelVEnd.setText("Final Vertex ID : " + edge.getVEnd().getId());
-					labelVStart.repaint();
-					labelVEnd.repaint();
-				}
-			}
-		});
-		
-		// edge ID panel
-		panelEdgeID = new JPanel();
-		panelEdgeID.setLayout(null);
-		panelEdgeID.setBorder(BorderFactory.createTitledBorder(null, "Edge ID", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelEdgeID.setBounds(140, 5, 130, 160);
-		getContentPane().add(panelEdgeID);
-
-		// enter vertex start ID label
-		labelEnterVStart = new JLabel();
-		labelEnterVStart.setText("1st Vertex ID");
-		labelEnterVStart.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelEdgeID.add(labelEnterVStart);
-		labelEnterVStart.setBounds(10, 15, 80, 25);
-		
-		// enter vertex start ID field
-		fieldEnterVStart = new DecimalField();
-		fieldEnterVStart.setText("0");
-		fieldEnterVStart.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelEdgeID.add(fieldEnterVStart);
-		fieldEnterVStart.setBounds(80, 15, 40, 25);
-		
-		// enter vertex final ID label
-		labelEnterVEnd = new JLabel();
-		labelEnterVEnd.setText("2nd Vertex ID");
-		labelEnterVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelEdgeID.add(labelEnterVEnd);
-		labelEnterVEnd.setBounds(10, 40, 80, 25);
-
-		// enter vertex final ID field
-		fieldEnterVEnd = new DecimalField();
-		fieldEnterVEnd.setText("0");
-		fieldEnterVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelEdgeID.add(fieldEnterVEnd);
-		fieldEnterVEnd.setBounds(80, 40, 40, 25);
-
-		// get edge ID button
-		getEdgeIDButton = new JButton();
-		getEdgeIDButton.setText("get edge ID");
-		getEdgeIDButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelEdgeID.add(getEdgeIDButton);
-		getEdgeIDButton.setBounds(5, 70, 120, 25);
-		getEdgeIDButton.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent event) {
-				edge = null;
-				int vStartIDNum = (int) (Double.parseDouble(fieldEnterVStart.getText()));
-				String vStartID = (String) (vStartIDNum + "");
-				
-				int vEndIDNum = (int) (Double.parseDouble(fieldEnterVEnd.getText()));
-				String vEndID = (String) (vEndIDNum + "");
-				
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if (((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vStartID.trim())
-							& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
-							| ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vStartID.trim())
-							& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-					} 
-				}
-								
-				if (edge == null) {
-					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
-					labelID.setText("ID : " + null);
-					labelID.repaint();
-				} else {
-					labelID.setText("ID : " + edge.getId());
-					labelID.repaint();
+					verticesList.clear();
+					edgesList.clear();
+					updateLists();
+					repaintAll();
 				}
 								
 			}
 		});
 		
-		// ID label
-		labelID = new JLabel();
-		labelID.setText("ID : " + edge.getId());
-		labelID.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelEdgeID.add(labelID);
-		labelID.setBounds(50, 117, 80, 25);
-		panelVertices.updateUI();
-	
+		// clear button
+		clearButton = new JButton();
+		clearButton.setText("Clear!");
+		clearButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(clearButton);
+		clearButton.setBounds(10, 80, 98, 25);
+		clearButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				face = null;
+				fieldFaceID.setText("0");
+				fieldFaceID.repaint();
+				verticesList.clear();
+				edgesList.clear();
+				updateLists();
+				repaintAll();
+					
+			}
+		});
+
 		// close button
 		closeButton = new JButton();
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(closeButton);
-		closeButton.setBounds(95, 170, 80, 25);
+		panel.add(closeButton);
+		closeButton.setBounds(10, 110, 98, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				verticesList.clear();
+				edgesList.clear();
 				close();
 			}
 		});
+
+		// vertices panel
+		panelVertices = new JPanel();
+		panelVertices.setLayout(new GridLayout());
+		panelVertices.setBorder(BorderFactory.createTitledBorder(null, "Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertices.setBounds(123, 5, 100, 145);
+		getContentPane().add(panelVertices);
+		
+		// edges panel
+		panelEdges = new JPanel();
+		panelEdges.setLayout(new GridLayout());
+		panelEdges.setBorder(BorderFactory.createTitledBorder(null, "Edges", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelEdges.setBounds(223, 5, 100, 145);
+		getContentPane().add(panelEdges);
+		
+		// lists
+		updateLists();
+		verticesScrollPane = new JScrollPane();
+		panelVertices.add(verticesScrollPane);
+		edgesScrollPane = new JScrollPane();
+		panelEdges.add(edgesScrollPane);
+		repaintAll();
 
 		// panel.updateUI();
 
@@ -348,10 +271,66 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		this.dispose();
 	}
 
+	/**
+	 * This method updates the vertices and edges lists.
+	 */
+	public void updateLists() {
+	// vertices list
+	int sizeV = verticesList.size();
+	if (sizeV != 0) {
+		verticesLabelList = new String[sizeV];
+		for (int i = 0; i < sizeV; i++) {
+			verticesLabelList[i] = verticesList.get(i).getId();
+		}	
+	} else {
+		verticesLabelList = new String[1];
+		verticesLabelList[0] = "null";
+	}
+
+	vList = new JList(verticesLabelList);
+	vList.setBackground(new Color(0, 0, 0));
+	vList.setForeground(new Color(0, 255, 0));
+	vList.setFont(new Font("Arial", Font.PLAIN, 11));
+
+	// edges list
+	int sizeE = edgesList.size();
+	if (sizeE != 0) {
+		edgesLabelList = new String[sizeE];
+		for (int i = 0; i < sizeE; i++) {
+			edgesLabelList[i] = edgesList.get(i).getId();
+		}	
+	} else {
+		edgesLabelList = new String[1];
+		edgesLabelList[0] = "null";
+	}
+
+	eList = new JList(edgesLabelList);
+	eList.setBackground(new Color(0, 0, 0));
+	eList.setForeground(new Color(0, 255, 0));
+	eList.setFont(new Font("Arial", Font.PLAIN, 11));
+
+	}
+	
+	/**
+	 * Repaints the lists, panels and scroll panes.
+	 */
+	public void repaintAll() {
+		vList.repaint();
+		verticesScrollPane.setViewportView(vList);
+		verticesScrollPane.repaint();
+		panelVertices.repaint();
+	
+		eList.repaint();
+		edgesScrollPane.setViewportView(eList);
+		edgesScrollPane.repaint();
+		panelEdges.repaint();
+
+	}
+	
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
 
 	}
-
+	
 } // end

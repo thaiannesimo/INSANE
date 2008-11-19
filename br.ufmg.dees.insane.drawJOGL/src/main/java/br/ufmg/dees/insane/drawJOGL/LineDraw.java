@@ -57,7 +57,7 @@ public class LineDraw extends Draw {
 	public void draw(GL gl) {
 		gl.glPushMatrix();
 		gl.glBegin(GL.GL_LINES);
-		gl.glColor3f(1.0f, 1.0f, 0);
+		gl.glColor3f(1.0f, 0, 0);
 		gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 		gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 		gl.glEnd();

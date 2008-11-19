@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 21 out 2008 
  */
 
-public class GeoJOGLPrepController extends ControllerJOGL {
+public class GeoJOGLController extends ControllerJOGL {
 
 	// ****************************************************************************
 	
@@ -82,7 +82,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 * The default constructor.
 	 * @param dataStructure the Data Structure
 	 */
-	public GeoJOGLPrepController(HalfEdgeDataStructure dataStructure) {
+	public GeoJOGLController(HalfEdgeDataStructure dataStructure) {
 		 setUpFormat();
 	}
 
@@ -90,7 +90,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 * The constructor method geoJOGLController, initializes IView. 
 	 * @param vs a IView
 	 */
-	public GeoJOGLPrepController(GeoJOGLView vs) {
+	public GeoJOGLController(GeoJOGLView vs) {
 		this.view = vs;
 		 setUpFormat();
 	 }

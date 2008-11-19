@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -89,7 +89,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 	public DrawVertexDialog(InternalInterfaceGeoJOGL parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.controller = (GeoJOGLPrepController)
 		// (this.intFrame.getViewGL().getControllerJOGL());
 		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
@@ -184,9 +184,9 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 				if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 					EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 					opMVFS.addVertex(coords);
-					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				} else {
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -198,8 +198,8 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 					opMV.addVertex(coords);
 					if (opMV.getMessage() == null) {
-						((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-						((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
 					} else {
 						JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);

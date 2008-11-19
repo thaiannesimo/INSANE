@@ -45,7 +45,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
 /**
@@ -84,7 +84,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 	public ObjectsInfoDialog(InternalInterfaceGeoJOGL parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// intFrame.getOwner().getLocale());
@@ -179,8 +179,8 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		faceInfoButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-			//	FaceInfoDialog dlg = new FaceInfoDialog(intFrame, false);
-			//	dlg.setVisible(true);
+			FaceInfoDialog dlg = new FaceInfoDialog(intFrame, false);
+			dlg.setVisible(true);
 			}
 		});
 		

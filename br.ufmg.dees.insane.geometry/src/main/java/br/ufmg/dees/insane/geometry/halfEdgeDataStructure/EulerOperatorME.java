@@ -61,6 +61,9 @@ public class EulerOperatorME {
 				control = false;
 			}
 		}
+
+		Edge auxEdge1 = new Edge (v1, v2);
+		Edge auxEdge2 = new Edge (v2, v1);
 		
 		if (control) {
 			this.edge = new Edge(v1, v2);
@@ -70,9 +73,24 @@ public class EulerOperatorME {
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
 		} else {
-			message = "The edge which vertices are (" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
-						+ v1.getCoords().getZ() + ") and (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
-						+ v2.getCoords().getZ() + ") already exists!";
+			if((!dataStructure.getPlanarSubdivision().getVertexList().contains(v1))
+					& (dataStructure.getPlanarSubdivision().getVertexList().contains(v2))){
+				message = "The vertex " + v1.getId() + " doesn't exist!";
+			} 
+			if((!dataStructure.getPlanarSubdivision().getVertexList().contains(v2))
+					& (dataStructure.getPlanarSubdivision().getVertexList().contains(v1))){
+				message = "The vertex " + v2.getId() + " doesn't exist!";
+			} 
+			if((!dataStructure.getPlanarSubdivision().getVertexList().contains(v2))
+					& (!dataStructure.getPlanarSubdivision().getVertexList().contains(v1))){
+				message = "The vertices " + v1.getId() + " and " + v2.getId() + " don't exist!";
+			} 
+			if((dataStructure.getPlanarSubdivision().getEdgeList().contains(auxEdge1))
+					| (dataStructure.getPlanarSubdivision().getEdgeList().contains(auxEdge2))) {
+				message = "The edge which vertices are (" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
+							+ v1.getCoords().getZ() + ") and (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
+							+ v2.getCoords().getZ() + ") already exists!";
+			}
 		}
 	}
 

@@ -39,7 +39,7 @@ import javax.media.opengl.GLCapabilities;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 
 /**
  * @author Vilela, Carlos Henrique Belém Vilela
@@ -64,7 +64,7 @@ public class GeoJOGLView extends IViewJOGL {
 		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
 
 		super.setDrawingAreaJOGL(canvas);
-		super.setControllerJOGL(new GeoJOGLPrepController(this));
+		super.setControllerJOGL(new GeoJOGLController(this));
 	}
 
 	/**

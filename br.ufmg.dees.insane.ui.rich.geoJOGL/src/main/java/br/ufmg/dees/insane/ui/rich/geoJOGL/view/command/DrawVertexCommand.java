@@ -49,7 +49,7 @@ public class DrawVertexCommand implements Command {
 	}
 
 	/**
-	 * 	
+	 * 	The execute method.
 	 */
 	public void execute() {
 		DrawVertexDialog dlg = new DrawVertexDialog(parent, false);

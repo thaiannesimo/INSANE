@@ -52,11 +52,13 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawCircleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawFaceCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetMoveMouseCommand;
 
 /**
  * @author Vilela, Carlos Henrique Belém
@@ -74,6 +76,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JToolBar northToolBar = new JToolBar();
 	private static JToolBar eastToolBar = new JToolBar();
 	private static JToolBar westToolBar = new JToolBar();
+	
+	//move mouse
+	private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
+	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
 	
 	//objects info
 	private static CmdButton objectsInfoCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
@@ -94,6 +100,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	//draw face
 	private static CmdButton drawFaceCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
 	private Command addCmdF = new DrawFaceCommand(this);
+	
+	//draw circle
+	private static CmdButton drawCircleCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
+	private Command addCmdC = new DrawCircleCommand(this);
 	
 	/**
 	 * 
@@ -179,6 +189,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		drawFaceCommand.setCommand(addCmdF);
 		drawFaceCommand.removeListeners();
 		drawFaceCommand.addActionListener(this);
+
+		//Draw Circle
+		northToolBar.add(drawCircleCommand);
+		setDimensionButtons(drawCircleCommand);
+		drawCircleCommand.setToolTipText("Draw Circle");
+		drawCircleCommand.setCommand(addCmdC);
+		drawCircleCommand.removeListeners();
+		drawCircleCommand.addActionListener(this);
 		
 		tbs.add(northToolBar);
 		return tbs;
@@ -205,7 +223,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		//Remove Objects
 		westToolBar.add(removeObjectsCommand);
 		setDimensionButtons(removeObjectsCommand);
-		removeObjectsCommand.setToolTipText("Objects Info");
+		removeObjectsCommand.setToolTipText("Remove Objects");
 		removeObjectsCommand.setCommand(addCmdRO);
 		removeObjectsCommand.removeListeners();
 		removeObjectsCommand.addActionListener(this);
@@ -217,6 +235,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		objectsInfoCommand.setCommand(addCmdOI);
 		objectsInfoCommand.removeListeners();
 		objectsInfoCommand.addActionListener(this);
+		
+		//Move Mouse
+		westToolBar.add(moveButton);
+		setDimensionButtons(moveButton);
+		moveButton.setToolTipText("Move");
+		moveButton.setCommand(setMoveMouseCmd);
+		moveButton.removeListeners();
+		moveButton.addActionListener(this);
 		
 		tbs.add(westToolBar);
 		return tbs;

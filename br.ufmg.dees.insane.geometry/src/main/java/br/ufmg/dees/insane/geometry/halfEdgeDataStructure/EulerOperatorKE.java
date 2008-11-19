@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
+import java.util.ArrayList;
+
 /**
  * This class represents the Euler operator KE (Kill Edge).
  * @author Vilela, Carlos Henrique Belém
@@ -33,6 +35,7 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 public class EulerOperatorKE {
 
 	private HalfEdgeDataStructure dataStructure;
+	private ArrayList<Face> facesList = new ArrayList<Face>();
 	private Edge edge;
 	private Face face;
 	
@@ -59,16 +62,11 @@ public class EulerOperatorKE {
 				}
 			}
 
-			for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-				for (int ii = 0; ii < dataStructure.getPlanarSubdivision().getFaceList().size(); ii++) {
-					for (int iii = 0; iii < dataStructure.getPlanarSubdivision().getFaceList().size(); iii++) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getEdge()).equals(edge)) {
-							face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
-							EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-							opKF.removeFace(planarSubdivision, face.getId());
-						}	
-					}
-				}
+			facesList = dataStructure.getFacesWithTheEdge(edge);
+			for (int i = 0; i < facesList.size(); i++) {
+				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+				face = facesList.get(i);
+				opKF.removeFace(planarSubdivision, face.getId());
 			}
 		}
 	}

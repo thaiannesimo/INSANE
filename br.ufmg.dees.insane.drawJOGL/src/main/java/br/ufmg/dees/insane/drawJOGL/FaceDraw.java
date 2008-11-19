@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class FaceDraw extends Draw {
 
 	private LinkedList<Vertex> vertexList;
-	private Color color = new Color(255, 255, 0);
+	private Color color = new Color(0, 255, 0);
 
 	/**
 	 * The constructor of this class.
