@@ -71,7 +71,7 @@ public class ILCTComposer implements Composable {
 	}
 
 	public void compose() {
-				
+								
 		polyList = new ArrayList<CrossSectionDraw>();
 		ArrayList<IPoint3d> pointsList = crossSection.getPointList();
 		

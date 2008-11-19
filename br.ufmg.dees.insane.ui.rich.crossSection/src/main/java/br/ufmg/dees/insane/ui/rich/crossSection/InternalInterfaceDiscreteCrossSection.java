@@ -30,6 +30,7 @@ import java.awt.Dimension;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -61,6 +62,8 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectio
 public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterface {
 
 	private static final long serialVersionUID = 1L;
+	private Locale currentLocale;
+	private ResourceBundle bundle;
 	private IView view = new DiscreteCrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private JPanel drawArea = new JPanel();
@@ -174,13 +177,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		
 		menu.add(discreteCrossSectionPropertiesM);
 		discreteCrossSectionPropertiesM.setCommand(addCmdDisProp);
-		discreteCrossSectionPropertiesM.setText("Discrete Cross Section Properties");
+		discreteCrossSectionPropertiesM.setText(bundle.getString("textDiscreteCrossSectionPropertiesM"));
 		discreteCrossSectionPropertiesM.removeListeners();
 		discreteCrossSectionPropertiesM.addActionListener(this);
 		
 		menu.add(chooseMaterialsM);
 		chooseMaterialsM.setCommand(addCmdDisProp);
-		chooseMaterialsM.setText("Choose Materials");
+		chooseMaterialsM.setText(bundle.getString("textChooseCrossSectionMaterialsM"));
 		chooseMaterialsM.removeListeners();
 		chooseMaterialsM.addActionListener(this);
 		
@@ -197,14 +200,14 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		
 		northtoolBar.add(discreteCrossSectionPropertiesCommand);
 		setDimensionButtons(discreteCrossSectionPropertiesCommand);
-		discreteCrossSectionPropertiesCommand.setToolTipText("Gives the discrete cross section properties");
+		discreteCrossSectionPropertiesCommand.setToolTipText(bundle.getString("toolTipDiscreteCrossSectionproperties"));
 		discreteCrossSectionPropertiesCommand.setCommand(addCmdDisProp);
 		discreteCrossSectionPropertiesCommand.removeListeners();
 		discreteCrossSectionPropertiesCommand.addActionListener(this);
 		
 		northtoolBar.add(chooseCrossSectionMaterialCommand);
 		setDimensionButtons(chooseCrossSectionMaterialCommand);
-		chooseCrossSectionMaterialCommand.setToolTipText("Changes materials");
+		chooseCrossSectionMaterialCommand.setToolTipText(bundle.getString("textChooseCrossSectionMaterialsM"));
 		chooseCrossSectionMaterialCommand.setCommand(addCmdCM);
 		chooseCrossSectionMaterialCommand.removeListeners();
 		chooseCrossSectionMaterialCommand.addActionListener(this);
@@ -280,9 +283,11 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		// TODO Auto-generated method stub
 
 	}
-
-	public void setAllLabels(Locale currentLocale) {
-		// TODO Auto-generated method stub
+	
+	/** {@inheritDoc} */
+	public void setAllLabels(Locale currentLoc) {
+		this.currentLocale = currentLoc;
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", currentLocale);
 
 	}
 

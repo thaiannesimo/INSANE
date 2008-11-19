@@ -144,11 +144,7 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 		this.recompose();
 	}
 
-	/** {@inheritDoc} */
-	public void display(GLAutoDrawable dr) {
-		transform.setView(this.getBounds());
-		this.view.getControllerJOGL().display(dr);
-	}
+	
 
 	/** {@inheritDoc} */
 	public int print(Graphics arg0, PageFormat arg1, int arg2) throws PrinterException {

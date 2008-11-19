@@ -31,6 +31,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -56,6 +57,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DrawUniversalBeamDialog extends JDialog {
 		
 	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 	
 	//Variables declaration
 		
@@ -89,7 +91,7 @@ public class DrawUniversalBeamDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	/**
@@ -105,7 +107,7 @@ public class DrawUniversalBeamDialog extends JDialog {
 		this.setMinimumSize(new Dimension(270, 160));
 
 		this.setResizable(false);
-		this.setTitle("Draw Universal Beam Dialog");
+		this.setTitle(bundle.getString("dlgDUBTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 	
@@ -113,14 +115,14 @@ public class DrawUniversalBeamDialog extends JDialog {
 		
 		panel1 = new JPanel();
 		panel1.setLayout(null);
-		panel1.setBorder(BorderFactory.createTitledBorder(null, "Thickness",
+		panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDUBPPanel1"),
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel1.setBounds(5, 5, 110, 80);
 		getContentPane().add(panel1);
 		
 		panel2 = new JPanel();
 		panel2.setLayout(null);
-		panel2.setBorder(BorderFactory.createTitledBorder(null, "Length",
+		panel2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDUBPPanel2"),
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel2.setBounds(125, 5, 110, 80);
 		getContentPane().add(panel2);
@@ -128,25 +130,25 @@ public class DrawUniversalBeamDialog extends JDialog {
 		//labels
 		//flange thickness
 		labelFlangeThickness = new JLabel();
-		labelFlangeThickness.setText("Flange");
+		labelFlangeThickness.setText(bundle.getString("dlgDUBLLabelFlangeThickness"));
 		labelFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelFlangeThickness);
 		labelFlangeThickness.setBounds(10, 20, 40, 25);
 		//web thickness
 		labelWebThickness = new JLabel();
-		labelWebThickness.setText("Web");
+		labelWebThickness.setText(bundle.getString("dlgDUBLLabelWebThickness"));
 		labelWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelWebThickness);
 		labelWebThickness.setBounds(10, 50, 40, 25);
 		//flange length
 		labelFlangeLength = new JLabel();
-		labelFlangeLength.setText("Flange");
+		labelFlangeLength.setText(bundle.getString("dlgDUBLLabelFlangeLength"));
 		labelFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelFlangeLength);
 		labelFlangeLength.setBounds(10, 20, 40, 25);
 		//web length
 		labelWebLength = new JLabel();
-		labelWebLength.setText("Web");
+		labelWebLength.setText(bundle.getString("dlgDUBLLabelWebLength"));
 		labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelWebLength);
 		labelWebLength.setBounds(10, 50, 40, 25);

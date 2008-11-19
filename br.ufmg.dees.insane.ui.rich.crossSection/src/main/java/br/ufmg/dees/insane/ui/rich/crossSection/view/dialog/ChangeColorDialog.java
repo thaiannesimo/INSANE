@@ -77,7 +77,7 @@ public class ChangeColorDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
@@ -94,7 +94,7 @@ public class ChangeColorDialog extends JDialog {
 		this.setMinimumSize(new Dimension(200, 120));
 
 		this.setResizable(false);
-		this.setTitle("Color Settings");
+		this.setTitle(bundle.getString("dlgCCTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -102,20 +102,20 @@ public class ChangeColorDialog extends JDialog {
 
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Elements", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCCPanel"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 180, 80);
 		getContentPane().add(panel);
 
 		//labels
 		// line
 		labelColorLine = new JLabel();
-		labelColorLine.setText("Line");
+		labelColorLine.setText(bundle.getString("dlgCCLabelLine"));
 		labelColorLine.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorLine);
 		labelColorLine.setBounds(10, 20, 40, 25);
 		// body
 		labelColorBody = new JLabel();
-		labelColorBody.setText("Body");
+		labelColorBody.setText(bundle.getString("dlgCCLabelBody"));
 		labelColorBody.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorBody);
 		labelColorBody.setBounds(10, 50, 40, 25);

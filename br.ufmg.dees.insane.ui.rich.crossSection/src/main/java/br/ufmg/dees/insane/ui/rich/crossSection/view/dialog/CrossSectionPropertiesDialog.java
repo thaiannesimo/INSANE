@@ -32,6 +32,7 @@ import java.awt.TextField;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -57,6 +58,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
 	//Variables declaration
 
 	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 	
 	//fields
 	private TextField fieldForArea;
@@ -97,7 +99,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
@@ -125,7 +127,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
 		this.setMinimumSize(new Dimension(250, 355));
 
 		this.setResizable(false);
-		this.setTitle("Properties");
+		this.setTitle(bundle.getString("dlgCSPTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -134,27 +136,27 @@ public class CrossSectionPropertiesDialog extends JDialog {
 		// panel area
 		panelArea = new JPanel();
 		panelArea.setLayout(null);
-		panelArea.setBorder(BorderFactory.createTitledBorder(null, "Area", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelArea.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCSPPPanelArea"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelArea.setBounds(5, 5, 230, 60);
 		getContentPane().add(panelArea);
 		
 		// panel inertia
 		panelInertia = new JPanel();
 		panelInertia.setLayout(null);
-		panelInertia.setBorder(BorderFactory.createTitledBorder(null, "Moments of Inertia", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelInertia.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCSPPPanelInertia"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelInertia.setBounds(5, 70, 230, 120);
 		getContentPane().add(panelInertia);		
 		
 		// panel form factors
 		panelFormFactors = new JPanel();
 		panelFormFactors.setLayout(null);
-		panelFormFactors.setBorder(BorderFactory.createTitledBorder(null, "Form Factors", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelFormFactors.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCSPPPanelFormFactors"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelFormFactors.setBounds(5, 195, 230, 90);
 		getContentPane().add(panelFormFactors);
 		
 		// area
 		labelArea = new JLabel();
-		labelArea.setText("area: ");
+		labelArea.setText(bundle.getString("dlgCSPLLabelArea"));
 		labelArea.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelArea.add(labelArea);
 		labelArea.setBounds(10, 20, 50, 25);
@@ -240,7 +242,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
 		
 		// OK button
 		okButton = new JButton();
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgCSPBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(85, 295, 80, 25);

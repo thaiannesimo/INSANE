@@ -775,6 +775,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/** {@inheritDoc} */
+	public void display(GLAutoDrawable dr) {
+		//transform.setView(this.getBounds());
+		GL gl = dr.getGL();
+	
+		//gl.glOrtho(xMin, xMax, yMin, yMax, zMin, zMax);
+		
+		this.view.getControllerJOGL().display(dr);
+	}
+	
+	/** {@inheritDoc} */
 	public void displayChanged(GLAutoDrawable e, boolean arg1, boolean arg2) {
 
 	}

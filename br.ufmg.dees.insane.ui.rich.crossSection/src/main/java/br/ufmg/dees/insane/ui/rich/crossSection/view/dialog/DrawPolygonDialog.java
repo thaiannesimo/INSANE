@@ -32,6 +32,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -58,6 +59,7 @@ public class DrawPolygonDialog extends JDialog {
 	
 	//Variables declaration
 	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 	//fields
 	private DecimalField fieldForX;
 	private DecimalField fieldForY;
@@ -86,7 +88,7 @@ public class DrawPolygonDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	/**
@@ -102,7 +104,7 @@ public class DrawPolygonDialog extends JDialog {
 		this.setMinimumSize(new Dimension(250, 190));
 
 		this.setResizable(false);
-		this.setTitle("Draw Polygon Dialog");
+		this.setTitle(bundle.getString("dlgDPTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 	
@@ -110,8 +112,8 @@ public class DrawPolygonDialog extends JDialog {
 		
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Point's Coordinates",
-				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPPPanel"),
+				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 8)));
 		panel.setBounds(5, 5, 100, 115);
 		getContentPane().add(panel);
 		
@@ -157,7 +159,7 @@ public class DrawPolygonDialog extends JDialog {
 		// addPoint button
         addPointButton = new JButton();
 		
-        addPointButton.setText("Add Point");
+        addPointButton.setText(bundle.getString("dlgDPBtnAddPoint"));
         addPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(addPointButton);
 		addPointButton.setBounds(15, 125, 80, 25);
@@ -183,7 +185,7 @@ public class DrawPolygonDialog extends JDialog {
 		// OK button
 		okButton = new JButton();
 		
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgDPBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(125, 40, 80, 25);
@@ -209,7 +211,7 @@ public class DrawPolygonDialog extends JDialog {
 		
 		// Cancel button
         cancelButton = new JButton();
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgDPBtnCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
 		cancelButton.setBounds(125, 80, 80, 25);

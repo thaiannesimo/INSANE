@@ -32,6 +32,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -58,6 +59,7 @@ public class DrawCBeamDialog extends JDialog {
 
 	//Variables declaration
 	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 	//fields
 	private DecimalField fieldForFlangeThickness;
 	private DecimalField fieldForWebThickness;
@@ -89,7 +91,7 @@ public class DrawCBeamDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -106,46 +108,46 @@ public class DrawCBeamDialog extends JDialog {
 		this.setMinimumSize(new Dimension(270, 160));
 
 		this.setResizable(false);
-		this.setTitle("Draw C-Beam");
+		this.setTitle(bundle.getString("dlgDCBTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
-
+		//Thickness
 		panel1 = new JPanel();
 		panel1.setLayout(null);
-		panel1.setBorder(BorderFactory.createTitledBorder(null, "Thickness", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPanel1"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel1.setBounds(5, 5, 110, 80);
 		getContentPane().add(panel1);
-
+		//Length 
 		panel2 = new JPanel();
 		panel2.setLayout(null);
-		panel2.setBorder(BorderFactory.createTitledBorder(null, "Length", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPanel2"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel2.setBounds(125, 5, 110, 80);
 		getContentPane().add(panel2);
 
 		//labels
 		//flange thickness
 		labelFlangeThickness = new JLabel();
-		labelFlangeThickness.setText("Flange");
+		labelFlangeThickness.setText(bundle.getString("dlgDCSLlabelFlangeThickness"));
 		labelFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelFlangeThickness);
 		labelFlangeThickness.setBounds(10, 20, 40, 25);
 		//web thickness
 		labelWebThickness = new JLabel();
-		labelWebThickness.setText("Web");
+		labelWebThickness.setText(bundle.getString("dlgDCSLlabelWebThickness"));
 		labelWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelWebThickness);
 		labelWebThickness.setBounds(10, 50, 40, 25);
 		//flange length
 		labelFlangeLength = new JLabel();
-		labelFlangeLength.setText("Flange");
+		labelFlangeLength.setText(bundle.getString("dlgDCSLlabelFlangeLength"));
 		labelFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelFlangeLength);
 		labelFlangeLength.setBounds(10, 20, 40, 25);
 		//web length
 		labelWebLength = new JLabel();
-		labelWebLength.setText("Web");
+		labelWebLength.setText(bundle.getString("dlgDCSLlabelWebLength"));
 		labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelWebLength);
 		labelWebLength.setBounds(10, 50, 40, 25);
@@ -178,7 +180,7 @@ public class DrawCBeamDialog extends JDialog {
 		// OK button
 		okButton = new JButton();
 
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgDCSBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(25, 95, 80, 25);
@@ -207,7 +209,7 @@ public class DrawCBeamDialog extends JDialog {
 
 		// Cancel button
 		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgDCSBtnCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
 		cancelButton.setBounds(145, 95, 80, 25);

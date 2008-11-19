@@ -45,7 +45,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 	static final Object[][] CONTENTS = {
 
 		// Insert key/value pairs here
-		
+		{"INSANECrossSectionTitle", "INSANE Cross Section"},
 		//Interface Buttons
 
 		//Menus
@@ -58,20 +58,20 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"textDrawTBeamM", "Draw T Beam"},
 		{"textDrawLBeamM", "Draw L Beam"},
 		{"textDrawCBeamM", "Draw C Beam"},
-
-		{"textSetLimitsM", "Set Limits"},
-		{"textFitLimitsM", "Fit Limits"},
-		{"textCrossSectionpropertiesM", "Properties"},	
-		{"textDiscretizeCrossSectionM", "Discretize"},	
-		{"textChangeColorM", "Change Color"},	
-
+		
 		//Menu Cross Section
 		{"menuCrossSection", "CrossSection"},
 		{"textSetLimitsM", "Set Limits"},
 		{"textFitLimitsM", "Fit Limits"},
+		{"textDiscretizeCrossSectionM", "Discretize"},	
 		{"textCrossSectionpropertiesM", "Properties"},	
-		{"textCrossSectionpropertiesM", "Discretize"},	
 		{"textChangeColorM", "Change Color"},	
+
+		//Menu Discrete Cross Section
+		{"menuDiscreteCrossSection", "Discrete Cross Section"},
+		{"textDiscreteCrossSectionpropertiesM", "Properties"},		
+		{"textChooseCrossSectionMaterialsM", "Choose Material"},
+
 	
 		//Tool bars		
 		//NorthToollBar
@@ -97,6 +97,10 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipDrawTBeam", "Draw T Beam"},
 		{"toolTipDrawLBeam", "Draw L Beam"},
 		{"toolTipDrawCBeam", "Draw C Beam"},
+
+		//North tool bar (DiscreteCrossSectionInterface)
+		{"toolTipDiscreteCrossSectionproperties", "Properties"},
+		{"toolTipChooseCrossSectionMaterials", "Choose Material"},
 		
 		//Dialogs
 		//ChangeColorDialog	
@@ -115,15 +119,15 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgCCSMBtnCancel","Cancel"},
 		
 		//CrossSectionPropertiesDialog
-		{"dglCSPTitle", "Properties"},
+		{"dlgCSPTitle", "Properties"},
 		{"dlgCSPPPanelArea","Area"},
 		{"dlgCSPPPanelInertia", "Moments of Inertia"},
 		{"dlgCSPPPanelFormFactors","Form Factors"},
 		{"dlgCSPLLabelArea","area: "},
-		{"dlgCCSMBtnOk","OK"},
+		{"dlgCSPBtnOk","OK"},
 
 		//DiscreteCrossSectionPropertiesDialog
-		{"dglDCSPTitle", "Properties"},
+		{"dlgDCSPTitle", "Properties"},
 		{"dlgDCSPPPanelArea","Area"},
 		{"dlgDCSPPPanelInertia", "Moments of Inertia"},
 		{"dlgDCSPPPanelFormFactors","Form Factors"},
@@ -131,65 +135,65 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgDCSPMBtnOk","OK"},
 		
 		//DiscretizeCrossSectionDialog
-		{"dglDCSTitle", "Discretize Cross Section"},
+		{"dlgDCSTitle", "Discretize Cross Section"},
 		{"dlgDCSPPanel","Number of divisions"},
-		{"dlgDCSPLLabelX", "Divisions of axis x: "},
-		{"dlgDCSPLLabelY", "Divisions of axis y: "},
-		{"dlgDCSPLLabelZ", "Divisions of axis z: "},
-		{"dlgDCCSMBtnOk","OK"},
+		{"dlgDCSLLabelX", "Divisions of axis x: "},
+		{"dlgDCSLLabelY", "Divisions of axis y: "},
+		{"dlgDCSLLabelZ", "Divisions of axis z: "},
+		{"dlgDCSBtnOk","OK"},
 		{"dlgDCSBtnCancel","Cancel"},
 		
 		//DrawCBeamDialog
-		{"dglDCBTitle", "Draw C-Beam"},
+		{"dlgDCBTitle", "Draw C-Beam"},
 		{"dlgDCBPPanel1","Thickness"},
 		{"dlgDCBPPanel2", "Length"},
 		{"dlgDCBLLabelFlangeThickness", "Flange"},
 		{"dlgDCBLLabelWebThickness", "Web"},
-		{"dlgDCBLLabelFlangeLenght", "Flange"},
-		{"dlgDCBLLabelWebLenght", "Web"},
-		{"dlgDCBSMBtnOk","OK"},
+		{"dlgDCBLLabelFlangeLength", "Flange"},
+		{"dlgDCBLLabelWebLength", "Web"},
+		{"dlgDCBBtnOk","OK"},
 		{"dlgDCBBtnCancel","Cancel"},
 		
 		//DrawCircleDialog
-		{"dglDCTitle", "Draw Circle"},
+		{"dlgDCTitle", "Draw Circle"},
 		{"dlgDCPPanel1","Center Point"},
 		{"dlgDCLLabelRay", "Ray"},
-		{"dlgDCSMBtnOk","OK"},
+		{"dlgDCBtnOk","OK"},
 		{"dlgDCBtnCancel","Cancel"},
 		
 		//DrawLBeamDialog
-		{"dglDLBTitle", "Draw L-Beam"},
+		{"dlgDLBTitle", "Draw L-Beam"},
 		{"dlgDLBPPanel1","Thickness"},
 		{"dlgDLBPPanel2", "Length"},
 		{"dlgDLBLLabelFlangeThickness", "Flange"},
 		{"dlgDLBLLabelWebThickness", "Web"},
-		{"dlgDLBLLabelFlangeLenght", "Flange"},
-		{"dlgDLBLLabelWebLenght", "Web"},
+		{"dlgDLBLLabelFlangeLength", "Flange"},
+		{"dlgDLBLLabelWebLength", "Web"},
 		{"dlgDLBBtnOk","OK"},
 		{"dlgDLBBtnCancel","Cancel"},
 		
 		//DrawPolygonDialog
-		{"dglDPTitle", "Draw Polygon"},
+		{"dlgDPTitle", "Draw Polygon"},
 		{"dlgDPPPanel", "Point's Coordinates"},
 		{"dlgDPBtnAddPoint","Add Point"},
 		{"dlgDPBtnOk","OK"},
 		{"dlgDPBtnCancel","Cancel"},
 		
 		//DrawRetangleDialog
-		{"dglDRTitle", "Draw Retangle"},
+		{"dlgDRTitle", "Draw Retangle"},
 		{"dlgDRLLabelBase", "Base: "},
 		{"dlgDRLLabelHeight", "Height: "},
 		{"dlgDRBtnOk","OK"},
 		{"dlgDRBtnCancel","Cancel"},
 		
 		//DrawTBeamDialog
-		{"dglDTBTitle", "Draw T-Beam"},
+		{"dlgDTBTitle", "Draw T-Beam"},
 		{"dlgDTBPPanel1","Thickness"},
 		{"dlgDTBPPanel2", "Length"},
 		{"dlgDTBLLabelFlangeThickness", "Flange"},
 		{"dlgDTBLLabelWebThickness", "Web"},
-		{"dlgDTBLLabelFlangeLenght", "Flange"},
-		{"dlgDTBLLabelWebLenght", "Web"},
+		{"dlgDTBLLabelFlangeLength", "Flange"},
+		{"dlgDTBLLabelWebLength", "Web"},
 		{"dlgDTBBtnOk","OK"},
 		{"dlgDTBBtnCancel","Cancel"},
 
@@ -199,11 +203,12 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgDUBPPanel2", "Length"},
 		{"dlgDUBLLabelFlangeThickness", "Flange"},
 		{"dlgDUBLLabelWebThickness", "Web"},
-		{"dlgDUBLLabelFlangeLenght", "Flange"},
-		{"dlgDUBLLabelWebLenght", "Web"},
+		{"dlgDUBLLabelFlangeLength", "Flange"},
+		{"dlgDUBLLabelWebLength", "Web"},
 		{"dlgDUBBtnOk","OK"},
 		{"dlgDUBBtnCancel","Cancel"},
-		
+
+			
 		
 
 	};

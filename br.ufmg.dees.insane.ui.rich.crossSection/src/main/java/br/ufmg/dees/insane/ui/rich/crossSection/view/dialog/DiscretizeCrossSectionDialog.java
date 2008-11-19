@@ -34,6 +34,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -60,7 +61,8 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 public class DiscretizeCrossSectionDialog extends JDialog {
 
 	//Variables declaration
-	private static final long serialVersionUID = 1L;	
+	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 
 	//fields
 	private TextField fieldForX;
@@ -87,7 +89,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
@@ -103,7 +105,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 		this.setMinimumSize(new Dimension(250, 190));
 
 		this.setResizable(false);
-		this.setTitle("Discretize Cross Section");
+		this.setTitle(bundle.getString("dlgDCSTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -111,26 +113,26 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Number of divisions", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPanel"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 230, 115);
 		getContentPane().add(panel);
 
 		//labels
 		// x
 		labelX = new JLabel();
-		labelX.setText("Divisions of axis x: ");
+		labelX.setText(bundle.getString("dlgDCSLLabelX"));
 		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelX);
 		labelX.setBounds(10, 20, 100, 25);
 		// y
 		labelY = new JLabel();
-		labelY.setText("Divisions of axis y: ");
+		labelY.setText(bundle.getString("dlgDCSLLabelY"));
 		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelY);
 		labelY.setBounds(10, 50, 100, 25);
 		// z
 		labelZ = new JLabel();
-		labelZ.setText("Divisions of axis z: ");
+		labelZ.setText(bundle.getString("dlgDCSLLabelZ"));
 		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelZ);
 		labelZ.setBounds(10, 80, 100, 25);
@@ -157,7 +159,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 		// OK button
 		okButton = new JButton();
 
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgDCSBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(30, 130, 80, 25);
@@ -255,7 +257,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 		// Cancel button
 		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgDCSBtnCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
 		cancelButton.setBounds(140, 130, 80, 25);

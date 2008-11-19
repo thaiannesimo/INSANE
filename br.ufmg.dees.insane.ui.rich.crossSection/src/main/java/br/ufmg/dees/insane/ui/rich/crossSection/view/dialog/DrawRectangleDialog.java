@@ -33,6 +33,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -59,6 +60,7 @@ public class DrawRectangleDialog extends JDialog {
 	//Variables declaration
 	
 	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 	
 	//fields
 	private DecimalField fieldForBase;
@@ -85,7 +87,7 @@ public class DrawRectangleDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
@@ -102,7 +104,7 @@ public class DrawRectangleDialog extends JDialog {
 		this.setMinimumSize(new Dimension(250, 105));
 
 		this.setResizable(false);
-		this.setTitle("Draw Rectangle Dialog");
+		this.setTitle(bundle.getString("dlgDRTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 	
@@ -118,13 +120,13 @@ public class DrawRectangleDialog extends JDialog {
 		//labels
 		// base
 		labelBase = new JLabel();
-		labelBase.setText("Base:");
+		labelBase.setText(bundle.getString("dlgDRLLabelBase"));
 		labelBase.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelBase);
-		labelBase.setBounds(10, 10, 30, 25);
-		// height
+		labelBase.setBounds(10, 10, 50, 25);
+		// height 
 		labelHeight = new JLabel();
-		labelHeight.setText("Height:");
+		labelHeight.setText(bundle.getString("dlgDRLLabelHeight"));
 		labelHeight.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelHeight);
 		labelHeight.setBounds(120, 10, 40, 25);
@@ -134,7 +136,7 @@ public class DrawRectangleDialog extends JDialog {
 		fieldForBase.setText("0.0");
 		fieldForBase.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForBase);
-		fieldForBase.setBounds(40, 10, 50, 25);
+		fieldForBase.setBounds(50, 10, 50, 25);
 		
 		fieldForHeight = new DecimalField();
 		fieldForHeight.setText("0.0");
@@ -146,7 +148,7 @@ public class DrawRectangleDialog extends JDialog {
 		// OK button
 		okButton = new JButton();
 		
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgDRBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(30, 50, 80, 25);
@@ -173,7 +175,7 @@ public class DrawRectangleDialog extends JDialog {
 		
 		// Cancel button
         cancelButton = new JButton();
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgDRBtnCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
 		cancelButton.setBounds(140, 50, 80, 25);

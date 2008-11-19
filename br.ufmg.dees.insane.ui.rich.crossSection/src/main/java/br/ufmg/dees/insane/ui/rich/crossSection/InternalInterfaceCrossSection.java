@@ -31,10 +31,10 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
@@ -85,10 +85,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static final long serialVersionUID = 1L;
 	private CrossSectionGeometricModel model = new GenericPolygonCrossSectionGeometricModel();
 	private Locale currentLocale;
+	private ResourceBundle bundle;
 	private IView view = new CrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	private GLJPanel drawArea = new GLJPanel();
+	
 	
 	//menus
 	
@@ -137,12 +139,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu itemRotationX = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
 	private static CmdMenu itemRotationY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
 	private static CmdMenu itemRotationZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
-	
-	// Menu Window
-	private static JMenu menuWindow = new JMenu();
-	private static CmdMenu itemCascade = new CmdMenu();
-	private static CmdMenu itemTile = new CmdMenu();
-	
+		
 	// Select ToolBar 
 	private static JToolBar selectToolBar = new JToolBar();
 
@@ -260,7 +257,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	 */
 	public InternalInterfaceCrossSection() {
 		try {
-			init();
+		init();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -272,12 +269,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	 */
 	private void init() throws Exception {
 		setUpFormat();
+		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", currentLocale);
 		this.setFonts();
 		this.setTitle("INSANE Cross Section " + InsaneProperties.getVersion());
 		this.setMaximizable(true);
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.getContentPane().setLayout(new BorderLayout());
+		
 
 		this.drawArea.setLayout(new GridLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
@@ -294,6 +293,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 
 	}
+	
+	
 
 	@Override
 	public int getModule() {
@@ -317,75 +318,75 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		menuDraw.add(drawRectangleM);
 		drawRectangleM.setCommand(addCmdR);
-		drawRectangleM.setText("Draw Retangle");
+		drawRectangleM.setText(bundle.getString("textDrawRectangleM"));
 		drawRectangleM.removeListeners();
 		drawRectangleM.addActionListener(this);
 		
 		menuDraw.add(drawPolygonM);
 		drawPolygonM.setCommand(addCmdP);
-		drawPolygonM.setText("Draw Polygon");
+		drawPolygonM.setText(bundle.getString("textDrawPolygonM"));
 		drawPolygonM.removeListeners();
 		drawPolygonM.addActionListener(this);
 		
 		menuDraw.add(drawCircleM);
 		drawCircleM.setCommand(addCmdCircle);
-		drawCircleM.setText("Draw Circle");
+		drawCircleM.setText(bundle.getString("textDrawCircleM"));
 		drawCircleM.removeListeners();
 		drawCircleM.addActionListener(this);
 		
 		menuDraw.add(drawUniversalBeamM);
 		drawUniversalBeamM.setCommand(addCmdIbeam);
-		drawUniversalBeamM.setText("Draw Universal Beam");
+		drawUniversalBeamM.setText(bundle.getString("textDrawUniversalBeamM"));
 		drawUniversalBeamM.removeListeners();
 		drawUniversalBeamM.addActionListener(this);
 		
 		menuDraw.add(drawTBeamM);
 		drawTBeamM.setCommand(addCmdTbeam);
-		drawTBeamM.setText("Draw T Beam");
+		drawTBeamM.setText(bundle.getString("textDrawTBeamM"));
 		drawTBeamM.removeListeners();
 		drawTBeamM.addActionListener(this);
 
 		menuDraw.add(drawLBeamM);
 		drawLBeamM.setCommand(addCmdLbeam);
-		drawLBeamM.setText("Draw L Beam");
+		drawLBeamM.setText(bundle.getString("textDrawLBeamM"));
 		drawLBeamM.removeListeners();
 		drawLBeamM.addActionListener(this);
 		
 		menuDraw.add(drawCBeamM);
 		drawCBeamM.setCommand(addCmdCbeam);
-		drawCBeamM.setText("Draw C Beam");
+		drawCBeamM.setText(bundle.getString("textDrawCBeamM"));
 		drawCBeamM.removeListeners();
 		drawCBeamM.addActionListener(this);
 		
 		//menu Cross Section
 		menuCrossSection.removeAll();
 		menuCrossSection.add(changeColorM);
-		changeColorM.setText("Change Color");
+		changeColorM.setText(bundle.getString("textChangeColorM"));
 		changeColorM.setCommand(addCmdC);
 		changeColorM.removeListeners();
 		changeColorM.addActionListener(this);
 		
 		menuCrossSection.add(crossSectionPropertiesM);
 		crossSectionPropertiesM.setCommand(addCmdProp);
-		crossSectionPropertiesM.setText("Cross Section Properties");
+		crossSectionPropertiesM.setText(bundle.getString("textCrossSectionpropertiesM"));
 		crossSectionPropertiesM.removeListeners();
 		crossSectionPropertiesM.addActionListener(this);
 		
 		menuCrossSection.add(discretizeCrossSectionM);
 		discretizeCrossSectionM.setCommand(addCmdD);
-		discretizeCrossSectionM.setText("Discretize");
+		discretizeCrossSectionM.setText(bundle.getString("textDiscretizeCrossSectionM"));
 		discretizeCrossSectionM.removeListeners();
 		discretizeCrossSectionM.addActionListener(this);
 		
 		menuCrossSection.add(setLimitsM);
 		setLimitsM.setCommand(addCmdL);
-		setLimitsM.setText("Set Limits");
+		setLimitsM.setText(bundle.getString("textSetLimitsM"));
 		setLimitsM.removeListeners();
 		setLimitsM.addActionListener(this);
 		
 		menuCrossSection.add(fitLimitsM);
 		fitLimitsM.setCommand(addCmdF);
-		fitLimitsM.setText("Fit Limits");
+		fitLimitsM.setText(bundle.getString("textFitLimitsM"));
 		fitLimitsM.removeListeners();
 		fitLimitsM.addActionListener(this);
 		
@@ -883,9 +884,16 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	public void setInitialInterface() {
 
 	}
-
-	public void setAllLabels(Locale arg0) {
-
+	
+	/** {@inheritDoc} */
+	public void setAllLabels(Locale currrentLoc) {
+			this.currentLocale = currrentLoc;
+			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", currentLocale);
+			
+			menuDraw.setText(bundle.getString("menuDraw"));
+			
+			menuCrossSection.setText(bundle.getString("menuCrossSection"));
+			
 	}
 
 	/**

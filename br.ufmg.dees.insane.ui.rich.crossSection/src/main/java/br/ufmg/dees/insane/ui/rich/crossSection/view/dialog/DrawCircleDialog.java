@@ -31,6 +31,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -56,6 +57,7 @@ public class DrawCircleDialog extends JDialog {
 	
 		//Variables declaration
 		private static final long serialVersionUID = 1L;
+		private ResourceBundle bundle;
 		//fields
 		private DecimalField fieldForX;
 		private DecimalField fieldForY;
@@ -85,7 +87,7 @@ public class DrawCircleDialog extends JDialog {
 			super(parent.getOwner(), modal);
 			this.intFrame = parent;
 			this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-			//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+			this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 			initComponents();
 		}
 		
@@ -102,7 +104,7 @@ public class DrawCircleDialog extends JDialog {
 			this.setMinimumSize(new Dimension(250, 190));
 
 			this.setResizable(false);
-			this.setTitle("Draw Circle Dialog");
+			this.setTitle(bundle.getString("dlgDCTitle"));
 			this.setLocationRelativeTo(this.intFrame.getOwner());
 			setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		
@@ -110,7 +112,7 @@ public class DrawCircleDialog extends JDialog {
 			
 			panel1 = new JPanel();
 			panel1.setLayout(null);
-			panel1.setBorder(BorderFactory.createTitledBorder(null, "Center Point", 
+			panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCPPanel1"), 
 					TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 			panel1.setBounds(5, 5, 100, 115);
 			getContentPane().add(panel1);
@@ -144,10 +146,10 @@ public class DrawCircleDialog extends JDialog {
 			
 			//ray
 			labelRay = new JLabel();
-			labelRay .setText("Ray");
+			labelRay .setText(bundle.getString("dlgDCLLabelRay"));
 			labelRay .setFont(new Font("Arial", Font.PLAIN, 11));
 			panel2.add(labelRay);
-			labelRay .setBounds(10, 20, 20, 25);
+			labelRay .setBounds(10, 20, 40, 25);
 			
 			//fields
 			fieldForX = new DecimalField();
@@ -177,7 +179,7 @@ public class DrawCircleDialog extends JDialog {
 			// OK button
 			okButton = new JButton();
 			
-			okButton.setText("OK");
+			okButton.setText(bundle.getString("dlgDCBtnOk"));
 			okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 			getContentPane().add(okButton);
 			okButton.setBounds(15, 125, 80, 25);
@@ -208,7 +210,7 @@ public class DrawCircleDialog extends JDialog {
 			
 			// Cancel button
 	        cancelButton = new JButton();
-			cancelButton.setText("Cancel");
+			cancelButton.setText(bundle.getString("dlgDCBtnCancel"));
 			cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 			getContentPane().add(cancelButton);
 			cancelButton.setBounds(125, 125, 80, 25);

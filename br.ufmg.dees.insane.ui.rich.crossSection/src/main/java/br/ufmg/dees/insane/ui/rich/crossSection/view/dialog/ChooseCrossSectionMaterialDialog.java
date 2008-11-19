@@ -35,6 +35,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.AbstractListModel;
 import javax.swing.BorderFactory;
@@ -64,6 +65,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewSta
 public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 	
 	//lists
 	private JList pointsList;
@@ -111,6 +113,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.materialPointList = intFrame.getModel().getDg().getMaterialPoints();
 		this.instanciables = Material.getInstanciables();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		
 							
 		initComponents();
@@ -122,7 +125,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	 */
 	private void initComponents() {
 		
-		//Redraws the discretized cross section with each material point and it's label.
+		//Redraws the discretized cross section with each material point's label.
 		DiscreteCrossSectionModel model = intFrame.getModel();
 		
 		((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getMaterialPointComposer().setModel(model);
@@ -151,7 +154,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		this.setMinimumSize(new Dimension(500, 400));
 
 		this.setResizable(false);
-		this.setTitle("Choose Material");
+		this.setTitle(bundle.getString("dlgCCSMTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -160,7 +163,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		//points
 		points = new JPanel();
 		points.setLayout(null);
-		points.setBorder(BorderFactory.createTitledBorder(null, "Points", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		points.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCCSMPPoints"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		points.setBounds(10, 10, 250, 300);
 		getContentPane().add(points);
 		
@@ -198,7 +201,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		//selectButton
 		selectButton = new JButton();
-		selectButton.setText("SELECT");
+		selectButton.setText(bundle.getString("dlgCCSMBtnSelect"));
 		selectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		points.add(selectButton);
 		selectButton.setBounds(85, 260, 80, 25);
@@ -212,7 +215,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		//materials
 		materials = new JPanel();
 		materials.setLayout(null);
-		materials.setBorder(BorderFactory.createTitledBorder(null, "Materials", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		materials.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCCSMPMaterials"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		materials.setBounds(270, 10, 200, 350);
 		getContentPane().add(materials);
 		
@@ -248,7 +251,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		applyButton = new JButton();
 
 		applyButton.setText("APPLY");
-		applyButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		applyButton.setFont(new Font(bundle.getString("dlgCCSMBtnApply"), Font.PLAIN, 11));
 		getContentPane().add(applyButton);
 		applyButton.setBounds(20, 330, 70, 25);
 		applyButton.addActionListener(new ActionListener() {
@@ -265,8 +268,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 
 		// OK button
 		okButton = new JButton();
-
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgCCSMBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(100, 330, 70, 25);
@@ -289,7 +291,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		// Cancel button
 		calcelButton = new JButton();
-		calcelButton.setText("Cancel");
+		calcelButton.setText(bundle.getString("dlgCCSMBtnCancel"));
 		calcelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(calcelButton);
 		calcelButton.setBounds(180, 330, 70, 25);

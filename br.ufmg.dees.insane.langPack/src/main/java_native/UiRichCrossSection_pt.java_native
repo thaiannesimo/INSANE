@@ -45,6 +45,8 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 	static final Object[][] CONTENTS = {
 
 		// Insert key/value pairs here
+		{"INSANECrossSectionTitle", "INSANE Seção Transversal"},
+		{"INSANEDiscreteCrossSectionTitle", "INSANE Seção Transversal Discretizada"},
 		
 		//Interface Buttons
 
@@ -63,9 +65,14 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"menuCrossSection", "Seção Tranversal"},
 		{"textSetLimitsM", "Definir Limites"},
 		{"textFitLimitsM", "Enquadrar Limites"},
-		{"textCrossSectionpropertiesM", "Propiedades"},	
 		{"textDiscretizeCrossSectionM", "Discretizar"},	
+		{"textCrossSectionpropertiesM", "Propiedades"},	
 		{"textChangeColorM", "Mudar Cor"},	
+
+		//Menu Discrete Cross Section
+		{"menuDiscreteCrossSection", "Seção Tranversal Discretizada"},
+		{"textDiscreteCrossSectionPropertiesM", "Propriedades"},	
+		{"textChooseCrossSectionMaterialsM", "Escolher Material"},
 
 		//Tool bars		
 		//NorthToollBar
@@ -91,6 +98,10 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipDrawTBeam", "Desenhar Perfil T "},
 		{"toolTipDrawLBeam", "Desenhar Perfil L "},
 		{"toolTipDrawCBeam", "Desenhar Perfil C "},
+
+		//North tool bar (DiscreteCrossSectionInterface)
+		{"toolTipDiscreteCrossSectionproperties", "Propiedades"},
+		{"toolTipChooseCrossSectionMaterials", "Escolher Material"},
 		
 		//Dialogs
 		//ChangeColorDialog	
@@ -109,94 +120,94 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgCCSMBtnCancel","Cancelar"},
 		
 		//CrossSectionPropertiesDialog
-		{"dglCSPTitle", "Propriedades"},
+		{"dlgCSPTitle", "Propriedades"},
 		{"dlgCSPPPanelArea","Área"},
 		{"dlgCSPPPanelInertia", "Momentos de Inércia"},
 		{"dlgCSPPPanelFormFactors","Fatores de Forma"},
 		{"dlgCSPLLabelArea","área: "},
-		{"dlgCCSMBtnOk","OK"},
+		{"dlgCSPBtnOk","OK"},
 
 		//DiscreteCrossSectionPropertiesDialog
-		{"dglDCSPTitle", "Propriedades"},
+		{"dlgDCSPTitle", "Propriedades"},
 		{"dlgDCSPPPanelArea","Área"},
 		{"dlgDCSPPPanelInertia", "Momentos de Inércia"},
 		{"dlgDCSPPPanelFormFactors","Fatores de Forma"},
 		{"dlgDCSPLLabelArea","área: "},
-		{"dlgDCSPMBtnOk","OK"},
+		{"dlgDCSPBtnOk","OK"},
 		
 		//DiscretizeCrossSectionDialog
-		{"dglDCSTitle", "Discretizar Seção"},
+		{"dlgDCSTitle", "Discretizar Seção"},
 		{"dlgDCSPPanel","Número de Divisões"},
-		{"dlgDCSPLLabelX", "Divisões do eixo x: "},
-		{"dlgDCSPLLabelY", "Divisões do eixo y: "},
-		{"dlgDCSPLLabelZ", "Divisões do eixo z: "},
-		{"dlgDCCSMBtnOk","OK"},
+		{"dlgDCSLLabelX", "Divisões do eixo x: "},
+		{"dlgDCSLLabelY", "Divisões do eixo y: "},
+		{"dlgDCSLLabelZ", "Divisões do eixo z: "},
+		{"dlgDCSMBtnOk","OK"},
 		{"dlgDCSBtnCancel","Cancel"},
 		
 		//DrawCBeamDialog
-		{"dglDCBTitle", "Desenhar Perfil C "},
-		{"dlgDCBPPanel1","Espessura"},
+		{"dlgDCBTitle", "Desenhar Perfil C "},
+		{"dlgDCBPPanel1", "Espessura"},
 		{"dlgDCBPPanel2", "Comprimento"},
 		{"dlgDCBLLabelFlangeThickness", "Mesa"},
 		{"dlgDCBLLabelWebThickness", "Alma"},
-		{"dlgDCBLLabelFlangeLenght", "Mesa"},
-		{"dlgDCBLLabelWebLenght", "Alma"},
-		{"dlgDCBSMBtnOk","OK"},
+		{"dlgDCBLLabelFlangeLength", "Mesa"},
+		{"dlgDCBLLabelWebLength", "Alma"},
+		{"dlgDCBBtnOk","OK"},
 		{"dlgDCBBtnCancel","Cancel"},
 		
 		//DrawCircleDialog
-		{"dglDCTitle", "Desenhar Círculo"},
+		{"dlgDCTitle", "Desenhar Círculo"},
 		{"dlgDCPPanel1","Ponto Central"},
 		{"dlgDCLLabelRay", "Raio"},
-		{"dlgDCSMBtnOk","OK"},
+		{"dlgDCBtnOk","OK"},
 		{"dlgDCBtnCancel","Cancelar"},
 		
 		//DrawLBeamDialog
-		{"dglDLBTitle", "Desenhar Perfil L "},
+		{"dlgDLBTitle", "Desenhar Perfil L "},
 		{"dlgDLBPPanel1","Espessura"},
 		{"dlgDLBPPanel2", "Comprimento"},
 		{"dlgDLBLLabelFlangeThickness", "Mesa"},
 		{"dlgDLBLLabelWebThickness", "Alma"},
-		{"dlgDLBLLabelFlangeLenght", "Mesa"},
-		{"dlgDLBLLabelWebLenght", "Alma"},
-		{"dlgDLBBtnOk","OK"},
-		{"dlgDLBBtnCancel","Cancelar"},
+		{"dlgDLBLLabelFlangeLength", "Mesa"},
+		{"dlgDLBLLabelWebLength", "Alma"},
+		{"dlgDLBBtnOk", "OK"},
+		{"dlgDLBBtnCancel", "Cancelar"},
 		
 		//DrawPolygonDialog
-		{"dglDPTitle", "Desenhar Polígono"},
+		{"dlgDPTitle", "Desenhar Polígono"},
 		{"dlgDPPPanel", "Coordenadas do ponto:"},
-		{"dlgDPBtnAddPoint","Adicionar Ponto"},
-		{"dlgDPBtnOk","OK"},
-		{"dlgDPBtnCancel","Cancelar"},
+		{"dlgDPBtnAddPoint", "Adicionar Ponto"},
+		{"dlgDPBtnOk", "OK"},
+		{"dlgDPBtnCancel", "Cancelar"},
 		
 		//DrawRetangleDialog
-		{"dglDRTitle", "Draw Retangle"},
+		{"dlgDRTitle", "Draw Retangle"},
 		{"dlgDRLLabelBase", "Base: "},
 		{"dlgDRLLabelHeight", "Altura: "},
 		{"dlgDRBtnOk","OK"},
 		{"dlgDRBtnCancel","Cancelar"},
 		
 		//DrawTBeamDialog
-		{"dglDTBTitle", "Desenhar Perfil T "},
+		{"dlgDTBTitle", "Desenhar Perfil T "},
 		{"dlgDTBPPanel1","Espessura"},
 		{"dlgDTBPPanel2", "Comprimento"},
 		{"dlgDTBLLabelFlangeThickness", "Mesa"},
 		{"dlgDTBLLabelWebThickness", "Alma"},
-		{"dlgDTBLLabelFlangeLenght", "Mesa"},
-		{"dlgDTBLLabelWebLenght", "Alma"},
+		{"dlgDTBLLabelFlangeLength", "Mesa"},
+		{"dlgDTBLLabelWebLength", "Alma"},
 		{"dlgDTBBtnOk","OK"},
 		{"dlgDTBBtnCancel","Cancelar"},
 
 		//DrawUniversalBeamDialog
-		{"dglDUBTitle", "Desenhar Perfil I "},
-		{"dlgDUBPPanel1","Espessura"},
+		{"dlgDUBTitle", "Desenhar Perfil I "},
+		{"dlgDUBPPanel1", "Espessura"},
 		{"dlgDUBPPanel2", "Comprimento"},
 		{"dlgDUBLLabelFlangeThickness", "Mesa"},
 		{"dlgDUBLLabelWebThickness", "Alma"},
-		{"dlgDUBLLabelFlangeLenght", "Mesa"},
-		{"dlgDUBLLabelWebLenght", "Alma"},
-		{"dlgDUBBtnOk","OK"},
-		{"dlgDUBBtnCancel","Cancelar"},
+		{"dlgDUBLLabelFlangeLength", "Mesa"},
+		{"dlgDUBLLabelWebLength", "Alma"},
+		{"dlgDUBBtnOk", "OK"},
+		{"dlgDUBBtnCancel", "Cancelar"},
 		
 		
 

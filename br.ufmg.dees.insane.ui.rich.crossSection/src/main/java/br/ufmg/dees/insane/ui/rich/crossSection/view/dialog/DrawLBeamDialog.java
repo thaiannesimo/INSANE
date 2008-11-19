@@ -32,6 +32,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.LCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -58,6 +60,7 @@ public class DrawLBeamDialog extends JDialog {
 	
 	//Variables declaration
 	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
 	//fields
 	private DecimalField fieldForFlangeThickness;
 	private DecimalField fieldForWebThickness;
@@ -89,7 +92,7 @@ public class DrawLBeamDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
@@ -106,7 +109,7 @@ public class DrawLBeamDialog extends JDialog {
 		this.setMinimumSize(new Dimension(270, 160));
 
 		this.setResizable(false);
-		this.setTitle("Draw L-Beam");
+		this.setTitle(bundle.getString("dlgDLBTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 	
@@ -114,14 +117,14 @@ public class DrawLBeamDialog extends JDialog {
 		
 		panel1 = new JPanel();
 		panel1.setLayout(null);
-		panel1.setBorder(BorderFactory.createTitledBorder(null, "Thickness",
+		panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDLBPPanel1"),
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel1.setBounds(5, 5, 110, 80);
 		getContentPane().add(panel1);
 		
 		panel2 = new JPanel();
 		panel2.setLayout(null);
-		panel2.setBorder(BorderFactory.createTitledBorder(null, "Length",
+		panel2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDLBPPanel2"),
 				TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel2.setBounds(125, 5, 110, 80);
 		getContentPane().add(panel2);
@@ -129,25 +132,25 @@ public class DrawLBeamDialog extends JDialog {
 		//labels
 		//flange thickness
 		labelFlangeThickness = new JLabel();
-		labelFlangeThickness.setText("Flange");
+		labelFlangeThickness.setText(bundle.getString("dlgDLBLLabelFlangeThickness"));
 		labelFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelFlangeThickness);
 		labelFlangeThickness.setBounds(10, 20, 40, 25);
 		//web thickness
 		labelWebThickness = new JLabel();
-		labelWebThickness.setText("Web");
+		labelWebThickness.setText(bundle.getString("dlgDLBLLabelWebThickness"));
 		labelWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelWebThickness);
 		labelWebThickness.setBounds(10, 50, 40, 25);
 		//flange length
 		labelFlangeLength = new JLabel();
-		labelFlangeLength.setText("Flange");
+		labelFlangeLength.setText(bundle.getString("dlgDLBLLabelFlangeLength"));
 		labelFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelFlangeLength);
 		labelFlangeLength.setBounds(10, 20, 40, 25);
 		//web lenth
 		labelWebLength = new JLabel();
-		labelWebLength.setText("Web");
+		labelWebLength.setText(bundle.getString("dlgDLBLLabelWebLength"));
 		labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelWebLength);
 		labelWebLength.setBounds(10, 50, 40, 25);
@@ -180,7 +183,7 @@ public class DrawLBeamDialog extends JDialog {
 		// OK button
 		okButton = new JButton();
 		
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgDLBBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(25, 95, 80, 25);
@@ -194,11 +197,11 @@ public class DrawLBeamDialog extends JDialog {
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 												
 			LCrossSectionGeometricModel cS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
-			
+						
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getILCTComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-			
+						
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 						
 			System.out.println("I draw L-beams!");
@@ -212,7 +215,7 @@ public class DrawLBeamDialog extends JDialog {
 		
 		// Cancel button
         cancelButton = new JButton();
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgDLBBtnCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
 		cancelButton.setBounds(145, 95, 80, 25);

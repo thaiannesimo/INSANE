@@ -103,21 +103,14 @@ public class MaterialPointComposer implements Composable {
 
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-		//view.getDrawingAreaJOGL().getGraphics().setColor(Color.red);
-		for (int i = 0; i < pointDrawList.size(); i++) {
-			PointDraw pD = pointDrawList.get(i);
-			pD.setColor(materialPointVisualizable.getColor());
-			pD.draw(gl);		
-			//view.getDrawingAreaJOGL().getGraphics().drawString("Qualquer coisa", 100, 100);
-			gl.glRasterPos3f((float) ((IPoint3d) pD.getRepresents()).getX(), (float) ((IPoint3d) pD.getRepresents()).getY(), (float) ((IPoint3d) pD.getRepresents()).getZ());
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);
-		}
-		//System.out.println(view.getDrawingAreaJOGL().getGraphics());
-		
-//		TextRenderer renderer = new TextRenderer(new Font("SansSerif", Font.BOLD, 12));
-//		renderer.setColor(1.0f, 0.2f, 0.2f, 0.8f);
-//	    renderer.draw("center", 0, 0);
-// 		renderer.beginRendering(drawable.getWidth(), drawable.getHeight());
+				for (int i = 0; i < pointDrawList.size(); i++) {
+				PointDraw pD = pointDrawList.get(i);
+				pD.setColor(materialPointVisualizable.getColor());
+				pD.draw(gl);		
+				gl.glRasterPos3f((float) ((IPoint3d) pD.getRepresents()).getX(), (float) ((IPoint3d) pD.getRepresents()).getY(), (float) ((IPoint3d) pD.getRepresents()).getZ());
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);
+			}
+
     	}
 
 
