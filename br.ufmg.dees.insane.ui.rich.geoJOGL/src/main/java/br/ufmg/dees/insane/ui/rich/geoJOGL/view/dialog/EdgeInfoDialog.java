@@ -201,7 +201,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		labelVEnd.setBounds(15, 100, 125, 25);
 		panelVertices.updateUI();
 		
-		// swap vertices button - not implemented yet!
+		// swap vertices button
 		swapVerticesButton = new JButton();
 		swapVerticesButton.setText("swap vertices");
 		swapVerticesButton.setFont(new Font("Arial", Font.PLAIN, 11));

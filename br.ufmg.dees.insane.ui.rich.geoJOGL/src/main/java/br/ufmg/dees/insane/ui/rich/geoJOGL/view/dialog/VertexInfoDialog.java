@@ -194,7 +194,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		labelX.setText("X : " + null);
 		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelX);
-		labelX.setBounds(50, 75, 80, 25);
+		labelX.setBounds(50, 75, 75, 25);
 		panelVertexCoords.updateUI();
 
 		// Y coordinate label
@@ -202,7 +202,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		labelY.setText("Y : " + null);
 		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelY);
-		labelY.setBounds(50, 100, 80, 25);
+		labelY.setBounds(50, 100, 75, 25);
 		panelVertexCoords.updateUI();
 		
 		// Z coordinate label
@@ -210,7 +210,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		labelZ.setText("Z : " + null);
 		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelZ);
-		labelZ.setBounds(50, 125, 80, 25);
+		labelZ.setBounds(50, 125, 75, 25);
 		panelVertexCoords.updateUI();
 			
 		// vertex ID panel
