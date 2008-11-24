@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionControlle
  * TODO To change the template for this generated type comment go to
  * Window - Preferences - Java - Code Style - Code Templates
  */
-public class CrossSectionView extends IViewJOGL{
+public class CrossSectionView extends IViewJOGL {
 
 	private InternalInterfaceCrossSection parent; 
 

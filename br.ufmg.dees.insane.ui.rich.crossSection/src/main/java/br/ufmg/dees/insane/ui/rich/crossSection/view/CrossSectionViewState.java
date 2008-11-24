@@ -29,7 +29,6 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
-import java.awt.Color;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -47,12 +46,12 @@ public class CrossSectionViewState extends ViewStateJOGL implements Serializable
  private PolygonVisualizable polygonVisualizable = new PolygonVisualizable();
  
 	/**
-	 * Comment for <code>serialVersionUID</code>
+	 * Comment for <code>serialVersionUID</code>.
 	 */
 	private static final long serialVersionUID = 1L;
 	
     /**
-     * The class constructor 
+     * The class constructor.
      */
     public CrossSectionViewState() {
         setSnap(false);

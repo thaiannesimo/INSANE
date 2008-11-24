@@ -25,11 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.SetLimitsDialog;
 
 /**
  * @author Débora Cordeiro
@@ -37,23 +35,24 @@ import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
  */
 public class SetLimitsCommand implements Command {
 
-	InternalInterfaceCrossSection parent;
+	private InternalInterfaceCrossSection parent;
 
 	/**
-	 * 
+	 * The constructor.
+	 * @param parent the InternalInterfaceCrossSection
 	 */
 	public SetLimitsCommand(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
 
 	}
-
+	/**
+	 * Calls the Set Limits dialog.
+	 */	
 	public void execute() {
-		double limX = Double.parseDouble(JOptionPane.showInputDialog("Enter with x limits:"));
-		double limY = Double.parseDouble(JOptionPane.showInputDialog("Enter with y limits:"));
-		double limZ = Double.parseDouble(JOptionPane.showInputDialog("Enter with z limits:"));
-		((IViewJOGL)parent.getView()).getViewStateJOGL().setLimits(limX, limY, limZ);
-		((IViewJOGL)parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-		((IViewJOGL)parent.getView()).getDrawingAreaJOGL().recompose();
+		
+		SetLimitsDialog dlg = new SetLimitsDialog(parent, false);
+		dlg.setVisible(true);
+
 	}
 
 	/**

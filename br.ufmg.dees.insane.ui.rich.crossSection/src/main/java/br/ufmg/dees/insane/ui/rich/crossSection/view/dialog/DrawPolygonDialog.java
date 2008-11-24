@@ -51,10 +51,11 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
  
-/**This is the dialog box for the DrawPolygonCommand. 
-* @author Débora Cordeiro
-* @since 2008
-*/
+/**This is the dialog box for the DrawPolygonCommand. This dialog allows the 
+ * user to draw a polygon by giving it's points in the counter-clock-wise sense.
+ * @author Debora Cordeiro
+ * @since 2008
+ */
 public class DrawPolygonDialog extends JDialog {
 	
 	//Variables declaration
@@ -80,7 +81,7 @@ public class DrawPolygonDialog extends JDialog {
 	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 
 	/**
-	 * The Constructor method for this class.
+	 * The Constructor method for this class. 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -198,8 +199,6 @@ public class DrawPolygonDialog extends JDialog {
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
 		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-			
-		   	
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			
 			System.out.println(" I draw polygons!");

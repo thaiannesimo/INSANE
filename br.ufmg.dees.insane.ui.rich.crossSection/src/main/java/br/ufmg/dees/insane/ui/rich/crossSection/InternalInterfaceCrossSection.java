@@ -74,6 +74,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ZoomInJOGLCommand;
 
 /**
  * @author Penna, Samuel
@@ -252,6 +253,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdF = new FitLimitsCommand(this);
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
 	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
+	private Command addCmdZI = new ZoomInJOGLCommand(this); 
 	/**
 	 * The constructor. 
 	 */
@@ -266,12 +268,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	/**
 	 * It's called by the constructor. <br>
 	 * Sets Panels, components and provides a window listener.
+	 * @throws Exception the exception
 	 */
 	private void init() throws Exception {
 		setUpFormat();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", currentLocale);
 		this.setFonts();
-		this.setTitle("INSANE Cross Section " + InsaneProperties.getVersion());
+		this.setTitle("" + InsaneProperties.getVersion());
 		this.setMaximizable(true);
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -555,7 +557,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		zoomToolBar.add(zoomIn);
 		setDimensionButtons(zoomIn);
 		zoomIn.setToolTipText("Zoom In");
-		//zoomIn.setCommand(zoomInCmd);
+		zoomIn.setCommand(addCmdZI);
 		zoomIn.removeListeners();
 		zoomIn.addActionListener(this);
 
@@ -889,6 +891,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	public void setAllLabels(Locale currrentLoc) {
 			this.currentLocale = currrentLoc;
 			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", currentLocale);
+			
+			this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
 			
 			menuDraw.setText(bundle.getString("menuDraw"));
 			

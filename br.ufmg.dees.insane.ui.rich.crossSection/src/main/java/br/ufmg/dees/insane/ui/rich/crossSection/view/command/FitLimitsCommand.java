@@ -12,23 +12,26 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionControlle
  * @author Débora Cordeiro
  *
  */
-public class FitLimitsCommand implements Command{
+public class FitLimitsCommand implements Command {
 	
 	private InternalInterfaceCrossSection intFrame;
 	
 	
 	/**
-	 * @param intFrame
+	 * The constructor.
+	 * @param intFrame the intFrame the InternalInterfaceCrossSection
 	 */
 	public FitLimitsCommand(InternalInterfaceCrossSection intFrame) {
 		this.intFrame = intFrame;
 	}
 
 
-	
+	/**
+	 * Calls the constroler's fit method.
+	 */
 	public void execute() {
 		
-		((CrossSectionController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).fit();
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
 		
 	}
 	

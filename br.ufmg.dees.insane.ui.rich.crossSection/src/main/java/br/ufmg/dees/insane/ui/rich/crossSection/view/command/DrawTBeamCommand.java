@@ -46,7 +46,7 @@ public class DrawTBeamCommand implements Command {
 	}
 
 	/**
-	 * 	
+	 * Calls the dialog.
 	 */
 	public void execute() {
 		DrawTBeamDialog dlg = new DrawTBeamDialog(parent, false);

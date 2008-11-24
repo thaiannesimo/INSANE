@@ -51,7 +51,8 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.RectangularCrossSectionGeo
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-/** This is the dialog box for the DrawRectangle Command. 
+/** This is the dialog box for the DrawRectangle Command.This dialog allows the 
+ * user to draw a rectangle by giving it's height and base.
  * @author Débora Cordeiro
  * @since 2008
  */

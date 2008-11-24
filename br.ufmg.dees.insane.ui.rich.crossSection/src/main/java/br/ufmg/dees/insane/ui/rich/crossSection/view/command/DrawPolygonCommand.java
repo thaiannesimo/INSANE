@@ -39,7 +39,8 @@ public class DrawPolygonCommand implements Command {
 	private InternalInterfaceCrossSection parent;
 
 	/**
-	 * 
+	 * The constructor.
+	 * @param parent the InternalInterfaceCrossSection
 	 */
 	public DrawPolygonCommand(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
@@ -47,7 +48,7 @@ public class DrawPolygonCommand implements Command {
 	}
 
 	/**
-	 * 	
+	 *	Calls the DrawPolygonDialog.
 	 */
 	public void execute() {
 	DrawPolygonDialog dlg = new DrawPolygonDialog(parent, false);

@@ -45,7 +45,8 @@ public class UiRichCrossSection extends ListResourceBundle {
 	static final Object[][] CONTENTS = {
 
 		// Insert key/value pairs here
-		{"INSANECrossSectionTitle", "INSANE Cross Section"},
+		{"INSANECrossSectionTitle", "INSANE Cross Section "},
+		{"INSANEDiscreteCrossSectionTitle", "INSANE Discrete Cross Section "},
 		//Interface Buttons
 
 		//Menus
@@ -207,6 +208,16 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgDUBLLabelWebLength", "Web"},
 		{"dlgDUBBtnOk","OK"},
 		{"dlgDUBBtnCancel","Cancel"},
+
+		//SetLimitsDialog
+		{"dlgSLTitle", "Set Limits"},
+		{"dlgSLPPanel","New Limits"},
+		{"dlgSLLLabelX", "Limit x: "},
+		{"dlgSLLLabelY", "Limit y: "},
+		{"dlgSLLLabelZ", "Limit z: "},
+		{"dlgSLBtnOk","OK"},
+		{"dlgSLBtnCancel","Cancel"},
+		
 
 			
 		

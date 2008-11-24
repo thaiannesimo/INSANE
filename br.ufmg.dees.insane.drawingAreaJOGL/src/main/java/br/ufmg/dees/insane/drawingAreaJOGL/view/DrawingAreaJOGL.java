@@ -104,7 +104,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * The constructor method.
-	 * @param v iview
+	 * @param v IView
 	 * @param caps capabilities
 	 */
 	public DrawingAreaJOGL(IViewJOGL v, GLCapabilities caps) {
@@ -113,7 +113,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * Sets whell command.
+	 * Sets wheel command.
 	 * @param cmd command
 	 */
 	public void setWheelCommand(Command cmd) {
@@ -124,7 +124,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * Sets whell moved command.
+	 * Sets wheel moved command.
 	 * @param cmd command
 	 */
 	public void setMovedCommand(Command cmd) {
@@ -812,6 +812,26 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		zMin = oZ - zDim / 2.0;
 		zMax = oZ + zDim / 2.0;
 	}
+	
+	/**
+	 * @param limits the limits origin and dimensions.
+	 */
+	public void setLimits(double[] limits) {
+		this.oX = limits[0];
+		this.oY = limits[1];
+		this.oZ = limits[2];
+		this.xDim = limits[3];
+		this.yDim = limits[4];
+		this.zDim = limits[5];
+
+		xMin = oX - xDim / 2.0;
+		xMax = oX + xDim / 2.0;
+		yMin = oY - yDim / 2.0;
+		yMax = oY + yDim / 2.0;
+		zMin = oZ - zDim / 2.0;
+		zMax = oZ + zDim / 2.0;
+	}
+
 
 	/**
 	 * @param xDim x limits.
@@ -840,6 +860,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			setZoom(new Rectangle2D.Double(xMin, yMin, yDim, yDim));
 		}
 	}
+	
 
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable drawable) {

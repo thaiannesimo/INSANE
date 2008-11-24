@@ -98,6 +98,7 @@ public class PolygonComposer implements Composable {
 			pD.setColorL(polygonVisualizable.getColorLine());
 			pD.draw(gl);
 		}
+		System.out.println(polyList.size());
 	}
 
 	public boolean isOn() {

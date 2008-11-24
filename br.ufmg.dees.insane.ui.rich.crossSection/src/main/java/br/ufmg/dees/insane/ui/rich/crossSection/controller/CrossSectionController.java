@@ -75,7 +75,7 @@ public class CrossSectionController extends ControllerJOGL {
 	
 	/**
 	 * The constructor of this class.
-	 * @param view the view.
+	 * @param vs the view.
 	 */
 	public CrossSectionController(CrossSectionView vs) {
 		this.view = vs;
@@ -153,14 +153,14 @@ public class CrossSectionController extends ControllerJOGL {
 	@Override
 	public void display(GLAutoDrawable drawable) {
 		this.drawable = drawable;
+		
 		GL gl = drawable.getGL();
-
+		gl.glClear(1);
 		/* clear all pixels  */
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
 		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
-		
 
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
@@ -172,7 +172,6 @@ public class CrossSectionController extends ControllerJOGL {
 			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
 			//this.setlimits(dimX,dimY, dimZ);
 			this.view.getDrawingAreaJOGL().init(drawable);
-
 		}
 		
 		Iterator<Composable> it = this.getComposers().iterator();
@@ -213,8 +212,8 @@ public class CrossSectionController extends ControllerJOGL {
 		System.out.println("ox: " + oX + " oy: " + oY);
 		
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		//this.view.getViewStateJOGL().setLimits(minX, minY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+		
 	}
 	
 	/**

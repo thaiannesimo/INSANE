@@ -127,7 +127,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	 */
 	public void setModel(DiscreteCrossSectionModel model) {
 
-		this.setTitle("INSANE Discrete Cross Section " + InsaneProperties.getVersion());
+		this.setTitle("" + InsaneProperties.getVersion());
 		this.setFonts();
 		this.setMaximizable(true);
 		this.setClosable(true);
@@ -182,7 +182,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		discreteCrossSectionPropertiesM.addActionListener(this);
 		
 		menu.add(chooseMaterialsM);
-		chooseMaterialsM.setCommand(addCmdDisProp);
+		chooseMaterialsM.setCommand(addCmdCM);
 		chooseMaterialsM.setText(bundle.getString("textChooseCrossSectionMaterialsM"));
 		chooseMaterialsM.removeListeners();
 		chooseMaterialsM.addActionListener(this);
@@ -288,6 +288,11 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	public void setAllLabels(Locale currentLoc) {
 		this.currentLocale = currentLoc;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", currentLocale);
+		
+		this.setTitle(bundle.getString("INSANEDiscreteCrossSectionTitle") + InsaneProperties.getVersion());
+		
+		menu.setText(bundle.getString("menuDiscreteCrossSection"));
+			
 
 	}
 
