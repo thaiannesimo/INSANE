@@ -194,6 +194,5 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 	@Override
 	public String getLabel() {
 		return "PolarPlaneStressMicroplane";
-	}		
-	
+	}
 }

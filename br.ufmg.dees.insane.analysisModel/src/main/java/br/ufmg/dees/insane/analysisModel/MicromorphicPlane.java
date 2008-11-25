@@ -87,24 +87,6 @@ public abstract class MicromorphicPlane extends Micromorphic {
 	}
 	
 	/** {@inheritDoc} */
-	public IVector getCoupleStressOrCurvaturesVector(IVector a) {
-		IVector vec = new IVector(4);
-		vec.setElement(0, a.getElement(11));
-		vec.setElement(1, a.getElement(14));
-		vec.setElement(2, a.getElement(15));
-		vec.setElement(3, a.getElement(16));
-		return vec;
-	}
-	
-	/** {@inheritDoc} */
-	public IVector getMicroforceOrGradMicroexpansionVector(IVector a) {
-		IVector aux = new IVector(2);
-		aux.setElement(0, a.getElement(19));
-		aux.setElement(1, a.getElement(20));
-		return aux;		
-	}
-	
-	/** {@inheritDoc} */
 	public IMatrix reducedStressXStrainOperator(IMatrix a) {
 		IMatrix m = new IMatrix(5, 5);
 		m.setZero();
@@ -122,6 +104,16 @@ public abstract class MicromorphicPlane extends Micromorphic {
 		m.setElement(4, 3, a.getElement(8, 4));
 		m.setElement(4, 4, a.getElement(8, 8));	
 		return m;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getCoupleStressOrCurvaturesVector(IVector a) {
+		IVector vec = new IVector(4);
+		vec.setElement(0, a.getElement(11));
+		vec.setElement(1, a.getElement(14));
+		vec.setElement(2, a.getElement(15));
+		vec.setElement(3, a.getElement(16));
+		return vec;
 	}
 	
 	/** {@inheritDoc} */
@@ -155,5 +147,7 @@ public abstract class MicromorphicPlane extends Micromorphic {
 		m.scale(1.0 / (lf * lf));
 		return m;
 	}
+	
+	
 
 	}

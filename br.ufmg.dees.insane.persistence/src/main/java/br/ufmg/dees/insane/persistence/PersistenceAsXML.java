@@ -75,6 +75,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStrainMicroplane;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlaneShell;
@@ -83,6 +84,7 @@ import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrainMicroplane;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
@@ -943,9 +945,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 						globAnl = new PolarPlaneStressMicroplane();
 						model.add(globAnl);
 					}
+				} else if (text.equals("PolarPlaneStrainMicroplane")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new PolarPlaneStrainMicroplane();
+						model.add(globAnl);
+					}
 				} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new StretchPolarPlaneStressMicroplane();
+						model.add(globAnl);
+					}
+				} else if (text.equals("StretchPolarPlaneStrainMicroplane")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new StretchPolarPlaneStrainMicroplane();
 						model.add(globAnl);
 					}
 				} else if (text.equals("StretchPolarPlaneStress")) {
@@ -2741,9 +2753,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 									anl = new PolarPlaneStressMicroplane();
 									model.add(anl);
 								}
+							} else if (text.equals("PolarPlaneStrainMicroplane")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new PolarPlaneStrainMicroplane();
+									model.add(anl);
+								}
 							} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new StretchPolarPlaneStressMicroplane();
+									model.add(anl);
+								}
+							} else if (text.equals("StretchPolarPlaneStrainMicroplane")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new StretchPolarPlaneStrainMicroplane();
 									model.add(anl);
 								}
 							} else if (text.equals("StretchPolarPlaneStress")) {

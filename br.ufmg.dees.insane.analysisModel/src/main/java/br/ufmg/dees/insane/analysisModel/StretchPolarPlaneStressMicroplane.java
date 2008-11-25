@@ -209,7 +209,7 @@ public class StretchPolarPlaneStressMicroplane extends StretchPolarPlane impleme
 	/** {@inheritDoc} */
 	@Override
 	public IVector reducedVector(IVector a) {
-		IVector vector = new IVector(10);
+		IVector vector = new IVector(12);
 		vector.setElement(0, a.getElement(0));
 		vector.setElement(1, a.getElement(1));
 		vector.setElement(2, a.getElement(3));

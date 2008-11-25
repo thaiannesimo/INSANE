@@ -34,6 +34,10 @@ import br.ufmg.dees.insane.analysisModel.PolarPlane;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartSimo;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartVree;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicropolar;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretch;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
@@ -80,7 +84,7 @@ public class Triangular extends ParametricElement {
 				e1.printStackTrace();
 			}
 			this.getDegenerations().add(dgn);
-		} else if (dg instanceof MicroplaneDegenerationLeukart)  {
+		} else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
 			MicroplaneDegenerationLeukart dgn = (MicroplaneDegenerationLeukart) dg;
 			try {
 				dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
@@ -95,7 +99,37 @@ public class Triangular extends ParametricElement {
 				e1.printStackTrace();
 			}
 			this.getDegenerations().add(dgn);
-		} else {
+		} else if (dg instanceof MicroplaneDegenerationMicrostretch)  {
+			MicroplaneDegenerationMicrostretch dgn = (MicroplaneDegenerationMicrostretch) dg;
+			try {
+				dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
+				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+					try {
+						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+					} catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+			} catch (CloneNotSupportedException e1) {
+				e1.printStackTrace();
+			}
+			this.getDegenerations().add(dgn);
+		} else if (dg instanceof MicroplaneDegenerationMicropolar)  {
+			MicroplaneDegenerationMicropolar dgn = (MicroplaneDegenerationMicropolar) dg;
+			try {
+				dgn = (MicroplaneDegenerationMicropolar) ((MicroplaneDegenerationMicropolar) dg).clone();
+				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+					try {
+						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+					} catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+			} catch (CloneNotSupportedException e1) {
+				e1.printStackTrace();
+			}
+			this.getDegenerations().add(dgn);
+		}  else {
 				Degeneration dgn = new Thickness();
 				dgn.setOriginalLabel(dg.getOriginalLabel());
 

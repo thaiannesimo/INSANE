@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStrainMicroplane;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicropolar;
@@ -417,7 +417,7 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 	
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof PolarPlaneStrain 
+		if (am instanceof PolarPlaneStrainMicroplane 
 			|| am instanceof PolarPlaneStressMicroplane) {
 			return true;
 		}

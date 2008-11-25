@@ -166,4 +166,12 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
 		return group;
 	}
 	
+	/** {@inheritDoc} */
+	public IVector getMicroforceOrGradMicroexpansionVector(IVector a) {
+		IVector aux = new IVector(2);
+		aux.setElement(0, a.getElement(19));
+		aux.setElement(1, a.getElement(20));
+		return aux;		
+	}
+	
 }
