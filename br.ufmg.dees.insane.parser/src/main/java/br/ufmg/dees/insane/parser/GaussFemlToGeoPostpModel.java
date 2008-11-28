@@ -41,28 +41,34 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * This class fill a PostpModel from the Gauss points of a FemModel.
+ * 
  * @author Samuel Silva Penna
  * @since 16/06/2006
  */
 public class GaussFemlToGeoPostpModel implements ParserPostpModel {
-	//observer of the FemModel...
+	// observer of the FemModel...
 	// is observed by parserHalfEdge...
 	private FemModel fem;
 	private GeoPostpModel geoPostpModel;
+	private ParserState parserState;
 
-	/** 
+	/**
 	 * The constructor: constructs a PostpModel from a FemModel.
+	 * 
 	 * @param fem The fem model to be passed as parameter
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @param parserState The parser state.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
-	public GaussFemlToGeoPostpModel(FemModel fem) throws Exception {
+	public GaussFemlToGeoPostpModel(FemModel fem, ParserState parserState) throws Exception {
 		this.fem = fem;
+		this.parserState = parserState;
 		this.fillPostpModel();
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void fillPostpModel() throws Exception {
 		ArrayList<Element> elements = new ArrayList<Element>();
 		ArrayList<PointModel> gaussPoints = new ArrayList<PointModel>();
@@ -74,7 +80,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 
 		elements = this.fem.getElementsList();
 
-		//Creating the gauss points Model
+		// Creating the gauss points Model
 		Element element;
 		Degeneration dg;
 		double[] ipCoords;
@@ -93,13 +99,34 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
 					}
 					gaussPointModel.setLabel("E" + element.getLabel() + "-IP-" + (j + 1));
-					//Setting values of  GeneralizedStrains
-					IVector intVarGS = (element).getPointInternalVariables(dg);
-					IVector dualIntvarGT = (element).getPointInternalVariables(dg);
-					IVector r = dg.mountDualInternalVariableVector(dualIntvarGT);
-					for (int k = 0; k < element.getAnalysisModel().getNumberOfInternalVariables(); k++) {
-						gaussPointModel.putValue(element.getAnalysisModel().getInternalVariablesLabels()[k], new Double(intVarGS.getElement(k)));
-						gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
+
+					// Setting values of GeneralizedStrains
+					IVector intVarGS = new IVector(0);
+					IVector dualIntvarGT = new IVector(0);
+					IVector r = new IVector(0);
+
+					if (parserState.isInternalVariableOn() && parserState.isInternalDualVariableOn()) {
+						intVarGS = (element).getPointInternalVariables(dg);
+						dualIntvarGT = (element).getPointInternalVariables(dg);
+						r = dg.mountDualInternalVariableVector(dualIntvarGT);
+
+						for (int k = 0; k < element.getAnalysisModel().getNumberOfInternalVariables(); k++) {
+							gaussPointModel.putValue(element.getAnalysisModel().getInternalVariablesLabels()[k], new Double(intVarGS.getElement(k)));
+							gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
+						}
+					} else if (parserState.isInternalVariableOn() && (!parserState.isInternalDualVariableOn())) {
+						intVarGS = (element).getPointInternalVariables(dg);
+
+						for (int k = 0; k < element.getAnalysisModel().getNumberOfInternalVariables(); k++) {
+							gaussPointModel.putValue(element.getAnalysisModel().getInternalVariablesLabels()[k], new Double(intVarGS.getElement(k)));
+						}
+					} else if ((!parserState.isInternalVariableOn()) && (parserState.isInternalDualVariableOn())) {
+						dualIntvarGT = (element).getPointInternalVariables(dg);
+						r = dg.mountDualInternalVariableVector(dualIntvarGT);
+
+						for (int k = 0; k < element.getAnalysisModel().getNumberOfInternalVariables(); k++) {
+							gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
+						}
 					}
 
 					if (!this.checkPointModel(gaussPointModel, gaussPoints)) {
@@ -117,10 +144,11 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 				this.geoPostpModel.setLabel("IPGeoPostp");
 			}
 		}
-	} //end of this method
+	} // end of this method
 
-	/** 
+	/**
 	 * The method check if an specified point is in a list passed as parameter.
+	 * 
 	 * @param point The point.
 	 * @param pointList The list of points.
 	 * @return True or False.
@@ -139,8 +167,10 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 		return compare;
 	}
 
-	/** 
-	 * The method search, in a list, a point equals to the point passed as parameter and return it.
+	/**
+	 * The method search, in a list, a point equals to the point passed as
+	 * parameter and return it.
+	 * 
 	 * @param point The point.
 	 * @param pointList The list of points.
 	 * @return The point found in the list.
@@ -159,34 +189,41 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 		return null;
 	}
 
-	/**The method return the getFem.
+	/**
+	 * The method return the getFem.
+	 * 
 	 * @return the fem
 	 */
 	public FemModel getFem() {
 		return fem;
 	}
 
-	/**The method sets the FemModel.
+	/**
+	 * The method sets the FemModel.
+	 * 
 	 * @param fem the fem to set
 	 */
 	public void setFem(FemModel fem) {
 		this.fem = fem;
 	}
 
-	/**The method return the getGeoPostpModel.
+	/**
+	 * The method return the getGeoPostpModel.
+	 * 
 	 * @return the geoPostpModel
 	 */
 	public GeoPostpModel getGeoPostpModel() {
 		return geoPostpModel;
 	}
 
-	/**The method sets the GeoPostpModel.
+	/**
+	 * The method sets the GeoPostpModel.
+	 * 
 	 * @param geoPostpModel the geoPostpModel to set
 	 */
 	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
 	}
 
-	
-} //end of this class
+} // end of this class
 
