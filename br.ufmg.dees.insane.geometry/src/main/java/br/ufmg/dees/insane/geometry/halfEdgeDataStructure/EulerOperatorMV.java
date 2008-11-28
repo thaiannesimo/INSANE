@@ -57,7 +57,7 @@ public class EulerOperatorMV {
 
 		for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 			IPoint3d auxC = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
-			if ((auxC.getX() == p.getX()) & (auxC.getY() == p.getY()) & (auxC.getZ() == p.getZ())) {
+			if ((auxC.getX() == p.getX()) && (auxC.getY() == p.getY()) && (auxC.getZ() == p.getZ())) {
 				control = false;
 			}
 		}

@@ -81,6 +81,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	private JLabel labelCenterZ;
 	
 	// radio buttons
+	private JRadioButton centerByVertexRadioButton;
+	private JRadioButton centerByCoordsRadioButton;
 	private JRadioButton rightRadioButton;
 	private JRadioButton leftRadioButton;
 	private JRadioButton upRadioButton;
@@ -89,8 +91,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	// buttons
 	private JButton okCenterByVertexButton;
 	private JButton okCenterByCoordsButton;
+	private JButton closeButton;
 
 	// panels
+	private JPanel panelCenterDecision;
 	private JPanel panelCenterByVertex;
 	private JPanel panelCenterByCoords;
 	private JPanel panelPointPosition;
@@ -133,7 +137,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(270, 210);
+		Dimension dim = new Dimension(270, 305);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -146,11 +150,88 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 		getContentPane().setLayout(null);
 
+		// panel center decision
+		panelCenterDecision = new JPanel();
+		panelCenterDecision.setLayout(null);
+		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Center", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterDecision.setBounds(5, 5, 251, 59);
+		getContentPane().add(panelCenterDecision);
+		
+		// center by vertex radio button
+		centerByVertexRadioButton = new JRadioButton();
+		centerByVertexRadioButton.setText("Use an existing vertex as center");
+		centerByVertexRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		centerByVertexRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		centerByVertexRadioButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (centerByVertexRadioButton.isSelected()) {
+					centerByCoordsRadioButton.setSelected(false);
+					panelCenterByCoords.setEnabled(false);
+					labelCenterX.setEnabled(false);
+					fieldForCenterX.setEnabled(false);
+					labelCenterY.setEnabled(false);
+					fieldForCenterY.setEnabled(false);
+					labelCenterZ.setEnabled(false);
+					fieldForCenterZ.setEnabled(false);
+					labelRay2.setEnabled(false);
+					fieldForRay2.setEnabled(false);
+					okCenterByCoordsButton.setEnabled(false);
+					
+					centerByVertexRadioButton.setSelected(true);
+					panelCenterByVertex.setEnabled(true);
+					labelCenterV.setEnabled(true);
+					fieldForCenterV.setEnabled(true);
+					labelRay1.setEnabled(true);
+					fieldForRay1.setEnabled(true);
+					okCenterByVertexButton.setEnabled(true);
+				} 
+			}
+		});
+		centerByVertexRadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelCenterDecision.add(centerByVertexRadioButton);
+		centerByVertexRadioButton.setBounds(5, 15, 230, 20);
+		
+		// center by coords radio button
+		centerByCoordsRadioButton = new JRadioButton();
+		centerByCoordsRadioButton.setText("Create a new vertex to use as center");
+		centerByCoordsRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		centerByCoordsRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		centerByCoordsRadioButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (centerByCoordsRadioButton.isSelected()) {
+					centerByCoordsRadioButton.setSelected(true);
+					panelCenterByCoords.setEnabled(true);
+					labelCenterX.setEnabled(true);
+					fieldForCenterX.setEnabled(true);
+					labelCenterY.setEnabled(true);
+					fieldForCenterY.setEnabled(true);
+					labelCenterZ.setEnabled(true);
+					fieldForCenterZ.setEnabled(true);
+					labelRay2.setEnabled(true);
+					fieldForRay2.setEnabled(true);
+					okCenterByCoordsButton.setEnabled(true);
+					
+					centerByVertexRadioButton.setSelected(false);
+					panelCenterByVertex.setEnabled(false);
+					labelCenterV.setEnabled(false);
+					fieldForCenterV.setEnabled(false);
+					labelRay1.setEnabled(false);
+					fieldForRay1.setEnabled(false);
+					okCenterByVertexButton.setEnabled(false);
+				} 
+			}
+		});
+		centerByCoordsRadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelCenterDecision.add(centerByCoordsRadioButton);
+		centerByCoordsRadioButton.setBounds(5, 34, 230, 20);
+		
 		// panel center by vertex
 		panelCenterByVertex = new JPanel();
 		panelCenterByVertex.setLayout(null);
-		panelCenterByVertex.setBorder(BorderFactory.createTitledBorder(null, "Center By Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelCenterByVertex.setBounds(5, 5, 124, 114);
+		panelCenterByVertex.setBorder(BorderFactory.createTitledBorder(null, "Existing Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterByVertex.setBounds(5, 70, 124, 114);
 		getContentPane().add(panelCenterByVertex);
 
 		// vertex for center label
@@ -210,36 +291,23 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 						pList.add(point);	
 					}
 					
-					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-					opMV.addVertex(pList.get(pos));
-					//Vertex vertex = new Vertex("", pList.get(pos));
-															
-					Circle circle = new Circle(center, pList.get(pos));
-					Vertex vertex = new Vertex("", circle.getAuxiliarPoints()[pos]);
-					Edge auxEdge = new Edge(vertex, vertex);
-					auxEdge.setId((dataStructure.getPlanarSubdivision().getMaxNumOfEdges() + 1) + "");
-					auxEdge.setShapeCurve(circle);
-					auxEdge.getShapeCurve().setNParts(100);
-					dataStructure.getPlanarSubdivision().getEdgeList().add(auxEdge);
-							
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();					
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					create();
 					
-					close();
+					fieldForCenterV.setText("0");
+					fieldForCenterV.repaint();
+					fieldForRay1.setText("0.0");
+					fieldForRay1.repaint();
+					panelCenterByVertex.repaint();
 					
-				} 
+				}
 			}
 		});
 
 		// panel center by coords
 		panelCenterByCoords = new JPanel();
 		panelCenterByCoords.setLayout(null);
-		panelCenterByCoords.setBorder(BorderFactory.createTitledBorder(null, "Center By Coords", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelCenterByCoords.setBounds(132, 5, 124, 174);
+		panelCenterByCoords.setBorder(BorderFactory.createTitledBorder(null, "New Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterByCoords.setBounds(132, 70, 124, 174);
 		getContentPane().add(panelCenterByCoords);
 
 		// coordinate X of center label
@@ -323,27 +391,18 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 						
 						pList.add(point);	
 					}
-
-					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-					opMV.addVertex(pList.get(pos));
-					//Vertex vertex = new Vertex("", pList.get(pos));
-															
-					Circle circle = new Circle(center, pList.get(pos));
-					Vertex vertex = new Vertex("", circle.getAuxiliarPoints()[pos]);
-					Edge auxEdge = new Edge(vertex, vertex);
-					auxEdge.setId((dataStructure.getPlanarSubdivision().getMaxNumOfEdges() + 1) + "");
-					auxEdge.setShapeCurve(circle);
-					auxEdge.getShapeCurve().setNParts(100);
-					dataStructure.getPlanarSubdivision().getEdgeList().add(auxEdge);
 					
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();					
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					create();
 					
-					close();
+					fieldForCenterX.setText("0.0");
+					fieldForCenterX.repaint();
+					fieldForCenterY.setText("0.0");
+					fieldForCenterY.repaint();
+					fieldForCenterZ.setText("0.0");
+					fieldForCenterZ.repaint();
+					fieldForRay2.setText("0.0");
+					fieldForRay2.repaint();
+					panelCenterByCoords.repaint();
 					
 				} 
 			}
@@ -352,8 +411,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		// panel point position
 		panelPointPosition = new JPanel();
 		panelPointPosition.setLayout(null);
-		panelPointPosition.setBorder(BorderFactory.createTitledBorder(null, "New Vertex Position", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelPointPosition.setBounds(5, 120, 124, 59);
+		panelPointPosition.setBorder(BorderFactory.createTitledBorder(null, "Edge's Vertex Position", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelPointPosition.setBounds(5, 185, 124, 59);
 		getContentPane().add(panelPointPosition);
 		
 		// right position radio button
@@ -435,9 +494,45 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		downRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelPointPosition.add(downRadioButton);
 		downRadioButton.setBounds(67, 32, 50, 20);
+				
+		// initial position set on "down"
 		downRadioButton.setSelected(true);
 		pos = 75;
-				
+		
+		// initial selection on "center by vertex"
+		centerByCoordsRadioButton.setSelected(false);
+		panelCenterByCoords.setEnabled(false);
+		labelCenterX.setEnabled(false);
+		fieldForCenterX.setEnabled(false);
+		labelCenterY.setEnabled(false);
+		fieldForCenterY.setEnabled(false);
+		labelCenterZ.setEnabled(false);
+		fieldForCenterZ.setEnabled(false);
+		labelRay2.setEnabled(false);
+		fieldForRay2.setEnabled(false);
+		okCenterByCoordsButton.setEnabled(false);
+		
+		centerByVertexRadioButton.setSelected(true);
+		panelCenterByVertex.setEnabled(true);
+		labelCenterV.setEnabled(true);
+		fieldForCenterV.setEnabled(true);
+		labelRay1.setEnabled(true);
+		fieldForRay1.setEnabled(true);
+		okCenterByVertexButton.setEnabled(true);
+		
+		// close button
+		closeButton = new JButton();
+		closeButton.setText("Close");
+		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(closeButton);
+		closeButton.setBounds(87, 248, 80, 25);
+		closeButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close();
+			}
+		});
+		
 	} // end of initComponents
 
 	/**
@@ -453,4 +548,59 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 	}
 
+	/**
+	 * This method calculates and creates the new vertex for the edge and also the edge itself.
+	 */
+	private void create() {
+
+		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		IPoint3d p = new IPoint3d();
+		if (pos == 0) {
+			p.setX(center.getX() + ray);
+			p.setY(center.getY());
+			p.setZ(center.getZ());
+		}
+		if (pos == 25) {
+			p.setX(center.getX());
+			p.setY(center.getY() + ray);
+			p.setZ(center.getZ());
+		}
+		if (pos == 50) {
+			p.setX(center.getX() - ray);
+			p.setY(center.getY());
+			p.setZ(center.getZ());
+		}
+		if (pos == 75) {
+			p.setX(center.getX());
+			p.setY(center.getX() - ray);
+			p.setZ(center.getZ());
+		}
+		opMV.addVertex(p);
+		//opMV.addVertex(pList.get(pos));
+
+		//Circle circle = new Circle(center, pList.get(pos));
+		//Vertex vertex = new Vertex("", circle.getAuxiliarPoints()[pos]);
+		Circle circle = new Circle(center, p);
+		Vertex vertex = dataStructure.getVerticesList().getLast();
+		Edge auxEdge = new Edge(vertex, vertex);
+		auxEdge.setId((dataStructure.getPlanarSubdivision().getMaxNumOfEdges() + 1) + "");
+		auxEdge.setShapeCurve(circle);
+		auxEdge.getShapeCurve().setNParts(100);
+		dataStructure.getPlanarSubdivision().getEdgeList().add(auxEdge);
+			
+		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();					
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+	
+		p = null;
+		circle = null;
+		vertex = null;
+		auxEdge = null;
+		pList.clear();
+
+	}
+	
 } // end

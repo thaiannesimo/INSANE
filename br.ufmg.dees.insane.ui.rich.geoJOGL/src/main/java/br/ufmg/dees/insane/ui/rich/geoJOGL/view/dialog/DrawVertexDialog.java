@@ -61,19 +61,24 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DrawVertexDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
+	
 	// fields
 	private DecimalField fieldForX;
 	private DecimalField fieldForY;
 	private DecimalField fieldForZ;
+	
 	// labels
 	private JLabel labelX;
 	private JLabel labelY;
 	private JLabel labelZ;
+	
 	// buttons
-	private JButton addButton;
+	private JButton okButton;
 	private JButton closeButton;
-
+	
+	// panel
 	private JPanel panel;
+
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLViewState state;
@@ -113,37 +118,38 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(new Dimension(120, 220));
 
 		this.setResizable(false);
-		this.setTitle("Draw Point");
+		this.setTitle("Draw Vertex");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
 
+		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, "Vertex Coordinates", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 128, 180);
 		getContentPane().add(panel);
-
+		
 		// labels
 		// X
 		labelX = new JLabel();
 		labelX.setText("X");
 		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelX);
-		labelX.setBounds(25, 10, 30, 25);
+		labelX.setBounds(25, 18, 30, 25);
 		// Y
 		labelY = new JLabel();
 		labelY.setText("Y");
 		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelY);
-		labelY.setBounds(25, 40, 30, 25);
+		labelY.setBounds(25, 48, 30, 25);
 		// Z
 		labelZ = new JLabel();
 		labelZ.setText("Z");
 		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelZ);
-		labelZ.setBounds(25, 70, 30, 25);
+		labelZ.setBounds(25, 78, 30, 25);
 
 		// fields
 		// X
@@ -151,28 +157,28 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		fieldForX.setText("0.0");
 		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForX);
-		fieldForX.setBounds(55, 10, 50, 25);
+		fieldForX.setBounds(55, 18, 50, 25);
 		// Y
 		fieldForY = new DecimalField();
 		fieldForY.setText("0.0");
 		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForY);
-		fieldForY.setBounds(55, 40, 50, 25);
+		fieldForY.setBounds(55, 48, 50, 25);
 		// Z
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
-		fieldForZ.setBounds(55, 70, 50, 25);
+		fieldForZ.setBounds(55, 78, 50, 25);
 
-		// add button
-		addButton = new JButton();
+		// ok button
+		okButton = new JButton();
 
-		addButton.setText("Add");
-		addButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(addButton);
-		addButton.setBounds(25, 110, 80, 25);
-		addButton.addActionListener(new ActionListener() {
+		okButton.setText("OK");
+		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(okButton);
+		okButton.setBounds(25, 115, 80, 25);
+		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 				double x = Double.parseDouble(fieldForX.getText());
@@ -221,7 +227,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(closeButton);
-		closeButton.setBounds(25, 140, 80, 25);
+		closeButton.setBounds(25, 145, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {

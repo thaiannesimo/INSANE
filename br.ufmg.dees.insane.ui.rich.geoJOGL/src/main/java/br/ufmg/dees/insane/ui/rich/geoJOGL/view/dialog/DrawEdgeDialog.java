@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -39,17 +40,21 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to input a line. <br>
@@ -59,29 +64,50 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
-	// fields
-	private DecimalField fieldForV1Id;
-	private DecimalField fieldForV2Id;
-
 	// labels
-	private JLabel labelV1Id;
-	private JLabel labelV2Id;
+	private JLabel labelV1ID;
+	private JLabel labelV1CoordX;
+	private JLabel labelV1CoordY;
+	private JLabel labelV1CoordZ;
+	private JLabel labelV2ID;
+	private JLabel labelV2CoordX;
+	private JLabel labelV2CoordY;
+	private JLabel labelV2CoordZ;
+
+	// fields
+	private DecimalField fieldV1ID;
+	private DecimalField fieldV1CoordX;
+	private DecimalField fieldV1CoordY;
+	private DecimalField fieldV1CoordZ;
+	private DecimalField fieldV2ID;
+	private DecimalField fieldV2CoordX;
+	private DecimalField fieldV2CoordY;
+	private DecimalField fieldV2CoordZ;
 
 	// buttons
-	private JButton addButton;
+	private JButton okButton;
 	private JButton closeButton;
 
-	// panel
-	private JPanel panel;
+	// radio buttons
+	private JRadioButton existingV1RadioButton;
+	private JRadioButton newV1RadioButton;
+	private JRadioButton existingV2RadioButton;
+	private JRadioButton newV2RadioButton;
+
+	// panelprivate Vertex 
+	private JPanel panelVertex1;
+	private JPanel panelVertex2;
 
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLViewState state;
 
-	private String vertexStartId;
-	private String vertexEndId;
-	private Vertex vStart;
-	private Vertex vEnd;
+	private String v1ID;
+	private IPoint3d v1Coords;
+	private Vertex v1;
+	private String v2ID;
+	private IPoint3d v2Coords;
+	private Vertex v2;
 
 	/**
 	 * The Constructor method for this class.
@@ -108,10 +134,11 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		this.setSize(new Dimension(150, 180));
-		this.setPreferredSize(new Dimension(150, 180));
-		this.setMaximumSize(new Dimension(150, 180));
-		this.setMinimumSize(new Dimension(150, 180));
+		Dimension dim = new Dimension(305, 238);
+		this.setSize(dim);
+		this.setPreferredSize(dim);
+		this.setMaximumSize(dim);
+		this.setMinimumSize(dim);
 
 		this.setResizable(false);
 		this.setTitle("Draw Edge");
@@ -120,80 +147,317 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		getContentPane().setLayout(null);
 
-		// panel
-		panel = new JPanel();
-		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Vertices IDs", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(5, 5, 132, 145);
-		getContentPane().add(panel);
+		// panel vertex 1
+		panelVertex1 = new JPanel();
+		panelVertex1.setLayout(null);
+		panelVertex1.setBorder(BorderFactory.createTitledBorder(null, "Vertex 1", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex1.setBounds(5, 5, 140, 170);
+		getContentPane().add(panelVertex1);
 
-		// labels
-		// initial vertex
-		labelV1Id = new JLabel();
-		labelV1Id.setText("Initial Vertex");
-		labelV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelV1Id);
-		labelV1Id.setBounds(10, 15, 65, 25);
-		// final vertex
-		labelV2Id = new JLabel();
-		labelV2Id.setText("Final Vertex");
-		labelV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelV2Id);
-		labelV2Id.setBounds(10, 45, 65, 25);
+		// label vertex 1 ID
+		labelV1ID = new JLabel();
+		labelV1ID.setText("Vertex ID");
+		labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex1.add(labelV1ID);
+		labelV1ID.setBounds(10, 38, 65, 25);
 
-		// fields
-		// initial vertex
-		fieldForV1Id = new DecimalField();
-		fieldForV1Id.setText("0");
-		fieldForV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForV1Id);
-		fieldForV1Id.setBounds(75, 15, 50, 25);
-		// final vertex
-		fieldForV2Id = new DecimalField();
-		fieldForV2Id.setText("0");
-		fieldForV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForV2Id);
-		fieldForV2Id.setBounds(75, 45, 50, 25);
+		// field vertex 1 ID
+		fieldV1ID = new DecimalField();
+		fieldV1ID.setText("0");
+		fieldV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex1.add(fieldV1ID);
+		fieldV1ID.setBounds(80, 38, 50, 25);
 
-		// add button
-		addButton = new JButton();
+		// label vertex 1 coordinate X
+		labelV1CoordX = new JLabel();
+		labelV1CoordX.setText("Coordinate X");
+		labelV1CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex1.add(labelV1CoordX);
+		labelV1CoordX.setBounds(10, 85, 65, 25);
 
-		addButton.setText("Add");
-		addButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(addButton);
-		addButton.setBounds(28, 80, 80, 25);
-		addButton.addActionListener(new ActionListener() {
+		// field vertex 1 coordinate X
+		fieldV1CoordX = new DecimalField();
+		fieldV1CoordX.setText("0.0");
+		fieldV1CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex1.add(fieldV1CoordX);
+		fieldV1CoordX.setBounds(80, 85, 50, 25);
+
+		// label vertex 1 coordinate Y
+		labelV1CoordY = new JLabel();
+		labelV1CoordY.setText("Coordinate Y");
+		labelV1CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex1.add(labelV1CoordY);
+		labelV1CoordY.setBounds(10, 110, 65, 25);
+
+		// field vertex 1 coordinate Y
+		fieldV1CoordY = new DecimalField();
+		fieldV1CoordY.setText("0.0");
+		fieldV1CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex1.add(fieldV1CoordY);
+		fieldV1CoordY.setBounds(80, 110, 50, 25);
+
+		// label vertex 1 coordinate Z
+		labelV1CoordZ = new JLabel();
+		labelV1CoordZ.setText("Coordinate Z");
+		labelV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex1.add(labelV1CoordZ);
+		labelV1CoordZ.setBounds(10, 135, 65, 25);
+
+		// field vertex 1 coordinate Z
+		fieldV1CoordZ = new DecimalField();
+		fieldV1CoordZ.setText("0.0");
+		fieldV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex1.add(fieldV1CoordZ);
+		fieldV1CoordZ.setBounds(80, 135, 50, 25);
+
+		// use existing vertex 1 radio button
+		existingV1RadioButton = new JRadioButton();
+		existingV1RadioButton.setText("Use existing vertex");
+		existingV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		existingV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		existingV1RadioButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (existingV1RadioButton.isSelected()) {
+					newV1RadioButton.setSelected(false);
+					labelV1CoordX.setEnabled(false);
+					fieldV1CoordX.setEnabled(false);
+					labelV1CoordY.setEnabled(false);
+					fieldV1CoordY.setEnabled(false);
+					labelV1CoordZ.setEnabled(false);
+					fieldV1CoordZ.setEnabled(false);
+					labelV1ID.setEnabled(true);
+					fieldV1ID.setEnabled(true);
+				}
+			}
+		});
+		existingV1RadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelVertex1.add(existingV1RadioButton);
+		existingV1RadioButton.setBounds(5, 15, 130, 20);
+
+		// create new vertex 1 radio button
+		newV1RadioButton = new JRadioButton();
+		newV1RadioButton.setText("Create new vertex");
+		newV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		newV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		newV1RadioButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (newV1RadioButton.isSelected()) {
+					existingV1RadioButton.setSelected(false);
+					labelV1ID.setEnabled(false);
+					fieldV1ID.setEnabled(false);
+					labelV1CoordX.setEnabled(true);
+					fieldV1CoordX.setEnabled(true);
+					labelV1CoordY.setEnabled(true);
+					fieldV1CoordY.setEnabled(true);
+					labelV1CoordZ.setEnabled(true);
+					fieldV1CoordZ.setEnabled(true);
+				}
+			}
+		});
+		newV1RadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelVertex1.add(newV1RadioButton);
+		newV1RadioButton.setBounds(5, 65, 130, 20);
+
+		// panel vertex 2
+		panelVertex2 = new JPanel();
+		panelVertex2.setLayout(null);
+		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, "Vertex 2", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex2.setBounds(150, 5, 140, 170);
+		getContentPane().add(panelVertex2);
+
+		// label vertex 2 ID
+		labelV2ID = new JLabel();
+		labelV2ID.setText("Vertex ID");
+		labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex2.add(labelV2ID);
+		labelV2ID.setBounds(10, 38, 65, 25);
+
+		// field vertex 2 ID
+		fieldV2ID = new DecimalField();
+		fieldV2ID.setText("0");
+		fieldV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex2.add(fieldV2ID);
+		fieldV2ID.setBounds(80, 38, 50, 25);
+
+		// label vertex 2 coordinate X
+		labelV2CoordX = new JLabel();
+		labelV2CoordX.setText("Coordinate X");
+		labelV2CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex2.add(labelV2CoordX);
+		labelV2CoordX.setBounds(10, 85, 65, 25);
+
+		// field vertex 2 coordinate X
+		fieldV2CoordX = new DecimalField();
+		fieldV2CoordX.setText("0.0");
+		fieldV2CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex2.add(fieldV2CoordX);
+		fieldV2CoordX.setBounds(80, 85, 50, 25);
+
+		// label vertex 2 coordinate Y
+		labelV2CoordY = new JLabel();
+		labelV2CoordY.setText("Coordinate Y");
+		labelV2CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex2.add(labelV2CoordY);
+		labelV2CoordY.setBounds(10, 110, 65, 25);
+
+		// field vertex 2 coordinate Y
+		fieldV2CoordY = new DecimalField();
+		fieldV2CoordY.setText("0.0");
+		fieldV2CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex2.add(fieldV2CoordY);
+		fieldV2CoordY.setBounds(80, 110, 50, 25);
+
+		// label vertex 2 coordinate Z
+		labelV2CoordZ = new JLabel();
+		labelV2CoordZ.setText("Coordinate Z");
+		labelV2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex2.add(labelV2CoordZ);
+		labelV2CoordZ.setBounds(10, 135, 65, 25);
+
+		// field vertex 2 coordinate Z
+		fieldV2CoordZ = new DecimalField();
+		fieldV2CoordZ.setText("0.0");
+		fieldV2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex2.add(fieldV2CoordZ);
+		fieldV2CoordZ.setBounds(80, 135, 50, 25);
+
+		// use existing vertex 2 radio button
+		existingV2RadioButton = new JRadioButton();
+		existingV2RadioButton.setText("Use existing vertex");
+		existingV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		existingV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		existingV2RadioButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (existingV2RadioButton.isSelected()) {
+					newV2RadioButton.setSelected(false);
+					labelV2CoordX.setEnabled(false);
+					fieldV2CoordX.setEnabled(false);
+					labelV2CoordY.setEnabled(false);
+					fieldV2CoordY.setEnabled(false);
+					labelV2CoordZ.setEnabled(false);
+					fieldV2CoordZ.setEnabled(false);
+					labelV2ID.setEnabled(true);
+					fieldV2ID.setEnabled(true);
+				}
+			}
+		});
+		existingV2RadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelVertex2.add(existingV2RadioButton);
+		existingV2RadioButton.setBounds(5, 15, 130, 20);
+
+		// create new vertex 2 radio button
+		newV2RadioButton = new JRadioButton();
+		newV2RadioButton.setText("Create new vertex");
+		newV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		newV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		newV2RadioButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (newV2RadioButton.isSelected()) {
+					existingV2RadioButton.setSelected(false);
+					labelV2ID.setEnabled(false);
+					fieldV2ID.setEnabled(false);
+					labelV2CoordX.setEnabled(true);
+					fieldV2CoordX.setEnabled(true);
+					labelV2CoordY.setEnabled(true);
+					fieldV2CoordY.setEnabled(true);
+					labelV2CoordZ.setEnabled(true);
+					fieldV2CoordZ.setEnabled(true);
+				}
+			}
+		});
+		newV2RadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelVertex2.add(newV2RadioButton);
+		newV2RadioButton.setBounds(5, 65, 130, 20);
+
+		// ok button
+		okButton = new JButton();
+		okButton.setText("OK");
+		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(okButton);
+		okButton.setBounds(35, 180, 80, 25);
+		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				if (existingV1RadioButton.isSelected()) {
+					v1 = null;
+					v1ID = fieldV1ID.getText().trim();
 
-				vStart = null;
-				vEnd = null;
-				vertexStartId = fieldForV1Id.getText().trim();
-				vertexEndId = fieldForV2Id.getText().trim();
-
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexStartId.trim())) {
-						vStart = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-					}
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexEndId.trim())) {
-						vEnd = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(v1ID.trim())) {
+							v1 = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+						}
 					}
 				}
+				if (existingV2RadioButton.isSelected()) {
+					v2 = null;
+					v2ID = fieldV2ID.getText().trim();
 
-				if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
-					EulerOperatorME opME = new EulerOperatorME(dataStructure);
-					opME.addEdge(vStart, vEnd);
-					if (opME.getMessage() == null) {
-						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
-					} else {
-						JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(v2ID.trim())) {
+							v2 = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+						}
 					}
-				} 
+				}
+				if (newV1RadioButton.isSelected()) {
+					double x = Double.parseDouble(fieldV1CoordX.getText());
+					double y = Double.parseDouble(fieldV1CoordX.getText());
+					double z = Double.parseDouble(fieldV1CoordZ.getText());
+
+					v1Coords = new IPoint3d(x, y, z);
+
+					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						opMVFS.addVertex(v1Coords);
+					} else {
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							}
+						}
+
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						opMV.addVertex(v1Coords);
+						if (opMV.getMessage() != null) {
+							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						}
+					}
+					// v1 = dataStructure.getVertex(v1Coords);
+					v1 = dataStructure.getVerticesList().getLast();
+				}
+				if (newV2RadioButton.isSelected()) {
+					double x = Double.parseDouble(fieldV2CoordX.getText());
+					double y = Double.parseDouble(fieldV2CoordX.getText());
+					double z = Double.parseDouble(fieldV2CoordZ.getText());
+
+					v2Coords = new IPoint3d(x, y, z);
+
+					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						opMVFS.addVertex(v2Coords);
+					} else {
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							}
+						}
+
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						opMV.addVertex(v2Coords);
+						if (opMV.getMessage() != null) {
+							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						}
+					}
+					v2 = dataStructure.getVerticesList().getLast();
+				}
+
+				create();
+				clearAll();
+				repaintAll();
+
 			}
 		});
 
@@ -201,16 +465,38 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		closeButton = new JButton();
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(closeButton);
-		closeButton.setBounds(28, 110, 80, 25);
+		getContentPane().add(closeButton);
+		closeButton.setBounds(180, 180, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				clearAll();
 				close();
 			}
 		});
 
-		// panel.updateUI();
+		// initial selection on "existing vertices"
+		newV1RadioButton.setSelected(false);
+		labelV1CoordX.setEnabled(false);
+		fieldV1CoordX.setEnabled(false);
+		labelV1CoordY.setEnabled(false);
+		fieldV1CoordY.setEnabled(false);
+		labelV1CoordZ.setEnabled(false);
+		fieldV1CoordZ.setEnabled(false);
+		existingV1RadioButton.setSelected(true);
+		labelV1ID.setEnabled(true);
+		fieldV1ID.setEnabled(true);
+
+		newV2RadioButton.setSelected(false);
+		labelV2CoordX.setEnabled(false);
+		fieldV2CoordX.setEnabled(false);
+		labelV2CoordY.setEnabled(false);
+		fieldV2CoordY.setEnabled(false);
+		labelV2CoordZ.setEnabled(false);
+		fieldV2CoordZ.setEnabled(false);
+		existingV2RadioButton.setSelected(true);
+		labelV2ID.setEnabled(true);
+		fieldV2ID.setEnabled(true);
 
 	} // end of initComponents
 
@@ -225,6 +511,63 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
 
+	}
+
+	/**
+	 * This method creates the new edge.
+	 */
+	private void create() {
+
+		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(v1, v2);
+			if (opME.getMessage() == null) {
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			} else {
+				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			}
+		}
+	}
+
+	/**
+	 * Clears and repaints all fields.
+	 */
+	private void repaintAll() {
+		fieldV1CoordX.setText("0.0");
+		fieldV1CoordY.setText("0.0");
+		fieldV1CoordZ.setText("0.0");
+		fieldV1ID.setText("0");
+		fieldV2CoordX.setText("0.0");
+		fieldV2CoordY.setText("0.0");
+		fieldV2CoordZ.setText("0.0");
+		fieldV2ID.setText("0");
+
+		fieldV1CoordX.repaint();
+		fieldV1CoordY.repaint();
+		fieldV1CoordZ.repaint();
+		fieldV1ID.repaint();
+		fieldV2CoordX.repaint();
+		fieldV2CoordY.repaint();
+		fieldV2CoordZ.repaint();
+		fieldV2ID.repaint();
+
+		panelVertex1.repaint();
+		panelVertex2.repaint();
+	}
+	
+	/**
+	 * Clears the initial variables. 
+	 */
+	private void clearAll() {
+		v1Coords = null;
+		v2Coords = null;
+		v1 = null;
+		v2 = null;
 	}
 
 } // end

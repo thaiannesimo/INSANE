@@ -181,8 +181,11 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
+				vertex = null;
+				
 				fieldVertexID.setText("0");
 				fieldVertexID.repaint();
+				panelVertex.repaint();
 				
 			}
 		});
@@ -237,8 +240,11 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
+				edge = null;
+				
 				fieldEdgeID.setText("0");
 				fieldEdgeID.repaint();
+				panelEdge.repaint();
 				
 			}
 		});
@@ -292,8 +298,11 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
+				face = null;
+				
 				fieldFaceID.setText("0");
 				fieldFaceID.repaint();
+				panelFace.repaint();
 				
 			}
 		});
@@ -313,6 +322,22 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
 						opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
+					}
+				}
+				
+				while (dataStructure.getPlanarSubdivision().getEdgeList().size() != 0) {
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+						opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
+					}
+				}
+				
+				while (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+						EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+						opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
 					}
 				}
 
