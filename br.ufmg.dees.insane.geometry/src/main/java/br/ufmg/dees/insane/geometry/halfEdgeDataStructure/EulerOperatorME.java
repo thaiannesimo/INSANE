@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
+import br.ufmg.dees.insane.util.geometry.Curve;
+
 
 /**
  * This class represents the Euler operator ME (Make Edge).
@@ -94,6 +96,56 @@ public class EulerOperatorME {
 		}
 	}
 
+	/**
+	 * Adds an edge into the planar subdivision.
+	 * @param v1 the first vertex
+	 * @param v2 the second vertex
+	 * @param curve the shape curve
+	 */
+	public void addEdge(Vertex v1, Vertex v2, Curve curve) {
+		boolean control = true;
+		message = null;
+		
+		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+			Edge auxE = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+			if (((auxE.getVEnd() == v1) & (auxE.getVStart() == v2)) | ((auxE.getVEnd() == v2) & (auxE.getVStart() == v1))) {
+				control = false;
+			}
+		}
+
+		Edge auxEdge1 = new Edge (v1, v2);
+		Edge auxEdge2 = new Edge (v2, v1);
+		
+		if (control) {
+			this.edge = new Edge(v1, v2);
+			int num = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+			this.edge.setId((num + 1) + "");
+			this.edge.setShapeCurve(curve);
+			this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+		} else {
+			if((!dataStructure.getPlanarSubdivision().getVertexList().contains(v1))
+					& (dataStructure.getPlanarSubdivision().getVertexList().contains(v2))){
+				message = "The vertex " + v1.getId() + " doesn't exist!";
+			} 
+			if((!dataStructure.getPlanarSubdivision().getVertexList().contains(v2))
+					& (dataStructure.getPlanarSubdivision().getVertexList().contains(v1))){
+				message = "The vertex " + v2.getId() + " doesn't exist!";
+			} 
+			if((!dataStructure.getPlanarSubdivision().getVertexList().contains(v2))
+					& (!dataStructure.getPlanarSubdivision().getVertexList().contains(v1))){
+				message = "The vertices " + v1.getId() + " and " + v2.getId() + " don't exist!";
+			} 
+			if((dataStructure.getPlanarSubdivision().getEdgeList().contains(auxEdge1))
+					| (dataStructure.getPlanarSubdivision().getEdgeList().contains(auxEdge2))) {
+				message = "The edge which vertices are (" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
+							+ v1.getCoords().getZ() + ") and (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
+							+ v2.getCoords().getZ() + ") already exists!";
+			}
+		}
+	}
+	
 	/**
 	 * @return the edge
 	 */

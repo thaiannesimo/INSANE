@@ -35,13 +35,17 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -73,15 +77,31 @@ public class FacesComposer implements Composable {
 		LinkedList<Face> fList = dataStructure.getPlanarSubdivision().getFaceList();
 		
 		for (int i = 0; i < fList.size(); i++) {
-			LinkedList<Vertex> vList = new LinkedList<Vertex>();
-			for (int ii = 0; ii < fList.get(i).getLoopList().size(); ii++) {
-				for (int iii = 0; iii < fList.get(i).getLoopList().get(ii).getHalfEdgeList().size(); iii++) {
-					Vertex vertex = fList.get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getVertex();
+			// defines the type of edge to be composed
+			Curve shapeCurve = fList.get(i).getLoopList().get(0).getHalfEdgeList().get(0).getEdge().getShapeCurve();
+			// composes a regular face
+			if (shapeCurve == null) {
+				LinkedList<Vertex> vList = new LinkedList<Vertex>();
+				for (int ii = 0; ii < fList.get(i).getLoopList().size(); ii++) {
+					for (int iii = 0; iii < fList.get(i).getLoopList().get(ii).getHalfEdgeList().size(); iii++) {
+						Vertex vertex = fList.get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getVertex();
+						vList.add(vertex);
+					}
+				}
+				FaceDraw fD = new FaceDraw(vList);
+				facesList.add(fD);
+			// composes a circular face
+			} else if (shapeCurve instanceof Circle) {
+				LinkedList<Vertex> vList = new LinkedList<Vertex>();
+				Circle auxCurve = (Circle) shapeCurve;
+				int np = auxCurve.getAuxiliarPoints().length;
+				for (int a = 0; a < (np - 1); a++) {
+					Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[a]);
 					vList.add(vertex);
 				}
+				FaceDraw fD = new FaceDraw(vList);
+				facesList.add(fD);
 			}
-			FaceDraw fD = new FaceDraw(vList);
-			facesList.add(fD);
 		}
 	}	
 	

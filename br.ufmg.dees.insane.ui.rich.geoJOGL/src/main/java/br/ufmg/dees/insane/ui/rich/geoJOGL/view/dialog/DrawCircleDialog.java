@@ -46,7 +46,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -576,18 +576,13 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 			p.setZ(center.getZ());
 		}
 		opMV.addVertex(p);
-		//opMV.addVertex(pList.get(pos));
 
-		//Circle circle = new Circle(center, pList.get(pos));
-		//Vertex vertex = new Vertex("", circle.getAuxiliarPoints()[pos]);
-		Circle circle = new Circle(center, p);
+		Circle curve = new Circle(center, p);
 		Vertex vertex = dataStructure.getVerticesList().getLast();
-		Edge auxEdge = new Edge(vertex, vertex);
-		auxEdge.setId((dataStructure.getPlanarSubdivision().getMaxNumOfEdges() + 1) + "");
-		auxEdge.setShapeCurve(circle);
-		auxEdge.getShapeCurve().setNParts(100);
-		dataStructure.getPlanarSubdivision().getEdgeList().add(auxEdge);
-			
+		
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(vertex, vertex, curve);
+		
 		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
 		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
@@ -595,10 +590,6 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();					
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 	
-		p = null;
-		circle = null;
-		vertex = null;
-		auxEdge = null;
 		pList.clear();
 
 	}

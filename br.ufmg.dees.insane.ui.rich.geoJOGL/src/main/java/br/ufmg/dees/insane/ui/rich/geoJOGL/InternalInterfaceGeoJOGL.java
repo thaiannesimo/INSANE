@@ -52,9 +52,11 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawArcCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawCircleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawFaceCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
@@ -96,6 +98,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	//draw edge
 	private static CmdButton drawEdgeCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
 	private Command addCmdE = new DrawEdgeCommand(this);
+
+	//draw multiline
+	private static CmdButton drawMultilineCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
+	private Command addCmdM = new DrawMultilineCommand(this);
+	
+	//draw arc
+	private static CmdButton drawArcCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
+	private Command addCmdA = new DrawArcCommand(this);
 	
 	//draw face
 	private static CmdButton drawFaceCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
@@ -181,6 +191,22 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		drawEdgeCommand.setCommand(addCmdE);
 		drawEdgeCommand.removeListeners();
 		drawEdgeCommand.addActionListener(this);
+		
+		//Draw Multiline
+		northToolBar.add(drawMultilineCommand);
+		setDimensionButtons(drawMultilineCommand);
+		drawMultilineCommand.setToolTipText("Draw Multiline");
+		drawMultilineCommand.setCommand(addCmdM);
+		drawMultilineCommand.removeListeners();
+		drawMultilineCommand.addActionListener(this);
+		
+		//Draw Arc
+		northToolBar.add(drawArcCommand);
+		setDimensionButtons(drawArcCommand);
+		drawArcCommand.setToolTipText("Draw Arc");
+		drawArcCommand.setCommand(addCmdA);
+		drawArcCommand.removeListeners();
+		drawArcCommand.addActionListener(this);
 		
 		//Draw Face
 		northToolBar.add(drawFaceCommand);

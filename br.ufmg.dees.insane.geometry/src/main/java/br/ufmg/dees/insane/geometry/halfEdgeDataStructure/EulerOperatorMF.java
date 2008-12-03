@@ -84,6 +84,10 @@ public class EulerOperatorMF {
 		}
 	}
 
+	public void addFaceByVertices(LinkedList<Vertex> vList) {
+		
+	}
+	
 	/**
 	 * @return the face
 	 */

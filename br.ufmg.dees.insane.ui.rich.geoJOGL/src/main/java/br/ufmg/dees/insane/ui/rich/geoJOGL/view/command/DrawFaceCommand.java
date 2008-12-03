@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawFaceNewDialog;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawFaceDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
@@ -52,7 +52,7 @@ public class DrawFaceCommand implements Command {
 	 * 	
 	 */
 	public void execute() {
-		DrawFaceNewDialog dlg = new DrawFaceNewDialog(parent, false);
+		DrawFaceDialog dlg = new DrawFaceDialog(parent, false);
 		dlg.setVisible(true);
 	}
 

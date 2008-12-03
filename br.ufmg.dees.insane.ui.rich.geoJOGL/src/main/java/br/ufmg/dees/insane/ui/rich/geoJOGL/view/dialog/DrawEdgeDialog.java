@@ -210,56 +210,6 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		panelVertex1.add(fieldV1CoordZ);
 		fieldV1CoordZ.setBounds(80, 135, 50, 25);
 
-		// use existing vertex 1 radio button
-		existingV1RadioButton = new JRadioButton();
-		existingV1RadioButton.setText("Use existing vertex");
-		existingV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		existingV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		existingV1RadioButton.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent e) {
-				if (existingV1RadioButton.isSelected()) {
-					newV1RadioButton.setSelected(false);
-					labelV1CoordX.setEnabled(false);
-					fieldV1CoordX.setEnabled(false);
-					labelV1CoordY.setEnabled(false);
-					fieldV1CoordY.setEnabled(false);
-					labelV1CoordZ.setEnabled(false);
-					fieldV1CoordZ.setEnabled(false);
-					labelV1ID.setEnabled(true);
-					fieldV1ID.setEnabled(true);
-				}
-			}
-		});
-		existingV1RadioButton.setMargin(new Insets(0, 0, 0, 0));
-		panelVertex1.add(existingV1RadioButton);
-		existingV1RadioButton.setBounds(5, 15, 130, 20);
-
-		// create new vertex 1 radio button
-		newV1RadioButton = new JRadioButton();
-		newV1RadioButton.setText("Create new vertex");
-		newV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		newV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		newV1RadioButton.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent e) {
-				if (newV1RadioButton.isSelected()) {
-					existingV1RadioButton.setSelected(false);
-					labelV1ID.setEnabled(false);
-					fieldV1ID.setEnabled(false);
-					labelV1CoordX.setEnabled(true);
-					fieldV1CoordX.setEnabled(true);
-					labelV1CoordY.setEnabled(true);
-					fieldV1CoordY.setEnabled(true);
-					labelV1CoordZ.setEnabled(true);
-					fieldV1CoordZ.setEnabled(true);
-				}
-			}
-		});
-		newV1RadioButton.setMargin(new Insets(0, 0, 0, 0));
-		panelVertex1.add(newV1RadioButton);
-		newV1RadioButton.setBounds(5, 65, 130, 20);
-
 		// panel vertex 2
 		panelVertex2 = new JPanel();
 		panelVertex2.setLayout(null);
@@ -323,6 +273,158 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		panelVertex2.add(fieldV2CoordZ);
 		fieldV2CoordZ.setBounds(80, 135, 50, 25);
 
+		// ok button
+		okButton = new JButton();
+		okButton.setText("OK");
+		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(okButton);
+		okButton.setBounds(35, 180, 80, 25);
+		okButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				if (existingV1RadioButton.isSelected()) {
+					v1 = null;
+					v1ID = fieldV1ID.getText().trim();
+
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(v1ID.trim())) {
+							v1 = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+						}
+					}
+				}
+				if (existingV2RadioButton.isSelected()) {
+					v2 = null;
+					v2ID = fieldV2ID.getText().trim();
+
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(v2ID.trim())) {
+							v2 = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+						}
+					}
+				}
+				if (newV1RadioButton.isSelected()) {
+					double x1 = Double.parseDouble(fieldV1CoordX.getText());
+					double y1 = Double.parseDouble(fieldV1CoordY.getText());
+					double z1 = Double.parseDouble(fieldV1CoordZ.getText());
+
+					v1Coords = new IPoint3d(x1, y1, z1);
+
+					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						opMVFS.addVertex(v1Coords);
+					} else {
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							}
+						}
+
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						opMV.addVertex(v1Coords);
+						if (opMV.getMessage() != null) {
+							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						}
+					}
+					// v1 = dataStructure.getVertex(v1Coords);
+					v1 = dataStructure.getVerticesList().getLast();
+				}
+				if (newV2RadioButton.isSelected()) {
+					double x2 = Double.parseDouble(fieldV2CoordX.getText());
+					double y2 = Double.parseDouble(fieldV2CoordY.getText());
+					double z2 = Double.parseDouble(fieldV2CoordZ.getText());
+
+					v2Coords = new IPoint3d(x2, y2, z2);
+
+					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						opMVFS.addVertex(v2Coords);
+					} else {
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							}
+						}
+
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						opMV.addVertex(v2Coords);
+						if (opMV.getMessage() != null) {
+							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						}
+					}
+					v2 = dataStructure.getVerticesList().getLast();
+				}
+
+				create();
+				clearAll();
+				repaintAll();
+
+			}
+		});
+
+		// close button
+		closeButton = new JButton();
+		closeButton.setText("Close");
+		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(closeButton);
+		closeButton.setBounds(180, 180, 80, 25);
+		closeButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				clearAll();
+				close();
+			}
+		});
+
+		// use existing vertex 1 radio button
+		existingV1RadioButton = new JRadioButton();
+		existingV1RadioButton.setText("Use existing vertex");
+		existingV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		existingV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		existingV1RadioButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (existingV1RadioButton.isSelected()) {
+					newV1RadioButton.setSelected(false);
+					labelV1CoordX.setEnabled(false);
+					fieldV1CoordX.setEnabled(false);
+					labelV1CoordY.setEnabled(false);
+					fieldV1CoordY.setEnabled(false);
+					labelV1CoordZ.setEnabled(false);
+					fieldV1CoordZ.setEnabled(false);
+					labelV1ID.setEnabled(true);
+					fieldV1ID.setEnabled(true);
+				}
+			}
+		});
+		existingV1RadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelVertex1.add(existingV1RadioButton);
+		existingV1RadioButton.setBounds(5, 15, 130, 20);
+
+		// create new vertex 1 radio button
+		newV1RadioButton = new JRadioButton();
+		newV1RadioButton.setText("Create new vertex");
+		newV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		newV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		newV1RadioButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (newV1RadioButton.isSelected()) {
+					existingV1RadioButton.setSelected(false);
+					labelV1ID.setEnabled(false);
+					fieldV1ID.setEnabled(false);
+					labelV1CoordX.setEnabled(true);
+					fieldV1CoordX.setEnabled(true);
+					labelV1CoordY.setEnabled(true);
+					fieldV1CoordY.setEnabled(true);
+					labelV1CoordZ.setEnabled(true);
+					fieldV1CoordZ.setEnabled(true);
+				}
+			}
+		});
+		newV1RadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelVertex1.add(newV1RadioButton);
+		newV1RadioButton.setBounds(5, 65, 130, 20);
+		
 		// use existing vertex 2 radio button
 		existingV2RadioButton = new JRadioButton();
 		existingV2RadioButton.setText("Use existing vertex");
@@ -372,109 +474,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		newV2RadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelVertex2.add(newV2RadioButton);
 		newV2RadioButton.setBounds(5, 65, 130, 20);
-
-		// ok button
-		okButton = new JButton();
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(35, 180, 80, 25);
-		okButton.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent event) {
-				if (existingV1RadioButton.isSelected()) {
-					v1 = null;
-					v1ID = fieldV1ID.getText().trim();
-
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(v1ID.trim())) {
-							v1 = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						}
-					}
-				}
-				if (existingV2RadioButton.isSelected()) {
-					v2 = null;
-					v2ID = fieldV2ID.getText().trim();
-
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(v2ID.trim())) {
-							v2 = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						}
-					}
-				}
-				if (newV1RadioButton.isSelected()) {
-					double x = Double.parseDouble(fieldV1CoordX.getText());
-					double y = Double.parseDouble(fieldV1CoordX.getText());
-					double z = Double.parseDouble(fieldV1CoordZ.getText());
-
-					v1Coords = new IPoint3d(x, y, z);
-
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-						opMVFS.addVertex(v1Coords);
-					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-							}
-						}
-
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(v1Coords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-						}
-					}
-					// v1 = dataStructure.getVertex(v1Coords);
-					v1 = dataStructure.getVerticesList().getLast();
-				}
-				if (newV2RadioButton.isSelected()) {
-					double x = Double.parseDouble(fieldV2CoordX.getText());
-					double y = Double.parseDouble(fieldV2CoordX.getText());
-					double z = Double.parseDouble(fieldV2CoordZ.getText());
-
-					v2Coords = new IPoint3d(x, y, z);
-
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-						opMVFS.addVertex(v2Coords);
-					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-							}
-						}
-
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(v2Coords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-						}
-					}
-					v2 = dataStructure.getVerticesList().getLast();
-				}
-
-				create();
-				clearAll();
-				repaintAll();
-
-			}
-		});
-
-		// close button
-		closeButton = new JButton();
-		closeButton.setText("Close");
-		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(closeButton);
-		closeButton.setBounds(180, 180, 80, 25);
-		closeButton.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent event) {
-				clearAll();
-				close();
-			}
-		});
-
+		
 		// initial selection on "existing vertices"
 		newV1RadioButton.setSelected(false);
 		labelV1CoordX.setEnabled(false);
@@ -535,7 +535,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * Clears and repaints all fields.
+	 * Clears and repaints all fields and panels.
 	 */
 	private void repaintAll() {
 		fieldV1CoordX.setText("0.0");
