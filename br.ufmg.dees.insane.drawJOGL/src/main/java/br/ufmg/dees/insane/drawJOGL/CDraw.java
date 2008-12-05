@@ -28,12 +28,16 @@ package br.ufmg.dees.insane.drawJOGL;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -42,8 +46,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class CDraw extends CrossSectionDraw {
 	private ArrayList<IPoint3d> pointsList;
-	private Color colorL = new Color(255, 255, 0);
-	private Color colorB = new Color(255, 0, 0);
+	private Polygon[] shape;
 
 	/**
 	 * The constructor of this class.
@@ -60,7 +63,7 @@ public class CDraw extends CrossSectionDraw {
 		gl.glPushMatrix();
 		gl.glPointSize(5);		
 		float[] colorsB = new float[3];
-		colorB.getRGBColorComponents(colorsB);
+		this.getColorB().getRGBColorComponents(colorsB);
 		gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 		
 		gl.glBegin(GL.GL_POLYGON);
@@ -89,7 +92,7 @@ public class CDraw extends CrossSectionDraw {
 		
 		gl.glBegin(GL.GL_LINE_LOOP);
 		float[] colorsL = new float[3];
-		colorL.getRGBColorComponents(colorsL);
+		this.getColorL().getRGBColorComponents(colorsL);
 		gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
 		
 		for (int i = 0; i < pointsList.size(); i++) {
@@ -102,6 +105,50 @@ public class CDraw extends CrossSectionDraw {
 
 	}
 	
+	public boolean contains(Point p) {
+		DrawingAreaJOGL da = ((IViewJOGL) this.getView()).getDrawingAreaJOGL();
+		boolean isPointInPolygon = false;
+
+		Point pv0 = da.getViewPoint(pointsList.get(1));
+		shape[0].addPoint(pv0.x, pv0.y);
+		Point pv1 = da.getViewPoint(pointsList.get(2));
+		shape[0].addPoint(pv1.x, pv1.y);
+		Point pv4 = da.getViewPoint(pointsList.get(3));
+		shape[0].addPoint(pv4.x, pv4.y);
+		Point pv5 = da.getViewPoint(pointsList.get(4));
+		shape[0].addPoint(pv5.x, pv5.y);	
+		isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
+		
+		if (isPointInPolygon == false) {
+			
+			shape[1].addPoint(pv0.x, pv0.y);
+			shape[1].addPoint(pv5.x, pv5.y);
+			
+			Point pv6 = da.getViewPoint(pointsList.get(6));
+			shape[1].addPoint(pv6.x, pv6.y);
+			Point pv7 = da.getViewPoint(pointsList.get(11));
+			shape[1].addPoint(pv7.x, pv7.y);
+				
+			isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
+			
+		}
+		
+		if (isPointInPolygon == false) {
+			
+			shape[2].addPoint(pv4.x, pv4.y);
+			shape[2].addPoint(pv1.x, pv1.y);			
+			
+			Point pv2 = da.getViewPoint(pointsList.get(5));
+			shape[2].addPoint(pv2.x, pv2.y);
+			Point pv3 = da.getViewPoint(pointsList.get(6));
+			shape[2].addPoint(pv3.x, pv3.y);
+			
+			isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[2]);
+			
+		}	
+	
+		return isPointInPolygon;
+} 
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub
@@ -145,34 +192,6 @@ public class CDraw extends CrossSectionDraw {
 	/** {@inheritDoc} */
 	public void setSize(Dimension dim) {
 		// TODO Auto-generated method stub
-	}
-	
-	/**
-	 * @return the colorL
-	 */
-	public Color getColorL() {
-		return colorL;
-	}
-
-	/**
-	 * @param colorL the colorL to set
-	 */
-	public void setColorL(Color colorL) {
-		this.colorL = colorL;
-	}
-
-	/**
-	 * @return the colorB
-	 */
-	public Color getColorB() {
-		return colorB;
-	}
-
-	/**
-	 * @param colorB the colorB to set
-	 */
-	public void setColorB(Color colorB) {
-		this.colorB = colorB;
 	}
 
 }

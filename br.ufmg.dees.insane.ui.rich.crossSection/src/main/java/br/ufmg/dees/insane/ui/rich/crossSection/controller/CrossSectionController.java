@@ -41,9 +41,11 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * The controller for this application.
@@ -64,6 +66,10 @@ public class CrossSectionController extends ControllerJOGL {
 	private GLAutoDrawable drawable;
 
 	private NumberFormat numberFormat;
+	
+	private ArrayList<CrossSectionGeometricModel> selectedCrossSectionList = new ArrayList<CrossSectionGeometricModel>();
+	
+	
 
 	/**
 	 * The constructor of this class.
@@ -155,7 +161,7 @@ public class CrossSectionController extends ControllerJOGL {
 		this.drawable = drawable;
 		
 		GL gl = drawable.getGL();
-		gl.glClear(1);
+		
 		/* clear all pixels  */
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
@@ -213,6 +219,7 @@ public class CrossSectionController extends ControllerJOGL {
 		
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+		
 		
 	}
 	
@@ -363,13 +370,6 @@ public class CrossSectionController extends ControllerJOGL {
 		this.view = (CrossSectionView) view;
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public void select(Point p) {
-		// TODO Auto-generated method stub
-
-	}
-
 	/**
 	 * @return the crossSection
 	 */
@@ -428,7 +428,24 @@ public class CrossSectionController extends ControllerJOGL {
 	/**
 	 * @param composer the iLCTComposer to set
 	 */
-	public void setLCTComposer(ILCTComposer composer) {
+	public void setILCTComposer(ILCTComposer composer) {
 		iLCTComposer = composer;		
 	}
+
+	/**
+	 * @return the selectedCrossSectionList
+	 */
+	public ArrayList<CrossSectionGeometricModel> getSelectedCrossSectionList() {
+		return selectedCrossSectionList;
+	}
+
+	/**
+	 * @param selectedCrossSectionList the selectedCrossSectionList to set
+	 */
+	public void setSelectedCrossSectionList(ArrayList<CrossSectionGeometricModel> selectedCrossSectionList) {
+		this.selectedCrossSectionList = selectedCrossSectionList;
+	}
+
+	
+
 }

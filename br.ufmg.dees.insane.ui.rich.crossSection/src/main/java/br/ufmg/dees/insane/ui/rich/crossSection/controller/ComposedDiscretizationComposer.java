@@ -35,6 +35,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PolygonDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.ComposedVisualizable;
@@ -54,7 +55,9 @@ public class ComposedDiscretizationComposer implements Composable {
 	private ArrayList<PolygonDraw> polyList;
 	private ComposedVisualizable composedVisualizable;
 	private DiscreteCrossSectionModel model;
-
+	private DiscreteCrossSectionView view;
+	private DrawingAreaJOGL da;
+	
 	/**
 	 * The constructor.
 	 * @param view the view
@@ -63,6 +66,7 @@ public class ComposedDiscretizationComposer implements Composable {
 	public ComposedDiscretizationComposer(DiscreteCrossSectionView view, DiscreteCrossSectionModel model) {
 		this.composedVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getComposedVisualizable();
 		this.model = model;
+		this.da = view.getDrawingAreaJOGL();
 	}
 	
 	/**
@@ -73,6 +77,7 @@ public class ComposedDiscretizationComposer implements Composable {
 		for (int j = 0; j < model.getDg().getMaterialPoints().size(); j++) {
 			ArrayList<IPoint3d> pList = model.getPolyList().get(j).getPointsList();
 			PolygonDraw pD = new PolygonDraw(pList);
+			pD.setView(view);
 			polyList.add(pD);
 		}
 	
@@ -117,8 +122,18 @@ public class ComposedDiscretizationComposer implements Composable {
 	}
 
 	public void select(Point p) {
-		// TODO Auto-generated method stub
-
+//		if (composedVisualizable.isSelectable()) {
+//			for (int i = 0; i < polyList.size(); i++) {
+//			PolygonDraw draw = polyList.get(i);
+//				//Qual contains vai ser chamado aqui? o do draw ou o do IDraw/LDraw/etc..
+//				if (draw.contains(p)) {
+//					draw.setColorB(composedVisualizable.getColorSelectionB());
+//					draw.setColorB(composedVisualizable.getColorSelectionL());
+//					draw.setSelected(true);
+//				}
+//			}			
+//		} 
+//		da.recompose();
 	}
 
 	public void selectAll() {

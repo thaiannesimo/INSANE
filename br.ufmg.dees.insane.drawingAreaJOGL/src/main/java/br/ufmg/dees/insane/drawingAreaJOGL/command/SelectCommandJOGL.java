@@ -23,59 +23,49 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
+
+import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * @author Débora Cordeiro
- *  
+ * This class is a implementation of the interface Command, it works for JOGL.
+ * @author Samuel Penna, Roque Pitangueira
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class ZoomInJOGLCommand implements Command {
+public class SelectCommandJOGL implements Command {
 
 	private InternalInterface parent;
 
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
+	/** Creates new SelectCommand.
+	 * @param parent The parent InternalInterface
 	 */
-	public ZoomInJOGLCommand(InternalInterface parent) {
+	public SelectCommandJOGL(InternalInterface parent) {
 		this.parent = parent;
 	}
-	
-	/**
-	 * 
-	 */	
+
+	/** {@inheritDoc} */
 	public void execute() {
-		    	
-		double[] limits = ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits();
-		double w = limits[3];
-		double h = limits[4];
-		double d = limits[5];
-				
-		double[] newLimits = limits;
-		newLimits[3] = w * 1.4;
-		newLimits[4] = h * 1.4;
-		newLimits[5] = d * 1.4;
-        
-        ((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(newLimits);
-        ((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits);
-        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		
+			Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCX(),
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCY());
+			
+			((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+			
 	}
-
-	/**
-	 * Impossible to undo - not implemented.
-	 */
+	
+	/** {@inheritDoc} */
 	public void undo() {
+
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
+	/** {@inheritDoc} */
 	public void redo() {
+
 	}
 
 }

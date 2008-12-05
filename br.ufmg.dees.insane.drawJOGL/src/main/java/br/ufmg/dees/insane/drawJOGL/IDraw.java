@@ -27,12 +27,15 @@ package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Dimension;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -41,8 +44,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class IDraw extends CrossSectionDraw {
 	
+	private Polygon[] shape = new Polygon[3];
 	private ArrayList<IPoint3d> pointsList;
-	//= this.getPointsList();
+	
 	
     /**The constructor of this class.
 	 * @param pointsList the points list.
@@ -51,6 +55,7 @@ public class IDraw extends CrossSectionDraw {
 	public IDraw(ArrayList<IPoint3d> pointsList, Object rep) {
 		this.pointsList = pointsList;
 		this.setRepresents(rep);
+		shape = new Polygon[3];
 	}
 	
 	/** {@inheritDoc} */
@@ -99,6 +104,55 @@ public class IDraw extends CrossSectionDraw {
 		gl.glPopMatrix();
 
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean contains(Point p) {
+			DrawingAreaJOGL da = ((IViewJOGL) this.getView()).getDrawingAreaJOGL();
+			boolean isPointInPolygon = false;
+	
+			Point pv1 = da.getViewPoint(pointsList.get(1));
+			shape[0].addPoint(pv1.x, pv1.y);
+			Point pv2 = da.getViewPoint(pointsList.get(2));
+			shape[0].addPoint(pv2.x, pv2.y);
+			Point pv3 = da.getViewPoint(pointsList.get(3));
+			shape[0].addPoint(pv3.x, pv3.y);
+			Point pv4 = da.getViewPoint(pointsList.get(4));
+			shape[0].addPoint(pv4.x, pv4.y);	
+			//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
+			isPointInPolygon = shape[0].contains(p);
+			
+			if (!isPointInPolygon) {
+				
+				Point pv5 = da.getViewPoint(pointsList.get(5));
+				shape[1].addPoint(pv5.x, pv5.y);
+				Point pv6 = da.getViewPoint(pointsList.get(6));
+				shape[1].addPoint(pv6.x, pv6.y);
+				Point pv11 = da.getViewPoint(pointsList.get(11));
+				shape[1].addPoint(pv11.x, pv11.y);
+				Point pv0 = da.getViewPoint(pointsList.get(4));
+				shape[1].addPoint(pv0.x, pv0.y);	
+				//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
+				isPointInPolygon = shape[1].contains(p);
+			}
+			
+			if (!isPointInPolygon) {
+				
+				Point pv9 = da.getViewPoint(pointsList.get(5));
+				shape[2].addPoint(pv9.x, pv9.y);
+				Point pv10 = da.getViewPoint(pointsList.get(6));
+				shape[2].addPoint(pv10.x, pv10.y);
+				Point pv7 = da.getViewPoint(pointsList.get(11));
+				shape[2].addPoint(pv7.x, pv7.y);
+				Point pv8 = da.getViewPoint(pointsList.get(4));
+				shape[2].addPoint(pv8.x, pv8.y);	
+				//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
+				isPointInPolygon = shape[2].contains(p);
+				
+			}	
+		
+			return isPointInPolygon;
+	} 
 	
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {

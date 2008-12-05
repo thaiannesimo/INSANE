@@ -34,6 +34,10 @@ public class MaterialPointVisualizable implements Visualizable {
 	private Color colorPoint = new Color(255, 255, 255);
 	
 	private boolean isOn = false;
+	
+	private boolean selectable = true;
+
+	
 
 	public MaterialPointVisualizable() {
 
@@ -136,5 +140,17 @@ public class MaterialPointVisualizable implements Visualizable {
 		this.colorPoint = colorPoint;
 	}
 
-	
+	/**
+	 * @return the selectable
+	 */
+	public boolean isSelectable() {
+		return selectable;
+	}
+
+	/**
+	 * @param selectable the selectable to set
+	 */
+	public void setSelectable(boolean selectable) {
+		this.selectable = selectable;
+	}
 }

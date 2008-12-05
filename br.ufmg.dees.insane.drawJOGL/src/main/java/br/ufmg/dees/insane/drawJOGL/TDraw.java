@@ -28,12 +28,16 @@ package br.ufmg.dees.insane.drawJOGL;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -42,14 +46,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class TDraw extends CrossSectionDraw {
 	private ArrayList<IPoint3d> pointsList;
-	private Color colorL = new Color(255, 255, 0);
-	
-	private Color colorB = new Color(255, 0, 0);
+	private Polygon[] shape;
 
 	/**
 	 * The constructor of this class.
 	 * @param pointsList the list of points.
-	 * @param pointsLists the list of lists of points.
+	 * @param rep the object represented.
 	 */
 	public TDraw(ArrayList<IPoint3d> pointsList, Object rep) {
 		this.pointsList = pointsList;	
@@ -99,6 +101,41 @@ public class TDraw extends CrossSectionDraw {
 	}
 	
 	/** {@inheritDoc} */
+	@Override
+	public boolean contains(Point p) {
+		DrawingAreaJOGL da = ((IViewJOGL) this.getView()).getDrawingAreaJOGL();
+		boolean isPointInPolygon = false;
+
+		Point pv0 = da.getViewPoint(pointsList.get(1));
+		shape[0].addPoint(pv0.x, pv0.y);
+		Point pv1 = da.getViewPoint(pointsList.get(2));
+		shape[0].addPoint(pv1.x, pv1.y);
+		Point pv2 = da.getViewPoint(pointsList.get(11));
+		shape[0].addPoint(pv2.x, pv2.y);
+		Point pv7 = da.getViewPoint(pointsList.get(3));
+		shape[0].addPoint(pv7.x, pv7.y);	
+		//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
+		isPointInPolygon = shape[0].contains(p);
+		
+		if (isPointInPolygon == false) {
+			
+			Point pv6 = da.getViewPoint(pointsList.get(1));
+			shape[1].addPoint(pv6.x, pv6.y);
+			Point pv3 = da.getViewPoint(pointsList.get(2));
+			shape[1].addPoint(pv3.x, pv3.y);
+			Point pv4 = da.getViewPoint(pointsList.get(11));
+			shape[1].addPoint(pv4.x, pv4.y);
+			Point pv5 = da.getViewPoint(pointsList.get(3));
+			shape[1].addPoint(pv5.x, pv5.y);	
+			//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
+			isPointInPolygon = shape[1].contains(p);
+			
+		}
+		
+		return isPointInPolygon;
+	} 
+	
+	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub
 		return null;
@@ -142,33 +179,6 @@ public class TDraw extends CrossSectionDraw {
 	public void setSize(Dimension dim) {
 		// TODO Auto-generated method stub
 	}
-	
-	/**
-	 * @return the colorL
-	 */
-	public Color getColorL() {
-		return colorL;
-	}
 
-	/**
-	 * @param colorL the colorL to set
-	 */
-	public void setColorL(Color colorL) {
-		this.colorL = colorL;
-	}
-
-	/**
-	 * @return the colorB
-	 */
-	public Color getColorB() {
-		return colorB;
-	}
-
-	/**
-	 * @param colorB the colorB to set
-	 */
-	public void setColorB(Color colorB) {
-		this.colorB = colorB;
-	}
 
 }

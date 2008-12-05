@@ -62,7 +62,7 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 	private boolean firstZoom = true;
 	private boolean drawRect = false;
 	private IViewJOGL view;
-
+	
 	/**
 	 * The constructor of this class.
 	 * @param caps the jogl capabilities.

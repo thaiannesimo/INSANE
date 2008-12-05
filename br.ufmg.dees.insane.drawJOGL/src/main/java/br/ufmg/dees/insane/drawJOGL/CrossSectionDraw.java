@@ -30,11 +30,8 @@ import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
-import java.util.ArrayList;
 
 import javax.media.opengl.GL;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Debora Cordeiro
@@ -44,14 +41,7 @@ public class CrossSectionDraw extends Draw {
 	//private ArrayList<IPoint3d> pointsList;
 	private Color colorL = new Color(255, 255, 0);
 	private Color colorB = new Color(255, 0, 0);
-
-//	/**
-//	 * The constructor of this class.
-//	 * @param pointsList the list of points.
-//	 */
-//	public CrossSectionDraw(ArrayList<IPoint3d> pointsList) {
-//		this.pointsList = pointsList;	
-//	}
+	
 	
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
@@ -130,6 +120,8 @@ public class CrossSectionDraw extends Draw {
 	public void setColorB(Color colorB) {
 		this.colorB = colorB;
 	}
+
+	
 
 //	/**
 //	 * @return the pointsList

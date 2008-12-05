@@ -34,11 +34,13 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.CDraw;
 import br.ufmg.dees.insane.drawJOGL.CrossSectionDraw;
-import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.IDraw;
 import br.ufmg.dees.insane.drawJOGL.LDraw;
 import br.ufmg.dees.insane.drawJOGL.TDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
@@ -59,7 +61,8 @@ public class ILCTComposer implements Composable {
 	private ArrayList<CrossSectionDraw> polyList;
 	private PolygonVisualizable polygonVisualizable;
 	private CrossSectionGeometricModel crossSection;
-	
+	private DrawingAreaJOGL da;
+	private IViewJOGL view;
 	/**
 	 * The Constructor method for this class.
 	 * @param view the view
@@ -67,7 +70,9 @@ public class ILCTComposer implements Composable {
    	 */ 
 	public ILCTComposer(CrossSectionView view, CrossSectionGeometricModel crossSection) {
 		this.polygonVisualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable();
+		this.da = view.getDrawingAreaJOGL();
 		this.crossSection = crossSection;
+		this.view = view;
 	}
 
 	public void compose() {
@@ -77,22 +82,30 @@ public class ILCTComposer implements Composable {
 		
 		if (crossSection instanceof ICrossSectionGeometricModel) {
 			CrossSectionDraw pD = new IDraw(pointsList, crossSection);
+			pD.setView(view);
 			polyList.add(pD);
+			
 		}
 		
 		if (crossSection instanceof LCrossSectionGeometricModel) {
 			CrossSectionDraw pD = new LDraw(pointsList, crossSection);
+			pD.setView(view);
 			polyList.add(pD);
+			
 		}
 		
 		if (crossSection instanceof TCrossSectionGeometricModel) {
 			CrossSectionDraw pD = new TDraw(pointsList, crossSection);
+			pD.setView(view);
 			polyList.add(pD);
+		
 		}
 		
 		if (crossSection instanceof CCrossSectionGeometricModel) {
 			CrossSectionDraw pD = new CDraw(pointsList, crossSection);
+			pD.setView(view);
 			polyList.add(pD);
+			
 		}
 	}
 
@@ -105,28 +118,52 @@ public class ILCTComposer implements Composable {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	public void select(Point arg0) {
-		// TODO Auto-generated method stub
-
+	
+	/**
+	 * Selects the draws that contains a given point.
+	 * @param p The given point
+	 */
+	public void select(Point p) {
+	
+		if (polygonVisualizable.isSelectable()) {
+			
+			for (int i = 0; i < polyList.size(); i++) {
+			CrossSectionDraw draw = polyList.get(i);
+				if (draw.contains(p)) {
+					((CrossSectionController) this.view.getControllerJOGL()).getSelectedCrossSectionList().add((CrossSectionGeometricModel) draw.getRepresents());
+				}
+			}	
+		da.display();
+		} 
+		
+		
 	}
 
 	public void selectAll() {
-		// TODO Auto-generated method stub
-
+		
 	}
 
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-
+		
 		for (int i = 0; i < polyList.size(); i++) {
 			CrossSectionDraw pD = polyList.get(i);
-			pD.setColorB(polygonVisualizable.getColorBody());
-			pD.setColorL(polygonVisualizable.getColorLine());
+			CrossSectionGeometricModel ipol = (CrossSectionGeometricModel) pD.getRepresents();
+				if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedCrossSectionList().contains(ipol)) {
+					pD.setSelected(true);
+					pD.setColorB(polygonVisualizable.getColorSelectionB());
+					pD.setColorB(polygonVisualizable.getColorSelectionL());
+				} else {
+					pD.setColorB(polygonVisualizable.getColorBody());
+					pD.setColorL(polygonVisualizable.getColorLine());
+				}
+					
 			pD.draw(gl);
 		}
+		
 	}
-
+	
+	
 	public boolean isOn() {
 		return true;
 	}

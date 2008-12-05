@@ -153,7 +153,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mouseClickedCmd = cmd;
 		setRepainting(false);
 		setShape(null);
-		this.repaint();
 	}
 
 	/**
@@ -325,15 +324,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param e The mouse event.
 	 */
 	public void mouseMoved(MouseEvent e) {
-		if (isRepainting()) {
-			repaint();
-		}
-
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
-		// Point p = new Point(e.getX(), e.getY());
-		// System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
+		Point mouse = new Point(e.getX(), e.getY());
+		this.setViewPoint(mouse);
 
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
@@ -363,6 +358,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			dCY = e.getY();
 			mouseDraggedCmd.execute();
 		}
+		//System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
 	}
 
 	/**
@@ -399,25 +395,39 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		return new Point2D.Double(xw, yw);
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public Point getViewPoint() {
-		Point p = new Point(pCX, pCY);
-		return p;
-	}
-
 	/**
 	 * @param pw the world point.
 	 * @return the view point.
 	 */
 	public Point getViewPoint(IPoint3d pw) {
-		int xv = (int) ((pw.getX() - this.xMin) * ((this.getBounds().getMaxX() - this.getBounds().getMinX()) / (this.xMax - this.xMin)) + (this.getBounds().getMinX()));
-		int yv = (int) ((pw.getY() - this.yMin) * ((this.getBounds().getMaxY() - this.getBounds().getMinY()) / (this.yMax - this.yMin)) + (this.getBounds().getMinY()));
+		int xv = 0;
+		int yv = 0;
+
+		double xmn = 0.0;
+		double xmx = 0.0;
+		double ymn = 0.0;
+		double ymx = 0.0;
+
+		if (this.getBounds().width <= this.getBounds().height) {
+			xmn = this.xMin;
+			xmx = this.xMax;
+			ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+			ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+		} else {
+			xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+			xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+			ymn = this.yMin;
+			ymx = this.yMax;
+		}
+
+		xv = (int) ((pw.getX() - xmn) * ((this.getBounds().getMaxX() - this.getBounds().getMinX()) / (xmx - xmn)) + (this.getBounds().getMinX()));
+		yv = -((int) ((pw.getY() - ymn) * ((this.getBounds().getMaxY() - this.getBounds().getMinY()) / (ymx - ymn)) + (this.getBounds().getMinY())) - this.getBounds().height);
+
 		return new Point(xv, yv);
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrote by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
@@ -462,10 +472,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (mousePressedCmd != null) {
 			mousePressedCmd.execute();
 		}
+		Point p = new Point(e.getX(), e.getY());
+		IPoint3d ip = new IPoint3d(getWorldPoint(p));
+
+		System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
+		System.out.println("vX: " + p.getX() + " vY: " + p.getY());
+		System.out.println("tX: " + this.getViewPoint(ip).getX() + " tY: " + this.getViewPoint(ip).getY());
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrote by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
@@ -777,13 +793,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		//transform.setView(this.getBounds());
-		GL gl = dr.getGL();
-	
+		//GL gl = dr.getGL();
 		//gl.glOrtho(xMin, xMax, yMin, yMax, zMin, zMax);
-		
+
 		this.view.getControllerJOGL().display(dr);
 	}
-	
+
 	/** {@inheritDoc} */
 	public void displayChanged(GLAutoDrawable e, boolean arg1, boolean arg2) {
 
@@ -812,7 +827,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		zMin = oZ - zDim / 2.0;
 		zMax = oZ + zDim / 2.0;
 	}
-	
+
 	/**
 	 * @param limits the limits origin and dimensions.
 	 */
@@ -831,7 +846,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		zMin = oZ - zDim / 2.0;
 		zMax = oZ + zDim / 2.0;
 	}
-
 
 	/**
 	 * @param xDim x limits.
@@ -860,7 +874,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			setZoom(new Rectangle2D.Double(xMin, yMin, yDim, yDim));
 		}
 	}
-	
 
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable drawable) {

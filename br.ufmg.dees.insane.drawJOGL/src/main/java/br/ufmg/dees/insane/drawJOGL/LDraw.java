@@ -25,15 +25,18 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -43,15 +46,17 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class LDraw extends CrossSectionDraw {
 	
 	private ArrayList<IPoint3d> pointsList;
+	private Polygon[] shape;
 	
 	/**
 	 * The constructor of this class.
 	 * @param pointsList the list of points.
-	 * @param pointsLists the list of lists of points.
+	 * @param rep the object represented.
 	 */
 	public LDraw(ArrayList<IPoint3d> pointsList, Object rep) {
 		this.pointsList = pointsList;	
 		this.setRepresents(rep);
+		shape = new Polygon[2];
 	}
 	
 	/** {@inheritDoc} */
@@ -95,7 +100,40 @@ public class LDraw extends CrossSectionDraw {
 			gl.glPopMatrix();
 
 		}
-		
+	
+		/** {@inheritDoc} */
+		@Override
+		public boolean contains(Point p) {
+			DrawingAreaJOGL da = ((IViewJOGL) this.getView()).getDrawingAreaJOGL();
+			boolean isPointInPolygon = false;
+	
+			Point pv0 = da.getViewPoint(pointsList.get(1));
+			shape[0].addPoint(pv0.x, pv0.y);
+			Point pv1 = da.getViewPoint(pointsList.get(2));
+			shape[0].addPoint(pv1.x, pv1.y);
+			Point pv4 = da.getViewPoint(pointsList.get(4));
+			shape[0].addPoint(pv4.x, pv4.y);
+			Point pv5 = da.getViewPoint(pointsList.get(3));
+			shape[0].addPoint(pv5.x, pv5.y);	
+			//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
+			isPointInPolygon = shape[0].contains(p);
+			
+			if (isPointInPolygon == false) {
+				
+				shape[1].addPoint(pv4.x, pv4.y);
+				shape[1].addPoint(pv1.x, pv1.y);
+				
+				Point pv2 = da.getViewPoint(pointsList.get(11));
+				shape[1].addPoint(pv2.x, pv2.y);
+				Point pv3 = da.getViewPoint(pointsList.get(4));
+				shape[1].addPoint(pv3.x, pv3.y);	
+				//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
+				isPointInPolygon = shape[1].contains(p);
+			}
+			
+			return isPointInPolygon;
+		} 
+	
 		/** {@inheritDoc} */
 		public Rectangle getBounds() {
 			// TODO Auto-generated method stub

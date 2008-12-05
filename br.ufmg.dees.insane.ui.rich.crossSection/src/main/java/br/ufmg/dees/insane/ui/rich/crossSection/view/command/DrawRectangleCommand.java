@@ -25,8 +25,11 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import java.awt.geom.Point2D;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawRectangleDialog;
 
 /**
@@ -54,6 +57,9 @@ public class DrawRectangleCommand implements Command {
 	public void execute() {
 		DrawRectangleDialog dlg = new DrawRectangleDialog(parent, false);
 		dlg.setVisible(true);
+		
+//		Point2D p = ((CrossSectionView) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+//		System.out.println("x: " + p.getX() + " - " + "y: " + p.getY());
 	}
 
 	/**

@@ -48,6 +48,8 @@ import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
@@ -55,6 +57,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSe
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * This dialog allows the user to choose different materials for each material
@@ -86,10 +89,12 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 			
 	//buttons 
 	private JButton selectButton;
+	private JButton pickPoitsButton;
 	private JButton applyButton; 
 	private JButton okButton;
 	private JButton calcelButton;
 	private JButton btnColorBody;
+	
 	
 	private InternalInterfaceDiscreteCrossSection intFrame;
 	private DiscreteCrossSectionViewState state;
@@ -199,18 +204,50 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 
 		selectedPointsPanel.add(selectedPointsListScrollPane);
 		
+		//pickPoitsButton
+		pickPoitsButton = new JButton();
+		pickPoitsButton.setText("Pick Points");
+		pickPoitsButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		points.add(pickPoitsButton);
+		pickPoitsButton.setBounds(20, 260, 80, 25);
+		pickPoitsButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				
+			 Command addCmdSel = new SelectMouseCommandJOGL(intFrame);
+			 
+			 ArrayList<IPolygon> selectedPolygonsList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedPolygonList();
+			 int size = selectedPointsLabelList.length;
+			 for (int i = size; i < (selectedPolygonsList.size() + size); i++) {
+				 selectedPointsLabelList[i] = selectedPolygonsList.get(i).getLabel();				 
+			 }
+						
+//			 String[] choices = new String[selectedPoints.length];
+//				for (int i = 0; i < selectedPoints.length; i++) {
+//					choices[i] = (String) selectedPoints[i];
+//				}
+//				listModel = new InnerListModel();
+//				listModel.add(((InnerListModel) selectedPointsList.getModel()).getStrings());
+//				for (int i = 0; i < selectedPoints.length; i++) {
+//					listModel.add(choices);
+//				}
+//				selectedPointsList.setModel(listModel);
+			}
+		});
+		
 		//selectButton
 		selectButton = new JButton();
 		selectButton.setText(bundle.getString("dlgCCSMBtnSelect"));
 		selectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		points.add(selectButton);
-		selectButton.setBounds(85, 260, 80, 25);
+		selectButton.setBounds(120, 260, 80, 25);
 		selectButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 				copy();			
 			}
 		});
+		
 		
 		//materials
 		materials = new JPanel();
@@ -349,6 +386,7 @@ selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getSt
 		MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]));
 		p.setLabel(selectedPointsLabelList[i]);
 		p.setMaterial(material);
+		
 	}
 	state.getComposedVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
 }

@@ -28,12 +28,16 @@ package br.ufmg.dees.insane.drawJOGL;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -42,46 +46,106 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class PolygonDraw extends Draw {
 
+	private Polygon shape;
 	private ArrayList<IPoint3d> pointsList;
 	private Color colorL = new Color(255, 255, 0);
 	private Color colorB = new Color(255, 0, 0);
-
+	private Color colorSelected = new Color(255, 255, 255);
+	
 	/**
 	 * The constructor of this class.
 	 * @param pointsList the list of points.
 	 */
 	public PolygonDraw(ArrayList<IPoint3d> pointsList) {
 		this.pointsList = pointsList;
-
+	
+	}
+	
+	/**
+	 * The constructor of this class.
+	 * @param pointsList the list of points.
+	 * @param view the view.
+	 */
+	public PolygonDraw(ArrayList<IPoint3d> pointsList, IView view) {
+		this.pointsList = pointsList;
+		this.setView(view);
 	}
 	
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		gl.glPushMatrix();
-		gl.glPointSize(5);
+		
+		
+		if (!isSelected()) {
+			 gl.glPushMatrix();
+				gl.glPointSize(5);
 
-		gl.glBegin(GL.GL_POLYGON);
-		float[] colorsB = new float[3];
-		colorB.getRGBColorComponents(colorsB);
-		gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-		for (int i = 0; i < pointsList.size(); i++) {
-			gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
+				gl.glBegin(GL.GL_POLYGON);
+				float[] colorsB = new float[3];
+				colorB.getRGBColorComponents(colorsB);
+				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+				for (int i = 0; i < pointsList.size(); i++) {
+					gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
+				}
+				gl.glEnd();
+
+				gl.glBegin(GL.GL_LINE_LOOP);
+				float[] colorsL = new float[3];
+				colorL.getRGBColorComponents(colorsL);
+				gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
+				for (int i = 0; i < pointsList.size(); i++) {
+					gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
+				}
+				
+				gl.glEnd();
+
+				gl.glFlush();
+				gl.glPopMatrix();
+		} else {
+			 gl.glPushMatrix();
+				gl.glPointSize(5);
+
+				gl.glBegin(GL.GL_POLYGON);
+				float[] colorsB = new float[3];
+				colorSelected.getRGBColorComponents(colorsB);
+				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+				for (int i = 0; i < pointsList.size(); i++) {
+					gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
+				}
+				gl.glEnd();
+				
+				gl.glBegin(GL.GL_LINE_LOOP);
+				//gl.glLineStipple(3, );
+				//gl.glLineWidth(33f); 
+				float[] colorsL = new float[3];
+				colorL.getRGBColorComponents(colorsL);
+				gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
+				for (int i = 0; i < pointsList.size(); i++) {
+					gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
+				}
+				gl.glEnd();
+
+				gl.glFlush();
+				gl.glPopMatrix();
 		}
-		gl.glEnd();
-
-		gl.glBegin(GL.GL_LINE_LOOP);
-		float[] colorsL = new float[3];
-		colorL.getRGBColorComponents(colorsL);
-		gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
-		for (int i = 0; i < pointsList.size(); i++) {
-			gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
-		}
-		gl.glEnd();
-
-		gl.glFlush();
-		gl.glPopMatrix();
+		
+		
+	   
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean contains(Point p) {
+		shape = new Polygon();
+			
+			for (int i = 0; i < pointsList.size(); i++) {
+				Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(pointsList.get(i));
+				shape.addPoint(pv.x, pv.y);	
+			} 
+		
+			return shape.contains(p);
+		}
+	
+
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub
@@ -169,6 +233,20 @@ public class PolygonDraw extends Draw {
 	 */
 	public void setPointsList(ArrayList<IPoint3d> pointsList) {
 		this.pointsList = pointsList;
+	}
+
+	/**
+	 * @return the shape
+	 */
+	public Polygon getShape() {
+		return shape;
+	}
+
+	/**
+	 * @param shape the shape to set
+	 */
+	public void setShape(Polygon shape) {
+		this.shape = shape;
 	}
 	
 }

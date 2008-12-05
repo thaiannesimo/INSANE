@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -84,9 +85,11 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	//Chose material points material 
 	private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	
+	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	//Commands
 	private Command addCmdDisProp = new DiscreteCrossSectionPropertiesCommand(this);
 	private Command addCmdCM = new ChoseCrossSectionMaterialCommand(this);
+	private Command addCmdSel = new SelectMouseCommandJOGL(this);
 	
 	/**
 	 * The Constructor method for this class.
@@ -221,7 +224,14 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
 		toolBar.removeAll();
-		toolBar.setFloatable(false);
+		toolBar.setFloatable(true);
+
+		toolBar.add(selectButton);
+		setDimensionButtons(selectButton);
+		selectButton.setToolTipText("Select");
+		selectButton.setCommand(addCmdSel);
+		selectButton.removeListeners();
+		selectButton.addActionListener(this);
 
 		tbs.add(toolBar);
 		return tbs;

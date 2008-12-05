@@ -767,7 +767,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/**
-	 * Auxiliar method.
+	 * Auxiliary method.
 	 * @return the menu view.
 	 */
 	private JMenu getMenuView() {

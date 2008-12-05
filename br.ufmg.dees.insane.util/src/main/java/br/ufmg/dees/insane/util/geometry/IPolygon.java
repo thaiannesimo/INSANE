@@ -31,7 +31,7 @@ import java.util.ArrayList;
 
 /**
  *
- * @author Débora
+ * @author Debora
  * @since 24/10/2008
  */
 public class IPolygon implements Serializable {
@@ -39,6 +39,9 @@ public class IPolygon implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private ArrayList<IPoint3d> pointsList;
+	private String label;
+
+	
 
 	/**
 	 * Default Constructs.
@@ -53,6 +56,16 @@ public class IPolygon implements Serializable {
 	 */
 	public IPolygon(ArrayList<IPoint3d> pointsList) {
 		this.pointsList = pointsList;
+	}
+	
+	/**
+	 * Constructs and initializes a IPolygon from the array of IPoint3d.
+	 * @param pointsList the array of ipoint3d.
+	 * @param label the polygons label.
+	 */
+	public IPolygon(ArrayList<IPoint3d> pointsList, String label) {
+		this.pointsList = pointsList;
+		this.label = label;
 	}
 
 	/**
@@ -69,6 +82,19 @@ public class IPolygon implements Serializable {
 		this.pointsList = pointsList;
 	}
 
+	/**
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
 	
 	
 }

@@ -230,6 +230,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 							IPolygon pD = new IPolygon(mPPointsList);
 							polyList.add(pD);
+							pD.setLabel("" + materialPointList.size());
 
 						}
 					}

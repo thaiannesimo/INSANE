@@ -91,14 +91,26 @@ public class PolygonComposer implements Composable {
 
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-
+		
 		for (int i = 0; i < polyList.size(); i++) {
 			PolygonDraw pD = polyList.get(i);
 			pD.setColorB(polygonVisualizable.getColorBody());
 			pD.setColorL(polygonVisualizable.getColorLine());
 			pD.draw(gl);
 		}
-		System.out.println(polyList.size());
+		
+//		gl.glPushMatrix();
+//		gl.glRotatef(45, 0, 0, 1);
+//		gl.glPopMatrix();
+		
+		//gl.glMatrixMode(GL.GL_MODELVIEW);
+	   // gl.glLoadIdentity();                   
+	    //gl.glClear(GL.GL_COLOR_BUFFER_BIT);
+	   // gl.glRotatef(45, 0, 0, 1);
+	    
+	    //gl.glTranslatef(-100.0f, -30.0f, 0.0f);
+	    //gl.glScalef(1.5f, 0.5f, 1.0f);
+		//System.out.println(polyList.size());
 	}
 
 	public boolean isOn() {

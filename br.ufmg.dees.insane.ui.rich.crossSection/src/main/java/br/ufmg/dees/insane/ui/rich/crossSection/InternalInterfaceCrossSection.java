@@ -57,6 +57,10 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
@@ -74,7 +78,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ZoomInJOGLCommand;
 
 /**
  * @author Penna, Samuel
@@ -91,10 +94,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	private GLJPanel drawArea = new GLJPanel();
-	
-	
+		
 	//menus
-	
 	// Menu Draw
 	private static JMenu menuDraw = new JMenu("Draw");
 		
@@ -254,6 +255,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
 	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
 	private Command addCmdZI = new ZoomInJOGLCommand(this); 
+	private Command addCmdZO = new ZoomOutJOGLCommand(this);
+	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
+	private Command addCmdSel = new SelectMouseCommandJOGL(this);
+	
 	/**
 	 * The constructor. 
 	 */
@@ -564,21 +569,21 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		zoomToolBar.add(zoomOut);
 		setDimensionButtons(zoomOut);
 		zoomOut.setToolTipText("Zoom Out");
-		//zoomOut.setCommand(zoomOutCmd);
+		zoomOut.setCommand(addCmdZO);
 		zoomOut.removeListeners();
 		zoomOut.addActionListener(this);
 
 		zoomToolBar.add(zoomAll);
 		setDimensionButtons(zoomAll);
 		zoomAll.setToolTipText("Zoom All");
-		//zoomAll.setCommand(zoomAllCmd);
+		//zoomAll.setCommand(addCmdZE);
 		zoomAll.removeListeners();
 		zoomAll.addActionListener(this);
 
 		zoomToolBar.add(fit);
 		setDimensionButtons(fit);
 		fit.setToolTipText("Zoom Extents");
-		//fit.setCommand(fitCmd);
+		fit.setCommand(addCmdZE);
 		fit.removeListeners();
 		fit.addActionListener(this);
 
@@ -725,7 +730,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		selectToolBar.add(selectButton);
 		setDimensionButtons(selectButton);
 		selectButton.setToolTipText("Select");
-		//selectButton.setCommand(selectCmd);
+		selectButton.setCommand(addCmdSel);
 		selectButton.removeListeners();
 		selectButton.addActionListener(this);
 

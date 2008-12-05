@@ -199,7 +199,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgDTBBtnCancel","Cancel"},
 
 		//DrawUniversalBeamDialog
-		{"dglDUBTitle", "Draw Universal Beam"},
+		{"dlgDUBTitle", "Draw Universal Beam"},
 		{"dlgDUBPPanel1","Thickness"},
 		{"dlgDUBPPanel2", "Length"},
 		{"dlgDUBLLabelFlangeThickness", "Flange"},

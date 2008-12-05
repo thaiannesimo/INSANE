@@ -34,7 +34,10 @@ public class ComposedVisualizable  implements Visualizable{
 	
 	private Color colorLine = new Color(255, 255, 0);
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
+	private Color colorSelectionL = new Color(255, 234, 113);
+	private Color colorSelectionB = new Color(255, 234, 113);
 	private boolean isOn = false;
+	private boolean selectable = true;
 	
 	public ComposedVisualizable(){
 		
@@ -166,6 +169,48 @@ public class ComposedVisualizable  implements Visualizable{
 	 */
 	public void setColorBodyList(HashMap<String, Color> colorBodyList) {
 		this.colorBodyList = colorBodyList;
+	}
+
+	/**
+	 * @return the selectable
+	 */
+	public boolean isSelectable() {
+		return selectable;
+	}
+
+	/**
+	 * @param selectable the selectable to set
+	 */
+	public void setSelectable(boolean selectable) {
+		this.selectable = selectable;
+	}
+
+	/**
+	 * @return the colorSelectionL
+	 */
+	public Color getColorSelectionL() {
+		return colorSelectionL;
+	}
+
+	/**
+	 * @param colorSelectionL the colorSelectionL to set
+	 */
+	public void setColorSelectionL(Color colorSelectionL) {
+		this.colorSelectionL = colorSelectionL;
+	}
+
+	/**
+	 * @return the colorSelectionB
+	 */
+	public Color getColorSelectionB() {
+		return colorSelectionB;
+	}
+
+	/**
+	 * @param colorSelectionB the colorSelectionB to set
+	 */
+	public void setColorSelectionB(Color colorSelectionB) {
+		this.colorSelectionB = colorSelectionB;
 	}
 
 }

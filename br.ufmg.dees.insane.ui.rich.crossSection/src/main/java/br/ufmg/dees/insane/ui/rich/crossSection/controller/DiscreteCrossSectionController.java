@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * @author deboracordeiro
@@ -60,6 +61,9 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	
 	private ComposedDiscretizationComposer composedDiscretizationComposer;
 
+	private ArrayList<IPolygon> selectedPolygonList = new ArrayList<IPolygon>();
+	
+	
 	GLAutoDrawable drawable;
 
 	public DiscreteCrossSectionController(DiscreteCrossSectionView vs) {
@@ -184,12 +188,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		return null;
 	}
 
-	@Override
-	public void select(Point p) {
-		// TODO Auto-generated method stub
-
-	}
-
+	
 	@Override
 	public void selectAll() {
 		// TODO Auto-generated method stub
@@ -292,6 +291,20 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	protected Double findMinMax() {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	/**
+	 * @return the selectedPolygonList
+	 */
+	public ArrayList<IPolygon> getSelectedPolygonList() {
+		return selectedPolygonList;
+	}
+
+	/**
+	 * @param selectedPolygonList the selectedPolygonList to set
+	 */
+	public void setSelectedPolygonList(ArrayList<IPolygon> selectedPolygonList) {
+		this.selectedPolygonList = selectedPolygonList;
 	}
 
 }
