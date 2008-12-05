@@ -29,21 +29,23 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
-import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
+import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -73,36 +75,53 @@ public class FacesComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public void compose() {
-		facesList = new ArrayList<FaceDraw>();
-		LinkedList<Face> fList = dataStructure.getPlanarSubdivision().getFaceList();
-		
-		for (int i = 0; i < fList.size(); i++) {
-			// defines the type of edge to be composed
-			Curve shapeCurve = fList.get(i).getLoopList().get(0).getHalfEdgeList().get(0).getEdge().getShapeCurve();
-			// composes a regular face
-			if (shapeCurve == null) {
-				LinkedList<Vertex> vList = new LinkedList<Vertex>();
-				for (int ii = 0; ii < fList.get(i).getLoopList().size(); ii++) {
-					for (int iii = 0; iii < fList.get(i).getLoopList().get(ii).getHalfEdgeList().size(); iii++) {
-						Vertex vertex = fList.get(i).getLoopList().get(ii).getHalfEdgeList().get(iii).getVertex();
-						vList.add(vertex);
-					}
-				}
+		if (dataStructure.getVerticesList().size() != 1) {
+			facesList = new ArrayList<FaceDraw>();
+			LinkedList<Face> fList = dataStructure.getPlanarSubdivision().getFaceList();
+			LinkedList<Vertex> vList = new LinkedList<Vertex>();
+			
+			for (int i = 0; i < fList.size(); i++) {
+				List<Loop> loopList = fList.get(i).getLoopList();
+				for (int ii = 0; ii < loopList.size(); ii++) {
+					List<HalfEdge> heList = loopList.get(0).getHalfEdgeList();
+					for (int iii = 0; iii < heList.size(); iii++) {
+						// defines the type of face to be composed, based on the type of edge
+						Curve shapeCurve = heList.get(iii).getEdge().getShapeCurve();
+						// composes a regular face
+						if (shapeCurve == null) {
+							Vertex vertex = heList.get(iii).getVertex();
+							vList.add(vertex);
+						// composes a circular face
+						} else if (shapeCurve instanceof Circle) {
+							Circle auxCurve = (Circle) shapeCurve;
+							Vertex vertex1 = new Vertex("", auxCurve.getPStart());
+							vList.add(vertex1);
+							int np = auxCurve.getAuxiliarPoints().length;
+							for (int b = 0; b < (np - 1); b++) {
+								Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
+								vList.add(vertex);
+							}
+						// composes a face with an arc
+						} else if (shapeCurve instanceof Arc) {
+							Arc auxCurve = (Arc) shapeCurve;
+							Vertex vertex1 = new Vertex("", auxCurve.getStart());
+							vList.add(vertex1);
+							int np = auxCurve.getAuxiliarPoints().length;
+							for (int b = 0; b < (np - 1); b++) {
+								Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
+								vList.add(vertex);
+							}
+							Vertex vertex2 = new Vertex("", auxCurve.getEnd());
+							vList.add(vertex2);
+						} // end of "if / else if"
+					} // end of "for iii"
+				} // end of "for ii"
+				
 				FaceDraw fD = new FaceDraw(vList);
 				facesList.add(fD);
-			// composes a circular face
-			} else if (shapeCurve instanceof Circle) {
-				LinkedList<Vertex> vList = new LinkedList<Vertex>();
-				Circle auxCurve = (Circle) shapeCurve;
-				int np = auxCurve.getAuxiliarPoints().length;
-				for (int a = 0; a < (np - 1); a++) {
-					Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[a]);
-					vList.add(vertex);
-				}
-				FaceDraw fD = new FaceDraw(vList);
-				facesList.add(fD);
-			}
-		}
+				
+			} // end of "for i"
+		} // end of "if"
 	}	
 	
 	/** {@inheritDoc} */

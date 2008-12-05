@@ -317,11 +317,11 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				
-				while (dataStructure.getPlanarSubdivision().getVertexList().size() != 0) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
+				while (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
+						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+						EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+						opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
 					}
 				}
 				
@@ -333,14 +333,14 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					}
 				}
 				
-				while (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
-						EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-						opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
+				while (dataStructure.getPlanarSubdivision().getVertexList().size() != 0) {
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
 					}
 				}
-
+				
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				

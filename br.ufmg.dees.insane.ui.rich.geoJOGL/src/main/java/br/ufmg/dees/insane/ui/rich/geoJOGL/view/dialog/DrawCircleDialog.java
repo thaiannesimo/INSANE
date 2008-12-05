@@ -297,7 +297,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					fieldForCenterV.repaint();
 					fieldForRay1.setText("0.0");
 					fieldForRay1.repaint();
-					panelCenterByVertex.repaint();
+					//panelCenterByVertex.repaint();
 					
 				}
 			}
@@ -402,7 +402,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					fieldForCenterZ.repaint();
 					fieldForRay2.setText("0.0");
 					fieldForRay2.repaint();
-					panelCenterByCoords.repaint();
+					//panelCenterByCoords.repaint();
 					
 				} 
 			}

@@ -99,12 +99,20 @@ public class EdgesComposer implements Composable {
 			} else if (shapeCurve instanceof Arc) {
 				Arc auxCurve = (Arc) shapeCurve;
 				int np = auxCurve.getAuxiliarPoints().length;
+				IPoint3d coordS = auxCurve.getStart();
+				IPoint3d coord0 = auxCurve.getAuxiliarPoints()[0];
+				LineDraw lDs = new LineDraw(coordS, coord0);
+				edgesList.add(lDs);
 				for (int a = 0; a < (np - 1); a++) {
 					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
 					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
 					LineDraw lD = new LineDraw(coord1, coord2);
 					edgesList.add(lD);
 				}
+//				IPoint3d coordN = auxCurve.getAuxiliarPoints()[np - 1];
+//				IPoint3d coordE = auxCurve.getEnd();
+//				LineDraw lDe = new LineDraw(coordN, coordE);
+//				edgesList.add(lDe);
 			}
 		}
 	}

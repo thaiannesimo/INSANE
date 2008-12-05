@@ -52,7 +52,6 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -60,7 +59,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
@@ -250,6 +248,9 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				clearAll();
+				panelSelectedVertices.setEnabled(false);
+				selectedVerticesList.setEnabled(false);
+				selectedVerticesScrollPane.setEnabled(false);
 			}
 		});
 		
@@ -263,7 +264,6 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		finishFaceEdgeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				//createByEdges();
 				defineShape();
 				clearAll();
 				panelSelectedVertices.setEnabled(false);
@@ -376,6 +376,9 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				clearAll();
+				panelSelectedEdges.setEnabled(false);
+				selectedEdgesList.setEnabled(false);
+				selectedEdgesScrollPane.setEnabled(false);
 			}
 		});
 		
@@ -543,17 +546,23 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		// panel.updateUI();
 
 	} // end of initComponents
-
 	
 	/**
-	 * Returns the half edges that will be form the face.
-	 * @param edgeList a list of face's edges.
+	 * The method disposes thcreateByEdges();is dialog.
+	 */
+	private void close() {
+		this.dispose();
+	}
+	
+	/**
+	 * Returns the half edges that will form the face.
+	 * @param edgeList a list of the face's edges.
 	 * @return heList
 	 */
 	public LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList) {
 		
 		// ----------------------------------------------------------------------
-		// Step 1: put in order the edgeList.
+		// Step 1: put the edgeList in order.
 		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
 		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 
@@ -631,118 +640,91 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			} // end for j
 		} // end for i
 
-		 //System.out.println("--------------------------------------------------");
-		 //System.out.print("Face created. ");
 		if (deter >= 0) {
-			 //System.out.println("Deter >= 0 ");
 			heList = heListTemp;
 		} else {
-			 //System.out.println("Deter < 0 ");
 			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while (itr.hasNext()) {
 				heList.add(itr.next());
 			}
 		}
 
-//	 System.out.print("Half-Edges: ");
-//	 for (int i = 0; i < heList.size(); i++) {
-//		 System.out.print(" | " + heList.get(i).getId() + "(" 
-//				 + heList.get(i).getVertex().getId() + ")");
-//	 }
-//	 System.out.println();
-
 		return heList;
 	}
 
-// ****************************************************************************
-
-	
-	
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
-
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
-	
 	/**
 	 * Defines the shape of the face.
 	 */
 	private void defineShape() {
-		int control = 0;
-		// this variable draws the polygon using:
-		// 1 --> straight lines
-		// 2 --> circle
-		// 3 --> arcs
-		// 0 --> error!
+//		ArrayList<Edge> lineList = new ArrayList<Edge>();
+//		ArrayList<Edge> arcList = new ArrayList<Edge>();
+
+		boolean control = false;
 		
-		if (edgesList.size() == 1) {
-			Curve shapeCurve = edgesList.get(0).getShapeCurve();
-			if (shapeCurve instanceof Circle) {
-				control = 2;
-			} else {
-				control = 0;
-			}
-		} else {
-			for (int i = 0; i < edgesList.size(); i++) {
-				Curve shapeCurve = edgesList.get(i).getShapeCurve();
-				if (shapeCurve == null) {
-					control = 1;
-				} else if (shapeCurve instanceof Arc) {
-					control = 3;
-				} else if (shapeCurve instanceof Circle) {
-					control = 0;
+		for (int i = 0; i < edgesList.size(); i++) {
+			Curve shapeCurve = edgesList.get(i).getShapeCurve();
+			if (edgesList.size() == 1) {
+				if (shapeCurve instanceof Circle) {
+					createCircle(edgesList.get(0));
+				} else {
+					JOptionPane.showMessageDialog(intFrame, "You must select at least 3 edges (or 1 circular edge) to compose a face!", "Ooops...", 1);
 				}
-			}	
+			} else {
+				control = true;
+//				if (shapeCurve == null) {
+//					lineList.add(edgesList.get(i));
+//				}
+//				if (shapeCurve instanceof Arc) {
+//					arcList.add(edgesList.get(i));
+//				}
+			}
 		}
 		
-		if (control == 0) {
-			JOptionPane.showMessageDialog(intFrame, "Some kind of error occured. Operation aborted.", "ERROR!", 0);
+//		if ((arcList.size() != 0) & (lineList.size() == 0)) {
+//			for (int i = 0; i < arcList.size(); i++) {
+//				createArc(arcList.get(i));
+//			}
+//		}
+//		if ((arcList.size() == 0) & (lineList.size() != 0)) {
+//			createByEdges(lineList);
+//		}
+//		if ((arcList.size() != 0) & (lineList.size() != 0)) {
+//			createComposed(lineList, arcList);
+//		}ArrayList<Edge> lineList = new ArrayList<Edge>();
+		
+		if (control) {
+			create(edgesList);
 		}
-		if (control == 1) {
-			createByEdges(edgesList);
-		}
-		if (control == 2) {
-			createCircle();
-		}
-		if (control == 3) {
-			//createArc();
-		}
+		
 	}
 	
-	/**
-	 * Creates the face using the list of edges.
-	 * @param eList the list of edges 
-	 */
-	private void createByEdges(ArrayList<Edge> eList) {
-		if (eList.size() > 2) {
-			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = getHalfEdgesToFace(eList);
-								
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFace(heList);
-			if (opMF.getMessage() == null) {
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
-			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-			}
-		} else {
-			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 edges to compose a face!", "Ooops...", 1);
-		}
-	}
+//	/**
+//	 * Creates the face using the list of edges.
+//	 * @param eList the list of edges 
+//	 */
+//	private void createByEdges(ArrayList<Edge> eList) {
+//		if (eList.size() > 2) {
+//			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+//			heList = getHalfEdgesToFace(eList);
+//			
+//			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+//			opMF.addFace(heList);
+//			if (opMF.getMessage() == null) {
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+//				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+//			} else {
+//				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+//			}
+//		} else {
+//			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 edges to compose a face!", "Ooops...", 1);
+//		}
+//	}
 	
 	/**
 	 * Creates the face using the list of vertices. 
@@ -752,15 +734,15 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			edgesList.clear();
 			Vertex v1 = null;
 			Vertex v2 = null;
-			Edge edge = null;
+			Edge aux = null;
 
 			for (int i = 0; i < (verticesList.size() - 1); i++) {
 				v1 = verticesList.get(i);
 				v2 = verticesList.get(i + 1);
 				
 				if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-					edge = new Edge(v1, v2);
-					edgesList.add(edge);
+					aux = new Edge(v1, v2);
+					edgesList.add(aux);
 					
 					EulerOperatorME opME = new EulerOperatorME(dataStructure);
 					opME.addEdge(v1, v2);
@@ -781,8 +763,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			v2 = verticesList.getLast();
 			
 			if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-				edge = new Edge(v1, v2);
-				edgesList.add(edge);
+				aux = new Edge(v1, v2);
+				edgesList.add(aux);
 				
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
 				opME.addEdge(v1, v2);
@@ -798,7 +780,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				}
 			}
 			
-			createByEdges(edgesList);
+//			createByEdges(edgesList);
+			create(edgesList);
 			
 		} else {
 			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 vertices to compose a face!", "Ooops...", 1);
@@ -807,9 +790,9 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	
 	/**
 	 * Creates a circular face.
+	 * @param edge the circular edge
 	 */
-	private void createCircle() {
-		Edge edge = edgesList.get(0);
+	private void createCircle(Edge edge) {
 		ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
 		Circle auxCurve = (Circle) edge.getShapeCurve();
 		int np = auxCurve.getAuxiliarPoints().length;
@@ -854,11 +837,164 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		}
 	}
 	
+//	/**
+//	 * Creates a face with an arc.
+//	 * @param edge the edge of the arc
+//	 */
+//	private void createArc(Edge edge) {
+//		ArrayList<Edge> arcEdgesList = new ArrayList<Edge>();
+//		Arc auxCurve = (Arc) edge.getShapeCurve();
+//		int np = auxCurve.getAuxiliarPoints().length;
+//		for (int a = 0; a < (np - 1); a++) {
+//			IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+//			IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+//			Vertex v1 = new Vertex("", coord1);
+//			Vertex v2 = new Vertex("", coord2);
+//			Edge aux = new Edge(v1, v2);
+//			arcEdgesList.add(aux);
+//		}
+//		Vertex vC = new Vertex("", auxCurve.getCenter());
+//		Vertex vS = new Vertex("", auxCurve.getStart());
+//		Vertex vE = new Vertex("", auxCurve.getEnd());
+//		Edge edge1 = new Edge(vS, vC);
+//		Edge edge2 = new Edge(vE, vC);
+//		arcEdgesList.add(edge1);
+//		arcEdgesList.add(edge2);
+//		
+//		if (arcEdgesList.size() > 2) {
+//			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+//			heList = getHalfEdgesToFace(arcEdgesList);
+//			
+//			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+//			opMF.addFace(heList);
+//			
+////			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
+////			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
+////			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
+//			
+//			if (opMF.getMessage() == null) {
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+//				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+//			} else {
+//				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+//			}
+//		}
+//	}
+	
+//	/**
+//	 * Creates a face using straight lines and arcs.
+//	 * @param eList the list of line edges
+//	 * @param aList the list of arc edges
+//	 */
+//	private void createComposed(ArrayList<Edge> eList, ArrayList<Edge> aList) {
+//		if ((eList.size() + aList.size()) > 2) {
+//			for (int i = 0; i < aList.size(); i++) {
+//				Arc auxCurve = (Arc) aList.get(i).getShapeCurve();
+//				int np = auxCurve.getAuxiliarPoints().length;
+//				for (int a = 0; a < (np - 1); a++) {
+//					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+//					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+//					Vertex v1 = new Vertex("", coord1);
+//					Vertex v2 = new Vertex("", coord2);
+//					Edge aux = new Edge(v1, v2);
+//					eList.add(aux);
+//				}
+//			}
+//			
+//			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+//			heList = getHalfEdgesToFace(eList);
+//			
+//			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+//			opMF.addFace(heList);
+//			if (opMF.getMessage() == null) {
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+//				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+//				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+//			} else {
+//				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+//			}
+//		} else {
+//			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 edges to compose a face!", "Ooops...", 1);
+//		}
+//	}
+	
+	/**
+	 * Creates a non-circular face.
+	 * @param eList the list of edges
+	 */
+	private void create(ArrayList<Edge> eList) {
+		if (eList.size() > 2) {
+			ArrayList<Edge> lineList = new ArrayList<Edge>();
+			ArrayList<Edge> arcList = new ArrayList<Edge>();
+			
+			for (int i = 0; i < eList.size(); i++) {
+				Curve shapeCurve = eList.get(i).getShapeCurve();
+				if (shapeCurve == null) {
+					lineList.add(eList.get(i));
+				}
+				if (shapeCurve instanceof Arc) {
+					arcList.add(eList.get(i));
+				}
+			}
+			
+			for (int i = 0; i < arcList.size(); i++) {
+				Arc auxCurve = (Arc) arcList.get(i).getShapeCurve();
+				int np = auxCurve.getAuxiliarPoints().length;
+				for (int a = 0; a < (np - 1); a++) {
+					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+					Vertex v1 = new Vertex("", coord1);
+					Vertex v2 = new Vertex("", coord2);
+					Edge aux = new Edge(v1, v2);
+					lineList.add(aux);
+				}
+//				Vertex vC = new Vertex("", auxCurve.getCenter());
+//				Vertex vS = new Vertex("", auxCurve.getStart());
+//				Vertex vE = new Vertex("", auxCurve.getEnd());
+//				Edge edge1 = new Edge(vS, vC);
+//				Edge edge2 = new Edge(vE, vC);
+//				lineList.add(edge1);
+//				lineList.add(edge2);
+			}
+			
+			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+//			heList = getHalfEdgesToFace(lineList);
+			heList = getHalfEdgesToFace(eList);
+			
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addFace(heList);
+			if (opMF.getMessage() == null) {
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+			} else {
+				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			}
+		} else {
+			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 edges to compose a face!", "Ooops...", 1);
+		}
+	}
 	
 	/**
 	 * This method updates the vertices and edges lists.
 	 */
-	public void updateLists() {
+	private void updateLists() {
 	// edges list
 	int sizeE = edgesList.size();
 	if (sizeE != 0) {
@@ -898,16 +1034,16 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	/**
 	 * Repaints the lists, panels and scroll panes.
 	 */
-	public void repaintAll() {
+	private void repaintAll() {
 		selectedEdgesList.repaint();
 		selectedEdgesScrollPane.setViewportView(selectedEdgesList);
 		selectedEdgesScrollPane.repaint();
-		panelByEdges.repaint();
+		//panelByEdges.repaint();
 		
 		selectedVerticesList.repaint();
 		selectedVerticesScrollPane.setViewportView(selectedVerticesList);
 		selectedVerticesScrollPane.repaint();
-		panelByVertices.repaint();
+		//panelByVertices.repaint();
 	}
 	
 	/**
@@ -928,4 +1064,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		repaintAll();
 	}
 	
+	/** {@inheritDoc} */
+	public void actionPerformed(ActionEvent e) { }
+
 } // end

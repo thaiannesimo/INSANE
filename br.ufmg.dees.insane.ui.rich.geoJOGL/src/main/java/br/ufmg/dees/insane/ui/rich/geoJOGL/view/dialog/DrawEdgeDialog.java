@@ -535,7 +535,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * Clears and repaints all fields and panels.
+	 * Clears and repaints all fields.
 	 */
 	private void repaintAll() {
 		fieldV1CoordX.setText("0.0");
@@ -556,8 +556,8 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
 
-		panelVertex1.repaint();
-		panelVertex2.repaint();
+		//panelVertex1.repaint();
+		//panelVertex2.repaint();
 	}
 	
 	/**

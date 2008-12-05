@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import com.sun.opengl.util.GLUT;
+
 /**
  * This class composes a vertex.
  * @author Vilela, Carlos Henrique Belém
@@ -50,8 +52,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class VertexComposer implements Composable {
 
-	
 	private ArrayList<PointDraw> vertexList;
+	private GLUT glut = new GLUT();
 	private PolygonVisualizable polygonVisualizable;
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLView view;
@@ -110,6 +112,8 @@ public class VertexComposer implements Composable {
 		for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw pD = vertexList.get(i);
 			pD.draw(gl);
+//			gl.glRasterPos3f((float) ((Vertex) pD.getRepresents()).getCoords().getX(), (float) ((Vertex) pD.getRepresents()).getCoords().getY(), (float) ((Vertex) pD.getRepresents()).getCoords().getZ());
+//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) pD.getRepresents()).getId());
 		}
 	}
 

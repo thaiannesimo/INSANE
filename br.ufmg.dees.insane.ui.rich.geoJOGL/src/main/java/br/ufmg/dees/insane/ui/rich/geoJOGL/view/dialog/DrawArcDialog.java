@@ -36,6 +36,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -56,13 +57,12 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.Arc;
-import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw an arc ---> CENTER - START - END <br>
  * @author Vilela, Carlos Henrique Belém
- * @since 28 nov 2008
+ * @since 03 dez 2008
  */
 public class DrawArcDialog extends JDialog implements ActionListener {
 
@@ -98,6 +98,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	// buttons
 	private JButton okButton;
 	private JButton closeButton;
+	
+	// check box
+	private JCheckBox closePolyCheckBox;
 
 	// radio buttons
 	private JRadioButton existingVStartRadioButton;
@@ -107,6 +110,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	private JRadioButton existingVCenterRadioButton;
 	private JRadioButton newVCenterRadioButton;
 
+	// panels
 	private JPanel panelVertex1;
 	private JPanel panelVertex2;
 	private JPanel panelVertex3;
@@ -150,7 +154,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(450, 238);
+		Dimension dim = new Dimension(450, 268);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -357,7 +361,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(108, 180, 80, 25);
+		okButton.setBounds(108, 210, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -447,7 +451,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					double z = Double.parseDouble(fieldVCenterCoordZ.getText());
 
 					vCenterCoords = new IPoint3d(x, y, z);
-
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vCenterCoords);
@@ -470,7 +473,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 				create();
 				clearAll();
 				repaintAll();
-
 			}
 		});
 
@@ -479,7 +481,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(253, 180, 80, 25);
+		closeButton.setBounds(253, 210, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -487,7 +489,14 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-
+		
+		// "close polygon?" check box
+		closePolyCheckBox = new JCheckBox();
+		closePolyCheckBox.setText("Make circular region (closed polygon)");
+		closePolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(closePolyCheckBox);
+		closePolyCheckBox.setBounds(10, 180, 250, 25);
+		
 		// use existing vertex 1 radio button
 		existingVStartRadioButton = new JRadioButton();
 		existingVStartRadioButton.setText("Use existing vertex");
@@ -672,6 +681,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		labelVCenterID.setEnabled(true);
 		fieldVCenterID.setEnabled(true);
 		
+		// initial: "close polygon" not selected
+		closePolyCheckBox.setSelected(false);
+		
 		JOptionPane.showMessageDialog(intFrame, "The distance between the center and the "
 				+ "start and end vertices must be equal! Otherwise, use either the methods "
 				+ "'Draw Cubic Arc' or 'Draw Quadratic Arc'.", "Important", 1);
@@ -696,14 +708,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	 */
 	private void create() {
 		// this is an auxiliar point to help the mapping process while creating the arc
-		IPoint3d aux = new IPoint3d(vCenter.getCoords().getX(), vCenter.getCoords().getY(), vCenter.getCoords().getZ());
+		IPoint3d aux = new IPoint3d(vCenter.getCoords().getX() + 15.0, vCenter.getCoords().getY(), vCenter.getCoords().getZ());
 		
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			Arc curve = new Arc(vCenter.getCoords(), vStart.getCoords(), vEnd.getCoords(), aux);
-			Vertex vertex = dataStructure.getVerticesList().getLast();
-					
+								
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vertex, vertex, curve);
+			opME.addEdge(vStart, vEnd, curve);
 			
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
@@ -716,10 +727,14 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}			
 		}
+		
+		if (closePolyCheckBox.isSelected()) {
+			closePoly();
+		}
 	}
 
 	/**
-	 * Clears and repaints all fields and panels.
+	 * Clears and repaints all fields.
 	 */
 	private void repaintAll() {
 		fieldVStartCoordX.setText("0.0");
@@ -748,9 +763,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		fieldVCenterCoordZ.repaint();
 		fieldVCenterID.repaint();
 
-		panelVertex1.repaint();
-		panelVertex2.repaint();
-		panelVertex3.repaint();
+		//panelVertex1.repaint();
+		//panelVertex2.repaint();
+		//panelVertex3.repaint();
 	}
 	
 	/**
@@ -763,6 +778,25 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		vStart = null;
 		vEnd = null;
 		vCenter = null;
+	}
+	
+	/**
+	 * Closes the polygon as a circular region.
+	 */
+	private void closePoly() {
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(vStart, vCenter);
+		opME.addEdge(vEnd, vCenter);
+		if (opME.getMessage() == null) {
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		} else {
+			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+		}
 	}
 
 } // end
