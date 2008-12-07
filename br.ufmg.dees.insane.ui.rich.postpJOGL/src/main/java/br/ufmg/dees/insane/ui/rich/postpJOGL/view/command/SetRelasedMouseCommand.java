@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 
 /**
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
  */
 public class SetRelasedMouseCommand implements Command {
 
-	private InternalInterfacePostpJOGL intFrame;
+	private InternalInterface intFrame;
 	private Command cmd;
 
 	/**
@@ -47,7 +47,7 @@ public class SetRelasedMouseCommand implements Command {
 	 * @param parent The parent InternalInterface
 	 * @param cmd The command to be set when the mouse released
 	 */
-	public SetRelasedMouseCommand(InternalInterfacePostpJOGL parent, Command cmd) {
+	public SetRelasedMouseCommand(InternalInterface parent, Command cmd) {
 		this.intFrame = parent;
 		this.cmd = cmd;
 	}

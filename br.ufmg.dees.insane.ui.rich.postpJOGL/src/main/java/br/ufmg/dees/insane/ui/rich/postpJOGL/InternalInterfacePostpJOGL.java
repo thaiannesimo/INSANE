@@ -72,7 +72,9 @@ import br.ufmg.dees.insane.parser.ParserHalfEdge;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.NodalContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationMouseCommand;
 
 /**
  * @author Samuel Penna, Roque Pitangueira
@@ -94,7 +96,10 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private InternalInterfacePostpJOGL intFrame = this;
 	private NumberFormat numberFormat;
 
+	private final Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
+	
 	private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
+	private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
 
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
@@ -288,9 +293,12 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		this.setInitialInterface();
 
 		((IViewJOGL) this.view).getControllerJOGL().init();
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+		//((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+		//((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 
+		
+		((IViewJOGL) this.view).getViewStateJOGL().setLimits(50, 50, 100);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(50, 50, 100);
 	}
 
 	/**
@@ -329,9 +337,10 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		this.stepLabels = getStepLabels();
 
 		((IViewJOGL) this.view).getControllerJOGL().init();
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
-
+		//((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+		//((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+		((IViewJOGL) this.view).getViewStateJOGL().setLimits(50, 50, 100);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(50, 50, 100);
 	}
 
 	/**
@@ -475,7 +484,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		menuResults.add(itemNodalPlotContours);
 		itemNodalPlotContours.setMnemonic(KeyEvent.VK_L);
-		// itemNodalPlotContours.setCommand(nodalPlotContoursCmd);
+		itemNodalPlotContours.setCommand(nodalPlotContoursCmd);
 		itemNodalPlotContours.removeListeners();
 		itemNodalPlotContours.addActionListener(this);
 
@@ -859,7 +868,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		resultsToolBar.add(nodalResultsButton);
 		setDimensionButtons(nodalResultsButton);
 		nodalResultsButton.setToolTipText("Nodal Results");
-		// nodalResultsButton.setCommand(nodalPlotContoursCmd);
+		nodalResultsButton.setCommand(nodalPlotContoursCmd);
 		nodalResultsButton.removeListeners();
 		nodalResultsButton.addActionListener(this);
 
@@ -1191,7 +1200,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
-		// rotationButton.setCommand(setRotationMouseCmd);
+		rotationButton.setCommand(setRotationMouseCmd);
 		rotationButton.removeListeners();
 		rotationButton.addActionListener(this);
 

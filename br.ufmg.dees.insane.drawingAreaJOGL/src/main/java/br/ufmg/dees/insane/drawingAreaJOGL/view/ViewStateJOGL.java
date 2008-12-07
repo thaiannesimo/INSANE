@@ -70,9 +70,12 @@ public class ViewStateJOGL implements Serializable {
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 
 	private boolean isTranslating;
+	private boolean isRotating;
 	private double movX;
 	private double movY;
 	private double movZ;
+	private double rotX;
+	private double rotY;
 	
 	// the model file path
 	private transient String path = new String();
@@ -119,6 +122,8 @@ public class ViewStateJOGL implements Serializable {
 	private Color gridColor = Color.darkGray;
 	private Color boundaryColor = gridColor;
 
+	private boolean isInAction = false;
+	
 	/**
 	 * The constructor default.
 	 */
@@ -805,6 +810,70 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setMovZ(double movZ) {
 		this.movZ = movZ;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isRotating the boolean.
+	 */
+	public boolean isRotating() {
+		return isRotating;
+	}
+
+	/**
+	 * Set the boolean to isRotating.
+	 * @param isRotating the isRotating to set
+	 */
+	public void setRotating(boolean isRotating) {
+		this.isRotating = isRotating;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the rotX the double.
+	 */
+	public double getRotX() {
+		return rotX;
+	}
+
+	/**
+	 * Set the double to rotX.
+	 * @param rotX the rotX to set
+	 */
+	public void setRotX(double rotX) {
+		this.rotX = rotX;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the rotY the double.
+	 */
+	public double getRotY() {
+		return rotY;
+	}
+
+	/**
+	 * Set the double to rotY.
+	 * @param rotY the rotY to set
+	 */
+	public void setRotY(double rotY) {
+		this.rotY = rotY;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isInAction the boolean.
+	 */
+	public boolean isInAction() {
+		return isInAction;
+	}
+
+	/**
+	 * Set the boolean to isInAction.
+	 * @param isInAction the isInAction to set
+	 */
+	public void setInAction(boolean isInAction) {
+		this.isInAction = isInAction;
 	}
 
 }

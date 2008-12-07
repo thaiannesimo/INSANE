@@ -39,7 +39,7 @@ public class PostpFile implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private PostpModel model;
-	private PostpViewState viewState;
+	private PostpJOGLViewState viewState;
 
 	/**
 	 * The class constructor.
@@ -50,14 +50,14 @@ public class PostpFile implements Serializable {
 	/**
 	 * @return the viewState
 	 */
-	public PostpViewState getViewState() {
+	public PostpJOGLViewState getViewState() {
 		return viewState;
 	}
 
 	/**
 	 * @param viewState the viewState to set
 	 */
-	public void setViewState(PostpViewState viewState) {
+	public void setViewState(PostpJOGLViewState viewState) {
 		this.viewState = viewState;
 	}
 

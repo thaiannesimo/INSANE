@@ -43,7 +43,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -245,7 +244,7 @@ public class FacesComposer implements Composable {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		Draw draw;
 		int index;
-		if (((PostpViewState) view.getViewState()).getFaceVisualizable().isSelectable()) {
+		if (((PostpJOGLViewState) view.getViewStateJOGL()).getFaceVisualizable().isSelectable()) {
 			ListIterator<Draw> fcs = facesDraw.listIterator();
 			while (fcs.hasNext()) {
 				draw = fcs.next();

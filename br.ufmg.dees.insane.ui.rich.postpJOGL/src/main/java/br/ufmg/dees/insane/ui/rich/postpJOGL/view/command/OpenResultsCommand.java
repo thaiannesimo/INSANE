@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
@@ -109,7 +110,7 @@ public class OpenResultsCommand implements Command {
 				intFrame.setPostpModel(postpModel);
 				intFrame.setModel(postpModel.getStepList().get(0));
 				intFrame.setTitle(postpModel.getLabel());
-				intFrame.getView().setViewState(file.getViewState());
+				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				owner.addInternalFrame(intFrame);
 				intFrame.toFront();
 				((PostpJOGLView) intFrame.getView()).getControllerJOGL().fit();

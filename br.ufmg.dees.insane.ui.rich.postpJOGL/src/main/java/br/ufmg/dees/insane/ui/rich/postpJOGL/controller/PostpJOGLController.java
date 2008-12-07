@@ -71,7 +71,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	// private RestraintsStateComposer restraintsStateComposer;
 	private FacesComposer facesComposer;
 	// private FacesStateComposer facesStateComposer;
-	// private ContoursNodalResultsComposer contoursNodalResultsComposer;
+	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	// private ContoursElementResultsComposer contoursElementResultsComposer;
 	// private DiagramsComposer diagramsComposer;
 	// private NodalLoadsComposer nodalLoadsComposer;
@@ -129,9 +129,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		facesComposer = new FacesComposer(this.view, this.modelFemMesh);
 		this.addComposer(facesComposer);
 		//
-		// contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view,
-		// this.modelFemMesh);
-		// this.addComposer(contoursNodalResultsComposer);
+		contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view, this.modelFemMesh);
+		this.addComposer(contoursNodalResultsComposer);
 		//
 		// contoursElementResultsComposer = new ContoursElementResultsComposer(this.view,
 		// this.modelFemMesh, this.modelDegenerationMesh);
@@ -215,7 +214,7 @@ public class PostpJOGLController extends ControllerJOGL {
 			}
 		}
 
-	} 
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -242,6 +241,71 @@ public class PostpJOGLController extends ControllerJOGL {
 			float zMov = (float) this.view.getViewStateJOGL().getMovZ();
 			gl.glTranslatef(xMov, yMov, zMov);
 		}
+
+		if (this.view.getViewStateJOGL().isRotating()) {
+			this.view.getViewStateJOGL().setRotating(false);
+			float xRot = (float) this.view.getViewStateJOGL().getRotX();
+			float yRot = (float) this.view.getViewStateJOGL().getRotY();
+			// float zRot = (float) this.view.getViewStateJOGL().getRotZ();
+			// gl.glTranslatef(xMov, yMov, zMov);
+			gl.glRotatef(20 * xRot, 1, 0, 0);
+			gl.glRotatef(20 * yRot, 0, 1, 0);
+		}
+
+//		gl.glPointSize(5);
+//		gl.glBegin(GL.GL_POINTS);
+//		gl.glColor3f(1.0f, 1.0f, 1.0f);
+//		gl.glVertex3d(0.0, 0.0, 0.0);
+//		gl.glEnd();
+//		gl.glFlush();
+//
+		// gl.glLineWidth(2.0f);
+		// gl.glBegin(GL.GL_LINES);
+		// gl.glColor3f(0.0f, 1.0f, 0.0f);
+		// gl.glVertex3d(0.0, 0.0, 0.0);
+		// gl.glVertex3d(0.0, 100.0, 0.0);
+		// gl.glEnd();
+		// gl.glFlush();
+		//		 
+		// gl.glBegin(GL.GL_LINES);
+		// gl.glColor3f(0.0f, 1.0f, 0.0f);
+		// gl.glVertex3d(0.0, 0.0, 0.0);
+		// gl.glVertex3d(100.0, 0.0, 0.0);
+		// gl.glEnd();
+		// gl.glFlush();
+//
+		// gl.glBegin(GL.GL_POINTS);
+		// gl.glColor3f(1.0f, 0.0f, 0.0f);
+		// gl.glVertex3d(-10.0, -10.0, 0.0);
+		// gl.glEnd();
+		// gl.glFlush();
+		//		 
+		// gl.glBegin(GL.GL_POINTS);
+		// gl.glColor3f(1.0f, 0.0f, 0.0f);
+		// gl.glVertex3d(10.0, -10.0, 0.0);
+		// gl.glEnd();
+		// gl.glFlush();
+		//		 
+		// gl.glBegin(GL.GL_POINTS);
+		// gl.glColor3f(1.0f, 0.0f, 0.0f);
+		// gl.glVertex3d(10.0, 10.0, 0.0);
+		// gl.glEnd();
+		// gl.glFlush();
+		//		 
+		// gl.glBegin(GL.GL_POINTS);
+		// gl.glColor3f(1.0f, 0.0f, 0.0f);
+		// gl.glVertex3d(-10.0, 10.0, 0.0);
+		// gl.glEnd();
+		// gl.glFlush();
+//
+//		gl.glBegin(GL.GL_POLYGON);
+//		gl.glColor3f(1.0f, 1.0f, 0.0f);
+//		gl.glVertex3d(10.0, 10.0, 0.0);
+//		gl.glVertex3d(20.0, 10.0, 0.0);
+//		gl.glVertex3d(20.0, 20.0, 0.0);
+//		gl.glVertex3d(10.0, 20.0, 0.0);
+//		gl.glEnd();
+//		gl.glFlush();
 
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
@@ -276,13 +340,13 @@ public class PostpJOGLController extends ControllerJOGL {
 		// gl.glRotatef(20, 0, 0, 1);
 		// gl.glRotatef(45, 1, 0, 1);
 		// gl.glRotatef(20, 0, 1, 1);
-		//			    
+		//					    
 		// gl.glBegin(GL.GL_LINE);
 		// gl.glColor3f(0.0f, 1.0f, 0.0f);
 		// gl.glVertex3d(0.0, 0.0, 0.0);
 		// gl.glVertex3d(0.0, 10.0, 0.0);
 		// gl.glEnd();
-		//				
+		//						
 		// gl.glBegin(GL.GL_LINE);
 		// gl.glColor3f(0.0f, 1.0f, 0.0f);
 		// gl.glVertex3d(0.0, 0.0, 0.0);
@@ -295,7 +359,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
-		
+
 	}
 
 	/** {@inheritDoc} */

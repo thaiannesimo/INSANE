@@ -31,6 +31,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -753,6 +754,100 @@ public class HalfEdgeDataStructure implements Serializable {
 		return resume;
 	}
 
+	/**
+	 * Returns the half edges that will be form the face.
+	 * @param edgeList a list of face's edges.
+	 * @return heList
+	 */
+	public LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList) {
+		// Step 1: put in order the edgeList.
+		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+
+		Vertex vLast = edgeList.get(0).getVStart();
+		vertexList.add(vLast);
+
+		int maxLoop = edgeList.size();
+		for (int i = 0; i < maxLoop; i++) {
+			for (int j = 0; j < edgeList.size(); j++) {
+				Edge ed = edgeList.get(j);
+
+				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
+					if (ed.getVStart().equals(vLast)) {
+						vLast = ed.getVEnd();
+					} else {
+						vLast = ed.getVStart();
+					}
+					if (!edgeSortedList.contains(ed)) {
+						edgeSortedList.add(ed);
+					}
+					if (!vertexList.contains(vLast)) {
+						vertexList.add(vLast);
+					}
+				}
+			}
+			if (edgeSortedList.size() == edgeList.size()) {
+				maxLoop = i + 1;
+			}
+		}
+
+		if (vertexList.size() < edgeList.size() + 1) {
+			vertexList.add(vertexList.get(0));
+		}
+
+		// Step 2: make the half-edge list.
+		HalfEdge heL, heR;
+		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
+		Vertex vI, vF;
+		Edge edge;
+		Vertex v1, v2, v3;
+		double deter;
+
+		v1 = vertexList.get(0);
+		v2 = vertexList.get(1);
+		v3 = vertexList.get(2);
+
+		deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
+
+		for (int i = 0; i < vertexList.size() - 1; i++) {
+			vI = vertexList.get(i);
+			vF = vertexList.get(i + 1);
+			for (int j = 0; j < edgeSortedList.size(); j++) {
+				edge = edgeSortedList.get(j);
+				heL = edge.getLeftHalfEdge();
+				heR = edge.getRightHalfEdge();
+
+				if (edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI)) {
+					if (deter >= 0) {
+						if (heL.getVertex().equals(vI)) {
+							heListTemp.add(heL);
+						} else {
+							heListTemp.add(heR);
+						}
+					} else {
+						if (heL.getVertex().equals(vI)) {
+							heListTemp.add(heR);
+						} else {
+							heListTemp.add(heL);
+						}
+					}
+				}
+			} // end for j
+		} // end for i
+
+		if (deter >= 0) {
+			heList = heListTemp;
+		} else {
+			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
+			while (itr.hasNext()) {
+				heList.add(itr.next());
+			}
+		}
+		return heList;
+	}
+	
+	
 	/**
 	 * @return the tolerance
 	 */
