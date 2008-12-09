@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Polygon;

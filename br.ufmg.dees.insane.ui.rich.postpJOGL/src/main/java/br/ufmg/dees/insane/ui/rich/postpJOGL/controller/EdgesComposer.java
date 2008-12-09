@@ -138,14 +138,12 @@ public class EdgesComposer implements Composable {
 
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
-
 	}
 
 	/** {@inheritDoc} */
 
 	public void selectAll() {
 		// TODO Auto-generated method stub
-
 	}
 
 	/** {@inheritDoc} */

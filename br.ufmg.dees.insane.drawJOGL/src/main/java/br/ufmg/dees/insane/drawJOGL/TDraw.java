@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Polygon;
@@ -37,7 +36,6 @@ import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**

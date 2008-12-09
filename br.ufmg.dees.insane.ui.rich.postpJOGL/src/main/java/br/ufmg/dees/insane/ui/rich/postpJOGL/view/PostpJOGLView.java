@@ -49,6 +49,7 @@ public class PostpJOGLView extends IViewJOGL {
 
 		GLCapabilities caps = new GLCapabilities();
 		caps.setDoubleBuffered(true);
+		caps.setPbufferFloatingPointBuffers(true);
 		caps.setHardwareAccelerated(true);
 		caps.setPbufferFloatingPointBuffers(true);
 

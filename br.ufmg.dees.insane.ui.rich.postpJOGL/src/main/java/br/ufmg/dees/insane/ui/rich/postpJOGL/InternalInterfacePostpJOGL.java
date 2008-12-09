@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -73,7 +74,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.NodalContourSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationMouseCommand;
 
 /**

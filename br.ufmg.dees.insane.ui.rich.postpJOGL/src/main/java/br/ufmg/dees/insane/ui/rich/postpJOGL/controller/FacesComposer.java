@@ -104,7 +104,7 @@ public class FacesComposer implements Composable {
 			Face face = faces.get(k);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
-				FaceDraw draw = new FaceDraw(verticesList);
+				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				this.facesDraw.add(draw);
 			}
 		}
@@ -120,13 +120,13 @@ public class FacesComposer implements Composable {
 			Face face = faces.get(k);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
 				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
-				FaceDraw draw = new FaceDraw(verticesList);
+				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				this.facesDraw.add(draw);
 			}
 		}
 	}
 
-	/**{@inheritDoc}*/
+	/** {@inheritDoc} */
 	public void display(GLAutoDrawable gl) {
 		if (meshVisualizable.isMeshOnOff()) {
 			facesDraw(gl);
@@ -138,7 +138,7 @@ public class FacesComposer implements Composable {
 	 * @param gl the jogl drawable.
 	 */
 	private synchronized void facesDraw(GLAutoDrawable gl) {
-		//Draw draw;
+		// Draw draw;
 		// Drawing the faces
 		ArrayList<Face> selectedFaces = new ArrayList<Face>();
 		ArrayList<Draw> selectedFacesDraw = new ArrayList<Draw>();
@@ -192,7 +192,8 @@ public class FacesComposer implements Composable {
 		// if (faceVisualizable.isLabelOn()) {
 		// Face face = faces.get(k);
 		// StringDraw label = new StringDraw();
-		// Point locT = this.view.getDrawingAreaJOGL().getViewPoint(center(face)[0],
+		// Point locT =
+		// this.view.getDrawingAreaJOGL().getViewPoint(center(face)[0],
 		// center(face)[1]);
 		// label.setString(face.getId());
 		// label.setCentre(locT);
@@ -209,7 +210,8 @@ public class FacesComposer implements Composable {
 	}
 
 	/**
-	 * The method return the center's coordinates of the face passed as parameter.
+	 * The method return the center's coordinates of the face passed as
+	 * parameter.
 	 * @param f the face.
 	 * @return the coordinates.
 	 */
@@ -327,17 +329,17 @@ public class FacesComposer implements Composable {
 		this.selectedFaces = selectedFaces;
 	}
 
-	/**{@inheritDoc}*/
+	/** {@inheritDoc} */
 	public boolean isOn() {
 		return false;
 	}
 
-	/**{@inheritDoc}*/
+	/** {@inheritDoc} */
 	public void setIsOn(boolean arg0) {
 
 	}
-	
-	/**{@inheritDoc}*/
+
+	/** {@inheritDoc} */
 	public void unSelectAll() {
 
 	}

@@ -696,7 +696,7 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	protected java.awt.geom.Rectangle2D.Double findMinMax() {
+	public java.awt.geom.Rectangle2D.Double findMinMax() {
 		// TODO Auto-generated method stub
 		return null;
 	}

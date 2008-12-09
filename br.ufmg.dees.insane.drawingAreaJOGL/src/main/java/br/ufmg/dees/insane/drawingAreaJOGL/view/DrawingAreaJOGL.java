@@ -70,6 +70,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private Command mouseWheelMovedCmd;
 
 	private boolean repainting = false;
+	private boolean centralized = true;
+	private boolean isLimitsReset = false;
+	private boolean first = true;
 
 	private Shape shp;
 
@@ -327,8 +330,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
-		Point mouse = new Point(e.getX(), e.getY());
-		this.setViewPoint(mouse);
+		//Point p = new Point(e.getX(), e.getY());
+		//System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
 
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
@@ -793,8 +796,37 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		//transform.setView(this.getBounds());
-		//GL gl = dr.getGL();
-		//gl.glOrtho(xMin, xMax, yMin, yMax, zMin, zMax);
+		GL gl = dr.getGL();
+
+		if (isLimitsReset) {
+			if (this.getBounds().width <= this.getBounds().height) {
+				double xmn = this.xMin;
+				double xmx = this.xMax;
+				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			} else {
+				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+				double ymn = this.yMin;
+				double ymx = this.yMax;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			}
+		} else {
+
+		}
+
+		if (this.view.getViewStateJOGL().isTranslating()) {
+			this.view.getViewStateJOGL().setTranslating(false);
+			float xMov = (float) this.view.getViewStateJOGL().getMovX();
+			float yMov = (float) this.view.getViewStateJOGL().getMovY();
+			float zMov = (float) this.view.getViewStateJOGL().getMovZ();
+			gl.glTranslatef(xMov, yMov, zMov);
+		}
 
 		this.view.getControllerJOGL().display(dr);
 	}
@@ -878,7 +910,38 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-		gl.glClearColor(0, 0, 0, 0);
+
+		if (first) {
+			first = false;
+			gl.glClearColor(0, 0, 0, 0);
+			gl.glMatrixMode(GL.GL_PROJECTION);
+			gl.glLoadIdentity();
+			gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
+			if (this.getBounds().width <= this.getBounds().height) {
+				double xmn = this.xMin;
+				double xmx = this.xMax;
+				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			} else {
+				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+				double ymn = this.yMin;
+				double ymx = this.yMax;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			}
+		}
+
+	}
+
+	/** {@inheritDoc} */
+	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
+		GL gl = dr.getGL();
+		this.centralized = true;
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
@@ -901,9 +964,32 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
-	/** {@inheritDoc} */
-	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
+	/**
+	 * @return true or false.
+	 */
+	public boolean isCentralized() {
+		return centralized;
+	}
 
+	/**
+	 * @param centralized sets true or false.
+	 */
+	public void setCentralized(boolean centralized) {
+		this.centralized = centralized;
+	}
+
+	/**
+	 * @return true or false.
+	 */
+	public boolean isLimitsReset() {
+		return isLimitsReset;
+	}
+
+	/**
+	 * @param isLimitsReset sets true or false.
+	 */
+	public void setLimitsReset(boolean isLimitsReset) {
+		this.isLimitsReset = isLimitsReset;
 	}
 
 } // End of the Class

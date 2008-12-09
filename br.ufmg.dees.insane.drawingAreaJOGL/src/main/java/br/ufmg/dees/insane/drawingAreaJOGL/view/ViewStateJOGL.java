@@ -72,13 +72,15 @@ public class ViewStateJOGL implements Serializable {
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 
-	private boolean isTranslating;
-	private boolean isRotating;
+	private boolean isTranslating = false;
+	private boolean isRotating = false;
+	private boolean isSpinning = false;
 	private double movX;
 	private double movY;
 	private double movZ;
 	private double rotX;
 	private double rotY;
+	private double spinZ;
 	
 	// the model file path
 	private transient String path = new String();
@@ -93,7 +95,7 @@ public class ViewStateJOGL implements Serializable {
 	private double vz = 0;
 	private double vwidth = 10;
 	private double vheight = 10;
-	private double vdepth = 10;
+	private double vdepth = 1000;
 	private double[] limits = new double[6];
 	private boolean limitsHasChanged = false;
 
@@ -823,112 +825,98 @@ public class ViewStateJOGL implements Serializable {
 	}
 
 	/**
-	 * Return the boolean.
-	 * @return the isRotating the boolean.
+	 * @return true or false.
 	 */
 	public boolean isRotating() {
 		return isRotating;
 	}
 
 	/**
-	 * Set the boolean to isRotating.
-	 * @param isRotating the isRotating to set
+	 * @param isRotating set rotating true or false.
 	 */
 	public void setRotating(boolean isRotating) {
 		this.isRotating = isRotating;
 	}
 
 	/**
-	 * Return the double.
-	 * @return the rotX the double.
+	 * @return rotX.
 	 */
 	public double getRotX() {
 		return rotX;
 	}
 
 	/**
-	 * Set the double to rotX.
-	 * @param rotX the rotX to set
+	 * @param rotX set rotation x.
 	 */
 	public void setRotX(double rotX) {
 		this.rotX = rotX;
 	}
 
 	/**
-	 * Return the double.
-	 * @return the rotY the double.
+	 * @return rotY.
 	 */
 	public double getRotY() {
 		return rotY;
 	}
 
 	/**
-	 * Set the double to rotY.
-	 * @param rotY the rotY to set
+	 * @param rotY set rotation y.
 	 */
 	public void setRotY(double rotY) {
 		this.rotY = rotY;
 	}
 
 	/**
-	 * Return the boolean.
-	 * @return the isInAction the boolean.
+	 * @return true or false.
+	 */
+	public boolean isSpining() {
+		return isSpinning;
+	}
+
+	/**
+	 * @param isSpinning set rotating true or false.
+	 */
+	public void setSpinning(boolean isSpinning) {
+		this.isSpinning = isSpinning;
+	}
+
+	/**
+	 * @return spinZ.
+	 */
+	public double getSpinZ() {
+		return spinZ;
+	}
+
+	/**
+	 * @param spinZ set spinning z.
+	 */
+	public void setSpinZ(double spinZ) {
+		this.spinZ = spinZ;
+	}
+
+	/**
+	 * @return true or false.
 	 */
 	public boolean isInAction() {
 		return isInAction;
 	}
 
 	/**
-	 * Set the boolean to isInAction.
-	 * @param isInAction the isInAction to set
+	 * @param isInAction set true or false.
 	 */
 	public void setInAction(boolean isInAction) {
 		this.isInAction = isInAction;
 	}
 
 	/**
-	 * Return the GeometricTransformation.
-	 * @return the geoTransform the GeometricTransformation.
-	 */
-	public GeometricTransformation getGeoTransform() {
-		return geoTransform;
-	}
-
-	/**
-	 * Set the GeometricTransformation to geoTransform.
-	 * @param geoTransform the geoTransform to set
-	 */
-	public void setGeoTransform(GeometricTransformation geoTransform) {
-		this.geoTransform = geoTransform;
-	}
-
-	/**
-	 * Return the Projection.
-	 * @return the projection the Projection.
-	 */
-	public Projection getProjection() {
-		return projection;
-	}
-
-	/**
-	 * Set the Projection to projection.
-	 * @param projection the projection to set
-	 */
-	public void setProjection(Projection projection) {
-		this.projection = projection;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the angleStep the double.
+	 * @return the angle increment.
 	 */
 	public double getAngleStep() {
 		return angleStep;
 	}
 
 	/**
-	 * Set the double to angleStep.
-	 * @param angleStep the angleStep to set
+	 * @param angleStep set the angle increment.
 	 */
 	public void setAngleStep(double angleStep) {
 		this.angleStep = angleStep;
