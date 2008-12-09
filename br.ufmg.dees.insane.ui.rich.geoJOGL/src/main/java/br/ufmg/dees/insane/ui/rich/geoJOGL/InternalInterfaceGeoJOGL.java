@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawCircleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawFaceCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawMultilineCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawQuadCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
@@ -102,6 +103,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	//draw multiline
 	private static CmdButton drawMultilineCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
 	private Command addCmdM = new DrawMultilineCommand(this);
+
+	//draw quadratic curve
+	private static CmdButton drawQuadCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
+	private Command addCmdQ = new DrawQuadCommand(this);
 	
 	//draw arc
 	private static CmdButton drawArcCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
@@ -199,6 +204,15 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		drawMultilineCommand.setCommand(addCmdM);
 		drawMultilineCommand.removeListeners();
 		drawMultilineCommand.addActionListener(this);
+
+		//Draw Quadratic Curve
+		northToolBar.add(drawQuadCommand);
+		setDimensionButtons(drawQuadCommand);
+		drawQuadCommand.setToolTipText("Draw Quadratic Curve");
+		drawQuadCommand.setCommand(addCmdQ);
+		drawQuadCommand.removeListeners();
+		drawQuadCommand.addActionListener(this);
+		drawQuadCommand.setEnabled(false);
 		
 		//Draw Arc
 		northToolBar.add(drawArcCommand);

@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * This class composes a face.
@@ -113,11 +114,14 @@ public class FacesComposer implements Composable {
 							}
 							Vertex vertex2 = new Vertex("", auxCurve.getEnd());
 							vList.add(vertex2);
+						} else if (shapeCurve instanceof QuadraticCurve) {
+							QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
+							
 						} // end of "if / else if"
 					} // end of "for iii"
 				} // end of "for ii"
 				
-				FaceDraw fD = new FaceDraw(vList, this.view,fList.get(i));
+				FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 				facesList.add(fD);
 				
 			} // end of "for i"
@@ -204,6 +208,7 @@ public class FacesComposer implements Composable {
 		this.dataStructure = dataStructure;
 	}
 
+	/** {@inheritDoc} */
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 		

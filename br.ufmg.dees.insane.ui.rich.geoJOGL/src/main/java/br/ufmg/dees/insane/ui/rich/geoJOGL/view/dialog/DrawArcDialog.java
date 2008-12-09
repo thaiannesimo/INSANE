@@ -33,6 +33,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -49,8 +51,10 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
@@ -60,7 +64,7 @@ import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A dialog to draw an arc ---> CENTER - START - END <br>
+ * A dialog to draw an arc ---> CENTER - START - END. <br>
  * @author Vilela, Carlos Henrique Belém
  * @since 03 dez 2008
  */
@@ -99,8 +103,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	private JButton okButton;
 	private JButton closeButton;
 	
-	// check box
+	// check boxes
 	private JCheckBox closePolyCheckBox;
+	private JCheckBox makeFaceCheckBox;
 
 	// radio buttons
 	private JRadioButton existingVStartRadioButton;
@@ -128,6 +133,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	private String vCenterID;
 	private IPoint3d vCenterCoords;
 	private Vertex vCenter;
+	
+	private boolean verify;
 
 	/**
 	 * The Constructor method for this class.
@@ -470,9 +477,17 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					vCenter = dataStructure.getVertex(vCenterCoords);
 				}
 
-				create();
-				clearAll();
-				repaintAll();
+				verify();
+				if (verify) {
+					create();
+					clearAll();
+					repaintAll();
+				} else {
+					dataStructure.removeVertexList(vStart);
+					dataStructure.removeVertexList(vEnd);
+					dataStructure.removeVertexList(vCenter);
+				}
+				
 			}
 		});
 
@@ -496,6 +511,25 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		closePolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closePolyCheckBox);
 		closePolyCheckBox.setBounds(10, 180, 250, 25);
+		closePolyCheckBox.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (closePolyCheckBox.isSelected()) {
+					makeFaceCheckBox.setEnabled(true);
+				}
+				if (!closePolyCheckBox.isSelected()) {
+					makeFaceCheckBox.setSelected(false);
+					makeFaceCheckBox.setEnabled(false);
+				}
+			}
+		});
+
+		// "make face?" check box
+		makeFaceCheckBox = new JCheckBox();
+		makeFaceCheckBox.setText("Fill polygon (make face)");
+		makeFaceCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(makeFaceCheckBox);
+		makeFaceCheckBox.setBounds(295, 180, 250, 25);
 		
 		// use existing vertex 1 radio button
 		existingVStartRadioButton = new JRadioButton();
@@ -681,11 +715,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		labelVCenterID.setEnabled(true);
 		fieldVCenterID.setEnabled(true);
 		
-		// initial: "close polygon" not selected
+		// initial: "close polygon" not selected and "make face" disabled
 		closePolyCheckBox.setSelected(false);
+		makeFaceCheckBox.setSelected(false);
+		makeFaceCheckBox.setEnabled(false);
 		
 		JOptionPane.showMessageDialog(intFrame, "The distance between the center and the "
-				+ "start and end vertices must be equal! Otherwise, use either the methods "
+				+ "start and end vertices must be equal!\nOtherwise, use either the methods "
 				+ "'Draw Cubic Arc' or 'Draw Quadratic Arc'.", "Important", 1);
 		
 	} // end of initComponents
@@ -728,7 +764,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			}			
 		}
 		
-		if (closePolyCheckBox.isSelected()) {
+		if (makeFaceCheckBox.isSelected()) {
+			makeFace();
+		} else if (closePolyCheckBox.isSelected()) {
 			closePoly();
 		}
 	}
@@ -778,6 +816,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		vStart = null;
 		vEnd = null;
 		vCenter = null;
+		verify = false;
 	}
 	
 	/**
@@ -796,6 +835,59 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		} else {
 			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+		}
+	}
+	
+	/**
+	 * Makes a face using the circular region.
+	 */
+	private void makeFace() {
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(vStart, vCenter);
+		opME.addEdge(vEnd, vCenter);
+		if (opME.getMessage() != null) {
+			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+		}
+		
+		ArrayList<Edge> eList = new ArrayList<Edge>();
+		int i = dataStructure.getEdgesList().size();
+		eList.add(dataStructure.getEdgesList().get(i - 1));
+		eList.add(dataStructure.getEdgesList().get(i - 2));
+		eList.add(dataStructure.getEdgesList().get(i - 3));
+		
+		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+		heList = dataStructure.getHalfEdgesToFace(eList);
+		
+		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+		opMF.addFace(heList);
+		if (opMF.getMessage() == null) {
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+		} else {
+			JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+		}
+		
+	}
+	
+	/**
+	 * Verifies if the distances between the pairs [center-start] and [center-end] are equals.
+	 * If not, it shows a message to the user reporting this.
+	 */
+	private void verify() {
+		double distCS = vCenterCoords.distance(vStartCoords);
+		double distCE = vCenterCoords.distance(vEndCoords);
+		if (distCS == distCE) {
+			verify = true;			
+		} else {
+			JOptionPane.showMessageDialog(intFrame, "Distance CENTER-START = " + distCS + "\n" + "Distance CENTER-END = " + distCE 
+					+ "\n\n" + "The distances between the pairs [center-start]\nand [center-end] are different!", "Ooops...", 2);
+			JOptionPane.showConfirmDialog(intFrame, "Do you want to create an edge using these vertices anyway?");
 		}
 	}
 

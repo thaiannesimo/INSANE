@@ -32,6 +32,8 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -44,9 +46,12 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
@@ -76,7 +81,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	// buttons
 	private JButton addVertexButton;
 	private JButton closePolyButton;
-	private JButton okButton;
+	private JButton makeFaceButton;
+	private JButton closeButton;
 	
 	// panel
 	private JPanel panel;
@@ -89,6 +95,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	private IPoint3d coordsFirst;
 	private Vertex vertex;
 	private int counter;
+	private ArrayList<Edge> eList = new ArrayList<Edge>();
 	
 	/**
 	 * The Constructor method for this class.
@@ -116,7 +123,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(170, 250);
+		Dimension dim = new Dimension(170, 280);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -133,7 +140,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		panel = new JPanel();
 		panel.setLayout(null);
 		panel.setBorder(BorderFactory.createTitledBorder(null, "Vertex Coordinates", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(5, 5, 148, 210);
+		panel.setBounds(5, 5, 148, 240);
 		getContentPane().add(panel);
 		
 		// labels
@@ -234,6 +241,10 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 					makeEdges();
 				}
 				
+				if (counter > 2) {
+					closePolyButton.setEnabled(true);
+				}
+				
 			}
 		});
 
@@ -249,16 +260,45 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				Vertex v1 = dataStructure.getVertex(coordsFirst);
 				Vertex v2 = dataStructure.getVerticesList().getLast();
 				closePoly(v1, v2);
+				counter = 0;
+				addVertexButton.setEnabled(false);
+				closePolyButton.setEnabled(false);
+				makeFaceButton.setEnabled(true);
 			}
 		});
+		closePolyButton.setEnabled(false);
 		
-		// ok button
-		okButton = new JButton();
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(okButton);
-		okButton.setBounds(25, 175, 100, 25);
-		okButton.addActionListener(new ActionListener() {
+		// make face button
+		makeFaceButton = new JButton();
+		makeFaceButton.setText("Make Face");
+		makeFaceButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(makeFaceButton);
+		makeFaceButton.setBounds(25, 175, 100, 25);
+		makeFaceButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				ArrayList<Edge> eList = new ArrayList<Edge>();
+				int size = dataStructure.getEdgesList().size();
+				for (int i = 1; i < (counter + 2); i++) {
+					eList.add(dataStructure.getEdgesList().get(size - i));					
+				}
+
+				makeFace(eList);
+				counter = 0;
+				eList = null;
+				addVertexButton.setEnabled(true);
+				makeFaceButton.setEnabled(false);
+			}
+		});
+		makeFaceButton.setEnabled(false);
+		
+		// cancel button
+		closeButton = new JButton();
+		closeButton.setText("Close");
+		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(closeButton);
+		closeButton.setBounds(25, 205, 100, 25);
+		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 				close();
@@ -290,10 +330,12 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		int size = dataStructure.getVerticesList().size();
 		Vertex v1 = dataStructure.getVerticesList().get(size - 1);
 		Vertex v2 = dataStructure.getVerticesList().get(size - 2);
-		
+
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(v1, v2);
+//			eList.add(dataStructure.getEdgesList().getLast());
+			
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
@@ -316,6 +358,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(v1, v2);
+//			eList.add(dataStructure.getEdgesList().getLast());
+			
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
@@ -327,6 +371,35 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
 		}
+	}
+	
+	/**
+	 * Makes a face using the created edges.
+	 * @param eList the list of edges
+	 */
+	private void makeFace(ArrayList<Edge> eList) {
+		if (eList.size() > 2) {
+			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+			heList = dataStructure.getHalfEdgesToFace(eList);
+			
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addFace(heList);
+			if (opMF.getMessage() == null) {
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+			} else {
+				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			}
+		} else {
+			JOptionPane.showMessageDialog(intFrame, "There must be at least 3 edges to compose a face!", "Ooops...", 1);
+		}
+		
 	}
 
 } // end

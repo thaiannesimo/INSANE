@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 
 import java.awt.Point;
+import java.awt.geom.QuadCurve2D;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * This class composes an edge.
@@ -113,6 +115,24 @@ public class EdgesComposer implements Composable {
 //				IPoint3d coordE = auxCurve.getEnd();
 //				LineDraw lDe = new LineDraw(coordN, coordE);
 //				edgesList.add(lDe);
+			} else if (shapeCurve instanceof QuadraticCurve) {
+				QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
+//				IPoint3d pv1 = auxCurve.getPIni();
+//				IPoint3d pv2 = auxCurve.getPEnd();
+//				IPoint3d pctrl = auxCurve.getControlPoint();
+//				IPoint3d p12 = new IPoint3d(((pv2.getX() + pv1.getX()) / 2), ((pv2.getY() + pv1.getY()) / 2), ((pv2.getZ() + pv1.getZ()) / 2));
+//				IPoint3d pc = new IPoint3d(((p12.getX() + pctrl.getX()) / 2), ((p12.getY() + pctrl.getY()) / 2), ((p12.getZ() + pctrl.getZ()) / 2));
+
+				IPoint3d pStart = auxCurve.getPIni();
+				IPoint3d pEnd = auxCurve.getPEnd();
+				IPoint3d pControl = auxCurve.getControlPoint();
+				QuadCurve2D curve = new QuadCurve2D.Double(pStart.getX(), pStart.getY(), pControl.getX(),
+						pControl.getY(), pEnd.getX(), pEnd.getY());
+//				double ang = this.getAngle();
+//				double ang2 = Math.atan2(15, (this.getLength() / 2));
+//				double l = 15 / Math.sin(ang2);
+//				double x = pStart.getX() + l * Math.cos(ang + ang2);
+//				double y = pStart.getY() + l * Math.sin(ang + ang2);
 			}
 		}
 	}
