@@ -69,7 +69,7 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 	 * @param view the view.
 	 */
 	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-		//super(caps);
+		super(caps);
 		this.view = view;
 		this.addMouseListener(this);
 		this.addMouseMotionListener(this);

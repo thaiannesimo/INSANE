@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -32,6 +33,7 @@ import java.awt.Shape;
 
 import javax.media.opengl.GL;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -42,6 +44,7 @@ public class LineDraw extends Draw {
 
 	private IPoint3d pi;
 	private IPoint3d pf;
+	private float width = 1.0f;
 
 	/**
 	 * The constructor of this class.
@@ -51,60 +54,79 @@ public class LineDraw extends Draw {
 	public LineDraw(IPoint3d pi, IPoint3d pf) {
 		this.pi = pi;
 		this.pf = pf;
+		super.setColor(Color.RED);
+	}
+
+	/**
+	 * The constructor of this class.
+	 * @param pi the initial point.
+	 * @param pf the final point.
+	 * @param view the view.
+	 * @param represents the represents.
+	 */
+	public LineDraw(IPoint3d pi, IPoint3d pf, IViewJOGL view, Object represents) {
+		this.pi = pi;
+		this.pf = pf;
+		this.setView(view);
+		this.setRepresents(represents);
+		super.setColor(Color.RED);
 	}
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		gl.glPushMatrix();
 		gl.glBegin(GL.GL_LINES);
-		gl.glColor3f(1.0f, 0, 0);
+		float[] colors = new float[3];
+		this.getColor().getRGBColorComponents(colors);
+		gl.glColor3f(colors[0], colors[1], colors[2]);
+		gl.glLineWidth(this.width);
 		gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 		gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 		gl.glEnd();
 		gl.glFlush();
 		gl.glPopMatrix();
 	}
-	
+
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Point getLocation() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getOrientation() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Dimension getSize() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setSize(Dimension dim) {
 		// TODO Auto-generated method stub
@@ -140,6 +162,22 @@ public class LineDraw extends Draw {
 	 */
 	public void setPf(IPoint3d pf) {
 		this.pf = pf;
+	}
+
+	/**
+	 * Return the float.
+	 * @return the width the float.
+	 */
+	public float getWidth() {
+		return width;
+	}
+
+	/**
+	 * Set the float to width.
+	 * @param width the width to set
+	 */
+	public void setWidth(float width) {
+		this.width = width;
 	}
 
 }

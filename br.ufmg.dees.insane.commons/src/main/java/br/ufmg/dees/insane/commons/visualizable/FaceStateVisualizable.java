@@ -35,7 +35,6 @@ import java.util.ArrayList;
  * 
  * @author Samuel Penna, Roque Pitangueira & Fernandez, Luiz
  * @since October 2007
- * @version 03/10/2007 (RLF)
  */
 public class FaceStateVisualizable extends FaceVisualizable implements Visualizable, Serializable {
 
@@ -65,7 +64,6 @@ public class FaceStateVisualizable extends FaceVisualizable implements Visualiza
 		this.setIntensity(0.5f);
 		this.setSelectable(true);
 		this.setInvisibleList(new ArrayList<Object>());
-
 	}
 
 } // End Of This Class

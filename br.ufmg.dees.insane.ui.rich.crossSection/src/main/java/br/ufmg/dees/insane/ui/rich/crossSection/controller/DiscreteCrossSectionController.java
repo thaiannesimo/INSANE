@@ -288,7 +288,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	}
 
 	@Override
-	protected Double findMinMax() {
+	public Double findMinMax() {
 		// TODO Auto-generated method stub
 		return null;
 	}

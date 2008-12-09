@@ -185,7 +185,7 @@ public abstract class ControllerJOGL {
 	/**
 	 * @return The limits of the model
 	 */
-	protected abstract Rectangle2D.Double findMinMax();
+	public abstract Rectangle2D.Double findMinMax();
 
 	/**
 	 * Returns the list of a draw selected.

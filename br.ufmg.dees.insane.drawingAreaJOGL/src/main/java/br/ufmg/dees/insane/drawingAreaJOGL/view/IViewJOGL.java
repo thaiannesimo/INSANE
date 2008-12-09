@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 
 /**
- * @author Samuel Penna, Roque Pitangueira.
+ * @author Samuel Silva Penna.
  * @since October 2008.
  */
 public abstract class IViewJOGL extends IView {

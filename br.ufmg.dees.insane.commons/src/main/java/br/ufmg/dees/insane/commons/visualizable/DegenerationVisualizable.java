@@ -68,7 +68,7 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 	/** {@inheritDoc} */
 	
 	public void setDefault() {
-		color = Color.YELLOW;
+		color = Color.WHITE;
 		label = "";
 		labelColor = Color.RED;
 		labelFontType = "Arial";

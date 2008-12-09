@@ -29,6 +29,7 @@ import java.awt.Color;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.BoundaryVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
@@ -43,6 +44,8 @@ import br.ufmg.dees.insane.commons.visualizable.RestraintsStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 
 /**
  * A class representing the state of the view.
@@ -115,6 +118,11 @@ public class ViewStateJOGL implements Serializable {
 
 	private double boundaryLineWidth = 1.0;
 
+	// The current geometric transformation
+	private GeometricTransformation geoTransform;
+	private Projection projection = new Axonometric(0, 0);
+	private double angleStep = 5;
+	
 	// The view background color
 	private Color bgcolor = Color.WHITE;
 
@@ -124,11 +132,13 @@ public class ViewStateJOGL implements Serializable {
 
 	private boolean isInAction = false;
 	
+	
 	/**
 	 * The constructor default.
 	 */
 	public ViewStateJOGL() {
-
+		geoTransform = new GeometricTransformation();
+		geoTransform.addTransformation(projection);
 	}
 
 	/**
@@ -874,6 +884,54 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setInAction(boolean isInAction) {
 		this.isInAction = isInAction;
+	}
+
+	/**
+	 * Return the GeometricTransformation.
+	 * @return the geoTransform the GeometricTransformation.
+	 */
+	public GeometricTransformation getGeoTransform() {
+		return geoTransform;
+	}
+
+	/**
+	 * Set the GeometricTransformation to geoTransform.
+	 * @param geoTransform the geoTransform to set
+	 */
+	public void setGeoTransform(GeometricTransformation geoTransform) {
+		this.geoTransform = geoTransform;
+	}
+
+	/**
+	 * Return the Projection.
+	 * @return the projection the Projection.
+	 */
+	public Projection getProjection() {
+		return projection;
+	}
+
+	/**
+	 * Set the Projection to projection.
+	 * @param projection the projection to set
+	 */
+	public void setProjection(Projection projection) {
+		this.projection = projection;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the angleStep the double.
+	 */
+	public double getAngleStep() {
+		return angleStep;
+	}
+
+	/**
+	 * Set the double to angleStep.
+	 * @param angleStep the angleStep to set
+	 */
+	public void setAngleStep(double angleStep) {
+		this.angleStep = angleStep;
 	}
 
 }

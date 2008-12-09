@@ -852,7 +852,6 @@ public class PostpController extends Controller {
 	 * @return limits the draw's limits
 	 */
 	/** {@inheritDoc} */
-	/** {@inheritDoc} */
 	@Override
 	protected synchronized Rectangle2D.Double findMinMax() {
 		IMatrix m = new IMatrix(4, 4);

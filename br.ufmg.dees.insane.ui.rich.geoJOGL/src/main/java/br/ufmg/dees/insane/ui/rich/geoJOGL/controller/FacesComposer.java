@@ -117,7 +117,7 @@ public class FacesComposer implements Composable {
 					} // end of "for iii"
 				} // end of "for ii"
 				
-				FaceDraw fD = new FaceDraw(vList);
+				FaceDraw fD = new FaceDraw(vList, this.view,fList.get(i));
 				facesList.add(fD);
 				
 			} // end of "for i"

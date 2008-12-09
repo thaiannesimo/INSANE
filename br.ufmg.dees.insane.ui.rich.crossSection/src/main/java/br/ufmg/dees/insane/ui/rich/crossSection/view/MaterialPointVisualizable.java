@@ -44,8 +44,7 @@ public class MaterialPointVisualizable implements Visualizable {
 	}
 
 	public Color getColor() {
-
-		return null;
+		return colorPoint;
 	}
 
 	public String getLabel() {

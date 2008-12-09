@@ -49,7 +49,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	private boolean isLabelOn = false;
 	private int labelSize = 10;
 	private Color labelColor = Color.RED;
-	private Color color = Color.WHITE;
+	private Color color = new Color(1.0f, 1.0f, 1.0f);
 	private Color selectColor = Color.CYAN;
 	private double scale = 1;
 	private double angle = 0;

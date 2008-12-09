@@ -34,24 +34,30 @@ import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Samuel Penna, Roque Pitangueira.
- * @since September 2008
+ * The class represents a face draw.
+ * @author Samuel Penna.
+ * @since December 2008
  */
 public class FaceDraw extends Draw {
 
-	private LinkedList<Vertex> vertexList;
+	private LinkedList<Vertex> verticesList;
 	private Color color = new Color(0, 255, 0);
-
+	
 	/**
 	 * The constructor of this class.
-	 * @param vertexList the face vertices.
+	 * @param verticesList the face vertices.
+	 * @param view the view.
+	 * @param represents the represents.
 	 */
-	public FaceDraw(LinkedList<Vertex> vertexList) {
-		this.vertexList = vertexList;
+	public FaceDraw(LinkedList<Vertex> verticesList, IViewJOGL view, Object represents) {
+		this.verticesList = verticesList;
+		this.setView(view);
+		this.setRepresents(represents);
 	}
 
 	/** {@inheritDoc} */
@@ -61,8 +67,8 @@ public class FaceDraw extends Draw {
 
 		gl.glBegin(GL.GL_POLYGON);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
-		for (int i = 0; i < vertexList.size(); i++) {
-			IPoint3d p = ((Vertex) vertexList.get(i)).getCoords();
+		for (int i = 0; i < verticesList.size(); i++) {
+			IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
 			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
 		}
 		gl.glEnd();
@@ -76,20 +82,6 @@ public class FaceDraw extends Draw {
 	public Rectangle getBounds() {
 
 		return new Rectangle();
-	}
-
-	/**
-	 * @return the vertexList.
-	 */
-	public LinkedList<Vertex> getVertexList() {
-		return vertexList;
-	}
-
-	/**
-	 * @param vertexList the vertexList to set.
-	 */
-	public void setVertexList(LinkedList<Vertex> vertexList) {
-		this.vertexList = vertexList;
 	}
 
 	/**
@@ -143,5 +135,21 @@ public class FaceDraw extends Draw {
 	/** {@inheritDoc} */
 	public void setSize(Dimension dim) {
 		// TODO Auto-generated method stub
+	}
+
+	/**
+	 * Return the LinkedList.
+	 * @return the verticesList the LinkedList.
+	 */
+	public LinkedList<Vertex> getVerticesList() {
+		return verticesList;
+	}
+
+	/**
+	 * Set the LinkedList to verticesList.
+	 * @param verticesList the verticesList to set
+	 */
+	public void setVerticesList(LinkedList<Vertex> verticesList) {
+		this.verticesList = verticesList;
 	}
 }
