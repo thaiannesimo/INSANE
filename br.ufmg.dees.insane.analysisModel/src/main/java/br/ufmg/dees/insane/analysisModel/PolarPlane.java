@@ -123,28 +123,4 @@ public abstract class PolarPlane extends MicromorphicPlane {
 		return 3 * n;
 	}
 	
-	/** {@inheritDoc} */
-	public IMatrix groupIMatrixMicropolar(IMatrix ctStress, IMatrix ctCouplestress) {
-		IMatrix group = new IMatrix(9, 9);
-		group.setZero();
-		ctStress.copySubMatrix(0, 0, 5, 5, 0, 0, group);
-		ctCouplestress.copySubMatrix(0, 0, 4, 4, 5, 5, group);
-		return group;
-	}
-	
-	/** {@inheritDoc} */
-	public IVector groupVectorMicropolar(IVector stress, IVector couplestress) {
-		IVector group = new IVector(9);
-		group.setElement(0, stress.getElement(0));
-		group.setElement(1, stress.getElement(1));
-		group.setElement(2, stress.getElement(2));
-		group.setElement(3, stress.getElement(3));
-		group.setElement(4, stress.getElement(4));
-		group.setElement(5, couplestress.getElement(0));
-		group.setElement(6, couplestress.getElement(1));
-		group.setElement(7, couplestress.getElement(2));
-		group.setElement(8, couplestress.getElement(3));
-		return group;
-	}
-	
 }

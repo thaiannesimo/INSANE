@@ -47,8 +47,7 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 
 	/** It indicates if is the first iteration of first step of process incremental iterative.*/
 	private int iterationFirst;
-	
-	
+
 	
 	/** {@inheritDoc} */
 	@Override
@@ -64,29 +63,8 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 		IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(v, this.getMaterial().getPt());
 		Tensor strain = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(def);
 		Tensor cs = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toTensor(this.mountCs());
-		
-//		NumberFormat format;
-//		format = NumberFormat.getNumberInstance(Locale.UK);
-//		format.setMaximumFractionDigits(8);
-//		format.setMinimumFractionDigits(8);
-//		Tensor temp = new Tensor(4);
-//		for (int i = 0; i < 9; i++) {
-//			for (int j = 0; j < 9; j++) {
-//				String s = format.format(cs.getElement(i, j));
-//				s = s.replace(",", "");
-//				temp.setElement(i, j, Double.parseDouble(s));
-//			}
-//		}
-//		cs = temp;
-		
-		
 		Tensor s = cs.ijklDOTkl(strain);
 		IMatrix st = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(s);
-		
-//		IMatrix sttranspopse = new IMatrix(3, 3);
-//		sttranspopse.transpose(st);
-//		st.add(st, sttranspopse);
-//		st.scale(0.5);
 		IVector aux = this.getRepresentation().getAnalysisModel().getDualInternalVariablesVector(st, this.getMaterialPoint(0).getMaterial().getPt());
 		stress =  this.getRepresentation().getAnalysisModel().reducedVector(aux);
 		return stress;	
@@ -118,23 +96,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 				aux1.add(aux3);
 			}
 			Tensor aux4 = aux1.scale(factor);
-			
-//			NumberFormat format;
-//			format = NumberFormat.getNumberInstance(Locale.UK);
-//			format.setMaximumFractionDigits(8);
-//			format.setMinimumFractionDigits(8);
-//			Tensor temp = new Tensor(4);
-//			for (int i = 0; i < 9; i++) {
-//				for (int j = 0; j < 9; j++) {
-//					String s = format.format(aux4.getElement(i, j));
-//					s = s.replace(",", "");
-//					temp.setElement(i, j, Double.parseDouble(s));
-//				}
-//			}
-//			aux4 = temp;
-			
-			
-			
 			IMatrix aux5 = this.fourthOrderTensorToMatrix6x6(aux4);
 			ct = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux5);
 			return ct;

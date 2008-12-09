@@ -385,7 +385,7 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 		dgstrain.setElement(19, dgstrain.getElement(19) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
 		dgstrain.setElement(20, dgstrain.getElement(20) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
 		dgstrain.setElement(21, dgstrain.getElement(21) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
-		Tensor strain = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getStressOrStrainTensor(dgstrain);
+		Tensor strain = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getStressOrStrainTensor(dgstrain, mp.getMaterial().getPt());
 		Tensor curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getCoupleStressOrCurvaturesTensor(dgstrain);
 		Tensor microexpansion = new Tensor(dgstrain.getElement(18));		
 		Tensor gradMicroexpansion = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getMicroforceOrGradMicroexpansionTensor(dgstrain);

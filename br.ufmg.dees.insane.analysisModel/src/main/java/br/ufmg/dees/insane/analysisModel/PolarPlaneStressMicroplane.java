@@ -29,6 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing a PolarPlaneStressMicroplane.
@@ -195,4 +196,106 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 	public String getLabel() {
 		return "PolarPlaneStressMicroplane";
 	}
+	
+	/** {@inheritDoc} */
+	public Tensor getStressOrStrainTensor(IVector a, IMatrix p) {
+		Tensor aux = new Tensor(2);
+		aux.setElement(0, 0, a.getElement(0));
+		aux.setElement(0, 1, a.getElement(1) / 2.0);
+		aux.setElement(1, 0, a.getElement(3) / 2.0);
+		aux.setElement(1, 1, a.getElement(4));
+		aux.setElement(2, 2, a.getElement(8));
+		return aux;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getStressOrStrainVector(IVector a) {
+		IVector vec = new IVector(5);
+		vec.setElement(0, a.getElement(0));
+		vec.setElement(1, a.getElement(1) / 2.0);
+		vec.setElement(2, a.getElement(3) / 2.0);
+		vec.setElement(3, a.getElement(4));
+		vec.setElement(4, a.getElement(8));
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix reducedStressXStrainOperator(IMatrix a) {
+		IMatrix m = new IMatrix(5, 5);
+		m.setZero();
+		m.setElement(0, 0, a.getElement(0, 0));
+		m.setElement(0, 3, a.getElement(0, 4));
+		m.setElement(0, 4, a.getElement(0, 8));
+		m.setElement(1, 1, a.getElement(1, 1));
+		m.setElement(1, 2, a.getElement(1, 3));
+		m.setElement(2, 1, a.getElement(3, 1));
+		m.setElement(2, 2, a.getElement(3, 3));
+		m.setElement(3, 0, a.getElement(4, 0));
+		m.setElement(3, 3, a.getElement(4, 4));
+		m.setElement(3, 4, a.getElement(4, 8));
+		m.setElement(4, 0, a.getElement(8, 0));
+		m.setElement(4, 3, a.getElement(8, 4));
+		m.setElement(4, 4, a.getElement(8, 8));	
+		return m;
+	}
+	
+	/** {@inheritDoc} */
+	public int getNumberStressOrStrain() {
+		return 5;
+	}
+	
+	/** {@inheritDoc} */
+	public int getNumberCoupleStressOrCurvatures() {
+		return 4;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getCoupleStressOrCurvaturesVector(IVector a) {
+		IVector vec = new IVector(4);
+		vec.setElement(0, a.getElement(11));
+		vec.setElement(1, a.getElement(14));
+		vec.setElement(2, a.getElement(15));
+		vec.setElement(3, a.getElement(16));
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix reducedCoupleStressXCurvaturesOperator(IMatrix a) {
+		IMatrix m = new IMatrix(4, 4);
+		m.setZero();
+		m.setElement(0, 0, a.getElement(2, 2));
+		m.setElement(0, 2, a.getElement(2, 6));
+		m.setElement(1, 1, a.getElement(5, 5));
+		m.setElement(1, 3, a.getElement(5, 7));
+		m.setElement(2, 0, a.getElement(6, 2));
+		m.setElement(2, 2, a.getElement(6, 6));
+		m.setElement(3, 1, a.getElement(7, 5));
+		m.setElement(3, 3, a.getElement(7, 7));			
+		return m;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector groupVectorMicropolar(IVector stress, IVector couplestress) {
+		IVector group = new IVector(9);
+		group.setElement(0, stress.getElement(0));
+		group.setElement(1, stress.getElement(1));
+		group.setElement(2, stress.getElement(2));
+		group.setElement(3, stress.getElement(3));
+		group.setElement(4, stress.getElement(4));
+		group.setElement(5, couplestress.getElement(0));
+		group.setElement(6, couplestress.getElement(1));
+		group.setElement(7, couplestress.getElement(2));
+		group.setElement(8, couplestress.getElement(3));
+		return group;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix groupIMatrixMicropolar(IMatrix ctStress, IMatrix ctCouplestress) {
+		IMatrix group = new IMatrix(9, 9);
+		group.setZero();
+		ctStress.copySubMatrix(0, 0, 5, 5, 0, 0, group);
+		ctCouplestress.copySubMatrix(0, 0, 4, 4, 5, 5, group);
+		return group;
+	}
+
 }

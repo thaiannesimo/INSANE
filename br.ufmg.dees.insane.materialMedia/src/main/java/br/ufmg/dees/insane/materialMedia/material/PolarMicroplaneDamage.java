@@ -123,21 +123,11 @@ public class PolarMicroplaneDamage extends MicromorphicMaterial {
 	}	
 	
 	/** 
-	 * Returns the symmetric elasticity modulus in the tangential direction to the microplane related with the translatory motions .
-	 * @return the symmetric elasticity modulus in the tangential direction to the microplane related with the translatory motions .
-	 */
-	public double getEtuSym() {
-		double g = this.getShearModulus();
-		double etuSym = 2.0 * g;
-		return etuSym;
-	}
-	
-	/** 
 	 * Returns the skew-symmetric elasticity modulus in the tangential direction to the microplane related with the translatory motions .
 	 * @return the skew-symmetric elasticity modulus in the tangential direction to the microplane related with the translatory motions .
 	 */
 	public double getEtuSkw() {
-		return (2.0 * this.getMaterialValues(MicromorphicMaterial.ALPHA));
+		return (2.0 * this.getMaterialValues(MicromorphicMaterial.ALPHA));		
 	}
 	
 	/** 
@@ -225,6 +215,24 @@ public class PolarMicroplaneDamage extends MicromorphicMaterial {
 		pt.setElement(5, 4, (this.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE).doubleValue()));
 		pt.setElement(5, 5, this.getShearModulus());
 		return pt;
-	}	
+	}
+	
+	/** 
+	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
+	 */
+	public double getK0K1() {
+		double k0 = (this.getMaterialValues(MicroplaneMaterial.RATIO) - 1.0) / (2.0 * this.getMaterialValues(MicroplaneMaterial.RATIO) * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
+		return k0;
+	}
+
+	/** 
+	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
+	 */
+	public double getK2() {
+		double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO) * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
+		return k2;
+	}
 
 }

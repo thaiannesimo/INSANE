@@ -114,21 +114,12 @@ public abstract class Micromorphic extends AnalysisModel {
 	/** 
 	 * Expands the full vector containing internal variables and dual internal variables of the microstretch continuum to a second order tensor
 	 * containing strain or stress associated to change of dimensions and distortion. 
+	 * @param p The Material that will be used to obtain material properties.
 	 * @param a The IVector containing internal variables and dual internal variables of the microstretch continuum.
 	 * @return The second order tensor containing strain or stress associated to change of dimensions and distortion. 	 
 	 */
-	public Tensor getStressOrStrainTensor(IVector a) {
-		Tensor aux = new Tensor(2);
-		aux.setElement(0, 0, a.getElement(0));
-		aux.setElement(0, 1, a.getElement(1));
-		aux.setElement(0, 2, a.getElement(2));
-		aux.setElement(1, 0, a.getElement(3));
-		aux.setElement(1, 1, a.getElement(4));
-		aux.setElement(1, 2, a.getElement(5));
-		aux.setElement(2, 0, a.getElement(6));
-		aux.setElement(2, 1, a.getElement(7));
-		aux.setElement(2, 2, a.getElement(8));
-		return aux;
+	public Tensor getStressOrStrainTensor(IVector a, IMatrix p) {
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/** 
@@ -303,7 +294,15 @@ public abstract class Micromorphic extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
-	
+	/** 
+	 * Modifies the elastic constitutive modulus related with the translatory motions in volumetric direction according analysis model.
+	 * @param evu The elastic constitutive modulus related with the translatory motions in volumetric direction.
+	 * @param p The matrix of material properties.
+	 * @return The Evu modified.
+	 */
+	public double modifyEvuElastic(double evu, IMatrix p) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
 	
 	
 

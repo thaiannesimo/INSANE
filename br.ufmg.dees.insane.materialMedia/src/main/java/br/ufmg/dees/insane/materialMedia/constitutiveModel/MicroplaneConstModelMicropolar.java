@@ -76,7 +76,6 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 	/** The secant constitutive modulus related with the micropolar rotations.*/
 	public static final String EPHI_SECANT = "EPHI_SECANT";
 	
-	
 	/** The value of used zero to verify the loading.*/
 	private final double zero = 1.0e-10;
 
@@ -129,30 +128,35 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 			return aux14;
 		} else {
 			double derived = this.derivedDamageFunction(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN), mat.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN).doubleValue(), mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
-			double aux1 = 3.0 / (((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
 			Tensor v = ((MicroplanePointMicropolar) am).getVolInternalVariableOperator();			
 			IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);
-			Tensor d = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
-			Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
+			Tensor dev = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
 			Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);			
 			Tensor aux2 = v.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(0));
-			Tensor aux3 = d.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(1));
-			Tensor tanSymStress = new Tensor(1);
-			tanSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(2));
-			tanSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(3));
-			tanSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(4));
+			Tensor devStress = new Tensor(1);
+			devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(1));
+			devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(2));
+			devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(3));
+			Tensor aux4 = dev.ijkTransposeDOTi(devStress);
 			Tensor tanSkewSymStress = new Tensor(1);
-			tanSkewSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(5));
-			tanSkewSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(6));
-			tanSkewSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));
-			Tensor aux4 = tanSym.ijkTransposeDOTi(tanSymStress);
+			tanSkewSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(4));
+			tanSkewSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(5));
+			tanSkewSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(6));
 			Tensor aux5 = tanSkewSym.ijkTransposeDOTi(tanSkewSymStress);
-			Tensor aux6 = (aux2.add2(aux3).add2(aux4).sub3(aux5)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
-			Tensor aux7 = v.scale(aux1 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(0));
-			Tensor aux8 = d.scale(aux1 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(1));
-			Tensor aux9 = (tanSymStress.scale(aux1)).iDOTijk(tanSym);
-			Tensor aux10 = (tanSkewSymStress.scale(aux1)).iDOTijk(tanSkewSym);
-			Tensor aux11 = aux7.add2(aux8).add2(aux9).sub3(aux10);
+			Tensor aux6 = (aux2.add2(aux4).sub3(aux5)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));			
+			Tensor aux7 = v.scale((3.0 * ((PolarMicroplaneDamage) mat).getK0K1()) + ((9.0 * Math.pow(((PolarMicroplaneDamage) mat).getK0K1(), 2.0) * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(0)) / ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) - 3.0 * ((PolarMicroplaneDamage) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(0))));
+			double aux8 = (3.0 * ((PolarMicroplaneDamage) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) - 3.0 * ((PolarMicroplaneDamage) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(0)));
+			Tensor devStrain = new Tensor(1);
+			devStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(1));
+			devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(2));
+			devStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(3));
+			Tensor aux9 = (devStrain.scale(aux8)).iDOTijk(dev);
+			Tensor tanSkewStrain = new Tensor(1);
+			tanSkewStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(4));
+			tanSkewStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(5));
+			tanSkewStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(6));
+			Tensor aux10 = (tanSkewStrain.scale(aux8)).iDOTijk(tanSkewSym);	
+			Tensor aux11 = aux7.add2(aux9).sub3(aux10);
 			Tensor aux12 = (aux6.kroneckerProduct(aux11)).scale(derived);
 			return aux12;
 		} 
@@ -179,24 +183,29 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 			Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
 			Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
 			Tensor tanSymCoupleStress = new Tensor(1);
-			tanSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(9));
-			tanSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(10));
-			tanSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(11));
+			tanSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(8));
+			tanSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(9));
+			tanSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(10));
 			Tensor tanSkewSymCoupleStress = new Tensor(1);
-			tanSkewSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(12));
-			tanSkewSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(13));
-			tanSkewSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(14));			
+			tanSkewSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(11));
+			tanSkewSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(12));
+			tanSkewSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(13));			
 			Tensor aux1 = tanSym.ijkTransposeDOTi(tanSymCoupleStress);			
 			Tensor aux2 = tanSkewSym.ijkTransposeDOTi(tanSkewSymCoupleStress);			
-			Tensor aux3 = nn.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(8));			
+			Tensor aux3 = nn.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));			
 			Tensor aux4 = (aux3.add2(aux1).sub3(aux2)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
-			double aux7 = 3.0 / (((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE)) * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
-			Tensor aux8 = nn.scale(aux7 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(8));
-			Tensor aux9 = tanSymCoupleStress.scale(aux7);			
-			Tensor aux10 = aux9.iDOTijk(tanSym);			
-			Tensor aux11 = tanSkewSymCoupleStress.scale(aux7);			
-			Tensor aux12 = aux11.iDOTijk(tanSkewSym);
-			Tensor aux13 = aux8.add2(aux10).sub3(aux12);
+			double aux7 = (3.0 * ((PolarMicroplaneDamage) mat).getK2()) / (2.0 * (Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE));
+			Tensor tanSymCurvature = new Tensor(1);
+			tanSymCurvature.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(8));
+			tanSymCurvature.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(9));
+			tanSymCurvature.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(10));
+			Tensor aux9 = (tanSymCurvature.scale(aux7)).iDOTijk(tanSym);
+			Tensor tanSkewSymCurvature = new Tensor(1);
+			tanSkewSymCurvature.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(11));
+			tanSkewSymCurvature.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(12));
+			tanSkewSymCurvature.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(13));
+			Tensor aux11 = (tanSkewSymCurvature.scale(aux7)).iDOTijk(tanSkewSym);
+			Tensor aux13 = (aux9).sub3(aux11);
 			Tensor aux14 = aux4.kroneckerProduct(aux13);
 			aux15 = aux14.scale(derived);			
 			return aux15;	
@@ -217,15 +226,14 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		Tensor csPHI = new Tensor(4);
 		IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);	
 		Tensor v = ((MicroplanePointMicropolar) am).getVolInternalVariableOperator();
-		Tensor d = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
+		Tensor dev = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
 		Tensor nn = ((MicroplanePointMicropolar) am).getNormalInternalVariableOperator(normal);
-		Tensor aux1 = (v.kroneckerProduct(v)).scale(((PolarMicroplaneDamage) mat).getEvu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
-		Tensor aux2 = (d.kroneckerProduct(d)).scale(((PolarMicroplaneDamage) mat).getEdu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
+		Tensor aux1 = (v.kroneckerProduct(v)).scale(((PolarMicroplaneDamage)mat).getEvu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
+		Tensor aux2 = (dev.ijkDOTimn(dev)).scale(((PolarMicroplaneDamage) mat).getEdu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
 		Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
-		Tensor aux3 = (tanSym.ijkDOTimn(tanSym)).scale(((PolarMicroplaneDamage) mat).getEtuSym() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
 		Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
 		Tensor aux4 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtuSkw() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
-		csU = (aux1.add2(aux2)).add2(aux3).add2(aux4);
+		csU = (aux1.add2(aux2)).add2(aux4);
 		cv.put(MicroplaneConstModelMicropolar.EU_SECANT, csU);
 		Tensor aux6 = (nn.kroneckerProduct(nn)).scale(((PolarMicroplaneDamage) mat).getEnphi());
 		Tensor aux7 = (tanSym.ijkDOTimn(tanSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSym());
@@ -252,13 +260,13 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		} catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		previous.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(15));
+		previous.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(14));
 		previous.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)));
 		previous.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)));
 		previous.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, new Double(0.0));
 		previous.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, new Double(0.0));
-		cv.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(15));
-		cv.put(MicroplaneConstModelMicropolar.STRESS, new IVector(15));
+		cv.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(14));
+		cv.put(MicroplaneConstModelMicropolar.STRESS, new IVector(14));
 		cv.put(MicroplaneConstModelMicropolar.NORMAL, new IVector(3));
 		cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE, new Double(0.0));
@@ -269,8 +277,8 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, new Double(0.0));
 		cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, new Double(0.0));
 		cv.put(MicroplaneConstModelMicropolar.EU_SECANT, new Tensor(4));
-		cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, new Tensor(4));				
-	}
+		cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, new Tensor(4));
+		}
 
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
@@ -345,37 +353,33 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 	 */
 	private void getStress(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double stressVolumetric = 0.0;
-		double stressDeviatoric = 0.0;
-		double stressTanSym1 = 0.0;
-		double stressTanSym2 = 0.0;
-		double stressTanSym3 = 0.0;
+		double stressDeviatoric1 = 0.0;
+		double stressDeviatoric2 = 0.0;
+		double stressDeviatoric3 = 0.0;
 		double stressTanSkewSym1 = 0.0;
 		double stressTanSkewSym2 = 0.0;
 		double stressTanSkewSym3 = 0.0;
 		double strainVolumetric = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(0);
-		double strainDeviatoric = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(1);
-		double strainTanSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(2);
-		double strainTanSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(3);
-		double strainTanSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(4);
-		double strainTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(5);
-		double strainTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(6);
-		double strainTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(7);
-		stressVolumetric = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEvu() * strainVolumetric;
-		stressDeviatoric = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * (((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric);
-		stressTanSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSym() * strainTanSym1;
-		stressTanSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSym() * strainTanSym2;
-		stressTanSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSym() * strainTanSym3;
+		double strainDeviatoric1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(1);
+		double strainDeviatoric2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(2);
+		double strainDeviatoric3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(3);
+		double strainTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(4);
+		double strainTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(5);
+		double strainTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(6);
+		stressVolumetric = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage)mat).getEvu() * strainVolumetric;
+		stressDeviatoric1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric1;
+		stressDeviatoric2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric2;
+		stressDeviatoric3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric3;
 		stressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym1;
 		stressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym2;
 		stressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym3;
 		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(0, stressVolumetric);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(1, stressDeviatoric);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(2, stressTanSym1);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(3, stressTanSym2);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(4, stressTanSym3);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(5, stressTanSkewSym1);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(6, stressTanSkewSym2);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(7, stressTanSkewSym3);			
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(1, stressDeviatoric1);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(2, stressDeviatoric2);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(3, stressDeviatoric3);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(4, stressTanSkewSym1);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(5, stressTanSkewSym2);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(6, stressTanSkewSym3);			
 	}
 	
 	/** 
@@ -392,13 +396,13 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		double coupleStressTanSkewSym1 = 0.0;
 		double coupleStressTanSkewSym2 = 0.0;
 		double coupleStressTanSkewSym3 = 0.0;
-		double curvatureNormal = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(8);
-		double curvatureTanSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(9);
-		double curvatureTanSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(10);
-		double curvatureTanSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(11);
-		double curvatureTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(12);
-		double curvatureTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(13);
-		double curvatureTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(14);
+		double curvatureNormal = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(7);
+		double curvatureTanSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(8);
+		double curvatureTanSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(9);
+		double curvatureTanSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(10);
+		double curvatureTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(11);
+		double curvatureTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(12);
+		double curvatureTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(13);
 		coupleStressNormal = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEnphi() * curvatureNormal;
 		coupleStressTanSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym1;
 		coupleStressTanSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym2;
@@ -406,13 +410,13 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		coupleStressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym1;
 		coupleStressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym2;
 		coupleStressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym3;
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(8, coupleStressNormal);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(9, coupleStressTanSym1);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(10, coupleStressTanSym2);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(11, coupleStressTanSym3);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(12, coupleStressTanSkewSym1);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(13, coupleStressTanSkewSym2);
-		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(14, coupleStressTanSkewSym3);			
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(7, coupleStressNormal);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(8, coupleStressTanSym1);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(9, coupleStressTanSym2);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(10, coupleStressTanSym3);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(11, coupleStressTanSkewSym1);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(12, coupleStressTanSkewSym2);
+		((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(13, coupleStressTanSkewSym3);			
 	}
 	
 	/** {@inheritDoc} */

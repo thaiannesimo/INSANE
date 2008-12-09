@@ -88,25 +88,27 @@ public class PolarPlaneStrainMicroplane extends PolarPlane implements Serializab
 		IMatrix d = new IMatrix(9, 9);
 		d.setZero();
 		double g = e.getElement(3, 3);
+		double elast = e.getElement(0, 0);
 		double ni = e.getElement(0, 1);
 		double alpha = e.getElement(3, 1);
+		double lambda =  (elast * ni) / ((1.0 - 2.0 * ni) * (1.0 + ni));
 		double eta = e.getElement(0, 4);
 		double lf = e.getElement(3, 0);
 		double a = (2.0 * eta * eta) / (lf * lf * (2.0 * eta - g * lf * lf));
 		double b = (2.0 * eta) * (g * lf * lf - eta) / (lf * lf * (2.0 * eta - g * lf * lf));
-		d.setElement(0, 0, (2.0 * g * (1.0 - ni)) / (1.0 - 2.0 * ni));
-		d.setElement(0, 3, (2.0 * g * ni) / (1.0 - 2.0 * ni));
-		d.setElement(0, 4, (2.0 * g * ni) / (1.0 - 2.0 * ni));
+		d.setElement(0, 0, lambda + 2.0 * g);
+		d.setElement(0, 3, lambda);
+		d.setElement(0, 4, lambda);
 		d.setElement(1, 1, g + alpha);
 		d.setElement(1, 2, g - alpha);
 		d.setElement(2, 1, g - alpha);
 		d.setElement(2, 2, g + alpha);
-		d.setElement(3, 0, (2.0 * g * ni) / (1.0 - 2.0 * ni));
-		d.setElement(3, 3, (2.0 * g * (1.0 - ni)) / (1.0 - 2.0 * ni));
-		d.setElement(3, 4, (2.0 * g * ni) / (1.0 - 2.0 * ni));
-		d.setElement(4, 0, (2.0 * g * ni) / (1.0 - 2.0 * ni));
-		d.setElement(4, 3, (2.0 * g * ni) / (1.0 - 2.0 * ni));
-		d.setElement(4, 4, (2.0 * g * (1.0 - ni)) / (1.0 - 2.0 * ni));
+		d.setElement(3, 0, lambda);
+		d.setElement(3, 3, lambda + 2.0 * g);       
+		d.setElement(3, 4, lambda);
+		d.setElement(4, 0, lambda);
+		d.setElement(4, 3, lambda);       
+		d.setElement(4, 4, lambda + 2.0 * g);
 		d.setElement(5, 5, a);
 		d.setElement(5, 7, b);
 		d.setElement(6, 6, a);
@@ -114,7 +116,7 @@ public class PolarPlaneStrainMicroplane extends PolarPlane implements Serializab
 		d.setElement(7, 5, b);
 		d.setElement(7, 7, a);
 		d.setElement(8, 6, b);
-		d.setElement(8, 8, a);     
+		d.setElement(8, 8, a);
 		return d;
 	}
 
