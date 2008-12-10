@@ -323,6 +323,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 						opMV.addVertex(v1Coords);
 						if (opMV.getMessage() != null) {
 							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+							dataStructure.removeVertexList(v1);
 						}
 					}
 					// v1 = dataStructure.getVertex(v1Coords);
@@ -349,6 +350,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 						opMV.addVertex(v2Coords);
 						if (opMV.getMessage() != null) {
 							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+							dataStructure.removeVertexList(v2);
 						}
 					}
 					v2 = dataStructure.getVerticesList().getLast();

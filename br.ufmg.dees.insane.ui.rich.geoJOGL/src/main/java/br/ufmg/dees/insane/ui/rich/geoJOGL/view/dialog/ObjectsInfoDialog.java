@@ -38,6 +38,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -247,6 +248,8 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 
 		// panel.updateUI();
 
+		//JOptionPane.showMessageDialog(intFrame, dataStructure.getResume(), "Info!", 1);
+		
 	} // end of initComponents
 
 	/**

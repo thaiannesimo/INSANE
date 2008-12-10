@@ -92,16 +92,16 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	private JScrollPane verticesScrollPane;
 	private JScrollPane edgesScrollPane;
 	
-	private IPoint3d zero = new IPoint3d();
-	private Vertex vertex = new Vertex(null, zero);
-	private Edge edge = new Edge(vertex, vertex);
+//	private IPoint3d zero = new IPoint3d();
+//	private Vertex vertex = new Vertex(null, zero);
+//	private Edge edge = new Edge(vertex, vertex);
 	private Face face = new Face();
 	private String[] verticesLabelList;
 	private String[] edgesLabelList;
-	private String vertexID;
-	private String edgeID;
-	private LinkedList<String> verticesIDsList = new LinkedList<String>();
-	private LinkedList<String> edgesIDsList = new LinkedList<String>();
+//	private String vertexID;
+//	private String edgeID;
+//	private LinkedList<String> verticesIDsList = new LinkedList<String>();
+//	private LinkedList<String> edgesIDsList = new LinkedList<String>();
 	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
 	
@@ -190,7 +190,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 				if (face != null) {
 					//JOptionPane.showMessageDialog(intFrame, "This face doesn't exist!", "Ooops...", 0);
 					verticesList = dataStructure.getVerticesFace(face);
-					edgesList = dataStructure.getEdges(face);
+					edgesList = dataStructure.getEdgesFromLoop(face.getLoopList().get(0));
 					updateLists();
 					repaintAll();
 				} else {
@@ -199,7 +199,9 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 					updateLists();
 					repaintAll();
 				}
-								
+				
+				clearButton.setEnabled(true);
+				getInfoButton.setEnabled(false);
 			}
 		});
 		
@@ -219,9 +221,11 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 				edgesList.clear();
 				updateLists();
 				repaintAll();
-					
+				getInfoButton.setEnabled(true);
+				clearButton.setEnabled(false);
 			}
 		});
+		clearButton.setEnabled(false);
 
 		// close button
 		closeButton = new JButton();
@@ -328,9 +332,6 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	}
 	
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
+	public void actionPerformed(ActionEvent e) { }
 	
 } // end

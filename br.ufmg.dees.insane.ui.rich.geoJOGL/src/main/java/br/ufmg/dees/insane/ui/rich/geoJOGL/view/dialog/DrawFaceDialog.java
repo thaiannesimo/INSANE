@@ -36,7 +36,6 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
@@ -53,7 +52,6 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
@@ -63,7 +61,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -230,12 +227,13 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				selectedEdgesList.setBackground(new Color(0, 0, 0));
 				selectedEdgesList.setForeground(new Color(0, 255, 0));
 				selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
-				selectedEdgesList.repaint();
+				//selectedEdgesList.repaint();
 				selectedEdgesScrollPane.setViewportView(selectedEdgesList);
 				selectedEdgesScrollPane.repaint();
-				panelSelectedEdges.repaint();
+				//panelSelectedEdges.repaint();
 				
 				clearEdgeButton.setEnabled(true);
+				finishFaceEdgeButton.setEnabled(true);
 			}
 		});
 		
@@ -250,6 +248,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				clearAll();
 				clearEdgeButton.setEnabled(false);
+				finishFaceEdgeButton.setEnabled(false);
 				panelSelectedVertices.setEnabled(false);
 				selectedVerticesList.setEnabled(false);
 				selectedVerticesScrollPane.setEnabled(false);
@@ -268,11 +267,13 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				defineShape();
 				clearAll();
+				clearEdgeButton.setEnabled(false);
 				panelSelectedVertices.setEnabled(false);
 				selectedVerticesList.setEnabled(false);
 				selectedVerticesScrollPane.setEnabled(false);
 			}
 		});
+		finishFaceEdgeButton.setEnabled(false);
 
 		// selected edges panel
 		panelSelectedEdges = new JPanel();
@@ -360,12 +361,13 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				selectedVerticesList.setBackground(new Color(0, 0, 0));
 				selectedVerticesList.setForeground(new Color(0, 255, 0));
 				selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
-				selectedVerticesList.repaint();
+				//selectedVerticesList.repaint();
 				selectedVerticesScrollPane.setViewportView(selectedVerticesList);
 				selectedVerticesScrollPane.repaint();
-				panelSelectedVertices.repaint();
+				//panelSelectedVertices.repaint();
 				
 				clearVertexButton.setEnabled(true);
+				finishFaceVertexButton.setEnabled(true);
 			}
 		});
 		
@@ -380,6 +382,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				clearAll();
 				clearVertexButton.setEnabled(false);
+				finishFaceVertexButton.setEnabled(false);
 				panelSelectedEdges.setEnabled(false);
 				selectedEdgesList.setEnabled(false);
 				selectedEdgesScrollPane.setEnabled(false);
@@ -398,11 +401,13 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				createByVertices();
 				clearAll();
+				clearVertexButton.setEnabled(false);
 				panelSelectedEdges.setEnabled(false);
 				selectedEdgesList.setEnabled(false);
 				selectedEdgesScrollPane.setEnabled(false);
 			}
 		});
+		finishFaceVertexButton.setEnabled(false);
 
 		// selected vertices panel
 		panelSelectedVertices = new JPanel();
@@ -461,7 +466,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 					fieldEdgeID.setEnabled(true);
 					addEdgeButton.setEnabled(true);
 					clearEdgeButton.setEnabled(false);
-					finishFaceEdgeButton.setEnabled(true);
+					finishFaceEdgeButton.setEnabled(false);
 					panelSelectedEdges.setEnabled(true);
 					selectedEdgesList.setEnabled(true);
 					selectedEdgesScrollPane.setEnabled(true);
@@ -497,7 +502,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 					fieldVertexID.setEnabled(true);
 					addVertexButton.setEnabled(true);
 					clearVertexButton.setEnabled(false);
-					finishFaceVertexButton.setEnabled(true);
+					finishFaceVertexButton.setEnabled(false);
 					panelSelectedVertices.setEnabled(true);
 					selectedVerticesList.setEnabled(true);
 					selectedVerticesScrollPane.setEnabled(true);
@@ -528,7 +533,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		fieldEdgeID.setEnabled(true);
 		addEdgeButton.setEnabled(true);
 		clearEdgeButton.setEnabled(false);
-		finishFaceEdgeButton.setEnabled(true);
+		finishFaceEdgeButton.setEnabled(false);
 		panelSelectedEdges.setEnabled(true);
 		selectedEdgesList.setEnabled(true);
 		selectedEdgesScrollPane.setEnabled(true);
@@ -563,6 +568,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	 */
 	private void defineShape() {
 		
+		boolean control = false;
+		
 		for (int i = 0; i < edgesList.size(); i++) {
 			Curve shapeCurve = edgesList.get(i).getShapeCurve();
 			if (edgesList.size() == 1) {
@@ -572,9 +579,14 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 					JOptionPane.showMessageDialog(intFrame, "You must select at least 3 edges (or 1 circular edge) to compose a face!", "Ooops...", 1);
 				}
 			} else {
-				create(edgesList);
+				control = true;
 			}
 		}
+		
+		if (control) {
+			create(edgesList);
+		}
+		
 	}
 	
 	/**
@@ -585,23 +597,32 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			edgesList.clear();
 			Vertex v1 = null;
 			Vertex v2 = null;
-			Edge aux = null;
 
 			for (int i = 0; i < (verticesList.size() - 1); i++) {
 				v1 = verticesList.get(i);
 				v2 = verticesList.get(i + 1);
 				
 				if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-					aux = new Edge(v1, v2);
-					edgesList.add(aux);
-					
 					EulerOperatorME opME = new EulerOperatorME(dataStructure);
 					opME.addEdge(v1, v2);
+				
+					Edge edge = dataStructure.getEdgesList().getLast();
+					edgesList.add(edge);
+					
+//					for (int a = 0; a < dataStructure.getEdgesList().size(); a++) {
+//						if (((dataStructure.getEdgesList().get(a).getVStart() == v1) & (dataStructure.getEdgesList().get(a).getVEnd() == v2))
+//								|| ((dataStructure.getEdgesList().get(a).getVStart() == v2) & (dataStructure.getEdgesList().get(a).getVEnd() == v1))) {
+//							Edge edge = dataStructure.getEdgesList().get(a);
+//							edgesList.add(edge);
+//						}
+//					}
 					
 					if (opME.getMessage() == null) {
 						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
 						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
 						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
 						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
 						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 					} else {
@@ -614,16 +635,26 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			v2 = verticesList.getLast();
 			
 			if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-				aux = new Edge(v1, v2);
-				edgesList.add(aux);
-				
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
 				opME.addEdge(v1, v2);
 				
+				Edge edge = dataStructure.getEdgesList().getLast();
+				edgesList.add(edge);
+				
+//				for (int a = 0; a < dataStructure.getEdgesList().size(); a++) {
+//					if (((dataStructure.getEdgesList().get(a).getVStart() == v1) & (dataStructure.getEdgesList().get(a).getVEnd() == v2))
+//							|| ((dataStructure.getEdgesList().get(a).getVStart() == v2) & (dataStructure.getEdgesList().get(a).getVEnd() == v1))) {
+//						Edge edge = dataStructure.getEdgesList().get(a);
+//						edgesList.add(edge);
+//					}
+//				}
+				
 				if (opME.getMessage() == null) {
 					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
 					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
 					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
 					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
 					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 				} else {
@@ -699,6 +730,9 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			
 			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 			opMF.addFace(heList);
+
+//			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
+			
 			if (opMF.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
@@ -720,39 +754,39 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	 * This method updates the vertices and edges lists.
 	 */
 	private void updateLists() {
-	// edges list
-	int sizeE = edgesList.size();
-	if (sizeE != 0) {
-		selectedEdgesLabelList = new String[sizeE];
-		for (int i = 0; i < sizeE; i++) {
-			selectedEdgesLabelList[i] = edgesList.get(i).getId();
-		}	
-	} else {
-		selectedEdgesLabelList = new String[1];
-		selectedEdgesLabelList[0] = "null";
-	}
+		// edges list
+		int sizeE = edgesList.size();
+		if (sizeE != 0) {
+			selectedEdgesLabelList = new String[sizeE];
+			for (int i = 0; i < sizeE; i++) {
+				selectedEdgesLabelList[i] = edgesList.get(i).getId();
+			}	
+		} else {
+			selectedEdgesLabelList = new String[1];
+			selectedEdgesLabelList[0] = "null";
+		}
 
-	selectedEdgesList = new JList(selectedEdgesLabelList);
-	selectedEdgesList.setBackground(new Color(0, 0, 0));
-	selectedEdgesList.setForeground(new Color(0, 255, 0));
-	selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
+		selectedEdgesList = new JList(selectedEdgesLabelList);
+		selectedEdgesList.setBackground(new Color(0, 0, 0));
+		selectedEdgesList.setForeground(new Color(0, 255, 0));
+		selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
 
-	// vertices list
-	int sizeV = verticesList.size();
-	if (sizeV != 0) {
-		selectedVerticesLabelList = new String[sizeV];
-		for (int i = 0; i < sizeV; i++) {
-			selectedVerticesLabelList[i] = verticesList.get(i).getId();
-		}	
-	} else {
-		selectedVerticesLabelList = new String[1];
-		selectedVerticesLabelList[0] = "null";
-	}
+		// vertices list
+		int sizeV = verticesList.size();
+		if (sizeV != 0) {
+			selectedVerticesLabelList = new String[sizeV];
+			for (int i = 0; i < sizeV; i++) {
+				selectedVerticesLabelList[i] = verticesList.get(i).getId();
+			}	
+		} else {
+			selectedVerticesLabelList = new String[1];
+			selectedVerticesLabelList[0] = "null";
+		}
 
-	selectedVerticesList = new JList(selectedVerticesLabelList);
-	selectedVerticesList.setBackground(new Color(0, 0, 0));
-	selectedVerticesList.setForeground(new Color(0, 255, 0));
-	selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
+		selectedVerticesList = new JList(selectedVerticesLabelList);
+		selectedVerticesList.setBackground(new Color(0, 0, 0));
+		selectedVerticesList.setForeground(new Color(0, 255, 0));
+		selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
 	
 	}	
 	
@@ -760,12 +794,12 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	 * Repaints the lists, panels and scroll panes.
 	 */
 	private void repaintAll() {
-		selectedEdgesList.repaint();
+		//selectedEdgesList.repaint();
 		selectedEdgesScrollPane.setViewportView(selectedEdgesList);
 		selectedEdgesScrollPane.repaint();
 		//panelByEdges.repaint();
 		
-		selectedVerticesList.repaint();
+		//selectedVerticesList.repaint();
 		selectedVerticesScrollPane.setViewportView(selectedVerticesList);
 		selectedVerticesScrollPane.repaint();
 		//panelByVertices.repaint();
@@ -779,7 +813,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		fieldEdgeID.setText("0");
 		fieldEdgeID.repaint();
 		edgesList.clear();
-		
+				
 		vertex = null;
 		fieldVertexID.setText("0");
 		fieldVertexID.repaint();

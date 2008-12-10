@@ -260,10 +260,9 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				Vertex v1 = dataStructure.getVertex(coordsFirst);
 				Vertex v2 = dataStructure.getVerticesList().getLast();
 				closePoly(v1, v2);
-				counter = 0;
 				addVertexButton.setEnabled(false);
 				closePolyButton.setEnabled(false);
-				makeFaceButton.setEnabled(true);
+				//makeFaceButton.setEnabled(true);
 			}
 		});
 		closePolyButton.setEnabled(false);
@@ -277,15 +276,9 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		makeFaceButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				ArrayList<Edge> eList = new ArrayList<Edge>();
-				int size = dataStructure.getEdgesList().size();
-				for (int i = 1; i < (counter + 2); i++) {
-					eList.add(dataStructure.getEdgesList().get(size - i));					
-				}
-
 				makeFace(eList);
 				counter = 0;
-				eList = null;
+				eList.clear();
 				addVertexButton.setEnabled(true);
 				makeFaceButton.setEnabled(false);
 			}
@@ -305,9 +298,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		
-		//panel.updateUI();
-		
 	} // end of initComponents
 
 	/**
@@ -318,10 +308,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
+	public void actionPerformed(ActionEvent e) { }
 	
 	/**
 	 * Draws the edges between the created vertices. 
@@ -334,8 +321,18 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(v1, v2);
-//			eList.add(dataStructure.getEdgesList().getLast());
 			
+			Edge edge = dataStructure.getEdgesList().getLast();
+			eList.add(edge);
+			
+//			for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+//				if (((dataStructure.getEdgesList().get(i).getVStart() == v1) & (dataStructure.getEdgesList().get(i).getVEnd() == v2))
+//						|| ((dataStructure.getEdgesList().get(i).getVStart() == v2) & (dataStructure.getEdgesList().get(i).getVEnd() == v1))) {
+//					Edge edge = dataStructure.getEdgesList().get(i);
+//					eList.add(edge);
+//				}
+//			}
+				
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
@@ -358,7 +355,17 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(v1, v2);
-//			eList.add(dataStructure.getEdgesList().getLast());
+
+			Edge edge = dataStructure.getEdgesList().getLast();
+			eList.add(edge);
+			
+//			for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+//				if (((dataStructure.getEdgesList().get(i).getVStart() == v1) & (dataStructure.getEdgesList().get(i).getVEnd() == v2))
+//						|| ((dataStructure.getEdgesList().get(i).getVStart() == v2) & (dataStructure.getEdgesList().get(i).getVEnd() == v1))) {
+//					Edge edge = dataStructure.getEdgesList().get(i);
+//					eList.add(edge);
+//				}
+//			}
 			
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
@@ -384,6 +391,9 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			
 			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 			opMF.addFace(heList);
+			
+			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
+			
 			if (opMF.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
@@ -396,6 +406,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			} else {
 				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
+			
+			heList.clear();
 		} else {
 			JOptionPane.showMessageDialog(intFrame, "There must be at least 3 edges to compose a face!", "Ooops...", 1);
 		}

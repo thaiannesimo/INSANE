@@ -57,6 +57,7 @@ public class VertexComposer implements Composable {
 	private PolygonVisualizable polygonVisualizable;
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLView view;
+	private LinkedList<Vertex> vList;
 		
 	/**
 	 * This is the default constructor.
@@ -72,10 +73,10 @@ public class VertexComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		vertexList = new ArrayList<PointDraw>();
-		LinkedList<Vertex> vList = this.dataStructure.getVerticesList();
+		vList = this.dataStructure.getVerticesList();
 		for (int i = 0; i < vList.size(); i++) {
 			IPoint3d coords = vList.get(i).getCoords();
-			PointDraw pD = new PointDraw(coords);
+			PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
 			vertexList.add(pD);
 		}
 	}
@@ -112,8 +113,10 @@ public class VertexComposer implements Composable {
 		for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw pD = vertexList.get(i);
 			pD.draw(gl);
-//			gl.glRasterPos3f((float) ((Vertex) pD.getRepresents()).getCoords().getX(), (float) ((Vertex) pD.getRepresents()).getCoords().getY(), (float) ((Vertex) pD.getRepresents()).getCoords().getZ());
-//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) pD.getRepresents()).getId());
+			gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() + 0.5),
+					(float) (vertexList.get(i).getPoint().getY() + 0.5),
+					(float) (vertexList.get(i).getPoint().getZ() + 0.5));
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) vertexList.get(i).getRepresents()).getId());
 		}
 	}
 

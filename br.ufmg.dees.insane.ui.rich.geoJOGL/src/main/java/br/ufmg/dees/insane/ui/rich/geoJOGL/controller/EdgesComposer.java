@@ -34,6 +34,8 @@ import java.util.LinkedList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import com.sun.opengl.util.GLUT;
+
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
@@ -59,6 +61,8 @@ public class EdgesComposer implements Composable {
 	private PolygonVisualizable polygonVisualizable;
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLView view;
+	private GLUT glut = new GLUT();
+	private LinkedList<Edge> eList;
 
 	/**
 	 * @param view the view
@@ -73,16 +77,19 @@ public class EdgesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		edgesList = new ArrayList<LineDraw>();
-		LinkedList<Edge> eList = this.dataStructure.getEdgesList();
+		eList = this.dataStructure.getEdgesList();
 		for (int i = 0; i < eList.size(); i++) {
+			
 			// defines the type of edge to be composed
 			Curve shapeCurve = eList.get(i).getShapeCurve();
+			
 			// composes a line
 			if (shapeCurve == null) {
 				IPoint3d coord1 = eList.get(i).getVStart().getCoords();
 				IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
-				LineDraw lD = new LineDraw(coord1, coord2);
+				LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 				edgesList.add(lD);	
+			
 			// composes a circle
 			} else if (shapeCurve instanceof Circle) {
 				Circle auxCurve = (Circle) shapeCurve;
@@ -90,31 +97,34 @@ public class EdgesComposer implements Composable {
 				for (int a = 0; a < (np - 1); a++) {
 					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
 					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-					LineDraw lD = new LineDraw(coord1, coord2);
+					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 					edgesList.add(lD);
 				}
 				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
 				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-				LineDraw lD = new LineDraw(coord1, coord2);
+				LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 				edgesList.add(lD);
+			
 			// composes an arc
 			} else if (shapeCurve instanceof Arc) {
 				Arc auxCurve = (Arc) shapeCurve;
 				int np = auxCurve.getAuxiliarPoints().length;
 				IPoint3d coordS = auxCurve.getStart();
 				IPoint3d coord0 = auxCurve.getAuxiliarPoints()[0];
-				LineDraw lDs = new LineDraw(coordS, coord0);
+				LineDraw lDs = new LineDraw(coordS, coord0, this.view, eList.get(i));
 				edgesList.add(lDs);
 				for (int a = 0; a < (np - 1); a++) {
 					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
 					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-					LineDraw lD = new LineDraw(coord1, coord2);
+					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 					edgesList.add(lD);
 				}
-//				IPoint3d coordN = auxCurve.getAuxiliarPoints()[np - 1];
-//				IPoint3d coordE = auxCurve.getEnd();
-//				LineDraw lDe = new LineDraw(coordN, coordE);
-//				edgesList.add(lDe);
+				IPoint3d coordN = auxCurve.getAuxiliarPoints()[np - 1];
+				IPoint3d coordE = auxCurve.getEnd();
+				LineDraw lDe = new LineDraw(coordN, coordE, this.view, eList.get(i));
+				edgesList.add(lDe);
+			
+			// composes a quadratic curve	
 			} else if (shapeCurve instanceof QuadraticCurve) {
 				QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
 //				IPoint3d pv1 = auxCurve.getPIni();
@@ -168,6 +178,10 @@ public class EdgesComposer implements Composable {
 		for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw lD = edgesList.get(i);
 			lD.draw(gl);
+			gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
+					(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
+					(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.5));
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());
 		}
 	}
 
@@ -212,6 +226,7 @@ public class EdgesComposer implements Composable {
 		this.dataStructure = dataStructure;
 	}
 
+	/** {@inheritDoc} */
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 		

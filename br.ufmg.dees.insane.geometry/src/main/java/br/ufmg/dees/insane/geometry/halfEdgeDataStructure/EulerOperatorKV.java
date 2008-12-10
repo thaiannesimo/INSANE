@@ -72,7 +72,8 @@ public class EulerOperatorKV {
 				opKE.removeEdge(planarSubdivision, edge.getId());
 			}
 			
-			facesList = dataStructure.getFaces(vertex, planarSubdivision);
+			//facesList = dataStructure.getFaces(vertex, planarSubdivision);
+			facesList = dataStructure.getFacesWithTheVertex(vertex.getId());
 			for (int i = 0; i < facesList.size(); i++) {
 				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
 				face = facesList.get(i);

@@ -379,6 +379,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vStartID.trim())) {
 							vStart = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+							vStartCoords = vStart.getCoords();
 						}
 					}
 				}
@@ -389,6 +390,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vEndID.trim())) {
 							vEnd = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+							vEndCoords = vEnd.getCoords();
 						}
 					}
 				}
@@ -399,6 +401,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vCenterID.trim())) {
 							vCenter = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+							vCenterCoords = vCenter.getCoords();
 						}
 					}
 				}
@@ -754,11 +757,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
 			} else {
 				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}			
@@ -828,11 +833,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		opME.addEdge(vEnd, vCenter);
 		if (opME.getMessage() == null) {
 			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
 			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
 			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
 			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
 			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
 		} else {
 			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}

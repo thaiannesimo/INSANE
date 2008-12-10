@@ -51,6 +51,8 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
+import com.sun.opengl.util.GLUT;
+
 /**
  * This class composes a face.
  * @author Vilela, Carlos Henrique Belém
@@ -63,6 +65,8 @@ public class FacesComposer implements Composable {
 	private PolygonVisualizable polygonVisualizable;
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLView view;
+	private GLUT glut = new GLUT();
+	LinkedList<Face> fList;
 	
 	/**
 	 * @param view the view
@@ -78,20 +82,23 @@ public class FacesComposer implements Composable {
 	public void compose() {
 		if (dataStructure.getVerticesList().size() != 1) {
 			facesList = new ArrayList<FaceDraw>();
-			LinkedList<Face> fList = dataStructure.getPlanarSubdivision().getFaceList();
+			fList = dataStructure.getPlanarSubdivision().getFaceList();
 			LinkedList<Vertex> vList = new LinkedList<Vertex>();
-			
+
 			for (int i = 0; i < fList.size(); i++) {
 				List<Loop> loopList = fList.get(i).getLoopList();
 				for (int ii = 0; ii < loopList.size(); ii++) {
 					List<HalfEdge> heList = loopList.get(0).getHalfEdgeList();
 					for (int iii = 0; iii < heList.size(); iii++) {
+						
 						// defines the type of face to be composed, based on the type of edge
 						Curve shapeCurve = heList.get(iii).getEdge().getShapeCurve();
+						
 						// composes a regular face
 						if (shapeCurve == null) {
 							Vertex vertex = heList.get(iii).getVertex();
 							vList.add(vertex);
+						
 						// composes a circular face
 						} else if (shapeCurve instanceof Circle) {
 							Circle auxCurve = (Circle) shapeCurve;
@@ -102,6 +109,7 @@ public class FacesComposer implements Composable {
 								Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
 								vList.add(vertex);
 							}
+						
 						// composes a face with an arc
 						} else if (shapeCurve instanceof Arc) {
 							Arc auxCurve = (Arc) shapeCurve;
@@ -112,8 +120,10 @@ public class FacesComposer implements Composable {
 								Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
 								vList.add(vertex);
 							}
-							Vertex vertex2 = new Vertex("", auxCurve.getEnd());
-							vList.add(vertex2);
+							//Vertex vertex2 = new Vertex("", auxCurve.getEnd());
+							//vList.add(vertex2);
+						
+						// composes a face with a quadratic curve
 						} else if (shapeCurve instanceof QuadraticCurve) {
 							QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
 							
@@ -163,6 +173,8 @@ public class FacesComposer implements Composable {
 		for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw fD = facesList.get(i);
 			fD.draw(gl);
+//			gl.glRasterPos3f((float) 0, (float) 0,	(float) 0);
+//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
 		}
 	}
 
