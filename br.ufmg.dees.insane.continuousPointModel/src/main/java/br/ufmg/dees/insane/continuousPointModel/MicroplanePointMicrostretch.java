@@ -46,28 +46,28 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 	/** {@inheritDoc} */ 
 	@Override
 	public int getNumberOfInternalVariables() {
-		return 17;
+		return 16;
 	}
 
 	/** {@inheritDoc} */ 
 	@Override
 	public int getNumberOfDualInternalVariables() {
-		return 17;
+		return 16;
 	}
 	
 	/** {@inheritDoc} */ 
 	@Override
 	public String[] getInternalVariablesLabels() {
-		//GAMMAv, GAMMAd, GAMMAtsym1, GAMMAtsym2, GAMMAtsym3, GAMMAtskw1, GAMMAtskw2, GAMMAtskw3, KAPPAn, KAPPAtsym1, KAPPAtsym2, KAPPAtsym3, KAPPAtskw1, KAPPAtskw2, KAPPAtskw3, PHI, PHIgrad
-		String[] dlabels = {"\u03b3v", "\u03b3d", "\u03b3tsym1", "\u03b3tsym2", "\u03b3tsym3", "\u03b3tskw1", "\u03b3tskw2", "\u03b3tskw3", "\u03ban", "\u03batsym1", "\u03batsym2", "\u03batsym3", "\u03batskw1", "\u03batskw2", "\u03batskw3", "\u03c6mic", "\u03c6grad"};
+		//GAMMAv, GAMMAd1, GAMMAd2, GAMMAd3, GAMMAtskw1, GAMMAtskw2, GAMMAtskw3, KAPPAn, KAPPAtsym1, KAPPAtsym2, KAPPAtsym3, KAPPAtskw1, KAPPAtskw2, KAPPAtskw3, PHI, PHIgrad
+		String[] dlabels = {"\u03b3v", "\u03b3d1", "\u03b3d2", "\u03b3d3", "\u03b3tskw1", "\u03b3tskw2", "\u03b3tskw3", "\u03ban", "\u03batsym1", "\u03batsym2", "\u03batsym3", "\u03batskw1", "\u03batskw2", "\u03batskw3", "\u03c6mic", "\u03c6grad"};
 		return dlabels;
 	}
 
 	/** {@inheritDoc} */ 
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		//SIGMAv, SIGMAd, SIGMAtsym1, SIGMAtsym2, SIGMAtsym3, SIGMAtskw1, SIGMAtskw2, SIGMAtskw3, MUn, MUtsym1, MUtsym2, MUtsym3, MUtskw1, MUtskw2, MUtskw3, PSI, LAMBDAgrad
-		String[] tlabels =  {"\u03c3v", "\u03c3d", "\u03c3tsym1", "\u03c3tsym2", "\u03c3tsym3", "\u03c3tskw1", "\u03c3tskw2", "\u03c3tskw3", "\u03bcn", "\u03bctsym1", "\u03bctsym2", "\u03bctsym3", "\u03bctskw1", "\u03bctskw2", "\u03bctskw3", "\u03cbmic", "\u03bbmic"};
+		//SIGMAv, SIGMAd1, SIGMAd2, SIGMAd3, SIGMAtskw1, SIGMAtskw2, SIGMAtskw3, MUn, MUtsym1, MUtsym2, MUtsym3, MUtskw1, MUtskw2, MUtskw3, PSI, LAMBDAgrad
+		String[] tlabels =  {"\u03c3v", "\u03c3d1", "\u03c3d2", "\u03c3d3", "\u03c3tskw1", "\u03c3tskw2", "\u03c3tskw3", "\u03bcn", "\u03bctsym1", "\u03bctsym2", "\u03bctsym3", "\u03bctskw1", "\u03bctskw2", "\u03bctskw3", "\u03cbmic", "\u03bbmic"};
 		return tlabels;
 	}
 	
@@ -144,8 +144,29 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 	 * @return The deviatoric projection third order tensor.
 	 */
 	public Tensor getDevInternalVariableOperator(IVector normal) {
-		Tensor dev = new Tensor(2);
-		dev = dev.sub(this.getNormalInternalVariableOperator(normal), this.getVolInternalVariableOperator());		
+		Tensor dev = new Tensor(3);
+		Tensor n = new Tensor(1);
+		n.setElement(0, 0, normal.getElement(0));
+		n.setElement(1, 0, normal.getElement(1));
+		n.setElement(2, 0, normal.getElement(2));
+		Tensor iDev = dev.deviatoricIdentity();
+		dev = dev.iDOTimno(n, iDev);		
 		return dev;
+	}
+	
+	/** 
+	 * Returns the deviatoric projection transpose third order tensor.
+	 * @param normal A vector representing the normal to microplane.
+	 * @return The deviatoric projection transpose third order tensor.
+	 */
+	public Tensor getDevTransposeInternalVariableOperator(IVector normal) {
+		Tensor devt = new Tensor(3);
+		Tensor n = new Tensor(1);
+		n.setElement(0, 0, normal.getElement(0));
+		n.setElement(1, 0, normal.getElement(1));
+		n.setElement(2, 0, normal.getElement(2));
+		Tensor iDev = devt.deviatoricIdentity();
+		devt = devt.ijklDOTl(iDev, n);		
+		return devt;
 	}
 }

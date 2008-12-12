@@ -42,14 +42,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Jamile Fuina
  * 28/08/2008
  */
-public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
+public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 
 	private static final long serialVersionUID = 1L;
 	
-	/** The equivalent strain described for Simo & Ju (1987) related with the translatory motions.*/ 
+	/** The equivalent strain related with the translatory motions.*/ 
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 	
-	/** The equivalent strain described for Simo & Ju (1987) related with the micropolar rotations.*/ 
+	/** The equivalent strain related with the micropolar rotations.*/ 
 	public static final String EQUIVALENT_CURVATURE = "EQUIVALENT_CURVATURE";
 	
 	/** The damage multiplier related with the deriving strain of the translatory motions.*/ 
@@ -78,18 +78,7 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 	
 	/** The value of used zero to verify the loading.*/
 	private final double zero = 1.0e-10;
-
-
-	/**Constructs this Constitutive Model.*/
-	public MicroplaneConstModelMicropolar() {
-
-	}
-
-	/** {@inheritDoc} */
-	public String getLabel() {
-		return "MicroplaneConstModelMicropolar";
-	}
-
+	
 	/** {@inheritDoc} */
 	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
 		if (!(am instanceof MicroplanePointMicropolar)) {
@@ -111,106 +100,6 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		this.getStress(mat, cv, previous);
 		this.getCoupleStress(mat, cv, previous);
 		return ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS));
-	}
-
-	/** 
-	 * Mounts the second term of the tangent constitutive modulus related with the translatory motions (stress x strain).
-	 * @param am The continuous point model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The second term of the tangent constitutive modulus related with the translatory motions.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 */
-	public Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor aux14 = new Tensor(4);
-		if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) < mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)) {
-			return aux14;
-		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN), mat.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN).doubleValue(), mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
-			Tensor v = ((MicroplanePointMicropolar) am).getVolInternalVariableOperator();			
-			IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);
-			Tensor dev = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
-			Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);			
-			Tensor aux2 = v.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(0));
-			Tensor devStress = new Tensor(1);
-			devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(1));
-			devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(2));
-			devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(3));
-			Tensor aux4 = dev.ijkTransposeDOTi(devStress);
-			Tensor tanSkewSymStress = new Tensor(1);
-			tanSkewSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(4));
-			tanSkewSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(5));
-			tanSkewSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(6));
-			Tensor aux5 = tanSkewSym.ijkTransposeDOTi(tanSkewSymStress);
-			Tensor aux6 = (aux2.add2(aux4).sub3(aux5)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));			
-			Tensor aux7 = v.scale((3.0 * ((PolarMicroplaneDamage) mat).getK0K1()) + ((9.0 * Math.pow(((PolarMicroplaneDamage) mat).getK0K1(), 2.0) * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(0)) / ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) - 3.0 * ((PolarMicroplaneDamage) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(0))));
-			double aux8 = (3.0 * ((PolarMicroplaneDamage) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) - 3.0 * ((PolarMicroplaneDamage) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(0)));
-			Tensor devStrain = new Tensor(1);
-			devStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(1));
-			devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(2));
-			devStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(3));
-			Tensor aux9 = (devStrain.scale(aux8)).iDOTijk(dev);
-			Tensor tanSkewStrain = new Tensor(1);
-			tanSkewStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(4));
-			tanSkewStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(5));
-			tanSkewStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(6));
-			Tensor aux10 = (tanSkewStrain.scale(aux8)).iDOTijk(tanSkewSym);	
-			Tensor aux11 = aux7.add2(aux9).sub3(aux10);
-			Tensor aux12 = (aux6.kroneckerProduct(aux11)).scale(derived);
-			return aux12;
-		} 
-		 		
-	}
-	
-	/** 
-	 * Mounts the tangent constitutive modulus related with the micropolar rotations (couplestress x microcurvature).
-	 * @param am The continuous point model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The tangent constitutive modulus related with the micropolar rotations.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 */
-	public Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor aux15 = new Tensor(4);
-		if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE) < mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)) {
-			return aux15;
-		} else {
-			double derived = this.derivedDamageFunction(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE).doubleValue(), (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE), mat.getMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE).doubleValue(), mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE).doubleValue());
-			IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);
-			Tensor nn = ((MicroplanePointMicropolar) am).getNormalInternalVariableOperator(normal);
-			Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
-			Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
-			Tensor tanSymCoupleStress = new Tensor(1);
-			tanSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(8));
-			tanSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(9));
-			tanSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(10));
-			Tensor tanSkewSymCoupleStress = new Tensor(1);
-			tanSkewSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(11));
-			tanSkewSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(12));
-			tanSkewSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(13));			
-			Tensor aux1 = tanSym.ijkTransposeDOTi(tanSymCoupleStress);			
-			Tensor aux2 = tanSkewSym.ijkTransposeDOTi(tanSkewSymCoupleStress);			
-			Tensor aux3 = nn.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));			
-			Tensor aux4 = (aux3.add2(aux1).sub3(aux2)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
-			double aux7 = (3.0 * ((PolarMicroplaneDamage) mat).getK2()) / (2.0 * (Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE));
-			Tensor tanSymCurvature = new Tensor(1);
-			tanSymCurvature.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(8));
-			tanSymCurvature.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(9));
-			tanSymCurvature.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(10));
-			Tensor aux9 = (tanSymCurvature.scale(aux7)).iDOTijk(tanSym);
-			Tensor tanSkewSymCurvature = new Tensor(1);
-			tanSkewSymCurvature.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(11));
-			tanSkewSymCurvature.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(12));
-			tanSkewSymCurvature.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(13));
-			Tensor aux11 = (tanSkewSymCurvature.scale(aux7)).iDOTijk(tanSkewSym);
-			Tensor aux13 = (aux9).sub3(aux11);
-			Tensor aux14 = aux4.kroneckerProduct(aux13);
-			aux15 = aux14.scale(derived);			
-			return aux15;	
-		} 
-		 		
 	}
 
 	/** 
@@ -241,8 +130,6 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		csPHI = (aux6.add2(aux7)).add2(aux8).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE));
 		cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, csPHI);		
 	}
-
-
 
 	/** {@inheritDoc} */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
@@ -307,7 +194,7 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 	 * @param beta Material's parameter that governs the shape of the softening branch.
 	 * @return the partial derivative of the damage loading function w.r.t. their history parameters.
 	 */
-	private double derivedDamageFunction(double k0, double kmic, double beta, double alfa) {
+	public double derivedDamageFunction(double k0, double kmic, double beta, double alfa) {
 		double aux1 = ((1.0 / kmic) + beta) * alfa * Math.exp(beta * (k0 - kmic));
 		return ((k0 / kmic) * ((1.0 / kmic) - (alfa / kmic) + aux1));
 	}
@@ -319,7 +206,7 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 	 * @param cv  The map with the constitutive variables
 	 * @param previous  The map with the previous constitutive variables
 	 */
-	private void checkDamageLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public void checkDamageLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		cv.put(MicroplaneConstModelMicropolar.D_KMIC_STRAIN, ((Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)) - ((Double) previous.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)));
 		if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) < mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)) {
 			cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, 0.0);
@@ -427,5 +314,30 @@ public class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
 		}
 		return false;
 	}
+	
+	/** {@inheritDoc} */
+	public abstract String getLabel();
+	
+	/** 
+	 * Mounts the second term of the tangent constitutive modulus related with the translatory motions (stress x strain).
+	 * @param am The continuous point model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The second term of the tangent constitutive modulus related with the translatory motions.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception ;
+	
+	/** 
+	 * Mounts the tangent constitutive modulus related with the micropolar rotations (couplestress x microcurvature).
+	 * @param am The continuous point model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The tangent constitutive modulus related with the micropolar rotations.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public abstract Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
 
 }

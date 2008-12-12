@@ -25,11 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretch;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -42,14 +39,8 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 	private static final long serialVersionUID = 1L;
 	
 	/* The keys for the Map. */
-	/** Parameter that represents the maximum possible degradation related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.*/
-	public static final String ALFA_STRAIN_VOLUMETRIC = "ALFA_STRAIN_VOLUMETRIC";
-	
-	/** Parameter that represents the maximum possible degradation related with the deriving deviatoric strain of the translatory motions.*/
-	public static final String ALFA_STRAIN_DEVIATORIC = "ALFA_STRAIN_DEVIATORIC";
-	
-	/** Parameter that represents the maximum possible degradation related with the deriving tangential strain of the translatory motions.*/
-	public static final String ALFA_STRAIN_TANGENTIAL = "ALFA_STRAIN_TANGENTIAL";
+	/** Parameter that represents the maximum possible degradation related with the deriving strain of the translatory motions and with the volumetric microexpansion.*/
+	public static final String ALFA_STRAIN = "ALFA_STRAIN";
 	
 	/** Parameter that represents the maximum possible degradation related with the micropolar rotations.*/
 	public static final String ALFA_CURVATURE = "ALFA_CURVATURE";
@@ -57,14 +48,8 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 	/** Parameter that represents the maximum possible degradation related with the gradient of the volumetric microexpansion.*/
 	public static final String ALFA_MICROEXPANSION_GRAD = "ALFA_MICROEXPANSION_GRAD";
 	
-	/** Parameter that governs the shape of the softening branch related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.*/
-	public static final String BETA_STRAIN_VOLUMETRIC = "BETA_STRAIN_VOLUMETRIC";
-	
-	/** Parameter that governs the shape of the softening branch related with the deriving deviatoric strain of the translatory motions.*/
-	public static final String BETA_STRAIN_DEVIATORIC = "BETA_STRAIN_DEVIATORIC";
-	
-	/** Parameter that governs the shape of the softening branch related with the deriving tangential strain of the translatory motions.*/
-	public static final String BETA_STRAIN_TANGENTIAL = "BETA_STRAIN_TANGENTIAL";
+	/** Parameter that governs the shape of the softening branch related with the deriving strain of the translatory motions and with the volumetric microexpansion.*/
+	public static final String BETA_STRAIN = "BETA_STRAIN";
 	
 	/** Parameter that governs the shape of the softening branch related with the micropolar rotations.*/
 	public static final String BETA_CURVATURE = "BETA_CURVATURE";
@@ -72,14 +57,8 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 	/** Parameter that governs the shape of the softening branch related with the gradient of the volumetric microexpansion.*/
 	public static final String BETA_MICROEXPANSION_GRAD = "BETA_MICROEXPANSION_GRAD";
 	
-	/** Parameter that represents the damage threshold related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.*/
-	public static final String KO_STRAIN_VOLUMETRIC = "KO_STRAIN_VOLUMETRIC";
-	
-	/** Parameter that represents the damage threshold related with the deriving deviatoric strain of the translatory motions.*/
-	public static final String KO_STRAIN_DEVIATORIC = "KO_STRAIN_DEVIATORIC";
-	
-	/** Parameter that represents the damage threshold related with the deriving tangential strain of the translatory motions.*/
-	public static final String KO_STRAIN_TANGENTIAL = "KO_STRAIN_TANGENTIAL";
+	/** Parameter that represents the damage threshold related with the deriving strain of the translatory motions and with the volumetric microexpansion.*/
+	public static final String KO_STRAIN = "KO_STRAIN";
 	
 	/** Parameter that represents the damage threshold related with the micropolar rotations.*/
 	public static final String KO_CURVATURE = "KO_CURVATURE";
@@ -108,24 +87,24 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 	 * @param h The proportionality coefficient among the microstress and the increment of microstretch.
 	 * @param c The parameter that relates the normal strains with the microstretch.
 	 * @param la The characteristic length of the Material to the tension.
-	 * @param alfaStrainVol Parameter that represents the maximum possible degradation related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.
+	 * @param alfaStrain Parameter that represents the maximum possible degradation related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.
 	 * @param alfaStrainDev Parameter that represents the maximum possible degradation related with the deriving deviatoric strain of the translatory motions.
 	 * @param alfaStrainTan Parameter that represents the maximum possible degradation related with the deriving tangential strain of the translatory motions.
 	 * @param alfaCurvature Parameter that represents the maximum possible degradation elated with the micropolar rotations.
 	 * @param alfaMicroexpansionGrad Parameter that represents the maximum possible degradation related with the gradient of the volumetric microexpansion.
-	 * @param betaStrainVol Parameter that governs the shape of the softening branch related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.
+	 * @param betaStrain Parameter that governs the shape of the softening branch related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.
 	 * @param betaStrainDev Parameter that governs the shape of the softening branch related with the deriving deviatoric strain of the translatory motions.
 	 * @param betaStrainTan Parameter that governs the shape of the softening branch related with the deriving tangential strain of the translatory motions.
 	 * @param betaCurvature Parameter that governs the shape of the softening branch related with the micropolar rotations.
 	 * @param betaMicroexpansionGrad Parameter that governs the shape of the softening branch related with the gradient of the volumetric microexpansion.
-	 * @param koStrainVol Parameter that represents the damage threshold related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.	 
+	 * @param koStrain Parameter that represents the damage threshold related with the deriving volumetric strain of the translatory motions and with the volumetric microexpansion.	 
 	 * @param koStrainDev Parameter that represents the damage threshold related with the deriving deviatoric strain of the translatory motions.
 	 * @param koStrainTan Parameter that represents the damage threshold related with the deriving tangential strain of the translatory motions.
 	 * @param koCurvature Parameter that represents the damage threshold related with the micropolar rotations.
 	 * @param koMicroexpansionGrad Parameter that represents the damage threshold related with the gradient of the volumetric microexpansion.
 	 */
-	public StretchPolarMicroplaneDamage(double elast, double nu, double alpha, double alfaStrainVol, double alfaStrainDev, double alfaStrainTan, double alfaCurvature, double alfaMicroexpansionGrad, double eta, double lf, double lt, double h, double c,
-			double la, double betaStrainVol, double betaStrainDev, double betaStrainTan, double betaCurvature, double betaMicroexpansionGrad, double koStrainVol, double koStrainDev, double koStrainTan, double koCurvature, double koMicroexpansionGrad) {
+	public StretchPolarMicroplaneDamage(double elast, double nu, double alpha, double alfaStrain, double alfaStrainDev, double alfaStrainTan, double alfaCurvature, double alfaMicroexpansionGrad, double eta, double lf, double lt, double h, double c,
+			double la, double betaStrain, double betaStrainDev, double betaStrainTan, double betaCurvature, double betaMicroexpansionGrad, double koStrain, double koStrainDev, double koStrainTan, double koCurvature, double koMicroexpansionGrad) {
 		this.setLabel("StretchPolarMicroplaneDamage");
 		this.setMaterialValues(new HashMap<String, Double>(30));
 		this.setMaterialValues(Material.ELASTICITY, elast);
@@ -137,19 +116,13 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 		this.setMaterialValues(MicromorphicMaterial.H, h);
 		this.setMaterialValues(MicromorphicMaterial.C, c);
 		this.setMaterialValues(MicromorphicMaterial.LENGTH_TENSION, la);
-		this.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC, alfaStrainVol);
-		this.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_DEVIATORIC, alfaStrainDev);
-		this.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL, alfaStrainTan);
+		this.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN, alfaStrain);
 		this.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_CURVATURE, alfaCurvature);
 		this.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD, alfaMicroexpansionGrad);
-		this.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC, betaStrainVol);
-		this.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_DEVIATORIC, betaStrainDev);
-		this.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_TANGENTIAL, betaStrainTan);
+		this.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN, betaStrain);
 		this.setMaterialValues(StretchPolarMicroplaneDamage.BETA_CURVATURE, betaCurvature);
 		this.setMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD, betaMicroexpansionGrad);
-		this.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC, koStrainVol);		
-		this.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC, koStrainDev);
-		this.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL, koStrainTan);
+		this.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN, koStrain);		
 		this.setMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE, koCurvature);
 		this.setMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD, koMicroexpansionGrad);
 }
@@ -181,16 +154,6 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 	 */
 	public double getEphiGamma() {
 		return this.getMaterialValues(MicromorphicMaterial.C);
-	}
-	
-	/** 
-	 * Returns the symmetric elasticity modulus in the tangential direction to the microplane related with the translatory motions .
-	 * @return the symmetric elasticity modulus in the tangential direction to the microplane related with the translatory motions .
-	 */
-	public double getEtuSym() {
-		double g = this.getShearModulus();
-		double etuSym = 2.0 * g;
-		return etuSym;
 	}
 	
 	/** 
@@ -252,16 +215,6 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 		return (2.0 * g);
 	}
 	
-	
-	
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
-		al.add(new MicroplaneConstModelMicrostretch());	
-		return al;
-	}
-	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
@@ -276,34 +229,47 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_VOLUMETRIC).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_DEVIATORIC).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN_TANGENTIAL).doubleValue()));
+		pt.setElement(1, 3, (this.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN).doubleValue()));
 		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(2, 3, (this.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_CURVATURE).doubleValue()));
 		pt.setElement(2, 4, (this.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_VOLUMETRIC).doubleValue()));
+		pt.setElement(2, 5, (this.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN).doubleValue()));
 		pt.setElement(3, 0, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(3, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(3, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
 		pt.setElement(3, 3, this.getShearModulus());
 		pt.setElement(3, 4, (this.getMaterialValues(MicromorphicMaterial.H).doubleValue()));
 		pt.setElement(3, 5, (this.getMaterialValues(MicromorphicMaterial.C).doubleValue()));
-		pt.setElement(4, 0, (this.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_DEVIATORIC).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN_TANGENTIAL).doubleValue()));
 		pt.setElement(4, 2, (this.getMaterialValues(StretchPolarMicroplaneDamage.BETA_CURVATURE).doubleValue()));
 		pt.setElement(4, 3, (this.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD).doubleValue()));
 		pt.setElement(4, 4, this.getShearModulus());
 		pt.setElement(4, 5, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TENSION).doubleValue()));
-		pt.setElement(5, 0, (this.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_VOLUMETRIC).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_DEVIATORIC).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN_TANGENTIAL).doubleValue()));
+		pt.setElement(5, 0, (this.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN).doubleValue()));
 		pt.setElement(5, 3, (this.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE).doubleValue()));
 		pt.setElement(5, 4, (this.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD).doubleValue()));
 		pt.setElement(5, 5, this.getShearModulus());
 		return pt;
 	}	
+	
+	/** 
+	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
+	 */
+	public double getK0K1() {
+		double k0 = (this.getMaterialValues(MicroplaneMaterial.RATIO) - 1.0) / (2.0 * this.getMaterialValues(MicroplaneMaterial.RATIO) * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
+		return k0;
+	}
+
+	/** 
+	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
+	 */
+	public double getK2() {
+		double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO) * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
+		return k2;
+	}
+
 
 }

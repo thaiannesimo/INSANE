@@ -25,11 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretch;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -162,15 +159,6 @@ public class PolarMicroplaneDamage extends MicromorphicMaterial {
 	 */
 	public double getEtphiSkw() {
 		return (2.0 * this.getMaterialValues(MicromorphicMaterial.ETA));
-	}
-	
-	
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
-		al.add(new MicroplaneConstModelMicrostretch());	
-		return al;
 	}
 	
 	/** {@inheritDoc} */

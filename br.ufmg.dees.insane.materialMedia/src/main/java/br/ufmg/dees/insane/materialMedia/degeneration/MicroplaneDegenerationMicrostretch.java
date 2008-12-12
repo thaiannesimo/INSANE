@@ -33,8 +33,6 @@ import br.ufmg.dees.insane.analysisModel.Micromorphic;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretch;
-import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
-import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -45,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Jamile Fuina
  * 05/08/2008
  */
-public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
+public abstract class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 
 	private static final long serialVersionUID = 1L;
 
@@ -67,14 +65,6 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 	/** The secant constitutive modulus related with the gradient of the volumetric microexpansion.*/
 	public static final String EMICROFORCE_SECANT = "EMICROFORCE_SECANT";	
 	
-	
-	/** 
-	 * The constructor.
-	 */
-	public MicroplaneDegenerationMicrostretch() {
-		this.setMicroplaneCM(new MicroplaneConstModelMicrostretch());	
-		this.setMicroplanePM(new MicroplanePointMicrostretch());
-	}
 	
 	/** {@inheritDoc} */
 	@Override
@@ -174,10 +164,7 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 		while (mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 			Tensor aux2 = ((MicroplaneConstModelMicrostretch) mpt.getCm()).mount2TermEuTan(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
-			Tensor aux3 = ((MicroplaneConstModelMicrostretch) mpt.getCm()).mount3TermEuTan(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
-			Tensor aux4 = ((MicroplaneConstModelMicrostretch) mpt.getCm()).mount4TermEuTan(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
-			Tensor aux6 = (aux2.add2(aux3)).add2(aux4);
-			Tensor aux7 = aux6.scale(mpt.getWgt());
+			Tensor aux7 = aux2.scale(mpt.getWgt());
 			aux1.add(aux7);
 		}
 		Tensor aux8 = aux1.scale(factor);
@@ -358,108 +345,6 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 			mp.update();
 		}
 	}
-
-	
-	/** {@inheritDoc} */	
-	@Override
-	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {	
-		IVector mpintvar = new IVector(17);
-		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
-		IVector normal = mp.getNormal();
-		IMatrix normalMatrix = normal.toMatrix();
-		Tensor v = ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-		Tensor d = ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
-		Tensor nn = ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).getNormalInternalVariableOperator(normal);
-		Tensor tSym = ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).getTanSymInternalVariableOperator(normal);
-		Tensor tSkewSym = ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).getTanSkewSymInternalVariableOperator(normal);
-		IVector dgstrain = this.getRepresentation().getAnalysisModel().expandVector(dgintvar);
-		dgstrain.setElement(9, dgstrain.getElement(9) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
-		dgstrain.setElement(10, dgstrain.getElement(10) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		dgstrain.setElement(11, dgstrain.getElement(11) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		dgstrain.setElement(12, dgstrain.getElement(12) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		dgstrain.setElement(13, dgstrain.getElement(13) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
-		dgstrain.setElement(14, dgstrain.getElement(14) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		dgstrain.setElement(15, dgstrain.getElement(15) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		dgstrain.setElement(16, dgstrain.getElement(16) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_BENDING));
-		dgstrain.setElement(17, dgstrain.getElement(17) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TORSION));
-		dgstrain.setElement(19, dgstrain.getElement(19) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
-		dgstrain.setElement(20, dgstrain.getElement(20) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
-		dgstrain.setElement(21, dgstrain.getElement(21) / mp.getMaterial().getMaterialValues(MicromorphicMaterial.LENGTH_TENSION));
-		Tensor strain = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getStressOrStrainTensor(dgstrain, mp.getMaterial().getPt());
-		Tensor curvature = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getCoupleStressOrCurvaturesTensor(dgstrain);
-		Tensor microexpansion = new Tensor(dgstrain.getElement(18));		
-		Tensor gradMicroexpansion = ((Micromorphic) this.getRepresentation().getAnalysisModel()).getMicroforceOrGradMicroexpansionTensor(dgstrain);
-		Tensor gamaV = v.ijDOTij(strain);
-		Tensor gamaD = d.ijDOTij(strain);
-		Tensor gamaTSym = tSym.ijkDOTij(strain);
-		Tensor gamaTSkewSym = tSkewSym.negate(tSkewSym).ijkDOTij(strain);
-		Tensor kappaN = nn.ijDOTij(curvature);
-		Tensor kappaTSym = tSym.ijkDOTij(curvature);
-		Tensor kappaTSkewSym = tSkewSym.negate(tSkewSym).ijkDOTij(curvature);
-		Tensor phiGrad = gradMicroexpansion.iDOTi(((MicroplanePoint) mp.getContinuousPointModel()).toTensor(normalMatrix));		
-		mpintvar.setElement(0, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaV).getElement(0, 0));
-		mpintvar.setElement(1, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaD).getElement(0, 0));
-		mpintvar.setElement(2, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaTSym).getElement(0, 0));
-		mpintvar.setElement(3, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaTSym).getElement(1, 0));
-		mpintvar.setElement(4, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaTSym).getElement(2, 0));
-		mpintvar.setElement(5, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaTSkewSym).getElement(0, 0));
-		mpintvar.setElement(6, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaTSkewSym).getElement(1, 0));
-		mpintvar.setElement(7, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(gamaTSkewSym).getElement(2, 0));
-		mpintvar.setElement(8, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(kappaN).getElement(0, 0));
-		mpintvar.setElement(9, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(kappaTSym).getElement(0, 0));
-		mpintvar.setElement(10, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(kappaTSym).getElement(1, 0));
-		mpintvar.setElement(11, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(kappaTSym).getElement(2, 0));
-		mpintvar.setElement(12, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(kappaTSkewSym).getElement(0, 0));
-		mpintvar.setElement(13, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(kappaTSkewSym).getElement(1, 0));
-		mpintvar.setElement(14, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(kappaTSkewSym).getElement(2, 0));
-		mpintvar.setElement(15, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(microexpansion).getElement(0, 0));
-		mpintvar.setElement(16, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(phiGrad).getElement(0, 0));
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.STRAINS, mpintvar);	
-		Tensor evu = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEvu());
-		Tensor edu = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEdu());
-		Tensor etuSym = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEtuSym());
-		Tensor etuSkewSym = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEtuSkw());
-		Tensor enPhi = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEnphi());
-		Tensor etPhiSym = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEtphiSym());
-		Tensor etPhiSkewSym = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEtphiSkw());
-		Tensor ePhi = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEphi());
-		Tensor ePhiGrad = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEphiGrad());
-		Tensor ePhiGamma = new Tensor(((StretchPolarMicroplaneDamage) mp.getMaterial()).getEphiGamma());
-		Tensor evuTerm =  (evu.scale(3.0 * gamaV.getElement(0, 0))).scale(gamaV.getElement(0, 0));
-		Tensor eduTerm =  (edu.scale(3.0 * gamaD.getElement(0, 0))).scale(gamaD.getElement(0, 0));
-		Tensor etuSymTerm = gamaTSym.iDOTi(gamaTSym).scale(3.0 * etuSym.getElement(0, 0));
-		Tensor etuSkewSymTerm = gamaTSkewSym.iDOTi(gamaTSkewSym).scale(3.0 * etuSkewSym.getElement(0, 0));
-		Tensor enPhiTerm =  (enPhi.scale(3.0 * kappaN.getElement(0, 0))).scale(kappaN.getElement(0, 0));
-		Tensor etPhiSymTerm = kappaTSym.iDOTi(kappaTSym).scale(3.0 * etPhiSym.getElement(0, 0));
-		Tensor etPhiSkewSymTerm = kappaTSkewSym.iDOTi(kappaTSkewSym).scale(3.0 * etPhiSkewSym.getElement(0, 0));
-		Tensor ePhiTerm =  (ePhi.scale(3.0 * microexpansion.getElement(0, 0))).scale(microexpansion.getElement(0, 0));
-		Tensor ePhiGradTerm =  (ePhiGrad.scale(3.0 * gradMicroexpansion.getElement(0, 0))).scale(gradMicroexpansion.getElement(0, 0));
-		Tensor ePhiGammaTerm =  (ePhiGamma.scale(6.0 * microexpansion.getElement(0, 0))).scale(gamaV.getElement(0, 0));
-		Tensor aux1 = (evuTerm.add2(ePhiTerm)).add2(ePhiGammaTerm);
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC, Math.sqrt(aux1.getElement(0, 0)));
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC, Math.sqrt(eduTerm.getElement(0, 0)));
-		Tensor aux2 = etuSymTerm.add2(etuSkewSymTerm);
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_TANGENTIAL, Math.sqrt(aux2.getElement(0, 0)));
-		Tensor aux3 = (enPhiTerm.add2(etPhiSymTerm)).add2(etPhiSkewSymTerm);
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE, Math.sqrt(aux3.getElement(0, 0)));
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_MICROEXPANSION_GRAD, Math.sqrt(ePhiGradTerm.getElement(0, 0)));
-		return mpintvar;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Object clone() throws CloneNotSupportedException {
-		MicroplaneDegenerationMicrostretch mpdg = new MicroplaneDegenerationMicrostretch();
-		mpdg.setLabel(this.getLabel());
-		mpdg.setOriginalLabel(this.getOriginalLabel());
-		mpdg.setRepresentation(this.getRepresentation());
-		mpdg.setMaterial(this.getMaterial());
-		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
-		mpdg.setRadius(this.getRadius());
-		mpdg.setThickness(this.getThickness());
-		return mpdg;
-	}
-
 	
 	/** It calculates a history variable which corresponds to the maximum value of equivalent strain reached
 	 * in the previous history of the material.
@@ -467,30 +352,16 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 	 */
 	public void damageMultiplier(String mplabel) {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
-		double kmicStrainVol = 0.0;
-		double kmicStrainDev = 0.0;
-		double kmicStrainTan = 0.0;
+		double kmicStrain = 0.0;
 		double kmicCurvature = 0.0;		
 		double kmicMicroexpansionGrad = 0.0;
 		
-		if (((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC)) > ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC))) {
-			kmicStrainVol = ((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_VOLUMETRIC));
+		if (((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN)) > ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN))) {
+			kmicStrain = ((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN));
 		} else {
-			kmicStrainVol = ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC));
+			kmicStrain = ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN));
 		}
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_VOLUMETRIC, kmicStrainVol);
-		if (((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC)) > ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC))) {
-			kmicStrainDev = ((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_DEVIATORIC));
-		} else {
-			kmicStrainDev = ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC));
-		}
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_DEVIATORIC, kmicStrainDev);
-		if (((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_TANGENTIAL)) > ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL))) {
-			kmicStrainTan = ((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN_TANGENTIAL));
-		} else {
-			kmicStrainTan = ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL));
-		}
-		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN_TANGENTIAL, kmicStrainTan);
+		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.KMIC_STRAIN, kmicStrain);
 		if (((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE)) > ((Double) mp.getPreviousVariables(MicroplaneConstModelMicrostretch.KMIC_CURVATURE))) {
 			kmicCurvature = ((Double) mp.getConstitutiveVariables(MicroplaneConstModelMicrostretch.EQUIVALENT_CURVATURE));
 		} else {
@@ -505,5 +376,13 @@ public class MicroplaneDegenerationMicrostretch extends MicroplaneDegeneration {
 		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.KMIC_MICROEXPANSION_GRAD, kmicMicroexpansionGrad);
 		
 	}
+	
+	/** {@inheritDoc} */	
+	@Override
+	public abstract IVector getMPInternalVariables(String mplabel, IVector dgintvar);
+
+	/** {@inheritDoc} */
+	@Override
+	public abstract Object clone()  throws CloneNotSupportedException;
 
 }
