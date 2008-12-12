@@ -139,4 +139,11 @@ public class PointDraw extends Draw {
 		this.point = point;
 	}
 
+	/**
+	 * @param size the size to set
+	 */
+	public void setSize(int size) {
+		this.size = size;
+	}
+
 }

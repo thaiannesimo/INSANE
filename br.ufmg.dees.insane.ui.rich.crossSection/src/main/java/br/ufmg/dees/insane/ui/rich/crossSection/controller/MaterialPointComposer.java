@@ -33,6 +33,7 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
+import br.ufmg.dees.insane.drawJOGL.PolygonDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -106,6 +107,8 @@ public class MaterialPointComposer implements Composable {
 				for (int i = 0; i < pointDrawList.size(); i++) {
 				PointDraw pD = pointDrawList.get(i);
 				pD.setColor(materialPointVisualizable.getColor());
+				gl.glPointSize(1);
+				pD.setSize(1);
 				pD.draw(gl);		
 				gl.glRasterPos3f((float) ((IPoint3d) pD.getRepresents()).getX(), (float) ((IPoint3d) pD.getRepresents()).getY(), (float) ((IPoint3d) pD.getRepresents()).getZ());
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);
@@ -113,6 +116,7 @@ public class MaterialPointComposer implements Composable {
 
     	}
 
+	
 
 
 	public void setIsOn(boolean arg0) {

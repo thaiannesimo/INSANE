@@ -340,7 +340,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrote by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
@@ -443,6 +443,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				mouseClickedCmd.execute();
 			}
 		}
+		
 	}
 
 	/**
@@ -797,36 +798,36 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public void display(GLAutoDrawable dr) {
 		//transform.setView(this.getBounds());
 		GL gl = dr.getGL();
-
-		if (isLimitsReset) {
-			if (this.getBounds().width <= this.getBounds().height) {
-				double xmn = this.xMin;
-				double xmx = this.xMax;
-				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-				double zmn = this.zMin;
-				double zmx = this.zMax;
-				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-			} else {
-				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-				double ymn = this.yMin;
-				double ymx = this.yMax;
-				double zmn = this.zMin;
-				double zmx = this.zMax;
-				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-			}
-		} else {
-
-		}
-
-		if (this.view.getViewStateJOGL().isTranslating()) {
-			this.view.getViewStateJOGL().setTranslating(false);
-			float xMov = (float) this.view.getViewStateJOGL().getMovX();
-			float yMov = (float) this.view.getViewStateJOGL().getMovY();
-			float zMov = (float) this.view.getViewStateJOGL().getMovZ();
-			gl.glTranslatef(xMov, yMov, zMov);
-		}
+//
+//		if (isLimitsReset) {
+//			if (this.getBounds().width <= this.getBounds().height) {
+//				double xmn = this.xMin;
+//				double xmx = this.xMax;
+//				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+//				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+//				double zmn = this.zMin;
+//				double zmx = this.zMax;
+//				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+//			} else {
+//				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+//				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+//				double ymn = this.yMin;
+//				double ymx = this.yMax;
+//				double zmn = this.zMin;
+//				double zmx = this.zMax;
+//				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+//			}
+//		} else {
+//
+//		}
+//
+//		if (this.view.getViewStateJOGL().isTranslating()) {
+//			this.view.getViewStateJOGL().setTranslating(false);
+//			float xMov = (float) this.view.getViewStateJOGL().getMovX();
+//			float yMov = (float) this.view.getViewStateJOGL().getMovY();
+//			float zMov = (float) this.view.getViewStateJOGL().getMovZ();
+//			gl.glTranslatef(xMov, yMov, zMov);
+//		}
 
 		this.view.getControllerJOGL().display(dr);
 	}
@@ -911,8 +912,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public void init(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 
-		if (first) {
-			first = false;
+//		if (first) {
+//			first = false;
 			gl.glClearColor(0, 0, 0, 0);
 			gl.glMatrixMode(GL.GL_PROJECTION);
 			gl.glLoadIdentity();
@@ -934,7 +935,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				double zmx = this.zMax;
 				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
 			}
-		}
+	//	}
 
 	}
 

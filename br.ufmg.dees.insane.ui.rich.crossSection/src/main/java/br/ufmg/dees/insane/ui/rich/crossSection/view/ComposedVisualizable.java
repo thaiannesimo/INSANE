@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 public class ComposedVisualizable  implements Visualizable{
 	
 	private Color colorLine = new Color(255, 255, 0);
+	private Color colorBody = new Color(255, 0, 0);
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
 	private Color colorSelectionL = new Color(255, 234, 113);
 	private Color colorSelectionB = new Color(255, 234, 113);
@@ -211,6 +212,20 @@ public class ComposedVisualizable  implements Visualizable{
 	 */
 	public void setColorSelectionB(Color colorSelectionB) {
 		this.colorSelectionB = colorSelectionB;
+	}
+
+	/**
+	 * @return the colorBody
+	 */
+	public Color getColorBody() {
+		return colorBody;
+	}
+
+	/**
+	 * @param colorBody the colorBody to set
+	 */
+	public void setColorBody(Color colorBody) {
+		this.colorBody = colorBody;
 	}
 
 }

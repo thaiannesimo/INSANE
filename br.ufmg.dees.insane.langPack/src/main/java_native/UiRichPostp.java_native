@@ -219,7 +219,7 @@ public class UiRichPostp extends ListResourceBundle {
 		//Dialogs
 		
 		//AddGraphicDialog
-        {"dlgAddGraphicTitle", "Add Graphic"},	
+       		{"dlgAddGraphicTitle", "Add Graphic"},	
 		{"dlgNodeLabel", "Node Label"},	
 		{"dlgXAxisValue", "X Axis Value"},	
 		{"dlgYAxisValue", "Y Axis Value"},	

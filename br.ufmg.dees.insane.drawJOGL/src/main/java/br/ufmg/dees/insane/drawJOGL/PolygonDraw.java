@@ -88,6 +88,7 @@ public class PolygonDraw extends Draw {
 				gl.glEnd();
 
 				gl.glBegin(GL.GL_LINE_LOOP);
+				//gl.glLineWidth(22222222.0f); 
 				float[] colorsL = new float[3];
 				colorL.getRGBColorComponents(colorsL);
 				gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);

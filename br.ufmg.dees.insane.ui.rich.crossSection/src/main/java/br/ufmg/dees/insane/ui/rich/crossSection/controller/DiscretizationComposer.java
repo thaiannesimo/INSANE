@@ -42,6 +42,8 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
+import com.sun.opengl.util.GLUT;
+
 	/**
 	 * @author deboracordeiro
 	 * @since 2008	 
@@ -54,6 +56,7 @@ public class DiscretizationComposer implements Composable {
 	private DiscreteCrossSectionModel discreteCrossSection;
 	private DrawingAreaJOGL da;
 	private IViewJOGL view;
+	private GLUT glut = new GLUT();
 
 	/**
 	 * The Constructor method for this class.
@@ -87,8 +90,10 @@ public class DiscretizationComposer implements Composable {
 
 		for (int i = 0; i < polyList.size(); i++) {
 			PolygonDraw pD = polyList.get(i);
-			
+			Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
+						
 			IPolygon ipol = (IPolygon) pD.getRepresents();
+			
 			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedPolygonList().contains(ipol)) {
 				pD.setSelected(true);
 				pD.setColorB(discretizationVisualizable.getColorSelectionB());
@@ -97,11 +102,17 @@ public class DiscretizationComposer implements Composable {
 				pD.setColorB(discretizationVisualizable.getColorBody());
 				pD.setColorL(discretizationVisualizable.getColorLine());
 			}
-			
-			
 			pD.draw(gl);
-
+			
+			if (pD.contains(p)) {
+				gl.glRasterPos3d(discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getX(), discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getY(), discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getZ());
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);
+			}
+			
+			
+			
 		}
+			
 	}
 
 	public String getLabel() {
@@ -131,6 +142,8 @@ public class DiscretizationComposer implements Composable {
 		
 
 	}
+	
+
 
 	public void selectAll() {
 		// TODO Auto-generated method stub

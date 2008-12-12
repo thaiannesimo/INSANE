@@ -188,11 +188,30 @@ public class CrossSectionController extends ControllerJOGL {
 			}
 		}
 		
-		gl.glBegin(GL.GL_POINTS);
+//		gl.glBegin(GL.GL_POINTS);
+//		gl.glColor3f(1.0f, 1.0f, 1.0f);
+//		gl.glVertex3d(0.0, 0.0, 0.0);
+//		gl.glEnd();
+//	    gl.glFlush();
+	    
+	  //pressed
+		int pCX = view.getDrawingAreaJOGL().getPCX();
+		int pCY = view.getDrawingAreaJOGL().getPCY();
+		//dragged
+		int dCX = view.getDrawingAreaJOGL().getDCX();
+		int dCY = view.getDrawingAreaJOGL().getDCY();
+		//released
+		int rCX = view.getDrawingAreaJOGL().getRCX();
+		int rCY = view.getDrawingAreaJOGL().getRCY();
+			
+		gl.glBegin(GL.GL_LINE_LOOP);
 		gl.glColor3f(1.0f, 1.0f, 1.0f);
-		gl.glVertex3d(0.0, 0.0, 0.0);
+		gl.glVertex3i(pCX, pCY, 0);
+		gl.glVertex3i(dCX, pCY, 0);
+		gl.glVertex3i(dCX, dCY, 0);
+		gl.glVertex3i(pCX, dCY, 0);
+		
 		gl.glEnd();
-	    gl.glFlush();
     
 	}
 

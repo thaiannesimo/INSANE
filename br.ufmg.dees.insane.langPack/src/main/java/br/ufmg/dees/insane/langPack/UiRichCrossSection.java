@@ -73,6 +73,46 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"textDiscreteCrossSectionpropertiesM", "Properties"},		
 		{"textChooseCrossSectionMaterialsM", "Choose Material"},
 
+		// Menu View
+		{"uiMenuView", "View"},
+		{"uiItemModelSelection", "Model Selection"},
+		{"uiItemDisplay", "Display"},
+       
+       		{"uiMenuZoom", "Zoom"},
+        	{"uiItemWindow", "Zoom window"},
+        	{"uiItemZoomIn", "Zoom in"},
+        	{"uiItemZoomOut", "Zoom out"},
+        	{"uiItemZoomExtends",  "Zoom extends"},
+        	{"uiItemZoomAll", "Zoom all"},
+        	{"uiItemLastZoom", "Zoom previous"},
+        	{"uiItemRedraw", "Redraw"},
+        
+        	{"uiItemShowSelection", "Show only the selected"},
+        	{"uiItemHideSelection", "Hide the selected"},
+        	{"uiItemShowAll", "Show all"},
+        	{"uiItemProjectionXY", "Projection in plane XY"},
+        	{"uiItemProjectionYZ", "Projection in plane YZ"},
+        	{"uiItemProjectionXZ", "Projection in plane XZ"},
+        	{"uiItemPerspectiveSE", "SE Perspective"},
+        	{"uiItemPerspectiveSW", "SW Perspective"},
+        	{"uiItemPerspective", "Perspective"},
+        	{"uiItemRotationX", "Rotation in X axis"},
+        	{"uiItemRotationY", "Rotation in Y axis"},
+        	{"uiItemRotationZ", "Rotation in Z axis"},
+
+       		{"uiItemMove", "Move"},
+        	{"uiItemGlobalAxis", "View Global Axis"},
+        	{"uiItemLocalAxis", "View Local Axis"},
+
+		// Menu Settings
+		{"uiMenuSettings", "Settings"},
+		{"uiItemGenSettings", "General Settings"},
+		{"uiItemLimitsSettings", "Drawing area"},
+		{"uiItemFaceSettings", "Face Settings"},
+		{"uiItemEdgeSettings", "Edge Settings"},
+		{"uiItemVertexSettings", "Vertex Settings"},
+		{"uiItemScaleColorsSettings", "Scale Colors Settings"},
+
 	
 		//Tool bars		
 		//NorthToollBar
@@ -82,6 +122,15 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipSave", "Save"},
 		{"toolTipSaveAs", "Save As"},
 		{"toolTipModelselection", "Model Selection"},
+			
+		// Setting tool bar
+		{"settingsToolBarName", "Settings"},
+		{"toolTipGenSettings", "General Settings"},
+		{"toolTipFaceSettings", "Face Settings"},
+		{"toolTipEdgesSettings", "Edges Settings"},
+		{"toolTipVertexSettings", "Vertex Settings"},
+		{"toolTipScaleColorsSettings", "Scale Colors Settings"},
+		{"toolTipLimitsSettings", "Drawing Area Settings"},
 		
 		//North tool bar
 		{"toolTipSetLimits", "Set Limits"},
@@ -102,6 +151,56 @@ public class UiRichCrossSection extends ListResourceBundle {
 		//North tool bar (DiscreteCrossSectionInterface)
 		{"toolTipDiscreteCrossSectionproperties", "Properties"},
 		{"toolTipChooseCrossSectionMaterials", "Choose Material"},
+
+		 //WestToolBar
+		
+		//Select Tool Bar
+		{"selectToolBarName", ""},
+		{"toolTipSelect", "Select"},
+		{"toolTipSelectNodes", "Select only nodes"},
+		{"toolTipSelectElements", "Select only elements"},
+		{"toolTipSelectDegenerations", "Select only degenerations"},
+		{"toolTipClearSelection", "Clear Selection"},
+
+		//Setting Show toolbar
+		{"showToolBarName", ""},
+		{"toolTipShowNodes", "Show Nodes"},
+		{"toolTipShowElements", "Show Elements"},
+		{"toolTipShowDegenerations", "Show Degenerations"},
+
+		//EastToolBar
+		
+		//Zoom Tool Bar
+		{"zoomToolBarName", ""},
+		{"toolTipRedraw", "Redraw"},
+		{"toolTipZoomWindow", "Zoom Window"},
+		{"toolTipZoomIn", "Zoom In"},
+		{"toolTipZoomOut", "Zoom Out"},
+		{"toolTipZoomAll", "Zoom All"},
+		{"toolTipFit", "Fit"},
+		{"toolTipZoomPrevious", "Last Zoom"},
+
+		// Setting the PlanBar
+		{"viewToolBarName", ""},
+		{"toolTipXYPlane", "Projection in XY Plane"},
+		{"toolTipXZPlane", "Projection in XZ Plane"},
+		{"toolTipYZPlane", "Projection in YZ Plane"},
+		{"toolTipPerspectiveSE", "SE Perspective"},
+		{"toolTipPerspectiveSW", "SW Perspective"},
+		{"toolTipPerspective", "Perspective"},
+		{"toolTipRotationX", "Rotation in X axis"},
+		{"toolTipRotationY", "Rotation in Y axis"},
+		{"toolTipRotationZ", "Rotation in Z axis"},
+		{"angleJLabel", "Angle:"},
+		{"toolTipAngleStep", "Angle Step"},
+
+		// Setting tool bar
+		
+		{"mouseToolBar", ""},
+		{"toolTipScale", "Scale"},
+		{"toolTipSpin", "Spin"},
+		{"toolTipRotate", "Rotate"},
+		{"toolTipMove", "Move"},
 		
 		//Dialogs
 		//ChangeColorDialog	

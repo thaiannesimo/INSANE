@@ -74,6 +74,47 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"textDiscreteCrossSectionPropertiesM", "Propriedades"},	
 		{"textChooseCrossSectionMaterialsM", "Escolher Material"},
 
+
+		// Menu View
+		{"uiMenuView", "Vista"},
+		{"uiItemModelSelection", "Sele\u00e7\u00e3o de Modelo"},
+		{"uiItemDisplay", "Visualizar"},
+       
+       		{"uiMenuZoom", "Aproximar"},
+       		{"uiItemWindow", "Aproximar com janela"},
+        	{"uiItemZoomIn", "Aproximar mais"},
+      	  	{"uiItemZoomOut", "Afastar"},
+        	{"uiItemZoomExtends", "Enquadrar nos extremos"},
+        	{"uiItemZoomAll", "Enquadrar nos limites"},
+        	{"uiItemLastZoom", "\u00daltima aproxima\u00e7\u00e3o"},
+        	{"uiItemRedraw", "Redesenhar"},
+        
+        	{"uiItemShowSelection", "Mostrar apenas os selecionados"},
+       		{"uiItemHideSelection", "Esconder os selecionados"},
+        	{"uiItemShowAll", "Mostrar todos"},
+        	{"uiItemProjectionXY", "Proje\u00e7\u00e3o no plano XY"},
+        	{"uiItemProjectionYZ", "Proje\u00e7\u00e3o no plano YZ"},
+        	{"uiItemProjectionXZ", "Proje\u00e7\u00e3o no plano XZ"},
+        	{"uiItemPerspectiveSE", "Perspectiva SE"},
+        	{"uiItemPerspectiveSW", "Perspectiva SW"},
+        	{"uiItemPerspective", "Perspectiva"},
+        	{"uiItemRotationX", "Rota\u00e7\u00e3o no eixo X"},
+        	{"uiItemRotationY", "Rota\u00e7\u00e3o no eixo Y"},
+        	{"uiItemRotationZ", "Rota\u00e7\u00e3o no eixoZ"},
+        
+        	{"uiItemMove", "Mover"},
+       		{"uiItemGlobalAxis", "Visualizar Eixos Globais"},
+        	{"uiItemLocalAxis", "Visualizar Eixos Locais"},
+
+		// Menu Settings
+		{"uiMenuSettings", "Atribuir"},
+		{"uiItemGenSettings", "Atribui\u00e7\u00f5es Gerais"},
+		{"uiItemLimitsSettings", "Area de desenho"},
+		{"uiItemFaceSettings", "Atribui\u00e7\u00f5es de Faces"},
+		{"uiItemEdgeSettings", "Atribui\u00e7\u00f5es de Arestas"},
+		{"uiItemVertexSettings", "Atribui\u00e7\u00f5es de Vertices"},
+		{"uiItemScaleColorsSettings", "Atribui\u00e7\u00f5es da Escala de Cores"},
+		
 		//Tool bars		
 		//NorthToollBar
 
@@ -83,6 +124,22 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipSaveAs", "Salvar Como"},
 		{"toolTipModelselection", "Selecionar Modelo"},
 		
+		// Setting file tool bar
+		{"fileToolBarName", "Arquivo"},
+		{"toolTipOpen", "Abrir"},
+		{"toolTipSave", "Salvar"},
+		{"toolTipSaveAs", "Salvar como"},
+		{"toolTipModelselection", "Sele\u00e7\u00e3o de Modelos"},
+		
+		// Setting tool bar
+		{"settingsToolBarName", "Atribui\u00e7\u00f5es"},
+		{"toolTipGenSettings", "Atribui\u00e7\u00f5es gerais"},
+		{"toolTipFaceSettings", "Atribui\u00e7\u00f5es de faces"},
+		{"toolTipEdgesSettings", "Atribui\u00e7\u00f5es de arestas"},
+		{"toolTipVertexSettings", "Atribui\u00e7\u00f5es de vertices"},
+		{"toolTipScaleColorsSettings", "Atribui\u00e7\u00f5es de escala de cores"},
+		{"toolTipLimitsSettings", "Atribui\u00e7\u00f5es da \u00e1rea de desenho"},		
+
 		//North tool bar
 		{"toolTipSetLimits", "Definir Limites"},
 		{"toolTipFitLimits", "Enquadrar Limites"},
@@ -102,6 +159,56 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		//North tool bar (DiscreteCrossSectionInterface)
 		{"toolTipDiscreteCrossSectionproperties", "Propiedades"},
 		{"toolTipChooseCrossSectionMaterials", "Escolher Material"},
+
+		//WestToolBar
+		
+		//Select Tool Bar
+		{"selectToolBarName", ""},
+		{"toolTipSelect", "Selecionar"},
+		{"toolTipSelectNodes", "Selecionar apenas n\u00f3s"},
+		{"toolTipSelectElements", "Selecionar apenas elementos"},
+		{"toolTipSelectDegenerations", "Selecionar apenas degenera\u00e7\u00f5es"},
+		{"toolTipClearSelection", "Limpar Sele\u00e7\u00e3o"},
+
+		//Setting Show toolbar
+		{"showToolBarName", ""},
+		{"toolTipShowNodes", "Mostrar n\u00f3s"},
+		{"toolTipShowElements", "Mostrar elementos"},
+		{"toolTipShowDegenerations", "Mostrar degenera\u00e7\u00f5es"},
+		
+		//EastToolBar
+		
+		//Zoom Tool Bar
+		{"zoomToolBarName", ""},
+		{"toolTipRedraw", "Redesenhar"},
+		{"toolTipZoomWindow", "Aproximar com janela"},
+		{"toolTipZoomIn", "Aproximar mais"},
+		{"toolTipZoomOut", "Afastar"},
+		{"toolTipZoomAll", "Enquadrar nos limites"},
+		{"toolTipFit", "Enquadrar nos extremos"},
+		{"toolTipZoomPrevious", "\u00daltima aproxima\u00e7\u00e3o"},
+
+		// Setting the PlanBar
+		{"viewToolBarName", ""},
+		{"toolTipXYPlane", "Proje\u00e7\u00e3o no plano XY"},
+		{"toolTipXZPlane", "Proje\u00e7\u00e3o no plano XZ"},
+		{"toolTipYZPlane", "Proje\u00e7\u00e3o no plano YZ"},
+		{"toolTipPerspectiveSE", "Perspective SE"},
+		{"toolTipPerspectiveSW", "Perspectiva SW"},
+		{"toolTipPerspective", "Perspectiva"},
+		{"toolTipRotationX", "Rota\u00e7\u00e3o no eixo X"},
+		{"toolTipRotationY", "Rota\u00e7\u00e3o no eixo Y"},
+		{"toolTipRotationZ", "Rota\u00e7\u00e3o no eixo Z"},
+		{"angleJLabel", "Angulo:"},
+		{"toolTipAngleStep", "Incremento do angulo"},
+
+		// Setting tool bar
+		
+		{"mouseToolBar", ""},
+		{"toolTipScale", "Escala"},
+		{"toolTipSpin", "Girar"},
+		{"toolTipRotate", "Rotacionar"},
+		{"toolTipMove", "Mover"},
 		
 		//Dialogs
 		//ChangeColorDialog	

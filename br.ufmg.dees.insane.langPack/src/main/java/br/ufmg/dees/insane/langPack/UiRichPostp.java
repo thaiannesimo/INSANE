@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.langPack;
 import java.util.ListResourceBundle;
 
 /**
- * Class containing localized settings for package br.dees.ufmg.insane.ui.rich.prostp<br>
- * Default (English) version.
+ * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prostp<br>
+ * Default (english) version.
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 18/01/2008
@@ -219,7 +219,7 @@ public class UiRichPostp extends ListResourceBundle {
 		//Dialogs
 		
 		//AddGraphicDialog
-        {"dlgAddGraphicTitle", "Add Graphic"},	
+       		{"dlgAddGraphicTitle", "Add Graphic"},	
 		{"dlgNodeLabel", "Node Label"},	
 		{"dlgXAxisValue", "X Axis Value"},	
 		{"dlgYAxisValue", "Y Axis Value"},	

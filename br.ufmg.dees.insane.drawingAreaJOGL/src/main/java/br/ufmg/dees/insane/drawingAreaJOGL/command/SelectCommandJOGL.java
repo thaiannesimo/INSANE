@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 public class SelectCommandJOGL implements Command {
 
 	private InternalInterface parent;
+	private boolean isSelected;
 
 	/** Creates new SelectCommand.
 	 * @param parent The parent InternalInterface

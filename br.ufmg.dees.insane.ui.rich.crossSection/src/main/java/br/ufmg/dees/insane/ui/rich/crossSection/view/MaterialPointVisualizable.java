@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
 public class MaterialPointVisualizable implements Visualizable {
 	
-	private Color colorPoint = new Color(255, 255, 255);
+	private Color colorPoint = new Color(0, 0, 0);
 	
 	private boolean isOn = false;
 	

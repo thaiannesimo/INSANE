@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.ComposedVisualizable;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 
 /**
@@ -78,6 +79,7 @@ public class ComposedDiscretizationComposer implements Composable {
 			ArrayList<IPoint3d> pList = model.getPolyList().get(j).getPointsList();
 			PolygonDraw pD = new PolygonDraw(pList);
 			pD.setView(view);
+			pD.setRepresents(model.getPolyList().get(j));
 			polyList.add(pD);
 		}
 	
@@ -95,17 +97,51 @@ public class ComposedDiscretizationComposer implements Composable {
 		ArrayList<MaterialPoint> matPointList = model.getDg().getMaterialPoints();
 		for (int l = 0; l < polyList.size(); l++) {
 			PolygonDraw pD = polyList.get(l);
-			
-			if (matPointList.get(l).getMaterial() != null) {
-				pD.setColorB(composedVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
-				pD.setColorL(composedVisualizable.getColorLine());
-				pD.draw(gl);
+			IPolygon ipol = (IPolygon) pD.getRepresents();
+			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedPolygonList().contains(ipol)) {
+				pD.setColorB(composedVisualizable.getColorSelectionB());
+				pD.setColorL(composedVisualizable.getColorSelectionL());
+				pD.draw(gl);	
 			} else {
-				pD.setColorB(Color.RED);
-				pD.setColorL(composedVisualizable.getColorLine());
-				pD.draw(gl);
+				if (matPointList.get(l).getMaterial() != null) {
+					pD.setColorB(composedVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
+					pD.setColorL(composedVisualizable.getColorLine());
+					pD.draw(gl);
+				} else {
+					pD.setColorB(Color.RED);
+					pD.setColorL(composedVisualizable.getColorLine());
+					pD.draw(gl);
+				}			
 			}
 		}
+//		GL gl = drawable.getGL();
+//		ArrayList<MaterialPoint> matPointList = model.getDg().getMaterialPoints();
+//		for (int l = 0; l < polyList.size(); l++) {
+//			PolygonDraw pD = polyList.get(l);
+//			
+//			if (matPointList.get(l).getMaterial() != null) {
+//				pD.setColorB(composedVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
+//				pD.setColorL(composedVisualizable.getColorLine());
+//				pD.draw(gl);
+//			} else {
+//				pD.setColorB(Color.RED);
+//				pD.setColorL(composedVisualizable.getColorLine());
+//				pD.draw(gl);
+//			}
+//		}
+		
+//		for (int i = 0; i < polyList.size(); i++) {
+//			PolygonDraw pD = polyList.get(i);
+//			
+//			IPolygon ipol = (IPolygon) pD.getRepresents();
+//			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedPolygonList().contains(ipol)) {
+//				pD.setSelected(true);
+//				pD.setColorB(discretizationVisualizable.getColorSelectionB());
+//				pD.setColorB(discretizationVisualizable.getColorSelectionL());
+//			} else {
+//				pD.setColorB(discretizationVisualizable.getColorBody());
+//				pD.setColorL(discretizationVisualizable.getColorLine());
+//			}
 	}
 	
 	public String getLabel() {

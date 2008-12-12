@@ -31,6 +31,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -53,6 +54,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
+import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -96,26 +98,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private GLJPanel drawArea = new GLJPanel();
 		
 	//menus
-	// Menu Draw
-	private static JMenu menuDraw = new JMenu("Draw");
-		
-	private static CmdMenu drawRectangleM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
-	private static CmdMenu drawPolygonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
-	private static CmdMenu drawCircleM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
-	private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdMenu drawCBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	
-	//Menu CrossSection
-	private static JMenu menuCrossSection = new JMenu("CrossSection");
-	
-	private static CmdMenu changeColorM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
-	private static CmdMenu setLimitsM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private static CmdMenu fitLimitsM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private static CmdMenu crossSectionPropertiesM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private static CmdMenu discretizeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
 	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
@@ -141,6 +123,37 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu itemRotationX = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
 	private static CmdMenu itemRotationY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
 	private static CmdMenu itemRotationZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
+	private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
+	private final CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
+
+	// Menu Settings
+	private static JMenu menuSettings = new JMenu("Settings");
+	private static CmdMenu itemGenSettings = new CmdMenu("General Settings");
+	private static CmdMenu itemLimitsSettings = new CmdMenu("Limits Settings");
+	private static CmdMenu itemScaleColorsSettings = new CmdMenu("Scale Colors Settings");
+	private static CmdMenu itemFaceSettings = new CmdMenu("Face Settings");
+	private static CmdMenu itemEdgesSettings = new CmdMenu("Edge Settings");
+	private static CmdMenu itemVertexSettings = new CmdMenu("Vertex Settings");
+
+	// Menu Draw
+	private static JMenu menuDraw = new JMenu("Draw");
+		
+	private static CmdMenu drawRectangleM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
+	private static CmdMenu drawPolygonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
+	private static CmdMenu drawCircleM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
+	private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdMenu drawCBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	
+	//Menu CrossSection
+	private static JMenu menuCrossSection = new JMenu("CrossSection");
+	
+	private static CmdMenu changeColorM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static CmdMenu setLimitsM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdMenu fitLimitsM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdMenu crossSectionPropertiesM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdMenu discretizeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 		
 	// Select ToolBar 
 	private static JToolBar selectToolBar = new JToolBar();
@@ -397,8 +410,209 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		fitLimitsM.removeListeners();
 		fitLimitsM.addActionListener(this);
 		
+		// Setting menu Settings
+		menuSettings.removeAll();
+		menuSettings.setMnemonic(KeyEvent.VK_S);
+
+		menuSettings.add(itemGenSettings);
+		// itemGenSettings.setCommand(genSettingsCmd);
+		itemGenSettings.setMnemonic(KeyEvent.VK_G);
+		itemGenSettings.removeListeners();
+		itemGenSettings.addActionListener(this);
+
+		menuSettings.add(itemLimitsSettings);
+		// itemLimitsSettings.setCommand(limitsSettingsCmd);
+		itemLimitsSettings.setMnemonic(KeyEvent.VK_S);
+		itemLimitsSettings.removeListeners();
+		itemLimitsSettings.addActionListener(this);
+
+		menuSettings.add(itemScaleColorsSettings);
+		// itemScaleColorsSettings.setCommand(scaleColorsSettingsCmd);
+		itemScaleColorsSettings.setMnemonic(KeyEvent.VK_H);
+		itemScaleColorsSettings.removeListeners();
+		itemScaleColorsSettings.addActionListener(this);
+
+		menuSettings.addSeparator();
+
+		menuSettings.add(itemFaceSettings);
+		// itemFaceSettings.setCommand(faceSettingsCmd);
+		itemFaceSettings.setMnemonic(KeyEvent.VK_F);
+		itemFaceSettings.removeListeners();
+		itemFaceSettings.addActionListener(this);
+
+		menuSettings.add(itemEdgesSettings);
+		// itemEdgesSettings.setCommand(edgeSettingsCmd);
+		itemEdgesSettings.setMnemonic(KeyEvent.VK_G);
+		itemEdgesSettings.removeListeners();
+		itemEdgesSettings.addActionListener(this);
+
+		menuSettings.add(itemVertexSettings);
+		// itemVertexSettings.setCommand(verticesSettingsCmd);
+		itemVertexSettings.setMnemonic(KeyEvent.VK_G);
+		itemVertexSettings.removeListeners();
+		itemVertexSettings.addActionListener(this);
+		
+		// Setting menu View
+		menuView.removeAll();
+		menuView.setMnemonic(KeyEvent.VK_M);
+
+		menuView.add(itemModelsSelection);
+		// itemModelsSelection.setCommand(modelSelectionCmd);
+		itemModelsSelection.setMnemonic(KeyEvent.VK_S);
+		itemModelsSelection.removeListeners();
+		itemModelsSelection.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemDisplay);
+		// itemDisplay.setCommand(displayCmd);
+		itemDisplay.setMnemonic(KeyEvent.VK_S);
+		itemDisplay.removeListeners();
+		itemDisplay.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemRedraw);
+		itemRedraw.setToolTipText("Redraw");
+		itemRedraw.setText("Redraw");
+		// itemRedraw.setCommand(redrawCmd);
+		itemRedraw.removeListeners();
+		itemRedraw.addActionListener(this);
+
+		menuView.add(itemWindow);
+		itemWindow.setToolTipText("Window");
+		itemWindow.setText("Window");
+		// itemWindow.setCommand(zoomCmd);
+		itemWindow.removeListeners();
+		itemWindow.addActionListener(this);
+
+		menuView.add(itemZoomIn);
+		itemZoomIn.setToolTipText("In");
+		itemZoomIn.setText("In");
+		// itemZoomIn.setCommand(zoomInCmd);
+		itemZoomIn.removeListeners();
+		itemZoomIn.addActionListener(this);
+
+		menuView.add(itemZoomOut);
+		itemZoomOut.setToolTipText("Out");
+		itemZoomOut.setText("Out");
+		// itemZoomOut.setCommand(zoomOutCmd);
+		itemZoomOut.removeListeners();
+		itemZoomOut.addActionListener(this);
+
+		menuView.add(itemAll);
+		itemAll.setToolTipText("All");
+		itemAll.setText("All");
+		// itemAll.setCommand(zoomAllCmd);
+		itemAll.removeListeners();
+		itemAll.addActionListener(this);
+
+		menuView.add(itemExtents);
+		itemExtents.setToolTipText("Extends");
+		itemExtents.setText("Extends");
+		// itemExtents.setCommand(fitCmd);
+		itemExtents.removeListeners();
+		itemExtents.addActionListener(this);
+
+		menuView.add(itemLastZoom);
+		itemLastZoom.setToolTipText("Last");
+		itemLastZoom.setText("Last");
+		// itemLastZoom.setCommand(lastZoomCmd);
+		itemLastZoom.removeListeners();
+		itemLastZoom.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemShowSelection);
+		itemShowSelection.removeListeners();
+		// itemShowSelection.setCommand(showSelectionCmd);
+		itemShowSelection.addActionListener(this);
+
+		menuView.add(itemHideSelection);
+		itemHideSelection.removeListeners();
+		// itemHideSelection.setCommand(hideSelectionCmd);
+		itemHideSelection.addActionListener(this);
+
+		menuView.add(itemShowAll);
+		itemShowAll.removeListeners();
+		// itemShowAll.setCommand(showAllCmd);
+		itemShowAll.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemProjectionXY);
+		itemProjectionXY.removeListeners();
+		// itemProjectionXY.setCommand(setPlanXYCmd);
+		itemProjectionXY.addActionListener(this);
+
+		menuView.add(itemProjectionYZ);
+		itemProjectionYZ.removeListeners();
+		// itemProjectionYZ.setCommand(setPlanYZCmd);
+		itemProjectionYZ.addActionListener(this);
+
+		menuView.add(itemProjectionXZ);
+		itemProjectionXZ.removeListeners();
+		// itemProjectionXZ.setCommand(setPlanXZCmd);
+		itemProjectionXZ.addActionListener(this);
+
+		menuView.add(itemPerpectiveSE);
+		itemPerpectiveSE.removeListeners();
+		// itemPerpectiveSE.setCommand(setPerspectiveSECmd);
+		itemPerpectiveSE.addActionListener(this);
+
+		menuView.add(itemPerpectiveSW);
+		itemPerpectiveSW.removeListeners();
+		// itemPerpectiveSW.setCommand(setPerspectiveSWCmd);
+		itemPerpectiveSW.addActionListener(this);
+
+		menuView.add(itemPerpective);
+		itemPerpective.removeListeners();
+		// itemPerpective.setCommand(setPerspectiveCmd);
+		itemPerpective.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemRotationX);
+		itemRotationX.removeListeners();
+		// itemRotationX.setCommand(setRotationXCmd);
+		itemRotationX.addActionListener(this);
+
+		menuView.add(itemRotationY);
+		itemRotationY.removeListeners();
+		// itemRotationY.setCommand(setRotationYCmd);
+		itemRotationY.addActionListener(this);
+
+		menuView.add(itemRotationZ);
+		itemRotationZ.removeListeners();
+		// itemRotationZ.setCommand(setRotationZCmd);
+		itemRotationZ.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemMoveDialog);
+		// itemMoveDialog.setCommand(moveCmd);
+		itemMoveDialog.setMnemonic(KeyEvent.VK_M);
+		itemMoveDialog.removeListeners();
+		itemMoveDialog.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemViewLocalAxis);
+		// itemViewLocalAxis.setCommand(viewLocalAxisCmd);
+		itemViewLocalAxis.setMnemonic(KeyEvent.VK_M);
+		itemViewLocalAxis.removeListeners();
+		itemViewLocalAxis.addActionListener(this);
+
+		menuView.add(itemViewGlobalAxis);
+		// itemViewGlobalAxis.setCommand(viewGlobalAxisCmd);
+		itemViewGlobalAxis.setMnemonic(KeyEvent.VK_M);
+		itemViewGlobalAxis.removeListeners();
+		itemViewGlobalAxis.addActionListener(this);
+		
 		menus.add(menuDraw);
 		menus.add(menuCrossSection);
+		menus.add(menuSettings);
+		menus.add(menuView);
 		
 		return menus;
 	}
@@ -900,8 +1114,91 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
 			
 			menuDraw.setText(bundle.getString("menuDraw"));
-			
 			menuCrossSection.setText(bundle.getString("menuCrossSection"));
+			
+			// Menu View
+			menuView.setText(bundle.getString("uiMenuView"));
+			itemModelsSelection.setText(bundle.getString("uiItemModelSelection"));
+			itemDisplay.setText(bundle.getString("uiItemDisplay"));
+
+			menuZoom.setText(bundle.getString("uiMenuZoom"));
+			itemWindow.setText(bundle.getString("uiItemWindow"));
+			itemZoomIn.setText(bundle.getString("uiItemZoomIn"));
+			itemZoomOut.setText(bundle.getString("uiItemZoomOut"));
+			itemExtents.setText(bundle.getString("uiItemZoomExtends"));
+			itemAll.setText(bundle.getString("uiItemZoomAll"));
+			itemLastZoom.setText(bundle.getString("uiItemLastZoom"));
+			itemRedraw.setText(bundle.getString("uiItemRedraw"));
+
+			itemShowSelection.setText(bundle.getString("uiItemShowSelection"));
+			itemHideSelection.setText(bundle.getString("uiItemHideSelection"));
+			itemShowAll.setText(bundle.getString("uiItemShowAll"));
+			itemProjectionXY.setText(bundle.getString("uiItemProjectionXY"));
+			itemProjectionYZ.setText(bundle.getString("uiItemProjectionYZ"));
+			itemProjectionXZ.setText(bundle.getString("uiItemProjectionXZ"));
+			itemPerpectiveSE.setText(bundle.getString("uiItemPerspectiveSE"));
+			itemPerpectiveSW.setText(bundle.getString("uiItemPerspectiveSW"));
+			itemPerpective.setText(bundle.getString("uiItemPerspective"));
+			itemRotationX.setText(bundle.getString("uiItemRotationX"));
+			itemRotationY.setText(bundle.getString("uiItemRotationY"));
+			itemRotationZ.setText(bundle.getString("uiItemRotationZ"));
+
+			itemMoveDialog.setText(bundle.getString("uiItemMove"));
+			itemViewGlobalAxis.setText(bundle.getString("uiItemGlobalAxis"));
+			itemViewLocalAxis.setText(bundle.getString("uiItemLocalAxis"));
+
+			// Menu Settings
+			menuSettings.setText(bundle.getString("uiMenuSettings"));
+			itemGenSettings.setText(bundle.getString("uiItemGenSettings"));
+			itemLimitsSettings.setText(bundle.getString("uiItemLimitsSettings"));
+			itemFaceSettings.setText(bundle.getString("uiItemFaceSettings"));
+			itemEdgesSettings.setText(bundle.getString("uiItemEdgeSettings"));
+			itemVertexSettings.setText(bundle.getString("uiItemVertexSettings"));
+			itemScaleColorsSettings.setText(bundle.getString("uiItemScaleColorsSettings"));
+			
+			// Select Tool Bar
+			selectToolBar.setName(bundle.getString("selectToolBarName"));
+			selectButton.setToolTipText(bundle.getString("toolTipSelect"));
+			nodeSelectButton.setToolTipText(bundle.getString("toolTipSelectNodes"));
+			elementSelectButton.setToolTipText(bundle.getString("toolTipSelectElements"));
+			degenerationSelectButton.setToolTipText(bundle.getString("toolTipSelectDegenerations"));
+			clearSelectionButton.setToolTipText(bundle.getString("toolTipClearSelection"));
+
+			//  Show toolbar
+			showToolBar.setName(bundle.getString("showToolBarName"));
+			showNodesButton.setToolTipText(bundle.getString("toolTipShowNodes"));
+			showElementsButton.setToolTipText(bundle.getString("toolTipShowElements"));
+			showDegenerationsButton.setToolTipText(bundle.getString("toolTipShowDegenerations"));
+			
+			// Zoom Tool Bar
+			// zoomToolBar.setName(bundle.getString("zoomToolBarName"));
+			redraw.setToolTipText(bundle.getString("toolTipRedraw"));
+			zoom.setToolTipText(bundle.getString("toolTipZoomWindow"));
+			zoomIn.setToolTipText(bundle.getString("toolTipZoomIn"));
+			zoomOut.setToolTipText(bundle.getString("toolTipZoomOut"));
+			zoomAll.setToolTipText(bundle.getString("toolTipZoomAll"));
+			fit.setToolTipText(bundle.getString("toolTipFit"));
+			zoomPrevious.setToolTipText(bundle.getString("toolTipZoomPrevious"));
+			
+			// viewToolBar.setName(bundle.getString("viewToolBarName"));
+			xyPlanButton.setToolTipText(bundle.getString("toolTipXYPlane"));
+			xzPlanButton.setToolTipText(bundle.getString("toolTipXZPlane"));
+			yzPlanButton.setToolTipText(bundle.getString("toolTipYZPlane"));
+			isoSEButton.setToolTipText(bundle.getString("toolTipPerspectiveSE"));
+			isoSWButton.setToolTipText(bundle.getString("toolTipPerspectiveSW"));
+			perspectiveButton.setToolTipText(bundle.getString("toolTipPerspective"));
+			xRotationButton.setToolTipText(bundle.getString("toolTipRotationX"));
+			yRotationButton.setToolTipText(bundle.getString("toolTipRotationY"));
+			zRotationButton.setToolTipText(bundle.getString("toolTipRotationZ"));
+			angle.setText(bundle.getString("angleJLabel"));
+			setAngleStepField.setToolTipText(bundle.getString("toolTipAngleStep"));
+
+			// Setting tool bar
+			// mouseToolBar.setName(bundle.getString("mouseToolBar"));
+			scaleButton.setToolTipText(bundle.getString("toolTipScale"));
+			spinButton.setToolTipText(bundle.getString("toolTipSpin"));
+			rotationButton.setToolTipText(bundle.getString("toolTipRotate"));
+			moveButton.setToolTipText(bundle.getString("toolTipMove"));
 			
 	}
 
