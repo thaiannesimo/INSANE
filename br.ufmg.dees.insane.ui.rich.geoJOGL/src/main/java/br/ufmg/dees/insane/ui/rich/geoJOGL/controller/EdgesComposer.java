@@ -27,14 +27,11 @@
 package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 
 import java.awt.Point;
-import java.awt.geom.QuadCurve2D;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
-
-import com.sun.opengl.util.GLUT;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
@@ -46,9 +43,12 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+
+import com.sun.opengl.util.GLUT;
 
 /**
  * This class composes an edge.
@@ -83,7 +83,7 @@ public class EdgesComposer implements Composable {
 			// defines the type of edge to be composed
 			Curve shapeCurve = eList.get(i).getShapeCurve();
 			
-			// composes a line
+			// composes a straight line
 			if (shapeCurve == null) {
 				IPoint3d coord1 = eList.get(i).getVStart().getCoords();
 				IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
@@ -127,25 +127,34 @@ public class EdgesComposer implements Composable {
 			// composes a quadratic curve	
 			} else if (shapeCurve instanceof QuadraticCurve) {
 				QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
-//				IPoint3d pv1 = auxCurve.getPIni();
-//				IPoint3d pv2 = auxCurve.getPEnd();
-//				IPoint3d pctrl = auxCurve.getControlPoint();
-//				IPoint3d p12 = new IPoint3d(((pv2.getX() + pv1.getX()) / 2), ((pv2.getY() + pv1.getY()) / 2), ((pv2.getZ() + pv1.getZ()) / 2));
-//				IPoint3d pc = new IPoint3d(((p12.getX() + pctrl.getX()) / 2), ((p12.getY() + pctrl.getY()) / 2), ((p12.getZ() + pctrl.getZ()) / 2));
+				auxCurve.setNParts(100);
+				int np = auxCurve.getDiscrete().length;
+				
+				for (int a = 0; a < (np - 1); a++) {
+					IPoint3d coord1 = auxCurve.getDiscrete()[a];
+					IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
+					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+					edgesList.add(lD);
+				}
 
-				IPoint3d pStart = auxCurve.getPIni();
-				IPoint3d pEnd = auxCurve.getPEnd();
-				IPoint3d pControl = auxCurve.getControlPoint();
-				QuadCurve2D curve = new QuadCurve2D.Double(pStart.getX(), pStart.getY(), pControl.getX(),
-						pControl.getY(), pEnd.getX(), pEnd.getY());
-//				double ang = this.getAngle();
-//				double ang2 = Math.atan2(15, (this.getLength() / 2));
-//				double l = 15 / Math.sin(ang2);
-//				double x = pStart.getX() + l * Math.cos(ang + ang2);
-//				double y = pStart.getY() + l * Math.sin(ang + ang2);
-			}
-		}
-	}
+			// composes a cubic curve	
+			} else if (shapeCurve instanceof CubicCurve) {
+				CubicCurve auxCurve = (CubicCurve) shapeCurve;
+				auxCurve.setNParts(100);
+				int np = auxCurve.getDiscrete().length;
+				
+				for (int a = 0; a < (np - 1); a++) {
+					IPoint3d coord1 = auxCurve.getDiscrete()[a];
+					IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
+					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+					edgesList.add(lD);
+				}	
+				
+			} // end of "if/else"
+			
+		} // end of "for i"
+		
+	} // end of "compose"
 	
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
@@ -178,10 +187,38 @@ public class EdgesComposer implements Composable {
 		for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw lD = edgesList.get(i);
 			lD.draw(gl);
-			gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
-					(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
-					(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.5));
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());
+			
+			if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() == null) {
+				gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
+						(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
+						(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.5));
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());	
+			} else if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() instanceof Arc) {
+				int size = ((Arc) ((Edge) edgesList.get(i).getRepresents()).getShapeCurve()).getNParts();
+				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
+						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
+						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
+			} else if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() instanceof QuadraticCurve) {
+				int size = 50;
+				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
+						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
+						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
+			} else if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() instanceof CubicCurve) {
+				int size = 50;
+				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
+						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
+						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
+			} else {
+				int size = 50;
+				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
+						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
+						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
+			}
+			
 		}
 	}
 

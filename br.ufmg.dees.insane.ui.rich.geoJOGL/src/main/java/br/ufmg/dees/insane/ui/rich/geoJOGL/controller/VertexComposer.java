@@ -162,6 +162,7 @@ public class VertexComposer implements Composable {
 		this.dataStructure = dataStructure;
 	}
 
+	/** {@inheritDoc} */
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 		

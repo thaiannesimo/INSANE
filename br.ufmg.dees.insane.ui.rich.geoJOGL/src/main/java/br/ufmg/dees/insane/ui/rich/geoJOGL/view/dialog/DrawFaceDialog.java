@@ -126,6 +126,10 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	private LinkedList<String> verticesIDsList = new LinkedList<String>();
 	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	
+	private ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+	private ArrayList<Edge>	edgeSortedList = new ArrayList<Edge>();
+	private boolean closedPolygon = false;
+	private int cont = 0;
 	
 	/**
 	 * The Constructor method for this class.
@@ -142,7 +146,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		initComponents();
 	}
 
-	// ****************************************************************************
+// *************************************************************************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
@@ -172,7 +176,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		panelMethodDecision.setBounds(5, 5, 232, 38);
 		getContentPane().add(panelMethodDecision);
 
-		//-----------------------------------------------------------------------------------------------------------------------
+// *************************************************************************************************************************************
 		
 		// panel by edges
 		panelByEdges = new JPanel();
@@ -305,7 +309,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		
 		panelSelectedEdges.add(selectedEdgesScrollPane);
 		
-		//-----------------------------------------------------------------------------------------------------------------------
+// *************************************************************************************************************************************
 		
 		// panel by vertices
 		panelByVertices = new JPanel();
@@ -439,7 +443,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		
 		panelSelectedVertices.add(selectedVerticesScrollPane);
 		
-		//-----------------------------------------------------------------------------------------------------------------------
+// *************************************************************************************************************************************
 		
 		// face by edges radio button
 		faceByEdgesRadioButton = new JRadioButton();
@@ -507,7 +511,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 					selectedVerticesList.setEnabled(true);
 					selectedVerticesScrollPane.setEnabled(true);
 					
-					JOptionPane.showMessageDialog(intFrame, "The vertices must be selected in the correct order! (cw or ccw)", "Attention!", 2);
+					JOptionPane.showMessageDialog(intFrame, "The vertices must be selected in the correct order! (cw or ccw)\n\n"
+							+ "(the new polygon created uses only straight lines)", "Attention!", 2);
 				} 
 			}
 		});
@@ -538,6 +543,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		selectedEdgesList.setEnabled(true);
 		selectedEdgesScrollPane.setEnabled(true);
 		
+// *************************************************************************************************************************************
+		
 		// close button
 		closeButton = new JButton();
 		closeButton.setText("Close");
@@ -555,13 +562,17 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		// panel.updateUI();
 
 	} // end of initComponents
+
+// *************************************************************************************************************************************
 	
 	/**
-	 * The method disposes thcreateByEdges();is dialog.
+	 * The method disposes this dialog.
 	 */
 	private void close() {
 		this.dispose();
 	}
+
+// *************************************************************************************************************************************
 	
 	/**
 	 * Defines the shape of the face.
@@ -576,9 +587,10 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				if (shapeCurve instanceof Circle) {
 					createCircle(edgesList.get(0));
 				} else {
-					JOptionPane.showMessageDialog(intFrame, "You must select at least 3 edges (or 1 circular edge) to compose a face!", "Ooops...", 1);
+					JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
 				}
 			} else {
+				putEdgesInOrder(edgesList);
 				control = true;
 			}
 		}
@@ -588,6 +600,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		}
 		
 	}
+	
+// *************************************************************************************************************************************
 	
 	/**
 	 * Creates the face using the list of vertices. 
@@ -669,6 +683,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		}
 	}
 	
+// *************************************************************************************************************************************
+	
 	/**
 	 * Creates a circular face.
 	 * @param edge the circular edge
@@ -719,12 +735,14 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		}
 	}
 	
+// *************************************************************************************************************************************
+	
 	/**
 	 * Creates a non-circular face.
 	 * @param eList the list of edges
 	 */
 	private void create(ArrayList<Edge> eList) {
-		if (eList.size() > 2) {
+		if (closedPolygon) {
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 			heList = dataStructure.getHalfEdgesToFace(eList);
 			
@@ -746,9 +764,11 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 edges to compose a face!", "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to create a face!", "Ooops...", 1);
 		}
 	}
+	
+// *************************************************************************************************************************************
 	
 	/**
 	 * This method updates the vertices and edges lists.
@@ -790,6 +810,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	
 	}	
 	
+// *************************************************************************************************************************************
+	
 	/**
 	 * Repaints the lists, panels and scroll panes.
 	 */
@@ -805,6 +827,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		//panelByVertices.repaint();
 	}
 	
+// *************************************************************************************************************************************
+	
 	/**
 	 * Clears, updates and repaints the lists and fields.
 	 */
@@ -818,10 +842,109 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		fieldVertexID.setText("0");
 		fieldVertexID.repaint();
 		verticesList.clear();
+		
+		closedPolygon = false;
 
 		updateLists();
 		repaintAll();
 	}
+	
+// *************************************************************************************************************************************
+
+	/** 
+	 * It puts in order the selected edges (clockwise or counter-clockwise).
+	 * @param edgeList the list of edges 
+	 */
+	private void putEdgesInOrder(ArrayList<Edge> edgeList) {
+		// ----------------------------------------------------------------------
+		// Puts in order the edgeList.
+
+		Vertex vLast = edgeList.get(0).getVStart();
+		vertexList.add(vLast);
+
+		int maxLoop = edgeList.size();
+
+		for (int i = 0; i < maxLoop; i++) {
+			cont = i + 1;
+			for (int j = 0; j < edgeList.size(); j++) {
+				Edge ed = edgeList.get(j);
+
+				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
+					if (ed.getVStart().equals(vLast)) {
+						vLast = ed.getVEnd();
+					} else {
+						vLast = ed.getVStart();
+					}
+					if (!edgeSortedList.contains(ed)) {
+						edgeSortedList.add(ed);
+					}
+					if (!vertexList.contains(vLast)) {
+						vertexList.add(vLast);
+					}
+				}
+			}
+			if (edgeSortedList.size() == edgeList.size()) {
+				maxLoop = i + 1;
+			}
+		}
+
+		// ----------------------------------------------------------------------
+		this.closedPolygon = false;
+
+		if (edgeSortedList.size() == 2) {
+			// Verify if the edges form a closed polygon.
+			Edge edFirst = edgeSortedList.get(0);
+			Edge edLast = edgeSortedList.get(1);
+
+			Vertex edFirstVi = edFirst.getVStart();
+			Vertex edFirstVf = edFirst.getVEnd();
+			Vertex edLastVi = edLast.getVStart();
+			Vertex edLastVf = edLast.getVEnd();
+
+			if (((edLastVi.equals(edFirstVf)) && (edLastVf.equals(edFirstVi))) || ((edLastVf.equals(edFirstVf)) && (edLastVi.equals(edFirstVi)))) {
+					closedPolygon = true;
+			} else {
+				closedPolygon = false;
+			}
+
+			// make the list of vertex
+			if (vertexList.size() < edgeList.size() + 1) {
+				vertexList.add(vertexList.get(0));
+			}
+		}
+		
+		if (edgeSortedList.size() >= 3) {
+			// Verify if the edges form a closed polygon.
+			Edge edFirst = edgeSortedList.get(0);
+			Edge edLast = edgeSortedList.get(edgeSortedList.size() - 1);
+			Edge edLast2 = edgeSortedList.get(edgeSortedList.size() - 2);
+
+			Vertex edFirstVi = edFirst.getVStart();
+			Vertex edFirstVf = edFirst.getVEnd();
+			Vertex edLastVi = edLast.getVStart();
+			Vertex edLastVf = edLast.getVEnd();
+			Vertex edLast2Vi = edLast2.getVStart();
+			Vertex edLast2Vf = edLast2.getVEnd();
+
+			if ((edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) || (edLastVi.equals(edFirstVf)) || (edLastVf.equals(edFirstVf))) {
+				if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) || (edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf))) {
+					closedPolygon = true;
+				} else {
+					closedPolygon = false;
+				}
+			} else {
+				closedPolygon = false;
+			}
+
+			// make the list of vertex
+			if (vertexList.size() < edgeList.size() + 1) {
+				vertexList.add(vertexList.get(0));
+			}
+		}
+
+	}
+	
+// *************************************************************************************************************************************
 	
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) { }

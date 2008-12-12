@@ -33,12 +33,15 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -46,8 +49,11 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
@@ -87,6 +93,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	private JRadioButton leftRadioButton;
 	private JRadioButton upRadioButton;
 	private JRadioButton downRadioButton;
+	
+	// check box
+	private JCheckBox fillPolyCheckBox;
 
 	// buttons
 	private JButton okCenterByVertexButton;
@@ -110,6 +119,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	private double coordY;
 	private double coordZ;
 	private int pos;
+	private Edge edge;
 	private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
 
 	/**
@@ -137,7 +147,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(270, 305);
+		Dimension dim = new Dimension(270, 323);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -293,6 +303,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					
 					create();
 					
+					if (fillPolyCheckBox.isSelected()) {
+						makeFace();
+					}
+					
 					fieldForCenterV.setText("0");
 					fieldForCenterV.repaint();
 					fieldForRay1.setText("0.0");
@@ -394,6 +408,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					
 					create();
 					
+					if (fillPolyCheckBox.isSelected()) {
+						makeFace();
+					}
+					
 					fieldForCenterX.setText("0.0");
 					fieldForCenterX.repaint();
 					fieldForCenterY.setText("0.0");
@@ -414,6 +432,13 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		panelPointPosition.setBorder(BorderFactory.createTitledBorder(null, "Edge's Vertex Position", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelPointPosition.setBounds(5, 185, 124, 59);
 		getContentPane().add(panelPointPosition);
+		
+		// fill polygon check box
+		fillPolyCheckBox = new JCheckBox();
+		fillPolyCheckBox.setText("Fill circle (create face)");
+		fillPolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(fillPolyCheckBox);
+		fillPolyCheckBox.setBounds(10, 243, 250, 25);
 		
 		// right position radio button
 		rightRadioButton = new JRadioButton();
@@ -525,7 +550,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(87, 248, 80, 25);
+		closeButton.setBounds(87, 268, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -583,6 +608,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(vertex, vertex, curve);
 		
+		this.edge = dataStructure.getEdgesList().getLast();
+		
 		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
 		((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
@@ -593,5 +620,55 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		pList.clear();
 
 	}
+	
+	/**
+	 * This method makes a circular face using the circular shape.
+	 */
+	private void makeFace() {
+		ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
+		Circle auxCurve = (Circle) edge.getShapeCurve();
+		int np = auxCurve.getAuxiliarPoints().length;
+		for (int a = 0; a < (np - 1); a++) {
+			IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+			IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+			Vertex v1 = new Vertex("", coord1);
+			Vertex v2 = new Vertex("", coord2);
+			Edge aux = new Edge(v1, v2);
+			circleEdgesList.add(aux);
+		}
+		IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
+		IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
+		Vertex v1 = new Vertex("", coord1);
+		Vertex v2 = new Vertex("", coord2);
+		Edge aux = new Edge(v1, v2);
+		circleEdgesList.add(aux);
+		
+		if (circleEdgesList.size() > 2) {
+			
+			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+			heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
+			
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addFace(heList);
+			
+			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
+			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
+			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
+			
+			if (opMF.getMessage() == null) {
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+			} else {
+				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			}
+		}
+	}
+	
 	
 } // end

@@ -47,11 +47,10 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
-
-import com.sun.opengl.util.GLUT;
 
 /**
  * This class composes a face.
@@ -65,8 +64,8 @@ public class FacesComposer implements Composable {
 	private PolygonVisualizable polygonVisualizable;
 	private HalfEdgeDataStructure dataStructure;
 	private GeoJOGLView view;
-	private GLUT glut = new GLUT();
-	LinkedList<Face> fList;
+//	private GLUT glut = new GLUT();
+	private LinkedList<Face> fList;
 	
 	/**
 	 * @param view the view
@@ -126,15 +125,41 @@ public class FacesComposer implements Composable {
 						// composes a face with a quadratic curve
 						} else if (shapeCurve instanceof QuadraticCurve) {
 							QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
+							Vertex vertex1 = new Vertex("", auxCurve.getPIni());
+							vList.add(vertex1);
+							auxCurve.setNParts(100);
+							int np = auxCurve.getDiscrete().length;
+							for (int b = 0; b < (np - 1); b++) {
+								Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+								vList.add(vertex);
+							}
+							Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+							vList.add(vertex2);
+							
+						// composes a face with a cubic curve
+						} else if (shapeCurve instanceof CubicCurve) {
+							CubicCurve auxCurve = (CubicCurve) shapeCurve;
+							Vertex vertex1 = new Vertex("", auxCurve.getPIni());
+							vList.add(vertex1);
+							auxCurve.setNParts(100);
+							int np = auxCurve.getDiscrete().length;
+							for (int b = 0; b < (np - 1); b++) {
+								Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+								vList.add(vertex);
+							}
+							Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+							vList.add(vertex2);
 							
 						} // end of "if / else if"
 					} // end of "for iii"
+					
+					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
+					facesList.add(fD);
+					
 				} // end of "for ii"
 				
-				FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
-				facesList.add(fD);
-				
 			} // end of "for i"
+			
 		} // end of "if"
 	}	
 	

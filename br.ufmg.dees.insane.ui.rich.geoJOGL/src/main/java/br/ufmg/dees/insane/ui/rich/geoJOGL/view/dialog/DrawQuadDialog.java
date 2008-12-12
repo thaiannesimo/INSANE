@@ -60,7 +60,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
@@ -167,7 +166,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Draw Arc");
+		this.setTitle("Draw Quadratic Curve");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -374,32 +373,17 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 				if (existingVStartRadioButton.isSelected()) {
 					vStart = null;
 					vStartID = fieldVStartID.getText().trim();
-
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vStartID.trim())) {
-							vStart = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						}
-					}
+					vStart = dataStructure.getVertex(vStartID);
 				}
 				if (existingVEndRadioButton.isSelected()) {
 					vEnd = null;
 					vEndID = fieldVEndID.getText().trim();
-
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vEndID.trim())) {
-							vEnd = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						}
-					}
+					vEnd = dataStructure.getVertex(vEndID);
 				}
 				if (existingVControlRadioButton.isSelected()) {
 					vControl = null;
 					vControlID = fieldVControlID.getText().trim();
-
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vControlID.trim())) {
-							vControl = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						}
-					}
+					vControl = dataStructure.getVertex(vControlID);
 				}
 				if (newVStartRadioButton.isSelected()) {
 					double x = Double.parseDouble(fieldVStartCoordX.getText());
@@ -708,7 +692,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		
 		// initial: "close polygon" not selected and "make face" disabled
 		closePolyCheckBox.setSelected(false);
-		closePolyCheckBox.setEnabled(false);
 		makeFaceCheckBox.setSelected(false);
 		makeFaceCheckBox.setEnabled(false);
 		
@@ -733,9 +716,15 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	private void create() {
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			QuadraticCurve curve = new QuadraticCurve(vStart.getCoords(), vControl.getCoords(), vEnd.getCoords());
-								
+			
+			Vertex vS = new Vertex("", curve.getPIni());
+			Vertex vE = new Vertex("", curve.getPEnd());
+			
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vEnd, curve);
+			opME.addEdge(vS, vE, curve);
+			
+			dataStructure.getEdgesList().getLast().setVStart(vStart);
+			dataStructure.getEdgesList().getLast().setVEnd(vEnd);
 			
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);

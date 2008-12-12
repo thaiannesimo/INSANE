@@ -625,6 +625,7 @@ public class GeoJOGLController extends ControllerJOGL {
 		this.drawable = drawable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
 		// TODO Auto-generated method stub

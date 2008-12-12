@@ -285,22 +285,12 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 				if (existingV1RadioButton.isSelected()) {
 					v1 = null;
 					v1ID = fieldV1ID.getText().trim();
-
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(v1ID.trim())) {
-							v1 = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						}
-					}
+					v1 = dataStructure.getVertex(v1ID);
 				}
 				if (existingV2RadioButton.isSelected()) {
 					v2 = null;
 					v2ID = fieldV2ID.getText().trim();
-
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(v2ID.trim())) {
-							v2 = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						}
-					}
+					v2 = dataStructure.getVertex(v2ID);
 				}
 				if (newV1RadioButton.isSelected()) {
 					double x1 = Double.parseDouble(fieldV1CoordX.getText());
@@ -326,7 +316,6 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 							dataStructure.removeVertexList(v1);
 						}
 					}
-					// v1 = dataStructure.getVertex(v1Coords);
 					v1 = dataStructure.getVerticesList().getLast();
 				}
 				if (newV2RadioButton.isSelected()) {
