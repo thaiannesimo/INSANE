@@ -97,7 +97,7 @@ public class DiscretizationComposer implements Composable {
 			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedPolygonList().contains(ipol)) {
 				pD.setSelected(true);
 				pD.setColorB(discretizationVisualizable.getColorSelectionB());
-				pD.setColorB(discretizationVisualizable.getColorSelectionL());
+				pD.setColorL(discretizationVisualizable.getColorSelectionL());
 			} else {
 				pD.setColorB(discretizationVisualizable.getColorBody());
 				pD.setColorL(discretizationVisualizable.getColorLine());

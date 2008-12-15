@@ -106,15 +106,16 @@ public class PolygonDraw extends Draw {
 
 				gl.glBegin(GL.GL_POLYGON);
 				float[] colorsB = new float[3];
-				colorSelected.getRGBColorComponents(colorsB);
-				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+				colorB.getRGBColorComponents(colorsB);
+				gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], 0.0f);
 				for (int i = 0; i < pointsList.size(); i++) {
 					gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
 				}
 				gl.glEnd();
 				
 				gl.glBegin(GL.GL_LINE_LOOP);
-				//gl.glLineStipple(3, );
+				//gl.glEnable(GL.GL_LINE_STIPPLE);
+				//gl.glLineStipple(8, (short) 0xAAAA);
 				//gl.glLineWidth(33f); 
 				float[] colorsL = new float[3];
 				colorL.getRGBColorComponents(colorsL);

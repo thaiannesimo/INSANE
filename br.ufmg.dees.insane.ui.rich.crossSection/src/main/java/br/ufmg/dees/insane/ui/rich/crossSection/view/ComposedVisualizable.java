@@ -35,8 +35,10 @@ public class ComposedVisualizable  implements Visualizable{
 	private Color colorLine = new Color(255, 255, 0);
 	private Color colorBody = new Color(255, 0, 0);
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
-	private Color colorSelectionL = new Color(255, 234, 113);
-	private Color colorSelectionB = new Color(255, 234, 113);
+	private Color colorSelectionL = new Color(153, 153, 81);
+	private Color colorSelectionB = new Color(177, 35, 35);
+	
+	
 	private boolean isOn = false;
 	private boolean selectable = true;
 	

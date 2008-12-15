@@ -312,7 +312,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				}
 				clearSelection();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				
+				state.getDiscretizationVisualizable().setIsOn(false);
 				close();
 			}
 		});

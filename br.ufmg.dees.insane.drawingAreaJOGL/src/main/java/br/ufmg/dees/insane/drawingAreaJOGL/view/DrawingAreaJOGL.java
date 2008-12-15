@@ -330,6 +330,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
+		this.setViewPoint(new Point(e.getX(), e.getY()));
 		//Point p = new Point(e.getX(), e.getY());
 		//System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
 
@@ -361,6 +362,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			dCY = e.getY();
 			mouseDraggedCmd.execute();
 		}
+		dCX = e.getX();
+		dCY = e.getY();
+		System.out.println("Xd: " + dCX + " Yd: " + dCY);
+		System.out.println("Xe: " + e.getX() + " Ye: " + e.getY());
 		//System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
 	}
 

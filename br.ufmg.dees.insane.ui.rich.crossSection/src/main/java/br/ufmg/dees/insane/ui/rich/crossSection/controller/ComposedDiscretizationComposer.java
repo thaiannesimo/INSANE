@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewSta
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
-
 /**
  * This is the discretization composer for a cross section composed of different materials. 
  * @author Debora Cordeiro
@@ -68,6 +67,7 @@ public class ComposedDiscretizationComposer implements Composable {
 		this.composedVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getComposedVisualizable();
 		this.model = model;
 		this.da = view.getDrawingAreaJOGL();
+		this.view = view;
 	}
 	
 	/**
@@ -114,6 +114,7 @@ public class ComposedDiscretizationComposer implements Composable {
 				}			
 			}
 		}
+		
 //		GL gl = drawable.getGL();
 //		ArrayList<MaterialPoint> matPointList = model.getDg().getMaterialPoints();
 //		for (int l = 0; l < polyList.size(); l++) {

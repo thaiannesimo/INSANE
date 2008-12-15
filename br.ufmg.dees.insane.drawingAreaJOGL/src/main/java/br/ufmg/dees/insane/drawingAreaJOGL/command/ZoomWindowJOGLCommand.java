@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import javax.media.opengl.GL;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -70,7 +68,7 @@ public class ZoomWindowJOGLCommand implements Command {
 		double dCY = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getDCY();
 		//released
 		double rCX = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getRCX();
-		int rCY = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getRCY();
+		double rCY = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getRCY();
 		
 //		GL gl;
 //		

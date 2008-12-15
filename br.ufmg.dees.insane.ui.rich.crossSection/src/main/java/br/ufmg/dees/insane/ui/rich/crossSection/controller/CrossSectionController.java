@@ -41,11 +41,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * The controller for this application.
@@ -126,6 +124,7 @@ public class CrossSectionController extends ControllerJOGL {
 		// TODO Auto-generated method stub
 
 	}
+	
 	/**
 	 * The method setUpFormat.
 	 */
@@ -194,7 +193,7 @@ public class CrossSectionController extends ControllerJOGL {
 //		gl.glEnd();
 //	    gl.glFlush();
 	    
-	  //pressed
+		//pressed
 		int pCX = view.getDrawingAreaJOGL().getPCX();
 		int pCY = view.getDrawingAreaJOGL().getPCY();
 		//dragged
