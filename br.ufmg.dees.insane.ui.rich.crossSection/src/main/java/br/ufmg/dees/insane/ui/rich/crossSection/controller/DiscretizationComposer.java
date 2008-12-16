@@ -104,12 +104,13 @@ public class DiscretizationComposer implements Composable {
 			}
 			pD.draw(gl);
 			
+			double dx = discreteCrossSection.getDg().getMaterialPoint(i).getVolume().getDx();
+			double dy = discreteCrossSection.getDg().getMaterialPoint(i).getVolume().getDy();
+			
 			if (pD.contains(p)) {
-				gl.glRasterPos3d(discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getX(), discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getY(), discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getZ());
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);
-			}
-			
-			
+				gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getZ());
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);	
+			}		
 			
 		}
 			

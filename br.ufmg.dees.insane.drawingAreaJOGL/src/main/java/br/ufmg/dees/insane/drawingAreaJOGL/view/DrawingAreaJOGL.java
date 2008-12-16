@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
+import java.awt.BasicStroke;
 import java.awt.Cursor;
 import java.awt.Event;
 import java.awt.Point;
@@ -74,7 +75,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private boolean isLimitsReset = false;
 	private boolean first = true;
 
-	private Shape shp;
+	private IPoint3d[] shp;
 
 	// mouse wheel rotation (1 for Down or -1 for UP)
 	private int wheelRotantion;
@@ -322,8 +323,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * Gets the mouse coords, transform and sets the message field on Interface (The parent) status
-	 * bar according to that.
+	 * Gets the mouse coords, transform and sets the message field on Interface
+	 * (The parent) status bar according to that.
 	 * @param e The mouse event.
 	 */
 	public void mouseMoved(MouseEvent e) {
@@ -331,8 +332,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			mouseMovedCmd.execute();
 		}
 		this.setViewPoint(new Point(e.getX(), e.getY()));
-		//Point p = new Point(e.getX(), e.getY());
-		//System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
+		// Point p = new Point(e.getX(), e.getY());
+		// System.out.println("X: " + getWorldPoint(p).getX() + " Y: " +
+		// getWorldPoint(p).getY());
 
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
@@ -341,7 +343,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrote by subclasses.
+	 * A method necessary from implementation. It must be overwrote by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
@@ -366,14 +369,15 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		dCY = e.getY();
 		System.out.println("Xd: " + dCX + " Yd: " + dCY);
 		System.out.println("Xe: " + e.getX() + " Ye: " + e.getY());
-		//System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
+		// System.out.println("X: " + getWorldPoint(p).getX() + " Y: " +
+		// getWorldPoint(p).getY());
 	}
 
 	/**
 	 * @return the world point.
 	 */
 	public Point2D getWorldPoint() {
-		Point p = new Point(pCX, pCY);
+		Point p = this.getViewPoint();
 		double xw = 0;
 		double yw = 0;
 		if (this.getBounds().width <= this.getBounds().height) {
@@ -435,7 +439,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrote by subclasses.
+	 * A method necessary from implementation. It must be overwrote by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
@@ -448,11 +453,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				mouseClickedCmd.execute();
 			}
 		}
-		
+
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseEntered(MouseEvent e) {
@@ -462,7 +468,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseExited(MouseEvent e) {
@@ -472,7 +479,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrote by subclasses.
+	 * A method necessary from implementation. It must be overwrote by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mousePressed(MouseEvent e) {
@@ -490,7 +498,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrote by subclasses.
+	 * A method necessary from implementation. It must be overwrote by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
@@ -569,7 +578,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * Sets shape.
 	 * @param s shape
 	 */
-	public void setShape(Shape s) {
+	public void setShape(IPoint3d[] s) {
 		shp = s;
 	}
 
@@ -577,7 +586,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * Returns shape.
 	 * @return shape
 	 */
-	public Shape getShape() {
+	public IPoint3d[] getShape() {
 		return shp;
 	}
 
@@ -801,40 +810,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		//transform.setView(this.getBounds());
+		// transform.setView(this.getBounds());
 		GL gl = dr.getGL();
-//
-//		if (isLimitsReset) {
-//			if (this.getBounds().width <= this.getBounds().height) {
-//				double xmn = this.xMin;
-//				double xmx = this.xMax;
-//				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-//				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-//				double zmn = this.zMin;
-//				double zmx = this.zMax;
-//				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-//			} else {
-//				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-//				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-//				double ymn = this.yMin;
-//				double ymx = this.yMax;
-//				double zmn = this.zMin;
-//				double zmx = this.zMax;
-//				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-//			}
-//		} else {
-//
-//		}
-//
-//		if (this.view.getViewStateJOGL().isTranslating()) {
-//			this.view.getViewStateJOGL().setTranslating(false);
-//			float xMov = (float) this.view.getViewStateJOGL().getMovX();
-//			float yMov = (float) this.view.getViewStateJOGL().getMovY();
-//			float zMov = (float) this.view.getViewStateJOGL().getMovZ();
-//			gl.glTranslatef(xMov, yMov, zMov);
-//		}
-
 		this.view.getControllerJOGL().display(dr);
+
+		if (shp != null) {
+			gl.glBegin(GL.GL_LINE_LOOP);
+			for (int i = 0; i < shp.length; i++) {
+				gl.glVertex3d(shp[i].getX(), shp[i].getY(), 0.0);
+			}
+			gl.glEnd();
+		}
+
 	}
 
 	/** {@inheritDoc} */
@@ -917,30 +904,30 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public void init(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 
-//		if (first) {
-//			first = false;
-			gl.glClearColor(0, 0, 0, 0);
-			gl.glMatrixMode(GL.GL_PROJECTION);
-			gl.glLoadIdentity();
-			gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
-			if (this.getBounds().width <= this.getBounds().height) {
-				double xmn = this.xMin;
-				double xmx = this.xMax;
-				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-				double zmn = this.zMin;
-				double zmx = this.zMax;
-				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-			} else {
-				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-				double ymn = this.yMin;
-				double ymx = this.yMax;
-				double zmn = this.zMin;
-				double zmx = this.zMax;
-				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-			}
-	//	}
+		// if (first) {
+		// first = false;
+		gl.glClearColor(0, 0, 0, 0);
+		gl.glMatrixMode(GL.GL_PROJECTION);
+		gl.glLoadIdentity();
+		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
+		if (this.getBounds().width <= this.getBounds().height) {
+			double xmn = this.xMin;
+			double xmx = this.xMax;
+			double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+			double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+			double zmn = this.zMin;
+			double zmx = this.zMax;
+			gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+		} else {
+			double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+			double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+			double ymn = this.yMin;
+			double ymx = this.yMax;
+			double zmn = this.zMin;
+			double zmx = this.zMax;
+			gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+		}
+		// }
 
 	}
 

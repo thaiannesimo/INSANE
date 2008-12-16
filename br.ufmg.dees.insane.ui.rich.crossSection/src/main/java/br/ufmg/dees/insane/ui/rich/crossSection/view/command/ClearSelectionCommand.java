@@ -56,6 +56,7 @@ public class ClearSelectionCommand implements Command {
 	public void execute() {
 		ArrayList<IPolygon> newEmptylist = new ArrayList <IPolygon>();
 		((DiscreteCrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setSelectedPolygonList(newEmptylist);
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(null);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		
 	}

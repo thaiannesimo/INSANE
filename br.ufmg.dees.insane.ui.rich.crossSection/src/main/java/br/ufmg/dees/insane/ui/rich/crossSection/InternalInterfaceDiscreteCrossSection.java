@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialPointsLabels;
 
 /**
  * @author Débora Cordeiro
@@ -221,6 +222,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdZI = new ZoomInJOGLCommand(this); 
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
+	private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
 	
 	/**
 	 * The Constructor method for this class.
@@ -774,7 +776,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		toolBar.add(showMaterialPointsLabelButton);
 		setDimensionButtons(clearSelectionButton);
 		showMaterialPointsLabelButton.setToolTipText("Show Material Points Label");
-		showMaterialPointsLabelButton.setCommand(addCmdClearSelection);
+		showMaterialPointsLabelButton.setCommand(addCmdShowLabels);
 		showMaterialPointsLabelButton.removeListeners();
 		showMaterialPointsLabelButton.addActionListener(this);
 		

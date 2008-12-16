@@ -110,7 +110,9 @@ public class MaterialPointComposer implements Composable {
 				gl.glPointSize(1);
 				pD.setSize(1);
 				pD.draw(gl);		
-				gl.glRasterPos3f((float) ((IPoint3d) pD.getRepresents()).getX(), (float) ((IPoint3d) pD.getRepresents()).getY(), (float) ((IPoint3d) pD.getRepresents()).getZ());
+				double dx = model.getDg().getMaterialPoint(i).getVolume().getDx();
+				double dy = model.getDg().getMaterialPoint(i).getVolume().getDy();
+				gl.glRasterPos3f((float) (model.getDg().getMaterialPoint(i).getPoint().getX() - dx / 3), (float) (model.getDg().getMaterialPoint(i).getPoint().getY() - dy / 3), (float) ((IPoint3d) pD.getRepresents()).getZ());
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);
 			}
 

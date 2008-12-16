@@ -31,7 +31,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -49,9 +48,8 @@ import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import com.sun.opengl.util.GLUT;
-
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -291,6 +289,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				clearSelection();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
+				
+				
 			}
 		});
 
@@ -333,10 +333,14 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	} //end of initComponents
 	
 	/**
-	 * The method disposes this dialog.
+	 * The method disposes this dialog & 
 	 */
 	private void close() {
 		this.dispose();
+		clearSelection();
+		state.getMaterialPointVisualizable().setIsOn(false);
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(null);
+		
 	}
 
 	private void copyToSelectionList(){
@@ -403,7 +407,8 @@ private void clearSelectionList() {
  */
 private void clearSelection() {
 	ClearSelectionCommand clear = new ClearSelectionCommand(intFrame);
-	clear.execute();	
+	clear.execute();
+	selectedPolygonsList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedPolygonList();
 }
 
 /**
@@ -421,6 +426,7 @@ selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getSt
 		
 	}
 	state.getComposedVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
+	
 }
 
 

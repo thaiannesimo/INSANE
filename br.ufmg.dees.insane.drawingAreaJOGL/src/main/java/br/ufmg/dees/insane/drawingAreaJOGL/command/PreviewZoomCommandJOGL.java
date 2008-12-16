@@ -1,0 +1,96 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
+
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.Toolkit;
+
+import javax.swing.JOptionPane;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+
+/**
+ * This class is an implementation of Command interface.
+ * @author	Samuel Penna, Roque Pitangueira, Debora Cordeiro
+ */
+public class PreviewZoomCommandJOGL implements Command {
+
+	private final InternalInterface parent;
+	private Point init;
+
+	/**
+	 * Creates new PreviewZoomCommand and gets the
+	 * DrawingArea from parent.
+	 *
+	 * @param   parent The parent JFrame
+	 */
+	public PreviewZoomCommandJOGL(InternalInterface parent) {
+		this.parent = parent;
+	}
+
+	/**
+	 * 
+	 */
+	public void execute() {
+		try {
+			
+			Point fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getViewPoint();
+			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setShape((Math.min(init.x, fin.x), Math.min(init.y, fin.y), Math.abs(fin.x - init.x), Math.abs(fin.y - init.y)));
+		} catch (NullPointerException e) {
+			Toolkit.getDefaultToolkit().beep();
+			System.out.print(e.toString());
+			JOptionPane.showMessageDialog(parent, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	/**
+	 * Sets the initial point to the preview line.
+	 *
+	 * @param    po    The desired point
+	 * @see    java.awt.Point
+	 */
+	public void setInitialPoint(Point po) {
+		init = po;
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {
+
+	}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {
+
+	}
+
+}
