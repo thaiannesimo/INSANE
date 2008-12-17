@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -36,6 +37,8 @@ import java.util.Locale;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
+import javax.media.opengl.glu.GLU;
+import javax.media.opengl.glu.GLUquadric;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
@@ -48,6 +51,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+import com.sun.opengl.util.GLUT;
 
 /**
  * The controller for this application.
@@ -58,6 +64,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class PostpJOGLController extends ControllerJOGL {
 
 	private PostpJOGLView view;
+	private GLUT glut = new GLUT();
+	private GLU glu = new GLU();
+	private GLUquadric quadratic;
 
 	private HalfEdgeDataStructure modelFemMesh;
 	private HalfEdgeDataStructure modelDegenerationMesh;
@@ -67,19 +76,19 @@ public class PostpJOGLController extends ControllerJOGL {
 	private LinkedList<Vertex> vertices;
 	private LinkedList<Vertex> gaussVertex;
 
-	// private RestraintsComposer restraintsComposer;
-	// private RestraintsStateComposer restraintsStateComposer;
+	private RestraintsComposer restraintsComposer;
+	private RestraintsStateComposer restraintsStateComposer;
 	private FacesComposer facesComposer;
-	// private FacesStateComposer facesStateComposer;
+	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
-	// private ContoursElementResultsComposer contoursElementResultsComposer;
+	private ContoursElementResultsComposer contoursElementResultsComposer;
 	// private DiagramsComposer diagramsComposer;
 	// private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
-	// private EdgesStateComposer edgesStateComposer;
+	private EdgesStateComposer edgesStateComposer;
 	// private VerticesComposer verticesComposer;
 	// private VerticesStateComposer verticesStateComposer;
-	// private DegenerationComposer degenerationComposer;
+	private DegenerationComposer degenerationComposer;
 	// private ModalAnalysisComposer modalAnalysisComposer;
 	// private ElementValuesComposer elementValuesComposer;
 	// private MeshTriangleComposer meshTriangleComposer;
@@ -120,64 +129,56 @@ public class PostpJOGLController extends ControllerJOGL {
 	public synchronized void init() {
 		this.clearComposers();
 
-		// restraintsComposer = new RestraintsComposer(this.view, this.vertices);
-		// this.addComposer(restraintsComposer);
-		//
-		// restraintsStateComposer = new RestraintsStateComposer(this.view, this.vertices);
-		// this.addComposer(restraintsStateComposer);
-		//
+		restraintsComposer = new RestraintsComposer(this.view, this.vertices);
+		this.addComposer(restraintsComposer);
+
+		restraintsStateComposer = new RestraintsStateComposer(this.view, this.vertices);
+		this.addComposer(restraintsStateComposer);
+
 		facesComposer = new FacesComposer(this.view, this.modelFemMesh);
 		this.addComposer(facesComposer);
-		//
+		
 		contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view, this.modelFemMesh);
 		this.addComposer(contoursNodalResultsComposer);
-		//
-		// contoursElementResultsComposer = new ContoursElementResultsComposer(this.view,
-		// this.modelFemMesh, this.modelDegenerationMesh);
-		// this.addComposer(contoursElementResultsComposer);
-		//		
+		
+		contoursElementResultsComposer = new ContoursElementResultsComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
+		this.addComposer(contoursElementResultsComposer);
+				
 		// diagramsComposer = new DiagramsComposer(this.view, this.modelFemMesh);
 		// this.addComposer(diagramsComposer);
-		//
+		
 		edgesComposer = new EdgesComposer(this.view, this.edges);
 		this.addComposer(edgesComposer);
-		//
+		
 		// verticesComposer = new VerticesComposer(this.view, this.vertices);
 		// this.addComposer(verticesComposer);
-		//
+		
 		// modalAnalysisComposer = new ModalAnalysisComposer(this.view, this.modelFemMesh);
 		// modalAnalysisComposer.reset();
 		// this.addComposer(modalAnalysisComposer);
-		//
-		// degenerationComposer = new DegenerationComposer(this.view, this.gaussVertex);
-		// this.addComposer(degenerationComposer);
-		//
+		
+		degenerationComposer = new DegenerationComposer(this.view, this.gaussVertex);
+		this.addComposer(degenerationComposer);
+		
 		// nodalLoadsComposer = new NodalLoadsComposer(this.view, this.vertices);
 		// this.addComposer(nodalLoadsComposer);
-		//
+		
 		// elementValuesComposer = new ElementValuesComposer(this.view, this.modelFemMesh);
 		// this.addComposer(elementValuesComposer);
-		//
-		// edgesStateComposer = new EdgesStateComposer(this.view, this.edges);
-		// this.addComposer(edgesStateComposer);
-		//
+		
+		edgesStateComposer = new EdgesStateComposer(this.view, this.edges);
+		this.addComposer(edgesStateComposer);
+		
 		// verticesStateComposer = new VerticesStateComposer(this.view, this.vertices);
 		// this.addComposer(verticesStateComposer);
-		//
-		// facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
-		// this.addComposer(facesStateComposer);
-		//
+		
+		facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
+		this.addComposer(facesStateComposer);
+		
 		// meshTriangleComposer = new MeshTriangleComposer(this.view, this.modelFemMesh,
 		// this.modelDegenerationMesh);
 		// meshTriangleComposer.getVisualizable().setIsOn(false);
 		// this.addComposer(meshTriangleComposer);
-
-	}
-
-	/**
-	 * 
-	 */
-	public void setModel() {
 
 	}
 
@@ -205,7 +206,6 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void compose() {
-
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -213,7 +213,6 @@ public class PostpJOGLController extends ControllerJOGL {
 				composable.compose();
 			}
 		}
-
 	}
 
 	/** {@inheritDoc} */
@@ -223,16 +222,28 @@ public class PostpJOGLController extends ControllerJOGL {
 		return false;
 	}
 
+	float cont = 0;
+
 	/** {@inheritDoc} */
 	@Override
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
+		
+		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT | GL.GL_STENCIL_BUFFER_BIT);
 
-		/* clear all pixels */
-		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
-		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
-		gl.glDepthFunc(GL.GL_LEQUAL);
-		gl.glEnable(GL.GL_DEPTH_TEST);
+		//float[] pos0 = { 0.0f, 10.f, 0.0f, 0.5f };
+		//gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, pos0, 0);
+
+		// float especularidade[] = { 1.0f, 1.0f, 1.0f, 1.0f };
+		// gl.glMaterialfv(GL.GL_FRONT,GL.GL_SPECULAR, especularidade,0);
+		// gl.glLightfv(GL.GL_LIGHT0, GL.GL_SPECULAR, especularidade,0 );
+
+		// float pos1[] = { 0, -10.f, 0f, 0f };
+		// gl.glLightfv(GL.GL_LIGHT1, GL.GL_POSITION, pos1, 0);
+
+		quadratic = glu.gluNewQuadric();
+		glu.gluQuadricNormals(quadratic, GLU.GLU_SMOOTH);
+		glu.gluQuadricTexture(quadratic, true);
 
 		if (this.view.getViewStateJOGL().isTranslating()) {
 			this.view.getViewStateJOGL().setTranslating(false);
@@ -242,124 +253,90 @@ public class PostpJOGLController extends ControllerJOGL {
 			gl.glTranslatef(xMov, yMov, zMov);
 		}
 
-		if (this.view.getViewStateJOGL().isRotating()) {
-			this.view.getViewStateJOGL().setRotating(false);
-			float xRot = (float) this.view.getViewStateJOGL().getRotX();
-			float yRot = (float) this.view.getViewStateJOGL().getRotY();
-			// float zRot = (float) this.view.getViewStateJOGL().getRotZ();
-			// gl.glTranslatef(xMov, yMov, zMov);
-			gl.glRotatef(20 * xRot, 1, 0, 0);
-			gl.glRotatef(20 * yRot, 0, 1, 0);
+		synchronized (this.view.getDrawingAreaJOGL().getMatrixLock()) {
+			this.view.getDrawingAreaJOGL().getThisRot().get(this.view.getDrawingAreaJOGL().getMatrix());
 		}
-
-//		gl.glPointSize(5);
-//		gl.glBegin(GL.GL_POINTS);
-//		gl.glColor3f(1.0f, 1.0f, 1.0f);
-//		gl.glVertex3d(0.0, 0.0, 0.0);
-//		gl.glEnd();
-//		gl.glFlush();
-//
-		// gl.glLineWidth(2.0f);
-		// gl.glBegin(GL.GL_LINES);
-		// gl.glColor3f(0.0f, 1.0f, 0.0f);
-		// gl.glVertex3d(0.0, 0.0, 0.0);
-		// gl.glVertex3d(0.0, 100.0, 0.0);
-		// gl.glEnd();
-		// gl.glFlush();
-		//		 
-		// gl.glBegin(GL.GL_LINES);
-		// gl.glColor3f(0.0f, 1.0f, 0.0f);
-		// gl.glVertex3d(0.0, 0.0, 0.0);
-		// gl.glVertex3d(100.0, 0.0, 0.0);
-		// gl.glEnd();
-		// gl.glFlush();
-//
-		// gl.glBegin(GL.GL_POINTS);
-		// gl.glColor3f(1.0f, 0.0f, 0.0f);
-		// gl.glVertex3d(-10.0, -10.0, 0.0);
-		// gl.glEnd();
-		// gl.glFlush();
-		//		 
-		// gl.glBegin(GL.GL_POINTS);
-		// gl.glColor3f(1.0f, 0.0f, 0.0f);
-		// gl.glVertex3d(10.0, -10.0, 0.0);
-		// gl.glEnd();
-		// gl.glFlush();
-		//		 
-		// gl.glBegin(GL.GL_POINTS);
-		// gl.glColor3f(1.0f, 0.0f, 0.0f);
-		// gl.glVertex3d(10.0, 10.0, 0.0);
-		// gl.glEnd();
-		// gl.glFlush();
-		//		 
-		// gl.glBegin(GL.GL_POINTS);
-		// gl.glColor3f(1.0f, 0.0f, 0.0f);
-		// gl.glVertex3d(-10.0, 10.0, 0.0);
-		// gl.glEnd();
-		// gl.glFlush();
-//
-//		gl.glBegin(GL.GL_POLYGON);
-//		gl.glColor3f(1.0f, 1.0f, 0.0f);
-//		gl.glVertex3d(10.0, 10.0, 0.0);
-//		gl.glVertex3d(20.0, 10.0, 0.0);
-//		gl.glVertex3d(20.0, 20.0, 0.0);
-//		gl.glVertex3d(10.0, 20.0, 0.0);
-//		gl.glEnd();
-//		gl.glFlush();
 
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
 			if (composable.getVisualizable().isOn()) {
+				gl.glPushMatrix();
+				gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
 				composable.display(drawable);
+				gl.glPopMatrix();
 			}
 		}
 
+		// gl.glPushMatrix();
+		// gl.glTranslatef(0, 0, -10);
+		// gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
+		// gl.glColor3f(1.0f, 0.75f, 0.75f);
+		// glu.gluSphere(quadratic,1.0, 20, 20);
+		// //glut.glutSolidCube(2);
+		// gl.glPopMatrix();
+		//		
+		// gl.glPushMatrix();
+		// gl.glTranslatef(3, 0, -10);
+		// gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
+		// gl.glColor3f(1.0f, 0.75f, 0.75f);
+		// //glu.gluSphere(quadratic,1.0, 20, 20);
+		// glut.glutSolidCube(2);
+		// gl.glPopMatrix();
+
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-			// double dimX = this.view.getViewStateJOGL().getLimits()[3];
-			// double dimY = this.view.getViewStateJOGL().getLimits()[4];
-			// double dimZ = this.view.getViewStateJOGL().getLimits()[5];
 			double[] limits = this.view.getViewStateJOGL().getLimits();
 			this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
-			// this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
-			// this.setlimits(gl, dimX,dimY, dimZ);
 			this.view.getDrawingAreaJOGL().init(drawable);
-
 		}
-
-		// gl.glBegin(GL.GL_POINTS);
-		// gl.glColor3f(1.0f, 1.0f, 1.0f);
-		// gl.glVertex3d(0.0, 0.0, 0.0);
-		// gl.glEnd();
-		// gl.glFlush();
-
-		/* clear the modeling stack matrix */
-		// gl.glPushMatrix();
-		// gl.glLoadIdentity();
-		// gl.glRotatef(20, 0, 0, 1);
-		// gl.glRotatef(45, 1, 0, 1);
-		// gl.glRotatef(20, 0, 1, 1);
-		//					    
-		// gl.glBegin(GL.GL_LINE);
-		// gl.glColor3f(0.0f, 1.0f, 0.0f);
-		// gl.glVertex3d(0.0, 0.0, 0.0);
-		// gl.glVertex3d(0.0, 10.0, 0.0);
-		// gl.glEnd();
-		//						
-		// gl.glBegin(GL.GL_LINE);
-		// gl.glColor3f(0.0f, 1.0f, 0.0f);
-		// gl.glVertex3d(0.0, 0.0, 0.0);
-		// gl.glVertex3d(10.0, 0.0, 0.0);
-		// gl.glEnd();
-		// gl.glPopMatrix();
-		// gl.glFlush();
+		gl.glFlush();
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
 
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public synchronized Rectangle2D.Double findMinMax() {
+		IMatrix m = new IMatrix(4, 4);
+		// m = geoTransform.getMatrix();
+		IMatrix pt = new IMatrix(1, 4);
+
+		double xMin = ((this.vertices.get(0)).getCoords()).getX();
+		double yMin = ((this.vertices.get(0)).getCoords()).getY();
+		double xMax = ((this.vertices.get(0)).getCoords()).getX();
+		double yMax = ((this.vertices.get(0)).getCoords()).getY();
+
+		for (int i = 0; i < this.vertices.size(); i++) {
+			pt.setElement(0, 0, ((this.vertices.get(i)).getCoords()).getX());
+			pt.setElement(0, 1, ((this.vertices.get(i)).getCoords()).getY());
+			pt.setElement(0, 2, ((this.vertices.get(i)).getCoords()).getZ());
+			pt.setElement(0, 3, 1);
+			pt.mul(m);
+
+			if (pt.getElement(0, 0) <= xMin) {
+				xMin = pt.getElement(0, 0);
+			}
+			if (pt.getElement(0, 1) <= yMin) {
+				yMin = pt.getElement(0, 1);
+			}
+			if (pt.getElement(0, 0) >= xMax) {
+				xMax = pt.getElement(0, 0);
+			}
+			if (pt.getElement(0, 1) >= yMax) {
+				yMax = pt.getElement(0, 1);
+			}
+		}
+		// yMin -= 0.000005;
+		// yMax += 0.000005;
+		// xMin -= 0.000005;
+		// xMax += 0.000005;
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
+		return limits;
 	}
 
 	/** {@inheritDoc} */
@@ -372,8 +349,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Object> getSelection() {
-		// TODO Auto-generated method stub
-		return null;
+		return super.getSelection();
 	}
 
 	/** {@inheritDoc} */
@@ -690,15 +666,8 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public java.awt.geom.Rectangle2D.Double findMinMax() {
-		// TODO Auto-generated method stub
-		return null;
+		this.barycenter = ComputationalGeometry.barycentre(this.vertices);
+		return this.barycenter;
 	}
 
 	/** {@inheritDoc} */

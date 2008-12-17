@@ -29,6 +29,10 @@ import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -43,9 +47,9 @@ public class RotationMouseCommand implements Command {
 	private InternalInterface intFrame;
 	private double iniX;
 	private double iniY;
-	// private double cX;
-	// private double cY;
-	// private double cZ;
+	private double cX;
+	private double cY;
+	private double cZ;
 	private boolean first = true;
 
 	/**
@@ -54,9 +58,9 @@ public class RotationMouseCommand implements Command {
 	 */
 	public RotationMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		// cX = (intFrame.getView().getController()).getBarycenter().getCoords().getX();
-		// cY = (intFrame.getView().getController()).getBarycenter().getCoords().getY();
-		// cZ = (intFrame.getView().getController()).getBarycenter().getCoords().getZ();
+		cX = (((IViewJOGL) intFrame.getView()).getControllerJOGL()).getBarycenter().getCoords().getX();
+		cY = (((IViewJOGL) intFrame.getView()).getControllerJOGL()).getBarycenter().getCoords().getY();
+		cZ = (((IViewJOGL) intFrame.getView()).getControllerJOGL()).getBarycenter().getCoords().getZ();
 	}
 
 	/** {@inheritDoc} */
@@ -67,23 +71,17 @@ public class RotationMouseCommand implements Command {
 
 		if (first) {
 
-			IPoint3d pIni = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getPCX(), 
-							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getPCY())));
+			IPoint3d pIni = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getPCX(), ((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getPCY())));
 
 			iniX = pIni.getX();
 			iniY = pIni.getY();
 
-			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
-							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
-							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			iniX = p.getX();
 			iniY = p.getY();
@@ -91,25 +89,22 @@ public class RotationMouseCommand implements Command {
 			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setRotating(true);
 			first = false;
 		} else {
-			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
-							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			double rotX = -iniX + th;
-			double rotY = -iniY + tv;
-			// Using limits and reseting zoom
-			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setRotX(rotX);
-			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setRotY(rotY);
+			IPoint3d b = ((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter().getCoords();
+			cX = b.getX();
+			cY = b.getY();
+			cZ = b.getZ();
 
-			// ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setLimits(
-			// xMin+movX, xMax+movX, yMin+movY, yMax+movY, 0, 0,null);
+			(((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getGeoTransform().addTransformation(new Translation(-cX, -cY, -cZ));
+			(((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getGeoTransform().addTransformation(new RotationInX((-tv + iniY)));
+			(((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getGeoTransform().addTransformation(new RotationInY((+th - iniX)));
+			(((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getGeoTransform().addTransformation(new Translation(cX, cY, cZ));
 
-			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(
-					new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), 
-							((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint(new Point(((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 			iniX = p.getX();
 			iniY = p.getY();
 

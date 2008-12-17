@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -74,7 +74,7 @@ public class EdgesComposer implements Composable {
 		this.view = view;
 		this.edges = edges;
 		this.edgeVisualizable = view.getViewStateJOGL().getEdgeVisualizable();
-		this.meshVisualizable = ((PostpJOGLViewState) view.getViewStateJOGL()).getMeshVisualizable();
+		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
 	}
 
 	/** {@inheritDoc} */
@@ -121,14 +121,12 @@ public class EdgesComposer implements Composable {
 	public void display(GLAutoDrawable gl) {
 		if (this.edgeVisualizable.isOn()) {
 			Draw draw;
-			// g.setColor(Color.GREEN);
-			// g.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND,
-			// BasicStroke.JOIN_ROUND));
 			ListIterator<Draw> sts = edgesDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.setColor(this.edgeVisualizable.getColor());
-				// ((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
+				//((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
+				draw.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
 				draw.draw(gl.getGL());
 			}
 		}
@@ -138,12 +136,14 @@ public class EdgesComposer implements Composable {
 
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
+
 	}
 
 	/** {@inheritDoc} */
 
 	public void selectAll() {
 		// TODO Auto-generated method stub
+
 	}
 
 	/** {@inheritDoc} */

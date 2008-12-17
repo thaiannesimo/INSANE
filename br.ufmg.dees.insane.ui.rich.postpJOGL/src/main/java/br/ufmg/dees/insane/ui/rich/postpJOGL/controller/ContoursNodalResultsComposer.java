@@ -48,14 +48,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.Contour;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.ContoursNodalResultsVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.ScaleColorsVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The class compose the contours nodal results.
  * @author Samuel Silva Penna
- * @since September 2007
+ * @since December 2008
  */
 public class ContoursNodalResultsComposer implements Composable {
 
@@ -67,11 +67,12 @@ public class ContoursNodalResultsComposer implements Composable {
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
 	private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
 	private ArrayList<LinkedList<Contour>> contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
-	private PostpJOGLViewState postpViewState;
+	private PostpViewStateJOGL postpViewState;
 	private MeshVisualizable meshvisualizable;
 	private ScaleColorsVisualizable scaleColorsState;
 	private ContoursNodalResultsVisualizable nodalsPlotContoursState;
-	//private GeometricTransformation geoTransform;
+
+	// private GeometricTransformation geoTransform;
 
 	/**
 	 * The Constructor method for this class.
@@ -87,16 +88,15 @@ public class ContoursNodalResultsComposer implements Composable {
 	 */
 	public ContoursNodalResultsComposer(IViewJOGL view, HalfEdgeDataStructure modelFemMesh) {
 		this.view = view;
-		this.postpViewState = ((PostpJOGLViewState) view.getViewStateJOGL());
-		this.scaleColorsState = ((PostpJOGLViewState) view.getViewStateJOGL()).getScaleColorsViewState();
-		this.nodalsPlotContoursState = ((PostpJOGLViewState) view.getViewStateJOGL()).getNodalsPlotContoursViewState();
-		this.meshvisualizable = ((PostpJOGLViewState) view.getViewStateJOGL()).getMeshVisualizable();
+		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
+		this.scaleColorsState = ((PostpViewStateJOGL) view.getViewStateJOGL()).getScaleColorsViewState();
+		this.nodalsPlotContoursState = ((PostpViewStateJOGL) view.getViewStateJOGL()).getNodalsPlotContoursViewState();
+		this.meshvisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
 		this.modelFemMesh = modelFemMesh;
-		//this.geoTransform = view.getViewState().getGeoTransform();
+		// this.geoTransform = view.getViewState().getGeoTransform();
 	}
 
 	/** {@inheritDoc} */
-
 	public void compose() {
 		// drawing the nodal plot contours
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()) {
@@ -155,7 +155,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			Face t = faces.get(k);
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
-				ContourCalculator.setDigits(((PostpJOGLViewState) this.view.getViewStateJOGL()).getFracDigits());
+				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 				ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
 				this.resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
@@ -209,7 +209,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = modelFemMesh.getFace(faces.get(k).getId());
 			Loop loop = t.getLoopList().get(0);
-			ContourCalculator.setDigits(((PostpJOGLViewState) this.view.getViewStateJOGL()).getFracDigits());
+			ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 			ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
 			this.resLimits = calc.getRespLimits();
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
@@ -250,7 +250,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			Face t = faces.get(k);
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
-				ContourCalculator.setDigits(((PostpJOGLViewState) this.view.getViewStateJOGL()).getFracDigits());
+				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 
 				if (this.scaleColorsState.getEspecifiedMax() != null) {
 					if (max > this.scaleColorsState.getEspecifiedMax()) {
@@ -331,7 +331,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = modelFemMesh.getFace(faces.get(k).getId());
 			Loop loop = t.getLoopList().get(0);
-			ContourCalculator.setDigits(((PostpJOGLViewState) this.view.getViewStateJOGL()).getFracDigits());
+			ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 
 			if (this.scaleColorsState.getEspecifiedMax() != null) {
 				if (max > this.scaleColorsState.getEspecifiedMax()) {
@@ -388,6 +388,12 @@ public class ContoursNodalResultsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
+
+		IPoint3d bp = this.view.getViewStateJOGL().getBasePoint();
+		double x = bp.getX();
+		double y = bp.getY();
+		double z = bp.getZ();
+
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.postpViewState.isInAction()) {
 			for (int k = 0; k < this.contours.size(); k++) {
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -395,21 +401,30 @@ public class ContoursNodalResultsComposer implements Composable {
 				for (int j = 0; j < contoursList.size() - 2; j++) {
 					Contour contour = contoursList.get(j);
 					Color color = (this.scaleColorsState.getColorsPalette().get(j));
+					
+					gl.glPolygonMode( GL.GL_FRONT_AND_BACK, GL.GL_FILL );
+				    gl.glEnable( GL.GL_POLYGON_OFFSET_FILL );      
+				    gl.glPolygonOffset( 1f, 1f );
+					   
+					
 					gl.glBegin(GL.GL_POLYGON);
 					float[] colorsB = new float[3];
 					color.getRGBColorComponents(colorsB);
 					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 						IPoint3d p = contour.getContoursVertices().get(i);
-						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+						gl.glVertex3d(p.getX() - x, p.getY() - y, p.getZ() - z);
 					}
 					gl.glEnd();
 					gl.glFlush();
+					
+					gl.glDisable( GL.GL_POLYGON_OFFSET_FILL );   
+					
 				}
 			}
 		}
 
-		 if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.postpViewState.isInAction()) {
+		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.postpViewState.isInAction()) {
 			for (int k = 0; k < this.contoursOnMeshState.size(); k++) {
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
 				contoursList = this.contoursOnMeshState.get(k);
@@ -422,7 +437,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 						IPoint3d p = contour.getContoursVertices().get(i);
-						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+						gl.glVertex3d(p.getX() - x, p.getY() - y, p.getZ() - z);
 					}
 					gl.glEnd();
 					gl.glFlush();
@@ -500,7 +515,6 @@ public class ContoursNodalResultsComposer implements Composable {
 			}
 
 		}
-
 		return vMax;
 	}
 
@@ -528,7 +542,6 @@ public class ContoursNodalResultsComposer implements Composable {
 				}
 			}
 		}
-
 		return vMin;
 	}
 
@@ -633,38 +646,32 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-
 	public String getLabel() {
 		return ContoursNodalResultsComposer.CONTOURS_NODAL_RESULTS;
 	}
 
 	/** {@inheritDoc} */
-
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return nodalsPlotContoursState;

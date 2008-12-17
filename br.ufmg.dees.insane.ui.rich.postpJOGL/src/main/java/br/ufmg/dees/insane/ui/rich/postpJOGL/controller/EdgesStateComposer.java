@@ -1,0 +1,260 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
+
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
+
+import javax.media.opengl.GLAutoDrawable;
+
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.drawJOGL.Draw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * The class compose the edges.
+ * @author Samuel Silva Penna
+ * @since September 2007
+ */
+public class EdgesStateComposer implements Composable {
+
+	private IViewJOGL view;
+	private ArrayList<Draw> edgesOnMeshStateDraw = new ArrayList<Draw>();
+	private LinkedList<Edge> edges;
+	private EdgeVisualizable edgeStateVisualizable;
+	private EdgeVisualizable edgeVisualizable;
+	private MeshVisualizable meshVisualizable;
+
+	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
+
+	/**
+	 * The Default constructor.
+	 */
+	public EdgesStateComposer() {
+
+	}
+
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view of this controller.
+	 * @param edges The The vertices list that is associated with the degeneration.
+	 */
+	public EdgesStateComposer(IViewJOGL view, LinkedList<Edge> edges) {
+		this.view = view;
+		this.edges = edges;
+		this.edgeStateVisualizable = view.getViewStateJOGL().getEdgeStateVisualizable();
+		this.edgeVisualizable = view.getViewStateJOGL().getEdgeVisualizable();
+		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
+	}
+
+	/** {@inheritDoc} */
+	public synchronized void compose() {
+		if (this.edgeStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleEdgesList().size() == 0) {
+				edgesCompose();
+			} else {
+				edgesComposeSelection();
+			}
+		}
+	}
+
+	/**
+	 * Compose the edges.
+	 */
+	private synchronized void edgesCompose() {
+		String keyX = meshVisualizable.getXKey();
+		String keyY = meshVisualizable.getYKey();
+		String keyZ = meshVisualizable.getZKey();
+		edgesOnMeshStateDraw = new ArrayList<Draw>();
+
+		for (int i = 0; i < this.edges.size(); i++) {
+			Edge edge = this.edges.get(i);
+			if (!edgeVisualizable.getInvisibleList().contains(edge)) {
+				Vertex v1 = edge.getVStart();
+				Vertex v2 = edge.getVEnd();
+
+				if (v1.getValue(keyX) == null) {
+					v1.setValue(keyX, new Double(0));
+				}
+				if (v1.getValue(keyY) == null) {
+					v1.setValue(keyY, new Double(0));
+				}
+				if (v1.getValue(keyZ) == null) {
+					v1.setValue(keyZ, new Double(0));
+				}
+
+				if (v2.getValue(keyX) == null) {
+					v2.setValue(keyX, new Double(0));
+				}
+				if (v2.getValue(keyY) == null) {
+					v2.setValue(keyY, new Double(0));
+				}
+				if (v2.getValue(keyZ) == null) {
+					v2.setValue(keyZ, new Double(0));
+				}
+
+				double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
+				double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
+				double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+
+				double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
+				double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
+				double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+
+				LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
+				edgesOnMeshStateDraw.add(line);
+			}
+		}
+	}
+	
+	/**
+	 * Compose the edges.
+	 */
+	private synchronized void edgesComposeSelection() {
+		String keyX = meshVisualizable.getXKey();
+		String keyY = meshVisualizable.getYKey();
+		String keyZ = meshVisualizable.getZKey();
+		edgesOnMeshStateDraw = new ArrayList<Draw>();
+
+		for (int i = 0; i < this.edges.size(); i++) {
+			Edge edge = this.edges.get(i);
+			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleEdgesList().contains(edge)) {
+				Vertex v1 = edge.getVStart();
+				Vertex v2 = edge.getVEnd();
+
+				if (v1.getValue(keyX) == null) {
+					v1.setValue(keyX, new Double(0));
+				}
+				if (v1.getValue(keyY) == null) {
+					v1.setValue(keyY, new Double(0));
+				}
+				if (v1.getValue(keyZ) == null) {
+					v1.setValue(keyZ, new Double(0));
+				}
+
+				if (v2.getValue(keyX) == null) {
+					v2.setValue(keyX, new Double(0));
+				}
+				if (v2.getValue(keyY) == null) {
+					v2.setValue(keyY, new Double(0));
+				}
+				if (v2.getValue(keyZ) == null) {
+					v2.setValue(keyZ, new Double(0));
+				}
+
+				double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
+				double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
+				double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+
+				double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
+				double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
+				double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+
+				LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
+				edgesOnMeshStateDraw.add(line);
+			}
+		}
+	}
+
+	/** {@inheritDoc} */
+	public void display(GLAutoDrawable gl) {
+		if (this.edgeStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+			Draw draw;
+			ListIterator<Draw> sts = edgesOnMeshStateDraw.listIterator();
+			while (sts.hasNext()) {
+				draw = sts.next();
+				((LineDraw) draw).setColor(this.edgeStateVisualizable.getColor());
+				((LineDraw) draw).setWidth(this.edgeStateVisualizable.getWidth());
+				draw.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
+				draw.draw(gl.getGL());
+			}
+		}
+	}
+
+	/** {@inheritDoc} */
+	public void select(Point arg0) {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc} */
+	public void selectAll() {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return EdgesStateComposer.EDGES_COMPOSER;
+	}
+
+	/** {@inheritDoc} */
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc} */
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return edgeStateVisualizable;
+	}
+
+	/** {@inheritDoc} */
+	public void setVisualizable(Visualizable visualizable) {
+		this.edgeStateVisualizable = (EdgeVisualizable) visualizable;
+	}
+
+	/** {@inheritDoc} */
+	public boolean isOn() {
+		return this.view.getViewStateJOGL().getEdgeStateVisualizable().isOn();
+	}
+
+	/** {@inheritDoc} */
+	public void setIsOn(boolean isOn) {
+		this.view.getViewStateJOGL().getEdgeStateVisualizable().setIsOn(isOn);
+	}
+
+	/** {@inheritDoc} */
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
+}

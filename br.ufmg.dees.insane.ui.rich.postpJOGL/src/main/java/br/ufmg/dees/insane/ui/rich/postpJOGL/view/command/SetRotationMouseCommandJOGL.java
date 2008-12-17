@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
  * @since november 2006
  * @version 15/05/2007
  */
-public class SetRotationMouseCommand implements Command {
+public class SetRotationMouseCommandJOGL implements Command {
 
 	private InternalInterface intFrame;
 
@@ -44,7 +44,7 @@ public class SetRotationMouseCommand implements Command {
 	 * Creates new SetRotationMouseCommand.
 	 * @param parent The parent InternalInterface
 	 */
-	public SetRotationMouseCommand(InternalInterface parent) {
+	public SetRotationMouseCommandJOGL(InternalInterface parent) {
 		this.intFrame = parent;
 	}
 
@@ -65,8 +65,8 @@ public class SetRotationMouseCommand implements Command {
 //		rlsCmd.execute();
 		
 		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().setDraggedCommand(new RotationMouseCommand(intFrame));
-		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().setMouseReleasedCmd(new SetRotationMouseCommand(intFrame));
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetRotationMouseCommand(intFrame));
+		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().setMouseReleasedCmd(new SetRotationMouseCommandJOGL(intFrame));
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetRotationMouseCommandJOGL(intFrame));
 		rlsCmd.execute();
 		
 	}
