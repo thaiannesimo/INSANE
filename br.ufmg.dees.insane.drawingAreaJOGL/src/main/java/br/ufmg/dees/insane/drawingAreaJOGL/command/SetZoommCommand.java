@@ -69,26 +69,43 @@ public class SetZoommCommand implements Command {
 			double width = Math.abs(point.getX() - po.getX());
 			double heigth = Math.abs(point.getY() - po.getY());
 
+			if (width / 2.0 > heigth / 2.0) {
+				width = heigth;
+			} else {
+				heigth = width;
+			}
+			
 			double[] limits = new double[6];
-			limits[0] = po.getX() + ((point.getX() - po.getX()) / 2.0);
-			limits[1] = po.getY() + ((point.getY() - po.getY()) / 2.0);
+			limits[0] = 0.0;
+			limits[1] = 0.0;
 			limits[2] = ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits()[2];
 			limits[3] = width;
 			limits[4] = heigth;
 			limits[5] = ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits()[5];
-
+			
+			
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(limits);
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(limits);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 
+			double movX = -(po.getX() + ((point.getX() - po.getX()) / 2.0));
+			double movY = -(po.getY() + ((point.getY() - po.getY()) / 2.0));
+			double movZ = 0.0;
+
+			((IViewJOGL) parent.getView()).getViewStateJOGL().setMovX(movX);
+			((IViewJOGL) parent.getView()).getViewStateJOGL().setMovY(movY);
+			((IViewJOGL) parent.getView()).getViewStateJOGL().setMovZ(movZ);
+			
+			((IViewJOGL) parent.getView()).getViewStateJOGL().setTranslating(true);
+			
+			
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(parent));
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new SelectCommandJOGL(parent));
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
 
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRepainting(false);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setShape(null);
 		}
 

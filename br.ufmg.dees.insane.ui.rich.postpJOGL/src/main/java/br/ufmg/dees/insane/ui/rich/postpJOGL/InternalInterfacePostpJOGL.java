@@ -83,6 +83,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsDialogCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -252,7 +253,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private final Command fitCmd = new FitCommand();
 	private final Command zoomAllCmd = new ZoomAllCommand(this);
 	private final Command lastZoomCmd = new LastZoomCommand();
-	private final Command redrawCmd = new RedrawCommand();
+	private final Command redrawCmd = new LimitsDialogCommand();
 
 	private final Command setPlanXYCmd = new SetPlanXYCommand();
 	private final Command setPlanXZCmd = new SetPlanXZCommand();
@@ -1600,7 +1601,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((FitCommand) this.fitCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((ZoomAllCommand) this.zoomAllCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((LastZoomCommand) this.lastZoomCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((RedrawCommand) this.redrawCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((LimitsDialogCommand) this.redrawCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 
 		((SetPlanXYCommand) this.setPlanXYCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((SetPlanXZCommand) this.setPlanXZCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());

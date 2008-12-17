@@ -222,7 +222,6 @@ public class PostpJOGLController extends ControllerJOGL {
 		return false;
 	}
 
-	float cont = 0;
 
 	/** {@inheritDoc} */
 	@Override
@@ -231,15 +230,15 @@ public class PostpJOGLController extends ControllerJOGL {
 		
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT | GL.GL_STENCIL_BUFFER_BIT);
 
-		//float[] pos0 = { 0.0f, 10.f, 0.0f, 0.5f };
-		//gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, pos0, 0);
-
-		// float especularidade[] = { 1.0f, 1.0f, 1.0f, 1.0f };
-		// gl.glMaterialfv(GL.GL_FRONT,GL.GL_SPECULAR, especularidade,0);
-		// gl.glLightfv(GL.GL_LIGHT0, GL.GL_SPECULAR, especularidade,0 );
-
-		// float pos1[] = { 0, -10.f, 0f, 0f };
-		// gl.glLightfv(GL.GL_LIGHT1, GL.GL_POSITION, pos1, 0);
+//		float[] pos0 = { 0.0f, 10.f, 0.0f, 0.5f };
+//		gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, pos0, 0);
+//
+// 		float especularidade[] = { 1.0f, 1.0f, 1.0f, 1.0f };
+// 		gl.glMaterialfv(GL.GL_FRONT,GL.GL_SPECULAR, especularidade,0);
+// 		gl.glLightfv(GL.GL_LIGHT0, GL.GL_SPECULAR, especularidade,0 );
+//
+//		float pos1[] = { 1, 1f, 1f, 0f };
+//		gl.glLightfv(GL.GL_LIGHT1, GL.GL_POSITION, pos1, 0);
 
 		quadratic = glu.gluNewQuadric();
 		glu.gluQuadricNormals(quadratic, GLU.GLU_SMOOTH);
@@ -267,7 +266,17 @@ public class PostpJOGLController extends ControllerJOGL {
 				gl.glPopMatrix();
 			}
 		}
-
+		
+//		gl.glBegin(GL.GL_LINES);
+//			gl.glVertex3d(0.0, 0.0, 0.0);
+//			gl.glVertex3d(100.0, 0.0, 0.0);
+//		gl.glEnd();
+//		
+//		gl.glBegin(GL.GL_LINES);
+//			gl.glVertex3d(0.0, 0.0, 0.0);
+//			gl.glVertex3d(0.0, 100.0, 0.0);
+//		gl.glEnd();
+		
 //		 gl.glPushMatrix();
 //		 gl.glTranslatef(0, 0, -10);
 //		 gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
@@ -275,21 +284,21 @@ public class PostpJOGLController extends ControllerJOGL {
 //		 glu.gluSphere(quadratic,1.0, 20, 20);
 //		 //glut.glutSolidCube(2);
 //		 gl.glPopMatrix();
-		//		
-		// gl.glPushMatrix();
-		// gl.glTranslatef(3, 0, -10);
-		// gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
-		// gl.glColor3f(1.0f, 0.75f, 0.75f);
-		// //glu.gluSphere(quadratic,1.0, 20, 20);
-		// glut.glutSolidCube(2);
-		// gl.glPopMatrix();
+//		
+//		 gl.glPushMatrix();
+//		 gl.glTranslatef(3, 0, -10);
+//		 gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
+//		 gl.glColor3f(1.0f, 0.75f, 0.75f);
+//		 glut.glutSolidIcosahedron();
+//		// glut.glutSolidCube(2);
+//		 gl.glPopMatrix();
 
-		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
-			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-			double[] limits = this.view.getViewStateJOGL().getLimits();
-			this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
-			this.view.getDrawingAreaJOGL().init(drawable);
-		}
+//		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
+//			this.view.getViewStateJOGL().setLimitsHasChanged(false);
+//			double[] limits = this.view.getViewStateJOGL().getLimits();
+//			this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
+//			this.view.getDrawingAreaJOGL().init(drawable);
+//		}
 		gl.glFlush();
 	}
 

@@ -100,12 +100,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private double oY;
 	private double oZ;
 	// World max and min coords ;
-	private double xMin;
-	private double xMax;
-	private double yMin;
-	private double yMax;
-	private double zMin;
-	private double zMax;
+	private double xMin = 0.0;
+	private double xMax = 0.0;
+	private double yMin = 0.0;
+	private double yMax = 0.0;
+	private double zMin = 0.0;
+	private double zMax = 0.0;
 	private GLU glu = new GLU();
 	private GLUquadric quadratic;
 
@@ -943,6 +943,37 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public void display(GLAutoDrawable dr) {
 		// transform.setView(this.getBounds());
 		GL gl = dr.getGL();
+		
+		int width = this.getBounds().width;
+		int height = this.getBounds().height;
+		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
+			this.view.getViewStateJOGL().setLimitsHasChanged(false);
+			if (this.view.getViewStateJOGL().isPerspectiveOn()) {
+				width = this.getBounds().width;
+				height = this.getBounds().height;
+				glu.gluPerspective(45.0f, (float) (width) / (float) (height), 1, 100);
+				glu.gluLookAt(0, 0, this.zDim / 4, 0, 0, 0, 0, 1, 0);
+			} else {
+				if (this.getBounds().width <= this.getBounds().height) {
+					double xmn = this.xMin;
+					double xmx = this.xMax;
+					double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+					double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+					double zmn = this.zMin;
+					double zmx = this.zMax;
+					gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+				} else {
+					double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+					double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+					double ymn = this.yMin;
+					double ymx = this.yMax;
+					double zmn = this.zMin;
+					double zmx = this.zMax;
+					gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+				}
+			}
+		}
+		
 		this.view.getControllerJOGL().display(dr);
 
 		if (shp != null) {
@@ -978,13 +1009,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (this.view.getViewStateJOGL().isLighting()) {
 			float[] ambient = { 0.65f, 0.65f, 0.65f, 0f };
 			float[] diffuse = { 1f, 1f, 1f, 0f };
-			// float[] lightpos = {-1,1,1,0};
+			float[] lightpos = { -1, 1, 1, 0 };
 
 			gl.glEnable(GL.GL_LIGHTING);
 			gl.glLightModeli(GL.GL_LIGHT_MODEL_TWO_SIDE, 1);
 			gl.glLightfv(GL.GL_LIGHT0, GL.GL_AMBIENT, ambient, 0);
 			gl.glLightfv(GL.GL_LIGHT0, GL.GL_DIFFUSE, diffuse, 0);
-			//gl.glLightfv(GL.GL_LIGHT0,GL.GL_POSITION,lightpos,0);        
+			gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lightpos, 0);
 			gl.glEnable(GL.GL_LIGHT0);
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
@@ -1094,6 +1125,54 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		} catch (NullPointerException e) {
 			System.out.println("Null Controller");
 		}
+	}
+
+	public double getXMin() {
+		return xMin;
+	}
+
+	public void setXMin(double min) {
+		xMin = min;
+	}
+
+	public double getXMax() {
+		return xMax;
+	}
+
+	public void setXMax(double max) {
+		xMax = max;
+	}
+
+	public double getYMin() {
+		return yMin;
+	}
+
+	public void setYMin(double min) {
+		yMin = min;
+	}
+
+	public double getYMax() {
+		return yMax;
+	}
+
+	public void setYMax(double max) {
+		yMax = max;
+	}
+
+	public double getZMin() {
+		return zMin;
+	}
+
+	public void setZMin(double min) {
+		zMin = min;
+	}
+
+	public double getZMax() {
+		return zMax;
+	}
+
+	public void setZMax(double max) {
+		zMax = max;
 	}
 
 } // End of the Class
