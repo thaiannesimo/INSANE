@@ -87,8 +87,8 @@ public abstract class MicromorphicPlane extends Micromorphic {
 	public Tensor getStressOrStrainTensor(IVector a, IMatrix p) {
 		Tensor aux = new Tensor(2);
 		aux.setElement(0, 0, a.getElement(0));
-		aux.setElement(0, 1, a.getElement(1) / 2.0);
-		aux.setElement(1, 0, a.getElement(3) / 2.0);
+		aux.setElement(0, 1, a.getElement(1));
+		aux.setElement(1, 0, a.getElement(3));
 		aux.setElement(1, 1, a.getElement(4));
 		aux.setElement(2, 2, a.getElement(8));
 		return aux;
@@ -98,8 +98,8 @@ public abstract class MicromorphicPlane extends Micromorphic {
 	public IVector getStressOrStrainVector(IVector a) {
 		IVector vec = new IVector(5);
 		vec.setElement(0, a.getElement(0));
-		vec.setElement(1, a.getElement(1) / 2.0);
-		vec.setElement(2, a.getElement(3) / 2.0);
+		vec.setElement(1, a.getElement(1));
+		vec.setElement(2, a.getElement(3));
 		vec.setElement(3, a.getElement(4));
 		vec.setElement(4, a.getElement(8));
 		return vec;
