@@ -45,7 +45,7 @@ public class PostpJOGLView extends IViewJOGL {
 	 */
 	public PostpJOGLView(InternalInterfacePostpJOGL parent) {
 		this.parent = parent;
-		super.setViewStateJOGL(new PostpJOGLViewState());
+		super.setViewStateJOGL(new PostpViewStateJOGL());
 
 		GLCapabilities caps = new GLCapabilities();
 		caps.setDoubleBuffered(true);
@@ -63,7 +63,7 @@ public class PostpJOGLView extends IViewJOGL {
 	 * Sets coords.
 	 * @param x x coord
 	 * @param y y coord
-	 */	
+	 */
 	public void setCoord(String x, String y) {
 		this.parent.setCoord(x, y);
 	}

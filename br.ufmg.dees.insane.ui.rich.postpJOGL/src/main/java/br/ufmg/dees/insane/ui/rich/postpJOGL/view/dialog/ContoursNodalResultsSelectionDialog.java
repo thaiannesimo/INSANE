@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
  * A dialog to select nodal results contours to show.
@@ -70,7 +70,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 
 	private final ResourceBundle bundle;
 	private InternalInterfacePostpJOGL intFrame;
-	private PostpJOGLViewState state;
+	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
 	private JList panelList;
@@ -102,7 +102,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			this.keysList[i] = keys[i];
 		}
 		this.keysList[keysList.length - 1] = "";
-		this.state = (PostpJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = (PostpViewStateJOGL) ((IViewJOGL) ((IViewJOGL) this.intFrame.getView())).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
 		new Thread(new Runnable() {
 
@@ -168,7 +168,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 		setColorsButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				// new ColorsPalette32ChooserDialog(intFrame, state);
+				new ColorsPalette32ChooserDialog(intFrame, state);
 			}
 		});
 
@@ -226,8 +226,6 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
 		this.setVisible(true);
-		this.repaint();
-
 	}
 
 	/**
@@ -277,7 +275,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			intFrame.setTitle(postpModel.getLabel());
 			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
 			intFrame.toFront();
-			this.state = (PostpJOGLViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(false);
@@ -300,9 +298,9 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			this.state.getFaceVisualizable().setIsOn(false);
 			this.state.getFaceStateVisualizable().setIsOn(false);
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) ((IViewJOGL) this.intFrame.getView())).getDrawingAreaJOGL().recompose();
 		} else {
-			this.state = (PostpJOGLViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(false);
@@ -326,7 +324,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			this.state.getFaceVisualizable().setIsOn(false);
 			this.state.getFaceStateVisualizable().setIsOn(false);
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) ((IViewJOGL) this.intFrame.getView())).getDrawingAreaJOGL().recompose();
 		}
 	}
 

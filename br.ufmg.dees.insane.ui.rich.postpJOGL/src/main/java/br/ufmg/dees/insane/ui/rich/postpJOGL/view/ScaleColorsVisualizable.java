@@ -31,6 +31,7 @@ import java.io.Serializable;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.ColorsPalette;
 
 /**
  * A class representing the state of the model.

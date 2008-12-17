@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Project
  * @author Penna, Samuel & Pitangueira, Roque
  * @since october 2008
  */
-public class PostpJOGLViewState extends ViewStateJOGL implements Serializable {
+public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -70,7 +70,7 @@ public class PostpJOGLViewState extends ViewStateJOGL implements Serializable {
 	/**
 	 * The class constructor.
 	 */
-	public PostpJOGLViewState() {
+	public PostpViewStateJOGL() {
 		currentStep = 0;
 		elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
 		diagramViewState = new DiagramVisualizable();
