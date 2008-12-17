@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
@@ -64,12 +63,14 @@ public class FaceDraw extends Draw {
 	public void draw(GL gl) {
 		float[] colors = new float[3];
 		color.getRGBColorComponents(colors);
-
 		gl.glBegin(GL.GL_POLYGON);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
 		for (int i = 0; i < verticesList.size(); i++) {
 			IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
-			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+			double x = p.getX() - this.getBasePoint().getX();
+			double y = p.getY() - this.getBasePoint().getY();
+			double z = p.getZ() - this.getBasePoint().getZ();
+			gl.glVertex3d(x, y, z);
 		}
 		gl.glEnd();
 		gl.glFlush();
@@ -115,13 +116,7 @@ public class FaceDraw extends Draw {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
-	/** {@inheritDoc} */
-	public Dimension getSize() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
+
 	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
@@ -129,11 +124,6 @@ public class FaceDraw extends Draw {
 	
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
-		// TODO Auto-generated method stub
-	}
-	
-	/** {@inheritDoc} */
-	public void setSize(Dimension dim) {
 		// TODO Auto-generated method stub
 	}
 

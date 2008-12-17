@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
@@ -43,7 +42,7 @@ public class PointDraw extends Draw {
 
 	private IPoint3d point;
 	private int size = 5;
-	
+
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -51,7 +50,7 @@ public class PointDraw extends Draw {
 	public PointDraw(IPoint3d point) {
 		this.point = point;
 	}
-	
+
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -66,16 +65,17 @@ public class PointDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		gl.glPushMatrix();
 		gl.glPointSize(size);
 		gl.glBegin(GL.GL_POINTS);
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
-		gl.glVertex3d(point.getX(), point.getY(), point.getZ());
+		double x = point.getX() - this.getBasePoint().getX();
+		double y = point.getY() - this.getBasePoint().getY();
+		double z = point.getZ() - this.getBasePoint().getZ();
+		gl.glVertex3d(x, y, z);
 		gl.glEnd();
 		gl.glFlush();
-		gl.glPopMatrix();
 	}
 
 	/** {@inheritDoc} */
@@ -83,46 +83,51 @@ public class PointDraw extends Draw {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Point getLocation() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getOrientation() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
-	/** {@inheritDoc} */
-	public Dimension getSize() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
+
 	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
 	}
-	
-	/** {@inheritDoc} */
-	public void setSize(Dimension dim) {
-		// TODO Auto-generated method stub
+
+	/**
+	 * Return the int.
+	 * @return the size the int.
+	 */
+	public int getSize() {
+		return size;
 	}
 
+	/**
+	 * Set the int to size.
+	 * @param size the size to set
+	 */
+	public void setSize(int size) {
+		this.size = size;
+	}
+	
 	/**
 	 * Return the IPoint3d.
 	 * @return the point the IPoint3d.
@@ -137,13 +142,6 @@ public class PointDraw extends Draw {
 	 */
 	public void setPoint(IPoint3d point) {
 		this.point = point;
-	}
-
-	/**
-	 * @param size the size to set
-	 */
-	public void setSize(int size) {
-		this.size = size;
 	}
 
 }

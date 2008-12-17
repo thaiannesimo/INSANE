@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
@@ -104,6 +103,7 @@ public class CDraw extends CrossSectionDraw {
 
 	}
 	
+	/** {@inheritDoc} */
 	public boolean contains(Point p) {
 		DrawingAreaJOGL da = ((IViewJOGL) this.getView()).getDrawingAreaJOGL();
 		boolean isPointInPolygon = false;
@@ -118,7 +118,7 @@ public class CDraw extends CrossSectionDraw {
 		shape[0].addPoint(pv5.x, pv5.y);	
 		isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
 		
-		if (isPointInPolygon == false) {
+		if (isPointInPolygon) {
 			
 			shape[1].addPoint(pv0.x, pv0.y);
 			shape[1].addPoint(pv5.x, pv5.y);
@@ -132,7 +132,7 @@ public class CDraw extends CrossSectionDraw {
 			
 		}
 		
-		if (isPointInPolygon == false) {
+		if (isPointInPolygon) {
 			
 			shape[2].addPoint(pv4.x, pv4.y);
 			shape[2].addPoint(pv1.x, pv1.y);			
@@ -172,11 +172,7 @@ public class CDraw extends CrossSectionDraw {
 		return null;
 	}
 	
-	/** {@inheritDoc} */
-	public Dimension getSize() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	
 	
 	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
@@ -188,9 +184,4 @@ public class CDraw extends CrossSectionDraw {
 		// TODO Auto-generated method stub
 	}
 	
-	/** {@inheritDoc} */
-	public void setSize(Dimension dim) {
-		// TODO Auto-generated method stub
-	}
-
 }

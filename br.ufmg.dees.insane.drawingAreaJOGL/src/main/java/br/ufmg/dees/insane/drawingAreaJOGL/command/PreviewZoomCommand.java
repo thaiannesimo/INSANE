@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.awt.Point;
-import java.awt.Rectangle;
 import java.awt.Toolkit;
 
 import javax.swing.JOptionPane;
@@ -34,23 +32,23 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is an implementation of Command interface.
- * @author	Samuel Penna, Roque Pitangueira, Debora Cordeiro
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  */
-public class PreviewZoomCommandJOGL implements Command {
+public class PreviewZoomCommand implements Command {
 
 	private final InternalInterface parent;
-	private Point init;
-
+	private IPoint3d init;
+	
 	/**
-	 * Creates new PreviewZoomCommand and gets the
-	 * DrawingArea from parent.
-	 *
-	 * @param   parent The parent JFrame
+	 * Creates new PreviewZoomCommand and gets the DrawingArea from parent.
+	 * 
+	 * @param parent The parent JFrame
 	 */
-	public PreviewZoomCommandJOGL(InternalInterface parent) {
+	public PreviewZoomCommand(InternalInterface parent) {
 		this.parent = parent;
 	}
 
@@ -59,9 +57,17 @@ public class PreviewZoomCommandJOGL implements Command {
 	 */
 	public void execute() {
 		try {
-			
-			Point fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getViewPoint();
-			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setShape((Math.min(init.x, fin.x), Math.min(init.y, fin.y), Math.abs(fin.x - init.x), Math.abs(fin.y - init.y)));
+			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+			IPoint3d p1 = init;
+			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), 0.0);
+			IPoint3d p3 = new IPoint3d(fin);
+			IPoint3d p4 = new IPoint3d(init.getX(), fin.getY(), 0.0);
+			IPoint3d[] shape = new IPoint3d[4];
+			shape[0] = p1;
+			shape[1] = p2;
+			shape[2] = p3;
+			shape[3] = p4;
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setShape(shape);
 		} catch (NullPointerException e) {
 			Toolkit.getDefaultToolkit().beep();
 			System.out.print(e.toString());
@@ -71,11 +77,10 @@ public class PreviewZoomCommandJOGL implements Command {
 
 	/**
 	 * Sets the initial point to the preview line.
-	 *
-	 * @param    po    The desired point
-	 * @see    java.awt.Point
+	 * @param po The desired point
+	 * @see java.awt.Point
 	 */
-	public void setInitialPoint(Point po) {
+	public void setInitialPoint(IPoint3d po) {
 		init = po;
 	}
 

@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
@@ -179,12 +178,6 @@ public class IDraw extends CrossSectionDraw {
 	}
 	
 	/** {@inheritDoc} */
-	public Dimension getSize() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 	}
@@ -193,12 +186,6 @@ public class IDraw extends CrossSectionDraw {
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
 	}
-	
-	/** {@inheritDoc} */
-	public void setSize(Dimension dim) {
-		// TODO Auto-generated method stub
-	}
-	
 	
 	/**
 	 * @return the pointsList

@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
@@ -52,41 +51,41 @@ public class TDraw extends CrossSectionDraw {
 	 * @param rep the object represented.
 	 */
 	public TDraw(ArrayList<IPoint3d> pointsList, Object rep) {
-		this.pointsList = pointsList;	
+		this.pointsList = pointsList;
 		this.setRepresents(rep);
 	}
-	
+
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		gl.glPushMatrix();
-		gl.glPointSize(5);		
+		gl.glPointSize(5);
 		float[] colorsB = new float[3];
 		this.getColorB().getRGBColorComponents(colorsB);
 		gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-		
+
 		gl.glBegin(GL.GL_POLYGON);
-			gl.glVertex3d(pointsList.get(0).getX(), pointsList.get(0).getY(), pointsList.get(0).getZ());
-			gl.glVertex3d(pointsList.get(1).getX(), pointsList.get(1).getY(), pointsList.get(1).getZ());
-			gl.glVertex3d(pointsList.get(2).getX(), pointsList.get(2).getY(), pointsList.get(2).getZ());
-			gl.glVertex3d(pointsList.get(7).getX(), pointsList.get(7).getY(), pointsList.get(7).getZ());
+		gl.glVertex3d(pointsList.get(0).getX(), pointsList.get(0).getY(), pointsList.get(0).getZ());
+		gl.glVertex3d(pointsList.get(1).getX(), pointsList.get(1).getY(), pointsList.get(1).getZ());
+		gl.glVertex3d(pointsList.get(2).getX(), pointsList.get(2).getY(), pointsList.get(2).getZ());
+		gl.glVertex3d(pointsList.get(7).getX(), pointsList.get(7).getY(), pointsList.get(7).getZ());
 		gl.glEnd();
-		
+
 		gl.glBegin(GL.GL_POLYGON);
-		
-			gl.glVertex3d(pointsList.get(6).getX(), pointsList.get(6).getY(), pointsList.get(6).getZ());
-			gl.glVertex3d(pointsList.get(3).getX(), pointsList.get(3).getY(), pointsList.get(3).getZ());
-			gl.glVertex3d(pointsList.get(4).getX(), pointsList.get(4).getY(), pointsList.get(4).getZ());
-			gl.glVertex3d(pointsList.get(5).getX(), pointsList.get(5).getY(), pointsList.get(5).getZ());
-			
+
+		gl.glVertex3d(pointsList.get(6).getX(), pointsList.get(6).getY(), pointsList.get(6).getZ());
+		gl.glVertex3d(pointsList.get(3).getX(), pointsList.get(3).getY(), pointsList.get(3).getZ());
+		gl.glVertex3d(pointsList.get(4).getX(), pointsList.get(4).getY(), pointsList.get(4).getZ());
+		gl.glVertex3d(pointsList.get(5).getX(), pointsList.get(5).getY(), pointsList.get(5).getZ());
+
 		gl.glEnd();
-								
+
 		gl.glFlush();
-		
+
 		gl.glBegin(GL.GL_LINE_LOOP);
 		float[] colorsL = new float[3];
 		this.getColorL().getRGBColorComponents(colorsL);
 		gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
-		
+
 		for (int i = 0; i < pointsList.size(); i++) {
 			gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
 		}
@@ -95,9 +94,8 @@ public class TDraw extends CrossSectionDraw {
 		gl.glFlush();
 		gl.glPopMatrix();
 
-
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {
@@ -111,12 +109,12 @@ public class TDraw extends CrossSectionDraw {
 		Point pv2 = da.getViewPoint(pointsList.get(11));
 		shape[0].addPoint(pv2.x, pv2.y);
 		Point pv7 = da.getViewPoint(pointsList.get(3));
-		shape[0].addPoint(pv7.x, pv7.y);	
-		//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
+		shape[0].addPoint(pv7.x, pv7.y);
+		// isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
 		isPointInPolygon = shape[0].contains(p);
-		
-		if (isPointInPolygon == false) {
-			
+
+		if (isPointInPolygon) {
+
 			Point pv6 = da.getViewPoint(pointsList.get(1));
 			shape[1].addPoint(pv6.x, pv6.y);
 			Point pv3 = da.getViewPoint(pointsList.get(2));
@@ -124,59 +122,47 @@ public class TDraw extends CrossSectionDraw {
 			Point pv4 = da.getViewPoint(pointsList.get(11));
 			shape[1].addPoint(pv4.x, pv4.y);
 			Point pv5 = da.getViewPoint(pointsList.get(3));
-			shape[1].addPoint(pv5.x, pv5.y);	
-			//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
+			shape[1].addPoint(pv5.x, pv5.y);
+			// isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
 			isPointInPolygon = shape[1].contains(p);
-			
+
 		}
-		
+
 		return isPointInPolygon;
-	} 
-	
+	}
+
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Point getLocation() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getOrientation() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
-	/** {@inheritDoc} */
-	public Dimension getSize() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
+
 	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
 	}
-	
-	/** {@inheritDoc} */
-	public void setSize(Dimension dim) {
-		// TODO Auto-generated method stub
-	}
-
 
 }

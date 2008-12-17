@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
@@ -88,7 +87,6 @@ public class PolygonDraw extends Draw {
 				gl.glEnd();
 
 				gl.glBegin(GL.GL_LINE_LOOP);
-				//gl.glLineWidth(22222222.0f); 
 				float[] colorsL = new float[3];
 				colorL.getRGBColorComponents(colorsL);
 				gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
@@ -106,16 +104,15 @@ public class PolygonDraw extends Draw {
 
 				gl.glBegin(GL.GL_POLYGON);
 				float[] colorsB = new float[3];
-				colorB.getRGBColorComponents(colorsB);
-				gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], 0.0f);
+				colorSelected.getRGBColorComponents(colorsB);
+				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 				for (int i = 0; i < pointsList.size(); i++) {
 					gl.glVertex3d(pointsList.get(i).getX(), pointsList.get(i).getY(), pointsList.get(i).getZ());
 				}
 				gl.glEnd();
 				
 				gl.glBegin(GL.GL_LINE_LOOP);
-				//gl.glEnable(GL.GL_LINE_STIPPLE);
-				//gl.glLineStipple(8, (short) 0xAAAA);
+				//gl.glLineStipple(3, );
 				//gl.glLineWidth(33f); 
 				float[] colorsL = new float[3];
 				colorL.getRGBColorComponents(colorsL);
@@ -172,23 +169,12 @@ public class PolygonDraw extends Draw {
 	}
 	
 	/** {@inheritDoc} */
-	public Dimension getSize() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 	}
 	
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
-		// TODO Auto-generated method stub
-	}
-	
-	/** {@inheritDoc} */
-	public void setSize(Dimension dim) {
 		// TODO Auto-generated method stub
 	}
 	

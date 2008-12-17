@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
@@ -69,18 +68,6 @@ public interface Drawable {
 	 * @return the draw position
 	 */
 	public Point getLocation();
-
-	/**
-	 * Sets the draw dimension in divice coordinates.
-	 * @param dim The new dimension
-	 */
-	public void setSize(Dimension dim);
-
-	/**
-	 * Returns the draw dimension.
-	 * @return The draw dimension
-	 */
-	public Dimension getSize();
 
 	/**
 	 * Returns the draw bounds in device units.

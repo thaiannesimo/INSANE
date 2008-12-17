@@ -59,7 +59,7 @@ public class FaceStateVisualizable extends FaceVisualizable implements Visualiza
 		this.setLabelSize(10);
 		this.setLabelStyle((byte) Font.PLAIN);
 		this.setLabelOn(false);
-		this.setIsOn(true);
+		this.setIsOn(false);
 		this.setFillType("NONE");
 		this.setIntensity(0.5f);
 		this.setSelectable(true);

@@ -297,11 +297,12 @@ public class DrawingArea extends PrintableGridCanvas {
 	public synchronized void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2 = (Graphics2D) g;
+		this.getIView().getController().draw(g2);
 		if (shp != null) {
 			g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			g2.draw(shp);
 		}
-		this.getIView().getController().draw(g2);
+		
 	}
 
 

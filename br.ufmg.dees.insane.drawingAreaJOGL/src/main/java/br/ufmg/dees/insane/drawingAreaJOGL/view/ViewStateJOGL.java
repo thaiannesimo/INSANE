@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing the state of the view.
@@ -53,7 +54,6 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Project
  */
 public class ViewStateJOGL implements Serializable {
 
-	
 	private static final long serialVersionUID = 1L;
 
 	// Setting the general visualizables
@@ -72,16 +72,15 @@ public class ViewStateJOGL implements Serializable {
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 
-	private boolean isTranslating = false;
-	private boolean isRotating = false;
-	private boolean isSpinning = false;
+	private IPoint3d basePoint = new IPoint3d(0.0, 0.0, 0.0);
+	private boolean isTranslating;
+	private boolean isRotating;
 	private double movX;
 	private double movY;
 	private double movZ;
 	private double rotX;
 	private double rotY;
-	private double spinZ;
-	
+
 	// the model file path
 	private transient String path = new String();
 	private String name = new String("untitled.isn");
@@ -95,7 +94,7 @@ public class ViewStateJOGL implements Serializable {
 	private double vz = 0;
 	private double vwidth = 10;
 	private double vheight = 10;
-	private double vdepth = 1000;
+	private double vdepth = 10;
 	private double[] limits = new double[6];
 	private boolean limitsHasChanged = false;
 
@@ -124,17 +123,17 @@ public class ViewStateJOGL implements Serializable {
 	private GeometricTransformation geoTransform;
 	private Projection projection = new Axonometric(0, 0);
 	private double angleStep = 5;
-	
+
 	// The view background color
-	private Color bgcolor = Color.WHITE;
+	private Color bgcolor = Color.BLACK;
 
 	// The grid and boundary color
 	private Color gridColor = Color.darkGray;
 	private Color boundaryColor = gridColor;
 
 	private boolean isInAction = false;
-	
-	
+	private boolean isLighting = false;
+
 	/**
 	 * The constructor default.
 	 */
@@ -317,7 +316,7 @@ public class ViewStateJOGL implements Serializable {
 		gridLimits[3] = gw;
 		gridLimits[4] = gh;
 		gridLimits[5] = gd;
-		           
+
 	}
 
 	/**
@@ -359,7 +358,7 @@ public class ViewStateJOGL implements Serializable {
 	public double getGridZInc() {
 		return gzInc;
 	}
-	
+
 	/**
 	 * @return x increment.
 	 */
@@ -380,7 +379,7 @@ public class ViewStateJOGL implements Serializable {
 	public double getGridZOrigin() {
 		return gz;
 	}
-	
+
 	/**
 	 * @return x increment.
 	 */
@@ -767,7 +766,7 @@ public class ViewStateJOGL implements Serializable {
 	public void setGridColor(Color gridColor) {
 		this.gridColor = gridColor;
 	}
-	
+
 	/**
 	 * @return the isTranslating
 	 */
@@ -825,101 +824,147 @@ public class ViewStateJOGL implements Serializable {
 	}
 
 	/**
-	 * @return true or false.
+	 * Return the boolean.
+	 * @return the isRotating the boolean.
 	 */
 	public boolean isRotating() {
 		return isRotating;
 	}
 
 	/**
-	 * @param isRotating set rotating true or false.
+	 * Set the boolean to isRotating.
+	 * @param isRotating the isRotating to set
 	 */
 	public void setRotating(boolean isRotating) {
 		this.isRotating = isRotating;
 	}
 
 	/**
-	 * @return rotX.
+	 * Return the double.
+	 * @return the rotX the double.
 	 */
 	public double getRotX() {
 		return rotX;
 	}
 
 	/**
-	 * @param rotX set rotation x.
+	 * Set the double to rotX.
+	 * @param rotX the rotX to set
 	 */
 	public void setRotX(double rotX) {
 		this.rotX = rotX;
 	}
 
 	/**
-	 * @return rotY.
+	 * Return the double.
+	 * @return the rotY the double.
 	 */
 	public double getRotY() {
 		return rotY;
 	}
 
 	/**
-	 * @param rotY set rotation y.
+	 * Set the double to rotY.
+	 * @param rotY the rotY to set
 	 */
 	public void setRotY(double rotY) {
 		this.rotY = rotY;
 	}
 
 	/**
-	 * @return true or false.
-	 */
-	public boolean isSpining() {
-		return isSpinning;
-	}
-
-	/**
-	 * @param isSpinning set rotating true or false.
-	 */
-	public void setSpinning(boolean isSpinning) {
-		this.isSpinning = isSpinning;
-	}
-
-	/**
-	 * @return spinZ.
-	 */
-	public double getSpinZ() {
-		return spinZ;
-	}
-
-	/**
-	 * @param spinZ set spinning z.
-	 */
-	public void setSpinZ(double spinZ) {
-		this.spinZ = spinZ;
-	}
-
-	/**
-	 * @return true or false.
+	 * Return the boolean.
+	 * @return the isInAction the boolean.
 	 */
 	public boolean isInAction() {
 		return isInAction;
 	}
 
 	/**
-	 * @param isInAction set true or false.
+	 * Set the boolean to isInAction.
+	 * @param isInAction the isInAction to set
 	 */
 	public void setInAction(boolean isInAction) {
 		this.isInAction = isInAction;
 	}
 
 	/**
-	 * @return the angle increment.
+	 * Return the GeometricTransformation.
+	 * @return the geoTransform the GeometricTransformation.
+	 */
+	public GeometricTransformation getGeoTransform() {
+		return geoTransform;
+	}
+
+	/**
+	 * Set the GeometricTransformation to geoTransform.
+	 * @param geoTransform the geoTransform to set
+	 */
+	public void setGeoTransform(GeometricTransformation geoTransform) {
+		this.geoTransform = geoTransform;
+	}
+
+	/**
+	 * Return the Projection.
+	 * @return the projection the Projection.
+	 */
+	public Projection getProjection() {
+		return projection;
+	}
+
+	/**
+	 * Set the Projection to projection.
+	 * @param projection the projection to set
+	 */
+	public void setProjection(Projection projection) {
+		this.projection = projection;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the angleStep the double.
 	 */
 	public double getAngleStep() {
 		return angleStep;
 	}
 
 	/**
-	 * @param angleStep set the angle increment.
+	 * Set the double to angleStep.
+	 * @param angleStep the angleStep to set
 	 */
 	public void setAngleStep(double angleStep) {
 		this.angleStep = angleStep;
+	}
+
+	/**
+	 * Return the IPoint3d.
+	 * @return the basePoint the IPoint3d.
+	 */
+	public IPoint3d getBasePoint() {
+		return basePoint;
+	}
+
+	/**
+	 * Set the IPoint3d to basePoint.
+	 * @param basePoint the basePoint to set
+	 */
+	public void setBasePoint(IPoint3d basePoint) {
+		this.basePoint = basePoint;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isLighting the boolean.
+	 */
+	public boolean isLighting() {
+		return isLighting;
+	}
+
+	/**
+	 * Set the boolean to isLighting.
+	 * @param isLighting the isLighting to set
+	 */
+	public void setLighting(boolean isLighting) {
+		this.isLighting = isLighting;
 	}
 
 }

@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
@@ -80,8 +79,17 @@ public class LineDraw extends Draw {
 		this.getColor().getRGBColorComponents(colors);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
 		gl.glLineWidth(this.width);
-		gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
-		gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
+		
+		double xi = pi.getX() - this.getBasePoint().getX();
+		double yi = pi.getY() - this.getBasePoint().getY();
+		double zi = pi.getZ() - this.getBasePoint().getZ();
+		gl.glVertex3d(xi, yi, zi);
+		
+		double xf = pf.getX() - this.getBasePoint().getX();
+		double yf = pf.getY() - this.getBasePoint().getY();
+		double zf = pf.getZ() - this.getBasePoint().getZ();
+		gl.glVertex3d(xf, yf, zf);
+		
 		gl.glEnd();
 		gl.glFlush();
 		gl.glPopMatrix();
@@ -112,23 +120,12 @@ public class LineDraw extends Draw {
 	}
 
 	/** {@inheritDoc} */
-	public Dimension getSize() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void setSize(Dimension dim) {
 		// TODO Auto-generated method stub
 	}
 

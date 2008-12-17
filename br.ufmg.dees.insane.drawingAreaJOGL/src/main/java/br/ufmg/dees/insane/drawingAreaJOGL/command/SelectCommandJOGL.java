@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * This class is a implementation of the interface Command, it works for JOGL.
- * @author Samuel Penna, Roque Pitangueira
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SelectCommandJOGL implements Command {
@@ -41,7 +41,8 @@ public class SelectCommandJOGL implements Command {
 	private InternalInterface parent;
 	private boolean isSelected;
 
-	/** Creates new SelectCommand.
+	/**
+	 * Creates new SelectCommand.
 	 * @param parent The parent InternalInterface
 	 */
 	public SelectCommandJOGL(InternalInterface parent) {
@@ -50,15 +51,13 @@ public class SelectCommandJOGL implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		
-			Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCX(),
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCY());
-			
-			((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-			
+		Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCX(),
+				            ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCY());
+		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public void undo() {
 
@@ -67,6 +66,22 @@ public class SelectCommandJOGL implements Command {
 	/** {@inheritDoc} */
 	public void redo() {
 
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isSelected the boolean.
+	 */
+	public boolean isSelected() {
+		return isSelected;
+	}
+
+	/**
+	 * Set the boolean to isSelected.
+	 * @param isSelected the isSelected to set
+	 */
+	public void setSelected(boolean isSelected) {
+		this.isSelected = isSelected;
 	}
 
 }

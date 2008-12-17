@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
@@ -41,7 +40,6 @@ public class CrossSectionDraw extends Draw {
 	//private ArrayList<IPoint3d> pointsList;
 	private Color colorL = new Color(255, 255, 0);
 	private Color colorB = new Color(255, 0, 0);
-	
 	
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
@@ -71,13 +69,7 @@ public class CrossSectionDraw extends Draw {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
-	/** {@inheritDoc} */
-	public Dimension getSize() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
+
 	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
@@ -85,11 +77,6 @@ public class CrossSectionDraw extends Draw {
 	
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
-		// TODO Auto-generated method stub
-	}
-	
-	/** {@inheritDoc} */
-	public void setSize(Dimension dim) {
 		// TODO Auto-generated method stub
 	}
 	
