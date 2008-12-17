@@ -216,7 +216,9 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
 						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-						edgesList.add(edge);
+						if (edge.getId() != null) {
+							edgesList.add(edge);
+						}
 						fieldEdgeID.setText("0");
 						fieldEdgeID.repaint();	
 					} 
@@ -272,6 +274,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				defineShape();
 				clearAll();
 				clearEdgeButton.setEnabled(false);
+				finishFaceEdgeButton.setEnabled(false);
 				panelSelectedVertices.setEnabled(false);
 				selectedVerticesList.setEnabled(false);
 				selectedVerticesScrollPane.setEnabled(false);
@@ -581,18 +584,16 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		
 		boolean control = false;
 		
-		for (int i = 0; i < edgesList.size(); i++) {
-			Curve shapeCurve = edgesList.get(i).getShapeCurve();
-			if (edgesList.size() == 1) {
-				if (shapeCurve instanceof Circle) {
-					createCircle(edgesList.get(0));
-				} else {
-					JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
-				}
+		if (edgesList.size() == 1) {
+			Curve shapeCurve = edgesList.get(0).getShapeCurve();
+			if (shapeCurve instanceof Circle) {
+				createCircle(edgesList.get(0));
 			} else {
-				putEdgesInOrder(edgesList);
-				control = true;
+				JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
 			}
+		} else {
+			putEdgesInOrder(edgesList);
+			control = true;
 		}
 		
 		if (control) {
@@ -623,14 +624,6 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 					Edge edge = dataStructure.getEdgesList().getLast();
 					edgesList.add(edge);
 					
-//					for (int a = 0; a < dataStructure.getEdgesList().size(); a++) {
-//						if (((dataStructure.getEdgesList().get(a).getVStart() == v1) & (dataStructure.getEdgesList().get(a).getVEnd() == v2))
-//								|| ((dataStructure.getEdgesList().get(a).getVStart() == v2) & (dataStructure.getEdgesList().get(a).getVEnd() == v1))) {
-//							Edge edge = dataStructure.getEdgesList().get(a);
-//							edgesList.add(edge);
-//						}
-//					}
-					
 					if (opME.getMessage() == null) {
 						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 						((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
@@ -654,14 +647,6 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				
 				Edge edge = dataStructure.getEdgesList().getLast();
 				edgesList.add(edge);
-				
-//				for (int a = 0; a < dataStructure.getEdgesList().size(); a++) {
-//					if (((dataStructure.getEdgesList().get(a).getVStart() == v1) & (dataStructure.getEdgesList().get(a).getVEnd() == v2))
-//							|| ((dataStructure.getEdgesList().get(a).getVStart() == v2) & (dataStructure.getEdgesList().get(a).getVEnd() == v1))) {
-//						Edge edge = dataStructure.getEdgesList().get(a);
-//						edgesList.add(edge);
-//					}
-//				}
 				
 				if (opME.getMessage() == null) {
 					((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
@@ -892,7 +877,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		this.closedPolygon = false;
 
 		if (edgeSortedList.size() == 2) {
-			// Verify if the edges form a closed polygon.
+			// Verifies if the edges form a closed polygon.
 			Edge edFirst = edgeSortedList.get(0);
 			Edge edLast = edgeSortedList.get(1);
 
@@ -907,14 +892,14 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				closedPolygon = false;
 			}
 
-			// make the list of vertex
+			// makes the list of vertex
 			if (vertexList.size() < edgeList.size() + 1) {
 				vertexList.add(vertexList.get(0));
 			}
 		}
 		
 		if (edgeSortedList.size() >= 3) {
-			// Verify if the edges form a closed polygon.
+			// Verifies if the edges form a closed polygon.
 			Edge edFirst = edgeSortedList.get(0);
 			Edge edLast = edgeSortedList.get(edgeSortedList.size() - 1);
 			Edge edLast2 = edgeSortedList.get(edgeSortedList.size() - 2);
@@ -936,7 +921,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				closedPolygon = false;
 			}
 
-			// make the list of vertex
+			// makes the list of vertex
 			if (vertexList.size() < edgeList.size() + 1) {
 				vertexList.add(vertexList.get(0));
 			}

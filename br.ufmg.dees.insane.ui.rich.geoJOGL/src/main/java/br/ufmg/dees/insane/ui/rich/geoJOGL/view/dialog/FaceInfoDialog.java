@@ -72,7 +72,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	private DecimalField fieldFaceID;
 
 	// label
-	private JLabel labelFaceId;
+	private JLabel labelFaceID;
 
 	// buttons
 	private JButton getInfoButton;
@@ -155,11 +155,11 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		getContentPane().add(panel);
 
 		// label
-		labelFaceId = new JLabel();
-		labelFaceId.setText("Face ID");
-		labelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelFaceId);
-		labelFaceId.setBounds(12, 15, 55, 25);
+		labelFaceID = new JLabel();
+		labelFaceID.setText("Face ID");
+		labelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelFaceID);
+		labelFaceID.setBounds(12, 15, 55, 25);
 
 		// field
 		fieldFaceID = new DecimalField();
@@ -189,7 +189,8 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 				
 				if (face != null) {
 					//JOptionPane.showMessageDialog(intFrame, "This face doesn't exist!", "Ooops...", 0);
-					verticesList = dataStructure.getVerticesFace(face);
+					//verticesList = dataStructure.getVerticesFace(face);
+					verticesList = dataStructure.getVerticesFace(dataStructure.getFace(face.getId()));
 					edgesList = dataStructure.getEdgesFromLoop(face.getLoopList().get(0));
 					updateLists();
 					repaintAll();
@@ -202,6 +203,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 				
 				clearButton.setEnabled(true);
 				getInfoButton.setEnabled(false);
+				fieldFaceID.setEnabled(false);
 			}
 		});
 		
@@ -215,6 +217,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				face = null;
+				fieldFaceID.setEnabled(true);
 				fieldFaceID.setText("0");
 				fieldFaceID.repaint();
 				verticesList.clear();

@@ -459,22 +459,22 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				if (existingVStartRadioButton.isSelected()) {
-					vStart = null;
+					//vStart = null;
 					vStartID = fieldVStartID.getText().trim();
 					vStart = dataStructure.getVertex(vStartID);
 				}
 				if (existingVEndRadioButton.isSelected()) {
-					vEnd = null;
+					//vEnd = null;
 					vEndID = fieldVEndID.getText().trim();
 					vEnd = dataStructure.getVertex(vEndID);
 				}
 				if (existingVControl1RadioButton.isSelected()) {
-					vControl1 = null;
+					//vControl1 = null;
 					vControl1ID = fieldVControl1ID.getText().trim();
 					vControl1 = dataStructure.getVertex(vControl1ID);
 				}
 				if (existingVControl2RadioButton.isSelected()) {
-					vControl2 = null;
+					//vControl2 = null;
 					vControl2ID = fieldVControl2ID.getText().trim();
 					vControl2 = dataStructure.getVertex(vControl2ID);
 				}
@@ -907,14 +907,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			CubicCurve curve = new CubicCurve(vStart.getCoords(), vControl1.getCoords(), vControl2.getCoords(), vEnd.getCoords());
 
-			Vertex vS = new Vertex("", curve.getPIni());
-			Vertex vE = new Vertex("", curve.getPEnd());
-			
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vS, vE, curve);
-			
-			dataStructure.getEdgesList().getLast().setVStart(vStart);
-			dataStructure.getEdgesList().getLast().setVEnd(vEnd);
+			opME.addEdge(vStart, vEnd, curve);
 			
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);

@@ -137,7 +137,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		initComponents();
 	}
 
-	// ****************************************************************************
+	// ************************************************************************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
@@ -166,6 +166,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Center", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelCenterDecision.setBounds(5, 5, 251, 59);
 		getContentPane().add(panelCenterDecision);
+		
+	// ************************************************************************************************************************************
 		
 		// center by vertex radio button
 		centerByVertexRadioButton = new JRadioButton();
@@ -236,6 +238,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		centerByCoordsRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelCenterDecision.add(centerByCoordsRadioButton);
 		centerByCoordsRadioButton.setBounds(5, 34, 230, 20);
+		
+	// ************************************************************************************************************************************
 		
 		// panel center by vertex
 		panelCenterByVertex = new JPanel();
@@ -317,6 +321,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 			}
 		});
 
+	// ************************************************************************************************************************************
+		
 		// panel center by coords
 		panelCenterByCoords = new JPanel();
 		panelCenterByCoords.setLayout(null);
@@ -426,6 +432,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 			}
 		});
 
+	// ************************************************************************************************************************************
+		
 		// panel point position
 		panelPointPosition = new JPanel();
 		panelPointPosition.setLayout(null);
@@ -433,12 +441,16 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		panelPointPosition.setBounds(5, 185, 124, 59);
 		getContentPane().add(panelPointPosition);
 		
+	// ************************************************************************************************************************************
+		
 		// fill polygon check box
 		fillPolyCheckBox = new JCheckBox();
 		fillPolyCheckBox.setText("Fill circle (create face)");
 		fillPolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(fillPolyCheckBox);
 		fillPolyCheckBox.setBounds(10, 243, 250, 25);
+
+	// ************************************************************************************************************************************
 		
 		// right position radio button
 		rightRadioButton = new JRadioButton();
@@ -520,6 +532,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		panelPointPosition.add(downRadioButton);
 		downRadioButton.setBounds(67, 32, 50, 20);
 				
+	// ************************************************************************************************************************************
+		
 		// initial position set on "down"
 		downRadioButton.setSelected(true);
 		pos = 75;
@@ -545,6 +559,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForRay1.setEnabled(true);
 		okCenterByVertexButton.setEnabled(true);
 		
+	// ************************************************************************************************************************************
+		
 		// close button
 		closeButton = new JButton();
 		closeButton.setText("Close");
@@ -560,6 +576,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 	} // end of initComponents
 
+	// ************************************************************************************************************************************
+	
 	/**
 	 * The method disposes this dialog.
 	 */
@@ -568,11 +586,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
+	public void actionPerformed(ActionEvent e) { }
 
-	}
-
+	// ************************************************************************************************************************************
+	
 	/**
 	 * This method calculates and creates the new vertex for the edge and also the edge itself.
 	 */
@@ -620,6 +637,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		pList.clear();
 
 	}
+	
+	// ************************************************************************************************************************************
 	
 	/**
 	 * This method makes a circular face using the circular shape.

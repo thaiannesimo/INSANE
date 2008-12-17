@@ -136,6 +136,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	
 	private boolean verify;
 
+	// ************************************************************************************************************************************
+	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent
@@ -151,7 +153,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		initComponents();
 	}
 
-	// ****************************************************************************
+	// ************************************************************************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
@@ -174,6 +176,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		getContentPane().setLayout(null);
 
+	// ************************************************************************************************************************************
+		
 		// panel vertex 1
 		panelVertex1 = new JPanel();
 		panelVertex1.setLayout(null);
@@ -237,6 +241,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		panelVertex1.add(fieldVStartCoordZ);
 		fieldVStartCoordZ.setBounds(80, 135, 50, 25);
 
+	// ************************************************************************************************************************************
+		
 		// panel vertex 2
 		panelVertex2 = new JPanel();
 		panelVertex2.setLayout(null);
@@ -300,6 +306,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		panelVertex2.add(fieldVEndCoordZ);
 		fieldVEndCoordZ.setBounds(80, 135, 50, 25);
 
+	// ************************************************************************************************************************************
+		
 		// panel vertex 3
 		panelVertex3 = new JPanel();
 		panelVertex3.setLayout(null);
@@ -363,6 +371,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		panelVertex3.add(fieldVCenterCoordZ);
 		fieldVCenterCoordZ.setBounds(80, 135, 50, 25);
 
+	// ************************************************************************************************************************************
+		
 		// ok button
 		okButton = new JButton();
 		okButton.setText("OK");
@@ -494,6 +504,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			}
 		});
 
+	// ************************************************************************************************************************************
+		
 		// close button
 		closeButton = new JButton();
 		closeButton.setText("Close");
@@ -507,6 +519,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
+
+	// ************************************************************************************************************************************
 		
 		// "close polygon?" check box
 		closePolyCheckBox = new JCheckBox();
@@ -527,12 +541,16 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			}
 		});
 
+	// ************************************************************************************************************************************
+		
 		// "make face?" check box
 		makeFaceCheckBox = new JCheckBox();
 		makeFaceCheckBox.setText("Fill polygon (make face)");
 		makeFaceCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(makeFaceCheckBox);
 		makeFaceCheckBox.setBounds(295, 180, 250, 25);
+
+	// ************************************************************************************************************************************
 		
 		// use existing vertex 1 radio button
 		existingVStartRadioButton = new JRadioButton();
@@ -684,6 +702,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		panelVertex3.add(newVCenterRadioButton);
 		newVCenterRadioButton.setBounds(5, 65, 130, 20);
 		
+	// ************************************************************************************************************************************
+		
 		// initial selection on "existing vertices"
 		newVStartRadioButton.setSelected(false);
 		labelVStartCoordX.setEnabled(false);
@@ -729,6 +749,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 	} // end of initComponents
 
+	// ************************************************************************************************************************************
+	
 	/**
 	 * The method disposes this dialog.
 	 */
@@ -737,21 +759,20 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
+	public void actionPerformed(ActionEvent e) { }
 
-	}
-
+	// ************************************************************************************************************************************
+	
 	/**
 	 * This method creates the new edge.
 	 */
 	private void create() {
 		// this is an auxiliar point to help the mapping process while creating the arc
-		IPoint3d aux = new IPoint3d(vCenter.getCoords().getX() + 15.0, vCenter.getCoords().getY(), vCenter.getCoords().getZ());
+		IPoint3d aux = new IPoint3d(vCenter.getCoords().getX() + 15.0, vCenter.getCoords().getY(), vCenter.getCoords().getZ());	
 		
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			Arc curve = new Arc(vCenter.getCoords(), vStart.getCoords(), vEnd.getCoords(), aux);
-								
+											
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(vStart, vEnd, curve);
 			
@@ -776,6 +797,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		}
 	}
 
+	// ************************************************************************************************************************************
+	
 	/**
 	 * Clears and repaints all fields.
 	 */
@@ -811,6 +834,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		//panelVertex3.repaint();
 	}
 	
+	// ************************************************************************************************************************************
+
 	/**
 	 * Clears the initial variables. 
 	 */
@@ -823,6 +848,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		vCenter = null;
 		verify = false;
 	}
+
+	// ************************************************************************************************************************************
 	
 	/**
 	 * Closes the polygon as a circular region.
@@ -844,6 +871,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 	}
+	
+	// ************************************************************************************************************************************
 	
 	/**
 	 * Makes a face using the circular region.
@@ -882,6 +911,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 	}
 	
+	// ************************************************************************************************************************************
+	
 	/**
 	 * Verifies if the distances between the pairs [center-start] and [center-end] are equals.
 	 * If not, it shows a message to the user reporting this.
@@ -894,7 +925,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		} else {
 			JOptionPane.showMessageDialog(intFrame, "Distance CENTER-START = " + distCS + "\n" + "Distance CENTER-END = " + distCE 
 					+ "\n\n" + "The distances between the pairs [center-start]\nand [center-end] are different!", "Ooops...", 2);
-			JOptionPane.showConfirmDialog(intFrame, "Do you want to create an edge using these vertices anyway?");
+			//JOptionPane.showConfirmDialog(intFrame, "Do you want to create an edge using these vertices anyway?");
 		}
 	}
 

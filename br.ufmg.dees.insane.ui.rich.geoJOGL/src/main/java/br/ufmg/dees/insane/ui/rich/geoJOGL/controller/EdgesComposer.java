@@ -206,7 +206,7 @@ public class EdgesComposer implements Composable {
 						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
 			} else if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() instanceof CubicCurve) {
-				int size = 50;
+				int size = 25;
 				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
 						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
 						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));

@@ -23,50 +23,75 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
+import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawVertexDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
- * @author Vilela, Carlos Henrique Belém
- * @since 21 out 2008
+ * Command which prepares the Interface to receive data to add points.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since January 2004
+ * @version 31/07/2007
  */
 public class DrawVertexCommand implements Command {
 
-	private InternalInterfaceGeoJOGL parent;
+	private InternalInterfaceGeoJOGL	intFrame;
+
+// *****************************************************************************
+
+	/** This constructor default. */
+	public DrawVertexCommand() {
+	}
 
 	/**
-	 * @param parent the parent internal interface
+	 * 
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo
 	 */
 	public DrawVertexCommand(InternalInterfaceGeoJOGL parent) {
-		this.parent = parent;
-	
+		this.intFrame = parent;
 	}
 
+// ***************************************************************************
+
 	/**
-	 * 	The execute method.
+	 * The execute method.<br>
+	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		DrawVertexDialog dlg = new DrawVertexDialog(parent, false);
-		dlg.setVisible(true);
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+
+		if (intFrame.isKeyboardOn()) {
+			DrawVertexDialog dlg = new DrawVertexDialog(intFrame, false);
+			dlg.setVisible(true);
+		} else {
+			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MAddVertexCommand(intFrame));
+		}
+
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommand(intFrame));
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setCursor();
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
 	}
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
+// ****************************************************************************
+
+	/** Impossible to undo - not implemented. */
 	public void undo() {
-		
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
+// ****************************************************************************
+
+	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
 
-}
+// ****************************************************************************
+
+} // end of this class

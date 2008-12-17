@@ -717,14 +717,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			QuadraticCurve curve = new QuadraticCurve(vStart.getCoords(), vControl.getCoords(), vEnd.getCoords());
 			
-			Vertex vS = new Vertex("", curve.getPIni());
-			Vertex vE = new Vertex("", curve.getPEnd());
-			
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vS, vE, curve);
-			
-			dataStructure.getEdgesList().getLast().setVStart(vStart);
-			dataStructure.getEdgesList().getLast().setVEnd(vEnd);
+			opME.addEdge(vStart, vEnd, curve);
 			
 			if (opME.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
