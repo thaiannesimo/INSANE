@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
@@ -223,6 +224,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
 	private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
+	private Command zoomCmd = new ZoomCommand(this);
 	
 	/**
 	 * The Constructor method for this class.
@@ -318,7 +320,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		zoomToolBar.add(zoom);
 		setDimensionButtons(zoom);
 		zoom.setToolTipText("Zoom Window");
-		//zoom.setCommand(zoomCmd);
+		zoom.setCommand(zoomCmd);
 		zoom.removeListeners();
 		zoom.addActionListener(this);
 

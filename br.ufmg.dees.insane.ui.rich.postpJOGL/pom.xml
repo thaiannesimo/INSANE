@@ -74,10 +74,10 @@
   </dependencies>
   
   <!-- More Project Information -->
-  <name>Ui.Rich.InsaneGL</name>
+  <name>Ui.Rich.PostpJOGL</name>
   <description>Insane Rich Interface Post Processor JOGL</description>
   <url>http://www.dees.ufmg.br/insane</url>
-  <inceptionYear>2004</inceptionYear>
+  <inceptionYear>2008</inceptionYear>
   <licenses>
   	<license>
 		<name>GPL</name>
