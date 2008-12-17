@@ -363,7 +363,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
 			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
 		}
-		
+
 		if (mouseDraggedCmd != null) {
 			dCX = e.getX();
 			dCY = e.getY();
@@ -375,34 +375,29 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
 	}
 
-	private Matrix4f LastRot = new Matrix4f();
-	private Matrix4f ThisRot = new Matrix4f();
+	private Matrix4f lastRot = new Matrix4f();
+	private Matrix4f thisRot = new Matrix4f();
 
-	
 	public Matrix4f getThisRot() {
-		return ThisRot;
+		return thisRot;
 	}
 
-	
 	public void setThisRot(Matrix4f thisRot) {
-		ThisRot = thisRot;
+		thisRot = thisRot;
 	}
 
 	private final Object matrixLock = new Object();
 
-	
 	public Object getMatrixLock() {
 		return matrixLock;
 	}
 
 	private float[] matrix = new float[16];
 
-	
 	public float[] getMatrix() {
 		return matrix;
 	}
 
-	
 	public void setMatrix(float[] matrix) {
 		this.matrix = matrix;
 	}
@@ -411,14 +406,14 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	void reset() {
 		synchronized (matrixLock) {
-			LastRot.setIdentity(); // Reset Rotation
-			ThisRot.setIdentity(); // Reset Rotation
+			lastRot.setIdentity(); // Reset Rotation
+			thisRot.setIdentity(); // Reset Rotation
 		}
 	}
 
 	void startDrag(Point MousePt) {
 		synchronized (matrixLock) {
-			LastRot.set(ThisRot); // Set Last Static Rotation To Last Dynamic One
+			lastRot.set(thisRot); // Set Last Static Rotation To Last Dynamic One
 		}
 		arcBall.click(MousePt); // Update Start Vector And Prepare For Dragging
 	}
@@ -429,8 +424,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		arcBall.drag(MousePt, ThisQuat); // Update End Vector And Get Rotation As Quaternion
 		synchronized (matrixLock) {
-			ThisRot.setRotation(ThisQuat); // Convert Quaternion Into Matrix3fT
-			ThisRot.mul(ThisRot, LastRot); // Accumulate Last Rotation Into This One
+			thisRot.setRotation(ThisQuat); // Convert Quaternion Into Matrix3fT
+			thisRot.mul(thisRot, lastRot); // Accumulate Last Rotation Into This One
 		}
 	}
 
@@ -873,22 +868,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		return limits;
 	}
 
-	/** {@inheritDoc} */
-	public void display(GLAutoDrawable dr) {
-		// transform.setView(this.getBounds());
-		GL gl = dr.getGL();
-		this.view.getControllerJOGL().display(dr);
-
-		if (shp != null) {
-			gl.glBegin(GL.GL_LINE_LOOP);
-			for (int i = 0; i < shp.length; i++) {
-				gl.glVertex3d(shp[i].getX(), shp[i].getY(), 0.0);
-			}
-			gl.glEnd();
-		}
-
-	}
-
 	/**
 	 * @param oX x origin.
 	 * @param oY y origin.
@@ -912,7 +891,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		zMin = oZ - zDim / 2.0;
 		zMax = oZ + zDim / 2.0;
 	}
-
+	
 	/**
 	 * @param limits the limits origin and dimensions.
 	 */
@@ -961,20 +940,40 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/** {@inheritDoc} */
-	public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
+	public void display(GLAutoDrawable dr) {
+		// transform.setView(this.getBounds());
+		GL gl = dr.getGL();
+		this.view.getControllerJOGL().display(dr);
+
+		if (shp != null) {
+			gl.glBegin(GL.GL_LINE_LOOP);
+			for (int i = 0; i < shp.length; i++) {
+				gl.glVertex3d(shp[i].getX(), shp[i].getY(), 0.0);
+			}
+			gl.glEnd();
+		}
 
 	}
 	
+	/** {@inheritDoc} */
+	public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
+
+	}
+
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 
 		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
-		//gl.glShadeModel(GL.GL_SMOOTH);
-		gl.glShadeModel(GL.GL_FLAT);
+		gl.glShadeModel(GL.GL_SMOOTH);
+		//gl.glShadeModel(GL.GL_FLAT);
 		gl.glHint(GL.GL_PERSPECTIVE_CORRECTION_HINT, GL.GL_NICEST);
 		gl.glClearDepth(zDim);
+
+		quadratic = glu.gluNewQuadric();
+		glu.gluQuadricNormals(quadratic, GLU.GLU_SMOOTH);
+		glu.gluQuadricTexture(quadratic, true);
 
 		if (this.view.getViewStateJOGL().isLighting()) {
 			float[] ambient = { 0.65f, 0.65f, 0.65f, 0f };
@@ -991,34 +990,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
 			gl.glColorMaterial(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE);
 		}
-		
-		 quadratic = glu.gluNewQuadric();                                    
-	      glu.gluQuadricNormals(quadratic, GLU.GLU_SMOOTH);                   
-	      glu.gluQuadricTexture(quadratic, true);    
-				
-
-	    //int width = this.getBounds().width;
-		//int height = this.getBounds().height;
-	    //glu.gluPerspective(45.0f, (float) (width) / (float) (height), 1, 100);
-	    //glu.gluLookAt(0, 0, this.zDim / 4, 0, 0, 0, 0, 1, 0);
-	    
-		if (this.getBounds().width <= this.getBounds().height) {
-			double xmn = this.xMin;
-			double xmx = this.xMax;
-			double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-			double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-			double zmn = this.zMin;
-			double zmx = this.zMax;
-			gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-		} else {
-			double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-			double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-			double ymn = this.yMin;
-			double ymx = this.yMax;
-			double zmn = this.zMin;
-			double zmx = this.zMax;
-			gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-		}
 
 		Color bg = this.view.getViewStateJOGL().getBgcolor();
 		float[] bcf = new float[3];
@@ -1030,57 +1001,93 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
 
-//		gl.glMatrixMode(GL.GL_MODELVIEW);
-//		gl.glLoadIdentity();
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glLoadIdentity();
+
+		if (this.view.getViewStateJOGL().isPerspectiveOn()) {
+			int width = this.getBounds().width;
+			int height = this.getBounds().height;
+			glu.gluPerspective(45.0f, (float) (width) / (float) (height), 1, 100);
+			glu.gluLookAt(0, 0, this.zDim / 4, 0, 0, 0, 0, 1, 0);
+		} else {
+			if (this.getBounds().width <= this.getBounds().height) {
+				double xmn = this.xMin;
+				double xmx = this.xMax;
+				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			} else {
+				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+				double ymn = this.yMin;
+				double ymx = this.yMax;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			}
+		}
 
 		// Start Of User Initialization
-		LastRot.setIdentity(); // Reset Rotation
-		ThisRot.setIdentity(); // Reset Rotation
-		ThisRot.get(matrix);
+		lastRot.setIdentity(); // Reset Rotation
+		thisRot.setIdentity(); // Reset Rotation
+		thisRot.get(matrix);
 
 	}
 
 	/** {@inheritDoc} */
 	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
+		GL gl = dr.getGL();
+
 		int width = this.getBounds().width;
 		int height = this.getBounds().height;
 
-		GL gl = dr.getGL();
+		Color bg = this.view.getViewStateJOGL().getBgcolor();
+		float[] bcf = new float[3];
+		bg.getRGBColorComponents(bcf);
+		gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
 
-		gl.glViewport(0, 0, width, height);
+		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
+
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
 
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 		gl.glLoadIdentity();
 
-		//glu.gluPerspective(45.0f, (float) (width) / (float) (height), 1, 100);
-		//glu.gluLookAt(0, 0, this.zDim / 4, 0, 0, 0, 0, 1, 0);
-
-		if (this.getBounds().width <= this.getBounds().height) {
-			double xmn = this.xMin;
-			double xmx = this.xMax;
-			double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-			double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-			double zmn = this.zMin;
-			double zmx = this.zMax;
-			gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+		if (this.view.getViewStateJOGL().isPerspectiveOn()) {
+			width = this.getBounds().width;
+			height = this.getBounds().height;
+			glu.gluPerspective(45.0f, (float) (width) / (float) (height), 1, 100);
+			glu.gluLookAt(0, 0, this.zDim / 4, 0, 0, 0, 0, 1, 0);
 		} else {
-			double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-			double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-			double ymn = this.yMin;
-			double ymx = this.yMax;
-			double zmn = this.zMin;
-			double zmx = this.zMax;
-			gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			if (this.getBounds().width <= this.getBounds().height) {
+				double xmn = this.xMin;
+				double xmx = this.xMax;
+				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			} else {
+				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+				double ymn = this.yMin;
+				double ymx = this.yMax;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			}
 		}
 
 		// Start Of User Initialization
-		LastRot.setIdentity(); // Reset Rotation
-		ThisRot.setIdentity(); // Reset Rotation
-		ThisRot.get(matrix);
+		lastRot.setIdentity(); // Reset Rotation
+		thisRot.setIdentity(); // Reset Rotation
+		thisRot.get(matrix);
 
 		arcBall.setBounds((float) width, (float) height);
+
 		try {
 			view.getControllerJOGL().compose();
 			// this.display();

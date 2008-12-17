@@ -133,6 +133,7 @@ public class ViewStateJOGL implements Serializable {
 
 	private boolean isInAction = false;
 	private boolean isLighting = false;
+	private boolean isPerspectiveOn = false;
 
 	/**
 	 * The constructor default.
@@ -965,6 +966,14 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setLighting(boolean isLighting) {
 		this.isLighting = isLighting;
+	}
+
+	public boolean isPerspectiveOn() {
+		return isPerspectiveOn;
+	}
+
+	public void setPerspectiveOn(boolean isPerspectiveOn) {
+		this.isPerspectiveOn = isPerspectiveOn;
 	}
 
 }

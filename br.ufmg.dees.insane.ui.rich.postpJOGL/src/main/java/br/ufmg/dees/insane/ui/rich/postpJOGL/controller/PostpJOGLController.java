@@ -172,8 +172,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		// verticesStateComposer = new VerticesStateComposer(this.view, this.vertices);
 		// this.addComposer(verticesStateComposer);
 		
-		facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
-		this.addComposer(facesStateComposer);
+	//	facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
+	//	this.addComposer(facesStateComposer);
 		
 		// meshTriangleComposer = new MeshTriangleComposer(this.view, this.modelFemMesh,
 		// this.modelDegenerationMesh);
@@ -268,13 +268,13 @@ public class PostpJOGLController extends ControllerJOGL {
 			}
 		}
 
-		// gl.glPushMatrix();
-		// gl.glTranslatef(0, 0, -10);
-		// gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
-		// gl.glColor3f(1.0f, 0.75f, 0.75f);
-		// glu.gluSphere(quadratic,1.0, 20, 20);
-		// //glut.glutSolidCube(2);
-		// gl.glPopMatrix();
+//		 gl.glPushMatrix();
+//		 gl.glTranslatef(0, 0, -10);
+//		 gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
+//		 gl.glColor3f(1.0f, 0.75f, 0.75f);
+//		 glu.gluSphere(quadratic,1.0, 20, 20);
+//		 //glut.glutSolidCube(2);
+//		 gl.glPopMatrix();
 		//		
 		// gl.glPushMatrix();
 		// gl.glTranslatef(3, 0, -10);
