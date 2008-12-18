@@ -167,5 +167,5 @@ public class VertexComposer implements Composable {
 		// TODO Auto-generated method stub
 		
 	}
-
+	
 }

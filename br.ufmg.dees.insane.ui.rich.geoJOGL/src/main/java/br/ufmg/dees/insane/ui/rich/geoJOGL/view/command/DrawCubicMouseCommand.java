@@ -25,40 +25,50 @@
  */
 package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * A command to add points using the mouse to enter its coords.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since January 2004
- * @version 11/09/2007
+ * A command to add cubic edges using the mouse.
+ * @author Vilela, Carlos Henrique Belém
+ * @since 18 dez 2008
  */
-public class MAddVertexCommand implements Command {
+public class DrawCubicMouseCommand implements Command {
 
 	private InternalInterfaceGeoJOGL	intFrame;
-//	private GeoJOGLController			controller;
-	private DrawingAreaJOGL					da;
+	private GeoJOGLController			controller;
+	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
-//	private Vertex						newVertex;
-
+	private IPoint3d 					point;
+	private Vertex						start;
+	private Vertex						control1;
+	private Vertex						control2;
+	private Vertex						end;
+	private int							clicks = 0;
+	
 // *************************************************************************************************************************************
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public MAddVertexCommand(InternalInterfaceGeoJOGL parent) {
+	public DrawCubicMouseCommand(InternalInterfaceGeoJOGL parent) {
 		this.intFrame = parent;
-		//this.controller = (GeoJOGLController) this.intFrame.getView().getController();
+		this.controller = (GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 	}
@@ -70,11 +80,32 @@ public class MAddVertexCommand implements Command {
 	 * It adds points using the mouse to enter its coords.
 	 */
 	public void execute() {
-		IPoint3d vertex = da.getWorldPoint();
+		clicks++;
+
+		da.repaint();
+		getVertex();	
+		countClicks();
+
+		if ((start != null) && (control1 != null) && (control2 != null) && (end != null)) {
+			makeQuadEdge();
+		} else {
+			
+		}
+		
+	}
+
+// *************************************************************************************************************************************
+
+	/**
+	 * Gets a point of the view and verify if it's a vertex.
+	 * If it's not, makes a new vertex with the points coordinates.
+	 */
+	private void getVertex() {
+		point = da.getWorldPoint();
 		
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(vertex);
+			opMVFS.addVertex(point);
 			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
 			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
@@ -87,7 +118,7 @@ public class MAddVertexCommand implements Command {
 			}
 			
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(vertex);
+			opMV.addVertex(point);
 			if (opMV.getMessage() == null) {
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
 				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
@@ -96,8 +127,61 @@ public class MAddVertexCommand implements Command {
 				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 			}
 		}
+		
 	}
+	
+// *************************************************************************************************************************************
+	
+	/**
+	 * Decides what to do, depending on the number of clicks.
+	 */
+	private void countClicks() {
 
+		if (clicks == 2) {
+			start = dataStructure.getVertex(point);
+		}
+		
+		if (clicks == 4) {
+			control1 = dataStructure.getVertex(point);
+		}
+		
+		if (clicks == 6) {
+			control2 = dataStructure.getVertex(point);
+		} 
+		
+		if (clicks == 8) {
+			end = dataStructure.getVertex(point);
+		}
+		
+	}
+	
+// *************************************************************************************************************************************
+	
+	/**
+	 * Makes a cubic edge.
+	 */
+	private void makeQuadEdge() {
+		
+		CubicCurve curve = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
+
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(start, end, curve);
+		
+		if (opME.getMessage() == null) {
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		} else {
+			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+		}
+		
+		clicks = 0;
+		
+	}
+	
 // *************************************************************************************************************************************
 
 	/** The undo method. */

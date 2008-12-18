@@ -618,6 +618,8 @@ public class GeoJOGLController extends ControllerJOGL {
 		return drawable;
 	}
 
+	// ****************************************************************************
+	
 	/**
 	 * @param drawable the drawable to set
 	 */
@@ -625,6 +627,8 @@ public class GeoJOGLController extends ControllerJOGL {
 		this.drawable = drawable;
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
@@ -633,5 +637,5 @@ public class GeoJOGLController extends ControllerJOGL {
 	}
 	
 	// ****************************************************************************
-
+	
 } // end of this class

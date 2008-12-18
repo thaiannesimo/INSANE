@@ -23,50 +23,73 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
+import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawCubicDialog;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * A command to add cubic edges.
  * @author Vilela, Carlos Henrique Belém
- * @since 09 dez 2008
+ * @since 18 dez 2008
  */
 public class DrawCubicCommand implements Command {
 
-	private InternalInterfaceGeoJOGL parent;
+	private InternalInterfaceGeoJOGL	intFrame;
+
+// *****************************************************************************
+
+	/** This constructor default. */
+	public DrawCubicCommand() {
+	}
 
 	/**
-	 * @param parent the parent internal interface
+	 * 
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo
 	 */
 	public DrawCubicCommand(InternalInterfaceGeoJOGL parent) {
-		this.parent = parent;
-	
+		this.intFrame = parent;
 	}
 
+// ***************************************************************************
+
 	/**
-	 * 	The execute method.
+	 * The execute method.<br>
+	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		DrawCubicDialog dlg = new DrawCubicDialog(parent, false);
-		dlg.setVisible(true);
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+
+		if (intFrame.isKeyboardOn()) {
+			//DrawCubicDialog dlg = new DrawCubicDialog(intFrame, false);
+			//dlg.setVisible(true);
+			new DrawCubicKeyboardCommand(intFrame).execute();
+		} else {
+			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawCubicMouseCommand(intFrame));
+		}
+
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommand(intFrame));
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setCursor();
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
 	}
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
+// ****************************************************************************
+
+	/** Impossible to undo - not implemented. */
 	public void undo() {
-		
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
+// ****************************************************************************
+
+	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
 
-}
+// ****************************************************************************
+
+} // end of this class

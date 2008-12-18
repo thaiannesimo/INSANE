@@ -28,22 +28,22 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawVertexDialog;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawQuadDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
  *  
  * @author Vilela, Carlos Henrique Belém
- * @since 21 out 2008
+ * @since 09 dez 2008
  */
-public class KAddVertexCommand implements Command {
+public class DrawQuadKeyboardCommand implements Command {
 
 	private InternalInterfaceGeoJOGL parent;
 
 	/**
 	 * @param parent the parent internal interface
 	 */
-	public KAddVertexCommand(InternalInterfaceGeoJOGL parent) {
+	public DrawQuadKeyboardCommand(InternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 	
 	}
@@ -52,7 +52,7 @@ public class KAddVertexCommand implements Command {
 	 * 	The execute method.
 	 */
 	public void execute() {
-		DrawVertexDialog dlg = new DrawVertexDialog(parent, false);
+		DrawQuadDialog dlg = new DrawQuadDialog(parent, false);
 		dlg.setVisible(true);
 	}
 

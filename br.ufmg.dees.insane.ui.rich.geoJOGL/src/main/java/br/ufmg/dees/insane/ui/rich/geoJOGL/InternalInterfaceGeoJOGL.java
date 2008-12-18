@@ -156,6 +156,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
+
 		((IViewJOGL) this.view).getControllerJOGL().init();
 		(((IViewJOGL) this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 
@@ -174,6 +175,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
+		this.setStateButtons();
 
 		return menus;
 	}
@@ -372,18 +374,18 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	}
 
 	/** Sets the StateButtons of this Interface. */
-	public void setStateButtons() {
+	private void setStateButtons() {
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
-
-		frame.getStatusBar().getGridButton().setEnabled(true);
+		
+		frame.getStatusBar().getGridButton().setEnabled(false);
 		frame.getStatusBar().getGridButton().setSelected(false);
-
+		
 		frame.getStatusBar().getSnapButton().setEnabled(false);
 		frame.getStatusBar().getSnapButton().setSelected(false);
-
-		frame.getStatusBar().getKeyBoardButton().setEnabled(false);
+		
+		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
 

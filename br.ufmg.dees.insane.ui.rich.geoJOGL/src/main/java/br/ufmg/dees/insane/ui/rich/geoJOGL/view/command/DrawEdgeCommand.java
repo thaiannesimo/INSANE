@@ -23,50 +23,73 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
+import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawEdgeDialog;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo.
- * 
+ * A command to add edges.
  * @author Vilela, Carlos Henrique Belém
- * @since 21 out 2008
+ * @since 18 dez 2008
  */
 public class DrawEdgeCommand implements Command {
 
-	private InternalInterfaceGeoJOGL parent;
+	private InternalInterfaceGeoJOGL	intFrame;
 
-	/**
-	 * @param parent the parent internal interface
-	 */
-	public DrawEdgeCommand(InternalInterfaceGeoJOGL parent) {
-		this.parent = parent;
+// *****************************************************************************
 
+	/** This constructor default. */
+	public DrawEdgeCommand() {
 	}
 
 	/**
 	 * 
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo
+	 */
+	public DrawEdgeCommand(InternalInterfaceGeoJOGL parent) {
+		this.intFrame = parent;
+	}
+
+// ***************************************************************************
+
+	/**
+	 * The execute method.<br>
+	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		DrawEdgeDialog deg = new DrawEdgeDialog(parent, false);
-		deg.setVisible(true);
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+
+		if (intFrame.isKeyboardOn()) {
+			//DrawEdgeDialog dlg = new DrawEdgeDialog(intFrame, false);
+			//dlg.setVisible(true);
+			new DrawEdgeKeyboardCommand(intFrame).execute();
+		} else {
+			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawEdgeMouseCommand(intFrame));
+		}
+
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommand(intFrame));
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setCursor();
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
 	}
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
+// ****************************************************************************
+
+	/** Impossible to undo - not implemented. */
 	public void undo() {
-		
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
+// ****************************************************************************
+
+	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
 
-}
+// ****************************************************************************
+
+} // end of this class

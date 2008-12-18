@@ -28,16 +28,13 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawVertexDialog;
 
 /**
- * Command which prepares the Interface to receive data to add points.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since January 2004
- * @version 31/07/2007
+ * A command to add vertices.
+ * @author Vilela, Carlos Henrique Belém
+ * @since 17 dez 2008
  */
 public class DrawVertexCommand implements Command {
 
@@ -68,10 +65,11 @@ public class DrawVertexCommand implements Command {
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			DrawVertexDialog dlg = new DrawVertexDialog(intFrame, false);
-			dlg.setVisible(true);
+			//DrawVertexDialog dlg = new DrawVertexDialog(intFrame, false);
+			//dlg.setVisible(true);
+			new DrawVertexKeyboardCommand(intFrame).execute();
 		} else {
-			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MAddVertexCommand(intFrame));
+			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawVertexMouseCommand(intFrame));
 		}
 
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommand(intFrame));
