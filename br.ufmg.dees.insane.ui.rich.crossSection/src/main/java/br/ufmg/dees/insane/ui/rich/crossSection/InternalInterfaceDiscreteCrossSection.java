@@ -55,12 +55,14 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsDialogCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.SetLimitsDialog;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
@@ -127,7 +129,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static JMenu menuDiscreteCrossSection = new JMenu("Discrete Cross Section");
 	private static CmdMenu discreteCrossSectionPropertiesM = new CmdMenu();
 	private static CmdMenu chooseMaterialsM = new CmdMenu();
-				
+					
 	// Select ToolBar 
 	private static JToolBar selectToolBar = new JToolBar();
 
@@ -214,6 +216,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdButton discreteCrossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton showMaterialPointsLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+	private static CmdButton limitsTestCommand = new CmdButton(new ImageIcon("Teste"));
 	
 	//Commands
 	private Command addCmdDisProp = new DiscreteCrossSectionPropertiesCommand(this);
@@ -225,6 +228,9 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
 	private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
 	private Command zoomCmd = new ZoomCommand(this);
+	
+	//teste
+	private Command limitsTest = new LimitsDialogCommand(this);
 	
 	/**
 	 * The Constructor method for this class.
@@ -728,6 +734,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		chooseCrossSectionMaterialCommand.setCommand(addCmdCM);
 		chooseCrossSectionMaterialCommand.removeListeners();
 		chooseCrossSectionMaterialCommand.addActionListener(this);
+		
+		northtoolBar.add(limitsTestCommand);
+		setDimensionButtons(limitsTestCommand);
+		limitsTestCommand.setToolTipText("teste");
+		limitsTestCommand.setCommand(limitsTest);
+		limitsTestCommand.removeListeners();
+		limitsTestCommand.addActionListener(this);
 			
 		// Setting file tool bar
 		fileToolBar.removeAll();

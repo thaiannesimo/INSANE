@@ -61,7 +61,7 @@ public class LimitsDialogCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		SetLimitsDialog dlg = new SetLimitsDialog(parent, (IViewJOGL)parent.getView());
+		SetLimitsDialog dlg = new SetLimitsDialog(parent, (IViewJOGL) parent.getView());
 		dlg.setVisible(true);
 	}
 

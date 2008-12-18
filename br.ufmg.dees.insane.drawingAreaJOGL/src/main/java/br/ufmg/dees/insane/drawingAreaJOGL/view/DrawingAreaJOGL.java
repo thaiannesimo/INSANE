@@ -944,35 +944,35 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// transform.setView(this.getBounds());
 		GL gl = dr.getGL();
 		
-		int width = this.getBounds().width;
-		int height = this.getBounds().height;
-		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
-			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-			if (this.view.getViewStateJOGL().isPerspectiveOn()) {
-				width = this.getBounds().width;
-				height = this.getBounds().height;
-				glu.gluPerspective(45.0f, (float) (width) / (float) (height), 1, 100);
-				glu.gluLookAt(0, 0, this.zDim / 4, 0, 0, 0, 0, 1, 0);
-			} else {
-				if (this.getBounds().width <= this.getBounds().height) {
-					double xmn = this.xMin;
-					double xmx = this.xMax;
-					double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-					double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-					double zmn = this.zMin;
-					double zmx = this.zMax;
-					gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-				} else {
-					double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-					double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-					double ymn = this.yMin;
-					double ymx = this.yMax;
-					double zmn = this.zMin;
-					double zmx = this.zMax;
-					gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-				}
-			}
-		}
+//		int width = this.getBounds().width;
+//		int height = this.getBounds().height;
+//		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
+//			this.view.getViewStateJOGL().setLimitsHasChanged(false);
+//			if (this.view.getViewStateJOGL().isPerspectiveOn()) {
+//				width = this.getBounds().width;
+//				height = this.getBounds().height;
+//				glu.gluPerspective(45.0f, (float) (width) / (float) (height), 1, 100);
+//				glu.gluLookAt(0, 0, this.zDim / 4, 0, 0, 0, 0, 1, 0);
+//			} else {
+//				if (this.getBounds().width <= this.getBounds().height) {
+//					double xmn = this.xMin;
+//					double xmx = this.xMax;
+//					double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+//					double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+//					double zmn = this.zMin;
+//					double zmx = this.zMax;
+//					gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+//				} else {
+//					double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+//					double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+//					double ymn = this.yMin;
+//					double ymx = this.yMax;
+//					double zmn = this.zMin;
+//					double zmx = this.zMax;
+//					gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+//				}
+//			}
+//		}
 		
 		this.view.getControllerJOGL().display(dr);
 
