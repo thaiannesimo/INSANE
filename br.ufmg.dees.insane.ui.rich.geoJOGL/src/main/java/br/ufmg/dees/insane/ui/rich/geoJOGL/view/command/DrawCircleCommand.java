@@ -65,8 +65,6 @@ public class DrawCircleCommand implements Command {
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			//DrawCircleDialog dlg = new DrawCircleDialog(intFrame, false);
-			//dlg.setVisible(true);
 			new DrawCircleKeyboardCommand(intFrame).execute();
 		} else {
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawCircleMouseCommand(intFrame));

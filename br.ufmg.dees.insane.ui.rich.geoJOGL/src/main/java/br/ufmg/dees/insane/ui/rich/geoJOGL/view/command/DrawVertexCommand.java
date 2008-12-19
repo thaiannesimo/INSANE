@@ -65,8 +65,6 @@ public class DrawVertexCommand implements Command {
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			//DrawVertexDialog dlg = new DrawVertexDialog(intFrame, false);
-			//dlg.setVisible(true);
 			new DrawVertexKeyboardCommand(intFrame).execute();
 		} else {
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawVertexMouseCommand(intFrame));

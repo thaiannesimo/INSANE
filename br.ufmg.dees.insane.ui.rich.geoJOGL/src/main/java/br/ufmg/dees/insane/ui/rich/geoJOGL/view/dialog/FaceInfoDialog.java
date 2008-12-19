@@ -41,7 +41,6 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JList;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
@@ -50,15 +49,11 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 
 /**
  * A dialog to list information about the faces. <br>
@@ -92,22 +87,15 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	private JScrollPane verticesScrollPane;
 	private JScrollPane edgesScrollPane;
 	
-//	private IPoint3d zero = new IPoint3d();
-//	private Vertex vertex = new Vertex(null, zero);
-//	private Edge edge = new Edge(vertex, vertex);
 	private Face face = new Face();
 	private String[] verticesLabelList;
 	private String[] edgesLabelList;
-//	private String vertexID;
-//	private String edgeID;
-//	private LinkedList<String> verticesIDsList = new LinkedList<String>();
-//	private LinkedList<String> edgesIDsList = new LinkedList<String>();
 	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
 	
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
-	private GeoJOGLViewState state;
+//	private GeoJOGLViewState state;
 
 	/**
 	 * The Constructor method for this class.
@@ -117,8 +105,8 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	public FaceInfoDialog(InternalInterfaceGeoJOGL parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// intFrame.getOwner().getLocale());
 		initComponents();

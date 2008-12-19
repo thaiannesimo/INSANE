@@ -48,8 +48,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -89,7 +88,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
-	private GeoJOGLViewState state;
+//	private GeoJOGLViewState state;
 
 	/**
 	 * The Constructor method for this class.
@@ -99,8 +98,8 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 	public EdgeInfoDialog(InternalInterfaceGeoJOGL parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// intFrame.getOwner().getLocale());
 		initComponents();

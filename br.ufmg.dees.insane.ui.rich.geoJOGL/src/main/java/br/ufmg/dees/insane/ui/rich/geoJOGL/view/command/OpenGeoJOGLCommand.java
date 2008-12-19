@@ -44,7 +44,7 @@ public class OpenGeoJOGLCommand implements Command {
 	private final InsaneInterface owner;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
-	private boolean validFile;
+//	private boolean validFile;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.

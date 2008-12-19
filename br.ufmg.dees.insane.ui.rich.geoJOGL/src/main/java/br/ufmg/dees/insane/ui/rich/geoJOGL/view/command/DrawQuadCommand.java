@@ -65,8 +65,6 @@ public class DrawQuadCommand implements Command {
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			//DrawQuadDialog dlg = new DrawQuadDialog(intFrame, false);
-			//dlg.setVisible(true);
 			new DrawQuadKeyboardCommand(intFrame).execute();
 		} else {
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawQuadMouseCommand(intFrame));

@@ -60,13 +60,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 21 out 2008 
  */
 
-public class GeoJOGLController extends ControllerJOGL {
+public class GeoJOGLPrepController extends ControllerJOGL {
 
 	// ****************************************************************************
 	
 	private GeoJOGLView view;
 	
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+	
+	private ArrayList<Composable> composers = new ArrayList<Composable>();
     
 	private VertexComposer vertexComposer;
 	private EdgesComposer edgesComposer;
@@ -82,7 +84,7 @@ public class GeoJOGLController extends ControllerJOGL {
 	 * The default constructor.
 	 * @param dataStructure the Data Structure
 	 */
-	public GeoJOGLController(HalfEdgeDataStructure dataStructure) {
+	public GeoJOGLPrepController(HalfEdgeDataStructure dataStructure) {
 		 setUpFormat();
 	}
 
@@ -90,7 +92,7 @@ public class GeoJOGLController extends ControllerJOGL {
 	 * The constructor method geoJOGLController, initializes IView. 
 	 * @param vs a IView
 	 */
-	public GeoJOGLController(GeoJOGLView vs) {
+	public GeoJOGLPrepController(GeoJOGLView vs) {
 		this.view = vs;
 		 setUpFormat();
 	 }
@@ -510,8 +512,10 @@ public class GeoJOGLController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	public void select(Point2D p) {
-
-		
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().select((Point) p);
+		}
 	}
 	
 	// ****************************************************************************
@@ -541,8 +545,10 @@ public class GeoJOGLController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	public void select(Point p) {
-		// TODO Auto-generated method stub
-		
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().select(p);
+		}
 	}
 
 	// ****************************************************************************

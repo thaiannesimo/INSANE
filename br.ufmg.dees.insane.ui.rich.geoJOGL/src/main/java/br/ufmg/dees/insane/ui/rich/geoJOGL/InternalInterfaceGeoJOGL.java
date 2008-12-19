@@ -63,6 +63,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectCommand;
 
 /**
  * @author Vilela, Carlos Henrique Belém
@@ -81,17 +82,21 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JToolBar eastToolBar = new JToolBar();
 	private static JToolBar westToolBar = new JToolBar();
 	
-	//move mouse
-	private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
-	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	//remove objects
+	private static CmdButton removeObjectsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	private Command addCmdRO = new RemoveObjectsCommand(this);
 	
 	//objects info
 	private static CmdButton objectsInfoCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
 	private Command addCmdOI = new ObjectsInfoCommand(this);
 	
-	//remove objects
-	private static CmdButton removeObjectsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
-	private Command addCmdRO = new RemoveObjectsCommand(this);
+	//move mouse
+	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
+	
+	//select
+	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	private Command setSelectCommand = new SetSelectCommand(this);
 	
 	//draw vertex
 	private static CmdButton drawVertexCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
@@ -297,6 +302,15 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		moveButton.setCommand(setMoveMouseCmd);
 		moveButton.removeListeners();
 		moveButton.addActionListener(this);
+		moveButton.setEnabled(false);
+		
+		//Select
+		westToolBar.add(selectButton);
+		setDimensionButtons(selectButton);
+		selectButton.setToolTipText("Select");
+		selectButton.setCommand(setSelectCommand);
+		selectButton.removeListeners();
+		selectButton.addActionListener(this);
 		
 		tbs.add(westToolBar);
 		return tbs;

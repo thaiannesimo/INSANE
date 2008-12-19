@@ -65,8 +65,6 @@ public class DrawCubicCommand implements Command {
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			//DrawCubicDialog dlg = new DrawCubicDialog(intFrame, false);
-			//dlg.setVisible(true);
 			new DrawCubicKeyboardCommand(intFrame).execute();
 		} else {
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawCubicMouseCommand(intFrame));

@@ -65,8 +65,6 @@ public class DrawEdgeCommand implements Command {
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			//DrawEdgeDialog dlg = new DrawEdgeDialog(intFrame, false);
-			//dlg.setVisible(true);
 			new DrawEdgeKeyboardCommand(intFrame).execute();
 		} else {
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawEdgeMouseCommand(intFrame));

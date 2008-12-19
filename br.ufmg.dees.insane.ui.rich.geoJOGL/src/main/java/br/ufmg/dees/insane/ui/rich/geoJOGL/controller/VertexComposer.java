@@ -29,11 +29,13 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ListIterator;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -52,13 +54,16 @@ import com.sun.opengl.util.GLUT;
  */
 public class VertexComposer implements Composable {
 
-	private ArrayList<PointDraw> vertexList;
-	private GLUT glut = new GLUT();
-	private PolygonVisualizable polygonVisualizable;
-	private HalfEdgeDataStructure dataStructure;
-	private GeoJOGLView view;
-	private LinkedList<Vertex> vList;
+	private HalfEdgeDataStructure 	dataStructure;
+	private GeoJOGLView 			view;
+	private PolygonVisualizable 	polygonVisualizable;
+	private ArrayList<Draw>			pointsDrawList;
+	private ArrayList<PointDraw> 	vertexList;
+	private LinkedList<Vertex> 		vList;
+	private GLUT 					glut = new GLUT();
 		
+	// ****************************************************************************
+	
 	/**
 	 * This is the default constructor.
 	 * @param view the view
@@ -69,6 +74,8 @@ public class VertexComposer implements Composable {
 		this.polygonVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getPolygonVisualizable();
 		this.dataStructure = dataStructure;
 	}
+	
+	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void compose() {
@@ -81,12 +88,15 @@ public class VertexComposer implements Composable {
 		}
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public String getLabel() {
@@ -94,18 +104,40 @@ public class VertexComposer implements Composable {
 		return null;
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
-	public void select(Point arg0) {
-		// TODO Auto-generated method stub
-		
+	public void select(Point p) {
+		ArrayList<Object> selections = this.view.getController().getSelection();
+
+		ListIterator<Draw> pts = pointsDrawList.listIterator();
+		while (pts.hasNext()) {
+			Draw draw = pts.next();
+			if (draw.contains(p)) {
+				if (draw.isSelected()) {
+					draw.setSelected(false);
+					int index = selections.indexOf(draw.getRepresents());
+					selections.remove(index);
+					return;
+				} else {
+					draw.setSelected(true);
+					selections.add(draw.getRepresents());
+					return;
+				}
+			}
+		}
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public void selectAll() {
 		// TODO Auto-generated method stub
 		
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
@@ -120,34 +152,46 @@ public class VertexComposer implements Composable {
 		}
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public boolean isOn() {
 		return true;
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
 		
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
 		return polygonVisualizable;
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable arg0) {
 		
 		
 	}
 
+	// ****************************************************************************
+	
 	/**
 	 * @return the Data Structure
 	 */
@@ -155,6 +199,8 @@ public class VertexComposer implements Composable {
 		return dataStructure;
 	}
 
+	// ****************************************************************************
+	
 	/**
 	 * @param dataStructure the Data Structure to set
 	 */
@@ -162,10 +208,14 @@ public class VertexComposer implements Composable {
 		this.dataStructure = dataStructure;
 	}
 
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 		
 	}
 	
+	// ****************************************************************************
+
 }

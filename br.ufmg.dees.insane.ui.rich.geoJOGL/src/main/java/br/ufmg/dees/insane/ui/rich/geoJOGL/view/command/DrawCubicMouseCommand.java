@@ -36,11 +36,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLController;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A command to add cubic edges using the mouse.
@@ -50,7 +49,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class DrawCubicMouseCommand implements Command {
 
 	private InternalInterfaceGeoJOGL	intFrame;
-	private GeoJOGLController			controller;
+//	private GeoJOGLController			controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private IPoint3d 					point;
@@ -68,9 +67,9 @@ public class DrawCubicMouseCommand implements Command {
 	 */
 	public DrawCubicMouseCommand(InternalInterfaceGeoJOGL parent) {
 		this.intFrame = parent;
-		this.controller = (GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL();
+//		this.controller = (GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 	}
 
 // *************************************************************************************************************************************
@@ -106,9 +105,9 @@ public class DrawCubicMouseCommand implements Command {
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 			opMVFS.addVertex(point);
-			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -120,8 +119,8 @@ public class DrawCubicMouseCommand implements Command {
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			opMV.addVertex(point);
 			if (opMV.getMessage() == null) {
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
@@ -139,18 +138,36 @@ public class DrawCubicMouseCommand implements Command {
 
 		if (clicks == 2) {
 			start = dataStructure.getVertex(point);
+    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+			pl.setInitialPoint(start.getCoords());
+			da.setMovedCommand(pl);
+			da.setRepainting(true);
 		}
 		
 		if (clicks == 4) {
 			control1 = dataStructure.getVertex(point);
+			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
+			pq.setStartPoint(start.getCoords());
+			pq.setControlPoint(control1.getCoords());
+			pq.setEndPoint(point);
+			da.setMovedCommand(pq);
 		}
 		
 		if (clicks == 6) {
 			control2 = dataStructure.getVertex(point);
+			PreviewCubicCommand pc = new PreviewCubicCommand(intFrame);
+			pc.setStartPoint(start.getCoords());
+			pc.setControl1Point(control1.getCoords());
+			pc.setControl2Point(control2.getCoords());
+			pc.setEndPoint(point);
+			da.setMovedCommand(pc);
 		} 
 		
 		if (clicks == 8) {
 			end = dataStructure.getVertex(point);
+			da.setMovedCommand(null);
+			da.setRepainting(false);
+			da.setShape(null);
 		}
 		
 	}
@@ -168,11 +185,11 @@ public class DrawCubicMouseCommand implements Command {
 		opME.addEdge(start, end, curve);
 		
 		if (opME.getMessage() == null) {
-			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-			((GeoJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		} else {
 			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);

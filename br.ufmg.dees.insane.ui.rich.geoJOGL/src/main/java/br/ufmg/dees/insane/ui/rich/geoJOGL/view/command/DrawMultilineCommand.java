@@ -65,8 +65,6 @@ public class DrawMultilineCommand implements Command {
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			//DrawMultilineDialog dlg = new DrawMultilineDialog(intFrame, false);
-			//dlg.setVisible(true);
 			new DrawMultilineKeyboardCommand(intFrame).execute();
 		} else {
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawMultilineMouseCommand(intFrame));
