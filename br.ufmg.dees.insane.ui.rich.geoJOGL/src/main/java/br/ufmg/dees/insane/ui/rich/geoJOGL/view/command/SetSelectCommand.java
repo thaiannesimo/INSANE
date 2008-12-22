@@ -29,8 +29,10 @@ import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
 /**
  * A command to select objects.
@@ -58,12 +60,12 @@ public class SetSelectCommand implements Command {
 	 * Prepares the Interface to select objects.
 	 */
 	public void execute() {
-		intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
-		intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
-		intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
+		((GeoJOGLViewState) ((GeoJOGLView) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setSelectable(true);
+		((GeoJOGLViewState) ((GeoJOGLView) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setSelectable(true);
+		((GeoJOGLViewState) ((GeoJOGLView) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setSelectable(true);
 
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
-		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectObjectsCommand(intFrame));
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(intFrame));
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new DoesNothingCommand());
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setShape(null);

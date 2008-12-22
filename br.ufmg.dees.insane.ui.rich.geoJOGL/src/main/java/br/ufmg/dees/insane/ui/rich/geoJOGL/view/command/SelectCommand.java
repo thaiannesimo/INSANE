@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 public class SelectCommand implements Command {
 
 	private InternalInterfaceGeoJOGL	intFrame;
-	private GeoJOGLPrepController			controller;
+	private GeoJOGLPrepController		controller;
 
 // *****************************************************************************
 

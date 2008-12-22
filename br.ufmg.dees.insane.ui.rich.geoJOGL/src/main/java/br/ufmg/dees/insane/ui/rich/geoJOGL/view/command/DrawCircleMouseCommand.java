@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DrawCircleMouseCommand implements Command {
 
 	private InternalInterfaceGeoJOGL	intFrame;
-//	private GeoJOGLController			controller;
+	private GeoJOGLPrepController		controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private IPoint3d 					point;
@@ -67,7 +67,7 @@ public class DrawCircleMouseCommand implements Command {
 	 */
 	public DrawCircleMouseCommand(InternalInterfaceGeoJOGL parent) {
 		this.intFrame = parent;
-//		this.controller = (GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 	}
@@ -103,10 +103,10 @@ public class DrawCircleMouseCommand implements Command {
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 			opMVFS.addVertex(point);
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			controller.setDataStructure(dataStructure);
+			controller.getVertexComposer().setDataStructure(dataStructure);
+			controller.getVertexComposer().compose();
+			da.recompose();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -117,9 +117,9 @@ public class DrawCircleMouseCommand implements Command {
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			opMV.addVertex(point);
 			if (opMV.getMessage() == null) {
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+				controller.setDataStructure(dataStructure);
+				controller.getVertexComposer().compose();
+				da.recompose();	
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 			}
@@ -174,12 +174,12 @@ public class DrawCircleMouseCommand implements Command {
 		Vertex v = dataStructure.getVertex(vertex); 
 		opME.addEdge(v, v, curve);
 		
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();					
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		controller.setDataStructure(dataStructure);
+		controller.getEdgesComposer().setDataStructure(dataStructure);
+		controller.getVertexComposer().setDataStructure(dataStructure);
+		controller.getEdgesComposer().compose();
+		controller.getVertexComposer().compose();					
+		da.recompose();
 	
 		pList.clear();
 		clicks = 0;

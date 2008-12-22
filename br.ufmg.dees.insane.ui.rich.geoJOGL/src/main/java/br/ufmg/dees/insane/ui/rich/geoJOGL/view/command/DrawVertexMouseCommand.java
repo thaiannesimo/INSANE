@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DrawVertexMouseCommand implements Command {
 
 	private InternalInterfaceGeoJOGL	intFrame;
-//	private GeoJOGLController			controller;
+	private GeoJOGLPrepController		controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 
@@ -56,7 +56,7 @@ public class DrawVertexMouseCommand implements Command {
 	 */
 	public DrawVertexMouseCommand(InternalInterfaceGeoJOGL parent) {
 		this.intFrame = parent;
-//		this.controller = (GeoJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.controller = (GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 	}
@@ -73,10 +73,10 @@ public class DrawVertexMouseCommand implements Command {
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 			opMVFS.addVertex(vertex);
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			controller.setDataStructure(dataStructure);
+			controller.getVertexComposer().setDataStructure(dataStructure);
+			controller.getVertexComposer().compose();
+			da.recompose();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -87,9 +87,9 @@ public class DrawVertexMouseCommand implements Command {
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			opMV.addVertex(vertex);
 			if (opMV.getMessage() == null) {
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				controller.setDataStructure(dataStructure);
+				controller.getVertexComposer().compose();
+				da.recompose();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 			}

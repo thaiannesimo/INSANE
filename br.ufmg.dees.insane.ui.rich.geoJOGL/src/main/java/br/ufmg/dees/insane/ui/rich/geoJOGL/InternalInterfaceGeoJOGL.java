@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawArcCommand;
@@ -63,7 +64,6 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetMoveMouseCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectCommand;
 
 /**
  * @author Vilela, Carlos Henrique Belém
@@ -96,7 +96,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	
 	//select
 	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-	private Command setSelectCommand = new SetSelectCommand(this);
+	private Command selectMouseCommand = new SelectMouseCommandJOGL(this);
 	
 	//draw vertex
 	private static CmdButton drawVertexCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
@@ -308,7 +308,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		westToolBar.add(selectButton);
 		setDimensionButtons(selectButton);
 		selectButton.setToolTipText("Select");
-		selectButton.setCommand(setSelectCommand);
+		selectButton.setCommand(selectMouseCommand);
 		selectButton.removeListeners();
 		selectButton.addActionListener(this);
 		

@@ -26,23 +26,23 @@
 
 package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.ListIterator;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import com.sun.opengl.util.GLUT;
@@ -56,8 +56,9 @@ public class VertexComposer implements Composable {
 
 	private HalfEdgeDataStructure 	dataStructure;
 	private GeoJOGLView 			view;
-	private PolygonVisualizable 	polygonVisualizable;
-	private ArrayList<Draw>			pointsDrawList;
+	private DrawingAreaJOGL 		da;
+	private VertexVisualizable 		vertexVisualizable;
+//	private ArrayList<Draw>			pointsDrawList;
 	private ArrayList<PointDraw> 	vertexList;
 	private LinkedList<Vertex> 		vList;
 	private GLUT 					glut = new GLUT();
@@ -71,7 +72,8 @@ public class VertexComposer implements Composable {
 	 */
 	public VertexComposer(GeoJOGLView view, HalfEdgeDataStructure dataStructure) {
 		this.view = view;
-		this.polygonVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getPolygonVisualizable();
+		this.vertexVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getVertexVisualizable();
+		this.da = (DrawingAreaJOGL) ((GeoJOGLView) this.view).getDrawingAreaJOGL();
 		this.dataStructure = dataStructure;
 	}
 	
@@ -108,24 +110,35 @@ public class VertexComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public void select(Point p) {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-
-		ListIterator<Draw> pts = pointsDrawList.listIterator();
-		while (pts.hasNext()) {
-			Draw draw = pts.next();
-			if (draw.contains(p)) {
-				if (draw.isSelected()) {
-					draw.setSelected(false);
-					int index = selections.indexOf(draw.getRepresents());
-					selections.remove(index);
-					return;
-				} else {
-					draw.setSelected(true);
-					selections.add(draw.getRepresents());
-					return;
+		if (vertexVisualizable.isSelectable()) {
+			
+			for (int i = 0; i < vertexList.size(); i++) {
+			PointDraw draw = vertexList.get(i);
+				if (((PointDraw) draw).contains(p)) {
+					((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				}
-			}
+			}	
+		da.recompose();
 		}
+		
+//		ArrayList<Object> selections = this.view.getController().getSelection();
+//
+//		ListIterator<Draw> pts = pointsDrawList.listIterator();
+//		while (pts.hasNext()) {
+//			Draw draw = pts.next();
+//			if (draw.contains(p)) {
+//				if (draw.isSelected()) {
+//					draw.setSelected(false);
+//					int index = selections.indexOf(draw.getRepresents());
+//					selections.remove(index);
+//					return;
+//				} else {
+//					draw.setSelected(true);
+//					selections.add(draw.getRepresents());
+//					return;
+//				}
+//			}
+//		}
 	}
 
 	// ****************************************************************************
@@ -144,12 +157,23 @@ public class VertexComposer implements Composable {
 		
 		for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw pD = vertexList.get(i);
+			Vertex v = (Vertex) pD.getRepresents();
+			
+			if (((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedVerticesList().contains(v)) {
+				pD.setSelected(true);
+				pD.setColor(Color.YELLOW);
+			} else {
+				pD.setColor(vertexVisualizable.getColor());
+			}
+			
 			pD.draw(gl);
+			
 			gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() + 0.5),
 					(float) (vertexList.get(i).getPoint().getY() + 0.5),
 					(float) (vertexList.get(i).getPoint().getZ() + 0.5));
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) vertexList.get(i).getRepresents()).getId());
 		}
+		
 	}
 
 	// ****************************************************************************
@@ -179,7 +203,7 @@ public class VertexComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return polygonVisualizable;
+		return vertexVisualizable;
 	}
 
 	// ****************************************************************************

@@ -52,7 +52,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * The geometric controller for the Data Structure.
@@ -64,19 +66,17 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 
 	// ****************************************************************************
 	
-	private GeoJOGLView view;
-	
-	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-	
-	private ArrayList<Composable> composers = new ArrayList<Composable>();
-    
 	private VertexComposer vertexComposer;
 	private EdgesComposer edgesComposer;
 	private FacesComposer facesComposer;
-	
+	private GeoJOGLView view;
 	private GLAutoDrawable drawable;
-	
 	private NumberFormat numberFormat;
+	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+	private ArrayList<Composable> composers = this.getComposers();
+    private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
+    private ArrayList<Curve> selectedEdgesList = new ArrayList<Curve>();
+    private ArrayList<IPolygon> selectedFacesList = new ArrayList<IPolygon>();
 	
 	// ****************************************************************************
 	
@@ -511,10 +511,30 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	// ****************************************************************************
 	
 	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().select(new Point((int) Math.abs(p.getX()), (int) Math.abs(p.getY())));
+		}
+	}
+	
+	// ****************************************************************************
+	
+	/** {@inheritDoc} */
 	public void select(Point2D p) {
 		Iterator<Composable> it = this.composers.iterator();
 		while (it.hasNext()) {
 			it.next().select((Point) p);
+		}
+	}
+	
+	// ****************************************************************************
+	
+	/** {@inheritDoc} */
+	public void select(Point p) {
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().select(p);
 		}
 	}
 	
@@ -539,16 +559,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	public void setView(IViewJOGL view) {
 		this.view = (GeoJOGLView) view;
-	}
-
-	// ****************************************************************************
-	
-	/** {@inheritDoc} */
-	public void select(Point p) {
-		Iterator<Composable> it = this.composers.iterator();
-		while (it.hasNext()) {
-			it.next().select(p);
-		}
 	}
 
 	// ****************************************************************************
@@ -644,4 +654,52 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	// ****************************************************************************
 	
+	/**
+	 * @return the list of selected vertices
+	 */
+	public ArrayList<Vertex> getSelectedVerticesList() {
+		return selectedVerticesList;
+	}
+
+	/**
+	 * @param selectedVerticesList the list of selected vertices to set
+	 */
+	public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
+		this.selectedVerticesList = selectedVerticesList;
+	}
+
+	// ****************************************************************************
+	
+	/**
+	 * @return the list of selected edges
+	 */
+	public ArrayList<Curve> getSelectedEdgesList() {
+		return selectedEdgesList;
+	}
+
+	/**
+	 * @param selectedEdgesList the list of selected edges to set
+	 */
+	public void setSelectedEdgesList(ArrayList<Curve> selectedEdgesList) {
+		this.selectedEdgesList = selectedEdgesList;
+	}
+
+	// ****************************************************************************
+	
+	/**
+	 * @return the list of selected faces
+	 */
+	public ArrayList<IPolygon> getSelectedFacesList() {
+		return selectedFacesList;
+	}
+
+	/**
+	 * @param selectedFacesList the list of selected faces to set
+	 */
+	public void setSelectedFacesList(ArrayList<IPolygon> selectedFacesList) {
+		this.selectedFacesList = selectedFacesList;
+	}
+
+	// ****************************************************************************
+
 } // end of this class

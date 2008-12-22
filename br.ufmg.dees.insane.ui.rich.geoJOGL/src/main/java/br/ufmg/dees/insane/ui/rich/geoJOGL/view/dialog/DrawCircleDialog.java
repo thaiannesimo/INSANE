@@ -48,6 +48,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
@@ -109,6 +110,8 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
+	private GeoJOGLPrepController controller;
+	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
 
 	private String vertexID;
@@ -130,9 +133,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
-		// intFrame.getOwner().getLocale());
+		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -626,12 +630,12 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		this.edge = dataStructure.getEdgesList().getLast();
 		
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-		((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();					
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		controller.setDataStructure(dataStructure);
+		controller.getEdgesComposer().setDataStructure(dataStructure);
+		controller.getVertexComposer().setDataStructure(dataStructure);
+		controller.getEdgesComposer().compose();
+		controller.getVertexComposer().compose();
+		da.recompose();
 	
 		pList.clear();
 
@@ -674,14 +678,14 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
 			
 			if (opMF.getMessage() == null) {
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+				controller.setDataStructure(dataStructure);
+				controller.getFacesComposer().setDataStructure(dataStructure);
+				controller.getEdgesComposer().setDataStructure(dataStructure);
+				controller.getVertexComposer().setDataStructure(dataStructure);
+				controller.getFacesComposer().compose();
+				controller.getEdgesComposer().compose();
+				controller.getVertexComposer().compose();
+				da.recompose();	
 			} else {
 				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}

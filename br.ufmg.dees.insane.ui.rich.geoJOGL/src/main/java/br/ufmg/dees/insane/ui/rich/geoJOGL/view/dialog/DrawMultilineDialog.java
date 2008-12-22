@@ -45,6 +45,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
@@ -88,6 +89,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
+	private GeoJOGLPrepController controller;
+	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
 
 	private IPoint3d coords;
@@ -104,12 +107,10 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.controller = (GeoJOGLPrepController)
-		// (this.intFrame.getViewGL().getControllerJOGL());
-//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.da = this.intFrame.getViewGL().getDrawingAreaJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
-		// intFrame.getOwner().getLocale());
+		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -202,10 +203,10 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 					EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 					opMVFS.addVertex(coords);
-					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-					((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					controller.setDataStructure(dataStructure);
+					controller.getVertexComposer().setDataStructure(dataStructure);
+					controller.getVertexComposer().compose();
+					da.recompose();
 				} else {
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -216,9 +217,9 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 					opMV.addVertex(coords);
 					if (opMV.getMessage() == null) {
-						((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-						((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+						controller.setDataStructure(dataStructure);
+						controller.getVertexComposer().compose();
+						da.recompose();	
 					} else {
 						JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 					}
@@ -332,12 +333,12 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 //			}
 				
 			if (opME.getMessage() == null) {
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				controller.setDataStructure(dataStructure);
+				controller.getEdgesComposer().setDataStructure(dataStructure);
+				controller.getVertexComposer().setDataStructure(dataStructure);
+				controller.getEdgesComposer().compose();
+				controller.getVertexComposer().compose();
+				da.recompose();
 			} else {
 				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -366,12 +367,12 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 //			}
 			
 			if (opME.getMessage() == null) {
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				controller.setDataStructure(dataStructure);
+				controller.getEdgesComposer().setDataStructure(dataStructure);
+				controller.getVertexComposer().setDataStructure(dataStructure);
+				controller.getEdgesComposer().compose();
+				controller.getVertexComposer().compose();
+				da.recompose();
 			} else {
 				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -393,14 +394,14 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
 			
 			if (opMF.getMessage() == null) {
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+				controller.setDataStructure(dataStructure);
+				controller.getFacesComposer().setDataStructure(dataStructure);
+				controller.getEdgesComposer().setDataStructure(dataStructure);
+				controller.getVertexComposer().setDataStructure(dataStructure);
+				controller.getFacesComposer().compose();
+				controller.getEdgesComposer().compose();
+				controller.getVertexComposer().compose();
+				da.recompose();	
 			} else {
 				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}

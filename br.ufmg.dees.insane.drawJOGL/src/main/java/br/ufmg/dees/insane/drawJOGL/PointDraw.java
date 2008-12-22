@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 
@@ -35,11 +36,12 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Samuel Penna.
+ * @author Samuel Penna, Carlos Belém
  * @since September 2008
  */
 public class PointDraw extends Draw {
 
+	private Polygon shape;
 	private IPoint3d point;
 	private int size = 5;
 
@@ -78,6 +80,17 @@ public class PointDraw extends Draw {
 		gl.glFlush();
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean contains(Point p) {
+		shape = new Polygon();
+			
+			Point pv = new Point((int) Math.abs(point.getX()), (int) Math.abs(point.getY()));
+			shape.addPoint(pv.x, pv.y);	
+		
+			return shape.contains(p);
+		}
+	
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub

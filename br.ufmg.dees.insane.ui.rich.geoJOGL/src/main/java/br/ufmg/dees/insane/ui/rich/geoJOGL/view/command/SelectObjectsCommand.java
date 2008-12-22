@@ -25,8 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
+import java.awt.Point;
 import java.awt.Toolkit;
-import java.awt.geom.Point2D;
 
 import javax.swing.JOptionPane;
 
@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
 /**
  * A command to select objects.
@@ -44,7 +45,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 public class SelectObjectsCommand implements Command {
 
 	private InternalInterfaceGeoJOGL	intFrame;
-	private GeoJOGLPrepController			controller;
+	private GeoJOGLPrepController		controller;
 
 // *****************************************************************************
 
@@ -63,14 +64,15 @@ public class SelectObjectsCommand implements Command {
      * Gets the DrawingArea current view point and calls
      * the "select" method on Controller.
      * Repaints drawing in order to color selection.
-     *
-     * @see    Interface#getController
      */
     public void execute() {
         try {
         	this.controller = (GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-			Point2D p = (Point2D) intFrame.getView().getDrawingArea().getViewPoint();
-			controller.select(p);
+			//Point p = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().getViewPoint();
+			//IPoint3d p3d = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().getWorldPoint();
+			//Point p = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().getViewPoint(p3d);
+        	//Point p = ((GeoJOGLViewState) ((GeoJOGLView) intFrame.getView()).getViewState()).get
+			//controller.select(p);
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().repaint();
         } catch (Exception e) {
             Toolkit.getDefaultToolkit().beep();
