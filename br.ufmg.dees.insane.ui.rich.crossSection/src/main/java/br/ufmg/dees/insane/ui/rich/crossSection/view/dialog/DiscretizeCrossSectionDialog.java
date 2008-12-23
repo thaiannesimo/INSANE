@@ -169,7 +169,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 				ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 				
-				pointList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getPointList();			
+				//pointList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getPointList();			
 				
 				GeneralPath gp = new GeneralPath();
 				gp.moveTo(pointList.get(0).getX(), pointList.get(0).getY());
@@ -238,7 +238,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
 				dCS.getDg().setMaterialPoints(materialPointList);
-				dCS.setPolyList(polyList);
+				//dCS.setPolyList(polyList);
 
 				System.out.println(" I Discretize!");
 

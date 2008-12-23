@@ -29,17 +29,34 @@ import java.awt.Color;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.media.opengl.GL;
+
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Debora Cordeiro
  * @since 2008
  */
 public class CrossSectionDraw extends Draw {
-	//private ArrayList<IPoint3d> pointsList;
+	
 	private Color colorL = new Color(255, 255, 0);
 	private Color colorB = new Color(255, 0, 0);
+	private Color colorSelected = new Color(255, 255, 255);
+	private ArrayList<IPoint3d> pointsList;
+	private LinkedList<Vertex> verticesList;
+	
+	public ArrayList<IPoint3d> composePointsList(LinkedList<Vertex> verticesList){
+		this.verticesList = verticesList;
+		for (int i = 0; i < verticesList.size(); i++) {
+			IPoint3d p = verticesList.get(i).getCoords();	
+			pointsList.add(p);
+		}
+		return pointsList;
+	}
 	
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
@@ -108,20 +125,48 @@ public class CrossSectionDraw extends Draw {
 		this.colorB = colorB;
 	}
 
-	
+	/**
+	 * @return the pointsList
+	 */
+	public ArrayList<IPoint3d> getPointsList() {
+		return pointsList;
+	}
 
-//	/**
-//	 * @return the pointsList
-//	 */
-//	public ArrayList<IPoint3d> getPointsList() {
-//		return pointsList;
-//	}
-//
-//	/**
-//	 * @param pointsList the pointsList to set
-//	 */
-//	public void setPointsList(ArrayList<IPoint3d> pointsList) {
-//		this.pointsList = pointsList;
-//	}
+	/**
+	 * @param pointsList the pointsList to set
+	 */
+	public void setPointsList(ArrayList<IPoint3d> pointsList) {
+		this.pointsList = pointsList;
+	}
+
+	/**
+	 * @return the verticesList
+	 */
+	public LinkedList<Vertex> getVerticesList() {
+		return verticesList;
+	}
+
+	/**
+	 * @param verticesList the verticesList to set
+	 */
+	public void setVerticesList(LinkedList<Vertex> verticesList) {
+		this.verticesList = verticesList;
+	}
+
+	/**
+	 * @return the colorSelected
+	 */
+	public Color getColorSelected() {
+		return colorSelected;
+	}
+
+	/**
+	 * @param colorSelected the colorSelected to set
+	 */
+	public void setColorSelected(Color colorSelected) {
+		this.colorSelected = colorSelected;
+	}
+
+
 
 }

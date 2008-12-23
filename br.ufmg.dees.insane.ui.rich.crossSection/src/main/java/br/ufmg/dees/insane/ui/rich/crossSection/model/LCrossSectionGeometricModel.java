@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -82,13 +83,24 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		IPoint3d p4 = new IPoint3d(-(fLen / 2) + wThic, -wLen / 2 + fThic / 2, 0);
 		IPoint3d p5 = new IPoint3d(-(fLen / 2) + wThic, wLen / 2 + fThic / 2, 0);
 
-		//Adds points to list
-		this.getPointList().add(p0);
-		this.getPointList().add(p1);
-		this.getPointList().add(p2);
-		this.getPointList().add(p3);
-		this.getPointList().add(p4);
-		this.getPointList().add(p5);
+//		//Adds points to list
+//		this.getPointList().add(p0);
+//		this.getPointList().add(p1);
+//		this.getPointList().add(p2);
+//		this.getPointList().add(p3);
+//		this.getPointList().add(p4);
+//		this.getPointList().add(p5);
+		
+		EulerOperatorMV mv = new EulerOperatorMV(this.getDataStructure());
+		mv.addVertex(p0);
+		mv.addVertex(p1);
+		mv.addVertex(p2);
+		mv.addVertex(p3);
+		mv.addVertex(p4);
+		mv.addVertex(p5);
+				
+		this.createEdges(this.getDataStructure());
+		this.createsFace(this.getDataStructure());
 
 	}
 	
@@ -97,11 +109,12 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	 * @return ((PrescribedDegeneration) this.getDegeneration())
 	 */
 	public PrescribedDegeneration calculateProperties() {
-		ArrayList<IPoint3d> pointList = this.getPointList();
+		ArrayList<IPoint3d> pointList = this.getPointsList();
 		double size = pointList.size();
 		
-		IPoint3d p = this.getPointList().get(0);
+		IPoint3d p = pointList.get(0);
 		pointList.add(p);
+		
 		double auxIx = 0.0;
 		double auxIy = 0.0;
 		double auxQy = 0.0;
@@ -111,8 +124,8 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		//only works if the points are given in counter-clock-wise sense.
 		for (int i = 0; i < size; i++) {
 		
-			IPoint3d p1 = this.getPointList().get(i);
-			IPoint3d p2 = this.getPointList().get(i + 1);
+			IPoint3d p1 = pointList.get(i);
+			IPoint3d p2 = pointList.get(i + 1);
 		
 			//straight-line parametric equations
 			//x = xi + t*(xf - xi)

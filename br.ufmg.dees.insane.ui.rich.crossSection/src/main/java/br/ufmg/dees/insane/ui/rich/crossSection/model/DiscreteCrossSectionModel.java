@@ -25,12 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
-import java.util.ArrayList;
-
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
-
 
 /**
  * @author Débora Cordeiro
@@ -39,7 +36,8 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 public class DiscreteCrossSectionModel {
 	
 	private Degeneration dg = new CrossSection();
-	private ArrayList<IPolygon> polyList = new ArrayList<IPolygon>();
+	//private ArrayList<IPolygon> polyList = new ArrayList<IPolygon>();
+	private HalfEdgeDataStructure discreteDataStructure = new HalfEdgeDataStructure();
 	
 	/**
 	 * The Constructor method for this class.
@@ -48,14 +46,24 @@ public class DiscreteCrossSectionModel {
 		
 	}
 	
+//	/**
+//	 * The Constructor method for this class.
+//	 * @param dg the degeneration
+//	 * @param polyList the polygons list
+//	 */
+//	public DiscreteCrossSectionModel(Degeneration dg, ArrayList<IPolygon> polyList) {
+//		this.dg = dg;
+//		this.polyList = polyList;
+//	}
+	
 	/**
 	 * The Constructor method for this class.
-	 * @param dg the degeneration
-	 * @param polyList the polygons list
+	 * @param dg the degeneration.
+	 * @param discreteDataStructure the {@link HalfEdgeDataStructure}.
 	 */
-	public DiscreteCrossSectionModel(Degeneration dg, ArrayList<IPolygon> polyList) {
+	public DiscreteCrossSectionModel(Degeneration dg, HalfEdgeDataStructure discreteDataStructure) {
 		this.dg = dg;
-		this.polyList = polyList;
+		this.discreteDataStructure = discreteDataStructure;
 	}
 	
 	
@@ -67,18 +75,18 @@ public class DiscreteCrossSectionModel {
 	}
 
 	
-	/**
-	 * @return the polyList
-	 */
-	public ArrayList<IPolygon> getPolyList() {
-		return polyList;
-	}
-	/**
-	 * @param polyList the polyList to set
-	 */
-	public void setPolyList(ArrayList<IPolygon> polyList) {
-		this.polyList = polyList;
-	}
+//	/**
+//	 * @return the polyList
+//	 */
+//	public ArrayList<IPolygon> getPolyList() {
+//		return polyList;
+//	}
+//	/**
+//	 * @param polyList the polyList to set
+//	 */
+//	public void setPolyList(ArrayList<IPolygon> polyList) {
+//		this.polyList = polyList;
+//	}
 
 	/**
 	 * @return the dg

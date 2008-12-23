@@ -67,8 +67,6 @@ public class CrossSectionController extends ControllerJOGL {
 	
 	private ArrayList<CrossSectionGeometricModel> selectedCrossSectionList = new ArrayList<CrossSectionGeometricModel>();
 	
-	
-
 	/**
 	 * The constructor of this class.
 	 * 
@@ -217,10 +215,10 @@ public class CrossSectionController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
-		double maxX = calculeMaxX(model.getPointList());
-		double minX = calculeMinX(model.getPointList());
-		double maxY = calculeMaxY(model.getPointList());
-		double minY = calculeMinY(model.getPointList());
+		double maxX = calculeMaxX(model.getPointsList());
+		double minX = calculeMinX(model.getPointsList());
+		double maxY = calculeMaxY(model.getPointsList());
+		double minY = calculeMinY(model.getPointsList());
 		
 		//sets the appropriate scale
 		double limX = 1.05 * Math.abs(maxX - minX);

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -34,6 +35,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PolygonDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
@@ -63,8 +65,9 @@ public class PolygonComposer implements Composable {
 
 	public void compose() {
 		polyList = new ArrayList<PolygonDraw>();
-		ArrayList<IPoint3d> pList = crossSection.getPointList();
-		PolygonDraw pD = new PolygonDraw(pList);
+		//ArrayList<IPoint3d> pList = crossSection.getPointList();
+		LinkedList<Vertex> vList = crossSection.getDataStructure().getPlanarSubdivision().getVertexList();
+		PolygonDraw pD = new PolygonDraw(vList, crossSection);
 		polyList.add(pD);
 
 	}

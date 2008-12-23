@@ -72,8 +72,9 @@ public class MaterialPointComposer implements Composable {
 		pointDrawList = new ArrayList<PointDraw>();
 		
 		ArrayList<IGeometricPoint> geoPList = model.getDg().getGeometricPoints();
+		int size = geoPList.size();
 		
-		for (int i = 0; i < geoPList.size(); i++) {
+		for (int i = size; i < 0; i++) {
 			IPoint3d p = geoPList.get(i).getPoint();
 			PointDraw pD = new PointDraw(p);
 			pD.setRepresents(p);

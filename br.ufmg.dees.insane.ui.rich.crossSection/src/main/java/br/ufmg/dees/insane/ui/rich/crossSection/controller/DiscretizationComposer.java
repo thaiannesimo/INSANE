@@ -71,13 +71,13 @@ public class DiscretizationComposer implements Composable {
 	}
 
 	public void compose() {
-		polyList = new ArrayList<PolygonDraw>();
-		for (int i = 0; i < discreteCrossSection.getPolyList().size(); i++) {
-			ArrayList<IPoint3d> pList = discreteCrossSection.getPolyList().get(i).getPointsList();
-			PolygonDraw pD = new PolygonDraw(pList, view);
-			pD.setRepresents(discreteCrossSection.getPolyList().get(i));
-			polyList.add(pD);
-		}
+//		polyList = new ArrayList<PolygonDraw>();
+//		for (int i = 0; i < discreteCrossSection.getPolyList().size(); i++) {
+//			ArrayList<IPoint3d> pList = discreteCrossSection.getPolyList().get(i).getPointsList();
+//			PolygonDraw pD = new PolygonDraw(pList, view);
+//			pD.setRepresents(discreteCrossSection.getPolyList().get(i));
+//			polyList.add(pD);
+//		}
 	}
 
 	public boolean contains(IPoint3d p3d) {

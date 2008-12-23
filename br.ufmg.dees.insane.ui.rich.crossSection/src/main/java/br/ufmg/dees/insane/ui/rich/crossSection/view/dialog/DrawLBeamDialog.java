@@ -80,9 +80,7 @@ public class DrawLBeamDialog extends JDialog {
 	
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
-	
-	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-
+		
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent

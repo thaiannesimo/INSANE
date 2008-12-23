@@ -40,6 +40,7 @@ import java.util.ResourceBundle;
 import javax.swing.AbstractListModel;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JColorChooser;
 import javax.swing.JDialog;
 import javax.swing.JList;
@@ -97,6 +98,9 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private JButton calcelButton;
 	private JButton btnColorBody;
 	
+	// check box
+	private JCheckBox showLabelsCheckBox;
+	
 	
 	private InternalInterfaceDiscreteCrossSection intFrame;
 	private DiscreteCrossSectionViewState state;
@@ -137,7 +141,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		DiscreteCrossSectionModel model = intFrame.getModel();
 		
 		((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getMaterialPointComposer().setModel(model);
-		state.getMaterialPointVisualizable().setIsOn(true);
+						
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
 		
 		int size1 = materialPointList.size();
@@ -167,6 +171,17 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
+		
+//		showLabelsCheckBox = new JCheckBox();
+//		if (showLabelsCheckBox.isSelected()) {
+//			state.getMaterialPointVisualizable().setIsOn(true);
+//		}
+//		// showLabelsCheckBox
+//		showLabelsCheckBox = new JCheckBox();
+//		showLabelsCheckBox.setText("Show all material point's labels");
+//		showLabelsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+//		getContentPane().add(showLabelsCheckBox);
+//		showLabelsCheckBox.setBounds(10, 350, 250, 25);	
 		
 		//points
 		points = new JPanel();
@@ -278,7 +293,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		applyButton.setText("APPLY");
 		applyButton.setFont(new Font(bundle.getString("dlgCCSMBtnApply"), Font.PLAIN, 11));
 		getContentPane().add(applyButton);
-		applyButton.setBounds(20, 330, 70, 25);
+		applyButton.setBounds(20, 315, 70, 25);
 		applyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -299,7 +314,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		okButton.setText(bundle.getString("dlgCCSMBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(100, 330, 70, 25);
+		okButton.setBounds(100, 315, 70, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -322,7 +337,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		calcelButton.setText(bundle.getString("dlgCCSMBtnCancel"));
 		calcelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(calcelButton);
-		calcelButton.setBounds(180, 330, 70, 25);
+		calcelButton.setBounds(180, 315, 70, 25);
 		calcelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -332,6 +347,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				
 	} //end of initComponents
 	
+	
+
 	/**
 	 * The method disposes this dialog & 
 	 */
@@ -367,7 +384,7 @@ private void copy() {
 	String[] choices = new String[selectedPoints.length];
 	for (int i = 0; i < selectedPoints.length; i++) {
 		choices[i] = (String) selectedPoints[i];
-		selectedPolygonsList.add(intFrame.getModel().getPolyList().get(Integer.parseInt((String) selectedPoints[i])));
+		//selectedPolygonsList.add(intFrame.getModel().getPolyList().get(Integer.parseInt((String) selectedPoints[i])));
 	}
 	
 	listModel = new InnerListModel();

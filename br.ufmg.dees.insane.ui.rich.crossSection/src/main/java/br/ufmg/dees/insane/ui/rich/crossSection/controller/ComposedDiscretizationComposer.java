@@ -76,11 +76,11 @@ public class ComposedDiscretizationComposer implements Composable {
 	public void compose() {
 		polyList = new ArrayList<PolygonDraw>();
 		for (int j = 0; j < model.getDg().getMaterialPoints().size(); j++) {
-			ArrayList<IPoint3d> pList = model.getPolyList().get(j).getPointsList();
-			PolygonDraw pD = new PolygonDraw(pList);
-			pD.setView(view);
-			pD.setRepresents(model.getPolyList().get(j));
-			polyList.add(pD);
+			//ArrayList<IPoint3d> pList = model.getPolyList().get(j).getPointsList();
+			//PolygonDraw pD = new PolygonDraw(pList);
+			//pD.setView(view);
+			//pD.setRepresents(model.getPolyList().get(j));
+			//polyList.add(pD);
 		}
 	
 	}

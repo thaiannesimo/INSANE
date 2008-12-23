@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -39,7 +41,7 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 	private double h; 
 	//base
 	private double b; 
-	
+		
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -56,11 +58,12 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 		this.setDegeneration(new PrescribedDegeneration());
 		this.b = b;
 		this.h = h;
+		super.setDataStructure(new HalfEdgeDataStructure());
 		computePoints();
 	}
 	
 	/**
-	 *
+	 *this method computes the point and sets the data structure.
 	 */
 	public void computePoints() {
 		
@@ -70,11 +73,20 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 		IPoint3d p2 = new IPoint3d(b / 2, h / 2, 0);
 		IPoint3d p3 = new IPoint3d(-b / 2, h / 2, 0);
 	
-		//Adds points to list
-		this.getPointList().add(p0);
-		this.getPointList().add(p1);
-		this.getPointList().add(p2);
-		this.getPointList().add(p3);
+//		//Adds points to list
+//		this.getPointList().add(p0);
+//		this.getPointList().add(p1);
+//		this.getPointList().add(p2);
+//		this.getPointList().add(p3);
+				
+		EulerOperatorMV mv = new EulerOperatorMV(this.getDataStructure());
+		mv.addVertex(p0);
+		mv.addVertex(p1);
+		mv.addVertex(p2);
+		mv.addVertex(p3);
+
+		this.createEdges(this.getDataStructure());
+		this.createsFace(this.getDataStructure());
 	}
 	
 	/**

@@ -26,24 +26,28 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * This is the CrossSection geometric model. It's composed by a degeneration and a polygons list.
+ * This is the CrossSection geometric model. It's composed by a degeneration(only used as a Prescribed Degeneration) and a points list.
  * @author deboracordeiro
  * @since 2008
  */
 public abstract class CrossSectionGeometricModel {
 
 	private Degeneration degeneration;
-	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-	private ArrayList<ArrayList<IPoint3d>> auxPointsLists = new ArrayList<ArrayList<IPoint3d>>();
-
+	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+	//private ArrayList<ArrayList<IPoint3d>> auxPointsLists = new ArrayList<ArrayList<IPoint3d>>();
 	
-
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -53,44 +57,52 @@ public abstract class CrossSectionGeometricModel {
 
 	/**
 	 * The Constructor method for this class.
-	 * @param pointList the point list
+	 * @param dataStructure the Half Edge Data Structure
 	 */
-	public CrossSectionGeometricModel(ArrayList<IPoint3d> pointList) {
-		this.pointList = pointList;
-	}
-	
-	/**
-	 * The Constructor method for this class.
-	 * @param pointList the point list
-	 * @param auxPointsLists the auxiliary list of points lists (the web and each flange have one points list)
-	 */
-	public CrossSectionGeometricModel(ArrayList<IPoint3d> pointList, ArrayList<ArrayList<IPoint3d>> auxPointsLists) {
-		this.pointList = pointList;
-		this.auxPointsLists = auxPointsLists;
+	public CrossSectionGeometricModel(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = dataStructure;
 	}
 	
 	
+	public void createEdges(HalfEdgeDataStructure dataStructure){
+	//Creates the edges.
+		EulerOperatorME me = new EulerOperatorME(this.getDataStructure());
+		for (int i = 0; i < (dataStructure.getPlanarSubdivision().getMaxNumOfVertices()); i++) {
+			me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().get(i), dataStructure.getPlanarSubdivision().getVertexList().get(i + 1));
+		}
+		me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getLast());	
+	}  
 	
+	public void createsFace(HalfEdgeDataStructure dataStructure){
+	//Creates an ArrayList from the linkedList;
+		ArrayList<Edge> edgesList = new ArrayList<Edge>();
+	
+		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+			Edge edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+			if (edge.getId() != null) {
+				edgesList.add(edge);
+			}			
+		}	
+	//Creates the face.
+		EulerOperatorMF mf = new EulerOperatorMF(this.getDataStructure());
+		mf.addFace(dataStructure.getHalfEdgesToFace(edgesList));	
+	}
+	
+	public ArrayList<IPoint3d> getPointsList(){
+		ArrayList<IPoint3d> auxPointsList = new ArrayList<IPoint3d>();
+		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+			IPoint3d p = dataStructure.getVerticesList().get(i).getCoords();
+			auxPointsList.add(p);
+		}
+		return auxPointsList;
+	}
+		
 	/**
 	 * The abstract method that calculates the cross section properties. 
 	 * Each geometric model has it's own way of calculating it. 
 	 * @return (PrescribedDegeneration) this.getDegeneration()
 	 */
 	public abstract PrescribedDegeneration calculateProperties();
-
-	/**
-	 * @return the pointList
-	 */
-	public ArrayList<IPoint3d> getPointList() {
-		return pointList;
-	}
-
-	/**
-	 * @param pointList the pointList to set
-	 */
-	public void setPointList(ArrayList<IPoint3d> pointList) {
-		this.pointList = pointList;
-	}
 
 	/**
 	 * @return the degeneration
@@ -105,17 +117,19 @@ public abstract class CrossSectionGeometricModel {
 	public void setDegeneration(Degeneration degeneration) {
 		this.degeneration = degeneration;
 	}
+	
 	/**
-	 * @return the auxPointsList
+	 * @return the dataStructure
 	 */
-	public ArrayList<ArrayList<IPoint3d>> getAuxPointsLists() {
-		return auxPointsLists;
+	public HalfEdgeDataStructure getDataStructure() {
+		return dataStructure;
 	}
 
 	/**
-	 * @param auxPointsList the auxPointsList to set
+	 * @param dataStructure the dataStructure to set
 	 */
-	public void setAuxPointsLists(ArrayList<ArrayList<IPoint3d>> auxPointsList) {
-		this.auxPointsLists = auxPointsList;
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = dataStructure;
 	}
+
 }

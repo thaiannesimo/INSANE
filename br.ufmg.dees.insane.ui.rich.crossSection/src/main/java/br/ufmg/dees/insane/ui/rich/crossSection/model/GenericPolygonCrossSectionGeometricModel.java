@@ -49,11 +49,12 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	 * @return ((PrescribedDegeneration) this.getDegeneration())
 	 */
 	public PrescribedDegeneration calculateProperties() {
-		ArrayList<IPoint3d> pointList = this.getPointList();
+		ArrayList<IPoint3d> pointList = this.getPointsList();
 		double size = pointList.size();
 		
-		IPoint3d p = this.getPointList().get(0);
+		IPoint3d p = pointList.get(0);
 		pointList.add(p);
+		
 		double auxArea = 0.0;
 		double auxIx = 0.0;
 		double auxIy = 0.0;
@@ -63,8 +64,8 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		//only works if the points are given in counter-clock-wise sense.
 		for (int i = 0; i < size; i++) {
 		
-			IPoint3d p1 = this.getPointList().get(i);
-			IPoint3d p2 = this.getPointList().get(i + 1);
+			IPoint3d p1 = pointList.get(i);
+			IPoint3d p2 = pointList.get(i + 1);
 		
 			//straight-line parametric equations
 			//x = xi + t*(xf - xi)

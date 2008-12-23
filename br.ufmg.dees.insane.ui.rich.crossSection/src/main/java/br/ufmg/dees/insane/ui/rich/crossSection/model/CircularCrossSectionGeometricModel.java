@@ -25,12 +25,16 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Débora Cordeiro
- *
  */
 public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel {
     
@@ -56,6 +60,9 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 		computePoints();
 	}
 	
+	/**
+	 * This method computes the Circle & creates it's {@link HalfEdgeDataStructure}.
+	 */
 	public void computePoints() {
 		
 		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
@@ -68,9 +75,15 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 			point.setX(x);
 			point.setY(y);
 			point.setZ(0.0);
-			this.getPointList().add(point);	
-			
+			//this.getPointList().add(point);	
 		}
+		EulerOperatorMV opMV = new EulerOperatorMV(this.getDataStructure());
+		IPoint3d start = new IPoint3d(p.getX() - r, p.getY(), p.getZ());
+		opMV.addVertex(start);
+		Circle curve = new Circle(p, start);
+		Vertex vertex = this.getDataStructure().getVerticesList().getLast();
+		EulerOperatorME opME = new EulerOperatorME(this.getDataStructure());
+		opME.addEdge(vertex, vertex, curve);
 	}
 
 	/**

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -40,7 +41,7 @@ import br.ufmg.dees.insane.drawJOGL.TDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
@@ -78,31 +79,31 @@ public class ILCTComposer implements Composable {
 	public void compose() {
 								
 		polyList = new ArrayList<CrossSectionDraw>();
-		ArrayList<IPoint3d> pointsList = crossSection.getPointList();
+		LinkedList<Vertex> verticesList = crossSection.getDataStructure().getVerticesList();
 		
 		if (crossSection instanceof ICrossSectionGeometricModel) {
-			CrossSectionDraw pD = new IDraw(pointsList, crossSection);
+			CrossSectionDraw pD = new IDraw(verticesList, crossSection);
 			pD.setView(view);
 			polyList.add(pD);
 			
 		}
 		
 		if (crossSection instanceof LCrossSectionGeometricModel) {
-			CrossSectionDraw pD = new LDraw(pointsList, crossSection);
+			CrossSectionDraw pD = new LDraw(verticesList, crossSection);
 			pD.setView(view);
 			polyList.add(pD);
 			
 		}
 		
 		if (crossSection instanceof TCrossSectionGeometricModel) {
-			CrossSectionDraw pD = new TDraw(pointsList, crossSection);
+			CrossSectionDraw pD = new TDraw(verticesList, crossSection);
 			pD.setView(view);
 			polyList.add(pD);
 		
 		}
 		
 		if (crossSection instanceof CCrossSectionGeometricModel) {
-			CrossSectionDraw pD = new CDraw(pointsList, crossSection);
+			CrossSectionDraw pD = new CDraw(verticesList, crossSection);
 			pD.setView(view);
 			polyList.add(pD);
 			

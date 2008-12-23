@@ -76,9 +76,7 @@ public class DrawRectangleDialog extends JDialog {
 	private JPanel panel;
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
-	
-	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-
+		
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent
