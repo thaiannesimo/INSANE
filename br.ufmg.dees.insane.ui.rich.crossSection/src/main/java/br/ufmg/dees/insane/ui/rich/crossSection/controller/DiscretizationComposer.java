@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -36,6 +37,7 @@ import br.ufmg.dees.insane.drawJOGL.PolygonDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
@@ -70,7 +72,7 @@ public class DiscretizationComposer implements Composable {
 		this.da = view.getDrawingAreaJOGL();
 	}
 
-	public void compose() {
+//	public void compose() {
 //		polyList = new ArrayList<PolygonDraw>();
 //		for (int i = 0; i < discreteCrossSection.getPolyList().size(); i++) {
 //			ArrayList<IPoint3d> pList = discreteCrossSection.getPolyList().get(i).getPointsList();
@@ -78,7 +80,7 @@ public class DiscretizationComposer implements Composable {
 //			pD.setRepresents(discreteCrossSection.getPolyList().get(i));
 //			polyList.add(pD);
 //		}
-	}
+//	}
 
 	public boolean contains(IPoint3d p3d) {
 		// TODO Auto-generated method stub
@@ -87,31 +89,37 @@ public class DiscretizationComposer implements Composable {
 
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-
-		for (int i = 0; i < polyList.size(); i++) {
-			PolygonDraw pD = polyList.get(i);
-			Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
+	
+		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
 						
+		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
+		
+		for (int l = 0; l < polyList.size(); l++) {
+			PolygonDraw pD = polyList.get(l);
 			IPolygon ipol = (IPolygon) pD.getRepresents();
-			
 			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedPolygonList().contains(ipol)) {
-				pD.setSelected(true);
 				pD.setColorB(discretizationVisualizable.getColorSelectionB());
 				pD.setColorL(discretizationVisualizable.getColorSelectionL());
+				pD.draw(gl);	
 			} else {
-				pD.setColorB(discretizationVisualizable.getColorBody());
-				pD.setColorL(discretizationVisualizable.getColorLine());
-			}
-			pD.draw(gl);
-			
-			double dx = discreteCrossSection.getDg().getMaterialPoint(i).getVolume().getDx();
-			double dy = discreteCrossSection.getDg().getMaterialPoint(i).getVolume().getDy();
-			
-			if (pD.contains(p)) {
-				gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(i).getPoint().getZ());
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);	
-			}		
-			
+				if (matPointList.get(l).getMaterial() != null) {
+					pD.setColorB(discretizationVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
+					pD.setColorL(discretizationVisualizable.getColorLine());
+					pD.draw(gl);
+				} else {
+					pD.setColorB(Color.RED);
+					pD.setColorL(discretizationVisualizable.getColorLine());
+					pD.draw(gl);
+				}		
+			}	
+				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
+				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
+						
+				if (pD.contains(p)) {
+					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + l);	
+				
+				}
 		}
 			
 	}
@@ -211,6 +219,11 @@ public class DiscretizationComposer implements Composable {
 	}
 
 	public void deSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void compose() {
 		// TODO Auto-generated method stub
 		
 	}

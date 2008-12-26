@@ -58,12 +58,9 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	private DiscretizationComposer discretizationComposer;
 	
 	private MaterialPointComposer materialPointComposer;
-	
-	private ComposedDiscretizationComposer composedDiscretizationComposer;
-
+		
 	private ArrayList<IPolygon> selectedPolygonList = new ArrayList<IPolygon>();
-	
-	
+		
 	GLAutoDrawable drawable;
 
 	public DiscreteCrossSectionController(DiscreteCrossSectionView vs) {
@@ -149,8 +146,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void init() {
 		discretizationComposer = new DiscretizationComposer(view, model);
 		this.getComposers().add(discretizationComposer);
-		composedDiscretizationComposer = new ComposedDiscretizationComposer(view, model);
-		this.getComposers().add(composedDiscretizationComposer);		
 		materialPointComposer = new MaterialPointComposer(view, model);
 		this.getComposers().add(materialPointComposer);
 		
@@ -252,21 +247,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void setMaterialPointComposer(MaterialPointComposer materialPointComposer) {
 		this.materialPointComposer = materialPointComposer;
 	}
-	
-	/**
-	 * @return the composeddiscretizationComposer
-	 */
-	public ComposedDiscretizationComposer getComposedDiscretizationComposer() {
-		return composedDiscretizationComposer;
-	}
-
-	/**
-	 * @param composeddiscretizationComposer the composeddiscretizationComposer to set
-	 */
-	public void setComposedDiscretizationComposer(ComposedDiscretizationComposer composeddiscretizationComposer) {
-		this.composedDiscretizationComposer = composeddiscretizationComposer;
-	}
-	
+		
 	/**
 	 * @return the drawable
 	 */

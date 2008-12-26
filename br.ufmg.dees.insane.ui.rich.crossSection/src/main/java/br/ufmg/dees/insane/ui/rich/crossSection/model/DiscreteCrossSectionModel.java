@@ -25,9 +25,18 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import java.awt.geom.GeneralPath;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * @author Débora Cordeiro
@@ -45,17 +54,7 @@ public class DiscreteCrossSectionModel {
 	public DiscreteCrossSectionModel() {
 		
 	}
-	
-//	/**
-//	 * The Constructor method for this class.
-//	 * @param dg the degeneration
-//	 * @param polyList the polygons list
-//	 */
-//	public DiscreteCrossSectionModel(Degeneration dg, ArrayList<IPolygon> polyList) {
-//		this.dg = dg;
-//		this.polyList = polyList;
-//	}
-	
+			
 	/**
 	 * The Constructor method for this class.
 	 * @param dg the degeneration.
@@ -66,6 +65,35 @@ public class DiscreteCrossSectionModel {
 		this.discreteDataStructure = discreteDataStructure;
 	}
 	
+	public void BildDiscretization(double dx, double dy, double dz, double divX, double divY, double divZ ){
+		
+
+	}
+	
+//	public void createEdges(HalfEdgeDataStructure dataStructure){
+//		//Creates the edges.
+//			EulerOperatorME me = new EulerOperatorME();
+//			for (int i = 0; i < (dataStructure.getPlanarSubdivision().getMaxNumOfVertices()); i++) {
+//				me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().get(i), dataStructure.getPlanarSubdivision().getVertexList().get(i + 1));
+//			}
+//			me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getLast());	
+//		}  
+//		
+//		public void createsFace(HalfEdgeDataStructure dataStructure){
+//		//Creates an ArrayList from the linkedList;
+//			ArrayList<Edge> edgesList = new ArrayList<Edge>();
+//		
+//			for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+//				Edge edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+//				if (edge.getId() != null) {
+//					edgesList.add(edge);
+//				}			
+//			}	
+//		//Creates the face.
+//			EulerOperatorMF mf = new EulerOperatorMF(this.getDataStructure());
+//			mf.addFace(dataStructure.getHalfEdgesToFace(edgesList));	
+//		}
+	
 	
 	/**
 	 * @param dg the degeneration
@@ -73,20 +101,6 @@ public class DiscreteCrossSectionModel {
 	public DiscreteCrossSectionModel(Degeneration dg) {
 		this.dg = dg;
 	}
-
-	
-//	/**
-//	 * @return the polyList
-//	 */
-//	public ArrayList<IPolygon> getPolyList() {
-//		return polyList;
-//	}
-//	/**
-//	 * @param polyList the polyList to set
-//	 */
-//	public void setPolyList(ArrayList<IPolygon> polyList) {
-//		this.polyList = polyList;
-//	}
 
 	/**
 	 * @return the dg

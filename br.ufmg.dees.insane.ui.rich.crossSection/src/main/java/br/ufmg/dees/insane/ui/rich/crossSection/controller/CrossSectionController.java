@@ -59,7 +59,7 @@ public class CrossSectionController extends ControllerJOGL {
 
 	private PolygonComposer polygonComposer;
 	
-	private ILCTComposer iLCTComposer;
+	private CrossSectionComposer crossSectionComposer;
 
 	private GLAutoDrawable drawable;
 
@@ -92,8 +92,8 @@ public class CrossSectionController extends ControllerJOGL {
 
 		polygonComposer = new PolygonComposer(view, model);
 		this.getComposers().add(polygonComposer);
-		iLCTComposer = new ILCTComposer(view, model);
-		this.getComposers().add(iLCTComposer);
+		crossSectionComposer = new CrossSectionComposer(view, model);
+		this.getComposers().add(crossSectionComposer);
 		
 	}
 
@@ -434,18 +434,20 @@ public class CrossSectionController extends ControllerJOGL {
 		return null;
 	}
 
+
+
 	/**
-	 * @return the iLCTComposer
+	 * @return the crossSectionComposer
 	 */
-	public ILCTComposer getILCTComposer() {
-		return iLCTComposer;
+	public CrossSectionComposer getCrossSectionComposer() {
+		return crossSectionComposer;
 	}
 
 	/**
-	 * @param composer the iLCTComposer to set
+	 * @param crossSectionComposer the crossSectionComposer to set
 	 */
-	public void setILCTComposer(ILCTComposer composer) {
-		iLCTComposer = composer;		
+	public void setCrossSectionComposer(CrossSectionComposer crossSectionComposer) {
+		this.crossSectionComposer = crossSectionComposer;
 	}
 
 	/**

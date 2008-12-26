@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.drawJOGL.CDraw;
 import br.ufmg.dees.insane.drawJOGL.CrossSectionDraw;
 import br.ufmg.dees.insane.drawJOGL.IDraw;
 import br.ufmg.dees.insane.drawJOGL.LDraw;
+import br.ufmg.dees.insane.drawJOGL.PolygonDraw;
 import br.ufmg.dees.insane.drawJOGL.TDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -46,6 +47,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.CCrossSectionGeometricMode
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.LCrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.RectangularCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.TCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
@@ -57,7 +59,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 * @since 2008
 */
 
-public class ILCTComposer implements Composable {
+public class CrossSectionComposer implements Composable {
 
 	private ArrayList<CrossSectionDraw> polyList;
 	private PolygonVisualizable polygonVisualizable;
@@ -69,7 +71,7 @@ public class ILCTComposer implements Composable {
 	 * @param view the view
 	 * @param crossSection the cross section model
    	 */ 
-	public ILCTComposer(CrossSectionView view, CrossSectionGeometricModel crossSection) {
+	public CrossSectionComposer(CrossSectionView view, CrossSectionGeometricModel crossSection) {
 		this.polygonVisualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable();
 		this.da = view.getDrawingAreaJOGL();
 		this.crossSection = crossSection;
@@ -80,6 +82,13 @@ public class ILCTComposer implements Composable {
 								
 		polyList = new ArrayList<CrossSectionDraw>();
 		LinkedList<Vertex> verticesList = crossSection.getDataStructure().getVerticesList();
+			
+		if (crossSection instanceof RectangularCrossSectionGeometricModel) {
+			CrossSectionDraw pD = new PolygonDraw(verticesList, crossSection);
+			pD.setView(view);
+			polyList.add(pD);
+			
+		}
 		
 		if (crossSection instanceof ICrossSectionGeometricModel) {
 			CrossSectionDraw pD = new IDraw(verticesList, crossSection);

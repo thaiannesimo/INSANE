@@ -50,7 +50,6 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -277,7 +276,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		//Color
 		btnColorBody = new JButton();
-		btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBody());
+		btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get("LinearElasticIsotropic"));
 		btnColorBody.setBounds(10, 310, 180, 25);
 		btnColorBody.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -318,8 +317,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				state.getDiscretizationVisualizable().setIsOn(false);
-				state.getComposedVisualizable().setIsOn(true);
+				
 				state.getMaterialPointVisualizable().setIsOn(false);
 				
 				if (!apllyTest) {
@@ -442,7 +440,7 @@ selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getSt
 		p.setMaterial(material);
 		
 	}
-	state.getComposedVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
+	state.getDiscretizationVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
 	
 }
 
