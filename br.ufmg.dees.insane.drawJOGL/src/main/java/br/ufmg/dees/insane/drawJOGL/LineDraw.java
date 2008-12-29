@@ -27,8 +27,10 @@ package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
+import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 
@@ -36,14 +38,17 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Samuel Penna, Roque Pitangueira.
+ * @author Samuel Penna, Roque Pitangueira, Carlos Belém
  * @since September 2008
+ * @version 29/12/2008
  */
 public class LineDraw extends Draw {
 
+	private Polygon shape;
 	private IPoint3d pi;
 	private IPoint3d pf;
 	private float width = 1.0f;
+	private int tol = 20;
 
 	/**
 	 * The constructor of this class.
@@ -95,6 +100,43 @@ public class LineDraw extends Draw {
 		gl.glPopMatrix();
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean contains(Point p) {
+		boolean control = false;
+		
+		LinkedList<Point> pList= new LinkedList<Point>();
+		
+		Point pIni = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(pi);
+		Point pEnd = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(pf);
+		Point pCen = new Point((pIni.x + pEnd.x)/2, (pIni.y + pEnd.y)/2);
+		
+		pList.add(pIni);
+		pList.add(pEnd);
+		pList.add(pCen);
+		
+		for (int i = 2; i < 201; i++) {
+			Point p1 = new Point(pCen.x - ((pIni.x + pEnd.x)/i), pCen.y - ((pIni.y + pEnd.y)/i));
+			Point p2 = new Point(pCen.x + ((pIni.x + pEnd.x)/i), pCen.y + ((pIni.y + pEnd.y)/i));
+			pList.add(p1);
+			pList.add(p2);
+		}
+		
+		for (int i = 0; i < pList.size(); i++){
+			Point pp = pList.get(i);
+			shape = new Polygon();
+			shape.addPoint(pp.x + tol, pp.y + tol);
+			shape.addPoint(pp.x + tol, pp.y - tol);
+			shape.addPoint(pp.x - tol, pp.y - tol);
+			shape.addPoint(pp.x - tol, pp.y + tol);
+			if (shape.contains(p)) {
+				control = true;
+			}
+		}
+		
+		return control;
+	}
+	
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub

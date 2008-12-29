@@ -38,13 +38,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * @author Samuel Penna, Carlos Belém
  * @since September 2008
+ * @version 29/12/2008
  */
 public class PointDraw extends Draw {
 
 	private Polygon shape;
 	private IPoint3d point;
 	private int size = 5;
-
+	private int tol = 10;
+	
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -84,12 +86,16 @@ public class PointDraw extends Draw {
 	@Override
 	public boolean contains(Point p) {
 		shape = new Polygon();
-			
-			Point pv = new Point((int) Math.abs(point.getX()), (int) Math.abs(point.getY()));
-			shape.addPoint(pv.x, pv.y);	
 		
-			return shape.contains(p);
-		}
+		Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(point);
+	
+		shape.addPoint(pv.x + tol, pv.y + tol);
+		shape.addPoint(pv.x + tol, pv.y - tol);
+		shape.addPoint(pv.x - tol, pv.y - tol);
+		shape.addPoint(pv.x - tol, pv.y + tol);
+		
+		return shape.contains(p);
+	}
 	
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {

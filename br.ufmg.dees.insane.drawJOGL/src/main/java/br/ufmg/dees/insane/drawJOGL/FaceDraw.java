@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.drawJOGL;
 
 import java.awt.Color;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.LinkedList;
@@ -44,6 +45,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class FaceDraw extends Draw {
 
+	private Polygon shape;
 	private LinkedList<Vertex> verticesList;
 	private Color color = new Color(0, 255, 0);
 	
@@ -76,6 +78,19 @@ public class FaceDraw extends Draw {
 		gl.glFlush();
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean contains(Point p) {
+		shape = new Polygon();
+		
+		for (int i = 0; i < verticesList.size(); i++) {
+			Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint((verticesList.get(i)).getCoords());
+			shape.addPoint(pv.x, pv.y);	
+		} 
+	
+		return shape.contains(p);
+	}
+	
 	/**
 	 * Returns the draw bounds in device units.
 	 * @return the draw bounds
