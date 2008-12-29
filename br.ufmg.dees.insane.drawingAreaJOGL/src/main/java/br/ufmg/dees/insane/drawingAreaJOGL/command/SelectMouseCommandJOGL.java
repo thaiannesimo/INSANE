@@ -60,6 +60,7 @@ public class SelectMouseCommandJOGL implements Command {
 			System.out.println(obe.toString());
 		}
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(intFrame));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
 	}
 	
 	/** Impossible to undo - not implemented. */
