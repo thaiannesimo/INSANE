@@ -39,7 +39,6 @@ public class EulerOperatorMF {
 	private Face face;
 	private Loop loop;
 	private String message;
-//	private List<HalfEdge> auxHE;
 			
 	/**
 	 * This class constructor.
@@ -57,25 +56,27 @@ public class EulerOperatorMF {
 	public void addFace(LinkedList<HalfEdge> heList) {
 		boolean control = true;
 		message = null;
-		
-		loop = new Loop("");
-		this.loop.setHalfEdgeList(heList);
 
-//		for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-//			Face auxFace = dataStructure.getPlanarSubdivision().getFaceList().get(i);
-//			for (int ii = 0; ii < auxFace.getLoopList().size(); ii++) {
-//				Loop auxLoop = auxFace.getLoopList().get(ii);
-//				if (auxLoop == this.loop) {
-//					control = false;
+		this.loop = new Loop("");
+		this.loop.setHalfEdgeList(heList);
+		
+//		if (dataStructure.getVerticesList().size() != 1) {
+//			for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+//				Face auxFace = dataStructure.getFacesList().get(i);
+//				for (int ii = 0; ii < auxFace.getLoopList().size(); ii++) {
+//					Loop auxLoop = auxFace.getLoopList().get(ii);
+//					if (auxLoop.getHalfEdgeList() == heList) {
+//						control = false;
+//					}
 //				}
-//			}
+//			}	
 //		}
 		
 		if (control) {
 			int num = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.face = new Face((num + 1) + "", loop);
 			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
-			this.dataStructure.getPlanarSubdivision().getFaceList().get(num).getLoopList().add(loop);
+			this.dataStructure.getPlanarSubdivision().getFaceList().getLast().getLoopList().add(loop);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);	
 		} else {

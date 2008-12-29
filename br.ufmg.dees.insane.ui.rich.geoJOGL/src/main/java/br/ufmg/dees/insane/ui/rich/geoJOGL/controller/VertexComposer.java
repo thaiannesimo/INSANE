@@ -58,7 +58,6 @@ public class VertexComposer implements Composable {
 	private GeoJOGLView 			view;
 	private DrawingAreaJOGL 		da;
 	private VertexVisualizable 		vertexVisualizable;
-//	private ArrayList<Draw>			pointsDrawList;
 	private ArrayList<PointDraw> 	vertexList;
 	private LinkedList<Vertex> 		vList;
 	private GLUT 					glut = new GLUT();
@@ -114,39 +113,26 @@ public class VertexComposer implements Composable {
 			
 			for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw draw = vertexList.get(i);
-				if (((PointDraw) draw).contains(p)) {
+				if (draw.contains(p)) {
 					((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				}
 			}	
 		da.recompose();
 		}
-		
-//		ArrayList<Object> selections = this.view.getController().getSelection();
-//
-//		ListIterator<Draw> pts = pointsDrawList.listIterator();
-//		while (pts.hasNext()) {
-//			Draw draw = pts.next();
-//			if (draw.contains(p)) {
-//				if (draw.isSelected()) {
-//					draw.setSelected(false);
-//					int index = selections.indexOf(draw.getRepresents());
-//					selections.remove(index);
-//					return;
-//				} else {
-//					draw.setSelected(true);
-//					selections.add(draw.getRepresents());
-//					return;
-//				}
-//			}
-//		}
 	}
 
 	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void selectAll() {
-		// TODO Auto-generated method stub
-		
+		if (vertexVisualizable.isSelectable()) {
+			
+			for (int i = 0; i < vertexList.size(); i++) {
+			PointDraw draw = vertexList.get(i);
+				((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedVerticesList().add((Vertex) draw.getRepresents());
+			}	
+		da.recompose();
+		}
 	}
 
 	// ****************************************************************************
@@ -236,8 +222,8 @@ public class VertexComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		// TODO Auto-generated method stub
-		
+		((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedVerticesList().clear();
+		da.recompose();
 	}
 	
 	// ****************************************************************************

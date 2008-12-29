@@ -147,6 +147,7 @@ public class DrawCircleMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setRepainting(false);
 			da.setShape(null);
+			da.setClickedCommand(new DrawCircleMouseCommand(intFrame));
 		}
 		
 	}

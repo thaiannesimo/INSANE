@@ -159,6 +159,7 @@ public class DrawArcMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setRepainting(false);
 			da.setShape(null);
+			da.setClickedCommand(new DrawArcMouseCommand(intFrame));
 		}
 		
 	}

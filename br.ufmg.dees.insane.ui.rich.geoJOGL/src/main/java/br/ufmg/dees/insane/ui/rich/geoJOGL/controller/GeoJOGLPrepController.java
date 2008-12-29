@@ -52,9 +52,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
-import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * The geometric controller for the Data Structure.
@@ -75,8 +73,8 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
 	private ArrayList<Composable> composers = this.getComposers();
     private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
-    private ArrayList<Curve> selectedEdgesList = new ArrayList<Curve>();
-    private ArrayList<IPolygon> selectedFacesList = new ArrayList<IPolygon>();
+    private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
+    private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
 	
 	// ****************************************************************************
 	
@@ -673,14 +671,14 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	/**
 	 * @return the list of selected edges
 	 */
-	public ArrayList<Curve> getSelectedEdgesList() {
+	public ArrayList<Edge> getSelectedEdgesList() {
 		return selectedEdgesList;
 	}
 
 	/**
 	 * @param selectedEdgesList the list of selected edges to set
 	 */
-	public void setSelectedEdgesList(ArrayList<Curve> selectedEdgesList) {
+	public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
 		this.selectedEdgesList = selectedEdgesList;
 	}
 
@@ -689,14 +687,14 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	/**
 	 * @return the list of selected faces
 	 */
-	public ArrayList<IPolygon> getSelectedFacesList() {
+	public ArrayList<Face> getSelectedFacesList() {
 		return selectedFacesList;
 	}
 
 	/**
 	 * @param selectedFacesList the list of selected faces to set
 	 */
-	public void setSelectedFacesList(ArrayList<IPolygon> selectedFacesList) {
+	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
 		this.selectedFacesList = selectedFacesList;
 	}
 

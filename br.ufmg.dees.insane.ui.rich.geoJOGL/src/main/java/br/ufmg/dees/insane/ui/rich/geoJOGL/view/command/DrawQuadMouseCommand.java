@@ -155,6 +155,7 @@ public class DrawQuadMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setRepainting(false);
 			da.setShape(null);
+			da.setClickedCommand(new DrawQuadMouseCommand(intFrame));
 		}
 		
 	}

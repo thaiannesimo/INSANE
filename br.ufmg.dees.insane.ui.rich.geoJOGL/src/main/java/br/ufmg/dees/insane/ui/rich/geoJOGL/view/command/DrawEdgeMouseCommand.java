@@ -144,6 +144,7 @@ public class DrawEdgeMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setRepainting(false);
 			da.setShape(null);
+			da.setClickedCommand(new DrawEdgeMouseCommand(intFrame));
 		}
 		
 	}

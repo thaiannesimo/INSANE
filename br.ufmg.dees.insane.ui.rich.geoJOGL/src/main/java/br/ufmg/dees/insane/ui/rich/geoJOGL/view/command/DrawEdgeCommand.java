@@ -25,9 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
-import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
@@ -70,7 +70,7 @@ public class DrawEdgeCommand implements Command {
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawEdgeMouseCommand(intFrame));
 		}
 
-		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommand(intFrame));
+		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setCursor();
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());

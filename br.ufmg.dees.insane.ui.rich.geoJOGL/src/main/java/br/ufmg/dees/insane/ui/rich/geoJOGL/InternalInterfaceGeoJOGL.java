@@ -46,11 +46,13 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawArcCommand;
@@ -72,7 +74,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetMoveMouseCommand;
 public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	private static final long serialVersionUID = 1L;
-	private IView view = new GeoJOGLView(this);
+	private IViewJOGL view = new GeoJOGLView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	private GLJPanel drawArea = new GLJPanel();
@@ -95,7 +97,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 	
 	//select
-	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private Command selectMouseCommand = new SelectMouseCommandJOGL(this);
 	
 	//draw vertex
@@ -161,10 +163,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-
+		
 		((IViewJOGL) this.view).getControllerJOGL().init();
 		(((IViewJOGL) this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
-
+		
 	}
 
 	/** {@inheritDoc} */

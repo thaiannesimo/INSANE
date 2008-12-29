@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -34,9 +35,11 @@ import java.util.List;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -44,7 +47,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -59,13 +61,13 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class FacesComposer implements Composable {
 
-	
-	private ArrayList<FaceDraw> facesList;
-	private PolygonVisualizable polygonVisualizable;
-	private HalfEdgeDataStructure dataStructure;
-	private GeoJOGLView view;
-//	private GLUT glut = new GLUT();
-	private LinkedList<Face> fList;
+	private HalfEdgeDataStructure 	dataStructure;
+	private DrawingAreaJOGL			da;
+	private GeoJOGLView 			view;
+	private FaceVisualizable 		faceVisualizable;
+	private ArrayList<FaceDraw> 	facesList;
+	private LinkedList<Face> 		fList;
+//	private GLUT 					glut = new GLUT();
 	
 	/**
 	 * @param view the view
@@ -73,7 +75,8 @@ public class FacesComposer implements Composable {
 	 */
 	public FacesComposer(GeoJOGLView view, HalfEdgeDataStructure dataStructure) {
 		this.view = view;
-		this.polygonVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getPolygonVisualizable();
+		this.faceVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getFaceVisualizable();
+		this.da = (DrawingAreaJOGL) ((GeoJOGLView) this.view).getDrawingAreaJOGL();
 		this.dataStructure = dataStructure;
 	}
 	
@@ -119,8 +122,8 @@ public class FacesComposer implements Composable {
 								Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
 								vList.add(vertex);
 							}
-							//Vertex vertex2 = new Vertex("", auxCurve.getEnd());
-							//vList.add(vertex2);
+							Vertex vertex2 = new Vertex("", auxCurve.getEnd());
+							vList.add(vertex2);
 						
 						// composes a face with a quadratic curve
 						} else if (shapeCurve instanceof QuadraticCurve) {
@@ -151,12 +154,13 @@ public class FacesComposer implements Composable {
 							vList.add(vertex2);
 							
 						} // end of "if / else if"
+
 					} // end of "for iii"
 					
-					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
-					facesList.add(fD);
-					
 				} // end of "for ii"
+				
+				FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
+				facesList.add(fD);
 				
 			} // end of "for i"
 			
@@ -169,20 +173,24 @@ public class FacesComposer implements Composable {
 		return false;
 	}
 
-	
-
 	/** {@inheritDoc} */
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	
-
 	/** {@inheritDoc} */
-	public void select(Point arg0) {
-		// TODO Auto-generated method stub
-		
+	public void select(Point p) {
+		if (faceVisualizable.isSelectable()) {
+			
+			for (int i = 0; i < facesList.size(); i++) {
+			FaceDraw draw = facesList.get(i);
+				if (draw.contains(p)) {
+					((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedFacesList().add((Face) draw.getRepresents());
+				}
+			}	
+		da.recompose();
+		}
 	}
 
 	/** {@inheritDoc} */
@@ -197,6 +205,15 @@ public class FacesComposer implements Composable {
 		
 		for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw fD = facesList.get(i);
+			Face f = (Face) fD.getRepresents();
+			
+			if (((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
+				fD.setSelected(true);
+				fD.setColor(Color.ORANGE);
+			} else {
+				fD.setColor(faceVisualizable.getColor());
+			}
+			
 			fD.draw(gl);
 //			gl.glRasterPos3f((float) 0, (float) 0,	(float) 0);
 //			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
@@ -222,7 +239,7 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return polygonVisualizable;
+		return faceVisualizable;
 	}
 
 	/** {@inheritDoc} */

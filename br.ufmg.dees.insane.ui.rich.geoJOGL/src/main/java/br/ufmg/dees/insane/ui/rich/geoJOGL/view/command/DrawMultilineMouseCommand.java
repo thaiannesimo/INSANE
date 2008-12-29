@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
 import java.util.ArrayList;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -55,6 +53,8 @@ public class DrawMultilineMouseCommand implements Command {
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private IPoint3d 					point;
+	private Vertex 						start;
+	private Vertex	 					end;
 	private int							clicks = 0;
 	private ArrayList<Edge> 			eList = new ArrayList<Edge>();
 
@@ -72,7 +72,7 @@ public class DrawMultilineMouseCommand implements Command {
 	}
 
 // *************************************************************************************************************************************
-
+	
 	/**
 	 * The execute method.<br>
 	 * It adds points using the mouse to enter its coords.
@@ -81,8 +81,10 @@ public class DrawMultilineMouseCommand implements Command {
 		clicks++;
 
 		da.repaint();
-		this.makeVertex();
+		getVertex();	
+		countClicks();
 		
+		if ((start != null) && (end != null)) { }
 	}
 
 // *************************************************************************************************************************************
@@ -91,15 +93,15 @@ public class DrawMultilineMouseCommand implements Command {
 	 * Gets a point of the view and verify if it's a vertex.
 	 * If it's not, makes a new vertex with the points coordinates.
 	 */
-	private void makeVertex() {
+	private void getVertex() {
 		point = da.getWorldPoint();
 		
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 			opMVFS.addVertex(point);
 			controller.setDataStructure(dataStructure);
-			controller.getVertexComposer().setDataStructure(dataStructure);
-			controller.getVertexComposer().compose();
+			controller.setDataStructure(dataStructure);
+			controller.compose();
 			da.recompose();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -119,8 +121,40 @@ public class DrawMultilineMouseCommand implements Command {
 			}
 		}
 		
-		if (clicks > 1) {
-			makeEdges();
+		if (clicks >= 4) {
+			makeEdges();	
+		}
+		
+	}
+	
+// *************************************************************************************************************************************
+	
+	/**
+	 * Decides what to do, depending on the number of clicks.
+	 */
+	private void countClicks() {
+
+		if (clicks == 2) {
+			start = dataStructure.getVertex(point);
+    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+			pl.setInitialPoint(start.getCoords());
+			da.setMovedCommand(pl);
+			da.setRepainting(true);
+		}
+		
+		if (clicks == 3) {
+			da.setMovedCommand(null);
+			da.setRepainting(false);
+			da.setShape(null);
+		}
+		
+		if (clicks >= 4) {
+			start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
+			end = dataStructure.getVertex(point);
+			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+			pl.setInitialPoint(start.getCoords());
+			da.setMovedCommand(pl);
+			da.setRepainting(true);
 		}
 		
 	}
@@ -150,7 +184,7 @@ public class DrawMultilineMouseCommand implements Command {
 				controller.getVertexComposer().compose();
 				da.recompose();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
 		}
 	}

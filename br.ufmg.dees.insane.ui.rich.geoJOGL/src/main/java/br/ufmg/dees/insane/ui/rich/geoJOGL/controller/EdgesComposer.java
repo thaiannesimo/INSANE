@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -33,14 +34,15 @@ import java.util.LinkedList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -57,12 +59,13 @@ import com.sun.opengl.util.GLUT;
  */
 public class EdgesComposer implements Composable {
 
-	private ArrayList<LineDraw> edgesList;
-	private PolygonVisualizable polygonVisualizable;
-	private HalfEdgeDataStructure dataStructure;
-	private GeoJOGLView view;
-	private GLUT glut = new GLUT();
-	private LinkedList<Edge> eList;
+	private HalfEdgeDataStructure 	dataStructure;
+	private DrawingAreaJOGL 		da;
+	private GeoJOGLView 			view;
+	private EdgeVisualizable 		edgeVisualizable;
+	private ArrayList<LineDraw> 	edgesList;
+	private LinkedList<Edge> 		eList;
+	private GLUT 					glut = new GLUT();
 
 	/**
 	 * @param view the view
@@ -70,7 +73,8 @@ public class EdgesComposer implements Composable {
 	 */
 	public EdgesComposer(GeoJOGLView view, HalfEdgeDataStructure dataStructure) {
 		this.view = view;
-		this.polygonVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getPolygonVisualizable();
+		this.edgeVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getEdgeVisualizable();
+		this.da = (DrawingAreaJOGL) ((GeoJOGLView) this.view).getDrawingAreaJOGL();
 		this.dataStructure = dataStructure;
 	}
 
@@ -169,15 +173,30 @@ public class EdgesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	public void select(Point arg0) {
-		// TODO Auto-generated method stub
+	public void select(Point p) {
+		if (edgeVisualizable.isSelectable()) {
 
+			for (int i = 0; i < edgesList.size(); i++) {
+			LineDraw draw = edgesList.get(i);
+			
+				if (draw.contains(p)) {
+					((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedEdgesList().add((Edge) draw.getRepresents());
+				} // end of "if"
+			} // end of "for"
+		da.recompose();
+		} //end of "if"
 	}
 
 	/** {@inheritDoc} */
 	public void selectAll() {
-		// TODO Auto-generated method stub
-
+		if (edgeVisualizable.isSelectable()) {
+		
+			for (int i = 0; i < edgesList.size(); i++) {
+				LineDraw draw = edgesList.get(i);
+				((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedEdgesList().add((Edge) draw.getRepresents());
+			} //end of "for"
+		da.recompose();
+		} //end of "if"
 	}
 
 	/** {@inheritDoc} */
@@ -186,39 +205,43 @@ public class EdgesComposer implements Composable {
 
 		for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw lD = edgesList.get(i);
+			Edge edge = (Edge) lD.getRepresents();
+				
+			if (((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedEdgesList().contains(edge)) {
+				lD.setSelected(true);
+				lD.setColor(Color.YELLOW);
+			} else {
+				lD.setColor(edgeVisualizable.getColor());
+			}
+			
 			lD.draw(gl);
 			
-			if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() == null) {
+			Curve curve = edge.getShapeCurve();
+			
+			if (curve == null) {
 				gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
 						(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
 						(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.5));
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());	
-			} else if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() instanceof Arc) {
-				int size = ((Arc) ((Edge) edgesList.get(i).getRepresents()).getShapeCurve()).getNParts();
-				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
-						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
-						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
-			} else if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() instanceof QuadraticCurve) {
-				int size = 50;
-				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
-						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
-						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
-			} else if (((Edge) edgesList.get(i).getRepresents()).getShapeCurve() instanceof CubicCurve) {
-				int size = 25;
-				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
-						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
-						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
 			} else {
-				int size = 50;
-				gl.glRasterPos3f((float) (((edgesList.get(size).getPi().getX() + edgesList.get(size).getPf().getX()) / 2) + 0.5),
-						(float) (((edgesList.get(size).getPi().getY() + edgesList.get(size).getPf().getY()) / 2) + 0.5),
-						(float) (((edgesList.get(size).getPi().getZ() + edgesList.get(size).getPf().getZ()) / 2) + 0.5));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size).getRepresents()).getId());
+				int size = 0;
+				
+				if (curve instanceof QuadraticCurve) {
+					size = ((QuadraticCurve) ((Edge) edgesList.get(i).getRepresents()).getShapeCurve()).getNParts();	
+				} else if (curve instanceof CubicCurve) {
+					size = ((CubicCurve) ((Edge) edgesList.get(i).getRepresents()).getShapeCurve()).getNParts();	
+				} else if (curve instanceof Circle) {
+					size = 70;
+				} else if (curve instanceof Arc) {
+					size = 26;
+				}
+				
+				gl.glRasterPos3f((float) (((edgesList.get(size / 2).getPi().getX() + edgesList.get(size / 2).getPf().getX()) / 2) + 0.5),
+						(float) (((edgesList.get(size / 2).getPi().getY() + edgesList.get(size / 2).getPf().getY()) / 2) + 0.5),
+						(float) (((edgesList.get(size / 2).getPi().getZ() + edgesList.get(size / 2).getPf().getZ()) / 2) + 0.5));
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size / 2).getRepresents()).getId());
 			}
-			
+				
 		}
 	}
 
@@ -241,7 +264,7 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return polygonVisualizable;
+		return edgeVisualizable;
 	}
 
 	/** {@inheritDoc} */
@@ -265,8 +288,8 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		// TODO Auto-generated method stub
-		
+		((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedEdgesList().clear();
+		da.recompose();
 	}
 
 }
