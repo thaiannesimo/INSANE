@@ -35,6 +35,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -46,13 +47,17 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
@@ -85,6 +90,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
 	private Material mat;
+	
 
 	/**
 	 * The Constructor method for this class.
@@ -209,15 +215,14 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				double dz = 1.0;
 
 				ArrayList<MaterialPoint> materialPointList = new ArrayList<MaterialPoint>();
-				ArrayList<IPolygon> polyList = new ArrayList<IPolygon>();
 				
-				// EulerOperator => make vertex
-				EulerOperatorMV mv = new EulerOperatorMV(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
+				int label = 0;	
 				
 				for (int i = 0; i < divX; i++) {
 					for (int j = 0; j < divY; j++) {
-
+						++label;
 						MaterialPoint matPointP = new MaterialPoint();
+						matPointP.setLabel("" + label);
 						IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
 						matPointP.setPoint(p);
 						matPointP.setVolume(dx, dy, dz);
@@ -229,35 +234,51 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 					}
 				}
 				
-//				for (int k = 0; k <= divX; k++) {
-//					for (int l = 0; l <= divY; l++) {
-//							// 1 polygon for each material point
-//							ArrayList<IPoint3d> mPPointsList = new ArrayList<IPoint3d>();
-//							IPoint3d p1 = new IPoint3d(minX + i * dx, minY + j * dy, 0.0);
-//							IPoint3d p2 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, 0.0);
-//							IPoint3d p3 = new IPoint3d(minX + i * dx, minY + (j + 2) * dy, 0.0);
-//							IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 3) * dy, 0.0);
-//													
-//							mv.addVertex(p1);
-//							mv.addVertex(p2);
-//							mv.addVertex(p3);
-//							mv.addVertex(p4);
-//							
-//
-//							IPolygon pD = new IPolygon(mPPointsList);
-//							polyList.add(pD);
-//							pD.setLabel("" + (materialPointList.size() - 1));	
-//						
-//					}
-//				}
-									
-
-							
-							
-
+				HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+				
+				// EulerOperator => make vertex
+				EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
+								
+				for (int k = 0; k <= divX; k++) {
+					for (int l = 0; l <= divY; l++) {
+							IPoint3d p = new IPoint3d(minX + k * dx, minY + l * dy, 0.0);
+							mv.addVertex(p);
+					}
+				}
+				
+				// EulerOperator => make face
+				EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
+													
+				for (int x = 1; x <= divX; x++) {
+					for (int y = 1; y <= divY; y++) {
+						LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 						
-					
-					
+						verticesList.add(dataStructure.getVertex("" + (y + (divY + 1) * (x - 1))));
+						verticesList.add(dataStructure.getVertex("" + (y + (divY + 1) * x)));
+						verticesList.add(dataStructure.getVertex("" + (y + 1 + (divY + 1) * (x - 1))));
+						verticesList.add(dataStructure.getVertex("" + (y + 1 + (divY + 1) * x)));						
+						
+						mf.addFaceByVertices(verticesList);
+					}
+				}
+				
+				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
+				dCS.getDg().setMaterialPoints(materialPointList);
+				dCS.setDiscreteDataStructure(dataStructure);
+				InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
+				System.out.println(" I Discretize!");
+				
+				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
+				discreteIntFrame.setModel(dCS);
+				((DiscreteCrossSectionViewState) ((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL()).getDiscretizationVisualizable().getColorBodyList().put(mat.getLabel(), new Color(255, 0, 0));
+				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+				((IViewJOGL) discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();
+ 				
+				close();
+				
+				intFrame.getOwner().addInternalFrame(discreteIntFrame);
+				
+//old discretization...
 //					for (int i = 0; i < divX; i++) {
 //						for (int j = 0; j < divY; j++) {
 //
@@ -290,24 +311,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 //							}
 //						}
 				
-
-				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
-				dCS.getDg().setMaterialPoints(materialPointList);
-				//dCS.setPolyList(polyList);
-
-				System.out.println(" I Discretize!");
-
-				InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
-				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
-				discreteIntFrame.setModel(dCS);
-				((DiscreteCrossSectionViewState) ((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL()).getDiscretizationVisualizable().getColorBodyList().put(mat.getLabel(), new Color(255, 0, 0));
-				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-				((IViewJOGL) discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();
- 
 				
-				close();
-				
-				intFrame.getOwner().addInternalFrame(discreteIntFrame);
 			}
 		});
 

@@ -38,17 +38,24 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
+ * This class is extended by every draw that represents a cross section. 
  * @author Debora Cordeiro
  * @since 2008
  */
+
 public class CrossSectionDraw extends Draw {
 	
 	private Color colorL = new Color(255, 255, 0);
 	private Color colorB = new Color(255, 0, 0);
 	private Color colorSelected = new Color(255, 255, 255);
-	private ArrayList<IPoint3d> pointsList;
-	private LinkedList<Vertex> verticesList;
+	private ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	
+	/**
+	 * This method obtains a list of points from a vertices list.
+	 * @param verticesList the vertices list.
+	 * @return pointsList the points list.
+	 */
 	public ArrayList<IPoint3d> composePointsList(LinkedList<Vertex> verticesList){
 		this.verticesList = verticesList;
 		for (int i = 0; i < verticesList.size(); i++) {

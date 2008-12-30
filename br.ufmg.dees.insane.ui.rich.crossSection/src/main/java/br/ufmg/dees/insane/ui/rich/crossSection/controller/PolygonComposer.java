@@ -65,7 +65,6 @@ public class PolygonComposer implements Composable {
 
 	public void compose() {
 		polyList = new ArrayList<PolygonDraw>();
-		//ArrayList<IPoint3d> pList = crossSection.getPointList();
 		LinkedList<Vertex> vList = crossSection.getDataStructure().getPlanarSubdivision().getVertexList();
 		PolygonDraw pD = new PolygonDraw(vList, crossSection);
 		polyList.add(pD);

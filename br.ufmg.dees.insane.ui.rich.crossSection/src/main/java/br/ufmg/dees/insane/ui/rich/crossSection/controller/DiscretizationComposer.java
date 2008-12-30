@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -33,16 +32,17 @@ import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.PolygonDraw;
+import br.ufmg.dees.insane.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 import com.sun.opengl.util.GLUT;
 
@@ -53,7 +53,8 @@ import com.sun.opengl.util.GLUT;
 public class DiscretizationComposer implements Composable {
 	
 
-	private ArrayList<PolygonDraw> polyList;
+	private ArrayList<FaceDraw> faceList;
+	private ArrayList<LineDraw> lineList;
 	private DiscretizationVisualizable discretizationVisualizable;
 	private DiscreteCrossSectionModel discreteCrossSection;
 	private DrawingAreaJOGL da;
@@ -72,15 +73,24 @@ public class DiscretizationComposer implements Composable {
 		this.da = view.getDrawingAreaJOGL();
 	}
 
-//	public void compose() {
-//		polyList = new ArrayList<PolygonDraw>();
-//		for (int i = 0; i < discreteCrossSection.getPolyList().size(); i++) {
-//			ArrayList<IPoint3d> pList = discreteCrossSection.getPolyList().get(i).getPointsList();
-//			PolygonDraw pD = new PolygonDraw(pList, view);
-//			pD.setRepresents(discreteCrossSection.getPolyList().get(i));
-//			polyList.add(pD);
-//		}
-//	}
+	public void compose() {
+		HalfEdgeDataStructure dataStructure = discreteCrossSection.getDiscreteDataStructure();
+		faceList = new ArrayList<FaceDraw>();
+		
+		for (int i = 1; i <= dataStructure.getNumberOfFaces(); i++) {
+			FaceDraw fD = new FaceDraw(dataStructure.getVerticesFace(dataStructure.getFace("" + i)), view, discreteCrossSection.getDg().getMaterialPoint("" + i));
+			faceList.add(fD);
+		}
+		
+		lineList = new ArrayList<LineDraw>();
+		
+		for (int j = 1; j <= dataStructure.getNumberOfEdge(); j++) {
+			LineDraw lD = new LineDraw(dataStructure.getEdge("" + j).getVStart().getCoords(), dataStructure.getEdge("" + j).getVEnd().getCoords());
+			lineList.add(lD);
+		}
+		
+		
+	}
 
 	public boolean contains(IPoint3d p3d) {
 		// TODO Auto-generated method stub
@@ -94,32 +104,34 @@ public class DiscretizationComposer implements Composable {
 						
 		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
 		
-		for (int l = 0; l < polyList.size(); l++) {
-			PolygonDraw pD = polyList.get(l);
-			IPolygon ipol = (IPolygon) pD.getRepresents();
-			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedPolygonList().contains(ipol)) {
-				pD.setColorB(discretizationVisualizable.getColorSelectionB());
-				pD.setColorL(discretizationVisualizable.getColorSelectionL());
-				pD.draw(gl);	
+		for (int l = 0; l < faceList.size(); l++) {
+			FaceDraw fD = faceList.get(l);
+			MaterialPoint matP = (MaterialPoint) fD.getRepresents();
+			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedMatPList().contains(matP)) {
+				fD.setColor(discretizationVisualizable.getColorSelectionB());
+				fD.draw(gl);	
 			} else {
 				if (matPointList.get(l).getMaterial() != null) {
-					pD.setColorB(discretizationVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
-					pD.setColorL(discretizationVisualizable.getColorLine());
-					pD.draw(gl);
+					fD.setColor(discretizationVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
+					fD.draw(gl);
 				} else {
-					pD.setColorB(Color.RED);
-					pD.setColorL(discretizationVisualizable.getColorLine());
-					pD.draw(gl);
+					fD.setColor(discretizationVisualizable.getColorBodyList().get("LinearElasticIsotropic"));
+					fD.draw(gl);
 				}		
 			}	
 				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
 				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
 						
-				if (pD.contains(p)) {
+				if (fD.contains(p)) {
 					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + l);	
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + l + 1);	
 				
 				}
+		}
+		
+		for (int i = 0; i < lineList.size(); i++) {
+			LineDraw lD = lineList.get(i);
+			lD.setColor(discretizationVisualizable.getColorLine());		
 		}
 			
 	}
@@ -140,20 +152,17 @@ public class DiscretizationComposer implements Composable {
 	public void select(Point p) {
 		if (discretizationVisualizable.isSelectable()) {
 		
-			for (int i = 0; i < polyList.size(); i++) {
-			PolygonDraw draw = polyList.get(i);
+			for (int i = 0; i < faceList.size(); i++) {
+			FaceDraw draw = faceList.get(i);
 				if (draw.contains(p)) {
-					((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedPolygonList().add((IPolygon) draw.getRepresents());
+					((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedMatPList().add((MaterialPoint) draw.getRepresents());
 				}
 			}	
 		da.display();
 		} 
-		
-
+	
 	}
 	
-
-
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
@@ -175,20 +184,18 @@ public class DiscretizationComposer implements Composable {
 	}
 
 	/**
-	 * @return the polyList
+	 * @return the faceList
 	 */
-	public ArrayList<PolygonDraw> getPolyList() {
-		return polyList;
+	public ArrayList<FaceDraw> getFaceList() {
+		return faceList;
 	}
 
 	/**
-	 * @param polyList the polyList to set
+	 * @param faceList the faceList to set
 	 */
-	public void setPolyList(ArrayList<PolygonDraw> polyList) {
-		this.polyList = polyList;
+	public void setFaceList(ArrayList<FaceDraw> faceList) {
+		this.faceList = faceList;
 	}
-
-
 
 	/**
 	 * @return the discretizationVisualizable
@@ -223,9 +230,6 @@ public class DiscretizationComposer implements Composable {
 		
 	}
 
-	public void compose() {
-		// TODO Auto-generated method stub
-		
-	}
+	
 
 }

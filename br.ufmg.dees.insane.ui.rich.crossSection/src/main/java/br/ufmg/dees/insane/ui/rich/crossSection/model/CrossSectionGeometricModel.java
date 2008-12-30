@@ -67,10 +67,10 @@ public abstract class CrossSectionGeometricModel {
 	public void createEdges(HalfEdgeDataStructure dataStructure){
 	//Creates the edges.
 		EulerOperatorME me = new EulerOperatorME(this.getDataStructure());
-		for (int i = 0; i < (dataStructure.getPlanarSubdivision().getMaxNumOfVertices()); i++) {
+		for (int i = 0; i < (dataStructure.getPlanarSubdivision().getMaxNumOfVertices() - 1); i++) {
 			me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().get(i), dataStructure.getPlanarSubdivision().getVertexList().get(i + 1));
 		}
-		me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getLast());	
+		me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getFirst());	
 	}  
 	
 	public void createsFace(HalfEdgeDataStructure dataStructure){

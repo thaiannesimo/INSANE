@@ -38,6 +38,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
@@ -59,7 +60,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	
 	private MaterialPointComposer materialPointComposer;
 		
-	private ArrayList<IPolygon> selectedPolygonList = new ArrayList<IPolygon>();
+	private ArrayList<MaterialPoint> selectedMatPList = new ArrayList<MaterialPoint>();
 		
 	GLAutoDrawable drawable;
 
@@ -275,17 +276,17 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	}
 
 	/**
-	 * @return the selectedPolygonList
+	 * @return the selectedMatPList
 	 */
-	public ArrayList<IPolygon> getSelectedPolygonList() {
-		return selectedPolygonList;
+	public ArrayList<MaterialPoint> getSelectedMatPList() {
+		return selectedMatPList;
 	}
 
 	/**
-	 * @param selectedPolygonList the selectedPolygonList to set
+	 * @param selectedMatPList the selectedMatPList to set
 	 */
-	public void setSelectedPolygonList(ArrayList<IPolygon> selectedPolygonList) {
-		this.selectedPolygonList = selectedPolygonList;
+	public void setSelectedMatPList(ArrayList<MaterialPoint> selectedMatPList) {
+		this.selectedMatPList = selectedMatPList;
 	}
 
 }

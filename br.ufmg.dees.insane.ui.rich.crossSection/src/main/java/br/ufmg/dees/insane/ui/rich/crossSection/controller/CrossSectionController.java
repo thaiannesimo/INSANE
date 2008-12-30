@@ -206,9 +206,9 @@ public class CrossSectionController extends ControllerJOGL {
 //		gl.glVertex3i(pCX, pCY, 0);
 //		gl.glVertex3i(dCX, pCY, 0);
 //		gl.glVertex3i(dCX, dCY, 0);
-//		gl.glVertex3i(pCX, dCY, 0);
-		
-		gl.glEnd();
+////		gl.glVertex3i(pCX, dCY, 0);
+//		
+//		gl.glEnd();
     
 	}
 

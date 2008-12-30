@@ -70,31 +70,6 @@ public class DiscreteCrossSectionModel {
 
 	}
 	
-//	public void createEdges(HalfEdgeDataStructure dataStructure){
-//		//Creates the edges.
-//			EulerOperatorME me = new EulerOperatorME();
-//			for (int i = 0; i < (dataStructure.getPlanarSubdivision().getMaxNumOfVertices()); i++) {
-//				me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().get(i), dataStructure.getPlanarSubdivision().getVertexList().get(i + 1));
-//			}
-//			me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getLast());	
-//		}  
-//		
-//		public void createsFace(HalfEdgeDataStructure dataStructure){
-//		//Creates an ArrayList from the linkedList;
-//			ArrayList<Edge> edgesList = new ArrayList<Edge>();
-//		
-//			for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-//				Edge edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-//				if (edge.getId() != null) {
-//					edgesList.add(edge);
-//				}			
-//			}	
-//		//Creates the face.
-//			EulerOperatorMF mf = new EulerOperatorMF(this.getDataStructure());
-//			mf.addFace(dataStructure.getHalfEdgesToFace(edgesList));	
-//		}
-	
-	
 	/**
 	 * @param dg the degeneration
 	 */
@@ -114,6 +89,20 @@ public class DiscreteCrossSectionModel {
 	 */
 	public void setDg(Degeneration dg) {
 		this.dg = dg;
+	}
+
+	/**
+	 * @return the discreteDataStructure
+	 */
+	public HalfEdgeDataStructure getDiscreteDataStructure() {
+		return discreteDataStructure;
+	}
+
+	/**
+	 * @param discreteDataStructure the discreteDataStructure to set
+	 */
+	public void setDiscreteDataStructure(HalfEdgeDataStructure discreteDataStructure) {
+		this.discreteDataStructure = discreteDataStructure;
 	}
 	
 }

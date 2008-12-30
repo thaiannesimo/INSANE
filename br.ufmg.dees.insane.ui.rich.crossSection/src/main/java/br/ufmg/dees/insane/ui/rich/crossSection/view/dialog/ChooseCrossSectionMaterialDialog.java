@@ -105,7 +105,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private DiscreteCrossSectionViewState state;
 	private ArrayList<MaterialPoint> materialPointList;
 	private ArrayList<Material>  instanciables;
-	private ArrayList<IPolygon> selectedPolygonsList;
+	private ArrayList<MaterialPoint> selectedMatPList;
 		
 	private String[] pointsLabelList;
 	private String[] selectedPointsLabelList;
@@ -125,7 +125,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		this.materialPointList = intFrame.getModel().getDg().getMaterialPoints();
 		this.instanciables = Material.getInstanciables();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		this.selectedPolygonsList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedPolygonList();
+		this.selectedMatPList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedMatPList();
 							
 		initComponents();
 	}
@@ -362,7 +362,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		Object[] selectedPoints = this.pointsList.getSelectedValues();
 		int size1 = selectedPoints.length;
-		int size2 = selectedPolygonsList.size();
+		int size2 = selectedMatPList.size();
 		
 		if (size1 != 0) {
 			copy();		
@@ -394,11 +394,11 @@ private void copy() {
 }
 
 private void getPickPoints() {
-	 int size = selectedPolygonsList.size();
+	 int size = selectedMatPList.size();
 	 String[] choices = new String[size];
 	 
-	 for (int i = 0; i < (selectedPolygonsList.size()); i++) {
-		 choices[i] = selectedPolygonsList.get(i).getLabel();				 
+	 for (int i = 0; i < (selectedMatPList.size()); i++) {
+		 choices[i] = selectedMatPList.get(i).getLabel();				 
 	 }
 	 
 	 listModel = new InnerListModel();
@@ -423,7 +423,7 @@ private void clearSelectionList() {
 private void clearSelection() {
 	ClearSelectionCommand clear = new ClearSelectionCommand(intFrame);
 	clear.execute();
-	selectedPolygonsList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedPolygonList();
+	selectedMatPList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedMatPList();
 }
 
 /**
