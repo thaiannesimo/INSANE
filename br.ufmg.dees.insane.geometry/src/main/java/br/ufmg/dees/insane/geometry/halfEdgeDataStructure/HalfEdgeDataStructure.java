@@ -39,9 +39,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * This class represents the HalfEdgeDataStructure.
  * 
- * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque.
+ * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque & Belém, Carlos.
  * @since 2006
- * @version 08/11/2007
+ * @version 30/12/2008
  */
 public class HalfEdgeDataStructure implements Serializable {
 
@@ -845,6 +845,105 @@ public class HalfEdgeDataStructure implements Serializable {
 			}
 		}
 		return heList;
+	}
+	
+	/** 
+	 * It puts in order the selected edges (clockwise or counter-clockwise).
+	 * @param edgeList the list of edges 
+	 * @return closedPolygon
+	 */
+	public boolean putEdgesInOrder(ArrayList<Edge> edgeList) {
+		// ----------------------------------------------------------------------
+		// Puts in order the edgeList.
+		
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+		ArrayList<Edge>	edgeSortedList = new ArrayList<Edge>();
+		boolean closedPolygon = false;
+
+		Vertex vLast = edgeList.get(0).getVStart();
+		vertexList.add(vLast);
+
+		int maxLoop = edgeList.size();
+
+		for (int i = 0; i < maxLoop; i++) {
+			for (int j = 0; j < edgeList.size(); j++) {
+				Edge ed = edgeList.get(j);
+
+				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
+					if (ed.getVStart().equals(vLast)) {
+						vLast = ed.getVEnd();
+					} else {
+						vLast = ed.getVStart();
+					}
+					if (!edgeSortedList.contains(ed)) {
+						edgeSortedList.add(ed);
+					}
+					if (!vertexList.contains(vLast)) {
+						vertexList.add(vLast);
+					}
+				}
+			}
+			if (edgeSortedList.size() == edgeList.size()) {
+				maxLoop = i + 1;
+			}
+		}
+
+		// ----------------------------------------------------------------------
+		closedPolygon = false;
+
+		if (edgeSortedList.size() == 2) {
+			// Verifies if the edges form a closed polygon.
+			Edge edFirst = edgeSortedList.get(0);
+			Edge edLast = edgeSortedList.get(1);
+
+			Vertex edFirstVi = edFirst.getVStart();
+			Vertex edFirstVf = edFirst.getVEnd();
+			Vertex edLastVi = edLast.getVStart();
+			Vertex edLastVf = edLast.getVEnd();
+
+			if (((edLastVi.equals(edFirstVf)) && (edLastVf.equals(edFirstVi))) || ((edLastVf.equals(edFirstVf)) && (edLastVi.equals(edFirstVi)))) {
+					closedPolygon = true;
+			} else {
+				closedPolygon = false;
+			}
+
+			// makes the list of vertex
+			if (vertexList.size() < edgeList.size() + 1) {
+				vertexList.add(vertexList.get(0));
+			}
+		}
+		
+		if (edgeSortedList.size() >= 3) {
+			// Verifies if the edges form a closed polygon.
+			Edge edFirst = edgeSortedList.get(0);
+			Edge edLast = edgeSortedList.get(edgeSortedList.size() - 1);
+			Edge edLast2 = edgeSortedList.get(edgeSortedList.size() - 2);
+
+			Vertex edFirstVi = edFirst.getVStart();
+			Vertex edFirstVf = edFirst.getVEnd();
+			Vertex edLastVi = edLast.getVStart();
+			Vertex edLastVf = edLast.getVEnd();
+			Vertex edLast2Vi = edLast2.getVStart();
+			Vertex edLast2Vf = edLast2.getVEnd();
+
+			if ((edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) || (edLastVi.equals(edFirstVf)) || (edLastVf.equals(edFirstVf))) {
+				if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) || (edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf))) {
+					closedPolygon = true;
+				} else {
+					closedPolygon = false;
+				}
+			} else {
+				closedPolygon = false;
+			}
+
+			// makes the list of vertex
+			if (vertexList.size() < edgeList.size() + 1) {
+				vertexList.add(vertexList.get(0));
+			}
+		}
+
+		return closedPolygon;
+		
 	}
 	
 	
