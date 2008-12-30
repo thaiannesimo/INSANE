@@ -475,11 +475,13 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					//vControl1 = null;
 					vControl1ID = fieldVControl1ID.getText().trim();
 					vControl1 = dataStructure.getVertex(vControl1ID);
+					dataStructure.getVertex(vControl1ID).setCtrlVertex(true);
 				}
 				if (existingVControl2RadioButton.isSelected()) {
 					//vControl2 = null;
 					vControl2ID = fieldVControl2ID.getText().trim();
 					vControl2 = dataStructure.getVertex(vControl2ID);
+					dataStructure.getVertex(vControl2ID).setCtrlVertex(true);
 				}
 				if (newVStartRadioButton.isSelected()) {
 					double x = Double.parseDouble(fieldVStartCoordX.getText());
@@ -554,6 +556,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 						}
 					}
 					vControl1 = dataStructure.getVertex(vControl1Coords);
+					dataStructure.getVertex(vControl1Coords).setCtrlVertex(true);
 				}
 				if (newVControl2RadioButton.isSelected()) {
 					double x = Double.parseDouble(fieldVControl2CoordX.getText());
@@ -578,6 +581,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 						}
 					}
 					vControl2 = dataStructure.getVertex(vControl2Coords);
+					dataStructure.getVertex(vControl2Coords).setCtrlVertex(true);
 				}
 
 				create();
@@ -999,6 +1003,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 	 * Closes the polygon as a circular region.
 	 */
 	private void closePoly() {
+		dataStructure.getVertex(vControl1Coords).setCtrlVertex(false);
+		dataStructure.getVertex(vControl2Coords).setCtrlVertex(false);
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(vStart, vControl1);
 		opME.addEdge(vEnd, vControl1);
@@ -1020,6 +1026,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 	 * Makes a face using the circular region.
 	 */
 	private void makeFace() {
+		dataStructure.getVertex(vControl1Coords).setCtrlVertex(false);
+		dataStructure.getVertex(vControl2Coords).setCtrlVertex(false);
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(vStart, vControl1);
 		opME.addEdge(vEnd, vControl1);

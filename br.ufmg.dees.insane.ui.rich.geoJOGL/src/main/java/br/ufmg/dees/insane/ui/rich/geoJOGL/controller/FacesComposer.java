@@ -64,6 +64,7 @@ public class FacesComposer implements Composable {
 	private HalfEdgeDataStructure 	dataStructure;
 	private DrawingAreaJOGL			da;
 	private GeoJOGLView 			view;
+	private GeoJOGLPrepController	controller;
 	private FaceVisualizable 		faceVisualizable;
 	private ArrayList<FaceDraw> 	facesList;
 	private LinkedList<Face> 		fList;
@@ -77,6 +78,7 @@ public class FacesComposer implements Composable {
 		this.view = view;
 		this.faceVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getFaceVisualizable();
 		this.da = (DrawingAreaJOGL) ((GeoJOGLView) this.view).getDrawingAreaJOGL();
+		this.controller = (GeoJOGLPrepController) ((GeoJOGLView) this.view).getControllerJOGL();
 		this.dataStructure = dataStructure;
 	}
 	
@@ -186,7 +188,7 @@ public class FacesComposer implements Composable {
 			for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw draw = facesList.get(i);
 				if (draw.contains(p)) {
-					((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedFacesList().add((Face) draw.getRepresents());
+					controller.getSelectedFacesList().add((Face) draw.getRepresents());
 				}
 			}	
 		da.recompose();
@@ -207,7 +209,7 @@ public class FacesComposer implements Composable {
 			FaceDraw fD = facesList.get(i);
 			Face f = (Face) fD.getRepresents();
 			
-			if (((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
+			if (controller.getSelectedFacesList().contains(f)) {
 				fD.setSelected(true);
 				fD.setColor(Color.ORANGE);
 			} else {
@@ -215,8 +217,13 @@ public class FacesComposer implements Composable {
 			}
 			
 			fD.draw(gl);
-//			gl.glRasterPos3f((float) 0, (float) 0,	(float) 0);
-//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
+
+			if (this.getVisualizable().isLabelOn()) {
+//				gl.glRasterPos3f((float) f.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getX(),
+//						(float) f.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getY(),
+//						(float) f.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ());
+//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
+			}
 		}
 	}
 

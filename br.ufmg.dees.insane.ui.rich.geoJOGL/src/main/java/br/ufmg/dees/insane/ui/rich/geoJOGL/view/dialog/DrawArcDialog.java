@@ -414,6 +414,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vCenterID.trim())) {
 							vCenter = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+							dataStructure.getPlanarSubdivision().getVertexList().get(i).setCtrlVertex(true);
 							vCenterCoords = vCenter.getCoords();
 						}
 					}
@@ -490,6 +491,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 						}
 					}
+					dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
 					vCenter = dataStructure.getVertex(vCenterCoords);
 				}
 
@@ -856,6 +858,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	 * Closes the polygon as a circular region.
 	 */
 	private void closePoly() {
+		dataStructure.getVertex(vCenterCoords).setCtrlVertex(false);
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(vStart, vCenter);
 		opME.addEdge(vEnd, vCenter);
@@ -877,6 +880,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	 * Makes a face using the circular region.
 	 */
 	private void makeFace() {
+		dataStructure.getVertex(vCenterCoords).setCtrlVertex(false);
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(vStart, vCenter);
 		opME.addEdge(vEnd, vCenter);

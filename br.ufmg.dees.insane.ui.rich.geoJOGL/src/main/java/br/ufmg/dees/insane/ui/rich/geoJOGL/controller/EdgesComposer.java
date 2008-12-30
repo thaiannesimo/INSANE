@@ -62,6 +62,7 @@ public class EdgesComposer implements Composable {
 	private HalfEdgeDataStructure 	dataStructure;
 	private DrawingAreaJOGL 		da;
 	private GeoJOGLView 			view;
+	private GeoJOGLPrepController	controller;
 	private EdgeVisualizable 		edgeVisualizable;
 	private ArrayList<LineDraw> 	edgesList;
 	private LinkedList<Edge> 		eList;
@@ -75,6 +76,7 @@ public class EdgesComposer implements Composable {
 		this.view = view;
 		this.edgeVisualizable = ((GeoJOGLViewState) view.getViewStateJOGL()).getEdgeVisualizable();
 		this.da = (DrawingAreaJOGL) ((GeoJOGLView) this.view).getDrawingAreaJOGL();
+		this.controller = (GeoJOGLPrepController) ((GeoJOGLView) this.view).getControllerJOGL();
 		this.dataStructure = dataStructure;
 	}
 
@@ -180,7 +182,7 @@ public class EdgesComposer implements Composable {
 			LineDraw draw = edgesList.get(i);
 			
 				if (draw.contains(p)) {
-					((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedEdgesList().add((Edge) draw.getRepresents());
+					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
 		da.recompose();
@@ -193,7 +195,7 @@ public class EdgesComposer implements Composable {
 		
 			for (int i = 0; i < edgesList.size(); i++) {
 				LineDraw draw = edgesList.get(i);
-				((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedEdgesList().add((Edge) draw.getRepresents());
+				controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
 			} //end of "for"
 		da.recompose();
 		} //end of "if"
@@ -207,7 +209,7 @@ public class EdgesComposer implements Composable {
 			LineDraw lD = edgesList.get(i);
 			Edge edge = (Edge) lD.getRepresents();
 				
-			if (((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedEdgesList().contains(edge)) {
+			if (controller.getSelectedEdgesList().contains(edge)) {
 				lD.setSelected(true);
 				lD.setColor(Color.YELLOW);
 			} else {
@@ -216,32 +218,48 @@ public class EdgesComposer implements Composable {
 			
 			lD.draw(gl);
 			
-			Curve curve = edge.getShapeCurve();
-			
-			if (curve == null) {
-				gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
-						(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
-						(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.5));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());	
-			} else {
-				int size = 0;
+			if (this.getVisualizable().isLabelOn()) {
+				Curve curve = edge.getShapeCurve();
 				
-				if (curve instanceof QuadraticCurve) {
-					size = ((QuadraticCurve) ((Edge) edgesList.get(i).getRepresents()).getShapeCurve()).getNParts();	
-				} else if (curve instanceof CubicCurve) {
-					size = ((CubicCurve) ((Edge) edgesList.get(i).getRepresents()).getShapeCurve()).getNParts();	
+				if (curve == null) {
+					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
+							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
+							(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.5));
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());	
 				} else if (curve instanceof Circle) {
-					size = 70;
+					int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
+					gl.glRasterPos3f((float) (((Circle) curve).getAuxiliarPoints()[pos]).getX(),
+							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY(),
+							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
 				} else if (curve instanceof Arc) {
-					size = 26;
-				}
-				
-				gl.glRasterPos3f((float) (((edgesList.get(size / 2).getPi().getX() + edgesList.get(size / 2).getPf().getX()) / 2) + 0.5),
-						(float) (((edgesList.get(size / 2).getPi().getY() + edgesList.get(size / 2).getPf().getY()) / 2) + 0.5),
-						(float) (((edgesList.get(size / 2).getPi().getZ() + edgesList.get(size / 2).getPf().getZ()) / 2) + 0.5));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(size / 2).getRepresents()).getId());
+					int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
+					gl.glRasterPos3f((float) (((Arc) curve).getAuxiliarPoints()[pos]).getX(),
+							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY(),
+							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+				} else if (curve instanceof QuadraticCurve) {
+					curve.setNParts(100);
+					int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX(),
+							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY(),
+							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+				} else if (curve instanceof CubicCurve) {
+					curve.setNParts(100);
+					int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) (((CubicCurve) curve).getDiscrete()[pos]).getX(),
+							(float) (((CubicCurve) curve).getDiscrete()[pos]).getY(),
+							(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+				} else {
+					gl.glRasterPos3f((float) (((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + 0.5),
+							(float) (((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + 0.5),
+							(float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2) + 0.5));
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+				}	
 			}
-				
+			
 		}
 	}
 
@@ -288,7 +306,7 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		((GeoJOGLPrepController) this.view.getControllerJOGL()).getSelectedEdgesList().clear();
+		controller.getSelectedEdgesList().clear();
 		da.recompose();
 	}
 

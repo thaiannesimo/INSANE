@@ -387,6 +387,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 					vControl = null;
 					vControlID = fieldVControlID.getText().trim();
 					vControl = dataStructure.getVertex(vControlID);
+					dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
 				}
 				if (newVStartRadioButton.isSelected()) {
 					double x = Double.parseDouble(fieldVStartCoordX.getText());
@@ -461,6 +462,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 						}
 					}
 					vControl = dataStructure.getVertex(vControlCoords);
+					dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
 				}
 
 				create();
@@ -793,6 +795,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	 * Closes the polygon as a circular region.
 	 */
 	private void closePoly() {
+		dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(vStart, vControl);
 		opME.addEdge(vEnd, vControl);
@@ -812,6 +815,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	 * Makes a face using the circular region.
 	 */
 	private void makeFace() {
+		dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(vStart, vControl);
 		opME.addEdge(vEnd, vControl);

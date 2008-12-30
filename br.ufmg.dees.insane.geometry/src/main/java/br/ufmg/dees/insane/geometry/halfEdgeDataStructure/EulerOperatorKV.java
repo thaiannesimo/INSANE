@@ -41,7 +41,7 @@ public class EulerOperatorKV {
 	private LinkedList<Face> facesList = new LinkedList<Face>();
 	private Edge edge;
 	private Face face;
-
+	
 	/**
 	 * This class constructor.
 	 * @param dataStructure the half-edge data structure.
@@ -81,4 +81,5 @@ public class EulerOperatorKV {
 			}
 		}
 	}
+
 }

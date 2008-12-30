@@ -80,11 +80,10 @@ public class DrawMultilineMouseCommand implements Command {
 	public void execute() {
 		clicks++;
 
-		da.repaint();
-		getVertex();	
 		countClicks();
+		da.repaint();
+		getVertex();
 		
-		if ((start != null) && (end != null)) { }
 	}
 
 // *************************************************************************************************************************************
@@ -135,6 +134,7 @@ public class DrawMultilineMouseCommand implements Command {
 	private void countClicks() {
 
 		if (clicks == 2) {
+			dataStructure.getVertex(point).setCtrlVertex(false);
 			start = dataStructure.getVertex(point);
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
@@ -149,6 +149,7 @@ public class DrawMultilineMouseCommand implements Command {
 		}
 		
 		if (clicks >= 4) {
+			dataStructure.getVertex(point).setCtrlVertex(false);
 			start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
 			end = dataStructure.getVertex(point);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);

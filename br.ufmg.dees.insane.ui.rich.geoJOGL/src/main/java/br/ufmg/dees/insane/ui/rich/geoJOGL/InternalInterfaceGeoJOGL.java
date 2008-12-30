@@ -46,13 +46,11 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawArcCommand;
@@ -66,6 +64,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ShowIDsCommand;
 
 /**
  * @author Vilela, Carlos Henrique Belém
@@ -92,6 +91,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdButton objectsInfoCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
 	private Command addCmdOI = new ObjectsInfoCommand(this);
 	
+	//show IDs
+	private static CmdButton showIDsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
+	private Command addCmdS = new ShowIDsCommand(this);
+
 	//move mouse
 	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
@@ -313,6 +316,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		selectButton.setCommand(selectMouseCommand);
 		selectButton.removeListeners();
 		selectButton.addActionListener(this);
+		
+		//Show IDs
+		westToolBar.add(showIDsCommand);
+		setDimensionButtons(showIDsCommand);
+		showIDsCommand.setToolTipText("Show IDs");
+		showIDsCommand.setCommand(addCmdS);
+		showIDsCommand.removeListeners();
+		showIDsCommand.addActionListener(this);
 		
 		tbs.add(westToolBar);
 		return tbs;

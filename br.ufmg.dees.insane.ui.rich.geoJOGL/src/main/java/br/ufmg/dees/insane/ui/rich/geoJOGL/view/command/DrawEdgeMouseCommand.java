@@ -76,16 +76,14 @@ public class DrawEdgeMouseCommand implements Command {
 	public void execute() {
 		clicks++;
 
-		da.repaint();
-		getVertex();	
 		countClicks();
 
 		if ((v1 != null) && (v2 != null)) {
 			makeEdge();
-		} else {
-			
 		}
-
+		
+		controller.deSelectAll();
+		
 	}
 
 // *************************************************************************************************************************************
@@ -96,29 +94,37 @@ public class DrawEdgeMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
+		controller.getVertexComposer().select(da.getViewPoint(point));
 		
-		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(point);
-			controller.setDataStructure(dataStructure);
-			controller.getVertexComposer().setDataStructure(dataStructure);
-			controller.getVertexComposer().compose();
-			da.recompose();
-		} else {
-			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-				}	
-			}
+		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(point);
-			if (opMV.getMessage() == null) {
+			point = controller.getSelectedVerticesList().get(0).getCoords();
+			
+		} else {
+			
+			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+				opMVFS.addVertex(point);
 				controller.setDataStructure(dataStructure);
+				controller.getVertexComposer().setDataStructure(dataStructure);
 				controller.getVertexComposer().compose();
-				da.recompose();	
+				da.recompose();
 			} else {
-				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+					}	
+				}
+			
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				if (opMV.getMessage() == null) {
+					controller.setDataStructure(dataStructure);
+					controller.getVertexComposer().compose();
+					da.recompose();	
+				} else {
+					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+				}
 			}
 		}
 		
@@ -132,6 +138,9 @@ public class DrawEdgeMouseCommand implements Command {
 	private void countClicks() {
 
 		if (clicks == 2) {
+			da.repaint();
+			getVertex();
+			dataStructure.getVertex(point).setCtrlVertex(false);
 			v1 = dataStructure.getVertex(point);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(point);
@@ -140,6 +149,9 @@ public class DrawEdgeMouseCommand implements Command {
 		}
 		
 		if (clicks == 4) {
+			da.repaint();
+			getVertex();
+			dataStructure.getVertex(point).setCtrlVertex(false);
 			v2 = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setRepainting(false);

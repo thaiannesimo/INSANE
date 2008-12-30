@@ -115,7 +115,7 @@ public class LineDraw extends Draw {
 		pList.add(pEnd);
 		pList.add(pCen);
 		
-		for (int i = 2; i < 201; i++) {
+		for (int i = 3; i < 51; i++) {
 			Point p1 = new Point(pCen.x - ((pIni.x + pEnd.x)/i), pCen.y - ((pIni.y + pEnd.y)/i));
 			Point p2 = new Point(pCen.x + ((pIni.x + pEnd.x)/i), pCen.y + ((pIni.y + pEnd.y)/i));
 			pList.add(p1);

@@ -42,6 +42,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
@@ -52,6 +53,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
 /**
  * A dialog to list the number of vertices, edges and faces in the planar subdivision. <br>
@@ -89,6 +91,8 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 	private InternalInterfaceGeoJOGL intFrame;
 	private HalfEdgeDataStructure dataStructure;
+	private GeoJOGLPrepController controller;
+	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
 
 	/**
@@ -100,9 +104,10 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
-		// intFrame.getOwner().getLocale());
+		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = (DrawingAreaJOGL) ((GeoJOGLView) (IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -168,16 +173,19 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					} 
 				}
 
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				if (vertex != null) {
+					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
+					
+					controller.setDataStructure(dataStructure);
+					controller.getFacesComposer().setDataStructure(dataStructure);
+					controller.getEdgesComposer().setDataStructure(dataStructure);
+					controller.getVertexComposer().setDataStructure(dataStructure);
+					controller.getFacesComposer().compose();
+					controller.getEdgesComposer().compose();
+					controller.getVertexComposer().compose();
+					da.recompose();
+				}
 				
 				vertex = null;
 				
@@ -227,16 +235,19 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					} 
 				}
 
-				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-				opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				if (edge != null) {
+					EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+					opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
+					
+					controller.setDataStructure(dataStructure);
+					controller.getFacesComposer().setDataStructure(dataStructure);
+					controller.getEdgesComposer().setDataStructure(dataStructure);
+					controller.getVertexComposer().setDataStructure(dataStructure);
+					controller.getFacesComposer().compose();
+					controller.getEdgesComposer().compose();
+					controller.getVertexComposer().compose();
+					da.recompose();
+				}
 				
 				edge = null;
 				
@@ -286,15 +297,19 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					} 
 				}
 
-				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-				opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(dataStructure);
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().compose();
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				if (face != null) {
+					EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+					opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
+					
+					controller.setDataStructure(dataStructure);
+					controller.getFacesComposer().setDataStructure(dataStructure);
+					controller.getEdgesComposer().setDataStructure(dataStructure);
+					controller.getVertexComposer().setDataStructure(dataStructure);
+					controller.getFacesComposer().compose();
+					controller.getEdgesComposer().compose();
+					controller.getVertexComposer().compose();
+					da.recompose();
+				}
 				
 				face = null;
 				
@@ -339,8 +354,8 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					}
 				}
 				
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				controller.setDataStructure(dataStructure);
+				da.recompose();
 				
 				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
 				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);

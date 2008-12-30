@@ -122,7 +122,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	private double coordZ;
 	private int pos;
 	private Edge edge;
-	private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
+//	private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
 
 	/**
 	 * The Constructor method for this class.
@@ -292,21 +292,11 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
 						center = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
+						dataStructure.getPlanarSubdivision().getVertexList().get(i).setCtrlVertex(true);
 					}
 				}
 
 				if ((center != null) & (vertexID != null) & (ray != 0)) {
-					for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
-						double x = ray * Math.cos(a) + center.getX();
-						double y = ray * Math.sin(a) + center.getY();
-						
-						IPoint3d point = new IPoint3d();
-						point.setX(x);
-						point.setY(y);
-						point.setZ(center.getZ());
-						
-						pList.add(point);	
-					}
 					
 					create();
 					
@@ -402,18 +392,6 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 				if ((center != null) & (ray != 0)) {
 					EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
 					opMVc.addVertex(center);
-					
-					for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
-						double x = ray * Math.cos(a) + center.getX();
-						double y = ray * Math.sin(a) + center.getY();
-						
-						IPoint3d point = new IPoint3d();
-						point.setX(x);
-						point.setY(y);
-						point.setZ(coordZ);
-						
-						pList.add(point);	
-					}
 					
 					create();
 					
@@ -637,8 +615,6 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		controller.getVertexComposer().compose();
 		da.recompose();
 	
-		pList.clear();
-
 	}
 	
 	// ************************************************************************************************************************************

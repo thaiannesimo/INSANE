@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The class represents a face draw.
- * @author Samuel Penna.
+ * @author Samuel Penna, Carlos Belém.
  * @since December 2008
  */
 public class FaceDraw extends Draw {

@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -128,8 +127,6 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	private LinkedList<String> verticesIDsList = new LinkedList<String>();
 	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	
-	private ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
-	private ArrayList<Edge>	edgeSortedList = new ArrayList<Edge>();
 	private boolean closedPolygon = false;
 	
 	/**
@@ -594,7 +591,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
 			}
 		} else {
-			putEdgesInOrder(edgesList);
+			this.closedPolygon = dataStructure.putEdgesInOrder(edgesList);
+//			putEdgesInOrder(edgesList);
 			control = true;
 		}
 		
@@ -611,59 +609,22 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	 */
 	private void createByVertices() {
 		if (verticesList.size() > 2) {
-			edgesList.clear();
-			Vertex v1 = null;
-			Vertex v2 = null;
-
-			for (int i = 0; i < (verticesList.size() - 1); i++) {
-				v1 = verticesList.get(i);
-				v2 = verticesList.get(i + 1);
-				
-				if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-					EulerOperatorME opME = new EulerOperatorME(dataStructure);
-					opME.addEdge(v1, v2);
-				
-					Edge edge = dataStructure.getEdgesList().getLast();
-					edgesList.add(edge);
-					
-					if (opME.getMessage() == null) {
-						controller.setDataStructure(dataStructure);
-						controller.getFacesComposer().setDataStructure(dataStructure);
-						controller.getEdgesComposer().setDataStructure(dataStructure);
-						controller.getVertexComposer().setDataStructure(dataStructure);
-						controller.getFacesComposer().compose();
-						controller.getEdgesComposer().compose();
-						controller.getVertexComposer().compose();
-					} else {
-						JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-					}
-				}
+		
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addFaceByVertices(verticesList);
+			
+			if (opMF.getMessage() == null) {
+				controller.setDataStructure(dataStructure);
+				controller.getFacesComposer().setDataStructure(dataStructure);
+				controller.getEdgesComposer().setDataStructure(dataStructure);
+				controller.getVertexComposer().setDataStructure(dataStructure);
+				controller.getFacesComposer().compose();
+				controller.getEdgesComposer().compose();
+				controller.getVertexComposer().compose();
+				da.recompose();	
+			} else {
+				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
-			
-			v1 = verticesList.getFirst();
-			v2 = verticesList.getLast();
-			
-			if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(v1, v2);
-				
-				Edge edge = dataStructure.getEdgesList().getLast();
-				edgesList.add(edge);
-				
-				if (opME.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					controller.getFacesComposer().setDataStructure(dataStructure);
-					controller.getEdgesComposer().setDataStructure(dataStructure);
-					controller.getVertexComposer().setDataStructure(dataStructure);
-					controller.getFacesComposer().compose();
-					controller.getEdgesComposer().compose();
-					controller.getVertexComposer().compose();
-				} else {
-					JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-				}
-			}
-			
-			create(edgesList);
 			
 		} else {
 			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 vertices to compose a face!", "Ooops...", 1);
@@ -838,100 +799,6 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	
 // *************************************************************************************************************************************
 
-	/** 
-	 * It puts in order the selected edges (clockwise or counter-clockwise).
-	 * @param edgeList the list of edges 
-	 */
-	private void putEdgesInOrder(ArrayList<Edge> edgeList) {
-		// ----------------------------------------------------------------------
-		// Puts in order the edgeList.
-
-		Vertex vLast = edgeList.get(0).getVStart();
-		vertexList.add(vLast);
-
-		int maxLoop = edgeList.size();
-
-		for (int i = 0; i < maxLoop; i++) {
-			for (int j = 0; j < edgeList.size(); j++) {
-				Edge ed = edgeList.get(j);
-
-				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
-					if (ed.getVStart().equals(vLast)) {
-						vLast = ed.getVEnd();
-					} else {
-						vLast = ed.getVStart();
-					}
-					if (!edgeSortedList.contains(ed)) {
-						edgeSortedList.add(ed);
-					}
-					if (!vertexList.contains(vLast)) {
-						vertexList.add(vLast);
-					}
-				}
-			}
-			if (edgeSortedList.size() == edgeList.size()) {
-				maxLoop = i + 1;
-			}
-		}
-
-		// ----------------------------------------------------------------------
-		this.closedPolygon = false;
-
-		if (edgeSortedList.size() == 2) {
-			// Verifies if the edges form a closed polygon.
-			Edge edFirst = edgeSortedList.get(0);
-			Edge edLast = edgeSortedList.get(1);
-
-			Vertex edFirstVi = edFirst.getVStart();
-			Vertex edFirstVf = edFirst.getVEnd();
-			Vertex edLastVi = edLast.getVStart();
-			Vertex edLastVf = edLast.getVEnd();
-
-			if (((edLastVi.equals(edFirstVf)) && (edLastVf.equals(edFirstVi))) || ((edLastVf.equals(edFirstVf)) && (edLastVi.equals(edFirstVi)))) {
-					closedPolygon = true;
-			} else {
-				closedPolygon = false;
-			}
-
-			// makes the list of vertex
-			if (vertexList.size() < edgeList.size() + 1) {
-				vertexList.add(vertexList.get(0));
-			}
-		}
-		
-		if (edgeSortedList.size() >= 3) {
-			// Verifies if the edges form a closed polygon.
-			Edge edFirst = edgeSortedList.get(0);
-			Edge edLast = edgeSortedList.get(edgeSortedList.size() - 1);
-			Edge edLast2 = edgeSortedList.get(edgeSortedList.size() - 2);
-
-			Vertex edFirstVi = edFirst.getVStart();
-			Vertex edFirstVf = edFirst.getVEnd();
-			Vertex edLastVi = edLast.getVStart();
-			Vertex edLastVf = edLast.getVEnd();
-			Vertex edLast2Vi = edLast2.getVStart();
-			Vertex edLast2Vf = edLast2.getVEnd();
-
-			if ((edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) || (edLastVi.equals(edFirstVf)) || (edLastVf.equals(edFirstVf))) {
-				if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) || (edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf))) {
-					closedPolygon = true;
-				} else {
-					closedPolygon = false;
-				}
-			} else {
-				closedPolygon = false;
-			}
-
-			// makes the list of vertex
-			if (vertexList.size() < edgeList.size() + 1) {
-				vertexList.add(vertexList.get(0));
-			}
-		}
-
-	}
-	
-// *************************************************************************************************************************************
-	
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) { }
 
