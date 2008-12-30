@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 
 
@@ -85,7 +86,42 @@ public class EulerOperatorMF {
 	}
 
 	public void addFaceByVertices(LinkedList<Vertex> vList) {
-		
+		if (vList.size() > 2) {
+			ArrayList<Edge> edgesList = new ArrayList<Edge>();
+			edgesList.clear();
+			Vertex v1 = null;
+			Vertex v2 = null;
+
+			for (int i = 0; i < (vList.size() - 1); i++) {
+				v1 = vList.get(i);
+				v2 = vList.get(i + 1);
+				
+				if ((v1 != v2) & (v1 != null) & (v2 != null)) {
+					EulerOperatorME opME = new EulerOperatorME(dataStructure);
+					opME.addEdge(v1, v2);
+				
+					Edge edge = dataStructure.getEdgesList().getLast();
+					edgesList.add(edge);
+				}
+			}
+			
+			v1 = vList.getFirst();
+			v2 = vList.getLast();
+			
+			if ((v1 != v2) & (v1 != null) & (v2 != null)) {
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(v1, v2);
+				
+				Edge edge = dataStructure.getEdgesList().getLast();
+				edgesList.add(edge);
+			}
+			
+			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+			heList = dataStructure.getHalfEdgesToFace(edgesList);
+			
+			this.addFace(heList);
+			
+		}
 	}
 	
 	/**
