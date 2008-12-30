@@ -34,8 +34,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * This class represents a vertex of a half-edge data structure.
  * 
- * @author Samuel Penna, Roque Pitangueira.
+ * @author Samuel Penna, Roque Pitangueira, Carlos Belém.
  * @since august 2005
+ * @version 30/12/2008
  */
 public class Vertex implements Serializable {
 
@@ -46,6 +47,7 @@ public class Vertex implements Serializable {
 	private IPoint3d coords;
 	private HashMap<String, Object> values;
 	private ArrayList<String> keys;
+	private boolean isCtrlVertex = false;
 
 	/**
 	 * Default Constructor.
@@ -168,6 +170,21 @@ public class Vertex implements Serializable {
 	 */
 	public void setValues(HashMap<String, Object> values) {
 		this.values = values;
+	}
+
+	/**
+	 * Return the isCtrlVertex.
+	 * @return the isCtrlVertex
+	 */
+	public boolean isCtrlVertex() {
+		return isCtrlVertex;
+	}
+
+	/**
+	 * @param isCtrlVertex the isCtrlVertex to set
+	 */
+	public void setCtrlVertex(boolean isCtrlVertex) {
+		this.isCtrlVertex = isCtrlVertex;
 	}
 
 }
