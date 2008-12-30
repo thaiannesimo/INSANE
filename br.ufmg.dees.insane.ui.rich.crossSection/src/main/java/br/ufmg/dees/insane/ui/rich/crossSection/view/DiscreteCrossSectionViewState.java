@@ -37,7 +37,7 @@ public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Seri
 
 	 private DiscretizationVisualizable discretizationVisualizable = new DiscretizationVisualizable();
 	 private MaterialPointVisualizable materialPointVisualizable = new MaterialPointVisualizable();
-	 private ComposedVisualizable composedVisualizable = new ComposedVisualizable();
+	
 	 
 		/**
 		 * Comment for <code>serialVersionUID</code>.
@@ -80,17 +80,5 @@ public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Seri
 			this.materialPointVisualizable = materialPointVisualizable;
 		}
 
-		/**
-		 * @return the composedVisualizable
-		 */
-		public ComposedVisualizable getComposedVisualizable() {
-			return composedVisualizable;
-		}
-
-		/**
-		 * @param composedVisualizable the composedVisualizable to set
-		 */
-		public void setComposedVisualizable(ComposedVisualizable composedVisualizable) {
-			this.composedVisualizable = composedVisualizable;
-		}
+		
 }
