@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretch;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
+import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -106,7 +107,7 @@ public class MicroplaneDegenerationMicrostretchVree extends MicroplaneDegenerati
 		mpintvar.setElement(14, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(microexpansion).getElement(0, 0));
 		mpintvar.setElement(15, ((MicroplanePointMicrostretch) mp.getContinuousPointModel()).toMatrix(phiGrad).getElement(0, 0));
 		mp.setConstitutiveVariables(MicroplaneConstModelMicrostretch.STRAINS, mpintvar);	
-		Tensor aux1 = (gamaV.add2(microexpansion)).scale(3.0 * ((StretchPolarMicroplaneDamage) mp.getMaterial()).getK0K1());
+		Tensor aux1 = (gamaV.add2(microexpansion.scale(1.0 / ((StretchPolarMicroplaneDamage) mp.getMaterial()).getMaterialValues(MicroplaneMaterial.RATIO)))).scale(3.0 * ((StretchPolarMicroplaneDamage) mp.getMaterial()).getK0K1());
 		Tensor aux2 = (gamaD.iDOTi(gamaD)).scale(1.5 * ((StretchPolarMicroplaneDamage) mp.getMaterial()).getK2());
 		Tensor aux3 = (gamaTSkewSym.iDOTi(gamaTSkewSym)).scale(1.5 * ((StretchPolarMicroplaneDamage) mp.getMaterial()).getK2());
 		double aux4 = aux1.getElement(0, 0) + Math.sqrt(aux1.getElement(0, 0) * aux1.getElement(0, 0) + (aux2.getElement(0, 0) + aux3.getElement(0, 0)));

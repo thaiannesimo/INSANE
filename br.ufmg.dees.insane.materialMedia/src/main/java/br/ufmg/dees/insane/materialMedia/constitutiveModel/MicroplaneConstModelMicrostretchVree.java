@@ -30,6 +30,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -61,8 +62,8 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
 			double gamaV = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
 			double microexpansion = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14);
-			double derive1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1()) + ((9.0 * Math.pow(((StretchPolarMicroplaneDamage) mat).getK0K1(), 2.0) * (gamaV + microexpansion)) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + microexpansion)));
-			double aux1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + microexpansion)));
+			double derive1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1()) + ((9.0 * Math.pow(((StretchPolarMicroplaneDamage) mat).getK0K1(), 2.0) * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))));
+			double aux1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))));
 			Tensor devStrain = new Tensor(1);
 			devStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(1));
 			devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(2));
@@ -107,7 +108,7 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
 			double gamaV = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
 			double microexpansion = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14);
-			double derive1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1()) + ((9.0 * Math.pow(((StretchPolarMicroplaneDamage) mat).getK0K1(), 2.0) * (gamaV + microexpansion)) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + microexpansion)));
+			double derive1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)) + (((9.0 * Math.pow(((StretchPolarMicroplaneDamage) mat).getK0K1(), 2.0) / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)) * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))));
 			IVector normal = (IVector) cv.get(MicroplaneConstModelMicrostretch.NORMAL);
 			Tensor v = ((MicroplanePointMicrostretch) am).getVolInternalVariableOperator();
 			Tensor dev = ((MicroplanePointMicrostretch) am).getDevInternalVariableOperator(normal);
@@ -182,7 +183,7 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
 			double gamaV = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
 			double microexpansion = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14);
-			double derive1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1()) + ((9.0 * Math.pow(((StretchPolarMicroplaneDamage) mat).getK0K1(), 2.0) * (gamaV + microexpansion)) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + microexpansion)));
+			double derive1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)) + (((9.0 * Math.pow(((StretchPolarMicroplaneDamage) mat).getK0K1(), 2.0) / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)) * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))));
 			double aux2 = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRESS)).getElement(14) / (1.0 - (Double) cv.get(MicroplaneConstModelMicrostretch.DMIC_STRAIN));
 			return (derived * derive1 * aux2);
 		}  
@@ -198,8 +199,8 @@ public class MicroplaneConstModelMicrostretchVree extends MicroplaneConstModelMi
 			double derived = this.derivedDamageFunction(mat.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN).doubleValue(), (Double) cv.get(MicroplaneConstModelMicrostretch.KMIC_STRAIN), mat.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN).doubleValue(), mat.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN).doubleValue());
 			double gamaV = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(0);
 			double microexpansion = ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(14);
-			double derive1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1()) + ((9.0 * Math.pow(((StretchPolarMicroplaneDamage) mat).getK0K1(), 2.0) * (gamaV + microexpansion)) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + microexpansion)));
-			double aux1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + microexpansion)));
+			double derive1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1()) + ((9.0 * Math.pow(((StretchPolarMicroplaneDamage) mat).getK0K1(), 2.0) * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))) / ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))));
+			double aux1 = (3.0 * ((StretchPolarMicroplaneDamage) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelMicrostretch.EQUIVALENT_STRAIN) - 3.0 * ((StretchPolarMicroplaneDamage) mat).getK0K1() * (gamaV + (microexpansion / ((StretchPolarMicroplaneDamage) mat).getMaterialValues(MicroplaneMaterial.RATIO)))));
 			Tensor devStrain = new Tensor(1);
 			devStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(1));
 			devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicrostretch.STRAINS)).getElement(2));
