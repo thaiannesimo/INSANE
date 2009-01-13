@@ -189,10 +189,10 @@ public class FacesComposer implements Composable {
 			FaceDraw draw = facesList.get(i);
 				if (draw.contains(p)) {
 					controller.getSelectedFacesList().add((Face) draw.getRepresents());
-				}
-			}	
+				} // end of "if"
+			} // end of "for"
 		da.recompose();
-		}
+		} //end of "if"
 	}
 
 	/** {@inheritDoc} */
@@ -219,9 +219,38 @@ public class FacesComposer implements Composable {
 			fD.draw(gl);
 
 			if (this.getVisualizable().isLabelOn()) {
-//				gl.glRasterPos3f((float) f.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getX(),
-//						(float) f.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getY(),
-//						(float) f.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ());
+//				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
+//				
+//				double xMax = 0;
+//				double xMin = 0;
+//				double yMax = 0;
+//				double yMin = 0;
+//				double zMax = 0;
+//				double zMin = 0;
+//				
+//				for (int j = 1; j < size; j++) {
+//					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getEdge().getVStart().getCoords();
+//					if (p3d.getX() > xMax) {
+//						xMax = p3d.getX();
+//					}
+//					if (p3d.getX() < xMin) {
+//						xMin = p3d.getX();
+//					}
+//					if (p3d.getY() > yMax) {
+//						yMax = p3d.getY();
+//					}
+//					if (p3d.getY() < yMin) {
+//						yMin = p3d.getY();
+//					}
+//					if (p3d.getZ() > zMax) {
+//						zMax = p3d.getZ();
+//					}
+//					if (p3d.getZ() < zMin) {
+//						zMin = p3d.getZ();
+//					}
+//				}
+//				
+//				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
 //				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
 			}
 		}

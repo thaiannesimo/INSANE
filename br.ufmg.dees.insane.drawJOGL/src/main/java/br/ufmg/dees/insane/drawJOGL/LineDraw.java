@@ -48,7 +48,7 @@ public class LineDraw extends Draw {
 	private IPoint3d pi;
 	private IPoint3d pf;
 	private float width = 1.0f;
-	private int tol = 20;
+	private int tol = 10;
 
 	/**
 	 * The constructor of this class.
@@ -107,22 +107,19 @@ public class LineDraw extends Draw {
 		
 		LinkedList<Point> pList= new LinkedList<Point>();
 		
-		Point pIni = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(pi);
-		Point pEnd = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(pf);
+		Point pIni = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(this.pi);
+		Point pEnd = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(this.pf);
 		Point pCen = new Point((pIni.x + pEnd.x)/2, (pIni.y + pEnd.y)/2);
+		Point pAux1 = new Point((pIni.x + pCen.x)/2, (pIni.y + pCen.y)/2);
+		Point pAux2 = new Point((pEnd.x + pCen.x)/2, (pEnd.y + pCen.y)/2);
 		
 		pList.add(pIni);
 		pList.add(pEnd);
 		pList.add(pCen);
+		pList.add(pAux1);
+		pList.add(pAux2);
 		
-		for (int i = 3; i < 51; i++) {
-			Point p1 = new Point(pCen.x - ((pIni.x + pEnd.x)/i), pCen.y - ((pIni.y + pEnd.y)/i));
-			Point p2 = new Point(pCen.x + ((pIni.x + pEnd.x)/i), pCen.y + ((pIni.y + pEnd.y)/i));
-			pList.add(p1);
-			pList.add(p2);
-		}
-		
-		for (int i = 0; i < pList.size(); i++){
+		for (int i = 0; i < pList.size(); i++) {
 			Point pp = pList.get(i);
 			shape = new Polygon();
 			shape.addPoint(pp.x + tol, pp.y + tol);

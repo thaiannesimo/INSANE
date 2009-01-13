@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * The class represents a face draw.
  * @author Samuel Penna, Carlos Belém.
  * @since December 2008
+ * @version 29/12/2008
  */
 public class FaceDraw extends Draw {
 
@@ -83,8 +84,9 @@ public class FaceDraw extends Draw {
 	public boolean contains(Point p) {
 		shape = new Polygon();
 		
-		for (int i = 0; i < verticesList.size(); i++) {
-			Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint((verticesList.get(i)).getCoords());
+		for (int i = 0; i < this.verticesList.size(); i++) {
+			IPoint3d p3d = this.verticesList.get(i).getCoords();
+			Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(p3d);
 			shape.addPoint(pv.x, pv.y);	
 		} 
 	

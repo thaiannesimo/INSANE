@@ -117,10 +117,10 @@ public class VertexComposer implements Composable {
 			PointDraw draw = vertexList.get(i);
 				if (draw.contains(p)) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-				}
-			}	
+				} // end of "if"
+			} // end of "for"
 		da.recompose();
-		}
+		} //end of "if"
 	}
 
 	// ****************************************************************************
