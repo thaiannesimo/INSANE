@@ -46,7 +46,7 @@ public abstract class CrossSectionGeometricModel {
 
 	private Degeneration degeneration;
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-	//private ArrayList<ArrayList<IPoint3d>> auxPointsLists = new ArrayList<ArrayList<IPoint3d>>();
+	private ArrayList<IPoint3d> auxPointsList = new ArrayList<IPoint3d>();
 	
 	/**
 	 * The Constructor method for this class.
@@ -89,12 +89,14 @@ public abstract class CrossSectionGeometricModel {
 	}
 	
 	public ArrayList<IPoint3d> getPointsList(){
-		ArrayList<IPoint3d> auxPointsList = new ArrayList<IPoint3d>();
+		
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
 			IPoint3d p = dataStructure.getVerticesList().get(i).getCoords();
-			auxPointsList.add(p);
+			pointsList.add(p);
 		}
-		return auxPointsList;
+		this.setAuxPointsList(pointsList);
+		return pointsList;
 	}
 		
 	/**
@@ -131,5 +133,21 @@ public abstract class CrossSectionGeometricModel {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
 	}
+
+	/**
+	 * @return the auxPointsList
+	 */
+	public ArrayList<IPoint3d> getAuxPointsList() {
+		return auxPointsList;
+	}
+
+	/**
+	 * @param auxPointsList the auxPointsList to set
+	 */
+	public void setAuxPointsList(ArrayList<IPoint3d> auxPointsList) {
+		this.auxPointsList = auxPointsList;
+	}
+
+
 
 }

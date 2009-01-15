@@ -196,11 +196,10 @@ public class DrawCircleDialog extends JDialog {
 				CircularCrossSectionGeometricModel cS = new CircularCrossSectionGeometricModel(p, r);
 				
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-			   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
-			    ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();			
-			  	((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			  	((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-												
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();	
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(cS);
+			    		
+			  				   											
 	    		System.out.println(" I draw polygons!");
 	    					
 				close();

@@ -40,7 +40,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
     
 	private IPoint3d p;
 	private double r;
-	
+		
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -61,7 +61,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	}
 	
 	/**
-	 * This method computes the Circle & creates it's {@link HalfEdgeDataStructure}.
+	 * This method creates the Circle's auxilary points list & it's {@link HalfEdgeDataStructure}.
 	 */
 	public void computePoints() {
 		
@@ -75,8 +75,9 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 			point.setX(x);
 			point.setY(y);
 			point.setZ(0.0);
-			//this.getPointList().add(point);	
+			this.getAuxPointsList().add(point);	
 		}
+		
 		EulerOperatorMV opMV = new EulerOperatorMV(this.getDataStructure());
 		IPoint3d start = new IPoint3d(p.getX() - r, p.getY(), p.getZ());
 		opMV.addVertex(start);
@@ -129,4 +130,5 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 		return (PrescribedDegeneration) this.getDegeneration();	
 	
 		}
+
 }

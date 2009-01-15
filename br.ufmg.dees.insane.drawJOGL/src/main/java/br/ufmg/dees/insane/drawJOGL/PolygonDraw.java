@@ -59,6 +59,17 @@ public class PolygonDraw extends CrossSectionDraw {
 	/**
 	 * The constructor of this class.
 	 * @param pointsList the list of points.
+	 * @param rep the representation.
+	 */
+	public PolygonDraw(ArrayList<IPoint3d> pointsList, Object rep) {
+		this.setPointsList(pointsList);
+		this.setRepresents(rep);
+	
+	}
+	
+	/**
+	 * The constructor of this class.
+	 * @param pointsList the list of points.
 	 * @param view the view.
 	 */
 	public PolygonDraw(ArrayList<IPoint3d> pointsList, IView view) {

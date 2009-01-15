@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CCrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CircularCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.LCrossSectionGeometricModel;
@@ -82,7 +83,15 @@ public class CrossSectionComposer implements Composable {
 								
 		polyList = new ArrayList<CrossSectionDraw>();
 		LinkedList<Vertex> verticesList = crossSection.getDataStructure().getVerticesList();
+		
+		if (crossSection instanceof CircularCrossSectionGeometricModel) {
 			
+			CrossSectionDraw pD = new PolygonDraw(crossSection.getAuxPointsList(), crossSection);
+			pD.setView(view);
+			polyList.add(pD);
+			
+		}
+		
 		if (crossSection instanceof RectangularCrossSectionGeometricModel) {
 			CrossSectionDraw pD = new PolygonDraw(verticesList, crossSection);
 			pD.setView(view);
