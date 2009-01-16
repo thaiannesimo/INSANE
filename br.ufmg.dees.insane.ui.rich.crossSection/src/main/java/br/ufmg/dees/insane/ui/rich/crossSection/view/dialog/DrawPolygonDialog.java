@@ -79,6 +79,7 @@ public class DrawPolygonDialog extends JDialog {
 	private CrossSectionViewState state;
 	
 	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+	
 
 	/**
 	 * The Constructor method for this class. 
@@ -197,7 +198,7 @@ public class DrawPolygonDialog extends JDialog {
 			GenericPolygonCrossSectionGeometricModel cS = new GenericPolygonCrossSectionGeometricModel();
 			//cS.setPointList(pointList);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getPolygonComposer().setCrossSection(cS);
+		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(cS);
 		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			

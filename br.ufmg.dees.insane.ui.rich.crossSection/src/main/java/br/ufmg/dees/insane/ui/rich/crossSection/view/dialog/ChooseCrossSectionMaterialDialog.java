@@ -146,7 +146,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		int size1 = materialPointList.size();
 		pointsLabelList = new String[size1];
 		for (int i = 0; i < size1; i++) {
-			pointsLabelList[i] = "" + i;
+			pointsLabelList[i] = "" + (i + 1);
 		}
 				
 		
@@ -325,7 +325,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				}
 				clearSelection();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				state.getDiscretizationVisualizable().setIsOn(false);
+				//state.getDiscretizationVisualizable().setIsOn(false);
 				close();
 			}
 		});

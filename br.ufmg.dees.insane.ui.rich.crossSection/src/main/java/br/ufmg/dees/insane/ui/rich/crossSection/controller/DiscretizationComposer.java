@@ -77,19 +77,17 @@ public class DiscretizationComposer implements Composable {
 		HalfEdgeDataStructure dataStructure = discreteCrossSection.getDiscreteDataStructure();
 		faceList = new ArrayList<FaceDraw>();
 		
-		for (int i = 1; i <= dataStructure.getNumberOfFaces(); i++) {
+		for (int i = 1; i <= dataStructure.getFacesList().size(); i++) {
 			FaceDraw fD = new FaceDraw(dataStructure.getVerticesFace(dataStructure.getFace("" + i)), view, discreteCrossSection.getDg().getMaterialPoint("" + i));
 			faceList.add(fD);
 		}
 		
 		lineList = new ArrayList<LineDraw>();
 		
-		for (int j = 1; j <= dataStructure.getNumberOfEdge(); j++) {
+		for (int j = 1; j <= dataStructure.getEdgesList().size(); j++) {
 			LineDraw lD = new LineDraw(dataStructure.getEdge("" + j).getVStart().getCoords(), dataStructure.getEdge("" + j).getVEnd().getCoords());
 			lineList.add(lD);
 		}
-		
-		
 	}
 
 	public boolean contains(IPoint3d p3d) {
@@ -100,9 +98,12 @@ public class DiscretizationComposer implements Composable {
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 	
-		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
+//		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
 						
 		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
+		
+//		System.out.println("f " + faceList.size());
+//		System.out.println("mp " + discreteCrossSection.getDg().getMaterialPoints().size());
 		
 		for (int l = 0; l < faceList.size(); l++) {
 			FaceDraw fD = faceList.get(l);
@@ -121,19 +122,22 @@ public class DiscretizationComposer implements Composable {
 			}	
 				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
 				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
-						
+				
+				Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());		
+				
 				if (fD.contains(p)) {
 					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + l + 1);	
-				
 				}
 		}
 		
 		for (int i = 0; i < lineList.size(); i++) {
 			LineDraw lD = lineList.get(i);
-			lD.setColor(discretizationVisualizable.getColorLine());		
-		}
-			
+			lD.setColor(discretizationVisualizable.getColorLine());
+			lD.draw(gl);
+//			gl.glRasterPos3d((discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVStart().getCoords().getX() + 0.2) , (discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVStart().getCoords().getY() + 0.2), (discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVEnd().getCoords().getZ() + 0.2));
+//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i + 1);	
+		}			
 	}
 
 	public String getLabel() {

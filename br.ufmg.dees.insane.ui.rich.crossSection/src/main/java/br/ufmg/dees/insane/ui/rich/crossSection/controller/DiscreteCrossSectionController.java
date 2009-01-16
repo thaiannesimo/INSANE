@@ -54,7 +54,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 	private DiscreteCrossSectionView view;
 
-	private DiscreteCrossSectionModel model = new DiscreteCrossSectionModel();
+	private DiscreteCrossSectionModel model;
 	
 	private DiscretizationComposer discretizationComposer;
 	
@@ -145,9 +145,9 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 	@Override
 	public void init() {
-		discretizationComposer = new DiscretizationComposer(view, model);
+		discretizationComposer = new DiscretizationComposer(view, this.model);
 		this.getComposers().add(discretizationComposer);
-		materialPointComposer = new MaterialPointComposer(view, model);
+		materialPointComposer = new MaterialPointComposer(view, this.model);
 		this.getComposers().add(materialPointComposer);
 		
 		

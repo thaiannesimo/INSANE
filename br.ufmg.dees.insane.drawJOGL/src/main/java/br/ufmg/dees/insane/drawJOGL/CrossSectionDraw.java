@@ -56,7 +56,7 @@ public class CrossSectionDraw extends Draw {
 	 * @param verticesList the vertices list.
 	 * @return pointsList the points list.
 	 */
-	public ArrayList<IPoint3d> composePointsList(LinkedList<Vertex> verticesList){
+	public ArrayList<IPoint3d> composePointsList(LinkedList<Vertex> verticesList) {
 		this.verticesList = verticesList;
 		for (int i = 0; i < verticesList.size(); i++) {
 			IPoint3d p = verticesList.get(i).getCoords();	

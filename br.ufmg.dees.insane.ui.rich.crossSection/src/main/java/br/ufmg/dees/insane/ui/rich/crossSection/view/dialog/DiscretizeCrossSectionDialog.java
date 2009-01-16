@@ -222,12 +222,12 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 					for (int j = 0; j < divY; j++) {
 						++label;
 						MaterialPoint matPointP = new MaterialPoint();
-						matPointP.setLabel("" + label);
 						IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
 						matPointP.setPoint(p);
 						matPointP.setVolume(dx, dy, dz);
 
 						if (gp.contains(p.getX(), p.getY())) {
+							matPointP.setLabel("" + label);
 							materialPointList.add(matPointP);
 							matPointP.setMaterial(mat);
 						}
@@ -253,10 +253,10 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 					for (int y = 1; y <= divY; y++) {
 						LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 						
-						verticesList.add(dataStructure.getVertex("" + (y + (divY + 1) * (x - 1))));
-						verticesList.add(dataStructure.getVertex("" + (y + (divY + 1) * x)));
-						verticesList.add(dataStructure.getVertex("" + (y + 1 + (divY + 1) * (x - 1))));
-						verticesList.add(dataStructure.getVertex("" + (y + 1 + (divY + 1) * x)));						
+						verticesList.add(dataStructure.getVertex("" + (y + (((int) divY) + 1) * (x - 1))));
+						verticesList.add(dataStructure.getVertex("" + (y + (((int) divY) + 1) * x)));
+						verticesList.add(dataStructure.getVertex("" + (y + 1 + (((int) divY) + 1) * x)));
+						verticesList.add(dataStructure.getVertex("" + (y + 1 + (((int) divY) + 1) * (x - 1))));						
 						
 						mf.addFaceByVertices(verticesList);
 					}
@@ -310,7 +310,6 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 //
 //							}
 //						}
-				
 				
 			}
 		});

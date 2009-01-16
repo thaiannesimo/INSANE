@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CircularCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.LCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.RectangularCrossSectionGeometricModel;
@@ -126,6 +127,14 @@ public class CrossSectionComposer implements Composable {
 			polyList.add(pD);
 			
 		}
+		
+		if (crossSection instanceof GenericPolygonCrossSectionGeometricModel) {
+			CrossSectionDraw pD = new PolygonDraw(verticesList, crossSection);
+			pD.setView(view);
+			polyList.add(pD);
+			
+		}
+		
 	}
 
 	public boolean contains(IPoint3d arg0) {
