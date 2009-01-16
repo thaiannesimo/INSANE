@@ -112,8 +112,14 @@ public class EulerOperatorMF {
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
 				opME.addEdge(v1, v2);
 				
-				Edge edge = dataStructure.getEdgesList().getLast();
-				edgesList.add(edge);
+				for (int j = 0; j < dataStructure.getEdges(v1).size(); j++) {
+					Edge edge = dataStructure.getEdges(v1).get(j);
+					if ((edge.getVStart() == v2) || (edge.getVEnd() == v2)) {
+						edgesList.add(edge);
+					}
+				}
+//				Edge edge = dataStructure.getEdgesList().getLast();
+//				edgesList.add(edge);
 			}
 			
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
