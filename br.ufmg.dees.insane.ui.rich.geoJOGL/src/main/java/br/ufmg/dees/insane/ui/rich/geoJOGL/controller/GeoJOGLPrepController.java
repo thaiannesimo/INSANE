@@ -540,16 +540,20 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	public void selectAll() {
-		// TODO Auto-generated method stub
-
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().selectAll();
+		}
 	}
 	
 	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().deSelectAll();
+		}
 	}
 
 	// ****************************************************************************

@@ -28,18 +28,23 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.view;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
  * A class representing the state of the model.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Vilela, Carlos Henrique Belém
  * @see postp.DesktopPostp
  * @see postp.DrawingArea
- * @since april 2005
+ * @since 17 out 2008
  */
 public class GeoJOGLViewState extends ViewStateJOGL implements Serializable {
 
- private PolygonVisualizable polygonVisualizable = new PolygonVisualizable();
+	private VertexVisualizable vertexVisualizable = new VertexVisualizable();
+	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
+	private FaceVisualizable faceVisualizable = new FaceVisualizable();
  
 	/**
 	 * Comment for <code>serialVersionUID</code>.
@@ -55,17 +60,45 @@ public class GeoJOGLViewState extends ViewStateJOGL implements Serializable {
     }
 
 	/**
-	 * @return the polygonVisualizable
+	 * @return the vertexVisualizable
 	 */
-	public PolygonVisualizable getPolygonVisualizable() {
-		return polygonVisualizable;
+	public VertexVisualizable getVertexVisualizable() {
+		return vertexVisualizable;
 	}
 
 	/**
-	 * @param polygonVisualizable the polygonVisualizable to set
+	 * @param vertexVisualizable the vertexVisualizable to set
 	 */
-	public void setPolygonVisualizable(PolygonVisualizable polygonVisualizable) {
-		this.polygonVisualizable = polygonVisualizable;
+	public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
+		this.vertexVisualizable = vertexVisualizable;
 	}
 
+	/**
+	 * @return the edgeVisualizable
+	 */
+	public EdgeVisualizable getEdgeVisualizable() {
+		return edgeVisualizable;
+	}
+
+	/**
+	 * @param edgeVisualizable the edgeVisualizable to set
+	 */
+	public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
+		this.edgeVisualizable = edgeVisualizable;
+	}
+	
+	/**
+	 * @return the faceVisualizable
+	 */
+	public FaceVisualizable getFaceVisualizable() {
+		return faceVisualizable;
+	}
+
+	/**
+	 * @param faceVisualizable the faceVisualizable to set
+	 */
+	public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
+		this.faceVisualizable = faceVisualizable;
+	}
+	
 }

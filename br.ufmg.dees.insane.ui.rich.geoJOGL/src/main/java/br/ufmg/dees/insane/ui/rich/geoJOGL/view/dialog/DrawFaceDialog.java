@@ -62,7 +62,6 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to input a point. <br>
@@ -638,48 +637,20 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	 * @param edge the circular edge
 	 */
 	private void createCircle(Edge edge) {
-		ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
-		Circle auxCurve = (Circle) edge.getShapeCurve();
-		int np = auxCurve.getAuxiliarPoints().length;
-		for (int a = 0; a < (np - 1); a++) {
-			IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
-			IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-			Vertex v1 = new Vertex("", coord1);
-			Vertex v2 = new Vertex("", coord2);
-			Edge aux = new Edge(v1, v2);
-			circleEdgesList.add(aux);
-		}
-		IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
-		IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-		Vertex v1 = new Vertex("", coord1);
-		Vertex v2 = new Vertex("", coord2);
-		Edge aux = new Edge(v1, v2);
-		circleEdgesList.add(aux);
+		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+		opMF.addCircularFace(edge);
 		
-		if (circleEdgesList.size() > 2) {
-			
-			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
-			
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFace(heList);
-			
-			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
-			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
-			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
-			
-			if (opMF.getMessage() == null) {
-				controller.setDataStructure(dataStructure);
-				controller.getFacesComposer().setDataStructure(dataStructure);
-				controller.getEdgesComposer().setDataStructure(dataStructure);
-				controller.getVertexComposer().setDataStructure(dataStructure);
-				controller.getFacesComposer().compose();
-				controller.getEdgesComposer().compose();
-				controller.getVertexComposer().compose();
-				da.recompose();	
-			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-			}
+		if (opMF.getMessage() == null) {
+			controller.setDataStructure(dataStructure);
+			controller.getFacesComposer().setDataStructure(dataStructure);
+			controller.getEdgesComposer().setDataStructure(dataStructure);
+			controller.getVertexComposer().setDataStructure(dataStructure);
+			controller.getFacesComposer().compose();
+			controller.getEdgesComposer().compose();
+			controller.getVertexComposer().compose();
+			da.recompose();	
+		} else {
+			JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
 	}
 	

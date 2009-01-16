@@ -28,6 +28,9 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 
 /**
  * This class represents the Euler operator MF (Make Face).
@@ -85,6 +88,10 @@ public class EulerOperatorMF {
 		}
 	}
 
+	/**
+	 * Creates a list of half-edges using vertices.
+	 * @param heList the list of half-edges of the loop
+	 */
 	public void addFaceByVertices(LinkedList<Vertex> vList) {
 		if (vList.size() > 2) {
 			ArrayList<Edge> edgesList = new ArrayList<Edge>();
@@ -127,6 +134,42 @@ public class EulerOperatorMF {
 			
 			this.addFace(heList);
 			
+		}
+	}
+	
+	/**
+	 * Creates a list of half-edges for a circular face.
+	 * @param heList the list of half-edges of the loop
+	 */
+	public void addCircularFace(Edge edge) {
+		ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
+		Circle auxCurve = (Circle) edge.getShapeCurve();
+		int np = auxCurve.getAuxiliarPoints().length;
+		for (int a = 0; a < (np - 1); a++) {
+			IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+			IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+			Vertex v1 = new Vertex("", coord1);
+			Vertex v2 = new Vertex("", coord2);
+			Edge aux = new Edge(v1, v2);
+			circleEdgesList.add(aux);
+		}
+		IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
+		IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
+		Vertex v1 = new Vertex("", coord1);
+		Vertex v2 = new Vertex("", coord2);
+		Edge aux = new Edge(v1, v2);
+		circleEdgesList.add(aux);
+		
+		if (circleEdgesList.size() > 2) {
+			
+			LinkedList<HalfEdge> heCircList = new LinkedList<HalfEdge>();
+			heCircList = dataStructure.getHalfEdgesToFace(circleEdgesList);
+			
+			this.addFace(heCircList);
+			
+			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
+			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
+			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heCircList);
 		}
 	}
 	

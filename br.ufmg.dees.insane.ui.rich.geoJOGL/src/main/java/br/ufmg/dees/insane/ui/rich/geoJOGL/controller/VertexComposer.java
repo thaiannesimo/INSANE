@@ -149,7 +149,7 @@ public class VertexComposer implements Composable {
 			
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
-				pD.setColor(Color.YELLOW);
+				pD.setColor(Color.RED);
 			} else if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
 				pD.setSize(1);
 				pD.setColor(vertexVisualizable.getCtrlPtsColor());

@@ -34,6 +34,7 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
@@ -68,12 +69,23 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawArcCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawCircleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawCubicCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawEdgeCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawFaceCirCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawFaceCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawFaceRecCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawQuadCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoNoneSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllFacesCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllVerticesCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectClearCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectEdgeCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ShowIDsCommand;
 
 /**
@@ -83,6 +95,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ShowIDsCommand;
 public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	private static final long 	serialVersionUID		= 1L;
+	private Locale				currentLocale;
 
 	private IViewJOGL 			view					= new GeoJOGLView(this);
 	private InsaneProperties 	properties				= new InsaneProperties();
@@ -161,13 +174,13 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdDrawMultiline		= new DrawMultilineCommand(this);
 	private Command				cmdDrawEdge				= new DrawEdgeCommand(this);
 	private Command				cmdDrawVertex			= new DrawVertexCommand(this);
-	private Command				cmdDrawRegion;			//= new DrawRegionCommand(this);
-	private Command				cmdDrawRectangularFace	= new DrawFaceCommand(this);
-	private Command				cmdDrawCircularFace;	//= new DrawFaceCirCommand(this);
+	private Command				cmdDrawRegion			= new DrawFaceCommand(this);
+	private Command				cmdDrawRectangularFace	= new DrawFaceRecCommand(this);
+	private Command				cmdDrawCircularFace		= new DrawFaceCirCommand(this);
 	private Command				cmdDrawBeam;			//= new DrawBeamCommand(this);
 	private Command				cmdDrawFrame;			//= new DrawFrameCommand(this);
 	private Command				cmdDrawGrid;			//= new DrawGridCommand(this);
-	private Command				cmdDrawRectangle;		//= new DrawRectangleCommand(this);
+	private Command				cmdDrawRectangle		= new DrawRectangleCommand(this);
 	private Command				cmdDrawQuadCurve		= new DrawQuadCommand(this);
 	private Command				cmdDrawCubicCurve		= new DrawCubicCommand(this);
 	private Command				cmdDrawCircle			= new DrawCircleCommand(this);
@@ -184,20 +197,19 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
 	private Command				cmdSelectByLine;		//= new SetSelectByLineCommand(this);
 	private Command				cmdSelectByWindow;		//= new SetSelectByWindowCommand(this);
-	private Command				cmdSelectAll;			//= new SelectAllCommand(this);
-	private Command				cmdSelectAllFaces;		//= new SelectAllFacesCommand(this);
-	private Command				cmdSelectAllEdges;		//= new SelectAllEdgesCommand(this);
-	private Command				cmdSelectAllVertex;		//= new SelectAllVertexCommand(this);
-	private Command				cmdSelectClear;			//= new SelectClearCommandJOGL(this);
-	private Command				cmdSelectOnlyVertex;	//= new SetSelectVertexCommand(this);
-	private Command				cmdSelectOnlyEdges;		//= new SetSelectEdgesCommand(this);
-	private Command				cmdSelectOnlyFaces;		//= new SetSelectFacesCommand(this);
+	private Command				cmdSelectAll			= new SelectAllCommand(this);
+	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);
+	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
+	private Command				cmdSelectAllVertex		= new SelectAllVerticesCommand(this);
+	private Command				cmdSelectClear			= new SelectClearCommand(this);
+	private Command				cmdSelectOnlyVertex		= new SetSelectVertexCommand(this);
+	private Command				cmdSelectOnlyEdges		= new SetSelectEdgeCommand(this);
+	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);
 
 	// Inquiry Commands
 	private Command				cmdList;				//= new InquiryCommand(this);
 	private Command				cmdListElements;		//= new ListElementsCommand(this);
-	private Command 			cmdObjectsInfo			= new ObjectsInfoCommand(this);
-	private Command 			cmdShowIDs				= new ShowIDsCommand(this);
+	private Command 			cmdObjectsInfo			= new ObjectsInfoNoneSelectedCommand(this);
 
 	// WorkPlane Command
 	private Command 			cmdWorkPlane; 			//= new SetWorkPlaneCommand(this);
@@ -368,7 +380,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdButton	btnVertex				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
 	private static CmdButton	btnEdge					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
 	private static CmdButton	btnMultiline			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
-	private static CmdButton	btnFace					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
+	private static CmdButton	btnFaceR				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
 	private static CmdButton	btnFaceC				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
 	private static CmdButton	btnRectangle			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private static CmdButton	btnRegion				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
@@ -418,8 +430,8 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdButton	btnColors				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 
 	// ToolBar WorkPlane
-//	private static JToolBar		workPlaneToolBar		= new JToolBar();
-//	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z= 0.00");
+	private static JToolBar		workPlaneToolBar		= new JToolBar();
+	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z= 0.00");
 
 	// ToolBar Elevation
 	private static JToolBar		elevToolBar				= new JToolBar();
@@ -431,9 +443,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdButton 	btnHideSelected    		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 		
 
-	//private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
-	//private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
-	//private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
+	private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
+	private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
+	private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
 	
 	/**
 	 * 
@@ -540,6 +552,269 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		frame.getItemOpenGeometry().setCommand(cmdOpen);	
 	}
 
+	/** {@inheritDoc} */
+	public void setAllLabels(Locale currentLoc) {
+		this.currentLocale = currentLoc;
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
+
+		// ToolBar File
+		fileToolBar.setName(bundle.getString("uiFileToolBar"));
+		btnNewMdl.setToolTipText(bundle.getString("uiItemNew"));
+		btnOpen.setToolTipText(bundle.getString("uiOpen"));
+		btnSave.setToolTipText(bundle.getString("uiSave"));
+		btnSaveAs.setToolTipText(bundle.getString("uiSave As"));
+
+		// Menu and Toolbar Modify
+		menuModify.setText(bundle.getString("uiMnuModify"));
+		modifyToolBar.setName(bundle.getString("uiModifyToolBar"));
+
+		itemOffset.setText(bundle.getString("uiParallel"));
+		btnParalela.setToolTipText(bundle.getString("uiParallel"));
+
+		itemCopyObj.setText(bundle.getString("uiCopyObj"));
+		btnCopyObj.setToolTipText(bundle.getString("uiCopyObj"));
+
+		itemMoveObj.setText(bundle.getString("uiMoveObj"));
+		btnMoveObj.setToolTipText(bundle.getString("uiMoveObj"));
+
+		itemMoveEdge.setText(bundle.getString("uiMove"));
+		btnMoveE.setToolTipText(bundle.getString("uiMove"));
+
+		itemMoveVertex.setText(bundle.getString("uiMoveNodes"));
+		btnMoveV.setToolTipText(bundle.getString("uiMoveNodes"));
+
+		itemStretch.setText(bundle.getString("uiStretch"));
+		btnStretch.setToolTipText(bundle.getString("uiStretch"));
+
+		itemJoinFrames.setText(bundle.getString("uiJoin"));
+		itemDivide.setText(bundle.getString("uiDivide"));
+
+		itemMirror.setText(bundle.getString("uiReflexion"));
+		btnMirror.setToolTipText(bundle.getString("uiReflexion"));
+
+		itemRotate.setText(bundle.getString("uiRotation"));
+		btnRotate.setToolTipText(bundle.getString("uiRotation"));
+
+		itemScale.setText(bundle.getString("uiScale"));
+		btnScale.setToolTipText(bundle.getString("uiScale"));
+
+		itemMakeHole.setText(bundle.getString("uiMakeHole"));
+		btnMakeHole.setToolTipText(bundle.getString("uiMakeHole"));
+
+		itemMakeHoleCir.setText(bundle.getString("uiMakeHoleCir"));
+		itemMakeHoleRet.setText(bundle.getString("uiMakeHoleRet"));
+		itemRemoveHole.setText(bundle.getString("uiRemoveHole"));
+
+		itemMakeRegion.setText(bundle.getString("uiRegion"));
+		btnRegion.setToolTipText(bundle.getString("uiRegion"));
+
+		itemDivide.setText(bundle.getString("uiDivide"));
+		btnDivide.setToolTipText(bundle.getString("uiDivide"));
+
+		// Menu Break
+		menuBreak.setText(bundle.getString("uiMnuBreak"));
+		itemBreakAt.setText(bundle.getString("uiBreakAt"));
+		itemBreakRelative.setText(bundle.getString("uiBreakRelative"));
+		btnBreakRelative.setToolTipText(bundle.getString("uiBreak"));
+		itemBreakAtLineInters.setText(bundle.getString("uiBreakAtLineInters"));
+
+		// Menu Inquiry
+		menuInquiry.setText(bundle.getString("uiMnuInquiry"));
+		inquiryToolBar.setName(bundle.getString("uiInquiryToolBar"));
+
+		itemObjectInfo.setText(bundle.getString("uiSelectElement"));
+		btnObjectInfo.setToolTipText(bundle.getString("uiSelectElement"));
+
+		itemDist.setText(bundle.getString("uiDistance"));
+		btnDistance.setToolTipText(bundle.getString("uiDistance"));
+
+		itemListElements.setText(bundle.getString("uiPlanarSubdivision"));
+
+		// Menu Window
+		menuWindow.setText(bundle.getString("uiMnuWindow"));
+		itemCascade.setText(bundle.getString("uiCascade"));
+		itemTile.setText(bundle.getString("uiTile"));
+		itemHelp.setText("Teste Help");
+
+		// Menu Settings
+		menuSettings.setText(bundle.getString("uiMnuSettings"));
+		settingsToolBar.setName(bundle.getString("uiSettingsToolBar"));
+
+		itemShowAxis.setText(bundle.getString("uiShowAxis"));
+		btnAxis.setToolTipText(bundle.getString("uiShowAxis"));
+
+		itemToolBars.setText(bundle.getString("uiToolBars"));
+		itemGrid.setText(bundle.getString("uiGridSpacing"));
+		itemLimits.setText(bundle.getString("uiDrawingArea"));
+
+		itemVEF.setText(bundle.getString("uiVEF"));
+		btnVEF.setToolTipText(bundle.getString("uiVEF"));
+
+		itemColors.setText(bundle.getString("uiColors"));
+		btnColors.setToolTipText(bundle.getString("uiColors"));
+
+		// Menu Draw
+		menuDraw.setText(bundle.getString("uiMnuDraw"));
+		drawToolBar.setName(bundle.getString("uiDrawToolBar"));
+
+		itemDrawVertex.setText(bundle.getString("uiVertex"));
+		btnVertex.setToolTipText(bundle.getString("uiVertex"));
+
+		itemDrawEdge.setText(bundle.getString("uiEdge"));
+		btnEdge.setToolTipText(bundle.getString("uiEdge"));
+
+		itemDrawFaceR.setText(bundle.getString("uiFace"));
+		btnFaceR.setToolTipText(bundle.getString("uiFace"));
+
+		itemDrawFaceC.setText(bundle.getString("uiFaceC"));
+		btnFaceC.setToolTipText(bundle.getString("uiFaceC"));
+
+		itemMultiline.setText(bundle.getString("uiPolyline"));
+		btnMultiline.setToolTipText(bundle.getString("uiPolyline"));
+
+		itemRectangle.setText(bundle.getString("uiRectangle"));
+		btnRectangle.setToolTipText(bundle.getString("uiRectangle"));
+
+		itemQuad.setText(bundle.getString("uiQuadraticCurve"));
+		btnQuadCurve.setToolTipText(bundle.getString("uiQuadraticCurve"));
+
+		itemCubic.setText(bundle.getString("uiCubicCurve"));
+		btnCubicCurve.setToolTipText(bundle.getString("uiCubicCurve"));
+
+		itemDrawCircle.setText(bundle.getString("uiCircle"));
+		btnCircle.setToolTipText(bundle.getString("uiCircle"));
+
+		itemDrawArc.setText(bundle.getString("uiArc"));
+		btnArc.setToolTipText(bundle.getString("uiArc"));
+
+		itemDrawBeam.setText(bundle.getString("uiBeam"));
+		itemDrawFrame.setText(bundle.getString("uiFrame"));
+		itemDrawGrid.setText(bundle.getString("uiGrid"));
+		btnBeam.setToolTipText(bundle.getString("uiBeam"));
+		btnFrame.setToolTipText(bundle.getString("uiFrame"));
+		btnGrid.setToolTipText(bundle.getString("uiGrid"));
+		lblZcoord.setText(bundle.getString("uiZPlane"));
+
+		// Menu Edit
+		menuEdit.setText(bundle.getString("uiMnuEdit"));
+		itemUndo.setText(bundle.getString("uiUndo"));
+		itemRedo.setText(bundle.getString("uiRedo"));
+		itemCut.setText(bundle.getString("uiCut"));
+		itemCopy.setText(bundle.getString("uiCopy"));
+		itemPaste.setText(bundle.getString("uiPaste"));
+
+		itemDelete.setText(bundle.getString("uiErase"));
+		btnDelete.setToolTipText(bundle.getString("uiErase"));
+
+		itemCancel.setText(bundle.getString("uiCancel"));
+
+		itemUndo.setText(bundle.getString("uiUndo"));
+		btnUndo.setToolTipText(bundle.getString("uiUndo"));
+
+		itemRedo.setText(bundle.getString("uiRedo"));
+		btnRedo.setToolTipText(bundle.getString("uiRedo"));
+
+		// Menu Select
+		menuSelect.setText(bundle.getString("uiMnuSelect"));
+		itemSelect.setText(bundle.getString("uiSelect"));
+		itemSelectByLine.setText(bundle.getString("uiSelectByLine"));
+		itemSelectByWindow.setText(bundle.getString("uiSelectByWindow"));
+		itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
+		itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
+		itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
+		itemSelectAll.setText(bundle.getString("uiSelectAll"));
+		itemDeSelectAll.setText(bundle.getString("uiUnselectAll"));
+
+		selectToolBar.setName(bundle.getString("uiSelectToolBar"));
+		btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
+		btnSelectVertex.setToolTipText(bundle.getString("cmdSelect_msg20"));
+		btnSelectEdge.setToolTipText(bundle.getString("cmdSelect_msg21"));
+		btnSelectFace.setToolTipText(bundle.getString("cmdSelect_msg22"));
+		btnSelectClear.setToolTipText(bundle.getString("uiUnselectAll"));
+
+		// Menu View and, Toolbar View and Toolbar Zoom
+		menuView.setText(bundle.getString("uiMnuView"));
+		viewToolBar.setName(bundle.getString("uiViewToolBar"));
+		zoomToolBar.setName(bundle.getString("uiZoomToolBar"));
+
+		itemWindow.setText(bundle.getString("uiWindow"));
+		btnZoom.setToolTipText(bundle.getString("uiWindow"));
+
+		itemZoomIn.setText(bundle.getString("uiIn"));
+		btnZoomIn.setToolTipText(bundle.getString("uiIn"));
+
+		itemZoomOut.setText(bundle.getString("uiOut"));
+		btnZoomOut.setToolTipText(bundle.getString("uiOut"));
+
+		itemExtents.setText(bundle.getString("uiExtents"));
+		btnZoomExtents.setToolTipText(bundle.getString("uiExtents"));
+
+		itemAll.setText(bundle.getString("uiAll"));
+		btnZoomAll.setToolTipText(bundle.getString("uiAll"));
+
+		itemLastZoom.setText(bundle.getString("uiLast"));
+		btnZoomPrevious.setToolTipText(bundle.getString("uiLast"));
+
+		itemRedraw.setText(bundle.getString("uiRedraw"));
+		btnRedraw.setToolTipText(bundle.getString("uiRedraw"));
+
+		itemPan.setText(bundle.getString("uiPan"));
+		btnPan.setToolTipText(bundle.getString("uiPan"));
+		
+		itemViewScale.setText(bundle.getString("uiViewScale"));
+		btnScale.setToolTipText(bundle.getString("uiViewScale"));
+		
+		itemSpin.setText(bundle.getString("uiViewSpin"));
+		btnSpin.setToolTipText(bundle.getString("uiViewSpin"));
+		
+		itemRotation.setText(bundle.getString("uiViewRotation"));
+		btnRotation.setToolTipText(bundle.getString("uiViewRotation"));
+
+		itemAddView.setText(bundle.getString("uiAddView"));
+		btnAddView.setToolTipText(bundle.getString("uiAddView"));
+
+		itemViews.setText(bundle.getString("uiModelsAndViews"));
+		btnMdlViews.setToolTipText(bundle.getString("uiModelsAndViews"));
+
+		itemXYPlan.setText(bundle.getString("uiProjectionXY"));
+		btnXY.setToolTipText(bundle.getString("uiProjectionXY"));
+
+		itemXZPlan.setText(bundle.getString("uiProjectionXZ"));
+		btnXZ.setToolTipText(bundle.getString("uiProjectionXZ"));
+
+		itemYZPlan.setText(bundle.getString("uiProjectionYZ"));
+		btnYZ.setToolTipText(bundle.getString("uiProjectionYZ"));
+
+		itemPerspectSE.setText(bundle.getString("uiIsometricSEView"));
+		itemPerspectSW.setText(bundle.getString("uiIsometricSWView"));
+		btnIsoSE.setToolTipText(bundle.getString("uiIsometricSEView"));
+		btnIsoSW.setToolTipText(bundle.getString("uiIsometricSWView"));
+
+		itemRotationX.setText(bundle.getString("uiRotateinXaxis"));
+		btnRotationX.setToolTipText(bundle.getString("uiRotateinXaxis"));
+
+		itemRotationY.setText(bundle.getString("uiRotateinYaxis"));
+		btnRotationY.setToolTipText(bundle.getString("uiRotateinYaxis"));
+
+		itemRotationZ.setText(bundle.getString("uiRotateinZaxis"));
+		btnRotationZ.setToolTipText(bundle.getString("uiRotateinZaxis"));
+
+		dcfAngIncr.setToolTipText(bundle.getString("uiAngIncr"));
+
+		itemShowSelected.setText(bundle.getString("uiShowSelected"));
+		btnShowSelected.setToolTipText(bundle.getString("uiShowSelected"));
+		
+		itemHideSelected.setText(bundle.getString("uiHideSelected"));
+		btnHideSelected.setToolTipText(bundle.getString("uiHideSelected"));
+		
+		itemShowAll.setText(bundle.getString("uiShowAll"));
+		btnShowAll.setToolTipText(bundle.getString("uiShowAll"));
+
+		// Work Plane ToolBar
+		workPlaneToolBar.setName(bundle.getString("uiWorkPlaneToolBar"));
+
+	}
+	
 	// ****************************************************************************
 	// Menus
 	// ****************************************************************************
@@ -703,8 +978,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemMakeRegion.removeListeners();
 			itemMakeRegion.setCommand(cmdDrawRegion);
 			itemMakeRegion.addActionListener(this);
-			itemMakeRegion.setEnabled(false);
-
+			
 			menuModify.addSeparator();
 
 			menuModify.add(itemMakeHole);
@@ -779,7 +1053,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemVEF.removeListeners();
 			itemVEF.setCommand(cmdSettings);
 			itemVEF.addActionListener(this);
-			itemVEF.setEnabled(false);
 
 			menuSettings.add(itemColors);
 			itemColors.removeListeners();
@@ -997,8 +1270,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemRectangle.removeListeners();
 			itemRectangle.setCommand(cmdDrawRectangle);
 			itemRectangle.addActionListener(this);
-			itemRectangle.setEnabled(false);
-
+			
 			menuDraw.add(itemDrawFaceR);
 			itemDrawFaceR.removeListeners();
 			itemDrawFaceR.setCommand(cmdDrawRectangularFace);
@@ -1008,8 +1280,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemDrawFaceC.removeListeners();
 			itemDrawFaceC.setCommand(cmdDrawCircularFace);
 			itemDrawFaceC.addActionListener(this);
-			itemDrawFaceC.setEnabled(false);
-
+			
 			menuDraw.addSeparator();
 
 			menuDraw.add(itemQuad);
@@ -1144,22 +1415,19 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemSelAllVertex.setCommand(cmdSelectAllVertex);
 			itemSelAllVertex.addActionListener(this);
 			itemSelAllVertex.setAccelerator(KeyStroke.getKeyStroke("F5"));
-			itemSelAllVertex.setEnabled(false);
-
+			
 			menuSelect.add(itemSelAllEdges);
 			itemSelAllEdges.removeListeners();
 			itemSelAllEdges.setCommand(cmdSelectAllEdges);
 			itemSelAllEdges.addActionListener(this);
 			itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
-			itemSelAllEdges.setEnabled(false);
-
+			
 			menuSelect.add(itemSelAllFaces);
 			itemSelAllFaces.removeListeners();
 			itemSelAllFaces.setCommand(cmdSelectAllFaces);
 			itemSelAllFaces.addActionListener(this);
 			itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));
-			itemSelAllFaces.setEnabled(false);
-
+			
 			menuSelect.addSeparator();
 
 			menuSelect.add(itemSelectAll);
@@ -1167,7 +1435,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemSelectAll.setCommand(cmdSelectAll);
 			itemSelectAll.addActionListener(this);
 			itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));
-			itemSelectAll.setEnabled(false);
 
 			menuSelect.addSeparator();
 
@@ -1176,8 +1443,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemDeSelectAll.setCommand(cmdSelectClear);
 			itemDeSelectAll.addActionListener(this);
 			itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));
-			itemDeSelectAll.setEnabled(false);
-
+			
 			return menuSelect;
 		}
 
@@ -1562,21 +1828,19 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnFaceC.removeListeners();
 			btnFaceC.setCommand(cmdDrawCircularFace);
 			btnFaceC.addActionListener(this);
-			btnFaceC.setEnabled(false);
-
+			
 			drawToolBar.add(btnRectangle);
 			setDimensionButtons(btnRectangle);
 			btnRectangle.removeListeners();
 			btnRectangle.setCommand(cmdDrawRectangle);
 			btnRectangle.addActionListener(this);
-			btnRectangle.setEnabled(false);
-
-			drawToolBar.add(btnFace);
-			setDimensionButtons(btnFace);
-			btnFace.removeListeners();
-			btnFace.setCommand(cmdDrawRectangularFace);
-			btnFace.addActionListener(this);
-
+			
+			drawToolBar.add(btnFaceR);
+			setDimensionButtons(btnFaceR);
+			btnFaceR.removeListeners();
+			btnFaceR.setCommand(cmdDrawRectangularFace);
+			btnFaceR.addActionListener(this);
+			
 			drawToolBar.add(btnBeam);
 			setDimensionButtons(btnBeam);
 			btnBeam.removeListeners();
@@ -1620,29 +1884,25 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnSelectVertex.removeListeners();
 			btnSelectVertex.setCommand(cmdSelectOnlyVertex);
 			btnSelectVertex.addActionListener(this);
-			btnSelectVertex.setEnabled(false);
-
+			
 			selectToolBar.add(btnSelectEdge);
 			setDimensionButtons(btnSelectEdge);
 			btnSelectEdge.removeListeners();
 			btnSelectEdge.setCommand(cmdSelectOnlyEdges);
 			btnSelectEdge.addActionListener(this);
-			btnSelectEdge.setEnabled(false);
-
+			
 			selectToolBar.add(btnSelectFace);
 			setDimensionButtons(btnSelectFace);
 			btnSelectFace.removeListeners();
 			btnSelectFace.setCommand(cmdSelectOnlyFaces);
 			btnSelectFace.addActionListener(this);
-			btnSelectFace.setEnabled(false);
-
+			
 			selectToolBar.add(btnSelectClear);
 			setDimensionButtons(btnSelectClear);
 			btnSelectClear.removeListeners();
 			btnSelectClear.setCommand(cmdSelectClear);
 			btnSelectClear.addActionListener(this);
-			btnSelectClear.setEnabled(false);
-
+			
 			return selectToolBar;
 		}
 
@@ -1797,8 +2057,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnRegion.removeListeners();
 			btnRegion.setCommand(cmdDrawRegion);
 			btnRegion.addActionListener(this);
-			btnRegion.setEnabled(false);
-
+			
 			modifyToolBar.add(btnMakeHole);
 			setDimensionButtons(btnMakeHole);
 			btnMakeHole.removeListeners();
@@ -1814,12 +2073,12 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	}
 
-	/**
-	 * @param arg0 the argument
-	 */
-	public void setAllLabels(Locale arg0) {
-
-	}
+//	/**
+//	 * @param arg0 the argument
+//	 */
+//	public void setAllLabels(Locale arg0) {
+//
+//	}
 
 	/** Adds a Command to the undoList.
 	 * @param cmd a the desired command
@@ -1970,4 +2229,33 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		this.undoList = undoList;
 	}
 
+	/**
+	 * @return the btnSelect
+	 */
+	public static CmdButton getBtnSelect() {
+		return btnSelect;
+	}
+
+	/**
+	 * @return the btnSelectEdge
+	 */
+	public static CmdButton getBtnSelectEdge() {
+		return btnSelectEdge;
+	}
+
+	/**
+	 * @return the btnSelectFace
+	 */
+	public static CmdButton getBtnSelectFace() {
+		return btnSelectFace;
+	}
+
+	/**
+	 * @return the btnSelectVertex
+	 */
+	public static CmdButton getBtnSelectVertex() {
+		return btnSelectVertex;
+
+    }
+	
 } //end of this class

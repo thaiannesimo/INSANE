@@ -68,6 +68,7 @@ public class FacesComposer implements Composable {
 	private FaceVisualizable 		faceVisualizable;
 	private ArrayList<FaceDraw> 	facesList;
 	private LinkedList<Face> 		fList;
+	private LinkedList<Vertex> 		vList;
 //	private GLUT 					glut = new GLUT();
 	
 	/**
@@ -87,8 +88,8 @@ public class FacesComposer implements Composable {
 		if (dataStructure.getVerticesList().size() != 1) {
 			facesList = new ArrayList<FaceDraw>();
 			fList = dataStructure.getPlanarSubdivision().getFaceList();
-			LinkedList<Vertex> vList = new LinkedList<Vertex>();
-
+			vList = new LinkedList<Vertex>();
+			
 			for (int i = 0; i < fList.size(); i++) {
 				List<Loop> loopList = fList.get(i).getLoopList();
 				for (int ii = 0; ii < loopList.size(); ii++) {
@@ -97,7 +98,7 @@ public class FacesComposer implements Composable {
 						
 						// defines the type of face to be composed, based on the type of edge
 						Curve shapeCurve = heList.get(iii).getEdge().getShapeCurve();
-						
+												
 						// composes a regular face
 						if (shapeCurve == null) {
 							Vertex vertex = heList.get(iii).getVertex();
@@ -197,10 +198,16 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void selectAll() {
-		// TODO Auto-generated method stub
-		
+		if (faceVisualizable.isSelectable()) {
+			
+			for (int i = 0; i < facesList.size(); i++) {
+				FaceDraw draw = facesList.get(i);
+				controller.getSelectedFacesList().add((Face) draw.getRepresents());
+			}
+		da.recompose();
+		}
 	}
-
+	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) { 
 		GL gl = drawable.getGL();
@@ -300,8 +307,8 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		// TODO Auto-generated method stub
-		
+		controller.getSelectedFacesList().clear();
+		da.recompose();
 	}
 
 }
