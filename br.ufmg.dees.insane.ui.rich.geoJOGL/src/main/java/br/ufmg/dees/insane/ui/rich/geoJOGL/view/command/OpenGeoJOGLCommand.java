@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its "execute" opens a stored model calling a file chooser
  * to get the file.
- * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
- * @since 07/04/2007
+ * @author Vilela, Carlos Henrique Belém
+ * @since 19 jan 2009
  * @see gui.command.Command
  */
 public class OpenGeoJOGLCommand implements Command {

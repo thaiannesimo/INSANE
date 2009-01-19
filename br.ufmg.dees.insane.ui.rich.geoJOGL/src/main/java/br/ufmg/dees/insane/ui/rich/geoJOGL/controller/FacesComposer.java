@@ -54,6 +54,8 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
+import com.sun.opengl.util.GLUT;
+
 /**
  * This class composes a face.
  * @author Vilela, Carlos Henrique Belém
@@ -69,7 +71,7 @@ public class FacesComposer implements Composable {
 	private ArrayList<FaceDraw> 	facesList;
 	private LinkedList<Face> 		fList;
 	private LinkedList<Vertex> 		vList;
-//	private GLUT 					glut = new GLUT();
+	private GLUT 					glut = new GLUT();
 	
 	/**
 	 * @param view the view
@@ -226,39 +228,39 @@ public class FacesComposer implements Composable {
 			fD.draw(gl);
 
 			if (this.getVisualizable().isLabelOn()) {
-//				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
-//				
-//				double xMax = 0;
-//				double xMin = 0;
-//				double yMax = 0;
-//				double yMin = 0;
-//				double zMax = 0;
-//				double zMin = 0;
-//				
-//				for (int j = 1; j < size; j++) {
-//					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getEdge().getVStart().getCoords();
-//					if (p3d.getX() > xMax) {
-//						xMax = p3d.getX();
-//					}
-//					if (p3d.getX() < xMin) {
-//						xMin = p3d.getX();
-//					}
-//					if (p3d.getY() > yMax) {
-//						yMax = p3d.getY();
-//					}
-//					if (p3d.getY() < yMin) {
-//						yMin = p3d.getY();
-//					}
-//					if (p3d.getZ() > zMax) {
-//						zMax = p3d.getZ();
-//					}
-//					if (p3d.getZ() < zMin) {
-//						zMin = p3d.getZ();
-//					}
-//				}
-//				
-//				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
-//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
+				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
+				
+				double xMax = 0;
+				double xMin = 0;
+				double yMax = 0;
+				double yMin = 0;
+				double zMax = 0;
+				double zMin = 0;
+				
+				for (int j = 0; j < size; j++) {
+					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
+					if (p3d.getX() > xMax) {
+						xMax = p3d.getX();
+					}
+					if (p3d.getX() < xMin) {
+						xMin = p3d.getX();
+					}
+					if (p3d.getY() > yMax) {
+						yMax = p3d.getY();
+					}
+					if (p3d.getY() < yMin) {
+						yMin = p3d.getY();
+					}
+					if (p3d.getZ() > zMax) {
+						zMax = p3d.getZ();
+					}
+					if (p3d.getZ() < zMin) {
+						zMin = p3d.getZ();
+					}
+				}
+				
+				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
 			}
 		}
 	}

@@ -25,8 +25,14 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import java.awt.Image;
+import java.awt.Point;
+import java.awt.Toolkit;
+
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.PanCursorCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
@@ -38,6 +44,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 public class SetMoveMouseCommandJOGL implements Command {
 
 	private InternalInterface intFrame;
+	private DrawingAreaJOGL da;
 
 	/**
 	 * This constructor receives a desktop.
@@ -45,6 +52,7 @@ public class SetMoveMouseCommandJOGL implements Command {
 	 */
 	public SetMoveMouseCommandJOGL(InternalInterface parent) {
 		this.intFrame = parent;
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
 
 	/**
@@ -52,18 +60,15 @@ public class SetMoveMouseCommandJOGL implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		// Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource(
-		// "br/ufmg/dees/insane/images/PanOpenCursor.gif"));
-		// try {
-		// intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().
-		// createCustomCursor(img, new Point(0, 0), new String()));
-		// } catch (IndexOutOfBoundsException obe) {
-		// System.out.println(obe.toString());
-		// }
-		// ((PostpJOGLView)intFrame.getView()).getDrawingAreaJOGL().setPressedCommand(new
-		// PanCursorCommand(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setDraggedCommand(new MoveMouseCommand(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMouseReleasedCmd(new SetMoveMouseCommandJOGL(intFrame));
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
+		try {
+			da.setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+		} catch (IndexOutOfBoundsException obe) {
+			System.out.println(obe.toString());
+		}
+		da.setPressedCommand(new PanCursorCommand(intFrame));
+		da.setDraggedCommand(new MoveMouseCommand(intFrame));
+		da.setMouseReleasedCmd(new SetMoveMouseCommandJOGL(intFrame));
 		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommandJOGL(intFrame));
 		rlsCmd.execute();
 	}

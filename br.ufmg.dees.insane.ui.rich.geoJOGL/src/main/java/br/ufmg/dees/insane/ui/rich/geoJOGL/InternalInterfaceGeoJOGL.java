@@ -61,7 +61,12 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
@@ -77,15 +82,16 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawQuadCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoNoneSelectedCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsKeyboardCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectClearCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectFaceCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ShowIDsCommand;
 
 /**
@@ -109,7 +115,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JLabel		lblZcoord				= new JLabel();
 
 	// File Commands
-	private Command				cmdOpen;				//= new OpenCommand(this);
+	private Command				cmdOpen					= new OpenGeoJOGLCommand((InsaneInterface) this.getOwner());
 	private Command				cmdSaveFile;			//= new SaveFileCommand(this);
 	private Command				cmdSaveFileAs;			//= new SaveFileAsCommand(this);
 	private Command				cmdClose;				//= new CloseCommand(this);
@@ -123,15 +129,15 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdModelView;			//= new GeoModelListCommand(this);
 
 	// View Commands
-	private Command				cmdPan;					//= new SetMoveMouseCommand(this);
-	private Command				cmdZoom;				//= new ZoomCommand(this);
-	private Command				cmdZoomIn;				//= new ZoomInCommand(this);
-	private Command				cmdZoomOut;				//= new ZoomOutCommand(this);
+	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
+	private Command				cmdZoom					= new ZoomCommand(this);
+	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
+	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
 	private Command				cmdZoomWheel;			//= new ZoomWheelCommand(this);
 	private Command				cmdZoomFit;				//= new FitCommand(this);
 	private Command				cmdZoomAll;				//= new ZoomAllCommand(this);
-	private Command				cmdLastZoom;			//= new LastZoomCommand(this);
-	private Command				cmdRedraw;				//= new CancelCommand(this);
+	private Command				cmdLastZoom				= new LastZoomCommand(this);
+	private Command				cmdRedraw				= new CancelCommandJOGL(this);
 	private Command				cmdSetPlanXY;			//= new SetPlanXYCommand(this);
 	private Command				cmdSetPlanXZ;			//= new SetPlanXZCommand(this);
 	private Command				cmdSetPlanYZ;			//= new SetPlanYZCommand(this);
@@ -154,7 +160,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdMirror;				//= new MirrorCommand(this);
 	private Command				cmdRotate;				//= new RotateCommand(this);
 	private Command				cmdScale;				//= new ScaleCommand(this);
-	private Command 			cmdDelete 				= new RemoveObjectsCommand(this);
+	private Command 			cmdDelete 				= new RemoveObjectsKeyboardCommand(this);
 	private Command				cmdDistance;			//= new SetDistanceCommand(this);
 	private Command				cmdOffset;				//= new OffSetCommand(this);
 	private Command				cmdMoveEdge;			//= new MoveFramesCommand(this);
@@ -431,7 +437,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	// ToolBar WorkPlane
 	private static JToolBar		workPlaneToolBar		= new JToolBar();
-	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z= 0.00");
+	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z = 0.00");
 
 	// ToolBar Elevation
 	private static JToolBar		elevToolBar				= new JToolBar();
@@ -1104,32 +1110,27 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemRedraw.removeListeners();
 			itemRedraw.setCommand(cmdRedraw);
 			itemRedraw.addActionListener(this);
-			itemRedraw.setEnabled(false);
-
+			
 			menuView.add(itemPan);
 			itemPan.removeListeners();
 			itemPan.setCommand(cmdPan);
 			itemPan.addActionListener(this);
-			itemPan.setEnabled(false);
-
+			
 			menuView.add(itemWindow);
 			itemWindow.removeListeners();
 			itemWindow.setCommand(cmdZoom);
 			itemWindow.addActionListener(this);
-			itemWindow.setEnabled(false);
-
+			
 			menuView.add(itemZoomIn);
 			itemZoomIn.removeListeners();
 			itemZoomIn.setCommand(cmdZoomIn);
 			itemZoomIn.addActionListener(this);
-			itemZoomIn.setEnabled(false);
-
+			
 			menuView.add(itemZoomOut);
 			itemZoomOut.removeListeners();
 			itemZoomOut.setCommand(cmdZoomOut);
 			itemZoomOut.addActionListener(this);
-			itemZoomOut.setEnabled(false);
-
+			
 			menuView.add(itemAll);
 			itemAll.removeListeners();
 			itemAll.setCommand(cmdZoomAll);
@@ -1146,8 +1147,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemLastZoom.removeListeners();
 			itemLastZoom.setCommand(cmdLastZoom);
 			itemLastZoom.addActionListener(this);
-			itemLastZoom.setEnabled(false);
-
+			
 			menuView.addSeparator();
 
 			menuView.add(itemShowSelected);
@@ -1472,7 +1472,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnOpen.setCommand(cmdOpen);
 			btnOpen.addActionListener(this);
 			btnOpen.setEnabled(false);
-
+			
 			fileToolBar.add(btnSave);
 			setDimensionButtons(btnSave);
 			btnSave.removeListeners();
@@ -1566,29 +1566,25 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnRedraw.removeListeners();
 			btnRedraw.setCommand(cmdRedraw);
 			btnRedraw.addActionListener(this);
-			btnRedraw.setEnabled(false);
-
+			
 			zoomToolBar.add(btnZoom);
 			setDimensionButtons(btnZoom);
 			btnZoom.removeListeners();
 			btnZoom.setCommand(cmdZoom);
 			btnZoom.addActionListener(this);
-			btnZoom.setEnabled(false);
-
+			
 			zoomToolBar.add(btnZoomIn);
 			setDimensionButtons(btnZoomIn);
 			btnZoomIn.removeListeners();
 			btnZoomIn.setCommand(cmdZoomIn);
 			btnZoomIn.addActionListener(this);
-			btnZoomIn.setEnabled(false);
-
+			
 			zoomToolBar.add(btnZoomOut);
 			setDimensionButtons(btnZoomOut);
 			btnZoomOut.removeListeners();
 			btnZoomOut.setCommand(cmdZoomOut);
 			btnZoomOut.addActionListener(this);
-			btnZoomOut.setEnabled(false);
-
+			
 			zoomToolBar.add(btnZoomAll);
 			setDimensionButtons(btnZoomAll);
 			btnZoomAll.removeListeners();
@@ -1608,8 +1604,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnZoomPrevious.removeListeners();
 			btnZoomPrevious.setCommand(cmdLastZoom);
 			btnZoomPrevious.addActionListener(this);
-			btnZoomPrevious.setEnabled(false);
-
+			
 			return zoomToolBar;
 		}
 
@@ -1626,8 +1621,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnPan.removeListeners();
 			btnPan.setCommand(cmdPan);
 			btnPan.addActionListener(this);
-			btnPan.setEnabled(false);
-
+			
 			mouseToolBar.add(btnScaleView);
 			setDimensionButtons(btnScaleView);
 			btnScaleView.removeListeners();
@@ -1758,7 +1752,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			zCoord.setMinimumSize(dim);
 			zCoord.setMaximumSize(dim);
 			zCoord.setHorizontalAlignment(JTextField.CENTER);
-			elevToolBar.add(zCoord);
 			zCoord.removeListeners();
 			zCoord.addActionListener(this);
 			zCoord.setEnabled(false);
@@ -1768,7 +1761,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			lblZcoord.setPreferredSize(dim);
 			lblZcoord.setMinimumSize(dim);
 			lblZcoord.setMaximumSize(dim);
+			
 			elevToolBar.add(lblZcoord);
+			elevToolBar.add(zCoord);
 
 			return elevToolBar;
 		}

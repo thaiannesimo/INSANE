@@ -47,12 +47,7 @@ public class ObjectsInfoCommand implements Command {
 
 // *****************************************************************************
 
-	/** This constructor default. */
-	public ObjectsInfoCommand() {
-	}
-
 	/**
-	 * 
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
@@ -78,15 +73,7 @@ public class ObjectsInfoCommand implements Command {
 		if (v & e & f) {
 			new ObjectsInfoNoneSelectedCommand(intFrame).execute();
 		} else {
-			if ((!v & e & f) && (controller.getSelectedVerticesList().size() == 1)) {
-				//da.setClickedCommand(new VertexInfoDialog(intFrame));
-			} else if ((v & !e & f) && (controller.getSelectedEdgesList().size() == 1)) {
-				//da.setClickedCommand(new ObjectsInfoCommand(intFrame));
-			} else if ((v & e & !f) && (controller.getSelectedFacesList().size() == 1)) {
-				//da.setClickedCommand(new ObjectsInfoCommand(intFrame));	
-			} else {
-				//da.setClickedCommand(new ObjectsInfoSelectedCommand(intFrame));
-			}
+			//da.setClickedCommand(new ObjectsInfoSelectedDialog(intFrame));
 		}
 
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));

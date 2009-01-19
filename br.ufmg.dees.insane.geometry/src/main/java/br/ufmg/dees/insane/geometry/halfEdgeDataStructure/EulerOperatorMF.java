@@ -90,7 +90,7 @@ public class EulerOperatorMF {
 
 	/**
 	 * Creates a list of half-edges using vertices.
-	 * @param heList the list of half-edges of the loop
+	 * @param vList the list of vertices
 	 */
 	public void addFaceByVertices(LinkedList<Vertex> vList) {
 		if (vList.size() > 2) {
@@ -140,7 +140,7 @@ public class EulerOperatorMF {
 	
 	/**
 	 * Creates a list of half-edges for a circular face.
-	 * @param heList the list of half-edges of the loop
+	 * @param edge the circular edge
 	 */
 	public void addCircularFace(Edge edge) {
 		ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();

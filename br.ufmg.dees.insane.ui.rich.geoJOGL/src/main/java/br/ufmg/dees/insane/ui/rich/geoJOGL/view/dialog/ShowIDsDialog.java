@@ -132,6 +132,8 @@ public class ShowIDsDialog extends JDialog implements ActionListener {
 					verticesButton.setSelected(false);
 					controller.getVertexComposer().getVisualizable().setLabelOn(false);
 				}
+				controller.getVertexComposer().compose();
+				controller.getEdgesComposer().compose();
 				controller.getFacesComposer().compose();
 				da.recompose();
 
@@ -154,6 +156,8 @@ public class ShowIDsDialog extends JDialog implements ActionListener {
 					edgesButton.setSelected(false);
 					controller.getEdgesComposer().getVisualizable().setLabelOn(false);
 				}
+				controller.getVertexComposer().compose();
+				controller.getEdgesComposer().compose();
 				controller.getFacesComposer().compose();
 				da.recompose();
 
@@ -176,6 +180,8 @@ public class ShowIDsDialog extends JDialog implements ActionListener {
 					facesButton.setSelected(false);
 					controller.getFacesComposer().getVisualizable().setLabelOn(false);
 				}
+				controller.getVertexComposer().compose();
+				controller.getEdgesComposer().compose();
 				controller.getFacesComposer().compose();
 				da.recompose();
 
