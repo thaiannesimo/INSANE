@@ -95,9 +95,8 @@ public class EulerOperatorMF {
 	public void addFaceByVertices(LinkedList<Vertex> vList) {
 		if (vList.size() > 2) {
 			ArrayList<Edge> edgesList = new ArrayList<Edge>();
-			edgesList.clear();
-			Vertex v1 = null;
-			Vertex v2 = null;
+			Vertex v1;
+			Vertex v2;
 
 			for (int i = 0; i < (vList.size() - 1); i++) {
 				v1 = vList.get(i);
@@ -106,27 +105,29 @@ public class EulerOperatorMF {
 				if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 					EulerOperatorME opME = new EulerOperatorME(dataStructure);
 					opME.addEdge(v1, v2);
-				
-					Edge edge = dataStructure.getEdgesList().getLast();
-					edgesList.add(edge);
+					
+					for (int j = 0; j < dataStructure.getEdges(v1).size(); j++) {
+						Edge edge = dataStructure.getEdges(v1).get(j);
+						if ((edge.getVStart() == v2) || (edge.getVEnd() == v2)) {
+							edgesList.add(edge);
+						}
+					}
 				}
 			}
 			
-			v1 = vList.getFirst();
-			v2 = vList.getLast();
+			Vertex vF = vList.getFirst();
+			Vertex vL = vList.getLast();
 			
-			if ((v1 != v2) & (v1 != null) & (v2 != null)) {
+			if ((vF != vL) & (vF != null) & (vL != null)) {
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(v1, v2);
+				opME.addEdge(vF, vL);
 				
-				for (int j = 0; j < dataStructure.getEdges(v1).size(); j++) {
-					Edge edge = dataStructure.getEdges(v1).get(j);
-					if ((edge.getVStart() == v2) || (edge.getVEnd() == v2)) {
+				for (int j = 0; j < dataStructure.getEdges(vF).size(); j++) {
+					Edge edge = dataStructure.getEdges(vF).get(j);
+					if ((edge.getVStart() == vL) || (edge.getVEnd() == vL)) {
 						edgesList.add(edge);
 					}
 				}
-//				Edge edge = dataStructure.getEdgesList().getLast();
-//				edgesList.add(edge);
 			}
 			
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
