@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -34,9 +35,11 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -78,7 +81,7 @@ public class DiscretizationComposer implements Composable {
 		faceList = new ArrayList<FaceDraw>();
 		
 		for (int i = 1; i <= dataStructure.getFacesList().size(); i++) {
-			FaceDraw fD = new FaceDraw(dataStructure.getVerticesFace(dataStructure.getFace("" + i)), view, discreteCrossSection.getDg().getMaterialPoint("" + i));
+			FaceDraw fD = new FaceDraw(dataStructure.getVerticesFace(dataStructure.getFace("" + i)), view, dataStructure.getFace("" + i));
 			faceList.add(fD);
 		}
 		
@@ -101,14 +104,15 @@ public class DiscretizationComposer implements Composable {
 //		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
 						
 		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
-		
-//		System.out.println("f " + faceList.size());
+		System.out.println("matpolist size  " + matPointList.size());
+		System.out.println("facelist size " + faceList.size());
 //		System.out.println("mp " + discreteCrossSection.getDg().getMaterialPoints().size());
 		
 		for (int l = 0; l < faceList.size(); l++) {
 			FaceDraw fD = faceList.get(l);
-			MaterialPoint matP = (MaterialPoint) fD.getRepresents();
-			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedMatPList().contains(matP)) {
+			//MaterialPoint matP = (MaterialPoint) fD.getRepresents();
+			Face face = (Face) fD.getRepresents();
+			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(face)) {
 				fD.setColor(discretizationVisualizable.getColorSelectionB());
 				fD.draw(gl);	
 			} else {
@@ -126,8 +130,9 @@ public class DiscretizationComposer implements Composable {
 				Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());		
 				
 				if (fD.contains(p)) {
+					gl.glColor3f(0.0f, 0.0f, 0.0f);
 					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + l + 1);	
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));	
 				}
 		}
 		
@@ -137,7 +142,17 @@ public class DiscretizationComposer implements Composable {
 			lD.draw(gl);
 //			gl.glRasterPos3d((discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVStart().getCoords().getX() + 0.2) , (discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVStart().getCoords().getY() + 0.2), (discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVEnd().getCoords().getZ() + 0.2));
 //			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i + 1);	
-		}			
+		}
+		
+//		for (int h = 0; h < discreteCrossSection.getDiscreteDataStructure().getFacesList().size(); h++) {
+//			PointDraw pd = new PointDraw(discreteCrossSection.getDiscreteDataStructure().getFacesList().get(h).getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords());
+//			pd.setSize(5);
+//			pd.setColor(Color.GREEN);
+//			pd.draw(gl);
+//		}
+		
+		
+		
 	}
 
 	public String getLabel() {
@@ -159,7 +174,7 @@ public class DiscretizationComposer implements Composable {
 			for (int i = 0; i < faceList.size(); i++) {
 			FaceDraw draw = faceList.get(i);
 				if (draw.contains(p)) {
-					((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedMatPList().add((MaterialPoint) draw.getRepresents());
+					((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().add((Face) draw.getRepresents());
 				}
 			}	
 		da.display();

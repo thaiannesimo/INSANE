@@ -37,13 +37,13 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * @author deboracordeiro
@@ -60,8 +60,10 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	
 	private MaterialPointComposer materialPointComposer;
 		
-	private ArrayList<MaterialPoint> selectedMatPList = new ArrayList<MaterialPoint>();
-		
+	//private ArrayList<MaterialPoint> selectedMatPList = new ArrayList<MaterialPoint>();
+	
+	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
+	
 	GLAutoDrawable drawable;
 
 	public DiscreteCrossSectionController(DiscreteCrossSectionView vs) {
@@ -278,15 +280,15 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	/**
 	 * @return the selectedMatPList
 	 */
-	public ArrayList<MaterialPoint> getSelectedMatPList() {
-		return selectedMatPList;
+	public ArrayList<Face> getSelectedFacesList() {
+		return selectedFacesList;
 	}
 
 	/**
 	 * @param selectedMatPList the selectedMatPList to set
 	 */
-	public void setSelectedMatPList(ArrayList<MaterialPoint> selectedMatPList) {
-		this.selectedMatPList = selectedMatPList;
+	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
+		this.selectedFacesList = selectedFacesList;
 	}
 
 }

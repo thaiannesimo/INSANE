@@ -67,6 +67,7 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel {
 		this.fThic = fThic;
 		this.wLen = wLen;
 		this.fLen = fLen;
+		super.setDataStructure(new HalfEdgeDataStructure());
 		
 		computePoints();
 	}

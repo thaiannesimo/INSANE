@@ -56,8 +56,6 @@ public class CrossSectionController extends ControllerJOGL {
 	private CrossSectionView view;
 
 	private CrossSectionGeometricModel model;
-
-	private PolygonComposer polygonComposer;
 	
 	private CrossSectionComposer crossSectionComposer;
 
@@ -90,8 +88,6 @@ public class CrossSectionController extends ControllerJOGL {
 	public synchronized void init() {
 		this.clearComposers();
 
-		polygonComposer = new PolygonComposer(view, model);
-		this.getComposers().add(polygonComposer);
 		crossSectionComposer = new CrossSectionComposer(view, model);
 		this.getComposers().add(crossSectionComposer);
 		
@@ -398,20 +394,6 @@ public class CrossSectionController extends ControllerJOGL {
 	 */
 	public void setCrossSection(CrossSectionGeometricModel model) {
 		this.model = model;
-	}
-
-	/**
-	 * @return the polygonComposer
-	 */
-	public PolygonComposer getPolygonComposer() {
-		return polygonComposer;
-	}
-
-	/**
-	 * @param polygonComposer the polygonComposer to set
-	 */
-	public void setPolygonComposer(PolygonComposer polygonComposer) {
-		this.polygonComposer = polygonComposer;
 	}
 
 	/**

@@ -52,6 +52,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
@@ -59,7 +60,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionC
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * This dialog allows the user to choose different materials for each material
@@ -105,7 +105,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private DiscreteCrossSectionViewState state;
 	private ArrayList<MaterialPoint> materialPointList;
 	private ArrayList<Material>  instanciables;
-	private ArrayList<MaterialPoint> selectedMatPList;
+	private ArrayList<Face> selectedFacesList;
 		
 	private String[] pointsLabelList;
 	private String[] selectedPointsLabelList;
@@ -125,7 +125,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		this.materialPointList = intFrame.getModel().getDg().getMaterialPoints();
 		this.instanciables = Material.getInstanciables();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		this.selectedMatPList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedMatPList();
+		this.selectedFacesList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
 							
 		initComponents();
 	}
@@ -325,7 +325,6 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				}
 				clearSelection();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				//state.getDiscretizationVisualizable().setIsOn(false);
 				close();
 			}
 		});
@@ -362,7 +361,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		Object[] selectedPoints = this.pointsList.getSelectedValues();
 		int size1 = selectedPoints.length;
-		int size2 = selectedMatPList.size();
+		int size2 = selectedFacesList.size();
 		
 		if (size1 != 0) {
 			copy();		
@@ -382,7 +381,7 @@ private void copy() {
 	String[] choices = new String[selectedPoints.length];
 	for (int i = 0; i < selectedPoints.length; i++) {
 		choices[i] = (String) selectedPoints[i];
-		//selectedPolygonsList.add(intFrame.getModel().getPolyList().get(Integer.parseInt((String) selectedPoints[i])));
+		selectedFacesList.add(intFrame.getModel().getDiscreteDataStructure().getFace(((String) selectedPoints[i])));
 	}
 	
 	listModel = new InnerListModel();
@@ -394,11 +393,11 @@ private void copy() {
 }
 
 private void getPickPoints() {
-	 int size = selectedMatPList.size();
+	 int size = selectedFacesList.size();
 	 String[] choices = new String[size];
 	 
-	 for (int i = 0; i < (selectedMatPList.size()); i++) {
-		 choices[i] = selectedMatPList.get(i).getLabel();				 
+	 for (int i = 0; i < (selectedFacesList.size()); i++) {
+		 choices[i] = selectedFacesList.get(i).getId();				 
 	 }
 	 
 	 listModel = new InnerListModel();
@@ -423,7 +422,7 @@ private void clearSelectionList() {
 private void clearSelection() {
 	ClearSelectionCommand clear = new ClearSelectionCommand(intFrame);
 	clear.execute();
-	selectedMatPList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedMatPList();
+	selectedFacesList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
 }
 
 /**
@@ -435,8 +434,8 @@ selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getSt
 	int index = materialsList.getSelectedIndex();
 	Material material = instanciables.get(index);
 	for (int i = 0; i < selectedPointsLabelList.length; i++) {
-		MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]));
-		p.setLabel(selectedPointsLabelList[i]);
+		MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]) - 1);
+		//p.setLabel(selectedPointsLabelList[i]);
 		p.setMaterial(material);
 		
 	}

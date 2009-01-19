@@ -57,12 +57,10 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**This is the dialog box for the DiscretizeCrossSectionCommand. 
  * @author Débora Cordeiro
@@ -215,53 +213,47 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				double dz = 1.0;
 
 				ArrayList<MaterialPoint> materialPointList = new ArrayList<MaterialPoint>();
-				
-				int label = 0;	
-				
-				for (int i = 0; i < divX; i++) {
-					for (int j = 0; j < divY; j++) {
-						++label;
-						MaterialPoint matPointP = new MaterialPoint();
-						IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
-						matPointP.setPoint(p);
-						matPointP.setVolume(dx, dy, dz);
 
-						if (gp.contains(p.getX(), p.getY())) {
-							matPointP.setLabel("" + label);
-							materialPointList.add(matPointP);
-							matPointP.setMaterial(mat);
-						}
-					}
-				}
 				
-				HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-				
-				// EulerOperator => make vertex
-				EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
+					HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+					for (int i = 0; i < divX; i++) {
+						for (int j = 0; j < divY; j++) {
+
+							MaterialPoint matPointP = new MaterialPoint();
+							IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
+							matPointP.setPoint(p);
+							matPointP.setVolume(dx, dy, dz);
+
+							if (gp.contains(p.getX(), p.getY())) {
+
+								materialPointList.add(matPointP);
+								matPointP.setMaterial(mat);
+								// 1 face for each material point
+																
+								IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, 0.0);
+								IPoint3d p2 = new IPoint3d(minX + (i + 1) * dx, minY + j * dy, 0.0);
+								IPoint3d p3 = new IPoint3d(minX + i * dx, minY + j * dy, 0.0);
+								IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, 0.0);
 								
-				for (int k = 0; k <= divX; k++) {
-					for (int l = 0; l <= divY; l++) {
-							IPoint3d p = new IPoint3d(minX + k * dx, minY + l * dy, 0.0);
-							mv.addVertex(p);
-					}
-				}
-				
-				// EulerOperator => make face
-				EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
-													
-				for (int x = 1; x <= divX; x++) {
-					for (int y = 1; y <= divY; y++) {
-						LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+								EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
+								mv.addVertex(p1);
+								mv.addVertex(p2);
+								mv.addVertex(p3);
+								mv.addVertex(p4);
+								
+								LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+								verticesList.add(dataStructure.getVertex(p1));
+								verticesList.add(dataStructure.getVertex(p2));
+								verticesList.add(dataStructure.getVertex(p3));
+								verticesList.add(dataStructure.getVertex(p4));
+								
+								EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
+								mf.addFaceByVertices(verticesList);
+							}
+						}
 						
-						verticesList.add(dataStructure.getVertex("" + (y + (((int) divY) + 1) * (x - 1))));
-						verticesList.add(dataStructure.getVertex("" + (y + (((int) divY) + 1) * x)));
-						verticesList.add(dataStructure.getVertex("" + (y + 1 + (((int) divY) + 1) * x)));
-						verticesList.add(dataStructure.getVertex("" + (y + 1 + (((int) divY) + 1) * (x - 1))));						
-						
-						mf.addFaceByVertices(verticesList);
 					}
-				}
-				
+						
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
 				dCS.getDg().setMaterialPoints(materialPointList);
 				dCS.setDiscreteDataStructure(dataStructure);
@@ -277,39 +269,115 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				close();
 				
 				intFrame.getOwner().addInternalFrame(discreteIntFrame);
-				
-//old discretization...
-//					for (int i = 0; i < divX; i++) {
-//						for (int j = 0; j < divY; j++) {
-//
-//							MaterialPoint matPointP = new MaterialPoint();
-//							IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
-//							matPointP.setPoint(p);
+//				
+//				int label = 0;	
+//								
+//				for (int i = 0; i < divX; i++) {
+//					for (int j = 0; j < divY; j++) {
+//						
+//						MaterialPoint matPointP = new MaterialPoint();
+//						IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
+//						matPointP.setPoint(p);
+//						
+//						if (gp.contains(p.getX(), p.getY())) {
+//							++label;
+//							matPointP.setLabel("" + label);
 //							matPointP.setVolume(dx, dy, dz);
-//
-//							if (gp.contains(p.getX(), p.getY())) {
-//
-//								materialPointList.add(matPointP);
-//
-//								// 1 polygon for each material point
-//								ArrayList<IPoint3d> mPPointsList = new ArrayList<IPoint3d>();
-//								IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, 0.0);
-//								IPoint3d p2 = new IPoint3d(minX + (i + 1) * dx, minY + j * dy, 0.0);
-//								IPoint3d p3 = new IPoint3d(minX + i * dx, minY + j * dy, 0.0);
-//								IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, 0.0);
-//
-//								mPPointsList.add(p1);
-//								mPPointsList.add(p2);
-//								mPPointsList.add(p3);
-//								mPPointsList.add(p4);
-//
-//								IPolygon pD = new IPolygon(mPPointsList);
-//								polyList.add(pD);
-//								pD.setLabel("" + (materialPointList.size() - 1));
-//								matPointP.setMaterial(mat);
-//
-//							}
+//							materialPointList.add(matPointP);
+//							matPointP.setMaterial(mat);
 //						}
+//					}
+//				}
+//				
+//				HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+//				
+//				// EulerOperator => make vertex
+//				EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
+//								
+//				for (int k = 0; k <= divX; k++) {
+//					for (int l = 0; l <= divY; l++) {
+//						IPoint3d p = new IPoint3d(minX + k * dx, minY + l * dy, 0.0);
+//												
+//								mv.addVertex(p);
+//								//System.out.println("vertex label: " + dataStructure.getVertex(p).getId());
+//							
+//					}
+//				}
+//				
+//				// EulerOperator => make face
+//				EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
+//			
+//				int aux = 0;
+//				
+//				for (int x = 1; x <= divX; x++) {
+//					for (int y = 1; y <= divY; y++) {
+//						++aux;
+//						LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+//												
+//						verticesList.add(dataStructure.getVertex("" + (y + (((int) divY) + 1) * x)));
+//						verticesList.add(dataStructure.getVertex("" + (y + 1 + (((int) divY) + 1) * x)));
+//						verticesList.add(dataStructure.getVertex("" + (y + 1 + (((int) divY) + 1) * (x - 1))));						
+//						verticesList.add(dataStructure.getVertex("" + (y + (((int) divY) + 1) * (x - 1))));
+//												
+//						mf.addFaceByVertices(verticesList);
+//												
+//						//dataStructure.fillModelFromAFace(verticesList, "" + aux);
+//						
+//						//tests
+////						System.out.println("Face " + aux + " vertices: ");
+////						System.out.println("" + (y + (((int) divY) + 1) * (x - 1)));
+////						System.out.println("" + (y + (((int) divY) + 1) * x));
+////						System.out.println("" + (y + 1 + (((int) divY) + 1) * x));
+////						System.out.println("" + (y + 1 + (((int) divY) + 1) * (x - 1)));
+//						
+////						if (dataStructure.getVerticesFace(dataStructure.getFace("" + aux)).containsAll(verticesList)) {
+////							System.out.println("Face " + aux + " contains all!");
+////						} else {
+////							System.out.println("Face " + aux + " doens't contains all!");
+////						}
+////						
+////						if (dataStructure.getVerticesFace(dataStructure.getFace("" + aux)).equals(verticesList)) {
+////							System.out.println("Face " + aux + " is correct!");
+////											
+////						} else {
+////							System.out.println("Face " + aux + " is not correct!");
+////						}
+//					}
+//				}	
+				
+//				//old discretization...
+//				for (int i = 0; i < divX; i++) {
+//					for (int j = 0; j < divY; j++) {
+//
+//						MaterialPoint matPointP = new MaterialPoint();
+//						IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
+//						matPointP.setPoint(p);
+//						matPointP.setVolume(dx, dy, dz);
+//
+//						if (gp.contains(p.getX(), p.getY())) {
+//
+//							materialPointList.add(matPointP);
+//
+//							// 1 polygon for each material point
+//							ArrayList<IPoint3d> mPPointsList = new ArrayList<IPoint3d>();
+//							IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, 0.0);
+//							IPoint3d p2 = new IPoint3d(minX + (i + 1) * dx, minY + j * dy, 0.0);
+//							IPoint3d p3 = new IPoint3d(minX + i * dx, minY + j * dy, 0.0);
+//							IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, 0.0);
+//
+//							mPPointsList.add(p1);
+//							mPPointsList.add(p2);
+//							mPPointsList.add(p3);
+//							mPPointsList.add(p4);
+//
+//							IPolygon pD = new IPolygon(mPPointsList);
+//							polyList.add(pD);
+//							pD.setLabel("" + (materialPointList.size() - 1));
+//							matPointP.setMaterial(mat);
+//
+//						}
+//					}
+
 				
 			}
 		});
@@ -328,7 +396,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 		});
 
 	} //end of initComponents
-
+	
 	/**
 	 * The method disposes this dialog.
 	 */

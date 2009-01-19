@@ -29,10 +29,9 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * This commands sets an empty ArrayList of IPolygons on the SelectedPolygonsList.
@@ -55,8 +54,9 @@ public class ClearSelectionCommand implements Command {
 	 * Calls the Set Limits dialog.
 	 */	
 	public void execute() {
-		ArrayList<MaterialPoint> newEmptylist = new ArrayList <MaterialPoint>();
-		((DiscreteCrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setSelectedMatPList(newEmptylist);
+		ArrayList<Face> newEmptylist = new ArrayList <Face>();
+		((DiscreteCrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setSelectedFacesList(newEmptylist);
+		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(null);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		
