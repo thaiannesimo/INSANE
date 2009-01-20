@@ -228,6 +228,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 								materialPointList.add(matPointP);
 								matPointP.setMaterial(mat);
+								
 								// 1 face for each material point
 																
 								IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, 0.0);
@@ -249,6 +250,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 								
 								EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
 								mf.addFaceByVertices(verticesList);
+								//dataStructure.fillModelFromAFace(verticesList, "");
 							}
 						}
 						

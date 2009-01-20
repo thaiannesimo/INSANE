@@ -101,11 +101,11 @@ public class DiscretizationComposer implements Composable {
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 	
-//		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
+		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
 						
 		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
-		System.out.println("matpolist size  " + matPointList.size());
-		System.out.println("facelist size " + faceList.size());
+//		System.out.println("matpolist size  " + matPointList.size());
+//		System.out.println("facelist size " + faceList.size());
 //		System.out.println("mp " + discreteCrossSection.getDg().getMaterialPoints().size());
 		
 		for (int l = 0; l < faceList.size(); l++) {
@@ -127,7 +127,7 @@ public class DiscretizationComposer implements Composable {
 				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
 				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
 				
-				Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());		
+				//Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());		
 				
 				if (fD.contains(p)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);

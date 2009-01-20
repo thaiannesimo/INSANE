@@ -116,38 +116,38 @@ public class DrawCBeamDialog extends JDialog {
 		//Thickness
 		panel1 = new JPanel();
 		panel1.setLayout(null);
-		panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPanel1"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCBPPanel1"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel1.setBounds(5, 5, 110, 80);
 		getContentPane().add(panel1);
 		//Length 
 		panel2 = new JPanel();
 		panel2.setLayout(null);
-		panel2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPanel2"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCBPPanel2"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel2.setBounds(125, 5, 110, 80);
 		getContentPane().add(panel2);
 
 		//labels
 		//flange thickness
 		labelFlangeThickness = new JLabel();
-		labelFlangeThickness.setText(bundle.getString("dlgDCSLlabelFlangeThickness"));
+		labelFlangeThickness.setText(bundle.getString("dlgDCBLlabelFlangeThickness"));
 		labelFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelFlangeThickness);
 		labelFlangeThickness.setBounds(10, 20, 40, 25);
 		//web thickness
 		labelWebThickness = new JLabel();
-		labelWebThickness.setText(bundle.getString("dlgDCSLlabelWebThickness"));
+		labelWebThickness.setText(bundle.getString("dlgDCBLlabelWebThickness"));
 		labelWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelWebThickness);
 		labelWebThickness.setBounds(10, 50, 40, 25);
 		//flange length
 		labelFlangeLength = new JLabel();
-		labelFlangeLength.setText(bundle.getString("dlgDCSLlabelFlangeLength"));
+		labelFlangeLength.setText(bundle.getString("dlgDCBLlabelFlangeLength"));
 		labelFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelFlangeLength);
 		labelFlangeLength.setBounds(10, 20, 40, 25);
 		//web length
 		labelWebLength = new JLabel();
-		labelWebLength.setText(bundle.getString("dlgDCSLlabelWebLength"));
+		labelWebLength.setText(bundle.getString("dlgDCBLlabelWebLength"));
 		labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelWebLength);
 		labelWebLength.setBounds(10, 50, 40, 25);
@@ -180,7 +180,7 @@ public class DrawCBeamDialog extends JDialog {
 		// OK button
 		okButton = new JButton();
 
-		okButton.setText(bundle.getString("dlgDCSBtnOk"));
+		okButton.setText(bundle.getString("dlgDCBBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(25, 95, 80, 25);

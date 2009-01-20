@@ -196,7 +196,7 @@ public class DrawPolygonDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 				
 			GenericPolygonCrossSectionGeometricModel cS = new GenericPolygonCrossSectionGeometricModel();
-			//cS.setPointList(pointList);
+			cS.setPointList(pointList);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(cS);
 		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();

@@ -41,7 +41,7 @@ public class DrawCircleCommand implements Command {
 	 * 
 	 */
 	public DrawCircleCommand(InternalInterfaceCrossSection parent) {
-		this.parent=parent;
+		this.parent = parent;
 	
 	}
 

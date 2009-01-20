@@ -56,11 +56,7 @@ public class DiscreteCrossSectionModel {
 		this.discreteDataStructure = discreteDataStructure;
 	}
 	
-	public void BildDiscretization(double dx, double dy, double dz, double divX, double divY, double divZ ){
 		
-
-	}
-	
 	/**
 	 * @param dg the degeneration
 	 */

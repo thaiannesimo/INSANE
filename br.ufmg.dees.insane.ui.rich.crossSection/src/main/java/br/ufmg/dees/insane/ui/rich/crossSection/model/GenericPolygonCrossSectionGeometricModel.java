@@ -37,12 +37,26 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	
+	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+	
 	/**
 	 * The Constructor method for this class.
 	 */
 	public GenericPolygonCrossSectionGeometricModel() {
 		this.setDegeneration(new PrescribedDegeneration());
+		
 	}
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param pointList the list of points.
+	 */
+	public GenericPolygonCrossSectionGeometricModel(ArrayList<IPoint3d> pointList) {
+		this.setDegeneration(new PrescribedDegeneration());
+		this.pointList = pointList;
+		
+	}
+	
 
 	/**
 	 * This method calculates the cross section properties by using green's theorem.
@@ -120,6 +134,20 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		((PrescribedDegeneration) this.getDegeneration()).setIz(iCX + iCY);
 				
 		return ((PrescribedDegeneration) this.getDegeneration());
+	}
+
+	/**
+	 * @return the pointList
+	 */
+	public ArrayList<IPoint3d> getPointList() {
+		return pointList;
+	}
+
+	/**
+	 * @param pointList the pointList to set
+	 */
+	public void setPointList(ArrayList<IPoint3d> pointList) {
+		this.pointList = pointList;
 	}
 	
 }

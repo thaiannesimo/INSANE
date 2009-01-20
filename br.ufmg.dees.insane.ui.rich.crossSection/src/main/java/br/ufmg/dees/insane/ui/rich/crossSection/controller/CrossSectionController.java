@@ -40,6 +40,8 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
@@ -58,12 +60,22 @@ public class CrossSectionController extends ControllerJOGL {
 	private CrossSectionGeometricModel model;
 	
 	private CrossSectionComposer crossSectionComposer;
+	
+	private EdgesComposerCS edgesComposer;
+	
+	private FacesComposerCS facesComposer;
 
 	private GLAutoDrawable drawable;
 
 	private NumberFormat numberFormat;
 	
 	private ArrayList<CrossSectionGeometricModel> selectedCrossSectionList = new ArrayList<CrossSectionGeometricModel>();
+	
+	private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
+	
+	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
+	
+	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
 	
 	/**
 	 * The constructor of this class.
@@ -91,6 +103,12 @@ public class CrossSectionController extends ControllerJOGL {
 		crossSectionComposer = new CrossSectionComposer(view, model);
 		this.getComposers().add(crossSectionComposer);
 		
+		facesComposer = new FacesComposerCS(view, model);
+		this.getComposers().add(facesComposer);
+		
+		edgesComposer = new EdgesComposerCS(view, model);
+		this.getComposers().add(edgesComposer);
+			
 	}
 
 	public void setModel() {
@@ -444,6 +462,76 @@ public class CrossSectionController extends ControllerJOGL {
 	 */
 	public void setSelectedCrossSectionList(ArrayList<CrossSectionGeometricModel> selectedCrossSectionList) {
 		this.selectedCrossSectionList = selectedCrossSectionList;
+	}
+
+	/**
+	 * @return the edgesComposer
+	 */
+	public EdgesComposerCS getEdgesComposerCS() {
+		return edgesComposer;
+	}
+
+	/**
+	 * @param edgesComposer the edgesComposer to set
+	 */
+	public void setEdgesComposerCS(EdgesComposerCS edgesComposer) {
+		this.edgesComposer = edgesComposer;
+	}
+
+	/**
+	 * @return the selectedEdgesList
+	 */
+	public ArrayList<Edge> getSelectedEdgesList() {
+		return selectedEdgesList;
+	}
+
+	/**
+	 * @param selectedEdgesList the selectedEdgesList to set
+	 */
+	public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
+		this.selectedEdgesList = selectedEdgesList;
+	}
+
+	/**
+	 * @return the selectedFacesList
+	 */
+	public ArrayList<Face> getSelectedFacesList() {
+		return selectedFacesList;
+	}
+
+	/**
+	 * @param selectedFacesList the selectedFacesList to set
+	 */
+	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
+		this.selectedFacesList = selectedFacesList;
+	}
+
+	/**
+	 * @return the selectedVerticesList
+	 */
+	public ArrayList<Vertex> getSelectedVerticesList() {
+		return selectedVerticesList;
+	}
+
+	/**
+	 * @param selectedVerticesList the selectedVerticesList to set
+	 */
+	public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
+		this.selectedVerticesList = selectedVerticesList;
+	}
+
+	/**
+	 * @return the facesComposer
+	 */
+	public FacesComposerCS getFacesComposerCS() {
+		return facesComposer;
+	}
+
+	/**
+	 * @param facesComposer the facesComposer to set
+	 */
+	public void setFacesComposerCS(FacesComposerCS facesComposer) {
+		this.facesComposer = facesComposer;
 	}
 
 	

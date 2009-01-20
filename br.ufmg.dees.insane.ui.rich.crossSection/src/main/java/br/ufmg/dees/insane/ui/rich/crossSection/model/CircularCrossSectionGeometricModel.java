@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -61,30 +62,37 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	}
 	
 	/**
-	 * This method creates the Circle's auxilary points list & it's {@link HalfEdgeDataStructure}.
+	 * This method creates the Circle's {@link HalfEdgeDataStructure}.
 	 */
 	public void computePoints() {
 		
-		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
-		
-			double x = r * Math.cos(a) + p.getX();
-			double y = r * Math.sin(a) + p.getY();
-			
-			IPoint3d point = new IPoint3d();
-			
-			point.setX(x);
-			point.setY(y);
-			point.setZ(0.0);
-			this.getAuxPointsList().add(point);	
-		}
+//		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
+//		
+//			double x = r * Math.cos(a) + p.getX();
+//			double y = r * Math.sin(a) + p.getY();
+//			
+//			IPoint3d point = new IPoint3d();
+//			
+//			point.setX(x);
+//			point.setY(y);
+//			point.setZ(0.0);
+//			this.getAuxPointsList().add(point);	
+//		}
 		
 		EulerOperatorMV opMV = new EulerOperatorMV(this.getDataStructure());
 		IPoint3d start = new IPoint3d(p.getX() - r, p.getY(), p.getZ());
+		opMV.addVertex(p);
 		opMV.addVertex(start);
+		
 		Circle curve = new Circle(p, start);
 		Vertex vertex = this.getDataStructure().getVerticesList().getLast();
+		
 		EulerOperatorME opME = new EulerOperatorME(this.getDataStructure());
 		opME.addEdge(vertex, vertex, curve);
+		
+		EulerOperatorMF opMF = new EulerOperatorMF(this.getDataStructure());
+		opMF.addCircularFace(this.getDataStructure().getEdges(vertex).get(0));
+		
 	}
 
 	/**

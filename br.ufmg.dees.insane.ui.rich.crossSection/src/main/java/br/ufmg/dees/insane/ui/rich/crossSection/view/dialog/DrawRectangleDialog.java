@@ -161,7 +161,11 @@ public class DrawRectangleDialog extends JDialog {
 				RectangularCrossSectionGeometricModel cS = new RectangularCrossSectionGeometricModel(b, h);
 				
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-			   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(cS);
+			   //	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(cS);
+				
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposerCS().setCrossSection(cS);
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposerCS().setCrossSection(cS);
+								
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();			
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
