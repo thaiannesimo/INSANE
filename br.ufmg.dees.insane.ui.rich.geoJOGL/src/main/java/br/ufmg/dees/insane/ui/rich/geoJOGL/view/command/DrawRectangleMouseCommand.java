@@ -193,6 +193,7 @@ public class DrawRectangleMouseCommand implements Command {
 		// removes the face (in order to create only the edges and vertices)
 		EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
 		opKF.removeFace(dataStructure.getPlanarSubdivision(), dataStructure.getFacesList().getLast().getId());
+		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(dataStructure.getPlanarSubdivision().getMaxNumOfFaces() - 1);
 		
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);

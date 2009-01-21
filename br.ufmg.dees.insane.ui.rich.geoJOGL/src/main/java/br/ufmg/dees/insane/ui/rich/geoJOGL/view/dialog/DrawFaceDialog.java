@@ -216,6 +216,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
 						if (edge.getId() != null) {
 							edgesList.add(edge);
+							controller.getSelectedEdgesList().add(edge);
 						}
 						fieldEdgeID.setText("0");
 						fieldEdgeID.repaint();	
@@ -349,9 +350,10 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 						
 				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
-						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+						//vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 						vertex = dataStructure.getVertex(vertexID.trim());
 						verticesList.add(vertex);
+						controller.getSelectedVerticesList().add(vertex);
 						fieldVertexID.setText("0");
 						fieldVertexID.repaint();	
 					} 
@@ -591,7 +593,6 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			}
 		} else {
 			this.closedPolygon = dataStructure.putEdgesInOrder(edgesList);
-//			putEdgesInOrder(edgesList);
 			control = true;
 		}
 		
@@ -756,11 +757,13 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		fieldEdgeID.setText("0");
 		fieldEdgeID.repaint();
 		edgesList.clear();
+		controller.getSelectedEdgesList().clear();
 				
 		vertex = null;
 		fieldVertexID.setText("0");
 		fieldVertexID.repaint();
 		verticesList.clear();
+		controller.getSelectedVerticesList().clear();
 		
 		closedPolygon = false;
 

@@ -118,26 +118,50 @@ public class PlanarSubdivision implements Serializable {
 		this.faceList = faceList;
 	}
 
+	/**
+	 * Sets the biggest number of vertices already created.
+	 * @param maxNumOfVertices the biggest number of vertices
+	 */
 	public void setMaxNumOfVertices(int maxNumOfVertices) {
 		this.maxNumOfVertices = maxNumOfVertices;
 	}
 
+	/**
+	 * Sets the biggest number of edges already created.
+	 * @param maxNumOfEdges the biggest number of edges
+	 */
 	public void setMaxNumOfEdges(int maxNumOfEdges) {
 		this.maxNumOfEdges = maxNumOfEdges;
 	}
 
+	/**
+	 * Sets the biggest number of faces already created.
+	 * @param maxNumOfFaces the biggest number of faces
+	 */
 	public void setMaxNumOfFaces(int maxNumOfFaces) {
 		this.maxNumOfFaces = maxNumOfFaces;
 	}
 
+	/**
+	 * Gets The biggest number of vertices already created.
+	 * @return maxNumOfVertices
+	 */
 	public int getMaxNumOfVertices() {
 		return maxNumOfVertices;
 	}
 
+	/**
+	 * Gets the biggest number of edges already created.
+	 * @return maxNumOfEdges
+	 */
 	public int getMaxNumOfEdges() {
 		return maxNumOfEdges;
 	}
 
+	/**
+	 * Gets the biggest number of faces already created.
+	 * @param maxNumOfFaces
+	 */
 	public int getMaxNumOfFaces() {
 		return maxNumOfFaces;
 	}

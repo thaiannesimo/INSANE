@@ -81,6 +81,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawQuadCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.MakeRectangularHoleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoNoneSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsKeyboardCommand;
@@ -173,7 +174,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdDivideFrames;		//= new DivideEdgesCommand(this);
 	private Command				cmdMakeHole;			//= new SetHoleCommand(this);
 	private Command				cmdMakeCircularHole;	//= new SetHoleCirCommand(this);
-	private Command				cmdMakeRetangularHole;	//= new SetHoleRectCommand(this);
+	private Command				cmdMakeRetangularHole	= new MakeRectangularHoleCommand(this);
 	private Command				cmdRemoveHole;			//= new SetRemoveHoleCommand(this);
 
 	// Draw Commands
@@ -997,8 +998,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemMakeHoleRet.removeListeners();
 			itemMakeHoleRet.setCommand(cmdMakeRetangularHole);
 			itemMakeHoleRet.addActionListener(this);
-			itemMakeHoleRet.setEnabled(false);
-
+			
 			menuModify.add(itemMakeHoleCir);
 			itemMakeHoleCir.removeListeners();
 			itemMakeHoleCir.setCommand(cmdMakeCircularHole);

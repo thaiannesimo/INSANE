@@ -53,8 +53,8 @@ public class DrawCircleMouseCommand implements Command {
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private IPoint3d 					point;
-	private IPoint3d					vertex;
-	private IPoint3d					center;
+	private Vertex						vertex;
+	private Vertex						center;
 	private double 						ray;
 	private int							clicks = 0;
 	private LinkedList<IPoint3d> 		pList = new LinkedList<IPoint3d>();
@@ -146,9 +146,9 @@ public class DrawCircleMouseCommand implements Command {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
-			center = dataStructure.getVerticesList().getLast().getCoords();
+			center = dataStructure.getVertex(point);
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
-			pc.setCenterPoint(center);
+			pc.setCenterPoint(center.getCoords());
 			da.setMovedCommand(pc);
 			da.setRepainting(true);
 		}
@@ -156,8 +156,8 @@ public class DrawCircleMouseCommand implements Command {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
-			vertex = dataStructure.getVerticesList().getLast().getCoords();
-			ray = (center).distance(vertex);
+			vertex = dataStructure.getVertex(point);
+			ray = (center.getCoords()).distance(vertex.getCoords());
 			da.setMovedCommand(null);
 			da.setRepainting(false);
 			da.setShape(null);
@@ -173,20 +173,20 @@ public class DrawCircleMouseCommand implements Command {
 	 */
 	private void makeCircularEdge() {
 		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
-			double x = ray * Math.cos(a) + center.getX();
-			double y = ray * Math.sin(a) + center.getY();
+			double x = ray * Math.cos(a) + center.getCoords().getX();
+			double y = ray * Math.sin(a) + center.getCoords().getY();
 			
 			IPoint3d point = new IPoint3d();
 			point.setX(x);
 			point.setY(y);
-			point.setZ(center.getZ());
+			point.setZ(center.getCoords().getZ());
 			
 			pList.add(point);	
 		}
 		
-		Circle curve = new Circle(center, vertex);
+		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		Vertex v = dataStructure.getVertex(vertex); 
+		Vertex v = dataStructure.getVertex(vertex.getCoords()); 
 		opME.addEdge(v, v, curve);
 		
 		controller.setDataStructure(dataStructure);

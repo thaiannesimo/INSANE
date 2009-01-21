@@ -81,7 +81,7 @@ public class DrawFaceRecMouseCommand implements Command {
 		countClicks();
 
 		if ((v1 != null) && (v2 != null)) {
-			makeRectangle();
+			makeRecFace();
 		}
 		
 		controller.deSelectAll();
@@ -166,9 +166,9 @@ public class DrawFaceRecMouseCommand implements Command {
 // *************************************************************************************************************************************
 	
 	/**
-	 * Makes a rectangle using the two selected vertices.
+	 * Makes a rectangular face using the two selected vertices.
 	 */
-	private void makeRectangle() {
+	private void makeRecFace() {
 		// creates the vertices of the rectangle
 		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
