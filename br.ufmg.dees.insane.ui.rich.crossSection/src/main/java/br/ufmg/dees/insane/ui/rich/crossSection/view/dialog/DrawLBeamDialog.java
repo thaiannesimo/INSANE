@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.LCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -193,7 +194,13 @@ public class DrawLBeamDialog extends JDialog {
 				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
-												
+			
+			CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(clearCS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(clearCS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposerCS().setCrossSection(clearCS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVerticesComposerCS().setCrossSection(clearCS);
+			
 			LCrossSectionGeometricModel cS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 						
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);

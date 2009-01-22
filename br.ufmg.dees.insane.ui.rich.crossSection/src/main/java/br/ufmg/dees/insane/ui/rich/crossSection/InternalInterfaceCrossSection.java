@@ -75,6 +75,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscretizeCrossSect
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCircleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawPolygonCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
@@ -237,7 +238,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	// private ArrayList<Command> undoList = new ArrayList<Command>();
 
 	private static JToolBar northtoolBar = new JToolBar();
-
+	// draw tool bar
 	private static JToolBar drawToolBar = new JToolBar();
 
 	private static CmdButton drawRectangleCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
@@ -253,6 +254,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton fitLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton discretizeCrossSectionCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	
+	// make crossSection tool bar
+	private static JToolBar makeCrossSectionToolBar = new JToolBar();
+	
+	private static CmdButton drawMultilineCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
 	
 	
 	//Commands
@@ -273,6 +279,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
 	private Command addCmdSel = new SelectMouseCommandJOGL(this);
+	
+	private Command addCmdMultiLine = new DrawMultilineCommand(this);
+	
+	
 	
 	/**
 	 * The constructor. 
@@ -746,9 +756,21 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		drawCBeamCommand.removeListeners();
 		drawCBeamCommand.addActionListener(this);
 		
+		// Make CrossSection tool bar
+		makeCrossSectionToolBar.removeAll();
+		makeCrossSectionToolBar.setFloatable(true);
+
+		makeCrossSectionToolBar.add(drawMultilineCommand);
+		setDimensionButtons(drawMultilineCommand);
+		drawMultilineCommand.setToolTipText("Draws Multiline");
+		drawMultilineCommand.setCommand(addCmdMultiLine);
+		drawMultilineCommand.removeListeners();
+		drawMultilineCommand.addActionListener(this);
+		
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
 		tbs.add(drawToolBar);
+		tbs.add(makeCrossSectionToolBar);
 
 		return tbs;
 	}

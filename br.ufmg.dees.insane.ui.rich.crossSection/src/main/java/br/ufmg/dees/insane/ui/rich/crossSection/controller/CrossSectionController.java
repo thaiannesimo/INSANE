@@ -37,6 +37,8 @@ import java.util.Locale;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import sun.awt.VerticalBagLayout;
+
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -64,6 +66,8 @@ public class CrossSectionController extends ControllerJOGL {
 	private EdgesComposerCS edgesComposer;
 	
 	private FacesComposerCS facesComposer;
+	
+	private VertexComposerCS verticesComposer;
 
 	private GLAutoDrawable drawable;
 
@@ -108,7 +112,10 @@ public class CrossSectionController extends ControllerJOGL {
 		
 		edgesComposer = new EdgesComposerCS(view, model);
 		this.getComposers().add(edgesComposer);
-			
+		
+		verticesComposer = new VertexComposerCS(view, model);
+		this.getComposers().add(verticesComposer);
+		
 	}
 
 	public void setModel() {
@@ -532,6 +539,20 @@ public class CrossSectionController extends ControllerJOGL {
 	 */
 	public void setFacesComposerCS(FacesComposerCS facesComposer) {
 		this.facesComposer = facesComposer;
+	}
+
+	/**
+	 * @return the verticesComposer
+	 */
+	public VertexComposerCS getVerticesComposerCS() {
+		return verticesComposer;
+	}
+
+	/**
+	 * @param verticesComposer the verticesComposer to set
+	 */
+	public void setVerticesComposerCS(VertexComposerCS verticesComposer) {
+		this.verticesComposer = verticesComposer;
 	}
 
 	

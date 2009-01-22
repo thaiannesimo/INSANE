@@ -73,7 +73,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		HalfEdge he;
 		// a loop is created
 		Loop loop = new Loop(faceId);
-		// thisa for creates the edges and halfeEdges and add them to the model.
+		// this for creates the edges and halfeEdges and add them to the model.
 		for (i = 0; i < vertices.size(); i++) {
 			// Check if the vertice was added. If it does, search the respective
 			// vertex and put it
