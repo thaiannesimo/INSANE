@@ -44,7 +44,6 @@ public class ObjectsInfoCommand implements Command {
 	private InternalInterfaceGeoJOGL	intFrame;
 	private GeoJOGLPrepController		controller;
 	private DrawingAreaJOGL				da;
-//	private ArrayList<Object>			selection;
 
 // *****************************************************************************
 
@@ -65,8 +64,6 @@ public class ObjectsInfoCommand implements Command {
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-//		selection = new ArrayList<Object>();
-//		selection = controller.getSelection();
 		boolean v = controller.getSelectedVerticesList().size() == 0;
 		boolean e = controller.getSelectedEdgesList().size() == 0;
 		boolean f = controller.getSelectedFacesList().size() == 0;
@@ -74,7 +71,6 @@ public class ObjectsInfoCommand implements Command {
 		da.removeAllCommands();
 
 		if (v && e && f) {
-//		if (selection.isEmpty()) {
 			new ObjectsInfoNoneSelectedCommand(intFrame).execute();
 		} else {
 			//da.setClickedCommand(new ObjectsInfoSelectedDialog(intFrame));

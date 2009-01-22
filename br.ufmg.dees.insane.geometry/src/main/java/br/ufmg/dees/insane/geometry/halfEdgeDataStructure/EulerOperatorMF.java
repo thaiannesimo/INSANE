@@ -61,7 +61,7 @@ public class EulerOperatorMF {
 		boolean control = true;
 		message = null;
 
-		this.loop = new Loop("");
+		this.loop = new Loop();
 		this.loop.setHalfEdgeList(heList);
 		
 //		if (dataStructure.getVerticesList().size() != 1) {
@@ -79,6 +79,7 @@ public class EulerOperatorMF {
 		if (control) {
 			int num = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.face = new Face((num + 1) + "", loop);
+			this.face.getLoopList().get(0).setId(this.face.getLoopList().size() + "");
 			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
 			this.dataStructure.getPlanarSubdivision().getFaceList().getLast().getLoopList().add(loop);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();

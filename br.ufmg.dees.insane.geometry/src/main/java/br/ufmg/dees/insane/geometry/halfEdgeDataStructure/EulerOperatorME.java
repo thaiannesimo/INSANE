@@ -68,6 +68,8 @@ public class EulerOperatorME {
 			this.edge = new Edge(v1, v2);
 			int num = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
 			this.edge.setId((num + 1) + "");
+			this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+			this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
 			this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);

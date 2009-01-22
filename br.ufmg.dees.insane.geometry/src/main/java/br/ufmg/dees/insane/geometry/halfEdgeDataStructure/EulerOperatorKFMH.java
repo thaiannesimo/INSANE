@@ -68,7 +68,7 @@ public class EulerOperatorKFMH {
 			for (int i = halfEdgesLoop.size() - 1; i >= 0; i--) {
 				HalfEdge he = halfEdgesLoop.get(i);
 				Edge edge = he.getEdge();
-/**>>>>>>>>>>>*/int pos = he.getId().length() - 1;/**<<<<<<<<<<<<<<<<<<NullPointerException<<<<<<<<<<<<<<<<<<<<<<<<<<<*/
+				int pos = he.getId().length() - 1;
 				if (he.getId().charAt(pos) == 'L') {
 					halfEdgesToUse.add(edge.getRightHalfEdge());
 				} else {
@@ -77,7 +77,7 @@ public class EulerOperatorKFMH {
 			}
 			
 			// Making the internal loop. 
-			Loop intLoop = new Loop();
+			Loop intLoop = new Loop((faceOriginal.getLoopList().size() + 1) + "");
 			intLoop.setHalfEdgeList(halfEdgesToUse);
 			
 			// Adding the internal loop to the main face.

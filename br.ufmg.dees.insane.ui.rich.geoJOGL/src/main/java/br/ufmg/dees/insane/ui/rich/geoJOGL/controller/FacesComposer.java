@@ -30,7 +30,6 @@ import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.List;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -54,8 +53,6 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-import com.sun.opengl.util.GLUT;
-
 /**
  * This class composes a face.
  * @author Vilela, Carlos Henrique Belém
@@ -70,8 +67,8 @@ public class FacesComposer implements Composable {
 	private FaceVisualizable 		faceVisualizable;
 	private ArrayList<FaceDraw> 	facesList;
 	private LinkedList<Face> 		fList;
-	private LinkedList<Vertex> 		vList;
-	private GLUT 					glut = new GLUT();
+	private LinkedList<Loop>		loopList;
+//	private GLUT 					glut = new GLUT();
 	
 	/**
 	 * @param view the view
@@ -90,12 +87,14 @@ public class FacesComposer implements Composable {
 		if (dataStructure.getVerticesList().size() != 1) {
 			facesList = new ArrayList<FaceDraw>();
 			fList = dataStructure.getPlanarSubdivision().getFaceList();
-			vList = new LinkedList<Vertex>();
+			loopList = new LinkedList<Loop>();
+			LinkedList<Vertex> vList;
 			
 			for (int i = 0; i < fList.size(); i++) {
-				List<Loop> loopList = fList.get(i).getLoopList();
+				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
+				vList = new LinkedList<Vertex>();
 				for (int ii = 0; ii < loopList.size(); ii++) {
-					List<HalfEdge> heList = loopList.get(0).getHalfEdgeList();
+					LinkedList<HalfEdge> heList = (LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList();
 					for (int iii = 0; iii < heList.size(); iii++) {
 						
 						// defines the type of face to be composed, based on the type of edge
@@ -161,7 +160,7 @@ public class FacesComposer implements Composable {
 						} // end of "if / else if"
 
 					} // end of "for iii"
-					
+
 				} // end of "for ii"
 				
 				FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
@@ -218,6 +217,25 @@ public class FacesComposer implements Composable {
 			FaceDraw fD = facesList.get(i);
 			Face f = (Face) fD.getRepresents();
 			
+//			for (int j = 0; j < f.getLoopList().size(); j++) {
+//				
+//				int pos = f.getLoopList().get(j).getId().length() - 1;
+//
+//				if (f.getLoopList().get(j).getId().charAt(pos) != '1') {
+//					fD.setColor(Color.BLACK);
+//				} else {
+//					if (controller.getSelectedFacesList().contains(f)) {
+//						fD.setSelected(true);
+//						fD.setColor(Color.ORANGE);
+//					} else {
+//						fD.setColor(faceVisualizable.getColor());
+//					} // end of "if selected face"
+//					
+//				} // end of "if loopID = 1"
+//				
+//			} // end of "for"
+			
+			
 			if (controller.getSelectedFacesList().contains(f)) {
 				fD.setSelected(true);
 				fD.setColor(Color.ORANGE);
@@ -227,42 +245,43 @@ public class FacesComposer implements Composable {
 			
 			fD.draw(gl);
 
-			if (this.getVisualizable().isLabelOn()) {
-				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
-				
-				double xMax = 0;
-				double xMin = 0;
-				double yMax = 0;
-				double yMin = 0;
-				double zMax = 0;
-				double zMin = 0;
-				
-				for (int j = 0; j < size; j++) {
-					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
-					if (p3d.getX() > xMax) {
-						xMax = p3d.getX();
-					}
-					if (p3d.getX() < xMin) {
-						xMin = p3d.getX();
-					}
-					if (p3d.getY() > yMax) {
-						yMax = p3d.getY();
-					}
-					if (p3d.getY() < yMin) {
-						yMin = p3d.getY();
-					}
-					if (p3d.getZ() > zMax) {
-						zMax = p3d.getZ();
-					}
-					if (p3d.getZ() < zMin) {
-						zMin = p3d.getZ();
-					}
-				}
-				
-				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
-			}
+//			if (this.getVisualizable().isLabelOn()) {
+//				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
+//				
+//				double xMax = 0;
+//				double xMin = 0;
+//				double yMax = 0;
+//				double yMin = 0;
+//				double zMax = 0;
+//				double zMin = 0;
+//				
+//				for (int j = 0; j < size; j++) {
+//					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
+//					if (p3d.getX() > xMax) {
+//						xMax = p3d.getX();
+//					}
+//					if (p3d.getX() < xMin) {
+//						xMin = p3d.getX();
+//					}
+//					if (p3d.getY() > yMax) {
+//						yMax = p3d.getY();
+//					}
+//					if (p3d.getY() < yMin) {
+//						yMin = p3d.getY();
+//					}
+//					if (p3d.getZ() > zMax) {
+//						zMax = p3d.getZ();
+//					}
+//					if (p3d.getZ() < zMin) {
+//						zMin = p3d.getZ();
+//					}
+//				}
+//				
+//				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
+//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
+//			}
 		}
+		
 	}
 
 	/** {@inheritDoc} */

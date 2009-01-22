@@ -82,7 +82,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawQuadCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.MakeRectangularHoleCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoNoneSelectedCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsKeyboardCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllCommand;
@@ -216,7 +216,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	// Inquiry Commands
 	private Command				cmdList;				//= new InquiryCommand(this);
 	private Command				cmdListElements;		//= new ListElementsCommand(this);
-	private Command 			cmdObjectsInfo			= new ObjectsInfoNoneSelectedCommand(this);
+	private Command 			cmdObjectsInfo			= new ObjectsInfoCommand(this);
 
 	// WorkPlane Command
 	private Command 			cmdWorkPlane; 			//= new SetWorkPlaneCommand(this);
