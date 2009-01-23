@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 /**
  * A command to add multilines.
@@ -63,14 +64,15 @@ public class DrawMultilineCommand implements Command {
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
-
-//		if (intFrame.isKeyboardOn()) {
-//			new DrawMultilineKeyboardCommand(intFrame).execute();
-//		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawMultilineMouseCommand(intFrame));
-//		}
-
+				
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawMultilineMouseCommand(intFrame));
+		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);

@@ -114,7 +114,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel {
 	 */
 	public PrescribedDegeneration calculateProperties() {
 		
-		ArrayList<IPoint3d> pointList = this.getAuxPointsList();
+		ArrayList<IPoint3d> pointList = this.getPointsList();
 		double size = pointList.size();
 		
 		IPoint3d p = pointList.get(0);

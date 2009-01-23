@@ -26,7 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -57,13 +59,23 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		
 	}
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param verticesList the list of vertices.
+	 */
+	public GenericPolygonCrossSectionGeometricModel(LinkedList<Vertex> verticesList) {
+		this.setDegeneration(new PrescribedDegeneration());
+		this.getDataStructure().setVerticesList(verticesList);
+		
+	}
+	
 
 	/**
 	 * This method calculates the cross section properties by using green's theorem.
 	 * @return ((PrescribedDegeneration) this.getDegeneration())
 	 */
 	public PrescribedDegeneration calculateProperties() {
-		ArrayList<IPoint3d> pointList = this.getAuxPointsList();
+		ArrayList<IPoint3d> pointList = this.getPointsList();
 		double size = pointList.size();
 		
 		IPoint3d p = pointList.get(0);
@@ -128,10 +140,10 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		double iCX = ix - area * yC * yC;
 		double iCY = iy - area * xC * xC;
 		
-		((PrescribedDegeneration) this.getDegeneration()).setArea(area);
-		((PrescribedDegeneration) this.getDegeneration()).setIx(iCX);
-		((PrescribedDegeneration) this.getDegeneration()).setIy(iCY);
-		((PrescribedDegeneration) this.getDegeneration()).setIz(iCX + iCY);
+		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.abs(area));
+		((PrescribedDegeneration) this.getDegeneration()).setIx(Math.abs(iCX));
+		((PrescribedDegeneration) this.getDegeneration()).setIy(Math.abs(iCY));
+		((PrescribedDegeneration) this.getDegeneration()).setIz(Math.abs(iCX + iCY));
 				
 		return ((PrescribedDegeneration) this.getDegeneration());
 	}

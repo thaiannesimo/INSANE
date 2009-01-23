@@ -36,6 +36,8 @@ public class PolygonVisualizable implements Visualizable {
 	private Color colorSelectionL = new Color(255, 234, 113);
 	private Color colorSelectionB = new Color(255, 234, 113);
 	
+	private boolean isOn;
+	
 	private boolean selectable = true;
 	
 	/**
@@ -118,7 +120,7 @@ public class PolygonVisualizable implements Visualizable {
 	}
 
 	public boolean isOn() {
-		return true;
+		return isOn;
 	}
 
 	public void setColor(Color color) {
@@ -131,8 +133,8 @@ public class PolygonVisualizable implements Visualizable {
 
 	}
 
-	public void setIsOn(boolean arg0) {
-		// TODO Auto-generated method stub
+	public void setIsOn(boolean isOn) {
+		this.isOn = isOn;
 
 	}
 
@@ -193,5 +195,6 @@ public class PolygonVisualizable implements Visualizable {
 	public void setColorSelectionB(Color colorSelectionB) {
 		this.colorSelectionB = colorSelectionB;
 	}
+
 
 }

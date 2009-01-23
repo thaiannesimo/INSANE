@@ -35,6 +35,7 @@ import java.util.List;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
@@ -46,7 +47,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -67,7 +67,7 @@ public class FacesComposerCS implements Composable {
 	private DrawingAreaJOGL 		da;
 	private CrossSectionView 		view;
 	private CrossSectionController	controller;
-	private PolygonVisualizable 	visualizable;
+	private FaceVisualizable 	visualizable;
 	private ArrayList<FaceDraw> 	facesList;
 	private LinkedList<Face> 		fList;
 	private LinkedList<Vertex> 		vList;
@@ -79,10 +79,12 @@ public class FacesComposerCS implements Composable {
 	 */
 	public FacesComposerCS(CrossSectionView view, CrossSectionGeometricModel crossSection) {
 		this.view = view;
-		this.visualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable();
+		this.visualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getFaceVisualizable();
 		this.da = (DrawingAreaJOGL) ((CrossSectionView) this.view).getDrawingAreaJOGL();
 		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
+		
+		visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorBody());
 	}
 	
 	/** {@inheritDoc} */
@@ -222,7 +224,7 @@ public class FacesComposerCS implements Composable {
 				fD.setSelected(true);
 				fD.setColor(Color.ORANGE);
 			} else {
-				fD.setColor(visualizable.getColorBody());
+				fD.setColor(visualizable.getColor());
 			}
 			
 			fD.draw(gl);

@@ -34,6 +34,7 @@ import java.util.LinkedList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
@@ -42,7 +43,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.PolygonVisualizable;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -55,7 +55,7 @@ import com.sun.opengl.util.GLUT;
 /**
  * This class composes an edge.
  * @author Vilela, Carlos Henrique Belém & Cordeiro, Debora Coelho
- * @since 01 Jan 2009
+ * @since 10 Jan 2009
  */
 public class EdgesComposerCS implements Composable {
 
@@ -63,7 +63,7 @@ public class EdgesComposerCS implements Composable {
 	private DrawingAreaJOGL 		da;
 	private CrossSectionView 		view;
 	private CrossSectionController	controller;
-	private PolygonVisualizable 	visualizable;
+	private EdgeVisualizable 	visualizable;
 	private ArrayList<LineDraw> 	edgesList;
 	private LinkedList<Edge> 		eList;
 	private GLUT 					glut = new GLUT();
@@ -74,10 +74,13 @@ public class EdgesComposerCS implements Composable {
 	 */
 	public EdgesComposerCS(CrossSectionView view, CrossSectionGeometricModel crossSection) {
 		this.view = view;
-		this.visualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable();
+		this.visualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getEdgeVisualizable();
 		this.da = (DrawingAreaJOGL) ((CrossSectionView) this.view).getDrawingAreaJOGL();
 		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
+		
+		visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorLine());
+		//visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorSelectionL());
 	}
 
 	/** {@inheritDoc} */
@@ -213,7 +216,7 @@ public class EdgesComposerCS implements Composable {
 				lD.setSelected(true);
 				lD.setColor(Color.YELLOW);
 			} else {
-				lD.setColor(visualizable.getColorLine());
+				lD.setColor(visualizable.getColor());
 			}
 			
 			lD.draw(gl);
