@@ -33,6 +33,9 @@ import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
+import javax.media.opengl.glu.GLU;
+import javax.media.opengl.glu.GLUtessellator;
+import javax.media.opengl.glu.GLUtessellatorCallback;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -69,6 +72,8 @@ public class FacesComposer implements Composable {
 	private LinkedList<Face> 		fList;
 	private LinkedList<Loop>		loopList;
 //	private GLUT 					glut = new GLUT();
+	private GLU 					glu;
+	private int 					startList;
 	
 	/**
 	 * @param view the view
@@ -217,70 +222,66 @@ public class FacesComposer implements Composable {
 			FaceDraw fD = facesList.get(i);
 			Face f = (Face) fD.getRepresents();
 			
-//			for (int j = 0; j < f.getLoopList().size(); j++) {
-//				
-//				int pos = f.getLoopList().get(j).getId().length() - 1;
-//
-//				if (f.getLoopList().get(j).getId().charAt(pos) != '1') {
-//					fD.setColor(Color.BLACK);
-//				} else {
-//					if (controller.getSelectedFacesList().contains(f)) {
-//						fD.setSelected(true);
-//						fD.setColor(Color.ORANGE);
-//					} else {
-//						fD.setColor(faceVisualizable.getColor());
-//					} // end of "if selected face"
-//					
-//				} // end of "if loopID = 1"
-//				
-//			} // end of "for"
+//			if (controller.getSelectedFacesList().contains(f)) {
+//				fD.setSelected(true);
+//				fD.setColor(Color.ORANGE);
+//			} else {
+//				fD.setColor(faceVisualizable.getColor());
+//			}
+//			
+//			fD.draw(gl);
 			
-			
-			if (controller.getSelectedFacesList().contains(f)) {
-				fD.setSelected(true);
-				fD.setColor(Color.ORANGE);
-			} else {
-				fD.setColor(faceVisualizable.getColor());
+			LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
+			LinkedList<double[]> coordsList = new LinkedList<double[]>();
+			for (int j = 0; j < faceVList.size(); j++) {
+				coordsList.add(faceVList.get(j).getCoords().getCoords());	
 			}
 			
-			fD.draw(gl);
+			glu = new GLU();
+			tessellCallBack tessCallback = new tessellCallBack(gl, glu);
+			
+			gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 
+			startList = gl.glGenLists(2);
+
+			GLUtessellator tobj = glu.gluNewTess();
+
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+
+			/* rectangle with triangular hole inside */
+			gl.glNewList(startList, GL.GL_COMPILE);
+			gl.glShadeModel(GL.GL_FLAT);
+			glu.gluTessBeginPolygon(tobj, null);
+			glu.gluTessBeginContour(tobj);
+			for (int a = 0; a < coordsList.size(); a++) {
+				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));	
+			}
+			glu.gluTessEndContour(tobj);
+			glu.gluTessEndPolygon(tobj);
+			gl.glEndList();
+
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // vertexCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+			
+			glu.gluDeleteTess(tobj);
+			
+			
 //			if (this.getVisualizable().isLabelOn()) {
-//				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
-//				
-//				double xMax = 0;
-//				double xMin = 0;
-//				double yMax = 0;
-//				double yMin = 0;
-//				double zMax = 0;
-//				double zMin = 0;
-//				
-//				for (int j = 0; j < size; j++) {
-//					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
-//					if (p3d.getX() > xMax) {
-//						xMax = p3d.getX();
-//					}
-//					if (p3d.getX() < xMin) {
-//						xMin = p3d.getX();
-//					}
-//					if (p3d.getY() > yMax) {
-//						yMax = p3d.getY();
-//					}
-//					if (p3d.getY() < yMin) {
-//						yMin = p3d.getY();
-//					}
-//					if (p3d.getZ() > zMax) {
-//						zMax = p3d.getZ();
-//					}
-//					if (p3d.getZ() < zMin) {
-//						zMin = p3d.getZ();
-//					}
-//				}
-//				
 //				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
 //				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
 //			}
 		}
+		
+		gl.glColor3f(0.1f, 1.0f, 0.1f);
+		gl.glCallList(startList);
+		gl.glCallList(startList + 1);
+		gl.glFlush();
 		
 	}
 
@@ -331,5 +332,88 @@ public class FacesComposer implements Composable {
 		controller.getSelectedFacesList().clear();
 		da.recompose();
 	}
+	
+	/**
+	 * Tessellator callback implemenation with all the callback routines. You
+	 * could use GLUtesselatorCallBackAdapter instead. But
+	 */
+	class tessellCallBack implements GLUtessellatorCallback {
+		private GL gl;
+		private GLU glu;
+
+		public tessellCallBack(GL gl, GLU glu) {
+			this.gl = gl;
+			this.glu = glu;
+		}
+
+		public void begin(int type) {
+			gl.glBegin(type);
+		}
+
+		public void end() {
+			gl.glEnd();
+		}
+
+		public void vertex(Object vertexData) {
+			double[] pointer;
+			if (vertexData instanceof double[]) {
+				pointer = (double[]) vertexData;
+				if (pointer.length == 6)
+					gl.glColor3dv(pointer, 3);
+				gl.glVertex3dv(pointer, 0);
+			}
+		}
+
+		public void vertexData(Object vertexData, Object polygonData) {
+
+		}
+
+		/**
+		 * CombineCallback is used to create a new vertex when edges intersect.
+		 * coordinate location is trivial to calculate, but weight[4] may be
+		 * used to average color, normal, or texture coordinate data. In this
+		 * program, color is weighted.
+		 */
+		public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
+			double[] vertex = new double[6];
+			int i;
+
+			vertex[0] = coords[0];
+			vertex[1] = coords[1];
+			vertex[2] = coords[2];
+			for (i = 3; i < 6/* 7OutOfBounds from C! */; i++)
+				vertex[i] = weight[0] //
+						* ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+			outData[0] = vertex;
+		}
+
+		public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
+
+		}
+
+		public void error(int errnum) {
+//			String estring;
+//
+//			estring = glu.gluErrorString(errnum);
+//			System.err.println("Tessellation Error: " + estring);
+//			System.exit(0);
+		}
+
+		public void beginData(int type, Object polygonData) {
+
+		}
+
+		public void endData(Object polygonData) {
+		}
+
+		public void edgeFlag(boolean boundaryEdge) {
+		}
+
+		public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
+		}
+
+		public void errorData(int errnum, Object polygonData) {
+		}
+	}// tessellCallBack
 
 }
