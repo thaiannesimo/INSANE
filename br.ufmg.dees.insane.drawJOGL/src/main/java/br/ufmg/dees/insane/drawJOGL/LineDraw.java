@@ -105,13 +105,13 @@ public class LineDraw extends Draw {
 	public boolean contains(Point p) {
 		boolean control = false;
 		
-		LinkedList<Point> pList= new LinkedList<Point>();
-		
+		LinkedList<Point> pList = new LinkedList<Point>();
+
 		Point pIni = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(this.pi);
 		Point pEnd = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(this.pf);
-		Point pCen = new Point((pIni.x + pEnd.x)/2, (pIni.y + pEnd.y)/2);
-		Point pAux1 = new Point((pIni.x + pCen.x)/2, (pIni.y + pCen.y)/2);
-		Point pAux2 = new Point((pEnd.x + pCen.x)/2, (pEnd.y + pCen.y)/2);
+		Point pCen = new Point((pIni.x + pEnd.x) / 2, (pIni.y + pEnd.y) / 2);
+		Point pAux1 = new Point((pIni.x + pCen.x) / 2, (pIni.y + pCen.y) / 2);
+		Point pAux2 = new Point((pEnd.x + pCen.x) / 2, (pEnd.y + pCen.y) / 2);
 		
 		pList.add(pIni);
 		pList.add(pEnd);

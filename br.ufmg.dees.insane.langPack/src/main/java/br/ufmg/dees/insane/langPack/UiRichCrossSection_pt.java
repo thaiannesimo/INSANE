@@ -165,16 +165,16 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		//Select Tool Bar
 		{"selectToolBarName", ""},
 		{"toolTipSelect", "Selecionar"},
-		{"toolTipSelectNodes", "Selecionar apenas n\u00f3s"},
-		{"toolTipSelectElements", "Selecionar apenas elementos"},
-		{"toolTipSelectDegenerations", "Selecionar apenas degenera\u00e7\u00f5es"},
+		{"toolTipSelectVertex", "Selecionar apenas v\u00e9rtices"},
+		{"toolTipSelectEdge", "Selecionar apenas arestas"},
+		{"toolTipSelectFace", "Selecionar apenas faces"},
 		{"toolTipClearSelection", "Limpar Sele\u00e7\u00e3o"},
 
-		//Setting Show toolbar
+		// Show toolbar
 		{"showToolBarName", ""},
-		{"toolTipShowNodes", "Mostrar n\u00f3s"},
-		{"toolTipShowElements", "Mostrar elementos"},
-		{"toolTipShowDegenerations", "Mostrar degenera\u00e7\u00f5es"},
+		{"toolTipShowVertices", "Mostrar somente v\u00e9rtices"},
+		{"toolTipShowEdges", "Mostrar somente arestas"},
+		{"toolTipShowFaces", "Mostrar somente faces"},
 		
 		//EastToolBar
 		

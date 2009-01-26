@@ -34,12 +34,12 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class ia an implementation of Command interface.
+ * This class is an implementation of Command interface.
  * Its "execute" method gets the current point of DrawingArea
  * and sets its Shape as a line of a given initial point to
  * this new one.
  *
- * The initial point must be set wen this class is instantiated,
+ * The initial point must be set when this class is instantiated,
  * otherwise an NullPointerException will occur.
  *
  * It does exists to be set as a command of the DrawingArea to do

@@ -81,6 +81,9 @@ public class CrossSectionController extends ControllerJOGL {
 	
 	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
 	
+	private boolean showAxis = true;
+	
+
 	/**
 	 * The constructor of this class.
 	 * 
@@ -205,32 +208,36 @@ public class CrossSectionController extends ControllerJOGL {
 				composable.display(drawable);
 			}
 		}
-		
+		double dim;
+		if (this.view.getViewStateJOGL().getLimits()[3] > this.view.getViewStateJOGL().getLimits()[4]) {
+			dim = this.view.getViewStateJOGL().getLimits()[3] * 2.0;
+		} else {
+			dim = this.view.getViewStateJOGL().getLimits()[4] * 2.0;
+		}
+		if (showAxis) {
+			
+			gl.glBegin(GL.GL_LINES);
+			gl.glColor3f(1.0f, 1.0f, 1.0f);
+			gl.glVertex3d(0.0, -dim / 2.0 , 0.0);
+			gl.glVertex3d(0.0, dim / 2.0 , 0.0);
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINES);
+			gl.glColor3f(1.0f, 1.0f, 1.0f);
+			gl.glVertex3d(-dim / 2.0, 0.0, 0.0);
+			gl.glVertex3d(dim / 2.0, 0.0, 0.0);
+			gl.glEnd();
+			gl.glFlush();
+								
+		}
+				
 //		gl.glBegin(GL.GL_POINTS);
 //		gl.glColor3f(1.0f, 1.0f, 1.0f);
 //		gl.glVertex3d(0.0, 0.0, 0.0);
 //		gl.glEnd();
 //	    gl.glFlush();
-	    
-//		//pressed
-//		int pCX = view.getDrawingAreaJOGL().getPCX();
-//		int pCY = view.getDrawingAreaJOGL().getPCY();
-//		//dragged
-//		int dCX = view.getDrawingAreaJOGL().getDCX();
-//		int dCY = view.getDrawingAreaJOGL().getDCY();
-//		//released
-//		int rCX = view.getDrawingAreaJOGL().getRCX();
-//		int rCY = view.getDrawingAreaJOGL().getRCY();
-//			
-//		gl.glBegin(GL.GL_LINE_LOOP);
-//		gl.glColor3f(1.0f, 1.0f, 1.0f);
-//		gl.glVertex3i(pCX, pCY, 0);
-//		gl.glVertex3i(dCX, pCY, 0);
-//		gl.glVertex3i(dCX, dCY, 0);
-////		gl.glVertex3i(pCX, dCY, 0);
-//		
-//		gl.glEnd();
-    
+//    
 	}
 
 	/** {@inheritDoc} */
@@ -555,6 +562,19 @@ public class CrossSectionController extends ControllerJOGL {
 		this.verticesComposer = verticesComposer;
 	}
 
+	/**
+	 * @return the showAxis
+	 */
+	public boolean isShowAxis() {
+		return showAxis;
+	}
+
+	/**
+	 * @param showAxis the showAxis to set
+	 */
+	public void setShowAxis(boolean showAxis) {
+		this.showAxis = showAxis;
+	}
 	
 
 }

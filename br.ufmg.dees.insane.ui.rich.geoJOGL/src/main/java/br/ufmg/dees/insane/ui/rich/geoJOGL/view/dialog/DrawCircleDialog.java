@@ -634,6 +634,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 			Edge aux = new Edge(v1, v2);
 			circleEdgesList.add(aux);
 		}
+		
 		IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
 		IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
 		Vertex v1 = new Vertex("", coord1);

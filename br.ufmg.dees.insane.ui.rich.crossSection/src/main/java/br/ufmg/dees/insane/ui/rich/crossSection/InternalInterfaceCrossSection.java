@@ -84,6 +84,12 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectEdgeCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectFaceCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowFacesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesCommand;
 
 /**
  * @author Penna, Samuel
@@ -104,6 +110,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	//menus
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
+	
 	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
 	private static CmdMenu itemDisplay = new CmdMenu("Display");
 	private static JMenu menuZoom = new JMenu("Zoom");
@@ -132,6 +139,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	// Menu Settings
 	private static JMenu menuSettings = new JMenu("Settings");
+	
 	private static CmdMenu itemGenSettings = new CmdMenu("General Settings");
 	private static CmdMenu itemLimitsSettings = new CmdMenu("Limits Settings");
 	private static CmdMenu itemScaleColorsSettings = new CmdMenu("Scale Colors Settings");
@@ -171,14 +179,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	// ToolBar Show
 	private static JToolBar showToolBar = new JToolBar();
 
-	private static CmdButton showNodesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
-	private static CmdButton showElementsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
-	private static CmdButton showDegenerationsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowGaussPoint.gif")));
-	private static CmdButton showMeshButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowMesh.gif")));
-	private static CmdButton showRestraintsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowRestraint.gif")));
-	private static CmdButton showNodalLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
-	private static CmdButton showElementLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
-	private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+	private static CmdButton showVerticesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
+	private static CmdButton showEdgesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdButton showFacesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
+	
+	private static CmdButton showVerticesLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
 	private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
 	private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
 	private static CmdButton showAllButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
@@ -213,7 +218,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton zRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
 	private static DecimalField setAngleStepField = new DecimalField();
 	private static DecimalField setMoveStepField = new DecimalField();
-
 	
 	// mouse Tool Bar
 	private static JToolBar mouseToolBar = new JToolBar();
@@ -237,8 +241,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton genSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GenSettings.gif")));
 	
 	private static JLabel angle = new JLabel("Angle:");
-	// private ArrayList<Command> undoList = new ArrayList<Command>();
-
+	
 	private static JToolBar northtoolBar = new JToolBar();
 	// draw tool bar
 	private static JToolBar drawToolBar = new JToolBar();
@@ -274,6 +277,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton	btnMakeCrossSection		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 	
 	//Commands
+	
 	private Command addCmdR = new DrawRectangleCommand(this);
 	private Command addCmdP = new DrawPolygonCommand(this);
 	private Command addCmdCircle = new DrawCircleCommand(this);
@@ -281,23 +285,34 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdTbeam = new DrawTBeamCommand(this);
 	private Command addCmdLbeam = new DrawLBeamCommand(this);
 	private Command addCmdCbeam = new DrawCBeamCommand(this);
+	
 	private Command addCmdC = new ChangeColorCommand(this);
 	private Command addCmdL = new SetLimitsCommand(this);
 	private Command addCmdF = new FitLimitsCommand(this);
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
 	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
+	
 	private Command zoomCmd = new ZoomCommand(this); 
 	private Command addCmdZI = new ZoomInJOGLCommand(this); 
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
+	
 	private Command addCmdSel = new SelectMouseCommandJOGL(this);
+	private Command addCmdVSel = new SetSelectVertexCommand(this);
+	private Command addCmdESel = new SetSelectEdgeCommand(this);
+	private Command addCmdFSel = new SetSelectFaceCommand(this);
 	private Command addCmdClearSel = new ClearSelectionCommand(this);
 	
+	private Command cdmShowVertices = new ShowVerticesCommand(this);
+	private Command cdmShowEdges = new ShowEdgesCommand(this);
+	private Command cdmShowFaces = new ShowFacesCommand(this);
+	//private Command cdmShowVerticesLabel = new 
+		
 	// Draw Commands
 	private Command addCmdDrawPolygonM = new DrawPolygonMCommand(this);
 	private Command	addcmdDrawMultiline   = new DrawMultilineCommand(this);
 
-	//	private Command	cmdDrawEdge				= new DrawEdgeCommand(this);
+	//	private Command	cmdDrawEdge			= new DrawEdgeCommand(this);
 //	private Command	cmdDrawVertex			= new DrawVertexCommand(this);
 //	private Command	cmdDrawRegion			= new DrawFaceCommand(this);
 //	private Command	cmdDrawRectangularFace	= new DrawFaceRecCommand(this);
@@ -307,9 +322,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 //	private Command	cmdDrawCubicCurve		= new DrawCubicCommand(this);
 //	private Command	cmdDrawCircle			= new DrawCircleCommand(this);
 //	private Command	cmdDrawArc				= new DrawArcCommand(this);
-	
-	
-	
+
 	/**
 	 * The constructor. 
 	 */
@@ -707,6 +720,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		fitLimitsCommand.setCommand(addCmdF);
 		fitLimitsCommand.removeListeners();
 		fitLimitsCommand.addActionListener(this);
+		
 
 		northtoolBar.add(crossSectionPropertiesCommand);
 		setDimensionButtons(crossSectionPropertiesCommand);
@@ -1049,7 +1063,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		selectToolBar.add(vertexSelectButton);
 		setDimensionButtons(vertexSelectButton);
 		vertexSelectButton.setToolTipText("Select Vertices");
-		//vertexSelectButton.setCommand(nodesSelectionCmd);
+		vertexSelectButton.setCommand(addCmdVSel);
 		vertexSelectButton.removeListeners();
 		vertexSelectButton.addActionListener(this);
 		
@@ -1057,14 +1071,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		setDimensionButtons(edgeSelectButton);
 		edgeSelectButton.setToolTipText("Select only edges");
 		edgeSelectButton.removeListeners();
-		//edgeSelectButton.setCommand(cmdSelectOnlyEdges);
+		edgeSelectButton.setCommand(addCmdESel);
 		edgeSelectButton.addActionListener(this);
 		
 		selectToolBar.add(faceSelectButton);
 		setDimensionButtons(faceSelectButton);
 		vertexSelectButton.setToolTipText("Select only faces");
 		faceSelectButton.removeListeners();
-		//faceSelectButton.setCommand(cmdSelectOnlyFaces);
+		faceSelectButton.setCommand(addCmdFSel);
 		faceSelectButton.addActionListener(this);
 		
 		selectToolBar.add(clearSelectionButton);
@@ -1073,85 +1087,48 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		clearSelectionButton.setCommand(addCmdClearSel);
 		clearSelectionButton.removeListeners();
 		clearSelectionButton.addActionListener(this);
-		
-		selectToolBar.removeAll();
-		selectToolBar.setFloatable(true);
-		
-			
-		// Setting Show tool bar
+					
+		//Show tool bar
 		showToolBar.removeAll();
 		showToolBar.setFloatable(true);
 
-		showToolBar.add(showNodesButton);
-		setDimensionButtons(showNodesButton);
-		showNodesButton.setToolTipText("Show Nodes");
-		//showNodesButton.setCommand(showNodesCmd);
-		showNodesButton.removeListeners();
-		showNodesButton.addActionListener(this);
+		showToolBar.add(showVerticesButton);
+		setDimensionButtons(showVerticesButton);
+		showVerticesButton.setToolTipText("Show Vertices");
+		showVerticesButton.setCommand(cdmShowVertices);
+		showVerticesButton.removeListeners();
+		showVerticesButton.addActionListener(this);
+		
+		showToolBar.add(showEdgesButton);
+		setDimensionButtons(showEdgesButton);
+		showEdgesButton.setToolTipText("Show Edges");
+		showEdgesButton.setCommand(cdmShowEdges);
+		showEdgesButton.removeListeners();
+		showEdgesButton.addActionListener(this);
 
-		showToolBar.add(showElementsButton);
-		setDimensionButtons(showElementsButton);
-		showElementsButton.setToolTipText("Show Elements");
-		//showElementsButton.setCommand(showElementsCmd);
-		showElementsButton.removeListeners();
-		showElementsButton.addActionListener(this);
+		showToolBar.add(showFacesButton);
+		setDimensionButtons(showFacesButton);
+		showFacesButton.setToolTipText("Show Faces");
+		showFacesButton.setCommand(cdmShowFaces);
+		showFacesButton.removeListeners();
+		showFacesButton.addActionListener(this);
+		
+		
 
-		showToolBar.add(showDegenerationsButton);
-		setDimensionButtons(showDegenerationsButton);
-		showDegenerationsButton.setToolTipText("Show Degenerations");
-		//showDegenerationsButton.setCommand(showDegenerationsCmd);
-		showDegenerationsButton.removeListeners();
-		showDegenerationsButton.addActionListener(this);
-
-		showToolBar.add(showMeshButton);
-		setDimensionButtons(showMeshButton);
-		showMeshButton.setToolTipText("Show Mesh");
-		//showMeshButton.setCommand(showMeshCmd);
-		showMeshButton.removeListeners();
-		showMeshButton.addActionListener(this);
-
-		showToolBar.add(showRestraintsButton);
-		setDimensionButtons(showRestraintsButton);
-		showRestraintsButton.setToolTipText("Show Restraints");
-		//showRestraintsButton.setCommand(showRestraintsCmd);
-		showRestraintsButton.removeListeners();
-		showRestraintsButton.addActionListener(this);
-
-		showToolBar.add(showNodalLoadsButton);
-		setDimensionButtons(showNodalLoadsButton);
-		showNodalLoadsButton.setToolTipText("Show Nodal Loads");
-		//showNodalLoadsButton.setCommand(showNodalLoadsCmd);
-		showNodalLoadsButton.removeListeners();
-		showNodalLoadsButton.addActionListener(this);
-
-		showToolBar.add(showElementLoadsButton);
-		setDimensionButtons(showElementLoadsButton);
-		showElementLoadsButton.setToolTipText("Show Loads");
-		//showElementLoadsButton.setCommand(showElementLoadsCmd);
-		showElementLoadsButton.removeListeners();
-		showElementLoadsButton.addActionListener(this);
-
-		showToolBar.add(showNodesLabelButton);
-		setDimensionButtons(showNodesLabelButton);
-		showNodesLabelButton.setToolTipText("Show Nodes Label");
-		//showNodesLabelButton.setCommand(showNodesLabelsCmd);
-		showNodesLabelButton.removeListeners();
-		showNodesLabelButton.addActionListener(this);
-
-		showToolBar.add(showNodesCoordsButton);
-		setDimensionButtons(showNodesCoordsButton);
-		showNodesCoordsButton.setToolTipText("Show Nodes Coords");
-		//showNodesCoordsButton.setCommand(showNodesCoordsCmd);
-		showNodesCoordsButton.removeListeners();
-		showNodesCoordsButton.addActionListener(this);
-
-		showToolBar.add(showElementsLabelsButton);
-		setDimensionButtons(showElementsLabelsButton);
-		showElementsLabelsButton.setToolTipText("Show Elements Label");
-		//showElementsLabelsButton.setCommand(showElementsLabelsCmd);
-		showElementsLabelsButton.removeListeners();
-		showElementsLabelsButton.addActionListener(this);
-
+//		showToolBar.add(showVerticesCoordsButton);
+//		setDimensionButtons(showVerticesCoordsButton);
+//		showVerticesCoordsButton.setToolTipText("Show Nodes Coords");
+//		showVerticesCoordsButton.setCommand(showNodesCoordsCmd);
+//		showVerticesCoordsButton.removeListeners();
+//		showVerticesCoordsButton.addActionListener(this);
+//		
+//		showToolBar.add(showNodesLabelButton);
+//		setDimensionButtons(showNodesLabelButton);
+//		showNodesLabelButton.setToolTipText("Show Nodes Label");
+//		showNodesLabelButton.setCommand(showNodesLabelsCmd);
+//		showNodesLabelButton.removeListeners();
+//		showNodesLabelButton.addActionListener(this);
+		
 		showToolBar.addSeparator();
 
 		showToolBar.add(showAllButton);
@@ -1261,17 +1238,17 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			// Select Tool Bar
 			selectToolBar.setName(bundle.getString("selectToolBarName"));
 			selectButton.setToolTipText(bundle.getString("toolTipSelect"));
-			//vertexSelectButton.setToolTipText(bundle.getString("toolTipSelectNodes"));
-			//edgeSelectButton.setToolTipText(bundle.getString("toolTipSelectElements"));
-			//faceSelectButton.setToolTipText(bundle.getString("toolTipSelectDegenerations"));
+			vertexSelectButton.setToolTipText(bundle.getString("toolTipSelectVertex"));
+			edgeSelectButton.setToolTipText(bundle.getString("toolTipSelectEdge"));
+			faceSelectButton.setToolTipText(bundle.getString("toolTipSelectFace"));
 			clearSelectionButton.setToolTipText(bundle.getString("toolTipClearSelection"));
 
 			//  Show toolbar
 			showToolBar.setName(bundle.getString("showToolBarName"));
-			showNodesButton.setToolTipText(bundle.getString("toolTipShowNodes"));
-			showElementsButton.setToolTipText(bundle.getString("toolTipShowElements"));
-			showDegenerationsButton.setToolTipText(bundle.getString("toolTipShowDegenerations"));
-			
+			showVerticesButton.setToolTipText(bundle.getString("toolTipShowVertices"));
+			showEdgesButton.setToolTipText(bundle.getString("toolTipShowEdges"));
+			showFacesButton.setToolTipText(bundle.getString("toolTipShowFaces"));
+						
 			// Zoom Tool Bar
 			// zoomToolBar.setName(bundle.getString("zoomToolBarName"));
 			redraw.setToolTipText(bundle.getString("toolTipRedraw"));

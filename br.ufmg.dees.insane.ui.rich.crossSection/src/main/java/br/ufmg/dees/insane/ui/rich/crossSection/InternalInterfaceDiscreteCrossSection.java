@@ -68,7 +68,10 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowFacesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialPointsLabels;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesCommand;
 
 /**
  * @author Débora Cordeiro
@@ -140,10 +143,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 	// ToolBar Show
 	private static JToolBar showToolBar = new JToolBar();
-
-	private static CmdButton showNodesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
-	private static CmdButton showElementsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
-	private static CmdButton showDegenerationsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowGaussPoint.gif")));
+	
+	
+	private static CmdButton showVerticesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
+	private static CmdButton showEdgesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdButton showFacesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
+	
 	private static CmdButton showMeshButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowMesh.gif")));
 	private static CmdButton showRestraintsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowRestraint.gif")));
 	private static CmdButton showNodalLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
@@ -227,6 +232,10 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
 	private Command zoomCmd = new ZoomCommand(this);
 
+	private Command cdmShowVertices = new ShowVerticesCommand(this);
+	private Command cdmShowEdges = new ShowEdgesCommand(this);
+	private Command cdmShowFaces = new ShowFacesCommand(this);
+	
 	// teste
 	private Command limitsTest = new LimitsDialogCommand(this);
 
@@ -835,26 +844,26 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		showToolBar.removeAll();
 		showToolBar.setFloatable(true);
 
-		showToolBar.add(showNodesButton);
-		setDimensionButtons(showNodesButton);
-		showNodesButton.setToolTipText("Show Nodes");
-		// showNodesButton.setCommand(showNodesCmd);
-		showNodesButton.removeListeners();
-		showNodesButton.addActionListener(this);
+		showToolBar.add(showVerticesButton);
+		setDimensionButtons(showVerticesButton);
+		showVerticesButton.setToolTipText("Show Vertices");
+		showVerticesButton.setCommand(cdmShowVertices);
+		showVerticesButton.removeListeners();
+		showVerticesButton.addActionListener(this);
+		
+		showToolBar.add(showEdgesButton);
+		setDimensionButtons(showEdgesButton);
+		showEdgesButton.setToolTipText("Show Edges");
+		showEdgesButton.setCommand(cdmShowEdges);
+		showEdgesButton.removeListeners();
+		showEdgesButton.addActionListener(this);
 
-		showToolBar.add(showElementsButton);
-		setDimensionButtons(showElementsButton);
-		showElementsButton.setToolTipText("Show Elements");
-		// showElementsButton.setCommand(showElementsCmd);
-		showElementsButton.removeListeners();
-		showElementsButton.addActionListener(this);
-
-		showToolBar.add(showDegenerationsButton);
-		setDimensionButtons(showDegenerationsButton);
-		showDegenerationsButton.setToolTipText("Show Degenerations");
-		// showDegenerationsButton.setCommand(showDegenerationsCmd);
-		showDegenerationsButton.removeListeners();
-		showDegenerationsButton.addActionListener(this);
+		showToolBar.add(showFacesButton);
+		setDimensionButtons(showFacesButton);
+		showFacesButton.setToolTipText("Show Faces");
+		showFacesButton.setCommand(cdmShowFaces);
+		showFacesButton.removeListeners();
+		showFacesButton.addActionListener(this);
 
 		showToolBar.add(showMeshButton);
 		setDimensionButtons(showMeshButton);
@@ -1065,16 +1074,16 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		// Select Tool Bar
 		selectToolBar.setName(bundle.getString("selectToolBarName"));
 		selectButton.setToolTipText(bundle.getString("toolTipSelect"));
-		nodeSelectButton.setToolTipText(bundle.getString("toolTipSelectNodes"));
-		elementSelectButton.setToolTipText(bundle.getString("toolTipSelectElements"));
-		degenerationSelectButton.setToolTipText(bundle.getString("toolTipSelectDegenerations"));
+//		vertexSelectButton.setToolTipText(bundle.getString("toolTipSelectVertex"));
+//		edgeSelectButton.setToolTipText(bundle.getString("toolTipSelectEdge"));
+//		faceSelectButton.setToolTipText(bundle.getString("toolTipSelectFace"));
 		clearSelectionButton.setToolTipText(bundle.getString("toolTipClearSelection"));
 
-		// Show toolbar
+	//  Show toolbar
 		showToolBar.setName(bundle.getString("showToolBarName"));
-		showNodesButton.setToolTipText(bundle.getString("toolTipShowNodes"));
-		showElementsButton.setToolTipText(bundle.getString("toolTipShowElements"));
-		showDegenerationsButton.setToolTipText(bundle.getString("toolTipShowDegenerations"));
+		showVerticesButton.setToolTipText(bundle.getString("toolTipShowVertices"));
+		showEdgesButton.setToolTipText(bundle.getString("toolTipShowEdges"));
+		showFacesButton.setToolTipText(bundle.getString("toolTipShowFaces"));
 
 		// Zoom Tool Bar
 		// zoomToolBar.setName(bundle.getString("zoomToolBarName"));
