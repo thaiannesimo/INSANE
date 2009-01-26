@@ -94,29 +94,37 @@ public class DrawMultilineMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
+		controller.getVertexComposer().select(da.getViewPoint(point));
 		
-		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(point);
-			controller.setDataStructure(dataStructure);
-			controller.setDataStructure(dataStructure);
-			controller.compose();
-			da.recompose();
-		} else {
-			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-				}	
-			}
+		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(point);
-			if (opMV.getMessage() == null) {
+			point = controller.getSelectedVerticesList().get(0).getCoords();
+			
+		} else {
+			
+			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+				opMVFS.addVertex(point);
 				controller.setDataStructure(dataStructure);
+				controller.getVertexComposer().setDataStructure(dataStructure);
 				controller.getVertexComposer().compose();
-				da.recompose();	
+				da.recompose();
 			} else {
-				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+					}	
+				}
+			
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				if (opMV.getMessage() == null) {
+					controller.setDataStructure(dataStructure);
+					controller.getVertexComposer().compose();
+					da.recompose();	
+				} else {
+					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+				}
 			}
 		}
 		
@@ -166,9 +174,11 @@ public class DrawMultilineMouseCommand implements Command {
 	 * Makes lines connecting the vertices.
 	 */
 	private void makeEdges() {
-		int size = dataStructure.getVerticesList().size();
-		Vertex v1 = dataStructure.getVerticesList().get(size - 1);
-		Vertex v2 = dataStructure.getVerticesList().get(size - 2);
+		//int size = dataStructure.getVerticesList().size();
+		//Vertex v1 = dataStructure.getVerticesList().get(size - 1);
+		//Vertex v2 = dataStructure.getVerticesList().get(size - 2);
+		Vertex v1 = start;
+		Vertex v2 = end;
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);

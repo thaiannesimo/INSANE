@@ -77,7 +77,8 @@ public class EulerOperatorKFMH {
 			}
 			
 			// Making the internal loop. 
-			Loop intLoop = new Loop((faceOriginal.getLoopList().size() + 1) + "");
+			//Loop intLoop = new Loop((faceOriginal.getLoopList().size() + 1) + "");
+			Loop intLoop = new Loop();
 			intLoop.setHalfEdgeList(halfEdgesToUse);
 			
 			// Adding the internal loop to the main face.
