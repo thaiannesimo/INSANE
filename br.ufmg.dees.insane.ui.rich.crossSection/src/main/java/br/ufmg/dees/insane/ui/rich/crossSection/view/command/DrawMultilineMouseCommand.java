@@ -113,7 +113,7 @@ public class DrawMultilineMouseCommand implements Command {
 			opMV.addVertex(point);
 			if (opMV.getMessage() == null) {
 				controller.setCrossSection(crossSection);
-				controller.getVerticesComposerCS().compose();
+				controller.getVertexComposer().compose();
 				da.recompose();	
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
@@ -179,10 +179,10 @@ public class DrawMultilineMouseCommand implements Command {
 			
 			if (opME.getMessage() == null) {
 				controller.setCrossSection(crossSection);
-				controller.getEdgesComposerCS().setCrossSection(crossSection);
-				controller.getVerticesComposerCS().setCrossSection(crossSection);
-				controller.getEdgesComposerCS().compose();
-				controller.getVerticesComposerCS().compose();
+				controller.getEdgesComposer().setCrossSection(crossSection);
+				controller.getVertexComposer().setCrossSection(crossSection);
+				controller.getEdgesComposer().compose();
+				controller.getVertexComposer().compose();
 				da.recompose();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);

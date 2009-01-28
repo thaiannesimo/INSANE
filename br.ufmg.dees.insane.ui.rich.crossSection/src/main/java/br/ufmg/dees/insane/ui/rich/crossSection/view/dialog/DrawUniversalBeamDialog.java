@@ -195,13 +195,8 @@ public class DrawUniversalBeamDialog extends JDialog {
 				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
-			
-				CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
-				((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(true);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposerCS().setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVerticesComposerCS().setCrossSection(clearCS);	
+				
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
 				
 			ICrossSectionGeometricModel cS = new ICrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 			

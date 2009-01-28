@@ -199,11 +199,8 @@ public class DrawTBeamDialog extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 				
-				CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposerCS().setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVerticesComposerCS().setCrossSection(clearCS);
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
+				
 				
 				TCrossSectionGeometricModel cS = new TCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 				

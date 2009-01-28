@@ -25,7 +25,9 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawCircleDialog;
 
 /**
@@ -35,13 +37,13 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawCircleDialog;
  */
 public class DrawCircleCommand implements Command {
 
-	InternalInterfaceCrossSection parent;
+	InternalInterfaceCrossSection intFrame;
 
 	/**
 	 * 
 	 */
-	public DrawCircleCommand(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
+	public DrawCircleCommand(InternalInterfaceCrossSection intFrame) {
+		this.intFrame = intFrame;
 	
 	}
 
@@ -49,7 +51,13 @@ public class DrawCircleCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		DrawCircleDialog dlg = new DrawCircleDialog(parent, false);
+		
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		
+		DrawCircleDialog dlg = new DrawCircleDialog(intFrame, false);
 		dlg.setVisible(true);
 	}
 

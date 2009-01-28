@@ -26,30 +26,40 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawLBeamDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- * @author Carlos Henrique Belém Vilela
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * @author Carlos Henrique Belém Vilela & Debora Coelho cordeiro
  * @since 2008
  */
 public class DrawLBeamCommand implements Command {
 
-	InternalInterfaceCrossSection parent;
+	private InternalInterfaceCrossSection parent;
+
+	/**
+	 * the {@link Constructor#}.
+	 * @param parent the internal interface
+	 */
+	public DrawLBeamCommand(InternalInterfaceCrossSection parent) {
+		this.parent = parent;
+
+	}
 
 	/**
 	 * 
 	 */
-	public DrawLBeamCommand(InternalInterfaceCrossSection parent) {
-		this.parent=parent;
-	
-	}
-
-	/**
-	 * 	
-	 */
 	public void execute() {
+		
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		
 		DrawLBeamDialog dlg = new DrawLBeamDialog(parent, false);
 		dlg.setVisible(true);
 	}

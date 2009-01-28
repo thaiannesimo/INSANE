@@ -189,18 +189,14 @@ public class DrawLBeamDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-
-				double wThic = Double.parseDouble(fieldForWebThickness.getText());
-				double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
-				double wLen = Double.parseDouble(fieldForWebLength.getText());
-				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
+				
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
 			
-			CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(clearCS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(clearCS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposerCS().setCrossSection(clearCS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVerticesComposerCS().setCrossSection(clearCS);
-			
+			double wThic = Double.parseDouble(fieldForWebThickness.getText());
+			double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
+			double wLen = Double.parseDouble(fieldForWebLength.getText());
+			double fLen = Double.parseDouble(fieldForFlangeLength.getText());
+									
 			LCrossSectionGeometricModel cS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 						
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);

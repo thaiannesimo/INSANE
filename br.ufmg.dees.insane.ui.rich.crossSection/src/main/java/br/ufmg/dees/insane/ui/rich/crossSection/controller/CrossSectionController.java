@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -124,7 +125,16 @@ public class CrossSectionController extends ControllerJOGL {
 	public void setModel() {
 
 	}
-
+	
+	public void clearCS() {
+		
+		CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
+		this.setCrossSection(clearCS);
+		this.getCrossSectionComposer().setCrossSection(clearCS);
+		this.getEdgesComposer().setCrossSection(clearCS);
+		this.getVertexComposer().setCrossSection(clearCS);
+		this.getFacesComposer().setCrossSection(clearCS);
+	}
 	
 	/** {@inheritDoc} */
 	@Override
@@ -208,15 +218,20 @@ public class CrossSectionController extends ControllerJOGL {
 				composable.display(drawable);
 			}
 		}
+		if (showAxis) {
+			
 		double dim;
 		if (this.view.getViewStateJOGL().getLimits()[3] > this.view.getViewStateJOGL().getLimits()[4]) {
 			dim = this.view.getViewStateJOGL().getLimits()[3] * 2.0;
 		} else {
 			dim = this.view.getViewStateJOGL().getLimits()[4] * 2.0;
 		}
-		if (showAxis) {
-			
+		
+		 //	gl.glLineWidth(0.1f);
+		 	//gl.glEnable(GL.GL_LINE_STIPPLE_PATTERN);
+		 	
 			gl.glBegin(GL.GL_LINES);
+			gl.glLineStipple(3, (short) 0xAAAA);
 			gl.glColor3f(1.0f, 1.0f, 1.0f);
 			gl.glVertex3d(0.0, -dim / 2.0 , 0.0);
 			gl.glVertex3d(0.0, dim / 2.0 , 0.0);
@@ -231,7 +246,9 @@ public class CrossSectionController extends ControllerJOGL {
 			gl.glFlush();
 								
 		}
-				
+		//gl.glLineStipple(3, );
+		//gl.glLineWidth(33f); 
+		
 //		gl.glBegin(GL.GL_POINTS);
 //		gl.glColor3f(1.0f, 1.0f, 1.0f);
 //		gl.glVertex3d(0.0, 0.0, 0.0);
@@ -481,14 +498,14 @@ public class CrossSectionController extends ControllerJOGL {
 	/**
 	 * @return the edgesComposer
 	 */
-	public EdgesComposerCS getEdgesComposerCS() {
+	public EdgesComposerCS getEdgesComposer() {
 		return edgesComposer;
 	}
 
 	/**
 	 * @param edgesComposer the edgesComposer to set
 	 */
-	public void setEdgesComposerCS(EdgesComposerCS edgesComposer) {
+	public void setEdgesComposer(EdgesComposerCS edgesComposer) {
 		this.edgesComposer = edgesComposer;
 	}
 
@@ -537,28 +554,28 @@ public class CrossSectionController extends ControllerJOGL {
 	/**
 	 * @return the facesComposer
 	 */
-	public FacesComposerCS getFacesComposerCS() {
+	public FacesComposerCS getFacesComposer() {
 		return facesComposer;
 	}
 
 	/**
 	 * @param facesComposer the facesComposer to set
 	 */
-	public void setFacesComposerCS(FacesComposerCS facesComposer) {
+	public void setFacesComposer(FacesComposerCS facesComposer) {
 		this.facesComposer = facesComposer;
 	}
 
 	/**
 	 * @return the verticesComposer
 	 */
-	public VertexComposerCS getVerticesComposerCS() {
+	public VertexComposerCS getVertexComposer() {
 		return verticesComposer;
 	}
 
 	/**
 	 * @param verticesComposer the verticesComposer to set
 	 */
-	public void setVerticesComposerCS(VertexComposerCS verticesComposer) {
+	public void setVertexComposer(VertexComposerCS verticesComposer) {
 		this.verticesComposer = verticesComposer;
 	}
 

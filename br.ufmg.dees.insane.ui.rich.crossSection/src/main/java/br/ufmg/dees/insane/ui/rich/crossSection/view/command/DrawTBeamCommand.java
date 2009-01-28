@@ -26,7 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog;
 
 /**
@@ -37,9 +39,10 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog;
 public class DrawTBeamCommand implements Command {
 
 	private InternalInterfaceCrossSection parent;
-
+	
 	/**
-	 * @param parent
+	 * the {@link Constructor#}.
+	 * @param parent the internal interface
 	 */
 	public DrawTBeamCommand(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
@@ -49,6 +52,12 @@ public class DrawTBeamCommand implements Command {
 	 * Calls the dialog.
 	 */
 	public void execute() {
+		
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		
 		DrawTBeamDialog dlg = new DrawTBeamDialog(parent, false);
 		dlg.setVisible(true);
 	}

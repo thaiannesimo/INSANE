@@ -186,7 +186,9 @@ public class DrawCircleDialog extends JDialog {
 			okButton.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent event) {
-
+					
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
+				
 				//center
 				IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()), Double.parseDouble(fieldForY.getText()),
 						Double.parseDouble(fieldForZ.getText()));
@@ -197,8 +199,8 @@ public class DrawCircleDialog extends JDialog {
 				
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();	
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposerCS().setCrossSection(cS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposerCS().setCrossSection(cS);
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).compose();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	    		System.out.println(" I draw polygons!");

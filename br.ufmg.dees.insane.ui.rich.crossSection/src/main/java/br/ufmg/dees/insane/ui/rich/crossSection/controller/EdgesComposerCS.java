@@ -80,6 +80,7 @@ public class EdgesComposerCS implements Composable {
 		this.crossSection = crossSection;
 		
 		visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorLine());
+		visualizable.setSelectable(true);
 		//visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorSelectionL());
 	}
 
@@ -214,7 +215,7 @@ public class EdgesComposerCS implements Composable {
 				
 			if (controller.getSelectedEdgesList().contains(edge)) {
 				lD.setSelected(true);
-				lD.setColor(Color.YELLOW);
+				lD.setColor(Color.GREEN);
 			} else {
 				lD.setColor(visualizable.getColor());
 			}

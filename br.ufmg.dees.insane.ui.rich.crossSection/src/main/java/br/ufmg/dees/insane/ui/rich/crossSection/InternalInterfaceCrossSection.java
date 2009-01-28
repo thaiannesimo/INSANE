@@ -73,16 +73,26 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChangeColorCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CrossSectionPropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscretizeCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawArcCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCircleCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCubicCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawEdgeCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceCirCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceRecCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawPolygonCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawPolygonMCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawQuadCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllFacesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectFaceCommand;
@@ -174,6 +184,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton vertexSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdButton edgeSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
 	private static CmdButton faceSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdButton allVerticesSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdButton allEdgesSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdButton allFacesSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
 	private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 	
 	// ToolBar Show
@@ -302,26 +315,27 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdESel = new SetSelectEdgeCommand(this);
 	private Command addCmdFSel = new SetSelectFaceCommand(this);
 	private Command addCmdClearSel = new ClearSelectionCommand(this);
+	private Command	cmdSelectAllFaces  = new SelectAllFacesCommand(this);
+	private Command	cmdSelectAllEdges  = new SelectAllEdgesCommand(this);
+	private Command	cmdSelectAllVertices = new SelectAllVerticesCommand(this);
+	
+	
 	
 	private Command cdmShowVertices = new ShowVerticesCommand(this);
 	private Command cdmShowEdges = new ShowEdgesCommand(this);
 	private Command cdmShowFaces = new ShowFacesCommand(this);
 	//private Command cdmShowVerticesLabel = new 
 		
-	// Draw Commands
-	private Command addCmdDrawPolygonM = new DrawPolygonMCommand(this);
-	private Command	addcmdDrawMultiline   = new DrawMultilineCommand(this);
-
-	//	private Command	cmdDrawEdge			= new DrawEdgeCommand(this);
-//	private Command	cmdDrawVertex			= new DrawVertexCommand(this);
+	private Command addCmdDrawPolygonM      = new DrawPolygonMCommand(this);
+	private Command	addcmdDrawMultiline     = new DrawMultilineCommand(this);
+	private Command	cmdDrawCircularFace     = new DrawFaceCirCommand(this);
+	private Command	cmdDrawEdge			    = new DrawEdgeCommand(this);
+	private Command	cmdDrawRectangularFace	= new DrawFaceRecCommand(this);
+	private Command	cmdDrawVertex			= new DrawVertexCommand(this);
 //	private Command	cmdDrawRegion			= new DrawFaceCommand(this);
-//	private Command	cmdDrawRectangularFace	= new DrawFaceRecCommand(this);
-//	private Command	cmdDrawCircularFace		= new DrawFaceCirCommand(this);
-//	private Command	cmdDrawRectangle		= new DrawRectangleCommand(this);
-//	private Command	cmdDrawQuadCurve		= new DrawQuadCommand(this);
-//	private Command	cmdDrawCubicCurve		= new DrawCubicCommand(this);
-//	private Command	cmdDrawCircle			= new DrawCircleCommand(this);
-//	private Command	cmdDrawArc				= new DrawArcCommand(this);
+	private Command	cmdDrawQuadCurve		= new DrawQuadCommand(this);
+	private Command	cmdDrawCubicCurve		= new DrawCubicCommand(this);
+	private Command	cmdDrawArc				= new DrawArcCommand(this);
 
 	/**
 	 * The constructor. 
@@ -802,7 +816,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 		mouseDrawToolBar.add(drawPolygonMCommand);
 		setDimensionButtons(drawPolygonMCommand);
-		drawPolygonMCommand.setToolTipText("Draws polygon using mouse");
+		drawPolygonMCommand.setToolTipText("Draws polygonal cross section using mouse");
 		drawPolygonMCommand.setCommand(addCmdDrawPolygonM);
 		drawPolygonMCommand.removeListeners();
 		drawPolygonMCommand.addActionListener(this);
@@ -810,25 +824,26 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		mouseDrawToolBar.add(drawRectangleMCommand);
 		setDimensionButtons(drawRectangleMCommand);
 		drawRectangleMCommand.removeListeners();
-		//btnRectangle.setCommand(cmdDrawRectangle);
+		drawRectangleMCommand.setCommand(cmdDrawRectangularFace);
 		drawRectangleMCommand.addActionListener(this);
 		
 		mouseDrawToolBar.add(drawCircleMCommand);
 		setDimensionButtons(drawCircleMCommand);
+		drawCircleMCommand.setToolTipText("Draws circular cross section using mouse");
 		drawCircleMCommand.removeListeners();
-		//btnCircle.setCommand(cmdDrawCircle);
+		drawCircleMCommand.setCommand(cmdDrawCircularFace);
 		drawCircleMCommand.addActionListener(this);
 				
 		mouseDrawToolBar.add(btnVertex);
 		setDimensionButtons(btnVertex);
 		btnVertex.removeListeners();
-		//btnVertex.setCommand(cmdDrawVertex);
+		btnVertex.setCommand(cmdDrawVertex);
 		btnVertex.addActionListener(this);
 
 		mouseDrawToolBar.add(btnEdge);
 		setDimensionButtons(btnEdge);
 		btnEdge.removeListeners();
-		//btnEdge.setCommand(cmdDrawEdge);
+		btnEdge.setCommand(cmdDrawEdge);
 		btnEdge.addActionListener(this);
 	
 		mouseDrawToolBar.add(btnMultiline);
@@ -840,19 +855,19 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		mouseDrawToolBar.add(btnQuadCurve);
 		setDimensionButtons(btnQuadCurve);
 		btnQuadCurve.removeListeners();
-		//btnQuadCurve.setCommand(cmdDrawQuadCurve);
+		btnQuadCurve.setCommand(cmdDrawQuadCurve);
 		btnQuadCurve.addActionListener(this);
 
 		mouseDrawToolBar.add(btnCubicCurve);
 		setDimensionButtons(btnCubicCurve);
 		btnCubicCurve.removeListeners();
-		//btnCubicCurve.setCommand(cmdDrawCubicCurve);
+		btnCubicCurve.setCommand(cmdDrawCubicCurve);
 		btnCubicCurve.addActionListener(this);
 
 		mouseDrawToolBar.add(btnArc);
 		setDimensionButtons(btnArc);
 		btnArc.removeListeners();
-		//btnArc.setCommand(cmdDrawArc);
+		btnArc.setCommand(cmdDrawArc);
 		btnArc.addActionListener(this);
 		
 		tbs.add(fileToolBar);
@@ -1079,6 +1094,27 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		vertexSelectButton.setToolTipText("Select only faces");
 		faceSelectButton.removeListeners();
 		faceSelectButton.setCommand(addCmdFSel);
+		faceSelectButton.addActionListener(this);
+		
+		selectToolBar.add(allVerticesSelectButton);
+		setDimensionButtons(vertexSelectButton);
+		allVerticesSelectButton.setToolTipText("Select all Vertices");
+		allVerticesSelectButton.setCommand(cmdSelectAllVertices);
+		allVerticesSelectButton.removeListeners();
+		allVerticesSelectButton.addActionListener(this);
+		
+		selectToolBar.add(allEdgesSelectButton);
+		setDimensionButtons(edgeSelectButton);
+		allEdgesSelectButton.setToolTipText("Select all edges");
+		allEdgesSelectButton.removeListeners();
+		allEdgesSelectButton.setCommand(cmdSelectAllEdges);
+		allEdgesSelectButton.addActionListener(this);
+		
+		selectToolBar.add(allFacesSelectButton);
+		setDimensionButtons(faceSelectButton);
+		vertexSelectButton.setToolTipText("Select all faces");
+		faceSelectButton.removeListeners();
+		faceSelectButton.setCommand(cmdSelectAllFaces);
 		faceSelectButton.addActionListener(this);
 		
 		selectToolBar.add(clearSelectionButton);

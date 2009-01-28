@@ -76,6 +76,7 @@ public class VertexComposerCS implements Composable {
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
 		this.controller = (CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
+		vertexVisualizable.setSelectable(true);
 	}
 	
 	// ****************************************************************************

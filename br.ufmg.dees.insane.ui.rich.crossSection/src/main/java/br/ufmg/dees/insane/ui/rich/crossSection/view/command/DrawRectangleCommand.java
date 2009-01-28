@@ -25,11 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
-import java.awt.geom.Point2D;
-
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawRectangleDialog;
 
 /**
@@ -40,14 +39,14 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawRectangleDialog;
  */
 public class DrawRectangleCommand implements Command {
 
-	private InternalInterfaceCrossSection parent;
+	private InternalInterfaceCrossSection intFrame;
 
 	/**
 	 * The constructor.
 	 * @param parent the InternalInterfaceCrossSection
 	 */
 	public DrawRectangleCommand(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
+		this.intFrame = parent;
 
 	}
 
@@ -55,7 +54,13 @@ public class DrawRectangleCommand implements Command {
 	 *The execute method for this command. It calls the dialog box.
 	 */
 	public void execute() {
-		DrawRectangleDialog dlg = new DrawRectangleDialog(parent, false);
+		
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		
+		DrawRectangleDialog dlg = new DrawRectangleDialog(intFrame, false);
 		dlg.setVisible(true);
 		
 //		Point2D p = ((CrossSectionView) parent.getView()).getDrawingAreaJOGL().getWorldPoint();

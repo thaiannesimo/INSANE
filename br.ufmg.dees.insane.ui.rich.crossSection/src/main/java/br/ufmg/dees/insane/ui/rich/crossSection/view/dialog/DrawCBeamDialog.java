@@ -131,25 +131,25 @@ public class DrawCBeamDialog extends JDialog {
 		//labels
 		//flange thickness
 		labelFlangeThickness = new JLabel();
-		labelFlangeThickness.setText(bundle.getString("dlgDCBLlabelFlangeThickness"));
+		labelFlangeThickness.setText(bundle.getString("dlgDCBLLabelFlangeThickness"));
 		labelFlangeThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelFlangeThickness);
 		labelFlangeThickness.setBounds(10, 20, 40, 25);
 		//web thickness
 		labelWebThickness = new JLabel();
-		labelWebThickness.setText(bundle.getString("dlgDCBLlabelWebThickness"));
+		labelWebThickness.setText(bundle.getString("dlgDCBLLabelWebThickness"));
 		labelWebThickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel1.add(labelWebThickness);
 		labelWebThickness.setBounds(10, 50, 40, 25);
 		//flange length
 		labelFlangeLength = new JLabel();
-		labelFlangeLength.setText(bundle.getString("dlgDCBLlabelFlangeLength"));
+		labelFlangeLength.setText(bundle.getString("dlgDCBLLabelFlangeLength"));
 		labelFlangeLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelFlangeLength);
 		labelFlangeLength.setBounds(10, 20, 40, 25);
 		//web length
 		labelWebLength = new JLabel();
-		labelWebLength.setText(bundle.getString("dlgDCBLlabelWebLength"));
+		labelWebLength.setText(bundle.getString("dlgDCBLLabelWebLength"));
 		labelWebLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel2.add(labelWebLength);
 		labelWebLength.setBounds(10, 50, 40, 25);
@@ -195,11 +195,7 @@ public class DrawCBeamDialog extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 				
-				CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposerCS().setCrossSection(clearCS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVerticesComposerCS().setCrossSection(clearCS);
+				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
 				
 				CCrossSectionGeometricModel cS = new CCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
