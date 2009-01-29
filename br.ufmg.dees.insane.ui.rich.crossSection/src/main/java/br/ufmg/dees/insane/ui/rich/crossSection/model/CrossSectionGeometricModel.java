@@ -26,15 +26,14 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -75,7 +74,7 @@ public abstract class CrossSectionGeometricModel {
 	public void createsFace(HalfEdgeDataStructure dataStructure){
 	//Creates an ArrayList from the linkedList;
 		ArrayList<Edge> edgesList = new ArrayList<Edge>();
-	
+		
 		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 			Edge edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
 			if (edge.getId() != null) {
@@ -90,13 +89,45 @@ public abstract class CrossSectionGeometricModel {
 	public ArrayList<IPoint3d> getPointsList(){
 		
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			IPoint3d p = dataStructure.getVerticesList().get(i).getCoords();
+		
+		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+			Edge edge = dataStructure.getEdgesList().get(i);
+			
+			IPoint3d p = edge.getVEnd().getCoords();
 			pointsList.add(p);
+			
+			IPoint3d[] auxPoints;
+			
+			if (edge.getShapeCurve() != null) {
+				if (edge.getShapeCurve() instanceof Circle) {
+					auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+				} else {
+					auxPoints = edge.getShapeCurve().getDiscrete();
+				}
+								
+				for (int j = 0; j < auxPoints.length; j++) {
+					pointsList.add(auxPoints[j]);
+				}
+				
+			}
 		}
 		
 		return pointsList;
 	}
+	
+//	public ArrayList<IPoint3d> getPointsList(){
+//		
+//		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+//		
+//		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+//			IPoint3d p = dataStructure.getVerticesList().get(i).getCoords();
+//			pointsList.add(p);
+//		}
+//		
+//		return pointsList;
+//	}
+	
+	
 		
 	/**
 	 * The abstract method that calculates the cross section properties. 

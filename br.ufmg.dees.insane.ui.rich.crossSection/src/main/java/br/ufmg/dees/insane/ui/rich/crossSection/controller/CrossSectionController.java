@@ -37,8 +37,6 @@ import java.util.Locale;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
-import sun.awt.VerticalBagLayout;
-
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -260,10 +258,12 @@ public class CrossSectionController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
-		double maxX = calculeMaxX(model.getPointsList());
-		double minX = calculeMinX(model.getPointsList());
-		double maxY = calculeMaxY(model.getPointsList());
-		double minY = calculeMinY(model.getPointsList());
+		 ArrayList<IPoint3d> pointsList = model.getPointsList();
+		
+		double maxX = calculeMaxX(pointsList);
+		double minX = calculeMinX(pointsList);
+		double maxY = calculeMaxY(pointsList);
+		double minY = calculeMinY(pointsList);
 		
 		//sets the appropriate scale
 		double limX = 1.05 * Math.abs(maxX - minX);

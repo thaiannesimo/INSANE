@@ -136,7 +136,6 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 		}
 	
 	DomainDiscretizedGeometricProperties domainDiscretizedGeoProp  = new DomainDiscretizedGeometricProperties(newGeoPoints);
-
 	
 	double a = domainDiscretizedGeoProp.getArea();
 	double ix = domainDiscretizedGeoProp.getInertiaZ();

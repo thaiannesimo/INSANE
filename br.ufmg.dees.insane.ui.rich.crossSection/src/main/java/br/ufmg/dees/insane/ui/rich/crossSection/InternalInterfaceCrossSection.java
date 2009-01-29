@@ -79,6 +79,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCircleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCubicCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceCirCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceRecCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawMultilineCommand;
@@ -332,7 +333,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command	cmdDrawEdge			    = new DrawEdgeCommand(this);
 	private Command	cmdDrawRectangularFace	= new DrawFaceRecCommand(this);
 	private Command	cmdDrawVertex			= new DrawVertexCommand(this);
-//	private Command	cmdDrawRegion			= new DrawFaceCommand(this);
+	private Command	cmdDrawRegion			= new DrawFaceCommand(this);
 	private Command	cmdDrawQuadCurve		= new DrawQuadCommand(this);
 	private Command	cmdDrawCubicCurve		= new DrawCubicCommand(this);
 	private Command	cmdDrawArc				= new DrawArcCommand(this);
@@ -869,6 +870,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnArc.removeListeners();
 		btnArc.setCommand(cmdDrawArc);
 		btnArc.addActionListener(this);
+		
+		mouseDrawToolBar.add(btnMakeCrossSection);
+		setDimensionButtons(btnMakeCrossSection);
+		btnMakeCrossSection.removeListeners();
+		btnMakeCrossSection.setCommand(cmdDrawRegion);
+		btnMakeCrossSection.addActionListener(this);
 		
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
