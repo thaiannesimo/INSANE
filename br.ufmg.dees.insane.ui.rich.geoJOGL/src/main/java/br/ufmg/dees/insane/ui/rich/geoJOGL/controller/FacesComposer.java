@@ -34,7 +34,6 @@ import java.util.LinkedList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.glu.GLU;
-import javax.media.opengl.glu.GLUtessellator;
 import javax.media.opengl.glu.GLUtessellatorCallback;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
@@ -73,8 +72,8 @@ public class FacesComposer implements Composable {
 	private LinkedList<Face> 		fList;
 	private LinkedList<Loop>		loopList;
 //	private GLUT 					glut = new GLUT();
-	private GLU 					glu;
-	private int 					startList;
+//	private GLU 					glu;
+//	private int 					startList;
 	
 	/**
 	 * @param view the view
@@ -102,7 +101,7 @@ public class FacesComposer implements Composable {
 				LinkedList<HalfEdge> heList;
 				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
 				
-				// the main face
+				// the main faces
 				heList = (LinkedList<HalfEdge>) loopList.get(1).getHalfEdgeList();
 				makeVerticesList(vList, heList);
 				FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
@@ -111,12 +110,13 @@ public class FacesComposer implements Composable {
 			} // end of "for i"
 			
 			for (int i = 0; i < fList.size(); i++) {
-				vList = new LinkedList<Vertex>();
+				//vList = new LinkedList<Vertex>();
 				LinkedList<HalfEdge> heList;
 				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
 				
 				// the holes
 				for (int ii = 2; ii < loopList.size(); ii++) {
+					vList = new LinkedList<Vertex>();
 					heList = (LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList();
 					makeVerticesList(vList, heList);
 					FaceDraw hD = new FaceDraw(vList, this.view, fList.get(i));

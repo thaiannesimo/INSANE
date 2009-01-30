@@ -1,0 +1,249 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+
+import java.util.LinkedList;
+
+import javax.swing.JOptionPane;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * A command to make circular holes using the mouse.
+ * @author Vilela, Carlos Henrique Belém
+ * @since 30 jan 2009
+ */
+public class MakeCircularHoleMouseCommand implements Command {
+
+	private InternalInterfaceGeoJOGL	intFrame;
+	private GeoJOGLPrepController		controller;
+	private DrawingAreaJOGL				da;
+	private HalfEdgeDataStructure		dataStructure;
+	private IPoint3d 					point;
+	private Vertex						vertex;
+	private Vertex						center;
+	private double 						ray;
+	private Face						faceOriginal;
+	private int							clicks = 0;
+	private LinkedList<IPoint3d> 		pList = new LinkedList<IPoint3d>();
+
+// *************************************************************************************************************************************
+
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo
+	 */
+	public MakeCircularHoleMouseCommand(InternalInterfaceGeoJOGL parent) {
+		this.intFrame = parent;
+		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL();
+		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+	}
+
+// *************************************************************************************************************************************
+
+	/**
+	 * The execute method.<br>
+	 * It adds points using the mouse to enter its coords.
+	 */
+	public void execute() {
+		clicks++;
+
+		countClicks();
+
+		if ((center != null) && (vertex != null) && (ray != 0)) {
+			makeCircularHole();
+		}
+		
+	}
+
+// *************************************************************************************************************************************
+
+	/**
+	 * Gets a point of the view and verify if it's a vertex.
+	 * If it's not, makes a new vertex with the points coordinates.
+	 */
+	private void getVertex() {
+		point = da.getWorldPoint();
+		controller.getVertexComposer().select(da.getViewPoint(point));
+		
+		if (!controller.getSelectedVerticesList().isEmpty()) {
+			
+			point = controller.getSelectedVerticesList().get(0).getCoords();
+			
+		} else {
+			
+			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+				opMVFS.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				controller.getVertexComposer().setDataStructure(dataStructure);
+				controller.getVertexComposer().compose();
+				da.recompose();
+			} else {
+				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+					}	
+				}
+			
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				if (opMV.getMessage() == null) {
+					controller.setDataStructure(dataStructure);
+					controller.getVertexComposer().compose();
+					da.recompose();	
+				} else {
+					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+				}
+			}
+		}
+		
+	}
+	
+// *************************************************************************************************************************************
+	
+	/**
+	 * Decides what to do, depending on the number of clicks.
+	 */
+	private void countClicks() {
+
+		if (clicks == 2) {
+			controller.deSelectAll();
+			da.repaint();
+			point = da.getWorldPoint();
+			controller.getFacesComposer().select(da.getViewPoint(point));
+			if (!controller.getSelectedFacesList().isEmpty()) {
+				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
+			} else {
+				JOptionPane.showMessageDialog(intFrame, "Select a face!", "Ooops...", 2);
+				controller.deSelectAll();
+				clicks = 0;
+				da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+			}
+		}
+		
+		if (clicks == 4) {
+			da.repaint();
+			getVertex();
+			dataStructure.getVertex(point).setCtrlVertex(true);
+			center = dataStructure.getVertex(point);
+			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
+			pc.setCenterPoint(center.getCoords());
+			da.setMovedCommand(pc);
+			da.setRepainting(true);
+		}
+		
+		if (clicks == 6) {
+			da.repaint();
+			getVertex();
+			dataStructure.getVertex(point).setCtrlVertex(false);
+			vertex = dataStructure.getVertex(point);
+			ray = (center.getCoords()).distance(vertex.getCoords());
+			da.setMovedCommand(null);
+			da.setRepainting(false);
+			da.setShape(null);
+			da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+		}
+		
+	}
+	
+// *************************************************************************************************************************************
+	
+	/**
+	 * Makes a circular hole using the two selected vertices.
+	 */
+	private void makeCircularHole() {
+		// creates the circular edge
+		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
+			double x = ray * Math.cos(a) + center.getCoords().getX();
+			double y = ray * Math.sin(a) + center.getCoords().getY();
+			
+			IPoint3d point = new IPoint3d();
+			point.setX(x);
+			point.setY(y);
+			point.setZ(center.getCoords().getZ());
+			
+			pList.add(point);	
+		}
+		
+		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
+		Vertex v = dataStructure.getVertex(vertex.getCoords());
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(v, v, curve);
+		Edge edge = dataStructure.getEdgesList().getLast();
+		
+		// kills the internal face and creates the hole on the original face
+		EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+		opKFME.makeCircularHole(faceOriginal, edge);
+		
+		if (opKFME.getMessage() == null) {
+			controller.setDataStructure(dataStructure);
+			controller.getEdgesComposer().setDataStructure(dataStructure);
+			controller.getVertexComposer().setDataStructure(dataStructure);
+			controller.getEdgesComposer().compose();
+			controller.getVertexComposer().compose();
+			da.recompose();
+		} else {
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+		}
+		
+		clicks = 0;
+		controller.deSelectAll();
+	}
+	
+// *************************************************************************************************************************************
+
+	/** The undo method. */
+	public void undo() {
+		
+	}
+
+// *************************************************************************************************************************************
+
+	/** The redo method. */
+	public void redo() {
+		
+	}
+
+// *************************************************************************************************************************************
+	
+}

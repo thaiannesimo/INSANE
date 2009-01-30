@@ -65,7 +65,7 @@ public class MakeRectangularHoleCommand implements Command {
 		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			//new MakeRectangularHoleKeyboardCommand(intFrame).execute();
+			new MakeRectangularHoleKeyboardCommand(intFrame).execute();
 		} else {
 			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
 		}

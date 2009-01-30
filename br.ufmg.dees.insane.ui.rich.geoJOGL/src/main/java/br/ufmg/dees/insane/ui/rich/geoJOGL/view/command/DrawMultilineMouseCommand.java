@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.PreviewEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -53,8 +54,9 @@ public class DrawMultilineMouseCommand implements Command {
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private IPoint3d 					point;
-	private Vertex 						start;
-	private Vertex	 					end;
+	private Vertex						start;
+	private Vertex						aux;
+	private Vertex						end;
 	private int							clicks = 0;
 	private ArrayList<Edge> 			eList = new ArrayList<Edge>();
 
@@ -79,7 +81,7 @@ public class DrawMultilineMouseCommand implements Command {
 	 */
 	public void execute() {
 		clicks++;
-
+		
 		countClicks();
 		da.repaint();
 		getVertex();
@@ -148,6 +150,7 @@ public class DrawMultilineMouseCommand implements Command {
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
+			controller.deSelectAll();
 		}
 		
 		if (clicks == 3) {
@@ -156,14 +159,25 @@ public class DrawMultilineMouseCommand implements Command {
 			da.setShape(null);
 		}
 		
-		if (clicks >= 4) {
+		if (clicks == 4) {
 			dataStructure.getVertex(point).setCtrlVertex(false);
-			start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
+			end = dataStructure.getVertex(point);
+			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+			pl.setInitialPoint(end.getCoords());
+			da.setMovedCommand(pl);
+			da.setRepainting(true);
+			controller.deSelectAll();
+		}
+		
+		if (clicks >= 6) {
+			start = end;
+			dataStructure.getVertex(point).setCtrlVertex(false);
 			end = dataStructure.getVertex(point);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
+			controller.deSelectAll();
 		}
 		
 	}
@@ -174,11 +188,9 @@ public class DrawMultilineMouseCommand implements Command {
 	 * Makes lines connecting the vertices.
 	 */
 	private void makeEdges() {
-		//int size = dataStructure.getVerticesList().size();
-		//Vertex v1 = dataStructure.getVerticesList().get(size - 1);
-		//Vertex v2 = dataStructure.getVerticesList().get(size - 2);
-		Vertex v1 = start;
-		Vertex v2 = end;
+		int size = dataStructure.getVerticesList().size();
+		Vertex v1 = dataStructure.getVerticesList().get(size - 1);
+		Vertex v2 = dataStructure.getVerticesList().get(size - 2);
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);

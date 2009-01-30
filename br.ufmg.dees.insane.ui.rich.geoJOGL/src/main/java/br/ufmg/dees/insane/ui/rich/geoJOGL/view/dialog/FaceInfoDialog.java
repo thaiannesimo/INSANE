@@ -179,7 +179,10 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 					//JOptionPane.showMessageDialog(intFrame, "This face doesn't exist!", "Ooops...", 0);
 					//verticesList = dataStructure.getVerticesFace(face);
 					verticesList = dataStructure.getVerticesFace(dataStructure.getFace(face.getId()));
-					edgesList = dataStructure.getEdgesFromLoop(face.getLoopList().get(0));
+					//edgesList = dataStructure.getEdgesFromLoop(face.getLoopList().get(0));
+					for (int j = 1; j < face.getLoopList().size(); j++) {
+						edgesList.addAll(dataStructure.getEdgesFromLoop(face.getLoopList().get(j)));						
+					} 
 					updateLists();
 					repaintAll();
 				} else {

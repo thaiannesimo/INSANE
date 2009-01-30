@@ -36,6 +36,7 @@ import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -85,11 +86,11 @@ public class FaceDraw extends Draw {
 	public boolean contains(Point p) {
 		shape = new Polygon();
 		
-		for (int i = 0; i < ((Face) this.getRepresents()).getLoopList().getFirst().getHalfEdgeList().size(); i++) {
-			IPoint3d p3d = ((Face) this.getRepresents()).getLoopList().getFirst().getHalfEdgeList().get(i).getVertex().getCoords();;
+		for (int i = 0; i < verticesList.size(); i++) {
+			IPoint3d p3d = verticesList.get(i).getCoords();
 			Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(p3d);
-			shape.addPoint(pv.x, pv.y);	
-		} 
+			shape.addPoint(pv.x, pv.y);
+		}
 	
 		return shape.contains(p);
 	}

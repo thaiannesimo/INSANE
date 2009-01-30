@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
 import java.util.LinkedList;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -146,7 +148,14 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			da.repaint();
 			point = da.getWorldPoint();
 			controller.getFacesComposer().select(da.getViewPoint(point));
-			faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());
+			if (!controller.getSelectedFacesList().isEmpty()) {
+				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
+			} else {
+				JOptionPane.showMessageDialog(intFrame, "Select a face!", "Ooops...", 2);
+				controller.deSelectAll();
+				clicks = 0;
+				da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
+			}
 		}
 		
 		if (clicks == 4) {
@@ -216,6 +225,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		}
 		
 		clicks = 0;
+		controller.deSelectAll();
 	}
 	
 // *************************************************************************************************************************************

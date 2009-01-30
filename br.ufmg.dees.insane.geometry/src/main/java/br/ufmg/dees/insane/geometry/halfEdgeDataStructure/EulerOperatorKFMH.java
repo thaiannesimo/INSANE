@@ -116,13 +116,33 @@ public class EulerOperatorKFMH {
 	 * @param faceOriginal the original face
 	 * @param edge the circular edge
 	 */
-	public void makeCircularHole(Face faceOriginal, Edge edge) {
+	public Face makeCircularHole(Face faceOriginal, Edge edge) {
 		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 		opMF.addCircularFace(edge);
 		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getMaxNumOfFaces() - 1);
 		faceHole = dataStructure.getFacesList().getLast();
 		
-		this.makeHole(faceOriginal, this.faceHole);
+		//this.makeHole(faceOriginal, this.faceHole);
+		
+		Loop loopFaceHole = faceHole.getLoopList().get(0);
+
+		// Getting the half edges at the clock wise orientation.
+		LinkedList<HalfEdge> halfEdgesToUse = new LinkedList<HalfEdge>();
+		LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>) loopFaceHole.getHalfEdgeList();
+
+		HalfEdge heC = halfEdgesLoop.get(0);
+		halfEdgesToUse.add(heC);
+				
+		// Making the internal loop. 
+		Loop intLoop = new Loop();
+		intLoop.setHalfEdgeList(halfEdgesToUse);
+		
+		// Adding the internal loop to the main face.
+		faceOriginal.getLoopList().add(intLoop);
+		EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+		opKF.removeFace(dataStructure.getPlanarSubdivision(), faceHole.getId());
+
+		return faceOriginal;
 	}
 
 	/**
