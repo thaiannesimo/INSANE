@@ -98,12 +98,14 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowFacesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesCommand;
 
 /**
- * @author Penna, Samuel
+ * The Internal Interface CrossSection.
+ * @author Penna, Samuel & Cordeiro, Debora
  * @since 29/05/2007
  * 
  */
@@ -168,6 +170,19 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdMenu drawCBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	
+	private static CmdMenu  drawPolygonMCommandM     = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
+	private static CmdMenu	drawRectangleMCommandM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
+	private static CmdMenu	drawCircleMCommandM  	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
+	
+	private static CmdMenu	btnVertexM				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
+	private static CmdMenu	btnEdgeM					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
+	private static CmdMenu	btnMultilineM			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
+	private static CmdMenu	btnQuadCurveM			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
+	private static CmdMenu	btnCubicCurveM			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
+	private static CmdMenu	btnArcM					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
+
+	private static CmdMenu	btnMakeCrossSectionM		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 	
 	//Menu CrossSection
 	private static JMenu menuCrossSection = new JMenu("CrossSection");
@@ -268,6 +283,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	
+	
 	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton fitLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
@@ -325,7 +341,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cdmShowVertices = new ShowVerticesCommand(this);
 	private Command cdmShowEdges = new ShowEdgesCommand(this);
 	private Command cdmShowFaces = new ShowFacesCommand(this);
-	//private Command cdmShowVerticesLabel = new 
+	private Command cdmShowAll = new ShowAllCommand(this); 
 		
 	private Command addCmdDrawPolygonM      = new DrawPolygonMCommand(this);
 	private Command	addcmdDrawMultiline     = new DrawMultilineCommand(this);
@@ -443,6 +459,71 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		drawCBeamM.setText(bundle.getString("textDrawCBeamM"));
 		drawCBeamM.removeListeners();
 		drawCBeamM.addActionListener(this);
+		
+		menuDraw.addSeparator();
+				
+		menuDraw.add(drawPolygonMCommandM);
+		drawPolygonMCommandM.setText(bundle.getString("textDrawPolygonMCommandM"));
+		drawPolygonMCommandM.setCommand(addCmdDrawPolygonM);
+		drawPolygonMCommandM.removeListeners();
+		drawPolygonMCommandM.addActionListener(this);
+		
+		menuDraw.add(drawRectangleMCommandM);
+		drawRectangleMCommandM.setText(bundle.getString("textDrawRectangleMCommandM"));
+		drawRectangleMCommandM.removeListeners();
+		drawRectangleMCommandM.setCommand(cmdDrawRectangularFace);
+		drawRectangleMCommandM.addActionListener(this);
+		
+		menuDraw.add(drawCircleMCommandM);
+		drawCircleMCommandM.setText(bundle.getString("textDrawCircleMCommandM"));
+		drawCircleMCommandM.removeListeners();
+		drawCircleMCommandM.setCommand(cmdDrawCircularFace);
+		drawCircleMCommandM.addActionListener(this);
+		
+		menuDraw.addSeparator();
+		
+				
+		menuDraw.add(btnVertexM);
+		btnVertexM.setText(bundle.getString("textBtnVertexM"));
+		btnVertexM.removeListeners();
+		btnVertexM.setCommand(cmdDrawVertex);
+		btnVertexM.addActionListener(this);
+
+		menuDraw.add(btnEdgeM);
+		btnEdgeM.setText(bundle.getString("textBtnEdgeM"));
+		btnEdgeM.removeListeners();
+		btnEdgeM.setCommand(cmdDrawEdge);
+		btnEdgeM.addActionListener(this);
+	
+		menuDraw.add(btnMultilineM);
+		btnMultilineM.setText(bundle.getString("textBtnMultilineM"));
+		btnMultilineM.removeListeners();
+		btnMultilineM.setCommand(addcmdDrawMultiline);
+		btnMultilineM.addActionListener(this);
+
+		menuDraw.add(btnQuadCurveM);
+		btnQuadCurveM.setText(bundle.getString("textBtnQuadCurveM"));
+		btnQuadCurveM.removeListeners();
+		btnQuadCurveM.setCommand(cmdDrawQuadCurve);
+		btnQuadCurveM.addActionListener(this);
+
+		menuDraw.add(btnCubicCurveM);
+		btnCubicCurveM.setText(bundle.getString("textBtnCubicCurveM"));
+		btnCubicCurveM.removeListeners();
+		btnCubicCurveM.setCommand(cmdDrawCubicCurve);
+		btnCubicCurveM.addActionListener(this);
+
+		menuDraw.add(btnArcM);
+		btnArcM.setText(bundle.getString("textBtnArcM"));
+		btnArcM.removeListeners();
+		btnArcM.setCommand(cmdDrawArc);
+		btnArcM.addActionListener(this);
+		
+		menuDraw.add(btnMakeCrossSectionM);
+		btnMakeCrossSectionM.setText(bundle.getString("textBtnMakeCrossSectionM"));
+		btnMakeCrossSectionM.removeListeners();
+		btnMakeCrossSectionM.setCommand(cmdDrawRegion);
+		btnMakeCrossSectionM.addActionListener(this);
 		
 		//menu Cross Section
 		menuCrossSection.removeAll();
@@ -837,42 +918,49 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 				
 		mouseDrawToolBar.add(btnVertex);
 		setDimensionButtons(btnVertex);
+		btnVertex.setToolTipText(bundle.getString("toolTipBtnVertex"));
 		btnVertex.removeListeners();
 		btnVertex.setCommand(cmdDrawVertex);
 		btnVertex.addActionListener(this);
 
 		mouseDrawToolBar.add(btnEdge);
 		setDimensionButtons(btnEdge);
+		btnEdge.setToolTipText(bundle.getString("toolTipBtnEdge"));
 		btnEdge.removeListeners();
 		btnEdge.setCommand(cmdDrawEdge);
 		btnEdge.addActionListener(this);
 	
 		mouseDrawToolBar.add(btnMultiline);
 		setDimensionButtons(btnMultiline);
+		btnMultiline.setToolTipText(bundle.getString("toolTipBtnMultiline"));
 		btnMultiline.removeListeners();
 		btnMultiline.setCommand(addcmdDrawMultiline);
 		btnMultiline.addActionListener(this);
 
 		mouseDrawToolBar.add(btnQuadCurve);
 		setDimensionButtons(btnQuadCurve);
+		btnQuadCurve.setToolTipText(bundle.getString("toolTipBtnQuadCurve"));
 		btnQuadCurve.removeListeners();
 		btnQuadCurve.setCommand(cmdDrawQuadCurve);
 		btnQuadCurve.addActionListener(this);
 
 		mouseDrawToolBar.add(btnCubicCurve);
 		setDimensionButtons(btnCubicCurve);
+		btnCubicCurve.setToolTipText(bundle.getString("toolTipBtnCubicCurve"));
 		btnCubicCurve.removeListeners();
 		btnCubicCurve.setCommand(cmdDrawCubicCurve);
 		btnCubicCurve.addActionListener(this);
 
 		mouseDrawToolBar.add(btnArc);
 		setDimensionButtons(btnArc);
+		btnArc.setToolTipText(bundle.getString("toolTipBtnArc"));
 		btnArc.removeListeners();
 		btnArc.setCommand(cmdDrawArc);
 		btnArc.addActionListener(this);
 		
 		mouseDrawToolBar.add(btnMakeCrossSection);
 		setDimensionButtons(btnMakeCrossSection);
+		btnMakeCrossSection.setToolTipText(bundle.getString("toolTipBtnMakeCrossSection"));
 		btnMakeCrossSection.removeListeners();
 		btnMakeCrossSection.setCommand(cmdDrawRegion);
 		btnMakeCrossSection.addActionListener(this);
@@ -1155,8 +1243,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		showFacesButton.setCommand(cdmShowFaces);
 		showFacesButton.removeListeners();
 		showFacesButton.addActionListener(this);
-		
-		
 
 //		showToolBar.add(showVerticesCoordsButton);
 //		setDimensionButtons(showVerticesCoordsButton);
@@ -1175,10 +1261,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		showToolBar.addSeparator();
 
 		showToolBar.add(showAllButton);
-		// showAllButton.setBackground(Color.orange);
 		setDimensionButtons(showAllButton);
 		showAllButton.setToolTipText("Show All");
-		//showAllButton.setCommand(showAllCmd);
+		showAllButton.setCommand(cdmShowAll);
 		showAllButton.removeListeners();
 		showAllButton.addActionListener(this);
 

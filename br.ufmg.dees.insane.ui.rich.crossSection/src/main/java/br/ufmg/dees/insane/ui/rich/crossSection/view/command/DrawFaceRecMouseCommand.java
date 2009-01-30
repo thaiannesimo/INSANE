@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A command to add rectangles using the mouse.
+ * A command to add rectangular cross sections using the mouse.
  * @author Vilela, Carlos Henrique Belém
  * @since 16 jan 2009
  */

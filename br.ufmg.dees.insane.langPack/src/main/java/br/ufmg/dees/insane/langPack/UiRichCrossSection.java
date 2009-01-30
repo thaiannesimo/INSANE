@@ -59,6 +59,18 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"textDrawTBeamM", "Draw T Beam"},
 		{"textDrawLBeamM", "Draw L Beam"},
 		{"textDrawCBeamM", "Draw C Beam"},
+		{"textDrawPolygonMCommandM", "Draw polygon"},
+		{"textDrawCircleMCommandM", "Draw circle"},
+		{"textDrawRectangleMCommandM", "Draw rectangle"},
+		{"textBtnVertexM", "Draw vertex"},
+		{"textBtnEdgeM", "Draw edge"},
+		{"textBtnMultilineM", "Draw multiline"},
+		{"textBtnQuadCurveM", "Draw quadratic curve"},
+		{"textBtnCubicCurveM", "Draw cubic curve"},
+		{"textBtnArcM", "Draw arc"},
+		{"textBtnMakeCrossSectionM", "Make Face"},
+		
+		
 		
 		//Menu Cross Section
 		{"menuCrossSection", "CrossSection"},
@@ -70,7 +82,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 
 		//Menu Discrete Cross Section
 		{"menuDiscreteCrossSection", "Discrete Cross Section"},
-		{"textDiscreteCrossSectionpropertiesM", "Properties"},		
+		{"textDiscreteCrossSectionPropertiesM",  "Properties"},		
 		{"textChooseCrossSectionMaterialsM", "Choose Material"},
 
 		// Menu View
@@ -147,6 +159,16 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipDrawTBeam", "Draw T Beam"},
 		{"toolTipDrawLBeam", "Draw L Beam"},
 		{"toolTipDrawCBeam", "Draw C Beam"},
+		{"toolTipDrawPolygonMCommand", "Draw polygon using the mouse"},
+		{"toolTipDrawCircleMCommand", "Draw circle using the mouse"},
+		{"toolTipDrawRectangleMCommand", "Draw rectangle using the mouse"},
+		{"toolTipBtnVertex", "Draw vertex"},
+		{"toolTipBtnEdge", "Draw edge"},
+		{"toolTipBtnMultiline", "Draw multiline"},
+		{"toolTipBtnQuadCurve", "Draw quadratic curve"},
+		{"toolTipBtnCubicCurve", "Draw cubic curve"},
+		{"toolTipBtnArc", "Draw arc"},
+		{"toolTipBtnMakeCrossSection", "Make Face"},
 
 		//North tool bar (DiscreteCrossSectionInterface)
 		{"toolTipDiscreteCrossSectionproperties", "Properties"},
@@ -232,7 +254,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgDCSPPPanelInertia", "Moments of Inertia"},
 		{"dlgDCSPPPanelFormFactors","Form Factors"},
 		{"dlgDCSPLLabelArea","area: "},
-		{"dlgDCSPMBtnOk","OK"},
+		{"dlgDCSPBtnOk","OK"},
 		
 		//DiscretizeCrossSectionDialog
 		{"dlgDCSTitle", "Discretize Cross Section"},

@@ -60,6 +60,16 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"textDrawTBeamM", "Desenhar Perfil T "},
 		{"textDrawLBeamM", "Desenhar Perfil L "},
 		{"textDrawCBeamM", "Desenhar Perfil C "},
+		{"textDrawPolygonMCommandM", "Desenhar Pol\u00edgono"},
+		{"textDrawCircleMCommandM", "Desenhar C\u00edrculo"},
+		{"textDrawRectangleMCommandM", "Desenhar Rect\u00e2ngulo"},
+		{"textBtnVertexM", "Desenhar V\u00e9rtice"},
+		{"textBtnEdgeM", "Desenhar Aresta"},
+		{"textBtnMultilineM", "Desenhar arestas"},
+		{"textBtnQuadCurveM", "Desenhar Curve Quadr\u00e1tica"},
+		{"textBtnCubicCurveM", "Desenhar Curva C\u00fabica"},
+		{"textBtnArcM", "Desenhar Arco"},
+		{"textBtnMakeCrossSectionM", "Desenhar Face"},
 		
 		//Menu Cross Section
 		{"menuCrossSection", "Se\u00e7\u00e3o Tranversal"},
@@ -155,6 +165,16 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipDrawTBeam", "Desenhar Perfil T "},
 		{"toolTipDrawLBeam", "Desenhar Perfil L "},
 		{"toolTipDrawCBeam", "Desenhar Perfil C "},
+		{"toolTipDrawPolygonMCommand", "Desenhar Pol\u00edgono com o mouse"},
+		{"toolTipDrawCircleMCommand", "Desenhar C\u00edrculo com o mouse"},
+		{"toolTipDrawRectangleMCommand", "Desenhar Rect\u00e2ngulo com o mouse"},
+		{"toolTipBtnVertex", "Desenhar V\u00e9rtice"},
+		{"toolTipBtnEdge", "Desenhar Aresta"},
+		{"toolTipBtnMultiline", "Desenhar arestas"},
+		{"toolTipBtnQuadCurve", "Desenhar Curve Quadr\u00e1tica"},
+		{"toolTipBtnCubicCurve", "Desenhar Curva C\u00fabica"},
+		{"toolTipBtnArc", "Desenhar Arco"},
+		{"toolTipBtnMakeCrossSection", "Desenhar Face"},
 
 		//North tool bar (DiscreteCrossSectionInterface)
 		{"toolTipDiscreteCrossSectionproperties", "Propiedades"},
