@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawUniversalBeamDialog;
 
@@ -61,6 +62,8 @@ public class DrawUniversalBeamCommand implements Command {
 		
 	DrawUniversalBeamDialog dlg = new DrawUniversalBeamDialog(parent, false);
 	dlg.setVisible(true);
+	
+	((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setAlreadyHasCS(true);
 	}
 
 	/**

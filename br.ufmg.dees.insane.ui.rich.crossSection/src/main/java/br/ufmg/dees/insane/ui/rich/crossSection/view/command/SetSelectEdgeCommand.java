@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
-import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;

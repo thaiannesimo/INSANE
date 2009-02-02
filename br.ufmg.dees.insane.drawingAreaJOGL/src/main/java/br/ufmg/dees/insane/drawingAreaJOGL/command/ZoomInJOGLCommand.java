@@ -56,9 +56,9 @@ public class ZoomInJOGLCommand implements Command {
 		double d = limits[5];
 				
 		double[] newLimits = limits;
-		newLimits[3] = w * 1.4;
-		newLimits[4] = h * 1.4;
-		newLimits[5] = d * 1.4;
+		newLimits[3] = (double) w * 0.6;
+		newLimits[4] = (double) h * 0.6;
+		newLimits[5] = (double) d * 0.6;
         
         ((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(newLimits);
         ((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);

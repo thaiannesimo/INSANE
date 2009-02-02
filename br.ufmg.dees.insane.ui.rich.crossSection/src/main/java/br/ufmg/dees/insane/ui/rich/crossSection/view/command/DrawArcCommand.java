@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 /**
@@ -65,6 +66,11 @@ public class DrawArcCommand implements Command {
 	public void execute() {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 		
+		if (((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).isAlreadyHasCS()) {
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
+			
+		}
+		
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
@@ -80,6 +86,8 @@ public class DrawArcCommand implements Command {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+			
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setAlreadyHasCS(false);
 	}
 
 // ****************************************************************************

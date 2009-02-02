@@ -65,7 +65,7 @@ public class DrawFaceRecCommand implements Command {
 	 */
 	public void execute() {
 		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
-		
+				
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
@@ -79,6 +79,8 @@ public class DrawFaceRecCommand implements Command {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawFaceRecMouseCommand(intFrame));
 //		}
 
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setAlreadyHasCS(true);	
+		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);

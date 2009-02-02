@@ -28,8 +28,10 @@ package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
 import java.awt.Color;
 import java.awt.Point;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.Locale;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -49,7 +51,7 @@ import com.sun.opengl.util.GLUT;
 
 /**
  * This class composes a vertex.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos & Cordeiro, Debora
  * @since 17 out 2008
  */
 public class VertexComposerCS implements Composable {
@@ -62,7 +64,7 @@ public class VertexComposerCS implements Composable {
 	private ArrayList<PointDraw> 	vertexList;
 	private LinkedList<Vertex> 		vList;
 	private GLUT 					glut = new GLUT();
-		
+	
 	// ****************************************************************************
 	
 	/**
@@ -144,6 +146,13 @@ public class VertexComposerCS implements Composable {
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 		
+		//getting delta value
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = this.view.getDrawingAreaJOGL().getViewPoint(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldPoint(auxView2));
+		double delta = aux2.distance(aux);
+		
 		for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw pD = vertexList.get(i);
 			Vertex v = (Vertex) pD.getRepresents();
@@ -161,10 +170,24 @@ public class VertexComposerCS implements Composable {
 			pD.draw(gl);
 			
 			if (this.getVisualizable().isLabelOn()) {
-				gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() + 0.5),
-						(float) (vertexList.get(i).getPoint().getY() + 0.5),
-						(float) (vertexList.get(i).getPoint().getZ() + 0.5));
+											
+				gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta),
+						(float) (vertexList.get(i).getPoint().getY() - delta),
+						(float) (vertexList.get(i).getPoint().getZ()));
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) vertexList.get(i).getRepresents()).getId());	
+			}
+			
+			if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+					float x = (float) (crossSection.getDataStructure().getVertex("" + (i + 1)).getCoords().getX());
+					float y = (float) (crossSection.getDataStructure().getVertex("" + (i + 1)).getCoords().getY());
+					float z = (float) (crossSection.getDataStructure().getVertex("" + (i + 1)).getCoords().getZ());
+					
+					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+					numberFormat.setMaximumFractionDigits(3);
+					
+					gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+								
 			}
 			
 		}
@@ -243,6 +266,11 @@ public class VertexComposerCS implements Composable {
 	 */
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
+	}
+
+	public void removeAll() {
+		vertexList = new ArrayList<PointDraw>();
+		
 	}
 
 	// ****************************************************************************

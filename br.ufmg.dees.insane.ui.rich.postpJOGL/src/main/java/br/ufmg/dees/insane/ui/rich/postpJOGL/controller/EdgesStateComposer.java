@@ -257,4 +257,9 @@ public class EdgesStateComposer implements Composable {
 		
 	}
 
+	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

@@ -78,7 +78,9 @@ public class DrawFaceCirCommand implements Command {
 		//} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawFaceCirMouseCommand(intFrame));
 		//}
-
+		
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setAlreadyHasCS(true);
+			
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);

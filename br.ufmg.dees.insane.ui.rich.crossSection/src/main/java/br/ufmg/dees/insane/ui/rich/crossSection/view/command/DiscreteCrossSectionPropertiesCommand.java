@@ -25,16 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DiscreteCrossSectionPropertiesDialog;
-import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
 
 /**
  * Gives the cross section properties through discretization.

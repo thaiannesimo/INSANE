@@ -233,4 +233,9 @@ public class CrossSectionComposer implements Composable {
 		this.crossSection = crossSection;
 	}
 
+	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

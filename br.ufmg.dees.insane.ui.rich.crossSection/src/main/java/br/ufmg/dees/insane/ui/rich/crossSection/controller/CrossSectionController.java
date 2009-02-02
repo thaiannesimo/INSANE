@@ -82,6 +82,7 @@ public class CrossSectionController extends ControllerJOGL {
 	
 	private boolean showAxis = true;
 	
+	private boolean alreadyHasCS = false;
 
 	/**
 	 * The constructor of this class.
@@ -125,13 +126,16 @@ public class CrossSectionController extends ControllerJOGL {
 	}
 	
 	public void clearCS() {
-		
+		//Setting an empty model in all composers
 		CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
 		this.setCrossSection(clearCS);
 		this.getCrossSectionComposer().setCrossSection(clearCS);
 		this.getEdgesComposer().setCrossSection(clearCS);
 		this.getVertexComposer().setCrossSection(clearCS);
 		this.getFacesComposer().setCrossSection(clearCS);
+		
+		//Clearing the draw lists
+		removeAll();
 	}
 	
 	/** {@inheritDoc} */
@@ -403,7 +407,11 @@ public class CrossSectionController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void removeAll() {
-		// TODO Auto-generated method stub
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			composable.removeAll();
+		}
 
 	}
 
@@ -591,6 +599,20 @@ public class CrossSectionController extends ControllerJOGL {
 	 */
 	public void setShowAxis(boolean showAxis) {
 		this.showAxis = showAxis;
+	}
+
+	/**
+	 * @return the alreadyHasCS
+	 */
+	public boolean isAlreadyHasCS() {
+		return alreadyHasCS;
+	}
+
+	/**
+	 * @param alreadyHasCS the alreadyHasCS to set
+	 */
+	public void setAlreadyHasCS(boolean alreadyHasCS) {
+		this.alreadyHasCS = alreadyHasCS;
 	}
 	
 

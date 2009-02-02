@@ -266,4 +266,9 @@ public class DegenerationComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
+	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

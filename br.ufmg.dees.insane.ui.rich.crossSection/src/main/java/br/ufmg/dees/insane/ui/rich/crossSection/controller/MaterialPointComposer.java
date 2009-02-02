@@ -163,6 +163,11 @@ public class MaterialPointComposer implements Composable {
 		
 	}
 
+	public void removeAll() {
+		pointDrawList = new ArrayList<PointDraw>();
+		
+	}
+
 	
 
 

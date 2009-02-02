@@ -38,6 +38,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -313,6 +314,11 @@ public class FacesComposerCS implements Composable {
 	public void deSelectAll() {
 		controller.getSelectedFacesList().clear();
 		da.recompose();
+	}
+
+	public void removeAll() {
+		facesList = new ArrayList<FaceDraw>();
+		
 	}
 
 }

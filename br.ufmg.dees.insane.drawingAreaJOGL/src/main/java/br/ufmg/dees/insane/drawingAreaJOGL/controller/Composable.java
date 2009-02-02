@@ -72,6 +72,11 @@ public interface Composable {
 	public void deSelectAll();
 
 	/**
+	 * Remove all items from the draws list and the model.
+	 */
+	public void removeAll();
+	
+	/**
 	 * Verifies if any draw contains a given point.
 	 * @param p3d The given point
 	 * @return true if contains and false if else

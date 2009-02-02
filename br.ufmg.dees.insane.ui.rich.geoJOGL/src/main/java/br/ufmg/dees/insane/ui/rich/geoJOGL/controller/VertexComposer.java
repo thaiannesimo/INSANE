@@ -244,6 +244,11 @@ public class VertexComposer implements Composable {
 		return vertexList;
 	}
 
+	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
 	// ****************************************************************************
 
 }

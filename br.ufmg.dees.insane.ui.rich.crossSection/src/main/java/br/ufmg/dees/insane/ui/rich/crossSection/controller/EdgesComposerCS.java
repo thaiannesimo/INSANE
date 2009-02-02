@@ -81,7 +81,7 @@ public class EdgesComposerCS implements Composable {
 		
 		visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorLine());
 		visualizable.setSelectable(true);
-		visualizable.setLabelOn(true);
+		visualizable.setLabelOn(false);
 		//visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorSelectionL());
 	}
 
@@ -209,6 +209,13 @@ public class EdgesComposerCS implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
+		
+		//getting delta value
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = this.view.getDrawingAreaJOGL().getViewPoint(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldPoint(auxView2));
+		double delta = aux2.distance(aux);
 
 		for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw lD = edgesList.get(i);
@@ -227,40 +234,40 @@ public class EdgesComposerCS implements Composable {
 				Curve curve = edge.getShapeCurve();
 				
 				if (curve == null) {
-					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
-							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
-							(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.5));
+					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + delta),
+							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + delta),
+							(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());	
 				} else if (curve instanceof Circle) {
 					int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
-					gl.glRasterPos3f((float) (((Circle) curve).getAuxiliarPoints()[pos]).getX(),
-							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY(),
+					gl.glRasterPos3f((float) ((((Circle) curve).getAuxiliarPoints()[pos]).getX() + delta),
+							(float) ((((Circle) curve).getAuxiliarPoints()[pos]).getY() + delta),
 							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
 				} else if (curve instanceof Arc) {
 					int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
-					gl.glRasterPos3f((float) (((Arc) curve).getAuxiliarPoints()[pos]).getX(),
-							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY(),
+					gl.glRasterPos3f((float) ((((Arc) curve).getAuxiliarPoints()[pos]).getX() + delta),
+							(float) ((((Arc) curve).getAuxiliarPoints()[pos]).getY() + delta),
 							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
 				} else if (curve instanceof QuadraticCurve) {
 					curve.setNParts(100);
 					int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
-					gl.glRasterPos3f((float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX(),
-							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY(),
+					gl.glRasterPos3f((float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getX() + delta),
+							(float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getY() + delta),
 							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
 				} else if (curve instanceof CubicCurve) {
 					curve.setNParts(100);
 					int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
-					gl.glRasterPos3f((float) (((CubicCurve) curve).getDiscrete()[pos]).getX(),
-							(float) (((CubicCurve) curve).getDiscrete()[pos]).getY(),
+					gl.glRasterPos3f((float) ((((CubicCurve) curve).getDiscrete()[pos]).getX() + delta),
+							(float) ((((CubicCurve) curve).getDiscrete()[pos]).getY() + delta),
 							(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
 				} else {
-					gl.glRasterPos3f((float) (((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + 0.5),
-							(float) (((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + 0.5),
-							(float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2) + 0.5));
+					gl.glRasterPos3f((float) ((((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + delta)),
+							(float) ((((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + delta)),
+							(float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2)));
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
 				}	
 			}
@@ -313,6 +320,10 @@ public class EdgesComposerCS implements Composable {
 	 */
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
+	}
+
+	public void removeAll() {
+		edgesList = new ArrayList<LineDraw>();
 	}
 
 }
