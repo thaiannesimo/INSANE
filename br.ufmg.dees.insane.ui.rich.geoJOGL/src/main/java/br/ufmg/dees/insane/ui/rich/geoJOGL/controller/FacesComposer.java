@@ -34,6 +34,7 @@ import java.util.LinkedList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.glu.GLU;
+import javax.media.opengl.glu.GLUtessellator;
 import javax.media.opengl.glu.GLUtessellatorCallback;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
@@ -72,8 +73,8 @@ public class FacesComposer implements Composable {
 	private LinkedList<Face> 		fList;
 	private LinkedList<Loop>		loopList;
 //	private GLUT 					glut = new GLUT();
-//	private GLU 					glu;
-//	private int 					startList;
+	private GLU 					glu;
+	private int 					startList;
 	
 	/**
 	 * @param view the view
@@ -148,8 +149,16 @@ public class FacesComposer implements Composable {
 			FaceDraw draw = facesList.get(i);
 				if (draw.contains(p)) {
 					controller.getSelectedFacesList().add((Face) draw.getRepresents());
-				} // end of "if"
-			} // end of "for"
+				} // end of "if (draw.contains(p))"
+			} // end of "for i"
+			
+			for (int i = 0; i < holesList.size(); i++) {
+				FaceDraw draw = holesList.get(i);
+					if (draw.contains(p)) {
+						controller.getSelectedFacesList().remove((Face) draw.getRepresents());
+					} // end of "if (draw.contains(p))"
+				} // end of "for i"
+			
 		da.recompose();
 		} //end of "if"
 	}
@@ -169,6 +178,14 @@ public class FacesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) { 
 		GL gl = drawable.getGL();
+		float[] colorsB = new float[3];
+		
+		glu = new GLU();
+		tessellCallBack tessCallback = new tessellCallBack(gl, glu);
+		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+		startList = gl.glGenLists(facesList.size());
+		GLUtessellator tobj = glu.gluNewTess();
+
 		
 		for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw fD = facesList.get(i);
@@ -181,65 +198,83 @@ public class FacesComposer implements Composable {
 				fD.setColor(faceVisualizable.getColor());
 			}
 			
-			fD.draw(gl);
+//			fD.draw(gl);
 			
-//			LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
-//			LinkedList<double[]> coordsList = new LinkedList<double[]>();
-//			for (int j = 0; j < faceVList.size(); j++) {
-//				coordsList.add(faceVList.get(j).getCoords().getCoords());	
-//			}
-//			
-//			glu = new GLU();
-//			tessellCallBack tessCallback = new tessellCallBack(gl, glu);
-//			gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-//			startList = gl.glGenLists(2);
-//			GLUtessellator tobj = glu.gluNewTess();
-//
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-//			
-//			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
-//			
-//			gl.glNewList(startList, GL.GL_COMPILE);
-//			gl.glShadeModel(GL.GL_FLAT);
-//			glu.gluTessBeginPolygon(tobj, null);
-//			glu.gluTessBeginContour(tobj);
-//			for (int a = 0; a < coordsList.size(); a++) {
-//				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
-//			}
-//			glu.gluTessEndContour(tobj);
-//			glu.gluTessEndPolygon(tobj);
-//			gl.glEndList();
-//
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // vertexCallback);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
-//			
-//			glu.gluDeleteTess(tobj);
+			//LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
+			LinkedList<Vertex> faceVList = fD.getVerticesList();
+			LinkedList<double[]> coordsList = new LinkedList<double[]>();
+			for (int j = 0; j < faceVList.size(); j++) {
+				coordsList.add(faceVList.get(j).getCoords().getCoords());	
+			}
+			
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+			
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
+			
+			gl.glNewList(startList + i, GL.GL_COMPILE);
+			gl.glShadeModel(GL.GL_FLAT);
+			
+			// start the face
+			glu.gluTessBeginPolygon(tobj, null);
+
+			// draw the outer contour
+			glu.gluTessBeginContour(tobj);
+			for (int a = 0; a < coordsList.size(); a++) {
+				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+			}
+			glu.gluTessEndContour(tobj);
+			
+			// the holes
+			for (int z = 0; z < holesList.size(); z++) {
+				// verify if hole belongs to this face
+				if (((Face) holesList.get(z).getRepresents()).getId() == f.getId()) {
+					FaceDraw hD = holesList.get(z);
+					//LinkedList<Vertex> holeVList = dataStructure.getVerticesFace(f);
+					LinkedList<Vertex> holeVList = hD.getVerticesList();
+					LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
+					for (int j = 0; j < holeVList.size(); j++) {
+						holeCoordsList.add(holeVList.get(j).getCoords().getCoords());	
+					}
+					// draw the hole
+					glu.gluTessBeginContour(tobj);
+					for (int w = 0; w < holeCoordsList.size(); w++) {
+						glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
+					}
+					glu.gluTessEndContour(tobj);
+				}
+			}
+			
+			// finish the face
+			glu.gluTessEndPolygon(tobj);
+			gl.glEndList();
+			glu.gluDeleteTess(tobj);
 			
 //			if (this.getVisualizable().isLabelOn()) {
 //				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
 //				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
 //			}
+			
+			fD.getColor().getRGBColorComponents(colorsB);
+			
 		}
 		
-//		gl.glColor3f(0.19f, 0.53f, 0.12f);
-//		gl.glCallList(startList);
-//		for (int i = 0; i < (facesList.size() + holesList.size()); i++) {
-//			gl.glCallList(startList + i);
-//		}
-//		gl.glFlush();
-	
-		// draw the holes
-		for (int i = 0; i < holesList.size(); i++) {
-			FaceDraw hD = holesList.get(i);
-			hD.setColor(Color.BLACK);
-			hD.draw(gl);
+		gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+		gl.glCallList(startList);
+		for (int j = 0; j < (facesList.size() + holesList.size()); j++) {
+			gl.glCallList(startList + j);
 		}
+		gl.glFlush();
+			
+//		// draw the holes
+//		for (int i = 0; i < holesList.size(); i++) {
+//			FaceDraw hD = holesList.get(i);
+//			hD.setColor(Color.BLACK);
+//			hD.draw(gl);
+//		}
 		
 	}
 

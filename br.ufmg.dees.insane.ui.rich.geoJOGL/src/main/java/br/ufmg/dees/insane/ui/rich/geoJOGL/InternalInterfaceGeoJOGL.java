@@ -1115,21 +1115,25 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemPan.removeListeners();
 			itemPan.setCommand(cmdPan);
 			itemPan.addActionListener(this);
+			itemPan.setEnabled(false);
 			
 			menuView.add(itemWindow);
 			itemWindow.removeListeners();
 			itemWindow.setCommand(cmdZoom);
 			itemWindow.addActionListener(this);
+			itemWindow.setEnabled(false);
 			
 			menuView.add(itemZoomIn);
 			itemZoomIn.removeListeners();
 			itemZoomIn.setCommand(cmdZoomIn);
 			itemZoomIn.addActionListener(this);
+			itemZoomIn.setEnabled(false);
 			
 			menuView.add(itemZoomOut);
 			itemZoomOut.removeListeners();
 			itemZoomOut.setCommand(cmdZoomOut);
 			itemZoomOut.addActionListener(this);
+			itemZoomOut.setEnabled(false);
 			
 			menuView.add(itemAll);
 			itemAll.removeListeners();
@@ -1147,6 +1151,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemLastZoom.removeListeners();
 			itemLastZoom.setCommand(cmdLastZoom);
 			itemLastZoom.addActionListener(this);
+			itemLastZoom.setEnabled(false);
 			
 			menuView.addSeparator();
 
@@ -1572,18 +1577,21 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnZoom.removeListeners();
 			btnZoom.setCommand(cmdZoom);
 			btnZoom.addActionListener(this);
+			btnZoom.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomIn);
 			setDimensionButtons(btnZoomIn);
 			btnZoomIn.removeListeners();
 			btnZoomIn.setCommand(cmdZoomIn);
 			btnZoomIn.addActionListener(this);
+			btnZoomIn.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomOut);
 			setDimensionButtons(btnZoomOut);
 			btnZoomOut.removeListeners();
 			btnZoomOut.setCommand(cmdZoomOut);
 			btnZoomOut.addActionListener(this);
+			btnZoomOut.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomAll);
 			setDimensionButtons(btnZoomAll);
@@ -1604,6 +1612,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnZoomPrevious.removeListeners();
 			btnZoomPrevious.setCommand(cmdLastZoom);
 			btnZoomPrevious.addActionListener(this);
+			btnZoomPrevious.setEnabled(false);
 			
 			return zoomToolBar;
 		}
@@ -1621,6 +1630,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnPan.removeListeners();
 			btnPan.setCommand(cmdPan);
 			btnPan.addActionListener(this);
+			btnPan.setEnabled(false);
 			
 			mouseToolBar.add(btnScaleView);
 			setDimensionButtons(btnScaleView);

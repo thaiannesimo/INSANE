@@ -96,13 +96,13 @@ public class DrawMultilineMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		controller.getVertexComposer().select(da.getViewPoint(point));
-		
-		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
-			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
-		} else {
+//		controller.getVertexComposer().select(da.getViewPoint(point));
+//		
+//		if (!controller.getSelectedVerticesList().isEmpty()) {
+//			
+//			point = controller.getSelectedVerticesList().get(0).getCoords();
+//			
+//		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
@@ -128,7 +128,7 @@ public class DrawMultilineMouseCommand implements Command {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
 			}
-		}
+//		}
 		
 		if (clicks >= 4) {
 			makeEdges();	
@@ -137,6 +137,50 @@ public class DrawMultilineMouseCommand implements Command {
 	}
 	
 // *************************************************************************************************************************************
+	
+//	/**
+//	 * Decides what to do, depending on the number of clicks.
+//	 */
+//	private void countClicks() {
+//
+//		if (clicks == 2) {
+//			dataStructure.getVertex(point).setCtrlVertex(false);
+//			start = dataStructure.getVertex(point);
+//    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+//			pl.setInitialPoint(start.getCoords());
+//			da.setMovedCommand(pl);
+//			da.setRepainting(true);
+//			controller.deSelectAll();
+//		}
+//		
+//		if (clicks == 3) {
+//			da.setMovedCommand(null);
+//			da.setRepainting(false);
+//			da.setShape(null);
+//		}
+//		
+//		if (clicks == 4) {
+//			dataStructure.getVertex(point).setCtrlVertex(false);
+//			end = dataStructure.getVertex(point);
+//			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+//			pl.setInitialPoint(end.getCoords());
+//			da.setMovedCommand(pl);
+//			da.setRepainting(true);
+//			controller.deSelectAll();
+//		}
+//		
+//		if (clicks >= 6) {
+//			start = end;
+//			dataStructure.getVertex(point).setCtrlVertex(false);
+//			end = dataStructure.getVertex(point);
+//			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+//			pl.setInitialPoint(start.getCoords());
+//			da.setMovedCommand(pl);
+//			da.setRepainting(true);
+//			controller.deSelectAll();
+//		}
+//		
+//	}
 	
 	/**
 	 * Decides what to do, depending on the number of clicks.
@@ -150,7 +194,6 @@ public class DrawMultilineMouseCommand implements Command {
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
-			controller.deSelectAll();
 		}
 		
 		if (clicks == 3) {
@@ -159,25 +202,14 @@ public class DrawMultilineMouseCommand implements Command {
 			da.setShape(null);
 		}
 		
-		if (clicks == 4) {
+		if (clicks >= 4) {
 			dataStructure.getVertex(point).setCtrlVertex(false);
-			end = dataStructure.getVertex(point);
-			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
-			pl.setInitialPoint(end.getCoords());
-			da.setMovedCommand(pl);
-			da.setRepainting(true);
-			controller.deSelectAll();
-		}
-		
-		if (clicks >= 6) {
-			start = end;
-			dataStructure.getVertex(point).setCtrlVertex(false);
+			start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
 			end = dataStructure.getVertex(point);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
-			controller.deSelectAll();
 		}
 		
 	}
