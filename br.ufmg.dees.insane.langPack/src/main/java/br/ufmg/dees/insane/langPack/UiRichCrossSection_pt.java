@@ -188,6 +188,9 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipSelectVertex", "Selecionar apenas v\u00e9rtices"},
 		{"toolTipSelectEdge", "Selecionar apenas arestas"},
 		{"toolTipSelectFace", "Selecionar apenas faces"},
+		{"toolTipAllVerticesSelect","Select all Vertices"},
+		{"toolTipAllEdgesSelect","Select all edges"},
+		{"toolTipAllFacesSelect","Select all faces"},				
 		{"toolTipClearSelection", "Limpar Sele\u00e7\u00e3o"},
 
 		// Show toolbar
