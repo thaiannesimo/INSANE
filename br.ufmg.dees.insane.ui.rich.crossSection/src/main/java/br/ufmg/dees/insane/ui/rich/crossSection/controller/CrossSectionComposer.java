@@ -42,9 +42,9 @@ import br.ufmg.dees.insane.drawJOGL.TDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CCrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CircularCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
@@ -232,10 +232,28 @@ public class CrossSectionComposer implements Composable {
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
 	}
+		
 
 	public void removeAll() {
 		// TODO Auto-generated method stub
 		
+	}
+	
+	/**
+	 * Sets the crossSection's data structure
+	 * @param dataStructure the {@link HalfEdgeDataStructure}
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.crossSection.setDataStructure(dataStructure);
+		
+	}
+	
+	/**
+	 * Gets the crossSection's data structure.
+	 * @return this.crossSection.getDataStructure()
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return this.crossSection.getDataStructure();
 	}
 
 }

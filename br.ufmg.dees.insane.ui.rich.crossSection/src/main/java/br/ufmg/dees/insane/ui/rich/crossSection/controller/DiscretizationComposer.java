@@ -251,6 +251,18 @@ public class DiscretizationComposer implements Composable {
 		faceList = new ArrayList<FaceDraw>();		
 	}
 
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	/**
+	 * Gets the crossSection's data structure.
+	 * @return this.crossSection.getDataStructure()
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return this.discreteCrossSection.getDiscreteDataStructure();
+	}
 	
 
 }

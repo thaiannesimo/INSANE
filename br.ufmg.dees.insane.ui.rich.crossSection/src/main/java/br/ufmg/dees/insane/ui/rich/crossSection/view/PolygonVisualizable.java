@@ -36,7 +36,7 @@ public class PolygonVisualizable implements Visualizable {
 	private Color colorSelectionL = new Color(255, 234, 113);
 	private Color colorSelectionB = new Color(255, 234, 113);
 	
-	private boolean isOn = true;
+	private boolean isOn = false;
 	
 	private boolean selectable = true;
 	

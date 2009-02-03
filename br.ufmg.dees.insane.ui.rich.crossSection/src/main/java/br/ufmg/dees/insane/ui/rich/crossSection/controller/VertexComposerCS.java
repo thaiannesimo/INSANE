@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
@@ -272,7 +273,23 @@ public class VertexComposerCS implements Composable {
 		vertexList = new ArrayList<PointDraw>();
 		
 	}
-
-	// ****************************************************************************
+	
+	/**
+	 * Sets the crossSection's data structure.
+	 * @param dataStructure the {@link HalfEdgeDataStructure}
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.crossSection.setDataStructure(dataStructure);
+		
+	}
+	
+	/**
+	 * Gets the crossSection's data structure.
+	 * @return this.crossSection.getDataStructure()
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return this.crossSection.getDataStructure();
+	}
+	
 
 }

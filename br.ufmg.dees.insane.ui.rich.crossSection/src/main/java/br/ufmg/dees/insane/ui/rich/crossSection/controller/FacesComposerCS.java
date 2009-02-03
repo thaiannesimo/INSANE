@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
@@ -319,6 +320,23 @@ public class FacesComposerCS implements Composable {
 	public void removeAll() {
 		facesList = new ArrayList<FaceDraw>();
 		
+	}
+	
+	/**
+	 * Sets the crossSection's data structure.
+	 * @param dataStructure the {@link HalfEdgeDataStructure}
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.crossSection.setDataStructure(dataStructure);
+		
+	}
+	
+	/**
+	 * Gets the crossSection's data structure.
+	 * @return this.crossSection.getDataStructure()
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return this.crossSection.getDataStructure();
 	}
 
 }

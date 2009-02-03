@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
@@ -167,8 +168,22 @@ public class MaterialPointComposer implements Composable {
 		pointDrawList = new ArrayList<PointDraw>();
 		
 	}
-
 	
+	/**
+	 * Sets the crossSection's data structure.
+	 * @param dataStructure the {@link HalfEdgeDataStructure}
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+				
+	}
+
+	/**
+	 * Gets the crossSection's data structure.
+	 * @return this.crossSection.getDataStructure()
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return this.model.getDiscreteDataStructure();
+	}
 
 
 

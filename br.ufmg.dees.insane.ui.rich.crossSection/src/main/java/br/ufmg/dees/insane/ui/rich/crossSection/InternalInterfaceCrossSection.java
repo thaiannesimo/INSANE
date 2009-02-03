@@ -110,7 +110,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesLabelCo
 /**
  * The Internal Interface CrossSection.
  * @author Penna, Samuel & Cordeiro, Debora
- * @since 29/05/2007
+ * @since 29/05/2007 
  * 
  */
 public class InternalInterfaceCrossSection extends InsaneInternalInterface implements InternalFrameListener {

@@ -448,7 +448,7 @@ selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getSt
 
 
 /**
- * A class to specialize a abstract list.
+ * A class to specialize an abstract list.
  * @author Samuel Silva Penna
  */
 class InnerListModel extends AbstractListModel {
