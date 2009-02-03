@@ -30,6 +30,7 @@ import java.awt.Point;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -109,6 +110,8 @@ public interface Composable {
 	 * @param isOn set if the composable is on or off.
 	 */
 	public void setIsOn(boolean isOn);
+	
+	public void setDataStructure(HalfEdgeDataStructure dataStructure);
 
 }
 

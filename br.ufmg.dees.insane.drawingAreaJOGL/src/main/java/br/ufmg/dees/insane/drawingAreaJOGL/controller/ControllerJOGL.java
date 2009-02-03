@@ -37,6 +37,7 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -52,7 +53,9 @@ public abstract class ControllerJOGL {
 	private ArrayList<Composable> composers = new ArrayList<Composable>();
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	private Vertex barycenter; 
+	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
 
+	
 	/**
 	 * Initialize all composers of this controller.
 	 */
@@ -319,5 +322,27 @@ public abstract class ControllerJOGL {
 	public void setSelections(ArrayList<Object> selections) {
 		this.selections = selections;
 	}
+	
+	/**
+	 * @return the dataStructure
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return dataStructure;
+	}
 
+	/**
+	 * @param dataStructure the dataStructure to set
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = dataStructure;
+		
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				//composable.s
+			}
+		}
+	}
+	
 }
