@@ -60,10 +60,6 @@ public abstract class ControllerJOGL {
     private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
     private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
     private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
-//	private VertexComposer vertexComposer;
-//	private EdgesComposer edgesComposer;
-//	private FacesComposer facesComposer;
-
 	
 	/**
 	 * Initialize all composers of this controller.
@@ -353,27 +349,6 @@ public abstract class ControllerJOGL {
 			}
 		}
 	}
-	
-//	/**
-//	 * @return the vertexComposer
-//	 */
-//	public VertexComposer getVertexComposer() {
-//		return vertexComposer;
-//	}
-//	
-//	/**
-//	 * @return the edgesComposer
-//	 */
-//	public EdgesComposer getEdgesComposer() {
-//		return edgesComposer; 
-//	}
-//	
-//	/**
-//	 * @return the facesComposer
-//	 */
-//	public FacesComposer getFacesComposer() {
-//		return facesComposer; 
-//	}
 	
 	/**
 	 * @return the list of selected vertices
