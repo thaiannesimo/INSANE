@@ -111,7 +111,15 @@ public interface Composable {
 	 */
 	public void setIsOn(boolean isOn);
 	
+	/**
+	 * @param dataStructure the dataStructure to set
+	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure);
 
+	/**
+	 * @return HalfEdgeDataStructure
+	 */
+	public HalfEdgeDataStructure getDataStructure();
+	
 }
 

@@ -37,6 +37,8 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -44,8 +46,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * A interface defining a model controller.
  * 
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque & Cordeiro, Débora & Vilela, Carlos
  * @since april 2005
+ * @version fev 2009
  */
 public abstract class ControllerJOGL {
 
@@ -54,6 +57,12 @@ public abstract class ControllerJOGL {
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	private Vertex barycenter; 
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+    private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
+    private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
+    private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
+//	private VertexComposer vertexComposer;
+//	private EdgesComposer edgesComposer;
+//	private FacesComposer facesComposer;
 
 	
 	/**
@@ -340,9 +349,72 @@ public abstract class ControllerJOGL {
 		while (it.hasNext()) {
 			Composable composable = it.next();
 			if (composable.getVisualizable().isOn()) {
-				//composable.s
+				composable.setDataStructure(dataStructure);
 			}
 		}
+	}
+	
+//	/**
+//	 * @return the vertexComposer
+//	 */
+//	public VertexComposer getVertexComposer() {
+//		return vertexComposer;
+//	}
+//	
+//	/**
+//	 * @return the edgesComposer
+//	 */
+//	public EdgesComposer getEdgesComposer() {
+//		return edgesComposer; 
+//	}
+//	
+//	/**
+//	 * @return the facesComposer
+//	 */
+//	public FacesComposer getFacesComposer() {
+//		return facesComposer; 
+//	}
+	
+	/**
+	 * @return the list of selected vertices
+	 */
+	public ArrayList<Vertex> getSelectedVerticesList() {
+		return selectedVerticesList;
+	}
+
+	/**
+	 * @param selectedVerticesList the list of selected vertices to set
+	 */
+	public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
+		this.selectedVerticesList = selectedVerticesList;
+	}
+
+	/**
+	 * @return the list of selected edges
+	 */
+	public ArrayList<Edge> getSelectedEdgesList() {
+		return selectedEdgesList;
+	}
+
+	/**
+	 * @param selectedEdgesList the list of selected edges to set
+	 */
+	public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
+		this.selectedEdgesList = selectedEdgesList;
+	}
+
+	/**
+	 * @return the list of selected faces
+	 */
+	public ArrayList<Face> getSelectedFacesList() {
+		return selectedFacesList;
+	}
+
+	/**
+	 * @param selectedFacesList the list of selected faces to set
+	 */
+	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
+		this.selectedFacesList = selectedFacesList;
 	}
 	
 }

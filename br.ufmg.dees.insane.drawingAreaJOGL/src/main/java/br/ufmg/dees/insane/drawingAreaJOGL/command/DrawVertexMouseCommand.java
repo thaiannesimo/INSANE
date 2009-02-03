@@ -73,8 +73,6 @@ public class DrawVertexMouseCommand implements Command {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 			opMVFS.addVertex(vertex);
 			controller.setDataStructure(dataStructure);
-//			controller.getVertexComposer().setDataStructure(dataStructure);
-//			controller.getVertexComposer().compose();
 			da.recompose();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -87,7 +85,6 @@ public class DrawVertexMouseCommand implements Command {
 			opMV.addVertex(vertex);
 			if (opMV.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-//				controller.getVertexComposer().compose();
 				da.recompose();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
