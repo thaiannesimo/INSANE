@@ -153,9 +153,11 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		//North tool bar
 		{"toolTipSetLimits", "Definir Limites"},
 		{"toolTipFitLimits", "Enquadrar Limites"},
-		{"toolTipCrossSectionproperties", "Propiedades"},	
+		{"toolTipCrossSectionproperties", "Propriedades"},	
 		{"toolTipDiscretizeCrossSection", "Discretizar"},	
-		{"toolTipChangeColor", "Mudar Cor"},			
+		{"toolTipChangeColor", "Mudar Cor"},
+		{"toolTipChooseFacesMaterial", "Escolher Material"},
+			
 		
 		//draw Tool Bar
 		{"toolTipDrawRectangle", "Desenhar Rect\u00e2ngulo"},		
@@ -223,7 +225,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipRotationY", "Rota\u00e7\u00e3o no eixo Y"},
 		{"toolTipRotationZ", "Rota\u00e7\u00e3o no eixo Z"},
 		{"angleJLabel", "Angulo:"},
-		{"toolTipAngleStep", "Incremento do angulo"},
+		{"toolTipAngleStep", "Incremento do \u00e2ngulo"},
 
 		// Setting tool bar
 		
@@ -239,6 +241,15 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgCCPanel","Elementos"},
 		{"dlgCCLabelLine", "Linha"},
 		{"dlgCCLabelBody", "Corpo"},
+
+		//ChooseFacesMaterialDialog
+		{"dlgCFMTitle", "Escolher Material"},
+		{"dlgCFMPFaces","Faces"},
+		{"dlgCFMBtnSelect", "Selecionar"},
+		{"dlgCFMPMaterials","Materiais"},
+		{"dlgCFMBtnApply","Aplicar"},
+		{"dlgCFMBtnOk","OK"},
+		{"dlgCFMBtnCancel","Cancelar"},
 		
 		//ChooseCrossSectionMaterialDialog
 		{"dlgCCSMTitle", "Escolher Material"},

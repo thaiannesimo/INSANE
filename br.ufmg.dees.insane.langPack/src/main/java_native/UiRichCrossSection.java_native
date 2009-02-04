@@ -234,6 +234,15 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgCCLabelLine", "Line"},
 		{"dlgCCLabelBody", "Body"},
 		
+		//ChooseFacesMaterialDialog
+		{"dlgCFMTitle", "Choose Material"},
+		{"dlgCFMPFaces","Faces"},
+		{"dlgCFMBtnSelect", "Select"},
+		{"dlgCFMPMaterials","Materials"},
+		{"dlgCFMBtnApply","Apply"},
+		{"dlgCFMBtnOk","OK"},
+		{"dlgCFMBtnCancel","Cancel"},		
+
 		//ChooseCrossSectionMaterialDialog
 		{"dlgCCSMTitle", "Choose Material"},
 		{"dlgCCSMPPoints","Points"},

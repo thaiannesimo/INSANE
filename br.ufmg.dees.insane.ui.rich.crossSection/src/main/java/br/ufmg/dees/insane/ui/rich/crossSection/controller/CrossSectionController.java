@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -37,11 +38,10 @@ import java.util.Locale;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
@@ -73,12 +73,6 @@ public class CrossSectionController extends ControllerJOGL {
 	private NumberFormat numberFormat;
 	
 	private ArrayList<CrossSectionGeometricModel> selectedCrossSectionList = new ArrayList<CrossSectionGeometricModel>();
-	
-	private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
-	
-	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
-	
-	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
 	
 	private boolean showAxis = true;
 	
@@ -112,6 +106,8 @@ public class CrossSectionController extends ControllerJOGL {
 		
 		facesComposer = new FacesComposerCS(view, model);
 		this.getComposers().add(facesComposer);
+		
+		((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorSelection", new Color(177, 35, 35));
 		
 		edgesComposer = new EdgesComposerCS(view, model);
 		this.getComposers().add(edgesComposer);
@@ -489,20 +485,7 @@ public class CrossSectionController extends ControllerJOGL {
 		this.crossSectionComposer = crossSectionComposer;
 	}
 
-	/**
-	 * @return the selectedCrossSectionList
-	 */
-	public ArrayList<CrossSectionGeometricModel> getSelectedCrossSectionList() {
-		return selectedCrossSectionList;
-	}
-
-	/**
-	 * @param selectedCrossSectionList the selectedCrossSectionList to set
-	 */
-	public void setSelectedCrossSectionList(ArrayList<CrossSectionGeometricModel> selectedCrossSectionList) {
-		this.selectedCrossSectionList = selectedCrossSectionList;
-	}
-
+	
 	/**
 	 * @return the edgesComposer
 	 */
@@ -516,48 +499,7 @@ public class CrossSectionController extends ControllerJOGL {
 	public void setEdgesComposer(EdgesComposerCS edgesComposer) {
 		this.edgesComposer = edgesComposer;
 	}
-
-	/**
-	 * @return the selectedEdgesList
-	 */
-	public ArrayList<Edge> getSelectedEdgesList() {
-		return selectedEdgesList;
-	}
-
-	/**
-	 * @param selectedEdgesList the selectedEdgesList to set
-	 */
-	public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
-		this.selectedEdgesList = selectedEdgesList;
-	}
-
-	/**
-	 * @return the selectedFacesList
-	 */
-	public ArrayList<Face> getSelectedFacesList() {
-		return selectedFacesList;
-	}
-
-	/**
-	 * @param selectedFacesList the selectedFacesList to set
-	 */
-	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
-		this.selectedFacesList = selectedFacesList;
-	}
-
-	/**
-	 * @return the selectedVerticesList
-	 */
-	public ArrayList<Vertex> getSelectedVerticesList() {
-		return selectedVerticesList;
-	}
-
-	/**
-	 * @param selectedVerticesList the selectedVerticesList to set
-	 */
-	public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
-		this.selectedVerticesList = selectedVerticesList;
-	}
+	
 
 	/**
 	 * @return the facesComposer
@@ -613,6 +555,20 @@ public class CrossSectionController extends ControllerJOGL {
 	 */
 	public void setAlreadyHasCS(boolean alreadyHasCS) {
 		this.alreadyHasCS = alreadyHasCS;
+	}
+
+	/**
+	 * @return the selectedCrossSectionList
+	 */
+	public ArrayList<CrossSectionGeometricModel> getSelectedCrossSectionList() {
+		return selectedCrossSectionList;
+	}
+
+	/**
+	 * @param selectedCrossSectionList the selectedCrossSectionList to set
+	 */
+	public void setSelectedCrossSectionList(ArrayList<CrossSectionGeometricModel> selectedCrossSectionList) {
+		this.selectedCrossSectionList = selectedCrossSectionList;
 	}
 	
 

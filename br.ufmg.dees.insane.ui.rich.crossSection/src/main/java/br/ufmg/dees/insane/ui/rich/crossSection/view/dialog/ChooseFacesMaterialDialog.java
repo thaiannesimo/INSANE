@@ -1,0 +1,426 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.ui.rich.crossSection.view.dialog;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JColorChooser;
+import javax.swing.JDialog;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
+
+/**
+ * This dialog allows the user to choose different materials for each material
+ * point by giving it's label.
+ * @author Débora Cordeiro
+ * @since 2008
+ */
+public class ChooseFacesMaterialDialog extends JDialog {
+		
+	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
+	
+	//lists
+	private JList facesList;
+	private JList selectedFList;
+	private JList materialsList;
+	
+	//scrollPanes
+	private JScrollPane facesListScrollPane;
+	private JScrollPane selectedfacesListScrollPane;
+	private JScrollPane materialsListScrollPane;
+	
+	//panels
+	private JPanel faces;
+	private JPanel facesPanel;
+	private JPanel selectedFacesPanel;
+	private JPanel materials;
+	private JPanel materialsPanel;
+			
+	//buttons 
+	private JButton selectButton;
+	private JButton pickPoitsButton;
+	private JButton applyButton; 
+	private JButton okButton;
+	private JButton calcelButton;
+	private JButton btnColorBody;
+	
+		
+	private InternalInterfaceCrossSection intFrame;
+	private CrossSectionGeometricModel crossSection;
+	private CrossSectionViewState state;
+	private ArrayList<Material>  instanciables;
+	private ArrayList<Face> selectedFacesList;
+		
+	private String[] facesLabelList;
+	private String[] selectedFacesLabelList;
+	private String[] materialsLabelList;
+	private InnerListModel listModel = new InnerListModel();
+	private boolean apllyTest = false; 
+			
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the parent interface
+	 * @param modal the modal
+	 */
+	public ChooseFacesMaterialDialog(InternalInterfaceCrossSection parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.instanciables = Material.getInstanciables();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
+		this.selectedFacesList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
+		this.crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();				
+		initComponents();
+	}
+
+	/**
+	 * This method initializes the dialog. It's called by the constructor.
+	 * 
+	 */
+	private void initComponents() {
+		
+		//Redraws the discretized cross section with each face's label.
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable().setIsOn(true);
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable().setLabelOn(true);
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+		
+		int size1 = crossSection.getDataStructure().getFacesList().size();
+		facesLabelList = new String[size1];
+		for (int i = 0; i < size1; i++) {
+			facesLabelList[i] = crossSection.getDataStructure().getFacesList().get(i).getId();
+		}
+				
+		
+		int size2 = instanciables.size();
+		materialsLabelList = new String[size2];
+		for (int j = 0; j < size2; j++) {
+			materialsLabelList[j] = instanciables.get(j).getLabel();			
+		}
+		
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+
+		this.setSize(new Dimension(500, 400));
+		this.setPreferredSize(new Dimension(500, 400));
+		this.setMaximumSize(new Dimension(500, 400));
+		this.setMinimumSize(new Dimension(500, 400));
+
+		this.setResizable(false);
+		this.setTitle(bundle.getString("dlgCCSMTitle"));
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+		getContentPane().setLayout(null);
+		
+		//faces
+		faces = new JPanel();
+		faces.setLayout(null);
+		faces.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCFMPFaces"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		faces.setBounds(10, 10, 250, 300);
+		getContentPane().add(faces);
+		
+		//facesPanel
+		facesPanel = new JPanel();
+		facesPanel.setLayout(new GridLayout());
+		facesPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		facesPanel.setBounds(10, 20, 100, 230);
+		faces.add(facesPanel);
+		
+		//PointsList
+		facesList = new JList(facesLabelList);
+		facesList.setBackground(new Color(0, 0, 0));
+		facesList.setForeground(new Color(0, 255, 0));
+		facesListScrollPane = new JScrollPane();
+		facesListScrollPane.setViewportView(facesList);
+
+		facesPanel.add(facesListScrollPane);
+		
+		//selectedFacesPanel
+		selectedFacesPanel = new JPanel();
+		selectedFacesPanel.setLayout(new GridLayout());
+		selectedFacesPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		selectedFacesPanel.setBounds(140, 20, 100, 230);
+		faces.add(selectedFacesPanel);
+		
+		selectedFList = new JList();
+		selectedFList.setModel(listModel);
+		selectedFList.setBackground(new Color(0, 0, 0));
+		selectedFList.setForeground(new Color(255, 153, 0));
+		selectedfacesListScrollPane = new JScrollPane();
+		selectedfacesListScrollPane.setViewportView(selectedFList);
+
+		selectedFacesPanel.add(selectedfacesListScrollPane);
+		
+		//pickPoitsButton
+		pickPoitsButton = new JButton();
+		pickPoitsButton.setText("Pick Points");
+		pickPoitsButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		faces.add(pickPoitsButton);
+		pickPoitsButton.setBounds(20, 260, 80, 25);
+		pickPoitsButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				
+			 Command commandSelection = new SelectMouseCommandJOGL(intFrame);
+			 commandSelection.execute();
+						
+			}
+		});
+		
+		//selectButton
+		selectButton = new JButton();
+		selectButton.setText(bundle.getString("dlgCFMBtnSelect"));
+		selectButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		faces.add(selectButton);
+		selectButton.setBounds(120, 260, 80, 25);
+		selectButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				copyToSelectionList();			
+			}
+		});
+				
+		//materials
+		materials = new JPanel();
+		materials.setLayout(null);
+		materials.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCFMPMaterials"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		materials.setBounds(270, 10, 200, 350);
+		getContentPane().add(materials);
+		
+		//materialsPanel
+		materialsPanel = new JPanel();
+		materialsPanel.setLayout(new GridLayout());
+		materialsPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		materialsPanel.setBounds(10, 20, 180, 280);
+		materials.add(materialsPanel);
+		
+		//materialsList
+		materialsList = new JList(materialsLabelList);
+		materialsList.setBackground(new Color(0, 0, 0));
+		materialsList.setForeground(new Color(0, 255, 0));
+		materialsListScrollPane = new JScrollPane();
+		materialsListScrollPane.setViewportView(materialsList);
+		materialsList.setSelectionMode(0);
+		materialsPanel.add(materialsListScrollPane);
+		
+		//Color
+		btnColorBody = new JButton();
+		btnColorBody.setBackground(state.getFaceVisualizable().getColor());
+		btnColorBody.setBounds(10, 310, 180, 25);
+		btnColorBody.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
+				setVisible(true);
+			}
+		});
+		materials.add(btnColorBody);
+		
+		// apply button
+		applyButton = new JButton();
+
+		applyButton.setText("APPLY");
+		applyButton.setFont(new Font(bundle.getString("dlgCFMBtnApply"), Font.PLAIN, 11));
+		getContentPane().add(applyButton);
+		applyButton.setBounds(20, 315, 70, 25);
+		applyButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+							
+				apllyTest = true;
+				apply();
+				clearSelectionList();
+				clearSelection();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				
+				
+				
+			}
+		});
+
+		// OK button
+		okButton = new JButton();
+		okButton.setText(bundle.getString("dlgCFMBtnOk"));
+		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(okButton);
+		okButton.setBounds(100, 315, 70, 25);
+		okButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+								
+				if (!apllyTest) {
+					apply();
+				}
+				clearSelection();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				close();
+			}
+		});
+		
+		// Cancel button
+		calcelButton = new JButton();
+		calcelButton.setText(bundle.getString("dlgCFMBtnCancel"));
+		calcelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(calcelButton);
+		calcelButton.setBounds(180, 315, 70, 25);
+		calcelButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close();
+			}
+		});
+				
+	} //end of initComponents
+	
+	
+
+	/**
+	 * The method disposes this dialog & 
+	 */
+	private void close() {
+		this.dispose();
+		clearSelection();
+		state.getFaceVisualizable().setLabelOn(false);
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(null);
+		
+	}
+
+	private void copyToSelectionList(){
+		
+		Object[] selectedFaces = this.facesList.getSelectedValues();
+		int size1 = selectedFaces.length;
+		int size2 = selectedFacesList.size();
+		
+		if (size1 != 0) {
+			copy();		
+		}
+	
+		if (size2 != 0) {
+			getPickPoints();
+		}
+	}
+
+/**
+ * Copy the selected values of the pointsList to the selectedFList.
+ */
+private void copy() {
+	Object[] selectedFaces = this.facesList.getSelectedValues();
+	String[] choices = new String[selectedFaces.length];
+	for (int i = 0; i < selectedFaces.length; i++) {
+		choices[i] = (String) selectedFaces[i];
+		selectedFacesList.add(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(((String) selectedFaces[i])));
+	}
+	
+	listModel = new InnerListModel();
+	listModel.add(((InnerListModel) selectedFList.getModel()).getStrings());
+	listModel.add(choices);
+	selectedFList.setModel(listModel);
+}
+
+private void getPickPoints() {
+	 int size = selectedFacesList.size();
+	 String[] choices = new String[size];
+	 
+	 for (int i = 0; i < (selectedFacesList.size()); i++) {
+		 choices[i] = selectedFacesList.get(i).getId();				 
+	 }
+	 
+	 listModel = new InnerListModel();
+	 listModel.add(((InnerListModel) selectedFList.getModel()).getStrings());	
+	 listModel.add(choices);
+	 selectedFList.setModel(listModel);	
+	 
+}
+
+/**
+ * Cleans the selectedFList.
+ */
+private void clearSelectionList() {
+	listModel = new InnerListModel();
+	selectedFList.setModel(listModel);
+	
+}
+
+/**
+ * Cleans the selectedPolygonsList.
+ */
+private void clearSelection() {
+	ClearSelectionCommand clear = new ClearSelectionCommand(intFrame);
+	clear.execute();
+	selectedFacesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedFacesList();
+}
+
+/**
+ * Changes the material.
+ */
+private void apply() {
+selectedFacesLabelList = ((InnerListModel) selectedFList.getModel()).getStrings();
+
+	int index = materialsList.getSelectedIndex();
+	Material material = instanciables.get(index);
+	for (int i = 0; i < selectedFacesLabelList.length; i++) {
+		Face f = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(selectedFacesLabelList[i]);
+		f.setValue("material", material);
+		
+	}
+	state.getFaceVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
+	
+} // end of initComponents
+
+
+} 
+
+
+
+

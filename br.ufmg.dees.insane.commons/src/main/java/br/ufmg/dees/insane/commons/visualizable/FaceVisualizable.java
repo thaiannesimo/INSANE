@@ -29,6 +29,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing the visualization properties.
@@ -55,6 +56,21 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private boolean isSelectable;
 	private boolean isBoundarySelectable;
 	private ArrayList<Object> invisibleList;
+	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
+
+	/**
+	 * @return the colorBodyList
+	 */
+	public HashMap<String, Color> getColorBodyList() {
+		return colorBodyList;
+	}
+
+	/**
+	 * @param colorBodyList the colorBodyList to set
+	 */
+	public void setColorBodyList(HashMap<String, Color> colorBodyList) {
+		this.colorBodyList = colorBodyList;
+	}
 
 	/**
 	 * The Constructor method for this class.

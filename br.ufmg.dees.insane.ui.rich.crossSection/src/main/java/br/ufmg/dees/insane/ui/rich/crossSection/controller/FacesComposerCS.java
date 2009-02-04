@@ -38,7 +38,6 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
-import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -46,6 +45,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
@@ -222,14 +222,24 @@ public class FacesComposerCS implements Composable {
 			FaceDraw fD = facesList.get(i);
 			Face f = (Face) fD.getRepresents();
 			
-			if (controller.getSelectedFacesList().contains(f)) {
-				fD.setSelected(true);
-				fD.setColor(Color.ORANGE);
+			if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
+				fD.setColor(visualizable.getColorBodyList().get("colorSelection"));
+				fD.draw(gl);	
 			} else {
-				fD.setColor(visualizable.getColor());
-			}
+				if (f.getValue("material") != null) {
+					fD.setColor(visualizable.getColorBodyList().get(((Material) f.getValue("material")).getLabel()));
+					fD.draw(gl);
+				} else {
+					fD.setColor(visualizable.getColor());
+					fD.draw(gl);
+				}		
+			}	
+		
 			
 			fD.draw(gl);
+			
+			
+			
 
 			if (this.getVisualizable().isLabelOn()) {
 				int size = f.getLoopList().getFirst().getHalfEdgeList().size();

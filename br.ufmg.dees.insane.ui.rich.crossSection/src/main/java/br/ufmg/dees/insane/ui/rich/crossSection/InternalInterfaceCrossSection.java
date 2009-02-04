@@ -71,6 +71,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChangeColorCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChooseFacesMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CrossSectionPropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscretizeCrossSectionCommand;
@@ -293,6 +294,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton fitLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton discretizeCrossSectionCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton chooseFacesMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	
 	// mouse draw tool bar
 	private static JToolBar mouseDrawToolBar = new JToolBar();
@@ -326,6 +328,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdF = new FitLimitsCommand(this);
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
 	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
+	private Command addCmdCM = new ChooseFacesMaterialCommand(this);
 	
 	//Command Zoom
 	private Command zoomCmd = new ZoomCommand(this); 
@@ -364,7 +367,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command	cmdDrawQuadCurve		= new DrawQuadCommand(this);
 	private Command	cmdDrawCubicCurve		= new DrawCubicCommand(this);
 	private Command	cmdDrawArc				= new DrawArcCommand(this);
-
+	
+	
 	/**
 	 * The constructor. 
 	 */
@@ -849,7 +853,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		changeColor.setCommand(addCmdC);
 		changeColor.removeListeners();
 		changeColor.addActionListener(this);
-
+		
+		northtoolBar.add(chooseFacesMaterialCommand);
+		setDimensionButtons(chooseFacesMaterialCommand);
+		chooseFacesMaterialCommand.setToolTipText("Choose Material");
+		chooseFacesMaterialCommand.setCommand(addCmdCM);
+		chooseFacesMaterialCommand.removeListeners();
+		chooseFacesMaterialCommand.addActionListener(this);
+		
 		// Setting drawToolBar
 		drawToolBar.removeAll();
 		drawToolBar.setFloatable(true);

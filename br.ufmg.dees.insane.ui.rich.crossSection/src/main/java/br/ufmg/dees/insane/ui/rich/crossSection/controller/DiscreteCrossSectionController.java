@@ -60,10 +60,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	
 	private MaterialPointComposer materialPointComposer;
 		
-	//private ArrayList<MaterialPoint> selectedMatPList = new ArrayList<MaterialPoint>();
-	
-	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
-	
 	GLAutoDrawable drawable;
 
 	public DiscreteCrossSectionController(DiscreteCrossSectionView vs) {
@@ -276,19 +272,5 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	/**
-	 * @return the selectedMatPList
-	 */
-	public ArrayList<Face> getSelectedFacesList() {
-		return selectedFacesList;
-	}
-
-	/**
-	 * @param selectedMatPList the selectedMatPList to set
-	 */
-	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
-		this.selectedFacesList = selectedFacesList;
-	}
-
+	
 }

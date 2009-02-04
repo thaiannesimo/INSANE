@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.awt.Color;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
@@ -33,6 +34,7 @@ public class PolygonVisualizable implements Visualizable {
 
 	private Color colorLine = new Color(255, 255, 0);
 	private Color colorBody = new Color(255, 0, 0);
+	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
 	private Color colorSelectionL = new Color(255, 234, 113);
 	private Color colorSelectionB = new Color(255, 234, 113);
 	
@@ -194,6 +196,20 @@ public class PolygonVisualizable implements Visualizable {
 	 */
 	public void setColorSelectionB(Color colorSelectionB) {
 		this.colorSelectionB = colorSelectionB;
+	}
+
+	/**
+	 * @return the colorBodyList
+	 */
+	public HashMap<String, Color> getColorBodyList() {
+		return colorBodyList;
+	}
+
+	/**
+	 * @param colorBodyList the colorBodyList to set
+	 */
+	public void setColorBodyList(HashMap<String, Color> colorBodyList) {
+		this.colorBodyList = colorBodyList;
 	}
 
 

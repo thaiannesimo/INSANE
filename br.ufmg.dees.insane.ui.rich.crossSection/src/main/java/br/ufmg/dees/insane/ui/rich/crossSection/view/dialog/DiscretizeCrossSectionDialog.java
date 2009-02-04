@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
@@ -87,8 +88,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 	private JPanel panel;
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
-	private Material mat;
-	
+		
 
 	/**
 	 * The Constructor method for this class.
@@ -100,7 +100,6 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		this.mat = new LinearElasticIsotropic();
 		initComponents();
 	}
 	
@@ -177,21 +176,14 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-
+				
+				ArrayList<MaterialPoint> materialPointList = new ArrayList<MaterialPoint>();
+				HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
 				ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 				
-				pointList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getPointsList();			
-				
-				GeneralPath gp = new GeneralPath();
-				gp.moveTo(pointList.get(0).getX(), pointList.get(0).getY());
-
-				for (int i = 1; i < pointList.size(); i++) {
-					IPoint3d aux = pointList.get(i);
-					gp.lineTo(aux.getX(), aux.getY());
-				}
-
-				gp.closePath();
-				
+				CrossSectionGeometricModel crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();
+				pointList = crossSection.getPointsList();			
+								
 				double maxX = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMaxX(pointList);
 				double minX = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMinX(pointList);
 
@@ -211,50 +203,66 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				double dy = deltaY / divY;
 
 				double dz = 1.0;
-
-				ArrayList<MaterialPoint> materialPointList = new ArrayList<MaterialPoint>();
-
 				
-					HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-					for (int i = 0; i < divX; i++) {
-						for (int j = 0; j < divY; j++) {
+				for (int g = 0; g < crossSection.getDataStructure().getFacesList().size(); g++) {
+					//a general path for each face
+					GeneralPath gp = new GeneralPath();
+					gp.moveTo(pointList.get(0).getX(), pointList.get(0).getY());
+					
+					//incompleto...
+					//terei q verificar se tem buracos...
+					
+					for (int i = 1; i < pointList.size(); i++) {
+						IPoint3d aux = pointList.get(i);
+						gp.lineTo(aux.getX(), aux.getY());
+					}
 
-							MaterialPoint matPointP = new MaterialPoint();
-							IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
-							matPointP.setPoint(p);
-							matPointP.setVolume(dx, dy, dz);
+					gp.closePath();
+	
+					
+						for (int i = 0; i < divX; i++) {
+							for (int j = 0; j < divY; j++) {
 
-							if (gp.contains(p.getX(), p.getY())) {
+								MaterialPoint matPointP = new MaterialPoint();
+								IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
+								matPointP.setPoint(p);
+								matPointP.setVolume(dx, dy, dz);
 
-								materialPointList.add(matPointP);
-								matPointP.setMaterial(mat);
+								if (gp.contains(p.getX(), p.getY())) {
+
+									materialPointList.add(matPointP);
+									matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
 								
-								// 1 face for each material point
+									// 1 face for each material point
 																
-								IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, 0.0);
-								IPoint3d p2 = new IPoint3d(minX + (i + 1) * dx, minY + j * dy, 0.0);
-								IPoint3d p3 = new IPoint3d(minX + i * dx, minY + j * dy, 0.0);
-								IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, 0.0);
+									IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, 0.0);
+									IPoint3d p2 = new IPoint3d(minX + (i + 1) * dx, minY + j * dy, 0.0);
+									IPoint3d p3 = new IPoint3d(minX + i * dx, minY + j * dy, 0.0);
+									IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, 0.0);
 								
-								EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
-								mv.addVertex(p1);
-								mv.addVertex(p2);
-								mv.addVertex(p3);
-								mv.addVertex(p4);
+									EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
+									mv.addVertex(p1);
+									mv.addVertex(p2);
+									mv.addVertex(p3);
+									mv.addVertex(p4);
 								
-								LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-								verticesList.add(dataStructure.getVertex(p1));
-								verticesList.add(dataStructure.getVertex(p2));
-								verticesList.add(dataStructure.getVertex(p3));
-								verticesList.add(dataStructure.getVertex(p4));
+									LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+									verticesList.add(dataStructure.getVertex(p1));
+									verticesList.add(dataStructure.getVertex(p2));
+									verticesList.add(dataStructure.getVertex(p3));
+									verticesList.add(dataStructure.getVertex(p4));
 								
-								EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
-								mf.addFaceByVertices(verticesList);
-								//dataStructure.fillModelFromAFace(verticesList, "");
+									EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
+									mf.addFaceByVertices(verticesList);
+									dataStructure.getFacesList().get(dataStructure.getFacesList().size() - 1).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+								
 							}
 						}
 						
 					}
+				}
+				
+				
 						
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
 				dCS.getDg().setMaterialPoints(materialPointList);
@@ -264,7 +272,6 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 				discreteIntFrame.setModel(dCS);
-				((DiscreteCrossSectionViewState) ((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL()).getDiscretizationVisualizable().getColorBodyList().put(mat.getLabel(), new Color(255, 0, 0));
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 				((IViewJOGL) discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();
  				

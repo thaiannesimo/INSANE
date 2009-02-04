@@ -25,12 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
@@ -42,7 +44,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import com.sun.opengl.util.GLUT;
@@ -56,7 +57,8 @@ public class DiscretizationComposer implements Composable {
 
 	private ArrayList<FaceDraw> faceList;
 	private ArrayList<LineDraw> lineList;
-	private DiscretizationVisualizable discretizationVisualizable;
+	//private DiscretizationVisualizable discretizationVisualizable;
+	private FaceVisualizable visualizable;
 	private DiscreteCrossSectionModel discreteCrossSection;
 	private DrawingAreaJOGL da;
 	private IViewJOGL view;
@@ -68,7 +70,8 @@ public class DiscretizationComposer implements Composable {
 	 * @param discreteCrossSection the discrete cross section model
 	 */
 	public DiscretizationComposer(IViewJOGL view, DiscreteCrossSectionModel discreteCrossSection) {
-		this.discretizationVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getDiscretizationVisualizable();
+		//this.discretizationVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getDiscretizationVisualizable();
+		this.visualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getFaceVisualizable();
 		this.discreteCrossSection = discreteCrossSection;
 		this.view = view;
 		this.da = view.getDrawingAreaJOGL();
@@ -102,23 +105,19 @@ public class DiscretizationComposer implements Composable {
 		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
 						
 		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
-//		System.out.println("matpolist size  " + matPointList.size());
-//		System.out.println("facelist size " + faceList.size());
-//		System.out.println("mp " + discreteCrossSection.getDg().getMaterialPoints().size());
 		
 		for (int l = 0; l < faceList.size(); l++) {
 			FaceDraw fD = faceList.get(l);
-			//MaterialPoint matP = (MaterialPoint) fD.getRepresents();
 			Face face = (Face) fD.getRepresents();
 			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(face)) {
-				fD.setColor(discretizationVisualizable.getColorSelectionB());
+				fD.setColor(visualizable.getColorBodyList().get("colorSelection"));
 				fD.draw(gl);	
 			} else {
 				if (matPointList.get(l).getMaterial() != null) {
-					fD.setColor(discretizationVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
+					fD.setColor(visualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
 					fD.draw(gl);
 				} else {
-					fD.setColor(discretizationVisualizable.getColorBodyList().get("LinearElasticIsotropic"));
+					fD.setColor(visualizable.getColorBodyList().get("LinearElasticIsotropic"));
 					fD.draw(gl);
 				}		
 			}	
@@ -136,20 +135,11 @@ public class DiscretizationComposer implements Composable {
 		
 		for (int i = 0; i < lineList.size(); i++) {
 			LineDraw lD = lineList.get(i);
-			lD.setColor(discretizationVisualizable.getColorLine());
+			lD.setColor(Color.YELLOW);
 			lD.draw(gl);
 //			gl.glRasterPos3d((discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVStart().getCoords().getX() + 0.2) , (discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVStart().getCoords().getY() + 0.2), (discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVEnd().getCoords().getZ() + 0.2));
 //			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i + 1);	
 		}
-		
-//		for (int h = 0; h < discreteCrossSection.getDiscreteDataStructure().getFacesList().size(); h++) {
-//			PointDraw pd = new PointDraw(discreteCrossSection.getDiscreteDataStructure().getFacesList().get(h).getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords());
-//			pd.setSize(5);
-//			pd.setColor(Color.GREEN);
-//			pd.draw(gl);
-//		}
-		
-		
 		
 	}
 
@@ -159,7 +149,7 @@ public class DiscretizationComposer implements Composable {
 	}
 
 	public Visualizable getVisualizable() {
-		return discretizationVisualizable;
+		return visualizable;
 	}
 
 	public boolean isOn() {
@@ -167,7 +157,7 @@ public class DiscretizationComposer implements Composable {
 	}
 
 	public void select(Point p) {
-		if (discretizationVisualizable.isSelectable()) {
+		if (visualizable.isSelectable()) {
 		
 			for (int i = 0; i < faceList.size(); i++) {
 			FaceDraw draw = faceList.get(i);
@@ -214,19 +204,19 @@ public class DiscretizationComposer implements Composable {
 		this.faceList = faceList;
 	}
 
-	/**
-	 * @return the discretizationVisualizable
-	 */
-	public DiscretizationVisualizable getDiscretizationVisualizable() {
-		return discretizationVisualizable;
-	}
-
-	/**
-	 * @param discretizationVisualizable the discretizationVisualizable to set
-	 */
-	public void setDiscretizationVisualizable(DiscretizationVisualizable discretizationVisualizable) {
-		this.discretizationVisualizable = discretizationVisualizable;
-	}
+//	/**
+//	 * @return the discretizationVisualizable
+//	 */
+//	public DiscretizationVisualizable getDiscretizationVisualizable() {
+//		return discretizationVisualizable;
+//	}
+//
+//	/**
+//	 * @param discretizationVisualizable the discretizationVisualizable to set
+//	 */
+//	public void setDiscretizationVisualizable(DiscretizationVisualizable discretizationVisualizable) {
+//		this.discretizationVisualizable = discretizationVisualizable;
+//	}
 
 	/**
 	 * @return the discreteCrossSection
