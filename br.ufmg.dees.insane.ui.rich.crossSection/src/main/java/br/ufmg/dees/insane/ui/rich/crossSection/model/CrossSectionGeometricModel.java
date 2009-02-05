@@ -26,14 +26,15 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -111,10 +112,50 @@ public abstract class CrossSectionGeometricModel {
 				}
 				
 			}
-		}
+		}		
 		
 		return pointsList;
 	}
+	
+	public HashMap<Integer, ArrayList<IPoint3d>> getPointsFromLoop(Face f) {
+		
+		HashMap<Integer, ArrayList<IPoint3d>> map = new HashMap<Integer, ArrayList<IPoint3d>>();
+						
+				for (int i = 0; i < f.getLoopList().size(); i++) {
+					ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
+					
+					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
+						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
+						
+						pList.add(edge.getVEnd().getCoords());	
+						
+						IPoint3d[] auxPoints;
+						
+						if (edge.getShapeCurve() != null) {
+							if (edge.getShapeCurve() instanceof Circle) {
+								auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+							} else {
+								auxPoints = edge.getShapeCurve().getDiscrete();
+							}
+											
+							for (int j = 0; j < auxPoints.length; j++) {
+								pList.add(auxPoints[j]);
+							}
+							
+						}
+					}
+					
+					map.put(i, pList);	
+				}				
+			
+		
+		return map;
+	}
+//	for (int i = 0; i < dataStructure.getFacesList().size() ; i++) {
+//		Face f = 
+//		
+//	}	
+//ArrayList<E> auxList = crossSection.getDataStructure().getFacesList().get(g).getLoopList().get(0).getHalfEdgeList().get(index)
 	
 //	public ArrayList<IPoint3d> getPointsList(){
 //		

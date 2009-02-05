@@ -56,7 +56,7 @@ public class PolygonVisualizable implements Visualizable {
 		this.selectable = selectable;
 	}
 	public PolygonVisualizable() {
-
+		
 	}
 
 	/**

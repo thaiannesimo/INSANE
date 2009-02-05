@@ -117,7 +117,7 @@ public class DiscretizationComposer implements Composable {
 					fD.setColor(visualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
 					fD.draw(gl);
 				} else {
-					fD.setColor(visualizable.getColorBodyList().get("LinearElasticIsotropic"));
+					fD.setColor(visualizable.getColorBodyList().get("colorCrossSection"));
 					fD.draw(gl);
 				}		
 			}	

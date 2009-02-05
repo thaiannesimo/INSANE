@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.dialog;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
@@ -35,6 +34,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
@@ -49,9 +49,9 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
@@ -60,7 +60,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionControlle
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**This is the dialog box for the DiscretizeCrossSectionCommand. 
@@ -178,10 +177,13 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 				
 				ArrayList<MaterialPoint> materialPointList = new ArrayList<MaterialPoint>();
+				
 				HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+				
 				ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 				
 				CrossSectionGeometricModel crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();
+				
 				pointList = crossSection.getPointsList();			
 								
 				double maxX = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMaxX(pointList);
@@ -205,21 +207,29 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				double dz = 1.0;
 				
 				for (int g = 0; g < crossSection.getDataStructure().getFacesList().size(); g++) {
-					//a general path for each face
-					GeneralPath gp = new GeneralPath();
-					gp.moveTo(pointList.get(0).getX(), pointList.get(0).getY());
 					
-					//incompleto...
-					//terei q verificar se tem buracos...
+					Face f = crossSection.getDataStructure().getFacesList().get(g);
 					
-					for (int i = 1; i < pointList.size(); i++) {
-						IPoint3d aux = pointList.get(i);
-						gp.lineTo(aux.getX(), aux.getY());
+					HashMap<Integer, ArrayList<IPoint3d>> map = crossSection.getPointsFromLoop(f);
+					
+					ArrayList<GeneralPath> gPs = new ArrayList<GeneralPath>();
+					
+					//a general path for each loop
+					for (int m = 0; m < f.getLoopList().size(); m++) {
+						GeneralPath gp = new GeneralPath();
+						gp.moveTo(map.get(m).get(0).getX(), map.get(m).get(0).getY());
+						
+						for (int p = 1; p < map.get(m).size(); p++) {
+							IPoint3d aux = map.get(m).get(p);
+							gp.lineTo(aux.getX(), aux.getY());
+						}
+						
+						gp.closePath();
+						
+						//adds the gp at the gp's list
+						gPs.add(gp);
 					}
-
-					gp.closePath();
-	
-					
+										
 						for (int i = 0; i < divX; i++) {
 							for (int j = 0; j < divY; j++) {
 
@@ -227,8 +237,25 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 								IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
 								matPointP.setPoint(p);
 								matPointP.setVolume(dx, dy, dz);
-
-								if (gp.contains(p.getX(), p.getY())) {
+								
+								//if control is false, p is not part of the face;
+								boolean control = false;
+								if (gPs.get(0).contains(p.getX(), p.getY())) {
+									control = true;
+									
+//									//checks if p is at one of the holes
+//									if (gPs.size() > 1) {
+//										for (int k = 1; k < gPs.size(); k++) {
+//											if (gPs.get(k).contains(p.getX(), p.getY())) {
+//												control = false;										
+//											}									
+//										}	
+//									}
+									
+								}
+								
+								
+								if (control) {
 
 									materialPointList.add(matPointP);
 									matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
@@ -261,9 +288,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 						
 					}
 				}
-				
-				
-						
+										
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
 				dCS.getDg().setMaterialPoints(materialPointList);
 				dCS.setDiscreteDataStructure(dataStructure);

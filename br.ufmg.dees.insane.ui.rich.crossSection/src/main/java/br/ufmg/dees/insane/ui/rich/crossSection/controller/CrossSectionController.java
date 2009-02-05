@@ -108,6 +108,7 @@ public class CrossSectionController extends ControllerJOGL {
 		this.getComposers().add(facesComposer);
 		
 		((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorSelection", new Color(177, 35, 35));
+		((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorCrossSection", Color.RED);
 		
 		edgesComposer = new EdgesComposerCS(view, model);
 		this.getComposers().add(edgesComposer);

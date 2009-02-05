@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -94,11 +93,13 @@ public class FacesComposerCS implements Composable {
 		if (this.crossSection.getDataStructure().getVerticesList().size() != 1) {
 			facesList = new ArrayList<FaceDraw>();
 			fList = this.crossSection.getDataStructure().getPlanarSubdivision().getFaceList();
-			vList = new LinkedList<Vertex>();
-			
+						
 			for (int i = 0; i < fList.size(); i++) {
 				List<Loop> loopList = fList.get(i).getLoopList();
 				for (int ii = 0; ii < loopList.size(); ii++) {
+					
+					vList = new LinkedList<Vertex>();
+					
 					List<HalfEdge> heList = loopList.get(0).getHalfEdgeList();
 					for (int iii = 0; iii < heList.size(); iii++) {
 						
