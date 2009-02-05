@@ -95,7 +95,7 @@ public class DrawFaceRecMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		//controller.getVertexComposer().select(da.getViewPoint(point));
+		
 		controller.select(da.getViewPoint(point));
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {

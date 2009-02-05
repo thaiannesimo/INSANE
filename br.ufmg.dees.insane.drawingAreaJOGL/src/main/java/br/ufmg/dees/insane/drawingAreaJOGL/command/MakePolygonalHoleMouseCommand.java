@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 import javax.swing.JOptionPane;
@@ -35,10 +34,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -58,15 +53,11 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private IPoint3d 					point;
-	private Vertex 						start;
-	private Vertex	 					end;
+	private Vertex						start;
+	private Vertex						end;
 	private Face						faceOriginal;
-	private Face						faceHole;
 	private int							clicks = 0;
-	private ArrayList<Edge> 			eList = new ArrayList<Edge>();
 	private LinkedList<Vertex>			vList;
-
-// *************************************************************************************************************************************
 
 	/**
 	 * Default constructor.
@@ -77,23 +68,21 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		vList = new LinkedList<Vertex>();
 	}
-
-// *************************************************************************************************************************************
 
 	/**
 	 * The execute method.<br>
 	 * It adds points using the mouse to enter its coords.
 	 */
 	public void execute() {
+		
 		clicks++;
 
 		countClicks();
 		
+		da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
+		
 	}
-
-// *************************************************************************************************************************************
 
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
@@ -132,19 +121,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			}
 		}
 		
-//		if (clicks >= 4) {
-//			makeEdges();	
-//		}
-		
-		if (clicks == 12) {
-			EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-			opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
-			makeHole();
-		}
-		
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Decides what to do, depending on the number of clicks.
@@ -153,12 +130,21 @@ public class MakePolygonalHoleMouseCommand implements Command {
 
 		if (clicks % 2 == 0) {
 			if (clicks == 2) {
+				vList = new LinkedList<Vertex>();
 				controller.deSelectAll();
 				da.repaint();
 				point = da.getWorldPoint();
 				controller.select(da.getViewPoint(point));
+				
+//				start = dataStructure.getVertex(point);
+//	    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+//				pl.setInitialPoint(start.getCoords());
+//				da.setMovedCommand(pl);
+//				da.setRepainting(true);
+//				dataStructure.getVertex(point).setCtrlVertex(false);
+				
 				if (!controller.getSelectedFacesList().isEmpty()) {
-					faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
+					this.faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
 				} else {
 					JOptionPane.showMessageDialog(intFrame, "Select a face!", "Ooops...", 2);
 					controller.deSelectAll();
@@ -170,97 +156,41 @@ public class MakePolygonalHoleMouseCommand implements Command {
 				getVertex();
 				vList.add(dataStructure.getVertex(point));
 				dataStructure.getVertex(point).setCtrlVertex(false);
-			}
-		}
-		
-//		if (clicks == 4) {
-//			da.repaint();
-//			getVertex();
-//			vList.add(dataStructure.getVertex(point));
-//			dataStructure.getVertex(point).setCtrlVertex(false);
-//			start = dataStructure.getVertex(point);
-//			PreviewMultilineCommand pl = new PreviewMultilineCommand(intFrame);
-//			pl.setInitialPoint(start.getCoords());
-//			da.setMovedCommand(pl);
-//			da.setRepainting(true);
-//		}
-		
-//		if (clicks > 4) {
-//			da.repaint();
-//			getVertex();
-//			vList.add(dataStructure.getVertex(point));
-//			dataStructure.getVertex(point).setCtrlVertex(false);
-//			start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
-//			end = dataStructure.getVertex(point);
-//			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
-//			pl.setInitialPoint(start.getCoords());
-//			da.setMovedCommand(pl);
-//			da.setRepainting(true);
-//		}
-		
-	}
-	
-// *************************************************************************************************************************************
-	
-	/**
-	 * Makes lines connecting the vertices.
-	 */
-	private void makeEdges() {
-		Vertex v1 = start;
-		Vertex v2 = end;
-
-		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(v1, v2);
-			
-			Edge edge = dataStructure.getEdgesList().getLast();
-			eList.add(edge);
-			
-			if (opME.getMessage() == null) {
-				controller.setDataStructure(dataStructure);
-				da.recompose();
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				
+//				start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
+//				end = dataStructure.getVertex(point);
+//				PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+//				pl.setInitialPoint(start.getCoords());
+//				da.setMovedCommand(pl);
+//				da.setRepainting(true);
 			}
 		}
 	}
 	
-// *************************************************************************************************************************************
-
-	/**
-	 * Makes the polygonal hole.
-	 */
-	private void makeHole() {
-		// kills the internal face and creates the hole on the original face
-		EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
-		opKFME.makeHoleByVertices(faceOriginal, vList);
-		
-		if (opKFME.getMessage() == null) {
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}
-		
-		clicks = 0;
-		controller.deSelectAll();
-		vList = new LinkedList<Vertex>();
-	}
-	
-// *************************************************************************************************************************************
-
 	/** The undo method. */
 	public void undo() {
 		
 	}
-
-// *************************************************************************************************************************************
 
 	/** The redo method. */
 	public void redo() {
 		
 	}
 
-// *************************************************************************************************************************************
+	/**
+	 * Return the vList.
+	 * @return the vList
+	 */
+	public LinkedList<Vertex> getVList() {
+		return vList;
+	}
+
+	/**
+	 * Return the faceOriginal.
+	 * @return the faceOriginal
+	 */
+	public Face getFaceOriginal() {
+		return faceOriginal;
+	}
 	
 }

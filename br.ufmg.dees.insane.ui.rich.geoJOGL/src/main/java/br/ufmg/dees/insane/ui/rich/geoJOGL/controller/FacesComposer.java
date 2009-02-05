@@ -211,7 +211,7 @@ public class FacesComposer implements Composable {
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+//			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
 			
 			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
 			
@@ -352,6 +352,8 @@ public class FacesComposer implements Composable {
 					Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
 					vList.add(vertex);
 				}
+				Vertex vertex2 = new Vertex("", auxCurve.getPStart());
+				vList.add(vertex2);
 			
 			// composes a face with an arc
 			} else if (shapeCurve instanceof Arc) {

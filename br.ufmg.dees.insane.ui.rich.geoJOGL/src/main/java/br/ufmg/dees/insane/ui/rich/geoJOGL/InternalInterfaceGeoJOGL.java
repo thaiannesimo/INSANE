@@ -186,9 +186,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdDrawRegion			= new DrawFaceCommand(this);
 	private Command				cmdDrawRectangularFace	= new DrawFaceRecCommand(this);
 	private Command				cmdDrawCircularFace		= new DrawFaceCirCommand(this);
-	private Command				cmdDrawBeam;			//= new DrawBeamCommand(this);
-	private Command				cmdDrawFrame;			//= new DrawFrameCommand(this);
-	private Command				cmdDrawGrid;			//= new DrawGridCommand(this);
 	private Command				cmdDrawRectangle		= new DrawRectangleCommand(this);
 	private Command				cmdDrawQuadCurve		= new DrawQuadCommand(this);
 	private Command				cmdDrawCubicCurve		= new DrawCubicCommand(this);
@@ -1310,27 +1307,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 			menuDraw.addSeparator();
 
-			menuDraw.add(itemDrawBeam);
-			itemDrawBeam.removeListeners();
-			itemDrawBeam.setCommand(cmdDrawBeam);
-			itemDrawBeam.setEnabled(true);
-			itemDrawBeam.addActionListener(this);
-			itemDrawBeam.setEnabled(false);
-
-			menuDraw.add(itemDrawFrame);
-			itemDrawFrame.removeListeners();
-			itemDrawFrame.setCommand(cmdDrawFrame);
-			itemDrawFrame.setEnabled(true);
-			itemDrawFrame.addActionListener(this);
-			itemDrawFrame.setEnabled(false);
-
-			menuDraw.add(itemDrawGrid);
-			itemDrawGrid.removeListeners();
-			itemDrawGrid.setCommand(cmdDrawGrid);
-			itemDrawGrid.setEnabled(true);
-			itemDrawGrid.addActionListener(this);
-			itemDrawGrid.setEnabled(false);
-
 			return menuDraw;
 		}
 
@@ -1846,27 +1822,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnFaceR.setCommand(cmdDrawRectangularFace);
 			btnFaceR.addActionListener(this);
 			
-			drawToolBar.add(btnBeam);
-			setDimensionButtons(btnBeam);
-			btnBeam.removeListeners();
-			btnBeam.setCommand(cmdDrawBeam);
-			btnBeam.addActionListener(this);
-			btnBeam.setEnabled(false);
-
-			drawToolBar.add(btnFrame);
-			setDimensionButtons(btnFrame);
-			btnFrame.removeListeners();
-			btnFrame.setCommand(cmdDrawFrame);
-			btnFrame.addActionListener(this);
-			btnFrame.setEnabled(false);
-
-			drawToolBar.add(btnGrid);
-			setDimensionButtons(btnGrid);
-			btnGrid.removeListeners();
-			btnGrid.setCommand(cmdDrawGrid);
-			btnGrid.addActionListener(this);
-			btnGrid.setEnabled(false);
-
 			return drawToolBar;
 		}
 

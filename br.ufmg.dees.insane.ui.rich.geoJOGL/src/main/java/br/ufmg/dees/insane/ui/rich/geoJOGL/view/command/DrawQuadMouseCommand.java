@@ -96,13 +96,13 @@ public class DrawQuadMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		controller.getVertexComposer().select(da.getViewPoint(point));
+//		controller.getVertexComposer().select(da.getViewPoint(point));
 		
-		if (!controller.getSelectedVerticesList().isEmpty()) {
+//		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
-			point = controller.getSelectedVerticesList().get(0).getCoords();
+//			point = controller.getSelectedVerticesList().get(0).getCoords();
 			
-		} else {
+//		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
@@ -128,7 +128,7 @@ public class DrawQuadMouseCommand implements Command {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
 			}
-		}
+//		}
 		
 	}
 	

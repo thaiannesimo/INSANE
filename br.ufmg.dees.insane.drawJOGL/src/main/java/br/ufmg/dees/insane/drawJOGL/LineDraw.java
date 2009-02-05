@@ -112,12 +112,36 @@ public class LineDraw extends Draw {
 		Point pCen = new Point((pIni.x + pEnd.x) / 2, (pIni.y + pEnd.y) / 2);
 		Point pAux1 = new Point((pIni.x + pCen.x) / 2, (pIni.y + pCen.y) / 2);
 		Point pAux2 = new Point((pEnd.x + pCen.x) / 2, (pEnd.y + pCen.y) / 2);
+		Point pAux3 = new Point((pIni.x + pAux1.x) / 2, (pIni.y + pAux1.y) / 2);
+		Point pAux4 = new Point((pAux1.x + pCen.x) / 2, (pAux1.y + pCen.y) / 2);
+		Point pAux5 = new Point((pCen.x + pAux2.x) / 2, (pCen.y + pAux2.y) / 2);
+		Point pAux6 = new Point((pAux2.x + pEnd.x) / 2, (pAux2.y + pEnd.y) / 2);
+		Point pAux7 = new Point((pIni.x + pAux3.x) / 2, (pIni.y + pAux3.y) / 2);
+		Point pAux8 = new Point((pAux3.x + pAux1.x) / 2, (pAux3.y + pAux1.y) / 2);
+		Point pAux9 = new Point((pAux1.x + pAux4.x) / 2, (pAux1.y + pAux4.y) / 2);
+		Point pAux10 = new Point((pAux4.x + pCen.x) / 2, (pAux4.y + pCen.y) / 2);
+		Point pAux11 = new Point((pCen.x + pAux5.x) / 2, (pCen.y + pAux5.y) / 2);
+		Point pAux12 = new Point((pAux5.x + pAux2.x) / 2, (pAux5.y + pAux2.y) / 2);
+		Point pAux13 = new Point((pAux2.x + pAux6.x) / 2, (pAux2.y + pAux6.y) / 2);
+		Point pAux14 = new Point((pAux6.x + pEnd.x) / 2, (pAux6.y + pEnd.y) / 2);
 		
 		pList.add(pIni);
-		pList.add(pEnd);
-		pList.add(pCen);
+		pList.add(pAux7);
+		pList.add(pAux3);
+		pList.add(pAux8);
 		pList.add(pAux1);
+		pList.add(pAux9);
+		pList.add(pAux4);
+		pList.add(pAux10);
+		pList.add(pCen);
+		pList.add(pAux11);
+		pList.add(pAux5);
+		pList.add(pAux12);
 		pList.add(pAux2);
+		pList.add(pAux13);
+		pList.add(pAux6);
+		pList.add(pAux14);
+		pList.add(pEnd);
 		
 		for (int i = 0; i < pList.size(); i++) {
 			Point pp = pList.get(i);

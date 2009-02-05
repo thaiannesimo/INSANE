@@ -115,6 +115,8 @@ public class DrawFaceMouseCommand implements Command {
 		
 		if (control) {
 			create(edgesList);
+		} else {
+			JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
 		}
 		
 	}
@@ -173,27 +175,23 @@ public class DrawFaceMouseCommand implements Command {
 	 * @param eList the list of edges
 	 */
 	private void create(ArrayList<Edge> eList) {
-		if (closedPolygon) {
-			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = dataStructure.getHalfEdgesToFace(eList);
-			
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFace(heList);
+		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+		heList = dataStructure.getHalfEdgesToFace(eList);
+		
+		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+		opMF.addFace(heList);
 
-			if (opMF.getMessage() == null) {
-				controller.setDataStructure(dataStructure);
-				controller.getFacesComposer().setDataStructure(dataStructure);
-				controller.getEdgesComposer().setDataStructure(dataStructure);
-				controller.getVertexComposer().setDataStructure(dataStructure);
-				controller.getFacesComposer().compose();
-				controller.getEdgesComposer().compose();
-				controller.getVertexComposer().compose();
-				da.recompose();	
-			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-			}
+		if (opMF.getMessage() == null) {
+			controller.setDataStructure(dataStructure);
+			controller.getFacesComposer().setDataStructure(dataStructure);
+			controller.getEdgesComposer().setDataStructure(dataStructure);
+			controller.getVertexComposer().setDataStructure(dataStructure);
+			controller.getFacesComposer().compose();
+			controller.getEdgesComposer().compose();
+			controller.getVertexComposer().compose();
+			da.recompose();	
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to create a face!", "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
 	}
 	
