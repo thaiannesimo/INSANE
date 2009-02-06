@@ -48,7 +48,7 @@ public class FaceDraw extends Draw {
 
 	private Polygon shape;
 	private LinkedList<Vertex> verticesList;
-	private Color color = new Color(0, 255, 0);
+	//private Color color = new Color(0, 255, 0);
 	
 	/**
 	 * The constructor of this class.
@@ -65,7 +65,7 @@ public class FaceDraw extends Draw {
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		float[] colors = new float[3];
-		color.getRGBColorComponents(colors);
+		this.getColor().getRGBColorComponents(colors);
 		gl.glBegin(GL.GL_POLYGON);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
 		for (int i = 0; i < verticesList.size(); i++) {
@@ -102,19 +102,19 @@ public class FaceDraw extends Draw {
 		return new Rectangle();
 	}
 
-	/**
-	 * @return the color
-	 */
-	public Color getColor() {
-		return color;
-	}
-
-	/**
-	 * @param color the color to set
-	 */
-	public void setColor(Color color) {
-		this.color = color;
-	}
+//	/**
+//	 * @return the color
+//	 */
+//	public Color getColor() {
+//		return color;
+//	}
+//
+//	/**
+//	 * @param color the color to set
+//	 */
+//	public void setColor(Color color) {
+//		this.color = color;
+//	}
 
 	/** {@inheritDoc} */
 	public Point getLocation() {

@@ -46,7 +46,9 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -57,9 +59,10 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**This is the dialog box for the DiscretizeCrossSectionCommand. 
@@ -86,7 +89,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 	private JPanel panel;
 	private InternalInterfaceCrossSection intFrame;
-	private CrossSectionViewState state;
+	private ViewStateJOGL state;
 		
 
 	/**
@@ -97,7 +100,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 	public DiscretizeCrossSectionDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -282,7 +285,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 									EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
 									mf.addFaceByVertices(verticesList);
 									dataStructure.getFacesList().get(dataStructure.getFacesList().size() - 1).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
-								
+									//System.out.println("Face: " + (dataStructure.getFacesList().size() - 1) + " material: " + ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
 							}
 						}
 						
@@ -296,7 +299,13 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				System.out.println(" I Discretize!");
 				
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
+				
+				
 				discreteIntFrame.setModel(dCS);
+				//Setting the HashMap... 
+				((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IViewJOGL) discreteIntFrame.getView()).getControllerJOGL()).getDiscretizationComposer().getVisualizable()).setColorBodyList(((FaceVisualizable) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable()).getColorBodyList());
+				
+				
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 				((IViewJOGL) discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();
  				

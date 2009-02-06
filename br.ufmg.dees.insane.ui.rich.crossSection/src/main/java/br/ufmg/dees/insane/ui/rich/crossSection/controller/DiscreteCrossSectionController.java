@@ -37,9 +37,7 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
@@ -59,7 +57,8 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	private DiscretizationComposer discretizationComposer;
 	
 	private MaterialPointComposer materialPointComposer;
-		
+	
+	
 	GLAutoDrawable drawable;
 
 	public DiscreteCrossSectionController(DiscreteCrossSectionView vs) {
@@ -145,6 +144,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void init() {
 		discretizationComposer = new DiscretizationComposer(view, this.model);
 		this.getComposers().add(discretizationComposer);
+				
 		materialPointComposer = new MaterialPointComposer(view, this.model);
 		this.getComposers().add(materialPointComposer);
 		
