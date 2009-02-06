@@ -29,6 +29,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawArcKeyboardCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawArcMouseCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
@@ -64,6 +66,9 @@ public class DrawArcCommand implements Command {
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
+
+		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 		
 		if (((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).isAlreadyHasCS()) {
@@ -76,11 +81,11 @@ public class DrawArcCommand implements Command {
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
 		
-//		if (intFrame.isKeyboardOn()) {
-//			new DrawArcKeyboardCommand(intFrame).execute();
-//		} else {
+		if (intFrame.isKeyboardOn()) {
+			new DrawArcKeyboardCommand(intFrame).execute();
+		} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawArcMouseCommand(intFrame));
-//		}
+		}
 
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
@@ -88,8 +93,11 @@ public class DrawArcCommand implements Command {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
 			
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setAlreadyHasCS(false);
+			
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure());
 	}
-
+	
+	
 // ****************************************************************************
 
 	/** Impossible to undo - not implemented. */

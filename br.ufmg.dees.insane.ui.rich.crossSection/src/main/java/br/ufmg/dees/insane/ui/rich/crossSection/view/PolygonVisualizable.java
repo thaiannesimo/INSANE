@@ -40,7 +40,7 @@ public class PolygonVisualizable implements Visualizable {
 	
 	private boolean isOn = false;
 	
-	private boolean selectable = true;
+	private boolean selectable = false;
 	
 	/**
 	 * @return the selectable

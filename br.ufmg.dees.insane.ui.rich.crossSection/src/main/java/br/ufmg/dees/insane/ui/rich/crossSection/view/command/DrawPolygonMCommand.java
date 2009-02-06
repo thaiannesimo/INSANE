@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawMultilineMouseCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;

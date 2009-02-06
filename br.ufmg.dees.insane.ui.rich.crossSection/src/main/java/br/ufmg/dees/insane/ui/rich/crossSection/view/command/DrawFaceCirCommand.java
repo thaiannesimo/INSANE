@@ -29,6 +29,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceCirKeyboardCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceCirMouseCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
@@ -64,6 +66,9 @@ public class DrawFaceCirCommand implements Command {
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
+		
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
+		
 		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
 		
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
@@ -73,11 +78,11 @@ public class DrawFaceCirCommand implements Command {
 		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
-		//if (intFrame.isKeyboardOn()) {
-			//new DrawFaceCirKeyboardCommand(intFrame).execute();
-		//} else {
+		if (intFrame.isKeyboardOn()) {
+			new DrawFaceCirKeyboardCommand(intFrame).execute();
+		} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawFaceCirMouseCommand(intFrame));
-		//}
+		}
 		
 		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setAlreadyHasCS(true);
 			
@@ -85,6 +90,8 @@ public class DrawFaceCirCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure());
 	}
 
 // ****************************************************************************

@@ -59,7 +59,6 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
@@ -77,7 +76,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CrossSectionPropert
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscretizeCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawArcCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCircleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCubicCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceCirCommand;
@@ -91,6 +89,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawQuadCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllFacesCommand;
@@ -112,7 +111,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesLabelCo
  * The Internal Interface CrossSection.
  * @author Penna, Samuel & Cordeiro, Debora
  * @since 29/05/2007 
- * 
  */
 public class InternalInterfaceCrossSection extends InsaneInternalInterface implements InternalFrameListener {
 
@@ -170,7 +168,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 	private static CmdMenu drawRectangleM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private static CmdMenu drawPolygonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
-	private static CmdMenu drawCircleM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
 	private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
@@ -316,7 +313,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	//Command draw
 	private Command addCmdR = new DrawRectangleCommand(this);
 	private Command addCmdP = new DrawPolygonCommand(this);
-	private Command addCmdCircle = new DrawCircleCommand(this);
+	//private Command addCmdCircle = new DrawCircleCommand(this);
 	private Command addCmdIbeam = new DrawUniversalBeamCommand(this);
 	private Command addCmdTbeam = new DrawTBeamCommand(this);
 	private Command addCmdLbeam = new DrawLBeamCommand(this);
@@ -445,11 +442,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		drawPolygonM.removeListeners();
 		drawPolygonM.addActionListener(this);
 		
-		menuDraw.add(drawCircleM);
-		drawCircleM.setCommand(addCmdCircle);
-		drawCircleM.setText(bundle.getString("textDrawCircleM"));
-		drawCircleM.removeListeners();
-		drawCircleM.addActionListener(this);
+//		menuDraw.add(drawCircleM);
+//		drawCircleM.setCommand(addCmdCircle);
+//		drawCircleM.setText(bundle.getString("textDrawCircleM"));
+//		drawCircleM.removeListeners();
+//		drawCircleM.addActionListener(this);
 		
 		menuDraw.add(drawUniversalBeamM);
 		drawUniversalBeamM.setCommand(addCmdIbeam);
@@ -879,12 +876,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		drawPolygonCommand.removeListeners();
 		drawPolygonCommand.addActionListener(this);
 
-		drawToolBar.add(drawCircleCommand);
-		setDimensionButtons(drawCircleCommand);
-		drawCircleCommand.setToolTipText("Draws Circle");
-		drawCircleCommand.setCommand(addCmdCircle);
-		drawCircleCommand.removeListeners();
-		drawCircleCommand.addActionListener(this);
+//		drawToolBar.add(drawCircleCommand);
+//		setDimensionButtons(drawCircleCommand);
+//		drawCircleCommand.setToolTipText("Draws Circle");
+//		drawCircleCommand.setCommand(addCmdCircle);
+//		drawCircleCommand.removeListeners();
+//		drawCircleCommand.addActionListener(this);
 
 		drawToolBar.add(drawUniversalBeamCommand);
 		setDimensionButtons(drawUniversalBeamCommand);
