@@ -50,8 +50,8 @@
     </dependencies>
   
   <!-- More Project Information -->
-  <name>Draw</name>
-  <description>Insane Draw</description>
+  <name>DrawJOGL</name>
+  <description>Insane Draw JOGL</description>
   <url>http://www.dees.ufmg.br/insane</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>

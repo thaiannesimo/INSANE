@@ -1,8 +1,8 @@
-Projeto br.ufmg.dees.insane.ui.web   last revision: 10/06/07
+Project br.ufmg.dees.insane.ui.web   last revision: 10/06/07
 ============================================================
 This Eclipse Client project, builds an insane WebApplication which runs via INTERNET
 
-Tecnologies
+Technologies
 ==============
 This webApplication uses TAPESTRY for dynamic web content and The Insane Web Service
 to solve Insane Models via Internet
@@ -13,4 +13,4 @@ This project uses the Tapestry jars and the Axis2/Axiom (the same used by webser
 
 
 Luciana Camara
-Insave Developer
+Insane Developer
