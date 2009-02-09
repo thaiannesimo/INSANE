@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The geometric model for the T Cross Section. 
- * @author Débora Cordeiro
+ * @author Debora Cordeiro
  * @since 2008
  */
 public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
@@ -85,16 +85,6 @@ public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		IPoint3d p5 = new IPoint3d(-fLen / 2, (wLen / 2) + fThic - fThic / 2, 0);
 		IPoint3d p6 = new IPoint3d(-fLen / 2, wLen / 2 - fThic / 2, 0);
 		IPoint3d p7 = new IPoint3d(-wThic / 2, wLen / 2 - fThic / 2, 0);
-
-//		// Adds points to list
-//		this.getPointList().add(p0);
-//		this.getPointList().add(p1);
-//		this.getPointList().add(p2);
-//		this.getPointList().add(p3);
-//		this.getPointList().add(p4);
-//		this.getPointList().add(p5);
-//		this.getPointList().add(p6);
-//		this.getPointList().add(p7);
 		
 		EulerOperatorMV mv = new EulerOperatorMV(this.getDataStructure());
 		mv.addVertex(p0);
@@ -106,8 +96,8 @@ public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		mv.addVertex(p6);
 		mv.addVertex(p7);
 
-		this.createEdges(this.getDataStructure());
-		this.createsFace(this.getDataStructure());
+		this.createEdges();
+		this.createsFace();
 
 	}
 

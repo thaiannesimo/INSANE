@@ -38,13 +38,15 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author deboracordeiro
+ * The controller for the {@link InternalInterfaceDiscreteCrossSection} .
+ * @author debora cordeiro
  * @since 2008
  *
  */
@@ -59,8 +61,12 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	private MaterialPointComposer materialPointComposer;
 	
 	
-	GLAutoDrawable drawable;
-
+	private GLAutoDrawable drawable;
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param vs the {@link DiscreteCrossSectionView}
+   	 */ 
 	public DiscreteCrossSectionController(DiscreteCrossSectionView vs) {
 		this.view = vs;
 

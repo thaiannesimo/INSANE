@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexKeyboardCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexMouseCommand;

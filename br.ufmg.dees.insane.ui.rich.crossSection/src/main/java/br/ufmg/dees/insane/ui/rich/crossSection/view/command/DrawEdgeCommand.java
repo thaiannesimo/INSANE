@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 /**
  * A command to add edges.
- * @author Vilela, Carlos Henrique Belém
- * @since 18 dez 2008
+ * @author Vilela, Carlos Henrique Belém & Cordeiro, Débora 
+ * @since  2009
  */
 public class DrawEdgeCommand implements Command {
 

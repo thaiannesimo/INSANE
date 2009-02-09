@@ -60,8 +60,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 
 /**
- * This dialog allows the user to choose different materials for each material
- * point by giving it's label.
+ * This dialog allows the user to choose different materials for each face by giving it's label.
  * @author Débora Cordeiro
  * @since 2008
  */

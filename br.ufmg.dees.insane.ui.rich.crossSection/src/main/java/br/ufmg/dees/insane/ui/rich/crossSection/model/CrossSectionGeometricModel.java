@@ -63,17 +63,23 @@ public abstract class CrossSectionGeometricModel {
 		this.dataStructure = dataStructure;
 	}
 	
-	
-	public void createEdges(HalfEdgeDataStructure dataStructure){
+	/**
+	 * This method creates edges connecting all vertices.
+	 */
+	public void createEdges() {
 	//Creates the edges.
-		EulerOperatorME me = new EulerOperatorME(this.getDataStructure());
-		for (int i = 0; i < (dataStructure.getPlanarSubdivision().getMaxNumOfVertices() - 1); i++) {
+		EulerOperatorME me = new EulerOperatorME(dataStructure);
+		for (int i = 0; i < (dataStructure.getPlanarSubdivision().getVertexList().size() - 1); i++) {
 			me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().get(i), dataStructure.getPlanarSubdivision().getVertexList().get(i + 1));
 		}
 		me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getFirst());	
 	}  
 	
-	public void createsFace(HalfEdgeDataStructure dataStructure){
+	/**
+	 * This method creates a face with all edges of the list.
+	 */
+	public void createsFace() {
+	
 	//Creates an ArrayList from the linkedList;
 		ArrayList<Edge> edgesList = new ArrayList<Edge>();
 		
@@ -87,6 +93,8 @@ public abstract class CrossSectionGeometricModel {
 		EulerOperatorMF mf = new EulerOperatorMF(this.getDataStructure());
 		mf.addFace(dataStructure.getHalfEdgesToFace(edgesList));	
 	}
+	
+	
 	
 	public ArrayList<IPoint3d> getPointsList(){
 		

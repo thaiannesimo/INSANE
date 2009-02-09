@@ -83,14 +83,6 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		IPoint3d p4 = new IPoint3d(-(fLen / 2) + wThic, -wLen / 2 + fThic / 2, 0);
 		IPoint3d p5 = new IPoint3d(-(fLen / 2) + wThic, wLen / 2 + fThic / 2, 0);
 
-//		//Adds points to list
-//		this.getPointList().add(p0);
-//		this.getPointList().add(p1);
-//		this.getPointList().add(p2);
-//		this.getPointList().add(p3);
-//		this.getPointList().add(p4);
-//		this.getPointList().add(p5);
-		
 		EulerOperatorMV mv = new EulerOperatorMV(this.getDataStructure());
 		mv.addVertex(p0);
 		mv.addVertex(p1);
@@ -99,8 +91,8 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		mv.addVertex(p4);
 		mv.addVertex(p5);
 				
-		this.createEdges(this.getDataStructure());
-		this.createsFace(this.getDataStructure());
+		this.createEdges();
+		this.createsFace();
 
 	}
 	

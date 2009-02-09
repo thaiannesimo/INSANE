@@ -72,12 +72,6 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 		IPoint3d p1 = new IPoint3d(b / 2, -h / 2, 0);
 		IPoint3d p2 = new IPoint3d(b / 2, h / 2, 0);
 		IPoint3d p3 = new IPoint3d(-b / 2, h / 2, 0);
-	
-//		//Adds points to list
-//		this.getPointList().add(p0);
-//		this.getPointList().add(p1);
-//		this.getPointList().add(p2);
-//		this.getPointList().add(p3);
 				
 		EulerOperatorMV mv = new EulerOperatorMV(this.getDataStructure());
 		mv.addVertex(p0);
@@ -85,8 +79,8 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 		mv.addVertex(p2);
 		mv.addVertex(p3);
 
-		this.createEdges(this.getDataStructure());
-		this.createsFace(this.getDataStructure());
+		this.createEdges();
+		this.createsFace();
 	}
 	
 	/**

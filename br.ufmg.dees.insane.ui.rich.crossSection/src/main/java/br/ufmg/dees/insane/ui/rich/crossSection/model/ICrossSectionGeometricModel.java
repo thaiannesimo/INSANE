@@ -121,8 +121,8 @@ public class ICrossSectionGeometricModel extends CrossSectionGeometricModel {
 		mv.addVertex(p10);
 		mv.addVertex(p11);
 
-		this.createEdges(this.getDataStructure());
-		this.createsFace(this.getDataStructure());
+		this.createEdges();
+		this.createsFace();
 		
 				
 	}

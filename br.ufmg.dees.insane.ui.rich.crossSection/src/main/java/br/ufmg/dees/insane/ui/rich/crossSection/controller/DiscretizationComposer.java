@@ -32,14 +32,12 @@ import java.util.ArrayList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
-import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
@@ -51,6 +49,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import com.sun.opengl.util.GLUT;
 
 	/**
+	 * This is the discretization composer.
 	 * @author deboracordeiro
 	 * @since 2008	 
 	 */
@@ -60,7 +59,6 @@ public class DiscretizationComposer implements Composable {
 	private ArrayList<FaceDraw> faceList;
 	private ArrayList<LineDraw> lineList;
 	private DiscretizationVisualizable discretizationVisualizable;
-	//private FaceVisualizable visualizable;
 	private DiscreteCrossSectionModel discreteCrossSection;
 	private DrawingAreaJOGL da;
 	private IViewJOGL view;
@@ -73,12 +71,12 @@ public class DiscretizationComposer implements Composable {
 	 */
 	public DiscretizationComposer(IViewJOGL view, DiscreteCrossSectionModel discreteCrossSection) {
 		this.discretizationVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getDiscretizationVisualizable();
-		//this.visualizable = ((ViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
 		this.discreteCrossSection = discreteCrossSection;
 		this.view = view;
 		this.da = view.getDrawingAreaJOGL();
 	}
-
+	
+	/** {@inheritDoc} */
 	public void compose() {
 		HalfEdgeDataStructure dataStructure = discreteCrossSection.getDiscreteDataStructure();
 		faceList = new ArrayList<FaceDraw>();
@@ -95,7 +93,7 @@ public class DiscretizationComposer implements Composable {
 			lineList.add(lD);
 		}
 	}
-
+	/** {@inheritDoc} */
 	public boolean contains(IPoint3d p3d) {
 		// TODO Auto-generated method stub
 		return false;

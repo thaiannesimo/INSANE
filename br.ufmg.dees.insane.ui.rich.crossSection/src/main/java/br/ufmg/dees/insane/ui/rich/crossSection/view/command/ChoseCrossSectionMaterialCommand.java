@@ -34,12 +34,17 @@ public class ChoseCrossSectionMaterialCommand implements Command{
 	private InternalInterfaceDiscreteCrossSection parent;
 	
 	/**
+	 * The constructor.
 	 * @param parent
 	 */
 	public ChoseCrossSectionMaterialCommand(InternalInterfaceDiscreteCrossSection parent) {
 		this.parent = parent;
 	}
 	
+	/**
+	 * The execute method.<br>
+	 * Initializes the {@link ChooseCrossSectionMaterialDialog}.
+	 */
 	public void execute() {
 
 		ChooseCrossSectionMaterialDialog dlg = new ChooseCrossSectionMaterialDialog(parent, false);

@@ -52,22 +52,6 @@ public class DiscreteCrossSectionPropertiesCommand implements Command {
 		DiscreteCrossSectionPropertiesDialog dlg = new DiscreteCrossSectionPropertiesDialog(parent, false);
 		dlg.setVisible(true);
 		
-//		DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel(); 
-//		Degeneration dg = model.getDg();
-//		DomainDiscretizedGeometricProperties domainDiscretizedGeoProp  = new DomainDiscretizedGeometricProperties(dg.getGeometricPoints());
-//
-//		double a = domainDiscretizedGeoProp.getArea();
-//		double iz = domainDiscretizedGeoProp.getInertiaZ();
-//		double iy = domainDiscretizedGeoProp.getInertiaY();
-//		double ix = domainDiscretizedGeoProp.getInertiaX();
-//		double fy = domainDiscretizedGeoProp.getFormFactorY();
-//		double fz = domainDiscretizedGeoProp.getFormFactorZ();
-//		
-//		JOptionPane.showMessageDialog(null, 
-//				"Area:" + "\t" + a +  "\n" + "Iz:" + "\t" + iz + "\n" + "Iy:"
-//				+ "\t" + iy + "\n" + "Ix:" + "\t" +  ix + "\n" + "fy:" + "\t" +  fy + "\n" + "fz:" + "\t" +  fz + "\n" , "Cross Section Properties",JOptionPane.INFORMATION_MESSAGE);
-//		
-		
 	}
 	
 	/**

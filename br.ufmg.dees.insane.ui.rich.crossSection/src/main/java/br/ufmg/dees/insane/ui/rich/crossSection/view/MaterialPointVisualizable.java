@@ -30,14 +30,12 @@ import java.awt.Color;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
 public class MaterialPointVisualizable implements Visualizable {
-	
-	private Color colorPoint = new Color(0, 0, 0);
-	
-	private boolean isOn = false;
-	
-	private boolean selectable = true;
 
-	
+	private Color colorPoint = new Color(0, 0, 0);
+
+	private boolean isOn = false;
+
+	private boolean selectable = true;
 
 	public MaterialPointVisualizable() {
 
@@ -123,7 +121,6 @@ public class MaterialPointVisualizable implements Visualizable {
 		// TODO Auto-generated method stub
 
 	}
-
 
 	/**
 	 * @return the colorPoint

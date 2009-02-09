@@ -85,21 +85,7 @@ public class CrossSectionComposer implements Composable {
 		polyList = new ArrayList<CrossSectionDraw>();
 		LinkedList<Vertex> verticesList = crossSection.getDataStructure().getVerticesList();
 		
-//		if (crossSection instanceof CircularCrossSectionGeometricModel) {
-//			
-//			CrossSectionDraw pD = new PolygonDraw(crossSection.getAuxPointsList(), crossSection);
-//			pD.setView(view);
-//			polyList.add(pD);
-//			
-//		}
-		
-		if (crossSection instanceof RectangularCrossSectionGeometricModel) {
-			CrossSectionDraw pD = new PolygonDraw(verticesList, crossSection);
-			pD.setView(view);
-			polyList.add(pD);
-			
-		}
-		
+				
 		if (crossSection instanceof ICrossSectionGeometricModel) {
 			CrossSectionDraw pD = new IDraw(verticesList, crossSection);
 			pD.setView(view);
