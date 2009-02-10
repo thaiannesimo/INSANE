@@ -174,13 +174,13 @@ public class DrawFaceRecMouseCommand implements Command {
 		
 		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY()); 
 		opMV.addVertex(p1);
-		vList.add(dataStructure.getVerticesList().getLast());
+		vList.add(dataStructure.getVertex(p1));
 		
 		vList.add(dataStructure.getVertex(v2.getCoords()));
 		
 		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY()); 
 		opMV.addVertex(p2);
-		vList.add(dataStructure.getVerticesList().getLast());
+		vList.add(dataStructure.getVertex(p2));
 		
 		// creates the edges and the rectangular face
 		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
