@@ -145,7 +145,7 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Draw Rectangle");
+		this.setTitle("Draw Rectangular Face");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 

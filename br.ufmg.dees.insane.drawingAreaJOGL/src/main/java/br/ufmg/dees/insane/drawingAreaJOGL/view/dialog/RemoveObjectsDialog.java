@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog;
+package br.ufmg.dees.insane.drawingAreaJOGL.view.dialog;
 
 import java.awt.Dimension;
 import java.awt.Font;
@@ -42,6 +42,8 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -51,13 +53,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
 /**
- * A dialog to list the number of vertices, edges and faces in the planar subdivision. <br>
- * @author Vilela, Carlos Henrique Belém
+ * A dialog to remove vertices, edges, and faces. <br>
+ * @author Vilela, Carlos Henrique Belem
  * @since 05 nov 2008
  */
 public class RemoveObjectsDialog extends JDialog implements ActionListener {
@@ -89,9 +88,9 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 	private Edge edge;
 	private Face face;
 
-	private InternalInterfaceGeoJOGL intFrame;
+	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-	private GeoJOGLPrepController controller;
+	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
 
@@ -100,12 +99,12 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public RemoveObjectsDialog(InternalInterfaceGeoJOGL parent, boolean modal) {
+	public RemoveObjectsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = (DrawingAreaJOGL) ((GeoJOGLView) (IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = (DrawingAreaJOGL) ((IViewJOGL) (IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
@@ -178,12 +177,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
 					
 					controller.setDataStructure(dataStructure);
-					controller.getFacesComposer().setDataStructure(dataStructure);
-					controller.getEdgesComposer().setDataStructure(dataStructure);
-					controller.getVertexComposer().setDataStructure(dataStructure);
-					controller.getFacesComposer().compose();
-					controller.getEdgesComposer().compose();
-					controller.getVertexComposer().compose();
 					da.recompose();
 				}
 				
@@ -240,12 +233,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
 					
 					controller.setDataStructure(dataStructure);
-					controller.getFacesComposer().setDataStructure(dataStructure);
-					controller.getEdgesComposer().setDataStructure(dataStructure);
-					controller.getVertexComposer().setDataStructure(dataStructure);
-					controller.getFacesComposer().compose();
-					controller.getEdgesComposer().compose();
-					controller.getVertexComposer().compose();
 					da.recompose();
 				}
 				
@@ -302,12 +289,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
 					
 					controller.setDataStructure(dataStructure);
-					controller.getFacesComposer().setDataStructure(dataStructure);
-					controller.getEdgesComposer().setDataStructure(dataStructure);
-					controller.getVertexComposer().setDataStructure(dataStructure);
-					controller.getFacesComposer().compose();
-					controller.getEdgesComposer().compose();
-					controller.getVertexComposer().compose();
 					da.recompose();
 				}
 				

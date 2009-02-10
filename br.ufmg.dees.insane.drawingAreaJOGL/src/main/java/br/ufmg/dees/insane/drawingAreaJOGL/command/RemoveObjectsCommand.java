@@ -23,27 +23,26 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * A command to add vertices.
- * @author Vilela, Carlos Henrique Belém
- * @since 17 dez 2008
+ * A command to remove objects.
+ * @author Vilela, Carlos Henrique Belem
+ * @since 19 jan 2009
  */
-public class DrawVertexCommand implements Command {
+public class RemoveObjectsCommand implements Command {
 
-	private InternalInterfaceGeoJOGL	intFrame;
+	private InternalInterface	intFrame;
 
 // *****************************************************************************
 
 	/** This constructor default. */
-	public DrawVertexCommand() {
+	public RemoveObjectsCommand() {
 	}
 
 	/**
@@ -51,7 +50,7 @@ public class DrawVertexCommand implements Command {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public DrawVertexCommand(InternalInterfaceGeoJOGL parent) {
+	public RemoveObjectsCommand(InternalInterface parent) {
 		this.intFrame = parent;
 	}
 
@@ -59,21 +58,20 @@ public class DrawVertexCommand implements Command {
 
 	/**
 	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			new DrawVertexKeyboardCommand(intFrame).execute();
+			new RemoveObjectsKeyboardCommand(intFrame).execute();
 		} else {
-			((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawVertexMouseCommand(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new RemoveObjectsMouseCommand(intFrame));
 		}
 
-		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setCursor();
-		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
-		((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
 	}
 
 // ****************************************************************************

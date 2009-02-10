@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to make polygonal holes using the mouse.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
 public class MakePolygonalHoleMouseCommand implements Command {
@@ -68,6 +68,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		vList = new LinkedList<Vertex>();
 	}
 
 	/**
@@ -79,9 +80,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		clicks++;
 
 		countClicks();
-		
-		da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
-		
+
 	}
 
 	/**
@@ -130,7 +129,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 
 		if (clicks % 2 == 0) {
 			if (clicks == 2) {
-				vList = new LinkedList<Vertex>();
+				
 				controller.deSelectAll();
 				da.repaint();
 				point = da.getWorldPoint();
@@ -156,6 +155,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 				getVertex();
 				vList.add(dataStructure.getVertex(point));
 				dataStructure.getVertex(point).setCtrlVertex(false);
+				da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
 				
 //				start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
 //				end = dataStructure.getVertex(point);

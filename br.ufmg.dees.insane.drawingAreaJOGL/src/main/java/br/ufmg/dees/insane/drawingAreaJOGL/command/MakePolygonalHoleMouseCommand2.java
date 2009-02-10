@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A command to make polygonal holes using the mouse.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
 public class MakePolygonalHoleMouseCommand2 implements Command {
@@ -79,14 +79,14 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
 	 */
 	private void makeHole() {
 		// kills the internal face and creates the hole on the original face
-		EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
-		opKFME.makeHoleByVertices(faceOriginal, vList);
+		EulerOperatorKFMH opKFMH = new EulerOperatorKFMH(dataStructure);
+		opKFMH.makeHoleByVertices(faceOriginal, vList);
 		
-		if (opKFME.getMessage() == null) {
+		if (opKFMH.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opKFME.getMessage(), "Ooops...", 2);
 		}
 		
 		controller.deSelectAll();

@@ -104,7 +104,7 @@ public class EulerOperatorKFMH {
 			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 			opMF.addFaceByVertices(vList);
 			dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getMaxNumOfFaces() - 1);
-			faceHole = dataStructure.getFacesList().getLast();
+			this.faceHole = dataStructure.getFacesList().getLast();
 			
 			this.makeHole(faceOriginal, this.faceHole);
 			

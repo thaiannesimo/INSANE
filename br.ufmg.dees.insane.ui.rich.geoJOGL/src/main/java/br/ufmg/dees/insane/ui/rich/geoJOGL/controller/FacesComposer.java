@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * This class composes a face.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 17 out 2008
  */
 public class FacesComposer implements Composable {
@@ -103,7 +103,7 @@ public class FacesComposer implements Composable {
 				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
 				
 				// the main faces
-				heList = (LinkedList<HalfEdge>) loopList.get(1).getHalfEdgeList();
+				heList = (LinkedList<HalfEdge>) loopList.get(0).getHalfEdgeList();
 				makeVerticesList(vList, heList);
 				FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 				facesList.add(fD);
@@ -116,7 +116,7 @@ public class FacesComposer implements Composable {
 				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
 				
 				// the holes
-				for (int ii = 2; ii < loopList.size(); ii++) {
+				for (int ii = 1; ii < loopList.size(); ii++) {
 					vList = new LinkedList<Vertex>();
 					heList = (LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList();
 					makeVerticesList(vList, heList);
@@ -184,10 +184,11 @@ public class FacesComposer implements Composable {
 		tessellCallBack tessCallback = new tessellCallBack(gl, glu);
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesList.size());
-		GLUtessellator tobj = glu.gluNewTess();
+		GLUtessellator tobj;
 
 		
 		for (int i = 0; i < facesList.size(); i++) {
+			tobj = glu.gluNewTess();
 			FaceDraw fD = facesList.get(i);
 			Face f = (Face) fD.getRepresents();
 			
@@ -210,7 +211,7 @@ public class FacesComposer implements Composable {
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+//			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
 //			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
 			
 			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
@@ -231,7 +232,7 @@ public class FacesComposer implements Composable {
 			// the holes
 			for (int z = 0; z < holesList.size(); z++) {
 				// verify if hole belongs to this face
-				if (((Face) holesList.get(z).getRepresents()).getId() == f.getId()) {
+				if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
 					FaceDraw hD = holesList.get(z);
 					//LinkedList<Vertex> holeVList = dataStructure.getVerticesFace(f);
 					LinkedList<Vertex> holeVList = hD.getVerticesList();
@@ -260,15 +261,12 @@ public class FacesComposer implements Composable {
 			
 			fD.getColor().getRGBColorComponents(colorsB);
 			
+			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+			gl.glCallList(startList + i);
+			gl.glFlush();
+			
 		}
 		
-		gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-		gl.glCallList(startList);
-		for (int j = 0; j < (facesList.size() + holesList.size()); j++) {
-			gl.glCallList(startList + j);
-		}
-		gl.glFlush();
-			
 //		// draw the holes
 //		for (int i = 0; i < holesList.size(); i++) {
 //			FaceDraw hD = holesList.get(i);
@@ -408,30 +406,52 @@ public class FacesComposer implements Composable {
 	class tessellCallBack implements GLUtessellatorCallback {
 		private GL gl;
 		private GLU glu;
-
+		
+		/**
+		 * 
+		 * @param gl gl
+		 * @param glu glu
+		 */
 		public tessellCallBack(GL gl, GLU glu) {
 			this.gl = gl;
 			this.glu = glu;
 		}
-
+		
+		/**
+		 * 
+		 * @param type type
+		 */
 		public void begin(int type) {
 			gl.glBegin(type);
 		}
-
+		
+		/**
+		 * 
+		 */
 		public void end() {
 			gl.glEnd();
 		}
 
+		/**
+		 * 
+		 * @param vertexData vertexData
+		 */
 		public void vertex(Object vertexData) {
 			double[] pointer;
 			if (vertexData instanceof double[]) {
 				pointer = (double[]) vertexData;
 				if (pointer.length == 6)
 					gl.glColor3dv(pointer, 3);
-				gl.glVertex3dv(pointer, 0);
+					gl.glVertex3dv(pointer, 0);
+			
 			}
 		}
 
+		/**
+		 * 
+		 * @param vertexData vertexData
+		 * @param polygonData polygonData
+		 */
 		public void vertexData(Object vertexData, Object polygonData) {
 
 		}
@@ -441,6 +461,10 @@ public class FacesComposer implements Composable {
 		 * coordinate location is trivial to calculate, but weight[4] may be
 		 * used to average color, normal, or texture coordinate data. In this
 		 * program, color is weighted.
+		 * @param coords coords
+		 * @param data Object[] data
+		 * @param weight weight
+		 * @param outData Object[] outData
 		 */
 		public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
 			double[] vertex = new double[6];
@@ -449,16 +473,27 @@ public class FacesComposer implements Composable {
 			vertex[0] = coords[0];
 			vertex[1] = coords[1];
 			vertex[2] = coords[2];
-			for (i = 3; i < 6/* 7OutOfBounds from C! */; i++)
+			for (i = 3; i < 6/* 7OutOfBounds from C! */; i++) {
 				vertex[i] = weight[0] //
-						* ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
-			outData[0] = vertex;
+									* ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+						outData[0] = vertex;
+			}
 		}
 
+		/**
+		 * @param coords coords
+		 * @param data Object[] data
+		 * @param weight weight
+		 * @param outData Object[] outData
+		 * @param polygonData the polygonData
+		 */
 		public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
 
 		}
 
+		/**
+		 * @param errnum the number of the error
+		 */
 		public void error(int errnum) {
 //			String estring;
 //
@@ -467,23 +502,44 @@ public class FacesComposer implements Composable {
 //			System.exit(0);
 		}
 
+		/**
+		 * @param type type
+		 * @param polygonData polygonData
+		 */
 		public void beginData(int type, Object polygonData) {
 
 		}
 
+		/**
+		 * @param polygonData polygonData
+		 */
 		public void endData(Object polygonData) {
 		}
 
+		/**
+		 * @param boundaryEdge the boundary edge
+		 */
 		public void edgeFlag(boolean boundaryEdge) {
 		}
 
+		/**
+		 * @param boundaryEdge the boundary edge
+		 * @param polygonData polygonData
+		 */
 		public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
 		}
 
+		/**
+		 * @param errnum the number of the error
+ 		 * @param polygonData polygonData
+		 */
 		public void errorData(int errnum, Object polygonData) {
 		}
-	}// tessellCallBack
+	} // tessellCallBack
 
+	/**
+	 * Remove all.
+	 */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 		

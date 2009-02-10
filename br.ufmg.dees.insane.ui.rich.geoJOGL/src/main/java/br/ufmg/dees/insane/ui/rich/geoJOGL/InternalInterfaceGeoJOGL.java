@@ -76,6 +76,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
@@ -86,7 +87,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.RemoveObjectsKeyboardCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllFacesCommand;
@@ -98,7 +98,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ShowIDsCommand;
 
 /**
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 17 out 2008
  */
 public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
@@ -163,7 +163,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdMirror;				//= new MirrorCommand(this);
 	private Command				cmdRotate;				//= new RotateCommand(this);
 	private Command				cmdScale;				//= new ScaleCommand(this);
-	private Command 			cmdDelete 				= new RemoveObjectsKeyboardCommand(this);
+	private Command 			cmdDelete 				= new RemoveObjectsCommand(this);
 	private Command				cmdDistance;			//= new SetDistanceCommand(this);
 	private Command				cmdOffset;				//= new OffSetCommand(this);
 	private Command				cmdMoveEdge;			//= new MoveFramesCommand(this);

@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to make rectangular holes using the mouse.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 21 jan 2009
  */
 public class MakeRectangularHoleMouseCommand implements Command {
@@ -192,13 +192,13 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		
 		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY()); 
 		opMV.addVertex(p1);
-		vList.add(dataStructure.getVerticesList().getLast());
+		vList.add(dataStructure.getVertex(p1));
 		
 		vList.add(dataStructure.getVertex(v2.getCoords()));
 		
 		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY()); 
 		opMV.addVertex(p2);
-		vList.add(dataStructure.getVerticesList().getLast());
+		vList.add(dataStructure.getVertex(p2));
 		
 		// creates the edges and the rectangular face
 		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);

@@ -24,36 +24,36 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.DrawRectangleDialog;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.RemoveObjectsDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo.
- * 
- * @author Vilela, Carlos Henrique Belém
- * @since 16 jan 2009
+ * This class is an implementation of the interface Command. It's unabled to undo or redo. 
+ *  
+ * @author Vilela, Carlos Henrique Belem
+ * @since 03 nov 2008
  */
-public class DrawRectangleKeyboardCommand implements Command {
+public class RemoveObjectsKeyboardCommand implements Command {
 
-	private InternalInterfaceGeoJOGL parent;
+	private InternalInterface parent;
 
 	/**
 	 * @param parent the parent internal interface
 	 */
-	public DrawRectangleKeyboardCommand(InternalInterfaceGeoJOGL parent) {
+	public RemoveObjectsKeyboardCommand(InternalInterface parent) {
 		this.parent = parent;
-
+	
 	}
 
 	/**
-	 * 
+	 * 	
 	 */
 	public void execute() {
-		DrawRectangleDialog deg = new DrawRectangleDialog(parent, false);
-		deg.setVisible(true);
+		RemoveObjectsDialog dlg = new RemoveObjectsDialog(parent, false);
+		dlg.setVisible(true);
 	}
 
 	/**
