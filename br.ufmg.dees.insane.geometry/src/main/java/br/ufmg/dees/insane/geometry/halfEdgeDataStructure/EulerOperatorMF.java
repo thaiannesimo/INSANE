@@ -81,7 +81,6 @@ public class EulerOperatorMF {
 			this.face = new Face((num + 1) + "", loop);
 			this.face.getLoopList().get(0).setId(this.face.getLoopList().size() + "");
 			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
-			this.dataStructure.getPlanarSubdivision().getFaceList().getLast().getLoopList().add(loop);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);	
 		} else {
