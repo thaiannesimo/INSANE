@@ -54,10 +54,10 @@ public class DrawCBeamCommand implements Command {
 	 */
 	public void execute() {
 		
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(true);
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(false);
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
+		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
 		
 		DrawCBeamDialog dlg = new DrawCBeamDialog(parent, false);
 		dlg.setVisible(true);

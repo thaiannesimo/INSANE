@@ -101,8 +101,8 @@ public class CrossSectionController extends ControllerJOGL {
 	public synchronized void init() {
 		this.clearComposers();
 
-		crossSectionComposer = new CrossSectionComposer(view, model);
-		this.getComposers().add(crossSectionComposer);
+//		crossSectionComposer = new CrossSectionComposer(view, model);
+//		this.getComposers().add(crossSectionComposer);
 		
 		facesComposer = new FacesComposerCS(view, model);
 		this.getComposers().add(facesComposer);
@@ -126,7 +126,7 @@ public class CrossSectionController extends ControllerJOGL {
 		//Setting an empty model in all composers
 		CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
 		this.setCrossSection(clearCS);
-		this.getCrossSectionComposer().setCrossSection(clearCS);
+		//this.getCrossSectionComposer().setCrossSection(clearCS);
 		this.getEdgesComposer().setCrossSection(clearCS);
 		this.getVertexComposer().setCrossSection(clearCS);
 		this.getFacesComposer().setCrossSection(clearCS);

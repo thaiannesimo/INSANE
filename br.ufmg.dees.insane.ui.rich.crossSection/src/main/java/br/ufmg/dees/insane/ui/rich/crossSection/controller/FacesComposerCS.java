@@ -29,10 +29,12 @@ package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.List;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
+import javax.media.opengl.glu.GLU;
+import javax.media.opengl.glu.GLUtessellator;
+import javax.media.opengl.glu.GLUtessellatorCallback;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -68,11 +70,14 @@ public class FacesComposerCS implements Composable {
 	private DrawingAreaJOGL 		da;
 	private CrossSectionView 		view;
 	private CrossSectionController	controller;
-	private FaceVisualizable 	visualizable;
+	private FaceVisualizable 		faceVisualizable;
 	private ArrayList<FaceDraw> 	facesList;
+	private ArrayList<FaceDraw>		holesList;
 	private LinkedList<Face> 		fList;
-	private LinkedList<Vertex> 		vList;
+	private LinkedList<Loop>		loopList;
 	private GLUT 					glut = new GLUT();
+	private GLU 					glu;
+	private int 					startList;
 	
 	/**
 	 * @param view the view
@@ -80,100 +85,52 @@ public class FacesComposerCS implements Composable {
 	 */
 	public FacesComposerCS(CrossSectionView view, CrossSectionGeometricModel crossSection) {
 		this.view = view;
-		this.visualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getFaceVisualizable();
+		this.faceVisualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getFaceVisualizable();
 		this.da = (DrawingAreaJOGL) ((CrossSectionView) this.view).getDrawingAreaJOGL();
 		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
 		
-		visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorBody());
+		faceVisualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorBody());
 	}
 	
 	/** {@inheritDoc} */
 	public void compose() {
 		if (this.crossSection.getDataStructure().getVerticesList().size() != 1) {
 			facesList = new ArrayList<FaceDraw>();
+			holesList = new ArrayList<FaceDraw>();
 			fList = this.crossSection.getDataStructure().getPlanarSubdivision().getFaceList();
-						
+			loopList = new LinkedList<Loop>();
+			LinkedList<Vertex> vList;
+			
 			for (int i = 0; i < fList.size(); i++) {
-				List<Loop> loopList = fList.get(i).getLoopList();
-				for (int ii = 0; ii < loopList.size(); ii++) {
-					
-					vList = new LinkedList<Vertex>();
-					
-					List<HalfEdge> heList = loopList.get(0).getHalfEdgeList();
-					for (int iii = 0; iii < heList.size(); iii++) {
-						
-						// defines the type of face to be composed, based on the type of edge
-						Curve shapeCurve = heList.get(iii).getEdge().getShapeCurve();
-												
-						// composes a regular face
-						if (shapeCurve == null) {
-							Vertex vertex = heList.get(iii).getVertex();
-							vList.add(vertex);
-						
-						// composes a circular face
-						} else if (shapeCurve instanceof Circle) {
-							Circle auxCurve = (Circle) shapeCurve;
-							Vertex vertex1 = new Vertex("", auxCurve.getPStart());
-							vList.add(vertex1);
-							int np = auxCurve.getAuxiliarPoints().length;
-							for (int b = 0; b < (np - 1); b++) {
-								Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
-								vList.add(vertex);
-							}
-						
-						// composes a face with an arc
-						} else if (shapeCurve instanceof Arc) {
-							Arc auxCurve = (Arc) shapeCurve;
-							Vertex vertex1 = new Vertex("", auxCurve.getStart());
-							vList.add(vertex1);
-							int np = auxCurve.getAuxiliarPoints().length;
-							for (int b = 0; b < (np - 1); b++) {
-								Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
-								vList.add(vertex);
-							}
-							Vertex vertex2 = new Vertex("", auxCurve.getEnd());
-							vList.add(vertex2);
-						
-						// composes a face with a quadratic curve
-						} else if (shapeCurve instanceof QuadraticCurve) {
-							QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
-							Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-							vList.add(vertex1);
-							auxCurve.setNParts(100);
-							int np = auxCurve.getDiscrete().length;
-							for (int b = 0; b < (np - 1); b++) {
-								Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-								vList.add(vertex);
-							}
-							Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-							vList.add(vertex2);
-							
-						// composes a face with a cubic curve
-						} else if (shapeCurve instanceof CubicCurve) {
-							CubicCurve auxCurve = (CubicCurve) shapeCurve;
-							Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-							vList.add(vertex1);
-							auxCurve.setNParts(100);
-							int np = auxCurve.getDiscrete().length;
-							for (int b = 0; b < (np - 1); b++) {
-								Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-								vList.add(vertex);
-							}
-							Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-							vList.add(vertex2);
-							
-						} // end of "if / else if"
-
-					} // end of "for iii"
-					
-				} // end of "for ii"
+				vList = new LinkedList<Vertex>();
+				LinkedList<HalfEdge> heList;
+				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
 				
+				// the main faces
+				heList = (LinkedList<HalfEdge>) loopList.get(0).getHalfEdgeList();
+				makeVerticesList(vList, heList);
 				FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 				facesList.add(fD);
 				
 			} // end of "for i"
 			
+			for (int i = 0; i < fList.size(); i++) {
+				//vList = new LinkedList<Vertex>();
+				LinkedList<HalfEdge> heList;
+				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
+				
+				// the holes
+				for (int ii = 1; ii < loopList.size(); ii++) {
+					vList = new LinkedList<Vertex>();
+					heList = (LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList();
+					makeVerticesList(vList, heList);
+					FaceDraw hD = new FaceDraw(vList, this.view, fList.get(i));
+					holesList.add(hD);
+				} // end of "for ii"
+				
+			} // end of "for i"
+						
 		} // end of "if"
 	}	
 	
@@ -191,21 +148,29 @@ public class FacesComposerCS implements Composable {
 
 	/** {@inheritDoc} */
 	public void select(Point p) {
-		if (visualizable.isSelectable()) {
+		if (faceVisualizable.isSelectable()) {
 			
 			for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw draw = facesList.get(i);
 				if (draw.contains(p)) {
 					controller.getSelectedFacesList().add((Face) draw.getRepresents());
-				} // end of "if"
-			} // end of "for"
+				} // end of "if (draw.contains(p))"
+			} // end of "for i"
+			
+			for (int i = 0; i < holesList.size(); i++) {
+				FaceDraw draw = holesList.get(i);
+					if (draw.contains(p)) {
+						controller.getSelectedFacesList().remove((Face) draw.getRepresents());
+					} // end of "if (draw.contains(p))"
+				} // end of "for i"
+			
 		da.recompose();
 		} //end of "if"
 	}
 
 	/** {@inheritDoc} */
 	public void selectAll() {
-		if (visualizable.isSelectable()) {
+		if (faceVisualizable.isSelectable()) {
 			
 			for (int i = 0; i < facesList.size(); i++) {
 				FaceDraw draw = facesList.get(i);
@@ -218,66 +183,107 @@ public class FacesComposerCS implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) { 
 		GL gl = drawable.getGL();
+		float[] colorsB = new float[3];
+		
+		glu = new GLU();
+		tessellCallBack tessCallback = new tessellCallBack(gl, glu);
+		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+		startList = gl.glGenLists(facesList.size());
+		GLUtessellator tobj = glu.gluNewTess();
 		
 		for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw fD = facesList.get(i);
 			Face f = (Face) fD.getRepresents();
 			
 			if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
-				fD.setColor(visualizable.getColorBodyList().get("colorSelection"));
-				fD.draw(gl);	
+				fD.setColor(faceVisualizable.getColorBodyList().get("colorSelection"));
+				//fD.draw(gl);	
 			} else {
-				if (f.getValue("material") != null) {
-					fD.setColor(visualizable.getColorBodyList().get(((Material) f.getValue("material")).getLabel()));
-					fD.draw(gl);
-				} else {
-					fD.setColor(visualizable.getColor());
-					fD.draw(gl);
-				}		
-			}	
-		
-			
-			fD.draw(gl);
+			if (f.getValue("material") != null) {
+				fD.setColor(faceVisualizable.getColorBodyList().get(((Material) f.getValue("material")).getLabel()));
+				//fD.draw(gl);
+			} else {
+				fD.setColor(faceVisualizable.getColor());
+				//fD.draw(gl);
+			}		
+		}	
 			
 			
-			
-
-			if (this.getVisualizable().isLabelOn()) {
-				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
-				
-				double xMax = 0;
-				double xMin = 0;
-				double yMax = 0;
-				double yMin = 0;
-				double zMax = 0;
-				double zMin = 0;
-				
-				for (int j = 0; j < size; j++) {
-					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
-					if (p3d.getX() > xMax) {
-						xMax = p3d.getX();
-					}
-					if (p3d.getX() < xMin) {
-						xMin = p3d.getX();
-					}
-					if (p3d.getY() > yMax) {
-						yMax = p3d.getY();
-					}
-					if (p3d.getY() < yMin) {
-						yMin = p3d.getY();
-					}
-					if (p3d.getZ() > zMax) {
-						zMax = p3d.getZ();
-					}
-					if (p3d.getZ() < zMin) {
-						zMin = p3d.getZ();
-					}
-				}
-				
-				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
+			//LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
+			LinkedList<Vertex> faceVList = fD.getVerticesList();
+			LinkedList<double[]> coordsList = new LinkedList<double[]>();
+			for (int j = 0; j < faceVList.size(); j++) {
+				coordsList.add(faceVList.get(j).getCoords().getCoords());	
 			}
+			
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+//			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+			
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
+			
+			gl.glNewList(startList + i, GL.GL_COMPILE);
+			gl.glShadeModel(GL.GL_FLAT);
+			
+			// start the face
+			glu.gluTessBeginPolygon(tobj, null);
+
+			// draw the outer contour
+			glu.gluTessBeginContour(tobj);
+			for (int a = 0; a < coordsList.size(); a++) {
+				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+			}
+			glu.gluTessEndContour(tobj);
+			
+			// the holes
+			for (int z = 0; z < holesList.size(); z++) {
+				// verify if hole belongs to this face
+				if (((Face) holesList.get(z).getRepresents()).getId() == f.getId()) {
+					FaceDraw hD = holesList.get(z);
+					//LinkedList<Vertex> holeVList = dataStructure.getVerticesFace(f);
+					LinkedList<Vertex> holeVList = hD.getVerticesList();
+					LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
+					for (int j = 0; j < holeVList.size(); j++) {
+						holeCoordsList.add(holeVList.get(j).getCoords().getCoords());	
+					}
+					// draw the hole
+					glu.gluTessBeginContour(tobj);
+					for (int w = 0; w < holeCoordsList.size(); w++) {
+						glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
+					}
+					glu.gluTessEndContour(tobj);
+				}
+			}
+			
+			// finish the face
+			glu.gluTessEndPolygon(tobj);
+			gl.glEndList();
+			glu.gluDeleteTess(tobj);
+						
+			fD.getColor().getRGBColorComponents(colorsB);
+			
+			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);		
+			gl.glCallList(startList + i);
+			gl.glFlush();
+			
 		}
+		
+//		gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);		
+//		//gl.glCallList(startList);
+//		for (int j = 0; j < (facesList.size() + holesList.size()); j++) {
+//			gl.glCallList(startList + j);
+//		}
+//		gl.glFlush();
+			
+//		// draw the holes
+//		for (int i = 0; i < holesList.size(); i++) {
+//			FaceDraw hD = holesList.get(i);
+//			hD.setColor(Color.BLACK);
+//			hD.draw(gl);
+//		}
+		
 	}
 
 	/** {@inheritDoc} */
@@ -299,12 +305,192 @@ public class FacesComposerCS implements Composable {
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return visualizable;
+		return faceVisualizable;
 	}
 
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable arg0) {
 		
+		
+	}
+	
+
+	/** {@inheritDoc} */
+	public void deSelectAll() {
+		controller.getSelectedFacesList().clear();
+		da.recompose();
+	}
+	
+	/**
+	 * Makes the vertices list.
+	 * @param vList the list of vertices of the loop
+	 * @param heList the list of half-edges of the loop
+	 */
+	private void makeVerticesList(LinkedList<Vertex> vList, LinkedList<HalfEdge> heList) {
+		for (int iii = 0; iii < heList.size(); iii++) {
+			
+			// defines the type of face to be composed, based on the type of edge
+			Curve shapeCurve = heList.get(iii).getEdge().getShapeCurve();
+									
+			// composes a regular face
+			if (shapeCurve == null) {
+				Vertex vertex = heList.get(iii).getVertex();
+				vList.add(vertex);
+			
+			// composes a circular face
+			} else if (shapeCurve instanceof Circle) {
+				Circle auxCurve = (Circle) shapeCurve;
+				Vertex vertex1 = new Vertex("", auxCurve.getPStart());
+				vList.add(vertex1);
+				int np = auxCurve.getAuxiliarPoints().length;
+				for (int b = 0; b < (np - 1); b++) {
+					Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
+					vList.add(vertex);
+				}
+				Vertex vertex2 = new Vertex("", auxCurve.getPStart());
+				vList.add(vertex2);
+			
+			// composes a face with an arc
+			} else if (shapeCurve instanceof Arc) {
+				Arc auxCurve = (Arc) shapeCurve;
+				Vertex vertex1 = new Vertex("", auxCurve.getStart());
+				vList.add(vertex1);
+				int np = auxCurve.getAuxiliarPoints().length;
+				for (int b = 0; b < (np - 1); b++) {
+					Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
+					vList.add(vertex);
+				}
+				Vertex vertex2 = new Vertex("", auxCurve.getEnd());
+				vList.add(vertex2);
+			
+			// composes a face with a quadratic curve
+			} else if (shapeCurve instanceof QuadraticCurve) {
+				QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
+				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
+				vList.add(vertex1);
+				auxCurve.setNParts(100);
+				int np = auxCurve.getDiscrete().length;
+				for (int b = 0; b < (np - 1); b++) {
+					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+					vList.add(vertex);
+				}
+				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+				vList.add(vertex2);
+				
+			// composes a face with a cubic curve
+			} else if (shapeCurve instanceof CubicCurve) {
+				CubicCurve auxCurve = (CubicCurve) shapeCurve;
+				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
+				vList.add(vertex1);
+				auxCurve.setNParts(100);
+				int np = auxCurve.getDiscrete().length;
+				for (int b = 0; b < (np - 1); b++) {
+					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+					vList.add(vertex);
+				}
+				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+				vList.add(vertex2);
+				
+			} // end of "if / else if"
+		
+		} // end of "for iii"
+	}
+	
+	/**
+	 * Tessellator callback implemenation with all the callback routines. You
+	 * could use GLUtesselatorCallBackAdapter instead. But
+	 */
+	class tessellCallBack implements GLUtessellatorCallback {
+		private GL gl;
+		private GLU glu;
+
+		public tessellCallBack(GL gl, GLU glu) {
+			this.gl = gl;
+			this.glu = glu;
+		}
+
+		public void begin(int type) {
+			gl.glBegin(type);
+		}
+
+		public void end() {
+			gl.glEnd();
+		}
+
+		public void vertex(Object vertexData) {
+			double[] pointer;
+			if (vertexData instanceof double[]) {
+				pointer = (double[]) vertexData;
+				if (pointer.length == 6)
+					gl.glColor3dv(pointer, 3);
+				gl.glVertex3dv(pointer, 0);
+			}
+		}
+
+		public void vertexData(Object vertexData, Object polygonData) {
+
+		}
+
+		/**
+		 * CombineCallback is used to create a new vertex when edges intersect.
+		 * coordinate location is trivial to calculate, but weight[4] may be
+		 * used to average color, normal, or texture coordinate data. In this
+		 * program, color is weighted.
+		 */
+		public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
+			double[] vertex = new double[6];
+			int i;
+
+			vertex[0] = coords[0];
+			vertex[1] = coords[1];
+			vertex[2] = coords[2];
+			for (i = 3; i < 6/* 7OutOfBounds from C! */; i++)
+				vertex[i] = weight[0] //
+						* ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+			outData[0] = vertex;
+		}
+
+		public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
+
+		}
+
+		public void error(int errnum) {
+//			String estring;
+//
+//			estring = glu.gluErrorString(errnum);
+//			System.err.println("Tessellation Error: " + estring);
+//			System.exit(0);
+		}
+
+		public void beginData(int type, Object polygonData) {
+
+		}
+
+		public void endData(Object polygonData) {
+		}
+
+		public void edgeFlag(boolean boundaryEdge) {
+		}
+
+		public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
+		}
+
+		public void errorData(int errnum, Object polygonData) {
+		}
+	}// tessellCallBack
+
+	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		// TODO Auto-generated method stub
 		
 	}
 
@@ -322,32 +508,72 @@ public class FacesComposerCS implements Composable {
 		this.crossSection = crossSection;
 	}
 
-	/** {@inheritDoc} */
-	public void deSelectAll() {
-		controller.getSelectedFacesList().clear();
-		da.recompose();
-	}
-
-	public void removeAll() {
-		facesList = new ArrayList<FaceDraw>();
-		
-	}
-	
-	/**
-	 * Sets the crossSection's data structure.
-	 * @param dataStructure the {@link HalfEdgeDataStructure}
-	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		this.crossSection.setDataStructure(dataStructure);
-		
-	}
-	
-	/**
-	 * Gets the crossSection's data structure.
-	 * @return this.crossSection.getDataStructure()
-	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return this.crossSection.getDataStructure();
-	}
-
 }
+	
+							
+	
+//	/** {@inheritDoc} */
+//	public void display(GLAutoDrawable drawable) { 
+//		GL gl = drawable.getGL();
+//		
+//		for (int i = 0; i < facesList.size(); i++) {
+//			FaceDraw fD = facesList.get(i);
+//			Face f = (Face) fD.getRepresents();
+//			
+//			if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
+//				fD.setColor(visualizable.getColorBodyList().get("colorSelection"));
+//				fD.draw(gl);	
+//			} else {
+//				if (f.getValue("material") != null) {
+//					fD.setColor(visualizable.getColorBodyList().get(((Material) f.getValue("material")).getLabel()));
+//					fD.draw(gl);
+//				} else {
+//					fD.setColor(visualizable.getColor());
+//					fD.draw(gl);
+//				}		
+//			}	
+//		
+//			
+//			fD.draw(gl);
+//			
+//			
+//			
+//
+//			if (this.getVisualizable().isLabelOn()) {
+//				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
+//				
+//				double xMax = 0;
+//				double xMin = 0;
+//				double yMax = 0;
+//				double yMin = 0;
+//				double zMax = 0;
+//				double zMin = 0;
+//				
+//				for (int j = 0; j < size; j++) {
+//					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
+//					if (p3d.getX() > xMax) {
+//						xMax = p3d.getX();
+//					}
+//					if (p3d.getX() < xMin) {
+//						xMin = p3d.getX();
+//					}
+//					if (p3d.getY() > yMax) {
+//						yMax = p3d.getY();
+//					}
+//					if (p3d.getY() < yMin) {
+//						yMin = p3d.getY();
+//					}
+//					if (p3d.getZ() > zMax) {
+//						zMax = p3d.getZ();
+//					}
+//					if (p3d.getZ() < zMin) {
+//						zMin = p3d.getZ();
+//					}
+//				}
+//				
+//				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
+//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
+//			}
+//		}
+//	}
+

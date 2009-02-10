@@ -218,6 +218,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 					ArrayList<GeneralPath> gPs = new ArrayList<GeneralPath>();
 					
 					//a general path for each loop
+					System.out.println("loopList.size = " + f.getLoopList().size());
 					for (int m = 0; m < f.getLoopList().size(); m++) {
 						GeneralPath gp = new GeneralPath();
 						gp.moveTo(map.get(m).get(0).getX(), map.get(m).get(0).getY());
@@ -246,14 +247,14 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 								if (gPs.get(0).contains(p.getX(), p.getY())) {
 									control = true;
 									
-//									//checks if p is at one of the holes
-//									if (gPs.size() > 1) {
-//										for (int k = 1; k < gPs.size(); k++) {
-//											if (gPs.get(k).contains(p.getX(), p.getY())) {
-//												control = false;										
-//											}									
-//										}	
-//									}
+									//checks if p is at one of the holes
+									if (gPs.size() > 1) {
+										for (int k = 1; k < gPs.size(); k++) {
+											if (gPs.get(k).contains(p.getX(), p.getY())) {
+												control = false;										
+											}									
+										}	
+									}
 									
 								}
 								

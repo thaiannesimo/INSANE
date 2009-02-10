@@ -70,10 +70,10 @@ public class DrawEdgeCommand implements Command {
 		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 		
-		
-		if (((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).isAlreadyHasCS()) {
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
-		}
+//		
+//		if (((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).isAlreadyHasCS()) {
+//			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
+//		}
 		
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);

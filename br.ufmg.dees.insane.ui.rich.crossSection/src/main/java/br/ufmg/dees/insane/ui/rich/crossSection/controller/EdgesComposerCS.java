@@ -55,7 +55,7 @@ import com.sun.opengl.util.GLUT;
 
 /**
  * This class composes an edge.
- * @author Vilela, Carlos Henrique Belém & Cordeiro, Debora Coelho
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 10 Jan 2009
  */
 public class EdgesComposerCS implements Composable {
@@ -198,7 +198,7 @@ public class EdgesComposerCS implements Composable {
 	/** {@inheritDoc} */
 	public void selectAll() {
 		if (visualizable.isSelectable()) {
-		
+			
 			for (int i = 0; i < edgesList.size(); i++) {
 				LineDraw draw = edgesList.get(i);
 				controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
