@@ -24,26 +24,26 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.ObjectsInfoDialog;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.RemoveObjectsDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
  *  
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 03 nov 2008
  */
-public class ObjectsInfoNoneSelectedCommand implements Command {
+public class RemoveObjectsNoneSelectedCommand implements Command {
 
-	private InternalInterfaceGeoJOGL parent;
+	private InternalInterface parent;
 
 	/**
 	 * @param parent the parent internal interface
 	 */
-	public ObjectsInfoNoneSelectedCommand(InternalInterfaceGeoJOGL parent) {
+	public RemoveObjectsNoneSelectedCommand(InternalInterface parent) {
 		this.parent = parent;
 	
 	}
@@ -52,7 +52,7 @@ public class ObjectsInfoNoneSelectedCommand implements Command {
 	 * 	
 	 */
 	public void execute() {
-		ObjectsInfoDialog dlg = new ObjectsInfoDialog(parent, false);
+		RemoveObjectsDialog dlg = new RemoveObjectsDialog(parent, false);
 		dlg.setVisible(true);
 	}
 

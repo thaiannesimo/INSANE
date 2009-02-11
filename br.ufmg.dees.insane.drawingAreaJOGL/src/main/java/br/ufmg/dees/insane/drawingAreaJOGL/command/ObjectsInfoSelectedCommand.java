@@ -27,24 +27,23 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
- * A command to remove the selected vertices, edges, and faces.
+ * A command to show the info of the selected vertices and/or edges and/or faces.
  * @author Vilela, Carlos Henrique Belem
- * @since 10 fev 2009
+ * @since 11 fev 2009
  */
-public class RemoveObjectsMouseCommand implements Command {
+public class ObjectsInfoSelectedCommand implements Command {
 
 	private InternalInterface			intFrame;
 	private ControllerJOGL				controller;
@@ -52,12 +51,13 @@ public class RemoveObjectsMouseCommand implements Command {
 	private ArrayList<Vertex>			vList;
 	private ArrayList<Edge>				eList;
 	private ArrayList<Face>				fList;
+	private String						info;
 	
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public RemoveObjectsMouseCommand(InternalInterface parent) {
+	public ObjectsInfoSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
@@ -72,21 +72,74 @@ public class RemoveObjectsMouseCommand implements Command {
 		eList = controller.getSelectedEdgesList();
 		vList = controller.getSelectedVerticesList();
 		
-		EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-		EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-		EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+		int size = fList.size() + eList.size() + vList.size();
 		
-		for (int f = 0; f < fList.size(); f++) {
-			opKF.removeFace(dataStructure.getPlanarSubdivision(), fList.get(f).getId());
+		info = "";
+		info = info + "-- start --\n\n";
+			
+		if (size == 1) {
+			info = info + size + " selected object.\n\n";
+		} else {
+			info = info + size + " selected objects.\n\n";	
 		}
-		for (int e = 0; e < eList.size(); e++) {
-			opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(e).getId());
+		
+		
+		if (vList.size() == 1) {
+			info = info + "1 selected vertex, ";			
+		} else {
+			info = info + vList.size() + " selected vertices, ";
 		}
-		for (int v = 0; v < vList.size(); v++) {
-			opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(v).getId());
+		if (eList.size() == 1) {
+			info = info + "1 selected edge, and ";			
+		} else {
+			info = info + eList.size() + " selected edges, and ";
 		}
+		if (fList.size() == 1) {
+			info = info + "1 selected face.\n\n";			
+		} else {
+			info = info + fList.size() + " selected faces.\n\n";
+		}
+		
+		if (vList.size() != 0) {
+			for (int v = 0; v < vList.size(); v++) {
+				info = info + "Vertex " + vList.get(v).getId() + " >> coords ( " + vList.get(v).getCoords().getX() + " , "
+				+ vList.get(v).getCoords().getY() + " , " + vList.get(v).getCoords().getZ() + " ).\n";
+			}
+			info = info + "\n";
+		}
+
+		if (eList.size() != 0) {
+			for (int e = 0; e < eList.size(); e++) {
+				info = info + "Edge " + eList.get(e).getId() + " >> vertex 1 (ID: " + eList.get(e).getVStart().getId()
+				+ "), vertex 2 (ID: " + eList.get(e).getVEnd().getId() + ").\n";
+			}
+			info = info + "\n";
+		}
+		
+		if (fList.size() != 0) {
+			for (int f = 0; f < fList.size(); f++) {
+				String vID = "";
+				for (int a = 0; a < dataStructure.getVerticesFace(fList.get(f)).size(); a++) {
+					String temp = dataStructure.getVerticesFace(fList.get(f)).get(a).getId();
+					if (temp != null) {
+						vID = vID + temp + ", ";
+					}
+				}
+				String eID = "";
+				for (int b = 0; b < dataStructure.getEdges(fList.get(f)).size(); b++) {
+					eID = eID + dataStructure.getEdges(fList.get(f)).get(b).getId() + ", ";
+				}
+				info = info + "Face " + fList.get(f).getId() + ">> edges "
+				+ eID + "/ vertices " + vID + ".\n";
+			}
+		}
+		
+		info = info + "-- finish --";
+
+		JOptionPane.showMessageDialog(intFrame, info, "INFO", 1);
 		
 		controller.deSelectAll();
+		
 	}
 
 	/** The undo method. */

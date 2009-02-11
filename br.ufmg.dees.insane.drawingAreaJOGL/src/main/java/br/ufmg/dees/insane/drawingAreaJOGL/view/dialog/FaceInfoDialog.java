@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog;
+package br.ufmg.dees.insane.drawingAreaJOGL.view.dialog;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -47,13 +47,13 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 
 /**
  * A dialog to list information about the faces. <br>
@@ -93,7 +93,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
 	
-	private InternalInterfaceGeoJOGL intFrame;
+	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 //	private GeoJOGLViewState state;
 
@@ -102,10 +102,10 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public FaceInfoDialog(InternalInterfaceGeoJOGL parent, boolean modal) {
+	public FaceInfoDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 //		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// intFrame.getOwner().getLocale());

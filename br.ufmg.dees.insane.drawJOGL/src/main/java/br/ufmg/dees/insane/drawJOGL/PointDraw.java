@@ -36,15 +36,15 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Samuel Penna, Carlos Belém
+ * @author Samuel Penna, Carlos Belem
  * @since September 2008
- * @version 29/12/2008
+ * @version 11/02/2009
  */
 public class PointDraw extends Draw {
 
 	private Polygon shape;
 	private IPoint3d point;
-	private int size = 5;
+	private int size;
 	private int tol = 10;
 	
 	/**
@@ -65,6 +65,7 @@ public class PointDraw extends Draw {
 		this.point = point;
 		this.setView(view);
 		this.setRepresents(represents);
+		this.size = view.getViewStateJOGL().getVertexVisualizable().getMarkSize();
 	}
 
 	/** {@inheritDoc} */

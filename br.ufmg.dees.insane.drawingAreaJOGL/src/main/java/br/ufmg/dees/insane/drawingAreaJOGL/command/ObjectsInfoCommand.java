@@ -23,45 +23,38 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
 /**
  * A command to add vertices.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 17 dez 2008
  */
 public class ObjectsInfoCommand implements Command {
 
-	private InternalInterfaceGeoJOGL	intFrame;
-	private GeoJOGLPrepController		controller;
-	private DrawingAreaJOGL				da;
-
-// *****************************************************************************
+	private InternalInterface	intFrame;
+	private ControllerJOGL		controller;
+	private DrawingAreaJOGL		da;
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public ObjectsInfoCommand(InternalInterfaceGeoJOGL parent) {
+	public ObjectsInfoCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
-
-// ***************************************************************************
 
 	/**
 	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
 		boolean v = controller.getSelectedVerticesList().size() == 0;
@@ -73,7 +66,7 @@ public class ObjectsInfoCommand implements Command {
 		if (v && e && f) {
 			new ObjectsInfoNoneSelectedCommand(intFrame).execute();
 		} else {
-			//da.setClickedCommand(new ObjectsInfoSelectedDialog(intFrame));
+			da.setClickedCommand(new ObjectsInfoSelectedCommand(intFrame));
 		}
 
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
@@ -82,18 +75,12 @@ public class ObjectsInfoCommand implements Command {
 		da.setMovedCommand(new DoesNothingCommand());
 	}
 
-// ****************************************************************************
-
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-// ****************************************************************************
-
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-
-// ****************************************************************************
 
 } // end of this class

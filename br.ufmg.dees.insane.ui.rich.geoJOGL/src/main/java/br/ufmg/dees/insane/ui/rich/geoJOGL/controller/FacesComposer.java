@@ -537,9 +537,7 @@ public class FacesComposer implements Composable {
 		}
 	} // tessellCallBack
 
-	/**
-	 * Remove all.
-	 */
+	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 		

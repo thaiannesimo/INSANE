@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
@@ -38,12 +40,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 public class RemoveObjectsCommand implements Command {
 
 	private InternalInterface	intFrame;
-
-// *****************************************************************************
-
-	/** This constructor default. */
-	public RemoveObjectsCommand() {
-	}
+	private ControllerJOGL		controller;
+	private DrawingAreaJOGL		da;
 
 	/**
 	 * 
@@ -52,40 +50,38 @@ public class RemoveObjectsCommand implements Command {
 	 */
 	public RemoveObjectsCommand(InternalInterface parent) {
 		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
-
-// ***************************************************************************
 
 	/**
 	 * The execute method.<br>
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+		boolean v = controller.getSelectedVerticesList().size() == 0;
+		boolean e = controller.getSelectedEdgesList().size() == 0;
+		boolean f = controller.getSelectedFacesList().size() == 0;
+		
+		da.removeAllCommands();
 
-		if (intFrame.isKeyboardOn()) {
-			new RemoveObjectsKeyboardCommand(intFrame).execute();
+		if (v && e && f) {
+			new RemoveObjectsNoneSelectedCommand(intFrame).execute();
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new RemoveObjectsMouseCommand(intFrame));
+			da.setClickedCommand(new RemoveObjectsSelectedCommand(intFrame));
 		}
 
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		da.setCursor();
+		da.setShape(null);
+		da.setMovedCommand(new DoesNothingCommand());
 	}
-
-// ****************************************************************************
 
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-// ****************************************************************************
-
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-
-// ****************************************************************************
 
 } // end of this class

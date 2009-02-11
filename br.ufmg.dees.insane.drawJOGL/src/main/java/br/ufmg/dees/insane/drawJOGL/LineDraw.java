@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Samuel Penna, Roque Pitangueira, Carlos Belém
+ * @author Samuel Penna, Roque Pitangueira, Carlos Belem
  * @since September 2008
  * @version 29/12/2008
  */

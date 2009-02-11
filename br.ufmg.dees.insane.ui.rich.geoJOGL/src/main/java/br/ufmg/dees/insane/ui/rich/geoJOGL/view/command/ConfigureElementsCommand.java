@@ -23,36 +23,35 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
-package br.ufmg.dees.insane.drawingAreaJOGL.command;
+package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.RemoveObjectsDialog;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.ConfigureElementsDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
  *  
  * @author Vilela, Carlos Henrique Belem
- * @since 03 nov 2008
+ * @since 30 dez 2008
  */
-public class RemoveObjectsKeyboardCommand implements Command {
+public class ConfigureElementsCommand implements Command {
 
-	private InternalInterface parent;
+	private InternalInterfaceGeoJOGL parent;
 
 	/**
 	 * @param parent the parent internal interface
 	 */
-	public RemoveObjectsKeyboardCommand(InternalInterface parent) {
+	public ConfigureElementsCommand(InternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 	
 	}
 
 	/**
-	 * 	
+	 * 	The execute method.
 	 */
 	public void execute() {
-		RemoveObjectsDialog dlg = new RemoveObjectsDialog(parent, false);
+		ConfigureElementsDialog dlg = new ConfigureElementsDialog(parent, false);
 		dlg.setVisible(true);
 	}
 

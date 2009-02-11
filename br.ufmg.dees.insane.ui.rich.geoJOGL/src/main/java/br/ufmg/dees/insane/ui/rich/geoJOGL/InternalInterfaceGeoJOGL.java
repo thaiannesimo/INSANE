@@ -76,6 +76,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
@@ -85,7 +86,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ObjectsInfoCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllEdgesCommand;
@@ -95,7 +96,6 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectClearCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ShowIDsCommand;
 
 /**
  * @author Vilela, Carlos Henrique Belem
@@ -193,7 +193,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdDrawArc				= new DrawArcCommand(this);
 
 	// Settings Commands
-	private Command				cmdSettings				= new ShowIDsCommand(this);
+	private Command				cmdSettings				= new ConfigureElementsCommand(this);
 	private Command				cmdLimitsSettings;		//= new LimitsSettingsCommand(this);
 	private Command				cmdGridSettings;		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);

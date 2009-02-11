@@ -244,6 +244,7 @@ public class VertexComposer implements Composable {
 		return vertexList;
 	}
 
+	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 		

@@ -310,6 +310,7 @@ public class EdgesComposer implements Composable {
 		da.recompose();
 	}
 
+	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 		
