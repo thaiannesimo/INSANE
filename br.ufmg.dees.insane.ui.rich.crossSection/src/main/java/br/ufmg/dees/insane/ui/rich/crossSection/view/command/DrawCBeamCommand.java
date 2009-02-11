@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawCBeamDialog;
 
@@ -53,6 +54,7 @@ public class DrawCBeamCommand implements Command {
 	 * 
 	 */
 	public void execute() {
+		((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
 		
 		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
 		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
@@ -61,6 +63,8 @@ public class DrawCBeamCommand implements Command {
 		
 		DrawCBeamDialog dlg = new DrawCBeamDialog(parent, false);
 		dlg.setVisible(true);
+		
+		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure());
 	}
 
 	/**

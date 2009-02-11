@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
@@ -197,7 +198,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	// Select ToolBar
 	private static JToolBar selectToolBar = new JToolBar();
-
+    private static CmdButton selectWindowButton = new CmdButton("SW");
 	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdButton vertexSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdButton edgeSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
@@ -333,8 +334,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdZI = new ZoomInJOGLCommand(this);
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
-
+	
 	// Command Select
+	private Command cmdSelectwindow = new SelectWindowCommand(this);
 	private Command addCmdSel = new SelectMouseCommandJOGL(this);
 	private Command addCmdVSel = new SetSelectVertexCommand(this);
 	private Command addCmdESel = new SetSelectEdgeCommand(this);
@@ -1179,7 +1181,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		selectToolBar.removeAll();
 		selectToolBar.setFloatable(true);
-
+		
+		selectToolBar.add(selectWindowButton);
+		setDimensionButtons(selectWindowButton);
+		selectWindowButton.setToolTipText("Select what's inside the window");
+		selectWindowButton.setCommand(cmdSelectwindow);
+		selectWindowButton.removeListeners();
+		selectWindowButton.addActionListener(this);
+		
 		selectToolBar.add(selectButton);
 		setDimensionButtons(selectButton);
 		//selectButton.setToolTipText("Select");

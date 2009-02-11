@@ -42,6 +42,7 @@ public class PreviewZoomCommand implements Command {
 
 	private final InternalInterface parent;
 	private IPoint3d init;
+	private IPoint3d[] shape;
 	
 	/**
 	 * Creates new PreviewZoomCommand and gets the DrawingArea from parent.
@@ -62,7 +63,7 @@ public class PreviewZoomCommand implements Command {
 			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), 0.0);
 			IPoint3d p3 = new IPoint3d(fin);
 			IPoint3d p4 = new IPoint3d(init.getX(), fin.getY(), 0.0);
-			IPoint3d[] shape = new IPoint3d[4];
+			shape = new IPoint3d[4];
 			shape[0] = p1;
 			shape[1] = p2;
 			shape[2] = p3;
@@ -96,6 +97,13 @@ public class PreviewZoomCommand implements Command {
 	 */
 	public void redo() {
 
+	}
+
+	/**
+	 * @return the shape
+	 */
+	public IPoint3d[] getShape() {
+		return shape;
 	}
 
 }
