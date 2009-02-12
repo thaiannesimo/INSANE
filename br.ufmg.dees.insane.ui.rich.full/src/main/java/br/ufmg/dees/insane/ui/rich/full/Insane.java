@@ -51,7 +51,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportFemBinCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
 /**
@@ -101,7 +100,6 @@ public class Insane {
 		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
-		frame.getItemOpenJOGLResults().setCommand(new ImportFemBinCommandJOGL(frame));
 		frame.getItemOpenMesh().setCommand(new OpenMeshModuleCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 
