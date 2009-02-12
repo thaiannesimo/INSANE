@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog;
+package br.ufmg.dees.insane.drawingAreaJOGL.view.dialog;
 
 import java.awt.Dimension;
 import java.awt.Font;
@@ -43,15 +43,14 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
 /**
  * A dialog to configure the elements. <br>
@@ -98,9 +97,9 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	private JPanel edgesPanel;
 	private JPanel facesPanel;
 
-	private InternalInterfaceGeoJOGL intFrame;
+	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-	private GeoJOGLPrepController controller;
+	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
 
@@ -109,12 +108,12 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public ConfigureElementsDialog(InternalInterfaceGeoJOGL parent, boolean modal) {
+	public ConfigureElementsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = (DrawingAreaJOGL) ((GeoJOGLView) (IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
@@ -185,7 +184,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// field "vertices' font size"
 		vFontSizeField = new DecimalField();
-		vFontSizeField.setText(((VertexVisualizable) controller.getVertexComposer().getVisualizable()).getLabelSize() + "");
+		vFontSizeField.setText(((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).getLabelSize() + "");
 		vFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vFontSizeField);
 		vFontSizeField.setBounds(95, 100, 50, 25);
@@ -200,7 +199,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// field "vertices' mark size"
 		vMarkSizeField = new DecimalField();
-		vMarkSizeField.setText(((VertexVisualizable) controller.getVertexComposer().getVisualizable()).getMarkSize() + "");
+		vMarkSizeField.setText(((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).getMarkSize() + "");
 		vMarkSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vMarkSizeField);
 		vMarkSizeField.setBounds(95, 130, 50, 25);
@@ -256,7 +255,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// field "edges' font size"
 		eFontSizeField = new DecimalField();
-		eFontSizeField.setText(((EdgeVisualizable) controller.getEdgesComposer().getVisualizable()).getLabelSize() + "");
+		eFontSizeField.setText(((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).getLabelSize() + "");
 		eFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eFontSizeField);
 		eFontSizeField.setBounds(95, 100, 50, 25);
@@ -313,7 +312,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// field "faces' font size"
 		fFontSizeField = new DecimalField();
-		fFontSizeField.setText(((FaceVisualizable) controller.getFacesComposer().getVisualizable()).getLabelSize() + "");
+		fFontSizeField.setText(((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).getLabelSize() + "");
 		fFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fFontSizeField);
 		fFontSizeField.setBounds(95, 100, 50, 25);
@@ -344,45 +343,45 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 				
 				// IDs
 				if (vIDCheckBox.isSelected()) {
-					((VertexVisualizable) controller.getVertexComposer().getVisualizable()).setLabelOn(true);
+					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setLabelOn(true);
 				} else {
-					((VertexVisualizable) controller.getVertexComposer().getVisualizable()).setLabelOn(false);
+					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setLabelOn(false);
 				}
 				if (eIDCheckBox.isSelected()) {
-					((EdgeVisualizable) controller.getEdgesComposer().getVisualizable()).setLabelOn(true);
+					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setLabelOn(true);
 				} else {
-					((EdgeVisualizable) controller.getEdgesComposer().getVisualizable()).setLabelOn(false);
+					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setLabelOn(false);
 				}
 				if (fIDCheckBox.isSelected()) {
-					((FaceVisualizable) controller.getFacesComposer().getVisualizable()).setLabelOn(true);
+					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setLabelOn(true);
 				} else {
-					((FaceVisualizable) controller.getFacesComposer().getVisualizable()).setLabelOn(false);
+					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setLabelOn(false);
 				}
 				
 				// selectable
 				if (vSelectableCheckBox.isSelected()) {
-					((VertexVisualizable) controller.getVertexComposer().getVisualizable()).setSelectable(true);
+					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setSelectable(true);
 				} else {
-					((VertexVisualizable) controller.getVertexComposer().getVisualizable()).setSelectable(false);
+					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setSelectable(false);
 				}
 				if (eSelectableCheckBox.isSelected()) {
-					((EdgeVisualizable) controller.getEdgesComposer().getVisualizable()).setSelectable(true);
+					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setSelectable(true);
 				} else {
-					((EdgeVisualizable) controller.getEdgesComposer().getVisualizable()).setSelectable(false);
+					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setSelectable(false);
 				}
 				if (fSelectableCheckBox.isSelected()) {
-					((FaceVisualizable) controller.getFacesComposer().getVisualizable()).setSelectable(true);
+					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setSelectable(true);
 				} else {
-					((FaceVisualizable) controller.getFacesComposer().getVisualizable()).setSelectable(false);
+					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setSelectable(false);
 				}
 				
 				// font sizes
-				((VertexVisualizable) controller.getVertexComposer().getVisualizable()).setLabelSize((int) Double.parseDouble(vFontSizeField.getText()));
-				((EdgeVisualizable) controller.getEdgesComposer().getVisualizable()).setLabelSize((int) Double.parseDouble(eFontSizeField.getText()));
-				((FaceVisualizable) controller.getFacesComposer().getVisualizable()).setLabelSize((int) Double.parseDouble(fFontSizeField.getText()));
+				((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setLabelSize((int) Double.parseDouble(vFontSizeField.getText()));
+				((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setLabelSize((int) Double.parseDouble(eFontSizeField.getText()));
+				((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setLabelSize((int) Double.parseDouble(fFontSizeField.getText()));
 				
 				// mark size
-				((VertexVisualizable) controller.getVertexComposer().getVisualizable()).setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
+				((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
 				
 				// filling
 				

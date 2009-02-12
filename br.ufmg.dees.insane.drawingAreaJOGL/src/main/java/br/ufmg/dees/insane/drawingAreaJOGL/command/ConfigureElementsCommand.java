@@ -23,11 +23,11 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.ConfigureElementsDialog;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.ConfigureElementsDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
@@ -37,12 +37,12 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.dialog.ConfigureElementsDialog;
  */
 public class ConfigureElementsCommand implements Command {
 
-	private InternalInterfaceGeoJOGL parent;
+	private InternalInterface parent;
 
 	/**
 	 * @param parent the parent internal interface
 	 */
-	public ConfigureElementsCommand(InternalInterfaceGeoJOGL parent) {
+	public ConfigureElementsCommand(InternalInterface parent) {
 		this.parent = parent;
 	
 	}
