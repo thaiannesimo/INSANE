@@ -57,6 +57,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsDialogCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowFacesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
@@ -68,10 +71,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowEdgesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowFacesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialPointsLabels;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesCommand;
 
 /**
  * @author Débora Cordeiro

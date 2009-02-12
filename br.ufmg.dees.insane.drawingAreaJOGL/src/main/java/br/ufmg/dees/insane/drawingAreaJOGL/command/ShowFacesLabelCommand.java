@@ -23,12 +23,12 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 	/**
 	 * Command to show or hide the edges label.
@@ -37,14 +37,14 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 	 */
 	public class ShowFacesLabelCommand implements Command {
 
-		private InternalInterfaceCrossSection parent;
-		private CrossSectionViewState state;
+		private InternalInterface parent;
+		private ViewStateJOGL state;
 
 		/**
 		 * The Constructor method for this class.
 		 * @param parent The parent interface.
 		 */
-		public ShowFacesLabelCommand(InternalInterfaceCrossSection parent) {
+		public ShowFacesLabelCommand(InternalInterface parent) {
 			this.parent = parent;
 		}
 
@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 		/** {@inheritDoc} */
 		public void execute() {
 			
-			this.state = (CrossSectionViewState) (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
+			this.state =  (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
 			state.getFaceVisualizable().setIsOn(true);
 			
 			if (this.state.getFaceVisualizable().isLabelOn()) {

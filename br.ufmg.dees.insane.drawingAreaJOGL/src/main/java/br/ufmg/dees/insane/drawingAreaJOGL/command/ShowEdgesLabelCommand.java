@@ -23,48 +23,48 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 	/**
-	 * Command to show or hide the vertices label.
+	 * Command to show or hide the edges label.
 	 * @author Samuel Penna, Roque Pitangueira, Débora Cordeiro
 	 * @since January 2009
 	 */
-	public class ShowVerticesLabelCommand implements Command {
+	public class ShowEdgesLabelCommand implements Command {
 
-		private InternalInterfaceCrossSection parent;
-		private CrossSectionViewState state;
+		private InternalInterface parent;
+		private ViewStateJOGL state;
 
 		/**
 		 * The Constructor method for this class.
 		 * @param parent The parent interface.
 		 */
-		public ShowVerticesLabelCommand(InternalInterfaceCrossSection parent) {
+		public ShowEdgesLabelCommand(InternalInterface parent) {
 			this.parent = parent;
 		}
 
 		/**
 		 * The Constructor method for this class.
 		 */
-		public ShowVerticesLabelCommand() {
+		public ShowEdgesLabelCommand() {
 
 		}
 
 		/** {@inheritDoc} */
 		public void execute() {
 			
-			this.state = (CrossSectionViewState) (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
-			state.getVertexVisualizable().setIsOn(true);
+			this.state = (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
+			state.getEdgeVisualizable().setIsOn(true);
 			
-			if (this.state.getVertexVisualizable().isLabelOn()) {
-				this.state.getVertexVisualizable().setLabelOn(false);
+			if (this.state.getEdgeVisualizable().isLabelOn()) {
+				this.state.getEdgeVisualizable().setLabelOn(false);
 			} else {
-				this.state.getVertexVisualizable().setLabelOn(true);
+				this.state.getEdgeVisualizable().setLabelOn(true);
 			}
 			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
 		}

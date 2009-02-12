@@ -23,48 +23,53 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
+
+import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 	/**
-	 * Command to show or hide the edges label.
+	 * Command to show or hide the vertices coordinates.
 	 * @author Samuel Penna, Roque Pitangueira, Débora Cordeiro
 	 * @since January 2009
 	 */
-	public class ShowEdgesLabelCommand implements Command {
+	public class ShowVerticesCoordsCommand implements Command {
 
-		private InternalInterfaceCrossSection parent;
-		private CrossSectionViewState state;
+		private InternalInterface parent;
+		private ViewStateJOGL state;
 
 		/**
 		 * The Constructor method for this class.
 		 * @param parent The parent interface.
 		 */
-		public ShowEdgesLabelCommand(InternalInterfaceCrossSection parent) {
+		public ShowVerticesCoordsCommand(InternalInterface parent) {
 			this.parent = parent;
 		}
 
 		/**
 		 * The Constructor method for this class.
 		 */
-		public ShowEdgesLabelCommand() {
+		public ShowVerticesCoordsCommand() {
 
 		}
 
 		/** {@inheritDoc} */
 		public void execute() {
 			
-			this.state = (CrossSectionViewState) (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
-			state.getEdgeVisualizable().setIsOn(true);
+			Color c = new Color(238, 238, 238);
+			this.state =  (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
+			state.getVertexVisualizable().setIsOn(true);
 			
-			if (this.state.getEdgeVisualizable().isLabelOn()) {
-				this.state.getEdgeVisualizable().setLabelOn(false);
+			if (this.state.getVertexVisualizable().isCoordsOn()) {
+				this.state.getVertexVisualizable().setCoordsOn(false);
+				//InternalInterfaceCrossSection.getShowNodesCoordsButton().setBackground(c);
 			} else {
-				this.state.getEdgeVisualizable().setLabelOn(true);
+				this.state.getVertexVisualizable().setCoordsOn(true);
+				//InternalInterfaceCrossSection.getShowNodesCoordsButton().setBackground(Color.cyan);
 			}
 			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
 		}

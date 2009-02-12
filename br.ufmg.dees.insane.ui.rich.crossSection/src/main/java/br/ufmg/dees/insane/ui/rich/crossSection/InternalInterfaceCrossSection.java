@@ -59,8 +59,17 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowFacesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowFacesLabelCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCoordsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesLabelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
@@ -92,21 +101,10 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllEdgesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllFacesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowAllCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowEdgesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowEdgesLabelCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowFacesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowFacesLabelCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesCoordsCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowVerticesLabelCommand;
 
 /**
  * The Internal Interface CrossSection.
@@ -207,7 +205,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton allEdgesSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
 	private static CmdButton allFacesSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
 	private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
-
+	private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 	// ToolBar Show
 	private static JToolBar showToolBar = new JToolBar();
 
@@ -345,6 +343,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdSelectAllFaces = new SelectAllFacesCommand(this);
 	private Command cmdSelectAllEdges = new SelectAllEdgesCommand(this);
 	private Command cmdSelectAllVertices = new SelectAllVerticesCommand(this);
+	private Command cmdDelete = new RemoveObjectsCommand(this);
 
 	// Command Show
 	private Command cdmShowVertices = new ShowVerticesCommand(this);
@@ -1244,6 +1243,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		clearSelectionButton.setCommand(addCmdClearSel);
 		clearSelectionButton.removeListeners();
 		clearSelectionButton.addActionListener(this);
+		
+		selectToolBar.add(btnDelete);
+		setDimensionButtons(btnDelete);
+		btnDelete.removeListeners();
+		btnDelete.setCommand(cmdDelete);
+		btnDelete.addActionListener(this);
 					
 		//Show tool bar
 		showToolBar.removeAll();
@@ -1341,7 +1346,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//hideSelectionButton.setCommand(hideSelectionCmd);
 		hideSelectionButton.removeListeners();
 		hideSelectionButton.addActionListener(this);
-
+		
 		tbs.add(selectToolBar);
 		tbs.add(showToolBar);
 
