@@ -61,24 +61,22 @@ public class SetSelectWindowCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		//((IViewJOGL) parent.getView()).getControllerJOGL().deSelectAll();
+		((IViewJOGL) parent.getView()).getControllerJOGL().deSelectAll();
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		IPoint3d point = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
 		click++;
+		IPoint3d[] shp = new IPoint3d[4];
 		
 		if (click % 2 != 0) {
 			po = point;
 			PreviewZoomCommand pz = new PreviewZoomCommand(parent);
-			//pz.execute();
 			pz.setInitialPoint(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint());
+			shp = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getShape();
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(pz);
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
-		}
+		} 
 						
-			IPoint3d[] shp = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getShape();
-			//IPoint3d[] shp = pz.getShape();
-			
 			Polygon poly = new Polygon();
 			for (int i = 0; i < 4; i++) {
 				Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getViewPoint(shp[i]));
@@ -87,17 +85,19 @@ public class SetSelectWindowCommand implements Command {
 			
 			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
 			
-			for (int i = 0; i < ds.getVerticesList().size(); i++) {
-				Point p = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getViewPoint(ds.getVerticesList().get(i).getCoords());
+			for (int k = 0; k < ds.getVerticesList().size(); k++) {
+				Point p = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getViewPoint(ds.getVerticesList().get(k).getCoords());
 				if (poly.contains(p)) {
-					((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(i));
-					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(i));
+					((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
 						for (int j = 0; j < eList.size(); j++) {
-							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(i));
+							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
 												
 						}
 				}
 			}
+			
+			
 			
 //			double minX = poly.getBounds().getMinX();
 //			double minY = poly.getBounds().getMinY();
