@@ -60,7 +60,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	
 	private MaterialPointComposer materialPointComposer;
 	
-	
 	private GLAutoDrawable drawable;
 	
 	/**

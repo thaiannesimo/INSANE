@@ -186,6 +186,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipAllEdgesSelect","Select all edges"},
 		{"toolTipAllFacesSelect","Select all faces"},
 		{"toolTipClearSelection", "Clear Selection"},
+		{"toolTipDelete", "Delete"},
 		
 		// Show toolbar
 		{"showToolBarName", ""},

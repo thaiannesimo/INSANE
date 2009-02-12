@@ -100,10 +100,7 @@ public class CrossSectionController extends ControllerJOGL {
 	@Override
 	public synchronized void init() {
 		this.clearComposers();
-
-//		crossSectionComposer = new CrossSectionComposer(view, model);
-//		this.getComposers().add(crossSectionComposer);
-		
+	
 		facesComposer = new FacesComposerCS(view, model);
 		this.getComposers().add(facesComposer);
 		

@@ -67,6 +67,7 @@ public class EdgesComposerCS implements Composable {
 	private EdgeVisualizable 	visualizable;
 	private ArrayList<LineDraw> 	edgesList;
 	private LinkedList<Edge> 		eList;
+	public static final String		EDGES_COMPOSER	= "EDGES_COMPOSER_CS";
 	private GLUT 					glut = new GLUT();
 
 	/**
@@ -176,8 +177,8 @@ public class EdgesComposerCS implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
+		
+		return EDGES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */

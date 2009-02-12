@@ -78,6 +78,7 @@ public class FacesComposerCS implements Composable {
 	private GLUT 					glut = new GLUT();
 	private GLU 					glu;
 	private int 					startList;
+	public static final String		FACES_COMPOSER = "FACES_COMPOSER_CS";
 	
 	/**
 	 * @param view the view
@@ -142,8 +143,8 @@ public class FacesComposerCS implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
+		
+		return FACES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */

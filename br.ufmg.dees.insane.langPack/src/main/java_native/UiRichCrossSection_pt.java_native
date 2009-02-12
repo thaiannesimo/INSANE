@@ -184,16 +184,17 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 
 		//WestToolBar
 		
-		//Select Tool Bar
+		//Select Tool Bar /menuSelect
 		{"selectToolBarName", ""},
 		{"toolTipSelect", "Selecionar"},
 		{"toolTipSelectVertex", "Selecionar apenas vértices"},
 		{"toolTipSelectEdge", "Selecionar apenas arestas"},
 		{"toolTipSelectFace", "Selecionar apenas faces"},
-		{"toolTipAllVerticesSelect","Select all Vertices"},
-		{"toolTipAllEdgesSelect","Select all edges"},
-		{"toolTipAllFacesSelect","Select all faces"},				
+		{"toolTipAllVerticesSelect","Selecionar Vértices"},
+		{"toolTipAllEdgesSelect","Selecionar Arestas"},
+		{"toolTipAllFacesSelect","Selecionar Faces"},				
 		{"toolTipClearSelection", "Limpar Seleção"},
+		{"toolTipDelete", "Apagar"},
 
 		// Show toolbar
 		{"showToolBarName", ""},

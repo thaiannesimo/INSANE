@@ -44,6 +44,7 @@ import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
+import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
@@ -62,6 +63,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
@@ -101,10 +105,12 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllFacesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectEdgeCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectFaceCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetSelectVertexCommand;
+
+
 
 /**
  * The Internal Interface CrossSection.
@@ -185,6 +191,19 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	private static CmdMenu btnMakeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 
+	// Menu Selection
+	private static JMenu menuSelect = new JMenu("Select");
+    private static CmdMenu selectWindowButtonM = new CmdMenu("SW");
+	private static CmdMenu selectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+	private static CmdMenu vertexSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdMenu edgeSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdMenu faceSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdMenu allVerticesSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdMenu allEdgesSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdMenu allFacesSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdMenu clearSelectionButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+	private static CmdMenu btnDeleteM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	
 	// Menu CrossSection
 	private static JMenu menuCrossSection = new JMenu("CrossSection");
 
@@ -193,7 +212,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu fitLimitsM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdMenu crossSectionPropertiesM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
 	private static CmdMenu discretizeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-
+	private static CmdMenu chooseFacesMaterialM	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
+	
 	// Select ToolBar
 	private static JToolBar selectToolBar = new JToolBar();
     private static CmdButton selectWindowButton = new CmdButton("SW");
@@ -219,7 +239,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton showAllButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
 	private static CmdButton showDefaultButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowDefault.gif")));
 	private static CmdButton showSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
-	private static CmdButton showRestoreSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
+	//private static CmdButton showRestoreSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
 	private static CmdButton hideSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 	//private static CmdButton distortButton = new CmdButton("Ds");
 
@@ -405,7 +425,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
-
+		System.out.println("init() InternalInterfaceCrossSection");
 	}
 
 	/** {@inheritDoc} */
@@ -535,6 +555,70 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnMakeCrossSectionM.setCommand(cmdDrawRegion);
 		btnMakeCrossSectionM.addActionListener(this);
 		
+		//menu Selection
+		
+		menuSelect.removeAll();
+		
+		menuSelect.add(selectWindowButtonM);
+		//selectWindowButtonM.setText("Select Window");
+		selectWindowButtonM.setCommand(cmdSelectwindow);
+		selectWindowButtonM.removeListeners();
+		selectWindowButtonM.addActionListener(this);
+		
+		menuSelect.add(selectButtonM);
+		selectButtonM.setText("Select");
+		selectButtonM.setCommand(addCmdSel);
+		selectButtonM.removeListeners();
+		selectButtonM.addActionListener(this);
+		
+		menuSelect.add(vertexSelectButtonM);
+		//vertexSelectButtonM.setText("Select Vertices");
+		vertexSelectButtonM.setCommand(addCmdVSel);
+		vertexSelectButtonM.removeListeners();
+		vertexSelectButtonM.addActionListener(this);
+		
+		menuSelect.add(edgeSelectButtonM);
+		//edgeSelectButtonM.setText("Select only edges");
+		edgeSelectButtonM.removeListeners();
+		edgeSelectButtonM.setCommand(addCmdESel);
+		edgeSelectButtonM.addActionListener(this);
+		
+		menuSelect.add(faceSelectButtonM);
+		//vertexSelectButtonM.setText("Select only faces");
+		faceSelectButtonM.removeListeners();
+		faceSelectButtonM.setCommand(addCmdFSel);
+		faceSelectButtonM.addActionListener(this);
+		
+		menuSelect.add(allVerticesSelectButtonM);
+		//allVerticesSelectButtonM.setText("Select all Vertices");
+		allVerticesSelectButtonM.setCommand(cmdSelectAllVertices);
+		allVerticesSelectButtonM.removeListeners();
+		allVerticesSelectButtonM.addActionListener(this);
+		
+		menuSelect.add(allEdgesSelectButtonM);
+		//allEdgesSelectButtonM.setText("Select all edges");
+		allEdgesSelectButtonM.removeListeners();
+		allEdgesSelectButtonM.setCommand(cmdSelectAllEdges);
+		allEdgesSelectButtonM.addActionListener(this);
+				
+		menuSelect.add(allFacesSelectButtonM);
+		//allFacesSelectButtonM.setText("Select all faces");
+		allFacesSelectButtonM.removeListeners();
+		allFacesSelectButtonM.setCommand(cmdSelectAllFaces);
+		allFacesSelectButtonM.addActionListener(this);
+		
+		menuSelect.add(clearSelectionButtonM);
+		//clearSelectionButtonM.setText("Clear Selection");
+		clearSelectionButtonM.setCommand(addCmdClearSel);
+		clearSelectionButtonM.removeListeners();
+		clearSelectionButtonM.addActionListener(this);
+		
+		menuSelect.add(btnDeleteM);
+		//btnDeleteM.setText("Delete");
+		btnDeleteM.removeListeners();
+		btnDeleteM.setCommand(cmdDelete);
+		btnDeleteM.addActionListener(this);
+		
 		//menu Cross Section
 		menuCrossSection.removeAll();
 		menuCrossSection.add(changeColorM);
@@ -561,11 +645,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		setLimitsM.removeListeners();
 		setLimitsM.addActionListener(this);
 		
-		menuCrossSection.add(fitLimitsM);
-		fitLimitsM.setCommand(addCmdF);
-		fitLimitsM.setText(bundle.getString("textFitLimitsM"));
-		fitLimitsM.removeListeners();
-		fitLimitsM.addActionListener(this);
+		menuCrossSection.add(chooseFacesMaterialM);
+		chooseFacesMaterialM.setCommand(addCmdCM);
+		chooseFacesMaterialM.setText(bundle.getString("textFitLimitsM"));
+		chooseFacesMaterialM.removeListeners();
+		chooseFacesMaterialM.addActionListener(this);
+		
 		
 		// Setting menu Settings
 		menuSettings.removeAll();
@@ -767,6 +852,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		itemViewGlobalAxis.addActionListener(this);
 		
 		menus.add(menuDraw);
+		menus.add(menuSelect);
 		menus.add(menuCrossSection);
 		menus.add(menuSettings);
 		menus.add(menuView);
@@ -815,43 +901,31 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		northtoolBar.add(setLimitsCommand);
 		setDimensionButtons(setLimitsCommand);
-		setLimitsCommand.setToolTipText("Sets Limits");
+		
 		setLimitsCommand.setCommand(addCmdL);
 		setLimitsCommand.removeListeners();
 		setLimitsCommand.addActionListener(this);
 
-		northtoolBar.add(fitLimitsCommand);
-		setDimensionButtons(fitLimitsCommand);
-		fitLimitsCommand.setToolTipText("Fits Limits");
-		fitLimitsCommand.setCommand(addCmdF);
-		fitLimitsCommand.removeListeners();
-		fitLimitsCommand.addActionListener(this);
-		
-
 		northtoolBar.add(crossSectionPropertiesCommand);
 		setDimensionButtons(crossSectionPropertiesCommand);
-		crossSectionPropertiesCommand.setToolTipText("Gives the cross section properties");
 		crossSectionPropertiesCommand.setCommand(addCmdProp);
 		crossSectionPropertiesCommand.removeListeners();
 		crossSectionPropertiesCommand.addActionListener(this);
 
 		northtoolBar.add(discretizeCrossSectionCommand);
 		setDimensionButtons(discretizeCrossSectionCommand);
-		discretizeCrossSectionCommand.setToolTipText("Discretizes the cross section");
 		discretizeCrossSectionCommand.setCommand(addCmdD);
 		discretizeCrossSectionCommand.removeListeners();
 		discretizeCrossSectionCommand.addActionListener(this);
 		
 		northtoolBar.add(changeColor);
 		setDimensionButtons(changeColor);
-		changeColor.setToolTipText("Changes Color");
 		changeColor.setCommand(addCmdC);
 		changeColor.removeListeners();
 		changeColor.addActionListener(this);
-		
+				
 		northtoolBar.add(chooseFacesMaterialCommand);
 		setDimensionButtons(chooseFacesMaterialCommand);
-		chooseFacesMaterialCommand.setToolTipText("Choose Material");
 		chooseFacesMaterialCommand.setCommand(addCmdCM);
 		chooseFacesMaterialCommand.removeListeners();
 		chooseFacesMaterialCommand.addActionListener(this);
@@ -1190,56 +1264,48 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		selectToolBar.add(selectButton);
 		setDimensionButtons(selectButton);
-		//selectButton.setToolTipText("Select");
 		selectButton.setCommand(addCmdSel);
 		selectButton.removeListeners();
 		selectButton.addActionListener(this);
-
+		
 		selectToolBar.add(vertexSelectButton);
 		setDimensionButtons(vertexSelectButton);
-		//vertexSelectButton.setToolTipText("Select Vertices");
 		vertexSelectButton.setCommand(addCmdVSel);
 		vertexSelectButton.removeListeners();
 		vertexSelectButton.addActionListener(this);
 		
 		selectToolBar.add(edgeSelectButton);
 		setDimensionButtons(edgeSelectButton);
-		//edgeSelectButton.setToolTipText("Select only edges");
 		edgeSelectButton.removeListeners();
 		edgeSelectButton.setCommand(addCmdESel);
 		edgeSelectButton.addActionListener(this);
 		
 		selectToolBar.add(faceSelectButton);
 		setDimensionButtons(faceSelectButton);
-		//vertexSelectButton.setToolTipText("Select only faces");
 		faceSelectButton.removeListeners();
 		faceSelectButton.setCommand(addCmdFSel);
 		faceSelectButton.addActionListener(this);
 		
 		selectToolBar.add(allVerticesSelectButton);
 		setDimensionButtons(vertexSelectButton);
-		//allVerticesSelectButton.setToolTipText("Select all Vertices");
 		allVerticesSelectButton.setCommand(cmdSelectAllVertices);
 		allVerticesSelectButton.removeListeners();
 		allVerticesSelectButton.addActionListener(this);
 		
 		selectToolBar.add(allEdgesSelectButton);
 		setDimensionButtons(edgeSelectButton);
-		//allEdgesSelectButton.setToolTipText("Select all edges");
 		allEdgesSelectButton.removeListeners();
 		allEdgesSelectButton.setCommand(cmdSelectAllEdges);
 		allEdgesSelectButton.addActionListener(this);
 				
 		selectToolBar.add(allFacesSelectButton);
 		setDimensionButtons(faceSelectButton);
-		//vertexSelectButton.setToolTipText("Select all faces");
-		faceSelectButton.removeListeners();
-		faceSelectButton.setCommand(cmdSelectAllFaces);
-		faceSelectButton.addActionListener(this);
+		allFacesSelectButton.removeListeners();
+		allFacesSelectButton.setCommand(cmdSelectAllFaces);
+		allFacesSelectButton.addActionListener(this);
 		
 		selectToolBar.add(clearSelectionButton);
 		setDimensionButtons(clearSelectionButton);
-		//clearSelectionButton.setToolTipText("Clear Selection");
 		clearSelectionButton.setCommand(addCmdClearSel);
 		clearSelectionButton.removeListeners();
 		clearSelectionButton.addActionListener(this);
@@ -1291,14 +1357,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		showToolBar.add(showEdgesLabelButton);
 		setDimensionButtons(showEdgesLabelButton);
-		showEdgesLabelButton.setToolTipText("Show Vertices Label");
+		showEdgesLabelButton.setToolTipText("Show Edges Label");
 		showEdgesLabelButton.setCommand(cdmShowEdgesLabel);
 		showEdgesLabelButton.removeListeners();
 		showEdgesLabelButton.addActionListener(this);
 		
 		showToolBar.add(showFacesLabelButton);
 		setDimensionButtons(showFacesLabelButton);
-		showFacesLabelButton.setToolTipText("Show Vertices Label");
+		showFacesLabelButton.setToolTipText("Show Faces Label");
 		showFacesLabelButton.setCommand(cdmShowFacesLabel);
 		showFacesLabelButton.removeListeners();
 		showFacesLabelButton.addActionListener(this);
@@ -1330,14 +1396,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//showSelectionButton.setCommand(showSelectionCmd);
 		showSelectionButton.removeListeners();
 		showSelectionButton.addActionListener(this);
-
-		showToolBar.add(showRestoreSelectionButton);
-		// showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
-		setDimensionButtons(showRestoreSelectionButton);
-		showRestoreSelectionButton.setToolTipText("Restore");
-		//showRestoreSelectionButton.setCommand(showRestoreSelectionCmd);
-		showRestoreSelectionButton.removeListeners();
-		showRestoreSelectionButton.addActionListener(this);
 
 		showToolBar.add(hideSelectionButton);
 		// hideSelectionButton.setBackground(new Color(153, 153, 255));
@@ -1409,17 +1467,45 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			itemVertexSettings.setText(bundle.getString("uiItemVertexSettings"));
 			itemScaleColorsSettings.setText(bundle.getString("uiItemScaleColorsSettings"));
 			
+			// menu Select
+			menuSelect.setText(bundle.getString("selectToolBarName"));
+			selectButtonM.setText(bundle.getString("toolTipSelect"));
+			vertexSelectButtonM.setText(bundle.getString("toolTipSelectVertex"));
+			edgeSelectButtonM.setText(bundle.getString("toolTipSelectEdge"));
+			faceSelectButtonM.setText(bundle.getString("toolTipSelectFace"));
+			allVerticesSelectButtonM.setText(bundle.getString("toolTipAllVerticesSelect"));
+			allEdgesSelectButtonM.setText(bundle.getString("toolTipAllEdgesSelect"));
+			vertexSelectButtonM.setText(bundle.getString("toolTipAllFacesSelect"));
+			clearSelectionButtonM.setText(bundle.getString("toolTipClearSelection"));
+			btnDeleteM.setText(bundle.getString("toolTipDelete"));
+			
+			//menuCrossSection
+			
+			setLimitsM.setToolTipText(bundle.getString("toolTipSetLimits"));
+			crossSectionPropertiesM.setToolTipText(bundle.getString("toolTipCrossSectionproperties"));
+			discretizeCrossSectionM.setToolTipText(bundle.getString("toolTipDiscretizeCrossSection"));
+			changeColorM.setToolTipText(bundle.getString("toolTipChangeColor"));
+			chooseFacesMaterialM.setToolTipText(bundle.getString("toolTipChooseFacesMaterial"));
+			
 			// Select Tool Bar
 			selectToolBar.setName(bundle.getString("selectToolBarName"));
 			selectButton.setToolTipText(bundle.getString("toolTipSelect"));
 			vertexSelectButton.setToolTipText(bundle.getString("toolTipSelectVertex"));
 			edgeSelectButton.setToolTipText(bundle.getString("toolTipSelectEdge"));
 			faceSelectButton.setToolTipText(bundle.getString("toolTipSelectFace"));
-			allVerticesSelectButton.setToolTipText("Select all Vertices");
-			allEdgesSelectButton.setToolTipText("Select all edges");
-			vertexSelectButton.setToolTipText("Select all faces");
+			allVerticesSelectButton.setToolTipText(bundle.getString("toolTipAllVerticesSelect"));
+			allEdgesSelectButton.setToolTipText(bundle.getString("toolTipAllEdgesSelect"));
+			vertexSelectButton.setToolTipText(bundle.getString("toolTipAllFacesSelect"));
 			clearSelectionButton.setToolTipText(bundle.getString("toolTipClearSelection"));
+			btnDelete.setToolTipText(bundle.getString("toolTipDelete"));
 
+			//northToolbar
+			setLimitsCommand.setToolTipText(bundle.getString("toolTipSetLimits"));
+			crossSectionPropertiesCommand.setToolTipText(bundle.getString("toolTipCrossSectionproperties"));
+			discretizeCrossSectionCommand.setToolTipText(bundle.getString("toolTipDiscretizeCrossSection"));
+			changeColor.setToolTipText(bundle.getString("toolTipChangeColor"));
+			chooseFacesMaterialCommand.setToolTipText(bundle.getString("toolTipChooseFacesMaterial"));
+			
 			//  Show toolbar
 			showToolBar.setName(bundle.getString("showToolBarName"));
 			showVerticesButton.setToolTipText(bundle.getString("toolTipShowVertices"));
