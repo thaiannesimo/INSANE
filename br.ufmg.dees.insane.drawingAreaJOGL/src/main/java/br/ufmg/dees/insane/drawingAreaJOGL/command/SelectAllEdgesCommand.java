@@ -23,24 +23,24 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
 /**
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 jan 2009
  */
-public class SelectAllFacesCommand implements Command {
+public class SelectAllEdgesCommand implements Command {
 
-	private InternalInterfaceGeoJOGL	intFrame;
-	private GeoJOGLPrepController		controller;
-	private DrawingAreaJOGL				da;
+	private InternalInterface	intFrame;
+	private ControllerJOGL		controller;
+	private DrawingAreaJOGL		da;
+	private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
 
 // ****************************************************************************
 
@@ -48,10 +48,10 @@ public class SelectAllFacesCommand implements Command {
 	 * Creates new SelectAllEdgesCommand.
 	 * @param parent the parent Internal Interface GeoJOGL
 	 */
-	public SelectAllFacesCommand(InternalInterfaceGeoJOGL parent) {
+	public SelectAllEdgesCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (GeoJOGLPrepController) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = ((GeoJOGLView) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
 
 // ****************************************************************************
@@ -63,7 +63,7 @@ public class SelectAllFacesCommand implements Command {
 		controller.deSelectAll();
 		da.repaint();
 		
-		controller.getFacesComposer().selectAll();
+		controller.getComposer(EDGES_COMPOSER).selectAll();
 		da.repaint();
 	}
 
@@ -84,3 +84,4 @@ public class SelectAllFacesCommand implements Command {
 
 // ****************************************************************************
 } // end of this class
+

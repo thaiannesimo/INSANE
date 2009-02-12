@@ -75,6 +75,7 @@ public class FacesComposer implements Composable {
 //	private GLUT 					glut = new GLUT();
 	private GLU 					glu;
 	private int 					startList;
+	public static final String		FACES_COMPOSER	= "FACES_COMPOSER";
 	
 	/**
 	 * @param view the view
@@ -137,8 +138,7 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
+		return FacesComposer.FACES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
@@ -147,7 +147,7 @@ public class FacesComposer implements Composable {
 			
 			for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw draw = facesList.get(i);
-				if (draw.contains(p)) {
+				if (draw.contains(p) && !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
 					controller.getSelectedFacesList().add((Face) draw.getRepresents());
 				} // end of "if (draw.contains(p))"
 			} // end of "for i"

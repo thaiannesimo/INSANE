@@ -67,6 +67,7 @@ public class EdgesComposer implements Composable {
 	private ArrayList<LineDraw> 	edgesList;
 	private LinkedList<Edge> 		eList;
 	private GLUT 					glut = new GLUT();
+	public static final String		EDGES_COMPOSER	= "EDGES_COMPOSER";
 
 	/**
 	 * @param view the view
@@ -170,8 +171,7 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
+		return EdgesComposer.EDGES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
@@ -181,7 +181,7 @@ public class EdgesComposer implements Composable {
 			for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw draw = edgesList.get(i);
 			
-				if (draw.contains(p)) {
+				if (draw.contains(p) && !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
 					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"

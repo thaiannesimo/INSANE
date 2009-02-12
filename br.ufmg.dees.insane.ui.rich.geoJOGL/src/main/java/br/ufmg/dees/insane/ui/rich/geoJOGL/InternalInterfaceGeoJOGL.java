@@ -78,8 +78,17 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectWindowCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
@@ -87,18 +96,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ConfigureElementsCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllEdgesCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllFacesCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectAllVerticesCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SelectClearCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectEdgeCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectFaceCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SetSelectVertexCommand;
 
 /**
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem & Ferreira, Reginaldo & Pitangueira, Roque
  * @since 17 out 2008
  */
 public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
@@ -118,7 +118,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JLabel		lblZcoord				= new JLabel();
 
 	// File Commands
-	private Command				cmdOpen					= new OpenGeoJOGLCommand((InsaneInterface) this.getOwner());
+	private Command				cmdOpen;				//= new OpenGeoJOGLCommand((InsaneInterface) this.getOwner());
 	private Command				cmdSaveFile;			//= new SaveFileCommand(this);
 	private Command				cmdSaveFileAs;			//= new SaveFileAsCommand(this);
 	private Command				cmdClose;				//= new CloseCommand(this);
@@ -202,7 +202,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	// Select Commands
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
 	private Command				cmdSelectByLine;		//= new SetSelectByLineCommand(this);
-	private Command				cmdSelectByWindow;		//= new SetSelectByWindowCommand(this);
+	private Command				cmdSelectByWindow		= new SetSelectWindowCommand(this);
 	private Command				cmdSelectAll			= new SelectAllCommand(this);
 	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);
 	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
@@ -390,9 +390,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdButton	btnFaceC				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
 	private static CmdButton	btnRectangle			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private static CmdButton	btnRegion				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
-	private static CmdButton	btnFrame				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
-	private static CmdButton	btnBeam					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
-	private static CmdButton	btnGrid					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
 	private static CmdButton	btnQuadCurve			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
 	private static CmdButton	btnCubicCurve			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 	private static CmdButton	btnCircle				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
@@ -696,9 +693,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		itemDrawBeam.setText(bundle.getString("uiBeam"));
 		itemDrawFrame.setText(bundle.getString("uiFrame"));
 		itemDrawGrid.setText(bundle.getString("uiGrid"));
-		btnBeam.setToolTipText(bundle.getString("uiBeam"));
-		btnFrame.setToolTipText(bundle.getString("uiFrame"));
-		btnGrid.setToolTipText(bundle.getString("uiGrid"));
 		lblZcoord.setText(bundle.getString("uiZPlane"));
 
 		// Menu Edit
@@ -1268,23 +1262,11 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 			menuDraw.addSeparator();
 
-			menuDraw.add(itemRectangle);
-			itemRectangle.removeListeners();
-			itemRectangle.setCommand(cmdDrawRectangle);
-			itemRectangle.addActionListener(this);
+			menuDraw.add(itemDrawArc);
+			itemDrawArc.removeListeners();
+			itemDrawArc.setCommand(cmdDrawArc);
+			itemDrawArc.addActionListener(this);
 			
-			menuDraw.add(itemDrawFaceR);
-			itemDrawFaceR.removeListeners();
-			itemDrawFaceR.setCommand(cmdDrawRectangularFace);
-			itemDrawFaceR.addActionListener(this);
-			
-			menuDraw.add(itemDrawFaceC);
-			itemDrawFaceC.removeListeners();
-			itemDrawFaceC.setCommand(cmdDrawCircularFace);
-			itemDrawFaceC.addActionListener(this);
-			
-			menuDraw.addSeparator();
-
 			menuDraw.add(itemQuad);
 			itemQuad.removeListeners();
 			itemQuad.setCommand(cmdDrawQuadCurve);
@@ -1295,18 +1277,28 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemCubic.setCommand(cmdDrawCubicCurve);
 			itemCubic.addActionListener(this);
 
+			menuDraw.addSeparator();
+
+			menuDraw.add(itemRectangle);
+			itemRectangle.removeListeners();
+			itemRectangle.setCommand(cmdDrawRectangle);
+			itemRectangle.addActionListener(this);
+			
+			menuDraw.add(itemDrawFaceR);
+			itemDrawFaceR.removeListeners();
+			itemDrawFaceR.setCommand(cmdDrawRectangularFace);
+			itemDrawFaceR.addActionListener(this);
+
 			menuDraw.add(itemDrawCircle);
 			itemDrawCircle.removeListeners();
 			itemDrawCircle.setCommand(cmdDrawCircle);
 			itemDrawCircle.addActionListener(this);
-
-			menuDraw.add(itemDrawArc);
-			itemDrawArc.removeListeners();
-			itemDrawArc.setCommand(cmdDrawArc);
-			itemDrawArc.addActionListener(this);
-
-			menuDraw.addSeparator();
-
+			
+			menuDraw.add(itemDrawFaceC);
+			itemDrawFaceC.removeListeners();
+			itemDrawFaceC.setCommand(cmdDrawCircularFace);
+			itemDrawFaceC.addActionListener(this);
+			
 			return menuDraw;
 		}
 

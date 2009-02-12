@@ -68,7 +68,7 @@ public class SetSelectWindowCommand implements Command {
 		click++;
 		IPoint3d[] shp = new IPoint3d[4];
 		
-		if (click % 2 != 0) {
+		if (click % 2 == 0) {
 			po = point;
 			PreviewZoomCommand pz = new PreviewZoomCommand(parent);
 			pz.setInitialPoint(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint());

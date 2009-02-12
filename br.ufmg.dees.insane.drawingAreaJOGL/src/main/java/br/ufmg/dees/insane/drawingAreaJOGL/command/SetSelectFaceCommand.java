@@ -23,40 +23,38 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
- * Command which prepares the Interface to select only edges / frame elements.
- * @author Vilela, Carlos Henrique Belém
+ * Command which prepares the Interface to select only faces / elements.
+ * @author Vilela, Carlos Henrique Belem
  * @since 16 jan 2009
  */
-public class SetSelectEdgeCommand implements Command {
+public class SetSelectFaceCommand implements Command {
 
-	private InternalInterfaceGeoJOGL	intFrame;
-	private DrawingAreaJOGL				da;
-	private GeoJOGLView 				view;
-	private GeoJOGLViewState			viewState;
+	private InternalInterface	intFrame;
+	private DrawingAreaJOGL		da;
+	private IViewJOGL 			view;
+	private ViewStateJOGL		viewState;
 
 // *****************************************************************************
 
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeoJOGL
+	 * @param parent The InternalInterface
 	 */
-	public SetSelectEdgeCommand(InternalInterfaceGeoJOGL parent) {
+	public SetSelectFaceCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.view = (GeoJOGLView) intFrame.getView();
-		this.viewState = (GeoJOGLViewState) view.getViewStateJOGL();
+		this.view = (IViewJOGL) intFrame.getView();
+		this.viewState = (ViewStateJOGL) view.getViewStateJOGL();
 		this.da = (DrawingAreaJOGL) view.getDrawingAreaJOGL();
 	}
 
@@ -71,12 +69,12 @@ public class SetSelectEdgeCommand implements Command {
 		da.setShape(null);
 		
 		viewState.getVertexVisualizable().setSelectable(false);
-		viewState.getEdgeVisualizable().setSelectable(true);
-		viewState.getFaceVisualizable().setSelectable(false);
+		viewState.getEdgeVisualizable().setSelectable(false);
+		viewState.getFaceVisualizable().setSelectable(true);
 		
-		intFrame.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
-		intFrame.getBtnSelectEdge().setBackground(new Color(204, 255, 204));
-		intFrame.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);
+		//intFrame.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
+		//intFrame.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
+		//intFrame.getBtnSelectFace().setBackground(new Color(204, 255, 204));
 	}
 
 // ****************************************************************************

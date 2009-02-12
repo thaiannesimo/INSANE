@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its "execute" opens a stored model calling a file chooser
- * to get the file.
- * @author Vilela, Carlos Henrique Belém
+ * This class is an implementation of the interface Command. It's unabled to undo or redo.
+ * Its "execute" opens a stored model calling a file chooser to get the file.
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 jan 2009
  * @see gui.command.Command
  */

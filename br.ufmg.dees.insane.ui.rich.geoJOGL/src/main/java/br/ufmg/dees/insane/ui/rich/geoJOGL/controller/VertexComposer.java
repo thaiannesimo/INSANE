@@ -49,7 +49,7 @@ import com.sun.opengl.util.GLUT;
 
 /**
  * This class composes a vertex.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 17 out 2008
  */
 public class VertexComposer implements Composable {
@@ -62,6 +62,7 @@ public class VertexComposer implements Composable {
 	private ArrayList<PointDraw> 	vertexList;
 	private LinkedList<Vertex> 		vList;
 	private GLUT 					glut = new GLUT();
+	public static final String		VERTEX_COMPOSER	= "VERTEX_COMPOSER";
 		
 	// ****************************************************************************
 	
@@ -103,8 +104,7 @@ public class VertexComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
+		return VertexComposer.VERTEX_COMPOSER;
 	}
 
 	// ****************************************************************************
@@ -115,7 +115,7 @@ public class VertexComposer implements Composable {
 			
 			for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw draw = vertexList.get(i);
-				if (draw.contains(p)) {
+				if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"

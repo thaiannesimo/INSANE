@@ -23,30 +23,28 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.geoJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 
 /**
  * This command calls the controller to deselect all elements.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @version 16 jan 2009
  */
 public class SelectClearCommand implements Command {
 
-	private InternalInterfaceGeoJOGL	intFrame;
-	private DrawingAreaJOGL				da;
-	private GeoJOGLView 				view;
-	private GeoJOGLViewState			viewState;
+	private InternalInterface	intFrame;
+	private DrawingAreaJOGL		da;
+	private IViewJOGL			view;
+	private ViewStateJOGL		viewState;
 
 // *****************************************************************************
 
@@ -54,10 +52,10 @@ public class SelectClearCommand implements Command {
 	 * This constructor receives an internal frame.
 	 * @param parent The InternalInterfaceGeoJOGL.
 	 */
-	public SelectClearCommand(InternalInterfaceGeoJOGL parent) {
+	public SelectClearCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.view = (GeoJOGLView) intFrame.getView();
-		this.viewState = (GeoJOGLViewState) view.getViewStateJOGL();
+		this.view = (IViewJOGL) intFrame.getView();
+		this.viewState = (ViewStateJOGL) view.getViewStateJOGL();
 		this.da = (DrawingAreaJOGL) view.getDrawingAreaJOGL();
 	}
 
@@ -79,12 +77,12 @@ public class SelectClearCommand implements Command {
 		viewState.getEdgeVisualizable().setSelectable(true);
 		viewState.getFaceVisualizable().setSelectable(true);
 		
-		intFrame.getBtnSelectVertex().setBackground(new Color(238, 238, 238));
-		intFrame.getBtnSelectEdge().setBackground(new Color(238, 238, 238));
-		intFrame.getBtnSelectFace().setBackground(new Color(238, 238, 238));
+		//intFrame.getBtnSelectVertex().setBackground(new Color(238, 238, 238));
+		//intFrame.getBtnSelectEdge().setBackground(new Color(238, 238, 238));
+		//intFrame.getBtnSelectFace().setBackground(new Color(238, 238, 238));
 		
 		da.removeAllCommands();
-		da.setClickedCommand(new SelectMouseCommandJOGL(intFrame));
+		da.setClickedCommand(new CancelCommandJOGL(intFrame));
 		da.setRightClickedCommand(new SelectClearCommand(intFrame));
 		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		da.setShape(null);
