@@ -189,9 +189,7 @@ public class DrawLBeamDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
-			
+						
 			double wThic = Double.parseDouble(fieldForWebThickness.getText());
 			double fThic = Double.parseDouble(fieldForFlangeThickness.getText());
 			double wLen = Double.parseDouble(fieldForWebLength.getText());
@@ -200,7 +198,6 @@ public class DrawLBeamDialog extends JDialog {
 			LCrossSectionGeometricModel cS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 						
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-			//((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);	

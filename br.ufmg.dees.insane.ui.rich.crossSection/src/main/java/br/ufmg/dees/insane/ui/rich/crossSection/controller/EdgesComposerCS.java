@@ -67,7 +67,7 @@ public class EdgesComposerCS implements Composable {
 	private EdgeVisualizable 	visualizable;
 	private ArrayList<LineDraw> 	edgesList;
 	private LinkedList<Edge> 		eList;
-	public static final String		EDGES_COMPOSER	= "EDGES_COMPOSER_CS";
+	public static final String		EDGES_COMPOSER	= "EDGES_COMPOSER";
 	private GLUT 					glut = new GLUT();
 
 	/**

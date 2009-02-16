@@ -56,6 +56,8 @@ public class DrawRectangleCommand implements Command {
 	 */
 	public void execute() {
 		
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
+		
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
@@ -65,6 +67,8 @@ public class DrawRectangleCommand implements Command {
 		dlg.setVisible(true);
 		
 		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setAlreadyHasCS(true);
+		
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure());
 		
 //		Point2D p = ((CrossSectionView) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
 //		System.out.println("x: " + p.getX() + " - " + "y: " + p.getY());

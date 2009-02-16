@@ -78,7 +78,7 @@ public class FacesComposerCS implements Composable {
 	private GLUT 					glut = new GLUT();
 	private GLU 					glu;
 	private int 					startList;
-	public static final String		FACES_COMPOSER = "FACES_COMPOSER_CS";
+	public static final String		FACES_COMPOSER = "FACES_COMPOSER";
 	
 	/**
 	 * @param view the view

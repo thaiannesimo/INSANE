@@ -59,6 +59,7 @@ public class SelectAllVerticesCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
+		//controller.init();
 		controller.deSelectAll();
 		da.repaint();
 		

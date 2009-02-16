@@ -65,7 +65,7 @@ public class VertexComposerCS implements Composable {
 	private ArrayList<PointDraw> 	vertexList;
 	private LinkedList<Vertex> 		vList;
 	private GLUT 					glut = new GLUT();
-	public static final String		VERTEX_COMPOSER	= "VERTEX_COMPOSER_CS";
+	public static final String		VERTEX_COMPOSER	= "VERTEX_COMPOSER";
 	
 	// ****************************************************************************
 	

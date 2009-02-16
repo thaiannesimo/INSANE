@@ -195,7 +195,7 @@ public class DrawCBeamDialog extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 				
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
+				//((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
 				
 				CCrossSectionGeometricModel cS = new CCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 				

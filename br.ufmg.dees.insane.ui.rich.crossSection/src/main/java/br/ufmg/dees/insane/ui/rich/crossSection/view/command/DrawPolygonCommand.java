@@ -53,10 +53,15 @@ public class DrawPolygonCommand implements Command {
 	 *	Calls the DrawPolygonDialog.
 	 */
 	public void execute() {
+		
+	((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
+	
+	
 	DrawPolygonDialog dlg = new DrawPolygonDialog(parent, false);
 	dlg.setVisible(true);
+		
+	((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure());
 	
-	((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setAlreadyHasCS(true);
 	}
 
 	/**

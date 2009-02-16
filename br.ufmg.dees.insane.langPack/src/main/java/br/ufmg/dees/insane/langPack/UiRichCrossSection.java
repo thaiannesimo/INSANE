@@ -177,7 +177,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		 //WestToolBar
 		
 		//Select Tool Bar
-		{"selectToolBarName", ""},
+		{"selectToolBarName", "Select"},
 		{"toolTipSelect", "Select"},
 		{"toolTipSelectVertex", "Select only vertices"},
 		{"toolTipSelectEdge", "Select only edges"},

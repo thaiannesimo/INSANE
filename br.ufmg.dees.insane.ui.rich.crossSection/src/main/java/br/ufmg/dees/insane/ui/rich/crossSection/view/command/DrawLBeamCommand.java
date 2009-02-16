@@ -55,6 +55,9 @@ public class DrawLBeamCommand implements Command {
 	 * 
 	 */
 	public void execute() {
+		((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
+		
+		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).clearCS();
 		
 		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
 		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
@@ -64,7 +67,8 @@ public class DrawLBeamCommand implements Command {
 		DrawLBeamDialog dlg = new DrawLBeamDialog(parent, false);
 		dlg.setVisible(true);
 		
-		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setAlreadyHasCS(true);
+		//((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setAlreadyHasCS(true);
+		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure());
 	}
 
 	/**

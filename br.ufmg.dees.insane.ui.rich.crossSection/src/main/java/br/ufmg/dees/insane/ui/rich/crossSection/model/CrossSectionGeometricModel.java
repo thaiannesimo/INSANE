@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -134,8 +135,11 @@ public abstract class CrossSectionGeometricModel {
 					
 					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
 						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
+						Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
+						//pList.add(edge.getVEnd().getCoords());	
+						pList.add(v.getCoords());
 						
-						pList.add(edge.getVEnd().getCoords());	
+						System.out.println("Vend: " + (k+1) + "x: " + v.getCoords().getX() + "y: " + v.getCoords().getY());
 						
 						IPoint3d[] auxPoints;
 						
@@ -159,25 +163,7 @@ public abstract class CrossSectionGeometricModel {
 		
 		return map;
 	}
-//	for (int i = 0; i < dataStructure.getFacesList().size() ; i++) {
-//		Face f = 
-//		
-//	}	
-//ArrayList<E> auxList = crossSection.getDataStructure().getFacesList().get(g).getLoopList().get(0).getHalfEdgeList().get(index)
-	
-//	public ArrayList<IPoint3d> getPointsList(){
-//		
-//		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-//		
-//		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-//			IPoint3d p = dataStructure.getVerticesList().get(i).getCoords();
-//			pointsList.add(p);
-//		}
-//		
-//		return pointsList;
-//	}
-	
-	
+
 		
 	/**
 	 * The abstract method that calculates the cross section properties. 

@@ -60,8 +60,6 @@ public class CrossSectionController extends ControllerJOGL {
 
 	private CrossSectionGeometricModel model;
 	
-	private CrossSectionComposer crossSectionComposer;
-	
 	private EdgesComposerCS edgesComposer;
 	
 	private FacesComposerCS facesComposer;
@@ -467,21 +465,6 @@ public class CrossSectionController extends ControllerJOGL {
 		return null;
 	}
 
-
-
-	/**
-	 * @return the crossSectionComposer
-	 */
-	public CrossSectionComposer getCrossSectionComposer() {
-		return crossSectionComposer;
-	}
-
-	/**
-	 * @param crossSectionComposer the crossSectionComposer to set
-	 */
-	public void setCrossSectionComposer(CrossSectionComposer crossSectionComposer) {
-		this.crossSectionComposer = crossSectionComposer;
-	}
 
 	
 	/**

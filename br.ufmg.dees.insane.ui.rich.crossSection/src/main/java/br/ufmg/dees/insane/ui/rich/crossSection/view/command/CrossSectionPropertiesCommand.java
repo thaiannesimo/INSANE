@@ -26,7 +26,11 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CrossSectionPropertiesDialog;
 
 /**
@@ -48,25 +52,11 @@ public class CrossSectionPropertiesCommand implements Command {
 	public void execute() {
 		CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog(parent, false);
 		dlg.setVisible(true);
-		
-		
-//	CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection(); 
-//	prescribedDegeneration = model.calculateProperties();
-//   
-//	model.setDegeneration(prescribedDegeneration);
-//    
-//	double a = prescribedDegeneration.getArea();
-//	double ix = prescribedDegeneration.getIx();
-//	double iy = prescribedDegeneration.getIy();
-//	double iz = prescribedDegeneration.getIz();
-//	double f = prescribedDegeneration.getFormFactorY();
-//	
-//	
-//	JOptionPane.showMessageDialog(null, 
-//			"Area:" + "\t" + a +  "\n" + "Iz:" + "\t" + iz + "\n" + "Iy:"
-//			+ "\t" + iy + "\n" + "Ix:" + "\t" +  ix + "\n" + "f:" + "\t" +  f + ("don't know yet"), "Cross Section Properties",
-//			   JOptionPane.INFORMATION_MESSAGE);
-//	//System.out.println("Area:" + "\t" + a +  "\n" + "Ix:" +"\t" + ix + "\n" + "Iy:" +"\t" + iy + "\n" + "Iz:" + "\t" +  iz);		
+			
+		CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection(); 
+		if (model instanceof GenericPolygonCrossSectionGeometricModel) {
+			System.out.println("GenericPolygonCrossSectionGeometricModel");
+		}
 	}
 
 	/**

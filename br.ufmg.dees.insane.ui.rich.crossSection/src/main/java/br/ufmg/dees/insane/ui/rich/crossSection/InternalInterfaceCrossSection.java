@@ -98,7 +98,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceRecCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawPolygonCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawPolygonMCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawQuadCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
@@ -376,7 +375,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cdmShowFacesLabel = new ShowFacesLabelCommand(this);
 
 	// Command draw
-	private Command addCmdDrawPolygonM = new DrawPolygonMCommand(this);
+	
 	private Command addcmdDrawMultiline = new DrawMultilineCommand(this);
 	private Command cmdDrawCircularFace = new DrawFaceCirCommand(this);
 	private Command cmdDrawEdge = new DrawEdgeCommand(this);
@@ -425,6 +424,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+		
 		System.out.println("init() InternalInterfaceCrossSection");
 	}
 
@@ -471,7 +471,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		drawUniversalBeamM.setText(bundle.getString("textDrawUniversalBeamM"));
 		drawUniversalBeamM.removeListeners();
 		drawUniversalBeamM.addActionListener(this);
-		
+				
 		menuDraw.add(drawTBeamM);
 		drawTBeamM.setCommand(addCmdTbeam);
 		drawTBeamM.setText(bundle.getString("textDrawTBeamM"));
@@ -492,12 +492,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		menuDraw.addSeparator();
 				
-		menuDraw.add(drawPolygonMCommandM);
-		drawPolygonMCommandM.setText(bundle.getString("textDrawPolygonMCommandM"));
-		drawPolygonMCommandM.setCommand(addCmdDrawPolygonM);
-		drawPolygonMCommandM.removeListeners();
-		drawPolygonMCommandM.addActionListener(this);
-		
 		menuDraw.add(drawRectangleMCommandM);
 		drawRectangleMCommandM.setText(bundle.getString("textDrawRectangleMCommandM"));
 		drawRectangleMCommandM.removeListeners();
@@ -511,8 +505,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		drawCircleMCommandM.addActionListener(this);
 		
 		menuDraw.addSeparator();
-		
-				
+						
 		menuDraw.add(btnVertexM);
 		btnVertexM.setText(bundle.getString("textBtnVertexM"));
 		btnVertexM.removeListeners();
@@ -563,10 +556,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//selectWindowButtonM.setText("Select Window");
 		selectWindowButtonM.setCommand(cmdSelectwindow);
 		selectWindowButtonM.removeListeners();
+		selectWindowButtonM.setAccelerator(KeyStroke.getKeyStroke("F4"));
 		selectWindowButtonM.addActionListener(this);
 		
 		menuSelect.add(selectButtonM);
-		selectButtonM.setText("Select");
+		//selectButtonM.setText("Select");
 		selectButtonM.setCommand(addCmdSel);
 		selectButtonM.removeListeners();
 		selectButtonM.addActionListener(this);
@@ -593,18 +587,21 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//allVerticesSelectButtonM.setText("Select all Vertices");
 		allVerticesSelectButtonM.setCommand(cmdSelectAllVertices);
 		allVerticesSelectButtonM.removeListeners();
+		allVerticesSelectButtonM.setAccelerator(KeyStroke.getKeyStroke("F5"));
 		allVerticesSelectButtonM.addActionListener(this);
 		
 		menuSelect.add(allEdgesSelectButtonM);
 		//allEdgesSelectButtonM.setText("Select all edges");
 		allEdgesSelectButtonM.removeListeners();
 		allEdgesSelectButtonM.setCommand(cmdSelectAllEdges);
+		allEdgesSelectButtonM.setAccelerator(KeyStroke.getKeyStroke("F6"));
 		allEdgesSelectButtonM.addActionListener(this);
 				
 		menuSelect.add(allFacesSelectButtonM);
 		//allFacesSelectButtonM.setText("Select all faces");
 		allFacesSelectButtonM.removeListeners();
 		allFacesSelectButtonM.setCommand(cmdSelectAllFaces);
+		allFacesSelectButtonM.setAccelerator(KeyStroke.getKeyStroke("F7"));
 		allFacesSelectButtonM.addActionListener(this);
 		
 		menuSelect.add(clearSelectionButtonM);
@@ -857,6 +854,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		menus.add(menuSettings);
 		menus.add(menuView);
 		
+		this.setStateButtons();
+		
 		return menus;
 	}
 
@@ -933,17 +932,17 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		// Setting drawToolBar
 		drawToolBar.removeAll();
 		drawToolBar.setFloatable(true);
-
+			
 		drawToolBar.add(drawRectangleCommand);
 		setDimensionButtons(drawRectangleCommand);
-		drawRectangleCommand.setToolTipText("Draws Rectangle");
+		//drawRectangleCommand.setToolTipText("Draws Rectangle");
 		drawRectangleCommand.setCommand(addCmdR);
 		drawRectangleCommand.removeListeners();
 		drawRectangleCommand.addActionListener(this);
 
 		drawToolBar.add(drawPolygonCommand);
 		setDimensionButtons(drawPolygonCommand);
-		drawPolygonCommand.setToolTipText("Draws Polygon");
+		//drawPolygonCommand.setToolTipText("Draws Polygon");
 		drawPolygonCommand.setCommand(addCmdP);
 		drawPolygonCommand.removeListeners();
 		drawPolygonCommand.addActionListener(this);
@@ -957,28 +956,28 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 		drawToolBar.add(drawUniversalBeamCommand);
 		setDimensionButtons(drawUniversalBeamCommand);
-		drawUniversalBeamCommand.setToolTipText("Draws Universal Beam");
+		//drawUniversalBeamCommand.setToolTipText("Draws Universal Beam");
 		drawUniversalBeamCommand.setCommand(addCmdIbeam);
 		drawUniversalBeamCommand.removeListeners();
 		drawUniversalBeamCommand.addActionListener(this);
 
 		drawToolBar.add(drawTBeamCommand);
 		setDimensionButtons(drawTBeamCommand);
-		drawTBeamCommand.setToolTipText("Draws T-Beam");
+		//drawTBeamCommand.setToolTipText("Draws T-Beam");
 		drawTBeamCommand.setCommand(addCmdTbeam);
 		drawTBeamCommand.removeListeners();
 		drawTBeamCommand.addActionListener(this);
 
 		drawToolBar.add(drawLBeamCommand);
 		setDimensionButtons(drawLBeamCommand);
-		drawLBeamCommand.setToolTipText("Draws L-Beam");
+		//drawLBeamCommand.setToolTipText("Draws L-Beam");
 		drawLBeamCommand.setCommand(addCmdLbeam);
 		drawLBeamCommand.removeListeners();
 		drawLBeamCommand.addActionListener(this);
 
 		drawToolBar.add(drawCBeamCommand);
 		setDimensionButtons(drawCBeamCommand);
-		drawCBeamCommand.setToolTipText("Draws C-Beam");
+		//drawCBeamCommand.setToolTipText("Draws C-Beam");
 		drawCBeamCommand.setCommand(addCmdCbeam);
 		drawCBeamCommand.removeListeners();
 		drawCBeamCommand.addActionListener(this);
@@ -986,14 +985,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		// Mouse Draw tool bar
 		mouseDrawToolBar.removeAll();
 		mouseDrawToolBar.setFloatable(true);
-
-		mouseDrawToolBar.add(drawPolygonMCommand);
-		setDimensionButtons(drawPolygonMCommand);
-		drawPolygonMCommand.setToolTipText(bundle.getString("toolTipDrawPolygonMCommand"));
-		drawPolygonMCommand.setCommand(addCmdDrawPolygonM);
-		drawPolygonMCommand.removeListeners();
-		drawPolygonMCommand.addActionListener(this);
-		
+				
 		mouseDrawToolBar.add(drawRectangleMCommand);
 		setDimensionButtons(drawRectangleMCommand);
 		drawRectangleMCommand.setToolTipText(bundle.getString("toolTipDrawRectangleMCommand"));
@@ -1475,7 +1467,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			faceSelectButtonM.setText(bundle.getString("toolTipSelectFace"));
 			allVerticesSelectButtonM.setText(bundle.getString("toolTipAllVerticesSelect"));
 			allEdgesSelectButtonM.setText(bundle.getString("toolTipAllEdgesSelect"));
-			vertexSelectButtonM.setText(bundle.getString("toolTipAllFacesSelect"));
+			allFacesSelectButtonM.setText(bundle.getString("toolTipAllFacesSelect"));
 			clearSelectionButtonM.setText(bundle.getString("toolTipClearSelection"));
 			btnDeleteM.setText(bundle.getString("toolTipDelete"));
 			
@@ -1506,6 +1498,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			changeColor.setToolTipText(bundle.getString("toolTipChangeColor"));
 			chooseFacesMaterialCommand.setToolTipText(bundle.getString("toolTipChooseFacesMaterial"));
 			
+			//drawToolBar
+			drawRectangleCommand.setToolTipText(bundle.getString("toolTipDrawRectangle"));
+			drawPolygonCommand.setToolTipText(bundle.getString("toolTipDrawPolygon"));
+			drawUniversalBeamCommand.setToolTipText(bundle.getString("toolTipDrawUniversalBeam"));
+			drawTBeamCommand.setToolTipText(bundle.getString("toolTipDrawTBeam"));
+			drawLBeamCommand.setToolTipText(bundle.getString("toolTipDrawLBeam"));
+			drawCBeamCommand.setToolTipText(bundle.getString("toolTipDrawCBeam"));
+						
 			//  Show toolbar
 			showToolBar.setName(bundle.getString("showToolBarName"));
 			showVerticesButton.setToolTipText(bundle.getString("toolTipShowVertices"));

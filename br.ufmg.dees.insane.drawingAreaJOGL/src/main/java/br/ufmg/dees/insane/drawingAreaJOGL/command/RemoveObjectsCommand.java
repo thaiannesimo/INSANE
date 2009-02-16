@@ -46,7 +46,7 @@ public class RemoveObjectsCommand implements Command {
 	/**
 	 * 
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public RemoveObjectsCommand(InternalInterface parent) {
 		this.intFrame = parent;
