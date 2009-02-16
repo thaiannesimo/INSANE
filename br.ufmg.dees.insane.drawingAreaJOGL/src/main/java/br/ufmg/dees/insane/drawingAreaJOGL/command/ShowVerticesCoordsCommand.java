@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.awt.Color;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -60,7 +58,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 		/** {@inheritDoc} */
 		public void execute() {
 			
-			Color c = new Color(238, 238, 238);
+			//Color c = new Color(238, 238, 238);
 			this.state =  (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
 			state.getVertexVisualizable().setIsOn(true);
 			

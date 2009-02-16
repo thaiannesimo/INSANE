@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  * @author Vilela, Carlos Henrique Belém
  * @since 03 fev 2009
  */
-public class DrawFaceMouseCommand implements Command {
+public class DrawRegionSelectedCommand implements Command {
 
 	private InternalInterface			intFrame;
 	private ControllerJOGL				controller;
@@ -63,7 +63,7 @@ public class DrawFaceMouseCommand implements Command {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public DrawFaceMouseCommand(InternalInterface parent) {
+	public DrawRegionSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();

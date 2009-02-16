@@ -181,7 +181,7 @@ public class FacesComposer implements Composable {
 		float[] colorsB = new float[3];
 		
 		glu = new GLU();
-		tessellCallBack tessCallback = new tessellCallBack(gl, glu);
+		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesList.size());
 		GLUtessellator tobj;
@@ -211,10 +211,10 @@ public class FacesComposer implements Composable {
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
 //			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
 			
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_ODD);
 			
 			gl.glNewList(startList + i, GL.GL_COMPILE);
 			gl.glShadeModel(GL.GL_FLAT);
@@ -403,7 +403,7 @@ public class FacesComposer implements Composable {
 	 * Tessellator callback implemenation with all the callback routines. You
 	 * could use GLUtesselatorCallBackAdapter instead. But
 	 */
-	class tessellCallBack implements GLUtessellatorCallback {
+	class TessellCallBack implements GLUtessellatorCallback {
 		private GL gl;
 		private GLU glu;
 		
@@ -412,7 +412,7 @@ public class FacesComposer implements Composable {
 		 * @param gl gl
 		 * @param glu glu
 		 */
-		public tessellCallBack(GL gl, GLU glu) {
+		public TessellCallBack(GL gl, GLU glu) {
 			this.gl = gl;
 			this.glu = glu;
 		}
@@ -443,7 +443,7 @@ public class FacesComposer implements Composable {
 				if (pointer.length == 6)
 					gl.glColor3dv(pointer, 3);
 					gl.glVertex3dv(pointer, 0);
-			
+				
 			}
 		}
 
@@ -468,16 +468,15 @@ public class FacesComposer implements Composable {
 		 */
 		public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
 			double[] vertex = new double[6];
-			int i;
 
 			vertex[0] = coords[0];
 			vertex[1] = coords[1];
 			vertex[2] = coords[2];
-			for (i = 3; i < 6/* 7OutOfBounds from C! */; i++) {
-				vertex[i] = weight[0] //
-									* ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
-						outData[0] = vertex;
-			}
+			
+			for (int i = 3; i < 6; i++)
+				vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+				outData[0] = vertex;
+		
 		}
 
 		/**

@@ -25,68 +25,67 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.MoveVertexDialog;
 
 /**
- * A command to draw regions/faces.
- * @author Vilela, Carlos Henrique Belém
- * @since 03 fev 2009
+ * A command to move vertices.
+ * @author Vilela, Carlos Henrique Belem
+ * @since 16 fev 2009
  */
-public class DrawFaceCommand implements Command {
+public class MoveVertexCommand implements Command {
 
 	private InternalInterface	intFrame;
-
-// *****************************************************************************
-
-	/** This constructor default. */
-	public DrawFaceCommand() {
-	}
+	private ControllerJOGL		controller;
+	private DrawingAreaJOGL		da;
 
 	/**
 	 * 
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public DrawFaceCommand(InternalInterface parent) {
+	public MoveVertexCommand(InternalInterface parent) {
 		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
-
-// ***************************************************************************
 
 	/**
 	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+		boolean v = controller.getSelectedVerticesList().size() == 0;
+		boolean e = controller.getSelectedEdgesList().size() == 0;
+		boolean f = controller.getSelectedFacesList().size() == 0;
+		
+		da.removeAllCommands();
 
-		if (intFrame.isKeyboardOn()) {
-			new DrawFaceKeyboardCommand(intFrame).execute();
+		if (v && e && f) {
+			JOptionPane.showMessageDialog(intFrame, "Select at least one vertex", "Ooops...", 1);
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawFaceMouseCommand(intFrame));
+			MoveVertexDialog dlg = new MoveVertexDialog(intFrame, false);
+			dlg.setVisible(true);
 		}
 
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		da.setCursor();
+		da.setShape(null);
+		da.setMovedCommand(new DoesNothingCommand());
 	}
-
-// ****************************************************************************
 
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-// ****************************************************************************
-
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-
-// ****************************************************************************
 
 } // end of this class

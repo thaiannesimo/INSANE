@@ -30,7 +30,7 @@ import java.util.LinkedList;
 
 /**
  * This class represents the Euler operator KFMH (Kill Face, Make Hole).
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 21 jan 2009
  */
 public class EulerOperatorKFMH {

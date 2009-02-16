@@ -68,7 +68,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  * @author Vilela, Carlos Henrique Belém
  * @since 21 out 2008
  */
-public class DrawFaceDialog extends JDialog implements ActionListener {
+public class DrawRegionDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 
@@ -133,7 +133,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public DrawFaceDialog(InternalInterface parent, boolean modal) {
+	public DrawRegionDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();

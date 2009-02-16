@@ -31,7 +31,6 @@ import java.awt.Cursor;
 import java.awt.Event;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
-import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 
@@ -383,7 +382,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	public void setThisRot(Matrix4f thisRot) {
-		thisRot = thisRot;
+//		thisRot = thisRot;
 	}
 
 	private final Object matrixLock = new Object();

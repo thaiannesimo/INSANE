@@ -258,7 +258,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				closePoly(v1, v2);
 				addVertexButton.setEnabled(false);
 				closePolyButton.setEnabled(false);
-				//makeFaceButton.setEnabled(true);
+				makeFaceButton.setEnabled(true);
 			}
 		});
 		closePolyButton.setEnabled(false);
@@ -363,8 +363,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			
 			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 			opMF.addFace(heList);
-			
-			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
 			
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);

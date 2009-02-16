@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 
 /**
- * A dialog to configure the elements. <br>
+ * A dialog to configure the elements (vertices, edges, and faces). <br>
  * @author Vilela, Carlos Henrique Belem
  * @since 11 fev 2009
  */
@@ -80,12 +80,15 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	// check boxes
 	private JCheckBox vIDCheckBox;
 	private JCheckBox vSelectableCheckBox;
+	private JCheckBox vOnCheckBox;
 	private JCheckBox vShowCoordsCheckBox;
 	private JCheckBox eIDCheckBox;
 	private JCheckBox eSelectableCheckBox;
+	private JCheckBox eOnCheckBox;
 	private JCheckBox eShowControlPointsCheckBox;
 	private JCheckBox fIDCheckBox;
 	private JCheckBox fSelectableCheckBox;
+	private JCheckBox fOnCheckBox;
 	
 	// buttons
 	private JButton applyButton;
@@ -128,7 +131,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(510, 270);
+		Dimension dim = new Dimension(510, 300);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -147,7 +150,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		verticesPanel = new JPanel();
 		verticesPanel.setLayout(null);
 		verticesPanel.setBorder(BorderFactory.createTitledBorder(null, "Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		verticesPanel.setBounds(5, 5, 160, 200);
+		verticesPanel.setBounds(5, 5, 160, 230);
 		getContentPane().add(verticesPanel);
 
 		// label "vertices' color"
@@ -156,61 +159,64 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		vColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vColorLabel);
 		vColorLabel.setBounds(10, 13, 65, 25);
-		vColorLabel.setEnabled(false);
-
+		
 		// field "vertices' color"
+
+		// checkbox "vertices are on?"
+		vOnCheckBox = new JCheckBox();
+		vOnCheckBox.setText("Show");
+		vOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+		verticesPanel.add(vOnCheckBox);
+		vOnCheckBox.setBounds(10, 40, 140, 25);
 		
 		// checkbox "vertices' IDs"
 		vIDCheckBox = new JCheckBox();
 		vIDCheckBox.setText("ID on");
 		vIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vIDCheckBox);
-		vIDCheckBox.setBounds(10, 40, 140, 25);
+		vIDCheckBox.setBounds(10, 70, 140, 25);
 		
 		// checkbox "vertices are selectable?"
 		vSelectableCheckBox = new JCheckBox();
 		vSelectableCheckBox.setText("Selectable");
 		vSelectableCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vSelectableCheckBox);
-		vSelectableCheckBox.setBounds(10, 70, 140, 25);
+		vSelectableCheckBox.setBounds(10, 100, 140, 25);
 		
 		// label "vertices' font size"
 		vFontSizeLabel = new JLabel();
 		vFontSizeLabel.setText("Font Size");
 		vFontSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vFontSizeLabel);
-		vFontSizeLabel.setBounds(10, 100, 80, 25);
-		vFontSizeLabel.setEnabled(false);
+		vFontSizeLabel.setBounds(10, 130, 80, 25);
 		
 		// field "vertices' font size"
 		vFontSizeField = new DecimalField();
 		vFontSizeField.setText(((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).getLabelSize() + "");
 		vFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vFontSizeField);
-		vFontSizeField.setBounds(95, 100, 50, 25);
-		vFontSizeField.setEnabled(false);
+		vFontSizeField.setBounds(95, 130, 50, 25);
 
 		// label "vertices' mark size"
 		vMarkSizeLabel = new JLabel();
 		vMarkSizeLabel.setText("Mark Size");
 		vMarkSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vMarkSizeLabel);
-		vMarkSizeLabel.setBounds(10, 130, 80, 25);
+		vMarkSizeLabel.setBounds(10, 160, 80, 25);
 		
 		// field "vertices' mark size"
 		vMarkSizeField = new DecimalField();
 		vMarkSizeField.setText(((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).getMarkSize() + "");
 		vMarkSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vMarkSizeField);
-		vMarkSizeField.setBounds(95, 130, 50, 25);
+		vMarkSizeField.setBounds(95, 160, 50, 25);
 
 		// checkbox "show coords"
 		vShowCoordsCheckBox = new JCheckBox();
 		vShowCoordsCheckBox.setText("Show Coordinates");
 		vShowCoordsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vShowCoordsCheckBox);
-		vShowCoordsCheckBox.setBounds(10, 160, 140, 25);
-		vShowCoordsCheckBox.setEnabled(false);
+		vShowCoordsCheckBox.setBounds(10, 190, 140, 25);
 		
 // ************************************************************************************************************************************
 
@@ -218,7 +224,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		edgesPanel = new JPanel();
 		edgesPanel.setLayout(null);
 		edgesPanel.setBorder(BorderFactory.createTitledBorder(null, "Edges", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		edgesPanel.setBounds(170, 5, 160, 200);
+		edgesPanel.setBounds(170, 5, 160, 230);
 		getContentPane().add(edgesPanel);
 
 		// label "edges' color"
@@ -227,55 +233,58 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		eColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eColorLabel);
 		eColorLabel.setBounds(10, 13, 65, 25);
-		eColorLabel.setEnabled(false);
-
+		
 		// field "edges' color"
+
+		// checkbox "edges are on?"
+		eOnCheckBox = new JCheckBox();
+		eOnCheckBox.setText("Show");
+		eOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+		edgesPanel.add(eOnCheckBox);
+		eOnCheckBox.setBounds(10, 40, 140, 25);
 		
 		// checkbox "edges' IDs"
 		eIDCheckBox = new JCheckBox();
 		eIDCheckBox.setText("ID on");
 		eIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eIDCheckBox);
-		eIDCheckBox.setBounds(10, 40, 140, 25);
+		eIDCheckBox.setBounds(10, 70, 140, 25);
 		
 		// checkbox "edges are selectable?"
 		eSelectableCheckBox = new JCheckBox();
 		eSelectableCheckBox.setText("Selectable");
 		eSelectableCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eSelectableCheckBox);
-		eSelectableCheckBox.setBounds(10, 70, 140, 25);
+		eSelectableCheckBox.setBounds(10, 100, 140, 25);
 		
 		// label "edges' font size"
 		eFontSizeLabel = new JLabel();
 		eFontSizeLabel.setText("Font Size");
 		eFontSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eFontSizeLabel);
-		eFontSizeLabel.setBounds(10, 100, 80, 25);
-		eFontSizeLabel.setEnabled(false);
+		eFontSizeLabel.setBounds(10, 130, 80, 25);
 		
 		// field "edges' font size"
 		eFontSizeField = new DecimalField();
 		eFontSizeField.setText(((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).getLabelSize() + "");
 		eFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eFontSizeField);
-		eFontSizeField.setBounds(95, 100, 50, 25);
-		eFontSizeField.setEnabled(false);
-
+		eFontSizeField.setBounds(95, 130, 50, 25);
+		
 		// checkbox "show control points"
 		eShowControlPointsCheckBox = new JCheckBox();
 		eShowControlPointsCheckBox.setText("Show Control Points");
 		eShowControlPointsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eShowControlPointsCheckBox);
-		eShowControlPointsCheckBox.setBounds(10, 160, 140, 25);
-		eShowControlPointsCheckBox.setEnabled(false);
-		
+		eShowControlPointsCheckBox.setBounds(10, 190, 140, 25);
+				
 // ************************************************************************************************************************************
 
 		// panel "faces"
 		facesPanel = new JPanel();
 		facesPanel.setLayout(null);
 		facesPanel.setBorder(BorderFactory.createTitledBorder(null, "Faces", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		facesPanel.setBounds(335, 5, 160, 200);
+		facesPanel.setBounds(335, 5, 160, 230);
 		getContentPane().add(facesPanel);
 
 		// label "faces' color"
@@ -284,47 +293,50 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		fColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fColorLabel);
 		fColorLabel.setBounds(10, 13, 65, 25);
-		fColorLabel.setEnabled(false);
-
+		
 		// field "faces' color"
 		
+		// checkbox "faces are on?"
+		fOnCheckBox = new JCheckBox();
+		fOnCheckBox.setText("Show");
+		fOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
+		facesPanel.add(fOnCheckBox);
+		fOnCheckBox.setBounds(10, 40, 140, 25);
+	
 		// checkbox "faces' IDs"
 		fIDCheckBox = new JCheckBox();
 		fIDCheckBox.setText("ID on");
 		fIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fIDCheckBox);
-		fIDCheckBox.setBounds(10, 40, 140, 25);
+		fIDCheckBox.setBounds(10, 70, 140, 25);
 		
 		// checkbox "faces are selectable?"
 		fSelectableCheckBox = new JCheckBox();
 		fSelectableCheckBox.setText("Selectable");
 		fSelectableCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fSelectableCheckBox);
-		fSelectableCheckBox.setBounds(10, 70, 140, 25);
+		fSelectableCheckBox.setBounds(10, 100, 140, 25);
 		
 		// label "faces' font size"
 		fFontSizeLabel = new JLabel();
 		fFontSizeLabel.setText("Font Size");
 		fFontSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fFontSizeLabel);
-		fFontSizeLabel.setBounds(10, 100, 80, 25);
-		fFontSizeLabel.setEnabled(false);
+		fFontSizeLabel.setBounds(10, 130, 80, 25);
 		
 		// field "faces' font size"
 		fFontSizeField = new DecimalField();
 		fFontSizeField.setText(((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).getLabelSize() + "");
 		fFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fFontSizeField);
-		fFontSizeField.setBounds(95, 100, 50, 25);
-		fFontSizeField.setEnabled(false);
-
+		fFontSizeField.setBounds(95, 130, 50, 25);
+		
 		// label "faces' filling"
 		fFillingLabel = new JLabel();
 		fFillingLabel.setText("Filling");
 		fFillingLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fFillingLabel);
-		fFillingLabel.setBounds(10, 130, 80, 25);
-		fFillingLabel.setEnabled(false);
+		fFillingLabel.setBounds(10, 160, 80, 25);
 		
 		// field "faces' filling"
 		
@@ -335,7 +347,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		applyButton.setText("Apply");
 		applyButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(applyButton);
-		applyButton.setBounds(80, 210, 100, 25);
+		applyButton.setBounds(80, 240, 100, 25);
 		applyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -356,6 +368,23 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setLabelOn(true);
 				} else {
 					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setLabelOn(false);
+				}
+				
+				// is on?
+				if (vOnCheckBox.isSelected()) {
+					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setIsOn(true);
+				} else {
+					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setIsOn(false);
+				}
+				if (eOnCheckBox.isSelected()) {
+					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setIsOn(true);
+				} else {
+					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setIsOn(false);
+				}
+				if (fOnCheckBox.isSelected()) {
+					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setIsOn(true);
+				} else {
+					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setIsOn(false);
 				}
 				
 				// selectable
@@ -399,7 +428,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		acceptButton.setText("Accept");
 		acceptButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(acceptButton);
-		acceptButton.setBounds(190, 210, 100, 25);
+		acceptButton.setBounds(190, 240, 100, 25);
 		acceptButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -413,7 +442,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		cancelButton.setText("Cancel");
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
-		cancelButton.setBounds(300, 210, 100, 25);
+		cancelButton.setBounds(300, 240, 100, 25);
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -423,10 +452,79 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 // ************************************************************************************************************************************
 
+//		if (vOnCheckBox.isSelected()) {
+//			vIDCheckBox.setEnabled(true);
+//			vSelectableCheckBox.setEnabled(true);
+//			vFontSizeField.setEnabled(true);
+//			vFontSizeLabel.setEnabled(true);
+//			vMarkSizeField.setEnabled(true);
+//			vMarkSizeLabel.setEnabled(true);
+//			vShowCoordsCheckBox.setEnabled(true);
+//			verticesPanel.repaint();
+//		} else {
+//			vIDCheckBox.setEnabled(false);
+//			vSelectableCheckBox.setEnabled(false);
+//			vFontSizeField.setEnabled(false);
+//			vFontSizeLabel.setEnabled(false);
+//			vMarkSizeField.setEnabled(false);
+//			vMarkSizeLabel.setEnabled(false);
+//			vShowCoordsCheckBox.setEnabled(false);
+//			verticesPanel.repaint();
+//		}
+//		
+//		if (eOnCheckBox.isSelected()) {
+//			eIDCheckBox.setEnabled(true);
+//			eSelectableCheckBox.setEnabled(true);
+//			eFontSizeField.setEnabled(true);
+//			eFontSizeLabel.setEnabled(true);
+//			eShowControlPointsCheckBox.setEnabled(true);
+//			edgesPanel.repaint();
+//		} else {
+//			eIDCheckBox.setEnabled(false);
+//			eSelectableCheckBox.setEnabled(false);
+//			eFontSizeField.setEnabled(false);
+//			eFontSizeLabel.setEnabled(false);
+//			eShowControlPointsCheckBox.setEnabled(false);
+//			edgesPanel.repaint();
+//		}
+//		
+//		if (eOnCheckBox.isSelected()) {
+//			fIDCheckBox.setEnabled(true);
+//			fSelectableCheckBox.setEnabled(true);
+//			fFontSizeField.setEnabled(true);
+//			fFontSizeLabel.setEnabled(true);
+//			fFillingLabel.setEnabled(true);
+//			facesPanel.repaint();
+//		} else {
+//			fIDCheckBox.setEnabled(false);
+//			fSelectableCheckBox.setEnabled(false);
+//			fFontSizeField.setEnabled(false);
+//			fFontSizeLabel.setEnabled(false);
+//			fFillingLabel.setEnabled(false);
+//			facesPanel.repaint();
+//		}
+		
+		vOnCheckBox.setSelected(true);
+		eOnCheckBox.setSelected(true);
+		fOnCheckBox.setSelected(true);
+		
 		vSelectableCheckBox.setSelected(true);
 		eSelectableCheckBox.setSelected(true);
 		fSelectableCheckBox.setSelected(true);
-
+		
+		vColorLabel.setEnabled(false);
+		vFontSizeLabel.setEnabled(false);
+		vFontSizeField.setEnabled(false);
+		vShowCoordsCheckBox.setEnabled(false);
+		eColorLabel.setEnabled(false);
+		eFontSizeLabel.setEnabled(false);
+		eFontSizeField.setEnabled(false);
+		eShowControlPointsCheckBox.setEnabled(false);
+		fColorLabel.setEnabled(false);
+		fFontSizeLabel.setEnabled(false);
+		fFontSizeField.setEnabled(false);
+		fFillingLabel.setEnabled(false);
+		
 // ************************************************************************************************************************************
 		
 		// panel.updateUI();

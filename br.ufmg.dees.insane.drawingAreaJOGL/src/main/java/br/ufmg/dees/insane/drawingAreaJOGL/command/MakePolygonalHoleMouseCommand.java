@@ -53,8 +53,6 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private IPoint3d 					point;
-	private Vertex						start;
-	private Vertex						end;
 	private Face						faceOriginal;
 	private int							clicks = 0;
 	private LinkedList<Vertex>			vList;

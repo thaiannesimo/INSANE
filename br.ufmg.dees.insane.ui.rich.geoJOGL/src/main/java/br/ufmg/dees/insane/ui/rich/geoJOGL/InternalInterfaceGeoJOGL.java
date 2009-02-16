@@ -67,16 +67,18 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawCircleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawCubicCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceCirCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceRecCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawQuadCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRectangleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllCommand;
@@ -137,7 +139,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdZoom					= new ZoomCommand(this);
 	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
-	private Command				cmdZoomWheel;			//= new ZoomWheelCommand(this);
+//	private Command				cmdZoomWheel;			//= new ZoomWheelCommand(this);
 	private Command				cmdZoomFit;				//= new FitCommand(this);
 	private Command				cmdZoomAll;				//= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
@@ -160,15 +162,15 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	// Modify Commands
 	private Command				cmdCancel				= new CancelCommandJOGL(this);
 	private Command				cmdCopyObj;				//= new SetCopyObjCommand(this);
-	private Command				cmdMoveObj;				//= new SetMoveObjCommand(this);
+	private Command				cmdMoveObj;				//= new MoveVertexCommand(this);
 	private Command				cmdMirror;				//= new MirrorCommand(this);
 	private Command				cmdRotate;				//= new RotateCommand(this);
 	private Command				cmdScale;				//= new ScaleCommand(this);
 	private Command 			cmdDelete 				= new RemoveObjectsCommand(this);
 	private Command				cmdDistance;			//= new SetDistanceCommand(this);
 	private Command				cmdOffset;				//= new OffSetCommand(this);
-	private Command				cmdMoveEdge;			//= new MoveFramesCommand(this);
-	private Command				cmdMoveVertex;			//= new MoveNodesCommand(this);
+	private Command				cmdMoveEdge				= new MoveEdgeCommand(this);
+	private Command				cmdMoveVertex			= new MoveVertexCommand(this);
 	private Command				cmdStretch;				//= new SetStretchCommand(this);
 	private Command				cmdBreakAt;				//= new BreakAtCommand(this);
 	private Command				cmdBreakRelative;		//= new BreakRelativeCommand(this);
@@ -184,7 +186,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdDrawMultiline		= new DrawMultilineCommand(this);
 	private Command				cmdDrawEdge				= new DrawEdgeCommand(this);
 	private Command				cmdDrawVertex			= new DrawVertexCommand(this);
-	private Command				cmdDrawRegion			= new DrawFaceCommand(this);
+	private Command				cmdDrawRegion			= new DrawRegionCommand(this);
 	private Command				cmdDrawRectangularFace	= new DrawFaceRecCommand(this);
 	private Command				cmdDrawCircularFace		= new DrawFaceCirCommand(this);
 	private Command				cmdDrawRectangle		= new DrawRectangleCommand(this);
@@ -214,15 +216,15 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);
 
 	// Inquiry Commands
-	private Command				cmdList;				//= new InquiryCommand(this);
+//	private Command				cmdList;				//= new InquiryCommand(this);
 	private Command				cmdListElements;		//= new ListElementsCommand(this);
 	private Command 			cmdObjectsInfo			= new ObjectsInfoCommand(this);
 
 	// WorkPlane Command
-	private Command 			cmdWorkPlane; 			//= new SetWorkPlaneCommand(this);
+//	private Command 			cmdWorkPlane; 			//= new SetWorkPlaneCommand(this);
 
 	// Help Command
-	private Command 			cmdOpenHelp; 			//= new OpenHelpCommand();
+//	private Command 			cmdOpenHelp; 			//= new OpenHelpCommand();
 
 // ****************************************************************************
 // Menu Itens
@@ -435,7 +437,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	// ToolBar WorkPlane
 	private static JToolBar		workPlaneToolBar		= new JToolBar();
-	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z = 0.00");
+//	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z = 0.00");
 
 	// ToolBar Elevation
 	private static JToolBar		elevToolBar				= new JToolBar();
@@ -447,9 +449,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdButton 	btnHideSelected    		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 		
 
-	private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
-	private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
-	private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
+//	private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
+//	private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
+//	private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
 	
 	/**
 	 * 
@@ -916,18 +918,16 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemMoveObj.setCommand(cmdMoveObj);
 			itemMoveObj.addActionListener(this);
 			itemMoveObj.setEnabled(false);
-
+			
 			menuModify.add(itemMoveVertex);
 			itemMoveVertex.removeListeners();
 			itemMoveVertex.setCommand(cmdMoveVertex);
 			itemMoveVertex.addActionListener(this);
-			itemMoveVertex.setEnabled(false);
 
 			menuModify.add(itemMoveEdge);
 			itemMoveEdge.removeListeners();
 			itemMoveEdge.setCommand(cmdMoveEdge);
 			itemMoveEdge.addActionListener(this);
-			itemMoveEdge.setEnabled(false);
 
 			menuModify.add(itemStretch);
 			itemStretch.removeListeners();
@@ -979,6 +979,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemMakeRegion.removeListeners();
 			itemMakeRegion.setCommand(cmdDrawRegion);
 			itemMakeRegion.addActionListener(this);
+			itemMakeRegion.setAccelerator(KeyStroke.getKeyStroke("R"));
 			
 			menuModify.addSeparator();
 
@@ -986,6 +987,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemMakeHole.removeListeners();
 			itemMakeHole.setCommand(cmdMakeHole);
 			itemMakeHole.addActionListener(this);
+			itemMakeHole.setAccelerator(KeyStroke.getKeyStroke("H"));
 
 			menuModify.add(itemMakeHoleRet);
 			itemMakeHoleRet.removeListeners();
@@ -1249,33 +1251,39 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemDrawVertex.removeListeners();
 			itemDrawVertex.setCommand(cmdDrawVertex);
 			itemDrawVertex.addActionListener(this);
+			itemDrawVertex.setAccelerator(KeyStroke.getKeyStroke("V"));
 
 			menuDraw.add(itemDrawEdge);
 			itemDrawEdge.removeListeners();
 			itemDrawEdge.setCommand(cmdDrawEdge);
 			itemDrawEdge.addActionListener(this);
+			itemDrawEdge.setAccelerator(KeyStroke.getKeyStroke("E"));
 
 			menuDraw.add(itemMultiline);
 			itemMultiline.removeListeners();
 			itemMultiline.setCommand(cmdDrawMultiline);
 			itemMultiline.addActionListener(this);
-
+			itemMultiline.setAccelerator(KeyStroke.getKeyStroke("M"));
+			
 			menuDraw.addSeparator();
 
 			menuDraw.add(itemDrawArc);
 			itemDrawArc.removeListeners();
 			itemDrawArc.setCommand(cmdDrawArc);
 			itemDrawArc.addActionListener(this);
+			itemDrawArc.setAccelerator(KeyStroke.getKeyStroke("A"));
 			
 			menuDraw.add(itemQuad);
 			itemQuad.removeListeners();
 			itemQuad.setCommand(cmdDrawQuadCurve);
 			itemQuad.addActionListener(this);
+			itemQuad.setAccelerator(KeyStroke.getKeyStroke("Q"));
 
 			menuDraw.add(itemCubic);
 			itemCubic.removeListeners();
 			itemCubic.setCommand(cmdDrawCubicCurve);
 			itemCubic.addActionListener(this);
+			itemCubic.setAccelerator(KeyStroke.getKeyStroke("B"));
 
 			menuDraw.addSeparator();
 
@@ -1283,6 +1291,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemRectangle.removeListeners();
 			itemRectangle.setCommand(cmdDrawRectangle);
 			itemRectangle.addActionListener(this);
+			itemRectangle.setAccelerator(KeyStroke.getKeyStroke("T"));
 			
 			menuDraw.add(itemDrawFaceR);
 			itemDrawFaceR.removeListeners();
@@ -1293,6 +1302,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemDrawCircle.removeListeners();
 			itemDrawCircle.setCommand(cmdDrawCircle);
 			itemDrawCircle.addActionListener(this);
+			itemDrawCircle.setAccelerator(KeyStroke.getKeyStroke("C"));
 			
 			menuDraw.add(itemDrawFaceC);
 			itemDrawFaceC.removeListeners();
@@ -1366,6 +1376,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemSelect.removeListeners();
 			itemSelect.setCommand(cmdSelectObj);
 			itemSelect.addActionListener(this);
+			itemSelect.setAccelerator(KeyStroke.getKeyStroke("F2"));
 						
 			menuSelect.add(itemSelectByLine);
 			itemSelectByLine.removeListeners();
@@ -1380,7 +1391,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemSelectByWindow.addActionListener(this);
 			itemSelectByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
 			itemSelectByWindow.setEnabled(false);
-
+			
 			menuSelect.addSeparator();
 
 			menuSelect.add(itemSelAllVertex);
@@ -1946,20 +1957,18 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnMoveObj.setCommand(cmdMoveObj);
 			btnMoveObj.addActionListener(this);
 			btnMoveObj.setEnabled(false);
-
+			
 			modifyToolBar.add(btnMoveV);
 			setDimensionButtons(btnMoveV);
 			btnMoveV.removeListeners();
 			btnMoveV.setCommand(cmdMoveVertex);
 			btnMoveV.addActionListener(this);
-			btnMoveV.setEnabled(false);
 
 			modifyToolBar.add(btnMoveE);
 			setDimensionButtons(btnMoveE);
 			btnMoveE.removeListeners();
 			btnMoveE.setCommand(cmdMoveEdge);
 			btnMoveE.addActionListener(this);
-			btnMoveE.setEnabled(false);
 
 			modifyToolBar.add(btnStretch);
 			setDimensionButtons(btnStretch);
@@ -2105,6 +2114,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
 
+	/**
+	 * @param btn CmdButton
+	 */
 	@SuppressWarnings("unused")
 	private void setDimensionButtons(CmdButton btn) {
 		Dimension dim = new Dimension(30, 30);
@@ -2121,45 +2133,72 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	 */
 	class IntFrameListner implements InternalFrameListener {
 
+		/**
+		 * @param e the Internal Frame Event 
+		 */
 		public void internalFrameOpened(InternalFrameEvent e) {
 
 		}
 
+		/**
+		 * @param e the Internal Frame Event 
+		 */
 		public void internalFrameClosing(InternalFrameEvent e) {
 
 		}
 
+		/**
+		 * @param e the Internal Frame Event 
+		 */
 		public void internalFrameClosed(InternalFrameEvent e) {
 
 		}
 
+		/**
+		 * @param e the Internal Frame Event 
+		 */
 		public void internalFrameIconified(InternalFrameEvent e) {
 
 		}
 
+		/**
+		 * @param e the Internal Frame Event 
+		 */
 		public void internalFrameDeiconified(InternalFrameEvent e) {
 
 		}
 
+		/**
+		 * @param e the Internal Frame Event 
+		 */
 		public void internalFrameActivated(InternalFrameEvent e) {
 
 		}
 
+		/**
+		 * @param e the Internal Frame Event 
+		 */
 		public void internalFrameDeactivated(InternalFrameEvent e) {
 
 		}
 
-	}// end of this class
+	} // end of this class
 
+	/**
+	 * @return view
+	 */
 	public IView getView() {
 		return view;
 	}
 
+	/**
+	 * @param viewGL the view GL 
+	 */
 	public void setViewGL(IView viewGL) {
 		this.view = (IViewJOGL) viewGL;
 	}
 
-	@Override
+	/**	 */
 	public void setStateUndoRedo() {
 		// TODO Auto-generated method stub
 

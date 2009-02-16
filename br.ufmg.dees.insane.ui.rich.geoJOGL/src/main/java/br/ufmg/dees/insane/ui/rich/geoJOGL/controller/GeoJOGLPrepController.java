@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The geometric controller for the Data Structure.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 21 out 2008 
  */
 

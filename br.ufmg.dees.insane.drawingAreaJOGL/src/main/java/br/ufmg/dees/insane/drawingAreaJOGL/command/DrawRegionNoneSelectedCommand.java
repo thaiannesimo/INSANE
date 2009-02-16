@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawFaceDialog;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawRegionDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
@@ -36,14 +36,14 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawFaceDialog;
  * @author Vilela, Carlos Henrique Belém
  * @since 21 out 2008
  */
-public class DrawFaceKeyboardCommand implements Command {
+public class DrawRegionNoneSelectedCommand implements Command {
 
 	private InternalInterface parent;
 
 	/**
 	 * @param parent the parent internal interface
 	 */
-	public DrawFaceKeyboardCommand(InternalInterface parent) {
+	public DrawRegionNoneSelectedCommand(InternalInterface parent) {
 		this.parent = parent;
 	
 	}
@@ -52,7 +52,7 @@ public class DrawFaceKeyboardCommand implements Command {
 	 * 	
 	 */
 	public void execute() {
-		DrawFaceDialog dlg = new DrawFaceDialog(parent, false);
+		DrawRegionDialog dlg = new DrawRegionDialog(parent, false);
 		dlg.setVisible(true);
 	}
 

@@ -54,7 +54,7 @@ import com.sun.opengl.util.GLUT;
 
 /**
  * This class composes an edge.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 17 out 2008
  */
 public class EdgesComposer implements Composable {

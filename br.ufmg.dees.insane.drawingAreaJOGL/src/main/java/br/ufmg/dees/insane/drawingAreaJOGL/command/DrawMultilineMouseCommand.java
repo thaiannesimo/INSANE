@@ -53,8 +53,6 @@ public class DrawMultilineMouseCommand implements Command {
 	private HalfEdgeDataStructure		dataStructure;
 	private IPoint3d 					point;
 	private Vertex						start;
-	private Vertex						aux;
-	private Vertex						end;
 	private int							clicks = 0;
 	private ArrayList<Edge> 			eList = new ArrayList<Edge>();
 
@@ -156,7 +154,6 @@ public class DrawMultilineMouseCommand implements Command {
 		if (clicks >= 4) {
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
-			end = dataStructure.getVertex(point);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
