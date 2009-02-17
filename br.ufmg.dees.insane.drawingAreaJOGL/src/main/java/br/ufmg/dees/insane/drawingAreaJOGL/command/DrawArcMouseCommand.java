@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add arcs using the mouse.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 dez 2008
  */
 public class DrawArcMouseCommand implements Command {

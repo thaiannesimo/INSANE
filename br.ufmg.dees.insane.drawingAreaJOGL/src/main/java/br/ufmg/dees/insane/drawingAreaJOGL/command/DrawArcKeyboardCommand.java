@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawArcDialog;
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
  *  
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 nov 2008
  */
 public class DrawArcKeyboardCommand implements Command {

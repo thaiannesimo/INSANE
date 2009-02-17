@@ -62,6 +62,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawArcCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawCircleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawCubicCommand;
@@ -78,6 +80,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
@@ -161,8 +164,8 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	// Modify Commands
 	private Command				cmdCancel				= new CancelCommandJOGL(this);
-	private Command				cmdCopyObj;				//= new SetCopyObjCommand(this);
-	private Command				cmdMoveObj;				//= new MoveVertexCommand(this);
+	private Command				cmdCopyObj				= new CopyObjectCommand(this);
+	private Command				cmdMoveObj				= new MoveObjectCommand(this);
 	private Command				cmdMirror;				//= new MirrorCommand(this);
 	private Command				cmdRotate;				//= new RotateCommand(this);
 	private Command				cmdScale;				//= new ScaleCommand(this);
@@ -176,7 +179,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdBreakRelative;		//= new BreakRelativeCommand(this);
 	private Command				cmdBreakAtLineInters;	//= new BreakAtLinesIntersectionCommand(this);
 	private Command				cmdJoinFrames;			//= new JoinFramesCommand(this);
-	private Command				cmdDivideFrames;		//= new DivideEdgesCommand(this);
+	private Command				cmdDivideFrames			= new DivideEdgesCommand(this);
 	private Command				cmdMakeHole				= new MakePolygonalHoleCommand(this);
 	private Command				cmdMakeCircularHole		= new MakeCircularHoleCommand(this);
 	private Command				cmdMakeRetangularHole	= new MakeRectangularHoleCommand(this);
@@ -945,7 +948,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemDivide.removeListeners();
 			itemDivide.setCommand(cmdDivideFrames);
 			itemDivide.addActionListener(this);
-			itemDivide.setEnabled(false);
 
 			menuModify.add(itemJoinFrames);
 			itemJoinFrames.removeListeners();
@@ -2003,7 +2005,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnDivide.removeListeners();
 			btnDivide.setCommand(cmdDivideFrames);
 			btnDivide.addActionListener(this);
-			btnDivide.setEnabled(false);
 
 			modifyToolBar.add(btnBreakRelative);
 			setDimensionButtons(btnBreakRelative);

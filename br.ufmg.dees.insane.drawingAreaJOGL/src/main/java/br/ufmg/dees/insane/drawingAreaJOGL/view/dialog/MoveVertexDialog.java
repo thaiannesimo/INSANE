@@ -47,7 +47,9 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Circle;
 
 /**
  * A dialog to move objects. <br>
@@ -78,6 +80,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 	private InternalInterface intFrame;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
 //	private GeoJOGLViewState state;
 
 	private ArrayList<Vertex> vList;
@@ -92,6 +95,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		this.dataStructure = controller.getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		vList = controller.getSelectedVerticesList();
@@ -185,11 +189,23 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 					vList.get(i).getCoords().setX(vList.get(i).getCoords().getX() + deltaX);
 					vList.get(i).getCoords().setY(vList.get(i).getCoords().getY() + deltaY);
 					vList.get(i).getCoords().setZ(vList.get(i).getCoords().getZ() + deltaZ);
+					
+					for (int j = 0; j < dataStructure.getEdges(vList.get(i)).size(); j++) {
+						if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() instanceof Circle) {
+							((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().setX(
+									((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().getX() + deltaX);
+							((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().setY(
+									((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().getY() + deltaY);
+							((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().setZ(
+									((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().getZ() + deltaZ);
+						}
+					} 
 				}
-				
+
 				da.repaint();
 				controller.deSelectAll();
 				close();
+				
 			}
 		});
 

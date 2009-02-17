@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * A command to add arcs.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 dez 2008
  */
 public class DrawArcCommand implements Command {

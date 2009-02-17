@@ -64,7 +64,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw a circle. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 nov 2008
  */
 public class DrawCircleDialog extends JDialog implements ActionListener {

@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * This class represents the cancel command for JOGL.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos Henrique Belém
+ * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos Henrique Belem
  * @since March 2007
  * @version 29/12/2008
  */
