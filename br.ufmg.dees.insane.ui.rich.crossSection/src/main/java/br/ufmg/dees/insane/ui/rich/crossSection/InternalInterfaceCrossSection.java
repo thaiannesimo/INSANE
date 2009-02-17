@@ -104,6 +104,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.MakeRectangularHoleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllVerticesCommand;
@@ -327,7 +328,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton btnArc = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
 
 	private static CmdButton btnMakeCrossSection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
-
+	
+	private static CmdButton btnMakeRecHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
+		
 	// Commands
 	// Command draw
 	private Command addCmdR = new DrawRectangleCommand(this);
@@ -381,10 +384,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdDrawEdge = new DrawEdgeCommand(this);
 	private Command cmdDrawRectangularFace = new DrawFaceRecCommand(this);
 	private Command cmdDrawVertex = new DrawVertexCommand(this);
-	private Command cmdDrawRegion = new DrawFaceCommand(this);
 	private Command cmdDrawQuadCurve = new DrawQuadCommand(this);
 	private Command cmdDrawCubicCurve = new DrawCubicCommand(this);
 	private Command cmdDrawArc = new DrawArcCommand(this);
+	
+	private Command cmdDrawRegion = new DrawFaceCommand(this);
+	
+	private Command cmdMakeRecHole = new MakeRectangularHoleCommand(this);
 
 	/**
 	 * The constructor.
@@ -1042,12 +1048,22 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnArc.setCommand(cmdDrawArc);
 		btnArc.addActionListener(this);
 		
+		mouseDrawToolBar.addSeparator();
+		
 		mouseDrawToolBar.add(btnMakeCrossSection);
 		setDimensionButtons(btnMakeCrossSection);
 		btnMakeCrossSection.setToolTipText(bundle.getString("toolTipBtnMakeCrossSection"));
 		btnMakeCrossSection.removeListeners();
 		btnMakeCrossSection.setCommand(cmdDrawRegion);
 		btnMakeCrossSection.addActionListener(this);
+		
+		mouseDrawToolBar.addSeparator();
+		
+		mouseDrawToolBar.add(btnMakeRecHole);
+		setDimensionButtons(btnMakeRecHole);
+		btnMakeRecHole.removeListeners();
+		btnMakeRecHole.setCommand(cmdMakeRecHole);
+		btnMakeRecHole.addActionListener(this);
 		
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);

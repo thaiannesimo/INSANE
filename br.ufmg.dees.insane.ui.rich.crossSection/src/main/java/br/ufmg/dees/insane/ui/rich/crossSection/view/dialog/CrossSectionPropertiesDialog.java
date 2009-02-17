@@ -36,17 +36,20 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 
@@ -84,6 +87,8 @@ public class CrossSectionPropertiesDialog extends JDialog {
 	private JPanel panelInertia;
 	private JPanel panelFormFactors;
 	
+	// check box
+	private JCheckBox showCentroidCheckBox;
 	
 	private InternalInterfaceCrossSection intFrame;
 	private PrescribedDegeneration prescribedDegeneration;
@@ -111,14 +116,17 @@ public class CrossSectionPropertiesDialog extends JDialog {
 		CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection(); 
 		prescribedDegeneration = model.calculateProperties();
 	   	model.setDegeneration(prescribedDegeneration);
-	    
-		double a = prescribedDegeneration.getArea();
+	   	((DrawingAreaJOGL) ((CrossSectionView) intFrame.getView()).getDrawingAreaJOGL()).recompose();
+		
+	   	double a = prescribedDegeneration.getArea();
 		double iz = prescribedDegeneration.getIz();
 		double iy = prescribedDegeneration.getIy();
 		double ix = prescribedDegeneration.getIx();
 		double fy = prescribedDegeneration.getFormFactorY();
 		double fx = prescribedDegeneration.getFormFactorZ();
-	
+		
+		
+		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setSize(new Dimension(250, 355));
@@ -260,6 +268,20 @@ public class CrossSectionPropertiesDialog extends JDialog {
 	 */
 	private void close() {
 		this.dispose();
+	}
+
+	/**
+	 * @return the showCentroidCheckBox
+	 */
+	public JCheckBox getShowCentroidCheckBox() {
+		return showCentroidCheckBox;
+	}
+
+	/**
+	 * @param showCentroidCheckBox the showCentroidCheckBox to set
+	 */
+	public void setShowCentroidCheckBox(JCheckBox showCentroidCheckBox) {
+		this.showCentroidCheckBox = showCentroidCheckBox;
 	}
 
 }

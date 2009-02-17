@@ -38,6 +38,8 @@ import java.util.Locale;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import com.sun.opengl.util.GLUT;
+
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
@@ -240,15 +242,10 @@ public class CrossSectionController extends ControllerJOGL {
 			gl.glFlush();
 								
 		}
-		//gl.glLineStipple(3, );
-		//gl.glLineWidth(33f); 
 		
-//		gl.glBegin(GL.GL_POINTS);
-//		gl.glColor3f(1.0f, 1.0f, 1.0f);
-//		gl.glVertex3d(0.0, 0.0, 0.0);
-//		gl.glEnd();
-//	    gl.glFlush();
-//    
+		
+
+   
 	}
 
 	/** {@inheritDoc} */

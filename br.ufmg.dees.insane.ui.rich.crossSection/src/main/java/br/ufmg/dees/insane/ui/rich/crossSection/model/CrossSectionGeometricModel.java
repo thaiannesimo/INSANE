@@ -48,6 +48,7 @@ public abstract class CrossSectionGeometricModel {
 
 	private Degeneration degeneration;
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+	private IPoint3d centroid;
 		
 	/**
 	 * The Constructor method for this class.
@@ -101,27 +102,12 @@ public abstract class CrossSectionGeometricModel {
 		
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 		
-		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-			Edge edge = dataStructure.getEdgesList().get(i);
+		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
+			//gets the first loop's points and adds them to the points list;
+			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
+			pointsList.addAll(auxPoints);
 			
-			IPoint3d p = edge.getVEnd().getCoords();
-			pointsList.add(p);
-			
-			IPoint3d[] auxPoints;
-			
-			if (edge.getShapeCurve() != null) {
-				if (edge.getShapeCurve() instanceof Circle) {
-					auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
-				} else {
-					auxPoints = edge.getShapeCurve().getDiscrete();
-				}
-								
-				for (int j = 0; j < auxPoints.length; j++) {
-					pointsList.add(auxPoints[j]);
-				}
-				
-			}
-		}		
+		}
 		
 		return pointsList;
 	}
@@ -199,5 +185,21 @@ public abstract class CrossSectionGeometricModel {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
 	}
+
+	/**
+	 * @return the centroid
+	 */
+	public IPoint3d getCentroid() {
+		return centroid;
+	}
+
+	/**
+	 * @param centroid the centroid to set
+	 */
+	public void setCentroid(IPoint3d centroid) {
+		this.centroid = centroid;
+	}
+	
+	
 
 }

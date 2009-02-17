@@ -77,30 +77,32 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	 * @return ((PrescribedDegeneration) this.getDegeneration())
 	 */
 	public PrescribedDegeneration calculateProperties() {
-		//ainda incorreto...
+		
 		double totalArea = 0.0;
-		double totalICx = 0.0;
-		double totalICy = 0.0;
+		double totalIx = 0.0;
+		double totalIy = 0.0;
+		double totalQx = 0.0;
+		double totalQy = 0.0;
 			
 		for (int g = 0; g < this.getDataStructure().getFacesList().size(); g++) {
 			
 			Face f = this.getDataStructure().getFacesList().get(g);
 			
 			HashMap<Integer, ArrayList<IPoint3d>> map = this.getPointsFromLoop(f);
-			
-			double auxArea = 0.0;
-			double auxIx = 0.0;
-			double auxIy = 0.0;
-			double auxQy = 0.0;
-			double auxQx = 0.0;
-			
+						
 			for (int t = 0; t < f.getLoopList().size(); t++) {
+				
+				double auxArea = 0.0;
+				double auxIx = 0.0;
+				double auxIy = 0.0;
+				double auxQy = 0.0;
+				double auxQx = 0.0;
 			
 						ArrayList<IPoint3d> pointList = map.get(t);
 						double size = pointList.size();
 						
 						//teste
-						System.out.println("face: " + f.getId());
+						System.out.println("face: " + f.getId() + "," + "loop: " + t);
 						for (int i = 0; i < size; i++) {
 							System.out.println("p" + i + "x: " + pointList.get(i).getX() + "y: " + pointList.get(i).getY());
 							
@@ -131,51 +133,59 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 						
 							//geometric center
 							double qy = ((yf - yi) * (xf * xf + xf * xi + xi * xi)) / 6.0; 
-								auxQy = auxQy + qy;
-								double qx = ((xi - xf) * (yf * yf + yf * yi + yi * yi)) / 6.0; 
-								auxQx = auxQx + qx;
-						
-								//ix
-								//applying Green's Theorem... t = [0,1]
-								double x = ((xi - xf) * (yf + yi) * (yf * yf + yi * yi)) / 12.0;
-								auxIx += x;
-								//iy
-								//applying Green's Theorem... t = [0,1]
-								double y = ((yf - yi) * (xf + xi) * (xf * xf + xi * xi)) / 12.0;
-								auxIy += y;	
+							auxQy += qy;
+							double qx = ((xi - xf) * (yf * yf + yf * yi + yi * yi)) / 6.0; 
+							auxQx += qx;
+					
+							//ix
+							//applying Green's Theorem... t = [0,1]
+							double x = ((xi - xf) * (yf + yi) * (yf * yf + yi * yi)) / 12.0;
+							auxIx += x;								
+							//iy
+							//applying Green's Theorem... t = [0,1]
+							double y = ((yf - yi) * (xf + xi) * (xf * xf + xi * xi)) / 12.0;
+							auxIy += y;	
 			
 						}
 		
 						//area
 						double area = 0.5 * auxArea;
-						
-						//geometric center
-						double xC = auxQy / area;
-						double yC = auxQx / area;
-		
-						//Moment of inertia (0.0 ,0.0)
+												
 						double ix = auxIx;
 						double iy = auxIy;
-		
-						//Moment of inertia (xC, yC)
-						//applying Parallel Axis Theorem... (iC = i - area * d * d)
-						double iCX = ix - area * yC * yC;
-						double iCY = iy - area * xC * xC;
-						
-						System.out.println("face: " + (g + 1) + "\t" + "area: " + area + "\t" + "iCX: " + iCX + "\t" + "iCY: " + iCY);
-						
+												
 						totalArea += area;
-						totalICx += iCX;
-						totalICy += iCY;
-							
+						//Moment of inertia (0.0 ,0.0)
+						totalIx += auxIx;
+						totalIy += auxIy;
+						//Product of inertia (0.0 ,0.0)
+						totalQy += auxQy;
+						totalQx += auxQx;
+						
+						System.out.println("face: " + (g + 1) + "\t" + "area: " + area);
+						System.out.println("face: " + (g + 1) + "\t" + "totalArea: " + totalArea);
+								
 			}
-				
+						
 		}
 		
+		//geometric center
+		double xC = totalQy / totalArea;
+		double yC = totalQx / totalArea;
+		
+		this.setCentroid(new IPoint3d(xC, yC, 0.0));
+		
+		System.out.println("centroid: " + "xC: " + xC + "yC: " + yC);
+					
+		//Moment of inertia (xC, yC)
+		//applying Parallel Axis Theorem... (iC = i - area * d * d)
+		double iCX = totalIx - totalArea * yC * yC;
+		double iCY = totalIy - totalArea * xC * xC;
+		
 		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.abs(totalArea));
-		((PrescribedDegeneration) this.getDegeneration()).setIx(Math.abs(totalICx));
-		((PrescribedDegeneration) this.getDegeneration()).setIy(Math.abs(totalICy));
-		((PrescribedDegeneration) this.getDegeneration()).setIz(Math.abs(totalICx + totalICy));
+		((PrescribedDegeneration) this.getDegeneration()).setIx(Math.abs(iCX));
+		((PrescribedDegeneration) this.getDegeneration()).setIy(Math.abs(iCY));
+		((PrescribedDegeneration) this.getDegeneration()).setIz(Math.abs(iCX + iCY));
 		
 //ArrayList<IPoint3d> pointList = this.getPointsList();
 //		
