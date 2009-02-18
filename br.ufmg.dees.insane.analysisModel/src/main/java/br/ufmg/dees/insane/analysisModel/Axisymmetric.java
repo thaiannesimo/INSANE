@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * A class representing an axisymmetric analysis model.
  * 
  * @author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira,
- *         Ramon Silva, Jamile Fuina
+ *         Ramon Silva, Jamile Fuina, Tatiana Ribeiro
  * @since September 2004, last modified June 2008
  */
 public class Axisymmetric extends Plane implements Serializable {
