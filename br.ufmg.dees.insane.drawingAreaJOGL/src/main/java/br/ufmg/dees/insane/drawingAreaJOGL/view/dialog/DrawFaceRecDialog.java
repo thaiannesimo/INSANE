@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to input a line. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 21 out 2008
  */
 public class DrawFaceRecDialog extends JDialog implements ActionListener {
@@ -74,6 +74,7 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 	private JLabel labelV2CoordX;
 	private JLabel labelV2CoordY;
 	private JLabel labelV2CoordZ;
+	private JLabel warning;
 
 	// fields
 	private DecimalField fieldV1ID;
@@ -138,7 +139,7 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(305, 238);
+		Dimension dim = new Dimension(305, 260);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -493,7 +494,12 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 		labelV2ID.setEnabled(true);
 		fieldV2ID.setEnabled(true);
 
-		JOptionPane.showMessageDialog(intFrame, "The vertices selected form the rectangle's diagonal", "Attention!", 2);
+		// warnings
+		warning = new JLabel();
+		warning.setText("ATTENTION: The vertices selected form the rectangle's diagonal.");
+		warning.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning);
+		warning.setBounds(5, 210, 300, 25);
 		
 	} // end of initComponents
 

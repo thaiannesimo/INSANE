@@ -95,6 +95,7 @@ public class CopyObjectCommand implements Command {
 		}
 		
 		if (clicks == 4) {
+			vList = dataStructure.getVerticesFace(controller.getSelectedFacesList().get(0));
 			basePoint = da.getWorldPoint();
 			da.repaint();
 		}
@@ -138,20 +139,24 @@ public class CopyObjectCommand implements Command {
 	 */
 	private void copy() {
 
-		for (int i = 0; i < vList.size(); i++) {
-			vListNewObject.add(vList.get(i));
-		}
-		
 		double deltaX = finalPoint.getX() - basePoint.getX();
 		double deltaY = finalPoint.getY() - basePoint.getY();
 		double deltaZ = finalPoint.getZ() - basePoint.getZ();
 		
-		for (int i = 0; i < vListNewObject.size(); i++) {
-			vListNewObject.get(i).getCoords().setX(vListNewObject.get(i).getCoords().getX() + deltaX);
-			vListNewObject.get(i).getCoords().setY(vListNewObject.get(i).getCoords().getY() + deltaY);
-			vListNewObject.get(i).getCoords().setZ(vListNewObject.get(i).getCoords().getZ() + deltaZ);
+		for (int i = 0; i < vList.size(); i++) {
+			double x = 0;
+			double y = 0;
+			double z = 0;
+			
+			x = vList.get(i).getCoords().getX() + deltaX;
+			y = vList.get(i).getCoords().getY() + deltaY;
+			z = vList.get(i).getCoords().getZ() + deltaZ;
+			
+			IPoint3d p = new IPoint3d(x, y, z);
+			
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(vListNewObject.get(i).getCoords());
+			opMV.addVertex(p);
+			vListNewObject.add(dataStructure.getVertex(p));
 		}
 		
 		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);

@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * This class represents a vertex of a half-edge data structure.
  * 
- * @author Samuel Penna, Roque Pitangueira, Carlos Belém.
+ * @author Samuel Penna, Roque Pitangueira, Carlos Belem.
  * @since august 2005
  * @version 30/12/2008
  */

@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw an arc ---> CENTER - START - END. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 03 dez 2008
  */
 public class DrawArcDialog extends JDialog implements ActionListener {
@@ -84,6 +84,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	private JLabel labelVCenterCoordX;
 	private JLabel labelVCenterCoordY;
 	private JLabel labelVCenterCoordZ;
+	private JLabel warning1;
+	private JLabel warning2;
 
 	// fields
 	private DecimalField fieldVStartID;
@@ -166,7 +168,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(450, 268);
+		Dimension dim = new Dimension(450, 300);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -748,9 +750,18 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		makeFaceCheckBox.setSelected(false);
 		makeFaceCheckBox.setEnabled(false);
 		
-		JOptionPane.showMessageDialog(intFrame, "The distance between the center and the "
-				+ "start and end vertices must be equal!\nOtherwise, use either the methods "
-				+ "'Draw Cubic Arc' or 'Draw Quadratic Arc'.", "Important", 1);
+		// warnings
+		warning1 = new JLabel();
+		warning1.setText("ATTENTION: The distance between the center and the start and end vertices must be equal!");
+		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning1);
+		warning1.setBounds(5, 240, 430, 25);
+		
+		warning2 = new JLabel();
+		warning2.setText("                    Otherwise, use either the commands 'Draw Cubic Arc' or 'Draw Quadratic Arc'. ");
+		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning2);
+		warning2.setBounds(5, 252, 430, 25);
 		
 	} // end of initComponents
 

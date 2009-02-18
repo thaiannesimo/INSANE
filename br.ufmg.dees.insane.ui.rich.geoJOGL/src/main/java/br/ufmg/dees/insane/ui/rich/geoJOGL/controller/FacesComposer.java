@@ -194,7 +194,7 @@ public class FacesComposer implements Composable {
 			
 			if (controller.getSelectedFacesList().contains(f)) {
 				fD.setSelected(true);
-				fD.setColor(Color.ORANGE);
+				fD.setColor(Color.GREEN);
 			} else {
 				fD.setColor(faceVisualizable.getColor());
 			}

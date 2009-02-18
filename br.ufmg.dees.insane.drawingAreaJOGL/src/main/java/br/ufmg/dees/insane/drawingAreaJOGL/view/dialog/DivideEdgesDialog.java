@@ -34,6 +34,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -50,8 +51,12 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to break an edge into smaller edges. <br>
@@ -68,6 +73,9 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	// labels
 	private JLabel numberLabel;
 	private JLabel segmentsLabel;
+	private JLabel warning1;
+	private JLabel warning2;
+	private JLabel warning3;
 	
 	// radio buttons
 	private JRadioButton noNewEdgesRadioButton;
@@ -112,7 +120,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(200, 220);
+		Dimension dim = new Dimension(200, 250);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -129,7 +137,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		panel = new JPanel();
 		panel.setLayout(null);
 		panel.setBorder(BorderFactory.createTitledBorder(null, "Characteristics", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(5, 5, 180, 170);
+		panel.setBounds(5, 5, 180, 175);
 		getContentPane().add(panel);
 		
 		// number label
@@ -144,14 +152,14 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		numberField.setText("4");
 		numberField.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(numberField);
-		numberField.setBounds(60, 20, 20, 25);
+		numberField.setBounds(60, 20, 25, 25);
 
 		// segments label
 		segmentsLabel = new JLabel();
 		segmentsLabel.setText("segments.");
 		segmentsLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(segmentsLabel);
-		segmentsLabel.setBounds(80, 20, 50, 25);
+		segmentsLabel.setBounds(85, 20, 50, 25);
 		
 		// no new edges radio button
 		noNewEdgesRadioButton = new JRadioButton();
@@ -190,17 +198,81 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(okButton);
-		okButton.setBounds(55, 110, 80, 25);
+		okButton.setBounds(50, 110, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 				eList = controller.getSelectedEdgesList();
-				double segments = Double.parseDouble(numberLabel.getText().trim());
+				double segments = Double.parseDouble(numberField.getText());
 				
-				double deltaX = (eList.get(0).getVStart().getCoords().getX() - eList.get(0).getVEnd().getCoords().getX()) / segments ;
-				double deltaY = (eList.get(0).getVStart().getCoords().getY() - eList.get(0).getVEnd().getCoords().getY()) / segments ;
-				double deltaZ = (eList.get(0).getVStart().getCoords().getZ() - eList.get(0).getVEnd().getCoords().getZ()) / segments ;
+				// for each selected edge
+				for (int i = 0; i < eList.size(); i++) {
 				
+					// creating a list of vertices
+					LinkedList<Vertex> vList = new LinkedList<Vertex>();
+					
+					// adding the original vStart to the vList
+					vList.add(eList.get(i).getVStart());
+					
+					// getting the deltas
+					double deltaX = Math.abs((eList.get(i).getVStart().getCoords().getX() - eList.get(i).getVEnd().getCoords().getX()) / segments);
+					double deltaY = Math.abs((eList.get(i).getVStart().getCoords().getY() - eList.get(i).getVEnd().getCoords().getY()) / segments);
+					double deltaZ = Math.abs((eList.get(i).getVStart().getCoords().getZ() - eList.get(i).getVEnd().getCoords().getZ()) / segments);
+					
+					// for each segment
+					for (int j = 1; j < segments; j++) {
+						// setting the coords of the new vertex
+						double x = 0;
+						double y = 0;
+						double z = 0;
+
+						if (eList.get(i).getVStart().getCoords().getX() > eList.get(i).getVEnd().getCoords().getX()) {
+							x = eList.get(i).getVStart().getCoords().getX() - j * deltaX;
+						} else {
+							x = eList.get(i).getVStart().getCoords().getX() + j * deltaX;
+						}
+						if (eList.get(i).getVStart().getCoords().getY() > eList.get(i).getVEnd().getCoords().getY()) {
+							y = eList.get(i).getVStart().getCoords().getY() - j * deltaY;
+						} else {
+							y = eList.get(i).getVStart().getCoords().getY() + j * deltaY;
+						}
+						if (eList.get(i).getVStart().getCoords().getZ() > eList.get(i).getVEnd().getCoords().getZ()) {
+							z = eList.get(i).getVStart().getCoords().getZ() - j * deltaZ;
+						} else {
+							z = eList.get(i).getVStart().getCoords().getZ() + j * deltaZ;
+						}
+						
+						IPoint3d p = new IPoint3d(x, y, z);
+						
+						// creating the new vertex
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						opMV.addVertex(p);	
+						
+						// adding the new vertex
+						vList.add(dataStructure.getVertex(p));
+					}
+					
+					// create new edges? yes
+					if (newEdgesRadioButton.isSelected()) {
+						// adding the original vEnd to the vList
+						vList.add(eList.get(i).getVEnd());
+						
+						// removing the original edge
+						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+						opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(i).getId());
+						
+						// creating the new edges
+						for (int j = 0; j < (vList.size() - 1); j++) {
+							EulerOperatorME opME = new EulerOperatorME(dataStructure);
+							opME.addEdge(vList.get(j), vList.get(j + 1));
+						}
+						
+					} // end of "if newEdgesRadioButton.isSelected"
+					
+				} // end of "for each edge" 
+				
+				da.repaint();
+				controller.deSelectAll();
 				close();
 			}
 		});
@@ -210,7 +282,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		cancelButton.setText("Cancel");
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(cancelButton);
-		cancelButton.setBounds(55, 140, 80, 25);
+		cancelButton.setBounds(50, 140, 80, 25);
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -218,6 +290,25 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 			}
 		});
 
+		// warnings
+		warning1 = new JLabel();
+		warning1.setText("ATTENTION: This command creates only");
+		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning1);
+		warning1.setBounds(5, 180, 200, 25);
+		
+		warning2 = new JLabel();
+		warning2.setText("straight new edges, using the initial and");
+		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning2);
+		warning2.setBounds(5, 190, 200, 25);
+		
+		warning3 = new JLabel();
+		warning3.setText("final vertices of the original edge.");
+		warning3.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning3);
+		warning3.setBounds(5, 200, 200, 25);
+		
 		newEdgesRadioButton.setSelected(true);
 		
 		//panel.updateUI();

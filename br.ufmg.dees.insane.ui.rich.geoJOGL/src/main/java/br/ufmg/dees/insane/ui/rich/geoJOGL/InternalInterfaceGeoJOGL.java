@@ -906,7 +906,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemCopyObj.removeListeners();
 			itemCopyObj.setCommand(cmdCopyObj);
 			itemCopyObj.addActionListener(this);
-			itemCopyObj.setEnabled(false);
 
 			menuModify.add(itemOffset);
 			itemOffset.removeListeners();
@@ -920,7 +919,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemMoveObj.removeListeners();
 			itemMoveObj.setCommand(cmdMoveObj);
 			itemMoveObj.addActionListener(this);
-			itemMoveObj.setEnabled(false);
 			
 			menuModify.add(itemMoveVertex);
 			itemMoveVertex.removeListeners();
@@ -1909,18 +1907,18 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnShowSelected.addActionListener(this);
 			btnShowSelected.setEnabled(false);
 					
-			showElemToolBar.add(btnShowAll);
-			setDimensionButtons(btnShowAll);
-			btnShowAll.removeListeners();
-			btnShowAll.setCommand(cmdShowAll);
-			btnShowAll.addActionListener(this);
-						
 			showElemToolBar.add(btnHideSelected);
 			setDimensionButtons(btnHideSelected);
 			btnHideSelected.removeListeners();
 			btnHideSelected.setCommand(cmdHideSelected);
 			btnHideSelected.addActionListener(this);
 			btnHideSelected.setEnabled(false);
+			
+			showElemToolBar.add(btnShowAll);
+			setDimensionButtons(btnShowAll);
+			btnShowAll.removeListeners();
+			btnShowAll.setCommand(cmdShowAll);
+			btnShowAll.addActionListener(this);
 			
 			return showElemToolBar;
 		}		
@@ -1944,7 +1942,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnCopyObj.removeListeners();
 			btnCopyObj.setCommand(cmdCopyObj);
 			btnCopyObj.addActionListener(this);
-			btnCopyObj.setEnabled(false);
 
 			modifyToolBar.add(btnParalela);
 			setDimensionButtons(btnParalela);
@@ -1958,7 +1955,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnMoveObj.removeListeners();
 			btnMoveObj.setCommand(cmdMoveObj);
 			btnMoveObj.addActionListener(this);
-			btnMoveObj.setEnabled(false);
 			
 			modifyToolBar.add(btnMoveV);
 			setDimensionButtons(btnMoveV);

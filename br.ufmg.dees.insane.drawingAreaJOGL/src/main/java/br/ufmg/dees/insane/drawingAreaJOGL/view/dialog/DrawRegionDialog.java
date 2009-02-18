@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
  * A dialog to input a point. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 21 out 2008
  */
 public class DrawRegionDialog extends JDialog implements ActionListener {
@@ -75,6 +75,10 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	// label
 	private JLabel labelEdgeID;
 	private JLabel labelVertexID;
+	private JLabel warning1;
+	private JLabel warning2;
+	private JLabel warning3;
+	private JLabel warning4;
 	
 	// field
 	private DecimalField fieldEdgeID;
@@ -154,7 +158,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(250, 400);
+		Dimension dim = new Dimension(250, 455);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -171,8 +175,15 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		panelMethodDecision = new JPanel();
 		panelMethodDecision.setLayout(null);
 		panelMethodDecision.setBorder(BorderFactory.createTitledBorder(null, "Method to create face", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelMethodDecision.setBounds(5, 5, 232, 38);
+		panelMethodDecision.setBounds(5, 5, 232, 58);
 		getContentPane().add(panelMethodDecision);
+		
+		// warnings
+		warning4 = new JLabel();
+		warning4.setText("OBS.: The face is created using only straight lines.");
+		warning4.setFont(new Font("Arial", Font.ITALIC, 9));
+		panelMethodDecision.add(warning4);
+		warning4.setBounds(5, 33, 240, 25);
 
 // *************************************************************************************************************************************
 		
@@ -180,7 +191,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		panelByEdges = new JPanel();
 		panelByEdges.setLayout(null);
 		panelByEdges.setBorder(BorderFactory.createTitledBorder(null, "Create by Edges", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelByEdges.setBounds(5, 45, 132, 145);
+		panelByEdges.setBounds(5, 65, 132, 145);
 		getContentPane().add(panelByEdges);
 
 		// label
@@ -285,7 +296,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		panelSelectedEdges = new JPanel();
 		panelSelectedEdges.setLayout(new GridLayout());
 		panelSelectedEdges.setBorder(BorderFactory.createTitledBorder(null, "Selected Edges", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelSelectedEdges.setBounds(137, 45, 100, 145);
+		panelSelectedEdges.setBounds(137, 65, 100, 145);
 		getContentPane().add(panelSelectedEdges);
 		
 		// selected edges list
@@ -317,7 +328,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		panelByVertices = new JPanel();
 		panelByVertices.setLayout(null);
 		panelByVertices.setBorder(BorderFactory.createTitledBorder(null, "Create by Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelByVertices.setBounds(5, 190, 132, 145);
+		panelByVertices.setBounds(5, 210, 132, 145);
 		getContentPane().add(panelByVertices);
 
 		// label
@@ -420,7 +431,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		panelSelectedVertices = new JPanel();
 		panelSelectedVertices.setLayout(new GridLayout());
 		panelSelectedVertices.setBorder(BorderFactory.createTitledBorder(null, "Selected Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelSelectedVertices.setBounds(137, 190, 100, 145);
+		panelSelectedVertices.setBounds(137, 210, 100, 145);
 		getContentPane().add(panelSelectedVertices);
 		
 		// selected vertices list
@@ -513,9 +524,6 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 					panelSelectedVertices.setEnabled(true);
 					selectedVerticesList.setEnabled(true);
 					selectedVerticesScrollPane.setEnabled(true);
-					
-					JOptionPane.showMessageDialog(intFrame, "The vertices must be selected in the correct order! (cw or ccw)\n\n"
-							+ "(the new polygon created uses only straight lines)", "Attention!", 2);
 				} 
 			}
 		});
@@ -553,7 +561,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(80, 340, 80, 25);
+		closeButton.setBounds(80, 360, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -561,6 +569,25 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
+		
+		// warnings
+		warning1 = new JLabel();
+		warning1.setText("ATTENTION: If you use the method 'Create by Vertices'");
+		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning1);
+		warning1.setBounds(5, 385, 240, 25);
+		
+		warning2 = new JLabel();
+		warning2.setText("be sure that the vertices are selected in the correct");
+		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning2);
+		warning2.setBounds(5, 395, 240, 25);
+		
+		warning3 = new JLabel();
+		warning3.setText("order (clockwise or counter-clockwise).");
+		warning3.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning3);
+		warning3.setBounds(5, 405, 240, 25);
 		
 		// panel.updateUI();
 

@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
  * A command to draw regions/faces selecting the edges/vertices via mouse.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 03 fev 2009
  */
 public class DrawRegionSelectedCommand implements Command {

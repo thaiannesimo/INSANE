@@ -105,6 +105,15 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	
+	private VertexVisualizable vertexVisualizable;
+	private EdgeVisualizable edgeVisualizable;
+	private FaceVisualizable faceVisualizable;
+	
+	boolean vOn, eOn, fOn, vID, eID, fID;
+	boolean vSel, eSel, fSel;
+	boolean vCoords, eControl;
+	int vMark;
 
 	/**
 	 * The Constructor method for this class.
@@ -117,8 +126,12 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
+		this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
+		this.faceVisualizable = (FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		getInitialStatus();
 		initComponents();
 	}
 
@@ -192,7 +205,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// field "vertices' font size"
 		vFontSizeField = new DecimalField();
-		vFontSizeField.setText(((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).getLabelSize() + "");
+		vFontSizeField.setText(vertexVisualizable.getLabelSize() + "");
 		vFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vFontSizeField);
 		vFontSizeField.setBounds(95, 130, 50, 25);
@@ -206,7 +219,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// field "vertices' mark size"
 		vMarkSizeField = new DecimalField();
-		vMarkSizeField.setText(((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).getMarkSize() + "");
+		vMarkSizeField.setText(vertexVisualizable.getMarkSize() + "");
 		vMarkSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vMarkSizeField);
 		vMarkSizeField.setBounds(95, 160, 50, 25);
@@ -266,7 +279,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// field "edges' font size"
 		eFontSizeField = new DecimalField();
-		eFontSizeField.setText(((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).getLabelSize() + "");
+		eFontSizeField.setText(edgeVisualizable.getLabelSize() + "");
 		eFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eFontSizeField);
 		eFontSizeField.setBounds(95, 130, 50, 25);
@@ -326,7 +339,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// field "faces' font size"
 		fFontSizeField = new DecimalField();
-		fFontSizeField.setText(((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).getLabelSize() + "");
+		fFontSizeField.setText(faceVisualizable.getLabelSize() + "");
 		fFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fFontSizeField);
 		fFontSizeField.setBounds(95, 130, 50, 25);
@@ -347,76 +360,81 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		applyButton.setText("Apply");
 		applyButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(applyButton);
-		applyButton.setBounds(80, 240, 100, 25);
+		applyButton.setBounds(85, 240, 100, 25);
 		applyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 				// colors
 				
-				// IDs
-				if (vIDCheckBox.isSelected()) {
-					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setLabelOn(true);
-				} else {
-					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setLabelOn(false);
-				}
-				if (eIDCheckBox.isSelected()) {
-					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setLabelOn(true);
-				} else {
-					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setLabelOn(false);
-				}
-				if (fIDCheckBox.isSelected()) {
-					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setLabelOn(true);
-				} else {
-					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setLabelOn(false);
-				}
-				
 				// is on?
 				if (vOnCheckBox.isSelected()) {
-					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setIsOn(true);
+					vertexVisualizable.setIsOn(true);
 				} else {
-					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setIsOn(false);
+					vertexVisualizable.setIsOn(false);
 				}
 				if (eOnCheckBox.isSelected()) {
-					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setIsOn(true);
+					edgeVisualizable.setIsOn(true);
 				} else {
-					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setIsOn(false);
+					edgeVisualizable.setIsOn(false);
 				}
 				if (fOnCheckBox.isSelected()) {
-					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setIsOn(true);
+					faceVisualizable.setIsOn(true);
 				} else {
-					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setIsOn(false);
+					faceVisualizable.setIsOn(false);
+				}
+				
+				// IDs
+				if (vIDCheckBox.isSelected()) {
+					vertexVisualizable.setLabelOn(true);
+				} else {
+					vertexVisualizable.setLabelOn(false);
+				}
+				if (eIDCheckBox.isSelected()) {
+					edgeVisualizable.setLabelOn(true);
+				} else {
+					edgeVisualizable.setLabelOn(false);
+				}
+				if (fIDCheckBox.isSelected()) {
+					faceVisualizable.setLabelOn(true);
+				} else {
+					faceVisualizable.setLabelOn(false);
 				}
 				
 				// selectable
 				if (vSelectableCheckBox.isSelected()) {
-					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setSelectable(true);
+					vertexVisualizable.setSelectable(true);
 				} else {
-					((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setSelectable(false);
+					vertexVisualizable.setSelectable(false);
 				}
 				if (eSelectableCheckBox.isSelected()) {
-					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setSelectable(true);
+					edgeVisualizable.setSelectable(true);
 				} else {
-					((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setSelectable(false);
+					edgeVisualizable.setSelectable(false);
 				}
 				if (fSelectableCheckBox.isSelected()) {
-					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setSelectable(true);
+					faceVisualizable.setSelectable(true);
 				} else {
-					((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setSelectable(false);
+					faceVisualizable.setSelectable(false);
 				}
 				
 				// font sizes
-				((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setLabelSize((int) Double.parseDouble(vFontSizeField.getText()));
-				((EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable()).setLabelSize((int) Double.parseDouble(eFontSizeField.getText()));
-				((FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable()).setLabelSize((int) Double.parseDouble(fFontSizeField.getText()));
+				//vertexVisualizable.setLabelSize((int) Double.parseDouble(vFontSizeField.getText()));
+				//edgeVisualizable.setLabelSize((int) Double.parseDouble(eFontSizeField.getText()));
+				//faceVisualizable.setLabelSize((int) Double.parseDouble(fFontSizeField.getText()));
 				
 				// mark size
-				((VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable()).setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
-				
-				// filling
+				vertexVisualizable.setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
 				
 				// show vertices' coords
 				
 				// show control points
+				if (eShowControlPointsCheckBox.isSelected()) {
+					vertexVisualizable.setCtrlPtsOn(true);
+				} else {
+					vertexVisualizable.setCtrlPtsOn(false);
+				}
+				
+				// filling
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();	
@@ -428,24 +446,171 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		acceptButton.setText("Accept");
 		acceptButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(acceptButton);
-		acceptButton.setBounds(190, 240, 100, 25);
+		acceptButton.setBounds(195, 240, 100, 25);
 		acceptButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				// colors
 				
+				// is on?
+				if (vOnCheckBox.isSelected()) {
+					vertexVisualizable.setIsOn(true);
+				} else {
+					vertexVisualizable.setIsOn(false);
+				}
+				if (eOnCheckBox.isSelected()) {
+					edgeVisualizable.setIsOn(true);
+				} else {
+					edgeVisualizable.setIsOn(false);
+				}
+				if (fOnCheckBox.isSelected()) {
+					faceVisualizable.setIsOn(true);
+				} else {
+					faceVisualizable.setIsOn(false);
+				}
+				
+				// IDs
+				if (vIDCheckBox.isSelected()) {
+					vertexVisualizable.setLabelOn(true);
+				} else {
+					vertexVisualizable.setLabelOn(false);
+				}
+				if (eIDCheckBox.isSelected()) {
+					edgeVisualizable.setLabelOn(true);
+				} else {
+					edgeVisualizable.setLabelOn(false);
+				}
+				if (fIDCheckBox.isSelected()) {
+					faceVisualizable.setLabelOn(true);
+				} else {
+					faceVisualizable.setLabelOn(false);
+				}
+				
+				// selectable
+				if (vSelectableCheckBox.isSelected()) {
+					vertexVisualizable.setSelectable(true);
+				} else {
+					vertexVisualizable.setSelectable(false);
+				}
+				if (eSelectableCheckBox.isSelected()) {
+					edgeVisualizable.setSelectable(true);
+				} else {
+					edgeVisualizable.setSelectable(false);
+				}
+				if (fSelectableCheckBox.isSelected()) {
+					faceVisualizable.setSelectable(true);
+				} else {
+					faceVisualizable.setSelectable(false);
+				}
+				
+				// font sizes
+				//vertexVisualizable.setLabelSize((int) Double.parseDouble(vFontSizeField.getText()));
+				//edgeVisualizable.setLabelSize((int) Double.parseDouble(eFontSizeField.getText()));
+				//faceVisualizable.setLabelSize((int) Double.parseDouble(fFontSizeField.getText()));
+				
+				// mark size
+				vertexVisualizable.setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
+				
+				// show vertices' coords
+				
+				// show control points
+				if (eShowControlPointsCheckBox.isSelected()) {
+					vertexVisualizable.setCtrlPtsOn(true);
+				} else {
+					vertexVisualizable.setCtrlPtsOn(false);
+				}
+				
+				// filling
+				
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				close();
 			}
 		});
-		acceptButton.setEnabled(false);
 
-		// close button
+		// cancel button
 		cancelButton = new JButton();
 		cancelButton.setText("Cancel");
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
-		cancelButton.setBounds(300, 240, 100, 25);
+		cancelButton.setBounds(305, 240, 100, 25);
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				// color
+				
+				// is on?
+				if (vOn) {
+					vertexVisualizable.setIsOn(true);
+				} else {
+					vertexVisualizable.setIsOn(false);
+				}
+				if (eOn) {
+					edgeVisualizable.setIsOn(true);
+				} else {
+					edgeVisualizable.setIsOn(false);
+				}
+				if (fOn) {
+					faceVisualizable.setIsOn(true);
+				} else {
+					faceVisualizable.setIsOn(false);
+				}
+				
+				// IDs
+				if (vID) {
+					vertexVisualizable.setLabelOn(true);
+				} else {
+					vertexVisualizable.setLabelOn(false);
+				}
+				if (eID) {
+					edgeVisualizable.setLabelOn(true);
+				} else {
+					edgeVisualizable.setLabelOn(false);
+				}
+				if (fID) {
+					faceVisualizable.setLabelOn(true);
+				} else {
+					faceVisualizable.setLabelOn(false);
+				}
+				
+				// selectable
+				if (vSel) {
+					vertexVisualizable.setSelectable(true);
+				} else {
+					vertexVisualizable.setSelectable(false);
+				}
+				if (eSel) {
+					edgeVisualizable.setSelectable(true);
+				} else {
+					edgeVisualizable.setSelectable(false);
+				}
+				if (fSel) {
+					faceVisualizable.setSelectable(true);
+				} else {
+					faceVisualizable.setSelectable(false);
+				}
+				
+				// font sizes
+				//vertexVisualizable.setLabelSize((int) Double.parseDouble(vFontSizeField.getText()));
+				//edgeVisualizable.setLabelSize((int) Double.parseDouble(eFontSizeField.getText()));
+				//faceVisualizable.setLabelSize((int) Double.parseDouble(fFontSizeField.getText()));
+				
+				// mark size
+				vertexVisualizable.setMarkSize(vMark);
+				
+				// show vertices' coords
+				
+				// show control points
+				if (eControl) {
+					vertexVisualizable.setCtrlPtsOn(true);
+				} else {
+					vertexVisualizable.setCtrlPtsOn(false);
+				}
+				
+				// filling
+				
+				controller.setDataStructure(dataStructure);
+				da.recompose();
 				close();
 			}
 		});
@@ -504,29 +669,91 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 //			facesPanel.repaint();
 //		}
 		
-		vOnCheckBox.setSelected(true);
-		eOnCheckBox.setSelected(true);
-		fOnCheckBox.setSelected(true);
+// ************************************************************************************************************************************
 		
-		vSelectableCheckBox.setSelected(true);
-		eSelectableCheckBox.setSelected(true);
-		fSelectableCheckBox.setSelected(true);
-		
+		// color
 		vColorLabel.setEnabled(false);
+		eColorLabel.setEnabled(false);
+		fColorLabel.setEnabled(false);
+		
+		// show?
+		if (vertexVisualizable.isOn()) {
+			vOnCheckBox.setSelected(true);
+		} else {
+			vOnCheckBox.setSelected(false);
+		}
+		if (edgeVisualizable.isOn()) {
+			eOnCheckBox.setSelected(true);
+		} else {
+			eOnCheckBox.setSelected(false);
+		}
+		if (faceVisualizable.isOn()) {
+			fOnCheckBox.setSelected(true);
+		} else {
+			fOnCheckBox.setSelected(false);
+		}
+		
+		// ID's
+		if (vertexVisualizable.isLabelOn()) {
+			vIDCheckBox.setSelected(true);
+		} else {
+			vIDCheckBox.setSelected(false);
+		}
+		if (edgeVisualizable.isLabelOn()) {
+			eIDCheckBox.setSelected(true);
+		} else {
+			eIDCheckBox.setSelected(false);
+		}
+		if (faceVisualizable.isLabelOn()) {
+			fIDCheckBox.setSelected(true);
+		} else {
+			fIDCheckBox.setSelected(false);
+		}
+		
+		// selectable?
+		if (vertexVisualizable.isSelectable()) {
+			vSelectableCheckBox.setSelected(true);
+		} else {
+			vSelectableCheckBox.setSelected(false);
+		}
+		if (edgeVisualizable.isSelectable()) {
+			eSelectableCheckBox.setSelected(true);
+		} else {
+			eSelectableCheckBox.setSelected(false);
+		}
+		if (faceVisualizable.isSelectable()) {
+			fSelectableCheckBox.setSelected(true);
+		} else {
+			fSelectableCheckBox.setSelected(false);
+		}
+		
+		// fonts
 		vFontSizeLabel.setEnabled(false);
 		vFontSizeField.setEnabled(false);
-		vShowCoordsCheckBox.setEnabled(false);
-		eColorLabel.setEnabled(false);
 		eFontSizeLabel.setEnabled(false);
 		eFontSizeField.setEnabled(false);
-		eShowControlPointsCheckBox.setEnabled(false);
-		fColorLabel.setEnabled(false);
 		fFontSizeLabel.setEnabled(false);
 		fFontSizeField.setEnabled(false);
+
+		// show vertices coords?
+		if (vertexVisualizable.isCoordsOn()) {
+			vShowCoordsCheckBox.setSelected(true);
+		} else {
+			vShowCoordsCheckBox.setSelected(false);
+		}
+		
+		// show control points?
+		if (vertexVisualizable.isCtrlPtsOn()) {
+			eShowControlPointsCheckBox.setSelected(true);
+		} else {
+			eShowControlPointsCheckBox.setSelected(false);
+		}
+		
+		// type of filling
 		fFillingLabel.setEnabled(false);
 		
 // ************************************************************************************************************************************
-		
+				
 		// panel.updateUI();
 
 	} // end of initComponents
@@ -544,4 +771,24 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 	}
 
+// ************************************************************************************************************************************	
+	
+	/** */
+	private void getInitialStatus() {
+		vOn = vertexVisualizable.isOn();
+		eOn = edgeVisualizable.isOn();
+		fOn = faceVisualizable.isOn(); 
+		vID = vertexVisualizable.isLabelOn(); 
+		eID = edgeVisualizable.isLabelOn();
+		fID = faceVisualizable.isLabelOn();
+		vSel = vertexVisualizable.isSelectable(); 
+		eSel = edgeVisualizable.isSelectable();
+		fSel = faceVisualizable.isSelectable();
+		vCoords = vertexVisualizable.isCoordsOn();
+		eControl = vertexVisualizable.isCtrlPtsOn();
+		vMark = vertexVisualizable.getMarkSize();
+	}
+
+// ************************************************************************************************************************************
+	
 } // end
