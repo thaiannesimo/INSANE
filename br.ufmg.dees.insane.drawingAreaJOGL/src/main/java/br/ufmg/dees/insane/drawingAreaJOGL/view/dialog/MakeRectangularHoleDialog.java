@@ -61,8 +61,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to make a rectangular hole via keyboards.
- * @author Vilela, Carlos Henrique Belém
- * @since 30/01/2009
+ * @author Vilela, Carlos Henrique Belem
+ * @since 30 jan 2009
  */
 public class MakeRectangularHoleDialog extends JDialog implements ActionListener {
 
@@ -77,6 +77,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 	private JLabel labelV2CoordX;
 	private JLabel labelV2CoordY;
 	private JLabel labelV2CoordZ;
+	private JLabel warning1;
 
 	// fields
 	private DecimalField fieldSelFaceID;
@@ -146,7 +147,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(430, 238);
+		Dimension dim = new Dimension(430, 258);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -525,8 +526,13 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 		existingV2RadioButton.setSelected(true);
 		labelV2ID.setEnabled(true);
 		fieldV2ID.setEnabled(true);
-
-		JOptionPane.showMessageDialog(intFrame, "The vertices selected form the rectangle's diagonal", "Attention!", 2);
+		
+		// warnings
+		warning1 = new JLabel();
+		warning1.setText("ATTENTION: The vertices selected form the rectangle's diagonal.");
+		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning1);
+		warning1.setBounds(5, 210, 410, 25);
 		
 	} // end of initComponents
 
