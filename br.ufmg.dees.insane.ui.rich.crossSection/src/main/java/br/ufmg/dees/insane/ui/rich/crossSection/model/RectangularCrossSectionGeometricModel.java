@@ -91,14 +91,18 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 		
 		((PrescribedDegeneration) this.getDegeneration()).setArea(b * h);
 		
-		double ix = (1.0 / 12.0) * b * Math.pow(h, 3);
-		double iy = (1.0 / 12.0) * Math.pow(b, 3) * h;
+		double icx = (1.0 / 12.0) * b * Math.pow(h, 3);
+		double icy = (1.0 / 12.0) * Math.pow(b, 3) * h;
 		
-		((PrescribedDegeneration) this.getDegeneration()).setIx(ix);
-		((PrescribedDegeneration) this.getDegeneration()).setIy(iy);
-		((PrescribedDegeneration) this.getDegeneration()).setIz(ix + iy);
+		((PrescribedDegeneration) this.getDegeneration()).setIx(icx);
+		((PrescribedDegeneration) this.getDegeneration()).setIy(icy);
+		((PrescribedDegeneration) this.getDegeneration()).setIz(icx + icy);
 		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(6.0 / 5.0);
 		
+		this.getMap().put("Ix", (icx * 4));
+		this.getMap().put("Iy", (icy * 4));
+		this.getMap().put("Iz", ((icx + icy) * 4));
+		this.setCentroid(new IPoint3d(b / 2, h / 2, 0.0));
 		return ((PrescribedDegeneration) this.getDegeneration());
 	}
 

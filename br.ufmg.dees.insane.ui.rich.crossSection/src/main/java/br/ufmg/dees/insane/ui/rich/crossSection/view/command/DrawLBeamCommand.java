@@ -59,7 +59,6 @@ public class DrawLBeamCommand implements Command {
 		
 		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).clearCS();
 		
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getPolygonVisualizable().setIsOn(false);
 		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);

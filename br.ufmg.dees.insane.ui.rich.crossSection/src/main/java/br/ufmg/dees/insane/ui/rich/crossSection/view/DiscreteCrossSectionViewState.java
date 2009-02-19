@@ -37,6 +37,7 @@ public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Seri
 
 	 private DiscretizationVisualizable discretizationVisualizable = new DiscretizationVisualizable();
 	 private MaterialPointVisualizable materialPointVisualizable = new MaterialPointVisualizable();
+	 private CentroidVisualizable centroidVisualizable = new CentroidVisualizable();
 	
 	 
 		/**
@@ -78,6 +79,20 @@ public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Seri
 		 */
 		public void setMaterialPointVisualizable(MaterialPointVisualizable materialPointVisualizable) {
 			this.materialPointVisualizable = materialPointVisualizable;
+		}
+
+		/**
+		 * @return the centroidVisualizable
+		 */
+		public CentroidVisualizable getCentroidVisualizable() {
+			return centroidVisualizable;
+		}
+
+		/**
+		 * @param centroidVisualizable the centroidVisualizable to set
+		 */
+		public void setCentroidVisualizable(CentroidVisualizable centroidVisualizable) {
+			this.centroidVisualizable = centroidVisualizable;
 		}
 
 		

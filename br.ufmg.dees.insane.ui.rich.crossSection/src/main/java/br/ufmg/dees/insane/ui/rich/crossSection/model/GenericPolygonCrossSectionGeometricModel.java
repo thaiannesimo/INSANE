@@ -150,10 +150,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		
 						//area
 						double area = 0.5 * auxArea;
-												
-						double ix = auxIx;
-						double iy = auxIy;
-												
+																		
 						totalArea += area;
 						//Moment of inertia (0.0 ,0.0)
 						totalIx += auxIx;
@@ -186,6 +183,10 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		((PrescribedDegeneration) this.getDegeneration()).setIx(Math.abs(iCX));
 		((PrescribedDegeneration) this.getDegeneration()).setIy(Math.abs(iCY));
 		((PrescribedDegeneration) this.getDegeneration()).setIz(Math.abs(iCX + iCY));
+		
+		this.getMap().put("Ix", totalIx);
+		this.getMap().put("Iy", totalIy);
+		this.getMap().put("Iz", (totalIx + totalIy));
 		
 //ArrayList<IPoint3d> pointList = this.getPointsList();
 //		

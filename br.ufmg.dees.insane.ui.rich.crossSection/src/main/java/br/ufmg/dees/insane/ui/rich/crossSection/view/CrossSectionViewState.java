@@ -42,9 +42,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
  * @since april 2005
  */
 public class CrossSectionViewState extends ViewStateJOGL implements Serializable {
-
- private PolygonVisualizable polygonVisualizable = new PolygonVisualizable();
- 
+	
+	private CentroidVisualizable centroidVisualizable = new CentroidVisualizable(); 
 	/**
 	 * Comment for <code>serialVersionUID</code>.
 	 */
@@ -59,17 +58,18 @@ public class CrossSectionViewState extends ViewStateJOGL implements Serializable
     }
 
 	/**
-	 * @return the polygonVisualizable
+	 * @return the centroidVisualizable
 	 */
-	public PolygonVisualizable getPolygonVisualizable() {
-		return polygonVisualizable;
+	public CentroidVisualizable getCentroidVisualizable() {
+		return centroidVisualizable;
 	}
 
 	/**
-	 * @param polygonVisualizable the polygonVisualizable to set
+	 * @param centroidVisualizable the centroidVisualizable to set
 	 */
-	public void setPolygonVisualizable(PolygonVisualizable polygonVisualizable) {
-		this.polygonVisualizable = polygonVisualizable;
+	public void setCentroidVisualizable(CentroidVisualizable centroidVisualizable) {
+		this.centroidVisualizable = centroidVisualizable;
 	}
+	
 
 }

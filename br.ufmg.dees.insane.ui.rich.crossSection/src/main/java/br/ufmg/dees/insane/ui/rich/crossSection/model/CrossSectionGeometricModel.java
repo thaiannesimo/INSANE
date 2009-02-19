@@ -49,7 +49,22 @@ public abstract class CrossSectionGeometricModel {
 	private Degeneration degeneration;
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
 	private IPoint3d centroid;
-		
+	private HashMap<String, Object> map = new HashMap<String, Object>();
+	
+	/**
+	 * @return the map
+	 */
+	public HashMap<String, Object> getMap() {
+		return map;
+	}
+
+	/**
+	 * @param map the map to set
+	 */
+	public void setMap(HashMap<String, Object> map) {
+		this.map = map;
+	}
+
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -125,7 +140,7 @@ public abstract class CrossSectionGeometricModel {
 						//pList.add(edge.getVEnd().getCoords());	
 						pList.add(v.getCoords());
 						
-						System.out.println("Vend: " + (k+1) + "x: " + v.getCoords().getX() + "y: " + v.getCoords().getY());
+						//System.out.println("Vend: " + (k+1) + "x: " + v.getCoords().getX() + "y: " + v.getCoords().getY());
 						
 						IPoint3d[] auxPoints;
 						

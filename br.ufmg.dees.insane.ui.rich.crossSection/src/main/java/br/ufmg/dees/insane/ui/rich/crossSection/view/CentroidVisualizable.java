@@ -30,15 +30,13 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
-public class PolygonVisualizable implements Visualizable {
+public class CentroidVisualizable implements Visualizable {
 
 	private Color colorLine = new Color(255, 255, 0);
-	private Color colorBody = new Color(255, 0, 0);
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
-	private Color colorSelectionL = new Color(255, 234, 113);
-	private Color colorSelectionB = new Color(255, 234, 113);
 	
-	private boolean isOn = false;
+	
+	private boolean isOn = true;
 	
 	private boolean selectable = false;
 	
@@ -55,7 +53,7 @@ public class PolygonVisualizable implements Visualizable {
 	public void setSelectable(boolean selectable) {
 		this.selectable = selectable;
 	}
-	public PolygonVisualizable() {
+	public CentroidVisualizable() {
 		
 	}
 
@@ -73,20 +71,7 @@ public class PolygonVisualizable implements Visualizable {
 		this.colorLine = colorLine;
 	}
 
-	/**
-	 * @return the colorBody
-	 */
-	public Color getColorBody() {
-		return colorBody;
-	}
-
-	/**
-	 * @param colorBody the colorBody to set
-	 */
-	public void setColorBody(Color colorBody) {
-		this.colorBody = colorBody;
-	}
-
+	
 	public Color getColor() {
 
 		return null;
@@ -168,34 +153,6 @@ public class PolygonVisualizable implements Visualizable {
 	public void setLabelStyle(byte arg0) {
 		// TODO Auto-generated method stub
 
-	}
-
-	/**
-	 * @return the colorSelectionL
-	 */
-	public Color getColorSelectionL() {
-		return colorSelectionL;
-	}
-
-	/**
-	 * @param colorSelectionL the colorSelectionL to set
-	 */
-	public void setColorSelectionL(Color colorSelectionL) {
-		this.colorSelectionL = colorSelectionL;
-	}
-
-	/**
-	 * @return the colorSelectionB
-	 */
-	public Color getColorSelectionB() {
-		return colorSelectionB;
-	}
-
-	/**
-	 * @param colorSelectionB the colorSelectionB to set
-	 */
-	public void setColorSelectionB(Color colorSelectionB) {
-		this.colorSelectionB = colorSelectionB;
 	}
 
 	/**

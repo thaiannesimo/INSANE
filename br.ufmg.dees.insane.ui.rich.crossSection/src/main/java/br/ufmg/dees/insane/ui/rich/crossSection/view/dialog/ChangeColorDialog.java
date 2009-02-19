@@ -123,12 +123,12 @@ public class ChangeColorDialog extends JDialog {
 		// buttons
 
 		btnColorLine = new JButton();
-		btnColorLine.setBackground(state.getPolygonVisualizable().getColorLine());
+		btnColorLine.setBackground(state.getEdgeVisualizable().getColor());
 		btnColorLine.setBounds(50, 20, 100, 25);
 		btnColorLine.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				btnColorLine.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
-				state.getPolygonVisualizable().setColorLine(btnColorLine.getBackground());
+				state.getEdgeVisualizable().setColor(btnColorLine.getBackground());
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
@@ -136,12 +136,12 @@ public class ChangeColorDialog extends JDialog {
 		panel.add(btnColorLine);
 
 		btnColorBody = new JButton();
-		btnColorBody.setBackground(state.getPolygonVisualizable().getColorBody());
+		btnColorBody.setBackground(state.getFaceVisualizable().getColor());
 		btnColorBody.setBounds(50, 50, 100, 25);
 		btnColorBody.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
-				state.getPolygonVisualizable().setColorBody(btnColorBody.getBackground());
+				state.getFaceVisualizable().setColor(btnColorBody.getBackground());
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}

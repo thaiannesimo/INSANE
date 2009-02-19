@@ -58,6 +58,8 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	
 	private DiscretizationComposer discretizationComposer;
 	
+	private CentroidComposer centroidComposer;
+	
 	private MaterialPointComposer materialPointComposer;
 	
 	private GLAutoDrawable drawable;
@@ -152,6 +154,10 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 				
 		materialPointComposer = new MaterialPointComposer(view, this.model);
 		this.getComposers().add(materialPointComposer);
+		
+
+		centroidComposer = new CentroidComposer(view, model);
+		this.getComposers().add(centroidComposer);
 		
 		
 		

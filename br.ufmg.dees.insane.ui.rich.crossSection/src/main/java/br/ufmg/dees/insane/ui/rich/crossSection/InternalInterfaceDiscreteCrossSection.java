@@ -292,7 +292,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		((DiscreteCrossSectionController) ((IViewJOGL) view).getControllerJOGL()).setModel(model);
 		((DiscreteCrossSectionController) ((IViewJOGL) view).getControllerJOGL()).init();
-		// this.addInternalFrameListener(new IntFrameListner());
+		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
 		(((IViewJOGL) view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 

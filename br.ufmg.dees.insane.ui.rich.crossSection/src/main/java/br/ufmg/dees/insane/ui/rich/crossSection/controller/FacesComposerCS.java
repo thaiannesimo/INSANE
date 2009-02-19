@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -91,7 +92,7 @@ public class FacesComposerCS implements Composable {
 		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
 		
-		faceVisualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorBody());
+		faceVisualizable.setColor(Color.red);
 	}
 	
 	/** {@inheritDoc} */

@@ -114,7 +114,7 @@ public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		IPoint3d p = pointList.get(0);
 		pointList.add(p);
 		
-		double auxIz = 0.0;
+		double auxIx = 0.0;
 		double auxIy = 0.0;
 		double auxQy = 0.0;
 		double auxQx = 0.0;
@@ -141,10 +141,10 @@ public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
 			double qx = ((xi - xf) * (yf * yf + yf * yi + yi * yi)) / 6.0;
 			auxQx = auxQx + qx;
 
-			// iz
+			// ix
 			// applying Green's Theorem... t = [0,1]
 			double z = ((xi - xf) * (yf + yi) * (yf * yf + yi * yi)) / 12.0;
-			auxIz = auxIz + z;
+			auxIx = auxIx + z;
 			// iy
 			// applying Green's Theorem... t = [0,1]
 			double y = ((yf - yi) * (xf + xi) * (xf * xf + xi * xi)) / 12.0;
@@ -157,19 +157,24 @@ public class TCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		double yC = auxQx / area;
 
 		// Moment of inertia (0.0 ,0.0)
-		double iz = auxIz;
+		double ix = auxIx;
 		double iy = auxIy;
 
 		// Moment of inertia (xC, yC)
 		// applying Parallel Axis Theorem... (iC = i - area * d * d)
-		double iCZ = iz - area * yC * yC;
+		double iCZ = ix - area * yC * yC;
 		double iCY = iy - area * xC * xC;
 
 		((PrescribedDegeneration) this.getDegeneration()).setArea(area);
 		((PrescribedDegeneration) this.getDegeneration()).setIz(iCZ);
 		((PrescribedDegeneration) this.getDegeneration()).setIy(iCY);
 		((PrescribedDegeneration) this.getDegeneration()).setIx(iCZ + iCY);
-
+		
+		this.getMap().put("Ix", ix);
+		this.getMap().put("Iy", iy);
+		this.getMap().put("Iz", (ix + iy));
+		this.setCentroid(new IPoint3d(xC, yC, 0.0));
+		
 		return (PrescribedDegeneration) this.getDegeneration();
 	}
 

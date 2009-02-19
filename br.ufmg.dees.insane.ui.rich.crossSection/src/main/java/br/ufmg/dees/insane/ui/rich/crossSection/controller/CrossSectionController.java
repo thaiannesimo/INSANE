@@ -67,6 +67,8 @@ public class CrossSectionController extends ControllerJOGL {
 	private FacesComposerCS facesComposer;
 	
 	private VertexComposerCS verticesComposer;
+	
+	private CentroidComposer centroidComposer;
 
 	private GLAutoDrawable drawable;
 
@@ -113,6 +115,8 @@ public class CrossSectionController extends ControllerJOGL {
 		verticesComposer = new VertexComposerCS(view, model);
 		this.getComposers().add(verticesComposer);
 		
+		centroidComposer = new CentroidComposer(view, model);
+		this.getComposers().add(centroidComposer);
 	}
 
 	public void setModel() {
@@ -123,10 +127,10 @@ public class CrossSectionController extends ControllerJOGL {
 		//Setting an empty model in all composers
 		CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
 		this.setCrossSection(clearCS);
-		//this.getCrossSectionComposer().setCrossSection(clearCS);
 		this.getEdgesComposer().setCrossSection(clearCS);
 		this.getVertexComposer().setCrossSection(clearCS);
 		this.getFacesComposer().setCrossSection(clearCS);
+		this.getCentroidComposer().setCrossSection(clearCS);
 		
 		//Clearing the draw lists
 		removeAll();
@@ -547,6 +551,20 @@ public class CrossSectionController extends ControllerJOGL {
 	 */
 	public void setSelectedCrossSectionList(ArrayList<CrossSectionGeometricModel> selectedCrossSectionList) {
 		this.selectedCrossSectionList = selectedCrossSectionList;
+	}
+
+	/**
+	 * @return the centroidComposer
+	 */
+	public CentroidComposer getCentroidComposer() {
+		return centroidComposer;
+	}
+
+	/**
+	 * @param centroidComposer the centroidComposer to set
+	 */
+	public void setCentroidComposer(CentroidComposer centroidComposer) {
+		this.centroidComposer = centroidComposer;
 	}
 	
 

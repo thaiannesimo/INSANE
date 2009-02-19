@@ -193,22 +193,7 @@ public class VertexComposerCS implements Composable {
 			}
 			
 		}
-		
-			if (crossSection.getCentroid() != null) {
-			
-			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-			numberFormat.setMaximumFractionDigits(3);
-			
-					gl.glBegin(GL.GL_POINTS);
-					gl.glColor3d(18, 240, 230);
-					gl.glVertex3d(crossSection.getCentroid().getX(), crossSection.getCentroid().getY(), crossSection.getCentroid().getZ());
-					gl.glEnd();
-				    gl.glFlush();
-				    
-				    gl.glRasterPos3f((float) (crossSection.getCentroid().getX() + delta), (float) (crossSection.getCentroid().getY() + delta), (float) crossSection.getCentroid().getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(crossSection.getCentroid().getX()) + ", " + numberFormat.format(crossSection.getCentroid().getX()) + ", " + numberFormat.format(crossSection.getCentroid().getZ()) + ")");
-		}
-		
+				
 	}
 
 	// ****************************************************************************

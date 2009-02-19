@@ -81,7 +81,7 @@ public class EdgesComposerCS implements Composable {
 		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
 		
-		visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorLine());
+		visualizable.setColor(Color.YELLOW);
 		visualizable.setSelectable(true);
 		visualizable.setLabelOn(false);
 		//visualizable.setColor(((CrossSectionViewState) view.getViewStateJOGL()).getPolygonVisualizable().getColorSelectionL());

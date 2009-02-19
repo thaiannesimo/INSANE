@@ -46,6 +46,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -297,6 +298,8 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				dCS.getDg().setMaterialPoints(materialPointList);
 				dCS.setDiscreteDataStructure(dataStructure);
 				InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
+				//((InsaneInterface) intFrame.getOwner()).addInternalFrame(discreteIntFrame);
+								
 				System.out.println(" I Discretize!");
 				
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());

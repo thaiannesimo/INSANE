@@ -28,16 +28,18 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Débora Cordeiro
+ * This is the model of a dicretized cross section.
+ * @author Debora Cordeiro
  * @since 2008
  */
 public class DiscreteCrossSectionModel {
 	
 	private Degeneration dg = new CrossSection();
-	//private ArrayList<IPolygon> polyList = new ArrayList<IPolygon>();
 	private HalfEdgeDataStructure discreteDataStructure = new HalfEdgeDataStructure();
+	private IPoint3d centroid;
 	
 	/**
 	 * The Constructor method for this class.
@@ -90,6 +92,20 @@ public class DiscreteCrossSectionModel {
 	 */
 	public void setDiscreteDataStructure(HalfEdgeDataStructure discreteDataStructure) {
 		this.discreteDataStructure = discreteDataStructure;
+	}
+
+	/**
+	 * @return the centroid
+	 */
+	public IPoint3d getCentroid() {
+		return centroid;
+	}
+
+	/**
+	 * @param centroid the centroid to set
+	 */
+	public void setCentroid(IPoint3d centroid) {
+		this.centroid = centroid;
 	}
 	
 }

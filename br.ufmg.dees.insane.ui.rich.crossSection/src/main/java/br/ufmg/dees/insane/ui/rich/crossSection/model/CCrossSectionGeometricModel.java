@@ -166,6 +166,11 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel {
 		((PrescribedDegeneration) this.getDegeneration()).setIy(iCY);
 		((PrescribedDegeneration) this.getDegeneration()).setIz(iCX + iCY);
 		
+		this.getMap().put("Ix", ix);
+		this.getMap().put("Iy", iy);
+		this.getMap().put("Iz", (ix + iy));
+		this.setCentroid(new IPoint3d(xC, yC, 0.0));
+		
 		return (PrescribedDegeneration) this.getDegeneration();
 	} 
 
