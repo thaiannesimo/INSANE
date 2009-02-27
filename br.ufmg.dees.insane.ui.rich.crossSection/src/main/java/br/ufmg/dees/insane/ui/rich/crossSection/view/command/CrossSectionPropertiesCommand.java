@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSection
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CrossSectionPropertiesDialog;
 
 /**
+ * This command calculates the cross section's properties.
  * @author Débora Cordeiro
  * @since 2008 
  */

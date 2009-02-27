@@ -71,6 +71,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialPointsCoords;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialPointsLabels;
 
 /**
@@ -219,6 +220,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdButton discreteCrossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton showMaterialPointsLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+	private static CmdButton showMaterialPointsCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+	
 	private static CmdButton limitsTestCommand = new CmdButton(new ImageIcon("Teste"));
 
 	// Commands
@@ -230,6 +233,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
 	private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
+	private Command cdmShowVerticesCoords = new ShowMaterialPointsCoords(this);	
 	private Command zoomCmd = new ZoomCommand(this);
 
 	private Command cdmShowVertices = new ShowVerticesCommand(this);
@@ -791,17 +795,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-
-		toolBar.removeAll();
-		toolBar.setFloatable(true);
-
-		toolBar.add(showMaterialPointsLabelButton);
-		setDimensionButtons(clearSelectionButton);
-		showMaterialPointsLabelButton.setToolTipText("Show Material Points Label");
-		showMaterialPointsLabelButton.setCommand(addCmdShowLabels);
-		showMaterialPointsLabelButton.removeListeners();
-		showMaterialPointsLabelButton.addActionListener(this);
-
+			
 		selectToolBar.removeAll();
 		selectToolBar.setFloatable(true);
 
@@ -957,6 +951,20 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		// hideSelectionButton.setCommand(hideSelectionCmd);
 		hideSelectionButton.removeListeners();
 		hideSelectionButton.addActionListener(this);
+				
+		toolBar.add(showMaterialPointsLabelButton);
+		setDimensionButtons(clearSelectionButton);
+		showMaterialPointsLabelButton.setToolTipText("Show Material Points Label");
+		showMaterialPointsLabelButton.setCommand(addCmdShowLabels);
+		showMaterialPointsLabelButton.removeListeners();
+		showMaterialPointsLabelButton.addActionListener(this);
+		
+		toolBar.add(showMaterialPointsCoordsButton);
+		setDimensionButtons(clearSelectionButton);
+		showMaterialPointsCoordsButton.setToolTipText("Show Material Points Coordinates");
+		showMaterialPointsCoordsButton.setCommand(cdmShowVerticesCoords);
+		showMaterialPointsCoordsButton.removeListeners();
+		showMaterialPointsCoordsButton.addActionListener(this);
 
 		tbs.add(selectToolBar);
 		tbs.add(showToolBar);

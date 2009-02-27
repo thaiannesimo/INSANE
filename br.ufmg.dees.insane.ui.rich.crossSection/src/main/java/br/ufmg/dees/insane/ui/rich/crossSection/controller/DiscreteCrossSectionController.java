@@ -155,7 +155,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		materialPointComposer = new MaterialPointComposer(view, this.model);
 		this.getComposers().add(materialPointComposer);
 		
-
 		centroidComposer = new CentroidComposer(view, model);
 		this.getComposers().add(centroidComposer);
 		

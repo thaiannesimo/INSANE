@@ -60,6 +60,9 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
@@ -190,7 +193,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu btnArcM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
 
 	private static CmdMenu btnMakeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
-
+	
+	private static CmdMenu		itemMakeHole			= new CmdMenu();
+	private static CmdMenu		itemMakeHoleRet			= new CmdMenu();
+	private static CmdMenu		itemMakeHoleCir			= new CmdMenu();
+	private static CmdMenu		itemRemoveHole			= new CmdMenu();
+	
 	// Menu Selection
 	private static JMenu menuSelect = new JMenu("Select");
     private static CmdMenu selectWindowButtonM = new CmdMenu("SW");
@@ -330,7 +338,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton btnMakeCrossSection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 	
 	private static CmdButton btnMakeRecHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
-		
+	private static CmdButton btnMakeCircularHole = new CmdButton ("CH");
+	private static CmdButton btnMakePolygonalHole = new CmdButton ("PH");
+	
+	
+	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+	
 	// Commands
 	// Command draw
 	private Command addCmdR = new DrawRectangleCommand(this);
@@ -391,7 +404,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdDrawRegion = new DrawFaceCommand(this);
 	
 	private Command cmdMakeRecHole = new MakeRectangularHoleCommand(this);
-
+	private Command cmdMakeHole = new MakePolygonalHoleCommand(this);
+	private Command cmdMakeCircularHole = new MakeCircularHoleCommand(this);
+	private Command	cmdDivideEdges	= new DivideEdgesCommand(this);
+	
 	/**
 	 * The constructor.
 	 */
@@ -1064,6 +1080,18 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnMakeRecHole.removeListeners();
 		btnMakeRecHole.setCommand(cmdMakeRecHole);
 		btnMakeRecHole.addActionListener(this);
+		
+		mouseDrawToolBar.add(btnMakeCircularHole);
+		setDimensionButtons(btnMakeCircularHole);
+		btnMakeCircularHole.removeListeners();
+		btnMakeCircularHole.setCommand(cmdMakeCircularHole);
+		btnMakeCircularHole.addActionListener(this);
+		
+		mouseDrawToolBar.add(btnMakePolygonalHole);
+		setDimensionButtons(btnMakePolygonalHole);
+		btnMakePolygonalHole.removeListeners();
+		btnMakePolygonalHole.setCommand(cmdMakeHole);
+		btnMakePolygonalHole.addActionListener(this);
 		
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);

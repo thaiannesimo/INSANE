@@ -31,7 +31,9 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChangeColorDialog;
 
 
 /**
- * @author Débora Cordeiro
+ * This command changes the colors.
+ * @author Debora Cordeiro
+ * @since 2008
  *  
  */
 public class ChangeColorCommand implements Command {
@@ -39,7 +41,7 @@ public class ChangeColorCommand implements Command {
 	private InternalInterfaceCrossSection parent;
 
 	/**
-	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
+	 * The constructor. 
 	 * @param parent The InternalInterfaceCrossSection
 	 */
 	public ChangeColorCommand(InternalInterfaceCrossSection parent) {

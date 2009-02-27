@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 
@@ -138,7 +139,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		//Redraws the discretized cross section with each material point's label.
 		DiscreteCrossSectionModel model = intFrame.getModel();
-		
+		((DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(true);
 		((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getMaterialPointComposer().setModel(model);
 						
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	

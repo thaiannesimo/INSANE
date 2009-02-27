@@ -26,7 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
 import java.awt.Point;
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -75,7 +77,7 @@ public class MaterialPointComposer implements Composable {
 		ArrayList<IGeometricPoint> geoPList = model.getDg().getGeometricPoints();
 		int size = geoPList.size();
 		
-		for (int i = size; i < 0; i++) {
+		for (int i = 0; i < size; i++) {
 			IPoint3d p = geoPList.get(i).getPoint();
 			PointDraw pD = new PointDraw(p);
 			pD.setRepresents(p);
@@ -105,18 +107,34 @@ public class MaterialPointComposer implements Composable {
 
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-				for (int i = 0; i < pointDrawList.size(); i++) {
+		double dx = model.getDg().getMaterialPoint(0).getVolume().getDx();
+		double dy = model.getDg().getMaterialPoint(0).getVolume().getDy();	
+		
+		for (int i = 0; i < pointDrawList.size(); i++) {
 				PointDraw pD = pointDrawList.get(i);
 				pD.setColor(materialPointVisualizable.getColor());
-				gl.glPointSize(1);
 				pD.setSize(1);
 				pD.draw(gl);		
-				double dx = model.getDg().getMaterialPoint(i).getVolume().getDx();
-				double dy = model.getDg().getMaterialPoint(i).getVolume().getDy();
 				gl.glRasterPos3f((float) (model.getDg().getMaterialPoint(i).getPoint().getX() - dx / 3), (float) (model.getDg().getMaterialPoint(i).getPoint().getY() - dy / 3), (float) ((IPoint3d) pD.getRepresents()).getZ());
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i);
-			}
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (i + 1));
+						
+		}
+			
+		if (materialPointVisualizable.isCoordsOn()) {
+				for (int j = 0; j < model.getDg().getMaterialPoints().size(); j++) {
+				
+					float x = (float) (model.getDg().getMaterialPoint(j).getPoint().getX());
+					float y = (float) (model.getDg().getMaterialPoint(j).getPoint().getY());
+					float z = (float) (model.getDg().getMaterialPoint(j).getPoint().getZ());
+										
+					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+					numberFormat.setMaximumFractionDigits(3);
 
+					gl.glRasterPos3f((float) (x - dx / 3), (float) (y + dy / 3), (float) z);
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+			}
+		}
+				
     	}
 
 	

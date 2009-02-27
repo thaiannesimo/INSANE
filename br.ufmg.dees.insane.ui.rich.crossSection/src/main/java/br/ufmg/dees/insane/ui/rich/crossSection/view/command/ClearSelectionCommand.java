@@ -85,10 +85,10 @@ public class ClearSelectionCommand implements Command {
 			((IViewJOGL) parent1.getView()).getDrawingAreaJOGL().setClickedCommand(null);
 			((IViewJOGL) parent1.getView()).getDrawingAreaJOGL().recompose();
 			
-		}else{
-			ArrayList<Face> newEmptylist = new ArrayList <Face>();
+		} else {
+			ArrayList<Face> newEmptylist = new ArrayList<Face>();
 			((DiscreteCrossSectionController) ((IViewJOGL) parent2.getView()).getControllerJOGL()).setSelectedFacesList(newEmptylist);
-			
+
 			((IViewJOGL) parent2.getView()).getDrawingAreaJOGL().setClickedCommand(null);
 			((IViewJOGL) parent2.getView()).getDrawingAreaJOGL().recompose();
 			

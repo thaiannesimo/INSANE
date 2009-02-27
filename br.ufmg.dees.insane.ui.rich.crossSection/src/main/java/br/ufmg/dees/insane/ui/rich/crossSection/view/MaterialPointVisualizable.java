@@ -36,6 +36,8 @@ public class MaterialPointVisualizable implements Visualizable {
 	private boolean isOn = false;
 
 	private boolean selectable = true;
+	
+	private boolean isCoordsOn = false;
 
 	public MaterialPointVisualizable() {
 
@@ -148,5 +150,19 @@ public class MaterialPointVisualizable implements Visualizable {
 	 */
 	public void setSelectable(boolean selectable) {
 		this.selectable = selectable;
+	}
+
+	/**
+	 * @return the isCoordsOn
+	 */
+	public boolean isCoordsOn() {
+		return isCoordsOn;
+	}
+
+	/**
+	 * @param isCoordsOn the isCoordsOn to set
+	 */
+	public void setCoordsOn(boolean isCoordsOn) {
+		this.isCoordsOn = isCoordsOn;
 	}
 }

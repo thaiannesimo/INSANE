@@ -29,13 +29,20 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChooseCrossSectionMaterialDialog;
 
-public class ChoseCrossSectionMaterialCommand implements Command{
+
+/**
+ * This command is used to choose the cross section's material and it's correspondent color, 
+ * after the discretization. 
+ * @author deboracordeiro
+ * @since 2009
+ */
+public class ChoseCrossSectionMaterialCommand implements Command {
 	
 	private InternalInterfaceDiscreteCrossSection parent;
 	
 	/**
 	 * The constructor.
-	 * @param parent
+	 * @param parent the {@link InternalInterfaceDiscreteCrossSection}
 	 */
 	public ChoseCrossSectionMaterialCommand(InternalInterfaceDiscreteCrossSection parent) {
 		this.parent = parent;

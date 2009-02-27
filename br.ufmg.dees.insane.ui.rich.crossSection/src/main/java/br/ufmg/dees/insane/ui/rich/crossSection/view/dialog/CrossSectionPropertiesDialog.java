@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 
-/**This is the dialog box for the DiscretizeCrossSectionCommand. 
+/**This is the dialog box for the DiscretizeCrossSectionCommand. It fills the model's {@link PrescribedDegeneration}. 
  * @author Débora Cordeiro
  * @since 2008 
  */

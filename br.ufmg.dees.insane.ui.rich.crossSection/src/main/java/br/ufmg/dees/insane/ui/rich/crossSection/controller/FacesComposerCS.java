@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -192,10 +193,18 @@ public class FacesComposerCS implements Composable {
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesList.size());
 		GLUtessellator tobj = glu.gluNewTess();
+		Face f;
 		
+		//getting delta value
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = this.view.getDrawingAreaJOGL().getViewPoint(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldPoint(auxView2));
+		double delta = aux2.distance(aux) * 2;
+				
 		for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw fD = facesList.get(i);
-			Face f = (Face) fD.getRepresents();
+			f = (Face) fD.getRepresents();
 			
 			if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
 				fD.setColor(faceVisualizable.getColorBodyList().get("colorSelection"));
@@ -207,8 +216,48 @@ public class FacesComposerCS implements Composable {
 			} else {
 				fD.setColor(faceVisualizable.getColor());
 				//fD.draw(gl);
-			}		
+			}	
+			
+			if (this.getVisualizable().isLabelOn()) {
+				Edge edge = f.getLoopList().get(0).getHalfEdgeList().get(0).getEdge();
+				Curve curve = edge.getShapeCurve();
+				edge.getVEnd();
+				if (curve instanceof Circle) {
+					int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
+					gl.glRasterPos3f((float) ((((Circle) curve).getAuxiliarPoints()[pos]).getX() + delta),
+							(float) ((((Circle) curve).getAuxiliarPoints()[pos]).getY() + delta),
+							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				} else if (curve instanceof Arc) {
+					int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
+					gl.glRasterPos3f((float) ((((Arc) curve).getAuxiliarPoints()[pos]).getX() + delta),
+							(float) ((((Arc) curve).getAuxiliarPoints()[pos]).getY() + delta),
+							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				} else if (curve instanceof QuadraticCurve) {
+					curve.setNParts(100);
+					int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getX() + delta),
+							(float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getY() + delta),
+							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				} else if (curve instanceof CubicCurve) {
+					curve.setNParts(100);
+					int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) ((((CubicCurve) curve).getDiscrete()[pos]).getX() + delta),
+							(float) ((((CubicCurve) curve).getDiscrete()[pos]).getY() + delta),
+							(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				} else {
+					gl.glRasterPos3f((float) ((((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + delta)),
+							(float) ((((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + delta)),
+							(float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2)));
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				}	
+			}	
 		}	
+			
+			
 			
 			
 			//LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
@@ -224,7 +273,7 @@ public class FacesComposerCS implements Composable {
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
 //			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
 			
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_ODD);
 			
 			gl.glNewList(startList + i, GL.GL_COMPILE);
 			gl.glShadeModel(GL.GL_FLAT);
@@ -242,7 +291,7 @@ public class FacesComposerCS implements Composable {
 			// the holes
 			for (int z = 0; z < holesList.size(); z++) {
 				// verify if hole belongs to this face
-				if (((Face) holesList.get(z).getRepresents()).getId() == f.getId()) {
+				if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
 					FaceDraw hD = holesList.get(z);
 					//LinkedList<Vertex> holeVList = dataStructure.getVerticesFace(f);
 					LinkedList<Vertex> holeVList = hD.getVerticesList();
@@ -263,28 +312,23 @@ public class FacesComposerCS implements Composable {
 			glu.gluTessEndPolygon(tobj);
 			gl.glEndList();
 			glu.gluDeleteTess(tobj);
-						
+			
+//			if (this.getVisualizable().isLabelOn()) {
+//				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
+//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
+//			}
+			
 			fD.getColor().getRGBColorComponents(colorsB);
 			
-			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);		
+			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glCallList(startList + i);
 			gl.glFlush();
 			
+			
+			
 		}
 		
-//		gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);		
-//		//gl.glCallList(startList);
-//		for (int j = 0; j < (facesList.size() + holesList.size()); j++) {
-//			gl.glCallList(startList + j);
-//		}
-//		gl.glFlush();
-			
-//		// draw the holes
-//		for (int i = 0; i < holesList.size(); i++) {
-//			FaceDraw hD = holesList.get(i);
-//			hD.setColor(Color.BLACK);
-//			hD.draw(gl);
-//		}
+
 		
 	}
 

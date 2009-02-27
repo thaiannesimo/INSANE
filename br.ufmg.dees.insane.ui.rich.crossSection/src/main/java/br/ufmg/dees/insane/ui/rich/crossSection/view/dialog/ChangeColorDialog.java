@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
-/**This is the dialog box for the ChangeColorCommand. 
+/**This is the dialog box for the ChangeColorCommand.  It allows the user to choose the colors.
  * @author Débora Cordeiro
  * @since 2008 
  */

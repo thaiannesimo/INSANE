@@ -162,7 +162,7 @@ public class CentroidComposer implements Composable {
 				    gl.glFlush();
 				    
 				    gl.glRasterPos3f((float) (crossSection.getCentroid().getX() + delta), (float) (crossSection.getCentroid().getY() + delta), (float) crossSection.getCentroid().getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(crossSection.getCentroid().getY()) + ", " + numberFormat.format(crossSection.getCentroid().getX()) + ", " + numberFormat.format(crossSection.getCentroid().getZ()) + ")");
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(crossSection.getCentroid().getX()) + ", " + numberFormat.format(crossSection.getCentroid().getY()) + ", " + numberFormat.format(crossSection.getCentroid().getZ()) + ")");
 			}
 		}
 		
