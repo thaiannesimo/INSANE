@@ -73,9 +73,7 @@ public class CrossSectionController extends ControllerJOGL {
 	private GLAutoDrawable drawable;
 
 	private NumberFormat numberFormat;
-	
-	private ArrayList<CrossSectionGeometricModel> selectedCrossSectionList = new ArrayList<CrossSectionGeometricModel>();
-	
+			
 	private boolean showAxis = true;
 	
 	private boolean alreadyHasCS = false;
@@ -537,20 +535,6 @@ public class CrossSectionController extends ControllerJOGL {
 	 */
 	public void setAlreadyHasCS(boolean alreadyHasCS) {
 		this.alreadyHasCS = alreadyHasCS;
-	}
-
-	/**
-	 * @return the selectedCrossSectionList
-	 */
-	public ArrayList<CrossSectionGeometricModel> getSelectedCrossSectionList() {
-		return selectedCrossSectionList;
-	}
-
-	/**
-	 * @param selectedCrossSectionList the selectedCrossSectionList to set
-	 */
-	public void setSelectedCrossSectionList(ArrayList<CrossSectionGeometricModel> selectedCrossSectionList) {
-		this.selectedCrossSectionList = selectedCrossSectionList;
 	}
 
 	/**

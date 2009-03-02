@@ -29,7 +29,9 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.EdgesComposerCS;
 
 /**
  * @author Vilela, Carlos Henrique Belém
@@ -37,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionControlle
  */
 public class SelectAllEdgesCommand implements Command {
 
-	private InternalInterface	intFrame;
+	private InternalInterfaceCrossSection	intFrame;
 	private CrossSectionController		controller;
 	private DrawingAreaJOGL				da;
 
@@ -47,7 +49,7 @@ public class SelectAllEdgesCommand implements Command {
 	 * Creates new SelectAllEdgesCommand.
 	 * @param parent the parent Internal Interface
 	 */
-	public SelectAllEdgesCommand(InternalInterface parent) {
+	public SelectAllEdgesCommand(InternalInterfaceCrossSection parent) {
 		this.intFrame = parent;
 		this.controller = (CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
@@ -62,11 +64,7 @@ public class SelectAllEdgesCommand implements Command {
 		controller.deSelectAll();
 		da.repaint();
 		
-		(((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setSelectable(true);
-		(((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setSelectable(false);
-		(((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setSelectable(false);
-
-		controller.getEdgesComposer().selectAll();
+		((EdgesComposerCS) ((CrossSectionController) controller).getEdgesComposer()).selectAll();
 		da.repaint();
 	}
 

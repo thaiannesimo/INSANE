@@ -54,6 +54,9 @@ public class SelectCommandJOGL implements Command {
 		Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCX(),
 				            ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCY());
 		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
+		
+		System.out.println("Selected Edges list size: " + ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().size());
+		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 
 	}

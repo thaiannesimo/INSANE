@@ -204,7 +204,7 @@ public class EdgesComposerCS implements Composable {
 				LineDraw draw = edgesList.get(i);
 				controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
 			} //end of "for"
-		da.recompose();
+		da.repaint();
 		} //end of "if"
 	}
 
@@ -307,7 +307,7 @@ public class EdgesComposerCS implements Composable {
 	/** {@inheritDoc} */
 	public void deSelectAll() {
 		controller.getSelectedEdgesList().clear();
-		da.recompose();
+		da.repaint();
 	}
 
 	/**

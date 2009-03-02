@@ -60,7 +60,6 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
@@ -91,6 +90,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChooseFacesMaterial
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CrossSectionPropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscretizeCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DivideEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawArcCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCubicCommand;
@@ -341,7 +341,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton btnMakeCircularHole = new CmdButton ("CH");
 	private static CmdButton btnMakePolygonalHole = new CmdButton ("PH");
 	
-	
 	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	
 	// Commands
@@ -440,9 +439,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
 
-		((IViewJOGL) this.view).setControllerJOGL(new CrossSectionController((CrossSectionView) view));
+		//esi((IViewJOGL) this.view).setControllerJOGL(new CrossSectionController((CrossSectionView) view));
+		
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
-		((IViewJOGL) this.view).getControllerJOGL().init();
+		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
@@ -1092,6 +1092,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnMakePolygonalHole.removeListeners();
 		btnMakePolygonalHole.setCommand(cmdMakeHole);
 		btnMakePolygonalHole.addActionListener(this);
+		
+		mouseDrawToolBar.add(btnDivide);
+		setDimensionButtons(btnDivide);
+		btnDivide.removeListeners();
+		btnDivide.setCommand(cmdDivideEdges);
+		btnDivide.addActionListener(this);
 		
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);

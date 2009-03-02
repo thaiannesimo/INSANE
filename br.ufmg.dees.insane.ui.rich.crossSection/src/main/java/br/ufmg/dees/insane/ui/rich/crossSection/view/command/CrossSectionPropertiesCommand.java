@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
@@ -32,6 +34,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionControlle
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CrossSectionPropertiesDialog;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DiscretizeCrossSectionDialog;
 
 /**
  * This command calculates the cross section's properties.
@@ -51,13 +54,20 @@ public class CrossSectionPropertiesCommand implements Command {
 	}
 
 	public void execute() {
-		CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog(parent, false);
-		dlg.setVisible(true);
-			
-		CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection(); 
-		if (model instanceof GenericPolygonCrossSectionGeometricModel) {
-			System.out.println("GenericPolygonCrossSectionGeometricModel");
+					
+		int size = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().size();
+		if (size == 0) {
+			JOptionPane.showMessageDialog(parent, "The model does not contain a face." + "\n" + "The discretization is not possible." , "Invalid Cross Section", 1);
+		} else {
+			CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog(parent, false);
+			dlg.setVisible(true);
 		}
+		
+		
+//		CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection(); 
+//		if (model instanceof GenericPolygonCrossSectionGeometricModel) {
+//			System.out.println("GenericPolygonCrossSectionGeometricModel");
+//		}
 	}
 
 	/**
