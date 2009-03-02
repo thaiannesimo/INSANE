@@ -305,12 +305,16 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 				faceID = fieldSelFaceID.getText().trim();
 				faceOriginal = dataStructure.getFace(faceID);
 				
-				makeHole(eList);
-				counter = 0;
-				eList.clear();
+				if (faceOriginal.getId() != null) {
+					makeHole(eList);
+					counter = 0;
+					eList.clear();
+					addVertexButton.setEnabled(true);
+					makeFaceButton.setEnabled(false);
+				} else {
+					JOptionPane.showMessageDialog(intFrame, "You must select an existing face!", "Ooops...", 2);
+				}
 				
-				addVertexButton.setEnabled(true);
-				makeFaceButton.setEnabled(false);
 			}
 		});
 		makeFaceButton.setEnabled(false);

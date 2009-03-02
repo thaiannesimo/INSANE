@@ -610,6 +610,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		controller.setDataStructure(dataStructure);
 		da.recompose();
+		ray = 0;
 	
 	}
 	

@@ -383,10 +383,14 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 					v2 = dataStructure.getVerticesList().getLast();
 				}
 
-				create();
-				clearAll();
-				repaintAll();
-
+				if (faceOriginal.getId() != null) {
+					create();
+					clearAll();
+					repaintAll();
+				} else {
+					JOptionPane.showMessageDialog(intFrame, "You must select an existing face!", "Ooops...", 2);
+				}
+				
 			}
 		});
 

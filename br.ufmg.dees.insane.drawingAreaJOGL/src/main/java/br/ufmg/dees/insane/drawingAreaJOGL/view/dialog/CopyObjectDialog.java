@@ -57,13 +57,20 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to copy an object.
@@ -147,6 +154,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
+	private ArrayList<Edge> eListNewObject;
 	
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
@@ -160,10 +168,14 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	private String v2ID;
 	private IPoint3d v2Coords;
 	private Vertex v2;
-	private Face faceOriginal;
-	private String faceID;
-	private LinkedList<Vertex> vList;
-	private LinkedList<Vertex> vListNewObject = new LinkedList<Vertex>();
+	private int sizeV;
+	private int sizeE;
+	private int sizeF;
+	private double deltaX;
+	private double deltaY;
+	private double deltaZ;
+
+	
 
 // ***************************************************************************************************************************************** //		
 	
@@ -257,7 +269,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		getContentPane().add(panelVertices);
 		
 		// selected vertices list
-		int sizeV = verticesList.size();
+		sizeV = verticesList.size();
 		if (sizeV != 0) {
 			selectedVerticesLabelList = new String[sizeV];
 			for (int i = 0; i < sizeV; i++) {
@@ -280,7 +292,8 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		verticesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(verticesSelectButton);
 		verticesSelectButton.setBounds(13, 120, 80, 25);
-		//okButton.addActionListener();
+		verticesSelectButton.setEnabled(false);
+		//verticesSelectButton.addActionListener();
 		
 		// panel edges to copy
 		panelEdges.setLayout(new GridLayout());
@@ -289,7 +302,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		getContentPane().add(panelEdges);
 		
 		// selected edges list
-		int sizeE = edgesList.size();
+		sizeE = edgesList.size();
 		if (sizeE != 0) {
 			selectedEdgesLabelList = new String[sizeE];
 			for (int i = 0; i < sizeE; i++) {
@@ -312,7 +325,8 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		edgesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(edgesSelectButton);
 		edgesSelectButton.setBounds(107, 120, 80, 25);
-		//okButton.addActionListener();
+		edgesSelectButton.setEnabled(false);
+		//edgesSelectButton.addActionListener();
 		
 		// panel vertices to copy
 		panelFaces.setLayout(new GridLayout());
@@ -321,7 +335,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		getContentPane().add(panelFaces);
 		
 		// selected edges list
-		int sizeF = facesList.size();
+		sizeF = facesList.size();
 		if (sizeF != 0) {
 			selectedFacesLabelList = new String[sizeF];
 			for (int i = 0; i < sizeF; i++) {
@@ -344,7 +358,8 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		facesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(facesSelectButton);
 		facesSelectButton.setBounds(202, 120, 80, 25);
-		//okButton.addActionListener();
+		facesSelectButton.setEnabled(false);
+		//facesSelectButton.addActionListener();
 
 // ***************************************************************************************************************************************** //		
 		
@@ -496,7 +511,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		getBasePointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(getBasePointButton);
 		getBasePointButton.setBounds(10, 210, 123, 25);
-		//okButton.addActionListener();
+		//getBasePointButton.addActionListener();
 	
 // ***************************************************************************************************************************************** //
 		
@@ -648,7 +663,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		getFinalPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(getFinalPointButton);
 		getFinalPointButton.setBounds(10, 210, 123, 25);
-		//okButton.addActionListener();
+		//getFinalPointButton.addActionListener();
 
 // ***************************************************************************************************************************************** //
 		
@@ -661,10 +676,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				faceOriginal = null;
-				//faceID = fieldSelFaceID.getText().trim();
-				faceOriginal = dataStructure.getFace(faceID);
-				vList = dataStructure.getVerticesFace(faceOriginal);
 				
 				if (existingV1RadioButton.isSelected()) {
 					v1 = null;
@@ -672,12 +683,14 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 					v1 = dataStructure.getVertex(v1ID);
 					v1Coords = v1.getCoords();
 				}
+				
 				if (existingV2RadioButton.isSelected()) {
 					v2 = null;
 					v2ID = fieldV2ID.getText().trim();
 					v2 = dataStructure.getVertex(v2ID);
 					v2Coords = v2.getCoords();
 				}
+				
 				if (newV1RadioButton.isSelected()) {
 					double x1 = Double.parseDouble(fieldV1CoordX.getText());
 					double y1 = Double.parseDouble(fieldV1CoordY.getText());
@@ -705,6 +718,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 						}
 					}
 				}
+				
 				if (newV2RadioButton.isSelected()) {
 					double x2 = Double.parseDouble(fieldV2CoordX.getText());
 					double y2 = Double.parseDouble(fieldV2CoordY.getText());
@@ -733,7 +747,14 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 					}
 				}
 
-				copy();
+				deltaX = v2Coords.getX() - v1Coords.getX();
+				deltaY = v2Coords.getY() - v1Coords.getY();
+				deltaZ = v2Coords.getZ() - v1Coords.getZ();
+				
+				copyVertices(verticesList);
+				copyEdges(edgesList);
+				copyFaces(facesList);
+				
 				da.repaint();
 				controller.deSelectAll();
 				clearAll();
@@ -755,9 +776,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-		
-		okButton.setEnabled(false);
-		
+				
 // ***************************************************************************************************************************************** //
 		
 		// initial selection on "existing vertices"
@@ -791,13 +810,13 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		warning1 = new JLabel();
 		warning1.setText("ATTENTION: The vertices selected form the rectangle's diagonal.");
 		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
-		getContentPane().add(warning1);
+//		getContentPane().add(warning1);
 		warning1.setBounds(5, 230, 410, 25);
 		
 		warning2 = new JLabel();
 		warning2.setText("ATTENTION: The vertices selected form the rectangle's diagonal.");
 		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
-		getContentPane().add(warning2);
+//		getContentPane().add(warning2);
 		warning2.setBounds(5, 240, 410, 25);
 		
 	} // end of initComponents
@@ -816,15 +835,11 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method copies the face.
+	 * This method copies the vertices.
 	 */
-	private void copy() {
+	private void copyVertices(ArrayList<Vertex> vList) {
 
 		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
-			double deltaX = v2Coords.getX() - v1Coords.getX();
-			double deltaY = v2Coords.getY() - v1Coords.getY();
-			double deltaZ = v2Coords.getZ() - v1Coords.getZ();
-			
 			for (int i = 0; i < vList.size(); i++) {
 				IPoint3d v = vList.get(i).getCoords();
 				
@@ -836,10 +851,117 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 				
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(p);
-				vListNewObject.add(dataStructure.getVertex(p));
 			}
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFaceByVertices(vListNewObject);
+		}
+	}
+	
+	/**
+	 * This method copies the edges.
+	 */
+	private void copyEdges(ArrayList<Edge> eList) {
+
+		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
+			for (int i = 0; i < eList.size(); i++) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+
+				IPoint3d vS = eList.get(i).getVStart().getCoords();
+				double xS = vS.getX() + deltaX;
+				double yS = vS.getY() + deltaY;
+				double zS = vS.getZ() + deltaZ;
+				IPoint3d pS = new IPoint3d(xS, yS, zS);
+				opMV.addVertex(pS);
+				Vertex v1 = dataStructure.getVertex(pS);
+				
+				IPoint3d vE = eList.get(i).getVEnd().getCoords();
+				double xE = vE.getX() + deltaX;
+				double yE = vE.getY() + deltaY;
+				double zE = vE.getZ() + deltaZ;
+				IPoint3d pE = new IPoint3d(xE, yE, zE);
+				opMV.addVertex(pE);
+				Vertex v2 = dataStructure.getVertex(pE);
+				
+				Curve curve = eList.get(i).getShapeCurve();
+				
+				if (curve == null) {
+					opME.addEdge(v1, v2);
+				} else if (curve instanceof Circle) {
+					IPoint3d center = ((Circle) eList.get(i).getShapeCurve()).getCenter();
+					double xC = center.getX() + deltaX;
+					double yC = center.getY() + deltaY;
+					double zC = center.getZ() + deltaZ;
+					IPoint3d pC = new IPoint3d(xC, yC, zC);
+					opMV.addVertex(pC);
+					Vertex vC = dataStructure.getVertex(pC);
+					vC.setCtrlVertex(true);
+					Circle circle = new Circle(vC.getCoords(), v1.getCoords());
+					opME.addEdge(v1, v1, circle);
+				} else if (curve instanceof Arc) {
+					IPoint3d center = ((Arc) eList.get(i).getShapeCurve()).getCenter();
+					double xC = center.getX() + deltaX;
+					double yC = center.getY() + deltaY;
+					double zC = center.getZ() + deltaZ;
+					IPoint3d pC = new IPoint3d(xC, yC, zC);
+					opMV.addVertex(pC);
+					Vertex vC = dataStructure.getVertex(pC);
+					vC.setCtrlVertex(true);
+					Vertex v3 = new Vertex("", new IPoint3d(v1.getCoords().getX() + 10, v1.getCoords().getY(), v1.getCoords().getZ()));
+					Arc arc = new Arc(vC.getCoords(), v1.getCoords(), v2.getCoords(), v3.getCoords());
+					arc.setNParts(((Arc) eList.get(i).getShapeCurve()).getNParts());
+					opME.addEdge(v1, v2, arc);
+				} else if (curve instanceof QuadraticCurve) {
+					IPoint3d control = ((QuadraticCurve) eList.get(i).getShapeCurve()).getControlPoint();
+					double xC = control.getX() + deltaX;
+					double yC = control.getY() + deltaY;
+					double zC = control.getZ() + deltaZ;
+					IPoint3d pC = new IPoint3d(xC, yC, zC);
+					opMV.addVertex(pC);
+					Vertex vC = dataStructure.getVertex(pC);
+					vC.setCtrlVertex(true);
+					QuadraticCurve quad = new QuadraticCurve(v1.getCoords(), vC.getCoords(), v2.getCoords());
+					opME.addEdge(v1, v2, quad);
+				} else if (curve instanceof CubicCurve) {
+					IPoint3d control = ((CubicCurve) eList.get(i).getShapeCurve()).getControlPoint1();
+					double xC = control.getX() + deltaX;
+					double yC = control.getY() + deltaY;
+					double zC = control.getZ() + deltaZ;
+					IPoint3d pC = new IPoint3d(xC, yC, zC);
+					opMV.addVertex(pC);
+					Vertex vC = dataStructure.getVertex(pC);
+					vC.setCtrlVertex(true);
+					IPoint3d control2 = ((CubicCurve) eList.get(i).getShapeCurve()).getControlPoint2();
+					double xC2 = control2.getX() + deltaX;
+					double yC2 = control2.getY() + deltaY;
+					double zC2 = control2.getZ() + deltaZ;
+					IPoint3d pC2 = new IPoint3d(xC2, yC2, zC2);
+					opMV.addVertex(pC2);
+					Vertex vC2 = dataStructure.getVertex(pC2);
+					vC2.setCtrlVertex(true);
+					CubicCurve cubic = new CubicCurve(v1.getCoords(), vC.getCoords(), vC2.getCoords(), v2.getCoords());
+					opME.addEdge(v1, v2, cubic);
+				}
+				eListNewObject.add(dataStructure.getEdgesList().getLast());
+			}
+		}
+	}
+	
+	/**
+	 * This method copies the faces.
+	 */
+	private void copyFaces(ArrayList<Face> fList) {
+
+		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
+			for (int i = 0; i < fList.size(); i++) {
+				LinkedList<Edge> eList = dataStructure.getEdges(fList.get(i));
+				ArrayList<Edge> eList2 = new ArrayList<Edge>();
+				for (int j = 0; j < eList.size(); j++) {
+					eList2.add(eList.get(i));
+				}
+				this.copyEdges(eList2);
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(eListNewObject);
+				opMF.addFace(heList);
+			}
 		}
 	}
 
@@ -875,13 +997,14 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	 * Clears the initial variables. 
 	 */
 	private void clearAll() {
-		faceOriginal = null;
 		v1Coords = null;
 		v2Coords = null;
 		v1 = null;
 		v2 = null;
-		vList = new LinkedList<Vertex>();
-		vListNewObject = new LinkedList<Vertex>();
+		verticesList = new ArrayList<Vertex>();
+		edgesList = new ArrayList<Edge>();
+		facesList = new ArrayList<Face>();
+		eListNewObject = new ArrayList<Edge>();
 	}
 
 } // end

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.MakeCicularHoleDialog;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.MakeCircularHoleDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo.
@@ -52,7 +52,7 @@ public class MakeCircularHoleKeyboardCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		MakeCicularHoleDialog deg = new MakeCicularHoleDialog(parent, false);
+		MakeCircularHoleDialog deg = new MakeCircularHoleDialog(parent, false);
 		deg.setVisible(true);
 	}
 

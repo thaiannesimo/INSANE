@@ -39,6 +39,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -61,10 +62,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw a circle. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
-public class MakeCicularHoleDialog extends JDialog implements ActionListener {
+public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// fields
@@ -127,7 +128,7 @@ public class MakeCicularHoleDialog extends JDialog implements ActionListener {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public MakeCicularHoleDialog(InternalInterface parent, boolean modal) {
+	public MakeCircularHoleDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
@@ -323,16 +324,19 @@ public class MakeCicularHoleDialog extends JDialog implements ActionListener {
 
 				if ((center != null) & (vertexID != null) & (ray != 0)) {
 					
-					create();
-					
-					fieldForSelFaceID.setText("0");
-					fieldForSelFaceID.repaint();
-					fieldForCenterV.setText("0");
-					fieldForCenterV.repaint();
-					fieldForRay1.setText("0.0");
-					fieldForRay1.repaint();
-					//panelCenterByVertex.repaint();
-					
+					if (faceOriginal.getId() != null) {
+						create();
+						
+						fieldForSelFaceID.setText("0");
+						fieldForCenterV.setText("0");
+						fieldForRay1.setText("0.0");
+						fieldForSelFaceID.repaint();
+						fieldForCenterV.repaint();
+						fieldForRay1.repaint();
+					} else {
+						JOptionPane.showMessageDialog(intFrame, "You must select an existing face!", "Ooops...", 2);
+					}
+										
 				}
 			}
 		});
@@ -417,23 +421,25 @@ public class MakeCicularHoleDialog extends JDialog implements ActionListener {
 				center = new IPoint3d(coordX, coordY, coordZ); 
 
 				if ((center != null) & (ray != 0)) {
-					EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
-					opMVc.addVertex(center);
-					
-					create();
-					
-					fieldForSelFaceID.setText("0");
-					fieldForSelFaceID.repaint();
-					fieldForCenterX.setText("0.0");
-					fieldForCenterX.repaint();
-					fieldForCenterY.setText("0.0");
-					fieldForCenterY.repaint();
-					fieldForCenterZ.setText("0.0");
-					fieldForCenterZ.repaint();
-					fieldForRay2.setText("0.0");
-					fieldForRay2.repaint();
-					//panelCenterByCoords.repaint();
-					
+					if (faceOriginal.getId() != null) {
+						EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
+						opMVc.addVertex(center);
+
+						create();
+						
+						fieldForSelFaceID.setText("0");
+						fieldForCenterX.setText("0.0");
+						fieldForCenterY.setText("0.0");
+						fieldForCenterZ.setText("0.0");
+						fieldForRay2.setText("0.0");
+						fieldForSelFaceID.repaint();
+						fieldForCenterX.repaint();
+						fieldForCenterY.repaint();
+						fieldForCenterZ.repaint();
+						fieldForRay2.repaint();
+					} else {
+						JOptionPane.showMessageDialog(intFrame, "You must select an existing face!", "Ooops...", 2);
+					}
 				} 
 			}
 		});
