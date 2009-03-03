@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -267,6 +268,16 @@ public class DegenerationComposer implements Composable {
 	}
 
 	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 		
 	}

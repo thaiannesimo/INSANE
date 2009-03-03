@@ -249,5 +249,15 @@ public class DiagramsComposer implements Composable {
 		// TODO Auto-generated method stub
 		
 	}
+	
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		// TODO Auto-generated method stub
+		
+	}
 
 }

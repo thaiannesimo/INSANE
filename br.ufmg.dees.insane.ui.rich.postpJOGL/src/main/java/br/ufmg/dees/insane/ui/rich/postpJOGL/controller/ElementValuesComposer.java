@@ -25,14 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
-import java.awt.Graphics2D;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
 import javax.media.opengl.GLAutoDrawable;
 
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
@@ -289,6 +287,16 @@ public class ElementValuesComposer implements Composable {
 	}
 
 	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 		
 	}

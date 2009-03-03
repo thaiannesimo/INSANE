@@ -41,6 +41,9 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
+import br.ufmg.dees.insane.xyplot.view.FileSave;
+import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its

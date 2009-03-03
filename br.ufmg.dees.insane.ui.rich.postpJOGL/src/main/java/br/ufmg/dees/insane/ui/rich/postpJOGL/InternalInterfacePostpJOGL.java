@@ -62,7 +62,6 @@ import br.ufmg.dees.insane.commons.command.DistortCommand;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.LimitsSettingsCommand;
-import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
