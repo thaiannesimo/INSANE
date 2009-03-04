@@ -25,35 +25,19 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to move objects.
  * @author Vilela, Carlos Henrique Belem
- * @since 17 fev 2009
+ * @since 04 mar 2009
  */
 public class MoveObjectCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private IPoint3d 					point;
-	private IPoint3d					basePoint;
-	private IPoint3d					finalPoint;
-	private LinkedList<Vertex>			vList;
-	private int							clicks = 0;
-
-// *************************************************************************************************************************************
+	private InternalInterface	intFrame;
 
 	/**
 	 * Default constructor.
@@ -61,98 +45,32 @@ public class MoveObjectCommand implements Command {
 	 */
 	public MoveObjectCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 	}
 
 	/**
 	 * The execute method.
 	 */
 	public void execute() {
-		clicks++;
-		countClicks();
-	}
-	
-	/**
-	 * Decides what to do, depending on the number of clicks.
-	 */
-	private void countClicks() {
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
-//		if (clicks == 0) {
-//			JOptionPane.showMessageDialog(intFrame, "1) Select the object (by face);\n" +
-//					"2) Select a base point;\n" +
-//					"3) Click to move the object.", "Instructions", 1);
-//		}
-		
-		if (clicks == 2) {
-			point = da.getWorldPoint();
-			select(point);
-			da.repaint();
-		}
-		
-		if (clicks == 4) {
-			basePoint = da.getWorldPoint();
-			da.repaint();
-		}
-		
-		if (clicks == 6) {
-			finalPoint = da.getWorldPoint();
-			move();
-			controller.deSelectAll();
-			da.repaint();
-			clicks = 0;
-			da.setClickedCommand(new MoveObjectCommand(intFrame));
-		}
-		
-	}
-	
-	/**
-	 * Selects the face and all the edges and vertices of the selected face.
-	 * @param point the selection point
-	 */
-	private void select(IPoint3d point) {
-		controller.select(da.getViewPoint(point));
-		if (!controller.getSelectedFacesList().isEmpty()) {
-			for (int i = 0; i < controller.getSelectedFacesList().size(); i++) {
-				for (int j = 0; j < dataStructure.getVerticesFace(controller.getSelectedFacesList().get(i)).size(); j++) {
-					controller.getComposer("VERTEX_COMPOSER").select(da.getViewPoint(dataStructure.getVerticesFace(controller.getSelectedFacesList().get(i)).get(j).getCoords()));
-				}
-				for (int j = 0; j < dataStructure.getEdges(controller.getSelectedFacesList().get(i)).size(); j++) {
-					controller.getComposer("EDGES_COMPOSER").select(da.getViewPoint(dataStructure.getEdges(controller.getSelectedFacesList().get(i)).get(j).getVStart().getCoords()));
-				}
-			}
-			vList = dataStructure.getVerticesFace(controller.getSelectedFacesList().get(0));
+		if (intFrame.isKeyboardOn()) {
+			new MoveObjectKeyboardCommand(intFrame).execute();
 		} else {
-			controller.deSelectAll();
-			da.repaint();
-			da.setClickedCommand(new MoveObjectCommand(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MoveObjectMouseCommand(intFrame));
 		}
-	}
-	
-	/**
-	 * Moves the selected object(s).
-	 */
-	private void move() {
-		double deltaX = finalPoint.getX() - basePoint.getX();
-		double deltaY = finalPoint.getY() - basePoint.getY();
-		double deltaZ = finalPoint.getZ() - basePoint.getZ();
-		
-		for (int i = 0; i < vList.size(); i++) {
-			vList.get(i).getCoords().setX(vList.get(i).getCoords().getX() + deltaX);
-			vList.get(i).getCoords().setY(vList.get(i).getCoords().getY() + deltaY);
-			vList.get(i).getCoords().setZ(vList.get(i).getCoords().getZ() + deltaZ);
-		}
-	}
-	
-	/** The undo method. */
-	public void undo() {
-		
+
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
 	}
 
-	/** The redo method. */
-	public void redo() {
-		
+	/** Impossible to undo - not implemented. */
+	public void undo() {
 	}
-	
-}
+
+	/** Impossible to redo - not implemented. */
+	public void redo() {
+	}
+
+} // end of this class

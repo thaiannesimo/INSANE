@@ -53,6 +53,8 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -90,8 +92,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	private JLabel labelV2CoordX;
 	private JLabel labelV2CoordY;
 	private JLabel labelV2CoordZ;
-	private JLabel warning1;
-	private JLabel warning2;
 
 	// fields
 	private DecimalField fieldV1ID;
@@ -176,8 +176,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	private double deltaY;
 	private double deltaZ;
 
-	
-
 // ***************************************************************************************************************************************** //		
 	
 	/**
@@ -218,6 +216,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
+		clearAll();
 
 // ***************************************************************************************************************************************** //		
 		
@@ -310,9 +309,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 				selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
 				selectedVerticesScrollPane.setViewportView(selectedVerticesList);
 				selectedVerticesScrollPane.repaint();
-				//selectedVerticesScrollPane.repaint(500);
-				//selectedVerticesList.repaint(500);
-				//panelVertices.repaint(500);
 			}
 		});
 		
@@ -346,11 +342,23 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		edgesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(edgesSelectButton);
 		edgesSelectButton.setBounds(107, 120, 80, 25);
-		edgesSelectButton.setEnabled(false);
 		edgesSelectButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
+				new SetSelectEdgeCommand(intFrame).execute();
 				
+				edgesList = controller.getSelectedEdgesList();
+				int size = edgesList.size();
+				selectedEdgesLabelList = new String[size];
+				for (int i = 0; i < size; i++) {
+					selectedEdgesLabelList[i] = edgesList.get(i).getId();
+				}
+				selectedEdgesList = new JList(selectedEdgesLabelList);
+				selectedEdgesList.setBackground(new Color(0, 0, 0));
+				selectedEdgesList.setForeground(new Color(0, 255, 0));
+				selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
+				selectedEdgesScrollPane.setViewportView(selectedEdgesList);
+				selectedEdgesScrollPane.repaint();
 			}
 		});
 		
@@ -384,11 +392,23 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		facesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(facesSelectButton);
 		facesSelectButton.setBounds(202, 120, 80, 25);
-		facesSelectButton.setEnabled(false);
 		facesSelectButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
+				new SetSelectFaceCommand(intFrame).execute();
 				
+				facesList = controller.getSelectedFacesList();
+				int size = edgesList.size();
+				selectedFacesLabelList = new String[size];
+				for (int i = 0; i < size; i++) {
+					selectedFacesLabelList[i] = facesList.get(i).getId();
+				}
+				selectedFacesList = new JList(selectedFacesLabelList);
+				selectedFacesList.setBackground(new Color(0, 0, 0));
+				selectedFacesList.setForeground(new Color(0, 255, 0));
+				selectedFacesList.setFont(new Font("Arial", Font.PLAIN, 11));
+				selectedFacesScrollPane.setViewportView(selectedFacesList);
+				selectedFacesScrollPane.repaint();
 			}
 		});
 
@@ -542,7 +562,9 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		getBasePointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(getBasePointButton);
 		getBasePointButton.setBounds(10, 210, 123, 25);
-		//getBasePointButton.addActionListener();
+		getBasePointButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) { v1Coords = da.getWorldPoint();	}
+		});
 	
 // ***************************************************************************************************************************************** //
 		
@@ -694,7 +716,9 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		getFinalPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(getFinalPointButton);
 		getFinalPointButton.setBounds(10, 210, 123, 25);
-		//getFinalPointButton.addActionListener();
+		getFinalPointButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) { v2Coords = da.getWorldPoint();	}
+		});
 
 // ***************************************************************************************************************************************** //
 		
@@ -823,6 +847,8 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		existingV1RadioButton.setSelected(true);
 		labelV1ID.setEnabled(true);
 		fieldV1ID.setEnabled(true);
+		getV1RadioButton.setSelected(false);
+		getBasePointButton.setEnabled(false);
 
 		newV2RadioButton.setSelected(false);
 		labelV2CoordX.setEnabled(false);
@@ -836,20 +862,9 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		existingV2RadioButton.setSelected(true);
 		labelV2ID.setEnabled(true);
 		fieldV2ID.setEnabled(true);
+		getV2RadioButton.setSelected(false);
+		getFinalPointButton.setEnabled(false);
 
-		// warnings
-		warning1 = new JLabel();
-		warning1.setText("ATTENTION: The vertices selected form the rectangle's diagonal.");
-		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
-//		getContentPane().add(warning1);
-		warning1.setBounds(5, 230, 410, 25);
-		
-		warning2 = new JLabel();
-		warning2.setText("ATTENTION: The vertices selected form the rectangle's diagonal.");
-		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
-//		getContentPane().add(warning2);
-		warning2.setBounds(5, 240, 410, 25);
-		
 	} // end of initComponents
 
 	/**
@@ -1036,7 +1051,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	 * Clears and repaints all fields.
 	 */
 	private void repaintAll() {
-		//fieldSelFaceID.setText("0");
 		fieldV1CoordX.setText("0.0");
 		fieldV1CoordY.setText("0.0");
 		fieldV1CoordZ.setText("0.0");
@@ -1046,7 +1060,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		fieldV2CoordZ.setText("0.0");
 		fieldV2ID.setText("0");
 
-		//fieldSelFaceID.repaint();
 		fieldV1CoordX.repaint();
 		fieldV1CoordY.repaint();
 		fieldV1CoordZ.repaint();
@@ -1055,9 +1068,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.repaint();
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
-
-		//panelVertex1.repaint();
-		//panelVertex2.repaint();
 	}
 	
 	/**

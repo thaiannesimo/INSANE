@@ -82,12 +82,6 @@ public class CopyObjectMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-//		if (clicks == 0) {
-//			JOptionPane.showMessageDialog(intFrame, "1) Select the object (by face);\n" +
-//					"2) Select a base point;\n" +
-//					"3) Click to move the object.", "Instructions", 1);
-//		}
-		
 		if (clicks == 2) {
 			point = da.getWorldPoint();
 			select(point);
