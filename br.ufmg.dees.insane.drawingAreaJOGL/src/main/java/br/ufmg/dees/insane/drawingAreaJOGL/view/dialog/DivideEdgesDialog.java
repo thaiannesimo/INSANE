@@ -53,7 +53,10 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -95,6 +98,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 //	private GeoJOGLViewState state;
 
 	private ArrayList<Edge> eList;
+	private Edge edge;
 
 	/**
 	 * The Constructor method for this class.
@@ -207,17 +211,19 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 				
 				// for each selected edge
 				for (int i = 0; i < eList.size(); i++) {
+					
+					edge = eList.get(i);
 				
 					// creating a list of vertices
 					LinkedList<Vertex> vList = new LinkedList<Vertex>();
 					
 					// adding the original vStart to the vList
-					vList.add(eList.get(i).getVStart());
+					vList.add(edge.getVStart());
 					
 					// getting the deltas
-					double deltaX = Math.abs((eList.get(i).getVStart().getCoords().getX() - eList.get(i).getVEnd().getCoords().getX()) / segments);
-					double deltaY = Math.abs((eList.get(i).getVStart().getCoords().getY() - eList.get(i).getVEnd().getCoords().getY()) / segments);
-					double deltaZ = Math.abs((eList.get(i).getVStart().getCoords().getZ() - eList.get(i).getVEnd().getCoords().getZ()) / segments);
+					double deltaX = Math.abs((edge.getVStart().getCoords().getX() - edge.getVEnd().getCoords().getX()) / segments);
+					double deltaY = Math.abs((edge.getVStart().getCoords().getY() - edge.getVEnd().getCoords().getY()) / segments);
+					double deltaZ = Math.abs((edge.getVStart().getCoords().getZ() - edge.getVEnd().getCoords().getZ()) / segments);
 					
 					// for each segment
 					for (int j = 1; j < segments; j++) {
@@ -226,20 +232,20 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 						double y = 0;
 						double z = 0;
 
-						if (eList.get(i).getVStart().getCoords().getX() > eList.get(i).getVEnd().getCoords().getX()) {
-							x = eList.get(i).getVStart().getCoords().getX() - j * deltaX;
+						if (edge.getVStart().getCoords().getX() > edge.getVEnd().getCoords().getX()) {
+							x = edge.getVStart().getCoords().getX() - j * deltaX;
 						} else {
-							x = eList.get(i).getVStart().getCoords().getX() + j * deltaX;
+							x = edge.getVStart().getCoords().getX() + j * deltaX;
 						}
-						if (eList.get(i).getVStart().getCoords().getY() > eList.get(i).getVEnd().getCoords().getY()) {
-							y = eList.get(i).getVStart().getCoords().getY() - j * deltaY;
+						if (edge.getVStart().getCoords().getY() > edge.getVEnd().getCoords().getY()) {
+							y = edge.getVStart().getCoords().getY() - j * deltaY;
 						} else {
-							y = eList.get(i).getVStart().getCoords().getY() + j * deltaY;
+							y = edge.getVStart().getCoords().getY() + j * deltaY;
 						}
-						if (eList.get(i).getVStart().getCoords().getZ() > eList.get(i).getVEnd().getCoords().getZ()) {
-							z = eList.get(i).getVStart().getCoords().getZ() - j * deltaZ;
+						if (edge.getVStart().getCoords().getZ() > edge.getVEnd().getCoords().getZ()) {
+							z = edge.getVStart().getCoords().getZ() - j * deltaZ;
 						} else {
-							z = eList.get(i).getVStart().getCoords().getZ() + j * deltaZ;
+							z = edge.getVStart().getCoords().getZ() + j * deltaZ;
 						}
 						
 						IPoint3d p = new IPoint3d(x, y, z);
@@ -255,17 +261,53 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 					// create new edges? yes
 					if (newEdgesRadioButton.isSelected()) {
 						// adding the original vEnd to the vList
-						vList.add(eList.get(i).getVEnd());
+						vList.add(edge.getVEnd());
+						
+						// getting the faces that use the divided edge
+						ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
 						
 						// removing the original edge
 						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-						opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(i).getId());
+						opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
 						
 						// creating the new edges
+						LinkedList<Edge> newEdges = new LinkedList<Edge>();
 						for (int j = 0; j < (vList.size() - 1); j++) {
 							EulerOperatorME opME = new EulerOperatorME(dataStructure);
 							opME.addEdge(vList.get(j), vList.get(j + 1));
+							newEdges.add(dataStructure.getEdgesList().getLast());
 						}
+						
+						// recreating the old faces with the new edges
+						for (int j = 0; j < facesList.size(); j++) {
+							
+							// getting the original edges, without the divided edge
+							ArrayList<Edge> eList = new ArrayList<Edge>();
+							String id = facesList.get(j).getId();
+							for (int k = 0; k < facesList.get(j).getLoopList().size(); k++) {
+								for (int l = 0; l < facesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
+									Edge edgeOld = facesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
+									double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
+									double edgeID = Double.parseDouble(edge.getId().trim());
+									if (edgeOldID != edgeID) {
+										eList.add(edgeOld);
+									} // end of "if"
+								} // end of "for l"
+							} // end of "for k"
+
+							// adding the new edges
+							for (int k = 0; k < newEdges.size(); k++) {
+								eList.add(newEdges.get(k));
+							}
+							
+							// recreating the old face
+							LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+							heList = dataStructure.getHalfEdgesToFace(eList);
+							EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+							opMF.addFace(heList);
+							dataStructure.getFacesList().getLast().setIndex(id);
+							
+						} // end of "for j"
 						
 					} // end of "if newEdgesRadioButton.isSelected"
 					

@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -175,6 +176,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	private double deltaX;
 	private double deltaY;
 	private double deltaZ;
+	private Face face;
 
 // ***************************************************************************************************************************************** //		
 	
@@ -1004,10 +1006,10 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 
 		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
 			for (int i = 0; i < fList.size(); i++) {
-				LinkedList<Edge> eList = dataStructure.getEdges(fList.get(i));
+				LinkedList<Edge> eList = dataStructure.getEdgesFromLoop(fList.get(i).getLoopList().get(0));
 				ArrayList<Edge> eList2 = new ArrayList<Edge>();
-				for (int j = 0; j < eList.size(); j++) {
-					eList2.add(eList.get(j));
+				for (int k = 0; k < eList.size(); k++) {
+					eList2.add(eList.get(k));
 				}
 				this.copyEdges(eList2);
 				
@@ -1033,16 +1035,32 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 					
 					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
 					opMF.addFace(heList);
+					face = dataStructure.getFacesList().getLast();
 					
-					dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(eListNewObject.get(0));
-					dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(eListNewObject.get(0).getVStart());
-					dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
+					//dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(eListNewObject.get(0));
+					//dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(eListNewObject.get(0).getVStart());
+					//dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
 				} else {
 					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(eListNewObject);
 					opMF.addFace(heList);
+					face = dataStructure.getFacesList().getLast();
 				}
 				
-				eListNewObject = new ArrayList<Edge>();
+				for (int j = 1; j < fList.get(i).getLoopList().size(); j++) {
+					eListNewObject = new ArrayList<Edge>();
+					LinkedList<Edge> eHoleList = dataStructure.getEdgesFromLoop(fList.get(i).getLoopList().get(j));
+					ArrayList<Edge> eHoleList2 = new ArrayList<Edge>();
+					for (int k = 0; k < eHoleList.size(); k++) {
+						eHoleList2.add(eHoleList.get(k));
+					}
+
+					this.copyEdges(eHoleList2);
+					
+					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(eListNewObject);
+					Loop loop = new Loop();
+					loop.setHalfEdgeList(heList);
+					face.getLoopList().add(j, loop);
+				}
 			}
 		}
 	}
