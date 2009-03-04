@@ -113,7 +113,7 @@ public class Circle extends Curve implements Serializable {
 	}
 
 	/** Makes an array of 3d points to mapping the circle. */
-	private void makeAuxiliarPoints() {
+	public void makeAuxiliarPoints() {
 		IPoint3d aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), +pCenter.getZ());
 
 		double[] vector0 = new double[2];

@@ -103,7 +103,7 @@ public class CubicCurve extends Curve implements Serializable {
 	/** 
 	 * Discretizes this curve. 
 	 */
-	private void discrete() {
+	public void discrete() {
 		double nx, ny, t;
 		double p1x, p1y, p2x, p2y, ctrl1x, ctrl1y, ctrl2x, ctrl2y;
 		p1x = pIni.getX();

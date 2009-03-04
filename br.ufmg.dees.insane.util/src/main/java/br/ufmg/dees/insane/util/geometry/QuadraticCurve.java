@@ -92,7 +92,7 @@ public class QuadraticCurve extends Curve implements Serializable {
 	/** 
 	 * Discretizes this curve. 
 	 */
-	private void discrete() {
+	public void discrete() {
 		double nx, ny, t, n;
 		double p1x, p1y, p2x, p2y, ctrlx, ctrly;
 		p1x = pIni.getX();

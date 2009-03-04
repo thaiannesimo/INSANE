@@ -198,7 +198,7 @@ public class Arc extends Curve implements Serializable {
 	/** 
 	 * Makes an array of 3d points to mapping the arc. 
 	 */
-	private void makeAuxiliarPoints() {
+	public void makeAuxiliarPoints() {
 		double[] vector0 = new double[2];
 		vector0[0] = aux.getX() - center.getX();
 		vector0[1] = aux.getY() - center.getY();
