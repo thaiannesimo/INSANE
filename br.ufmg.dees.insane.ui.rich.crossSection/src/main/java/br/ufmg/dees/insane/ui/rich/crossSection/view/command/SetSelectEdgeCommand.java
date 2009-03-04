@@ -64,14 +64,17 @@ public class SetSelectEdgeCommand implements Command {
 	/** The execute method. */
 	public void execute() {
 		da.removeAllCommands();
+		
+		viewState.getVertexVisualizable().setSelectable(false);
+		viewState.getEdgeVisualizable().setSelectable(true);
+		viewState.getFaceVisualizable().setSelectable(false);
+		
+		
 		da.setClickedCommand(new SelectMouseCommandJOGL(intFrame));
 		da.setRightClickedCommand(new ClearSelectionCommand(intFrame));
 		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		da.setShape(null);
 		
-		viewState.getVertexVisualizable().setSelectable(false);
-		viewState.getEdgeVisualizable().setSelectable(true);
-		viewState.getFaceVisualizable().setSelectable(false);
 		
 //		intFrame.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
 //		intFrame.getBtnSelectEdge().setBackground(new Color(204, 255, 204));

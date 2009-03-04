@@ -64,14 +64,17 @@ public class SetSelectVertexCommand implements Command {
 	/** The execute method. */
 	public void execute() {
 		da.removeAllCommands();
+		
+		viewState.getVertexVisualizable().setSelectable(true);
+		viewState.getEdgeVisualizable().setSelectable(false);
+		viewState.getFaceVisualizable().setSelectable(false);
+		
 		da.setClickedCommand(new SelectMouseCommandJOGL(intFrame));
 		da.setRightClickedCommand(new ClearSelectionCommand(intFrame));
 		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		da.setShape(null);
 		
-		viewState.getVertexVisualizable().setSelectable(true);
-		viewState.getEdgeVisualizable().setSelectable(false);
-		viewState.getFaceVisualizable().setSelectable(false);
+		
 		
 		
 	}

@@ -65,7 +65,7 @@ public class SelectAllEdgesCommand implements Command {
 		da.repaint();
 		
 		((EdgesComposerCS) ((CrossSectionController) controller).getEdgesComposer()).selectAll();
-		da.repaint();
+		da.recompose();
 	}
 
 // ****************************************************************************

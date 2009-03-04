@@ -54,6 +54,7 @@ public class SelectMouseCommandJOGL implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
+	
 		try {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		} catch (IndexOutOfBoundsException obe) {

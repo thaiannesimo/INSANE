@@ -115,7 +115,6 @@ public class DiscretizationComposer implements Composable {
 			} else {
 				if (matPointList.get(l).getMaterial() != null) {
 					fD.setColor(discretizationVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
-					//fD.setColor(Color.BLUE);
 					fD.draw(gl);
 				} else {
 					fD.setColor(discretizationVisualizable.getColorBodyList().get("colorCrossSection"));

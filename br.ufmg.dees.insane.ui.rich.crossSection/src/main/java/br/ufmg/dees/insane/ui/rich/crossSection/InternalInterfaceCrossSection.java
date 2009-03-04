@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
@@ -69,10 +70,12 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDefautCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowFacesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowFacesLabelCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesLabelCommand;
@@ -112,8 +115,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllEdgesComma
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
-
-
 
 /**
  * The Internal Interface CrossSection.
@@ -211,6 +212,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu allFacesSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
 	private static CmdMenu clearSelectionButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 	private static CmdMenu btnDeleteM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	
 	
 	// Menu CrossSection
 	private static JMenu menuCrossSection = new JMenu("CrossSection");
@@ -384,6 +386,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cdmShowEdges = new ShowEdgesCommand(this);
 	private Command cdmShowFaces = new ShowFacesCommand(this);
 	private Command cdmShowAll = new ShowAllCommand(this);
+	private Command cdmShowDefaut = new ShowDefautCommand(this);
+	private Command cdmShowSelection = new ShowSelectionCommand(this);
+	private Command cdmHideSelection = new HideSelectionCommand(this);
+	
 	private Command cdmShowVerticesCoords = new ShowVerticesCoordsCommand(this);
 	private Command cdmShowVerticesLabel = new ShowVerticesLabelCommand(this);
 	private Command cdmShowEdgesLabel = new ShowEdgesLabelCommand(this);
@@ -1422,28 +1428,28 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		showAllButton.addActionListener(this);
 
 		showToolBar.add(showDefaultButton);
-		// showDefaultButton.setBackground(Color.orange);
+		showDefaultButton.setBackground(Color.orange);
 		setDimensionButtons(showDefaultButton);
 		showDefaultButton.setToolTipText("Show Default");
-		//showDefaultButton.setCommand(showDefaultCmd);
+		showDefaultButton.setCommand(cdmShowDefaut);
 		showDefaultButton.removeListeners();
 		showDefaultButton.addActionListener(this);
 
 		showToolBar.addSeparator();
 
 		showToolBar.add(showSelectionButton);
-		// showSelectionButton.setBackground(new Color(153, 153, 255));
+		showSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(showSelectionButton);
 		showSelectionButton.setToolTipText("Show Selection");
-		//showSelectionButton.setCommand(showSelectionCmd);
+		showSelectionButton.setCommand(cdmShowSelection);
 		showSelectionButton.removeListeners();
 		showSelectionButton.addActionListener(this);
 
 		showToolBar.add(hideSelectionButton);
-		// hideSelectionButton.setBackground(new Color(153, 153, 255));
+		hideSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(hideSelectionButton);
 		hideSelectionButton.setToolTipText("Hide Selection");
-		//hideSelectionButton.setCommand(hideSelectionCmd);
+		hideSelectionButton.setCommand(cdmHideSelection);
 		hideSelectionButton.removeListeners();
 		hideSelectionButton.addActionListener(this);
 		

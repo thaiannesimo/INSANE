@@ -57,10 +57,11 @@ public abstract class ControllerJOGL {
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	private Vertex barycenter; 
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-    private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
+	
+	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
     private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
     private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
-	
+   	
 	/**
 	 * Initialize all composers of this controller.
 	 */

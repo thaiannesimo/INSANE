@@ -89,10 +89,13 @@ public class VertexComposerCS implements Composable {
 	public void compose() {
 		vertexList = new ArrayList<PointDraw>();
 		vList = this.crossSection.getDataStructure().getVerticesList();
+		
 		for (int i = 0; i < vList.size(); i++) {
-			IPoint3d coords = vList.get(i).getCoords();
-			PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
-			vertexList.add(pD);
+			if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {
+				IPoint3d coords = vList.get(i).getCoords();
+				PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
+				vertexList.add(pD);
+			}
 		}
 	}
 
@@ -290,6 +293,13 @@ public class VertexComposerCS implements Composable {
 	 */
 	public HalfEdgeDataStructure getDataStructure() {
 		return this.crossSection.getDataStructure();
+	}
+
+	/**
+	 * @param vertexList the vertexList to set
+	 */
+	public void setVertexList(ArrayList<PointDraw> vertexList) {
+		this.vertexList = vertexList;
 	}
 	
 

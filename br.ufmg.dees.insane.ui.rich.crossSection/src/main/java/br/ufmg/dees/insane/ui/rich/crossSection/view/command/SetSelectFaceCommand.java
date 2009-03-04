@@ -64,15 +64,16 @@ public class SetSelectFaceCommand implements Command {
 	/** The execute method. */
 	public void execute() {
 		da.removeAllCommands();
-		da.setClickedCommand(new SelectMouseCommandJOGL(intFrame));
-		da.setRightClickedCommand(new ClearSelectionCommand(intFrame));
-		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-		da.setShape(null);
 		
 		viewState.getVertexVisualizable().setSelectable(false);
 		viewState.getEdgeVisualizable().setSelectable(false);
 		viewState.getFaceVisualizable().setSelectable(true);
 		
+		da.setClickedCommand(new SelectMouseCommandJOGL(intFrame));
+		da.setRightClickedCommand(new ClearSelectionCommand(intFrame));
+		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		da.setShape(null);
+	
 //		intFrame.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
 //		intFrame.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
 //		intFrame.getBtnSelectFace().setBackground(new Color(204, 255, 204));

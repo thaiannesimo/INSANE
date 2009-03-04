@@ -92,7 +92,7 @@ public class EdgesComposerCS implements Composable {
 		edgesList = new ArrayList<LineDraw>();
 		eList = this.crossSection.getDataStructure().getEdgesList();
 		for (int i = 0; i < eList.size(); i++) {
-			
+			if (!visualizable.getInvisibleList().contains(eList.get(i))) {
 			// defines the type of edge to be composed
 			Curve shapeCurve = eList.get(i).getShapeCurve();
 			
@@ -164,7 +164,7 @@ public class EdgesComposerCS implements Composable {
 				}	
 				
 			} // end of "if/else"
-			
+			}
 		} // end of "for i"
 		
 	} // end of "compose"
