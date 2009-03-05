@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -66,7 +68,8 @@ public class MakeCircularHoleCommand implements Command {
 		if (intFrame.isKeyboardOn()) {
 			new MakeCircularHoleKeyboardCommand(intFrame).execute();
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+			JOptionPane.showMessageDialog(intFrame, "THE MOUSE COMMAND IS UNABLED!\n\nPlease use the keyboard command instead.", "Attention!", 1);
+			//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
 		}
 
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));

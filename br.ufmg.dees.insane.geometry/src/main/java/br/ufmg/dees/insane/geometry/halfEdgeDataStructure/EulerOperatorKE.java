@@ -29,7 +29,7 @@ import java.util.ArrayList;
 
 /**
  * This class represents the Euler operator KE (Kill Edge).
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class EulerOperatorKE {

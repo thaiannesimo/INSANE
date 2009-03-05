@@ -79,10 +79,12 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllEdgesCommand;
@@ -146,7 +148,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdZoomFit;				//= new FitCommand(this);
 	private Command				cmdZoomAll;				//= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
-	private Command				cmdRedraw				= new CancelCommandJOGL(this);
+	private Command				cmdRedraw				= new RedrawCommandJOGL(this);
 	private Command				cmdSetPlanXY;			//= new SetPlanXYCommand(this);
 	private Command				cmdSetPlanXZ;			//= new SetPlanXZCommand(this);
 	private Command				cmdSetPlanYZ;			//= new SetPlanYZCommand(this);
@@ -166,7 +168,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdCancel				= new CancelCommandJOGL(this);
 	private Command				cmdCopyObj				= new CopyObjectCommand(this);
 	private Command				cmdMoveObj				= new MoveObjectCommand(this);
-	private Command				cmdMirror;				//= new MirrorCommand(this);
+	private Command				cmdMirror				= new MirrorObjectCommand(this);
 	private Command				cmdRotate;				//= new RotateCommand(this);
 	private Command				cmdScale;				//= new ScaleCommand(this);
 	private Command 			cmdDelete 				= new RemoveObjectsCommand(this);
@@ -965,7 +967,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemMirror.removeListeners();
 			itemMirror.setCommand(cmdMirror);
 			itemMirror.addActionListener(this);
-			itemMirror.setEnabled(false);
 
 			menuModify.add(itemRotate);
 			itemRotate.removeListeners();
@@ -1980,7 +1981,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnMirror.removeListeners();
 			btnMirror.setCommand(this.cmdMirror);
 			btnMirror.addActionListener(this);
-			btnMirror.setEnabled(false);
 
 			modifyToolBar.add(btnRotate);
 			setDimensionButtons(btnRotate);
