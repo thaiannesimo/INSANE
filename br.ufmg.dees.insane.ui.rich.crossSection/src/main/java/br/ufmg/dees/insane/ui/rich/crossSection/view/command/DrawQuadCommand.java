@@ -72,7 +72,7 @@ public class DrawQuadCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 		
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
+		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
 		
 		if (intFrame.isKeyboardOn()) {

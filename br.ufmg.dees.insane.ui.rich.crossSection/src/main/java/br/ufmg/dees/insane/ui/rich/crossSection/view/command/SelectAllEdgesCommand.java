@@ -64,6 +64,8 @@ public class SelectAllEdgesCommand implements Command {
 		controller.deSelectAll();
 		da.repaint();
 		
+		(((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setSelectable(true);
+				
 		((EdgesComposerCS) ((CrossSectionController) controller).getEdgesComposer()).selectAll();
 		da.recompose();
 	}

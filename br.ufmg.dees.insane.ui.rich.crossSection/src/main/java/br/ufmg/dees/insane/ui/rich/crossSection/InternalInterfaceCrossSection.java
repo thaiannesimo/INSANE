@@ -63,6 +63,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
@@ -109,7 +110,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawRectangleComman
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawVertexCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.FitLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.MakeRectangularHoleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllFacesCommand;
@@ -150,7 +150,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu itemShowSelection = new CmdMenu("Show only the selected");
 	private static CmdMenu itemHideSelection = new CmdMenu("Hide the selected");
 	private static CmdMenu itemShowAll = new CmdMenu("Show all");
-	private static CmdMenu itemProjectionXY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
+	private static CmdMenu itemProjectionXY= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
 	private static CmdMenu itemProjectionYZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
 	private static CmdMenu itemProjectionXZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
 	private static CmdMenu itemPerpectiveSE = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
@@ -358,12 +358,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	// Command CrossSection
 	private Command addCmdC = new ChangeColorCommand(this);
 	private Command addCmdL = new SetLimitsCommand(this);
-	private Command addCmdF = new FitLimitsCommand(this);
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
 	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
 	private Command addCmdCM = new ChooseFacesMaterialCommand(this);
 
 	// Command Zoom
+	private Command redrawCmd = new RedrawCommandJOGL(this);
 	private Command zoomCmd = new ZoomCommand(this);
 	private Command addCmdZI = new ZoomInJOGLCommand(this);
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
@@ -387,8 +387,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cdmShowFaces = new ShowFacesCommand(this);
 	private Command cdmShowAll = new ShowAllCommand(this);
 	private Command cdmShowDefaut = new ShowDefautCommand(this);
-	private Command cdmShowSelection = new ShowSelectionCommand(this);
-	private Command cdmHideSelection = new HideSelectionCommand(this);
+	private Command cmdShowSelection = new ShowSelectionCommand(this);
+	private Command cmdHideSelection = new HideSelectionCommand(this);
 	
 	private Command cdmShowVerticesCoords = new ShowVerticesCoordsCommand(this);
 	private Command cdmShowVerticesLabel = new ShowVerticesLabelCommand(this);
@@ -445,15 +445,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
 
-		//esi((IViewJOGL) this.view).setControllerJOGL(new CrossSectionController((CrossSectionView) view));
-		
+				
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
 		
-		System.out.println("init() InternalInterfaceCrossSection");
 	}
 
 	/** {@inheritDoc} */
@@ -742,67 +740,69 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		menuView.add(itemRedraw);
 		itemRedraw.setToolTipText("Redraw");
 		itemRedraw.setText("Redraw");
-		// itemRedraw.setCommand(redrawCmd);
+		itemRedraw.setCommand(redrawCmd);
 		itemRedraw.removeListeners();
 		itemRedraw.addActionListener(this);
 
 		menuView.add(itemWindow);
 		itemWindow.setToolTipText("Window");
 		itemWindow.setText("Window");
-		// itemWindow.setCommand(zoomCmd);
+		itemWindow.setCommand(zoomCmd);
 		itemWindow.removeListeners();
 		itemWindow.addActionListener(this);
 
 		menuView.add(itemZoomIn);
 		itemZoomIn.setToolTipText("In");
 		itemZoomIn.setText("In");
-		// itemZoomIn.setCommand(zoomInCmd);
+		itemZoomIn.setCommand(addCmdZI);
 		itemZoomIn.removeListeners();
 		itemZoomIn.addActionListener(this);
 
 		menuView.add(itemZoomOut);
 		itemZoomOut.setToolTipText("Out");
 		itemZoomOut.setText("Out");
-		// itemZoomOut.setCommand(zoomOutCmd);
+		itemZoomOut.setCommand(addCmdZO);
 		itemZoomOut.removeListeners();
 		itemZoomOut.addActionListener(this);
 
 		menuView.add(itemAll);
 		itemAll.setToolTipText("All");
 		itemAll.setText("All");
-		// itemAll.setCommand(zoomAllCmd);
+		//itemAll.setCommand(zoomAllCmd);
 		itemAll.removeListeners();
 		itemAll.addActionListener(this);
-
+		itemAll.setEnabled(false);
+		
 		menuView.add(itemExtents);
 		itemExtents.setToolTipText("Extends");
 		itemExtents.setText("Extends");
-		// itemExtents.setCommand(fitCmd);
+		itemExtents.setCommand(addCmdZE);
 		itemExtents.removeListeners();
 		itemExtents.addActionListener(this);
 
 		menuView.add(itemLastZoom);
 		itemLastZoom.setToolTipText("Last");
 		itemLastZoom.setText("Last");
-		// itemLastZoom.setCommand(lastZoomCmd);
+		//itemLastZoom.setCommand(lastZoomCmd);
 		itemLastZoom.removeListeners();
 		itemLastZoom.addActionListener(this);
+		itemLastZoom.setEnabled(false);
 
 		menuView.addSeparator();
 
 		menuView.add(itemShowSelection);
 		itemShowSelection.removeListeners();
-		// itemShowSelection.setCommand(showSelectionCmd);
+		itemShowSelection.setCommand(cmdShowSelection);
 		itemShowSelection.addActionListener(this);
 
 		menuView.add(itemHideSelection);
 		itemHideSelection.removeListeners();
-		// itemHideSelection.setCommand(hideSelectionCmd);
+		itemHideSelection.setCommand(cmdHideSelection);
 		itemHideSelection.addActionListener(this);
 
 		menuView.add(itemShowAll);
 		itemShowAll.removeListeners();
-		// itemShowAll.setCommand(showAllCmd);
+		itemShowAll.setCommand(cdmShowAll);
 		itemShowAll.addActionListener(this);
 
 		menuView.addSeparator();
@@ -811,57 +811,58 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		itemProjectionXY.removeListeners();
 		// itemProjectionXY.setCommand(setPlanXYCmd);
 		itemProjectionXY.addActionListener(this);
-
+		itemProjectionXY.setEnabled(false);
+		
 		menuView.add(itemProjectionYZ);
 		itemProjectionYZ.removeListeners();
 		// itemProjectionYZ.setCommand(setPlanYZCmd);
 		itemProjectionYZ.addActionListener(this);
-
+		itemProjectionYZ.setEnabled(false);
+		
 		menuView.add(itemProjectionXZ);
 		itemProjectionXZ.removeListeners();
 		// itemProjectionXZ.setCommand(setPlanXZCmd);
 		itemProjectionXZ.addActionListener(this);
-
+		itemProjectionXZ.setEnabled(false);
+	
 		menuView.add(itemPerpectiveSE);
 		itemPerpectiveSE.removeListeners();
 		// itemPerpectiveSE.setCommand(setPerspectiveSECmd);
 		itemPerpectiveSE.addActionListener(this);
-
+		itemPerpectiveSE.setEnabled(false);
+		
 		menuView.add(itemPerpectiveSW);
 		itemPerpectiveSW.removeListeners();
 		// itemPerpectiveSW.setCommand(setPerspectiveSWCmd);
 		itemPerpectiveSW.addActionListener(this);
-
+		itemPerpectiveSW.setEnabled(false);
+		
 		menuView.add(itemPerpective);
 		itemPerpective.removeListeners();
 		// itemPerpective.setCommand(setPerspectiveCmd);
 		itemPerpective.addActionListener(this);
-
+		itemPerpective.setEnabled(false);
+		
 		menuView.addSeparator();
 
 		menuView.add(itemRotationX);
 		itemRotationX.removeListeners();
 		// itemRotationX.setCommand(setRotationXCmd);
 		itemRotationX.addActionListener(this);
-
+		itemRotationX.setEnabled(false);	
+		
 		menuView.add(itemRotationY);
 		itemRotationY.removeListeners();
 		// itemRotationY.setCommand(setRotationYCmd);
 		itemRotationY.addActionListener(this);
-
+		itemRotationY.setEnabled(false);
+		
 		menuView.add(itemRotationZ);
 		itemRotationZ.removeListeners();
 		// itemRotationZ.setCommand(setRotationZCmd);
 		itemRotationZ.addActionListener(this);
-
-		menuView.addSeparator();
-
-		menuView.add(itemMoveDialog);
-		// itemMoveDialog.setCommand(moveCmd);
-		itemMoveDialog.setMnemonic(KeyEvent.VK_M);
-		itemMoveDialog.removeListeners();
-		itemMoveDialog.addActionListener(this);
-
+		itemRotationZ.setEnabled(false);
+		
 		menuView.addSeparator();
 
 		menuView.add(itemViewLocalAxis);
@@ -869,12 +870,15 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		itemViewLocalAxis.setMnemonic(KeyEvent.VK_M);
 		itemViewLocalAxis.removeListeners();
 		itemViewLocalAxis.addActionListener(this);
-
+		itemViewLocalAxis.setEnabled(false);
+		
 		menuView.add(itemViewGlobalAxis);
 		// itemViewGlobalAxis.setCommand(viewGlobalAxisCmd);
 		itemViewGlobalAxis.setMnemonic(KeyEvent.VK_M);
 		itemViewGlobalAxis.removeListeners();
 		itemViewGlobalAxis.addActionListener(this);
+		itemViewGlobalAxis.setEnabled(false);
+		
 		
 		menus.add(menuDraw);
 		menus.add(menuSelect);
@@ -902,6 +906,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//open.setCommand(openCmd);
 		open.removeListeners();
 		open.addActionListener(this);
+		open.setEnabled(false);
 
 		fileToolBar.add(save);
 		setDimensionButtons(save);
@@ -909,14 +914,16 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//save.setCommand(saveFileCmd);
 		save.removeListeners();
 		save.addActionListener(this);
-
+		save.setEnabled(false);
+		
 		fileToolBar.add(saveAs);
 		setDimensionButtons(saveAs);
 		saveAs.setToolTipText("Save Model As");
 		//saveAs.setCommand(saveFileAsCmd);
 		saveAs.removeListeners();
 		saveAs.addActionListener(this);
-
+		saveAs.setEnabled(false);
+		
 		fileToolBar.addSeparator();
 
 		fileToolBar.add(modelSelectionButton);
@@ -925,6 +932,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//modelSelectionButton.setCommand(modelSelectionCmd);
 		modelSelectionButton.removeListeners();
 		modelSelectionButton.addActionListener(this);
+		modelSelectionButton.setEnabled(false);
 		
 		northtoolBar.add(setLimitsCommand);
 		setDimensionButtons(setLimitsCommand);
@@ -1124,7 +1132,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		zoomToolBar.add(redraw);
 		setDimensionButtons(redraw);
 		redraw.setToolTipText("Redraw");
-		//redraw.setCommand(redrawCmd);
+		redraw.setCommand(redrawCmd);
 		redraw.removeListeners();
 		redraw.addActionListener(this);
 
@@ -1169,7 +1177,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//zoomPrevious.setCommand(lastZoomCmd);
 		zoomPrevious.removeListeners();
 		zoomPrevious.addActionListener(this);
-
+		zoomPrevious.setEnabled(false);
+		
 		// Setting the PlanBar
 		viewToolBar.removeAll();
 		viewToolBar.setFloatable(true);
@@ -1180,6 +1189,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//xyPlanButton.setCommand(setPlanXYCmd);
 		xyPlanButton.removeListeners();
 		xyPlanButton.addActionListener(this);
+		xyPlanButton.setEnabled(false);
 
 		viewToolBar.add(yzPlanButton);
 		setDimensionButtons(yzPlanButton);
@@ -1187,6 +1197,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//yzPlanButton.setCommand(setPlanYZCmd);
 		yzPlanButton.removeListeners();
 		yzPlanButton.addActionListener(this);
+		yzPlanButton.setEnabled(false);
 
 		viewToolBar.add(xzPlanButton);
 		setDimensionButtons(xzPlanButton);
@@ -1194,6 +1205,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//xzPlanButton.setCommand(setPlanXZCmd);
 		xzPlanButton.removeListeners();
 		xzPlanButton.addActionListener(this);
+		xzPlanButton.setEnabled(false);
 
 		viewToolBar.add(isoSEButton);
 		setDimensionButtons(isoSEButton);
@@ -1201,6 +1213,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//isoSEButton.setCommand(setPerspectiveSECmd);
 		isoSEButton.removeListeners();
 		isoSEButton.addActionListener(this);
+		isoSEButton.setEnabled(false);
 
 		viewToolBar.add(isoSWButton);
 		setDimensionButtons(isoSWButton);
@@ -1208,6 +1221,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//isoSWButton.setCommand(setPerspectiveSWCmd);
 		isoSWButton.removeListeners();
 		isoSWButton.addActionListener(this);
+		isoSWButton.setEnabled(false);
 
 		viewToolBar.add(perspectiveButton);
 		setDimensionButtons(perspectiveButton);
@@ -1215,6 +1229,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//perspectiveButton.setCommand(setPerspectiveCmd);
 		perspectiveButton.removeListeners();
 		perspectiveButton.addActionListener(this);
+		perspectiveButton.setEnabled(false);
 
 		// Angle text field
 		angle.setFont(new Font("Arial", Font.PLAIN, 9));
@@ -1235,20 +1250,23 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		setAngleStepField.setToolTipText("Angle Step");
 		setAngleStepField.removeListeners();
 		setAngleStepField.addActionListener(this);
-
+		setAngleStepField.setEnabled(false);
+		
 		viewToolBar.add(xRotationButton);
 		setDimensionButtons(xRotationButton);
 		xRotationButton.setToolTipText("Rotation in X");
 		//xRotationButton.setCommand(setRotationXCmd);
 		xRotationButton.removeListeners();
 		xRotationButton.addActionListener(this);
-
+		xRotationButton.setEnabled(false);
+		
 		viewToolBar.add(yRotationButton);
 		setDimensionButtons(yRotationButton);
 		yRotationButton.setToolTipText("Rotation in Y");
 		//yRotationButton.setCommand(setRotationYCmd);
 		yRotationButton.removeListeners();
 		yRotationButton.addActionListener(this);
+		yRotationButton.setEnabled(false);
 
 		viewToolBar.add(zRotationButton);
 		setDimensionButtons(zRotationButton);
@@ -1256,6 +1274,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//zRotationButton.setCommand(setRotationZCmd);
 		zRotationButton.removeListeners();
 		zRotationButton.addActionListener(this);
+		zRotationButton.setEnabled(false);
 
 		// Setting tool bar
 		mouseToolBar.removeAll();
@@ -1267,6 +1286,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//scaleButton.setCommand(setScaleMouseCmd);
 		scaleButton.removeListeners();
 		scaleButton.addActionListener(this);
+		scaleButton.setEnabled(false);
 
 		mouseToolBar.add(spinButton);
 		setDimensionButtons(spinButton);
@@ -1274,21 +1294,24 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		//spinButton.setCommand(setSpinMouseCmd);
 		spinButton.removeListeners();
 		spinButton.addActionListener(this);
-
+		spinButton.setEnabled(false);
+		
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
 		//rotationButton.setCommand(setRotationMouseCmd);
 		rotationButton.removeListeners();
 		rotationButton.addActionListener(this);
-
+		rotationButton.setEnabled(false);
+		
 		mouseToolBar.add(moveButton);
 		setDimensionButtons(moveButton);
 		moveButton.setToolTipText("Move");
 		//moveButton.setCommand(setMoveMouseCmd);
 		moveButton.removeListeners();
 		moveButton.addActionListener(this);
-
+		moveButton.setEnabled(false);
+		
 		tbs.add(zoomToolBar);
 		tbs.add(viewToolBar);
 		tbs.add(mouseToolBar);
@@ -1441,7 +1464,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		showSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(showSelectionButton);
 		showSelectionButton.setToolTipText("Show Selection");
-		showSelectionButton.setCommand(cdmShowSelection);
+		showSelectionButton.setCommand(cmdShowSelection);
 		showSelectionButton.removeListeners();
 		showSelectionButton.addActionListener(this);
 
@@ -1449,7 +1472,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		hideSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(hideSelectionButton);
 		hideSelectionButton.setToolTipText("Hide Selection");
-		hideSelectionButton.setCommand(cdmHideSelection);
+		hideSelectionButton.setCommand(cmdHideSelection);
 		hideSelectionButton.removeListeners();
 		hideSelectionButton.addActionListener(this);
 		

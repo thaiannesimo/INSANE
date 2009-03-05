@@ -221,14 +221,15 @@ public class FacesComposerCS implements Composable {
 			}	
 			
 			if (this.getVisualizable().isLabelOn()) {
-				Edge edge = f.getLoopList().get(0).getHalfEdgeList().get(0).getEdge();
-				Curve curve = edge.getShapeCurve();
-				edge.getVEnd();
+				this.getVisualizable().setLabelColor(Color.WHITE);
+				
+				HalfEdge edge = f.getLoopList().get(0).getHalfEdgeList().get(0);
+				Curve curve = edge.getEdge().getShapeCurve();
+				
 				if (curve instanceof Circle) {
-					int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
-					gl.glRasterPos3f((float) ((((Circle) curve).getAuxiliarPoints()[pos]).getX() + delta),
-							(float) ((((Circle) curve).getAuxiliarPoints()[pos]).getY() + delta),
-							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
+						gl.glRasterPos3f((float) ((((Circle) curve).getCenter().getX() + ((Circle) curve).getRadius() + delta / 4)),
+							(float) ((((Circle) curve).getCenter().getY() + ((Circle) curve).getRadius() + delta / 4)),
+							(float) ((((Circle) curve).getCenter().getZ())));
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
 				} else if (curve instanceof Arc) {
 					int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
@@ -251,10 +252,11 @@ public class FacesComposerCS implements Composable {
 							(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
 				} else {
-					gl.glRasterPos3f((float) ((((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + delta)),
-							(float) ((((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + delta)),
-							(float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2)));
+					gl.glRasterPos3f((float) ((((edge.getVertex().getCoords().getX()  + delta)))),
+							(float) ((((edge.getVertex().getCoords().getY() + delta)))),
+							(float) (((edge.getVertex().getCoords().getZ()))));
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+					
 				}	
 			}	
 		}	
