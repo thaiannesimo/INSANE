@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
@@ -181,7 +182,7 @@ public class EdgesComposer implements Composable {
 			for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw draw = edgesList.get(i);
 			
-				if (draw.contains(p) && !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
 					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
@@ -195,7 +196,9 @@ public class EdgesComposer implements Composable {
 		
 			for (int i = 0; i < edgesList.size(); i++) {
 				LineDraw draw = edgesList.get(i);
-				controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+				if (!controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+				}
 			} //end of "for"
 		da.recompose();
 		} //end of "if"

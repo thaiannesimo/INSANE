@@ -147,7 +147,7 @@ public class FacesComposer implements Composable {
 			
 			for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw draw = facesList.get(i);
-				if (draw.contains(p) && !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+				if (draw.contains(p) & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
 					controller.getSelectedFacesList().add((Face) draw.getRepresents());
 				} // end of "if (draw.contains(p))"
 			} // end of "for i"
@@ -169,7 +169,9 @@ public class FacesComposer implements Composable {
 			
 			for (int i = 0; i < facesList.size(); i++) {
 				FaceDraw draw = facesList.get(i);
-				controller.getSelectedFacesList().add((Face) draw.getRepresents());
+				if (!controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+					controller.getSelectedFacesList().add((Face) draw.getRepresents());
+				}
 			}
 		da.recompose();
 		}

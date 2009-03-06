@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
@@ -115,7 +116,7 @@ public class VertexComposer implements Composable {
 			
 			for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw draw = vertexList.get(i);
-				if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
@@ -131,7 +132,9 @@ public class VertexComposer implements Composable {
 			
 			for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw draw = vertexList.get(i);
-				controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+				if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+				}
 			}	
 		da.recompose();
 		}
