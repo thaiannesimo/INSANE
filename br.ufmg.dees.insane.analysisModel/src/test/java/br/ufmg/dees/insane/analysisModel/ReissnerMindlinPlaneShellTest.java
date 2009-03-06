@@ -296,9 +296,9 @@ public class ReissnerMindlinPlaneShellTest extends TestCase {
 	}
 
 
-	/**
+/*	*//**
 	 * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c).
-	 */
+	 *//*
 	public void testGetInternalVariablesOperator() {
 		IMatrix b = new IMatrix(8, 20);
 		b.setZero();
@@ -501,5 +501,5 @@ public class ReissnerMindlinPlaneShellTest extends TestCase {
 			}
 		}
 
-	}
+	}*/
 }
