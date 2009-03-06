@@ -500,7 +500,27 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return (cN);
 	}
+	
+	/**
+	 * Returns the cartesian nodal coordinates matrix of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getLocalCartesianNodalCoordsMatrix() {
+		
+		return this.getCartesianNodalCoordsMatrix();
+	}
 
+	/**
+	 * Returns the cartesian nodal coordinates matrix of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
+		
+		return this.getCartesianNodalCoordsMatrix();
+	}
+	
 	/**
 	 * Returns the cartesian nodal coordinates vector of this Element.
 	 * 
