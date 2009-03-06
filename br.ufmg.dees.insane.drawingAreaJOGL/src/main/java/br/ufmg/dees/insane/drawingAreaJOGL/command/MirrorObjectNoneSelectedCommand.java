@@ -25,47 +25,43 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.MirrorObjectDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * A command to mirror objects.
  * @author Vilela, Carlos Henrique Belem
- * @since 05 mar 2009
+ * @since 06 mar 2009
  */
-public class MirrorObjectKeyboardCommand implements Command {
+public class MirrorObjectNoneSelectedCommand implements Command {
 
-	private InternalInterface parent;
+	private InternalInterface			intFrame;
 
 	/**
-	 * @param parent the parent internal interface
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo
 	 */
-	public MirrorObjectKeyboardCommand(InternalInterface parent) {
-		this.parent = parent;
-	
+	public MirrorObjectNoneSelectedCommand(InternalInterface parent) {
+		this.intFrame = parent;
 	}
 
 	/**
-	 * 	The execute method.
+	 * The execute method.
 	 */
 	public void execute() {
-		MirrorObjectDialog dlg = new MirrorObjectDialog(parent, false);
-		dlg.setVisible(true);
+		JOptionPane.showMessageDialog(intFrame, "Select some objects.", "Info", 1);
 	}
-
-	/**
-	 * Impossible to undo - not implemented.
-	 */
+	
+	/** The undo method. */
 	public void undo() {
 		
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
+	/** The redo method. */
 	public void redo() {
+		
 	}
-
+	
 }

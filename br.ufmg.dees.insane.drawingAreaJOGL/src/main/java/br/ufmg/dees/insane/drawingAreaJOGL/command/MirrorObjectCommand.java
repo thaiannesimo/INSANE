@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
@@ -40,6 +40,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 public class MirrorObjectCommand implements Command {
 
 	private InternalInterface	intFrame;
+	private ControllerJOGL		controller;
+	private DrawingAreaJOGL		da;
 
 	/**
 	 * Default constructor.
@@ -47,25 +49,30 @@ public class MirrorObjectCommand implements Command {
 	 */
 	public MirrorObjectCommand(InternalInterface parent) {
 		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
 
 	/**
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+		boolean v = controller.getSelectedVerticesList().size() == 0;
+		boolean e = controller.getSelectedEdgesList().size() == 0;
+		boolean f = controller.getSelectedFacesList().size() == 0;
+		
+		da.removeAllCommands();
 
-		if (intFrame.isKeyboardOn()) {
-			new MirrorObjectKeyboardCommand(intFrame).execute();
+		if (v && e && f) {
+			new MirrorObjectNoneSelectedCommand(intFrame).execute();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "THE MOUSE COMMAND IS UNABLED!\n\nPlease use the keyboard command instead.", "Attention!", 1);
-			//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MirrorObjectMouseCommand(intFrame));
+			new MirrorObjectSelectedCommand(intFrame).execute();
 		}
 
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		da.setCursor();
+		da.setShape(null);
+		da.setMovedCommand(new DoesNothingCommand());
 	}
 
 	/** Impossible to undo - not implemented. */
