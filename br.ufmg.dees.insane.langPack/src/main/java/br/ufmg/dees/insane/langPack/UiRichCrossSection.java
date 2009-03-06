@@ -98,10 +98,7 @@ public class UiRichCrossSection extends ListResourceBundle {
         	{"uiItemZoomAll", "Zoom all"},
         	{"uiItemLastZoom", "Zoom previous"},
         	{"uiItemRedraw", "Redraw"},
-        
-        	{"uiItemShowSelection", "Show only the selected"},
-        	{"uiItemHideSelection", "Hide the selected"},
-        	{"uiItemShowAll", "Show all"},
+                	
         	{"uiItemProjectionXY", "Projection in plane XY"},
         	{"uiItemProjectionYZ", "Projection in plane YZ"},
         	{"uiItemProjectionXZ", "Projection in plane XZ"},
@@ -190,9 +187,18 @@ public class UiRichCrossSection extends ListResourceBundle {
 		
 		// Show toolbar
 		{"showToolBarName", ""},
+		{"menuShowHideName", "Show/ Hide"},
 		{"toolTipShowVertices", "Show only vertices"},
 		{"toolTipShowEdges", "Show only edges"},
 		{"toolTipShowFaces", "Show only faces"},
+		{"toolTipShowVerticesCoords", "Show Vertices Coordinates"},
+		{"toolTipShowVerticesLabel", "Show Vertices Label"},		
+		{"toolTipShowEdgesLabel", "Show Edges Label"},
+		{"toolTipShowFacesLabel", "Show Faces Label"},
+		{"toolTipShowSelection", "Show Selection"},
+       		{"toolTipHideSelection", "Hide Selection"},
+        	{"toolTipShowAll", "Show All"},
+		{"toolTipShowDefaut", "Show Default"},
 
 		//EastToolBar
 		

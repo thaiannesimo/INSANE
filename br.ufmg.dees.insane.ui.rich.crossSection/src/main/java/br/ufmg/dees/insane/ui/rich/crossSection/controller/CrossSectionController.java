@@ -244,10 +244,7 @@ public class CrossSectionController extends ControllerJOGL {
 			gl.glFlush();
 								
 		}
-		
-		
-
-   
+		   
 	}
 
 	/** {@inheritDoc} */

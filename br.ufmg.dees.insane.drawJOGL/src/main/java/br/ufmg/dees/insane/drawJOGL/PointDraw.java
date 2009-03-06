@@ -81,7 +81,7 @@ public class PointDraw extends Draw {
 		gl.glVertex3d(x, y, z);
 		gl.glEnd();
 		gl.glFlush();
-//		
+
 //		gl.glNewList(1, GL.GL_COMPILE);
 //		gl.glColor3f(1.0f, 0.0f, 0.0f);
 //		gl.glBegin(GL.GL_TRIANGLES);

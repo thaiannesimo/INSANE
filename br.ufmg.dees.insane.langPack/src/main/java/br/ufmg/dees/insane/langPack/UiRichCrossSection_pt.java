@@ -98,10 +98,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
         	{"uiItemZoomAll", "Enquadrar nos limites"},
         	{"uiItemLastZoom", "\u00daltima aproxima\u00e7\u00e3o"},
         	{"uiItemRedraw", "Redesenhar"},
-        
-        	{"uiItemShowSelection", "Mostrar apenas os selecionados"},
-       		{"uiItemHideSelection", "Esconder os selecionados"},
-        	{"uiItemShowAll", "Mostrar todos"},
+                	
         	{"uiItemProjectionXY", "Proje\u00e7\u00e3o no plano XY"},
         	{"uiItemProjectionYZ", "Proje\u00e7\u00e3o no plano YZ"},
         	{"uiItemProjectionXZ", "Proje\u00e7\u00e3o no plano XZ"},
@@ -115,7 +112,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
         	{"uiItemMove", "Mover"},
        		{"uiItemGlobalAxis", "Visualizar Eixos Globais"},
         	{"uiItemLocalAxis", "Visualizar Eixos Locais"},
-
+		
 		// Menu Settings
 		{"uiMenuSettings", "Atribuir"},
 		{"uiItemGenSettings", "Atribui\u00e7\u00f5es Gerais"},
@@ -196,11 +193,20 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipClearSelection", "Limpar Sele\u00e7\u00e3o"},
 		{"toolTipDelete", "Apagar"},
 
-		// Show toolbar
+		// Show toolbar/ menuShowHide
 		{"showToolBarName", ""},
+		{"menuShowHideName", "Mostrar/ Esconder"},
 		{"toolTipShowVertices", "Mostrar somente v\u00e9rtices"},
 		{"toolTipShowEdges", "Mostrar somente arestas"},
 		{"toolTipShowFaces", "Mostrar somente faces"},
+		{"toolTipShowVerticesCoords", "Mostrar Coordenadas dos v\u00e9rtices"},
+		{"toolTipShowVerticesLabel", "Mostrar nome dos v\u00e9rtices"},		
+		{"toolTipShowEdgesLabel", "Mostrar nome das arestas"},
+		{"toolTipShowFacesLabel", "Mostrar nome das faces"},
+		{"toolTipShowSelection", "Mostrar Sele\u00e7\u00e3o"},
+       		{"toolTipHideSelection", "Esconder Sele\u00e7\u00e3o"},
+        	{"toolTipShowAll", "Mostrar todos"},
+		{"toolTipShowDefaut", "Mostrar Defaut"},
 		
 		//EastToolBar
 		

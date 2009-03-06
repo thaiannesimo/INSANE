@@ -122,12 +122,12 @@ public class VertexComposerCS implements Composable {
 		if (vertexVisualizable.isSelectable()) {
 			
 			for (int i = 0; i < vertexList.size(); i++) {
-			PointDraw draw = vertexList.get(i);
-				if (draw.contains(p)) {
-					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-				} // end of "if"
-			} // end of "for"
-		da.recompose();
+				PointDraw draw = vertexList.get(i);
+					if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+					} // end of "if"
+				} // end of "for"
+			da.recompose();
 		} //end of "if"
 	}
 
@@ -138,10 +138,12 @@ public class VertexComposerCS implements Composable {
 		if (vertexVisualizable.isSelectable()) {
 			
 			for (int i = 0; i < vertexList.size(); i++) {
-			PointDraw draw = vertexList.get(i);
-				controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-			}	
-		da.recompose();
+				PointDraw draw = vertexList.get(i);
+					if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+					}
+				}	
+			da.recompose();
 		}
 	}
 

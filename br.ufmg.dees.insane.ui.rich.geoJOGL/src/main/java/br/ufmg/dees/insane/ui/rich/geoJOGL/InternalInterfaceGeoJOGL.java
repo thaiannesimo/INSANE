@@ -79,7 +79,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;

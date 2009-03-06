@@ -1053,9 +1053,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		itemLastZoom.setText(bundle.getString("uiItemLastZoom"));
 		itemRedraw.setText(bundle.getString("uiItemRedraw"));
 
-		itemShowSelection.setText(bundle.getString("uiItemShowSelection"));
-		itemHideSelection.setText(bundle.getString("uiItemHideSelection"));
-		itemShowAll.setText(bundle.getString("uiItemShowAll"));
+		
 		itemProjectionXY.setText(bundle.getString("uiItemProjectionXY"));
 		itemProjectionYZ.setText(bundle.getString("uiItemProjectionYZ"));
 		itemProjectionXZ.setText(bundle.getString("uiItemProjectionXZ"));

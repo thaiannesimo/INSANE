@@ -156,20 +156,20 @@ public class FacesComposerCS implements Composable {
 		if (faceVisualizable.isSelectable()) {
 			
 			for (int i = 0; i < facesList.size(); i++) {
-			FaceDraw draw = facesList.get(i);
-				if (draw.contains(p)) {
-					controller.getSelectedFacesList().add((Face) draw.getRepresents());
-				} // end of "if (draw.contains(p))"
-			} // end of "for i"
-			
-			for (int i = 0; i < holesList.size(); i++) {
-				FaceDraw draw = holesList.get(i);
-					if (draw.contains(p)) {
-						controller.getSelectedFacesList().remove((Face) draw.getRepresents());
+				FaceDraw draw = facesList.get(i);
+					if (draw.contains(p) & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+						controller.getSelectedFacesList().add((Face) draw.getRepresents());
 					} // end of "if (draw.contains(p))"
 				} // end of "for i"
-			
-		da.recompose();
+				
+				for (int i = 0; i < holesList.size(); i++) {
+					FaceDraw draw = holesList.get(i);
+						if (draw.contains(p)) {
+							controller.getSelectedFacesList().remove((Face) draw.getRepresents());
+						} // end of "if (draw.contains(p))"
+					} // end of "for i"
+				
+			da.recompose();
 		} //end of "if"
 	}
 
@@ -179,7 +179,9 @@ public class FacesComposerCS implements Composable {
 			
 			for (int i = 0; i < facesList.size(); i++) {
 				FaceDraw draw = facesList.get(i);
-				controller.getSelectedFacesList().add((Face) draw.getRepresents());
+				if (!controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+					controller.getSelectedFacesList().add((Face) draw.getRepresents());
+				}
 			}
 		da.recompose();
 		}

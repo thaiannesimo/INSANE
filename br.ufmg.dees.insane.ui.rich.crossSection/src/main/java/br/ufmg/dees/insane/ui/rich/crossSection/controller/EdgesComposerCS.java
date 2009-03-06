@@ -188,7 +188,7 @@ public class EdgesComposerCS implements Composable {
 			for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw draw = edgesList.get(i);
 			
-				if (draw.contains(p)) {
+				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
 					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
@@ -202,9 +202,11 @@ public class EdgesComposerCS implements Composable {
 			
 			for (int i = 0; i < edgesList.size(); i++) {
 				LineDraw draw = edgesList.get(i);
-				controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+				if (!controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+				}
 			} //end of "for"
-		da.repaint();
+		da.recompose();
 		} //end of "if"
 	}
 
