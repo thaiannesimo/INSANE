@@ -39,8 +39,6 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class PlaneShell extends AnalysisModel {
 
-	private static final long serialVersionUID = 1L;
-	
 	/**
 	 * @uml.property  name="planeAnalysisModel"
 	 * @uml.associationEnd  multiplicity="(1 1)"
@@ -82,12 +80,12 @@ public abstract class PlaneShell extends AnalysisModel {
 		double yim = ym - yi;
 		double zim = zm - zi;
 		double lzx = yij * zim - zij * yim;
-		double lzy = yim * zij - zim * xij;
+		double lzy = xim * zij - zim * xij;
 		double lzz = xij * yim - yij * xim;
 		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
-		lzx /= dz;
-		lzy /= dz;
-		lzz /= dz;
+		lzx = lzx / dz;
+		lzy = lzy / dz;
+		lzz = lzz / dz;
 
 		//calculo dos cossenos de y local
 		double lyx = lzy * lxz - lxy * lzz;
@@ -105,24 +103,15 @@ public abstract class PlaneShell extends AnalysisModel {
 		l.setElement(2, 0, lzx);
 		l.setElement(2, 1, lzy);
 		l.setElement(2, 2, lzz);
-//		l.setElement(3, 3, -lyx);
-//		l.setElement(3, 4, -lyy);
-//		l.setElement(3, 5, -lyz);
-		
-//		l.setElement(3, 3, lyx);
-//		l.setElement(3, 4, lyy);
-//		l.setElement(3, 5, lyz);
-//		l.setElement(4, 3, lxx);
-//		l.setElement(4, 4, lxy);
-//		l.setElement(4, 5, lxz);
-
-		
-		l.setElement(4, 3, lyx);
-		l.setElement(4, 4, lyy);
-		l.setElement(4, 5, lyz);
-		l.setElement(3, 3, lxx);
-		l.setElement(3, 4, lxy);
-		l.setElement(3, 5, lxz);
+		l.setElement(3, 3, -lyx);
+		l.setElement(3, 4, -lyy);
+		l.setElement(3, 5, -lyz);
+		l.setElement(4, 3, lxx);
+		l.setElement(4, 4, lxy);
+		l.setElement(4, 5, lxz);
+		//l.setElement(5, 3, lzx);
+		//l.setElement(5, 4, lzy);
+		//l.setElement(5, 5, lzz);
 		
 		int nNos = cN.getNumRow();
 		IMatrix transf = new IMatrix(nNos * 5, nNos * 6);
@@ -203,7 +192,6 @@ public abstract class PlaneShell extends AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-
 		IMatrix cl = this.getLocalCoords(this.getRotationMatrix(d, c), c);
 		IMatrix bm = this.getPlaneAnalysisModel().getInternalVariablesOperator(d, d2, n, cl);
 		IMatrix bf = this.getPlateAnalysisModel().getInternalVariablesOperator(d, d2, n, cl);
@@ -405,12 +393,12 @@ public abstract class PlaneShell extends AnalysisModel {
 		double yim = ym - yi;
 		double zim = zm - zi;
 		double lzx = yij * zim - zij * yim;
-		double lzy = yim * zij - zim * xij;
+		double lzy = xim * zij - zim * xij;
 		double lzz = xij * yim - yij * xim;
 		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
-		lzx /= dz;
-		lzy /= dz;
-		lzz /= dz;
+		lzx = lzx / dz;
+		lzy = lzy / dz;
+		lzz = lzz / dz;
 
 		//calculo dos cossenos de y local
 		double lyx = lzy * lxz - lxy * lzz;
@@ -432,7 +420,6 @@ public abstract class PlaneShell extends AnalysisModel {
 		return l;
 	}
 
-	
 	/**
 	 * Returns a A matrix with the local coordinates.
 	 * @param r The rotation matrix
@@ -452,4 +439,5 @@ public abstract class PlaneShell extends AnalysisModel {
 		}
 		return localCoords;
 	}
+
 }
