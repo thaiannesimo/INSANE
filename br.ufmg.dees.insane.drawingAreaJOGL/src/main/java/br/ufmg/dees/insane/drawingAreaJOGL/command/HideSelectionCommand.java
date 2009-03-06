@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -44,7 +43,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 public class HideSelectionCommand implements Command {
 
 	private InternalInterface parent;
-	private ViewStateJOGL state;
+	//private ViewStateJOGL state;
 
 	/**
 	 * The Constructor method for this class.

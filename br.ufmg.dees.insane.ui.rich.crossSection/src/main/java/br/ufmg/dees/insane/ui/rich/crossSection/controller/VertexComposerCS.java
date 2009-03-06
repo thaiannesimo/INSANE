@@ -155,9 +155,9 @@ public class VertexComposerCS implements Composable {
 		
 		//getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = this.view.getDrawingAreaJOGL().getViewPoint(aux);
+		Point auxView = da.getViewPoint(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldPoint(auxView2));
+		IPoint3d aux2 = new IPoint3d(da.getWorldPoint(auxView2));
 		double delta = aux2.distance(aux);
 		
 		for (int i = 0; i < vertexList.size(); i++) {

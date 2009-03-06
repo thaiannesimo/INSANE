@@ -426,6 +426,11 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 				vertexVisualizable.setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
 				
 				// show vertices' coords
+				if (vShowCoordsCheckBox.isSelected()) {
+					vertexVisualizable.setCoordsOn(true);
+				} else {
+					vertexVisualizable.setCoordsOn(false);
+				}
 				
 				// show control points
 				if (eShowControlPointsCheckBox.isSelected()) {
@@ -512,6 +517,11 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 				vertexVisualizable.setMarkSize((int) Double.parseDouble(vMarkSizeField.getText()));
 				
 				// show vertices' coords
+				if (vShowCoordsCheckBox.isSelected()) {
+					vertexVisualizable.setCoordsOn(true);
+				} else {
+					vertexVisualizable.setCoordsOn(false);
+				}
 				
 				// show control points
 				if (eShowControlPointsCheckBox.isSelected()) {
@@ -599,6 +609,11 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 				vertexVisualizable.setMarkSize(vMark);
 				
 				// show vertices' coords
+				if (vCoords) {
+					vertexVisualizable.setCoordsOn(true);
+				} else {
+					vertexVisualizable.setCoordsOn(false);
+				}
 				
 				// show control points
 				if (eControl) {

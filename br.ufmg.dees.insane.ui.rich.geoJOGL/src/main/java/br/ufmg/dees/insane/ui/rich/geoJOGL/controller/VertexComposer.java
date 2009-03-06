@@ -28,8 +28,10 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 
 import java.awt.Color;
 import java.awt.Point;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.Locale;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -39,7 +41,6 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
@@ -144,6 +145,12 @@ public class VertexComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = da.getViewPoint(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(da.getWorldPoint(auxView2));
+		double delta = aux2.distance(aux);
+		
 		GL gl = drawable.getGL();
 		
 		for (int i = 0; i < vertexList.size(); i++) {
@@ -172,10 +179,23 @@ public class VertexComposer implements Composable {
 			pD.draw(gl);
 			
 			if (this.getVisualizable().isLabelOn()) {
-				gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() + 0.5),
-						(float) (vertexList.get(i).getPoint().getY() + 0.5),
-						(float) (vertexList.get(i).getPoint().getZ() + 0.5));
+				gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta),
+						(float) (vertexList.get(i).getPoint().getY() - delta),
+						(float) (vertexList.get(i).getPoint().getZ()));
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) vertexList.get(i).getRepresents()).getId());	
+			}
+			
+			if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+				float x = (float) (dataStructure.getVertex("" + (i + 1)).getCoords().getX());
+				float y = (float) (dataStructure.getVertex("" + (i + 1)).getCoords().getY());
+				float z = (float) (dataStructure.getVertex("" + (i + 1)).getCoords().getZ());
+				
+				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+				numberFormat.setMaximumFractionDigits(3);
+				
+				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+							
 			}
 			
 		}

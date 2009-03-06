@@ -932,6 +932,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 				double zS = vS.getZ() + deltaZ;
 				IPoint3d pS = new IPoint3d(xS, yS, zS);
 				opMV.addVertex(pS);
+				this.verticesList.remove((Vertex) eList.get(i).getVStart());
 				Vertex v1 = dataStructure.getVertex(pS);
 				
 				IPoint3d vE = eList.get(i).getVEnd().getCoords();
@@ -941,6 +942,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 				double zE = vE.getZ() + deltaZ;
 				IPoint3d pE = new IPoint3d(xE, yE, zE);
 				opMV.addVertex(pE);
+				this.verticesList.remove((Vertex) eList.get(i).getVEnd());
 				Vertex v2 = dataStructure.getVertex(pE);
 				
 				Edge edge = null;
@@ -960,6 +962,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 					IPoint3d pC = new IPoint3d(xC, yC, zC);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idCenter);
 					opMV.addVertex(pC);
+					this.verticesList.remove((Vertex) dataStructure.getVertex(((Circle) eList.get(i).getShapeCurve()).getCenter()));
 					dataStructure.getVertex(pC).setId(idCenter);
 					Vertex vC = dataStructure.getVertex(pC);
 					vC.setCtrlVertex(true);
@@ -977,6 +980,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 					IPoint3d pC = new IPoint3d(xC, yC, zC);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idCenter);
 					opMV.addVertex(pC);
+					this.verticesList.remove((Vertex) dataStructure.getVertex(((Arc) eList.get(i).getShapeCurve()).getCenter()));
 					dataStructure.getVertex(pC).setId(idCenter);
 					Vertex vC = dataStructure.getVertex(pC);
 					vC.setCtrlVertex(true);
@@ -996,6 +1000,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 					IPoint3d pC = new IPoint3d(xC, yC, zC);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idControl);
 					opMV.addVertex(pC);
+					this.verticesList.remove((Vertex) dataStructure.getVertex(((QuadraticCurve) eList.get(i).getShapeCurve()).getControlPoint()));
 					dataStructure.getVertex(pC).setId(idControl);
 					Vertex vC = dataStructure.getVertex(pC);
 					vC.setCtrlVertex(true);
@@ -1013,6 +1018,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 					IPoint3d pC = new IPoint3d(xC, yC, zC);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idControl);
 					opMV.addVertex(pC);
+					this.verticesList.remove((Vertex) dataStructure.getVertex(((CubicCurve) eList.get(i).getShapeCurve()).getControlPoint1()));
 					dataStructure.getVertex(pC).setId(idControl);
 					Vertex vC = dataStructure.getVertex(pC);
 					vC.setCtrlVertex(true);
@@ -1024,6 +1030,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 					IPoint3d pC2 = new IPoint3d(xC2, yC2, zC2);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idControl2);
 					opMV.addVertex(pC2);
+					this.verticesList.remove((Vertex) dataStructure.getVertex(((CubicCurve) eList.get(i).getShapeCurve()).getControlPoint2()));
 					dataStructure.getVertex(pC).setId(idControl2);
 					Vertex vC2 = dataStructure.getVertex(pC2);
 					vC2.setCtrlVertex(true);
@@ -1062,6 +1069,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 					eList2.add(eList.get(k));
 				}
 				this.moveEdges(eList2);
+				this.edgesList.removeAll((ArrayList<Edge>) eList2);
 				
 				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 				if (eListNewObject.get(0).getShapeCurve() instanceof Circle) {
@@ -1109,6 +1117,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 					}
 
 					this.moveEdges(eHoleList2);
+					this.edgesList.removeAll((ArrayList<Edge>) eHoleList2);
 					
 					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(eListNewObject);
 					Loop loop = new Loop();

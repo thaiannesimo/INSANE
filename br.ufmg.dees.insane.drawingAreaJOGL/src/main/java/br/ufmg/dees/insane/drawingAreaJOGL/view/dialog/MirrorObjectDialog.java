@@ -40,6 +40,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -52,13 +53,18 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to mirror an object.
@@ -101,9 +107,8 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
 
-	private int plane = 0; // (1)XY / (2)XZ / (3)YZ
+	private int plane = 3; // (1)XY / (2)XZ / (3)YZ
 	private double position;
-	private double delta;
 
 // *****************************************************************************************************************************************
 
@@ -121,6 +126,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		// this.state = (GeoJOGLViewState) ((IViewJOGL)
 		// this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		JOptionPane.showMessageDialog(intFrame, "This method (still) doesn't work for edges and faces.\n\n(this will be fixed soon)", "Sorry!", 2);
 		initComponents();
 	}
 
@@ -145,7 +151,6 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
-		clearAll();
 
 // *****************************************************************************************************************************************
 
@@ -276,13 +281,18 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 
 				position = Double.parseDouble(fieldPosition.getText().trim());
 
-				mirrorVertices(verticesList);
-				mirrorEdges(edgesList);
-				mirrorFaces(facesList);
+				for (int i = 0; i < facesList.size(); i++) {
+					mirrorFace(facesList.get(i));
+				}
+				for (int i = 0; i < edgesList.size(); i++) {
+					mirrorEdge(edgesList.get(i));
+				}
+				for (int i = 0; i < verticesList.size(); i++) {
+					mirrorVertex(verticesList.get(i));
+				}
 				
 				da.repaint();
 				controller.deSelectAll();
-				clearAll();
 				close();
 
 			}
@@ -297,7 +307,6 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		buttonCancel.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				clearAll();
 				close();
 			}
 		});
@@ -326,81 +335,150 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This command is to mirror the selected vertices.
+	 * This command is to mirror the selected vertex.
 	 */
-	private void mirrorVertices(ArrayList<Vertex> vList) {
-		for (int i = 0; i < vList.size(); i++) {
-			String id = vList.get(i).getId();
-			IPoint3d p = vList.get(i).getCoords();
+	private void mirrorVertex(Vertex v) {
+		String id = v.getId();
+		IPoint3d p = v.getCoords();
+		
+		double x = v.getCoords().getX();
+		double y = v.getCoords().getY();
+		double z = v.getCoords().getZ();
+		
+		switch (plane) {
+			case (1) : // plane: XY
+				{ double deltaZ = position - p.getZ(); z = p.getZ() + 2 * deltaZ; break; }
+			case (2) : // plane XZ
+				{ double deltaY = position - p.getY(); y = p.getY() + 2 * deltaY; break; }
+			case (3) : // plane YZ
+				{ double deltaX = position - p.getX(); x = p.getX() + 2 * deltaX; break; }
+		}
 			
-			double x = 0;
-			double y = 0;
-			double z = 0;
-			
-			switch (plane) {
-				case (1) : // plane: XY
-					double deltaZ = Math.abs(position - p.getZ());
-					z = p.getZ() + deltaZ;
-				case (2) : // plane XZ
-					double deltaY = Math.abs(position - p.getY());
-					y = p.getY() + deltaY;
-				case (3) : // plane YZ
-					double deltaX = Math.abs(position - p.getX());
-					x = p.getX() + deltaX;
-			}
-			
-			IPoint3d coords = new IPoint3d(x, y, z);
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(coords);
-			if (checkBoxDelete.isSelected()) {
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), id);
-				dataStructure.getVertex(coords).setId(id);
-			}
+		IPoint3d coords = new IPoint3d(x, y, z);
+		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		opMV.addVertex(coords);
+		
+		if (checkBoxDelete.isSelected() & dataStructure.getEdges(v).isEmpty()) {
+			EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+			opKV.removeVertex(dataStructure.getPlanarSubdivision(), id);
+			dataStructure.getVertex(coords).setId(id);
 		}
 	}
 	
 	/**
-	 * This command is to mirror the selected edges.
+	 * This command is to mirror the selected edge.
 	 */
-	private void mirrorEdges(ArrayList<Edge> eList) {
-		
-	}
-	
-	/**
-	 * This command is to mirror the selected faces.
-	 */
-	private void mirrorFaces(ArrayList<Face> fList) {
-		
-	}
-	
-	/**
-	 * This command is to delete the selected objects.
-	 */
-	private void delete(ArrayList<Vertex> vList, ArrayList<Edge> eList, ArrayList<Face> fList) {
-		EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+	private void mirrorEdge(Edge e) {
+		String id = e.getId();
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
 		EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
 		
-		for (int i = 0; i < fList.size(); i++) {
-			opKF.removeFace(dataStructure.getPlanarSubdivision(), fList.get(i).getId());
+		// mirror the start vertex
+		String idVStart = e.getVStart().getId();
+		this.mirrorVertex(e.getVStart());
+		this.verticesList.remove((Vertex) e.getVStart());
+		Vertex vStart = dataStructure.getVerticesList().getLast();
+		
+		// mirror the end vertex
+		String idVEnd = e.getVEnd().getId();
+		this.mirrorVertex(e.getVEnd());
+		this.verticesList.remove((Vertex) e.getVEnd());
+		Vertex vEnd = dataStructure.getVerticesList().getLast();
+		
+		// get the shape curve of the edge
+		Curve curve = e.getShapeCurve();
+		Edge edge = null;
+		
+		if (curve == null) {
+			// mirror the edge
+			opME.addEdge(vStart, vEnd);
+			edge = dataStructure.getEdgesList().getLast();
+		} else if (curve instanceof Circle) {
+			Circle circle = (Circle) curve;
+			
+			// mirror the center of the circle
+			Vertex center = dataStructure.getVertex(circle.getCenter());
+			this.mirrorVertex(center);
+			Vertex vC = dataStructure.getVerticesList().getLast();
+			vC.setCtrlVertex(true);
+			this.verticesList.remove((Vertex) center);
+			
+			// mirror the edge
+			Circle circleNew = new Circle(vC.getCoords(), vStart.getCoords());
+			opME.addEdge(vStart, vEnd, circleNew);
+			edge = dataStructure.getEdgesList().getLast();
+		} else if (curve instanceof Arc) {
+			Arc arc = (Arc) curve;
+			
+			// mirror the center of the arc
+			Vertex center = dataStructure.getVertex(arc.getCenter());
+			this.mirrorVertex(center);
+			Vertex vC = dataStructure.getVerticesList().getLast();
+			vC.setCtrlVertex(true);
+			this.verticesList.remove((Vertex) center);
+			
+			// mirror the edge
+			Vertex v3 = new Vertex("", new IPoint3d(vStart.getCoords().getX() + 10, vStart.getCoords().getY(), vStart.getCoords().getZ()));
+			Arc arcNew = new Arc(vC.getCoords(), vStart.getCoords(), vEnd.getCoords(), v3.getCoords());
+			opME.addEdge(vStart, vEnd, arcNew);
+			edge = dataStructure.getEdgesList().getLast();
+		} else if (curve instanceof QuadraticCurve) {
+			QuadraticCurve quad = (QuadraticCurve) curve;
+			
+			// mirror the control point of the quadratic curve
+			Vertex control = dataStructure.getVertex(quad.getControlPoint());
+			this.mirrorVertex(control);
+			Vertex vC = dataStructure.getVerticesList().getLast();
+			vC.setCtrlVertex(true);
+			this.verticesList.remove((Vertex) control);
+			
+			// mirror the edge
+			QuadraticCurve quadNew = new QuadraticCurve(vStart.getCoords(), vC.getCoords(), vEnd.getCoords());
+			opME.addEdge(vStart, vEnd, quadNew);
+			edge = dataStructure.getEdgesList().getLast();
+		} else if (curve instanceof CubicCurve) {
+			CubicCurve cubic = (CubicCurve) curve;
+			
+			// mirror the control point 1 of the cubic curve
+			Vertex control1 = dataStructure.getVertex(cubic.getControlPoint1());
+			this.mirrorVertex(control1);
+			Vertex vC = dataStructure.getVerticesList().getLast();
+			vC.setCtrlVertex(true);
+			this.verticesList.remove((Vertex) control1);
+			
+			// mirror the control point 2 of the cubic curve
+			Vertex control2 = dataStructure.getVertex(cubic.getControlPoint2());
+			this.mirrorVertex(control2);
+			Vertex vC2 = dataStructure.getVerticesList().getLast();
+			vC2.setCtrlVertex(true);
+			this.verticesList.remove((Vertex) control2);
+			
+			// mirror the edge
+			CubicCurve cubicNew = new CubicCurve(vStart.getCoords(), vC.getCoords(), vC2.getCoords(), vEnd.getCoords());
+			opME.addEdge(vStart, vEnd, cubicNew);
+			edge = dataStructure.getEdgesList().getLast();
 		}
 		
-		for (int i = 0; i < eList.size(); i++) {
-			opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(i).getId());
+		if (checkBoxDelete.isSelected()) {
+			// delete the edge
+			opKE.removeEdge(dataStructure.getPlanarSubdivision(), id);
+			edge.setId(id);
+			
+			// delete the start and end vertices of the edge
+			opKV.removeVertex(dataStructure.getPlanarSubdivision(), e.getVStart().getId());
+			vStart.setId(idVStart);
+			opKV.removeVertex(dataStructure.getPlanarSubdivision(), e.getVEnd().getId());
+			vEnd.setId(idVEnd);
 		}
 		
-		for (int i = 0; i < vList.size(); i++) {
-			opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(i).getId());
-		}
 	}
 	
 	/**
-	 * Clears the initial variables.
+	 * This command is to mirror the selected face.
 	 */
-	private void clearAll() {
-		delta = 0;
-		plane = 0;
+	private void mirrorFace(Face f) {
+		
 	}
-
+	
 } // end
