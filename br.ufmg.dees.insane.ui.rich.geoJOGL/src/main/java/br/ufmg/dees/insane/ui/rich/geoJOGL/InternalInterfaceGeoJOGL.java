@@ -79,6 +79,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
@@ -175,7 +176,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdOffset;				//= new OffSetCommand(this);
 	private Command				cmdMoveEdge				= new MoveEdgeCommand(this);
 	private Command				cmdMoveVertex			= new MoveVertexCommand(this);
-	private Command				cmdStretch;				//= new SetStretchCommand(this);
 	private Command				cmdBreakAt;				//= new BreakAtCommand(this);
 	private Command				cmdBreakRelative;		//= new BreakRelativeCommand(this);
 	private Command				cmdBreakAtLineInters;	//= new BreakAtLinesIntersectionCommand(this);
@@ -930,12 +930,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemMoveEdge.removeListeners();
 			itemMoveEdge.setCommand(cmdMoveEdge);
 			itemMoveEdge.addActionListener(this);
-
-			menuModify.add(itemStretch);
-			itemStretch.removeListeners();
-			itemStretch.setCommand(cmdStretch);
-			itemStretch.addActionListener(this);
-			itemStretch.setEnabled(false);
 
 			menuModify.addSeparator();
 
@@ -1967,13 +1961,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnMoveE.removeListeners();
 			btnMoveE.setCommand(cmdMoveEdge);
 			btnMoveE.addActionListener(this);
-
-			modifyToolBar.add(btnStretch);
-			setDimensionButtons(btnStretch);
-			btnStretch.removeListeners();
-			btnStretch.setCommand(cmdStretch);
-			btnStretch.addActionListener(this);
-			btnStretch.setEnabled(false);
 
 			modifyToolBar.add(btnMirror);
 			setDimensionButtons(btnMirror);
