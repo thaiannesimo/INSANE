@@ -968,7 +968,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemRotate.removeListeners();
 			itemRotate.setCommand(cmdRotate);
 			itemRotate.addActionListener(this);
-			itemRotate.setEnabled(false);
 
 			menuModify.addSeparator();
 
@@ -1976,7 +1975,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnRotate.removeListeners();
 			btnRotate.setCommand(cmdRotate);
 			btnRotate.addActionListener(this);
-			btnRotate.setEnabled(false);
 
 			modifyToolBar.add(btnScale);
 			setDimensionButtons(btnScale);
