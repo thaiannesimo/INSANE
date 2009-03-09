@@ -36,8 +36,10 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/**
+/** 
+ * A class representing a quadrilateral flat shell element.
  * @author Flavio Ajeje, Roque Pitangueira
+ * @since 20/10/2008
  */
 public class QuadrilateralFlatShell extends Quadrilateral {
 
@@ -47,14 +49,27 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 
 	private ProblemDriver bendingProblemDriver;
 
+	/**
+	 * Gets the bending shape function of this element.
+	 * @return Returns bending shape function of this element.
+	 */
 	public Shape getBendingShapeFunction() {
 		return bendingShapeFunction;
 	}
-
+	
+	/**
+	 * Sets the bending shape function of this element.
+	 * @param bendingShapeFunction The bending shape function to set.
+	 */
 	public void setBendingShapeFunction(Shape bendingShapeFunction) {
 		this.bendingShapeFunction = bendingShapeFunction;
 	}
-
+	
+	/** 
+	 * Mounts the element equation's matrix C.
+	 * @return a matrix with the C values
+	 * @throws Exception An Exception can be thrown
+	 */
 	public IMatrix getC() throws Exception {
 
 		PlaneShell initialAnalysisModel = (PlaneShell) this.getAnalysisModel();
@@ -90,27 +105,6 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 			Degeneration dgn = this.getDegenerations().get(i);
 			dgn.getRepresentation().setAnalysisModel(this.getAnalysisModel());
 		}
-
-		/*
-		 * int nNodes = this.getIncidence().size(); int numberOfDegreesOfFreedom =
-		 * 5 * nNodes; IMatrix globalStiffnessMatrix = new
-		 * IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		 * globalStiffnessMatrix.setZero();
-		 * 
-		 * for (int i = 0; i < nNodes; i++) { for (int j = 0; j < nNodes; j++) {
-		 * km.copySubMatrix(2 * i, 2 * j, 2, 2, 5 * i, 5 * j,
-		 * globalStiffnessMatrix); kf.copySubMatrix(3 * i, 3 * j, 3, 3, 5 * i +
-		 * 2, 5 * j + 2, globalStiffnessMatrix); } } IMatrix matrixT =
-		 * this.getAnalysisModel().getTransformationMatrix(null,
-		 * this.getGlobalCartesianNodalCoordsMatrix());
-		 * globalStiffnessMatrix.mul(matrixT); matrixT.transpose();
-		 * matrixT.mul(globalStiffnessMatrix);
-		 * 
-		 * IMatrix k2 = this.getL(this.getGlobalCartesianNodalCoordsMatrix());
-		 * k2.scale(this.getMax(matrixT) / 1000);
-		 * 
-		 * matrixT.add(k2); return matrixT;
-		 */
 		
 		int nNodes = this.getIncidence().size();
 		int numberOfDegreesOfFreedom = 5 * nNodes;
@@ -124,11 +118,10 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 						globalStiffnessMatrix);
 				kf.copySubMatrix(3 * i, 3 * j, 3, 3, 5 * i + 2, 5 * j + 2,
 						globalStiffnessMatrix);
-				//globalStiffnessMatrix.setElement(6 * i + 5, 6 * j + 5, 19314.0);
 			}
 		}
 
-		IMatrix matrixT = this.getTransformationMatrix(null, this
+		IMatrix matrixT = this.getTransformationMatrix(this
 				.getGlobalCartesianNodalCoordsMatrix());
 		globalStiffnessMatrix.mul(matrixT);
 		matrixT.transpose();
@@ -136,8 +129,13 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 
 		return matrixT;
 	}
-
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+	
+	/**
+	 * Gets the transformation matrix of this element.
+	 * @param cN the matrix containing the global axis coordinates of the nodes of this element.
+	 * @return Returns the transformation matrix of this element.
+	 */
+	public IMatrix getTransformationMatrix(IMatrix cN) {
 		int i = 0;
 		int j = 1;
 		int m = cN.getNumRow() - 1;
@@ -151,7 +149,7 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		double ym = cN.getElement(m, 1);
 		double zm = cN.getElement(m, 2);
 
-		// Calculo dos cossenos de x local
+		// Calculates the direction cosines of the x local axis 
 		double xij = xj - xi;
 		double yij = yj - yi;
 		double zij = zj - zi;
@@ -160,7 +158,7 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		double lxy = yij / lij;
 		double lxz = zij / lij;
 
-		// calculo dos cossenos de z local
+		// Calculates the direction cosines of the z local axis
 		double xim = xm - xi;
 		double yim = ym - yi;
 		double zim = zm - zi;
@@ -172,7 +170,7 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		lzy = lzy / dz;
 		lzz = lzz / dz;
 
-		// calculo dos cossenos de y local
+		// Calculates the direction cosines of the y local axis
 		double lyx = lzy * lxz - lxy * lzz;
 		double lyy = lxx * lzz - lzx * lxz;
 		double lyz = lzx * lxy - lzy * lxx;
@@ -194,9 +192,6 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		l.setElement(4, 3, lxx);
 		l.setElement(4, 4, lxy);
 		l.setElement(4, 5, lxz);
-		//l.setElement(5, 3, lzx);
-		//l.setElement(5, 4, lzy);
-		//l.setElement(5, 5, lzz);
 
 		int nNos = cN.getNumRow();
 		IMatrix transf = new IMatrix(nNos * 5, nNos * 6);
@@ -208,98 +203,46 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		return (transf);
 	}
 
-	private double getMax(IMatrix k) {
-		double maxK = 0.0;
-		for (int i = 0; i < k.getNumRow(); i++) {
-			if (k.getElement(i, i) > maxK) {
-				maxK = k.getElement(i, i);
-			}
-		}
-		return maxK;
-	}
-
-	private IMatrix getL(IMatrix cN) {
-		int i = 0;
-		int j = 1;
-		int m = cN.getNumRow() - 1;
-		double xi = cN.getElement(i, 0);
-		double yi = cN.getElement(i, 1);
-		double zi = cN.getElement(i, 2);
-		double xj = cN.getElement(j, 0);
-		double yj = cN.getElement(j, 1);
-		double zj = cN.getElement(j, 2);
-		double xm = cN.getElement(m, 0);
-		double ym = cN.getElement(m, 1);
-		double zm = cN.getElement(m, 2);
-
-		// Calculo dos cossenos de x local
-		double xij = xj - xi;
-		double yij = yj - yi;
-		double zij = zj - zi;
-
-		// calculo dos cossenos de z local
-		double xim = xm - xi;
-		double yim = ym - yi;
-		double zim = zm - zi;
-		double lzx = yij * zim - zij * yim;
-		double lzy = xim * zij - zim * xij;
-		double lzz = xij * yim - yij * xim;
-		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
-		lzx = lzx / dz;
-		lzy = lzy / dz;
-		lzz = lzz / dz;
-
-		IMatrix l = new IMatrix(6, 6);
-		l.setZero();
-		l.setElement(3, 3, lzx * lzx);
-		l.setElement(3, 4, lzx * lzy);
-		l.setElement(3, 5, lzx * lzz);
-		l.setElement(4, 3, lzy * lzx);
-		l.setElement(4, 4, lzy * lzy);
-		l.setElement(4, 5, lzy * lzz);
-		l.setElement(5, 3, lzz * lzx);
-		l.setElement(5, 4, lzz * lzy);
-		l.setElement(5, 5, lzz * lzz);
-
-		double ficStiff = 1.0;
-		l.scale(ficStiff);
-
-		int nNos = cN.getNumRow();
-		IMatrix transf = new IMatrix(nNos * 6, nNos * 6);
-		transf.setZero();
-		// Inserting the l matrix at the node positions
-		for (int k = 0; k < nNos; k++) {
-			for (int n = 0; n < nNos; n++) {
-				l.copySubMatrix(0, 0, 6, 6, 6 * n, 6 * k, transf);
-			}
-		}
-		return (transf);
-	}
-
+	/**
+	 * Gets the bending problem driver of this element.
+	 * @return Returns bending problem driver of this element.
+	 */
 	public ProblemDriver getBendingProblemDriver() {
 		return bendingProblemDriver;
 	}
 
+	/**
+	 * Sets the bending problem driver of this element.
+	 * @param bendingProblemDriver The bending problem driver to set.
+	 */
 	public void setBendingProblemDriver(ProblemDriver bendingProblemDriver) {
 		this.bendingProblemDriver = bendingProblemDriver;
 	}
 
 	/**
-	 * Returns the cartesian nodal coordinates matrix of this Element.
-	 * 
-	 * @return The cartesian nodal coordinates matrix.
+	 * Returns the local cartesian nodal coordinates matrix of this Element.
+	 * @return The local cartesian nodal coordinates matrix.
 	 */
 	public IMatrix getLocalCartesianNodalCoordsMatrix() {
 
-		IMatrix cl = this.getLocalCoords(this
-				.getGlobalCartesianNodalCoordsMatrix());
-		return (cl);
+		IMatrix c = this.getGlobalCartesianNodalCoordsMatrix();
+		int nNos = c.getNumRow();
+		IMatrix r = this.getRotationMatrix(c);
+		IMatrix localCoords = new IMatrix(nNos, 2);
+		for (int i = 0; i < nNos; i++) {
+			IVector gc = new IVector(3);
+			c.getRow(i, gc);
+			IVector lc = new IVector(3);
+			lc.mul(r, gc);
+			localCoords.setElement(i, 0, lc.getElement(0));
+			localCoords.setElement(i, 1, lc.getElement(1));
+		}
+		return localCoords;
 	}
 
 	/**
-	 * Returns the cartesian nodal coordinates matrix of this Element.
-	 * 
-	 * @return The cartesian nodal coordinates matrix.
+	 * Returns the global cartesian nodal coordinates matrix of this Element.
+	 * @return The global cartesian nodal coordinates matrix.
 	 */
 	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
 		IMatrix cN = new IMatrix(this.getIncidence().size(), 3);
@@ -316,7 +259,11 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		return (cN);
 	}
 
-	/** {@inheritDoc} */
+	/**
+	 * Returns the rotation matrix for a frame in the space.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
+	 */
 	private IMatrix getRotationMatrix(IMatrix cN) {
 		int i = 0;
 		int j = 1;
@@ -331,7 +278,7 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		double ym = cN.getElement(m, 1);
 		double zm = cN.getElement(m, 2);
 
-		// Calculo dos cossenos de x local
+		// Calculates the direction cosines of the x local axis 
 		double xij = xj - xi;
 		double yij = yj - yi;
 		double zij = zj - zi;
@@ -340,7 +287,7 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		double lxy = yij / lij;
 		double lxz = zij / lij;
 
-		// calculo dos cossenos de z local
+		// Calculates the direction cosines of the z local axis 
 		double xim = xm - xi;
 		double yim = ym - yi;
 		double zim = zm - zi;
@@ -352,7 +299,7 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		lzy = lzy / dz;
 		lzz = lzz / dz;
 
-		// calculo dos cossenos de y local
+		// Calculates the direction cosines of the y local axis 
 		double lyx = lzy * lxz - lxy * lzz;
 		double lyy = lxx * lzz - lzx * lxz;
 		double lyz = lzx * lxy - lzy * lxx;
@@ -370,29 +317,5 @@ public class QuadrilateralFlatShell extends Quadrilateral {
 		l.setElement(2, 2, lzz);
 
 		return l;
-	}
-
-	/**
-	 * Returns a A matrix with the local coordinates.
-	 * 
-	 * @param r
-	 *            The rotation matrix
-	 * @param c
-	 *            The global coordinates matrix
-	 * @return A matrix with the local coordinates
-	 */
-	private IMatrix getLocalCoords(IMatrix c) {
-		int nNos = c.getNumRow();
-		IMatrix r = this.getRotationMatrix(c);
-		IMatrix localCoords = new IMatrix(nNos, 2);
-		for (int i = 0; i < nNos; i++) {
-			IVector gc = new IVector(3);
-			c.getRow(i, gc);
-			IVector lc = new IVector(3);
-			lc.mul(r, gc);
-			localCoords.setElement(i, 0, lc.getElement(0));
-			localCoords.setElement(i, 1, lc.getElement(1));
-		}
-		return localCoords;
-	}
+	} 
 }
