@@ -51,7 +51,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -61,7 +60,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * A dialog to rotate an object.
  * @author Vilela, Carlos Henrique Belem
- * @since 06 mar 2009
+ * @since 09 mar 2009
  */
 public class RotateObjectDialog extends JDialog implements ActionListener {
 

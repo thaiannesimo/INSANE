@@ -51,7 +51,7 @@ public class ScaleObjectNoneSelectedCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		JOptionPane.showMessageDialog(intFrame, "Select some objects.", "Info", 1);
+		JOptionPane.showMessageDialog(intFrame, "Select some edges/faces.", "Info", 1);
 	}
 	
 	/** The undo method. */

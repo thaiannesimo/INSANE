@@ -915,7 +915,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemOffset.removeListeners();
 			itemOffset.setCommand(cmdOffset);
 			itemOffset.addActionListener(this);
-			itemOffset.setEnabled(false);
 
 			menuModify.addSeparator();
 
@@ -957,7 +956,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemScale.removeListeners();
 			itemScale.setCommand(cmdScale);
 			itemScale.addActionListener(this);
-			itemScale.setEnabled(false);
 
 			menuModify.add(itemMirror);
 			itemMirror.removeListeners();
@@ -1944,7 +1942,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnParalela.removeListeners();
 			btnParalela.setCommand(cmdOffset);
 			btnParalela.addActionListener(this);
-			btnParalela.setEnabled(false);
 
 			modifyToolBar.add(btnMoveObj);
 			setDimensionButtons(btnMoveObj);
@@ -1981,8 +1978,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnScale.removeListeners();
 			btnScale.setCommand(cmdScale);
 			btnScale.addActionListener(this);
-			btnScale.setEnabled(false);
-
+			
 			modifyToolBar.add(btnDivide);
 			setDimensionButtons(btnDivide);
 			btnDivide.removeListeners();

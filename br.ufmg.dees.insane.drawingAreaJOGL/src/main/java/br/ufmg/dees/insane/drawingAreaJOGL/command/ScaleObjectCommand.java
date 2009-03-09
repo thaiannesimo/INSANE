@@ -63,7 +63,7 @@ public class ScaleObjectCommand implements Command {
 		
 		da.removeAllCommands();
 
-		if (v && e && f) {
+		if ((v && e && f) || (!v && e && f)) {
 			new ScaleObjectNoneSelectedCommand(intFrame).execute();
 		} else {
 			new ScaleObjectSelectedCommand(intFrame).execute();

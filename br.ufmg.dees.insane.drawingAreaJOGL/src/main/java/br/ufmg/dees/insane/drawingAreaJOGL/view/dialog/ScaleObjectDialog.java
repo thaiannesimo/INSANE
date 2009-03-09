@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.view.dialog;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
-import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -42,7 +41,6 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
@@ -52,49 +50,44 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.Arc;
-import br.ufmg.dees.insane.util.geometry.Circle;
-import br.ufmg.dees.insane.util.geometry.CubicCurve;
-import br.ufmg.dees.insane.util.geometry.Curve;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * A dialog to mirror an object.
+ * A dialog to scale an object.
  * @author Vilela, Carlos Henrique Belem
- * @since 06 mar 2009
+ * @since 09 mar 2009
  */
 public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
-	private JLabel labelPosition;
+	private JLabel labelSx;
+	private JLabel labelSy;
+	private JLabel labelSz;
+	private JLabel labelX;
+	private JLabel labelY;
+	private JLabel labelZ;
 
 	// fields
-	private DecimalField fieldPosition;
+	private DecimalField fieldSx;
+	private DecimalField fieldSy;
+	private DecimalField fieldSz;
+	private DecimalField fieldX;
+	private DecimalField fieldY;
+	private DecimalField fieldZ;
 
 	// buttons
 	private JButton buttonOk;
 	private JButton buttonCancel;
 
-	// radio buttons
-	private JRadioButton radioButtonXY;
-	private JRadioButton radioButtonXZ;
-	private JRadioButton radioButtonYZ;
-
 	// check boxes
-	private JCheckBox checkBoxDelete;
+	private JCheckBox checkBoxUniformScale;
 
 	// panels
-	private JPanel panelPlane;
-	private JPanel panelDetails;
+	private JPanel panelScaleFactor;
+	private JPanel panelBasePoint;
 
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
@@ -106,9 +99,13 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
-
-	private int plane = 3; // (1)XY / (2)XZ / (3)YZ
-	private double position;
+	
+	private double Sx = 1.0;
+	private double Sy = 1.0;
+	private double Sz = 1.0;
+	private double X = 0.0;
+	private double Y = 0.0;
+	private double Z = 0.0;
 
 // *****************************************************************************************************************************************
 
@@ -126,7 +123,6 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		// this.state = (GeoJOGLViewState) ((IViewJOGL)
 		// this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
-		JOptionPane.showMessageDialog(intFrame, "This method (still) doesn't work for edges and faces.\n\n(this will be fixed soon)", "Sorry!", 2);
 		initComponents();
 	}
 
@@ -146,7 +142,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Mirror Objects");
+		this.setTitle("Scale Objects");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -155,16 +151,23 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 // *****************************************************************************************************************************************
 
 		// initializing all the variables
-		labelPosition = new JLabel();
-		fieldPosition = new DecimalField();
+		labelSx = new JLabel();
+		labelSy = new JLabel();
+		labelSz = new JLabel();
+		labelX = new JLabel();
+		labelY = new JLabel();
+		labelZ = new JLabel();
+		fieldSx = new DecimalField();
+		fieldSy = new DecimalField();
+		fieldSz = new DecimalField();
+		fieldX = new DecimalField();
+		fieldY = new DecimalField();
+		fieldZ = new DecimalField();
 		buttonOk = new JButton();
 		buttonCancel = new JButton();
-		radioButtonXY = new JRadioButton();
-		radioButtonXZ = new JRadioButton();
-		radioButtonYZ = new JRadioButton();
-		checkBoxDelete = new JCheckBox();
-		panelPlane = new JPanel();
-		panelDetails = new JPanel();
+		checkBoxUniformScale = new JCheckBox();
+		panelScaleFactor = new JPanel();
+		panelBasePoint = new JPanel();
 
 		verticesList = controller.getSelectedVerticesList();
 		edgesList = controller.getSelectedEdgesList();
@@ -172,100 +175,124 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 // *****************************************************************************************************************************************
 
-		// panel plane
-		panelPlane.setLayout(null);
-		panelPlane.setBorder(BorderFactory.createTitledBorder(null, "Plane of the mirror", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelPlane.setBounds(5, 5, 230, 50);
-		getContentPane().add(panelPlane);
+		// panel scale factor
+		panelScaleFactor.setLayout(null);
+		panelScaleFactor.setBorder(BorderFactory.createTitledBorder(null, "Scale factor", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelScaleFactor.setBounds(5, 5, 230, 80);
+		getContentPane().add(panelScaleFactor);
+		
+		// check box uniform scale
+		checkBoxUniformScale.setText("Uniform scale");
+		checkBoxUniformScale.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelScaleFactor.add(checkBoxUniformScale);
+		checkBoxUniformScale.setBounds(10, 15, 180, 25);
+		checkBoxUniformScale.addActionListener(new ActionListener() {
 
-		// radio button XY
-		radioButtonXY.setText("XY");
-		radioButtonXY.setFont(new Font("Arial", Font.PLAIN, 11));
-		radioButtonXY.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		radioButtonXY.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent e) {
-				if (radioButtonXY.isSelected()) {
-					radioButtonXZ.setSelected(false);
-					radioButtonYZ.setSelected(false);
-					labelPosition.setText("Position of the mirror at axis Z =");
-					labelPosition.repaint();
-					panelDetails.repaint();
-					plane = 1;
+			public void actionPerformed(ActionEvent event) {
+			
+				if (checkBoxUniformScale.isSelected()) {
+					labelSy.setEnabled(false);
+					fieldSy.setEnabled(false);
+					fieldSy.setText(fieldSx.getText());
+					fieldSy.repaint();
+					labelSz.setEnabled(false);
+					fieldSz.setEnabled(false);
+					fieldSz.setText(fieldSx.getText());
+					fieldSz.repaint();
+					panelScaleFactor.repaint();
+				} else {
+					labelSy.setEnabled(true);
+					fieldSy.setEnabled(true);
+					fieldSy.setText(Sy + "");
+					fieldSy.repaint();
+					labelSz.setEnabled(true);
+					fieldSz.setEnabled(true);
+					fieldSz.setText(Sz + "");
+					fieldSz.repaint();
+					panelScaleFactor.repaint();
 				}
 			}
 		});
-		radioButtonXY.setMargin(new Insets(0, 0, 0, 0));
-		panelPlane.add(radioButtonXY);
-		radioButtonXY.setBounds(30, 20, 60, 20);
+		
+				// label Sx
+		labelSx.setText("Sx =");
+		labelSx.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelScaleFactor.add(labelSx);
+		labelSx.setBounds(10, 45, 40, 25);
 
-		// radio button XZ
-		radioButtonXZ.setText("XZ");
-		radioButtonXZ.setFont(new Font("Arial", Font.PLAIN, 11));
-		radioButtonXZ.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		radioButtonXZ.addActionListener(new ActionListener() {
+		// field Sx
+		fieldSx.setText("1.0");
+		fieldSx.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelScaleFactor.add(fieldSx);
+		fieldSx.setBounds(40, 45, 30, 25);
+		
+		// label Sy
+		labelSy.setText("Sy =");
+		labelSy.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelScaleFactor.add(labelSy);
+		labelSy.setBounds(80, 45, 40, 25);
 
-			public void actionPerformed(ActionEvent e) {
-				if (radioButtonXZ.isSelected()) {
-					radioButtonXY.setSelected(false);
-					radioButtonYZ.setSelected(false);
-					labelPosition.setText("Position of the mirror at axis Y =");
-					labelPosition.repaint();
-					panelDetails.repaint();
-					plane = 2;
-				}
-			}
-		});
-		radioButtonXZ.setMargin(new Insets(0, 0, 0, 0));
-		panelPlane.add(radioButtonXZ);
-		radioButtonXZ.setBounds(100, 20, 60, 20);
+		// field Sy
+		fieldSy.setText("1.0");
+		fieldSy.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelScaleFactor.add(fieldSy);
+		fieldSy.setBounds(110, 45, 30, 25);
+		
+		// label Sz
+		labelSz.setText("Sz =");
+		labelSz.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelScaleFactor.add(labelSz);
+		labelSz.setBounds(150, 45, 40, 25);
 
-		// radio button YZ
-		radioButtonYZ.setText("YZ");
-		radioButtonYZ.setFont(new Font("Arial", Font.PLAIN, 11));
-		radioButtonYZ.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		radioButtonYZ.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent e) {
-				if (radioButtonYZ.isSelected()) {
-					radioButtonXZ.setSelected(false);
-					radioButtonXY.setSelected(false);
-					labelPosition.setText("Position of the mirror at axis X =");
-					labelPosition.repaint();
-					panelDetails.repaint();
-					plane = 3;
-				}
-			}
-		});
-		radioButtonYZ.setMargin(new Insets(0, 0, 0, 0));
-		panelPlane.add(radioButtonYZ);
-		radioButtonYZ.setBounds(160, 20, 60, 20);
-
+		// field Sz
+		fieldSz.setText("1.0");
+		fieldSz.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelScaleFactor.add(fieldSz);
+		fieldSz.setBounds(180, 45, 30, 25);
+		
 // *****************************************************************************************************************************************
 
-		// panel details
-		panelDetails.setLayout(null);
-		panelDetails.setBorder(BorderFactory.createTitledBorder(null, "Details", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelDetails.setBounds(5, 60, 230, 80);
-		getContentPane().add(panelDetails);
+		// panel base point
+		panelBasePoint.setLayout(null);
+		panelBasePoint.setBorder(BorderFactory.createTitledBorder(null, "Base point", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelBasePoint.setBounds(5, 90, 230, 50);
+		getContentPane().add(panelBasePoint);
 
-		// label position
-		labelPosition.setText("Position of the mirror at axis X =");
-		labelPosition.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelDetails.add(labelPosition);
-		labelPosition.setBounds(10, 15, 160, 25);
+		// label X
+		labelX.setText("X =");
+		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelBasePoint.add(labelX);
+		labelX.setBounds(10, 15, 40, 25);
 
-		// field vertex 1 ID
-		fieldPosition.setText("0.0");
-		fieldPosition.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelDetails.add(fieldPosition);
-		fieldPosition.setBounds(175, 15, 30, 25);
+		// field X
+		fieldX.setText("0.0");
+		fieldX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelBasePoint.add(fieldX);
+		fieldX.setBounds(40, 15, 30, 25);
+		
+		// label Y
+		labelY.setText("Y =");
+		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelBasePoint.add(labelY);
+		labelY.setBounds(80, 15, 40, 25);
 
-		// check box delete
-		checkBoxDelete.setText("Delete the original objects.");
-		checkBoxDelete.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelDetails.add(checkBoxDelete);
-		checkBoxDelete.setBounds(10, 50, 180, 25);
+		// field Y
+		fieldY.setText("0.0");
+		fieldY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelBasePoint.add(fieldY);
+		fieldY.setBounds(110, 15, 30, 25);
+		
+		// label Z
+		labelZ.setText("Z =");
+		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelBasePoint.add(labelZ);
+		labelZ.setBounds(150, 15, 40, 25);
+
+		// field Z
+		fieldZ.setText("0.0");
+		fieldZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelBasePoint.add(fieldZ);
+		fieldZ.setBounds(180, 15, 30, 25);
 
 // *****************************************************************************************************************************************
 
@@ -279,17 +306,12 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 
-				position = Double.parseDouble(fieldPosition.getText().trim());
-
-				for (int i = 0; i < facesList.size(); i++) {
-					mirrorFace(facesList.get(i));
-				}
-				for (int i = 0; i < edgesList.size(); i++) {
-					mirrorEdge(edgesList.get(i));
-				}
-				for (int i = 0; i < verticesList.size(); i++) {
-					mirrorVertex(verticesList.get(i));
-				}
+				Sx = Double.parseDouble(fieldSx.getText().trim());
+				Sy = Double.parseDouble(fieldSy.getText().trim());
+				Sz = Double.parseDouble(fieldSz.getText().trim());
+				X = Double.parseDouble(fieldX.getText().trim());
+				Y = Double.parseDouble(fieldY.getText().trim());
+				Z = Double.parseDouble(fieldZ.getText().trim());
 				
 				da.repaint();
 				controller.deSelectAll();
@@ -297,6 +319,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 			}
 		});
+		buttonOk.setEnabled(false);
 
 		// close button
 		buttonCancel = new JButton();
@@ -311,15 +334,9 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 			}
 		});
 
-// *****************************************************************************************************************************************
-
-		// initial selection
-		radioButtonXY.setSelected(false);
-		radioButtonXZ.setSelected(false);
-		radioButtonYZ.setSelected(true);
-		checkBoxDelete.setSelected(false);
-
 	} // end of initComponents
+
+// *****************************************************************************************************************************************
 
 	/**
 	 * The method disposes this dialog.
@@ -334,151 +351,4 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 	}
 
-	/**
-	 * This command is to mirror the selected vertex.
-	 */
-	private void mirrorVertex(Vertex v) {
-		String id = v.getId();
-		IPoint3d p = v.getCoords();
-		
-		double x = v.getCoords().getX();
-		double y = v.getCoords().getY();
-		double z = v.getCoords().getZ();
-		
-		switch (plane) {
-			case (1) : // plane: XY
-				{ double deltaZ = position - p.getZ(); z = p.getZ() + 2 * deltaZ; break; }
-			case (2) : // plane XZ
-				{ double deltaY = position - p.getY(); y = p.getY() + 2 * deltaY; break; }
-			case (3) : // plane YZ
-				{ double deltaX = position - p.getX(); x = p.getX() + 2 * deltaX; break; }
-		}
-			
-		IPoint3d coords = new IPoint3d(x, y, z);
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		opMV.addVertex(coords);
-		
-		if (checkBoxDelete.isSelected() & dataStructure.getEdges(v).isEmpty()) {
-			EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-			opKV.removeVertex(dataStructure.getPlanarSubdivision(), id);
-			dataStructure.getVertex(coords).setId(id);
-		}
-	}
-	
-	/**
-	 * This command is to mirror the selected edge.
-	 */
-	private void mirrorEdge(Edge e) {
-		String id = e.getId();
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-		EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-		
-		// mirror the start vertex
-		String idVStart = e.getVStart().getId();
-		this.mirrorVertex(e.getVStart());
-		this.verticesList.remove((Vertex) e.getVStart());
-		Vertex vStart = dataStructure.getVerticesList().getLast();
-		
-		// mirror the end vertex
-		String idVEnd = e.getVEnd().getId();
-		this.mirrorVertex(e.getVEnd());
-		this.verticesList.remove((Vertex) e.getVEnd());
-		Vertex vEnd = dataStructure.getVerticesList().getLast();
-		
-		// get the shape curve of the edge
-		Curve curve = e.getShapeCurve();
-		Edge edge = null;
-		
-		if (curve == null) {
-			// mirror the edge
-			opME.addEdge(vStart, vEnd);
-			edge = dataStructure.getEdgesList().getLast();
-		} else if (curve instanceof Circle) {
-			Circle circle = (Circle) curve;
-			
-			// mirror the center of the circle
-			Vertex center = dataStructure.getVertex(circle.getCenter());
-			this.mirrorVertex(center);
-			Vertex vC = dataStructure.getVerticesList().getLast();
-			vC.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) center);
-			
-			// mirror the edge
-			Circle circleNew = new Circle(vC.getCoords(), vStart.getCoords());
-			opME.addEdge(vStart, vEnd, circleNew);
-			edge = dataStructure.getEdgesList().getLast();
-		} else if (curve instanceof Arc) {
-			Arc arc = (Arc) curve;
-			
-			// mirror the center of the arc
-			Vertex center = dataStructure.getVertex(arc.getCenter());
-			this.mirrorVertex(center);
-			Vertex vC = dataStructure.getVerticesList().getLast();
-			vC.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) center);
-			
-			// mirror the edge
-			Vertex v3 = new Vertex("", new IPoint3d(vStart.getCoords().getX() + 10, vStart.getCoords().getY(), vStart.getCoords().getZ()));
-			Arc arcNew = new Arc(vC.getCoords(), vStart.getCoords(), vEnd.getCoords(), v3.getCoords());
-			opME.addEdge(vStart, vEnd, arcNew);
-			edge = dataStructure.getEdgesList().getLast();
-		} else if (curve instanceof QuadraticCurve) {
-			QuadraticCurve quad = (QuadraticCurve) curve;
-			
-			// mirror the control point of the quadratic curve
-			Vertex control = dataStructure.getVertex(quad.getControlPoint());
-			this.mirrorVertex(control);
-			Vertex vC = dataStructure.getVerticesList().getLast();
-			vC.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) control);
-			
-			// mirror the edge
-			QuadraticCurve quadNew = new QuadraticCurve(vStart.getCoords(), vC.getCoords(), vEnd.getCoords());
-			opME.addEdge(vStart, vEnd, quadNew);
-			edge = dataStructure.getEdgesList().getLast();
-		} else if (curve instanceof CubicCurve) {
-			CubicCurve cubic = (CubicCurve) curve;
-			
-			// mirror the control point 1 of the cubic curve
-			Vertex control1 = dataStructure.getVertex(cubic.getControlPoint1());
-			this.mirrorVertex(control1);
-			Vertex vC = dataStructure.getVerticesList().getLast();
-			vC.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) control1);
-			
-			// mirror the control point 2 of the cubic curve
-			Vertex control2 = dataStructure.getVertex(cubic.getControlPoint2());
-			this.mirrorVertex(control2);
-			Vertex vC2 = dataStructure.getVerticesList().getLast();
-			vC2.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) control2);
-			
-			// mirror the edge
-			CubicCurve cubicNew = new CubicCurve(vStart.getCoords(), vC.getCoords(), vC2.getCoords(), vEnd.getCoords());
-			opME.addEdge(vStart, vEnd, cubicNew);
-			edge = dataStructure.getEdgesList().getLast();
-		}
-		
-		if (checkBoxDelete.isSelected()) {
-			// delete the edge
-			opKE.removeEdge(dataStructure.getPlanarSubdivision(), id);
-			edge.setId(id);
-			
-			// delete the start and end vertices of the edge
-			opKV.removeVertex(dataStructure.getPlanarSubdivision(), e.getVStart().getId());
-			vStart.setId(idVStart);
-			opKV.removeVertex(dataStructure.getPlanarSubdivision(), e.getVEnd().getId());
-			vEnd.setId(idVEnd);
-		}
-		
-	}
-	
-	/**
-	 * This command is to mirror the selected face.
-	 */
-	private void mirrorFace(Face f) {
-		
-	}
-	
 } // end
