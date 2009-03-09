@@ -2440,6 +2440,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new QuadrilateralFlatShell();
 							elm.setShape(model.getShape("Q4"));
 							((QuadrilateralFlatShell) elm).setBendingShapeFunction(new RMCIQ4());
+							((QuadrilateralFlatShell) elm).setBendingProblemDriver(new RMThinPlateSubstituteShearStrain());
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
 							if (model.getShape("T3") == null) {
