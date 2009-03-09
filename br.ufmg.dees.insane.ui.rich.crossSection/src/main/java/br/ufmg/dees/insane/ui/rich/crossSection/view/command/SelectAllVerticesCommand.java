@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;

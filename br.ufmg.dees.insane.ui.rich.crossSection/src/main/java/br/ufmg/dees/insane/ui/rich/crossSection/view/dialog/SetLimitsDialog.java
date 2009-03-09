@@ -32,8 +32,6 @@ import java.awt.TextField;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.geom.GeneralPath;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -45,14 +43,8 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**This is the dialog box for the DiscretizeCrossSectionCommand. 
  * @author Débora Cordeiro
@@ -199,6 +191,20 @@ public class SetLimitsDialog extends JDialog {
 	 */
 	private void close() {
 		this.dispose();
+	}
+
+	/**
+	 * @return the state
+	 */
+	public CrossSectionViewState getState() {
+		return state;
+	}
+
+	/**
+	 * @param state the state to set
+	 */
+	public void setState(CrossSectionViewState state) {
+		this.state = state;
 	}
 
 }

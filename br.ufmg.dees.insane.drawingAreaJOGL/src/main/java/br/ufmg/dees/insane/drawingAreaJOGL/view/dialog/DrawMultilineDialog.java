@@ -91,7 +91,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 
 	private IPoint3d coords;
 	private IPoint3d coordsFirst;
@@ -109,8 +108,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+
 		initComponents();
 	}
 

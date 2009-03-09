@@ -31,10 +31,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CrossSectionPropertiesDialog;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DiscretizeCrossSectionDialog;
 
 /**
  * This command calculates the cross section's properties.
@@ -46,13 +43,14 @@ public class CrossSectionPropertiesCommand implements Command {
 	private InternalInterfaceCrossSection parent;
 	
 	/**
-	 * @param parent
+	 * @param parent the {@link InternalInterfaceCrossSection}
 	 */
 	public CrossSectionPropertiesCommand(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void execute() {
 					
 		int size = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().size();
@@ -62,12 +60,7 @@ public class CrossSectionPropertiesCommand implements Command {
 			CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog(parent, false);
 			dlg.setVisible(true);
 		}
-		
-		
-//		CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection(); 
-//		if (model instanceof GenericPolygonCrossSectionGeometricModel) {
-//			System.out.println("GenericPolygonCrossSectionGeometricModel");
-//		}
+
 	}
 
 	/**

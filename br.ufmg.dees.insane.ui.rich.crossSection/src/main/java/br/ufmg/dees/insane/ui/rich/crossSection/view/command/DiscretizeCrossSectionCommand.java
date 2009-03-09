@@ -26,11 +26,12 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import java.lang.reflect.Constructor;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DivideEdgesDialog;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DiscretizeCrossSectionDialog;

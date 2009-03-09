@@ -34,11 +34,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-/**
- * @author Débora Cordeiro
+/** The model of a circular Cross Section.
+ * @author Debora Cordeiro
  */
 public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel {
-    
+     
 	private IPoint3d p;
 	private double r;
 		
@@ -65,19 +65,6 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	 * This method creates the Circle's {@link HalfEdgeDataStructure}.
 	 */
 	public void computePoints() {
-		
-//		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
-//		
-//			double x = r * Math.cos(a) + p.getX();
-//			double y = r * Math.sin(a) + p.getY();
-//			
-//			IPoint3d point = new IPoint3d();
-//			
-//			point.setX(x);
-//			point.setY(y);
-//			point.setZ(0.0);
-//			this.getAuxPointsList().add(point);	
-//		}
 		
 		EulerOperatorMV opMV = new EulerOperatorMV(this.getDataStructure());
 		IPoint3d start = new IPoint3d(p.getX() - r, p.getY(), p.getZ());
@@ -122,7 +109,8 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	public void setR(double r) {
 		this.r = r;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public PrescribedDegeneration calculateProperties() {
 		

@@ -48,7 +48,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"INSANECrossSectionTitle", "INSANE Cross Section "},
 		{"INSANEDiscreteCrossSectionTitle", "INSANE Discrete Cross Section "},
 		//Interface Buttons
-
+					
 		//Menus
 		//Menu Draw
 		{"menuDraw", "Draw"},
@@ -69,8 +69,10 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"textBtnCubicCurveM", "Draw cubic curve"},
 		{"textBtnArcM", "Draw arc"},
 		{"textBtnMakeCrossSectionM", "Make Face"},
-		
-		
+		{"makeHole", "Make Hole"},
+		{"makeCircularHole", "Make Circular Hole"},
+		{"makeRectangularHole", "Make Rectangular Hole"},
+		{"removeHole", "Remove Hole"},
 		
 		//Menu Cross Section
 		{"menuCrossSection", "CrossSection"},

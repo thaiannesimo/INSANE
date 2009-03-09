@@ -40,7 +40,6 @@ import java.util.ResourceBundle;
 import javax.swing.AbstractListModel;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JColorChooser;
 import javax.swing.JDialog;
 import javax.swing.JList;
@@ -58,7 +57,6 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 
@@ -97,11 +95,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private JButton okButton;
 	private JButton calcelButton;
 	private JButton btnColorBody;
-	
-	// check box
-	private JCheckBox showLabelsCheckBox;
-	
-	
+				
 	private InternalInterfaceDiscreteCrossSection intFrame;
 	private DiscreteCrossSectionViewState state;
 	private ArrayList<MaterialPoint> materialPointList;
@@ -171,17 +165,6 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
-		
-//		showLabelsCheckBox = new JCheckBox();
-//		if (showLabelsCheckBox.isSelected()) {
-//			state.getMaterialPointVisualizable().setIsOn(true);
-//		}
-//		// showLabelsCheckBox
-//		showLabelsCheckBox = new JCheckBox();
-//		showLabelsCheckBox.setText("Show all material point's labels");
-//		showLabelsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-//		getContentPane().add(showLabelsCheckBox);
-//		showLabelsCheckBox.setBounds(10, 350, 250, 25);	
 		
 		//points
 		points = new JPanel();
@@ -348,7 +331,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	
 
 	/**
-	 * The method disposes this dialog & 
+	 * The method disposes this dialog.
 	 */
 	private void close() {
 		this.dispose();
@@ -357,8 +340,11 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(null);
 		
 	}
-
-	private void copyToSelectionList(){
+	
+	/**
+	 * This method copy the points label to the selection list.
+	 */
+	private void copyToSelectionList() {
 		
 		Object[] selectedPoints = this.pointsList.getSelectedValues();
 		int size1 = selectedPoints.length;
@@ -393,6 +379,9 @@ private void copy() {
 	selectedPointsList.setModel(listModel);
 }
 
+/**
+ * This method gets the labels of the points selected by the mouse.
+ */
 private void getPickPoints() {
 	 int size = selectedFacesList.size();
 	 String[] choices = new String[size];

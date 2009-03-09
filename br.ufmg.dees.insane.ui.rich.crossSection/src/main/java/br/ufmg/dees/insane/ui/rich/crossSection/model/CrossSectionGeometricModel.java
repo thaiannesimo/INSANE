@@ -112,8 +112,11 @@ public abstract class CrossSectionGeometricModel {
 	}
 	
 	
-	
-	public ArrayList<IPoint3d> getPointsList(){
+	/**
+	 * This method gets all the cross section vertices.
+	 * @return pointsList the list
+	 */
+	public ArrayList<IPoint3d> getPointsList() {
 		
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 		
@@ -127,6 +130,11 @@ public abstract class CrossSectionGeometricModel {
 		return pointsList;
 	}
 	
+	/**
+	 * This method gets the vertices of each loop of a particular face.
+	 * @param f the face
+	 * @return map the HashMap
+	 */
 	public HashMap<Integer, ArrayList<IPoint3d>> getPointsFromLoop(Face f) {
 		
 		HashMap<Integer, ArrayList<IPoint3d>> map = new HashMap<Integer, ArrayList<IPoint3d>>();
@@ -137,11 +145,8 @@ public abstract class CrossSectionGeometricModel {
 					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
 						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
 						Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
-						//pList.add(edge.getVEnd().getCoords());	
 						pList.add(v.getCoords());
-						
-						//System.out.println("Vend: " + (k+1) + "x: " + v.getCoords().getX() + "y: " + v.getCoords().getY());
-						
+												
 						IPoint3d[] auxPoints;
 						
 						if (edge.getShapeCurve() != null) {

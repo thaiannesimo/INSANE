@@ -32,7 +32,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -47,11 +46,8 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.RectangularCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /** This is the dialog box for the DrawRectangle Command.This dialog allows the 
  * user to draw a rectangle by giving it's height and base.
@@ -199,5 +195,19 @@ public class DrawRectangleDialog extends JDialog {
 	 */
 	private void close() {
 		this.dispose();
+	}
+
+	/**
+	 * @return the state
+	 */
+	public CrossSectionViewState getState() {
+		return state;
+	}
+
+	/**
+	 * @param state the state to set
+	 */
+	public void setState(CrossSectionViewState state) {
+		this.state = state;
 	}
 }

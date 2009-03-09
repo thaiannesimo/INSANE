@@ -70,6 +70,7 @@ public class MaterialPointComposer implements Composable {
 		this.model = model;
 	}
 
+	/** {@inheritDoc} */
 	public void compose() {
 
 		pointDrawList = new ArrayList<PointDraw>();
@@ -84,27 +85,32 @@ public class MaterialPointComposer implements Composable {
 			pointDrawList.add(pD);
 		}
 	}
-
+	
+	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
+	
+	/** {@inheritDoc} */
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 		double dx = model.getDg().getMaterialPoint(0).getVolume().getDx();
@@ -137,27 +143,29 @@ public class MaterialPointComposer implements Composable {
 				
     	}
 
-	
-
-
+	/** {@inheritDoc} */
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable arg0) {
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
 		return materialPointVisualizable;
 	}
-
+	
+	/** {@inheritDoc} */
 	public boolean isOn() {
 		// TODO Auto-generated method stub
 		return false;
@@ -176,12 +184,14 @@ public class MaterialPointComposer implements Composable {
 	public void setModel(DiscreteCrossSectionModel model) {
 		this.model = model;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 		
 	}
-
+	
+	/** {@inheritDoc} */
 	public void removeAll() {
 		pointDrawList = new ArrayList<PointDraw>();
 		
@@ -201,6 +211,20 @@ public class MaterialPointComposer implements Composable {
 	 */
 	public HalfEdgeDataStructure getDataStructure() {
 		return this.model.getDiscreteDataStructure();
+	}
+
+	/**
+	 * @return the view
+	 */
+	public IViewJOGL getView() {
+		return view;
+	}
+
+	/**
+	 * @param view the view to set
+	 */
+	public void setView(IViewJOGL view) {
+		this.view = view;
 	}
 
 

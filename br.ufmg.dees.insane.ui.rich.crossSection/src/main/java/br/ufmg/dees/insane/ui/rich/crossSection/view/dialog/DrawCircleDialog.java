@@ -231,4 +231,18 @@ public class DrawCircleDialog extends JDialog {
 		private void close() {
 			this.dispose();
 		}
+
+		/**
+		 * @return the state
+		 */
+		public CrossSectionViewState getState() {
+			return state;
+		}
+
+		/**
+		 * @param state the state to set
+		 */
+		public void setState(CrossSectionViewState state) {
+			this.state = state;
+		}
 	}

@@ -386,4 +386,18 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 		this.dispose();
 	}
 
+	/**
+	 * @return the state
+	 */
+	public DiscreteCrossSectionViewState getState() {
+		return state;
+	}
+
+	/**
+	 * @param state the state to set
+	 */
+	public void setState(DiscreteCrossSectionViewState state) {
+		this.state = state;
+	}
+
 }

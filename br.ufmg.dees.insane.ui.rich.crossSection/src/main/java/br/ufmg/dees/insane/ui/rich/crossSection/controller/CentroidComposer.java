@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
@@ -59,11 +58,10 @@ public class CentroidComposer implements Composable {
 	private int control;
 	private CrossSectionGeometricModel crossSection;
 	private DiscreteCrossSectionModel discreteCrossSection;
-	private DrawingAreaJOGL 		da;
 	private IViewJOGL 			    view;
 	private ControllerJOGL	        controller;
 	private CentroidVisualizable 	visualizable;
-	private ArrayList<PointDraw> 	vertexList;
+	private ArrayList<PointDraw> 	pList;
 	private GLUT 					glut = new GLUT();
 	public static final String		CENTROID_COMPOSER	= "CENTROID_COMPOSER";
 	
@@ -77,11 +75,10 @@ public class CentroidComposer implements Composable {
 	public CentroidComposer(IViewJOGL view, CrossSectionGeometricModel crossSection) {
 		this.view = view;
 		this.visualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getCentroidVisualizable();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
 		this.controller = ((IViewJOGL) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
 		this.control = 1;
-		visualizable.setSelectable(false);
+		
 	}
 	
 	/**
@@ -92,22 +89,35 @@ public class CentroidComposer implements Composable {
 	public CentroidComposer(IViewJOGL view, DiscreteCrossSectionModel discreteCrossSection) {
 		this.view = view;
 		this.visualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getCentroidVisualizable();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
 		this.controller = ((IViewJOGL) this.view).getControllerJOGL();
 		this.discreteCrossSection = discreteCrossSection;
 		this.control = 2;
-		visualizable.setSelectable(false);
+		
 	}
 	
 	
-	// ****************************************************************************
+
 	
 	/** {@inheritDoc} */
 	public void compose() {
+		pList = new ArrayList<PointDraw>();
 		
+		if (control == 1) {
+			if (crossSection.getCentroid() != null) {
+				PointDraw pD = new PointDraw(new IPoint3d(crossSection.getCentroid().getX(), crossSection.getCentroid().getY(), crossSection.getCentroid().getZ()));
+				pList.add(pD);
+			}
+		}
+		
+		if (control == 2) {
+			if (discreteCrossSection.getCentroid() != null) {
+				PointDraw pD = new PointDraw(new IPoint3d(discreteCrossSection.getCentroid().getX(), discreteCrossSection.getCentroid().getY(), discreteCrossSection.getCentroid().getZ()));
+				pList.add(pD);
+			}
+		}
 	}
 
-	// ****************************************************************************
+
 	
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
@@ -115,7 +125,7 @@ public class CentroidComposer implements Composable {
 		return false;
 	}
 
-	// ****************************************************************************
+
 	
 	/** {@inheritDoc} */
 	public String getLabel() {
@@ -123,21 +133,21 @@ public class CentroidComposer implements Composable {
 		return CENTROID_COMPOSER;
 	}
 
-	// ****************************************************************************
+
 	
 	/** {@inheritDoc} */
 	public void select(Point p) {
 		
 	}
 
-	// ****************************************************************************
+
 	
 	/** {@inheritDoc} */
 	public void selectAll() {
 		
 	}
 
-	// ****************************************************************************
+
 	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
@@ -152,43 +162,24 @@ public class CentroidComposer implements Composable {
 		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 		
-		if (control == 1) {
-			if (crossSection.getCentroid() != null) {
-						
-					gl.glBegin(GL.GL_POINTS);
-					gl.glColor3d(18, 240, 230);
-					gl.glVertex3d(crossSection.getCentroid().getX(), crossSection.getCentroid().getY(), crossSection.getCentroid().getZ());
-					gl.glEnd();
-				    gl.glFlush();
-				    
-				    gl.glRasterPos3f((float) (crossSection.getCentroid().getX() + delta), (float) (crossSection.getCentroid().getY() + delta), (float) crossSection.getCentroid().getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(crossSection.getCentroid().getX()) + ", " + numberFormat.format(crossSection.getCentroid().getY()) + ", " + numberFormat.format(crossSection.getCentroid().getZ()) + ")");
-			}
-		}
-		
-		if (control == 2) {
-			if (discreteCrossSection.getCentroid() != null) {
-					gl.glColor3d(18, 240, 230);	
-					gl.glBegin(GL.GL_POINTS);
-					gl.glVertex3d(discreteCrossSection.getCentroid().getX(), discreteCrossSection.getCentroid().getY(), discreteCrossSection.getCentroid().getZ());
-					gl.glEnd();
-				    gl.glFlush();
-				    
-				    gl.glRasterPos3f((float) (discreteCrossSection.getCentroid().getX() + delta), (float) (discreteCrossSection.getCentroid().getY() + delta), (float) discreteCrossSection.getCentroid().getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(discreteCrossSection.getCentroid().getX()) + ", " + numberFormat.format(discreteCrossSection.getCentroid().getY()) + ", " + numberFormat.format(discreteCrossSection.getCentroid().getZ()) + ")");
-			}
+		for (int i = 0; i < pList.size(); i++) {
+			PointDraw pD = pList.get(i);
+			pD.setColor(visualizable.getColor());
+			pD.setSize(5);
+			pD.draw(gl);		
+			gl.glRasterPos3f((float) (pD.getPoint().getX() + delta), (float) (pD.getPoint().getY() + delta), (float) pD.getPoint().getZ());
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(pD.getPoint().getX()) + ", " + numberFormat.format(pD.getPoint().getY()) + ", " + numberFormat.format(pD.getPoint().getZ()) + ")");
+												
 		}
 		
 	}
 
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public boolean isOn() {
 		return true;
 	}
 
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void setIsOn(boolean arg0) {
@@ -196,23 +187,19 @@ public class CentroidComposer implements Composable {
 		
 	}
 
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
 		
 	}
-
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
 		return visualizable;
 	}
 
-	// ****************************************************************************
-	
+		
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable arg0) {
 		
@@ -220,25 +207,9 @@ public class CentroidComposer implements Composable {
 	}
 
 	
-	
-	
-
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		controller.getSelectedVerticesList().clear();
-		da.recompose();
-	}
-
-	// ****************************************************************************
-	
-	/**
-	 * Return the vertexList.
-	 * @return the vertexList
-	 */
-	public ArrayList<PointDraw> getVertexList() {
-		return vertexList;
+		
 	}
 
 	/**
@@ -254,9 +225,12 @@ public class CentroidComposer implements Composable {
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
 	}
-
+	
+	/**
+	 * Erases the draw list.
+	 */
 	public void removeAll() {
-		vertexList = new ArrayList<PointDraw>();
+		pList = new ArrayList<PointDraw>();
 		
 	}
 	
@@ -289,6 +263,20 @@ public class CentroidComposer implements Composable {
 	 */
 	public void setDiscreteCrossSectionModel(DiscreteCrossSectionModel discreteCrossSection) {
 		this.discreteCrossSection = discreteCrossSection;
+	}
+
+	/**
+	 * @return the controller
+	 */
+	public ControllerJOGL getController() {
+		return controller;
+	}
+
+	/**
+	 * @param controller the controller to set
+	 */
+	public void setController(ControllerJOGL controller) {
+		this.controller = controller;
 	}
 	
 

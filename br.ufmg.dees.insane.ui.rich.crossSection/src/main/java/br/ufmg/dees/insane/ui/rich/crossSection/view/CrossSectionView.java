@@ -42,15 +42,18 @@ import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 
 /**
- * @author Roque
- * TODO To change the template for this generated type comment go to
- * Window - Preferences - Java - Code Style - Code Templates
+ * @author Roque TODO To change the template for this generated type comment go
+ *         to Window - Preferences - Java - Code Style - Code Templates
  */
 public class CrossSectionView extends IViewJOGL {
 
-	private InternalInterfaceCrossSection parent; 
+	private InternalInterfaceCrossSection parent;
 
-	public CrossSectionView(InternalInterfaceCrossSection parent){
+	/**
+	 * The constructor of this class.
+	 * @param parent the parent
+	 */
+	public CrossSectionView(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
 		super.setViewStateJOGL(new CrossSectionViewState());
 
@@ -59,20 +62,22 @@ public class CrossSectionView extends IViewJOGL {
 		caps.setHardwareAccelerated(true);
 		caps.setPbufferFloatingPointBuffers(true);
 
-		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this,caps);
+		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
 
 		super.setDrawingAreaJOGL(canvas);
 		super.setControllerJOGL(new CrossSectionController(this));
 	}
-
-	public void setCoord(String x, String y){
+	
+	/** {@inheritDoc} */
+	public void setCoord(String x, String y) {
 		this.parent.setCoord(x, y);
 	}
-
+	
+	/** {@inheritDoc} */
 	public InternalInterfaceCrossSection getParent() {
 		return parent;
 	}
-
+		
 	public void InternalInterfaceSolution(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
 	}

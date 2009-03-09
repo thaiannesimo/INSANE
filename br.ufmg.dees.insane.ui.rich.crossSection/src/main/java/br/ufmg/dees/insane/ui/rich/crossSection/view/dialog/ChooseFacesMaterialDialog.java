@@ -56,7 +56,6 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 
 /**
@@ -324,7 +323,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	
 
 	/**
-	 * The method disposes this dialog & 
+	 * The method disposes this dialog. 
 	 */
 	private void close() {
 		this.dispose();
@@ -333,8 +332,11 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(null);
 		
 	}
-
-	private void copyToSelectionList(){
+	
+	/**
+	 * This method copy the points label to the selection list.
+	 */
+	private void copyToSelectionList() {
 		
 		Object[] selectedFaces = this.facesList.getSelectedValues();
 		int size1 = selectedFaces.length;
@@ -366,6 +368,9 @@ private void copy() {
 	selectedFList.setModel(listModel);
 }
 
+/**
+ * This method gets the labels of the points selected by the mouse.
+ */
 private void getPickPoints() {
 	 int size = selectedFacesList.size();
 	 String[] choices = new String[size];

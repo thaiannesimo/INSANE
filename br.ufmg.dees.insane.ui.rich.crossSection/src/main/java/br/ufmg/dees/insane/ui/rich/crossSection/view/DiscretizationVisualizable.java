@@ -30,6 +30,11 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
+/**
+ * The discretization visualizable.
+ * @author Debora Cordeiro
+ *
+ */
 public class DiscretizationVisualizable implements Visualizable {
 	
 	private Color colorLine = new Color(255, 255, 0);
@@ -40,87 +45,103 @@ public class DiscretizationVisualizable implements Visualizable {
 	private boolean isOn = true;
 	private boolean selectable = true;
 	
+	/** 
+	 * The constructor. 
+	 *  
+	 **/
 	public DiscretizationVisualizable() {
 
 	}
 
+	/** {@inheritDoc} */
 	public Color getColor() {
-
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	public Color getLabelColor() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	public String getLabelFontType() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public int getLabelSize() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-
+	
+	/** {@inheritDoc} */
 	public byte getLabelStyle() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-
+	
+	/** {@inheritDoc} */
 	public boolean isLabelOn() {
 		return false;
 	}
-
+	
+	/** {@inheritDoc} */
 	public boolean isOn() {
 		return isOn;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setColor(Color color) {
-		// TODO Auto-generated method stub
+		
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setDefault() {
 		// TODO Auto-generated method stub
 
 	}
+	
+	/** {@inheritDoc} */
+	public void setIsOn(boolean isOn) {
+		this.isOn = isOn;
 
-	public void setIsOn(boolean arg0) {
-		this.isOn = arg0;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setLabel(String arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelColor(Color arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelFontType(String arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelOn(boolean arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelSize(int arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelStyle(byte arg0) {
 		// TODO Auto-generated method stub
 

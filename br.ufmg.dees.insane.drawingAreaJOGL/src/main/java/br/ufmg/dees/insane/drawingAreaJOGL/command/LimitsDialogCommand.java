@@ -42,7 +42,6 @@ public class LimitsDialogCommand implements Command {
 
 	/**
 	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
 	 */
 	public LimitsDialogCommand() {
 		
@@ -78,13 +77,22 @@ public class LimitsDialogCommand implements Command {
 	}
 
 
+	/**
+	 * @return the parent
+	 */
 	public InternalInterface getParent() {
 		return parent;
 	}
 
 
+	/**
+	 * @param parent the parent to set
+	 */
 	public void setParent(InternalInterface parent) {
 		this.parent = parent;
 	}
+
+
+	
 
 }

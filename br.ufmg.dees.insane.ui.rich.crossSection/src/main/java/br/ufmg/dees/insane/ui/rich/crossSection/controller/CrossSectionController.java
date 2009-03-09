@@ -38,8 +38,6 @@ import java.util.Locale;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
-import com.sun.opengl.util.GLUT;
-
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
@@ -116,11 +114,10 @@ public class CrossSectionController extends ControllerJOGL {
 		centroidComposer = new CentroidComposer(view, model);
 		this.getComposers().add(centroidComposer);
 	}
-
-	public void setModel() {
-
-	}
 	
+	/**
+	 * Sets an empty model in every composer.
+	 */
 	public void clearCS() {
 		//Setting an empty model in all composers
 		CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
@@ -202,10 +199,7 @@ public class CrossSectionController extends ControllerJOGL {
 			double dimX = this.view.getViewStateJOGL().getLimits()[3];
 			double dimY = this.view.getViewStateJOGL().getLimits()[4];
 			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-			//double[] limits = this.view.getViewStateJOGL().getLimits();
-			//this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
 			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
-			//this.setlimits(dimX,dimY, dimZ);
 			this.view.getDrawingAreaJOGL().init(drawable);
 		}
 		
@@ -291,7 +285,6 @@ public class CrossSectionController extends ControllerJOGL {
 
 			} //end of if
 		} // end of for
-		System.out.println("maxX:" + maxX);
 		return maxX;
 	} // end of cauculeMaxX
 	
@@ -310,7 +303,6 @@ public class CrossSectionController extends ControllerJOGL {
 
 			} //end of if
 		} // end of for
-		System.out.println("maxY:" + maxY);
 		return maxY;
 	} // end of cauculeMaxY
 	
@@ -329,7 +321,7 @@ public class CrossSectionController extends ControllerJOGL {
 
 			} //end of if
 		} // end of for
-		System.out.println("minX:" + minX);
+		
 		return minX;
 	} // end of cauculeMinX
 	
@@ -348,10 +340,11 @@ public class CrossSectionController extends ControllerJOGL {
 
 			} //end of if
 		} // end of for
-		System.out.println("minY:" + minY);
+		
 		return minY;
 	} // end of cauculeMinY
-
+	
+	/** {@inheritDoc} */
 	public synchronized Rectangle2D.Double findMinMax() {
 
 		return null;
@@ -366,7 +359,7 @@ public class CrossSectionController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList getSelection() {
+	public ArrayList<Object> getSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -410,10 +403,6 @@ public class CrossSectionController extends ControllerJOGL {
 		return null;
 	}
 
-	public void select(Point2D p) {
-
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public void selectAll() {
@@ -454,7 +443,8 @@ public class CrossSectionController extends ControllerJOGL {
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
 		// TODO Auto-generated method stub

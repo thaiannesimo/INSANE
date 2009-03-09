@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.crossSection;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -40,9 +39,7 @@ import java.util.ResourceBundle;
 import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
-import javax.swing.JLabel;
 import javax.swing.JMenu;
-import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
@@ -53,7 +50,6 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
@@ -195,8 +191,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdMenu drawCBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-
-	private static CmdMenu drawPolygonMCommandM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
+	
 	private static CmdMenu drawRectangleMCommandM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
 	private static CmdMenu drawCircleMCommandM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
 
@@ -209,10 +204,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	private static CmdMenu btnMakeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 	
-	private static CmdMenu		itemMakeHole			= new CmdMenu();
-	private static CmdMenu		itemMakeHoleRet			= new CmdMenu();
-	private static CmdMenu		itemMakeHoleCir			= new CmdMenu();
-	private static CmdMenu		itemRemoveHole			= new CmdMenu();
+	private static CmdMenu itemMakeHole = new CmdMenu();
+	private static CmdMenu itemMakeHoleRec = new CmdMenu();
+	private static CmdMenu itemMakeHoleCir = new CmdMenu();
+	//private static CmdMenu itemRemoveHole = new CmdMenu();
 	
 	// Menu Selection
 	private static JMenu menuSelect = new JMenu("Select");
@@ -289,9 +284,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton xRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
 	private static CmdButton yRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
 	private static CmdButton zRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
-	private static DecimalField setAngleStepField = new DecimalField();
-	//private static DecimalField setMoveStepField = new DecimalField();
-
+	
 	// mouse Tool Bar
 	private static JToolBar mouseToolBar = new JToolBar();
 
@@ -307,15 +300,15 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
-
-	// settings tool Bar
-	private static JToolBar settingsToolBar = new JToolBar();
-
-	private static CmdButton genSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GenSettings.gif")));
-
-	private static JLabel angle = new JLabel("Angle:");
-
+	
+	// north tool bar
 	private static JToolBar northtoolBar = new JToolBar();
+	
+	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
+	private static CmdButton discretizeCrossSectionCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
+	private static CmdButton chooseFacesMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 
 	// draw tool bar
 	private static JToolBar drawToolBar = new JToolBar();
@@ -326,13 +319,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-
-	// north tool bar
-	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
-	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
-	private static CmdButton discretizeCrossSectionCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdButton chooseFacesMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 
 	// mouse draw tool bar
 	private static JToolBar mouseDrawToolBar = new JToolBar();
@@ -350,11 +336,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton btnMakeCrossSection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 	
 	private static CmdButton btnMakeRecHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
-	private static CmdButton btnMakeCircularHole = new CmdButton ("CH");
-	private static CmdButton btnMakePolygonalHole = new CmdButton ("PH");
+	private static CmdButton btnMakeCircularHole = new CmdButton("CH");
+	private static CmdButton btnMakePolygonalHole = new CmdButton("PH");
 	
 	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	
+	 
 	// Commands
 	// Command draw
 	private Command addCmdR = new DrawRectangleCommand(this);
@@ -480,7 +466,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-			
+				
 		// menu draw
 		menuDraw.removeAll();
 		
@@ -558,10 +544,32 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnArcM.setCommand(cmdDrawArc);
 		btnArcM.addActionListener(this);
 		
+		menuDraw.addSeparator();
+		
 		menuDraw.add(btnMakeCrossSectionM);
 		btnMakeCrossSectionM.removeListeners();
 		btnMakeCrossSectionM.setCommand(cmdDrawRegion);
 		btnMakeCrossSectionM.addActionListener(this);
+		
+		menuDraw.add(itemMakeHoleRec);
+		itemMakeHoleRec.removeListeners();
+		itemMakeHoleRec.setCommand(cmdMakeRecHole);
+		itemMakeHoleRec.addActionListener(this);
+		
+		menuDraw.add(itemMakeHoleCir);
+		itemMakeHoleCir.removeListeners();
+		itemMakeHoleCir.setCommand(cmdMakeCircularHole);
+		itemMakeHoleCir.addActionListener(this);
+		
+		menuDraw.add(btnMakePolygonalHole);
+		itemMakeHole.removeListeners();
+		itemMakeHole.setCommand(cmdMakeHole);
+		itemMakeHole.addActionListener(this);
+		
+		menuDraw.add(btnMakePolygonalHole);
+		btnMakePolygonalHole.removeListeners();
+		btnMakePolygonalHole.setCommand(cmdMakeHole);
+		btnMakePolygonalHole.addActionListener(this);
 		
 		//menu Selection
 		
@@ -711,51 +719,37 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		menuView.addSeparator();
 
 		menuView.add(itemRedraw);
-		itemRedraw.setToolTipText("Redraw");
-		itemRedraw.setText("Redraw");
 		itemRedraw.setCommand(redrawCmd);
 		itemRedraw.removeListeners();
 		itemRedraw.addActionListener(this);
 
 		menuView.add(itemWindow);
-		itemWindow.setToolTipText("Window");
-		itemWindow.setText("Window");
 		itemWindow.setCommand(zoomCmd);
 		itemWindow.removeListeners();
 		itemWindow.addActionListener(this);
 
 		menuView.add(itemZoomIn);
-		itemZoomIn.setToolTipText("In");
-		itemZoomIn.setText("In");
 		itemZoomIn.setCommand(addCmdZI);
 		itemZoomIn.removeListeners();
 		itemZoomIn.addActionListener(this);
 
 		menuView.add(itemZoomOut);
-		itemZoomOut.setToolTipText("Out");
-		itemZoomOut.setText("Out");
 		itemZoomOut.setCommand(addCmdZO);
 		itemZoomOut.removeListeners();
 		itemZoomOut.addActionListener(this);
 
 		menuView.add(itemAll);
-		itemAll.setToolTipText("All");
-		itemAll.setText("All");
 		//itemAll.setCommand(zoomAllCmd);
 		itemAll.removeListeners();
 		itemAll.addActionListener(this);
 		itemAll.setEnabled(false);
 		
 		menuView.add(itemExtents);
-		itemExtents.setToolTipText("Extends");
-		itemExtents.setText("Extends");
 		itemExtents.setCommand(addCmdZE);
 		itemExtents.removeListeners();
 		itemExtents.addActionListener(this);
 
 		menuView.add(itemLastZoom);
-		itemLastZoom.setToolTipText("Last");
-		itemLastZoom.setText("Last");
 		//itemLastZoom.setCommand(lastZoomCmd);
 		itemLastZoom.removeListeners();
 		itemLastZoom.addActionListener(this);
@@ -1228,27 +1222,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		perspectiveButton.removeListeners();
 		perspectiveButton.addActionListener(this);
 		perspectiveButton.setEnabled(false);
-
-		// Angle text field
-		angle.setFont(new Font("Arial", Font.PLAIN, 9));
-		viewToolBar.add(angle);
-
-		setAngleStepField.setFormat(numberFormat);
-		//setAngleStepField.setValue(((PostpViewState) this.view.getViewState()).getAngleStep());
-		setAngleStepField.setSize(30, 30);
-		setAngleStepField.setMinimumSize(new Dimension(30, 30));
-		setAngleStepField.setMaximumSize(new Dimension(30, 30));
-		setAngleStepField.setPreferredSize(new Dimension(30, 30));
-		setAngleStepField.setEditable(true);
-		setAngleStepField.setBackground(Color.WHITE);
-		setAngleStepField.setAlignmentX(0.0F);
-		setAngleStepField.setAlignmentY(0.0F);
-		setAngleStepField.setHorizontalAlignment(JTextField.CENTER);
-		viewToolBar.add(setAngleStepField);
-		setAngleStepField.setToolTipText("Angle Step");
-		setAngleStepField.removeListeners();
-		setAngleStepField.addActionListener(this);
-		setAngleStepField.setEnabled(false);
 		
 		viewToolBar.add(xRotationButton);
 		setDimensionButtons(xRotationButton);
@@ -1641,9 +1614,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			xRotationButton.setToolTipText(bundle.getString("toolTipRotationX"));
 			yRotationButton.setToolTipText(bundle.getString("toolTipRotationY"));
 			zRotationButton.setToolTipText(bundle.getString("toolTipRotationZ"));
-			angle.setText(bundle.getString("angleJLabel"));
-			setAngleStepField.setToolTipText(bundle.getString("toolTipAngleStep"));
-
+			
 			// Setting tool bar
 			// mouseToolBar.setName(bundle.getString("mouseToolBar"));
 			scaleButton.setToolTipText(bundle.getString("toolTipScale"));
@@ -1705,10 +1676,50 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		numberFormat.setMaximumFractionDigits(0);
 	}
 
-	/** Method which executes the desired action to each command. */
+	/** Method which executes the desired action to each command. 
+	 * @param evt the event
+	 * */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
+		
+		
+			if (showEdgesM.isSelected()) {
+				showFacesM.setSelected(false);
+				showVerticesM.setSelected(false);
+				showAllM.setSelected(false);
+				showDefaultM.setSelected(false);
+			}
+			
+			if (showFacesM.isSelected()) {
+				showEdgesM.setSelected(false);
+				showVerticesM.setSelected(false);
+				showAllM.setSelected(false);
+				showDefaultM.setSelected(false);
+			}
+			
+			if (showVerticesM.isSelected()) {
+				showEdgesM.setSelected(false);
+				showFacesM.setSelected(false);
+				showAllM.setSelected(false);
+				showDefaultM.setSelected(false);
+			}
+			
+			if (showAllM.isSelected()) {
+				showEdgesM.setSelected(false);
+				showFacesM.setSelected(false);
+				showVerticesM.setSelected(false);
+				showDefaultM.setSelected(false);
+			}
+			
+			if (showDefaultM.isSelected()) {
+				showEdgesM.setSelected(false);
+				showFacesM.setSelected(false);
+				showVerticesM.setSelected(false);
+				showAllM.setSelected(false);
+			}
+		
 
+		
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}

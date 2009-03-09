@@ -45,14 +45,11 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /** This is the dialog box for the Universal Beam Command. 
- * @author Carlos Henrique Belém Vilela & Débora Cordeiro
+ * @author Carlos Henrique Belem Vilela & Debora Cordeiro
  * @since September 2008
  */
 
@@ -236,6 +233,18 @@ public class DrawUniversalBeamDialog extends JDialog {
 	 */
 	private void close() {
 		this.dispose();
+	}
+	/**
+	 * @return the state
+	 */
+	public CrossSectionViewState getState() {
+		return state;
+	}
+	/**
+	 * @param state the state to set
+	 */
+	public void setState(CrossSectionViewState state) {
+		this.state = state;
 	}
 	
 }

@@ -31,7 +31,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -47,10 +46,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CCrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /** This is the dialog box for the C-Beam Command. 
  * @author Carlos Henrique Belém Vilela & Débora Coelho Cordeiro
@@ -82,7 +78,19 @@ public class DrawCBeamDialog extends JDialog {
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionViewState state;
 
-	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+	/**
+	 * @return the state
+	 */
+	public CrossSectionViewState getState() {
+		return state;
+	}
+
+	/**
+	 * @param state the state to set
+	 */
+	public void setState(CrossSectionViewState state) {
+		this.state = state;
+	}
 
 	/**
 	 * The Constructor method for this class.

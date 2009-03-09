@@ -98,7 +98,9 @@ public class DiscretizationComposer implements Composable {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
+	
+	
+	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 	
@@ -123,9 +125,7 @@ public class DiscretizationComposer implements Composable {
 			}	
 				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
 				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
-				
-				//Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());		
-				
+								
 				if (fD.contains(p)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
 					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
@@ -137,25 +137,27 @@ public class DiscretizationComposer implements Composable {
 			LineDraw lD = lineList.get(i);
 			lD.setColor(Color.YELLOW);
 			lD.draw(gl);
-//			gl.glRasterPos3d((discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVStart().getCoords().getX() + 0.2) , (discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVStart().getCoords().getY() + 0.2), (discreteCrossSection.getDiscreteDataStructure().getEdge("" + i + 1).getVEnd().getCoords().getZ() + 0.2));
-//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + i + 1);	
 		}
 		
 	}
-
+	
+	/** {@inheritDoc} */
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
 		return discretizationVisualizable;
 	}
-
+	
+	/** {@inheritDoc} */
 	public boolean isOn() {
 		return true;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void select(Point p) {
 		if (discretizationVisualizable.isSelectable()) {
 		
@@ -170,21 +172,25 @@ public class DiscretizationComposer implements Composable {
 	
 	}
 	
+	/** {@inheritDoc} */
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
 
@@ -204,20 +210,6 @@ public class DiscretizationComposer implements Composable {
 		this.faceList = faceList;
 	}
 
-//	/**
-//	 * @return the discretizationVisualizable
-//	 */
-//	public DiscretizationVisualizable getDiscretizationVisualizable() {
-//		return discretizationVisualizable;
-//	}
-//
-//	/**
-//	 * @param discretizationVisualizable the discretizationVisualizable to set
-//	 */
-//	public void setDiscretizationVisualizable(DiscretizationVisualizable discretizationVisualizable) {
-//		this.discretizationVisualizable = discretizationVisualizable;
-//	}
-
 	/**
 	 * @return the discreteCrossSection
 	 */
@@ -231,16 +223,19 @@ public class DiscretizationComposer implements Composable {
 	public void setDiscreteCrossSection(DiscreteCrossSectionModel discreteCrossSection) {
 		this.discreteCrossSection = discreteCrossSection;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void deSelectAll() {
 		
 	}
-
+	
+	/** {@inheritDoc} */
 	public void removeAll() {
 		lineList = new ArrayList<LineDraw>();
 		faceList = new ArrayList<FaceDraw>();		
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 		

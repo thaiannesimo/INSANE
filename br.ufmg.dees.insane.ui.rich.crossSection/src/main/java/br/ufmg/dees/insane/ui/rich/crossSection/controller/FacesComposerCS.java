@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -83,6 +82,7 @@ public class FacesComposerCS implements Composable {
 	public static final String		FACES_COMPOSER = "FACES_COMPOSER";
 	
 	/**
+	 * the constructor.
 	 * @param view the view
 	 * @param crossSection the cross section
 	 */
@@ -263,10 +263,6 @@ public class FacesComposerCS implements Composable {
 			}	
 		}	
 			
-			
-			
-			
-			//LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
 			LinkedList<Vertex> faceVList = fD.getVerticesList();
 			LinkedList<double[]> coordsList = new LinkedList<double[]>();
 			for (int j = 0; j < faceVList.size(); j++) {
@@ -536,16 +532,6 @@ public class FacesComposerCS implements Composable {
 		
 	}
 
-	public HalfEdgeDataStructure getDataStructure() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		// TODO Auto-generated method stub
-		
-	}
-
 	/**
 	 * @return the crossSection
 	 */
@@ -559,73 +545,18 @@ public class FacesComposerCS implements Composable {
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
 	}
+	
+	/** {@inheritDoc} */
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		// TODO Auto-generated method stub
+		
+	}
 
 }
-	
-							
-	
-//	/** {@inheritDoc} */
-//	public void display(GLAutoDrawable drawable) { 
-//		GL gl = drawable.getGL();
-//		
-//		for (int i = 0; i < facesList.size(); i++) {
-//			FaceDraw fD = facesList.get(i);
-//			Face f = (Face) fD.getRepresents();
-//			
-//			if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
-//				fD.setColor(visualizable.getColorBodyList().get("colorSelection"));
-//				fD.draw(gl);	
-//			} else {
-//				if (f.getValue("material") != null) {
-//					fD.setColor(visualizable.getColorBodyList().get(((Material) f.getValue("material")).getLabel()));
-//					fD.draw(gl);
-//				} else {
-//					fD.setColor(visualizable.getColor());
-//					fD.draw(gl);
-//				}		
-//			}	
-//		
-//			
-//			fD.draw(gl);
-//			
-//			
-//			
-//
-//			if (this.getVisualizable().isLabelOn()) {
-//				int size = f.getLoopList().getFirst().getHalfEdgeList().size();
-//				
-//				double xMax = 0;
-//				double xMin = 0;
-//				double yMax = 0;
-//				double yMin = 0;
-//				double zMax = 0;
-//				double zMin = 0;
-//				
-//				for (int j = 0; j < size; j++) {
-//					IPoint3d p3d = f.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
-//					if (p3d.getX() > xMax) {
-//						xMax = p3d.getX();
-//					}
-//					if (p3d.getX() < xMin) {
-//						xMin = p3d.getX();
-//					}
-//					if (p3d.getY() > yMax) {
-//						yMax = p3d.getY();
-//					}
-//					if (p3d.getY() < yMin) {
-//						yMin = p3d.getY();
-//					}
-//					if (p3d.getZ() > zMax) {
-//						zMax = p3d.getZ();
-//					}
-//					if (p3d.getZ() < zMin) {
-//						zMin = p3d.getZ();
-//					}
-//				}
-//				
-//				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
-//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
-//			}
-//		}
-//	}
 

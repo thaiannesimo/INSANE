@@ -174,7 +174,11 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipBtnCubicCurve", "Desenhar Curva C\u00fabica"},
 		{"toolTipBtnArc", "Desenhar Arco"},
 		{"toolTipBtnMakeCrossSection", "Desenhar Face"},
-
+		{"makeHole", "Desenhar Buraco"},
+		{"makeCircularHole", "Desenhar Buraco Circular"},
+		{"makeRectangularHole", "Desenhar Buraco Retangular"},
+		{"removeHole", "Remover Buraco"},
+		
 		//North tool bar (DiscreteCrossSectionInterface)
 		{"toolTipDiscreteCrossSectionproperties", "Propiedades"},
 		{"toolTipChooseCrossSectionMaterials", "Escolher Material"},

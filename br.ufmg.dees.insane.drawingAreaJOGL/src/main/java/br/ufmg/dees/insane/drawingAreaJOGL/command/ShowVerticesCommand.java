@@ -62,9 +62,6 @@ public class ShowVerticesCommand implements Command {
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
 		}
 
-	
-
-	
 	public void redo() {
 		// TODO Auto-generated method stub
 		

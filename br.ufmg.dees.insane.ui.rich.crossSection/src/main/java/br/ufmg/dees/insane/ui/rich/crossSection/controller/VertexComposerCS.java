@@ -275,7 +275,8 @@ public class VertexComposerCS implements Composable {
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void removeAll() {
 		vertexList = new ArrayList<PointDraw>();
 		

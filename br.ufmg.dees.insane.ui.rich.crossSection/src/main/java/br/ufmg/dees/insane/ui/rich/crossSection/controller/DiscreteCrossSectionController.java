@@ -72,13 +72,14 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		this.view = vs;
 
 	}
-
+	/** {@inheritDoc} */
 	@Override
 	public void add(Object obj) {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public void compose() {
 
@@ -91,13 +92,15 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		}
 
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public boolean contains(IPoint3d po) {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public void display(GLAutoDrawable drawable) {
 		this.drawable = drawable;
@@ -128,25 +131,29 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 		}
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public void fit() {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public Object get(Point2D po) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList getSelection() {
+	public ArrayList<Object> getSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public void init() {
 		discretizationComposer = new DiscretizationComposer(view, this.model);
@@ -161,38 +168,42 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		
 		
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public Point pick(Point p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public void remove(Object obj) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	@Override
 	public void removeAll() {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public List removeSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	
+	/** {@inheritDoc} */
 	@Override
 	public void selectAll() {
 		// TODO Auto-generated method stub
@@ -271,12 +282,14 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		this.drawable = drawable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public Double findMinMax() {
 		// TODO Auto-generated method stub

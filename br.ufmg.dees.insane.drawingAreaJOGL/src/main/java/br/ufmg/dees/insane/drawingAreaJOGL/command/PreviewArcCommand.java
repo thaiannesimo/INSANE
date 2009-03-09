@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public class PreviewArcCommand implements Command {
     
-    private InternalInterface	intFrame;
+    private InternalInterface       	intFrame;
     private DrawingAreaJOGL				da;
     private IPoint3d					center;
     private IPoint3d					aux;
@@ -52,9 +52,7 @@ public class PreviewArcCommand implements Command {
 	private IPoint3d[] 					auxiliarPoints;
     private double 						angStart;
     private double 						angArc;
-    
-//  ****************************************************************************
-	
+    	
     /**
      * Creates new PreviewArcCommand and gets the
      * DrawingArea from parent.
@@ -67,7 +65,7 @@ public class PreviewArcCommand implements Command {
         this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
     }
     
-//  ****************************************************************************
+
 	
     /**
      * Gets the DrawingArea current view point and sets
@@ -129,7 +127,7 @@ public class PreviewArcCommand implements Command {
         }
     }
 
-//  ****************************************************************************
+
     
 	/** 
 	 * Returns the radius of the arc.
@@ -140,7 +138,7 @@ public class PreviewArcCommand implements Command {
 		return r;
 	}
     
-//  ****************************************************************************    
+    
 	
     /** Returns the angle between two vectors.
      * @param v1 the first vector
@@ -155,21 +153,21 @@ public class PreviewArcCommand implements Command {
 		return angle;    
 	}     
     
-//  ****************************************************************************
+
     
 	/** @return the angArc */
 	public double getAngleArc() {
 		return angStart;
 	}
 	
-//  ****************************************************************************
+
     
 	/** @return the angStart */
 	public double getAngleStart() {
 		return angArc;
 	}	
 	
-//  ****************************************************************************
+
 	
     /** Sets the arc center point.
      * @param c the new center point
@@ -178,7 +176,7 @@ public class PreviewArcCommand implements Command {
     	this.center = c;
     }
     
-//  ****************************************************************************
+
 
     /** Gets the arc center point.
      * @return the center point
@@ -187,7 +185,7 @@ public class PreviewArcCommand implements Command {
     	return center;
     }
     
-//  ****************************************************************************
+
     /** Sets the arc start point.
      * @param s the new start point
      */
@@ -195,7 +193,7 @@ public class PreviewArcCommand implements Command {
         this.start = s;
     }
     
-//  ****************************************************************************
+
 	
     /** Sets the arc start point.
      * @param aux the new aux point 
@@ -204,7 +202,7 @@ public class PreviewArcCommand implements Command {
         this.aux = aux;
     }    
     
-//  ****************************************************************************
+
 	
     /** Sets the arc end point.
      * @param end the new end point 
@@ -213,18 +211,18 @@ public class PreviewArcCommand implements Command {
         this.end = end;
     }    
     
-//  ****************************************************************************
+
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() { }
     
-//  ****************************************************************************
+
 	
     /**
      * Impossible to redo - not implemented.
      */
     public void redo() { }
   
-//  ****************************************************************************
+
 }

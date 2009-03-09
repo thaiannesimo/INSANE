@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChooseCrossSectionMaterialDialog;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChooseFacesMaterialDialog;
 
 

@@ -26,148 +26,128 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.awt.Color;
-import java.util.HashMap;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
+/**
+ * The centroid visualizable.
+ * @author Debora Cordeiro
+ *
+ */
 public class CentroidVisualizable implements Visualizable {
-
-	private Color colorLine = new Color(255, 255, 0);
-	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
 	
+	private Color color = new Color(0, 255, 0);
 	
 	private boolean isOn = true;
 	
-	private boolean selectable = false;
-	
-	/**
-	 * @return the selectable
-	 */
-	public boolean isSelectable() {
-		return selectable;
-	}
-
-	/**
-	 * @param selectable the selectable to set
-	 */
-	public void setSelectable(boolean selectable) {
-		this.selectable = selectable;
-	}
+	/** 
+	 * The constructor. 
+	 *  
+	 **/
 	public CentroidVisualizable() {
 		
 	}
-
-	/**
-	 * @return the colorLine
-	 */
-	public Color getColorLine() {
-		return colorLine;
-	}
-
-	/**
-	 * @param colorLine the colorLine to set
-	 */
-	public void setColorLine(Color colorLine) {
-		this.colorLine = colorLine;
-	}
-
 	
+	/** {@inheritDoc} */
 	public Color getColor() {
 
-		return null;
+		return color;
 	}
-
+	
+	/** {@inheritDoc} */
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	public Color getLabelColor() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	public String getLabelFontType() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public int getLabelSize() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-
+	
+	/** {@inheritDoc} */
 	public byte getLabelStyle() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-
+	
+	/** {@inheritDoc} */
 	public boolean isLabelOn() {
 		return false;
 	}
-
+	
+	/** {@inheritDoc} */
 	public boolean isOn() {
 		return isOn;
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setColor(Color color) {
-		// TODO Auto-generated method stub
+		this.color = color;
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setDefault() {
 		// TODO Auto-generated method stub
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
 		this.isOn = isOn;
 
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setLabel(String arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelColor(Color arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelFontType(String arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelOn(boolean arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelSize(int arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	/** {@inheritDoc} */
 	public void setLabelStyle(byte arg0) {
 		// TODO Auto-generated method stub
 
 	}
-
+	
 	/**
-	 * @return the colorBodyList
+	 * @return the selectable
 	 */
-	public HashMap<String, Color> getColorBodyList() {
-		return colorBodyList;
+	public boolean isSelectable() {
+		return false;
 	}
-
-	/**
-	 * @param colorBodyList the colorBodyList to set
-	 */
-	public void setColorBodyList(HashMap<String, Color> colorBodyList) {
-		this.colorBodyList = colorBodyList;
-	}
-
 
 }
