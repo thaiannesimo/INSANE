@@ -44,6 +44,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
@@ -172,9 +173,7 @@ public class DrawPolygonDialog extends JDialog {
 
 				IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()), Double.parseDouble(fieldForY.getText()), Double.parseDouble(fieldForZ.getText()));
 				pointList.add(p);
-				
-				System.out.println("I add points!");
-				System.out.println("X: " + p.getX() + " Y: " + p.getY() + " Z: " + p.getZ());
+								
 				fieldForX.setText("0.0");
 			    fieldForY.setText("0.0");
 				fieldForZ.setText("0.0");
@@ -196,15 +195,14 @@ public class DrawPolygonDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
 							
-			GenericPolygonCrossSectionGeometricModel cS = new GenericPolygonCrossSectionGeometricModel();
-			cS.setPointList(pointList);
+			GenericPolygonCrossSectionGeometricModel cS = new GenericPolygonCrossSectionGeometricModel(pointList);
+								
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-		   	//((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(cS);
-		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);			
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			
-			System.out.println(" I draw polygons!");
-			
+						
 			close();
 				
 			}

@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -58,6 +59,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	public GenericPolygonCrossSectionGeometricModel(ArrayList<IPoint3d> pointList) {
 		this.setDegeneration(new PrescribedDegeneration());
 		this.pointList = pointList;
+		this.computePoints();
 		
 	}
 	
@@ -71,7 +73,23 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		
 	}
 	
-
+	
+	/**
+	 *this method computes the point and sets the data structure.
+	 */
+	public void computePoints() {
+		
+		// Generates the points
+						
+		EulerOperatorMV mv = new EulerOperatorMV(this.getDataStructure());
+		for (int i = 0; i < pointList.size(); i++) {
+			mv.addVertex(pointList.get(i));
+		}
+		
+		this.createEdges();
+		this.createsFace();
+	}
+	
 	/**
 	 * This method calculates the cross section properties by using green's theorem.
 	 * @return ((PrescribedDegeneration) this.getDegeneration())

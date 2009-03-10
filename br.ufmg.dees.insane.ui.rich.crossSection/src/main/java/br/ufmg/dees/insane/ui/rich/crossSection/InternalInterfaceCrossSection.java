@@ -56,11 +56,20 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.RotateObjectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ScaleObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
@@ -209,6 +218,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu itemMakeHoleCir = new CmdMenu();
 	//private static CmdMenu itemRemoveHole = new CmdMenu();
 	
+	
+	
 	// Menu Selection
 	private static JMenu menuSelect = new JMenu("Select");
     private static CmdMenu selectWindowButtonM = new CmdMenu("SW");
@@ -339,13 +350,25 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton btnMakeCircularHole = new CmdButton("CH");
 	private static CmdButton btnMakePolygonalHole = new CmdButton("PH");
 	
-	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	 
+	// ToolBar Modify
+	private static JToolBar		modifyToolBar			= new JToolBar();
+	private static CmdButton	btnCopyObj				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
+	private static CmdButton	btnMoveObj				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
+	private static CmdButton	btnMoveV				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
+	private static CmdButton	btnMoveE				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
+	private static CmdButton	btnStretch				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
+	private static CmdButton	btnMirror				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
+	private static CmdButton	btnRotate				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
+	private static CmdButton	btnScale				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
+	private static CmdButton	btnBreakRelative		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
+	private static CmdButton	btnDivide				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+	private static CmdButton	btnParalela				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
+	private static CmdButton	btnMakeHole				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
+	
 	// Commands
 	// Command draw
 	private Command addCmdR = new DrawRectangleCommand(this);
 	private Command addCmdP = new DrawPolygonCommand(this);
-	// private Command addCmdCircle = new DrawCircleCommand(this);
 	private Command addCmdIbeam = new DrawUniversalBeamCommand(this);
 	private Command addCmdTbeam = new DrawTBeamCommand(this);
 	private Command addCmdLbeam = new DrawLBeamCommand(this);
@@ -408,6 +431,26 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdMakeHole = new MakePolygonalHoleCommand(this);
 	private Command cmdMakeCircularHole = new MakeCircularHoleCommand(this);
 	private Command	cmdDivideEdges	= new DivideEdgesCommand(this);
+	
+	// Modify Commands
+	private Command				cmdCancel				= new CancelCommandJOGL(this);
+	private Command				cmdCopyObj				= new CopyObjectCommand(this);
+	private Command				cmdMoveObj				= new MoveObjectCommand(this);
+	private Command				cmdMirror				= new MirrorObjectCommand(this);
+	private Command				cmdRotate				= new RotateObjectCommand(this);
+	private Command				cmdScale				= new ScaleObjectCommand(this);
+	
+	private Command				cmdDistance;			//= new SetDistanceCommand(this);
+	private Command				cmdOffset				= new OffsetObjectCommand(this);
+	private Command				cmdMoveEdge				= new MoveEdgeCommand(this);
+	private Command				cmdMoveVertex			= new MoveVertexCommand(this);
+	private Command				cmdBreakAt;				//= new BreakAtCommand(this);
+	private Command				cmdBreakRelative;		//= new BreakRelativeCommand(this);
+	private Command				cmdBreakAtLineInters;	//= new BreakAtLinesIntersectionCommand(this);
+	private Command				cmdJoinFrames;			//= new JoinFramesCommand(this);
+	private Command				cmdDivideFrames			= new DivideEdgesCommand(this);
+	private Command				cmdRemoveHole;			//= new SetRemoveHoleCommand(this);
+	
 	
 	/**
 	 * The constructor.
@@ -1105,11 +1148,81 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnDivide.setCommand(cmdDivideEdges);
 		btnDivide.addActionListener(this);
 		
+		modifyToolBar.removeAll();
+		modifyToolBar.setFloatable(true);
+
+		modifyToolBar.add(btnDelete);
+		setDimensionButtons(btnDelete);
+		btnDelete.removeListeners();
+		btnDelete.setCommand(cmdDelete);
+		btnDelete.addActionListener(this);
+
+		modifyToolBar.add(btnCopyObj);
+		setDimensionButtons(btnCopyObj);
+		btnCopyObj.removeListeners();
+		btnCopyObj.setCommand(cmdCopyObj);
+		btnCopyObj.addActionListener(this);
+
+		modifyToolBar.add(btnParalela);
+		setDimensionButtons(btnParalela);
+		btnParalela.removeListeners();
+		btnParalela.setCommand(cmdOffset);
+		btnParalela.addActionListener(this);
+
+		modifyToolBar.add(btnMoveObj);
+		setDimensionButtons(btnMoveObj);
+		btnMoveObj.removeListeners();
+		btnMoveObj.setCommand(cmdMoveObj);
+		btnMoveObj.addActionListener(this);
+		
+		modifyToolBar.add(btnMoveV);
+		setDimensionButtons(btnMoveV);
+		btnMoveV.removeListeners();
+		btnMoveV.setCommand(cmdMoveVertex);
+		btnMoveV.addActionListener(this);
+
+		modifyToolBar.add(btnMoveE);
+		setDimensionButtons(btnMoveE);
+		btnMoveE.removeListeners();
+		btnMoveE.setCommand(cmdMoveEdge);
+		btnMoveE.addActionListener(this);
+
+		modifyToolBar.add(btnMirror);
+		setDimensionButtons(btnMirror);
+		btnMirror.removeListeners();
+		btnMirror.setCommand(this.cmdMirror);
+		btnMirror.addActionListener(this);
+
+		modifyToolBar.add(btnRotate);
+		setDimensionButtons(btnRotate);
+		btnRotate.removeListeners();
+		btnRotate.setCommand(cmdRotate);
+		btnRotate.addActionListener(this);
+
+		modifyToolBar.add(btnScale);
+		setDimensionButtons(btnScale);
+		btnScale.removeListeners();
+		btnScale.setCommand(cmdScale);
+		btnScale.addActionListener(this);
+		
+		modifyToolBar.add(btnDivide);
+		setDimensionButtons(btnDivide);
+		btnDivide.removeListeners();
+		btnDivide.setCommand(cmdDivideFrames);
+		btnDivide.addActionListener(this);
+
+		modifyToolBar.add(btnBreakRelative);
+		setDimensionButtons(btnBreakRelative);
+		btnBreakRelative.removeListeners();
+		btnBreakRelative.setCommand(this.cmdBreakRelative);
+		btnBreakRelative.addActionListener(this);
+		btnBreakRelative.setEnabled(false);
+		
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
 		tbs.add(drawToolBar);
 		tbs.add(mouseDrawToolBar);
-
+		tbs.add(modifyToolBar);
 		return tbs;
 	}
 

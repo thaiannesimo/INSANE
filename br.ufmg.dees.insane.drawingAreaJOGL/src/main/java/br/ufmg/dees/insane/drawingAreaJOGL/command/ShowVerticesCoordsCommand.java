@@ -57,18 +57,19 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 		/** {@inheritDoc} */
 		public void execute() {
+			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
 			
-			//Color c = new Color(238, 238, 238);
 			this.state =  (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
 			state.getVertexVisualizable().setIsOn(true);
 			
 			if (this.state.getVertexVisualizable().isCoordsOn()) {
 				this.state.getVertexVisualizable().setCoordsOn(false);
-				//InternalInterfaceCrossSection.getShowNodesCoordsButton().setBackground(c);
+				
 			} else {
 				this.state.getVertexVisualizable().setCoordsOn(true);
-				//InternalInterfaceCrossSection.getShowNodesCoordsButton().setBackground(Color.cyan);
+				
 			}
+			
 			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
 		}
 

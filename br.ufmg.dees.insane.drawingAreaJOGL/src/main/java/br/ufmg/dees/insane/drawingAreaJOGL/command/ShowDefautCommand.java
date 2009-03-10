@@ -66,7 +66,7 @@ public class ShowDefautCommand implements Command {
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(false);
 			
 			
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			
 		
 	}
