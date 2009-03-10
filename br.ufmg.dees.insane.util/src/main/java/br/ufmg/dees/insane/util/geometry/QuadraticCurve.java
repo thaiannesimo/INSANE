@@ -29,9 +29,10 @@ import java.io.Serializable;
 
 /**
  * A class representing a quadratic curve.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos Henrique Belem
  * @since 30/06/2007
  * @version 20/08/2007
+ * @version 10/03/2009
  */
 public class QuadraticCurve extends Curve implements Serializable {
 
@@ -110,6 +111,35 @@ public class QuadraticCurve extends Curve implements Serializable {
 			mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
 		}
 		this.setDiscrete(mapping);
+	}
+
+	/**
+	 * Return the ctrl.
+	 * @return the ctrl
+	 */
+	public IPoint3d getCtrl() {
+		return ctrl;
+	}
+
+	/**
+	 * @param ctrl the ctrl to set
+	 */
+	public void setCtrl(IPoint3d ctrl) {
+		this.ctrl = ctrl;
+	}
+
+	/**
+	 * @param ini the pIni to set
+	 */
+	public void setPIni(IPoint3d ini) {
+		pIni = ini;
+	}
+
+	/**
+	 * @param end the pEnd to set
+	 */
+	public void setPEnd(IPoint3d end) {
+		pEnd = end;
 	}
 
 }

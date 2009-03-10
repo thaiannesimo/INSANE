@@ -29,9 +29,10 @@ import java.io.Serializable;
 
 /**
  * A class representing a cubic curve.
- * @author Reginaldo Ferreira, Roque Pitangueira
+ * @author Reginaldo Ferreira, Roque Pitangueira, Carlos Henrique Belem Vilela
  * @since 30/06/2007
  * @version 20/08/2007
+ * @version 10/03/2009
  */
 public class CubicCurve extends Curve implements Serializable {
 
@@ -122,6 +123,50 @@ public class CubicCurve extends Curve implements Serializable {
 			mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
 		}
 		this.setDiscrete(mapping);
+	}
+
+	/**
+	 * Return the ctrl1.
+	 * @return the ctrl1
+	 */
+	public IPoint3d getCtrl1() {
+		return ctrl1;
+	}
+
+	/**
+	 * @param ctrl1 the ctrl1 to set
+	 */
+	public void setCtrl1(IPoint3d ctrl1) {
+		this.ctrl1 = ctrl1;
+	}
+
+	/**
+	 * Return the ctrl2.
+	 * @return the ctrl2
+	 */
+	public IPoint3d getCtrl2() {
+		return ctrl2;
+	}
+
+	/**
+	 * @param ctrl2 the ctrl2 to set
+	 */
+	public void setCtrl2(IPoint3d ctrl2) {
+		this.ctrl2 = ctrl2;
+	}
+
+	/**
+	 * @param ini the pIni to set
+	 */
+	public void setPIni(IPoint3d ini) {
+		pIni = ini;
+	}
+
+	/**
+	 * @param end the pEnd to set
+	 */
+	public void setPEnd(IPoint3d end) {
+		pEnd = end;
 	}
 
 }
