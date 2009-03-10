@@ -40,6 +40,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -50,9 +51,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -100,8 +99,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
-	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-	private ArrayList<Face> facesList = new ArrayList<Face>();
+//	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
+//	private ArrayList<Face> facesList = new ArrayList<Face>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
 	private double angle;
@@ -124,6 +123,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		// this.state = (GeoJOGLViewState) ((IViewJOGL)
 		// this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		JOptionPane.showMessageDialog(intFrame, "This command works only for points and individual straight lines.\n\n(this will be fixed soon)", "Sorry!", 2);
 		initComponents();
 	}
 
@@ -169,8 +169,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		panelDetails = new JPanel();
 
 		verticesList = controller.getSelectedVerticesList();
-		edgesList = controller.getSelectedEdgesList();
-		facesList = controller.getSelectedFacesList();
+//		edgesList = controller.getSelectedEdgesList();
+//		facesList = controller.getSelectedFacesList();
 
 // *****************************************************************************************************************************************
 

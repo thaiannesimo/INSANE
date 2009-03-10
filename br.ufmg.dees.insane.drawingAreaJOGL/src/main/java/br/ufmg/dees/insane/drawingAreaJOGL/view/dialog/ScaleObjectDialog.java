@@ -32,14 +32,12 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -49,10 +47,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A dialog to scale an object.
@@ -90,22 +84,22 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	private JPanel panelBasePoint;
 
 	private InternalInterface intFrame;
-	private HalfEdgeDataStructure dataStructure;
+//	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	// private GeoJOGLViewState state;
 
 	// array lists
-	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
-	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-	private ArrayList<Face> facesList = new ArrayList<Face>();
+//	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
+//	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
+//	private ArrayList<Face> facesList = new ArrayList<Face>();
 	
-	private double Sx = 1.0;
+//	private double Sx = 1.0;
 	private double Sy = 1.0;
 	private double Sz = 1.0;
-	private double X = 0.0;
-	private double Y = 0.0;
-	private double Z = 0.0;
+//	private double X = 0.0;
+//	private double Y = 0.0;
+//	private double Z = 0.0;
 
 // *****************************************************************************************************************************************
 
@@ -119,7 +113,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+//		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL)
 		// this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
@@ -169,9 +163,9 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		panelScaleFactor = new JPanel();
 		panelBasePoint = new JPanel();
 
-		verticesList = controller.getSelectedVerticesList();
-		edgesList = controller.getSelectedEdgesList();
-		facesList = controller.getSelectedFacesList();
+//		verticesList = controller.getSelectedVerticesList();
+//		edgesList = controller.getSelectedEdgesList();
+//		facesList = controller.getSelectedFacesList();
 
 // *****************************************************************************************************************************************
 
@@ -306,12 +300,12 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 
-				Sx = Double.parseDouble(fieldSx.getText().trim());
+//				Sx = Double.parseDouble(fieldSx.getText().trim());
 				Sy = Double.parseDouble(fieldSy.getText().trim());
 				Sz = Double.parseDouble(fieldSz.getText().trim());
-				X = Double.parseDouble(fieldX.getText().trim());
-				Y = Double.parseDouble(fieldY.getText().trim());
-				Z = Double.parseDouble(fieldZ.getText().trim());
+//				X = Double.parseDouble(fieldX.getText().trim());
+//				Y = Double.parseDouble(fieldY.getText().trim());
+//				Z = Double.parseDouble(fieldZ.getText().trim());
 				
 				da.repaint();
 				controller.deSelectAll();
