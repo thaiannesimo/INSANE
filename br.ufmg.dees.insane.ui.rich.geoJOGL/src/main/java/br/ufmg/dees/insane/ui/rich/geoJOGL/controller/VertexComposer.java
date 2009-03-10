@@ -186,9 +186,9 @@ public class VertexComposer implements Composable {
 			}
 			
 			if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
-				float x = (float) (dataStructure.getVertex("" + (i + 1)).getCoords().getX());
-				float y = (float) (dataStructure.getVertex("" + (i + 1)).getCoords().getY());
-				float z = (float) (dataStructure.getVertex("" + (i + 1)).getCoords().getZ());
+				float x = (float) (v.getCoords().getX());
+				float y = (float) (v.getCoords().getY());
+				float z = (float) (v.getCoords().getZ());
 				
 				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 				numberFormat.setMaximumFractionDigits(3);

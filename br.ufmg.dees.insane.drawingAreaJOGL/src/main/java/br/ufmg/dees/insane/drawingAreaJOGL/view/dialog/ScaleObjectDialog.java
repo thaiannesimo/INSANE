@@ -32,6 +32,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -47,6 +48,15 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to scale an object.
@@ -84,22 +94,21 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	private JPanel panelBasePoint;
 
 	private InternalInterface intFrame;
-//	private HalfEdgeDataStructure dataStructure;
+	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	// private GeoJOGLViewState state;
 
 	// array lists
-//	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
-//	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-//	private ArrayList<Face> facesList = new ArrayList<Face>();
+	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
+	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	
-//	private double Sx = 1.0;
+	private double Sx = 1.0;
 	private double Sy = 1.0;
 	private double Sz = 1.0;
-//	private double X = 0.0;
-//	private double Y = 0.0;
-//	private double Z = 0.0;
+	private double X = 0.0;
+	private double Y = 0.0;
+	private double Z = 0.0;
 
 // *****************************************************************************************************************************************
 
@@ -113,7 +122,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-//		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL)
 		// this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
@@ -163,9 +172,12 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		panelScaleFactor = new JPanel();
 		panelBasePoint = new JPanel();
 
-//		verticesList = controller.getSelectedVerticesList();
-//		edgesList = controller.getSelectedEdgesList();
-//		facesList = controller.getSelectedFacesList();
+		verticesList = controller.getSelectedVerticesList();
+		for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+			if (controller.getSelectedEdgesList().get(i).getShapeCurve() != null) {
+				edgesList.add(controller.getSelectedEdgesList().get(i));
+			}
+		}
 
 // *****************************************************************************************************************************************
 
@@ -299,21 +311,36 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		buttonOk.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-
-//				Sx = Double.parseDouble(fieldSx.getText().trim());
-				Sy = Double.parseDouble(fieldSy.getText().trim());
-				Sz = Double.parseDouble(fieldSz.getText().trim());
-//				X = Double.parseDouble(fieldX.getText().trim());
-//				Y = Double.parseDouble(fieldY.getText().trim());
-//				Z = Double.parseDouble(fieldZ.getText().trim());
 				
-				da.repaint();
+				// scale factors
+				Sx = Double.parseDouble(fieldSx.getText().trim());
+				if (checkBoxUniformScale.isSelected()) {
+					Sy = Sx;
+					Sz = Sx;
+				} else {
+					Sy = Double.parseDouble(fieldSy.getText().trim());
+					Sz = Double.parseDouble(fieldSz.getText().trim());
+				}
+				
+				// base point
+				X = Double.parseDouble(fieldX.getText().trim());
+				Y = Double.parseDouble(fieldY.getText().trim());
+				Z = Double.parseDouble(fieldZ.getText().trim());
+				
+				// scaling
+				for (int i = 0; i < edgesList.size(); i++) {
+					scaleEdge(edgesList.get(i));
+				}
+				for (int i = 0; i < verticesList.size(); i++) {
+					scaleVertex(verticesList.get(i));
+				}
+				
+				da.recompose();
 				controller.deSelectAll();
 				close();
 
 			}
 		});
-		buttonOk.setEnabled(false);
 
 		// close button
 		buttonCancel = new JButton();
@@ -344,5 +371,99 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		// TODO Auto-generated method stub
 
 	}
+	
+	/**
+	 * This method moves the selected vertex to the new scaled position of the object.
+	 * @param v the vertex to move
+	 * @return the vertex moved
+	 */
+	private Vertex scaleVertex(Vertex v) {
+		double deltaX = v.getCoords().getX() - X;
+		double deltaY = v.getCoords().getY() - Y;
+		double deltaZ = v.getCoords().getZ() - Z;
+		
+		double x = Sx * deltaX;
+		double y = Sy * deltaY;
+		double z = Sz * deltaZ;
+		
+		IPoint3d coords = new IPoint3d(x, y, z);
+		
+		v.setCoords(coords);
+		
+		return v;
+	}
 
+	/**
+	 * This method scales the selected edge.
+	 * @param e the edge to scale
+	 * @return the scaled edge
+	 */
+	private Edge scaleEdge(Edge e) {
+		Curve curve = e.getShapeCurve();
+		
+		if (curve instanceof Circle) {
+			// move the center point
+			Vertex center = this.scaleVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);
+			((Circle) e.getShapeCurve()).setCenter(center.getCoords());
+			// move the start point
+			Vertex start = this.scaleVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			verticesList.remove((Vertex) start);
+			((Circle) e.getShapeCurve()).setPStart(start.getCoords());
+			// redo the circle
+			((Circle) e.getShapeCurve()).makeAuxiliarPoints();
+		} else if (curve instanceof Arc) {
+			// move the center point
+			Vertex center = this.scaleVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);
+			((Arc) e.getShapeCurve()).setCenter(center.getCoords());
+			// move the start point
+			Vertex start = this.scaleVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			verticesList.remove((Vertex) start);
+			((Arc) e.getShapeCurve()).setStart(start.getCoords());
+			// move the end point
+			Vertex end = this.scaleVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			verticesList.remove((Vertex) end);
+			((Arc) e.getShapeCurve()).setEnd(end.getCoords());
+			// redo the arc
+			((Arc) e.getShapeCurve()).makeAuxiliarPoints();
+		} else if (curve instanceof QuadraticCurve) {
+			// move the control point
+			Vertex control = this.scaleVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			verticesList.remove((Vertex) control);
+			((QuadraticCurve) e.getShapeCurve()).setCtrl((control.getCoords()));
+			// move the start point
+			Vertex start = this.scaleVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertex) start);
+			((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
+			// move the end point
+			Vertex end = this.scaleVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertex) end);
+			((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+			// redo the quadratic curve
+			((QuadraticCurve) e.getShapeCurve()).discrete();
+		} else if (curve instanceof CubicCurve) {
+			// move the control point 1
+			Vertex control = this.scaleVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			verticesList.remove((Vertex) control);
+			((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
+			// move the control point 2
+			Vertex control2 = this.scaleVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			verticesList.remove((Vertex) control2);
+			((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
+			// move the start point
+			Vertex start = this.scaleVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertex) start);
+			((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
+			// move the end point
+			Vertex end = this.scaleVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertex) end);
+			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+			// redo the cubic curve
+			((CubicCurve) e.getShapeCurve()).discrete();
+		}
+		
+		return e;
+	}
+	
 } // end

@@ -285,7 +285,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 					offsetVertex(verticesList.get(i));
 				}
 				
-				da.repaint();
+				da.recompose();
 				controller.deSelectAll();
 				close();
 

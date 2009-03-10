@@ -193,6 +193,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		JOptionPane.showMessageDialog(intFrame, "This command doesn't work properly for circles.\n\n(this will be fixed soon)", "Sorry!", 2);
 		initComponents();
 	}
 
