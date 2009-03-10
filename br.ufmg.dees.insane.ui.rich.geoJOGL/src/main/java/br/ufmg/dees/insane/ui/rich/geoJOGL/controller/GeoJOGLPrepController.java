@@ -387,61 +387,61 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	// ****************************************************************************
 	
-	/**
-	 * Sets the limits.
-	 * @param gl the OpenGL variable
-	 * @param xDim the 'X' dimension
-	 * @param yDim the 'Y' dimension
-	 * @param zDim the 'Z' dimension
-	 */
-	private void setlimits(GL gl, double xDim, double yDim, double zDim) {
-		double xMin = 0.0;
-		double xMax = 0.0;
-		double yMin = 0.0;
-		double yMax = 0.0;
-		double zMin = 0.0;
-		double zMax = 0.0;
-		
-		if (xDim / 2 > yDim / 2) {
-			xMin = -xDim / 2;
-			xMax = xDim / 2;
-			yMin = -xDim / 2;
-			yMax = xDim / 2;
-			zMin = -zDim / 2;
-			zMax = zDim / 2;
-			((GeoJOGLView) this.view).getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, xDim, xDim));
-		} else {
-			xMin = -yDim / 2;
-			xMax = yDim / 2;
-			yMin = -yDim / 2;
-			yMax = yDim / 2;
-			zMin = -zDim / 2;
-			zMax = zDim / 2;
-			((GeoJOGLView) this.view).getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, yDim, yDim));
-		}
-		
-		int w = ((GeoJOGLView) this.view).getDrawingAreaJOGL().getBounds().width;
-		int h = ((GeoJOGLView) this.view).getDrawingAreaJOGL().getBounds().height;
-		if (w <= h) {
-			gl.glOrtho(xMin, xMax,
-					   yMin * h / w,
-					   yMax * h / w,
-					   zMin, zMax);
-		System.out.println("Passou Ortho");
-		System.out.println("1 - " + "xMin: " + xMin + " xMax: " + xMax);
-		System.out.println("1 - " + "yMin: " + yMin + " yMax: " + yMax);
-		
-		
-		} else {
-			gl.glOrtho(xMin * w / h,
-					   xMax * w / h,
-					   yMin, yMax, zMin, zMax);
-			
-			System.out.println("Passou Ortho");
-			System.out.println("2 - " + "xMin: " + xMin + " xMax: " + xMax);
-			System.out.println("2 - " + "yMin: " + yMin + " yMax: " + yMax);
-		}
-	}
+//	/**
+//	 * Sets the limits.
+//	 * @param gl the OpenGL variable
+//	 * @param xDim the 'X' dimension
+//	 * @param yDim the 'Y' dimension
+//	 * @param zDim the 'Z' dimension
+//	 */
+//	private void setlimits(GL gl, double xDim, double yDim, double zDim) {
+//		double xMin = 0.0;
+//		double xMax = 0.0;
+//		double yMin = 0.0;
+//		double yMax = 0.0;
+//		double zMin = 0.0;
+//		double zMax = 0.0;
+//		
+//		if (xDim / 2 > yDim / 2) {
+//			xMin = -xDim / 2;
+//			xMax = xDim / 2;
+//			yMin = -xDim / 2;
+//			yMax = xDim / 2;
+//			zMin = -zDim / 2;
+//			zMax = zDim / 2;
+//			((GeoJOGLView) this.view).getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, xDim, xDim));
+//		} else {
+//			xMin = -yDim / 2;
+//			xMax = yDim / 2;
+//			yMin = -yDim / 2;
+//			yMax = yDim / 2;
+//			zMin = -zDim / 2;
+//			zMax = zDim / 2;
+//			((GeoJOGLView) this.view).getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, yDim, yDim));
+//		}
+//		
+//		int w = ((GeoJOGLView) this.view).getDrawingAreaJOGL().getBounds().width;
+//		int h = ((GeoJOGLView) this.view).getDrawingAreaJOGL().getBounds().height;
+//		if (w <= h) {
+//			gl.glOrtho(xMin, xMax,
+//					   yMin * h / w,
+//					   yMax * h / w,
+//					   zMin, zMax);
+//		System.out.println("Passou Ortho");
+//		System.out.println("1 - " + "xMin: " + xMin + " xMax: " + xMax);
+//		System.out.println("1 - " + "yMin: " + yMin + " yMax: " + yMax);
+//		
+//		
+//		} else {
+//			gl.glOrtho(xMin * w / h,
+//					   xMax * w / h,
+//					   yMin, yMax, zMin, zMax);
+//			
+//			System.out.println("Passou Ortho");
+//			System.out.println("2 - " + "xMin: " + xMin + " xMax: " + xMax);
+//			System.out.println("2 - " + "yMin: " + yMin + " yMax: " + yMax);
+//		}
+//	}
 
 	// ****************************************************************************
 	
@@ -468,11 +468,11 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	// ****************************************************************************
 	
-	/** {@inheritDoc} */
-	public ArrayList getSelection() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+//	/** {@inheritDoc} */
+//	public ArrayList getSelection() {
+//		// TODO Auto-generated method stub
+//		return null;
+//	}
 	
 	// ****************************************************************************
 	

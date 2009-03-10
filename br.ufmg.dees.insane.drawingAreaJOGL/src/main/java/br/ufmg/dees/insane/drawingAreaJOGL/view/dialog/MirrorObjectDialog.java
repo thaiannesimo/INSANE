@@ -347,6 +347,8 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This command is to mirror the selected vertex.
+	 * @param v the vertex to mirror
+	 * @return the mirrored vertex
 	 */
 	private Vertex mirrorVertex(Vertex v) {
 		String id = v.getId();
@@ -358,11 +360,19 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		
 		switch (plane) {
 			case (1) : // plane: XY
-				{ double deltaZ = position - p.getZ(); z = p.getZ() + 2 * deltaZ; break; }
+				double deltaZ = position - p.getZ();
+				z = p.getZ() + 2 * deltaZ;
+				break;
 			case (2) : // plane XZ
-				{ double deltaY = position - p.getY(); y = p.getY() + 2 * deltaY; break; }
+				double deltaY = position - p.getY();
+				y = p.getY() + 2 * deltaY;
+				break;
 			case (3) : // plane YZ
-				{ double deltaX = position - p.getX(); x = p.getX() + 2 * deltaX; break; }
+				double deltaX = position - p.getX();
+				x = p.getX() + 2 * deltaX;
+				break;
+			default :
+				break;
 		}
 			
 		IPoint3d coords = new IPoint3d(x, y, z);
@@ -454,6 +464,8 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	
 	/**
 	 * This command is to mirror the selected edge.
+	 * @param e the edge to mirror
+	 * @return the mirrored edge
 	 */
 	private Edge mirrorEdge(Edge e) {
 		String id = e.getId();
@@ -563,6 +575,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	
 	/**
 	 * This command is to mirror the selected face.
+	 * @param f the face to mirror
 	 */
 	private void mirrorFace(Face f) {
 		// first loop (external edges)

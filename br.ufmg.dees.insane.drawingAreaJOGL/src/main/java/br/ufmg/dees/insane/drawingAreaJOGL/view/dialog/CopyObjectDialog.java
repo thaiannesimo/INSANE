@@ -885,6 +885,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method copies the vertices.
+	 * @param vList the list of vertices to copy
 	 */
 	private void copyVertices(ArrayList<Vertex> vList) {
 
@@ -906,6 +907,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	
 	/**
 	 * This method copies the edges.
+	 * @param eList the list of edges to copy
 	 */
 	private void copyEdges(ArrayList<Edge> eList) {
 
@@ -1040,6 +1042,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	
 	/**
 	 * This method copies the faces.
+	 * @param fList the list of faces to copy
 	 */
 	private void copyFaces(ArrayList<Face> fList) {
 

@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
@@ -62,13 +61,14 @@ public class ShowVerticesCommand implements Command {
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
 		}
 
+	/** {@inheritDoc} */
 	public void redo() {
 		// TODO Auto-generated method stub
 		
 	}
 
 
-	
+	/** {@inheritDoc} */
 	public void undo() {
 		// TODO Auto-generated method stub
 		

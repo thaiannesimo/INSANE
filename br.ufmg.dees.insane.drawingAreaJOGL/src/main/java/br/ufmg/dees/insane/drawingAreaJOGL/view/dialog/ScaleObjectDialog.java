@@ -103,12 +103,12 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	
-	private double Sx = 1.0;
-	private double Sy = 1.0;
-	private double Sz = 1.0;
-	private double X = 0.0;
-	private double Y = 0.0;
-	private double Z = 0.0;
+	private double sX = 1.0;
+	private double sY = 1.0;
+	private double sZ = 1.0;
+	private double cX = 0.0;
+	private double cY = 0.0;
+	private double cZ = 0.0;
 
 // *****************************************************************************************************************************************
 
@@ -209,11 +209,11 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 				} else {
 					labelSy.setEnabled(true);
 					fieldSy.setEnabled(true);
-					fieldSy.setText(Sy + "");
+					fieldSy.setText(sY + "");
 					fieldSy.repaint();
 					labelSz.setEnabled(true);
 					fieldSz.setEnabled(true);
-					fieldSz.setText(Sz + "");
+					fieldSz.setText(sZ + "");
 					fieldSz.repaint();
 					panelScaleFactor.repaint();
 				}
@@ -313,19 +313,19 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				
 				// scale factors
-				Sx = Double.parseDouble(fieldSx.getText().trim());
+				sX = Double.parseDouble(fieldSx.getText().trim());
 				if (checkBoxUniformScale.isSelected()) {
-					Sy = Sx;
-					Sz = Sx;
+					sY = sX;
+					sZ = sX;
 				} else {
-					Sy = Double.parseDouble(fieldSy.getText().trim());
-					Sz = Double.parseDouble(fieldSz.getText().trim());
+					sY = Double.parseDouble(fieldSy.getText().trim());
+					sZ = Double.parseDouble(fieldSz.getText().trim());
 				}
 				
 				// base point
-				X = Double.parseDouble(fieldX.getText().trim());
-				Y = Double.parseDouble(fieldY.getText().trim());
-				Z = Double.parseDouble(fieldZ.getText().trim());
+				cX = Double.parseDouble(fieldX.getText().trim());
+				cY = Double.parseDouble(fieldY.getText().trim());
+				cZ = Double.parseDouble(fieldZ.getText().trim());
 				
 				// scaling
 				for (int i = 0; i < edgesList.size(); i++) {
@@ -378,13 +378,13 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	 * @return the vertex moved
 	 */
 	private Vertex scaleVertex(Vertex v) {
-		double deltaX = v.getCoords().getX() - X;
-		double deltaY = v.getCoords().getY() - Y;
-		double deltaZ = v.getCoords().getZ() - Z;
+		double deltaX = v.getCoords().getX() - cX;
+		double deltaY = v.getCoords().getY() - cY;
+		double deltaZ = v.getCoords().getZ() - cZ;
 		
-		double x = Sx * deltaX;
-		double y = Sy * deltaY;
-		double z = Sz * deltaZ;
+		double x = sX * deltaX;
+		double y = sY * deltaY;
+		double z = sZ * deltaZ;
 		
 		IPoint3d coords = new IPoint3d(x, y, z);
 		

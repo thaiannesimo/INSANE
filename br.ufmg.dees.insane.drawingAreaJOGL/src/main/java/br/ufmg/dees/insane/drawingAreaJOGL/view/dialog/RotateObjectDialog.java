@@ -50,9 +50,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -100,8 +98,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
-	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-	private ArrayList<Face> facesList = new ArrayList<Face>();
+//	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
+//	private ArrayList<Face> facesList = new ArrayList<Face>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
 	private double angle;
@@ -169,8 +167,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		panelDetails = new JPanel();
 
 		verticesList = controller.getSelectedVerticesList();
-		edgesList = controller.getSelectedEdgesList();
-		facesList = controller.getSelectedFacesList();
+//		edgesList = controller.getSelectedEdgesList();
+//		facesList = controller.getSelectedFacesList();
 
 		// *****************************************************************************************************************************************
 
@@ -374,19 +372,19 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This command is to rotate the selected vertices.
+	 * @param vList the list of vertices to rotate
 	 */
 	private void rotateVertices(ArrayList<Vertex> vList) {
 		for (int i = 0; i < vList.size(); i++) {
 			String id = vList.get(i).getId();
 
-			double deltaX, deltaY, deltaZ, phi, teta;
+			double deltaX, deltaY, deltaZ;
 			double x = 0.0;
 			double y = 0.0;
 			double z = 0.0;
 
 			switch (axis) {
 			case (1): // axis X
-			{
 				deltaY = vList.get(i).getCoords().getY() - position1;
 				deltaZ = vList.get(i).getCoords().getZ() - position2;
 				
@@ -394,9 +392,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
 				z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
 				break;
-			}
 			case (2): // axis Y
-			{
 				deltaX = vList.get(i).getCoords().getX() - position1;
 				deltaZ = vList.get(i).getCoords().getZ() - position2;
 											
@@ -404,9 +400,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				y = vList.get(i).getCoords().getY();
 				z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
 				break;
-			}
 			case (3): // axis Z
-			{
 				deltaX = vList.get(i).getCoords().getX() - position1;
 				deltaY = vList.get(i).getCoords().getY() - position2;
 
@@ -414,7 +408,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
 				z = vList.get(i).getCoords().getZ();
 				break;
-			}
+			default:
+				break;
 			}
 
 			IPoint3d coords = new IPoint3d(x, y, z);

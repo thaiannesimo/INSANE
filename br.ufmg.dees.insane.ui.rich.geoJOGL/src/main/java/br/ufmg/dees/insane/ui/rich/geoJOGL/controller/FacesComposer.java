@@ -407,7 +407,7 @@ public class FacesComposer implements Composable {
 	 */
 	class TessellCallBack implements GLUtessellatorCallback {
 		private GL gl;
-		private GLU glu;
+//		private GLU glu;
 		
 		/**
 		 * 
@@ -416,7 +416,7 @@ public class FacesComposer implements Composable {
 		 */
 		public TessellCallBack(GL gl, GLU glu) {
 			this.gl = gl;
-			this.glu = glu;
+//			this.glu = glu;
 		}
 		
 		/**
@@ -442,9 +442,10 @@ public class FacesComposer implements Composable {
 			double[] pointer;
 			if (vertexData instanceof double[]) {
 				pointer = (double[]) vertexData;
-				if (pointer.length == 6)
+				if (pointer.length == 6) {
 					gl.glColor3dv(pointer, 3);
-					gl.glVertex3dv(pointer, 0);
+				}
+				gl.glVertex3dv(pointer, 0);
 				
 			}
 		}
@@ -475,9 +476,10 @@ public class FacesComposer implements Composable {
 			vertex[1] = coords[1];
 			vertex[2] = coords[2];
 			
-			for (int i = 3; i < 6; i++)
+			for (int i = 3; i < 6; i++) {
 				vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
-				outData[0] = vertex;
+			}
+			outData[0] = vertex;
 		
 		}
 

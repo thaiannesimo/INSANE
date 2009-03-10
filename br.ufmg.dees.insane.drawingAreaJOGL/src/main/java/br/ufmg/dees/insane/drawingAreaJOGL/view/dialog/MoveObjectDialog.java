@@ -887,6 +887,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method moves the vertices.
+	 * @param vList the list of vertices to move
 	 */
 	private void moveVertices(ArrayList<Vertex> vList) {
 
@@ -913,6 +914,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 	
 	/**
 	 * This method moves the edges.
+	 * @param eList the list of edges to move
 	 */
 	private void moveEdges(ArrayList<Edge> eList) {
 
@@ -1055,6 +1057,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 	
 	/**
 	 * This method moves the faces.
+	 * @param fList the list of faces to move
 	 */
 	private void moveFaces(ArrayList<Face> fList) {
 

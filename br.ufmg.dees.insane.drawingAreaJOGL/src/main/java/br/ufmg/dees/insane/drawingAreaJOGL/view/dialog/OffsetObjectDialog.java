@@ -343,11 +343,16 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			
 			switch(axis) {
 				case (1) : // axis X
-					{ x += (j + 1) * distance; break; }
+					x += (j + 1) * distance;
+					break;
 				case (2) : // axis Y
-					{ y += (j + 1) * distance; break; }
+					y += (j + 1) * distance;
+					break;
 				case (3) : // axis Z
-					{ z += (j + 1) * distance; break; }
+					z += (j + 1) * distance;
+					break;
+				default :
+					break;	
 			}
 			
 			IPoint3d p = new IPoint3d(x, y, z);
@@ -361,6 +366,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	
 	/**
 	 * This method is to offset the selected edges.
+	 * @param eList the list of edges to rotate
 	 */
 	private void offsetEdges(ArrayList<Edge> eList) {
 

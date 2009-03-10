@@ -110,10 +110,10 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	private EdgeVisualizable edgeVisualizable;
 	private FaceVisualizable faceVisualizable;
 	
-	boolean vOn, eOn, fOn, vID, eID, fID;
-	boolean vSel, eSel, fSel;
-	boolean vCoords, eControl;
-	int vMark;
+	private boolean vOn, eOn, fOn, vID, eID, fID;
+	private boolean vSel, eSel, fSel;
+	private boolean vCoords, eControl;
+	private int vMark;
 
 	/**
 	 * The Constructor method for this class.

@@ -54,11 +54,13 @@ public class ZoomExtendsCommandJOGL implements Command {
 		
 	}
 		
+	/** {@inheritDoc} */
 	public void redo() {
 		// TODO Auto-generated method stub
 		
 	}
 	
+	/** {@inheritDoc} */
 	public void undo() {
 		// TODO Auto-generated method stub
 		

@@ -31,7 +31,6 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -57,7 +56,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * drawingArea.setMovedCommand(pl);
  *</pre>
  *
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 dez 2008
  */
 public class PreviewRectangleCommand implements Command {
@@ -75,7 +74,6 @@ public class PreviewRectangleCommand implements Command {
      * DrawingArea from parent.
      *
      * @param   parent The parent JInternalFrame
-     * @see   InsaneInternalInterface#getDrawing
      */
     public PreviewRectangleCommand(InternalInterface parent) {
         this.intFrame = parent;
