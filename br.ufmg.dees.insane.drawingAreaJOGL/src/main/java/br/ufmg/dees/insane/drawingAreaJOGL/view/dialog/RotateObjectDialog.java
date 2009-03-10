@@ -40,7 +40,6 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -51,14 +50,16 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to rotate an object.
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem * Cordeiro, Coelho Debora
  * @since 09 mar 2009
  */
 public class RotateObjectDialog extends JDialog implements ActionListener {
@@ -73,11 +74,11 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	private DecimalField fieldPosition1;
 	private DecimalField fieldPosition2;
 	private DecimalField fieldRotationAngle;
-	
+
 	// buttons
 	private JButton buttonOk;
 	private JButton buttonCancel;
-	
+
 	// check box
 	private JCheckBox checkBoxCopy;
 
@@ -99,15 +100,15 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
-//	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-//	private ArrayList<Face> facesList = new ArrayList<Face>();
+	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
+	private ArrayList<Face> facesList = new ArrayList<Face>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
 	private double angle;
 	private double position1;
 	private double position2;
 
-// *****************************************************************************************************************************************
+	// *****************************************************************************************************************************************
 
 	/**
 	 * The Constructor method for this class.
@@ -123,11 +124,10 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		// this.state = (GeoJOGLViewState) ((IViewJOGL)
 		// this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
-		JOptionPane.showMessageDialog(intFrame, "This command works only for points and individual straight lines.\n\n(this will be fixed soon)", "Sorry!", 2);
 		initComponents();
 	}
 
-// *****************************************************************************************************************************************
+	// *****************************************************************************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
@@ -149,7 +149,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 		getContentPane().setLayout(null);
 
-// *****************************************************************************************************************************************
+		// *****************************************************************************************************************************************
 
 		// initializing all the variables
 		labelRotationAngle = new JLabel();
@@ -165,14 +165,14 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		radioButtonY = new JRadioButton();
 		radioButtonZ = new JRadioButton();
 		panelRotateAxis = new JPanel();
-		panelAxisPosition = new JPanel(); 
+		panelAxisPosition = new JPanel();
 		panelDetails = new JPanel();
 
 		verticesList = controller.getSelectedVerticesList();
-//		edgesList = controller.getSelectedEdgesList();
-//		facesList = controller.getSelectedFacesList();
+		edgesList = controller.getSelectedEdgesList();
+		facesList = controller.getSelectedFacesList();
 
-// *****************************************************************************************************************************************
+		// *****************************************************************************************************************************************
 
 		// panel rotate axis
 		panelRotateAxis.setLayout(null);
@@ -249,39 +249,39 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		panelRotateAxis.add(radioButtonZ);
 		radioButtonZ.setBounds(160, 20, 60, 20);
 
-// *****************************************************************************************************************************************
+		// *****************************************************************************************************************************************
 
 		// panel axis position
 		panelAxisPosition.setLayout(null);
 		panelAxisPosition.setBorder(BorderFactory.createTitledBorder(null, "Axis Position", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelAxisPosition.setBounds(5, 60, 230, 50);
 		getContentPane().add(panelAxisPosition);
-		
+
 		// label position 1
 		labelPosition1.setText("X =");
 		labelPosition1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelAxisPosition.add(labelPosition1);
 		labelPosition1.setBounds(35, 15, 50, 25);
-		
+
 		// field position 1
 		fieldPosition1.setText("0.0");
 		fieldPosition1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelAxisPosition.add(fieldPosition1);
 		fieldPosition1.setBounds(65, 15, 30, 25);
-		
+
 		// label position 2
 		labelPosition2.setText("Y =");
 		labelPosition2.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelAxisPosition.add(labelPosition2);
 		labelPosition2.setBounds(135, 15, 50, 25);
-		
+
 		// field position 2
 		fieldPosition2.setText("0.0");
 		fieldPosition2.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelAxisPosition.add(fieldPosition2);
 		fieldPosition2.setBounds(165, 15, 30, 25);
-		
-// *****************************************************************************************************************************************
+
+		// *****************************************************************************************************************************************
 
 		// panel details
 		panelDetails.setLayout(null);
@@ -300,7 +300,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		fieldRotationAngle.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(fieldRotationAngle);
 		fieldRotationAngle.setBounds(115, 15, 40, 25);
-		
+
 		// check box copy
 		checkBoxCopy.setText("Make copies.");
 		checkBoxCopy.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -308,7 +308,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		checkBoxCopy.setBounds(10, 45, 180, 25);
 		checkBoxCopy.setEnabled(false);
 
-// *****************************************************************************************************************************************
+		// *****************************************************************************************************************************************
 
 		// button ok
 		buttonOk = new JButton();
@@ -320,11 +320,11 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 
-				double angleDegrees = Double.parseDouble(fieldRotationAngle.getText().trim()); 
+				double angleDegrees = Double.parseDouble(fieldRotationAngle.getText().trim());
 				angle = (angleDegrees * 2 * Math.PI) / 360;
 				position1 = Double.parseDouble(fieldPosition1.getText().trim());
 				position2 = Double.parseDouble(fieldPosition2.getText().trim());
-				
+
 				rotateVertices(verticesList);
 				//rotateEdges(edgesList);
 				//rotateFaces(facesList);
@@ -349,7 +349,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			}
 		});
 
-// *****************************************************************************************************************************************
+		// *****************************************************************************************************************************************
 
 		// initial selection
 		radioButtonX.setSelected(false);
@@ -378,55 +378,55 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	private void rotateVertices(ArrayList<Vertex> vList) {
 		for (int i = 0; i < vList.size(); i++) {
 			String id = vList.get(i).getId();
-			
+
 			double deltaX, deltaY, deltaZ, phi, teta;
 			double x = 0.0;
 			double y = 0.0;
 			double z = 0.0;
-			
+
 			switch (axis) {
-				case (1) : // axis X
-					{ deltaY = vList.get(i).getCoords().getY() - position1;
-					  deltaZ = vList.get(i).getCoords().getZ() - position2;
-					  phi = Math.atan(deltaY / deltaZ);
-					  teta = angle + phi;
-					  double r = Math.sqrt((deltaY * deltaY) + (deltaZ * deltaZ));
-					  x = vList.get(i).getCoords().getX();
-					  y = position1 + r * Math.sin(teta);
-					  z = position2 + r * Math.cos(teta);
-					  break; }
-				case (2) : // axis Y
-					{ deltaX = vList.get(i).getCoords().getX() - position1;
-					  deltaZ = vList.get(i).getCoords().getZ() - position2;
-					  phi = Math.atan(deltaX/deltaZ);
-					  teta = angle + phi;
-					  double r = Math.sqrt((deltaX * deltaX) + (deltaZ * deltaZ));
-					  x = position1 + r * Math.sin(teta);
-					  y = vList.get(i).getCoords().getY();
-					  z = position2 + r * Math.cos(teta);
-					  break; }
-				case (3) : // axis Z
-					{ deltaX = vList.get(i).getCoords().getX() - position1;
-					  deltaY = vList.get(i).getCoords().getY() - position2;
-					  phi = Math.atan(deltaY/deltaX);
-					  teta = angle + phi;
-					  double r = Math.sqrt((deltaX * deltaX) + (deltaY * deltaY));
-					  x = position1 + r * Math.cos(teta);
-					  y = position2 + r * Math.sin(teta);
-					  z = vList.get(i).getCoords().getZ(); 
-					  break; }
+			case (1): // axis X
+			{
+				deltaY = vList.get(i).getCoords().getY() - position1;
+				deltaZ = vList.get(i).getCoords().getZ() - position2;
+				
+				x = vList.get(i).getCoords().getX();
+				y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
+				z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
+				break;
 			}
-			
+			case (2): // axis Y
+			{
+				deltaX = vList.get(i).getCoords().getX() - position1;
+				deltaZ = vList.get(i).getCoords().getZ() - position2;
+											
+				x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
+				y = vList.get(i).getCoords().getY();
+				z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
+				break;
+			}
+			case (3): // axis Z
+			{
+				deltaX = vList.get(i).getCoords().getX() - position1;
+				deltaY = vList.get(i).getCoords().getY() - position2;
+
+				x = Math.cos(angle) * deltaX - Math.sin(angle) * deltaY;
+				y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
+				z = vList.get(i).getCoords().getZ();
+				break;
+			}
+			}
+
 			IPoint3d coords = new IPoint3d(x, y, z);
-			
+
 			if (checkBoxCopy.isSelected()) {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(coords);
 			} else {
 				dataStructure.getVertex(id).setCoords(coords);
 			}
-			
+
 		}
 	}
-	
+
 } // end
