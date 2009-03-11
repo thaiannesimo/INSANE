@@ -75,10 +75,11 @@ public class SetSelectEdgeCommand implements Command {
 		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		da.setShape(null);
 		
+		viewState.getVertexVisualizable().setSelectable(true);
+		viewState.getEdgeVisualizable().setSelectable(true);
+		viewState.getFaceVisualizable().setSelectable(true);
 		
-//		intFrame.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
-//		intFrame.getBtnSelectEdge().setBackground(new Color(204, 255, 204));
-//		intFrame.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);
+
 	}
 
 // ****************************************************************************

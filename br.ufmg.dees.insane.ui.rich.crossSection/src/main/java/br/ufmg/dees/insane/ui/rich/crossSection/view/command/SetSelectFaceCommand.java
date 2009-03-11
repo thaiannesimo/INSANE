@@ -74,9 +74,9 @@ public class SetSelectFaceCommand implements Command {
 		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		da.setShape(null);
 	
-//		intFrame.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
-//		intFrame.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
-//		intFrame.getBtnSelectFace().setBackground(new Color(204, 255, 204));
+		viewState.getVertexVisualizable().setSelectable(true);
+		viewState.getEdgeVisualizable().setSelectable(true);
+		viewState.getFaceVisualizable().setSelectable(true);
 	}
 
 // ****************************************************************************

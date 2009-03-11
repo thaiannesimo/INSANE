@@ -70,6 +70,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RotateObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ScaleObjectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
@@ -116,9 +119,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawVertexCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.MakeRectangularHoleCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllEdgesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllFacesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 
 /**

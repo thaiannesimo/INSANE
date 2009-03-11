@@ -74,8 +74,9 @@ public class SetSelectVertexCommand implements Command {
 		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		da.setShape(null);
 		
-		
-		
+		viewState.getVertexVisualizable().setSelectable(true);
+		viewState.getEdgeVisualizable().setSelectable(true);
+		viewState.getFaceVisualizable().setSelectable(true);		
 		
 	}
 
