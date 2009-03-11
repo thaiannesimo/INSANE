@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -76,6 +77,8 @@ public class MoveObjectMouseCommand implements Command {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.verticesList = controller.getSelectedVerticesList();
 		this.edgesList = controller.getSelectedEdgesList();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the object to move (node/edge/face).");
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 	}
 
 	/**
@@ -90,14 +93,10 @@ public class MoveObjectMouseCommand implements Command {
 	 * Decides what to do, depending on the number of clicks.
 	 */
 	private void countClicks() {
-
-//		if (clicks == 0) {
-//			JOptionPane.showMessageDialog(intFrame, "1) Select the object (by face);\n" +
-//					"2) Select a base point;\n" +
-//					"3) Click to move the object.", "Instructions", 1);
-//		}
 		
 		if (clicks == 2) {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the base point.");
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			controller.deSelectAll();
 			point = da.getWorldPoint();
 			select(point);
@@ -105,11 +104,15 @@ public class MoveObjectMouseCommand implements Command {
 		}
 		
 		if (clicks == 4) {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the final point to finish.");
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			basePoint = da.getWorldPoint();
 			da.repaint();
 		}
 		
 		if (clicks == 6) {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Right click to end command.");
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			finalPoint = da.getWorldPoint();
 			move();
 			controller.deSelectAll();

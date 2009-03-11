@@ -88,6 +88,9 @@ public class EulerOperatorMV {
 		this.vertex = vertex;
 	}
 
+	/**
+	 * @return the error message (if it exists)
+	 */
 	public String getMessage() {
 		return message;
 	}

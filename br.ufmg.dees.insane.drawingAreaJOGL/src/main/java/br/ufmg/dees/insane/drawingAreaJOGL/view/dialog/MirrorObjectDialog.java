@@ -285,22 +285,33 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 
 				position = Double.parseDouble(fieldPosition.getText().trim());
 
-				for (int i = 0; i < facesList.size(); i++) {
-					mirrorFace(facesList.get(i));
-				}
+//				for (int i = 0; i < facesList.size(); i++) {
+//					mirrorFace(facesList.get(i));
+//				}
+//				
+//				for (int i = 0; i < edgesList.size(); i++) {
+//					mirrorEdge(edgesList.get(i));
+//					if (checkBoxDelete.isSelected()) {
+//						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+//						opKV.removeVertex(dataStructure.getPlanarSubdivision(), edgesList.get(i).getVStart().getId());
+//						opKV.removeVertex(dataStructure.getPlanarSubdivision(), edgesList.get(i).getVEnd().getId());
+//					}
+//				}
 				
-				for (int i = 0; i < edgesList.size(); i++) {
-					mirrorEdge(edgesList.get(i));
-					if (checkBoxDelete.isSelected()) {
-						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), edgesList.get(i).getVStart().getId());
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), edgesList.get(i).getVEnd().getId());
+				if (checkBoxDelete.isSelected()) {
+					for (int i = 0; i < edgesList.size(); i++) {
+						mirrorEdge(edgesList.get(i));
+					}
+				} else {
+					for (int i = 0; i < edgesList.size(); i++) {
+						mirrorAndCopyEdge(edgesList.get(i));
 					}
 				}
 				
 				for (int i = 0; i < verticesList.size(); i++) {
 					mirrorVertex(verticesList.get(i));
-				}
+				}				
+				
 				
 				da.recompose();
 				controller.deSelectAll();
@@ -351,262 +362,218 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	 * @return the mirrored vertex
 	 */
 	private Vertex mirrorVertex(Vertex v) {
-		String id = v.getId();
 		IPoint3d p = v.getCoords();
+		Vertex newV = new Vertex();
 		
-		double x = v.getCoords().getX();
-		double y = v.getCoords().getY();
-		double z = v.getCoords().getZ();
+		double x = p.getX();
+		double y = p.getY();
+		double z = p.getZ();
 		
 		switch (plane) {
 			case (1) : // plane: XY
 				double deltaZ = position - p.getZ();
-				z = p.getZ() + 2 * deltaZ;
+				z += 2 * deltaZ;
 				break;
 			case (2) : // plane XZ
 				double deltaY = position - p.getY();
-				y = p.getY() + 2 * deltaY;
+				y += 2 * deltaY;
 				break;
 			case (3) : // plane YZ
 				double deltaX = position - p.getX();
-				x = p.getX() + 2 * deltaX;
+				x += 2 * deltaX;
 				break;
 			default :
 				break;
 		}
 			
 		IPoint3d coords = new IPoint3d(x, y, z);
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		opMV.addVertex(coords);
 		
-		if (checkBoxDelete.isSelected() & dataStructure.getEdges(v).isEmpty()
-				& dataStructure.getFaces(v, dataStructure.getPlanarSubdivision()).isEmpty()) {
-			EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-			opKV.removeVertex(dataStructure.getPlanarSubdivision(), id);
-			dataStructure.getVertex(coords).setId(id);
+		if (checkBoxDelete.isSelected()) {
+			v.setCoords(coords);
+			newV = dataStructure.getVertex(coords);
+		} else {
+			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			opMV.addVertex(coords);
+			if (opMV.getMessage() == null) {
+				newV = opMV.getVertex();
+			} else {
+				newV = dataStructure.getVertex(coords);
+			}
 		}
 		
-		return dataStructure.getVertex(coords);
+		return newV;
 	}
 	
-//	/**
-//	 * This method mirrors the selected edge.
-//	 * @param e the edge to mirror
-//	 * @return the mirrored edge
-//	 */
-//	private Edge mirrorEdge(Edge e) {
-//		Curve curve = e.getShapeCurve();
-//		
-//		if (curve instanceof Circle) {
-//			// mirror the center point
-//			Vertex center = this.mirrorVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
-//			verticesList.remove((Vertex) center);
-//			((Circle) e.getShapeCurve()).setCenter(center.getCoords());
-//			// mirror the start point
-//			Vertex start = this.mirrorVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
-//			verticesList.remove((Vertex) start);
-//			((Circle) e.getShapeCurve()).setPStart(start.getCoords());
-//			// redo the circle
-//			((Circle) e.getShapeCurve()).makeAuxiliarPoints();
-//		} else if (curve instanceof Arc) {
-//			// mirror the center point
-//			Vertex center = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-//			verticesList.remove((Vertex) center);
-//			((Arc) e.getShapeCurve()).setCenter(center.getCoords());
-//			// mirror the start point
-//			Vertex start = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
-//			verticesList.remove((Vertex) start);
-//			((Arc) e.getShapeCurve()).setStart(start.getCoords());
-//			// mirror the end point
-//			Vertex end = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
-//			verticesList.remove((Vertex) end);
-//			((Arc) e.getShapeCurve()).setEnd(end.getCoords());
-//			// redo the arc
-//			((Arc) e.getShapeCurve()).makeAuxiliarPoints();
-//		} else if (curve instanceof QuadraticCurve) {
-//			// mirror the control point
-//			Vertex control = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
-//			verticesList.remove((Vertex) control);
-//			((QuadraticCurve) e.getShapeCurve()).setCtrl((control.getCoords()));
-//			// mirror the start point
-//			Vertex start = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
-//			verticesList.remove((Vertex) start);
-//			((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
-//			// mirror the end point
-//			Vertex end = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
-//			verticesList.remove((Vertex) end);
-//			((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
-//			// redo the quadratic curve
-//			((QuadraticCurve) e.getShapeCurve()).discrete();
-//		} else if (curve instanceof CubicCurve) {
-//			// mirror the control point 1
-//			Vertex control = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
-//			verticesList.remove((Vertex) control);
-//			((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
-//			// mirror the control point 2
-//			Vertex control2 = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
-//			verticesList.remove((Vertex) control2);
-//			((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
-//			// mirror the start point
-//			Vertex start = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
-//			verticesList.remove((Vertex) start);
-//			((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
-//			// mirror the end point
-//			Vertex end = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
-//			verticesList.remove((Vertex) end);
-//			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
-//			// redo the cubic curve
-//			((CubicCurve) e.getShapeCurve()).discrete();
-//		}
-//		
-//		return e;
-//	}
+	/**
+	 * This method mirrors and removes the selected edge.
+	 * @param e the edge to mirror
+	 */
+	private void mirrorEdge(Edge e) {
+		Curve curve = e.getShapeCurve();
+		
+		if (curve instanceof Circle) {
+			// move the center point
+			Vertex center = this.mirrorVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);
+			((Circle) e.getShapeCurve()).setCenter(center.getCoords());
+			// move the start point
+			Vertex start = this.mirrorVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			verticesList.remove((Vertex) start);
+			((Circle) e.getShapeCurve()).setPStart(start.getCoords());
+			// redo the circle
+			((Circle) e.getShapeCurve()).makeAuxiliarPoints();
+		} else if (curve instanceof Arc) {
+			// move the center point
+			Vertex center = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);
+			((Arc) e.getShapeCurve()).setCenter(center.getCoords());
+			// move the start point
+			Vertex start = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			verticesList.remove((Vertex) start);
+			((Arc) e.getShapeCurve()).setStart(start.getCoords());
+			// move the end point
+			Vertex end = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			verticesList.remove((Vertex) end);
+			((Arc) e.getShapeCurve()).setEnd(end.getCoords());
+			// redo the arc
+			((Arc) e.getShapeCurve()).makeAuxiliarPoints();
+		} else if (curve instanceof QuadraticCurve) {
+			// move the control point
+			Vertex control = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			verticesList.remove((Vertex) control);
+			((QuadraticCurve) e.getShapeCurve()).setCtrl((control.getCoords()));
+			// move the start point
+			Vertex start = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertex) start);
+			((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
+			// move the end point
+			Vertex end = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertex) end);
+			((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+			// redo the quadratic curve
+			((QuadraticCurve) e.getShapeCurve()).discrete();
+		} else if (curve instanceof CubicCurve) {
+			// move the control point 1
+			Vertex control = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			verticesList.remove((Vertex) control);
+			((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
+			// move the control point 2
+			Vertex control2 = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			verticesList.remove((Vertex) control2);
+			((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
+			// move the start point
+			Vertex start = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertex) start);
+			((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
+			// move the end point
+			Vertex end = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertex) end);
+			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+			// redo the cubic curve
+			((CubicCurve) e.getShapeCurve()).discrete();
+		}
+	}
 	
 	/**
-	 * This command is to mirror the selected edge.
+	 * This method mirrors the selected edge.
 	 * @param e the edge to mirror
 	 * @return the mirrored edge
 	 */
-	private Edge mirrorEdge(Edge e) {
-		String id = e.getId();
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-		EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-		
-		// mirror the start vertex
-		String idVStart = e.getVStart().getId();
-		Vertex vStart = this.mirrorVertex(e.getVStart());
-		this.verticesList.remove((Vertex) e.getVStart());
-		
-		// mirror the end vertex
-		String idVEnd = e.getVEnd().getId();
-		Vertex vEnd = this.mirrorVertex(e.getVEnd());
-		this.verticesList.remove((Vertex) e.getVEnd());
-		
-		// get the shape curve of the edge
+	private Edge mirrorAndCopyEdge(Edge e) {
 		Curve curve = e.getShapeCurve();
-		Edge edge = null;
+		Edge edge = new Edge();
 		
 		if (curve == null) {
-			// mirror the edge
-			opME.addEdge(vStart, vEnd);
-			edge = dataStructure.getEdgesList().getLast();
+			// mirror the start point
+			Vertex start = this.mirrorVertex(e.getVStart());
+			this.verticesList.remove((Vertex) e.getVStart());
+			// mirror the end point
+			Vertex end = this.mirrorVertex(e.getVEnd());
+			this.verticesList.remove((Vertex) e.getVEnd());
+			// make a new straight edge
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(start, end);
+			edge = opME.getEdge();
 		} else if (curve instanceof Circle) {
-			Circle circle = (Circle) curve;
-			
-			// mirror the center of the circle
-			Vertex center = dataStructure.getVertex(circle.getCenter());
-			Vertex vC = this.mirrorVertex(center);
-			vC.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) center);
-			
-			// mirror the edge
-			Circle circleNew = new Circle(vC.getCoords(), vStart.getCoords());
-			opME.addEdge(vStart, vEnd, circleNew);
-			edge = dataStructure.getEdgesList().getLast();
+			// mirror the center point
+			Vertex center = this.mirrorVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			if (dataStructure.getEdges(center).isEmpty()) {
+				center.setCtrlVertex(true);
+			}
+			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			// mirror the start point
+			Vertex start = this.mirrorVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			// make a new circle
+			Circle circle = new Circle(center.getCoords(), start.getCoords());
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(start, start, circle);
+			edge = opME.getEdge();
 		} else if (curve instanceof Arc) {
-			Arc arc = (Arc) curve;
-			
-			// mirror the center of the arc
-			Vertex center = dataStructure.getVertex(arc.getCenter());
-			Vertex vC = this.mirrorVertex(center);
-			vC.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) center);
-			
-			// mirror the edge
-			Vertex v3 = new Vertex("", new IPoint3d(vStart.getCoords().getX() + 10, vStart.getCoords().getY(), vStart.getCoords().getZ()));
-			Arc arcNew = new Arc(vC.getCoords(), vStart.getCoords(), vEnd.getCoords(), v3.getCoords());
-			opME.addEdge(vStart, vEnd, arcNew);
-			edge = dataStructure.getEdgesList().getLast();
+			// mirror the center point
+			Vertex center = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			if (dataStructure.getEdges(center).isEmpty()) {
+				center.setCtrlVertex(true);
+			}
+			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			// mirror the start point
+			Vertex start = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			// mirror the end point
+			Vertex end = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			// make a new arc
+			IPoint3d aux = new IPoint3d(start.getCoords().getX() + 10, start.getCoords().getY(), start.getCoords().getZ());
+			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(start, end, arc);
+			edge = opME.getEdge();
 		} else if (curve instanceof QuadraticCurve) {
-			QuadraticCurve quad = (QuadraticCurve) curve;
-			
-			// mirror the control point of the quadratic curve
-			Vertex control = dataStructure.getVertex(quad.getControlPoint());
-			Vertex vC = this.mirrorVertex(control);
-			vC.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) control);
-			
-			// mirror the edge
-			QuadraticCurve quadNew = new QuadraticCurve(vStart.getCoords(), vC.getCoords(), vEnd.getCoords());
-			opME.addEdge(vStart, vEnd, quadNew);
-			edge = dataStructure.getEdgesList().getLast();
+			// mirror the control point
+			Vertex control = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			if (dataStructure.getEdges(control).isEmpty()) {
+				control.setCtrlVertex(true);
+			}
+			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			// mirror the start point
+			Vertex start = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			// mirror the end point
+			Vertex end = this.mirrorVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			// make a new quadratic curve
+			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(start, end, quad);
+			edge = opME.getEdge();
 		} else if (curve instanceof CubicCurve) {
-			CubicCurve cubic = (CubicCurve) curve;
-			
-			// mirror the control point 1 of the cubic curve
-			Vertex control1 = dataStructure.getVertex(cubic.getControlPoint1());
-			Vertex vC = this.mirrorVertex(control1);
-			vC.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) control1);
-			
-			// mirror the control point 2 of the cubic curve
-			Vertex control2 = dataStructure.getVertex(cubic.getControlPoint2());
-			Vertex vC2 = this.mirrorVertex(control2);
-			vC2.setCtrlVertex(true);
-			this.verticesList.remove((Vertex) control2);
-			
-			// mirror the edge
-			CubicCurve cubicNew = new CubicCurve(vStart.getCoords(), vC.getCoords(), vC2.getCoords(), vEnd.getCoords());
-			opME.addEdge(vStart, vEnd, cubicNew);
-			edge = dataStructure.getEdgesList().getLast();
-		}
-		
-		if (checkBoxDelete.isSelected()) {
-			// delete the edge
-			opKE.removeEdge(dataStructure.getPlanarSubdivision(), id);
-			edge.setId(id);
-			
-			// delete the start and end vertices of the edge
-			if ((dataStructure.getEdges(e.getVStart()).size() == 1) && (dataStructure.getEdges(e.getVStart()).getFirst().equals((Edge) e))) {
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), e.getVStart().getId());
-				vStart.setId(idVStart);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), e.getVEnd().getId());
-				vEnd.setId(idVEnd);
+			// mirror the control point 1
+			Vertex control1 = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			if (dataStructure.getEdges(control1).isEmpty()) {
+				control1.setCtrlVertex(true);
 			}
-			
-			return dataStructure.getEdge(id);
-		} else {
-			return dataStructure.getEdgesList().getLast();
-		}
-		
-		
-	}
-	
-	/**
-	 * This command is to mirror the selected face.
-	 * @param f the face to mirror
-	 */
-	private void mirrorFace(Face f) {
-		// first loop (external edges)
-		ArrayList<Edge> edgesToFace = new ArrayList<Edge>();
-		LinkedList<Edge> eList = dataStructure.getEdgesFromLoop(f.getLoopList().get(0));
-		for (int j = 0; j < eList.size(); j++) {
-			Edge e = this.mirrorEdge(eList.get(j));
-			edgesToFace.add(e);
-			this.edgesList.remove((Edge) e);
-		}
-		
-		LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(edgesToFace);
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-		opMF.addFace(heList);
-		Face face = dataStructure.getFacesList().getLast();
-		
-		// other loops (internal edges / holes)
-		for (int j = 1; j < f.getLoopList().size(); j++) {
-			edgesToFace = new ArrayList<Edge>();
-			LinkedList<Edge> eHoleList = dataStructure.getEdgesFromLoop(f.getLoopList().get(j));
-			for (int k = 0; k < eHoleList.size(); k++) {
-				Edge e = this.mirrorEdge(eHoleList.get(k));
-				edgesToFace.add(e);
-				this.edgesList.remove((Edge) e);
+			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			// mirror the control point 2
+			Vertex control2 = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			if (dataStructure.getEdges(control2).isEmpty()) {
+				control2.setCtrlVertex(true);
 			}
-			
-			LinkedList<HalfEdge> heList2 = dataStructure.getHalfEdgesToFace(edgesToFace);
-			Loop loop = new Loop();
-			loop.setHalfEdgeList(heList2);
-			face.getLoopList().add(j, loop);
+			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			// mirror the start point
+			Vertex start = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			// mirror the end point
+			Vertex end = this.mirrorVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			// make a new quadratic curve
+			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(start, end, cubic);
+			edge = opME.getEdge();
 		}
+		
+		return edge;
+		
 	}
 	
 } // end
