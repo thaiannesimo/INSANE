@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -58,8 +56,7 @@ public class MoveObjectCommand implements Command {
 		if (intFrame.isKeyboardOn()) {
 			new MoveObjectKeyboardCommand(intFrame).execute();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "THE MOUSE COMMAND IS UNABLED!\n\nPlease use the keyboard command instead.", "Attention!", 1);
-			//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MoveObjectMouseCommand(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MoveObjectMouseCommand(intFrame));
 		}
 
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));

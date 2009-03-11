@@ -468,11 +468,11 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	// ****************************************************************************
 	
-//	/** {@inheritDoc} */
-//	public ArrayList getSelection() {
-//		// TODO Auto-generated method stub
-//		return null;
-//	}
+	/** {@inheritDoc} */
+	public ArrayList<Object> getSelection() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 	// ****************************************************************************
 	
@@ -501,7 +501,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	// ****************************************************************************
 	
 	/** {@inheritDoc} */
-	public List removeSelection() {
+	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}

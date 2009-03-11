@@ -396,9 +396,8 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	/**
 	 * This method scales the selected edge.
 	 * @param e the edge to scale
-	 * @return the scaled edge
 	 */
-	private Edge scaleEdge(Edge e) {
+	private void scaleEdge(Edge e) {
 		Curve curve = e.getShapeCurve();
 		
 		if (curve instanceof Circle) {
@@ -462,8 +461,6 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 			// redo the cubic curve
 			((CubicCurve) e.getShapeCurve()).discrete();
 		}
-		
-		return e;
 	}
 	
 } // end

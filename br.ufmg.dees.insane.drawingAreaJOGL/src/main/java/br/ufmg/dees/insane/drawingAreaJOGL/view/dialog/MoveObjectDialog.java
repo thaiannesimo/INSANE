@@ -36,7 +36,6 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -60,17 +59,10 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -159,7 +151,6 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
-	private ArrayList<Edge> eListNewObject = new ArrayList<Edge>();
 	
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
@@ -179,7 +170,6 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 	private double deltaX;
 	private double deltaY;
 	private double deltaZ;
-	private Face face;
 
 // ***************************************************************************************************************************************** //		
 	
@@ -811,9 +801,12 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 				deltaY = v2Coords.getY() - v1Coords.getY();
 				deltaZ = v2Coords.getZ() - v1Coords.getZ();
 				
-				moveFaces(facesList);
-				moveEdges(edgesList);
-				moveVertices(verticesList);
+				for (int i = 0; i < edgesList.size(); i++) {
+					moveEdge(edgesList.get(i));
+				}
+				for (int i = 0; i < verticesList.size(); i++) {
+					moveVertex(verticesList.get(i));
+				}
 				
 				da.repaint();
 				controller.deSelectAll();
@@ -886,251 +879,94 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method moves the vertices.
-	 * @param vList the list of vertices to move
+	 * This method moves the selected vertex.
+	 * @param v the vertex to move
+	 * @return the vertex moved
 	 */
-	private void moveVertices(ArrayList<Vertex> vList) {
-
-		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
-			for (int i = 0; i < vList.size(); i++) {
-				String id = vList.get(i).getId();
-				IPoint3d v = vList.get(i).getCoords();
-				
-				double x = v.getX() + deltaX;
-				double y = v.getY() + deltaY;
-				double z = v.getZ() + deltaZ;
-				
-				IPoint3d p = new IPoint3d(x, y, z);
-				
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), id);
-				
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(p);
-				dataStructure.getVertex(p).setId(id);
-			}
-		}
+	private Vertex moveVertex(Vertex v) {
+		IPoint3d coord = v.getCoords();
+		
+		double x = coord.getX() + deltaX;
+		double y = coord.getY() + deltaY;
+		double z = coord.getZ() + deltaZ;
+		
+		IPoint3d coords = new IPoint3d(x, y, z);
+		
+		v.setCoords(coords);
+		
+		return v;
 	}
 	
 	/**
-	 * This method moves the edges.
-	 * @param eList the list of edges to move
+	 * This method moves the selected edge.
+	 * @param e the edge to move
 	 */
-	private void moveEdges(ArrayList<Edge> eList) {
-
-		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
-			for (int i = 0; i < eList.size(); i++) {
-				String id = eList.get(i).getId();
-				
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-
-				IPoint3d vS = eList.get(i).getVStart().getCoords();
-				String idvS = dataStructure.getVertex(vS).getId();
-				double xS = vS.getX() + deltaX;
-				double yS = vS.getY() + deltaY;
-				double zS = vS.getZ() + deltaZ;
-				IPoint3d pS = new IPoint3d(xS, yS, zS);
-				opMV.addVertex(pS);
-				this.verticesList.remove((Vertex) eList.get(i).getVStart());
-				Vertex v1 = dataStructure.getVertex(pS);
-				
-				IPoint3d vE = eList.get(i).getVEnd().getCoords();
-				String idvE = dataStructure.getVertex(vE).getId();
-				double xE = vE.getX() + deltaX;
-				double yE = vE.getY() + deltaY;
-				double zE = vE.getZ() + deltaZ;
-				IPoint3d pE = new IPoint3d(xE, yE, zE);
-				opMV.addVertex(pE);
-				this.verticesList.remove((Vertex) eList.get(i).getVEnd());
-				Vertex v2 = dataStructure.getVertex(pE);
-				
-				Edge edge = null;
-				Curve curve = eList.get(i).getShapeCurve();
-				
-				if (curve == null) {
-					opKE.removeEdge(dataStructure.getPlanarSubdivision(), id);
-					opME.addEdge(v1, v2);
-					dataStructure.getEdgesList().getLast().setId(id);
-					edge = dataStructure.getEdgesList().getLast();
-				} else if (curve instanceof Circle) {
-					IPoint3d center = ((Circle) eList.get(i).getShapeCurve()).getCenter();
-					String idCenter = dataStructure.getVertex(center).getId();
-					double xC = center.getX() + deltaX;
-					double yC = center.getY() + deltaY;
-					double zC = center.getZ() + deltaZ;
-					IPoint3d pC = new IPoint3d(xC, yC, zC);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idCenter);
-					opMV.addVertex(pC);
-					this.verticesList.remove((Vertex) dataStructure.getVertex(((Circle) eList.get(i).getShapeCurve()).getCenter()));
-					dataStructure.getVertex(pC).setId(idCenter);
-					Vertex vC = dataStructure.getVertex(pC);
-					vC.setCtrlVertex(true);
-					Circle circle = new Circle(vC.getCoords(), v1.getCoords());
-					opKE.removeEdge(dataStructure.getPlanarSubdivision(), id);
-					opME.addEdge(v1, v2, circle);
-					dataStructure.getEdgesList().getLast().setId(id);
-					edge = dataStructure.getEdgesList().getLast();
-				} else if (curve instanceof Arc) {
-					IPoint3d center = ((Arc) eList.get(i).getShapeCurve()).getCenter();
-					String idCenter = dataStructure.getVertex(center).getId();
-					double xC = center.getX() + deltaX;
-					double yC = center.getY() + deltaY;
-					double zC = center.getZ() + deltaZ;
-					IPoint3d pC = new IPoint3d(xC, yC, zC);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idCenter);
-					opMV.addVertex(pC);
-					this.verticesList.remove((Vertex) dataStructure.getVertex(((Arc) eList.get(i).getShapeCurve()).getCenter()));
-					dataStructure.getVertex(pC).setId(idCenter);
-					Vertex vC = dataStructure.getVertex(pC);
-					vC.setCtrlVertex(true);
-					Vertex v3 = new Vertex("", new IPoint3d(v1.getCoords().getX() + 10, v1.getCoords().getY(), v1.getCoords().getZ()));
-					Arc arc = new Arc(vC.getCoords(), v1.getCoords(), v2.getCoords(), v3.getCoords());
-					arc.setNParts(((Arc) eList.get(i).getShapeCurve()).getNParts());
-					opKE.removeEdge(dataStructure.getPlanarSubdivision(), id);
-					opME.addEdge(v1, v2, arc);
-					dataStructure.getEdgesList().getLast().setId(id);
-					edge = dataStructure.getEdgesList().getLast();
-				} else if (curve instanceof QuadraticCurve) {
-					IPoint3d control = ((QuadraticCurve) eList.get(i).getShapeCurve()).getControlPoint();
-					String idControl = dataStructure.getVertex(control).getId();
-					double xC = control.getX() + deltaX;
-					double yC = control.getY() + deltaY;
-					double zC = control.getZ() + deltaZ;
-					IPoint3d pC = new IPoint3d(xC, yC, zC);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idControl);
-					opMV.addVertex(pC);
-					this.verticesList.remove((Vertex) dataStructure.getVertex(((QuadraticCurve) eList.get(i).getShapeCurve()).getControlPoint()));
-					dataStructure.getVertex(pC).setId(idControl);
-					Vertex vC = dataStructure.getVertex(pC);
-					vC.setCtrlVertex(true);
-					QuadraticCurve quad = new QuadraticCurve(v1.getCoords(), vC.getCoords(), v2.getCoords());
-					opKE.removeEdge(dataStructure.getPlanarSubdivision(), id);
-					opME.addEdge(v1, v2, quad);
-					dataStructure.getEdgesList().getLast().setId(id);
-					edge = dataStructure.getEdgesList().getLast();
-				} else if (curve instanceof CubicCurve) {
-					IPoint3d control = ((CubicCurve) eList.get(i).getShapeCurve()).getControlPoint1();
-					String idControl = dataStructure.getVertex(control).getId();
-					double xC = control.getX() + deltaX;
-					double yC = control.getY() + deltaY;
-					double zC = control.getZ() + deltaZ;
-					IPoint3d pC = new IPoint3d(xC, yC, zC);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idControl);
-					opMV.addVertex(pC);
-					this.verticesList.remove((Vertex) dataStructure.getVertex(((CubicCurve) eList.get(i).getShapeCurve()).getControlPoint1()));
-					dataStructure.getVertex(pC).setId(idControl);
-					Vertex vC = dataStructure.getVertex(pC);
-					vC.setCtrlVertex(true);
-					IPoint3d control2 = ((CubicCurve) eList.get(i).getShapeCurve()).getControlPoint2();
-					String idControl2 = dataStructure.getVertex(control2).getId();
-					double xC2 = control2.getX() + deltaX;
-					double yC2 = control2.getY() + deltaY;
-					double zC2 = control2.getZ() + deltaZ;
-					IPoint3d pC2 = new IPoint3d(xC2, yC2, zC2);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idControl2);
-					opMV.addVertex(pC2);
-					this.verticesList.remove((Vertex) dataStructure.getVertex(((CubicCurve) eList.get(i).getShapeCurve()).getControlPoint2()));
-					dataStructure.getVertex(pC).setId(idControl2);
-					Vertex vC2 = dataStructure.getVertex(pC2);
-					vC2.setCtrlVertex(true);
-					CubicCurve cubic = new CubicCurve(v1.getCoords(), vC.getCoords(), vC2.getCoords(), v2.getCoords());
-					opKE.removeEdge(dataStructure.getPlanarSubdivision(), id);
-					opME.addEdge(v1, v2, cubic);
-					dataStructure.getEdgesList().getLast().setId(id);
-					edge = dataStructure.getEdgesList().getLast();
-				}
-				if (dataStructure.getEdges(dataStructure.getVertex(idvS)).isEmpty()) {
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idvS);
-					dataStructure.getVertex(pS).setId(idvS);
-				}
-				if (dataStructure.getEdges(dataStructure.getVertex(idvE)).isEmpty()) {
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), idvE);
-					dataStructure.getVertex(pE).setId(idvE);
-				}
-				eListNewObject.add(edge);
-			}
+	private void moveEdge(Edge e) {
+		Curve curve = e.getShapeCurve();
+		
+		if (curve instanceof Circle) {
+			// move the center point
+			Vertex center = this.moveVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);
+			((Circle) e.getShapeCurve()).setCenter(center.getCoords());
+			// move the start point
+			Vertex start = this.moveVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			verticesList.remove((Vertex) start);
+			((Circle) e.getShapeCurve()).setPStart(start.getCoords());
+			// redo the circle
+			((Circle) e.getShapeCurve()).makeAuxiliarPoints();
+		} else if (curve instanceof Arc) {
+			// move the center point
+			Vertex center = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);
+			((Arc) e.getShapeCurve()).setCenter(center.getCoords());
+			// move the start point
+			Vertex start = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			verticesList.remove((Vertex) start);
+			((Arc) e.getShapeCurve()).setStart(start.getCoords());
+			// move the end point
+			Vertex end = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			verticesList.remove((Vertex) end);
+			((Arc) e.getShapeCurve()).setEnd(end.getCoords());
+			// redo the arc
+			((Arc) e.getShapeCurve()).makeAuxiliarPoints();
+		} else if (curve instanceof QuadraticCurve) {
+			// move the control point
+			Vertex control = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			verticesList.remove((Vertex) control);
+			((QuadraticCurve) e.getShapeCurve()).setCtrl((control.getCoords()));
+			// move the start point
+			Vertex start = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertex) start);
+			((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
+			// move the end point
+			Vertex end = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertex) end);
+			((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+			// redo the quadratic curve
+			((QuadraticCurve) e.getShapeCurve()).discrete();
+		} else if (curve instanceof CubicCurve) {
+			// move the control point 1
+			Vertex control = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			verticesList.remove((Vertex) control);
+			((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
+			// move the control point 2
+			Vertex control2 = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			verticesList.remove((Vertex) control2);
+			((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
+			// move the start point
+			Vertex start = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertex) start);
+			((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
+			// move the end point
+			Vertex end = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertex) end);
+			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+			// redo the cubic curve
+			((CubicCurve) e.getShapeCurve()).discrete();
 		}
 	}
 	
-	/**
-	 * This method moves the faces.
-	 * @param fList the list of faces to move
-	 */
-	private void moveFaces(ArrayList<Face> fList) {
-
-		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
-			for (int i = 0; i < fList.size(); i++) {
-				String id = fList.get(i).getId();
-				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-				
-				LinkedList<Edge> eList = dataStructure.getEdgesFromLoop(fList.get(i).getLoopList().get(0));
-				ArrayList<Edge> eList2 = new ArrayList<Edge>();
-				for (int k = 0; k < eList.size(); k++) {
-					eList2.add(eList.get(k));
-				}
-				this.moveEdges(eList2);
-				this.edgesList.removeAll((ArrayList<Edge>) eList2);
-				
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-				if (eListNewObject.get(0).getShapeCurve() instanceof Circle) {
-					ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
-					Circle auxCurve = (Circle) eListNewObject.get(0).getShapeCurve();
-					int np = auxCurve.getAuxiliarPoints().length;
-					for (int a = 0; a < (np - 1); a++) {
-						IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
-						IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-						Vertex v1 = new Vertex("", coord1);
-						Vertex v2 = new Vertex("", coord2);
-						Edge aux = new Edge(v1, v2);
-						circleEdgesList.add(aux);
-					}
-					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
-					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-					Vertex v1 = new Vertex("", coord1);
-					Vertex v2 = new Vertex("", coord2);
-					Edge aux = new Edge(v1, v2);
-					circleEdgesList.add(aux);
-					
-					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
-					opKF.removeFace(dataStructure.getPlanarSubdivision(), id);
-					opMF.addFace(heList);
-					dataStructure.getFacesList().getLast().setIndex(id);
-					face = dataStructure.getFacesList().getLast();
-					
-					//dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(eListNewObject.get(0));
-					//dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(eListNewObject.get(0).getVStart());
-					//dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
-				} else {
-					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(eListNewObject);
-					opKF.removeFace(dataStructure.getPlanarSubdivision(), id);
-					opMF.addFace(heList);
-					dataStructure.getFacesList().getLast().setIndex(id);
-					face = dataStructure.getFacesList().getLast();
-				}
-				
-				for (int j = 1; j < fList.get(i).getLoopList().size(); j++) {
-					eListNewObject = new ArrayList<Edge>();
-					LinkedList<Edge> eHoleList = dataStructure.getEdgesFromLoop(fList.get(i).getLoopList().get(j));
-					ArrayList<Edge> eHoleList2 = new ArrayList<Edge>();
-					for (int k = 0; k < eHoleList.size(); k++) {
-						eHoleList2.add(eHoleList.get(k));
-					}
-
-					this.moveEdges(eHoleList2);
-					this.edgesList.removeAll((ArrayList<Edge>) eHoleList2);
-					
-					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(eListNewObject);
-					Loop loop = new Loop();
-					loop.setHalfEdgeList(heList);
-					face.getLoopList().add(j, loop);
-				}
-			}
-		}
-	}
-
 	/**
 	 * Clears and repaints all fields.
 	 */
@@ -1165,7 +1001,6 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		verticesList = new ArrayList<Vertex>();
 		edgesList = new ArrayList<Edge>();
 		facesList = new ArrayList<Face>();
-		eListNewObject = new ArrayList<Edge>();
 	}
 
 } // end

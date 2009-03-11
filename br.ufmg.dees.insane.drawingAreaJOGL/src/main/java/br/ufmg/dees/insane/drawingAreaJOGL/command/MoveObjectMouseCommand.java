@@ -25,16 +25,22 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A command to move objects.
@@ -50,8 +56,12 @@ public class MoveObjectMouseCommand implements Command {
 	private IPoint3d 					point;
 	private IPoint3d					basePoint;
 	private IPoint3d					finalPoint;
-	private LinkedList<Vertex>			vList;
 	private int							clicks = 0;
+	private ArrayList<Vertex>			verticesList;
+	private ArrayList<Edge>				edgesList;
+	private double 						deltaX;
+	private double 						deltaY;
+	private double 						deltaZ;
 
 // *************************************************************************************************************************************
 
@@ -64,6 +74,8 @@ public class MoveObjectMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.verticesList = controller.getSelectedVerticesList();
+		this.edgesList = controller.getSelectedEdgesList();
 	}
 
 	/**
@@ -86,6 +98,7 @@ public class MoveObjectMouseCommand implements Command {
 //		}
 		
 		if (clicks == 2) {
+			controller.deSelectAll();
 			point = da.getWorldPoint();
 			select(point);
 			da.repaint();
@@ -122,7 +135,6 @@ public class MoveObjectMouseCommand implements Command {
 					controller.getComposer("EDGES_COMPOSER").select(da.getViewPoint(dataStructure.getEdges(controller.getSelectedFacesList().get(i)).get(j).getVStart().getCoords()));
 				}
 			}
-			vList = dataStructure.getVerticesFace(controller.getSelectedFacesList().get(0));
 		} else {
 			controller.deSelectAll();
 			da.repaint();
@@ -134,14 +146,104 @@ public class MoveObjectMouseCommand implements Command {
 	 * Moves the selected object(s).
 	 */
 	private void move() {
-		double deltaX = finalPoint.getX() - basePoint.getX();
-		double deltaY = finalPoint.getY() - basePoint.getY();
-		double deltaZ = finalPoint.getZ() - basePoint.getZ();
+		deltaX = finalPoint.getX() - basePoint.getX();
+		deltaY = finalPoint.getY() - basePoint.getY();
+		deltaZ = finalPoint.getZ() - basePoint.getZ();
 		
-		for (int i = 0; i < vList.size(); i++) {
-			vList.get(i).getCoords().setX(vList.get(i).getCoords().getX() + deltaX);
-			vList.get(i).getCoords().setY(vList.get(i).getCoords().getY() + deltaY);
-			vList.get(i).getCoords().setZ(vList.get(i).getCoords().getZ() + deltaZ);
+		for (int i = 0; i < edgesList.size(); i++) {
+			moveEdge(edgesList.get(i));
+		}
+		for (int i = 0; i < verticesList.size(); i++) {
+			moveVertex(verticesList.get(i));
+		}
+	}
+	
+	/**
+	 * This method moves the selected vertex.
+	 * @param v the vertex to move
+	 * @return the vertex moved
+	 */
+	private Vertex moveVertex(Vertex v) {
+		IPoint3d coord = v.getCoords();
+		
+		double x = coord.getX() + deltaX;
+		double y = coord.getY() + deltaY;
+		double z = coord.getZ() + deltaZ;
+		
+		IPoint3d coords = new IPoint3d(x, y, z);
+		
+		v.setCoords(coords);
+		
+		return v;
+	}
+	
+	/**
+	 * This method moves the selected edge.
+	 * @param e the edge to move
+	 */
+	private void moveEdge(Edge e) {
+		Curve curve = e.getShapeCurve();
+		
+		if (curve instanceof Circle) {
+			// move the center point
+			Vertex center = this.moveVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);
+			((Circle) e.getShapeCurve()).setCenter(center.getCoords());
+			// move the start point
+			Vertex start = this.moveVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			verticesList.remove((Vertex) start);
+			((Circle) e.getShapeCurve()).setPStart(start.getCoords());
+			// redo the circle
+			((Circle) e.getShapeCurve()).makeAuxiliarPoints();
+		} else if (curve instanceof Arc) {
+			// move the center point
+			Vertex center = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);
+			((Arc) e.getShapeCurve()).setCenter(center.getCoords());
+			// move the start point
+			Vertex start = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			verticesList.remove((Vertex) start);
+			((Arc) e.getShapeCurve()).setStart(start.getCoords());
+			// move the end point
+			Vertex end = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			verticesList.remove((Vertex) end);
+			((Arc) e.getShapeCurve()).setEnd(end.getCoords());
+			// redo the arc
+			((Arc) e.getShapeCurve()).makeAuxiliarPoints();
+		} else if (curve instanceof QuadraticCurve) {
+			// move the control point
+			Vertex control = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			verticesList.remove((Vertex) control);
+			((QuadraticCurve) e.getShapeCurve()).setCtrl((control.getCoords()));
+			// move the start point
+			Vertex start = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertex) start);
+			((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
+			// move the end point
+			Vertex end = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertex) end);
+			((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+			// redo the quadratic curve
+			((QuadraticCurve) e.getShapeCurve()).discrete();
+		} else if (curve instanceof CubicCurve) {
+			// move the control point 1
+			Vertex control = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			verticesList.remove((Vertex) control);
+			((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
+			// move the control point 2
+			Vertex control2 = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			verticesList.remove((Vertex) control2);
+			((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
+			// move the start point
+			Vertex start = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertex) start);
+			((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
+			// move the end point
+			Vertex end = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertex) end);
+			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+			// redo the cubic curve
+			((CubicCurve) e.getShapeCurve()).discrete();
 		}
 	}
 	
