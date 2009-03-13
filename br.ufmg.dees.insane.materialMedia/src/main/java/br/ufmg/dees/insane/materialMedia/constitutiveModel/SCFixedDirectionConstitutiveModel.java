@@ -150,9 +150,9 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		} else {
 			cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, previous.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX));
 			IVector localStrain;
-			if(Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO){
+			if (Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO) {
 				localStrain = am.getPrincipalValues(e);
-			}else{			
+			} else {			
 				localStrain = ((IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e);
 			}
 			cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, localStrain);

@@ -34,7 +34,7 @@ import java.io.Serializable;
  * @author Samuel Penna
  * @since November 2008
  */
-public class ToleranceControl implements Serializable{
+public class ToleranceControl implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -46,13 +46,18 @@ public class ToleranceControl implements Serializable{
 
 	/**
 	 * Creates a new Convergence.
-	 * @param tol the tolerance
 	 */
 	public ToleranceControl() {
 		
 	}
 
-	public double getTolerance(double tolerance, int iteration){
+	
+	/**
+	 * @param tolerance the tolerance value
+	 * @param iteration the iteration value
+	 * @return the tolerance
+	 */
+	public double getTolerance(double tolerance, int iteration) {
 		if (iteration > iterationControl) {
 			tolerance = tolerance * incFactor;
 		} else if (iteration < iterationControl) {

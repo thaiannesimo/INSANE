@@ -139,7 +139,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		JPanel stepCountPane = new JPanel();
 		stepCountPane.setLayout(null);
 		stepCountPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Step Control"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		stepCountPane.setBounds(0,0,355,90);
+		stepCountPane.setBounds(0, 0, 355, 90);
 		mainPanel.add(stepCountPane);
 		
 		JLabel setSteps = new JLabel("Set Steps:");
@@ -160,7 +160,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		initialStepField.setSize(new Dimension(10, 10));
 		if (setStepsCheckBox.isSelected()) {
 			initialStepField.setEnabled(true);
-		}else{
+		} else {
 			initialStepField.setEnabled(false);
 		}
 		stepCountPane.add(initialStepField);
@@ -176,7 +176,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		finalStepField.setSize(new Dimension(10, 10));
 		if (setStepsCheckBox.isSelected()) {
 			finalStepField.setEnabled(true);
-		}else{
+		} else {
 			finalStepField.setEnabled(false);
 		}
 		stepCountPane.add(finalStepField);
@@ -202,7 +202,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		stepField.setValue(PersistenceAsXML.getPrintSteps());
 		if (allStepsCheckBox.isSelected()) {
 			stepField.setEnabled(false);
-		}else{
+		} else {
 			stepField.setEnabled(true);
 		}
 		stepCountPane.add(stepField);
@@ -212,7 +212,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		/*Load button*/
 		loadButton = new JButton("Load Files");
 		mainPanel.add(loadButton);
-		loadButton.setBounds(5,100,100,25);
+		loadButton.setBounds(5, 100, 100, 25);
 		loadButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				fileChooser = new JFileChooser();
@@ -248,7 +248,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		pathFileField.setFont(new Font("Arial", Font.PLAIN, 10));
 		pathFileField.setEditable(true);
 		mainPanel.add(pathFileField);
-		pathFileField.setBounds(115,100,240,25);
+		pathFileField.setBounds(115, 100, 240, 25);
 
 		okButton = new JButton("OK");
 		mainPanel.add(okButton);
@@ -476,11 +476,11 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			file = fileChooser.getSelectedFile();
 			// compute the number of files to load
 			
-			int indexInitial = Integer.parseInt(fmt.format(((int)initialStepField.getValue())));
-			int indexFinal = Integer.parseInt(fmt.format(((int)finalStepField.getValue())));
-			if(setStepsCheckBox.isSelected()){
+			int indexInitial = Integer.parseInt(fmt.format(((int) initialStepField.getValue())));
+			int indexFinal = Integer.parseInt(fmt.format(((int) finalStepField.getValue())));
+			if (setStepsCheckBox.isSelected()) {
 				contFiles = indexFinal - indexInitial + 1;
-			}else{
+			} else {
 				while (fileChooser.getSelectedFile().exists()) {
 					file = new File(path + File.separator + aux);
 					fileChooser.setSelectedFile(file);
@@ -535,7 +535,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 					
 					
 					
-					loadCont = loadCont+PersistenceAsXML.getPrintSteps();
+					loadCont = loadCont + PersistenceAsXML.getPrintSteps();
 				
 					
 					
@@ -620,7 +620,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		}
 
 		/**
-		 * Splshscreen.
+		 * Splash screen.
 		 */
 		public void advanceSplashProgress() {
 			if (loadDialog.getLoadBar() != null) {
@@ -738,7 +738,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		}
 
 		/**
-		 * Splashscreen.
+		 * Splash screen.
 		 */
 		public void advanceSplashProgress() {
 			if (loadDialog.getLoadBar() != null) {

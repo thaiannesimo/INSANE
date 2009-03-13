@@ -117,7 +117,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
 		Tensor v = ((MicroplanePointMicropolar) am).getVolInternalVariableOperator();
 		Tensor dev = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
 		Tensor nn = ((MicroplanePointMicropolar) am).getNormalInternalVariableOperator(normal);
-		Tensor aux1 = (v.kroneckerProduct(v)).scale(((PolarMicroplaneDamage)mat).getEvu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
+		Tensor aux1 = (v.kroneckerProduct(v)).scale(((PolarMicroplaneDamage) mat).getEvu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
 		Tensor aux2 = (dev.ijkDOTimn(dev)).scale(((PolarMicroplaneDamage) mat).getEdu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
 		Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
 		Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
@@ -253,7 +253,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
 		double strainTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(4);
 		double strainTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(5);
 		double strainTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(6);
-		stressVolumetric = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage)mat).getEvu() * strainVolumetric;
+		stressVolumetric = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEvu() * strainVolumetric;
 		stressDeviatoric1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric1;
 		stressDeviatoric2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric2;
 		stressDeviatoric3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric3;
@@ -327,7 +327,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception ;
+	public abstract Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
 	
 	/** 
 	 * Mounts the tangent constitutive modulus related with the micropolar rotations (couplestress x microcurvature).

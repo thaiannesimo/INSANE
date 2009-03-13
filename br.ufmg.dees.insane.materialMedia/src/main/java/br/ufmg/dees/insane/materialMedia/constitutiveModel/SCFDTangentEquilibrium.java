@@ -117,7 +117,7 @@ public class SCFDTangentEquilibrium extends SCFixedDirectionConstitutiveModel im
 
 		//Local secant matrix differentiation
 		IMatrix derivedMatrix = new IMatrix(3, 3);
-		if(am instanceof PlaneStrain){
+		if (am instanceof PlaneStrain) {
 			derivedMatrix = new IMatrix(4, 4);
 		}
 		derivedMatrix.setZero();

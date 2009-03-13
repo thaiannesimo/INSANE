@@ -67,8 +67,8 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
 		}
 				
 		IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
-		IVector sigma =  new IVector (((Micromorphic) this.getRepresentation().getAnalysisModel()).getNumberStressOrStrain());
-		IVector coupleStress =  new IVector (((Micromorphic) this.getRepresentation().getAnalysisModel()).getNumberCoupleStressOrCurvatures());
+		IVector sigma =  new IVector(((Micromorphic) this.getRepresentation().getAnalysisModel()).getNumberStressOrStrain());
+		IVector coupleStress =  new IVector(((Micromorphic) this.getRepresentation().getAnalysisModel()).getNumberCoupleStressOrCurvatures());
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();			

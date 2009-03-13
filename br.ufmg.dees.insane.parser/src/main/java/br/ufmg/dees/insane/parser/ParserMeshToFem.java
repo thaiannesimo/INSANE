@@ -866,6 +866,7 @@ public class ParserMeshToFem {
 	 * @param anModel The AnalysisModel
 	 * @return parElem
 	 */
+	@SuppressWarnings("unchecked")
 	private ParametricElement makeElemTypeParametric(Face face, AnalysisModel anModel) {
 		String cmTxt = (String) face.getValue("CONSTMODEL");
 		String shapeTxt = (String) face.getValue("SHAPE");
@@ -913,6 +914,7 @@ public class ParserMeshToFem {
 	 * @param anModel The AnalysisModel
 	 * @return parElem
 	 */
+	@SuppressWarnings("unchecked")
 	private ParametricElement makeElemTypeBar(Face face, AnalysisModel anModel) {
 		String cmTxt = (String) face.getValue("CONSTMODEL");
 		String shapeTxt = (String) face.getValue("SHAPE");
@@ -1034,7 +1036,7 @@ public class ParserMeshToFem {
 	 * @param elementType The String
 	 * @return parElem
 	 */
-	@SuppressWarnings( { "unchecked", "unused" })
+	@SuppressWarnings({ "unchecked", "unused" })
 	private ParametricElement makeElemTypeRMThinPlate(Face face, AnalysisModel anModel, String elementType) {
 		String cmTxt = (String) face.getValue("CONSTMODEL");
 		String shapeTxt = (String) face.getValue("SHAPE");
@@ -1157,6 +1159,7 @@ public class ParserMeshToFem {
 	 * @param elementType The String
 	 * @return parElem
 	 */
+	@SuppressWarnings("unchecked")
 	private Element makeElemTypeKirchhofThinPlate(Face face, AnalysisModel anModel, String elementType) {
 		String cmTxt = (String) face.getValue("CONSTMODEL");
 		String shapeTxt = (String) face.getValue("SHAPE");

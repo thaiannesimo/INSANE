@@ -25,14 +25,11 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.ArrayList;
-import java.util.Vector;
 
 import javax.media.opengl.GL;
 
@@ -227,26 +224,31 @@ public class DeformedShapeDraw extends Draw {
 		this.width = width;
 	}
 
+	/** {@inheritDoc} */
 	public Point getLocation() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public int getOrientation() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
 		

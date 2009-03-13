@@ -25,15 +25,11 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
-import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
-import java.util.Vector;
 
 import javax.media.opengl.GL;
 
@@ -50,9 +46,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class DiagramDraw extends Draw {
 
 	private Color color = Color.red;
-	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+	//private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 	private IPoint3d vi;
-	private IPoint3d vf;
+	//private IPoint3d vf;
 	/** Factor used to compute the scale of this draw. */
 	private double factor;
 	private IMatrix rotationMatrix;
@@ -61,7 +57,7 @@ public class DiagramDraw extends Draw {
 	private float width = 1.0f;
 	private boolean fillOnOff = false;
 	private boolean lineOnOff = true;
-	private GeneralPath path;
+	//private GeneralPath path;
 
 	/**
 	 * @param points points
@@ -72,9 +68,9 @@ public class DiagramDraw extends Draw {
 	public DiagramDraw(ArrayList<IPoint3d> points, IPoint3d vi, IPoint3d vf, IView view) {
 		this.setView(view);
 		this.setRepresents(points);
-		this.points = points;
+		//this.points = points;
 		this.vi = vi;
-		this.vf = vf;
+		//this.vf = vf;
 	}
 	
 	/** {@inheritDoc} */
@@ -268,26 +264,31 @@ public class DiagramDraw extends Draw {
 	}
 
 
+	/** {@inheritDoc} */
 	public Point getLocation() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public int getOrientation() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
 		
