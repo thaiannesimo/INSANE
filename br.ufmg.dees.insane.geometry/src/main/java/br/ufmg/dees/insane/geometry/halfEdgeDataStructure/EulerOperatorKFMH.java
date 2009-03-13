@@ -50,7 +50,9 @@ public class EulerOperatorKFMH {
 	
 	/**
 	 * Creates the hole and a new loop inside the old face.
-	 * @return faceOriginal the new face with the hole
+	 * @param faceOriginal the original face without the hole
+	 * @param faceHole the face that forms the hole
+	 * @return the original face with the hole
 	 */
 	public Face makeHole(Face faceOriginal, Face faceHole) {
 		boolean control = true;
@@ -115,6 +117,7 @@ public class EulerOperatorKFMH {
 	 * Creates a list of half-edges for a circular face.
 	 * @param faceOriginal the original face
 	 * @param edge the circular edge
+	 * @return the original face
 	 */
 	public Face makeCircularHole(Face faceOriginal, Edge edge) {
 		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);

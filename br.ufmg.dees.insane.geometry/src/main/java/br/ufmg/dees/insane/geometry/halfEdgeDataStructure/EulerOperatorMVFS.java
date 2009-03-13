@@ -90,7 +90,5 @@ public class EulerOperatorMVFS {
 	public void setPlanarSubdivision(PlanarSubdivision planarSubdivision) {
 		this.dataStructure.setPlanarSubdivision(planarSubdivision);
 	}
-
-
 	
 }

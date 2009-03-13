@@ -34,13 +34,13 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -53,8 +53,12 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -102,10 +106,11 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-//	private ArrayList<Face> facesList = new ArrayList<Face>();
+	private ArrayList<Face> facesList = new ArrayList<Face>();
 
 	private int plane = 3; // (1)XY / (2)XZ / (3)YZ
 	private double position;
+	private Face face;
 
 // *****************************************************************************************************************************************
 
@@ -120,10 +125,8 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL)
-		// this.intFrame.getView()).getViewStateJOGL();
+		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
-		JOptionPane.showMessageDialog(intFrame, "This command doesn't work for connected lines and circles.\n\n(this will be fixed soon)", "Sorry!", 2);
 		initComponents();
 	}
 
@@ -165,7 +168,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 
 		verticesList = controller.getSelectedVerticesList();
 		edgesList = controller.getSelectedEdgesList();
-//		facesList = controller.getSelectedFacesList();
+		facesList = controller.getSelectedFacesList();
 
 // *****************************************************************************************************************************************
 
@@ -278,24 +281,14 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 
 				position = Double.parseDouble(fieldPosition.getText().trim());
 
-//				for (int i = 0; i < facesList.size(); i++) {
-//					mirrorFace(facesList.get(i));
-//				}
-//				
-//				for (int i = 0; i < edgesList.size(); i++) {
-//					mirrorEdge(edgesList.get(i));
-//					if (checkBoxDelete.isSelected()) {
-//						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-//						opKV.removeVertex(dataStructure.getPlanarSubdivision(), edgesList.get(i).getVStart().getId());
-//						opKV.removeVertex(dataStructure.getPlanarSubdivision(), edgesList.get(i).getVEnd().getId());
-//					}
-//				}
-				
 				if (checkBoxDelete.isSelected()) {
 					for (int i = 0; i < edgesList.size(); i++) {
 						mirrorEdge(edgesList.get(i));
 					}
 				} else {
+					for (int i = 0; i < facesList.size(); i++) {
+						mirrorAndCopyFace(facesList.get(i));
+					}
 					for (int i = 0; i < edgesList.size(); i++) {
 						mirrorAndCopyEdge(edgesList.get(i));
 					}
@@ -567,6 +560,76 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		
 		return edge;
 		
+	}
+	
+	/**
+	 * This method mirrors and copies the face.
+	 * @param f the face to mirror and copy
+	 */
+	private void mirrorAndCopyFace(Face f) {
+		for (int i = 0; i < f.getLoopList().size(); i++) {
+			boolean isCircle = false;
+			Edge e = new Edge();
+			ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
+			// coping the edges (and vertices) of the face
+			if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if it's a circle
+				isCircle = true;
+				e = this.mirrorAndCopyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
+				this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
+				
+				Circle auxCurve = (Circle) e.getShapeCurve();
+				int np = auxCurve.getAuxiliarPoints().length;
+				for (int a = 0; a < (np - 1); a++) {
+					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+					Vertex v1 = new Vertex("", coord1);
+					Vertex v2 = new Vertex("", coord2);
+					Edge aux = new Edge(v1, v2);
+					copiedEdgesForFaceList.add(aux);
+				}
+				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
+				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
+				Vertex v1 = new Vertex("", coord1);
+				Vertex v2 = new Vertex("", coord2);
+				Edge aux = new Edge(v1, v2);
+				copiedEdgesForFaceList.add(aux);
+			} else { // if it isn't a circle
+				isCircle = false;
+				LinkedList<Edge> edgesOfFaceList = new LinkedList<Edge>();
+				for (int j = 0; j < f.getLoopList().get(i).getHalfEdgeList().size(); j++) {
+					if (!edgesOfFaceList.contains((Edge) f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge())) {
+						edgesOfFaceList.add(f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge());
+					}
+				}
+				for (int j = 0; j < edgesOfFaceList.size(); j++) {
+					e = this.mirrorAndCopyEdge(edgesOfFaceList.get(j));
+					copiedEdgesForFaceList.add(e);
+					this.edgesList.remove((Edge) edgesOfFaceList.get(j));
+				}
+			}
+			
+			// composing the face
+			LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
+			if (i == 0) { // if external loop, create new face
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFace(heList);
+				if (isCircle) {
+					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
+					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
+					dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+				}
+				face = dataStructure.getFacesList().getLast();
+			} else { // if internal loop, add hole to the face
+				Loop loop = new Loop();
+				loop.setHalfEdgeList(heList);
+				face.getLoopList().add(loop);
+				if (isCircle) {
+					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
+					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
+					dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+				}
+			}
+		}
 	}
 	
 } // end

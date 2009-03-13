@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -169,7 +170,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	private double deltaX;
 	private double deltaY;
 	private double deltaZ;
-//	private Face face;
+	private Face face;
 
 // ***************************************************************************************************************************************** //		
 	
@@ -1015,116 +1016,72 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	 */
 	private void copyFace(Face f) {
 		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
-			ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
-			LinkedList<Edge> edgesOfFaceList = new LinkedList<Edge>();
-			for (int i = 0; i < (f.getLoopList().get(0).getHalfEdgeList().size() / 2); i++) {
-				edgesOfFaceList.add(f.getLoopList().get(0).getHalfEdgeList().get(0).getEdge());
-			}
-			for (int i = 0; i < edgesOfFaceList.size(); i++) {
-				Edge e = this.copyEdge(edgesOfFaceList.get(i));
-				copiedEdgesForFaceList.add(e);
-				this.edgesList.remove((Edge) e);
-			}
-			if (copiedEdgesForFaceList.get(0).getShapeCurve() instanceof Circle) {
-				ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
-				Circle auxCurve = (Circle) copiedEdgesForFaceList.get(0).getShapeCurve();
-				int np = auxCurve.getAuxiliarPoints().length;
-				for (int a = 0; a < (np - 1); a++) {
-					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
-					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+			for (int i = 0; i < f.getLoopList().size(); i++) {
+				boolean isCircle = false;
+				Edge e = new Edge();
+				ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
+				// coping the edges (and vertices) of the face
+				if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if it's a circle
+					isCircle = true;
+					e = this.copyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
+					this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
+					
+					Circle auxCurve = (Circle) e.getShapeCurve();
+					int np = auxCurve.getAuxiliarPoints().length;
+					for (int a = 0; a < (np - 1); a++) {
+						IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+						IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+						Vertex v1 = new Vertex("", coord1);
+						Vertex v2 = new Vertex("", coord2);
+						Edge aux = new Edge(v1, v2);
+						copiedEdgesForFaceList.add(aux);
+					}
+					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
+					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
 					Vertex v1 = new Vertex("", coord1);
 					Vertex v2 = new Vertex("", coord2);
 					Edge aux = new Edge(v1, v2);
-					circleEdgesList.add(aux);
+					copiedEdgesForFaceList.add(aux);
+				} else { // if it isn't a circle
+					isCircle = false;
+					LinkedList<Edge> edgesOfFaceList = new LinkedList<Edge>();
+					for (int j = 0; j < f.getLoopList().get(i).getHalfEdgeList().size(); j++) {
+						if (!edgesOfFaceList.contains((Edge) f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge())) {
+							edgesOfFaceList.add(f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge());
+						}
+					}
+					for (int j = 0; j < edgesOfFaceList.size(); j++) {
+						e = this.copyEdge(edgesOfFaceList.get(j));
+						copiedEdgesForFaceList.add(e);
+						this.edgesList.remove((Edge) edgesOfFaceList.get(j));
+					}
 				}
-				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
-				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-				Vertex v1 = new Vertex("", coord1);
-				Vertex v2 = new Vertex("", coord2);
-				Edge aux = new Edge(v1, v2);
-				circleEdgesList.add(aux);
 				
-				LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-				opMF.addFace(heList);
-			} else {
+				// composing the face
 				LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-				opMF.addFace(heList);
+				if (i == 0) { // if external loop, create new face
+					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+					opMF.addFace(heList);
+					if (isCircle) {
+						dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
+						dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
+						dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+					}
+					face = dataStructure.getFacesList().getLast();
+				} else { // if internal loop, add hole to the face
+					Loop loop = new Loop();
+					loop.setHalfEdgeList(heList);
+					face.getLoopList().add(loop);
+					if (isCircle) {
+						dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
+						dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
+						dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+					}
+				}
 			}
 		}
 	}
 	
-
-//	/**
-//	 * This method copies the faces.
-//	 * @param fList the list of faces to copy
-//	 */
-//	private void copyFaces(ArrayList<Face> fList) {
-//
-//		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
-//			for (int i = 0; i < fList.size(); i++) {
-//				LinkedList<Edge> eList = dataStructure.getEdgesFromLoop(fList.get(i).getLoopList().get(0));
-//				ArrayList<Edge> eList2 = new ArrayList<Edge>();
-//				for (int k = 0; k < eList.size(); k++) {
-//					eList2.add(eList.get(k));
-//				}
-//				this.copyEdges(eList2);
-//				this.edgesList.removeAll((ArrayList<Edge>) eList2);
-//				
-//				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-//				if (eListNewObject.get(0).getShapeCurve() instanceof Circle) {
-//					ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
-//					Circle auxCurve = (Circle) eListNewObject.get(0).getShapeCurve();
-//					int np = auxCurve.getAuxiliarPoints().length;
-//					for (int a = 0; a < (np - 1); a++) {
-//						IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
-//						IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-//						Vertex v1 = new Vertex("", coord1);
-//						Vertex v2 = new Vertex("", coord2);
-//						Edge aux = new Edge(v1, v2);
-//						circleEdgesList.add(aux);
-//					}
-//					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
-//					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-//					Vertex v1 = new Vertex("", coord1);
-//					Vertex v2 = new Vertex("", coord2);
-//					Edge aux = new Edge(v1, v2);
-//					circleEdgesList.add(aux);
-//					
-//					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
-//					opMF.addFace(heList);
-//					face = dataStructure.getFacesList().getLast();
-//					
-//					//dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(eListNewObject.get(0));
-//					//dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(eListNewObject.get(0).getVStart());
-//					//dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
-//				} else {
-//					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(eListNewObject);
-//					opMF.addFace(heList);
-//					face = dataStructure.getFacesList().getLast();
-//				}
-//				
-//				for (int j = 1; j < fList.get(i).getLoopList().size(); j++) {
-//					eListNewObject = new ArrayList<Edge>();
-//					LinkedList<Edge> eHoleList = dataStructure.getEdgesFromLoop(fList.get(i).getLoopList().get(j));
-//					ArrayList<Edge> eHoleList2 = new ArrayList<Edge>();
-//					for (int k = 0; k < eHoleList.size(); k++) {
-//						eHoleList2.add(eHoleList.get(k));
-//					}
-//
-//					this.copyEdges(eHoleList2);
-//					this.edgesList.removeAll((ArrayList<Edge>) eHoleList2);
-//					
-//					LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(eListNewObject);
-//					Loop loop = new Loop();
-//					loop.setHalfEdgeList(heList);
-//					face.getLoopList().add(j, loop);
-//				}
-//			}
-//		}
-//	}
-
 	/**
 	 * Clears and repaints all fields.
 	 */
@@ -1159,7 +1116,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		verticesList = new ArrayList<Vertex>();
 		edgesList = new ArrayList<Edge>();
 		facesList = new ArrayList<Face>();
-//		eListNewObject = new ArrayList<Edge>();
 	}
 
 } // end

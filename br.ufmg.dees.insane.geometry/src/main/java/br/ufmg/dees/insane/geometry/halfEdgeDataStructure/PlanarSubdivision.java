@@ -31,7 +31,7 @@ import java.util.LinkedList;
 /**
  * This class represents a planar subdivision of a half-edge data structure.
  * 
- * @author Samuel Penna, Roque Pitangueira.
+ * @author Samuel Penna, Roque Pitangueira, Carlos Belem
  * @since august 2005
  */
 public class PlanarSubdivision implements Serializable {
@@ -160,7 +160,7 @@ public class PlanarSubdivision implements Serializable {
 
 	/**
 	 * Gets the biggest number of faces already created.
-	 * @param maxNumOfFaces
+	 * @return maxNumOfFaces
 	 */
 	public int getMaxNumOfFaces() {
 		return maxNumOfFaces;

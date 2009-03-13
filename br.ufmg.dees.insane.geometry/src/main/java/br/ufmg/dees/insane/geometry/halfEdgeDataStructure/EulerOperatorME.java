@@ -128,6 +128,10 @@ public class EulerOperatorME {
 		this.edge = edge;
 	}
 
+	/**
+	 * A method to return the error message (if it exists).
+	 * @return the error message
+	 */
 	public String getMessage() {
 		return message;
 	}
