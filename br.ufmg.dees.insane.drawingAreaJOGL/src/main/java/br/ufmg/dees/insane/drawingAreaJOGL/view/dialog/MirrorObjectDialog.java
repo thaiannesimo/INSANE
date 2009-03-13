@@ -34,7 +34,6 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -53,15 +52,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -109,7 +102,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-	private ArrayList<Face> facesList = new ArrayList<Face>();
+//	private ArrayList<Face> facesList = new ArrayList<Face>();
 
 	private int plane = 3; // (1)XY / (2)XZ / (3)YZ
 	private double position;
@@ -172,7 +165,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 
 		verticesList = controller.getSelectedVerticesList();
 		edgesList = controller.getSelectedEdgesList();
-		facesList = controller.getSelectedFacesList();
+//		facesList = controller.getSelectedFacesList();
 
 // *****************************************************************************************************************************************
 
@@ -523,7 +516,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 			Vertex end = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			// make a new arc
-			IPoint3d aux = new IPoint3d(start.getCoords().getX() + 10, start.getCoords().getY(), start.getCoords().getZ());
+			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(start, end, arc);

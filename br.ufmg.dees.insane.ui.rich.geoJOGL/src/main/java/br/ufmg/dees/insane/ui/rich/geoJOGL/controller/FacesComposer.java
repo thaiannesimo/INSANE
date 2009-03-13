@@ -201,7 +201,7 @@ public class FacesComposer implements Composable {
 				fD.setColor(faceVisualizable.getColor());
 			}
 			
-//			fD.draw(gl);
+			//fD.draw(gl);
 			
 			//LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
 			LinkedList<Vertex> faceVList = fD.getVerticesList();
@@ -214,7 +214,7 @@ public class FacesComposer implements Composable {
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-//			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+			//glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
 			
 			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_ODD);
 			

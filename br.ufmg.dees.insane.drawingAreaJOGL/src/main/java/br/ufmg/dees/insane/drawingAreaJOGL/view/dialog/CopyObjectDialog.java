@@ -36,6 +36,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -60,9 +61,11 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -143,16 +146,10 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 	private String[] selectedEdgesLabelList;
 	private String[] selectedFacesLabelList;
 	
-	// linked lists
-//	private LinkedList<String> verticesIDsList = new LinkedList<String>();
-//	private LinkedList<String> edgesIDsList = new LinkedList<String>();
-//	private LinkedList<String> facesIDsList = new LinkedList<String>();
-	
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
-//	private ArrayList<Edge> eListNewObject = new ArrayList<Edge>();
 	
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
@@ -189,7 +186,6 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
-		JOptionPane.showMessageDialog(intFrame, "This command doesn't work properly for circles.\n\n(this will be fixed soon)", "Sorry!", 2);
 		initComponents();
 	}
 
@@ -397,7 +393,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 				new SetSelectFaceCommand(intFrame).execute();
 				
 				facesList = controller.getSelectedFacesList();
-				int size = edgesList.size();
+				int size = facesList.size();
 				selectedFacesLabelList = new String[size];
 				for (int i = 0; i < size; i++) {
 					selectedFacesLabelList[i] = facesList.get(i).getId();
@@ -805,10 +801,9 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 				deltaY = v2Coords.getY() - v1Coords.getY();
 				deltaZ = v2Coords.getZ() - v1Coords.getZ();
 				
-//				copyFaces(facesList);
-//				copyEdges(edgesList);
-//				copyVertices(verticesList);
-				
+				for (int i = 0; i < facesList.size(); i++) {
+					copyFace(facesList.get(i));
+				}
 				for (int i = 0; i < edgesList.size(); i++) {
 					copyEdge(edgesList.get(i));
 				}
@@ -961,7 +956,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 			Vertex end = this.copyVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			// make a new arc
-			IPoint3d aux = new IPoint3d(start.getCoords().getX() + 10, start.getCoords().getY(), start.getCoords().getZ());
+			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(start, end, arc);
@@ -1012,6 +1007,52 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		
 		return edge;
 		
+	}
+	
+	/**
+	 * This method copies the face.
+	 * @param f the face to copy
+	 */
+	private void copyFace(Face f) {
+		if ((v1Coords != v2Coords) & (v1Coords != null) & (v2Coords != null)) {
+			ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
+			LinkedList<Edge> edgesOfFaceList = new LinkedList<Edge>();
+			for (int i = 0; i < (f.getLoopList().get(0).getHalfEdgeList().size() / 2); i++) {
+				edgesOfFaceList.add(f.getLoopList().get(0).getHalfEdgeList().get(0).getEdge());
+			}
+			for (int i = 0; i < edgesOfFaceList.size(); i++) {
+				Edge e = this.copyEdge(edgesOfFaceList.get(i));
+				copiedEdgesForFaceList.add(e);
+				this.edgesList.remove((Edge) e);
+			}
+			if (copiedEdgesForFaceList.get(0).getShapeCurve() instanceof Circle) {
+				ArrayList<Edge> circleEdgesList = new ArrayList<Edge>();
+				Circle auxCurve = (Circle) copiedEdgesForFaceList.get(0).getShapeCurve();
+				int np = auxCurve.getAuxiliarPoints().length;
+				for (int a = 0; a < (np - 1); a++) {
+					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+					Vertex v1 = new Vertex("", coord1);
+					Vertex v2 = new Vertex("", coord2);
+					Edge aux = new Edge(v1, v2);
+					circleEdgesList.add(aux);
+				}
+				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
+				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
+				Vertex v1 = new Vertex("", coord1);
+				Vertex v2 = new Vertex("", coord2);
+				Edge aux = new Edge(v1, v2);
+				circleEdgesList.add(aux);
+				
+				LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFace(heList);
+			} else {
+				LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFace(heList);
+			}
+		}
 	}
 	
 
