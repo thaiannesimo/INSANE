@@ -75,6 +75,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawQuadCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
@@ -100,8 +101,10 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectWindowCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDistanceBetweenVerticesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -144,7 +147,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	// View Commands
 	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
-	private Command				cmdZoom					= new ZoomCommand(this);
+	private Command				cmdZoom					= new SetZoomCommand(this);
 	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
 //	private Command				cmdZoomWheel;			//= new ZoomWheelCommand(this);
@@ -160,8 +163,8 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdRotationZ;			//= new SetRotationZCommand(this);
 	private Command				cmdPerspectiveSE;		//= new SetPerspectiveSECommand(this);
 	private Command				cmdPerspectiveSW;		//= new SetPerspectiveSWCommand(this);
-	private Command				cmdShowSelected;		//= new ShowOnlyCommand(this);
-	private Command				cmdHideSelected;		//= new HideSelectedCommand(this);
+	private Command				cmdShowSelected			= new ShowSelectionCommand(this);
+	private Command				cmdHideSelected			= new HideSelectionCommand(this);
 	private Command				cmdShowAll				= new ShowAllCommand(this);
 	private Command				setScaleMouseCmd;		//= new SetScaleMouseCommand(this);
 	private Command				setRotationMouseCmd;	//= new SetRotationMouseCommand(this);
@@ -175,7 +178,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdRotate				= new RotateObjectCommand(this);
 	private Command				cmdScale				= new ScaleObjectCommand(this);
 	private Command 			cmdDelete 				= new RemoveObjectsCommand(this);
-	private Command				cmdDistance;			//= new SetDistanceCommand(this);
+	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
 	private Command				cmdOffset				= new OffsetObjectCommand(this);
 	private Command				cmdMoveEdge				= new MoveEdgeCommand(this);
 	private Command				cmdMoveVertex			= new MoveVertexCommand(this);
@@ -842,7 +845,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemDist.setCommand(cmdDistance);
 			itemDist.addActionListener(this);
 			itemDist.setMnemonic(KeyEvent.VK_D);
-			itemDist.setEnabled(false);
 			
 			menuInquiry.add(itemObjectInfo);
 			itemObjectInfo.removeListeners();
@@ -1147,13 +1149,11 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemShowSelected.removeListeners();
 			itemShowSelected.setCommand(cmdShowSelected);
 			itemShowSelected.addActionListener(this);
-			itemShowSelected.setEnabled(false);
 
 			menuView.add(itemHideSelected);
 			itemHideSelected.removeListeners();
 			itemHideSelected.setCommand(cmdHideSelected);
 			itemHideSelected.addActionListener(this);
-			itemHideSelected.setEnabled(false);
 
 			menuView.add(itemShowAll);
 			itemShowAll.removeListeners();
@@ -1875,7 +1875,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnDistance.removeListeners();
 			btnDistance.setCommand(cmdDistance);
 			btnDistance.addActionListener(this);
-			btnDistance.setEnabled(false);
 
 			inquiryToolBar.add(btnObjectInfo);
 			setDimensionButtons(btnObjectInfo);
@@ -1899,14 +1898,12 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnShowSelected.removeListeners();
 			btnShowSelected.setCommand(cmdShowSelected);
 			btnShowSelected.addActionListener(this);
-			btnShowSelected.setEnabled(false);
 					
 			showElemToolBar.add(btnHideSelected);
 			setDimensionButtons(btnHideSelected);
 			btnHideSelected.removeListeners();
 			btnHideSelected.setCommand(cmdHideSelected);
 			btnHideSelected.addActionListener(this);
-			btnHideSelected.setEnabled(false);
 			
 			showElemToolBar.add(btnShowAll);
 			setDimensionButtons(btnShowAll);

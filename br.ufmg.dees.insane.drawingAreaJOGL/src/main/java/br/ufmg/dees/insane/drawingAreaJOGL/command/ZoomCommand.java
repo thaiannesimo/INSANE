@@ -63,7 +63,7 @@ public class ZoomCommand implements Command {
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoommCommand(parent));
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoomCommand(parent));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new LastZoomCommand(parent));
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 		try {

@@ -86,80 +86,82 @@ public class EdgesComposer implements Composable {
 		edgesList = new ArrayList<LineDraw>();
 		eList = this.dataStructure.getEdgesList();
 		for (int i = 0; i < eList.size(); i++) {
-			
-			// defines the type of edge to be composed
-			Curve shapeCurve = eList.get(i).getShapeCurve();
-			
-			// composes a straight line
-			if (shapeCurve == null) {
-				IPoint3d coord1 = eList.get(i).getVStart().getCoords();
-				IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
-				LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
-				edgesList.add(lD);	
-			
-			// composes a circle
-			} else if (shapeCurve instanceof Circle) {
-				Circle auxCurve = (Circle) shapeCurve;
-				int np = auxCurve.getAuxiliarPoints().length;
-				for (int a = 0; a < (np - 1); a++) {
-					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
-					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
-					edgesList.add(lD);
-				}
-				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
-				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-				LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
-				edgesList.add(lD);
-			
-			// composes an arc
-			} else if (shapeCurve instanceof Arc) {
-				Arc auxCurve = (Arc) shapeCurve;
-				int np = auxCurve.getAuxiliarPoints().length;
-				IPoint3d coordS = auxCurve.getStart();
-				IPoint3d coord0 = auxCurve.getAuxiliarPoints()[0];
-				LineDraw lDs = new LineDraw(coordS, coord0, this.view, eList.get(i));
-				edgesList.add(lDs);
-				for (int a = 0; a < (np - 1); a++) {
-					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
-					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
-					edgesList.add(lD);
-				}
-				IPoint3d coordN = auxCurve.getAuxiliarPoints()[np - 1];
-				IPoint3d coordE = auxCurve.getEnd();
-				LineDraw lDe = new LineDraw(coordN, coordE, this.view, eList.get(i));
-				edgesList.add(lDe);
-			
-			// composes a quadratic curve	
-			} else if (shapeCurve instanceof QuadraticCurve) {
-				QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
-				auxCurve.setNParts(100);
-				int np = auxCurve.getDiscrete().length;
+			if (!edgeVisualizable.getInvisibleList().contains(eList.get(i))) {
+				// defines the type of edge to be composed
+				Curve shapeCurve = eList.get(i).getShapeCurve();
 				
-				for (int a = 0; a < (np - 1); a++) {
-					IPoint3d coord1 = auxCurve.getDiscrete()[a];
-					IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
+				// composes a straight line
+				if (shapeCurve == null) {
+					IPoint3d coord1 = eList.get(i).getVStart().getCoords();
+					IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
+					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+					edgesList.add(lD);	
+				
+				// composes a circle
+				} else if (shapeCurve instanceof Circle) {
+					Circle auxCurve = (Circle) shapeCurve;
+					int np = auxCurve.getAuxiliarPoints().length;
+					for (int a = 0; a < (np - 1); a++) {
+						IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+						IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+						edgesList.add(lD);
+					}
+					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
+					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
 					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 					edgesList.add(lD);
-				}
+				
+				// composes an arc
+				} else if (shapeCurve instanceof Arc) {
+					Arc auxCurve = (Arc) shapeCurve;
+					int np = auxCurve.getAuxiliarPoints().length;
+					IPoint3d coordS = auxCurve.getStart();
+					IPoint3d coord0 = auxCurve.getAuxiliarPoints()[0];
+					LineDraw lDs = new LineDraw(coordS, coord0, this.view, eList.get(i));
+					edgesList.add(lDs);
+					for (int a = 0; a < (np - 1); a++) {
+						IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+						IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+						edgesList.add(lD);
+					}
+					IPoint3d coordN = auxCurve.getAuxiliarPoints()[np - 1];
+					IPoint3d coordE = auxCurve.getEnd();
+					LineDraw lDe = new LineDraw(coordN, coordE, this.view, eList.get(i));
+					edgesList.add(lDe);
+				
+				// composes a quadratic curve	
+				} else if (shapeCurve instanceof QuadraticCurve) {
+					QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					
+					for (int a = 0; a < (np - 1); a++) {
+						IPoint3d coord1 = auxCurve.getDiscrete()[a];
+						IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
+						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+						edgesList.add(lD);
+					}
 
-			// composes a cubic curve	
-			} else if (shapeCurve instanceof CubicCurve) {
-				CubicCurve auxCurve = (CubicCurve) shapeCurve;
-				auxCurve.setNParts(100);
-				int np = auxCurve.getDiscrete().length;
+				// composes a cubic curve	
+				} else if (shapeCurve instanceof CubicCurve) {
+					CubicCurve auxCurve = (CubicCurve) shapeCurve;
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					
+					for (int a = 0; a < (np - 1); a++) {
+						IPoint3d coord1 = auxCurve.getDiscrete()[a];
+						IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
+						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+						edgesList.add(lD);
+					}	
+					
+				} // end of "if/else"
 				
-				for (int a = 0; a < (np - 1); a++) {
-					IPoint3d coord1 = auxCurve.getDiscrete()[a];
-					IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
-					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
-					edgesList.add(lD);
-				}	
-				
-			} // end of "if/else"
-			
-		} // end of "for i"
+			} // end of "for i"
+
+		} // end of "if Invisible"
 		
 	} // end of "compose"
 	

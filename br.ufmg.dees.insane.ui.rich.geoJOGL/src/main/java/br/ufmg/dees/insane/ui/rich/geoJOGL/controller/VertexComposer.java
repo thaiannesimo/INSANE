@@ -88,9 +88,13 @@ public class VertexComposer implements Composable {
 		vertexList = new ArrayList<PointDraw>();
 		vList = this.dataStructure.getVerticesList();
 		for (int i = 0; i < vList.size(); i++) {
-			IPoint3d coords = vList.get(i).getCoords();
-			PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
-			vertexList.add(pD);
+			if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {
+				if (vList.get(i).isCtrlVertex() && vertexVisualizable.isCtrlPtsOn()) {
+					IPoint3d coords = vList.get(i).getCoords();
+					PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
+					vertexList.add(pD);
+				}
+			}
 		}
 	}
 
@@ -169,7 +173,7 @@ public class VertexComposer implements Composable {
 				}
 			} else if (!vertexVisualizable.isCtrlPtsOn()) {
 				if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
-					pD.setColor(Color.BLACK);
+					//pD.setColor(Color.BLACK);
 					//vertexList.remove(pD);
 				} else {
 					pD.setColor(vertexVisualizable.getColor());

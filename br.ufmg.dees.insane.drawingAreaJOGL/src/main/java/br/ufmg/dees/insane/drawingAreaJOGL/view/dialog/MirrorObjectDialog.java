@@ -510,7 +510,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			// make a new arc
 			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
-			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
+			Arc arc = new Arc(center.getCoords(), end.getCoords(), start.getCoords(), aux);
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(start, end, arc);
 			edge = opME.getEdge();

@@ -99,34 +99,35 @@ public class FacesComposer implements Composable {
 			LinkedList<Vertex> vList;
 			
 			for (int i = 0; i < fList.size(); i++) {
-				vList = new LinkedList<Vertex>();
-				LinkedList<HalfEdge> heList;
-				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
-				
-				// the main faces
-				heList = (LinkedList<HalfEdge>) loopList.get(0).getHalfEdgeList();
-				makeVerticesList(vList, heList);
-				FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
-				facesList.add(fD);
-				
+				if (!faceVisualizable.getInvisibleList().contains(fList.get(i))) {
+					vList = new LinkedList<Vertex>();
+					LinkedList<HalfEdge> heList;
+					loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
+					
+					// the main faces
+					heList = (LinkedList<HalfEdge>) loopList.get(0).getHalfEdgeList();
+					makeVerticesList(vList, heList);
+					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
+					facesList.add(fD);
+				} // end of "if Invisible"
 			} // end of "for i"
 			
 			for (int i = 0; i < fList.size(); i++) {
-				//vList = new LinkedList<Vertex>();
-				LinkedList<HalfEdge> heList;
-				loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
-				
-				// the holes
-				for (int ii = 1; ii < loopList.size(); ii++) {
-					vList = new LinkedList<Vertex>();
-					heList = (LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList();
-					makeVerticesList(vList, heList);
-					FaceDraw hD = new FaceDraw(vList, this.view, fList.get(i));
-					holesList.add(hD);
-				} // end of "for ii"
-				
+				if (!faceVisualizable.getInvisibleList().contains(fList.get(i))) {
+					//vList = new LinkedList<Vertex>();
+					LinkedList<HalfEdge> heList;
+					loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
+					
+					// the holes
+					for (int ii = 1; ii < loopList.size(); ii++) {
+						vList = new LinkedList<Vertex>();
+						heList = (LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList();
+						makeVerticesList(vList, heList);
+						FaceDraw hD = new FaceDraw(vList, this.view, fList.get(i));
+						holesList.add(hD);
+					} // end of "for ii"
+				} // end of "if "Invisible"
 			} // end of "for i"
-						
 		} // end of "if"
 	}	
 	

@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Debora Cordeiro, Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class SetZoommCommand implements Command {
+public class SetZoomCommand implements Command {
 
 	private InternalInterface parent;
 	private int click = 0;
@@ -48,7 +48,7 @@ public class SetZoommCommand implements Command {
 	 * The constructor.
 	 * @param parent the InternalInterfaceCrossSection
 	 */
-	public SetZoommCommand(InternalInterface parent) {
+	public SetZoomCommand(InternalInterface parent) {
 		this.parent = parent;
 	}
 

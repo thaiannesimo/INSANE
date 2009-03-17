@@ -330,7 +330,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 
 				double angleDegrees = Double.parseDouble(fieldRotationAngle.getText().trim());
-				angle = (angleDegrees * 2 * Math.PI) / 360;
+				angle = Math.toRadians(angleDegrees);
 				position1 = Double.parseDouble(fieldPosition1.getText().trim());
 				position2 = Double.parseDouble(fieldPosition2.getText().trim());
 
