@@ -105,6 +105,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private double yMax = 0.0;
 	private double zMin = 0.0;
 	private double zMax = 0.0;
+	private GL gl;
 	private GLU glu = new GLU();
 	private GLUquadric quadratic;
 
@@ -450,16 +451,44 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @return the world point.
 	 */
 	public IPoint3d getWorldPoint(Point p) {
-		double xw = 0;
-		double yw = 0;
-		if (this.getBounds().width <= this.getBounds().height) {
-			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
-			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		} else {
-			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
-			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		}
-		return new IPoint3d(xw, yw);
+//		double xw = 0;
+//		double yw = 0;
+//		if (this.getBounds().width <= this.getBounds().height) {
+//			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
+//			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+//		} else {
+//			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
+//			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+//		}
+		
+//		 int x = p.x;
+//		 int y = p.y;
+//	      
+//		   
+//	  //  gl.glClear(GL.GL_COLOR_BUFFER_BIT);
+//
+//	    int viewport[] = new int[4];
+//	    double mvmatrix[] = new double[16];
+//	    double projmatrix[] = new double[16];
+//	    int realy = 0;// GL y coord pos
+//	    double wcoord[] = new double[4];// wx, wy, wz;// returned xyz coords
+//	    
+//	    
+//		
+//		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+//        gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+//        gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+//        /* note viewport[3] is height of window in pixels */
+//        realy = viewport[3] - (int) y - 1;
+//        System.out.println("Coordinates at cursor are (" + x + ", " + realy);
+//        glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+//        System.out.println("World coords at z=0.0 are ( "+ wcoord[0] + ", " + wcoord[1] + ", " + wcoord[2]+ ")");
+//        glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+//        System.out.println("World coords at z=1.0 are ("+ wcoord[0] + ", " + wcoord[1] + ", " + wcoord[2]+ ")");
+//
+//		
+//		return new IPoint3d(wcoord[0],wcoord[1],wcoord[2]);
+		return new IPoint3d(0,0);
 	}
 
 	/**
@@ -511,6 +540,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			}
 		}
 
+		
+		
 		reset();
 
 	}
@@ -546,15 +577,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			mousePressedCmd.execute();
 
 		}
-
+		//getWorldPoint(e.getPoint());
 		startDrag(e.getPoint());
 
-		// Point p = new Point(e.getX(), e.getY());
-		// IPoint3d ip = new IPoint3d(getWorldPoint(p));
-		// System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
-		// System.out.println("vX: " + p.getX() + " vY: " + p.getY());
-		// System.out.println("tX: " + this.getViewPoint(ip).getX() + " tY: " +
-		// this.getViewPoint(ip).getY());
+		mouse = e;
+	   this.display();
+	  
+		
 	}
 
 	/**
@@ -938,40 +967,42 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
+	private MouseEvent mouse;
+
+	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		// transform.setView(this.getBounds());
 		GL gl = dr.getGL();
-		
-//		int width = this.getBounds().width;
-//		int height = this.getBounds().height;
-//		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
-//			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-//			if (this.view.getViewStateJOGL().isPerspectiveOn()) {
-//				width = this.getBounds().width;
-//				height = this.getBounds().height;
-//				glu.gluPerspective(45.0f, (float) (width) / (float) (height), 1, 100);
-//				glu.gluLookAt(0, 0, this.zDim / 4, 0, 0, 0, 0, 1, 0);
-//			} else {
-//				if (this.getBounds().width <= this.getBounds().height) {
-//					double xmn = this.xMin;
-//					double xmx = this.xMax;
-//					double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-//					double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-//					double zmn = this.zMin;
-//					double zmx = this.zMax;
-//					gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-//				} else {
-//					double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-//					double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-//					double ymn = this.yMin;
-//					double ymx = this.yMax;
-//					double zmn = this.zMin;
-//					double zmx = this.zMax;
-//					gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-//				}
-//			}
-//		}
+		int viewport[] = new int[4];
+	    double mvmatrix[] = new double[16];
+	    double projmatrix[] = new double[16];
+	    int realy = 0;// GL y coord pos
+	    double wcoord[] = new double[4];// wx, wy, wz;// returned xyz coords
+	    
+	    if (mouse != null)
+	    {
+	      int x = mouse.getX(), y = mouse.getY();
+	      switch (mouse.getButton()) {
+	        case MouseEvent.BUTTON1:
+	          gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+	          gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+	          gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+	          /* note viewport[3] is height of window in pixels */
+	          realy = viewport[3] - (int) y - 1;
+	          //System.out.println("Coordinates at cursor are (" + x + ", " + realy);
+	          glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+	         // System.out.println("World coords at z=0.0 are ( " + wcoord[0] + ", " + wcoord[1] + ", " + wcoord[2]+ ")");
+	          glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+	         // System.out.println("World coords at z=1.0 are (" + wcoord[0] + ", " + wcoord[1] + ", " + wcoord[2] + ")");
+	          break;
+	        case MouseEvent.BUTTON2:
+	          break;
+	        default:
+	          break;
+	      }
+	    }
+
+	    gl.glFlush();
 		
 		this.view.getControllerJOGL().display(dr);
 
@@ -993,7 +1024,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-
+		this.gl = gl;
+		
 		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
 		gl.glShadeModel(GL.GL_SMOOTH);
@@ -1026,8 +1058,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		bg.getRGBColorComponents(bcf);
 		gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
 
+		
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
-
+		
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
 
