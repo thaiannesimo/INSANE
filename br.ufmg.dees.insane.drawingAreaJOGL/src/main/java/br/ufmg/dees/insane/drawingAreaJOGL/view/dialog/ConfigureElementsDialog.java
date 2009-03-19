@@ -32,6 +32,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -105,6 +106,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 	
 	private VertexVisualizable vertexVisualizable;
 	private EdgeVisualizable edgeVisualizable;
@@ -130,7 +132,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
 		this.faceVisualizable = (FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		getInitialStatus();
 		initComponents();
 	}
@@ -151,7 +153,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Configure Elements");
+		this.setTitle(bundle.getString("dlgCETitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -162,13 +164,13 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		// panel "vertices"
 		verticesPanel = new JPanel();
 		verticesPanel.setLayout(null);
-		verticesPanel.setBorder(BorderFactory.createTitledBorder(null, "Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		verticesPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelVertices"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		verticesPanel.setBounds(5, 5, 160, 230);
 		getContentPane().add(verticesPanel);
 
 		// label "vertices' color"
 		vColorLabel = new JLabel();
-		vColorLabel.setText("Color");
+		vColorLabel.setText(bundle.getString("dlgCEVerticesColor"));
 		vColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vColorLabel);
 		vColorLabel.setBounds(10, 13, 65, 25);
@@ -177,28 +179,28 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 		// checkbox "vertices are on?"
 		vOnCheckBox = new JCheckBox();
-		vOnCheckBox.setText("Show");
+		vOnCheckBox.setText(bundle.getString("dlgCEVerticesShow"));
 		vOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vOnCheckBox);
 		vOnCheckBox.setBounds(10, 40, 140, 25);
 		
 		// checkbox "vertices' IDs"
 		vIDCheckBox = new JCheckBox();
-		vIDCheckBox.setText("ID on");
+		vIDCheckBox.setText(bundle.getString("dlgCEVerticesID"));
 		vIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vIDCheckBox);
 		vIDCheckBox.setBounds(10, 70, 140, 25);
 		
 		// checkbox "vertices are selectable?"
 		vSelectableCheckBox = new JCheckBox();
-		vSelectableCheckBox.setText("Selectable");
+		vSelectableCheckBox.setText(bundle.getString("dlgCEVerticesSelectable"));
 		vSelectableCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vSelectableCheckBox);
 		vSelectableCheckBox.setBounds(10, 100, 140, 25);
 		
 		// label "vertices' font size"
 		vFontSizeLabel = new JLabel();
-		vFontSizeLabel.setText("Font Size");
+		vFontSizeLabel.setText(bundle.getString("dlgCEVerticesFontSize"));
 		vFontSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vFontSizeLabel);
 		vFontSizeLabel.setBounds(10, 130, 80, 25);
@@ -212,7 +214,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 		// label "vertices' mark size"
 		vMarkSizeLabel = new JLabel();
-		vMarkSizeLabel.setText("Mark Size");
+		vMarkSizeLabel.setText(bundle.getString("dlgCEVerticesMarkSize"));
 		vMarkSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vMarkSizeLabel);
 		vMarkSizeLabel.setBounds(10, 160, 80, 25);
@@ -226,7 +228,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 		// checkbox "show coords"
 		vShowCoordsCheckBox = new JCheckBox();
-		vShowCoordsCheckBox.setText("Show Coordinates");
+		vShowCoordsCheckBox.setText(bundle.getString("dlgCEVerticesShowCoords"));
 		vShowCoordsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vShowCoordsCheckBox);
 		vShowCoordsCheckBox.setBounds(10, 190, 140, 25);
@@ -236,13 +238,13 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		// panel "edges"
 		edgesPanel = new JPanel();
 		edgesPanel.setLayout(null);
-		edgesPanel.setBorder(BorderFactory.createTitledBorder(null, "Edges", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		edgesPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelEdges"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		edgesPanel.setBounds(170, 5, 160, 230);
 		getContentPane().add(edgesPanel);
 
 		// label "edges' color"
 		eColorLabel = new JLabel();
-		eColorLabel.setText("Color");
+		eColorLabel.setText(bundle.getString("dlgCEEdgesColor"));
 		eColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eColorLabel);
 		eColorLabel.setBounds(10, 13, 65, 25);
@@ -251,28 +253,28 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 		// checkbox "edges are on?"
 		eOnCheckBox = new JCheckBox();
-		eOnCheckBox.setText("Show");
+		eOnCheckBox.setText(bundle.getString("dlgCEEdgesShow"));
 		eOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eOnCheckBox);
 		eOnCheckBox.setBounds(10, 40, 140, 25);
 		
 		// checkbox "edges' IDs"
 		eIDCheckBox = new JCheckBox();
-		eIDCheckBox.setText("ID on");
+		eIDCheckBox.setText(bundle.getString("dlgCEEdgesID"));
 		eIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eIDCheckBox);
 		eIDCheckBox.setBounds(10, 70, 140, 25);
 		
 		// checkbox "edges are selectable?"
 		eSelectableCheckBox = new JCheckBox();
-		eSelectableCheckBox.setText("Selectable");
+		eSelectableCheckBox.setText(bundle.getString("dlgCEEdgesSelectable"));
 		eSelectableCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eSelectableCheckBox);
 		eSelectableCheckBox.setBounds(10, 100, 140, 25);
 		
 		// label "edges' font size"
 		eFontSizeLabel = new JLabel();
-		eFontSizeLabel.setText("Font Size");
+		eFontSizeLabel.setText(bundle.getString("dlgCEEdgesFontSize"));
 		eFontSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eFontSizeLabel);
 		eFontSizeLabel.setBounds(10, 130, 80, 25);
@@ -286,7 +288,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// checkbox "show control points"
 		eShowControlPointsCheckBox = new JCheckBox();
-		eShowControlPointsCheckBox.setText("Show Control Points");
+		eShowControlPointsCheckBox.setText(bundle.getString("dlgCEEdgesShowCtrl"));
 		eShowControlPointsCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eShowControlPointsCheckBox);
 		eShowControlPointsCheckBox.setBounds(10, 190, 140, 25);
@@ -296,13 +298,13 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		// panel "faces"
 		facesPanel = new JPanel();
 		facesPanel.setLayout(null);
-		facesPanel.setBorder(BorderFactory.createTitledBorder(null, "Faces", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		facesPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelFaces"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		facesPanel.setBounds(335, 5, 160, 230);
 		getContentPane().add(facesPanel);
 
 		// label "faces' color"
 		fColorLabel = new JLabel();
-		fColorLabel.setText("Color");
+		fColorLabel.setText(bundle.getString("dlgCEFacesColor"));
 		fColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fColorLabel);
 		fColorLabel.setBounds(10, 13, 65, 25);
@@ -311,28 +313,28 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// checkbox "faces are on?"
 		fOnCheckBox = new JCheckBox();
-		fOnCheckBox.setText("Show");
+		fOnCheckBox.setText(bundle.getString("dlgCEFacesShow"));
 		fOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fOnCheckBox);
 		fOnCheckBox.setBounds(10, 40, 140, 25);
 	
 		// checkbox "faces' IDs"
 		fIDCheckBox = new JCheckBox();
-		fIDCheckBox.setText("ID on");
+		fIDCheckBox.setText(bundle.getString("dlgCEFacesID"));
 		fIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fIDCheckBox);
 		fIDCheckBox.setBounds(10, 70, 140, 25);
 		
 		// checkbox "faces are selectable?"
 		fSelectableCheckBox = new JCheckBox();
-		fSelectableCheckBox.setText("Selectable");
+		fSelectableCheckBox.setText(bundle.getString("dlgCEFacesSelectable"));
 		fSelectableCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fSelectableCheckBox);
 		fSelectableCheckBox.setBounds(10, 100, 140, 25);
 		
 		// label "faces' font size"
 		fFontSizeLabel = new JLabel();
-		fFontSizeLabel.setText("Font Size");
+		fFontSizeLabel.setText(bundle.getString("dlgCEFacesFontSize"));
 		fFontSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fFontSizeLabel);
 		fFontSizeLabel.setBounds(10, 130, 80, 25);
@@ -346,7 +348,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// label "faces' filling"
 		fFillingLabel = new JLabel();
-		fFillingLabel.setText("Filling");
+		fFillingLabel.setText(bundle.getString("dlgCEFacesFilling"));
 		fFillingLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fFillingLabel);
 		fFillingLabel.setBounds(10, 160, 80, 25);
@@ -357,7 +359,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 		// apply button
 		applyButton = new JButton();
-		applyButton.setText("Apply");
+		applyButton.setText(bundle.getString("dlgApply"));
 		applyButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(applyButton);
 		applyButton.setBounds(85, 240, 100, 25);
@@ -448,7 +450,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 		// accept button
 		acceptButton = new JButton();
-		acceptButton.setText("Accept");
+		acceptButton.setText(bundle.getString("dlgAccept"));
 		acceptButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(acceptButton);
 		acceptButton.setBounds(195, 240, 100, 25);
@@ -540,7 +542,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 		// cancel button
 		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
 		cancelButton.setBounds(305, 240, 100, 25);

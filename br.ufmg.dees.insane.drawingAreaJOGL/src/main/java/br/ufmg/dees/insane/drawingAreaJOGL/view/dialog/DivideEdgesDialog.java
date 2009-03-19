@@ -35,6 +35,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -96,6 +97,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private ArrayList<Edge> eList;
 	private Edge edge;
@@ -112,7 +114,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -131,7 +133,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Divide");
+		this.setTitle(bundle.getString("dlgDETitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -140,13 +142,13 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Characteristics", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDEPanelCharacteristics"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 180, 175);
 		getContentPane().add(panel);
 		
 		// number label
 		numberLabel = new JLabel();
-		numberLabel.setText("Divide in");
+		numberLabel.setText(bundle.getString("dlgDEDivideIn"));
 		numberLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(numberLabel);
 		numberLabel.setBounds(15, 20, 50, 25);
@@ -160,14 +162,14 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 		// segments label
 		segmentsLabel = new JLabel();
-		segmentsLabel.setText("segments.");
+		segmentsLabel.setText(bundle.getString("dlgDESegments"));
 		segmentsLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(segmentsLabel);
 		segmentsLabel.setBounds(85, 20, 50, 25);
 		
 		// no new edges radio button
 		noNewEdgesRadioButton = new JRadioButton();
-		noNewEdgesRadioButton.setText("Only insert new vertices.");
+		noNewEdgesRadioButton.setText(bundle.getString("dlgDEOnlyNew"));
 		noNewEdgesRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		noNewEdgesRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		noNewEdgesRadioButton.addActionListener(new ActionListener() {
@@ -183,7 +185,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		
 		// new edges radio button
 		newEdgesRadioButton = new JRadioButton();
-		newEdgesRadioButton.setText("Break on the intersections.");
+		newEdgesRadioButton.setText(bundle.getString("dlgDEBreak"));
 		newEdgesRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newEdgesRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newEdgesRadioButton.addActionListener(new ActionListener() {
@@ -321,7 +323,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 		// cancel button
 		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(cancelButton);
 		cancelButton.setBounds(50, 140, 80, 25);
@@ -334,19 +336,19 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 		// warnings
 		warning1 = new JLabel();
-		warning1.setText("ATTENTION: This command creates only");
+		warning1.setText(bundle.getString("dlgDEMsg1"));
 		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning1);
 		warning1.setBounds(5, 180, 200, 25);
 		
 		warning2 = new JLabel();
-		warning2.setText("straight new edges, using the initial and");
+		warning2.setText(bundle.getString("dlgDEMsg2"));
 		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning2);
 		warning2.setBounds(5, 190, 200, 25);
 		
 		warning3 = new JLabel();
-		warning3.setText("final vertices of the original edge.");
+		warning3.setText(bundle.getString("dlgDEMsg3"));
 		warning3.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning3);
 		warning3.setBounds(5, 200, 200, 25);
