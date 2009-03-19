@@ -212,8 +212,7 @@ public class DrawCBeamDialog extends JDialog {
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);	
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);	
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().repaint();
 				System.out.println("I draw C-beams!");
 
 				close();

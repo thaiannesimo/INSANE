@@ -29,6 +29,7 @@ import java.awt.Color;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.nio.FloatBuffer;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -37,6 +38,7 @@ import java.util.Locale;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
+import javax.media.opengl.glu.GLU;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
@@ -47,6 +49,8 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.sun.opengl.util.BufferUtil;
 
 /**
  * The controller for this application.
@@ -75,6 +79,8 @@ public class CrossSectionController extends ControllerJOGL {
 	private boolean showAxis = true;
 	
 	private boolean alreadyHasCS = false;
+	
+	private GLU glu = new GLU();
 
 	/**
 	 * The constructor of this class.
@@ -218,10 +224,7 @@ public class CrossSectionController extends ControllerJOGL {
 		} else {
 			dim = this.view.getViewStateJOGL().getLimits()[4] * 2.0;
 		}
-		
-		 //	gl.glLineWidth(0.1f);
-		 	//gl.glEnable(GL.GL_LINE_STIPPLE_PATTERN);
-		 	
+				
 			gl.glBegin(GL.GL_LINES);
 			gl.glLineStipple(3, (short) 0xAAAA);
 			gl.glColor3f(1.0f, 1.0f, 1.0f);
@@ -236,9 +239,20 @@ public class CrossSectionController extends ControllerJOGL {
 			gl.glVertex3d(dim / 2.0, 0.0, 0.0);
 			gl.glEnd();
 			gl.glFlush();
-								
-		}
-		   
+			
+			//teste
+			FloatBuffer  m = BufferUtil.newFloatBuffer(16); 
+			System.out.println("buffer: " + m);
+			gl.glGetFloatv(GL.GL_MODELVIEW_MATRIX, m);
+			float[] e = new float[16];
+			
+			for (int j = 1; j <= m.capacity(); j++) {
+				e[j - 1] = m.get(j - 1);
+				System.out.println("element " + j + " = " + e[j - 1]);
+			}		
+			
+			//glu.gluUnProject();
+		}		   
 	}
 
 	/** {@inheritDoc} */
@@ -266,7 +280,6 @@ public class CrossSectionController extends ControllerJOGL {
 		
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
-		
 		
 	}
 	

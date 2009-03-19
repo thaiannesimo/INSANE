@@ -128,7 +128,7 @@ public class VertexComposerCS implements Composable {
 					} // end of "if"
 				} // end of "for"
 			da.recompose();
-		} //end of "if"
+		} //end of "if"	
 	}
 
 	// ****************************************************************************

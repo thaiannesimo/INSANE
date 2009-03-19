@@ -164,9 +164,9 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipDrawTBeam", "Desenhar Perfil T "},
 		{"toolTipDrawLBeam", "Desenhar Perfil L "},
 		{"toolTipDrawCBeam", "Desenhar Perfil C "},
-		{"toolTipDrawPolygonMCommand", "Desenhar Pol\u00edgono com o mouse"},
-		{"toolTipDrawCircleMCommand", "Desenhar C\u00edrculo com o mouse"},
-		{"toolTipDrawRectangleMCommand", "Desenhar Rect\u00e2ngulo com o mouse"},
+		{"toolTipDrawPolygonMCommand", "Desenhar Pol\u00edgono"},
+		{"toolTipDrawCircleMCommand", "Desenhar C\u00edrculo"},
+		{"toolTipDrawRectangleMCommand", "Desenhar Rect\u00e2ngulo"},
 		{"toolTipBtnVertex", "Desenhar V\u00e9rtice"},
 		{"toolTipBtnEdge", "Desenhar Aresta"},
 		{"toolTipBtnMultiline", "Desenhar arestas"},
@@ -191,9 +191,9 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipSelectVertex", "Selecionar apenas v\u00e9rtices"},
 		{"toolTipSelectEdge", "Selecionar apenas arestas"},
 		{"toolTipSelectFace", "Selecionar apenas faces"},
-		{"toolTipAllVerticesSelect", "Selecionar V\u00e9rtices"},
-		{"toolTipAllEdgesSelect", "Selecionar Arestas"},
-		{"toolTipAllFacesSelect", "Selecionar Faces"},				
+		{"toolTipAllVerticesSelect","Selecionar V\u00e9rtices"},
+		{"toolTipAllEdgesSelect","Selecionar Arestas"},
+		{"toolTipAllFacesSelect","Selecionar Faces"},				
 		{"toolTipClearSelection", "Limpar Sele\u00e7\u00e3o"},
 		{"toolTipDelete", "Apagar"},
 
@@ -249,52 +249,52 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		//Dialogs
 		//ChangeColorDialog	
 		{"dlgCCTitle", "Color Settings"},
-		{"dlgCCPanel", "Elementos"},
+		{"dlgCCPanel","Elementos"},
 		{"dlgCCLabelLine", "Linha"},
 		{"dlgCCLabelBody", "Corpo"},
 
 		//ChooseFacesMaterialDialog
 		{"dlgCFMTitle", "Escolher Material"},
-		{"dlgCFMPFaces", "Faces"},
+		{"dlgCFMPFaces","Faces"},
 		{"dlgCFMBtnSelect", "Selecionar"},
-		{"dlgCFMPMaterials", "Materiais"},
-		{"dlgCFMBtnApply", "Aplicar"},
-		{"dlgCFMBtnOk", "OK"},
-		{"dlgCFMBtnCancel", "Cancelar"},
+		{"dlgCFMPMaterials","Materiais"},
+		{"dlgCFMBtnApply","Aplicar"},
+		{"dlgCFMBtnOk","OK"},
+		{"dlgCFMBtnCancel","Cancelar"},
 		
 		//ChooseCrossSectionMaterialDialog
 		{"dlgCCSMTitle", "Escolher Material"},
-		{"dlgCCSMPPoints", "Pontos"},
+		{"dlgCCSMPPoints","Pontos"},
 		{"dlgCCSMBtnSelect", "Selecionar"},
-		{"dlgCCSMPMaterials", "Materiais"},
-		{"dlgCCSMBtnApply", "Aplicar"},
-		{"dlgCCSMBtnOk", "OK"},
-		{"dlgCCSMBtnCancel", "Cancelar"},
+		{"dlgCCSMPMaterials","Materiais"},
+		{"dlgCCSMBtnApply","Aplicar"},
+		{"dlgCCSMBtnOk","OK"},
+		{"dlgCCSMBtnCancel","Cancelar"},
 		
 		//CrossSectionPropertiesDialog
 		{"dlgCSPTitle", "Propriedades"},
-		{"dlgCSPPPanelArea", "\u00c1rea"},
+		{"dlgCSPPPanelArea","\u00c1rea"},
 		{"dlgCSPPPanelInertia", "Momentos de In\u00e9rcia"},
-		{"dlgCSPPPanelFormFactors", "Fatores de Forma"},
-		{"dlgCSPLLabelArea", "\u00e1rea: "},
-		{"dlgCSPBtnOk", "OK"},
+		{"dlgCSPPPanelFormFactors","Fatores de Forma"},
+		{"dlgCSPLLabelArea","\u00e1rea: "},
+		{"dlgCSPBtnOk","OK"},
 
 		//DiscreteCrossSectionPropertiesDialog
 		{"dlgDCSPTitle", "Propriedades"},
-		{"dlgDCSPPPanelArea", "\u00c1rea"},
+		{"dlgDCSPPPanelArea","\u00c1rea"},
 		{"dlgDCSPPPanelInertia", "Momentos de In\u00e9rcia"},
-		{"dlgDCSPPPanelFormFactors", "Fatores de Forma"},
-		{"dlgDCSPLLabelArea", "\u00e1rea: "},
-		{"dlgDCSPBtnOk", "OK"},
+		{"dlgDCSPPPanelFormFactors","Fatores de Forma"},
+		{"dlgDCSPLLabelArea","\u00e1rea: "},
+		{"dlgDCSPBtnOk","OK"},
 		
 		//DiscretizeCrossSectionDialog
 		{"dlgDCSTitle", "Discretizar Se\u00e7\u00e3o"},
-		{"dlgDCSPPanel", "N\u00famero de Divis\u00f5es"},
+		{"dlgDCSPPanel","N\u00famero de Divis\u00f5es"},
 		{"dlgDCSLLabelX", "Divis\u00f5es do eixo x: "},
 		{"dlgDCSLLabelY", "Divis\u00f5es do eixo y: "},
 		{"dlgDCSLLabelZ", "Divis\u00f5es do eixo z: "},
-		{"dlgDCSMBtnOk", "OK"},
-		{"dlgDCSBtnCancel", "Cancel"},
+		{"dlgDCSMBtnOk","OK"},
+		{"dlgDCSBtnCancel","Cancel"},
 		
 		//DrawCBeamDialog
 		{"dlgDCBTitle", "Desenhar Perfil C "},
@@ -304,19 +304,19 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgDCBLLabelWebThickness", "Alma"},
 		{"dlgDCBLLabelFlangeLength", "Mesa"},
 		{"dlgDCBLLabelWebLength", "Alma"},
-		{"dlgDCBBtnOk", "OK"},
-		{"dlgDCBBtnCancel", "Cancel"},
+		{"dlgDCBBtnOk","OK"},
+		{"dlgDCBBtnCancel","Cancel"},
 		
 		//DrawCircleDialog
 		{"dlgDCTitle", "Desenhar C\u00edrculo"},
-		{"dlgDCPPanel1", "Ponto Central"},
+		{"dlgDCPPanel1","Ponto Central"},
 		{"dlgDCLLabelRay", "Raio"},
-		{"dlgDCBtnOk", "OK"},
-		{"dlgDCBtnCancel", "Cancelar"},
+		{"dlgDCBtnOk","OK"},
+		{"dlgDCBtnCancel","Cancelar"},
 		
 		//DrawLBeamDialog
 		{"dlgDLBTitle", "Desenhar Perfil L "},
-		{"dlgDLBPPanel1", "Espessura"},
+		{"dlgDLBPPanel1","Espessura"},
 		{"dlgDLBPPanel2", "Comprimento"},
 		{"dlgDLBLLabelFlangeThickness", "Mesa"},
 		{"dlgDLBLLabelWebThickness", "Alma"},
@@ -336,19 +336,19 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgDRTitle", "Draw Retangle"},
 		{"dlgDRLLabelBase", "Base: "},
 		{"dlgDRLLabelHeight", "Altura: "},
-		{"dlgDRBtnOk", "OK"},
-		{"dlgDRBtnCancel", "Cancelar"},
+		{"dlgDRBtnOk","OK"},
+		{"dlgDRBtnCancel","Cancelar"},
 		
 		//DrawTBeamDialog
 		{"dlgDTBTitle", "Desenhar Perfil T "},
-		{"dlgDTBPPanel1", "Espessura"},
+		{"dlgDTBPPanel1","Espessura"},
 		{"dlgDTBPPanel2", "Comprimento"},
 		{"dlgDTBLLabelFlangeThickness", "Mesa"},
 		{"dlgDTBLLabelWebThickness", "Alma"},
 		{"dlgDTBLLabelFlangeLength", "Mesa"},
 		{"dlgDTBLLabelWebLength", "Alma"},
-		{"dlgDTBBtnOk", "OK"},
-		{"dlgDTBBtnCancel", "Cancelar"},
+		{"dlgDTBBtnOk","OK"},
+		{"dlgDTBBtnCancel","Cancelar"},
 
 		//DrawUniversalBeamDialog
 		{"dlgDUBTitle", "Desenhar Perfil I "},
@@ -363,12 +363,12 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		
 		//SetLimitsDialog
 		{"dlgSLTitle", "Set Limits"},
-		{"dlgSLPPanel", "Novos Limites"},
+		{"dlgSLPPanel","Novos Limites"},
 		{"dlgSLLLabelX", "Limite x: "},
 		{"dlgSLLLabelY", "Limite y: "},
 		{"dlgSLLLabelZ", "Limite z: "},
-		{"dlgSLBtnOk", "OK"},
-		{"dlgSLBtnCancel", "Cancelar"},
+		{"dlgSLBtnOk","OK"},
+		{"dlgSLBtnCancel","Cancelar"},
 		
 		
 

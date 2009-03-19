@@ -33,6 +33,7 @@ import java.awt.Shape;
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -46,7 +47,7 @@ public class PointDraw extends Draw {
 	private IPoint3d point;
 	private int size;
 	private int tol = 10;
-	
+	private int name;
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -66,10 +67,12 @@ public class PointDraw extends Draw {
 		this.setView(view);
 		this.setRepresents(represents);
 		this.size = view.getViewStateJOGL().getVertexVisualizable().getMarkSize();
+		this.name = Integer.parseInt(((Vertex) represents).getId());
 	}
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
+		gl.glLoadName(name);
 		gl.glPointSize(size);
 		gl.glBegin(GL.GL_POINTS);
 		float[] colors = new float[3];
@@ -81,20 +84,6 @@ public class PointDraw extends Draw {
 		gl.glVertex3d(x, y, z);
 		gl.glEnd();
 		gl.glFlush();
-
-//		gl.glNewList(1, GL.GL_COMPILE);
-//		gl.glColor3f(1.0f, 0.0f, 0.0f);
-//		gl.glBegin(GL.GL_TRIANGLES);
-//		gl.glVertex2i(0, 0);
-//		gl.glVertex2i(10, 0);
-//		gl.glVertex2i(0, 10);
-//		gl.glEnd();
-//		gl.glEndList();
-//
-//		gl.glPushMatrix();
-//		gl.glTranslatef(20.0f, 20.0f, 0.0f);
-//		gl.glCallList(1);
-//		gl.glPopMatrix();
 		
 	}
 

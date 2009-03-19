@@ -148,7 +148,8 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipFitLimits", "Fit Limits"},
 		{"toolTipCrossSectionproperties", "Cross section properties"},	
 		{"toolTipDiscretizeCrossSection", "Discretize cross section"},	
-		{"toolTipChangeColor", "ChangeColor"},			
+		{"toolTipChangeColor", "ChangeColor"},	
+		{"toolTipChooseFacesMaterial", "Choose Material"},		
 		
 		//draw Tool Bar
 		{"toolTipDrawRectangle", "Draw Rectangle"},		
@@ -158,9 +159,9 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipDrawTBeam", "Draw T Beam"},
 		{"toolTipDrawLBeam", "Draw L Beam"},
 		{"toolTipDrawCBeam", "Draw C Beam"},
-		{"toolTipDrawPolygonMCommand", "Draw polygon using the mouse"},
-		{"toolTipDrawCircleMCommand", "Draw circle using the mouse"},
-		{"toolTipDrawRectangleMCommand", "Draw rectangle using the mouse"},
+		{"toolTipDrawPolygonMCommand", "Draw polygon"},
+		{"toolTipDrawCircleMCommand", "Draw circle"},
+		{"toolTipDrawRectangleMCommand", "Draw rectangle"},
 		{"toolTipBtnVertex", "Draw vertex"},
 		{"toolTipBtnEdge", "Draw edge"},
 		{"toolTipBtnMultiline", "Draw multiline"},

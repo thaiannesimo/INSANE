@@ -63,7 +63,7 @@ public class ZoomOutJOGLCommand implements Command {
         ((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(newLimits);
         ((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits);
-        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().repaint();
         		
 	}
 

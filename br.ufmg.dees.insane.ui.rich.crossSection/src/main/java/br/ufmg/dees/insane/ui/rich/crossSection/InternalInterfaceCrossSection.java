@@ -483,7 +483,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
-
 				
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
@@ -1442,7 +1441,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		faceSelectButton.addActionListener(this);
 		
 		selectToolBar.add(allVerticesSelectButton);
-		setDimensionButtons(vertexSelectButton);
+		setDimensionButtons(allVerticesSelectButton);
 		allVerticesSelectButton.setCommand(cmdSelectAllVertices);
 		allVerticesSelectButton.removeListeners();
 		allVerticesSelectButton.addActionListener(this);
@@ -1664,7 +1663,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			faceSelectButton.setToolTipText(bundle.getString("toolTipSelectFace"));
 			allVerticesSelectButton.setToolTipText(bundle.getString("toolTipAllVerticesSelect"));
 			allEdgesSelectButton.setToolTipText(bundle.getString("toolTipAllEdgesSelect"));
-			vertexSelectButton.setToolTipText(bundle.getString("toolTipAllFacesSelect"));
+			allFacesSelectButton.setToolTipText(bundle.getString("toolTipAllFacesSelect"));
 			clearSelectionButton.setToolTipText(bundle.getString("toolTipClearSelection"));
 			btnDelete.setToolTipText(bundle.getString("toolTipDelete"));
 
@@ -1830,8 +1829,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 				showVerticesM.setSelected(false);
 				showAllM.setSelected(false);
 			}
-		
-
 		
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();

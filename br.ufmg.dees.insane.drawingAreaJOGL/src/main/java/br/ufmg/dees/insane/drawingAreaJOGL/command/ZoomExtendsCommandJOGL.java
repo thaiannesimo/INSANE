@@ -51,6 +51,7 @@ public class ZoomExtendsCommandJOGL implements Command {
 	public void execute() {
 		
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().repaint();
 		
 	}
 		

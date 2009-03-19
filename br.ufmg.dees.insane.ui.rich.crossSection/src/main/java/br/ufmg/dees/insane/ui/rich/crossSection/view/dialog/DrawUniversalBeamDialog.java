@@ -201,9 +201,8 @@ public class DrawUniversalBeamDialog extends JDialog {
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);
-			//((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSectionComposer().setCrossSection(cS);
-		   	((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
+			 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().repaint();
 			
 			System.out.println("I draw universal beams!");
 			

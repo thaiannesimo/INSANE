@@ -63,6 +63,7 @@ public class FaceDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
+		gl.glRenderMode(GL.GL_RENDER);
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
 		gl.glBegin(GL.GL_POLYGON);
