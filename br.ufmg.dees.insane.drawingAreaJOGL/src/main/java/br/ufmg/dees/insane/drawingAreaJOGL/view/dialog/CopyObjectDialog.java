@@ -447,7 +447,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		existingV1RadioButton.setBounds(5, 15, 130, 20);
 		
 		// label vertex 1 ID
-		labelV1ID.setText(bundle.getString("dlgCOVertexID"));
+		labelV1ID.setText(bundle.getString("dlgVertexID"));
 		labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1ID);
 		labelV1ID.setBounds(10, 38, 65, 25);
@@ -486,7 +486,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		newV1RadioButton.setBounds(5, 65, 130, 20);
 		
 		// label vertex 1 coordinate X
-		labelV1CoordX.setText(bundle.getString("dlgCOX"));
+		labelV1CoordX.setText(bundle.getString("dlgCoordX"));
 		labelV1CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordX);
 		labelV1CoordX.setBounds(10, 85, 65, 25);
@@ -498,7 +498,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		fieldV1CoordX.setBounds(80, 85, 50, 25);
 
 		// label vertex 1 coordinate Y
-		labelV1CoordY.setText(bundle.getString("dlgCOY"));
+		labelV1CoordY.setText(bundle.getString("dlgCoordY"));
 		labelV1CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordY);
 		labelV1CoordY.setBounds(10, 110, 65, 25);
@@ -510,7 +510,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		fieldV1CoordY.setBounds(80, 110, 50, 25);
 
 		// label vertex 1 coordinate Z
-		labelV1CoordZ.setText(bundle.getString("dlgCOZ"));
+		labelV1CoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordZ);
 		labelV1CoordZ.setBounds(10, 135, 65, 25);
@@ -522,7 +522,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		fieldV1CoordZ.setBounds(80, 135, 50, 25);
 		
 		// create new vertex on base point's position?
-		createNewVertexBaseCheckBox.setText(bundle.getString("dlgCOCreate"));
+		createNewVertexBaseCheckBox.setText(bundle.getString("dlgCreateNew"));
 		createNewVertexBaseCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(createNewVertexBaseCheckBox);
 		createNewVertexBaseCheckBox.setBounds(10, 160, 120, 25);
@@ -601,7 +601,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		existingV2RadioButton.setBounds(5, 15, 130, 20);
 		
 		// label vertex 2 ID
-		labelV2ID.setText(bundle.getString("dlgCOVertexID"));
+		labelV2ID.setText(bundle.getString("dlgVertexID"));
 		labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2ID);
 		labelV2ID.setBounds(10, 38, 65, 25);
@@ -640,7 +640,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		newV2RadioButton.setBounds(5, 65, 130, 20);
 		
 		// label vertex 2 coordinate X
-		labelV2CoordX.setText(bundle.getString("dlgCOX"));
+		labelV2CoordX.setText(bundle.getString("dlgCoordX"));
 		labelV2CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordX);
 		labelV2CoordX.setBounds(10, 85, 65, 25);
@@ -652,7 +652,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		fieldV2CoordX.setBounds(80, 85, 50, 25);
 
 		// label vertex 2 coordinate Y
-		labelV2CoordY.setText(bundle.getString("dlgCOY"));
+		labelV2CoordY.setText(bundle.getString("dlgCoordY"));
 		labelV2CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordY);
 		labelV2CoordY.setBounds(10, 110, 65, 25);
@@ -664,7 +664,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.setBounds(80, 110, 50, 25);
 
 		// label vertex 2 coordinate Z
-		labelV2CoordZ.setText(bundle.getString("dlgCOZ"));
+		labelV2CoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelV2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordZ);
 		labelV2CoordZ.setBounds(10, 135, 65, 25);

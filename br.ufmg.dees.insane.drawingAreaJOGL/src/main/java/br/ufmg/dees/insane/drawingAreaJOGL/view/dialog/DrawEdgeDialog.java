@@ -33,6 +33,7 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -94,7 +95,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	private JRadioButton existingV2RadioButton;
 	private JRadioButton newV2RadioButton;
 
-	// panelprivate Vertex 
+	// panels
 	private JPanel panelVertex1;
 	private JPanel panelVertex2;
 
@@ -103,6 +104,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private String v1ID;
 	private IPoint3d v1Coords;
@@ -123,7 +125,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -144,7 +146,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Draw Edge");
+		this.setTitle(bundle.getString("dlgDETitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -153,13 +155,13 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		// panel vertex 1
 		panelVertex1 = new JPanel();
 		panelVertex1.setLayout(null);
-		panelVertex1.setBorder(BorderFactory.createTitledBorder(null, "Vertex 1", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDEPanelV1"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex1.setBounds(5, 5, 140, 170);
 		getContentPane().add(panelVertex1);
 
 		// label vertex 1 ID
 		labelV1ID = new JLabel();
-		labelV1ID.setText("Vertex ID");
+		labelV1ID.setText(bundle.getString("dlgVertexID"));
 		labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1ID);
 		labelV1ID.setBounds(10, 38, 65, 25);
@@ -173,7 +175,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 coordinate X
 		labelV1CoordX = new JLabel();
-		labelV1CoordX.setText("Coordinate X");
+		labelV1CoordX.setText(bundle.getString("dlgCoordX"));
 		labelV1CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordX);
 		labelV1CoordX.setBounds(10, 85, 65, 25);
@@ -187,7 +189,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 coordinate Y
 		labelV1CoordY = new JLabel();
-		labelV1CoordY.setText("Coordinate Y");
+		labelV1CoordY.setText(bundle.getString("dlgCoordY"));
 		labelV1CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordY);
 		labelV1CoordY.setBounds(10, 110, 65, 25);
@@ -201,7 +203,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 coordinate Z
 		labelV1CoordZ = new JLabel();
-		labelV1CoordZ.setText("Coordinate Z");
+		labelV1CoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordZ);
 		labelV1CoordZ.setBounds(10, 135, 65, 25);
@@ -216,13 +218,13 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		// panel vertex 2
 		panelVertex2 = new JPanel();
 		panelVertex2.setLayout(null);
-		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, "Vertex 2", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDEPanelV2"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex2.setBounds(150, 5, 140, 170);
 		getContentPane().add(panelVertex2);
 
 		// label vertex 2 ID
 		labelV2ID = new JLabel();
-		labelV2ID.setText("Vertex ID");
+		labelV2ID.setText(bundle.getString("dlgVertexID"));
 		labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2ID);
 		labelV2ID.setBounds(10, 38, 65, 25);
@@ -236,7 +238,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 coordinate X
 		labelV2CoordX = new JLabel();
-		labelV2CoordX.setText("Coordinate X");
+		labelV2CoordX.setText(bundle.getString("dlgCoordX"));
 		labelV2CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordX);
 		labelV2CoordX.setBounds(10, 85, 65, 25);
@@ -250,7 +252,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 coordinate Y
 		labelV2CoordY = new JLabel();
-		labelV2CoordY.setText("Coordinate Y");
+		labelV2CoordY.setText(bundle.getString("dlgCoordY"));
 		labelV2CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordY);
 		labelV2CoordY.setBounds(10, 110, 65, 25);
@@ -264,7 +266,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 coordinate Z
 		labelV2CoordZ = new JLabel();
-		labelV2CoordZ.setText("Coordinate Z");
+		labelV2CoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelV2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordZ);
 		labelV2CoordZ.setBounds(10, 135, 65, 25);
@@ -357,7 +359,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(180, 180, 80, 25);
@@ -371,7 +373,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// use existing vertex 1 radio button
 		existingV1RadioButton = new JRadioButton();
-		existingV1RadioButton.setText("Use existing vertex");
+		existingV1RadioButton.setText(bundle.getString("dlgExisting"));
 		existingV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingV1RadioButton.addActionListener(new ActionListener() {
@@ -396,7 +398,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// create new vertex 1 radio button
 		newV1RadioButton = new JRadioButton();
-		newV1RadioButton.setText("Create new vertex");
+		newV1RadioButton.setText(bundle.getString("dlgCreateNew"));
 		newV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newV1RadioButton.addActionListener(new ActionListener() {
@@ -421,7 +423,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		
 		// use existing vertex 2 radio button
 		existingV2RadioButton = new JRadioButton();
-		existingV2RadioButton.setText("Use existing vertex");
+		existingV2RadioButton.setText(bundle.getString("dlgExisting"));
 		existingV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingV2RadioButton.addActionListener(new ActionListener() {
@@ -446,7 +448,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// create new vertex 2 radio button
 		newV2RadioButton = new JRadioButton();
-		newV2RadioButton.setText("Create new vertex");
+		newV2RadioButton.setText(bundle.getString("dlgCreateNew"));
 		newV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newV2RadioButton.addActionListener(new ActionListener() {

@@ -126,7 +126,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(200, 250);
+		Dimension dim = new Dimension(220, 250);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -143,7 +143,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		panel = new JPanel();
 		panel.setLayout(null);
 		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDEPanelCharacteristics"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(5, 5, 180, 175);
+		panel.setBounds(5, 5, 200, 175);
 		getContentPane().add(panel);
 		
 		// number label
@@ -158,14 +158,14 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		numberField.setText("4");
 		numberField.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(numberField);
-		numberField.setBounds(60, 20, 25, 25);
+		numberField.setBounds(65, 20, 25, 25);
 
 		// segments label
 		segmentsLabel = new JLabel();
 		segmentsLabel.setText(bundle.getString("dlgDESegments"));
 		segmentsLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(segmentsLabel);
-		segmentsLabel.setBounds(85, 20, 50, 25);
+		segmentsLabel.setBounds(92, 20, 60, 25);
 		
 		// no new edges radio button
 		noNewEdgesRadioButton = new JRadioButton();
@@ -181,7 +181,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		});
 		noNewEdgesRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panel.add(noNewEdgesRadioButton);
-		noNewEdgesRadioButton.setBounds(15, 55, 150, 20);
+		noNewEdgesRadioButton.setBounds(15, 55, 170, 20);
 		
 		// new edges radio button
 		newEdgesRadioButton = new JRadioButton();
@@ -197,14 +197,14 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		});
 		newEdgesRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panel.add(newEdgesRadioButton);
-		newEdgesRadioButton.setBounds(15, 75, 150, 20);
+		newEdgesRadioButton.setBounds(15, 75, 170, 20);
 		
 		// ok button
 		okButton = new JButton();
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(okButton);
-		okButton.setBounds(50, 110, 80, 25);
+		okButton.setBounds(60, 110, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -326,7 +326,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		cancelButton.setText(bundle.getString("dlgCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(cancelButton);
-		cancelButton.setBounds(50, 140, 80, 25);
+		cancelButton.setBounds(60, 140, 80, 25);
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {

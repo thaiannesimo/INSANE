@@ -47,6 +47,24 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Dialogs
 
 		// Commons
+		{"dlgVertexID", "ID do vértice"},
+		{"dlgCoordX", "Coord. X"},
+		{"dlgCoordX2", "Coord. X"},
+		{"dlgCoordY", "Coord. Y"},
+		{"dlgCoordY2", "Coord. Y"},
+		{"dlgCoordZ", "Coord. Z"},
+		{"dlgCoordZ2", "Coord. Z"},
+		{"dlgEdgeID", "ID da aresta"},
+		{"dlgFaceID", "ID da face"},
+
+		{"dlgStart", "Inicial"},
+		{"dlgEnd", "Final"},
+		{"dlgCenter", "Centro"},
+
+		{"dlgFill", "Preencher polígono (face)"},
+		{"dlgExisting", "Usar vértice existente"},
+		{"dlgCreateNew", "Criar novo vértice"},
+
 		{"dlgApply", "Aplicar"},
 		{"dlgAccept", "Aceitar"},
 		{"dlgCancel", "Cancelar"},
@@ -91,11 +109,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgCOExistingVertex", "Vértice existente"},
 		{"dlgCONonExistingVertex", "Vértice não existente"},
 		{"dlgCOGetPointFromView", "Pegar ponto da vista"},
-		{"dlgCOVertexID", "ID do vértice"},
-		{"dlgCOX", "Coord. X"},
-		{"dlgCOY", "Coord. Y"},
-		{"dlgCOZ", "Coord. Z"},
-		{"dlgCOCreate", "Criar novo vértice"},
 
 		// Divide Edges Dialog
 		{"dlgDETitle", "Dividir Arestas"},
@@ -104,9 +117,44 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDESegments", "segmentos."},
 		{"dlgDEOnlyNew", "Apenas inserir novos vértices."},
 		{"dlgDEBreak", "Quebrar nas interseções."},
-		{"dlgDEMsg1", "ATENÇÃO: Este comando apenas cria"},
-		{"dlgDEMsg2", "novas arestas retas, usando os pontos"},
-		{"dlgDEMsg3", "inicial e final da aresta original."},
+		{"dlgDEMsg1", "ATENÇÃO: Este comando apenas cria novas"},
+		{"dlgDEMsg2", "arestas retas, usando os pontos inicial e final"},
+		{"dlgDEMsg3", "da aresta original."},
+
+		// Draw Arc Dialog
+		{"dlgDATitle", "Desenhar Arco"},
+		{"dlgDAMakeCircularRegion", "Formar região circular (polígono fechado)"},
+		{"dlgDAMsg1", "ATENÇÃO: As distâncias entre o centro e o vértice inicial e o vértice final devem ser iguais!"},
+		{"dlgDAMsg2", "                Se não, use os comandos 'Desenhar Curva Cúbica' ou 'Desenhar Curva Quadrática'."},
+		{"dlgDAMsgDist1", "Distance CENTER-START = "},
+		{"dlgDAMsgDist2", "\nDistance CENTER-END = "},
+		{"dlgDAMsgDist3", "\n\nThe distances between the pairs [center-start]\nand [center-end] are different!"},
+
+		// Draw Circle Dialog
+		{"dlgDCTitle", "Desenhar Círculo"},
+		{"dlgDCUseExisting", "Usar vértice existente como centro."},
+		{"dlgDCCreateNew", "Criar novo vértice para usar como centro."},
+		{"dlgDCPanelExisting", "Vértice Existente"},
+		{"dlgDCPanelNew", "Novo Vértice"},
+		{"dlgDCRay", "Raio"},
+		{"dlgDCEdgePosition", "Posição do Vértice"},
+		{"dlgDCRight", "Direita"},
+		{"dlgDCLeft", "Esq."},
+		{"dlgDCUp", "Acima"},
+		{"dlgDCDown", "Abaixo"},
+
+		// Draw Cubic Curve Dialog
+		{"dlgDCCTitle", "Desenhar Curva Cúbica"},
+		{"dlgDCCControl1", "Controle 1"},
+		{"dlgDCCControl2", "Controle 2"},
+		{"dlgDCCClosePoly", "Formar região circular (polígono fechado) usando o ponto Controle 1"},
+
+		// Draw Edge Dialog
+		{"dlgDETitle", "Desenhar Aresta"},
+		{"dlgDEPanelV1", "Vértice 1"},
+		{"dlgDEPanelV2", "Vértice 2"},
+
+
 
 
 	};

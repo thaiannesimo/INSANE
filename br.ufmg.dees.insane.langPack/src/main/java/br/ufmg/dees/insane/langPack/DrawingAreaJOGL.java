@@ -47,6 +47,24 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		// Dialogs
 
 		// Commons
+		{"dlgVertexID", "Vertex ID"},
+		{"dlgCoordX", "Coordinate X"},
+		{"dlgCoordX2", "Coord X"},
+		{"dlgCoordY", "Coordinate Y"},
+		{"dlgCoordY2", "Coord Y"},
+		{"dlgCoordZ", "Coordinate Z"},
+		{"dlgCoordZ2", "Coord Z"},
+		{"dlgEdgeID", "Edge ID"},
+		{"dlgFaceID", "Face ID"},
+
+		{"dlgStart", "Start"},
+		{"dlgEnd", "End"},
+		{"dlgCenter", "Center"},
+
+		{"dlgFill", "Fill polygon (make face)"},
+		{"dlgExisting", "Use existing vertex"},
+		{"dlgCreateNew", "Create new vertex"},
+
 		{"dlgApply", "Apply"},
 		{"dlgAccept", "Accept"},
 		{"dlgCancel", "Cancel"},
@@ -91,11 +109,6 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgCOExistingVertex", "Existing vertex"},
 		{"dlgCONonExistingVertex", "Non-existing vertex"},
 		{"dlgCOGetPointFromView", "Get point from view"},
-		{"dlgCOVertexID", "Vertex ID"},
-		{"dlgCOX", "Coordinate X"},
-		{"dlgCOY", "Coordinate Y"},
-		{"dlgCOZ", "Coordinate Z"},
-		{"dlgCOCreate", "Create new vertex"},
 
 		// Divide Edges Dialog
 		{"dlgDETitle", "Divide Edges"},
@@ -105,11 +118,41 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDEOnlyNew", "Only insert new vertices."},
 		{"dlgDEBreak", "Break on the intersections."},
 		{"dlgDEMsg1", "ATTENTION: This command creates only"},
-		{"dlgDEMsg2", "straight new edges, using the initial and"},
-		{"dlgDEMsg3", "final vertices of the original edge."},
+		{"dlgDEMsg2", "sraight new edges, using the initial and final"},
+		{"dlgDEMsg3", "vertices of the original edge."},
 		
+		// Draw Arc Dialog
+		{"dlgDATitle", "Draw Arc"},
+		{"dlgDAMakeCircularRegion", "Make circular region (closed polygon)"},
+		{"dlgDAMsg1", "ATTENTION: The distances between the center and the start and end vertices must be equal!"},
+		{"dlgDAMsg2", "                    Otherwise, use either the commands 'Draw Cubic Curve' or 'Draw Quadratic Curve'."},
+		{"dlgDAMsgDist1", "Distance CENTER-START = "},
+		{"dlgDAMsgDist2", "\nDistance CENTER-END = "},
+		{"dlgDAMsgDist3", "\n\nThe distances between the pairs [center-start]\nand [center-end] are different!"},
+		
+		// Draw Circle Dialog
+		{"dlgDCTitle", "Draw Circle"},
+		{"dlgDCUseExisting", "Use an existing vertex as center."},
+		{"dlgDCCreateNew", "Create a new vertex to use as center."},
+		{"dlgDCPanelExisting", "Existing Vertex"},
+		{"dlgDCPanelNew", "New Vertex"},
+		{"dlgDCRay", "Ray size"},
+		{"dlgDCEdgePosition", "Edge's Vertex Position"},
+		{"dlgDCRight", "Right"},
+		{"dlgDCLeft", "Left"},
+		{"dlgDCUp", "Up"},
+		{"dlgDCDown", "Down"},
+		
+		// Draw Cubic Curve Dialog
+		{"dlgDCCTitle", "Draw Cubic Curve"},
+		{"dlgDCCControl1", "Control 1"},
+		{"dlgDCCControl2", "Control 2"},
+		{"dlgDCCClosePoly", "Make circular region (closed polygon), using Control 1"},
 
-		
+		// Draw Edge Dialog
+		{"dlgDETitle", "Draw Edge"},
+		{"dlgDEPanelV1", "Vertex 1"},
+		{"dlgDEPanelV2", "Vertex 2"},
 
 
 	};

@@ -35,6 +35,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -113,6 +114,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private String vertexID;
 	private IPoint3d center;
@@ -136,7 +138,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -157,7 +159,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Draw Circle");
+		this.setTitle(bundle.getString("dlgDCTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -166,7 +168,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		// panel center decision
 		panelCenterDecision = new JPanel();
 		panelCenterDecision.setLayout(null);
-		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Center", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCenter"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelCenterDecision.setBounds(5, 5, 251, 59);
 		getContentPane().add(panelCenterDecision);
 		
@@ -174,7 +176,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		// center by vertex radio button
 		centerByVertexRadioButton = new JRadioButton();
-		centerByVertexRadioButton.setText("Use an existing vertex as center");
+		centerByVertexRadioButton.setText(bundle.getString("dlgDCUseExisting"));
 		centerByVertexRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		centerByVertexRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		centerByVertexRadioButton.addActionListener(new ActionListener() {
@@ -193,6 +195,12 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					fieldForRay2.setEnabled(false);
 					okCenterByCoordsButton.setEnabled(false);
 					
+					panelPointPosition.setEnabled(false);
+					rightRadioButton.setEnabled(false);
+					leftRadioButton.setEnabled(false);
+					upRadioButton.setEnabled(false);
+					downRadioButton.setEnabled(false);
+					
 					centerByVertexRadioButton.setSelected(true);
 					panelCenterByVertex.setEnabled(true);
 					labelCenterV.setEnabled(true);
@@ -209,7 +217,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		// center by coords radio button
 		centerByCoordsRadioButton = new JRadioButton();
-		centerByCoordsRadioButton.setText("Create a new vertex to use as center");
+		centerByCoordsRadioButton.setText(bundle.getString("dlgDCCreateNew"));
 		centerByCoordsRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		centerByCoordsRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		centerByCoordsRadioButton.addActionListener(new ActionListener() {
@@ -227,6 +235,12 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					labelRay2.setEnabled(true);
 					fieldForRay2.setEnabled(true);
 					okCenterByCoordsButton.setEnabled(true);
+					
+					panelPointPosition.setEnabled(true);
+					rightRadioButton.setEnabled(true);
+					leftRadioButton.setEnabled(true);
+					upRadioButton.setEnabled(true);
+					downRadioButton.setEnabled(true);
 					
 					centerByVertexRadioButton.setSelected(false);
 					panelCenterByVertex.setEnabled(false);
@@ -247,13 +261,13 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		// panel center by vertex
 		panelCenterByVertex = new JPanel();
 		panelCenterByVertex.setLayout(null);
-		panelCenterByVertex.setBorder(BorderFactory.createTitledBorder(null, "Existing Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterByVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCPanelExisting"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelCenterByVertex.setBounds(5, 70, 124, 114);
 		getContentPane().add(panelCenterByVertex);
 
 		// vertex for center label
 		labelCenterV = new JLabel();
-		labelCenterV.setText("Vertex ID");
+		labelCenterV.setText(bundle.getString("dlgVertexID"));
 		labelCenterV.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(labelCenterV);
 		labelCenterV.setBounds(10, 15, 65, 25);
@@ -262,10 +276,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForCenterV.setText("0");
 		fieldForCenterV.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(fieldForCenterV);
-		fieldForCenterV.setBounds(65, 15, 50, 25);
+		fieldForCenterV.setBounds(75, 15, 40, 25);
 		// ray label
 		labelRay1 = new JLabel();
-		labelRay1.setText("Ray Size");
+		labelRay1.setText(bundle.getString("dlgDCRay"));
 		labelRay1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(labelRay1);
 		labelRay1.setBounds(10, 45, 65, 25);
@@ -274,7 +288,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForRay1.setText("0.0");
 		fieldForRay1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(fieldForRay1);
-		fieldForRay1.setBounds(65, 45, 50, 25);
+		fieldForRay1.setBounds(75, 45, 40, 25);
 
 		// ok [center by vertex] button
 		okCenterByVertexButton = new JButton();
@@ -319,13 +333,13 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		// panel center by coords
 		panelCenterByCoords = new JPanel();
 		panelCenterByCoords.setLayout(null);
-		panelCenterByCoords.setBorder(BorderFactory.createTitledBorder(null, "New Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterByCoords.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCPanelNew"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelCenterByCoords.setBounds(132, 70, 124, 174);
 		getContentPane().add(panelCenterByCoords);
 
 		// coordinate X of center label
 		labelCenterX = new JLabel();
-		labelCenterX.setText("Coord X");
+		labelCenterX.setText(bundle.getString("dlgCoordX2"));
 		labelCenterX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(labelCenterX);
 		labelCenterX.setBounds(10, 15, 65, 25);
@@ -337,7 +351,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForCenterX.setBounds(65, 15, 50, 25);
 		// coordinate Y of center label
 		labelCenterY = new JLabel();
-		labelCenterY.setText("Coord Y");
+		labelCenterY.setText(bundle.getString("dlgCoordY2"));
 		labelCenterY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(labelCenterY);
 		labelCenterY.setBounds(10, 45, 65, 25);
@@ -349,7 +363,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForCenterY.setBounds(65, 45, 50, 25);
 		// coordinate Z of center label
 		labelCenterZ = new JLabel();
-		labelCenterZ.setText("Coord Z");
+		labelCenterZ.setText(bundle.getString("dlgCoordZ2"));
 		labelCenterZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(labelCenterZ);
 		labelCenterZ.setBounds(10, 75, 65, 25);
@@ -361,7 +375,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForCenterZ.setBounds(65, 75, 50, 25);
 		// ray label
 		labelRay2 = new JLabel();
-		labelRay2.setText("Ray Size");
+		labelRay2.setText(bundle.getString("dlgDCRay"));
 		labelRay2.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(labelRay2);
 		labelRay2.setBounds(10, 105, 65, 25);
@@ -418,7 +432,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		// panel point position
 		panelPointPosition = new JPanel();
 		panelPointPosition.setLayout(null);
-		panelPointPosition.setBorder(BorderFactory.createTitledBorder(null, "Edge's Vertex Position", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelPointPosition.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCEdgePosition"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelPointPosition.setBounds(5, 185, 124, 59);
 		getContentPane().add(panelPointPosition);
 		
@@ -426,7 +440,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		// fill polygon check box
 		fillPolyCheckBox = new JCheckBox();
-		fillPolyCheckBox.setText("Fill circle (create face)");
+		fillPolyCheckBox.setText(bundle.getString("dlgFill"));
 		fillPolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(fillPolyCheckBox);
 		fillPolyCheckBox.setBounds(10, 243, 250, 25);
@@ -435,7 +449,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		// right position radio button
 		rightRadioButton = new JRadioButton();
-		rightRadioButton.setText("Right");
+		rightRadioButton.setText(bundle.getString("dlgDCRight"));
 		rightRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		rightRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		rightRadioButton.addActionListener(new ActionListener() {
@@ -455,7 +469,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		// left position radio button
 		leftRadioButton = new JRadioButton();
-		leftRadioButton.setText("Left");
+		leftRadioButton.setText(bundle.getString("dlgDCLeft"));
 		leftRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		leftRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		leftRadioButton.addActionListener(new ActionListener() {
@@ -475,7 +489,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		// up position radio button
 		upRadioButton = new JRadioButton();
-		upRadioButton.setText("Up");
+		upRadioButton.setText(bundle.getString("dlgDCUp"));
 		upRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		upRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		upRadioButton.addActionListener(new ActionListener() {
@@ -491,11 +505,11 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		});
 		upRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelPointPosition.add(upRadioButton);
-		upRadioButton.setBounds(67, 13, 50, 20);
+		upRadioButton.setBounds(65, 13, 50, 20);
 		
 		// down position radio button
 		downRadioButton = new JRadioButton();
-		downRadioButton.setText("Down");
+		downRadioButton.setText(bundle.getString("dlgDCDown"));
 		downRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		downRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		downRadioButton.addActionListener(new ActionListener() {
@@ -511,7 +525,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		});
 		downRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelPointPosition.add(downRadioButton);
-		downRadioButton.setBounds(67, 32, 50, 20);
+		downRadioButton.setBounds(65, 32, 53, 20);
 				
 	// ************************************************************************************************************************************
 		
@@ -532,6 +546,12 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForRay2.setEnabled(false);
 		okCenterByCoordsButton.setEnabled(false);
 		
+		panelPointPosition.setEnabled(false);
+		rightRadioButton.setEnabled(false);
+		leftRadioButton.setEnabled(false);
+		upRadioButton.setEnabled(false);
+		downRadioButton.setEnabled(false);
+		
 		centerByVertexRadioButton.setSelected(true);
 		panelCenterByVertex.setEnabled(true);
 		labelCenterV.setEnabled(true);
@@ -544,7 +564,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(87, 268, 80, 25);

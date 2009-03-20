@@ -35,6 +35,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -127,6 +128,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 	
 	private String vStartID;
 	private IPoint3d vStartCoords;
@@ -154,7 +156,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -175,7 +177,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Draw Arc");
+		this.setTitle(bundle.getString("dlgDATitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -186,13 +188,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		// panel vertex 1
 		panelVertex1 = new JPanel();
 		panelVertex1.setLayout(null);
-		panelVertex1.setBorder(BorderFactory.createTitledBorder(null, "Start", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgStart"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex1.setBounds(5, 5, 140, 170);
 		getContentPane().add(panelVertex1);
 
 		// label vertex 1 ID
 		labelVStartID = new JLabel();
-		labelVStartID.setText("Vertex ID");
+		labelVStartID.setText(bundle.getString("dlgVertexID"));
 		labelVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelVStartID);
 		labelVStartID.setBounds(10, 38, 65, 25);
@@ -206,7 +208,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 coordinate X
 		labelVStartCoordX = new JLabel();
-		labelVStartCoordX.setText("Coordinate X");
+		labelVStartCoordX.setText(bundle.getString("dlgCoordX"));
 		labelVStartCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelVStartCoordX);
 		labelVStartCoordX.setBounds(10, 85, 65, 25);
@@ -220,7 +222,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 coordinate Y
 		labelVStartCoordY = new JLabel();
-		labelVStartCoordY.setText("Coordinate Y");
+		labelVStartCoordY.setText(bundle.getString("dlgCoordY"));
 		labelVStartCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelVStartCoordY);
 		labelVStartCoordY.setBounds(10, 110, 65, 25);
@@ -234,7 +236,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 coordinate Z
 		labelVStartCoordZ = new JLabel();
-		labelVStartCoordZ.setText("Coordinate Z");
+		labelVStartCoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelVStartCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelVStartCoordZ);
 		labelVStartCoordZ.setBounds(10, 135, 65, 25);
@@ -251,13 +253,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		// panel vertex 2
 		panelVertex2 = new JPanel();
 		panelVertex2.setLayout(null);
-		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, "End", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgEnd"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex2.setBounds(150, 5, 140, 170);
 		getContentPane().add(panelVertex2);
 
 		// label vertex 2 ID
 		labelVEndID = new JLabel();
-		labelVEndID.setText("Vertex ID");
+		labelVEndID.setText(bundle.getString("dlgVertexID"));
 		labelVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelVEndID);
 		labelVEndID.setBounds(10, 38, 65, 25);
@@ -271,7 +273,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 coordinate X
 		labelVEndCoordX = new JLabel();
-		labelVEndCoordX.setText("Coordinate X");
+		labelVEndCoordX.setText(bundle.getString("dlgCoordX"));
 		labelVEndCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelVEndCoordX);
 		labelVEndCoordX.setBounds(10, 85, 65, 25);
@@ -285,7 +287,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 coordinate Y
 		labelVEndCoordY = new JLabel();
-		labelVEndCoordY.setText("Coordinate Y");
+		labelVEndCoordY.setText(bundle.getString("dlgCoordY"));
 		labelVEndCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelVEndCoordY);
 		labelVEndCoordY.setBounds(10, 110, 65, 25);
@@ -299,7 +301,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 coordinate Z
 		labelVEndCoordZ = new JLabel();
-		labelVEndCoordZ.setText("Coordinate Z");
+		labelVEndCoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelVEndCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelVEndCoordZ);
 		labelVEndCoordZ.setBounds(10, 135, 65, 25);
@@ -316,13 +318,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		// panel vertex 3
 		panelVertex3 = new JPanel();
 		panelVertex3.setLayout(null);
-		panelVertex3.setBorder(BorderFactory.createTitledBorder(null, "Center", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex3.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCenter"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex3.setBounds(295, 5, 140, 170);
 		getContentPane().add(panelVertex3);
 
 		// label vertex 3 ID
 		labelVCenterID = new JLabel();
-		labelVCenterID.setText("Vertex ID");
+		labelVCenterID.setText(bundle.getString("dlgVertexID"));
 		labelVCenterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(labelVCenterID);
 		labelVCenterID.setBounds(10, 38, 65, 25);
@@ -336,7 +338,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 3 coordinate X
 		labelVCenterCoordX = new JLabel();
-		labelVCenterCoordX.setText("Coordinate X");
+		labelVCenterCoordX.setText(bundle.getString("dlgCoordX"));
 		labelVCenterCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(labelVCenterCoordX);
 		labelVCenterCoordX.setBounds(10, 85, 65, 25);
@@ -350,7 +352,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 3 coordinate Y
 		labelVCenterCoordY = new JLabel();
-		labelVCenterCoordY.setText("Coordinate Y");
+		labelVCenterCoordY.setText(bundle.getString("dlgCoordY"));
 		labelVCenterCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(labelVCenterCoordY);
 		labelVCenterCoordY.setBounds(10, 110, 65, 25);
@@ -364,7 +366,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// label vertex 3 coordinate Z
 		labelVCenterCoordZ = new JLabel();
-		labelVCenterCoordZ.setText("Coordinate Z");
+		labelVCenterCoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelVCenterCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(labelVCenterCoordZ);
 		labelVCenterCoordZ.setBounds(10, 135, 65, 25);
@@ -515,7 +517,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(253, 210, 80, 25);
@@ -531,7 +533,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 		// "close polygon?" check box
 		closePolyCheckBox = new JCheckBox();
-		closePolyCheckBox.setText("Make circular region (closed polygon)");
+		closePolyCheckBox.setText(bundle.getString("dlgDAMakeCircularRegion"));
 		closePolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closePolyCheckBox);
 		closePolyCheckBox.setBounds(10, 180, 250, 25);
@@ -552,16 +554,16 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 		// "make face?" check box
 		makeFaceCheckBox = new JCheckBox();
-		makeFaceCheckBox.setText("Fill polygon (make face)");
+		makeFaceCheckBox.setText(bundle.getString("dlgFill"));
 		makeFaceCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(makeFaceCheckBox);
-		makeFaceCheckBox.setBounds(295, 180, 250, 25);
+		makeFaceCheckBox.setBounds(270, 180, 250, 25);
 
 	// ************************************************************************************************************************************
 		
 		// use existing vertex 1 radio button
 		existingVStartRadioButton = new JRadioButton();
-		existingVStartRadioButton.setText("Use existing vertex");
+		existingVStartRadioButton.setText(bundle.getString("dlgExisting"));
 		existingVStartRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingVStartRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingVStartRadioButton.addActionListener(new ActionListener() {
@@ -586,7 +588,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// create new vertex 1 radio button
 		newVStartRadioButton = new JRadioButton();
-		newVStartRadioButton.setText("Create new vertex");
+		newVStartRadioButton.setText(bundle.getString("dlgCreateNew"));
 		newVStartRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newVStartRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newVStartRadioButton.addActionListener(new ActionListener() {
@@ -611,7 +613,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 		// use existing vertex 2 radio button
 		existingVEndRadioButton = new JRadioButton();
-		existingVEndRadioButton.setText("Use existing vertex");
+		existingVEndRadioButton.setText(bundle.getString("dlgExisting"));
 		existingVEndRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingVEndRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingVEndRadioButton.addActionListener(new ActionListener() {
@@ -636,7 +638,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// create new vertex 2 radio button
 		newVEndRadioButton = new JRadioButton();
-		newVEndRadioButton.setText("Create new vertex");
+		newVEndRadioButton.setText(bundle.getString("dlgCreateNew"));
 		newVEndRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newVEndRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newVEndRadioButton.addActionListener(new ActionListener() {
@@ -661,7 +663,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 		// use existing vertex 3 radio button
 		existingVCenterRadioButton = new JRadioButton();
-		existingVCenterRadioButton.setText("Use existing vertex");
+		existingVCenterRadioButton.setText(bundle.getString("dlgExisting"));
 		existingVCenterRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingVCenterRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingVCenterRadioButton.addActionListener(new ActionListener() {
@@ -686,7 +688,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 		// create new vertex 3 radio button
 		newVCenterRadioButton = new JRadioButton();
-		newVCenterRadioButton.setText("Create new vertex");
+		newVCenterRadioButton.setText(bundle.getString("dlgCreateNew"));
 		newVCenterRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newVCenterRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newVCenterRadioButton.addActionListener(new ActionListener() {
@@ -752,13 +754,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 		// warnings
 		warning1 = new JLabel();
-		warning1.setText("ATTENTION: The distance between the center and the start and end vertices must be equal!");
+		warning1.setText(bundle.getString("dlgDAMsg1"));
 		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning1);
 		warning1.setBounds(5, 240, 430, 25);
 		
 		warning2 = new JLabel();
-		warning2.setText("                    Otherwise, use either the commands 'Draw Cubic Arc' or 'Draw Quadratic Arc'. ");
+		warning2.setText(bundle.getString("dlgDAMsg2"));
 		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning2);
 		warning2.setBounds(5, 252, 430, 25);
@@ -923,8 +925,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		if (distCS == distCE) {
 			verify = true;			
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "Distance CENTER-START = " + distCS + "\n" + "Distance CENTER-END = " + distCE 
-					+ "\n\n" + "The distances between the pairs [center-start]\nand [center-end] are different!", "Ooops...", 2);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDAMsgDist1") + distCS + bundle.getString("dlgDAMsgDist2")
+					+ distCE + bundle.getString("dlgDAMsgDist3"), "Ooops...", 2);
 			//JOptionPane.showConfirmDialog(intFrame, "Do you want to create an edge using these vertices anyway?");
 		}
 	}
