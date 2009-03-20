@@ -87,9 +87,16 @@ public class VertexComposer implements Composable {
 	public void compose() {
 		vertexList = new ArrayList<PointDraw>();
 		vList = this.dataStructure.getVerticesList();
+		
 		for (int i = 0; i < vList.size(); i++) {
 			if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {
-				if (vList.get(i).isCtrlVertex() && vertexVisualizable.isCtrlPtsOn()) {
+				if (vList.get(i).isCtrlVertex()) {
+					if (vertexVisualizable.isCtrlPtsOn()) {
+						IPoint3d coords = vList.get(i).getCoords();
+						PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
+						vertexList.add(pD);
+					}
+				} else {
 					IPoint3d coords = vList.get(i).getCoords();
 					PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
 					vertexList.add(pD);
@@ -97,7 +104,7 @@ public class VertexComposer implements Composable {
 			}
 		}
 	}
-
+	
 	// ****************************************************************************
 	
 	/** {@inheritDoc} */
