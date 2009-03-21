@@ -66,9 +66,9 @@ public abstract class RestraintsDraw extends Draw {
 		public void draw(GL gl) {
 			// computing delta value;
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(aux);
+			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 			double delta = aux2.distance(aux);
 
 			// computing the points of this draw
@@ -196,9 +196,9 @@ public abstract class RestraintsDraw extends Draw {
 		public void draw(GL gl) {
 			// computing delta value;
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(aux);
+			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 			double delta = aux2.distance(aux);
 
 			// computing the points of this draw
@@ -320,9 +320,9 @@ public abstract class RestraintsDraw extends Draw {
 		public void draw(GL gl) {
 			// computing delta value;
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(aux);
+			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 			double delta = aux2.distance(aux);
 
 			// computing the points of this draw
@@ -444,9 +444,9 @@ public abstract class RestraintsDraw extends Draw {
 		public void draw(GL gl) {
 			// computing delta value;
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(aux);
+			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 			double delta = aux2.distance(aux);
 
 			// computing the points of this draw
@@ -508,9 +508,9 @@ public abstract class RestraintsDraw extends Draw {
 		public void draw(GL gl) {
 			// computing delta value;
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(aux);
+			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 			double delta = aux2.distance(aux);
 
 			// computing the points of this draw
@@ -571,9 +571,9 @@ public abstract class RestraintsDraw extends Draw {
 		public void draw(GL gl) {
 			// computing delta value;
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(aux);
+			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 			double delta = aux2.distance(aux);
 
 			// computing the points of this draw

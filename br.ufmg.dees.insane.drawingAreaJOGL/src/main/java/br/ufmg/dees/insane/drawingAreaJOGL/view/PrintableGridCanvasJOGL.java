@@ -82,8 +82,6 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 	 */
 	private void setupJOGL() {
 		this.addGLEventListener(this);
-		this.addMouseListener(this);
-		this.addMouseMotionListener(this);
 	}
 
 	/**

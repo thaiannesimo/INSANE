@@ -37,6 +37,7 @@ import java.text.NumberFormat;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.GLCapabilities;
+import javax.media.opengl.GLDrawable;
 import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUquadric;
 
@@ -70,9 +71,17 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private Command mouseRightReleasedCmd;
 	private Command mouseWheelMovedCmd;
 
+	//mouse events
+	private MouseEvent eventMouseMoved;
+	private MouseEvent eventMouseDragged;
+	private MouseEvent eventMouseClicked;
+	private MouseEvent eventMouseEntered;
+	private MouseEvent eventMouseExited;
+	private MouseEvent eventMousePressed;
+	private MouseEvent eventMouseReleased;
+	
 	// mouse wheel rotation (1 for Down or -1 for UP)
 	private int wheelRotantion;
-	private MouseEvent mouse;
 	
 	// DrawingArea Default shape.
 	private IPoint3d[] shp;
@@ -86,6 +95,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	// mouse cursor released coords
 	private int rCX;
 	private int rCY;
+	
+	//world point
+	private double wpX = 0.0;
+	private double wpY = 0.0;
+	private double wpZ = 0.0;
+	private double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
+	
+	//view point
+	private double vpX = 0;
+	private double vpY = 0;
+	private double vpZ = 0;
+	private double[] vcoord = new double[4];
 
 	// World dimesions
 	private double xDim;
@@ -339,6 +360,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param e The mouse event.
 	 */
 	public void mouseMoved(MouseEvent e) {
+		eventMouseMoved = e;
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
@@ -348,6 +370,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// getWorldPoint(p).getY());
 		// getWorldPoint();
 
+		getWorldPoint();
+		
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 		nf.setMaximumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
@@ -359,6 +383,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
+		eventMouseDragged = e;
 		Point p = new Point(e.getX(), e.getY());
 		@SuppressWarnings("unused")
 		double xw = 0;
@@ -383,79 +408,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
 	}
 
-	
-
 	/**
-	 * @return the world point.
+	 * Compute a standard unity of world in view space.
+	 * @param pw world point.
+	 * @return view point.
 	 */
-	public IPoint3d getWorldPoint() {
-		Point p = this.getViewPoint();
-		double xw = 0;
-		double yw = 0;
-		if (this.getBounds().width <= this.getBounds().height) {
-			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
-			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		} else {
-			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
-			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		}
-		return new IPoint3d(xw, yw);
-	}
-
-	/**
-	 * @param p the view point.
-	 * @return the world point.
-	 */
-	public IPoint3d getWorldPoint(Point p) {
-		 double xw = 0;
-		double yw = 0;
-		if (this.getBounds().width <= this.getBounds().height) {
-			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
-			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		} else {
-			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
-			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		}
-
-//		 int x = p.x;
-//		 int y = p.y;
-//		//	      
-//		//		   
-//		// // gl.glClear(GL.GL_COLOR_BUFFER_BIT);
-//		//
-//		 int viewport[] = this.viewport;
-//		 double mvmatrix[] = this.mvmatrix;
-//		 double projmatrix[] = this.projmatrix;
-//		// int realy = 0;// GL y coord pos
-//		 double wcoord[] = new double[4];// wx, wy, wz;// returned xyz coords
-//		//	    
-//		//	    
-//		//		
-//		// gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-//		// gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-//		// gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
-//		 /* note viewport[3] is height of window in pixels */
-//		 realy = viewport[3] - (int) y - 1;
-//		 System.out.println("Coordinates at cursor are (" + x + ", " + realy);
-//		 glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport,
-//		 0, wcoord, 0);
-//		 System.out.println("World coords at z=0.0 are ( "+ wcoord[0] + ", " + wcoord[1] + ", " +
-//		 wcoord[2]+ ")");
-//		 glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport,
-//		 0, wcoord, 0);
-//		 System.out.println("World coords at z=1.0 are ("+ wcoord[0] + ", " + wcoord[1] + ", " +
-//		 wcoord[2]+ ")");
-		//
-		//		
-		// return new IPoint3d(wcoord[0],wcoord[1],wcoord[2]);
-		return new IPoint3d(xw, yw);
-	}
-
-	/**
-	 * @param pw the world point.
-	 * @return the view point.
-	 */
-	public Point getViewPoint(IPoint3d pw) {
+	public Point getViewUnity(IPoint3d pw) {
 		int xv = 0;
 		int yv = 0;
 
@@ -481,27 +439,94 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		return new Point(xv, yv);
 	}
+	
+	/**
+	 * Compute a standard unity of view in world space.
+	 * @param p view point.
+	 * @return world point.
+	 */
+	public IPoint3d getWorldUnity(Point p) {
+		double xw = 0;
+		double yw = 0;
+		if (this.getBounds().width <= this.getBounds().height) {
+			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
+			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		} else {
+			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
+			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		}
+		return new IPoint3d(xw, yw, 0.0);
+	}
+
+	/**
+	 * @return the world point.
+	 */
+	public IPoint3d getWorldPoint() {
+		IPoint3d p = new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
+		return p;
+	}
+	
+	/**
+	 * @return the world point.
+	 */
+	public Point getViewPoint() {
+		Point p = new Point((int) vcoord[0], (int) vcoord[1]);
+		this.setViewPoint(p);
+		return p;
+	}
+	
+	/**
+	 * @param p the view point.
+	 * @return the world point.
+	 */
+	public IPoint3d getWorldPoint(Point p) {
+		this.vpX = p.getX();
+		this.vpY = p.getY();
+		this.vpZ = 0;
+		return new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
+	}
+
+	/**
+	 * @param pw the world point.
+	 * @return the view point.
+	 */
+	public Point getViewPoint(IPoint3d pw) {
+		this.wpX = pw.getX();
+		this.wpY = pw.getY();
+		this.wpZ = pw.getZ();
+		
+		return new Point((int) vcoord[0], (int) vcoord[1]);
+	}
 
 	/**
 	 * A method necessary from implementation. It must be overwrote by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
+//		IPoint3d pw = getWorldPoint();
+//		Point p = getViewPoint();
+//		System.out.println("wX: " + pw.getX() + " wY: " + pw.getY() + " wZ: " + pw.getZ());
+//		System.out.println("vX: " + p.getX() + " vY: " + p.getY());
+		
+		Point p = getViewPoint();
+		IPoint3d pw = getWorldPoint(p);
+		
+		System.out.println("wX: " + pw.getX() + " wY: " + pw.getY() + " wZ: " + pw.getZ());
+		System.out.println("vX: " + p.getX() + " vY: " + p.getY());
+		
+		
+		
+		eventMouseClicked = e;
 		if ((e.getModifiers() & Event.META_MASK) != 0) {
 			if (rigthMouseClickedCmd != null) {
 				rigthMouseClickedCmd.execute();
-
-				// isto deve ficar no comando
-
 			}
 		} else {
 			if (mouseClickedCmd != null) {
 				mouseClickedCmd.execute();
 			}
 		}
-
-		reset();
-
+		//reset();
 	}
 
 	/**
@@ -509,6 +534,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param e The mouse event.
 	 */
 	public void mouseEntered(MouseEvent e) {
+		eventMouseEntered = e;
 		if (mouseEnteredCmd != null) {
 			mouseEnteredCmd.execute();
 		}
@@ -519,6 +545,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param e The mouse event.
 	 */
 	public void mouseExited(MouseEvent e) {
+		eventMouseExited = e;
 		if (mouseExitedCmd != null) {
 			mouseExitedCmd.execute();
 		}
@@ -529,18 +556,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param e The mouse event.
 	 */
 	public void mousePressed(MouseEvent e) {
+		eventMousePressed = e;
 		pCX = e.getX();
 		pCY = e.getY();
 		if (mousePressedCmd != null) {
 			mousePressedCmd.execute();
-
 		}
-		// getWorldPoint(e.getPoint());
 		startDrag(e.getPoint());
-
-		mouse = e;
-		this.display();
-
 	}
 
 	/**
@@ -548,6 +570,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
+		eventMouseReleased = e;
 		rCX = e.getX();
 		rCY = e.getY();
 		if (mouseReleasedCmd != null) {
@@ -927,39 +950,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		
-		
-//		int[] viewport = new int[4];
-//		double[] mvmatrix = new double[16];
-//		double[] projmatrix = new double[16];
-//		int realy = 0; // GL y coord pos
-//		double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
-//		if (mouse != null) {
-//			int x = mouse.getX(), y = mouse.getY();
-//			switch (mouse.getButton()) {
-//			case MouseEvent.BUTTON1:
-//				gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-//				gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-//				gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
-//				/* note viewport[3] is height of window in pixels */
-//				realy = viewport[3] - (int) y - 1;
-//				 System.out.println("Coordinates at cursor are (" + x + ", " + realy);
-//				glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-//				 System.out.println("World coords at z=0.0 are ( " + wcoord[0] + ", " + wcoord[1]
-//				 + ", " + wcoord[2]+ ")");
-//				glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-//				 System.out.println("World coords at z=1.0 are (" + wcoord[0] + ", " + wcoord[1] +
-//				 ", " + wcoord[2] + ")");
-//				 mouse = null;
-//				break;
-//			case MouseEvent.BUTTON2:
-//				break;
-//			default:
-//				break;
-//			}
-//		}
-//
-//		gl.glFlush();
+		capturing(gl, glu);
 
 		if (shp != null) {
 			gl.glBegin(GL.GL_LINE_LOOP);
@@ -972,12 +963,55 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.view.getControllerJOGL().display(dr);
 		
 		gl.glFlush();
-
 	}
 
+	/**
+	 * Cpaturing view and world coords.
+	 * @param gl the current gl.
+	 * @param glu the current glu.
+	 */
+	private void capturing(GL gl, GLU glu) {
+		MouseEvent e;
+		if (eventMouseMoved != null) {
+			e = eventMouseMoved;
+		} else if (eventMouseDragged != null) {
+			e = eventMouseDragged;
+		} else if (eventMouseClicked != null) {
+			e = eventMouseClicked;
+		} else if (eventMouseEntered != null) {
+			e = eventMouseEntered;
+		} else if (eventMouseExited != null) {
+			e = eventMouseExited;
+		} else if (eventMousePressed != null) {
+			e = eventMousePressed;
+		} else if (eventMouseReleased != null) {
+			e = eventMouseReleased;
+		} else {
+			e = eventMouseClicked;
+		}
+		
+		int[] viewport = new int[4];
+		double[] mvmatrix = new double[16];
+		double[] projmatrix = new double[16];
+		int realY = 0; // GL y coord pos
+		wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
+		vcoord = new double[4];
+		int x = e.getX();
+		int y = e.getY();
+
+		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+
+		realY = viewport[3] - (int) y - 1;
+		glu.gluUnProject((double) x, (double) realY, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+		glu.gluProject(wcoord[0], wcoord[1], wcoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
+		
+	}
+	
 	/** {@inheritDoc} */
 	public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
-
+		System.out.print("sefeff");
 	}
 
 	/** {@inheritDoc} */
@@ -1062,7 +1096,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
 		GL gl = dr.getGL();
-
+		
 		int width = this.getBounds().width;
 		int height = this.getBounds().height;
 
@@ -1322,18 +1356,114 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the MouseEvent.
-	 * @return the mouse the MouseEvent.
+	 * @return the eventMouseMoved the MouseEvent.
 	 */
-	public MouseEvent getMouse() {
-		return mouse;
+	public MouseEvent getEventMouseMoved() {
+		return eventMouseMoved;
 	}
 
 	/**
-	 * Set the MouseEvent to mouse.
-	 * @param mouse the mouse to set
+	 * Set the MouseEvent to eventMouseMoved.
+	 * @param eventMouseMoved the eventMouseMoved to set
 	 */
-	public void setMouse(MouseEvent mouse) {
-		this.mouse = mouse;
+	public void setEventMouseMoved(MouseEvent eventMouseMoved) {
+		this.eventMouseMoved = eventMouseMoved;
+	}
+
+	/**
+	 * Return the MouseEvent.
+	 * @return the eventMouseDragged the MouseEvent.
+	 */
+	public MouseEvent getEventMouseDragged() {
+		return eventMouseDragged;
+	}
+
+	/**
+	 * Set the MouseEvent to eventMouseDragged.
+	 * @param eventMouseDragged the eventMouseDragged to set
+	 */
+	public void setEventMouseDragged(MouseEvent eventMouseDragged) {
+		this.eventMouseDragged = eventMouseDragged;
+	}
+
+	/**
+	 * Return the MouseEvent.
+	 * @return the eventMouseClicked the MouseEvent.
+	 */
+	public MouseEvent getEventMouseClicked() {
+		return eventMouseClicked;
+	}
+
+	/**
+	 * Set the MouseEvent to eventMouseClicked.
+	 * @param eventMouseClicked the eventMouseClicked to set
+	 */
+	public void setEventMouseClicked(MouseEvent eventMouseClicked) {
+		this.eventMouseClicked = eventMouseClicked;
+	}
+
+	/**
+	 * Return the MouseEvent.
+	 * @return the eventMouseEntered the MouseEvent.
+	 */
+	public MouseEvent getEventMouseEntered() {
+		return eventMouseEntered;
+	}
+
+	/**
+	 * Set the MouseEvent to eventMouseEntered.
+	 * @param eventMouseEntered the eventMouseEntered to set
+	 */
+	public void setEventMouseEntered(MouseEvent eventMouseEntered) {
+		this.eventMouseEntered = eventMouseEntered;
+	}
+
+	/**
+	 * Return the MouseEvent.
+	 * @return the eventMouseExited the MouseEvent.
+	 */
+	public MouseEvent getEventMouseExited() {
+		return eventMouseExited;
+	}
+
+	/**
+	 * Set the MouseEvent to eventMouseExited.
+	 * @param eventMouseExited the eventMouseExited to set
+	 */
+	public void setEventMouseExited(MouseEvent eventMouseExited) {
+		this.eventMouseExited = eventMouseExited;
+	}
+
+	/**
+	 * Return the MouseEvent.
+	 * @return the eventMousePressed the MouseEvent.
+	 */
+	public MouseEvent getEventMousePressed() {
+		return eventMousePressed;
+	}
+
+	/**
+	 * Set the MouseEvent to eventMousePressed.
+	 * @param eventMousePressed the eventMousePressed to set
+	 */
+	public void setEventMousePressed(MouseEvent eventMousePressed) {
+		this.eventMousePressed = eventMousePressed;
+	}
+
+	/**
+	 * Return the MouseEvent.
+	 * @return the eventMouseReleased the MouseEvent.
+	 */
+	public MouseEvent getEventMouseReleased() {
+		return eventMouseReleased;
+	}
+
+	/**
+	 * Set the MouseEvent to eventMouseReleased.
+	 * @param eventMouseReleased the eventMouseReleased to set
+	 */
+	public void setEventMouseReleased(MouseEvent eventMouseReleased) {
+		this.eventMouseReleased = eventMouseReleased;
 	}
 
 } // End of the Class

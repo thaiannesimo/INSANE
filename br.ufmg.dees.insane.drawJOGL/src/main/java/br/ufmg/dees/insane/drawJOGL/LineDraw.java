@@ -78,7 +78,7 @@ public class LineDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		gl.glPushMatrix();
+//		gl.glPushMatrix();
 		
 	 // gl.glLineStipple(1, (short) 0x0101); /* dotted */
 	 // gl.glEnable(GL.GL_LINE_SMOOTH);
@@ -89,28 +89,23 @@ public class LineDraw extends Draw {
 		gl.glLineWidth(this.width);
 		 
 		gl.glBegin(GL.GL_LINES);
-		float[] colors = new float[3];
-		this.getColor().getRGBColorComponents(colors);
-		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			float[] colors = new float[3];
+			this.getColor().getRGBColorComponents(colors);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		
-		gl.glEnable(GL.GL_LINE_WIDTH);
+			double xi = pi.getX() - this.getBasePoint().getX();
+			double yi = pi.getY() - this.getBasePoint().getY();
+			double zi = pi.getZ() - this.getBasePoint().getZ();
+			gl.glVertex3d(xi, yi, zi);
 		
+			double xf = pf.getX() - this.getBasePoint().getX();
+			double yf = pf.getY() - this.getBasePoint().getY();
+			double zf = pf.getZ() - this.getBasePoint().getZ();
+			gl.glVertex3d(xf, yf, zf);
 		
-		System.out.println(width);
-		
-		double xi = pi.getX() - this.getBasePoint().getX();
-		double yi = pi.getY() - this.getBasePoint().getY();
-		double zi = pi.getZ() - this.getBasePoint().getZ();
-		gl.glVertex3d(xi, yi, zi);
-		
-		double xf = pf.getX() - this.getBasePoint().getX();
-		double yf = pf.getY() - this.getBasePoint().getY();
-		double zf = pf.getZ() - this.getBasePoint().getZ();
-		gl.glVertex3d(xf, yf, zf);
-		
-		gl.glEnd();
-		gl.glFlush();
-		gl.glPopMatrix();
+			gl.glEnd();
+//			gl.glFlush();
+//			gl.glPopMatrix();
 		gl.glDisable(GL.GL_LINE_STIPPLE);
 	}
 
