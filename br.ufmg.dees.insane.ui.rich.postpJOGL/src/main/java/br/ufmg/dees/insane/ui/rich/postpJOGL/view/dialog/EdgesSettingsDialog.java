@@ -539,7 +539,7 @@ public class EdgesSettingsDialog extends JDialog {
 			edgeStateVisualizable.setColor(this.stateEdgeColorField.getBackground());
 
 			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
-			this.intFrame.repaint();
+			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
 		}
 
 	}

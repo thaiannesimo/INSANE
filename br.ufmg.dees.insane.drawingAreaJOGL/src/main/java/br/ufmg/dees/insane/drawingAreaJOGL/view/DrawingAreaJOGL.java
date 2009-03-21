@@ -72,7 +72,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	// mouse wheel rotation (1 for Down or -1 for UP)
 	private int wheelRotantion;
-
+	private MouseEvent mouse;
+	
 	// DrawingArea Default shape.
 	private IPoint3d[] shp;
 
@@ -114,6 +115,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private Matrix4f lastRot = new Matrix4f();
 	private Matrix4f thisRot = new Matrix4f();
 	private float[] matrix = new float[16];
+	
 
 	/**
 	 * The constructor method.
@@ -405,54 +407,48 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @return the world point.
 	 */
 	public IPoint3d getWorldPoint(Point p) {
-		// double xw = 0;
-		// double yw = 0;
-		// if (this.getBounds().width <= this.getBounds().height) {
-		// xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) /
-		// (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
-		// yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y -
-		// this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() -
-		// this.getBounds().getMinY())) + (this.yMin));
-		// } else {
-		// xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x -
-		// this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() -
-		// this.getBounds().getMinX())) + (this.xMin));
-		// yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) /
-		// (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		// }
+		 double xw = 0;
+		double yw = 0;
+		if (this.getBounds().width <= this.getBounds().height) {
+			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
+			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		} else {
+			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
+			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		}
 
-		// int x = p.x;
-		// int y = p.y;
-		//	      
-		//		   
-		// // gl.glClear(GL.GL_COLOR_BUFFER_BIT);
-		//
-		// int viewport[] = new int[4];
-		// double mvmatrix[] = new double[16];
-		// double projmatrix[] = new double[16];
-		// int realy = 0;// GL y coord pos
-		// double wcoord[] = new double[4];// wx, wy, wz;// returned xyz coords
-		//	    
-		//	    
-		//		
-		// gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-		// gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-		// gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
-		// /* note viewport[3] is height of window in pixels */
-		// realy = viewport[3] - (int) y - 1;
-		// System.out.println("Coordinates at cursor are (" + x + ", " + realy);
-		// glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport,
-		// 0, wcoord, 0);
-		// System.out.println("World coords at z=0.0 are ( "+ wcoord[0] + ", " + wcoord[1] + ", " +
-		// wcoord[2]+ ")");
-		// glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport,
-		// 0, wcoord, 0);
-		// System.out.println("World coords at z=1.0 are ("+ wcoord[0] + ", " + wcoord[1] + ", " +
-		// wcoord[2]+ ")");
+//		 int x = p.x;
+//		 int y = p.y;
+//		//	      
+//		//		   
+//		// // gl.glClear(GL.GL_COLOR_BUFFER_BIT);
+//		//
+//		 int viewport[] = this.viewport;
+//		 double mvmatrix[] = this.mvmatrix;
+//		 double projmatrix[] = this.projmatrix;
+//		// int realy = 0;// GL y coord pos
+//		 double wcoord[] = new double[4];// wx, wy, wz;// returned xyz coords
+//		//	    
+//		//	    
+//		//		
+//		// gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+//		// gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+//		// gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+//		 /* note viewport[3] is height of window in pixels */
+//		 realy = viewport[3] - (int) y - 1;
+//		 System.out.println("Coordinates at cursor are (" + x + ", " + realy);
+//		 glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport,
+//		 0, wcoord, 0);
+//		 System.out.println("World coords at z=0.0 are ( "+ wcoord[0] + ", " + wcoord[1] + ", " +
+//		 wcoord[2]+ ")");
+//		 glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport,
+//		 0, wcoord, 0);
+//		 System.out.println("World coords at z=1.0 are ("+ wcoord[0] + ", " + wcoord[1] + ", " +
+//		 wcoord[2]+ ")");
 		//
 		//		
 		// return new IPoint3d(wcoord[0],wcoord[1],wcoord[2]);
-		return new IPoint3d(0, 0);
+		return new IPoint3d(xw, yw);
 	}
 
 	/**
@@ -928,43 +924,42 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
-	private MouseEvent mouse;
-
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 		
-		int[] viewport = new int[4];
-		double[] mvmatrix = new double[16];
-		double[] projmatrix = new double[16];
-		int realy = 0; // GL y coord pos
-		double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
-
-		if (mouse != null) {
-			int x = mouse.getX(), y = mouse.getY();
-			switch (mouse.getButton()) {
-			case MouseEvent.BUTTON1:
-				gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-				gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-				gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
-				/* note viewport[3] is height of window in pixels */
-				realy = viewport[3] - (int) y - 1;
-				// System.out.println("Coordinates at cursor are (" + x + ", " + realy);
-				glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-				// System.out.println("World coords at z=0.0 are ( " + wcoord[0] + ", " + wcoord[1]
-				// + ", " + wcoord[2]+ ")");
-				glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-				// System.out.println("World coords at z=1.0 are (" + wcoord[0] + ", " + wcoord[1] +
-				// ", " + wcoord[2] + ")");
-				break;
-			case MouseEvent.BUTTON2:
-				break;
-			default:
-				break;
-			}
-		}
-
-		gl.glFlush();
+		
+//		int[] viewport = new int[4];
+//		double[] mvmatrix = new double[16];
+//		double[] projmatrix = new double[16];
+//		int realy = 0; // GL y coord pos
+//		double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
+//		if (mouse != null) {
+//			int x = mouse.getX(), y = mouse.getY();
+//			switch (mouse.getButton()) {
+//			case MouseEvent.BUTTON1:
+//				gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+//				gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+//				gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+//				/* note viewport[3] is height of window in pixels */
+//				realy = viewport[3] - (int) y - 1;
+//				 System.out.println("Coordinates at cursor are (" + x + ", " + realy);
+//				glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+//				 System.out.println("World coords at z=0.0 are ( " + wcoord[0] + ", " + wcoord[1]
+//				 + ", " + wcoord[2]+ ")");
+//				glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+//				 System.out.println("World coords at z=1.0 are (" + wcoord[0] + ", " + wcoord[1] +
+//				 ", " + wcoord[2] + ")");
+//				 mouse = null;
+//				break;
+//			case MouseEvent.BUTTON2:
+//				break;
+//			default:
+//				break;
+//			}
+//		}
+//
+//		gl.glFlush();
 
 		if (shp != null) {
 			gl.glBegin(GL.GL_LINE_LOOP);
@@ -1323,6 +1318,22 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setZMax(double max) {
 		zMax = max;
+	}
+
+	/**
+	 * Return the MouseEvent.
+	 * @return the mouse the MouseEvent.
+	 */
+	public MouseEvent getMouse() {
+		return mouse;
+	}
+
+	/**
+	 * Set the MouseEvent to mouse.
+	 * @param mouse the mouse to set
+	 */
+	public void setMouse(MouseEvent mouse) {
+		this.mouse = mouse;
 	}
 
 } // End of the Class

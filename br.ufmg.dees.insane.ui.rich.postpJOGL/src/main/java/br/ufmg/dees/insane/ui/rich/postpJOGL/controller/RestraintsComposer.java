@@ -266,14 +266,12 @@ public class RestraintsComposer implements Composable {
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 		
-//		gl.glDisable(GL.GL_DEPTH_TEST);
+		//gl.glDisable(GL.GL_DEPTH_TEST);
 		gl.glEnable(GL.GL_BLEND); 
 		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
 		if (this.restraintsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
 			Draw draw;
-			//g.setColor(Color.GREEN);
-			//g.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			ListIterator<Draw> sts = restraintsDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
@@ -281,7 +279,7 @@ public class RestraintsComposer implements Composable {
 				draw.draw(gl);
 			}
 		}
-		gl.glEnable(GL.GL_DEPTH_TEST);
+		//gl.glEnable(GL.GL_DEPTH_TEST);
 		gl.glDisable(GL.GL_BLEND); 
 	}
 

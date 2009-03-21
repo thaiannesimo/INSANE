@@ -79,11 +79,24 @@ public class LineDraw extends Draw {
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		gl.glPushMatrix();
+		
+	 // gl.glLineStipple(1, (short) 0x0101); /* dotted */
+	 // gl.glEnable(GL.GL_LINE_SMOOTH);
+	    gl.glEnable(GL.GL_BLEND);
+	    gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+	    gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+		
+		gl.glLineWidth(this.width);
+		 
 		gl.glBegin(GL.GL_LINES);
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
-		gl.glColor3f(colors[0], colors[1], colors[2]);
-		gl.glLineWidth(this.width);
+		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+		
+		gl.glEnable(GL.GL_LINE_WIDTH);
+		
+		
+		System.out.println(width);
 		
 		double xi = pi.getX() - this.getBasePoint().getX();
 		double yi = pi.getY() - this.getBasePoint().getY();
@@ -98,6 +111,7 @@ public class LineDraw extends Draw {
 		gl.glEnd();
 		gl.glFlush();
 		gl.glPopMatrix();
+		gl.glDisable(GL.GL_LINE_STIPPLE);
 	}
 
 	/** {@inheritDoc} */

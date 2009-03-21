@@ -82,13 +82,19 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta - x, this.getVo().getY() + ((delta / 2.0)) - y, this.getVo().getZ() - (delta / 2.0) - z);
 			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta - x, this.getVo().getY() - ((delta / 2.0)) - y, this.getVo().getZ() - (delta / 2.0) - z);
 
-			Color color = new Color(0.0f, 0.0f, 1.0f);
-			float[] colors = new float[3];
-			color.getRGBColorComponents(colors);
+			Color color1 = new Color(0.0f, 0.0f, 1.0f);
+			float[] colors1 = new float[3];
+			color1.getRGBColorComponents(colors1);
+			
+//			Color color2 = new Color(0.0f, 0.0f, 0.5f);
+//			float[] colors2 = new float[3];
+//			color2.getRGBColorComponents(colors2);
 
+			gl.glLineWidth(0.5f);
+			
 			// side 1
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.3f);
+			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.3f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
@@ -96,7 +102,7 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
@@ -105,7 +111,7 @@ public abstract class RestraintsDraw extends Draw {
 
 			// side 2
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.3f);
+			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.3f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -113,7 +119,7 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -122,7 +128,7 @@ public abstract class RestraintsDraw extends Draw {
 
 			// side 3
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.3f);
+			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.3f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
@@ -130,7 +136,7 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
@@ -139,7 +145,7 @@ public abstract class RestraintsDraw extends Draw {
 
 			// side 4
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.3f);
+			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.3f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
@@ -147,7 +153,7 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
@@ -156,7 +162,7 @@ public abstract class RestraintsDraw extends Draw {
 
 			// botton
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.3f);
+			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.3f);
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
