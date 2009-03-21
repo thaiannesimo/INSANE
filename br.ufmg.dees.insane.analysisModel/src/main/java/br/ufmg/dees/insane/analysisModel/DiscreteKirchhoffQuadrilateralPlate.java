@@ -31,9 +31,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/**
- * @author Flavio Ajeje
- *
+/** 
+ * A class representing a shell.
+ * @author Flavio Ajeje, Roque Pitangueira
+ * @since 15/03/2009
  */
 public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implements Serializable {
 
@@ -249,10 +250,10 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
 	}
 	
 	/** 
-	 * Returns the jacobian matrix according to this analysis model.
+	 * Returns the jacobian matrix according to analysis model type.
 	 * @param dl The matrix containing local derivates of shape functions.
 	 * @param cN The matrix containing the nodal coordinates in cartesian system.
-	 * @return The jacobian matrix according to this analysis model.
+	 * @return The jacobian matrix according to analysis model type.
 	 */
 	private IMatrix getJacobianMatrix(IMatrix dl, IMatrix cN) {
 		

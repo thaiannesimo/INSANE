@@ -31,13 +31,15 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/**
- * @author Flavio Ajeje
- *
+/** 
+ * A class representing a shell.
+ * @author Flavio Ajeje, Roque Pitangueira
+ * @since 15/03/2009
  */
 public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
