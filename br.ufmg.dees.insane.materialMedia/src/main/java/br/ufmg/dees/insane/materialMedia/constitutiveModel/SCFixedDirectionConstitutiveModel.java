@@ -198,3 +198,4 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	}
 
 }
+

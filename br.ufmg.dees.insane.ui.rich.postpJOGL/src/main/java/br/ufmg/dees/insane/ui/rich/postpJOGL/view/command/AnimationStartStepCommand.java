@@ -65,27 +65,29 @@ public class AnimationStartStepCommand implements Command {
 
 	/** {@inheritDoc} */
 	public synchronized void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL)this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
+		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
 			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "StaticEquilibriumPath") {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-				((PostpViewStateJOGL) ((IViewJOGL)this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
 			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "NewmarkBeta") {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-				((PostpViewStateJOGL) ((IViewJOGL)this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
 			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration")) {
-				//((PostpJOGLController) ((IViewJOGL)this.parent.getView()).getControllerJOGL())).getModalAnalysisComposer().getVisualizable().setIsOn(true);
-				((PostpViewStateJOGL) ((IViewJOGL)this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
-				((PostpViewStateJOGL) ((IViewJOGL)this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+				// ((PostpJOGLController)
+				// ((IViewJOGL)this.parent.getView()).getControllerJOGL())).getModalAnalysisComposer
+				// ().getVisualizable().setIsOn(true);
+				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
+				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
 				StartModalVibration start = new StartModalVibration(this.parent);
 				thread = new Thread(start);
 				thread.start();
 			} else {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-				((PostpViewStateJOGL) ((IViewJOGL)this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
 			}

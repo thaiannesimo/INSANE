@@ -35,9 +35,6 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.commons.visualizable.EdgeStateVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -61,7 +58,7 @@ public class ModalAnalysisComposer implements Composable {
 	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
 	private LinkedList<Edge> edges;
 	private LinkedList<Vertex> vertices;
-	private PostpViewState postpViewState;
+	//private PostpViewState postpViewState;
 
 	private MeshVisualizable meshVisualizable;
 
@@ -85,12 +82,12 @@ public class ModalAnalysisComposer implements Composable {
 		this.view = view;
 		this.edges = model.getEdgesList();
 		this.vertices = model.getVerticesList();
-		this.postpViewState = ((PostpViewState) view.getViewState());
+		//this.postpViewState = ((PostpViewState) view.getViewState());
 		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void compose() {
 
 	}
@@ -128,10 +125,11 @@ public class ModalAnalysisComposer implements Composable {
 			pt.setElement(0, 2, z);
 			pt.setElement(0, 3, 1);
 			pt.mul(m);
-		//	Point p = ((IViewJOGL) this.view).getDrawingAreaJOGL().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1));
+			// Point p = ((IViewJOGL) this.view).getDrawingAreaJOGL().getViewPoint(pt.getElement(0,
+			// 0), pt.getElement(0, 1));
 
-			//MarkDraw point = new MarkDraw(p, "POINT", 2, (byte) 1, (byte) 10);
-			//verticesStateDraw.add(point);
+			// MarkDraw point = new MarkDraw(p, "POINT", 2, (byte) 1, (byte) 10);
+			// verticesStateDraw.add(point);
 		}
 	}
 
@@ -169,21 +167,22 @@ public class ModalAnalysisComposer implements Composable {
 				v2.setValue(keyZ, new Double(0));
 			}
 
-			double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param;
-			double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param;
-			double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param;
+//			double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param;
+//			double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param;
+//			double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param;
+//
+//			double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param;
+//			double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param;
+//			double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param;
 
-			double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param;
-			double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param;
-			double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param;
-
-//			LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
-//			edgesOnMeshStateDraw.add(line);
+			// LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2),
+			// this.view, edge);
+			// edgesOnMeshStateDraw.add(line);
 		}
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void draw(Graphics2D g) {
 		if (((PostpViewState) this.view.getViewState()).isAnimationActiveted()) {
 			composeVertices(param);
@@ -210,14 +209,15 @@ public class ModalAnalysisComposer implements Composable {
 	 * @param g the java graphics 2D
 	 */
 	private void drawVertices(Graphics2D g) {
-		VertexVisualizable vertexVisualizable = this.postpViewState.getVertexVisualizable();
-		VertexStateVisualizable vertexStateVisualizable = this.postpViewState.getVertexStateVisualizable();
+		//VertexVisualizable vertexVisualizable = this.postpViewState.getVertexVisualizable();
+		//VertexStateVisualizable vertexStateVisualizable = this.postpViewState.getVertexStateVisualizable();
 		for (int i = 0; i < this.verticesStateDraw.size(); i++) {
-//			MarkDraw point = ((MarkDraw) verticesStateDraw.get(i));
-//			point.setMarkColor(vertexStateVisualizable.getColor());
-//			point.setSize(new Dimension(vertexVisualizable.getMarkSize(), vertexVisualizable.getMarkSize()));
-//			point.setType(vertexVisualizable.getMarkType());
-//			point.draw(g);
+			// MarkDraw point = ((MarkDraw) verticesStateDraw.get(i));
+			// point.setMarkColor(vertexStateVisualizable.getColor());
+			// point.setSize(new Dimension(vertexVisualizable.getMarkSize(),
+			// vertexVisualizable.getMarkSize()));
+			// point.setType(vertexVisualizable.getMarkType());
+			// point.draw(g);
 		}
 	}
 
@@ -226,16 +226,16 @@ public class ModalAnalysisComposer implements Composable {
 	 * @param g the java graphics 2D
 	 */
 	private void drawEdges(Graphics2D g) {
-		EdgeStateVisualizable edgeVisualizable = this.postpViewState.getEdgeStateVisualizable();
-		Draw draw;
+		//EdgeStateVisualizable edgeVisualizable = this.postpViewState.getEdgeStateVisualizable();
+		//Draw draw;
 		g.setColor(Color.GREEN);
 		g.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		ListIterator<Draw> sts = edgesOnMeshStateDraw.listIterator();
 		while (sts.hasNext()) {
-//			draw = sts.next();
-//			((LineDraw) draw).setColor(edgeVisualizable.getColor());
-//			((LineDraw) draw).setWidth(edgeVisualizable.getWidth());
-//			draw.draw(g);
+			// draw = sts.next();
+			// ((LineDraw) draw).setColor(edgeVisualizable.getColor());
+			// ((LineDraw) draw).setWidth(edgeVisualizable.getWidth());
+			// draw.draw(g);
 		}
 	}
 
@@ -249,49 +249,48 @@ public class ModalAnalysisComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public String getLabel() {
 		return ModalAnalysisComposer.EDGES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return meshVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setVisualizable(Visualizable visualizable) {
 		this.meshVisualizable = (MeshVisualizable) visualizable;
 
 	}
 
 }
-

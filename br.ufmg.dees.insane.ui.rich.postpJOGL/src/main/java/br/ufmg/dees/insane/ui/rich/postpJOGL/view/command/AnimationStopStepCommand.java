@@ -58,9 +58,11 @@ public class AnimationStopStepCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		//((PostpJOGLController) ((IViewJOGL)this.parent.getView()).getControllerJOGL()).getModalAnalysisComposer().reset();
-		((PostpViewStateJOGL) ((IViewJOGL)this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(false);
-		((PostpViewStateJOGL) ((IViewJOGL)this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(true);
+		// ((PostpJOGLController)
+		// ((IViewJOGL)this.parent.getView()).getControllerJOGL()).getModalAnalysisComposer
+		// ().reset();
+		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(false);
+		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(true);
 		this.parent.getView().getController().compose();
 		this.parent.getView().getDrawingArea().repaint();
 	}
@@ -73,20 +75,20 @@ public class AnimationStopStepCommand implements Command {
 	public void redo() {
 	}
 
-	/**The method return the getParent.
+	/**
+	 * The method return the getParent.
 	 * @return the parent
 	 */
 	public InternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
-	/**The method sets the InternalInterfacePostp.
+	/**
+	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
 	public void setParent(InternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
-
-	
 
 }

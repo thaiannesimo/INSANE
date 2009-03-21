@@ -1,164 +1,245 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
 /**
- * Created by IntelliJ IDEA.
- * User: pepijn
- * Date: Aug 7, 2005
- * Time: 6:01:31 PM
- * To change this template use File | Settings | File Templates.
+ *This class represents a float matrix necessary to operates rotations in jogl.
+ *@author Samuel Penna
+ *@since October 2008.
+ * 
+ *        Adapted from: Created by IntelliJ IDEA. User: pepijn Date: Aug 7, 2005 Time: 6:01:31 PM
+ *        To change this template use File | Settings | File Templates.
  */
 public class Matrix4f {
-    float M00;
-    float M10;
-    float M20;
-    float M30;
-    float M01;
-    float M11;
-    float M21;
-    float M31;
-    float M02;
-    float M12;
-    float M22;
-    float M32;
-    float M03;
-    float M13;
-    float M23;
-    float M33;
 
-    public Matrix4f() {
-        setIdentity();
-    }
+	private float m00;
+	private float m10;
+	private float m20;
+	private float m30;
+	private float m01;
+	private float m11;
+	private float m21;
+	private float m31;
+	private float m02;
+	private float m12;
+	private float m22;
+	private float m32;
+	private float m03;
+	private float m13;
+	private float m23;
+	private float m33;
 
-    public void get(float[] dest) {
-        dest[0] = M00;
-        dest[1] = M10;
-        dest[2] = M20;
-        dest[3] = M30;
-        dest[4] = M01;
-        dest[5] = M11;
-        dest[6] = M21;
-        dest[7] = M31;
-        dest[8] = M02;
-        dest[9] = M12;
-        dest[10] = M22;
-        dest[11] = M32;
-        dest[12] = M03;
-        dest[13] = M13;
-        dest[14] = M23;
-        dest[15] = M33;
-    }
+	/**
+	 * The constructor of this class..
+	 */
+	public Matrix4f() {
+		setIdentity();
+	}
 
-    void setZero() {
-        M00 = M01 = M02 = M03 = M10 = M11 = M12 = M13 = M20 = M21 = M22 = M23 = M30 = M31 = M32 = M33 = 0.0f;
-    }
+	/**
+	 * @param dest get the matrix elements
+	 */
+	public void get(float[] dest) {
+		dest[0] = m00;
+		dest[1] = m10;
+		dest[2] = m20;
+		dest[3] = m30;
+		dest[4] = m01;
+		dest[5] = m11;
+		dest[6] = m21;
+		dest[7] = m31;
+		dest[8] = m02;
+		dest[9] = m12;
+		dest[10] = m22;
+		dest[11] = m32;
+		dest[12] = m03;
+		dest[13] = m13;
+		dest[14] = m23;
+		dest[15] = m33;
+	}
 
-    void setIdentity() {
-        setZero();
-        M00 = M11 = M22 = M33 = 1.0f;
-    }
+	/**
+	 * Set the matrix elements to zero.
+	 */
+	void setZero() {
+		m00 = 0.0f;
+		m01 = 0.0f;
+		m02 = 0.0f;
+		m03 = 0.0f;
+		m10 = 0.0f;
+		m11 = 0.0f;
+		m12 = 0.0f;
+		m13 = 0.0f;
+		m20 = 0.0f;
+		m21 = 0.0f;
+		m22 = 0.0f;
+		m23 = 0.0f;
+		m30 = 0.0f;
+		m31 = 0.0f;
+		m32 = 0.0f;
+		m33 = 0.0f;
+	}
 
-    void setRotation(Quat4f q1) {
-        float n, s;
-        float xs, ys, zs;
-        float wx, wy, wz;
-        float xx, xy, xz;
-        float yy, yz, zz;
+	/**
+	 * Set the identity matrix.
+	 */
+	void setIdentity() {
+		setZero();
+		m00 = 1.0f;
+		m11 = 1.0f;
+		m22 = 1.0f;
+		m33 = 1.0f;
+	}
 
-        n = (q1.x * q1.x) + (q1.y * q1.y) + (q1.z * q1.z) + (q1.w * q1.w);
-        s = (n > 0.0f) ? (2.0f / n) : 0.0f;
+	/**
+	 * @param q1 sets the rotation.
+	 */
+	void setRotation(Quat4f q1) {
+		float n, s;
+		float xs, ys, zs;
+		float wx, wy, wz;
+		float xx, xy, xz;
+		float yy, yz, zz;
 
-        xs = q1.x * s;
-        ys = q1.y * s;
-        zs = q1.z * s;
-        wx = q1.w * xs;
-        wy = q1.w * ys;
-        wz = q1.w * zs;
-        xx = q1.x * xs;
-        xy = q1.x * ys;
-        xz = q1.x * zs;
-        yy = q1.y * ys;
-        yz = q1.y * zs;
-        zz = q1.z * zs;
+		n = (q1.getX() * q1.getX()) + (q1.getY() * q1.getY()) + (q1.getZ() * q1.getZ()) + (q1.getW() * q1.getW());
+		// s = (n > 0.0f) ? (2.0f / n) : 0.0f;
 
-        M00 = 1.0f - (yy + zz);
-        M01 = xy - wz;
-        M02 = xz + wy;
-        M03 = 0f;
-        M10 = xy + wz;
-        M11 = 1.0f - (xx + zz);
-        M12 = yz - wx;
-        M13 = 0f;
-        M20 = xz - wy;
-        M21 = yz + wx;
-        M22 = 1.0f - (xx + yy);
-        M23 = 0f;
-        M30 = 0f;
-        M31 = 0f;
-        M32 = 0f;
-        M33 = 1f;
-    }
+		if (n > 0.0f) {
+			s = (2.0f / n);
+		} else {
+			s = 0.0f;
+		}
 
-    public final void set(Matrix4f m1) {
-        M00 = m1.M00; M01 = m1.M01; M02 = m1.M02; M03 = m1.M03;
-        M10 = m1.M10; M11 = m1.M11; M12 = m1.M12; M13 = m1.M13;
-        M20 = m1.M20; M21 = m1.M21; M22 = m1.M22; M23 = m1.M23;
-        M30 = m1.M30; M31 = m1.M31; M32 = m1.M32; M33 = m1.M33;
-    }
+		xs = q1.getX() * s;
+		ys = q1.getY() * s;
+		zs = q1.getZ() * s;
+		wx = q1.getW() * xs;
+		wy = q1.getW() * ys;
+		wz = q1.getW() * zs;
+		xx = q1.getX() * xs;
+		xy = q1.getX() * ys;
+		xz = q1.getX() * zs;
+		yy = q1.getY() * ys;
+		yz = q1.getY() * zs;
+		zz = q1.getZ() * zs;
 
-    /**
-     * Sets the value of this matrix to the result of multiplying
-     * the two argument matrices together.
-     *
-     * @param m1 the first matrix
-     * @param m2 the second matrix
-     */
-    public final void mul(Matrix4f m1, Matrix4f m2) {
-        // alias-safe way.
-        set(
-                m1.M00 * m2.M00 + m1.M01 * m2.M10 + m1.M02 * m2.M20 + m1.M03 * m2.M30,
-                m1.M00 * m2.M01 + m1.M01 * m2.M11 + m1.M02 * m2.M21 + m1.M03 * m2.M31,
-                m1.M00 * m2.M02 + m1.M01 * m2.M12 + m1.M02 * m2.M22 + m1.M03 * m2.M32,
-                m1.M00 * m2.M03 + m1.M01 * m2.M13 + m1.M02 * m2.M23 + m1.M03 * m2.M33,
+		m00 = 1.0f - (yy + zz);
+		m01 = xy - wz;
+		m02 = xz + wy;
+		m03 = 0f;
+		m10 = xy + wz;
+		m11 = 1.0f - (xx + zz);
+		m12 = yz - wx;
+		m13 = 0f;
+		m20 = xz - wy;
+		m21 = yz + wx;
+		m22 = 1.0f - (xx + yy);
+		m23 = 0f;
+		m30 = 0f;
+		m31 = 0f;
+		m32 = 0f;
+		m33 = 1f;
+	}
 
-                m1.M10 * m2.M00 + m1.M11 * m2.M10 + m1.M12 * m2.M20 + m1.M13 * m2.M30,
-                m1.M10 * m2.M01 + m1.M11 * m2.M11 + m1.M12 * m2.M21 + m1.M13 * m2.M31,
-                m1.M10 * m2.M02 + m1.M11 * m2.M12 + m1.M12 * m2.M22 + m1.M13 * m2.M32,
-                m1.M10 * m2.M03 + m1.M11 * m2.M13 + m1.M12 * m2.M23 + m1.M13 * m2.M33,
+	/**
+	 * @param m1 sets the matrix.
+	 */
+	public final void set(Matrix4f m1) {
+		m00 = m1.m00;
+		m01 = m1.m01;
+		m02 = m1.m02;
+		m03 = m1.m03;
+		m10 = m1.m10;
+		m11 = m1.m11;
+		m12 = m1.m12;
+		m13 = m1.m13;
+		m20 = m1.m20;
+		m21 = m1.m21;
+		m22 = m1.m22;
+		m23 = m1.m23;
+		m30 = m1.m30;
+		m31 = m1.m31;
+		m32 = m1.m32;
+		m33 = m1.m33;
+	}
 
-                m1.M20 * m2.M00 + m1.M21 * m2.M10 + m1.M22 * m2.M20 + m1.M23 * m2.M30,
-                m1.M20 * m2.M01 + m1.M21 * m2.M11 + m1.M22 * m2.M21 + m1.M23 * m2.M31,
-                m1.M20 * m2.M02 + m1.M21 * m2.M12 + m1.M22 * m2.M22 + m1.M23 * m2.M32,
-                m1.M20 * m2.M03 + m1.M21 * m2.M13 + m1.M22 * m2.M23 + m1.M23 * m2.M33,
+	/**
+	 * Sets the value of this matrix to the result of multiplying the two argument matrices
+	 * together.
+	 * 
+	 * @param m1 the first matrix
+	 * @param m2 the second matrix
+	 */
+	public final void mul(Matrix4f m1, Matrix4f m2) {
+		// alias-safe way.
+		set(m1.m00 * m2.m00 + m1.m01 * m2.m10 + m1.m02 * m2.m20 + m1.m03 * m2.m30, m1.m00 * m2.m01 + m1.m01 * m2.m11 + m1.m02 * m2.m21 + m1.m03 * m2.m31, m1.m00 * m2.m02 + m1.m01 * m2.m12 + m1.m02 * m2.m22 + m1.m03 * m2.m32, m1.m00 * m2.m03 + m1.m01 * m2.m13 + m1.m02 * m2.m23 + m1.m03 * m2.m33,
 
-                m1.M30 * m2.M00 + m1.M31 * m2.M10 + m1.M32 * m2.M20 + m1.M33 * m2.M30,
-                m1.M30 * m2.M01 + m1.M31 * m2.M11 + m1.M32 * m2.M21 + m1.M33 * m2.M31,
-                m1.M30 * m2.M02 + m1.M31 * m2.M12 + m1.M32 * m2.M22 + m1.M33 * m2.M32,
-                m1.M30 * m2.M03 + m1.M31 * m2.M13 + m1.M32 * m2.M23 + m1.M33 * m2.M33
-        );
-    }
+		m1.m10 * m2.m00 + m1.m11 * m2.m10 + m1.m12 * m2.m20 + m1.m13 * m2.m30, m1.m10 * m2.m01 + m1.m11 * m2.m11 + m1.m12 * m2.m21 + m1.m13 * m2.m31, m1.m10 * m2.m02 + m1.m11 * m2.m12 + m1.m12 * m2.m22 + m1.m13 * m2.m32, m1.m10 * m2.m03 + m1.m11 * m2.m13 + m1.m12 * m2.m23 + m1.m13 * m2.m33,
 
-    /**
-     * Sets 16 values
-     */
-    private void set(float m00, float m01, float m02, float m03,
-                     float m10, float m11, float m12, float m13,
-                     float m20, float m21, float m22, float m23,
-                     float m30, float m31, float m32, float m33) {
-        this.M00 = m00;
-        this.M01 = m01;
-        this.M02 = m02;
-        this.M03 = m03;
-        this.M10 = m10;
-        this.M11 = m11;
-        this.M12 = m12;
-        this.M13 = m13;
-        this.M20 = m20;
-        this.M21 = m21;
-        this.M22 = m22;
-        this.M23 = m23;
-        this.M30 = m30;
-        this.M31 = m31;
-        this.M32 = m32;
-        this.M33 = m33;
-    }
+		m1.m20 * m2.m00 + m1.m21 * m2.m10 + m1.m22 * m2.m20 + m1.m23 * m2.m30, m1.m20 * m2.m01 + m1.m21 * m2.m11 + m1.m22 * m2.m21 + m1.m23 * m2.m31, m1.m20 * m2.m02 + m1.m21 * m2.m12 + m1.m22 * m2.m22 + m1.m23 * m2.m32, m1.m20 * m2.m03 + m1.m21 * m2.m13 + m1.m22 * m2.m23 + m1.m23 * m2.m33,
+
+		m1.m30 * m2.m00 + m1.m31 * m2.m10 + m1.m32 * m2.m20 + m1.m33 * m2.m30, m1.m30 * m2.m01 + m1.m31 * m2.m11 + m1.m32 * m2.m21 + m1.m33 * m2.m31, m1.m30 * m2.m02 + m1.m31 * m2.m12 + m1.m32 * m2.m22 + m1.m33 * m2.m32, m1.m30 * m2.m03 + m1.m31 * m2.m13 + m1.m32 * m2.m23 + m1.m33 * m2.m33);
+	}
+
+	/**
+	 * Sets 16 values.
+	 * @param m00 element 1.
+	 * @param m01 element 2.
+	 * @param m02 element 3.
+	 * @param m03 element 4.
+	 * @param m10 element 5.
+	 * @param m11 element 6.
+	 * @param m12 element 7.
+	 * @param m13 element 8.
+	 * @param m20 element 9.
+	 * @param m21 element 10.
+	 * @param m22 element 11.
+	 * @param m23 element 12.
+	 * @param m30 element 13.
+	 * @param m31 element 14.
+	 * @param m32 element 15.
+	 * @param m33 element 16.
+	 */
+	private void set(float m00, float m01, float m02, float m03, float m10, float m11, float m12, float m13, float m20, float m21, float m22, float m23, float m30, float m31, float m32, float m33) {
+		this.m00 = m00;
+		this.m01 = m01;
+		this.m02 = m02;
+		this.m03 = m03;
+		this.m10 = m10;
+		this.m11 = m11;
+		this.m12 = m12;
+		this.m13 = m13;
+		this.m20 = m20;
+		this.m21 = m21;
+		this.m22 = m22;
+		this.m23 = m23;
+		this.m30 = m30;
+		this.m31 = m31;
+		this.m32 = m32;
+		this.m33 = m33;
+	}
 }

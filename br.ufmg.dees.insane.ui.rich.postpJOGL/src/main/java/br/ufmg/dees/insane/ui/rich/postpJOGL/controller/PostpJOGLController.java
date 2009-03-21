@@ -53,8 +53,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-import com.sun.opengl.util.GLUT;
-
 /**
  * The controller for this application.
  * @author Penna, Samuel & Pitangueira, Roque
@@ -64,7 +62,7 @@ import com.sun.opengl.util.GLUT;
 public class PostpJOGLController extends ControllerJOGL {
 
 	private PostpJOGLView view;
-	private GLUT glut = new GLUT();
+	//private GLUT glut = new GLUT();
 	private GLU glu = new GLU();
 	private GLUquadric quadratic;
 
@@ -79,7 +77,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private RestraintsComposer restraintsComposer;
 	private RestraintsStateComposer restraintsStateComposer;
 	private FacesComposer facesComposer;
-	private FacesStateComposer facesStateComposer;
+	//private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	private ContoursElementResultsComposer contoursElementResultsComposer;
 	// private DiagramsComposer diagramsComposer;
@@ -282,7 +280,7 @@ public class PostpJOGLController extends ControllerJOGL {
 //		 gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
 //		 gl.glColor3f(1.0f, 0.75f, 0.75f);
 //		 glu.gluSphere(quadratic,1.0, 20, 20);
-//		 //glut.glutSolidCube(2);
+//		 glut.glutSolidCube(2);
 //		 gl.glPopMatrix();
 //		
 //		 gl.glPushMatrix();
@@ -290,9 +288,9 @@ public class PostpJOGLController extends ControllerJOGL {
 //		 gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
 //		 gl.glColor3f(1.0f, 0.75f, 0.75f);
 //		 glut.glutSolidIcosahedron();
-//		// glut.glutSolidCube(2);
+//		 glut.glutSolidCube(2);
 //		 gl.glPopMatrix();
-
+//
 //		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 //			this.view.getViewStateJOGL().setLimitsHasChanged(false);
 //			double[] limits = this.view.getViewStateJOGL().getLimits();
@@ -550,6 +548,22 @@ public class PostpJOGLController extends ControllerJOGL {
 		}
 	}
 
+	/**
+	 * The method return the getFacesComposer.
+	 * @return the facesComposer
+	 */
+	public FacesComposer getFacesComposer() {
+		return facesComposer;
+	}
+
+	/**
+	 * The method sets the FacesComposer.
+	 * @param facesComposer the facesComposer to set
+	 */
+	public void setFacesComposer(FacesComposer facesComposer) {
+		this.facesComposer = facesComposer;
+	}
+	
 	/**
 	 * The method return the getModelFemMesh.
 	 * @return the modelFemMesh

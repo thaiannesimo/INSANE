@@ -968,10 +968,16 @@ public class ViewStateJOGL implements Serializable {
 		this.isLighting = isLighting;
 	}
 
+	/**
+	 * @return if perspective is on or off.
+	 */
 	public boolean isPerspectiveOn() {
 		return isPerspectiveOn;
 	}
 
+	/**
+	 * @param isPerspectiveOn true or false.
+	 */
 	public void setPerspectiveOn(boolean isPerspectiveOn) {
 		this.isPerspectiveOn = isPerspectiveOn;
 	}

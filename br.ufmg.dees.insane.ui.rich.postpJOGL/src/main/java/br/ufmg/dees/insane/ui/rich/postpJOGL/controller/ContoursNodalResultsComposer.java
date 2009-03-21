@@ -401,12 +401,11 @@ public class ContoursNodalResultsComposer implements Composable {
 				for (int j = 0; j < contoursList.size() - 2; j++) {
 					Contour contour = contoursList.get(j);
 					Color color = (this.scaleColorsState.getColorsPalette().get(j));
-					
-					gl.glPolygonMode( GL.GL_FRONT_AND_BACK, GL.GL_FILL );
-				    gl.glEnable( GL.GL_POLYGON_OFFSET_FILL );      
-				    gl.glPolygonOffset( 1f, 1f );
-					   
-					
+
+					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+					gl.glPolygonOffset(1f, 1f);
+
 					gl.glBegin(GL.GL_POLYGON);
 					float[] colorsB = new float[3];
 					color.getRGBColorComponents(colorsB);
@@ -417,9 +416,9 @@ public class ContoursNodalResultsComposer implements Composable {
 					}
 					gl.glEnd();
 					gl.glFlush();
-					
-					gl.glDisable( GL.GL_POLYGON_OFFSET_FILL );   
-					
+
+					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+
 				}
 			}
 		}
@@ -431,11 +430,11 @@ public class ContoursNodalResultsComposer implements Composable {
 				for (int j = 0; j < contoursList.size() - 2; j++) {
 					Contour contour = contoursList.get(j);
 					Color color = (this.scaleColorsState.getColorsPalette().get(j));
-					
-					gl.glPolygonMode( GL.GL_FRONT_AND_BACK, GL.GL_FILL );
-				    gl.glEnable( GL.GL_POLYGON_OFFSET_FILL );      
-				    gl.glPolygonOffset( 0.75f, 0.75f );
-					
+
+					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+					gl.glPolygonOffset(0.75f, 0.75f);
+
 					gl.glBegin(GL.GL_POLYGON);
 					float[] colorsB = new float[3];
 					color.getRGBColorComponents(colorsB);
@@ -446,8 +445,8 @@ public class ContoursNodalResultsComposer implements Composable {
 					}
 					gl.glEnd();
 					gl.glFlush();
-					
-					gl.glDisable( GL.GL_POLYGON_OFFSET_FILL );   
+
+					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 				}
 			}
 		}
@@ -705,19 +704,20 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	}
 
+	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
-		
 	}
-	
+
+	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
-		
 	}
 
 }

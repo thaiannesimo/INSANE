@@ -27,14 +27,12 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
@@ -47,11 +45,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class NodalLoadsComposer implements Composable {
 
-	private IView view;
-	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
-	private ArrayList<Draw> nodalLoadsOnMeshStateDraw = new ArrayList<Draw>();
+//	private IView view;
+//	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
+//	private ArrayList<Draw> nodalLoadsOnMeshStateDraw = new ArrayList<Draw>();
 	public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
-	private LinkedList<Vertex> vertices;
+//	private LinkedList<Vertex> vertices;
 
 	private PostpViewState postpViewState;
 	private NodalLoadVisualizable nodalLoadVisualizable;
@@ -70,11 +68,11 @@ public class NodalLoadsComposer implements Composable {
 	 * @param vertices The vertices
 	 */
 	public NodalLoadsComposer(IView view, LinkedList<Vertex> vertices) {
-		this.view = view;
+		//this.view = view;
 		this.postpViewState = ((PostpViewState) view.getViewState());
 		this.nodalLoadVisualizable = ((PostpViewState) view.getViewState()).getNodalLoadVisualizable();
 		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
-		this.vertices = vertices;
+		//this.vertices = vertices;
 	}
 
 	/** {@inheritDoc} */

@@ -217,7 +217,7 @@ public class ElementValuesComposer implements Composable {
 	 */
 	private void elementValuesDraw(GLAutoDrawable drawable) {
 		if (this.view.getViewState().getElementLoadVisualizable().isOn() && !this.view.getViewState().isInAction()) {
-			Draw draw;
+//			Draw draw;
 			for (int k = 0; k < this.elementValuesDraw.size(); k++) {
 //				draw = (ElementLoadDraw) elementValuesDraw.get(k);
 //				draw.draw(g);
@@ -286,19 +286,20 @@ public class ElementValuesComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
+	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
-		
 	}
 	
+	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
-		
 	}
 
 }

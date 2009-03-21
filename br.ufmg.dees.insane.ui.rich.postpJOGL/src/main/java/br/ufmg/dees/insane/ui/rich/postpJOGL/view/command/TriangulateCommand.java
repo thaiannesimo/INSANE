@@ -30,6 +30,7 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -37,6 +38,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -71,36 +73,27 @@ public class TriangulateCommand implements Command {
 	 * Closes the model and exits the system.
 	 */
 	public void execute() {
-		// check = true;
-		// Face face = ((PostpJOGLController) ((IViewJOGL)
-		// this.intFrame.getView()).getControllerJOGL
-		// ()).getFacesComposer().getSelectedFaces().get(0);
-		// faces = ((PostpJOGLController) ((IViewJOGL)
-		// this.intFrame.getView()).getControllerJOGL()).getFacesComposer().getSelectedFaces();
-		//
-		// Iterator<Face> it = faces.iterator();
-		// while (it.hasNext()) {
-		// check = true;
-		// face = (Face) it.next();
-		// while (check) {
-		// LinkedList<Vertex> vrts = computeVertices(face, heModel);
-		// heModel = triangulator(vrts);
-		// check(heModel);
-		// }
-		// hedts.add(heModel);
-		// heModel = null;
-		// }
-		// ((PostpJOGLController) ((IViewJOGL)
-		// this.intFrame.getView()).getControllerJOGL()).getMeshTriangleComposer
-		// ().setTrianglesHalfEdgesList(hedts);
-		// ((PostpJOGLController) ((IViewJOGL)
-		// this.intFrame.getView()).getControllerJOGL())).getMeshTriangleComposer
-		// ().getVisualizable().setIsOn(true);
-		// ((PostpJOGLController) ((IViewJOGL)
-		// this.intFrame.getView()).getControllerJOGL()).getFacesComposer().setSelectedFaces(new
-		// LinkedList<Face>());
-		// this.intFrame.getView().getController().compose();
-		// this.intFrame.getView().getDrawingArea().repaint();
+		check = true;
+		Face face = ((PostpJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL()).getFacesComposer().getSelectedFaces().get(0);
+		faces = ((PostpJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL()).getFacesComposer().getSelectedFaces();
+
+		Iterator<Face> it = faces.iterator();
+		while (it.hasNext()) {
+			check = true;
+			face = (Face) it.next();
+			while (check) {
+				LinkedList<Vertex> vrts = computeVertices(face, heModel);
+				heModel = triangulator(vrts);
+				check(heModel);
+			}
+			hedts.add(heModel);
+			heModel = null;
+		}
+		//((PostpJOGLController) ((IViewJOGL) this.intFrame.getView()).getMeshTriangleComposer().setTrianglesHalfEdgesList(hedts);
+		//((PostpJOGLController) ((IViewJOGL) this.intFrame.getView()).getMeshTriangleComposer().getVisualizable().setIsOn(true);
+		//((PostpJOGLController) ((IViewJOGL) this.intFrame.getView()).getFacesComposer().setSelectedFaces(new LinkedList<Face>());
+		//this.intFrame.getView().getController().compose();
+		//this.intFrame.getView().getDrawingArea().repaint();
 	}
 
 	/**

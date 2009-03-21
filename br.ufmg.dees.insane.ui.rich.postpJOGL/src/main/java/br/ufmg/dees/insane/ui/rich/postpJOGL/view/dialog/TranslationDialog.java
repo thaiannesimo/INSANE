@@ -48,10 +48,7 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.ScaleTransform;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -271,8 +268,8 @@ public class TranslationDialog extends JDialog {
 	 */
 	public void up() {
 		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
-			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
-			double tv = stepTextField.getValue();
+//			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
+//			double tv = stepTextField.getValue();
 //			Rectangle2D.Double ret = ((IViewJOGL)currentIntFrame.getView()).getViewStateJOGL().getLimits();
 //			((IViewJOGL)currentIntFrame.getView()).getViewStateJOGL().setLimits(new Rectangle2D.Double(ret.getX(), ret.getY() - tv, ret.getWidth(), ret.getHeight() - tv));
 //			((IViewJOGL)currentIntFrame.getView()).getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(), ret.getY() - tv, ret.getWidth(), ret.getHeight() - tv));
@@ -285,8 +282,8 @@ public class TranslationDialog extends JDialog {
 	 */
 	public void down() {
 		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
-			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
-			double tv = -stepTextField.getValue();
+//			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
+//			double tv = -stepTextField.getValue();
 //			Rectangle2D.Double ret = ((IViewJOGL)currentIntFrame.getView()).getViewStateJOGL().getLimits();
 //			((IViewJOGL)currentIntFrame.getView()).getViewStateJOGL().setLimits(new Rectangle2D.Double(ret.getX(), ret.getY() - tv, ret.getWidth(), ret.getHeight() - tv));
 //			currentIntFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX(), ret.getY() - tv, ret.getWidth(), ret.getHeight() - tv));
@@ -299,8 +296,8 @@ public class TranslationDialog extends JDialog {
 	 */
 	public void left() {
 		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
-			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
-			double th = stepTextField.getValue();
+//			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
+//			double th = stepTextField.getValue();
 //			Rectangle2D.Double ret = currentIntFrame.getView().getViewStateJOGL().getLimits();
 //			currentIntFrame.getView().getViewStateJOGL().setLimits(new Rectangle2D.Double(ret.getX() + th, ret.getY(), ret.getWidth() + th, ret.getHeight()));
 //			currentIntFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX() + th, ret.getY(), ret.getWidth() + th, ret.getHeight()));
@@ -313,8 +310,8 @@ public class TranslationDialog extends JDialog {
 	 */
 	public void right() {
 		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
-			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
-			double th = -stepTextField.getValue();
+//			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
+//			double th = -stepTextField.getValue();
 //			Rectangle2D.Double ret = currentIntFrame.getView().getViewStateJOGL().getLimits();
 //			currentIntFrame.getView().getViewStateJOGL().setLimits(new Rectangle2D.Double(ret.getX() + th, ret.getY(), ret.getWidth() + th, ret.getHeight()));
 //			currentIntFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX() + th, ret.getY(), ret.getWidth() + th, ret.getHeight()));
@@ -340,17 +337,17 @@ public class TranslationDialog extends JDialog {
 	public void scale() {
 		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
 			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
-			double scl = this.scaleTextField.getValue();
+//			double scl = this.scaleTextField.getValue();
 
-			PostpJOGLController controller = ((PostpJOGLController) ((IViewJOGL) currentIntFrame.getView()).getControllerJOGL());
+//			PostpJOGLController controller = ((PostpJOGLController) ((IViewJOGL) currentIntFrame.getView()).getControllerJOGL());
 
-			double t1 = controller.getBarycenter().getCoords().getX();
-			double t2 = controller.getBarycenter().getCoords().getY();
-			double t3 = controller.getBarycenter().getCoords().getZ();
+//			double t1 = controller.getBarycenter().getCoords().getX();
+//			double t2 = controller.getBarycenter().getCoords().getY();
+//			double t3 = controller.getBarycenter().getCoords().getZ();
 
-			Translation translation1 = new Translation(-t1, -t2, -t3);
-			ScaleTransform scale = new ScaleTransform(scl, scl, scl);
-			Translation translation2 = new Translation(t1, t2, t3);
+//			Translation translation1 = new Translation(-t1, -t2, -t3);
+//			ScaleTransform scale = new ScaleTransform(scl, scl, scl);
+//			Translation translation2 = new Translation(t1, t2, t3);
 
 //			((PostpViewStateJOGL) ((IViewJOGL) currentIntFrame.getView()).getViewStateJOGL()).getGeoTransform().addTransformation(translation1);
 //			((PostpViewStateJOGL) ((IViewJOGL) currentIntFrame.getView()).getViewStateJOGL()).getGeoTransform().addTransformation(scale);

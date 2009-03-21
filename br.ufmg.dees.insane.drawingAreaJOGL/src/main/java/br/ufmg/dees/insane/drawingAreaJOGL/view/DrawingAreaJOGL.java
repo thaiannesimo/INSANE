@@ -70,15 +70,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private Command mouseRightReleasedCmd;
 	private Command mouseWheelMovedCmd;
 
-	private boolean repainting = false;
-	private boolean centralized = true;
-	private boolean isLimitsReset = false;
-	private boolean first = true;
-
-	private IPoint3d[] shp;
-
 	// mouse wheel rotation (1 for Down or -1 for UP)
 	private int wheelRotantion;
+
+	// DrawingArea Default shape.
+	private IPoint3d[] shp;
 
 	// mouse cursor dragged coords
 	private int dCX;
@@ -105,9 +101,19 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private double yMax = 0.0;
 	private double zMin = 0.0;
 	private double zMax = 0.0;
-	private GL gl;
+
+	// Variables to control the real state of jogl machine.
+	private boolean repainting = false;
+
+	// JOGL objects
 	private GLU glu = new GLU();
 	private GLUquadric quadratic;
+
+	private ArcBall arcBall = new ArcBall((float) DrawingAreaJOGL.WIDTH, (float) DrawingAreaJOGL.HEIGHT);
+	private final Object matrixLock = new Object();
+	private Matrix4f lastRot = new Matrix4f();
+	private Matrix4f thisRot = new Matrix4f();
+	private float[] matrix = new float[16];
 
 	/**
 	 * The constructor method.
@@ -375,59 +381,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// System.out.println("X: " + getWorldPoint(p).getX() + " Y: " + getWorldPoint(p).getY());
 	}
 
-	private Matrix4f lastRot = new Matrix4f();
-	private Matrix4f thisRot = new Matrix4f();
-
-	public Matrix4f getThisRot() {
-		return thisRot;
-	}
-
-	public void setThisRot(Matrix4f thisRot) {
-//		thisRot = thisRot;
-	}
-
-	private final Object matrixLock = new Object();
-
-	public Object getMatrixLock() {
-		return matrixLock;
-	}
-
-	private float[] matrix = new float[16];
-
-	public float[] getMatrix() {
-		return matrix;
-	}
-
-	public void setMatrix(float[] matrix) {
-		this.matrix = matrix;
-	}
-
-	private ArcBall arcBall = new ArcBall((float) this.WIDTH, (float) this.HEIGHT);
-
-	void reset() {
-		synchronized (matrixLock) {
-			lastRot.setIdentity(); // Reset Rotation
-			thisRot.setIdentity(); // Reset Rotation
-		}
-	}
-
-	void startDrag(Point MousePt) {
-		synchronized (matrixLock) {
-			lastRot.set(thisRot); // Set Last Static Rotation To Last Dynamic One
-		}
-		arcBall.click(MousePt); // Update Start Vector And Prepare For Dragging
-	}
-
-	void drag(Point MousePt) // Perform Motion Updates Here
-	{
-		Quat4f ThisQuat = new Quat4f();
-
-		arcBall.drag(MousePt, ThisQuat); // Update End Vector And Get Rotation As Quaternion
-		synchronized (matrixLock) {
-			thisRot.setRotation(ThisQuat); // Convert Quaternion Into Matrix3fT
-			thisRot.mul(thisRot, lastRot); // Accumulate Last Rotation Into This One
-		}
-	}
+	
 
 	/**
 	 * @return the world point.
@@ -451,44 +405,54 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @return the world point.
 	 */
 	public IPoint3d getWorldPoint(Point p) {
-//		double xw = 0;
-//		double yw = 0;
-//		if (this.getBounds().width <= this.getBounds().height) {
-//			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
-//			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-//		} else {
-//			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
-//			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-//		}
-		
-//		 int x = p.x;
-//		 int y = p.y;
-//	      
-//		   
-//	  //  gl.glClear(GL.GL_COLOR_BUFFER_BIT);
-//
-//	    int viewport[] = new int[4];
-//	    double mvmatrix[] = new double[16];
-//	    double projmatrix[] = new double[16];
-//	    int realy = 0;// GL y coord pos
-//	    double wcoord[] = new double[4];// wx, wy, wz;// returned xyz coords
-//	    
-//	    
-//		
-//		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-//        gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-//        gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
-//        /* note viewport[3] is height of window in pixels */
-//        realy = viewport[3] - (int) y - 1;
-//        System.out.println("Coordinates at cursor are (" + x + ", " + realy);
-//        glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-//        System.out.println("World coords at z=0.0 are ( "+ wcoord[0] + ", " + wcoord[1] + ", " + wcoord[2]+ ")");
-//        glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-//        System.out.println("World coords at z=1.0 are ("+ wcoord[0] + ", " + wcoord[1] + ", " + wcoord[2]+ ")");
-//
-//		
-//		return new IPoint3d(wcoord[0],wcoord[1],wcoord[2]);
-		return new IPoint3d(0,0);
+		// double xw = 0;
+		// double yw = 0;
+		// if (this.getBounds().width <= this.getBounds().height) {
+		// xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) /
+		// (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
+		// yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y -
+		// this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() -
+		// this.getBounds().getMinY())) + (this.yMin));
+		// } else {
+		// xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x -
+		// this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() -
+		// this.getBounds().getMinX())) + (this.xMin));
+		// yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) /
+		// (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		// }
+
+		// int x = p.x;
+		// int y = p.y;
+		//	      
+		//		   
+		// // gl.glClear(GL.GL_COLOR_BUFFER_BIT);
+		//
+		// int viewport[] = new int[4];
+		// double mvmatrix[] = new double[16];
+		// double projmatrix[] = new double[16];
+		// int realy = 0;// GL y coord pos
+		// double wcoord[] = new double[4];// wx, wy, wz;// returned xyz coords
+		//	    
+		//	    
+		//		
+		// gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+		// gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+		// gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+		// /* note viewport[3] is height of window in pixels */
+		// realy = viewport[3] - (int) y - 1;
+		// System.out.println("Coordinates at cursor are (" + x + ", " + realy);
+		// glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport,
+		// 0, wcoord, 0);
+		// System.out.println("World coords at z=0.0 are ( "+ wcoord[0] + ", " + wcoord[1] + ", " +
+		// wcoord[2]+ ")");
+		// glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport,
+		// 0, wcoord, 0);
+		// System.out.println("World coords at z=1.0 are ("+ wcoord[0] + ", " + wcoord[1] + ", " +
+		// wcoord[2]+ ")");
+		//
+		//		
+		// return new IPoint3d(wcoord[0],wcoord[1],wcoord[2]);
+		return new IPoint3d(0, 0);
 	}
 
 	/**
@@ -540,8 +504,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			}
 		}
 
-		
-		
 		reset();
 
 	}
@@ -577,13 +539,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			mousePressedCmd.execute();
 
 		}
-		//getWorldPoint(e.getPoint());
+		// getWorldPoint(e.getPoint());
 		startDrag(e.getPoint());
 
 		mouse = e;
-	   this.display();
-	  
-		
+		this.display();
+
 	}
 
 	/**
@@ -919,7 +880,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		zMin = oZ - zDim / 2.0;
 		zMax = oZ + zDim / 2.0;
 	}
-	
+
 	/**
 	 * @param limits the limits origin and dimensions.
 	 */
@@ -969,42 +930,41 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	private MouseEvent mouse;
 
-	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		int viewport[] = new int[4];
-	    double mvmatrix[] = new double[16];
-	    double projmatrix[] = new double[16];
-	    int realy = 0;// GL y coord pos
-	    double wcoord[] = new double[4];// wx, wy, wz;// returned xyz coords
-	    
-	    if (mouse != null)
-	    {
-	      int x = mouse.getX(), y = mouse.getY();
-	      switch (mouse.getButton()) {
-	        case MouseEvent.BUTTON1:
-	          gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-	          gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-	          gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
-	          /* note viewport[3] is height of window in pixels */
-	          realy = viewport[3] - (int) y - 1;
-	          //System.out.println("Coordinates at cursor are (" + x + ", " + realy);
-	          glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-	         // System.out.println("World coords at z=0.0 are ( " + wcoord[0] + ", " + wcoord[1] + ", " + wcoord[2]+ ")");
-	          glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-	         // System.out.println("World coords at z=1.0 are (" + wcoord[0] + ", " + wcoord[1] + ", " + wcoord[2] + ")");
-	          break;
-	        case MouseEvent.BUTTON2:
-	          break;
-	        default:
-	          break;
-	      }
-	    }
-
-	    gl.glFlush();
 		
-		this.view.getControllerJOGL().display(dr);
+		int[] viewport = new int[4];
+		double[] mvmatrix = new double[16];
+		double[] projmatrix = new double[16];
+		int realy = 0; // GL y coord pos
+		double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
+
+		if (mouse != null) {
+			int x = mouse.getX(), y = mouse.getY();
+			switch (mouse.getButton()) {
+			case MouseEvent.BUTTON1:
+				gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+				gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+				gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+				/* note viewport[3] is height of window in pixels */
+				realy = viewport[3] - (int) y - 1;
+				// System.out.println("Coordinates at cursor are (" + x + ", " + realy);
+				glu.gluUnProject((double) x, (double) realy, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+				// System.out.println("World coords at z=0.0 are ( " + wcoord[0] + ", " + wcoord[1]
+				// + ", " + wcoord[2]+ ")");
+				glu.gluUnProject((double) x, (double) realy, 1.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+				// System.out.println("World coords at z=1.0 are (" + wcoord[0] + ", " + wcoord[1] +
+				// ", " + wcoord[2] + ")");
+				break;
+			case MouseEvent.BUTTON2:
+				break;
+			default:
+				break;
+			}
+		}
+
+		gl.glFlush();
 
 		if (shp != null) {
 			gl.glBegin(GL.GL_LINE_LOOP);
@@ -1013,9 +973,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			}
 			gl.glEnd();
 		}
+		
+		this.view.getControllerJOGL().display(dr);
+		
+		gl.glFlush();
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
 
@@ -1024,19 +988,21 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-		this.gl = gl;
-		
+
+		//init the shade aspect, shade style, and zbuffer (depht test).
 		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
 		gl.glShadeModel(GL.GL_SMOOTH);
-		//gl.glShadeModel(GL.GL_FLAT);
+		// gl.glShadeModel(GL.GL_FLAT);
 		gl.glHint(GL.GL_PERSPECTIVE_CORRECTION_HINT, GL.GL_NICEST);
 		gl.glClearDepth(zDim);
 
+		//quadratic: tool for modeling 3d objects.
 		quadratic = glu.gluNewQuadric();
 		glu.gluQuadricNormals(quadratic, GLU.GLU_SMOOTH);
 		glu.gluQuadricTexture(quadratic, true);
 
+		//if lighting is on this parameters must be set.
 		if (this.view.getViewStateJOGL().isLighting()) {
 			float[] ambient = { 0.65f, 0.65f, 0.65f, 0f };
 			float[] diffuse = { 1f, 1f, 1f, 0f };
@@ -1053,20 +1019,20 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glColorMaterial(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE);
 		}
 
+		//sets the background color
 		Color bg = this.view.getViewStateJOGL().getBgcolor();
 		float[] bcf = new float[3];
 		bg.getRGBColorComponents(bcf);
 		gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
 
-		
+		//init the matrices of viewport (view), modelView (world), projection model.
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
-		
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
-
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 		gl.glLoadIdentity();
 
+		//set the perspective or ortho projections.
 		if (this.view.getViewStateJOGL().isPerspectiveOn()) {
 			int width = this.getBounds().width;
 			int height = this.getBounds().height;
@@ -1092,11 +1058,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			}
 		}
 
-		// Start Of User Initialization
+		//Rotations: Start Of User Initialization
 		lastRot.setIdentity(); // Reset Rotation
 		thisRot.setIdentity(); // Reset Rotation
 		thisRot.get(matrix);
-
 	}
 
 	/** {@inheritDoc} */
@@ -1158,53 +1123,207 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			System.out.println("Null Controller");
 		}
 	}
+	
+	// start of rotation methods
+	
+	/**
+	 * @return the current rotation matrix.
+	 */
+	public Matrix4f getThisRot() {
+		return thisRot;
+	}
 
+	/**
+	 * @param thisRot sets the current rotation matrix.
+	 */
+	public void setThisRot(Matrix4f thisRot) {
+		this.thisRot = thisRot;
+	}
+
+	/**
+	 * @return the fixed rotation matrix.
+	 */
+	public Object getMatrixLock() {
+		return matrixLock;
+	}
+
+	/**
+	 * @return the rotation matrix.
+	 */
+	public float[] getMatrix() {
+		return matrix;
+	}
+
+	/**
+	 * @param matrix set the rotation matrix.
+	 */
+	public void setMatrix(float[] matrix) {
+		this.matrix = matrix;
+	}
+
+	/**
+	 * Reset the rotation matrices.
+	 */
+	public void reset() {
+		synchronized (matrixLock) {
+			lastRot.setIdentity(); // Reset Rotation
+			thisRot.setIdentity(); // Reset Rotation
+		}
+	}
+
+	/**
+	 * @param mousePt the starting point to drag.
+	 */
+	public void startDrag(Point mousePt) {
+		synchronized (matrixLock) {
+			lastRot.set(thisRot); // Set Last Static Rotation To Last Dynamic One
+		}
+		arcBall.click(mousePt); // Update Start Vector And Prepare For Dragging
+	}
+
+	/**
+	 * @param mousePt the drag operation.
+	 */
+	public void drag(Point mousePt) {
+		// Perform Motion Updates Here
+		Quat4f thisQuat = new Quat4f();
+
+		arcBall.drag(mousePt, thisQuat); // Update End Vector And Get Rotation As Quaternion
+		synchronized (matrixLock) {
+			thisRot.setRotation(thisQuat); // Convert Quaternion Into Matrix3fT
+			thisRot.mul(thisRot, lastRot); // Accumulate Last Rotation Into This One
+		}
+	}
+
+	// end of rotation methods
+	
+	/**
+	 * Return the double.
+	 * @return the yDim the double.
+	 */
+	public double getYDim() {
+		return yDim;
+	}
+
+	/**
+	 * Set the double to dim.
+	 * @param dim the yDim to set
+	 */
+	public void setYDim(double dim) {
+		yDim = dim;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the zDim the double.
+	 */
+	public double getZDim() {
+		return zDim;
+	}
+
+	/**
+	 * Set the double to dim.
+	 * @param dim the zDim to set
+	 */
+	public void setZDim(double dim) {
+		zDim = dim;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the xMin the double.
+	 */
 	public double getXMin() {
 		return xMin;
 	}
 
+	/**
+	 * Set the double to min.
+	 * @param min the xMin to set
+	 */
 	public void setXMin(double min) {
 		xMin = min;
 	}
 
+	/**
+	 * Return the double.
+	 * @return the xMax the double.
+	 */
 	public double getXMax() {
 		return xMax;
 	}
 
+	/**
+	 * Set the double to max.
+	 * @param max the xMax to set
+	 */
 	public void setXMax(double max) {
 		xMax = max;
 	}
 
+	/**
+	 * Return the double.
+	 * @return the yMin the double.
+	 */
 	public double getYMin() {
 		return yMin;
 	}
 
+	/**
+	 * Set the double to min.
+	 * @param min the yMin to set
+	 */
 	public void setYMin(double min) {
 		yMin = min;
 	}
 
+	/**
+	 * Return the double.
+	 * @return the yMax the double.
+	 */
 	public double getYMax() {
 		return yMax;
 	}
 
+	/**
+	 * Set the double to max.
+	 * @param max the yMax to set
+	 */
 	public void setYMax(double max) {
 		yMax = max;
 	}
 
+	/**
+	 * Return the double.
+	 * @return the zMin the double.
+	 */
 	public double getZMin() {
 		return zMin;
 	}
 
+	/**
+	 * Set the double to min.
+	 * @param min the zMin to set
+	 */
 	public void setZMin(double min) {
 		zMin = min;
 	}
 
+	/**
+	 * Return the double.
+	 * @return the zMax the double.
+	 */
 	public double getZMax() {
 		return zMax;
 	}
 
+	/**
+	 * Set the double to max.
+	 * @param max the zMax to set
+	 */
 	public void setZMax(double max) {
 		zMax = max;
 	}
 
 } // End of the Class
+

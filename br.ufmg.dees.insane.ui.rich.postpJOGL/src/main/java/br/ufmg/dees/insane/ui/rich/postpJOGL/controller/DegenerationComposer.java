@@ -267,19 +267,20 @@ public class DegenerationComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
+	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
-		
 	}
 	
+	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
-		
 	}
 
 }

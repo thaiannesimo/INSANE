@@ -162,3 +162,4 @@ public class SCFDTangentEquilibrium extends SCFixedDirectionConstitutiveModel im
 	}
 	
 }
+

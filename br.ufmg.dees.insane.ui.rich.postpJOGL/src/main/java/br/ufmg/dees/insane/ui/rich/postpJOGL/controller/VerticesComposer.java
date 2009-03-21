@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -56,7 +55,8 @@ public class VerticesComposer implements Composable {
 	public static final String VERTICES_COMPOSER = "VERTICES_COMPOSER";
 	private LinkedList<Vertex> vertices;
 	private VertexVisualizable vertexVisualizable;
-	private NumberFormat nf;
+
+	// private NumberFormat nf;
 
 	/**
 	 * The Constructor method for this class.
@@ -77,10 +77,10 @@ public class VerticesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public synchronized void compose() {
 		if (vertexVisualizable.isOn()) {
-			if (((PostpJOGLController) ((IViewJOGL)view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
 				composeVerticesDraw();
 			} else {
 				composeVerticesSelection();
@@ -104,12 +104,14 @@ public class VerticesComposer implements Composable {
 				pt.setElement(0, 3, 1);
 				pt.mul(m);
 
-				double x = pt.getElement(0, 0);
-				double y = pt.getElement(0, 1);
+				// double x = pt.getElement(0, 0);
+				// double y = pt.getElement(0, 1);
 				// double z = pt.getElement(0,2);
-//				MarkDraw point = new MarkDraw(((IViewJOGL) this.view).getDrawingAreaJOGL().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte) 10, this.vertices.get(i));
-//				point.setRepresents(this.vertices.get(i));
-//				verticesDraw.add(point);
+				// MarkDraw point = new MarkDraw(((IViewJOGL)
+				// this.view).getDrawingAreaJOGL().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte)
+				// 10, this.vertices.get(i));
+				// point.setRepresents(this.vertices.get(i));
+				// verticesDraw.add(point);
 			}
 		}
 	}
@@ -122,7 +124,7 @@ public class VerticesComposer implements Composable {
 		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
 		for (int i = 0; i < this.vertices.size(); i++) {
 			Vertex vertex = this.vertices.get(i);
-			if (((PostpJOGLController) ((IViewJOGL)view).getControllerJOGL()).getVisibleVerticesList().contains(vertex)) {
+			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(vertex)) {
 				IMatrix pt = new IMatrix(1, 4);
 				pt.setElement(0, 0, (vertex.getCoords()).getX());
 				pt.setElement(0, 1, (vertex.getCoords()).getY());
@@ -130,117 +132,123 @@ public class VerticesComposer implements Composable {
 				pt.setElement(0, 3, 1);
 				pt.mul(m);
 
-				double x = pt.getElement(0, 0);
-				double y = pt.getElement(0, 1);
+				//double x = pt.getElement(0, 0);
+				//double y = pt.getElement(0, 1);
 				// double z = pt.getElement(0,2);
-//				MarkDraw point = new MarkDraw(((IViewJOGL) this.view).getDrawingAreaJOGL().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte) 10, this.vertices.get(i));
-//				point.setRepresents(this.vertices.get(i));
-//				verticesDraw.add(point);
+				// MarkDraw point = new MarkDraw(((IViewJOGL)
+				// this.view).getDrawingAreaJOGL().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte)
+				// 10, this.vertices.get(i));
+				// point.setRepresents(this.vertices.get(i));
+				// verticesDraw.add(point);
 			}
 		}
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public synchronized void draw(Graphics2D g) {
 		if (this.vertexVisualizable.isOn() && !this.view.getViewState().isInAction()) {
-			//verticesDraw(g);
+			// verticesDraw(g);
 		}
 	}
 
-//	/**
-//	 * The method draws the vertices.
-//	 * @param g the java graphics 2D.
-//	 */
-//	private synchronized void verticesDraw(Graphics2D g) {
-//		nf = NumberFormat.getNumberInstance();
-//		for (int i = 0; i < this.verticesDraw.size(); i++) {
-//			MarkDraw point = ((MarkDraw) verticesDraw.get(i));
-//			point.setMarkColor(vertexVisualizable.getColor());
-//			point.setSize(new Dimension(vertexVisualizable.getMarkSize(), vertexVisualizable.getMarkSize()));
-//			point.setType(vertexVisualizable.getMarkType());
-//			if (vertexVisualizable.isLabelOn() && !vertexVisualizable.isCoordsOn()) {
-//				point.setLabelColor(vertexVisualizable.getLabelColor());
-//				String lb = (this.vertices.get(i)).getId();
-//				point.setLabelOn(true);
-//				point.setLabel(lb);
-//			}
-//			if (!vertexVisualizable.isLabelOn() && vertexVisualizable.isCoordsOn()) {
-//				point.setLabelColor(vertexVisualizable.getLabelColor());
-//				String lb = ("(" + nf.format(((this.vertices.get(i)).getCoords()).getX()) + ";" + nf.format(((this.vertices.get(i)).getCoords()).getY()) + ")");
-//				point.setLabelOn(true);
-//				point.setLabel(lb);
-//			}
-//			if (vertexVisualizable.isLabelOn() && vertexVisualizable.isCoordsOn()) {
-//				point.setLabelColor(vertexVisualizable.getLabelColor());
-//				String lb = (this.vertices.get(i)).getId() + " - " + "(" + nf.format(((this.vertices.get(i)).getCoords()).getX()) + ";" + nf.format(((this.vertices.get(i)).getCoords()).getY()) + ")";
-//				point.setLabelOn(true);
-//				point.setLabel(lb);
-//			}
-//			if (!vertexVisualizable.isLabelOn() && !vertexVisualizable.isCoordsOn()) {
-//				point.setLabelOn(false);
-//			}
-//			point.setLabelFont(vertexVisualizable.getLabelFontType());
-//			point.setLabelSize(vertexVisualizable.getLabelSize());
-//			point.setLabelStyle(vertexVisualizable.getLabelStyle());
-//
-//			point.draw(g);
-//		}
-//	}
+	// /**
+	// * The method draws the vertices.
+	// * @param g the java graphics 2D.
+	// */
+	// private synchronized void verticesDraw(Graphics2D g) {
+	// nf = NumberFormat.getNumberInstance();
+	// for (int i = 0; i < this.verticesDraw.size(); i++) {
+	// MarkDraw point = ((MarkDraw) verticesDraw.get(i));
+	// point.setMarkColor(vertexVisualizable.getColor());
+	// point.setSize(new Dimension(vertexVisualizable.getMarkSize(),
+	// vertexVisualizable.getMarkSize()));
+	// point.setType(vertexVisualizable.getMarkType());
+	// if (vertexVisualizable.isLabelOn() && !vertexVisualizable.isCoordsOn()) {
+	// point.setLabelColor(vertexVisualizable.getLabelColor());
+	// String lb = (this.vertices.get(i)).getId();
+	// point.setLabelOn(true);
+	// point.setLabel(lb);
+	// }
+	// if (!vertexVisualizable.isLabelOn() && vertexVisualizable.isCoordsOn()) {
+	// point.setLabelColor(vertexVisualizable.getLabelColor());
+	// String lb = ("(" + nf.format(((this.vertices.get(i)).getCoords()).getX()) + ";" +
+	// nf.format(((this.vertices.get(i)).getCoords()).getY()) + ")");
+	// point.setLabelOn(true);
+	// point.setLabel(lb);
+	// }
+	// if (vertexVisualizable.isLabelOn() && vertexVisualizable.isCoordsOn()) {
+	// point.setLabelColor(vertexVisualizable.getLabelColor());
+	// String lb = (this.vertices.get(i)).getId() + " - " + "(" +
+	// nf.format(((this.vertices.get(i)).getCoords()).getX()) + ";" +
+	// nf.format(((this.vertices.get(i)).getCoords()).getY()) + ")";
+	// point.setLabelOn(true);
+	// point.setLabel(lb);
+	// }
+	// if (!vertexVisualizable.isLabelOn() && !vertexVisualizable.isCoordsOn()) {
+	// point.setLabelOn(false);
+	// }
+	// point.setLabelFont(vertexVisualizable.getLabelFontType());
+	// point.setLabelSize(vertexVisualizable.getLabelSize());
+	// point.setLabelStyle(vertexVisualizable.getLabelStyle());
+	//
+	// point.draw(g);
+	// }
+	// }
 
 	/** {@inheritDoc} */
-	
+
 	public void select(Point p) {
-//		ArrayList<Object> selections = ((IViewJOGL)this.view).getControllerJOGL().getSelection();
-//		Draw draw;
-//		int index;
-//		if (((PostpViewState) view.getViewState()).getVertexVisualizable().isSelectable()) {
-//			ListIterator<Draw> vtx = verticesDraw.listIterator();
-//			while (vtx.hasNext()) {
-//				draw = vtx.next();
-//				if (draw.contains(p)) {
-//					if (draw.isSelected()) {
-//						draw.setSelected(false);
-//						index = selections.indexOf(draw.getRepresents());
-//						selections.remove(index);
-//						selectedVertex.remove(index);
-//						return;
-//					} else {
-//						draw.setSelected(true);
-//						selections.add(draw.getRepresents());
-//						selectedVertex.add((Vertex) draw.getRepresents());
-//						return;
-//					}
-//				}
-//			}
-//			this.view.getDrawingAreaJOGL().repaint();
-//		}
+		// ArrayList<Object> selections = ((IViewJOGL)this.view).getControllerJOGL().getSelection();
+		// Draw draw;
+		// int index;
+		// if (((PostpViewState) view.getViewState()).getVertexVisualizable().isSelectable()) {
+		// ListIterator<Draw> vtx = verticesDraw.listIterator();
+		// while (vtx.hasNext()) {
+		// draw = vtx.next();
+		// if (draw.contains(p)) {
+		// if (draw.isSelected()) {
+		// draw.setSelected(false);
+		// index = selections.indexOf(draw.getRepresents());
+		// selections.remove(index);
+		// selectedVertex.remove(index);
+		// return;
+		// } else {
+		// draw.setSelected(true);
+		// selections.add(draw.getRepresents());
+		// selectedVertex.add((Vertex) draw.getRepresents());
+		// return;
+		// }
+		// }
+		// }
+		// this.view.getDrawingAreaJOGL().repaint();
+		// }
 
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public String getLabel() {
 		return VerticesComposer.VERTICES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void deSelectAll() {
-		ArrayList<Object> selections = ((IViewJOGL)this.view).getControllerJOGL().getSelection();
+		ArrayList<Object> selections = ((IViewJOGL) this.view).getControllerJOGL().getSelection();
 		ListIterator<Draw> pts = verticesDraw.listIterator();
 		while (pts.hasNext()) {
 			Draw draw = pts.next();
@@ -266,26 +274,28 @@ public class VerticesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return vertexVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;
 	}
 
-	/**The method return the getSelectedVertex.
+	/**
+	 * The method return the getSelectedVertex.
 	 * @return the selectedVertex
 	 */
 	public LinkedList<Vertex> getSelectedVertex() {
 		return selectedVertex;
 	}
 
-	/**The method sets the LinkedList.
+	/**
+	 * The method sets the LinkedList.
 	 * @param selectedVertex the selectedVertex to set
 	 */
 	public void setSelectedVertex(LinkedList<Vertex> selectedVertex) {
