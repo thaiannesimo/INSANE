@@ -154,6 +154,116 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDEPanelV1", "Vértice 1"},
 		{"dlgDEPanelV2", "Vértice 2"},
 
+		// Draw Circular Face Dialog (DrawFaceCirDialog)
+		{"dlgDCFTitle", "Desenhar Face Circular"},
+
+		// Draw Rectangular Face Dialog (DrawFaceRecDialog)
+		{"dlgDRFTitle", "Desenhar Face Retangular"},
+		{"dlgDRFPanelV1", "Vértice 1 (centro)"},
+		{"dlgDRFPanelV2", "Vértice 2 (borda)"},
+		{"dlgDRFMsg", "ATENÇÃO: Os vértices formam a diagonal do retângulo."},
+
+		// Draw Multiline Dialog
+		{"dlgDMTitle", "Desenhar Multilinha"},
+		{"dlgDMPanelVCoords", "Coordenadas do Vértice"},
+		{"dlgDMAddV", "+ Vértice"},
+		{"dlgDMClosePoly", "Fechar Polig."},
+		{"dlgDMMakeFace", "Formar Face"},
+		{"dlgDMMsg", "Devem existir ao menos 3 arestas para compor uma face!"},
+
+		// Draw Quad Dialog
+		{"dlgDQCTitle", "Desenhar Curva Quádrica"},
+		{"dlgDQCContol", "Controle"},
+		{"dlgDQCClosePoly", "Fechar Polig."},
+
+		// Draw Rectangle Dialog
+		{"dlgDRTitle", "Desenhar Retângulo"},
+
+		// Draw Region Dialog
+		{"dlgDReTitle", "Desenhar Região"},
+		{"dlgDRePanelMethod", "Método de criação da face"},
+		{"dlgDReMsg4", "OBS.: A face é criada usando apenas arestas retas."},
+		{"dlgDRePanelEdges", "Criar por Arestas"},
+		{"dlgDReAddEdge", "+ Aresta"},
+		{"dlgDReClear", "Limpar"},
+		{"dlgDReFinish", "Terminar!"},
+		{"dlgDRePanelSelectedEdges", "Arestas Selecionadas"},
+		{"dlgDRePanelVertex", "Criar por Vértices"},
+		{"dlgDReAddVertex", "+ Vértice"},
+		{"dlgDRePanelSelectedVertices", "Vértices Selecionados"},
+		{"dlgDReByEdges", "Criar por arestas"},
+		{"dlgDReByVertices", "Criar por vértices"},
+		{"dlgDReMsg1", "ATENÇÃO: Ao usar o método 'Criar por vértices',"},
+		{"dlgDReMsg2", "tenha certeza de que os vértices são selecionados na ordem"},
+		{"dlgDReMsg3", "correta (horária ou anti-horária)."},
+
+		// Draw Vertex Dialog
+		{"dlgDVTitle", "Desenhar Vértice"},
+
+		// Edge Info Dialog
+		{"dlgEITitle", "Info de Arestas"},
+		{"dlgEIPanelIFV", "Vértices Inicial/Final"},
+		{"dlgEIGetV", "obter vértices"},
+		{"dlgEIIniV", "ID do vértice inicial: "},
+		{"dlgEIFinV", "ID do vértice final: "},
+		{"dlgEISwap", "trocar vértices"},
+		{"dlgEIFirstVID", "ID do 1° vértice"},
+		{"dlgEISecVID", "ID do 2° vértice"},
+		{"dlgEIGetEID", "obter ID da aresta"},
+
+		// Face Info Dialog
+		{"dlgFITitle", "Info de Faces"},
+		{"dlgFIFace", "Face"},
+		{"dlgFIGetInfo", "Obter Info"},
+		{"dlgFIVertices", "Vértices"},
+		{"dlgFIEdges", "Arestas"},
+
+		// Make Circular Hole Dialog
+		{"dlgMCHTitle", "Desenhar Furo Circular"},
+		{"dlgMCHFaceSelection", "Seleção da Face"},
+		{"dlgMCHMsg", "Você deve selecionar uma face existente!"},
+
+		// Make Polygonal Hole Dialog
+		{"dlgMPHTitle", "Desenhar Furo Poligonal"},
+		{"dlgMPHOFace", "Face Original"},
+		{"dlgMPHPolyVCoords", "Coordenadas do vértice do polig."},
+		{"dlgMPHMakeHole", "Formar furo"},
+		{"dlgMPHMsg", "Devem existir ao menos 3 arestas para formar o furo!"},
+
+		// Make Rectangular Hole Dialog
+		{"dlgMRHTitle", "Desenhar Furo Retangular"},
+
+		// Mirror Object Dialog
+		{"dlgMOTitle", "Espelhar Objetos"},
+		{"dlgMOPanelPlane", "Plano de espelhamento"},
+		{"dlgMOPositionZ", "Posição do plano-espelho no eixo Z ="},
+		{"dlgMOPositionY", "Posição do plano-espelho no eixo Y ="},
+		{"dlgMOPositionX", "Posição do plano-espelho no eixo X ="},
+		{"dlgMOPanelDetails", "Detalhes"},
+		{"dlgMODelete", "Deletar os objetos originais."},
+
+		// Move Edge Dialog
+		{"dlgMETitle", "Mover Arestas"},
+		{"dlgMEMove", "Mover"},
+
+		// Move Object Dialog
+		{"dlgMoObTitle", "Mover Objetos"},
+		{"dlgMoObPanelV", "Vértices a Mover"},
+		{"dlgMoObPanelE", "Arestas a Mover"},
+		{"dlgMoObPanelF", "Faces a Mover"},
+
+		// Move Vertex Dialog
+		{"dlgMVTitle", "Mover Vértices"},
+
+		// Object Info Dialog
+		{"dlgOITitle", "Info de Objetos"},
+		{"dlgOINumberV", "Número de vértices: "},
+		{"dlgOINumberE", "Número de arestas: "},
+		{"dlgOINumberF", "Número de faces: "},
+		{"dlgOIRefreshPanel", "Atualizar Painel"},
+		{"dlgOIRenumber", "Renumerar Objetos"},
+
+
 
 
 

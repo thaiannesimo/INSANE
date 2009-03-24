@@ -33,6 +33,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -82,6 +83,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 	private DrawingAreaJOGL da;
 	private HalfEdgeDataStructure dataStructure;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private ArrayList<Vertex> vList;
 
@@ -97,7 +99,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.dataStructure = controller.getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		vList = controller.getSelectedVerticesList();
 		initComponents();
 	}
@@ -117,7 +119,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Move Vertex");
+		this.setTitle(bundle.getString("dlgMVTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -173,7 +175,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 		// move button
 		moveButton = new JButton();
 
-		moveButton.setText("Move");
+		moveButton.setText(bundle.getString("dlgMEMove"));
 		moveButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(moveButton);
 		moveButton.setBounds(25, 120, 80, 25);
@@ -211,7 +213,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 		// cancel button
 		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
+		cancelButton.setText(bundle.getString("dlgCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(cancelButton);
 		cancelButton.setBounds(25, 150, 80, 25);

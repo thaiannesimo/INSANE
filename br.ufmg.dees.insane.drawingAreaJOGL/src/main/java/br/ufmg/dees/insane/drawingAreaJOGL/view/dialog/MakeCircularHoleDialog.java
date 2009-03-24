@@ -34,6 +34,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -111,6 +112,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private String vertexID;
 	private IPoint3d center;
@@ -135,7 +137,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -156,7 +158,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Draw Circular Hole");
+		this.setTitle(bundle.getString("dlgMCHTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -165,13 +167,13 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		// panel face selection
 		panelSelectFace = new JPanel();
 		panelSelectFace.setLayout(null);
-		panelSelectFace.setBorder(BorderFactory.createTitledBorder(null, "Face Selection", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSelectFace.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMCHFaceSelection"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelSelectFace.setBounds(5, 5, 251, 45);
 		getContentPane().add(panelSelectFace);
 		
 		// label face ID
 		labelSelFaceID = new JLabel();
-		labelSelFaceID.setText("Face ID");
+		labelSelFaceID.setText(bundle.getString("dlgFaceID"));
 		labelSelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelSelectFace.add(labelSelFaceID);
 		labelSelFaceID.setBounds(10, 15, 65, 25);
@@ -188,7 +190,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		// panel center decision
 		panelCenterDecision = new JPanel();
 		panelCenterDecision.setLayout(null);
-		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Center", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCenter"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelCenterDecision.setBounds(5, 55, 251, 59);
 		getContentPane().add(panelCenterDecision);
 		
@@ -196,7 +198,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		// center by vertex radio button
 		centerByVertexRadioButton = new JRadioButton();
-		centerByVertexRadioButton.setText("Use an existing vertex as center");
+		centerByVertexRadioButton.setText(bundle.getString("dlgDCUseExisting"));
 		centerByVertexRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		centerByVertexRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		centerByVertexRadioButton.addActionListener(new ActionListener() {
@@ -214,6 +216,12 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 					labelRay2.setEnabled(false);
 					fieldForRay2.setEnabled(false);
 					okCenterByCoordsButton.setEnabled(false);
+
+					panelPointPosition.setEnabled(false);
+					rightRadioButton.setEnabled(false);
+					leftRadioButton.setEnabled(false);
+					upRadioButton.setEnabled(false);
+					downRadioButton.setEnabled(false);
 					
 					centerByVertexRadioButton.setSelected(true);
 					panelCenterByVertex.setEnabled(true);
@@ -231,7 +239,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		// center by coords radio button
 		centerByCoordsRadioButton = new JRadioButton();
-		centerByCoordsRadioButton.setText("Create a new vertex to use as center");
+		centerByCoordsRadioButton.setText(bundle.getString("dlgDCCreateNew"));
 		centerByCoordsRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		centerByCoordsRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		centerByCoordsRadioButton.addActionListener(new ActionListener() {
@@ -249,6 +257,12 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 					labelRay2.setEnabled(true);
 					fieldForRay2.setEnabled(true);
 					okCenterByCoordsButton.setEnabled(true);
+
+					panelPointPosition.setEnabled(true);
+					rightRadioButton.setEnabled(true);
+					leftRadioButton.setEnabled(true);
+					upRadioButton.setEnabled(true);
+					downRadioButton.setEnabled(true);
 					
 					centerByVertexRadioButton.setSelected(false);
 					panelCenterByVertex.setEnabled(false);
@@ -269,13 +283,13 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		// panel center by vertex
 		panelCenterByVertex = new JPanel();
 		panelCenterByVertex.setLayout(null);
-		panelCenterByVertex.setBorder(BorderFactory.createTitledBorder(null, "Existing Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterByVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCPanelExisting"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelCenterByVertex.setBounds(5, 120, 124, 114);
 		getContentPane().add(panelCenterByVertex);
 
 		// vertex for center label
 		labelCenterV = new JLabel();
-		labelCenterV.setText("Vertex ID");
+		labelCenterV.setText(bundle.getString("dlgVertexID"));
 		labelCenterV.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(labelCenterV);
 		labelCenterV.setBounds(10, 15, 65, 25);
@@ -287,7 +301,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		fieldForCenterV.setBounds(65, 15, 50, 25);
 		// ray label
 		labelRay1 = new JLabel();
-		labelRay1.setText("Ray Size");
+		labelRay1.setText(bundle.getString("dlgDCRay"));
 		labelRay1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(labelRay1);
 		labelRay1.setBounds(10, 45, 65, 25);
@@ -334,7 +348,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 						fieldForCenterV.repaint();
 						fieldForRay1.repaint();
 					} else {
-						JOptionPane.showMessageDialog(intFrame, "You must select an existing face!", "Ooops...", 2);
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMCHMsg"), "Ooops...", 2);
 					}
 										
 				}
@@ -346,13 +360,13 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		// panel center by coords
 		panelCenterByCoords = new JPanel();
 		panelCenterByCoords.setLayout(null);
-		panelCenterByCoords.setBorder(BorderFactory.createTitledBorder(null, "New Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelCenterByCoords.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCPanelNew"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelCenterByCoords.setBounds(132, 120, 124, 174);
 		getContentPane().add(panelCenterByCoords);
 
 		// coordinate X of center label
 		labelCenterX = new JLabel();
-		labelCenterX.setText("Coord X");
+		labelCenterX.setText(bundle.getString("dlgCoordX"));
 		labelCenterX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(labelCenterX);
 		labelCenterX.setBounds(10, 15, 65, 25);
@@ -364,7 +378,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		fieldForCenterX.setBounds(65, 15, 50, 25);
 		// coordinate Y of center label
 		labelCenterY = new JLabel();
-		labelCenterY.setText("Coord Y");
+		labelCenterY.setText(bundle.getString("dlgCoordY"));
 		labelCenterY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(labelCenterY);
 		labelCenterY.setBounds(10, 45, 65, 25);
@@ -376,7 +390,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		fieldForCenterY.setBounds(65, 45, 50, 25);
 		// coordinate Z of center label
 		labelCenterZ = new JLabel();
-		labelCenterZ.setText("Coord Z");
+		labelCenterZ.setText(bundle.getString("dlgCoordZ"));
 		labelCenterZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(labelCenterZ);
 		labelCenterZ.setBounds(10, 75, 65, 25);
@@ -388,7 +402,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		fieldForCenterZ.setBounds(65, 75, 50, 25);
 		// ray label
 		labelRay2 = new JLabel();
-		labelRay2.setText("Ray Size");
+		labelRay2.setText(bundle.getString("dlgDCRay"));
 		labelRay2.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(labelRay2);
 		labelRay2.setBounds(10, 105, 65, 25);
@@ -438,7 +452,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 						fieldForCenterZ.repaint();
 						fieldForRay2.repaint();
 					} else {
-						JOptionPane.showMessageDialog(intFrame, "You must select an existing face!", "Ooops...", 2);
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMCHMsg"), "Ooops...", 2);
 					}
 				} 
 			}
@@ -449,7 +463,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		// panel point position
 		panelPointPosition = new JPanel();
 		panelPointPosition.setLayout(null);
-		panelPointPosition.setBorder(BorderFactory.createTitledBorder(null, "Edge's Vertex Position", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelPointPosition.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCEdgePosition"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelPointPosition.setBounds(5, 235, 124, 59);
 		getContentPane().add(panelPointPosition);
 		
@@ -457,7 +471,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		// right position radio button
 		rightRadioButton = new JRadioButton();
-		rightRadioButton.setText("Right");
+		rightRadioButton.setText(bundle.getString("dlgDCRight"));
 		rightRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		rightRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		rightRadioButton.addActionListener(new ActionListener() {
@@ -477,7 +491,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		// left position radio button
 		leftRadioButton = new JRadioButton();
-		leftRadioButton.setText("Left");
+		leftRadioButton.setText(bundle.getString("dlgDCLeft"));
 		leftRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		leftRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		leftRadioButton.addActionListener(new ActionListener() {
@@ -497,7 +511,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		// up position radio button
 		upRadioButton = new JRadioButton();
-		upRadioButton.setText("Up");
+		upRadioButton.setText(bundle.getString("dlgDCUp"));
 		upRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		upRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		upRadioButton.addActionListener(new ActionListener() {
@@ -517,7 +531,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		// down position radio button
 		downRadioButton = new JRadioButton();
-		downRadioButton.setText("Down");
+		downRadioButton.setText(bundle.getString("dlgDCDown"));
 		downRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		downRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		downRadioButton.addActionListener(new ActionListener() {
@@ -553,6 +567,12 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		labelRay2.setEnabled(false);
 		fieldForRay2.setEnabled(false);
 		okCenterByCoordsButton.setEnabled(false);
+
+		panelPointPosition.setEnabled(false);
+		rightRadioButton.setEnabled(false);
+		leftRadioButton.setEnabled(false);
+		upRadioButton.setEnabled(false);
+		downRadioButton.setEnabled(false);
 		
 		centerByVertexRadioButton.setSelected(true);
 		panelCenterByVertex.setEnabled(true);
@@ -566,7 +586,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(87, 318, 80, 25);

@@ -37,6 +37,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -117,6 +118,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private String[] selectedEdgesLabelList;
 	private String edgeID;
@@ -144,7 +146,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -165,7 +167,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Draw Face");
+		this.setTitle(bundle.getString("dlgDReTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -174,13 +176,13 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// panel method decision
 		panelMethodDecision = new JPanel();
 		panelMethodDecision.setLayout(null);
-		panelMethodDecision.setBorder(BorderFactory.createTitledBorder(null, "Method to create face", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelMethodDecision.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDRePanelMethod"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelMethodDecision.setBounds(5, 5, 232, 58);
 		getContentPane().add(panelMethodDecision);
 		
 		// warnings
 		warning4 = new JLabel();
-		warning4.setText("OBS.: The face is created using only straight lines.");
+		warning4.setText(bundle.getString("dlgDReMsg4"));
 		warning4.setFont(new Font("Arial", Font.ITALIC, 9));
 		panelMethodDecision.add(warning4);
 		warning4.setBounds(5, 33, 240, 25);
@@ -190,13 +192,13 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// panel by edges
 		panelByEdges = new JPanel();
 		panelByEdges.setLayout(null);
-		panelByEdges.setBorder(BorderFactory.createTitledBorder(null, "Create by Edges", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelByEdges.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDRePanelEdges"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelByEdges.setBounds(5, 65, 132, 145);
 		getContentPane().add(panelByEdges);
 
 		// label
 		labelEdgeID = new JLabel();
-		labelEdgeID.setText("Edge ID");
+		labelEdgeID.setText(bundle.getString("dlgEdgeID"));
 		labelEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelByEdges.add(labelEdgeID);
 		labelEdgeID.setBounds(10, 15, 65, 25);
@@ -211,7 +213,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// add edge button
 		addEdgeButton = new JButton();
 		
-		addEdgeButton.setText("+ Edge");
+		addEdgeButton.setText(bundle.getString("dlgDReAddEdge"));
 		addEdgeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelByEdges.add(addEdgeButton);
 		addEdgeButton.setBounds(28, 50, 80, 25);
@@ -255,7 +257,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		
 		// clear button
 		clearEdgeButton = new JButton();
-		clearEdgeButton.setText("Clear");
+		clearEdgeButton.setText(bundle.getString("dlgDReClear"));
 		clearEdgeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelByEdges.add(clearEdgeButton);
 		clearEdgeButton.setBounds(28, 80, 80, 25);
@@ -274,7 +276,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// finish button
 		finishFaceEdgeButton = new JButton();
 
-		finishFaceEdgeButton.setText("Finish!");
+		finishFaceEdgeButton.setText(bundle.getString("dlgDReFinish"));
 		finishFaceEdgeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelByEdges.add(finishFaceEdgeButton);
 		finishFaceEdgeButton.setBounds(28, 110, 80, 25);
@@ -295,7 +297,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// selected edges panel
 		panelSelectedEdges = new JPanel();
 		panelSelectedEdges.setLayout(new GridLayout());
-		panelSelectedEdges.setBorder(BorderFactory.createTitledBorder(null, "Selected Edges", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSelectedEdges.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDRePanelSelectedEdges"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelSelectedEdges.setBounds(137, 65, 100, 145);
 		getContentPane().add(panelSelectedEdges);
 		
@@ -308,7 +310,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			}	
 		} else {
 			selectedEdgesLabelList = new String[1];
-			selectedEdgesLabelList[0] = "null";
+			selectedEdgesLabelList[0] = bundle.getString("dlgNull");
 		}
 		
 		
@@ -327,13 +329,13 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// panel by vertices
 		panelByVertices = new JPanel();
 		panelByVertices.setLayout(null);
-		panelByVertices.setBorder(BorderFactory.createTitledBorder(null, "Create by Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelByVertices.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDRePanelVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelByVertices.setBounds(5, 210, 132, 145);
 		getContentPane().add(panelByVertices);
 
 		// label
 		labelVertexID = new JLabel();
-		labelVertexID.setText("Vertex ID");
+		labelVertexID.setText(bundle.getString("dlgVertexID"));
 		labelVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelByVertices.add(labelVertexID);
 		labelVertexID.setBounds(10, 15, 65, 25);
@@ -348,7 +350,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// add vertex button
 		addVertexButton = new JButton();
 		
-		addVertexButton.setText("+ Vertex");
+		addVertexButton.setText(bundle.getString("dlgDReAddVertex"));
 		addVertexButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelByVertices.add(addVertexButton);
 		addVertexButton.setBounds(28, 50, 80, 25);
@@ -391,7 +393,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		
 		// clear button
 		clearVertexButton = new JButton();
-		clearVertexButton.setText("Clear");
+		clearVertexButton.setText(bundle.getString("dlgDReClear"));
 		clearVertexButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelByVertices.add(clearVertexButton);
 		clearVertexButton.setBounds(28, 80, 80, 25);
@@ -410,7 +412,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// finish button
 		finishFaceVertexButton = new JButton();
 
-		finishFaceVertexButton.setText("Finish!");
+		finishFaceVertexButton.setText(bundle.getString("dlgDReFinish"));
 		finishFaceVertexButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelByVertices.add(finishFaceVertexButton);
 		finishFaceVertexButton.setBounds(28, 110, 80, 25);
@@ -430,7 +432,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		// selected vertices panel
 		panelSelectedVertices = new JPanel();
 		panelSelectedVertices.setLayout(new GridLayout());
-		panelSelectedVertices.setBorder(BorderFactory.createTitledBorder(null, "Selected Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSelectedVertices.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDRePanelSelectedVertices"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelSelectedVertices.setBounds(137, 210, 100, 145);
 		getContentPane().add(panelSelectedVertices);
 		
@@ -443,7 +445,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			}	
 		} else {
 			selectedVerticesLabelList = new String[1];
-			selectedVerticesLabelList[0] = "null";
+			selectedVerticesLabelList[0] = bundle.getString("dlgNull");
 		}
 		
 		
@@ -461,7 +463,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		
 		// face by edges radio button
 		faceByEdgesRadioButton = new JRadioButton();
-		faceByEdgesRadioButton.setText("By edges");
+		faceByEdgesRadioButton.setText(bundle.getString("dlgDReByEdges"));
 		faceByEdgesRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		faceByEdgesRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		faceByEdgesRadioButton.addActionListener(new ActionListener() {
@@ -497,7 +499,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		
 		// face by vertices radio button
 		faceByVerticesRadioButton = new JRadioButton();
-		faceByVerticesRadioButton.setText("By vertices");
+		faceByVerticesRadioButton.setText(bundle.getString("dlgDReByVertices"));
 		faceByVerticesRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		faceByVerticesRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		faceByVerticesRadioButton.addActionListener(new ActionListener() {
@@ -558,7 +560,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(80, 360, 80, 25);
@@ -572,19 +574,19 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		
 		// warnings
 		warning1 = new JLabel();
-		warning1.setText("ATTENTION: If you use the method 'Create by Vertices'");
+		warning1.setText(bundle.getString("dlgDReMsg1"));
 		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning1);
 		warning1.setBounds(5, 385, 240, 25);
 		
 		warning2 = new JLabel();
-		warning2.setText("be sure that the vertices are selected in the correct");
+		warning2.setText(bundle.getString("dlgDReMsg2"));
 		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning2);
 		warning2.setBounds(5, 395, 240, 25);
 		
 		warning3 = new JLabel();
-		warning3.setText("order (clockwise or counter-clockwise).");
+		warning3.setText(bundle.getString("dlgDReMsg3"));
 		warning3.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning3);
 		warning3.setBounds(5, 405, 240, 25);

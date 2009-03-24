@@ -35,6 +35,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -101,7 +102,8 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-	// private GeoJOGLViewState state;
+//	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
@@ -111,8 +113,6 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	private int plane = 3; // (1)XY / (2)XZ / (3)YZ
 	private double position;
 	private Face face;
-
-// *****************************************************************************************************************************************
 
 	/**
 	 * The Constructor method for this class.
@@ -126,11 +126,9 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
-
-// *****************************************************************************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
@@ -146,13 +144,11 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Mirror Objects");
+		this.setTitle(bundle.getString("dlgMOTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
-
-// *****************************************************************************************************************************************
 
 		// initializing all the variables
 		labelPosition = new JLabel();
@@ -170,11 +166,9 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		edgesList = controller.getSelectedEdgesList();
 		facesList = controller.getSelectedFacesList();
 
-// *****************************************************************************************************************************************
-
 		// panel plane
 		panelPlane.setLayout(null);
-		panelPlane.setBorder(BorderFactory.createTitledBorder(null, "Plane of the mirror", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelPlane.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMOPanelPlane"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelPlane.setBounds(5, 5, 230, 50);
 		getContentPane().add(panelPlane);
 
@@ -188,7 +182,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 				if (radioButtonXY.isSelected()) {
 					radioButtonXZ.setSelected(false);
 					radioButtonYZ.setSelected(false);
-					labelPosition.setText("Position of the mirror at axis Z =");
+					labelPosition.setText(bundle.getString("dlgMOPositionZ"));
 					labelPosition.repaint();
 					panelDetails.repaint();
 					plane = 1;
@@ -209,7 +203,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 				if (radioButtonXZ.isSelected()) {
 					radioButtonXY.setSelected(false);
 					radioButtonYZ.setSelected(false);
-					labelPosition.setText("Position of the mirror at axis Y =");
+					labelPosition.setText(bundle.getString("dlgMOPositionY"));
 					labelPosition.repaint();
 					panelDetails.repaint();
 					plane = 2;
@@ -230,7 +224,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 				if (radioButtonYZ.isSelected()) {
 					radioButtonXZ.setSelected(false);
 					radioButtonXY.setSelected(false);
-					labelPosition.setText("Position of the mirror at axis X =");
+					labelPosition.setText(bundle.getString("dlgMOPositionX"));
 					labelPosition.repaint();
 					panelDetails.repaint();
 					plane = 3;
@@ -241,16 +235,14 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		panelPlane.add(radioButtonYZ);
 		radioButtonYZ.setBounds(160, 20, 60, 20);
 
-// *****************************************************************************************************************************************
-
 		// panel details
 		panelDetails.setLayout(null);
-		panelDetails.setBorder(BorderFactory.createTitledBorder(null, "Details", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDetails.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMOPanelDetails"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDetails.setBounds(5, 60, 230, 80);
 		getContentPane().add(panelDetails);
 
 		// label position
-		labelPosition.setText("Position of the mirror at axis X =");
+		labelPosition.setText(bundle.getString("dlgMOPositionX"));
 		labelPosition.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(labelPosition);
 		labelPosition.setBounds(10, 15, 160, 25);
@@ -262,12 +254,10 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 		fieldPosition.setBounds(175, 15, 30, 25);
 
 		// check box delete
-		checkBoxDelete.setText("Delete the original objects.");
+		checkBoxDelete.setText(bundle.getString("dlgMODelete"));
 		checkBoxDelete.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(checkBoxDelete);
 		checkBoxDelete.setBounds(10, 50, 180, 25);
-
-// *****************************************************************************************************************************************
 
 		// button ok
 		buttonOk = new JButton();
@@ -308,7 +298,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 
 		// close button
 		buttonCancel = new JButton();
-		buttonCancel.setText("Cancel");
+		buttonCancel.setText(bundle.getString("dlgCancel"));
 		buttonCancel.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(buttonCancel);
 		buttonCancel.setBounds(140, 150, 80, 25);
@@ -318,8 +308,6 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-
-// *****************************************************************************************************************************************
 
 		// initial selection
 		radioButtonXY.setSelected(false);

@@ -32,6 +32,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -53,7 +54,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A dialog to input a point. <br>
+ * A dialog to input a point.
  * @author Vilela, Carlos Henrique Belém
  * @since 21 out 2008
  */
@@ -83,6 +84,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private IPoint3d coords;
 
@@ -98,7 +100,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -116,7 +118,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(new Dimension(120, 220));
 
 		this.setResizable(false);
-		this.setTitle("Draw Vertex");
+		this.setTitle(bundle.getString("dlgDVTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -125,7 +127,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Vertex Coordinates", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDMPanelVCoords"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 128, 180);
 		getContentPane().add(panel);
 		
@@ -219,7 +221,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(closeButton);
 		closeButton.setBounds(25, 145, 80, 25);

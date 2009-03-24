@@ -32,6 +32,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -89,6 +90,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	/**
 	 * The Constructor method for this class.
@@ -100,8 +102,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 //		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
-		// intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -122,7 +123,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Edge Info");
+		this.setTitle(bundle.getString("dlgEITitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -131,13 +132,13 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		// initial and final vertices panel
 		panelVertices = new JPanel();
 		panelVertices.setLayout(null);
-		panelVertices.setBorder(BorderFactory.createTitledBorder(null, "Initial/Final Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertices.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgEIPanelIFV"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertices.setBounds(5, 5, 130, 160);
 		getContentPane().add(panelVertices);
 
 		// enter vertex ID label
 		labelEnterID = new JLabel();
-		labelEnterID.setText("Edge ID");
+		labelEnterID.setText(bundle.getString("dlgEdgeID"));
 		labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(labelEnterID);
 		labelEnterID.setBounds(10, 15, 50, 25);
@@ -151,7 +152,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		
 		// get vertices button
 		getVerticesButton = new JButton();
-		getVerticesButton.setText("get vertices");
+		getVerticesButton.setText(bundle.getString("dlgEIGetV"));
 		getVerticesButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(getVerticesButton);
 		getVerticesButton.setBounds(5, 45, 120, 25);
@@ -170,13 +171,13 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				
 				if (edge == null) {
 					//JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);
-					labelVStart.setText("Initial Vertex ID : " + null);
-					labelVEnd.setText("Final Vertex ID : " + null);
+					labelVStart.setText(bundle.getString("dlgEIIniV") + bundle.getString("dlgNull"));
+					labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
 					labelVStart.repaint();
 					labelVEnd.repaint();
 				} else {
-					labelVStart.setText("Initial Vertex ID : " + edge.getVStart().getId());
-					labelVEnd.setText("Final Vertex ID : " + edge.getVEnd().getId());
+					labelVStart.setText(bundle.getString("dlgEIIniV") + edge.getVStart().getId());
+					labelVEnd.setText(bundle.getString("dlgEIFinV") + edge.getVEnd().getId());
 					labelVStart.repaint();
 					labelVEnd.repaint();
 				}
@@ -186,7 +187,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 		// vertex start label
 		labelVStart = new JLabel();
-		labelVStart.setText("Initial Vertex ID : " + null);
+		labelVStart.setText(bundle.getString("dlgEIIniV") + bundle.getString("dlgNull"));
 		labelVStart.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(labelVStart);
 		labelVStart.setBounds(15, 75, 125, 25);
@@ -194,7 +195,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 		// vertex end label
 		labelVEnd = new JLabel();
-		labelVEnd.setText("Final Vertex ID : " + null);
+		labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
 		labelVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(labelVEnd);
 		labelVEnd.setBounds(15, 100, 125, 25);
@@ -202,7 +203,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		
 		// swap vertices button
 		swapVerticesButton = new JButton();
-		swapVerticesButton.setText("swap vertices");
+		swapVerticesButton.setText(bundle.getString("dlgEISwap"));
 		swapVerticesButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(swapVerticesButton);
 		swapVerticesButton.setBounds(5, 130, 120, 25);
@@ -229,13 +230,13 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				
 				if (edge == null) {
 					//JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);
-					labelVStart.setText("Initial Vertex ID : " + null);
-					labelVEnd.setText("Final Vertex ID : " + null);
+					labelVStart.setText(bundle.getString("dlgEIIniV") + bundle.getString("dlgNull"));
+					labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
 					labelVStart.repaint();
 					labelVEnd.repaint();
 				} else {
-					labelVStart.setText("Initial Vertex ID : " + edge.getVStart().getId());
-					labelVEnd.setText("Final Vertex ID : " + edge.getVEnd().getId());
+					labelVStart.setText(bundle.getString("dlgEIIniV") + edge.getVStart().getId());
+					labelVEnd.setText(bundle.getString("dlgEIFinV") + edge.getVEnd().getId());
 					labelVStart.repaint();
 					labelVEnd.repaint();
 				}
@@ -245,13 +246,13 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		// edge ID panel
 		panelEdgeID = new JPanel();
 		panelEdgeID.setLayout(null);
-		panelEdgeID.setBorder(BorderFactory.createTitledBorder(null, "Edge ID", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelEdgeID.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgEdgeID"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelEdgeID.setBounds(140, 5, 130, 160);
 		getContentPane().add(panelEdgeID);
 
 		// enter vertex start ID label
 		labelEnterVStart = new JLabel();
-		labelEnterVStart.setText("1st Vertex ID");
+		labelEnterVStart.setText(bundle.getString("dlgEIFirstVID"));
 		labelEnterVStart.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdgeID.add(labelEnterVStart);
 		labelEnterVStart.setBounds(10, 15, 80, 25);
@@ -265,7 +266,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		
 		// enter vertex final ID label
 		labelEnterVEnd = new JLabel();
-		labelEnterVEnd.setText("2nd Vertex ID");
+		labelEnterVEnd.setText(bundle.getString("dlgEISecVID"));
 		labelEnterVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdgeID.add(labelEnterVEnd);
 		labelEnterVEnd.setBounds(10, 40, 80, 25);
@@ -279,7 +280,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 		// get edge ID button
 		getEdgeIDButton = new JButton();
-		getEdgeIDButton.setText("get edge ID");
+		getEdgeIDButton.setText(bundle.getString("dlgEIGetEID"));
 		getEdgeIDButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdgeID.add(getEdgeIDButton);
 		getEdgeIDButton.setBounds(5, 70, 120, 25);
@@ -324,7 +325,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 	
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(95, 170, 80, 25);

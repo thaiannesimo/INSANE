@@ -155,7 +155,125 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDEPanelV2", "Vertex 2"},
 
 		// Draw Circular Face Dialog (DrawFaceCirDialog)
+		{"dlgDCFTitle", "Draw Circular Face"},
+
+		// Draw Rectangular Face Dialog (DrawFaceRecDialog)
+		{"dlgDRFTitle", "Draw Rectangular Face"},
+		{"dlgDRFPanelV1", "Vertex 1 (center)"},
+		{"dlgDRFPanelV2", "Vertex 2 (border)"},
+		{"dlgDRFMsg", "ATTENTION: The vertices form the rectangle's diagonal."},
+				
+		// Draw Multiline Dialog
+		{"dlgDMTitle", "Draw Multiline"},
+		{"dlgDMPanelVCoords", "Vertex Coords"},
+		{"dlgDMAddV", "Add Vertex"},
+		{"dlgDMClosePoly", "Close Polygon"},
+		{"dlgDMMakeFace", "Make Face"},
+		{"dlgDMMsg", "There must be at least 3 edges to compose a face!"},
+
+		// Draw Quad Dialog
+		{"dlgDQCTitle", "Draw Quadratic Curve"},
+		{"dlgDQCContol", "Control"},
+		{"dlgDQCClosePoly", "Close Poly"},
 		
+		// Draw Rectangle Dialog
+		{"dlgDRTitle", "Draw Rectangle"},
+
+		// Draw Region Dialog
+		{"dlgDReTitle", "Draw Region"},
+		{"dlgDRePanelMethod", "Method to create face"},
+		{"dlgDReMsg4", "OBS.: The face is created using only straight lines."},
+		{"dlgDRePanelEdges", "Create by Edges"},
+		{"dlgDReAddEdge", "+ Edge"},
+		{"dlgDReClear", "Clear"},
+		{"dlgDReFinish", "Finish!"},
+		{"dlgDRePanelSelectedEdges", "Selected Edges"},
+		{"dlgDRePanelVertex", "Create by Vertices"},
+		{"dlgDReAddVertex", "+ Vertex"},
+		{"dlgDRePanelSelectedVertices", "Selected Vertices"},
+		{"dlgDReByEdges", "Create by edges"},
+		{"dlgDReByVertices", "Create by vertices"},
+		{"dlgDReMsg1", "ATTENTION: If you use the method 'Create by Vertices'"},
+		{"dlgDReMsg2", "be sure that the vertices are selected in the correct"},
+		{"dlgDReMsg3", "order (clockwise or counter-clockwise)."},
+		
+		// Draw Vertex Dialog
+		{"dlgDVTitle", "Draw Vertex"},
+
+		// Edge Info Dialog
+		{"dlgEITitle", "Edge Info"},
+		{"dlgEIPanelIFV", "Initial/Final Vertices"},
+		{"dlgEIGetV", "get vertices"},
+		{"dlgEIIniV", "Initial Vertex ID: "},
+		{"dlgEIFinV", "Final Vertex ID: "},
+		{"dlgEISwap", "swap vertices"},
+		{"dlgEIFirstVID", "1st Vertex ID"},
+		{"dlgEISecVID", "2nd Vertex ID"},
+		{"dlgEIGetEID", "get edge ID"},
+		
+		// Face Info Dialog
+		{"dlgFITitle", "Face Info"},
+		{"dlgFIFace", "Face"},
+		{"dlgFIGetInfo", "Get Info"},
+		{"dlgFIVertices", "Vertices"},
+		{"dlgFIEdges", "Edges"},
+		
+		// Make Circular Hole Dialog
+		{"dlgMCHTitle", "Draw Circular Hole"},
+		{"dlgMCHFaceSelection", "Face Selection"},
+		{"dlgMCHMsg", "You must select an existing face!"},
+		
+		// Make Polygonal Hole Dialog
+		{"dlgMPHTitle", "Make Polygonal Hole"},
+		{"dlgMPHOFace", "Original Face"},
+		{"dlgMPHPolyVCoords", "Polygon Vertex Coordinates"},
+		{"dlgMPHMakeHole", "Make Hole"},
+		{"dlgMPHMsg", "There must be at least 3 edges to make the hole!"},
+		
+		// Make Rectangular Hole Dialog
+		{"dlgMRHTitle", "Draw Rectangular Hole"},
+		
+		// Mirror Object Dialog
+		{"dlgMOTitle", "Mirror Objects"},
+		{"dlgMOPanelPlane", "Plane of the mirror"},
+		{"dlgMOPositionZ", "Position of the mirror at axis Z ="},
+		{"dlgMOPositionY", "Position of the mirror at axis Y ="},
+		{"dlgMOPositionX", "Position of the mirror at axis X ="},
+		{"dlgMOPanelDetails", "Details"},
+		{"dlgMODelete", "Delete the original objects."},
+		
+		// Move Edge Dialog
+		{"dlgMETitle", "Move Edges"},
+		{"dlgMEMove", "Move"},
+		
+		// Move Object Dialog
+		{"dlgMoObTitle", "Move Objects"},
+		{"dlgMoObPanelV", "Vertices to Move"},
+		{"dlgMoObPanelE", "Edges to Move"},
+		{"dlgMoObPanelF", "Faces to Move"},
+		
+		// Move Vertex Dialog
+		{"dlgMVTitle", "Move Vertices"},
+		
+		// Object Info Dialog
+		{"dlgOITitle", "Objects Info"},
+		{"dlgOINumberV", "Number of Vertices: "},
+		{"dlgOINumberE", "Number of Edges: "},
+		{"dlgOINumberF", "Number of Faces: "},
+		{"dlgVITitle", "Vertex Info"},
+		{"dlgEITitle", "Edge Info"},
+		{"dlgFITitle", "Face Info"},
+		{"dlgOIRefreshPanel", "Refresh Panel"},
+		{"dlgOIRenumber", "Renumber Objects"},
+		
+
+
+
+
+
+
+
+
 
 
 

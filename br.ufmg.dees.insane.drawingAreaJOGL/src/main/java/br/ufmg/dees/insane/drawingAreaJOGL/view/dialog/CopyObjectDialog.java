@@ -286,7 +286,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		panelVertices.add(selectedVerticesScrollPane);
 		
 		// vertices select button
-		verticesSelectButton.setText(bundle.getString("dlgCOSelect"));
+		verticesSelectButton.setText(bundle.getString("dlgSelect"));
 		verticesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(verticesSelectButton);
 		verticesSelectButton.setBounds(13, 120, 80, 25);
@@ -336,7 +336,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		panelEdges.add(selectedEdgesScrollPane);
 		
 		// edges select button
-		edgesSelectButton.setText(bundle.getString("dlgCOSelect"));
+		edgesSelectButton.setText(bundle.getString("dlgSelect"));
 		edgesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(edgesSelectButton);
 		edgesSelectButton.setBounds(107, 120, 80, 25);
@@ -386,7 +386,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		panelFaces.add(selectedFacesScrollPane);
 		
 		// faces select button
-		facesSelectButton.setText(bundle.getString("dlgCOSelect"));
+		facesSelectButton.setText(bundle.getString("dlgSelect"));
 		facesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(facesSelectButton);
 		facesSelectButton.setBounds(202, 120, 80, 25);

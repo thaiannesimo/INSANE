@@ -154,6 +154,116 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDEPanelV1", "V\u00e9rtice 1"},
 		{"dlgDEPanelV2", "V\u00e9rtice 2"},
 
+		// Draw Circular Face Dialog (DrawFaceCirDialog)
+		{"dlgDCFTitle", "Desenhar Face Circular"},
+
+		// Draw Rectangular Face Dialog (DrawFaceRecDialog)
+		{"dlgDRFTitle", "Desenhar Face Retangular"},
+		{"dlgDRFPanelV1", "V\u00e9rtice 1 (centro)"},
+		{"dlgDRFPanelV2", "V\u00e9rtice 2 (borda)"},
+		{"dlgDRFMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal do ret\u00e2ngulo."},
+
+		// Draw Multiline Dialog
+		{"dlgDMTitle", "Desenhar Multilinha"},
+		{"dlgDMPanelVCoords", "Coordenadas do V\u00e9rtice"},
+		{"dlgDMAddV", "+ V\u00e9rtice"},
+		{"dlgDMClosePoly", "Fechar Polig."},
+		{"dlgDMMakeFace", "Formar Face"},
+		{"dlgDMMsg", "Devem existir ao menos 3 arestas para compor uma face!"},
+
+		// Draw Quad Dialog
+		{"dlgDQCTitle", "Desenhar Curva Qu\u00e1drica"},
+		{"dlgDQCContol", "Controle"},
+		{"dlgDQCClosePoly", "Fechar Polig."},
+
+		// Draw Rectangle Dialog
+		{"dlgDRTitle", "Desenhar Ret\u00e2ngulo"},
+
+		// Draw Region Dialog
+		{"dlgDReTitle", "Desenhar Regi\u00e3o"},
+		{"dlgDRePanelMethod", "M\u00e9todo de cria\u00e7\u00e3o da face"},
+		{"dlgDReMsg4", "OBS.: A face \u00e9 criada usando apenas arestas retas."},
+		{"dlgDRePanelEdges", "Criar por Arestas"},
+		{"dlgDReAddEdge", "+ Aresta"},
+		{"dlgDReClear", "Limpar"},
+		{"dlgDReFinish", "Terminar!"},
+		{"dlgDRePanelSelectedEdges", "Arestas Selecionadas"},
+		{"dlgDRePanelVertex", "Criar por V\u00e9rtices"},
+		{"dlgDReAddVertex", "+ V\u00e9rtice"},
+		{"dlgDRePanelSelectedVertices", "V\u00e9rtices Selecionados"},
+		{"dlgDReByEdges", "Criar por arestas"},
+		{"dlgDReByVertices", "Criar por v\u00e9rtices"},
+		{"dlgDReMsg1", "ATEN\u00c7\u00c3O: Ao usar o m\u00e9todo 'Criar por v\u00e9rtices',"},
+		{"dlgDReMsg2", "tenha certeza de que os v\u00e9rtices s\u00e3o selecionados na ordem"},
+		{"dlgDReMsg3", "correta (hor\u00e1ria ou anti-hor\u00e1ria)."},
+
+		// Draw Vertex Dialog
+		{"dlgDVTitle", "Desenhar V\u00e9rtice"},
+
+		// Edge Info Dialog
+		{"dlgEITitle", "Info de Arestas"},
+		{"dlgEIPanelIFV", "V\u00e9rtices Inicial/Final"},
+		{"dlgEIGetV", "obter v\u00e9rtices"},
+		{"dlgEIIniV", "ID do v\u00e9rtice inicial: "},
+		{"dlgEIFinV", "ID do v\u00e9rtice final: "},
+		{"dlgEISwap", "trocar v\u00e9rtices"},
+		{"dlgEIFirstVID", "ID do 1\u00b0 v\u00e9rtice"},
+		{"dlgEISecVID", "ID do 2\u00b0 v\u00e9rtice"},
+		{"dlgEIGetEID", "obter ID da aresta"},
+
+		// Face Info Dialog
+		{"dlgFITitle", "Info de Faces"},
+		{"dlgFIFace", "Face"},
+		{"dlgFIGetInfo", "Obter Info"},
+		{"dlgFIVertices", "V\u00e9rtices"},
+		{"dlgFIEdges", "Arestas"},
+
+		// Make Circular Hole Dialog
+		{"dlgMCHTitle", "Desenhar Furo Circular"},
+		{"dlgMCHFaceSelection", "Sele\u00e7\u00e3o da Face"},
+		{"dlgMCHMsg", "Voc\u00ea deve selecionar uma face existente!"},
+
+		// Make Polygonal Hole Dialog
+		{"dlgMPHTitle", "Desenhar Furo Poligonal"},
+		{"dlgMPHOFace", "Face Original"},
+		{"dlgMPHPolyVCoords", "Coordenadas do v\u00e9rtice do polig."},
+		{"dlgMPHMakeHole", "Formar furo"},
+		{"dlgMPHMsg", "Devem existir ao menos 3 arestas para formar o furo!"},
+
+		// Make Rectangular Hole Dialog
+		{"dlgMRHTitle", "Desenhar Furo Retangular"},
+
+		// Mirror Object Dialog
+		{"dlgMOTitle", "Espelhar Objetos"},
+		{"dlgMOPanelPlane", "Plano de espelhamento"},
+		{"dlgMOPositionZ", "Posi\u00e7\u00e3o do plano-espelho no eixo Z ="},
+		{"dlgMOPositionY", "Posi\u00e7\u00e3o do plano-espelho no eixo Y ="},
+		{"dlgMOPositionX", "Posi\u00e7\u00e3o do plano-espelho no eixo X ="},
+		{"dlgMOPanelDetails", "Detalhes"},
+		{"dlgMODelete", "Deletar os objetos originais."},
+
+		// Move Edge Dialog
+		{"dlgMETitle", "Mover Arestas"},
+		{"dlgMEMove", "Mover"},
+
+		// Move Object Dialog
+		{"dlgMoObTitle", "Mover Objetos"},
+		{"dlgMoObPanelV", "V\u00e9rtices a Mover"},
+		{"dlgMoObPanelE", "Arestas a Mover"},
+		{"dlgMoObPanelF", "Faces a Mover"},
+
+		// Move Vertex Dialog
+		{"dlgMVTitle", "Mover V\u00e9rtices"},
+
+		// Object Info Dialog
+		{"dlgOITitle", "Info de Objetos"},
+		{"dlgOINumberV", "N\u00famero de v\u00e9rtices: "},
+		{"dlgOINumberE", "N\u00famero de arestas: "},
+		{"dlgOINumberF", "N\u00famero de faces: "},
+		{"dlgOIRefreshPanel", "Atualizar Painel"},
+		{"dlgOIRenumber", "Renumerar Objetos"},
+
+
 
 
 

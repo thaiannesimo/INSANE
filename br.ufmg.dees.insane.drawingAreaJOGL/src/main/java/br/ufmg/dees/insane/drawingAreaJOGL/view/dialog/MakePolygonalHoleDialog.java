@@ -34,6 +34,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -97,6 +98,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private IPoint3d coords;
 	private IPoint3d coordsFirst;
@@ -118,7 +120,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -137,7 +139,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Make Polygonal Hole");
+		this.setTitle(bundle.getString("dlgMPHTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -146,13 +148,13 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		// panel select face
 		panelSelectFace = new JPanel();
 		panelSelectFace.setLayout(null);
-		panelSelectFace.setBorder(BorderFactory.createTitledBorder(null, "Original Face", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSelectFace.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMPHOFace"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelSelectFace.setBounds(5, 5, 120, 180);
 		getContentPane().add(panelSelectFace);
 
 		// label face ID
 		labelSelFaceID = new JLabel();
-		labelSelFaceID.setText("Face ID");
+		labelSelFaceID.setText(bundle.getString("dlgFaceID"));
 		labelSelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelSelectFace.add(labelSelFaceID);
 		labelSelFaceID.setBounds(10, 38, 65, 25);
@@ -167,7 +169,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Polygon Vertex Coordinates", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMPHPolyVCoords"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(130, 5, 148, 180);
 		getContentPane().add(panel);
 		
@@ -214,7 +216,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		// add vertex button
 		addVertexButton = new JButton();
 
-		addVertexButton.setText("Add Vertex");
+		addVertexButton.setText(bundle.getString("dlgDMAddV"));
 		addVertexButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(addVertexButton);
 		addVertexButton.setBounds(25, 115, 100, 25);
@@ -275,7 +277,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 
 		// close polygon button
 		closePolyButton = new JButton();
-		closePolyButton.setText("Close Poly");
+		closePolyButton.setText(bundle.getString("dlgDMClosePoly"));
 		closePolyButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(closePolyButton);
 		closePolyButton.setBounds(25, 145, 100, 25);
@@ -294,7 +296,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		
 		// make face button
 		makeFaceButton = new JButton();
-		makeFaceButton.setText("Make Hole");
+		makeFaceButton.setText(bundle.getString("dlgMPHMakeHole"));
 		makeFaceButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(makeFaceButton);
 		makeFaceButton.setBounds(85, 190, 100, 25);
@@ -312,7 +314,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 					addVertexButton.setEnabled(true);
 					makeFaceButton.setEnabled(false);
 				} else {
-					JOptionPane.showMessageDialog(intFrame, "You must select an existing face!", "Ooops...", 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMCHMsg"), "Ooops...", 2);
 				}
 				
 			}
@@ -321,7 +323,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		
 		// cancel button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(85, 220, 100, 25);
@@ -417,7 +419,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 			controller.deSelectAll();
 			heList.clear();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "There must be at least 3 edges to make the hole!", "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMPHMsg"), "Ooops...", 1);
 		}
 		
 	}

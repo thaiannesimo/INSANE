@@ -35,6 +35,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -96,6 +97,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	/**
 	 * The Constructor method for this class.
@@ -107,8 +109,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 //		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
-		// intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -129,7 +130,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Face Info");
+		this.setTitle(bundle.getString("dlgFITitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -138,13 +139,13 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		// main panel
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Face", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgFIFace"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 118, 145);
 		getContentPane().add(panel);
 
 		// label
 		labelFaceID = new JLabel();
-		labelFaceID.setText("Face ID");
+		labelFaceID.setText(bundle.getString("dlgFaceID"));
 		labelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelFaceID);
 		labelFaceID.setBounds(12, 15, 55, 25);
@@ -158,7 +159,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		
 		// get info button
 		getInfoButton = new JButton();
-		getInfoButton.setText("Get Info");
+		getInfoButton.setText(bundle.getString("dlgFIGetInfo"));
 		getInfoButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(getInfoButton);
 		getInfoButton.setBounds(10, 50, 98, 25);
@@ -200,7 +201,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		
 		// clear button
 		clearButton = new JButton();
-		clearButton.setText("Clear!");
+		clearButton.setText(bundle.getString("dlgDReClear"));
 		clearButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(clearButton);
 		clearButton.setBounds(10, 80, 98, 25);
@@ -223,7 +224,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(closeButton);
 		closeButton.setBounds(10, 110, 98, 25);
@@ -239,14 +240,14 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		// vertices panel
 		panelVertices = new JPanel();
 		panelVertices.setLayout(new GridLayout());
-		panelVertices.setBorder(BorderFactory.createTitledBorder(null, "Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertices.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgFIVertices"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertices.setBounds(123, 5, 100, 145);
 		getContentPane().add(panelVertices);
 		
 		// edges panel
 		panelEdges = new JPanel();
 		panelEdges.setLayout(new GridLayout());
-		panelEdges.setBorder(BorderFactory.createTitledBorder(null, "Edges", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelEdges.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgFIEdges"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelEdges.setBounds(223, 5, 100, 145);
 		getContentPane().add(panelEdges);
 		
@@ -282,7 +283,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		}	
 	} else {
 		verticesLabelList = new String[1];
-		verticesLabelList[0] = "null";
+		verticesLabelList[0] = bundle.getString("dlgNull");
 	}
 
 	vList = new JList(verticesLabelList);
@@ -299,7 +300,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		}	
 	} else {
 		edgesLabelList = new String[1];
-		edgesLabelList[0] = "null";
+		edgesLabelList[0] = bundle.getString("dlgNull");
 	}
 
 	eList = new JList(edgesLabelList);

@@ -34,6 +34,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -91,6 +92,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
+	private ResourceBundle bundle;
 
 	private IPoint3d coords;
 	private IPoint3d coordsFirst;
@@ -108,7 +110,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -127,7 +129,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Draw Multiline");
+		this.setTitle(bundle.getString("dlgDMTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -136,7 +138,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Vertex Coordinates", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDMPanelVCoords"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 148, 240);
 		getContentPane().add(panel);
 		
@@ -183,7 +185,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		// add vertex button
 		addVertexButton = new JButton();
 
-		addVertexButton.setText("Add Vertex");
+		addVertexButton.setText(bundle.getString("dlgDMAddV"));
 		addVertexButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(addVertexButton);
 		addVertexButton.setBounds(25, 115, 100, 25);
@@ -244,7 +246,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 
 		// close polygon button
 		closePolyButton = new JButton();
-		closePolyButton.setText("Close Poly");
+		closePolyButton.setText(bundle.getString("dlgDMClosePoly"));
 		closePolyButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(closePolyButton);
 		closePolyButton.setBounds(25, 145, 100, 25);
@@ -263,7 +265,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		
 		// make face button
 		makeFaceButton = new JButton();
-		makeFaceButton.setText("Make Face");
+		makeFaceButton.setText(bundle.getString("dlgDMMakeFace"));
 		makeFaceButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(makeFaceButton);
 		makeFaceButton.setBounds(25, 175, 100, 25);
@@ -281,7 +283,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		
 		// cancel button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(closeButton);
 		closeButton.setBounds(25, 205, 100, 25);
@@ -371,7 +373,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			
 			heList.clear();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "There must be at least 3 edges to compose a face!", "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDMMsg"), "Ooops...", 1);
 		}
 		
 	}

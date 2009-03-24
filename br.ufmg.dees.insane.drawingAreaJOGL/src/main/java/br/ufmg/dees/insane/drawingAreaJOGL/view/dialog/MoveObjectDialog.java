@@ -36,6 +36,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -157,6 +158,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	private String v1ID;
 	private IPoint3d v1Coords;
@@ -185,7 +187,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -206,7 +208,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Move Objects");
+		this.setTitle(bundle.getString("dlgMoObTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -259,7 +261,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		
 		// panel vertices to move
 		panelVertices.setLayout(new GridLayout());
-		panelVertices.setBorder(BorderFactory.createTitledBorder(null, "Vertices to Move", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertices.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMoObPanelV"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertices.setBounds(5, 5, 95, 110);
 		getContentPane().add(panelVertices);
 		
@@ -272,7 +274,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 			}	
 		} else {
 			selectedVerticesLabelList = new String[1];
-			selectedVerticesLabelList[0] = "null";
+			selectedVerticesLabelList[0] = bundle.getString("dlgNull");
 		}
 		selectedVerticesList = new JList(selectedVerticesLabelList);
 		selectedVerticesList.setBackground(new Color(0, 0, 0));
@@ -283,7 +285,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		panelVertices.add(selectedVerticesScrollPane);
 		
 		// vertices select button
-		verticesSelectButton.setText("Select");
+		verticesSelectButton.setText(bundle.getString("dlgSelect"));
 		verticesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(verticesSelectButton);
 		verticesSelectButton.setBounds(13, 120, 80, 25);
@@ -309,7 +311,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		
 		// panel edges to move
 		panelEdges.setLayout(new GridLayout());
-		panelEdges.setBorder(BorderFactory.createTitledBorder(null, "Edges to Move", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelEdges.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMoObPanelE"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelEdges.setBounds(100, 5, 95, 110);
 		getContentPane().add(panelEdges);
 		
@@ -322,7 +324,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 			}	
 		} else {
 			selectedEdgesLabelList = new String[1];
-			selectedEdgesLabelList[0] = "null";
+			selectedEdgesLabelList[0] = bundle.getString("dlgNull");
 		}
 		selectedEdgesList = new JList(selectedEdgesLabelList);
 		selectedEdgesList.setBackground(new Color(0, 0, 0));
@@ -333,7 +335,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		panelEdges.add(selectedEdgesScrollPane);
 		
 		// edges select button
-		edgesSelectButton.setText("Select");
+		edgesSelectButton.setText(bundle.getString("dlgSelect"));
 		edgesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(edgesSelectButton);
 		edgesSelectButton.setBounds(107, 120, 80, 25);
@@ -359,7 +361,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		
 		// panel vertices to move
 		panelFaces.setLayout(new GridLayout());
-		panelFaces.setBorder(BorderFactory.createTitledBorder(null, "Faces to Move", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelFaces.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMoObPanelF"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelFaces.setBounds(195, 5, 95, 110);
 		getContentPane().add(panelFaces);
 		
@@ -372,7 +374,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 			}	
 		} else {
 			selectedFacesLabelList = new String[1];
-			selectedFacesLabelList[0] = "null";
+			selectedFacesLabelList[0] = bundle.getString("dlgNull");
 		}
 		selectedFacesList = new JList(selectedFacesLabelList);
 		selectedFacesList.setBackground(new Color(0, 0, 0));
@@ -383,7 +385,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		panelFaces.add(selectedFacesScrollPane);
 		
 		// faces select button
-		facesSelectButton.setText("Select");
+		facesSelectButton.setText(bundle.getString("dlgSelect"));
 		facesSelectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(facesSelectButton);
 		facesSelectButton.setBounds(202, 120, 80, 25);
@@ -411,12 +413,12 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		
 		// panel vertex 1
 		panelVertex1.setLayout(null);
-		panelVertex1.setBorder(BorderFactory.createTitledBorder(null, "Base Point", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCOPanelBase"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex1.setBounds(5, 150, 143, 243);
 		getContentPane().add(panelVertex1);
 
 		// use existing vertex 1 radio button
-		existingV1RadioButton.setText("Use existing vertex");
+		existingV1RadioButton.setText(bundle.getString("dlgCOExistingVertex"));
 		existingV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingV1RadioButton.addActionListener(new ActionListener() {
@@ -444,7 +446,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		existingV1RadioButton.setBounds(5, 15, 130, 20);
 		
 		// label vertex 1 ID
-		labelV1ID.setText("Vertex ID");
+		labelV1ID.setText(bundle.getString("dlgVertexID"));
 		labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1ID);
 		labelV1ID.setBounds(10, 38, 65, 25);
@@ -456,7 +458,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		fieldV1ID.setBounds(80, 38, 50, 25);
 
 		// create new vertex 1 radio button
-		newV1RadioButton.setText("Use non-existing point");
+		newV1RadioButton.setText(bundle.getString("dlgCONonExistingVertex"));
 		newV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newV1RadioButton.addActionListener(new ActionListener() {
@@ -483,7 +485,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		newV1RadioButton.setBounds(5, 65, 130, 20);
 		
 		// label vertex 1 coordinate X
-		labelV1CoordX.setText("Coordinate X");
+		labelV1CoordX.setText(bundle.getString("dlgCoordX"));
 		labelV1CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordX);
 		labelV1CoordX.setBounds(10, 85, 65, 25);
@@ -495,7 +497,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		fieldV1CoordX.setBounds(80, 85, 50, 25);
 
 		// label vertex 1 coordinate Y
-		labelV1CoordY.setText("Coordinate Y");
+		labelV1CoordY.setText(bundle.getString("dlgCoordY"));
 		labelV1CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordY);
 		labelV1CoordY.setBounds(10, 110, 65, 25);
@@ -507,7 +509,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		fieldV1CoordY.setBounds(80, 110, 50, 25);
 
 		// label vertex 1 coordinate Z
-		labelV1CoordZ.setText("Coordinate Z");
+		labelV1CoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordZ);
 		labelV1CoordZ.setBounds(10, 135, 65, 25);
@@ -519,13 +521,13 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		fieldV1CoordZ.setBounds(80, 135, 50, 25);
 		
 		// create new vertex on base point's position?
-		createNewVertexBaseCheckBox.setText("Create new vertex");
+		createNewVertexBaseCheckBox.setText(bundle.getString("dlgCreateNew"));
 		createNewVertexBaseCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(createNewVertexBaseCheckBox);
 		createNewVertexBaseCheckBox.setBounds(10, 160, 120, 25);
 		
 		// get vertex 1 radio button
-		getV1RadioButton.setText("Get point from view");
+		getV1RadioButton.setText(bundle.getString("dlgCOGetPointFromView"));
 		getV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		getV1RadioButton.addActionListener(new ActionListener() {
@@ -553,7 +555,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		getV1RadioButton.setBounds(5, 185, 130, 20);
 
 		// get base point button
-		getBasePointButton.setText("Get Base Point");
+		getBasePointButton.setText(bundle.getString("dlgCOGetBasePoint"));
 		getBasePointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(getBasePointButton);
 		getBasePointButton.setBounds(10, 210, 123, 25);
@@ -565,12 +567,12 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		
 		// panel vertex 2
 		panelVertex2.setLayout(null);
-		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, "Final Point", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCOPanelFinal"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex2.setBounds(147, 150, 143, 243);
 		getContentPane().add(panelVertex2);
 
 		// use existing vertex 2 radio button
-		existingV2RadioButton.setText("Use existing vertex");
+		existingV2RadioButton.setText(bundle.getString("dlgCOExistingVertex"));
 		existingV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingV2RadioButton.addActionListener(new ActionListener() {
@@ -598,7 +600,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		existingV2RadioButton.setBounds(5, 15, 130, 20);
 		
 		// label vertex 2 ID
-		labelV2ID.setText("Vertex ID");
+		labelV2ID.setText(bundle.getString("dlgVertexID"));
 		labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2ID);
 		labelV2ID.setBounds(10, 38, 65, 25);
@@ -610,7 +612,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		fieldV2ID.setBounds(80, 38, 50, 25);
 
 		// create new vertex 2 radio button
-		newV2RadioButton.setText("Use non-existing point");
+		newV2RadioButton.setText(bundle.getString("dlgCONonExistingVertex"));
 		newV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newV2RadioButton.addActionListener(new ActionListener() {
@@ -637,7 +639,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		newV2RadioButton.setBounds(5, 65, 130, 20);
 		
 		// label vertex 2 coordinate X
-		labelV2CoordX.setText("Coordinate X");
+		labelV2CoordX.setText(bundle.getString("dlgCoordX"));
 		labelV2CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordX);
 		labelV2CoordX.setBounds(10, 85, 65, 25);
@@ -649,7 +651,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		fieldV2CoordX.setBounds(80, 85, 50, 25);
 
 		// label vertex 2 coordinate Y
-		labelV2CoordY.setText("Coordinate Y");
+		labelV2CoordY.setText(bundle.getString("dlgCoordY"));
 		labelV2CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordY);
 		labelV2CoordY.setBounds(10, 110, 65, 25);
@@ -661,7 +663,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.setBounds(80, 110, 50, 25);
 
 		// label vertex 2 coordinate Z
-		labelV2CoordZ.setText("Coordinate Z");
+		labelV2CoordZ.setText(bundle.getString("dlgCoordZ"));
 		labelV2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordZ);
 		labelV2CoordZ.setBounds(10, 135, 65, 25);
@@ -673,13 +675,13 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		fieldV2CoordZ.setBounds(80, 135, 50, 25);
 		
 		// create new vertex on final point's position?
-		createNewVertexFinalCheckBox.setText("Create new vertex");
+		createNewVertexFinalCheckBox.setText(bundle.getString("dlgCreateNew"));
 		createNewVertexFinalCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(createNewVertexFinalCheckBox);
 		createNewVertexFinalCheckBox.setBounds(10, 160, 120, 25);
 		
 		// get vertex 2 radio button
-		getV2RadioButton.setText("Get point from view");
+		getV2RadioButton.setText(bundle.getString("dlgCOGetPointFromView"));
 		getV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		getV2RadioButton.addActionListener(new ActionListener() {
@@ -707,7 +709,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 		getV2RadioButton.setBounds(5, 185, 130, 20);
 
 		// get final point button
-		getFinalPointButton.setText("Get Final Point");
+		getFinalPointButton.setText(bundle.getString("dlgCOGetFinalPoint"));
 		getFinalPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(getFinalPointButton);
 		getFinalPointButton.setBounds(10, 210, 123, 25);
@@ -818,7 +820,7 @@ public class MoveObjectDialog extends JDialog implements ActionListener {
 
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(182, 400, 80, 25);
