@@ -163,44 +163,44 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
 		
 		IMatrix b = new IMatrix(3, 12);
 		b.setElement(0, 0, j11 * h1xqsi + j12 * h1xeta);
-		b.setElement(0, 1, j11 * h2xqsi + j12 * h2xeta);
-		b.setElement(0, 2, j11 * h3xqsi + j12 * h3xeta);
+		b.setElement(0, 2, j11 * h2xqsi + j12 * h2xeta);
+		b.setElement(0, 1, j11 * h3xqsi + j12 * h3xeta);
 		b.setElement(0, 3, j11 * h4xqsi + j12 * h4xeta);
-		b.setElement(0, 4, j11 * h5xqsi + j12 * h5xeta);
-		b.setElement(0, 5, j11 * h6xqsi + j12 * h6xeta);
+		b.setElement(0, 5, j11 * h5xqsi + j12 * h5xeta);
+		b.setElement(0, 4, j11 * h6xqsi + j12 * h6xeta);
 		b.setElement(0, 6, j11 * h7xqsi + j12 * h7xeta);
-		b.setElement(0, 7, j11 * h8xqsi + j12 * h8xeta);
-		b.setElement(0, 8, j11 * h9xqsi + j12 * h9xeta);
+		b.setElement(0, 8, j11 * h8xqsi + j12 * h8xeta);
+		b.setElement(0, 7, j11 * h9xqsi + j12 * h9xeta);
 		b.setElement(0, 9, j11 * h10xqsi + j12 * h10xeta);
-		b.setElement(0, 10, j11 * h11xqsi + j12 * h11xeta);
-		b.setElement(0, 11, j11 * h12xqsi + j12 * h12xeta);
+		b.setElement(0, 11, j11 * h11xqsi + j12 * h11xeta);
+		b.setElement(0, 10, j11 * h12xqsi + j12 * h12xeta);
 		
 		b.setElement(1, 0, j21 * h1yqsi + j22 * h1yeta);
-		b.setElement(1, 1, j21 * h2yqsi + j22 * h2yeta);
-		b.setElement(1, 2, j21 * h3yqsi + j22 * h3yeta);
+		b.setElement(1, 2, j21 * h2yqsi + j22 * h2yeta);
+		b.setElement(1, 1, j21 * h3yqsi + j22 * h3yeta);
 		b.setElement(1, 3, j21 * h4yqsi + j22 * h4yeta);
-		b.setElement(1, 4, j21 * h5yqsi + j22 * h5yeta);
-		b.setElement(1, 5, j21 * h6yqsi + j22 * h6yeta);
+		b.setElement(1, 5, j21 * h5yqsi + j22 * h5yeta);
+		b.setElement(1, 4, j21 * h6yqsi + j22 * h6yeta);
 		b.setElement(1, 6, j21 * h7yqsi + j22 * h7yeta);
-		b.setElement(1, 7, j21 * h8yqsi + j22 * h8yeta);
-		b.setElement(1, 8, j21 * h9yqsi + j22 * h9yeta);
+		b.setElement(1, 8, j21 * h8yqsi + j22 * h8yeta);
+		b.setElement(1, 7, j21 * h9yqsi + j22 * h9yeta);
 		b.setElement(1, 9, j21 * h10yqsi + j22 * h10yeta);
-		b.setElement(1, 10, j21 * h11yqsi + j22 * h11yeta);
-		b.setElement(1, 11, j21 * h12yqsi + j22 * h12yeta);
+		b.setElement(1, 11, j21 * h11yqsi + j22 * h11yeta);
+		b.setElement(1, 10, j21 * h12yqsi + j22 * h12yeta);
 		
 		b.setElement(2, 0, j11 * h1yqsi + j12 * h1yeta + j21 * h1xqsi + j22 * h1xeta);
-		b.setElement(2, 1, j11 * h2yqsi + j12 * h2yeta + j21 * h2xqsi + j22 * h2xeta);
-		b.setElement(2, 2, j11 * h3yqsi + j12 * h3yeta + j21 * h3xqsi + j22 * h3xeta);
+		b.setElement(2, 2, j11 * h2yqsi + j12 * h2yeta + j21 * h2xqsi + j22 * h2xeta);
+		b.setElement(2, 1, j11 * h3yqsi + j12 * h3yeta + j21 * h3xqsi + j22 * h3xeta);
 		b.setElement(2, 3, j11 * h4yqsi + j12 * h4yeta + j21 * h4xqsi + j22 * h4xeta);
-		b.setElement(2, 4, j11 * h5yqsi + j12 * h5yeta + j21 * h5xqsi + j22 * h5xeta);
-		b.setElement(2, 5, j11 * h6yqsi + j12 * h6yeta + j21 * h6xqsi + j22 * h6xeta);
+		b.setElement(2, 5, j11 * h5yqsi + j12 * h5yeta + j21 * h5xqsi + j22 * h5xeta);
+		b.setElement(2, 4, j11 * h6yqsi + j12 * h6yeta + j21 * h6xqsi + j22 * h6xeta);
 		b.setElement(2, 6, j11 * h7yqsi + j12 * h7yeta + j21 * h7xqsi + j22 * h7xeta);
-		b.setElement(2, 7, j11 * h8yqsi + j12 * h8yeta + j21 * h8xqsi + j22 * h8xeta);
-		b.setElement(2, 8, j11 * h9yqsi + j12 * h9yeta + j21 * h9xqsi + j22 * h9xeta);
+		b.setElement(2, 8, j11 * h8yqsi + j12 * h8yeta + j21 * h8xqsi + j22 * h8xeta);
+		b.setElement(2, 7, j11 * h9yqsi + j12 * h9yeta + j21 * h9xqsi + j22 * h9xeta);
 		b.setElement(2, 9, j11 * h10yqsi + j12 * h10yeta + j21 * h10xqsi + j22 * h10xeta);
-		b.setElement(2, 10, j11 * h11yqsi + j12 * h11yeta + j21 * h11xqsi + j22 * h11xeta);
-		b.setElement(2, 11, j11 * h12yqsi + j12 * h12yeta + j21 * h12xqsi + j22 * h12xeta);
-		
+		b.setElement(2, 11, j11 * h11yqsi + j12 * h11yeta + j21 * h11xqsi + j22 * h11xeta);
+		b.setElement(2, 10, j11 * h12yqsi + j12 * h12yeta + j21 * h12xqsi + j22 * h12xeta);
+			
 		return b;
 	}
 	

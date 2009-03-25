@@ -130,37 +130,37 @@ public class DiscreteKirchhoffTriangularPlate extends KirchhoffPlate implements 
 		
 		IMatrix b = new IMatrix(3, 9);
 		b.setElement(0, 0, y31 * h1xqsi + y12 * h1xeta);
-		b.setElement(0, 1, y31 * h2xqsi + y12 * h2xeta);
-		b.setElement(0, 2, y31 * h3xqsi + y12 * h3xeta);
+		b.setElement(0, 2, y31 * h2xqsi + y12 * h2xeta);
+		b.setElement(0, 1, y31 * h3xqsi + y12 * h3xeta);
 		b.setElement(0, 3, y31 * h4xqsi + y12 * h4xeta);
-		b.setElement(0, 4, y31 * h5xqsi + y12 * h5xeta);
-		b.setElement(0, 5, y31 * h6xqsi + y12 * h6xeta);
+		b.setElement(0, 5, y31 * h5xqsi + y12 * h5xeta);
+		b.setElement(0, 4, y31 * h6xqsi + y12 * h6xeta);
 		b.setElement(0, 6, y31 * h7xqsi + y12 * h7xeta);
-		b.setElement(0, 7, y31 * h8xqsi + y12 * h8xeta);
-		b.setElement(0, 8, y31 * h9xqsi + y12 * h9xeta);
+		b.setElement(0, 8, y31 * h8xqsi + y12 * h8xeta);
+		b.setElement(0, 7, y31 * h9xqsi + y12 * h9xeta);
 		
 		b.setElement(1, 0, -x31 * h1yqsi - x12 * h1yeta);
-		b.setElement(1, 1, -x31 * h2yqsi - x12 * h2yeta);
-		b.setElement(1, 2, -x31 * h3yqsi - x12 * h3yeta);
+		b.setElement(1, 2, -x31 * h2yqsi - x12 * h2yeta);
+		b.setElement(1, 1, -x31 * h3yqsi - x12 * h3yeta);
 		b.setElement(1, 3, -x31 * h4yqsi - x12 * h4yeta);
-		b.setElement(1, 4, -x31 * h5yqsi - x12 * h5yeta);
-		b.setElement(1, 5, -x31 * h6yqsi - x12 * h6yeta);
+		b.setElement(1, 5, -x31 * h5yqsi - x12 * h5yeta);
+		b.setElement(1, 4, -x31 * h6yqsi - x12 * h6yeta);
 		b.setElement(1, 6, -x31 * h7yqsi - x12 * h7yeta);
-		b.setElement(1, 7, -x31 * h8yqsi - x12 * h8yeta);
-		b.setElement(1, 8, -x31 * h9yqsi - x12 * h9yeta);
+		b.setElement(1, 8, -x31 * h8yqsi - x12 * h8yeta);
+		b.setElement(1, 7, -x31 * h9yqsi - x12 * h9yeta);
 		
 		b.setElement(2, 0, -x31 * h1xqsi - x12 * h1xeta + y31 * h1yqsi + y12 * h1yeta);
-		b.setElement(2, 1, -x31 * h2xqsi - x12 * h2xeta + y31 * h2yqsi + y12 * h2yeta);
-		b.setElement(2, 2, -x31 * h3xqsi - x12 * h3xeta + y31 * h3yqsi + y12 * h3yeta);
+		b.setElement(2, 2, -x31 * h2xqsi - x12 * h2xeta + y31 * h2yqsi + y12 * h2yeta);
+		b.setElement(2, 1, -x31 * h3xqsi - x12 * h3xeta + y31 * h3yqsi + y12 * h3yeta);
 		b.setElement(2, 3, -x31 * h4xqsi - x12 * h4xeta + y31 * h4yqsi + y12 * h4yeta);
-		b.setElement(2, 4, -x31 * h5xqsi - x12 * h5xeta + y31 * h5yqsi + y12 * h5yeta);
-		b.setElement(2, 5, -x31 * h6xqsi - x12 * h6xeta + y31 * h6yqsi + y12 * h6yeta);
+		b.setElement(2, 5, -x31 * h5xqsi - x12 * h5xeta + y31 * h5yqsi + y12 * h5yeta);
+		b.setElement(2, 4, -x31 * h6xqsi - x12 * h6xeta + y31 * h6yqsi + y12 * h6yeta);
 		b.setElement(2, 6, -x31 * h7xqsi - x12 * h7xeta + y31 * h7yqsi + y12 * h7yeta);
-		b.setElement(2, 7, -x31 * h8xqsi - x12 * h8xeta + y31 * h8yqsi + y12 * h8yeta);
-		b.setElement(2, 8, -x31 * h9xqsi - x12 * h9xeta + y31 * h9yqsi + y12 * h9yeta);
+		b.setElement(2, 8, -x31 * h8xqsi - x12 * h8xeta + y31 * h8yqsi + y12 * h8yeta);
+		b.setElement(2, 7, -x31 * h9xqsi - x12 * h9xeta + y31 * h9yqsi + y12 * h9yeta);
 		
 		b.scale(1.0 / (x31 * y12 - x12 * y31));
-		
+
 		return b;
 	}
 	
