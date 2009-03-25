@@ -25,9 +25,11 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.controller;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
@@ -153,15 +155,27 @@ public class FacesComposer implements Composable {
 		ArrayList<Face> selectedFaces = new ArrayList<Face>();
 		ArrayList<Draw> selectedFacesDraw = new ArrayList<Draw>();
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		
+		HashMap<String, Color> matColor = new HashMap<String, Color>();
+		LinkedList<Face> fcs = this.modelFemMesh.getFacesList();
+		
 		for (int k = 0; k < this.facesDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
+			
+			if(!matColor.containsKey(fcs.get(k).getValue("Material"))){
+				matColor.put((String)fcs.get(k).getValue("Material"), this.getFaceColor(matColor.size()));
+			}
+			
+			
+			
 			// get the selected faces to be draw later
 			if (face.isSelected()) {
 				selectedFaces.add(faces.get(k));
 				selectedFacesDraw.add(face);
 			} else if (!face.isSelected()) {
 				// drawing the unselected faces
-				face.setFillColor(faceVisualizable.getColor());
+				//face.setFillColor(faceVisualizable.getColor());
+				face.setFillColor(matColor.get((String)fcs.get(k).getValue("Material")));
 
 				if (faceVisualizable.getFillType().equals("NONE")) {
 					face.setFillType((byte) 1);
@@ -276,8 +290,26 @@ public class FacesComposer implements Composable {
 		}
 	}
 
-	/** {@inheritDoc} */
+	public Color getFaceColor(int i){
+		ArrayList<Color> colors = new ArrayList<Color>();
+		colors.add(Color.red);
+		colors.add(Color.GREEN);
+		colors.add(Color.YELLOW);
+		colors.add(Color.ORANGE);
+		colors.add(Color.BLUE);
+		colors.add(Color.GRAY);
+		colors.add(Color.CYAN);
+		colors.add(Color.MAGENTA);
+		
+		Color color = Color.GRAY;
+		if(i<(colors.size()-1)){
+			color = colors.get(i);
+		}
+		
+		return color;
+	}
 	
+	/** {@inheritDoc} */
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
