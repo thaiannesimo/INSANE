@@ -360,6 +360,14 @@ public class NodalLoadsComposer implements Composable {
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.setScale(1);
+				
+				Color bgColor = this.view.getViewState().getBgcolor();
+				if(bgColor.getRed() == 0 && bgColor.getGreen() == 0 && bgColor.getBlue() == 0){
+					((NodalLoadDraw)draw).setLoadColor(Color.GREEN);
+				}else {
+					((NodalLoadDraw)draw).setLoadColor(new Color(0,0,150));
+				}
+				
 				draw.draw(g);
 			}
 		}
@@ -373,6 +381,14 @@ public class NodalLoadsComposer implements Composable {
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.setScale(1);
+				
+				Color bgColor = this.view.getViewState().getBgcolor();
+				if(bgColor.getRed() == 0 && bgColor.getGreen() == 0 && bgColor.getBlue() == 0){
+					((NodalLoadDraw)draw).setLoadColor(Color.GREEN);
+				}else {
+					((NodalLoadDraw)draw).setLoadColor(new Color(0,0,150));
+				}
+				
 				draw.draw(g);
 			}
 		}

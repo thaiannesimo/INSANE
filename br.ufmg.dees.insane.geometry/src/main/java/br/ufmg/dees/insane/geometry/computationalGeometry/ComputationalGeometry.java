@@ -527,6 +527,26 @@ public final class ComputationalGeometry {
 	}
 
 	/**
+	 * Test if a point is in a polygon.
+	 * @param xp x coordinates of polygon
+	 * @param yp y coordinates of polygon
+	 * @param x x coordinate of point
+	 * @param y y coordinate of point
+	 * @return true or false
+	 */
+	public boolean pointInPolygon(double[] xp, double[] yp, double x, double y) {
+		int i, j;
+		boolean c = false;
+		for (i = 0, j = xp.length - 2; i < xp.length - 1; j = i++) {
+
+			if ((((yp[i] <= y) && (y < yp[j])) || ((yp[j] <= y) && (y < yp[i]))) && (x < (xp[j] - xp[i]) * (y - yp[i]) / (yp[j] - yp[i]) + xp[i])) {
+				c = !c;
+			}
+		}
+		return c;
+	}
+	
+	/**
 	 * Returns a boolean according if the point is in or out of the polygon.
 	 * @param p The point to be analyzed
 	 * @param shape The polygon that may contain the poing

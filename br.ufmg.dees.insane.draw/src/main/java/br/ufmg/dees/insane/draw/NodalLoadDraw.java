@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public abstract class NodalLoadDraw extends Draw {
 
-	private Color loadColor = Color.GREEN;
+	private Color loadColor = Color.black;
 	private IPoint3d vo;
 	private double scale = 1.0;
 	private double labelAngle = 0;

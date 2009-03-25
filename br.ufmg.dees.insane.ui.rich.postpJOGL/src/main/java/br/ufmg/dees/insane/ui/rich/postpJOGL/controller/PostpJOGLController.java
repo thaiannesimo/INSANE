@@ -342,7 +342,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		// yMax += 0.000005;
 		// xMin -= 0.000005;
 		// xMax += 0.000005;
-		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
+//		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
 		return limits;
 	}
 
