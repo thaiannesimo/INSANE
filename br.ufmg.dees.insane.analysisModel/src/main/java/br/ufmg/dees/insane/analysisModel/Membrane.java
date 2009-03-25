@@ -1,0 +1,129 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.analysisModel;
+
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
+/**
+ * This class represents a membrane Analysis Model (a spacial plane stress).
+ * @author Pitangueira, R. L. and Penna, S. S.
+ * @since 23/03/2009
+ *
+ */
+public class Membrane extends PlaneStress {
+
+	private static final long serialVersionUID = 1L;
+	
+	/** {@inheritDoc}*/
+	@Override
+	public int getDominion() {
+		return 2;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getGeometricDominion() {
+		return 3;
+	}
+	
+	/** {@inheritDoc}*/
+	@Override
+	public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
+		int nNos = cn.getNumRow();
+		IMatrix r = this.getRotationMatrix(cn);
+		IMatrix localCoords = new IMatrix(nNos, 2);
+		for (int i = 0; i < nNos; i++) {
+			IVector gc = new IVector(3);
+			cn.getRow(i, gc);
+			IVector lc = new IVector(3);
+			lc.mul(r, gc);
+			localCoords.setElement(i, 0, lc.getElement(0));
+			localCoords.setElement(i, 1, lc.getElement(1));
+		}
+		return localCoords;
+	}
+
+	/**
+	 * Returns the rotation matrix for a frame in the space.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
+	 */
+	private IMatrix getRotationMatrix(IMatrix cN) {
+		int i = 0;
+		int j = 1;
+		int m = cN.getNumRow() - 1;
+		double xi = cN.getElement(i, 0);
+		double yi = cN.getElement(i, 1);
+		double zi = cN.getElement(i, 2);
+		double xj = cN.getElement(j, 0);
+		double yj = cN.getElement(j, 1);
+		double zj = cN.getElement(j, 2);
+		double xm = cN.getElement(m, 0);
+		double ym = cN.getElement(m, 1);
+		double zm = cN.getElement(m, 2);
+
+		// Calculates the direction cosines of the x local axis 
+		double xij = xj - xi;
+		double yij = yj - yi;
+		double zij = zj - zi;
+		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
+		double lxx = xij / lij;
+		double lxy = yij / lij;
+		double lxz = zij / lij;
+
+		// Calculates the direction cosines of the z local axis 
+		double xim = xm - xi;
+		double yim = ym - yi;
+		double zim = zm - zi;
+		double lzx = yij * zim - zij * yim;
+		double lzy = xim * zij - zim * xij;
+		double lzz = xij * yim - yij * xim;
+		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
+		lzx = lzx / dz;
+		lzy = lzy / dz;
+		lzz = lzz / dz;
+
+		// Calculates the direction cosines of the y local axis 
+		double lyx = lzy * lxz - lxy * lzz;
+		double lyy = lxx * lzz - lzx * lxz;
+		double lyz = lzx * lxy - lzy * lxx;
+
+		IMatrix l = new IMatrix(3, 3);
+		l.setZero();
+		l.setElement(0, 0, lxx);
+		l.setElement(0, 1, lxy);
+		l.setElement(0, 2, lxz);
+		l.setElement(1, 0, lyx);
+		l.setElement(1, 1, lyy);
+		l.setElement(1, 2, lyz);
+		l.setElement(2, 0, lzx);
+		l.setElement(2, 1, lzy);
+		l.setElement(2, 2, lzz);
+
+		return l;
+	} 
+}

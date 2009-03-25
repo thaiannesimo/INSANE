@@ -105,7 +105,7 @@ public abstract class Plane extends AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{
-		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
+		IMatrix jacobian = new IMatrix(2, 2);
 		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
@@ -114,12 +114,12 @@ public abstract class Plane extends AnalysisModel {
 
 	/** 
 	 * Returns the jacobian matrix.
-	 * @param dl The matrix of local derivates.
+	 * @param dl The matrix of local derivates
 	 * @param cN The matrix of nodal coordinates.
 	 * @return dl * cN The jacobian matrix.
 	 */
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
-		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
+		IMatrix jacobian = new IMatrix(2, 2);
 		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		return jacobian;

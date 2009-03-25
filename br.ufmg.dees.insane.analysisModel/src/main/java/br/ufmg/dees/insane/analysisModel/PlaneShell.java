@@ -43,13 +43,14 @@ public abstract class PlaneShell extends AnalysisModel {
 	 * @uml.property  name="planeAnalysisModel"
 	 * @uml.associationEnd  multiplicity="(1 1)"
 	 */
-	private AnalysisModel planeAnalysisModel = new PlaneStress();
+	private AnalysisModel planeAnalysisModel = new Membrane();
 	/**
 	 * @uml.property  name="plateAnalysisModel"
 	 * @uml.associationEnd  
 	 */
 	private AnalysisModel plateAnalysisModel = null;
 
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
@@ -119,7 +120,77 @@ public abstract class PlaneShell extends AnalysisModel {
 		}
 		return (transf);
 	}
-
+	
+	/** {@inheritDoc} */
+//	@Override
+//	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+//		int i = 0;
+//		int j = 1;
+//		int m = cN.getNumRow() - 1;
+//		double xi = cN.getElement(i, 0);
+//		double yi = cN.getElement(i, 1);
+//		double zi = cN.getElement(i, 2);
+//		double xj = cN.getElement(j, 0);
+//		double yj = cN.getElement(j, 1);
+//		double zj = cN.getElement(j, 2);
+//		double xm = cN.getElement(m, 0);
+//		double ym = cN.getElement(m, 1);
+//		double zm = cN.getElement(m, 2);
+//
+//		// Calculates the direction cosines of the x local axis 
+//		double xij = xj - xi;
+//		double yij = yj - yi;
+//		double zij = zj - zi;
+//		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
+//		double lxx = xij / lij;
+//		double lxy = yij / lij;
+//		double lxz = zij / lij;
+//
+//		// Calculates the direction cosines of the z local axis
+//		double xim = xm - xi;
+//		double yim = ym - yi;
+//		double zim = zm - zi;
+//		double lzx = yij * zim - zij * yim;
+//		double lzy = xim * zij - zim * xij;
+//		double lzz = xij * yim - yij * xim;
+//		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
+//		lzx = lzx / dz;
+//		lzy = lzy / dz;
+//		lzz = lzz / dz;
+//
+//		// Calculates the direction cosines of the y local axis
+//		double lyx = lzy * lxz - lxy * lzz;
+//		double lyy = lxx * lzz - lzx * lxz;
+//		double lyz = lzx * lxy - lzy * lxx;
+//
+//		IMatrix l = new IMatrix(5, 6);
+//		l.setZero();
+//		l.setElement(0, 0, lxx);
+//		l.setElement(0, 1, lxy);
+//		l.setElement(0, 2, lxz);
+//		l.setElement(1, 0, lyx);
+//		l.setElement(1, 1, lyy);
+//		l.setElement(1, 2, lyz);
+//		l.setElement(2, 0, lzx);
+//		l.setElement(2, 1, lzy);
+//		l.setElement(2, 2, lzz);
+//		l.setElement(3, 3, -lyx);
+//		l.setElement(3, 4, -lyy);
+//		l.setElement(3, 5, -lyz);
+//		l.setElement(4, 3, lxx);
+//		l.setElement(4, 4, lxy);
+//		l.setElement(4, 5, lxz);
+//
+//		int nNos = cN.getNumRow();
+//		IMatrix transf = new IMatrix(nNos * 5, nNos * 6);
+//		transf.setZero();
+//		// Inserting the l matrix at the node positions
+//		for (int k = 0; k < nNos; k++) {
+//			l.copySubMatrix(0, 0, 5, 6, 5 * k, 6 * k, transf);
+//		}
+//		return (transf);
+//	}
+	
 	/**
 	 * Gets the plane analysis model of this shell.
 	 * @return  The plane analysis model of this shell

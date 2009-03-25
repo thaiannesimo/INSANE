@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 public class Quadrilateral extends ParametricElement {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void addDegeneration(Degeneration dg) {
@@ -196,6 +196,6 @@ public class Quadrilateral extends ParametricElement {
 			return true;
 		}
 		return false;
-	} 
-	
+	}
+
 }

@@ -71,6 +71,9 @@ public abstract class Element implements java.io.Serializable {
 	/** The Shape of this Element. */
 	private Shape shape;
 
+	private Shape bendingShapeFunction;
+	private Shape membraneShapeFunction;
+	
 	/** The Problem drive of this Element. */
 	private ProblemDriver problemDriver;
 
@@ -173,6 +176,36 @@ public abstract class Element implements java.io.Serializable {
 		return shape;
 	}
 
+	/**
+	 * Return the bending shape of a shell element.
+	 * @return the shape function.
+	 */
+	public Shape getBendingShapeFunction() {
+		return bendingShapeFunction;
+	}
+
+	/**
+	 * Return the membrane shape of a shell element.
+	 * @return the shape function.
+	 */
+	public Shape getMenmbraneShapeFunction() {
+		return membraneShapeFunction;
+	}
+
+	/**
+	 * @param shape the shape function.
+	 */
+	public void setBendingShapeFunction(Shape shape) {
+		this.bendingShapeFunction = shape;		
+	}
+
+	/**
+	 * @param shape the shape function.
+	 */
+	public void setMenmbraneShapeFunction(Shape shape) {
+		this.membraneShapeFunction = shape;		
+	} 
+	
 	/**
 	 * Sets the Shape of this Element.
 	 * 
@@ -508,7 +541,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public IMatrix getLocalCartesianNodalCoordsMatrix() {
 		
-		return this.getCartesianNodalCoordsMatrix();
+		return this.getAnalysisModel().getLocalCartesianNodalCoordsMatrix(this.getGlobalCartesianNodalCoordsMatrix());
 	}
 
 	/**
@@ -517,8 +550,17 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal coordinates matrix.
 	 */
 	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
-		
-		return this.getCartesianNodalCoordsMatrix();
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getGeometricDominion());
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int position = 0;
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int i = 0; i < this.getAnalysisModel().getGeometricDominion(); i++) {
+				cN.setElement((position), i, node.getCoords()[i]);
+			}
+			position++;
+		}
+		return (cN);
 	}
 	
 	/**

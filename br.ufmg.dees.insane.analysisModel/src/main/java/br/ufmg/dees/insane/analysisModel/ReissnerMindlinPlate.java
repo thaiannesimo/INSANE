@@ -135,6 +135,12 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	public int getDominion() {
 		return 2; 
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getGeometricDominion() {
+		return 3;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -470,6 +476,84 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	public int getNumberOfDOF(int n) {
 		return 3 * n;
 	}
-		
 	
+	/** {@inheritDoc}*/
+	@Override
+	public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
+		int nNos = cn.getNumRow();
+		IMatrix r = this.getRotationMatrix(cn);
+		IMatrix localCoords = new IMatrix(nNos, 2);
+		for (int i = 0; i < nNos; i++) {
+			IVector gc = new IVector(3);
+			cn.getRow(i, gc);
+			IVector lc = new IVector(3);
+			lc.mul(r, gc);
+			localCoords.setElement(i, 0, lc.getElement(0));
+			localCoords.setElement(i, 1, lc.getElement(1));
+		}
+		return localCoords;
+	}
+
+	/**
+	 * Returns the rotation matrix for a frame in the space.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
+	 */
+	private IMatrix getRotationMatrix(IMatrix cN) {
+		int i = 0;
+		int j = 1;
+		int m = cN.getNumRow() - 1;
+		double xi = cN.getElement(i, 0);
+		double yi = cN.getElement(i, 1);
+		double zi = cN.getElement(i, 2);
+		double xj = cN.getElement(j, 0);
+		double yj = cN.getElement(j, 1);
+		double zj = cN.getElement(j, 2);
+		double xm = cN.getElement(m, 0);
+		double ym = cN.getElement(m, 1);
+		double zm = cN.getElement(m, 2);
+
+		// Calculates the direction cosines of the x local axis 
+		double xij = xj - xi;
+		double yij = yj - yi;
+		double zij = zj - zi;
+		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
+		double lxx = xij / lij;
+		double lxy = yij / lij;
+		double lxz = zij / lij;
+
+		// Calculates the direction cosines of the z local axis 
+		double xim = xm - xi;
+		double yim = ym - yi;
+		double zim = zm - zi;
+		double lzx = yij * zim - zij * yim;
+		double lzy = xim * zij - zim * xij;
+		double lzz = xij * yim - yij * xim;
+		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
+		lzx = lzx / dz;
+		lzy = lzy / dz;
+		lzz = lzz / dz;
+
+		// Calculates the direction cosines of the y local axis 
+		double lyx = lzy * lxz - lxy * lzz;
+		double lyy = lxx * lzz - lzx * lxz;
+		double lyz = lzx * lxy - lzy * lxx;
+
+		IMatrix l = new IMatrix(3, 3);
+		l.setZero();
+		l.setElement(0, 0, lxx);
+		l.setElement(0, 1, lxy);
+		l.setElement(0, 2, lxz);
+		l.setElement(1, 0, lyx);
+		l.setElement(1, 1, lyy);
+		l.setElement(1, 2, lyz);
+		l.setElement(2, 0, lzx);
+		l.setElement(2, 1, lzy);
+		l.setElement(2, 2, lzz);
+
+		return l;
+	} 
+	
+	
+		
 }

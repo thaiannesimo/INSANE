@@ -201,6 +201,14 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The Dominion of this Analysis Model.
 	 */
 	public abstract int getDominion();
+	
+	/** 
+	 * Returns the geometric Domain of this Analysis Model.
+	 * @return The Dominion of this Analysis Model.
+	 */
+	public int getGeometricDominion() {
+		return this.getDominion();
+	}
 
 	/** 
 	 * Returns the integration factor according to analysis model type.
@@ -772,6 +780,15 @@ public abstract class AnalysisModel implements Serializable {
 	 */
 	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Returns the local cartesian nodal coordinates matrix.
+	 * @param cn The globla cartesian nodal coordinates matrix
+	 * @return The local cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
+		return cn;
 	}
 	
 	
