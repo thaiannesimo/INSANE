@@ -33,6 +33,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -98,6 +99,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	// private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
@@ -125,7 +127,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL)
 		// this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -145,7 +147,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Scale Objects");
+		this.setTitle(bundle.getString("dlgSOTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -183,12 +185,12 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 		// panel scale factor
 		panelScaleFactor.setLayout(null);
-		panelScaleFactor.setBorder(BorderFactory.createTitledBorder(null, "Scale factor", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelScaleFactor.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSOScaleFactor"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelScaleFactor.setBounds(5, 5, 230, 80);
 		getContentPane().add(panelScaleFactor);
 		
 		// check box uniform scale
-		checkBoxUniformScale.setText("Uniform scale");
+		checkBoxUniformScale.setText(bundle.getString("dlgSOUniform"));
 		checkBoxUniformScale.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelScaleFactor.add(checkBoxUniformScale);
 		checkBoxUniformScale.setBounds(10, 15, 180, 25);
@@ -260,7 +262,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 		// panel base point
 		panelBasePoint.setLayout(null);
-		panelBasePoint.setBorder(BorderFactory.createTitledBorder(null, "Base point", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelBasePoint.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCOPanelBase"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelBasePoint.setBounds(5, 90, 230, 50);
 		getContentPane().add(panelBasePoint);
 
@@ -344,7 +346,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 		// close button
 		buttonCancel = new JButton();
-		buttonCancel.setText("Cancel");
+		buttonCancel.setText(bundle.getString("dlgCancel"));
 		buttonCancel.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(buttonCancel);
 		buttonCancel.setBounds(140, 150, 80, 25);

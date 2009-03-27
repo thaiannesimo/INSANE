@@ -255,7 +255,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Move Vertex Dialog
 		{"dlgMVTitle", "Mover Vértices"},
 
-		// Object Info Dialog
+		// Objects Info Dialog
 		{"dlgOITitle", "Info de Objetos"},
 		{"dlgOINumberV", "Número de vértices: "},
 		{"dlgOINumberE", "Número de arestas: "},
@@ -263,7 +263,36 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgOIRefreshPanel", "Atualizar Painel"},
 		{"dlgOIRenumber", "Renumerar Objetos"},
 
+		// Offset Object Dialog
+		{"dlgOfOTitle", "Copiar Objetos em 3D"},
+		{"dlgOfOPanelAxis", "Eixo"},
+		{"dlgOfONumberOfCopies", "Número de cópias:"},
+		{"dlgOfODistance", "Distância (+/-):"},
 
+		// Remove Objects Dialog
+		{"dlgROTitle", "Remover Objetos"},
+		{"dlgROVertex", "Vértice"},
+		{"dlgRORemove", "Remover"},
+		{"dlgROEdge", "Aresta"},
+		{"dlgROFace", "Face"},
+		{"dlgRORemoveAll", "Remover todos os objetos"},
+
+		// Rotate Object Dialog
+		{"dlgRotOTitle", "Rotacionar Objetos"},
+		{"dlgRotORotAxis", "Eixo de Rotação"},
+		{"dlgRotOAxisPosition", "Posição do Eixo"},
+		{"dlgRotORotAngle", "Ângulo de rotação =                  °."},
+		{"dlgRotOMakeCopies", "Fazer cópias"},
+
+		// Scale Objects Dialog
+		{"dlgSOTitle", "Escalar Objetos"},
+		{"dlgSOScaleFactor", "Fator de Escala"},
+		{"dlgSOUniform", "Escala uniforme"},
+
+		// Vertex Info Dialog
+		{"dlgVITitle", "Info de Vértices"},
+		{"dlgVIGetCoords", "obter coordenadas"},
+		{"dlgVIGetVID", "obter ID do vértice"},
 
 
 

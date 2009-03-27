@@ -35,6 +35,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -101,6 +102,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	// private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
@@ -126,7 +128,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		JOptionPane.showMessageDialog(intFrame, "This command works only for points and individual straight lines.\n\n(this will be fixed soon)", "Sorry!", 2);
 		initComponents();
 	}
@@ -147,7 +149,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Mirror Objects");
+		this.setTitle(bundle.getString("dlgOfOTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -176,7 +178,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		// panel axis
 		panelAxis.setLayout(null);
-		panelAxis.setBorder(BorderFactory.createTitledBorder(null, "Axis", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelAxis.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgOfOAxis"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelAxis.setBounds(5, 5, 230, 50);
 		getContentPane().add(panelAxis);
 
@@ -238,12 +240,12 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		// panel details
 		panelDetails.setLayout(null);
-		panelDetails.setBorder(BorderFactory.createTitledBorder(null, "Details", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDetails.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMOPanelDetails"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDetails.setBounds(5, 60, 230, 80);
 		getContentPane().add(panelDetails);
 
 		// label number of copies
-		labelNumber.setText("Number of copies");
+		labelNumber.setText(bundle.getString("dlgOfONumberOfCopies"));
 		labelNumber.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(labelNumber);
 		labelNumber.setBounds(30, 15, 220, 25);
@@ -255,7 +257,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		fieldNumber.setBounds(115, 15, 40, 25);
 		
 		// label number of copies
-		labelDistance.setText("Distance (+/-)");
+		labelDistance.setText(bundle.getString("dlgOfODistance"));
 		labelDistance.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(labelDistance);
 		labelDistance.setBounds(30, 45, 220, 25);
@@ -303,7 +305,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		// close button
 		buttonCancel = new JButton();
-		buttonCancel.setText("Cancel");
+		buttonCancel.setText(bundle.getString("dlgCancel"));
 		buttonCancel.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(buttonCancel);
 		buttonCancel.setBounds(140, 150, 80, 25);

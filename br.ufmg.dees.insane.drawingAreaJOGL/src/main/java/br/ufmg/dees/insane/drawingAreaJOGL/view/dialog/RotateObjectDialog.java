@@ -35,6 +35,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -107,6 +108,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	// private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
@@ -132,8 +134,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -153,7 +154,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Rotate Objects");
+		this.setTitle(bundle.getString("dlgRotOTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -186,7 +187,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 		// panel rotate axis
 		panelRotateAxis.setLayout(null);
-		panelRotateAxis.setBorder(BorderFactory.createTitledBorder(null, "Rotate Axis", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelRotateAxis.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgRotORotAxis"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelRotateAxis.setBounds(5, 5, 230, 50);
 		getContentPane().add(panelRotateAxis);
 
@@ -263,7 +264,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 		// panel axis position
 		panelAxisPosition.setLayout(null);
-		panelAxisPosition.setBorder(BorderFactory.createTitledBorder(null, "Axis Position", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelAxisPosition.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgRotOAxisPosition"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelAxisPosition.setBounds(5, 60, 230, 50);
 		getContentPane().add(panelAxisPosition);
 
@@ -295,12 +296,12 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 		// panel details
 		panelDetails.setLayout(null);
-		panelDetails.setBorder(BorderFactory.createTitledBorder(null, "Details", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDetails.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgMOPanelDetails"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDetails.setBounds(5, 110, 230, 80);
 		getContentPane().add(panelDetails);
 
 		// label rotation angle
-		labelRotationAngle.setText("Rotation angle =                  degrees.");
+		labelRotationAngle.setText(bundle.getString("dlgRotORotAngle"));
 		labelRotationAngle.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(labelRotationAngle);
 		labelRotationAngle.setBounds(30, 15, 220, 25);
@@ -312,7 +313,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		fieldRotationAngle.setBounds(115, 15, 40, 25);
 
 		// check box copy
-		checkBoxCopy.setText("Make copies");
+		checkBoxCopy.setText(bundle.getString("dlgRotOMakeCopies"));
 		checkBoxCopy.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(checkBoxCopy);
 		checkBoxCopy.setBounds(10, 45, 180, 25);
@@ -361,7 +362,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 		// close button
 		buttonCancel = new JButton();
-		buttonCancel.setText("Cancel");
+		buttonCancel.setText(bundle.getString("dlgCancel"));
 		buttonCancel.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(buttonCancel);
 		buttonCancel.setBounds(140, 200, 80, 25);

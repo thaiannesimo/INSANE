@@ -32,6 +32,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -88,6 +89,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	/**
 	 * The Constructor method for this class.
@@ -98,9 +100,8 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
-		// intFrame.getOwner().getLocale());
+		//this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -121,7 +122,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Vertex Info");
+		this.setTitle(bundle.getString("dlgVITitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -130,13 +131,13 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		// vertex coords panel
 		panelVertexCoords = new JPanel();
 		panelVertexCoords.setLayout(null);
-		panelVertexCoords.setBorder(BorderFactory.createTitledBorder(null, "Vertex Coords", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertexCoords.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDMPanelVCoords"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertexCoords.setBounds(5, 5, 130, 150);
 		getContentPane().add(panelVertexCoords);
 
 		// enter vertex ID label
 		labelEnterID = new JLabel();
-		labelEnterID.setText("Vertex ID");
+		labelEnterID.setText(bundle.getString("dlgVertexID"));
 		labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelEnterID);
 		labelEnterID.setBounds(10, 15, 50, 25);
@@ -150,7 +151,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		
 		// get coords button
 		getVertexCoordsButton = new JButton();
-		getVertexCoordsButton.setText("get coordinates");
+		getVertexCoordsButton.setText(bundle.getString("dlgVIGetCoords"));
 		getVertexCoordsButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(getVertexCoordsButton);
 		getVertexCoordsButton.setBounds(5, 45, 120, 25);
@@ -170,16 +171,16 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 				//if ((vertexIDNum <= 0) | (vertexIDNum > dataStructure.getPlanarSubdivision().getMaxNumOfVertices())) {
 				if (vertex == null) {
 					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
-					labelX.setText("X : " + null);
-					labelY.setText("Y : " + null);
-					labelZ.setText("Z : " + null);
+					labelX.setText("X: " + null);
+					labelY.setText("Y: " + null);
+					labelZ.setText("Z: " + null);
 					labelX.repaint();
 					labelY.repaint();
 					labelZ.repaint();
 				} else {
-					labelX.setText("X : " + vertex.getCoords().getX());
-					labelY.setText("Y : " + vertex.getCoords().getY());
-					labelZ.setText("Z : " + vertex.getCoords().getZ());
+					labelX.setText("X: " + vertex.getCoords().getX());
+					labelY.setText("Y: " + vertex.getCoords().getY());
+					labelZ.setText("Z: " + vertex.getCoords().getZ());
 					labelX.repaint();
 					labelY.repaint();
 					labelZ.repaint();
@@ -190,7 +191,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 		// X coordinate label
 		labelX = new JLabel();
-		labelX.setText("X : " + null);
+		labelX.setText("X: " + null);
 		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelX);
 		labelX.setBounds(50, 75, 75, 25);
@@ -198,7 +199,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 		// Y coordinate label
 		labelY = new JLabel();
-		labelY.setText("Y : " + null);
+		labelY.setText("Y: " + null);
 		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelY);
 		labelY.setBounds(50, 100, 75, 25);
@@ -206,7 +207,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		
 		// Z coordinate label
 		labelZ = new JLabel();
-		labelZ.setText("Z : " + null);
+		labelZ.setText("Z: " + null);
 		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelZ);
 		labelZ.setBounds(50, 125, 75, 25);
@@ -215,13 +216,13 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		// vertex ID panel
 		panelVertexID = new JPanel();
 		panelVertexID.setLayout(null);
-		panelVertexID.setBorder(BorderFactory.createTitledBorder(null, "Vertex ID", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertexID.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgVertexID"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertexID.setBounds(140, 5, 130, 150);
 		getContentPane().add(panelVertexID);
 
 		// enter coord X label
 		labelEnterX = new JLabel();
-		labelEnterX.setText("Coord X");
+		labelEnterX.setText(bundle.getString("dlgCoordX2"));
 		labelEnterX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(labelEnterX);
 		labelEnterX.setBounds(10, 15, 50, 25);
@@ -235,7 +236,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		
 		// enter coord Y label
 		labelEnterY = new JLabel();
-		labelEnterY.setText("Coord Y");
+		labelEnterY.setText(bundle.getString("dlgCoordY2"));
 		labelEnterY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(labelEnterY);
 		labelEnterY.setBounds(10, 40, 50, 25);
@@ -249,7 +250,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 		// enter coord Z label
 		labelEnterZ = new JLabel();
-		labelEnterZ.setText("Coord Z");
+		labelEnterZ.setText(bundle.getString("dlgCoordZ2"));
 		labelEnterZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(labelEnterZ);
 		labelEnterZ.setBounds(10, 65, 50, 25);
@@ -263,7 +264,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		
 		// get vertex ID button
 		getVertexIDButton = new JButton();
-		getVertexIDButton.setText("get vertex ID");
+		getVertexIDButton.setText(bundle.getString("dlgVIGetVID"));
 		getVertexIDButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(getVertexIDButton);
 		getVertexIDButton.setBounds(5, 95, 120, 25);
@@ -285,10 +286,10 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 				
 				if (vertex == null) {
 					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
-					labelID.setText("ID : " + null);
+					labelID.setText("ID: " + null);
 					labelID.repaint();
 				} else {
-					labelID.setText("ID : " + vertex.getId());
+					labelID.setText("ID: " + vertex.getId());
 					labelID.repaint();
 				}
 								
@@ -305,7 +306,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 	
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(95, 160, 80, 25);

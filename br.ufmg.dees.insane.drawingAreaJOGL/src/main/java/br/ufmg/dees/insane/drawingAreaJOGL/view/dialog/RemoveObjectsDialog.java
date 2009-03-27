@@ -32,6 +32,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -93,6 +94,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 //	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
 
 	/**
 	 * The Constructor method for this class.
@@ -105,8 +107,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) (IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -127,7 +128,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Remove Objects");
+		this.setTitle(bundle.getString("dlgROTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -136,13 +137,13 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		// vertex panel
 		panelVertex = new JPanel();
 		panelVertex.setLayout(null);
-		panelVertex.setBorder(BorderFactory.createTitledBorder(null, "Vertex", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgROVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex.setBounds(5, 5, 123, 80);
 		getContentPane().add(panelVertex);
 
 		// vertex ID label
 		labelVertexID = new JLabel();
-		labelVertexID.setText("Vertex ID");
+		labelVertexID.setText(bundle.getString("dlgVertexID"));
 		labelVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex.add(labelVertexID);
 		labelVertexID.setBounds(10, 15, 120, 25);
@@ -156,7 +157,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 		// remove vertex button
 		removeVertexButton = new JButton();
-		removeVertexButton.setText("Rem Vertex");
+		removeVertexButton.setText(bundle.getString("dlgRORemove"));
 		removeVertexButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex.add(removeVertexButton);
 		removeVertexButton.setBounds(10, 45, 100, 25);
@@ -192,13 +193,13 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		// edge panel
 		panelEdge = new JPanel();
 		panelEdge.setLayout(null);
-		panelEdge.setBorder(BorderFactory.createTitledBorder(null, "Edge", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelEdge.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgROEdge"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelEdge.setBounds(133, 5, 123, 80);
 		getContentPane().add(panelEdge);
 
 		// edge ID label
 		labelEdgeID = new JLabel();
-		labelEdgeID.setText("Edge ID");
+		labelEdgeID.setText(bundle.getString("dlgEdgeID"));
 		labelEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdge.add(labelEdgeID);
 		labelEdgeID.setBounds(10, 15, 120, 25);
@@ -212,7 +213,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 		// remove edge button
 		removeEdgeButton = new JButton();
-		removeEdgeButton.setText("Remove Edge");
+		removeEdgeButton.setText(bundle.getString("dlgRORemove"));
 		removeEdgeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdge.add(removeEdgeButton);
 		removeEdgeButton.setBounds(10, 45, 100, 25);
@@ -248,13 +249,13 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		// face panel
 		panelFace = new JPanel();
 		panelFace.setLayout(null);
-		panelFace.setBorder(BorderFactory.createTitledBorder(null, "Face", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelFace.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgROFace"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelFace.setBounds(263, 5, 123, 80);
 		getContentPane().add(panelFace);
 
 		// face ID label
 		labelFaceID = new JLabel();
-		labelFaceID.setText("Face ID");
+		labelFaceID.setText(bundle.getString("dlgFaceID"));
 		labelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFace.add(labelFaceID);
 		labelFaceID.setBounds(10, 15, 120, 25);
@@ -268,7 +269,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 		// remove face button
 		removeFaceButton = new JButton();
-		removeFaceButton.setText("Remove Face");
+		removeFaceButton.setText(bundle.getString("dlgRORemove"));
 		removeFaceButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFace.add(removeFaceButton);
 		removeFaceButton.setBounds(10, 45, 100, 25);
@@ -303,7 +304,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		
 		// remove all button
 		removeAllButton = new JButton();
-		removeAllButton.setText("Remove All Objects");
+		removeAllButton.setText(bundle.getString("dlgRORemoveAll"));
 		removeAllButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(removeAllButton);
 		removeAllButton.setBounds(10, 100, 150, 25);
@@ -347,7 +348,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		
 		// close button
 		closeButton = new JButton();
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(299, 100, 80, 25);

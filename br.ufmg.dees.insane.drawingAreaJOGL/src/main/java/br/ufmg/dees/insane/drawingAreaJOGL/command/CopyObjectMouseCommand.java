@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -61,6 +62,7 @@ public class CopyObjectMouseCommand implements Command {
 	private ControllerJOGL				controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private IPoint3d 					point;
 	private IPoint3d					basePoint;
 	private IPoint3d					finalPoint;
@@ -87,7 +89,8 @@ public class CopyObjectMouseCommand implements Command {
 		this.verticesList = controller.getSelectedVerticesList();
 		this.edgesList = controller.getSelectedEdgesList();
 		this.facesList = controller.getSelectedFacesList();
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the object to copy (node/edge/face).");
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg1"));
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 	}
 
