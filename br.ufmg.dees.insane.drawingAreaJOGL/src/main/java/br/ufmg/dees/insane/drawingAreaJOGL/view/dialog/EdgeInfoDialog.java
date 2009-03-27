@@ -138,7 +138,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 		// enter vertex ID label
 		labelEnterID = new JLabel();
-		labelEnterID.setText(bundle.getString("dlgEdgeID"));
+		labelEnterID.setText("       ID");
 		labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(labelEnterID);
 		labelEnterID.setBounds(10, 15, 50, 25);
@@ -305,7 +305,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 								
 				if (edge == null) {
 					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
-					labelID.setText("ID : " + null);
+					labelID.setText("ID : " + bundle.getString("dlgNull"));
 					labelID.repaint();
 				} else {
 					labelID.setText("ID : " + edge.getId());

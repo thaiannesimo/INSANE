@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw a circle. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 nov 2008
  */
 public class DrawFaceCirDialog extends JDialog implements ActionListener {
@@ -276,7 +276,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		fieldForCenterV.setText("0");
 		fieldForCenterV.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(fieldForCenterV);
-		fieldForCenterV.setBounds(65, 15, 50, 25);
+		fieldForCenterV.setBounds(75, 15, 40, 25);
 		// ray label
 		labelRay1 = new JLabel();
 		labelRay1.setText(bundle.getString("dlgDCRay"));
@@ -288,7 +288,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		fieldForRay1.setText("0.0");
 		fieldForRay1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(fieldForRay1);
-		fieldForRay1.setBounds(65, 45, 50, 25);
+		fieldForRay1.setBounds(75, 45, 40, 25);
 
 		// ok [center by vertex] button
 		okCenterByVertexButton = new JButton();
@@ -505,7 +505,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		});
 		upRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelPointPosition.add(upRadioButton);
-		upRadioButton.setBounds(67, 13, 50, 20);
+		upRadioButton.setBounds(65, 13, 50, 20);
 		
 		// down position radio button
 		downRadioButton = new JRadioButton();
@@ -525,7 +525,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		});
 		downRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelPointPosition.add(downRadioButton);
-		downRadioButton.setBounds(67, 32, 50, 20);
+		downRadioButton.setBounds(65, 32, 50, 20);
 				
 	// ************************************************************************************************************************************
 		

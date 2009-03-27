@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to list information about the vertices. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 07 nov 2008
  */
 public class VertexInfoDialog extends JDialog implements ActionListener {
@@ -137,7 +137,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 		// enter vertex ID label
 		labelEnterID = new JLabel();
-		labelEnterID.setText(bundle.getString("dlgVertexID"));
+		labelEnterID.setText("       ID");
 		labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelEnterID);
 		labelEnterID.setBounds(10, 15, 50, 25);
@@ -171,9 +171,9 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 				//if ((vertexIDNum <= 0) | (vertexIDNum > dataStructure.getPlanarSubdivision().getMaxNumOfVertices())) {
 				if (vertex == null) {
 					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
-					labelX.setText("X: " + null);
-					labelY.setText("Y: " + null);
-					labelZ.setText("Z: " + null);
+					labelX.setText("X: " + bundle.getString("dlgNull"));
+					labelY.setText("Y: " + bundle.getString("dlgNull"));
+					labelZ.setText("Z: " + bundle.getString("dlgNull"));
 					labelX.repaint();
 					labelY.repaint();
 					labelZ.repaint();

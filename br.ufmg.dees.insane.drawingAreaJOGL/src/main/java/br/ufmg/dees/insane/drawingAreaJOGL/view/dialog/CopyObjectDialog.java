@@ -676,7 +676,7 @@ public class CopyObjectDialog extends JDialog implements ActionListener {
 		fieldV2CoordZ.setBounds(80, 135, 50, 25);
 		
 		// create new vertex on final point's position?
-		createNewVertexFinalCheckBox.setText(bundle.getString("dlgCOCreate"));
+		createNewVertexFinalCheckBox.setText(bundle.getString("dlgCreateNew"));
 		createNewVertexFinalCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(createNewVertexFinalCheckBox);
 		createNewVertexFinalCheckBox.setBounds(10, 160, 120, 25);

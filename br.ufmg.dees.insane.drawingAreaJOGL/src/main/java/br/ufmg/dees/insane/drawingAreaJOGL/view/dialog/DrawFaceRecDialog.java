@@ -163,7 +163,7 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 ID
 		labelV1ID = new JLabel();
-		labelV1ID.setText(bundle.getString("VertexID"));
+		labelV1ID.setText(bundle.getString("dlgVertexID"));
 		labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1ID);
 		labelV1ID.setBounds(10, 38, 65, 25);

@@ -153,7 +153,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		fieldVertexID.setText("0");
 		fieldVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex.add(fieldVertexID);
-		fieldVertexID.setBounds(60, 15, 50, 25);
+		fieldVertexID.setBounds(70, 15, 40, 25);
 
 		// remove vertex button
 		removeVertexButton = new JButton();
@@ -209,7 +209,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		fieldEdgeID.setText("0");
 		fieldEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdge.add(fieldEdgeID);
-		fieldEdgeID.setBounds(60, 15, 50, 25);
+		fieldEdgeID.setBounds(70, 15, 40, 25);
 
 		// remove edge button
 		removeEdgeButton = new JButton();
@@ -265,7 +265,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		fieldFaceID.setText("0");
 		fieldFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFace.add(fieldFaceID);
-		fieldFaceID.setBounds(60, 15, 50, 25);
+		fieldFaceID.setBounds(70, 15, 40, 25);
 
 		// remove face button
 		removeFaceButton = new JButton();

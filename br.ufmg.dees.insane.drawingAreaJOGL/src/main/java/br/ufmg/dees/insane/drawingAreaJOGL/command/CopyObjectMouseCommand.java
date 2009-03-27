@@ -107,8 +107,8 @@ public class CopyObjectMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-		if (clicks == 2) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the base point.");
+		if (clicks == 1) {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg2"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			controller.deSelectAll();
 			point = da.getWorldPoint();
@@ -116,15 +116,15 @@ public class CopyObjectMouseCommand implements Command {
 			da.repaint();
 		}
 		
-		if (clicks == 4) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the final point to finish.");
+		if (clicks == 2) {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg3"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			basePoint = da.getWorldPoint();
 			da.repaint();
 		}
 		
-		if (clicks == 6) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Right click to end command.");
+		if (clicks == 3) {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg4"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			finalPoint = da.getWorldPoint();
 			copy();

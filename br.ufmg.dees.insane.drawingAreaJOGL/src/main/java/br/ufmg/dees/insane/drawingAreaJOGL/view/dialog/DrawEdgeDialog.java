@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to input a line. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 21 out 2008
  */
 public class DrawEdgeDialog extends JDialog implements ActionListener {

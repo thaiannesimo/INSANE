@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw a quadratic curve. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 12 dez 2008
  */
 public class DrawCubicDialog extends JDialog implements ActionListener {

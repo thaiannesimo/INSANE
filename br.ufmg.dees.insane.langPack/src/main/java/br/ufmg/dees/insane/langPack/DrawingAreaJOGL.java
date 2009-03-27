@@ -70,6 +70,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgCancel", "Cancel"},
 		{"dlgClose", "Close"},
 		{"dlgNull", "null"},
+		{"dlgSelect", "Select"},
 
 		// Configure Elements Dialog
 		{"dlgCETitle", "Configure Elements"},
@@ -101,7 +102,6 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgCOPanelVertices", "Vertices to copy"},
 		{"dlgCOPanelEdges", "Edges to copy"},
 		{"dlgCOPanelFaces", "Faces to copy"},
-		{"dlgCOSelect", "Select"},
 		{"dlgCOPanelBase", "Base point"},
 		{"dlgCOGetBasePoint", "Get base point"},
 		{"dlgCOPanelFinal", "Final point"},
@@ -167,14 +167,14 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDMTitle", "Draw Multiline"},
 		{"dlgDMPanelVCoords", "Vertex Coords"},
 		{"dlgDMAddV", "Add Vertex"},
-		{"dlgDMClosePoly", "Close Polygon"},
+		{"dlgDMClosePoly", "Close Poly"},
 		{"dlgDMMakeFace", "Make Face"},
 		{"dlgDMMsg", "There must be at least 3 edges to compose a face!"},
 
 		// Draw Quad Dialog
 		{"dlgDQCTitle", "Draw Quadratic Curve"},
-		{"dlgDQCContol", "Control"},
-		{"dlgDQCClosePoly", "Close Poly"},
+		{"dlgDQCControl", "Control"},
+		{"dlgDQCClosePoly", "Close polygon (using a straight edge)."},
 		
 		// Draw Rectangle Dialog
 		{"dlgDRTitle", "Draw Rectangle"},
@@ -182,7 +182,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		// Draw Region Dialog
 		{"dlgDReTitle", "Draw Region"},
 		{"dlgDRePanelMethod", "Method to create face"},
-		{"dlgDReMsg4", "OBS.: The face is created using only straight lines."},
+		{"dlgDReMsg4", "OBS.: The face is created using only straight edges."},
 		{"dlgDRePanelEdges", "Create by Edges"},
 		{"dlgDReAddEdge", "+ Edge"},
 		{"dlgDReClear", "Clear"},
@@ -191,14 +191,15 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDRePanelVertex", "Create by Vertices"},
 		{"dlgDReAddVertex", "+ Vertex"},
 		{"dlgDRePanelSelectedVertices", "Selected Vertices"},
-		{"dlgDReByEdges", "Create by edges"},
-		{"dlgDReByVertices", "Create by vertices"},
+		{"dlgDReByEdges", "By edges"},
+		{"dlgDReByVertices", "By vertices"},
 		{"dlgDReMsg1", "ATTENTION: If you use the method 'Create by Vertices'"},
 		{"dlgDReMsg2", "be sure that the vertices are selected in the correct"},
 		{"dlgDReMsg3", "order (clockwise or counter-clockwise)."},
 		
 		// Draw Vertex Dialog
 		{"dlgDVTitle", "Draw Vertex"},
+		{"dlgDVCoords", "Coordinates"},
 
 		// Edge Info Dialog
 		{"dlgEITitle", "Edge Info"},
@@ -253,9 +254,9 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgMoObPanelF", "Faces to Move"},
 		
 		// Move Vertex Dialog
-		{"dlgMVTitle", "Move Vertices"},
+		{"dlgMVTitle", "Move Vert."},
 		
-		// Object Info Dialog
+		// Objects Info Dialog
 		{"dlgOITitle", "Objects Info"},
 		{"dlgOINumberV", "Number of Vertices: "},
 		{"dlgOINumberE", "Number of Edges: "},
@@ -266,11 +267,45 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgOIRefreshPanel", "Refresh Panel"},
 		{"dlgOIRenumber", "Renumber Objects"},
 		
+		// Offset Object Dialog
+		{"dlgOfOTitle", "Offset Objects"},
+		{"dlgOfOPanelAxis", "Axis"},
+		{"dlgOfONumberOfCopies", "Number of copies:"},
+		{"dlgOfODistance", "Distance (+/-):"},
+		
+		// Remove Objects Dialog
+		{"dlgROTitle", "Remove Objects"},
+		{"dlgROVertex", "Vertex"},
+		{"dlgRORemove", "Remove"},
+		{"dlgROEdge", "Edge"},
+		{"dlgROFace", "Face"},
+		{"dlgRORemoveAll", "Remove all objects"},
+		
+		// Rotate Object Dialog
+		{"dlgRotOTitle", "Rotate Objects"},
+		{"dlgRotORotAxis", "Rotation Axis"},
+		{"dlgRotOAxisPosition", "Axis Position"},
+		{"dlgRotORotAngle", "Rotation angle =                  degrees."},
+		{"dlgRotOMakeCopies", "Make copies"},
+		
+		// Scale Objects Dialog
+		{"dlgSOTitle", "Scale Objects"},
+		{"dlgSOScaleFactor", "Scale Factor"},
+		{"dlgSOUniform", "Uniform scale"},
+		
+		// Vertex Info Dialog
+		{"dlgVITitle", "Vertex Info"},
+		{"dlgVIGetCoords", "get coordinates"},
+		{"dlgVIGetVID", "get vertex ID"},
+		
+		
+		// Mouse Commands
 
-
-
-
-
+		// Copy Objects Mouse Command
+		{"cmdCOMsg1", "Select the object to copy (node/edge/face)."},
+		{"cmdCOMsg2", "Select the base point."},
+		{"cmdCOMsg3", "Select the final point to finish."},
+		{"cmdCOMsg4", "Right click to end command."},
 
 
 

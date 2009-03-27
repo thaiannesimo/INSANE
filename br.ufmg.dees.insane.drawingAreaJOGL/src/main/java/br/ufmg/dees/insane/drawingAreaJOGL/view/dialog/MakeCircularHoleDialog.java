@@ -151,7 +151,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(270, 373);
+		Dimension dim = new Dimension(270, 365);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -589,7 +589,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(87, 318, 80, 25);
+		closeButton.setBounds(87, 300, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {

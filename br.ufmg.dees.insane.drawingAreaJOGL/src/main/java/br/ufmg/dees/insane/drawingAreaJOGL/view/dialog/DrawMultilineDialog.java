@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to input a multiline. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 03 dez 2008
  */
 public class DrawMultilineDialog extends JDialog implements ActionListener {

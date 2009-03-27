@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to draw a quadratic curve. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 09 dez 2008
  */
 public class DrawQuadDialog extends JDialog implements ActionListener {

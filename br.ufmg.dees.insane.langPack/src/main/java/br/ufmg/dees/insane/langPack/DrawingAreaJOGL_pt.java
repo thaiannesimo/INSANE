@@ -70,6 +70,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgCancel", "Cancelar"},
 		{"dlgClose", "Fechar"},
 		{"dlgNull", "nulo"},
+		{"dlgSelect", "Selec."},
 
 		// Configure Elements Dialog
 		{"dlgCETitle", "Configurar Elementos"},
@@ -101,7 +102,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgCOPanelVertices", "V\u00e9rtices a copiar"},
 		{"dlgCOPanelEdges", "Arestas a copiar"},
 		{"dlgCOPanelFaces", "Faces a copiar"},
-		{"dlgCOSelect", "Selec."},
 		{"dlgCOPanelBase", "Ponto base"},
 		{"dlgCOGetBasePoint", "Pegar ponto base"},
 		{"dlgCOPanelFinal", "Ponto final"},
@@ -126,9 +126,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDAMakeCircularRegion", "Formar regi\u00e3o circular (pol\u00edgono fechado)"},
 		{"dlgDAMsg1", "ATEN\u00c7\u00c3O: As dist\u00e2ncias entre o centro e o v\u00e9rtice inicial e o v\u00e9rtice final devem ser iguais!"},
 		{"dlgDAMsg2", "                Se n\u00e3o, use os comandos 'Desenhar Curva C\u00fabica' ou 'Desenhar Curva Quadr\u00e1tica'."},
-		{"dlgDAMsgDist1", "Distance CENTER-START = "},
-		{"dlgDAMsgDist2", "\nDistance CENTER-END = "},
-		{"dlgDAMsgDist3", "\n\nThe distances between the pairs [center-start]\nand [center-end] are different!"},
+		{"dlgDAMsgDist1", "Dist\u00e2nica CENTRO-INICIAL = "},
+		{"dlgDAMsgDist2", "\nDist\u00e2ncia CENTRO-FINAL = "},
+		{"dlgDAMsgDist3", "\n\nAs dist\u00e2ncias entre os pares [centro-inicial]\ne [centro-final] s\u00e3o diferentes!"},
 
 		// Draw Circle Dialog
 		{"dlgDCTitle", "Desenhar C\u00edrculo"},
@@ -164,17 +164,17 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDRFMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal do ret\u00e2ngulo."},
 
 		// Draw Multiline Dialog
-		{"dlgDMTitle", "Desenhar Multilinha"},
+		{"dlgDMTitle", "Des. Multilinha"},
 		{"dlgDMPanelVCoords", "Coordenadas do V\u00e9rtice"},
 		{"dlgDMAddV", "+ V\u00e9rtice"},
-		{"dlgDMClosePoly", "Fechar Polig."},
+		{"dlgDMClosePoly", "Fechar Pol\u00edg."},
 		{"dlgDMMakeFace", "Formar Face"},
 		{"dlgDMMsg", "Devem existir ao menos 3 arestas para compor uma face!"},
 
 		// Draw Quad Dialog
 		{"dlgDQCTitle", "Desenhar Curva Qu\u00e1drica"},
-		{"dlgDQCContol", "Controle"},
-		{"dlgDQCClosePoly", "Fechar Polig."},
+		{"dlgDQCControl", "Controle"},
+		{"dlgDQCClosePoly", "Fechar pol\u00edgono (com uma aresta reta)."},
 
 		// Draw Rectangle Dialog
 		{"dlgDRTitle", "Desenhar Ret\u00e2ngulo"},
@@ -187,32 +187,33 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDReAddEdge", "+ Aresta"},
 		{"dlgDReClear", "Limpar"},
 		{"dlgDReFinish", "Terminar!"},
-		{"dlgDRePanelSelectedEdges", "Arestas Selecionadas"},
+		{"dlgDRePanelSelectedEdges", "Arestas Selec."},
 		{"dlgDRePanelVertex", "Criar por V\u00e9rtices"},
 		{"dlgDReAddVertex", "+ V\u00e9rtice"},
-		{"dlgDRePanelSelectedVertices", "V\u00e9rtices Selecionados"},
-		{"dlgDReByEdges", "Criar por arestas"},
-		{"dlgDReByVertices", "Criar por v\u00e9rtices"},
-		{"dlgDReMsg1", "ATEN\u00c7\u00c3O: Ao usar o m\u00e9todo 'Criar por v\u00e9rtices',"},
-		{"dlgDReMsg2", "tenha certeza de que os v\u00e9rtices s\u00e3o selecionados na ordem"},
-		{"dlgDReMsg3", "correta (hor\u00e1ria ou anti-hor\u00e1ria)."},
+		{"dlgDRePanelSelectedVertices", "V\u00e9rtices Selec."},
+		{"dlgDReByEdges", "Por arestas"},
+		{"dlgDReByVertices", "Por v\u00e9rtices"},
+		{"dlgDReMsg1", "ATEN\u00c7\u00c3O: Ao usar o m\u00e9todo 'Criar por v\u00e9rtices', tenha"},
+		{"dlgDReMsg2", "a certeza de que os v\u00e9rtices s\u00e3o selecionados na"},
+		{"dlgDReMsg3", "ordem correta (hor\u00e1ria ou anti-hor\u00e1ria)."},
 
 		// Draw Vertex Dialog
-		{"dlgDVTitle", "Desenhar V\u00e9rtice"},
+		{"dlgDVTitle", "Des. V\u00e9rtice"},
+		{"dlgDVCoords", "Coordenadas"},
 
 		// Edge Info Dialog
-		{"dlgEITitle", "Info de Arestas"},
+		{"dlgEITitle", "Info Arestas"},
 		{"dlgEIPanelIFV", "V\u00e9rtices Inicial/Final"},
 		{"dlgEIGetV", "obter v\u00e9rtices"},
-		{"dlgEIIniV", "ID do v\u00e9rtice inicial: "},
-		{"dlgEIFinV", "ID do v\u00e9rtice final: "},
+		{"dlgEIIniV", "ID v\u00e9rtice inicial: "},
+		{"dlgEIFinV", "ID v\u00e9rtice final: "},
 		{"dlgEISwap", "trocar v\u00e9rtices"},
-		{"dlgEIFirstVID", "ID do 1\u00b0 v\u00e9rtice"},
-		{"dlgEISecVID", "ID do 2\u00b0 v\u00e9rtice"},
+		{"dlgEIFirstVID", "ID 1\u00b0 v\u00e9rtice"},
+		{"dlgEISecVID", "ID 2\u00b0 v\u00e9rtice"},
 		{"dlgEIGetEID", "obter ID da aresta"},
 
 		// Face Info Dialog
-		{"dlgFITitle", "Info de Faces"},
+		{"dlgFITitle", "Info Faces"},
 		{"dlgFIFace", "Face"},
 		{"dlgFIGetInfo", "Obter Info"},
 		{"dlgFIVertices", "V\u00e9rtices"},
@@ -226,8 +227,8 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Make Polygonal Hole Dialog
 		{"dlgMPHTitle", "Desenhar Furo Poligonal"},
 		{"dlgMPHOFace", "Face Original"},
-		{"dlgMPHPolyVCoords", "Coordenadas do v\u00e9rtice do polig."},
-		{"dlgMPHMakeHole", "Formar furo"},
+		{"dlgMPHPolyVCoords", "Coord. do v\u00e9rtice do pol\u00edg."},
+		{"dlgMPHMakeHole", "Formar Furo"},
 		{"dlgMPHMsg", "Devem existir ao menos 3 arestas para formar o furo!"},
 
 		// Make Rectangular Hole Dialog
@@ -236,9 +237,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Mirror Object Dialog
 		{"dlgMOTitle", "Espelhar Objetos"},
 		{"dlgMOPanelPlane", "Plano de espelhamento"},
-		{"dlgMOPositionZ", "Posi\u00e7\u00e3o do plano-espelho no eixo Z ="},
-		{"dlgMOPositionY", "Posi\u00e7\u00e3o do plano-espelho no eixo Y ="},
-		{"dlgMOPositionX", "Posi\u00e7\u00e3o do plano-espelho no eixo X ="},
+		{"dlgMOPositionZ", "Posi\u00e7\u00e3o do plano no eixo Z ="},
+		{"dlgMOPositionY", "Posi\u00e7\u00e3o do plano no eixo Y ="},
+		{"dlgMOPositionX", "Posi\u00e7\u00e3o do plano no eixo X ="},
 		{"dlgMOPanelDetails", "Detalhes"},
 		{"dlgMODelete", "Deletar os objetos originais."},
 
@@ -253,15 +254,52 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgMoObPanelF", "Faces a Mover"},
 
 		// Move Vertex Dialog
-		{"dlgMVTitle", "Mover V\u00e9rtices"},
+		{"dlgMVTitle", "Mover V\u00e9rt."},
 
-		// Object Info Dialog
-		{"dlgOITitle", "Info de Objetos"},
+		// Objects Info Dialog
+		{"dlgOITitle", "Info Objetos"},
 		{"dlgOINumberV", "N\u00famero de v\u00e9rtices: "},
 		{"dlgOINumberE", "N\u00famero de arestas: "},
 		{"dlgOINumberF", "N\u00famero de faces: "},
 		{"dlgOIRefreshPanel", "Atualizar Painel"},
 		{"dlgOIRenumber", "Renumerar Objetos"},
+
+		// Offset Object Dialog
+		{"dlgOfOTitle", "Copiar Objetos em 3D"},
+		{"dlgOfOPanelAxis", "Eixo"},
+		{"dlgOfONumberOfCopies", "N\u00famero de c\u00f3pias:"},
+		{"dlgOfODistance", "Dist\u00e2ncia (+/-):"},
+
+		// Remove Objects Dialog
+		{"dlgROTitle", "Remover Objetos"},
+		{"dlgROVertex", "V\u00e9rtice"},
+		{"dlgRORemove", "Remover"},
+		{"dlgROEdge", "Aresta"},
+		{"dlgROFace", "Face"},
+		{"dlgRORemoveAll", "Remover todos os obj."},
+
+		// Rotate Object Dialog
+		{"dlgRotOTitle", "Rotacionar Objetos"},
+		{"dlgRotORotAxis", "Eixo de Rota\u00e7\u00e3o"},
+		{"dlgRotOAxisPosition", "Posi\u00e7\u00e3o do Eixo"},
+		{"dlgRotORotAngle", "\u00c2ngulo de rota\u00e7\u00e3o =                  \u00b0."},
+		{"dlgRotOMakeCopies", "Fazer c\u00f3pias"},
+
+		// Scale Objects Dialog
+		{"dlgSOTitle", "Escalar Objetos"},
+		{"dlgSOScaleFactor", "Fator de Escala"},
+		{"dlgSOUniform", "Escala uniforme"},
+
+		// Vertex Info Dialog
+		{"dlgVITitle", "Info V\u00e9rtices"},
+		{"dlgVIGetCoords", "obter coord."},
+		{"dlgVIGetVID", "obter ID do v\u00e9rt."},
+
+		// Copy Objects Mouse Command
+		{"cmdCOMsg1", "Selecione o objeto a ser copiado (v\u00e9rtice/aresta/face)."},
+		{"cmdCOMsg2", "Selecione o ponto de base para a c\u00f3pia."},
+		{"cmdCOMsg3", "Selecione o ponto final para a c\u00f3pia."},
+		{"cmdCOMsg4", "Clique com o bot\u00e3o direito para finalizar o comando."},
 
 
 

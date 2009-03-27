@@ -178,7 +178,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		// panel axis
 		panelAxis.setLayout(null);
-		panelAxis.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgOfOAxis"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelAxis.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgOfOPanelAxis"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelAxis.setBounds(5, 5, 230, 50);
 		getContentPane().add(panelAxis);
 
@@ -254,19 +254,19 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		fieldNumber.setText("1");
 		fieldNumber.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(fieldNumber);
-		fieldNumber.setBounds(115, 15, 40, 25);
+		fieldNumber.setBounds(120, 15, 40, 25);
 		
-		// label number of copies
+		// label distance
 		labelDistance.setText(bundle.getString("dlgOfODistance"));
 		labelDistance.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(labelDistance);
 		labelDistance.setBounds(30, 45, 220, 25);
 
-		// field number of copies
+		// field distance
 		fieldDistance.setText("-3.0");
 		fieldDistance.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(fieldDistance);
-		fieldDistance.setBounds(115, 45, 40, 25);
+		fieldDistance.setBounds(120, 45, 40, 25);
 
 // *****************************************************************************************************************************************
 

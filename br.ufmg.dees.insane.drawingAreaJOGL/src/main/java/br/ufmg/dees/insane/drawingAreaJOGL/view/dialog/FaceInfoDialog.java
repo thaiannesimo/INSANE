@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A dialog to list information about the faces. <br>
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 19 nov 2008
  */
 public class FaceInfoDialog extends JDialog implements ActionListener {
@@ -145,7 +145,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 
 		// label
 		labelFaceID = new JLabel();
-		labelFaceID.setText(bundle.getString("dlgFaceID"));
+		labelFaceID.setText("       ID");
 		labelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelFaceID);
 		labelFaceID.setBounds(12, 15, 55, 25);
