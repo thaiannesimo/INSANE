@@ -25,11 +25,10 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.awt.Point;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is a implementation of the interface Command, it works for JOGL.
@@ -51,11 +50,12 @@ public class SelectCommandJOGL implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCX(),
-				            ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCY());
-		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
+//		Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCX(),
+//				            ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCY());
+//		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
 		
-		System.out.println("Selected Edges list size: " + ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().size());
+		IPoint3d p = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
 		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 

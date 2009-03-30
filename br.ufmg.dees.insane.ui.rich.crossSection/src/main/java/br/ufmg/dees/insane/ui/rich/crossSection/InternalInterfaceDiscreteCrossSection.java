@@ -863,7 +863,9 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		itemAll.setText(bundle.getString("uiItemZoomAll"));
 		itemLastZoom.setText(bundle.getString("uiItemLastZoom"));
 		itemRedraw.setText(bundle.getString("uiItemRedraw"));
-
+		
+		showMaterialPointsCoordsM.setText(bundle.getString("toolTipShowMatPointsCoords"));
+		showMaterialPointsLabelM.setText(bundle.getString("toolTipShowMatPointsLabel"));
 		
 		itemProjectionXY.setText(bundle.getString("uiItemProjectionXY"));
 		itemProjectionYZ.setText(bundle.getString("uiItemProjectionYZ"));

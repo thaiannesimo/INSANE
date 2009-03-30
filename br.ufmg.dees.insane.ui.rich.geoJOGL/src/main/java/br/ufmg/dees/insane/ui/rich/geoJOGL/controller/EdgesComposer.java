@@ -192,6 +192,21 @@ public class EdgesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		if (edgeVisualizable.isSelectable()) {
+
+			for (int i = 0; i < edgesList.size(); i++) {
+			LineDraw draw = edgesList.get(i);
+			
+				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+				} // end of "if"
+			} // end of "for"
+		da.recompose();
+		} //end of "if"
+	}
+	
+	/** {@inheritDoc} */
 	public void selectAll() {
 		if (edgeVisualizable.isSelectable()) {
 		

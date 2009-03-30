@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -135,7 +134,7 @@ public class DiscretizationComposer implements Composable {
 		
 		for (int i = 0; i < lineList.size(); i++) {
 			LineDraw lD = lineList.get(i);
-			lD.setColor(Color.YELLOW);
+			lD.setColor(discretizationVisualizable.getColorLine());
 			lD.draw(gl);
 		}
 		
@@ -170,6 +169,20 @@ public class DiscretizationComposer implements Composable {
 		da.display();
 		} 
 	
+	}
+	
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		if (discretizationVisualizable.isSelectable()) {
+			
+			for (int i = 0; i < faceList.size(); i++) {
+			FaceDraw draw = faceList.get(i);
+				if (draw.contains(p)) {
+					((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().add((Face) draw.getRepresents());
+				}
+			}	
+		da.display();
+		} 
 	}
 	
 	/** {@inheritDoc} */
@@ -248,6 +261,5 @@ public class DiscretizationComposer implements Composable {
 	public HalfEdgeDataStructure getDataStructure() {
 		return this.discreteCrossSection.getDiscreteDataStructure();
 	}
-	
 
 }

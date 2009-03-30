@@ -130,8 +130,21 @@ public class VertexComposerCS implements Composable {
 			da.recompose();
 		} //end of "if"	
 	}
-
-	// ****************************************************************************
+	
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		if (vertexVisualizable.isSelectable()) {
+			
+			for (int i = 0; i < vertexList.size(); i++) {
+				PointDraw draw = vertexList.get(i);
+					if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+					} // end of "if"
+				} // end of "for"
+			da.recompose();
+		} //end of "if"	
+		
+	}
 	
 	/** {@inheritDoc} */
 	public void selectAll() {
@@ -305,6 +318,6 @@ public class VertexComposerCS implements Composable {
 	public void setVertexList(ArrayList<PointDraw> vertexList) {
 		this.vertexList = vertexList;
 	}
-	
+
 
 }

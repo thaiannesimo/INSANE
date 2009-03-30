@@ -105,6 +105,12 @@ public class MaterialPointComposer implements Composable {
 	}
 	
 	/** {@inheritDoc} */
+	public void select(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+
+	}
+	
+	/** {@inheritDoc} */
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
@@ -229,7 +235,5 @@ public class MaterialPointComposer implements Composable {
 	public void setView(IViewJOGL view) {
 		this.view = view;
 	}
-
-
 
 }

@@ -115,7 +115,18 @@ public abstract class ControllerJOGL {
 			it.next().select(p);
 		}
 	}
-
+	
+	/**
+	 * Selects a draw that contains the given point.
+	 * @param p The given point
+	 */
+	public void select(IPoint3d p) {
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().select(p);
+		}
+	}
+	
 	/**
 	 * Selects all draw in the draws list.
 	 */

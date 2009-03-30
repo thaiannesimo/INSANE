@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.awt.Point;
 import java.awt.Toolkit;
+import java.awt.geom.Line2D;
 
 import javax.swing.JOptionPane;
 
@@ -80,16 +81,15 @@ public class PreviewEdgeCommand implements Command {
         this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
     }
     
-//  ****************************************************************************
+
     /**
      * Gets the DrawingArea current view point and sets
      * its Shape as a line from the initial set point to this one.
      */
     public void execute() {
         try {
-            fin = da.getWorldPoint();
+            fin = (da.getWorldPoint());
             System.out.println("X: " + fin.getX() + " Y: " + fin.getY());
-            //Line2D line = new Line2D.Double(ini.getX(), ini.getY(), fin.getX(), fin.getY());
             IPoint3d[] array = new IPoint3d[2];
             array[0] = new IPoint3d(ini.getX(), ini.getY());
             array[1] = new IPoint3d(fin.getX(), fin.getY());
@@ -102,8 +102,6 @@ public class PreviewEdgeCommand implements Command {
         }
     }
 
-//  ****************************************************************************
-    
     /**
      * Gets the final point of the preview line.
      * @return the final point
@@ -112,9 +110,7 @@ public class PreviewEdgeCommand implements Command {
     	point = da.getViewPoint(fin);
         return this.point;
     }    
-    
-//  ****************************************************************************
-	
+ 	
     /** Sets the initial point to the preview line.
      * @param po the initial point to set
      */

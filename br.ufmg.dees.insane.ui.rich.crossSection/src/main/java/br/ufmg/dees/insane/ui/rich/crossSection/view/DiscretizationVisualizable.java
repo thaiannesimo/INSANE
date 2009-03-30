@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -41,6 +42,7 @@ public class DiscretizationVisualizable implements Visualizable {
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
 	private Color colorSelectionL = new Color(153, 153, 81);
 	private Color colorSelectionB = new Color(177, 35, 35);
+	private ArrayList<Object> invisibleList;
 	
 	private boolean isOn = true;
 	private boolean selectable = true;
@@ -215,5 +217,19 @@ public class DiscretizationVisualizable implements Visualizable {
 	 */
 	public void setColorBodyList(HashMap<String, Color> colorBodyList) {
 		this.colorBodyList = colorBodyList;
+	}
+
+	/**
+	 * @return the invisibleList
+	 */
+	public ArrayList<Object> getInvisibleList() {
+		return invisibleList;
+	}
+
+	/**
+	 * @param invisibleList the invisibleList to set
+	 */
+	public void setInvisibleList(ArrayList<Object> invisibleList) {
+		this.invisibleList = invisibleList;
 	}
 }

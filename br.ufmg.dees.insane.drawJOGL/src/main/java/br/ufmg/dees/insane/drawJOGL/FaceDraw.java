@@ -29,6 +29,7 @@ import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
+import java.awt.geom.GeneralPath;
 import java.util.LinkedList;
 
 import javax.media.opengl.GL;
@@ -48,7 +49,6 @@ public class FaceDraw extends Draw {
 
 	private Polygon shape;
 	private LinkedList<Vertex> verticesList;
-	//private Color color = new Color(0, 255, 0);
 	
 	/**
 	 * The constructor of this class.
@@ -96,28 +96,26 @@ public class FaceDraw extends Draw {
 		return ComputationalGeometry.pointInPolygon(p, shape);
 	}
 	
+	/** {@inheritDoc} */
+	public boolean contains(IPoint3d p) {
+		GeneralPath gp = new GeneralPath();
+		gp.moveTo(verticesList.get(0).getCoords().getX(), verticesList.get(0).getCoords().getY());
+		for (int i = 1; i < verticesList.size(); i++) {
+			IPoint3d pp = verticesList.get(i).getCoords();
+			gp.lineTo(pp.getX(), pp.getY());			
+		}
+		gp.closePath();
+			
+		return gp.contains(p.getX(), p.getY());			
+	}
+	
 	/**
 	 * Returns the draw bounds in device units.
 	 * @return the draw bounds
 	 */
 	public Rectangle getBounds() {
-
 		return new Rectangle();
 	}
-
-//	/**
-//	 * @return the color
-//	 */
-//	public Color getColor() {
-//		return color;
-//	}
-//
-//	/**
-//	 * @param color the color to set
-//	 */
-//	public void setColor(Color color) {
-//		this.color = color;
-//	}
 
 	/** {@inheritDoc} */
 	public Point getLocation() {

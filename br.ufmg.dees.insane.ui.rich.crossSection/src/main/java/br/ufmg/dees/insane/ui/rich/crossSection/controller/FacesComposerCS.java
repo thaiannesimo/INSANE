@@ -172,7 +172,29 @@ public class FacesComposerCS implements Composable {
 			da.recompose();
 		} //end of "if"
 	}
-
+	
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		if (faceVisualizable.isSelectable()) {
+			
+			for (int i = 0; i < facesList.size(); i++) {
+				FaceDraw draw = facesList.get(i);
+					if (draw.contains(p) & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+						controller.getSelectedFacesList().add((Face) draw.getRepresents());
+					} // end of "if (draw.contains(p))"
+				} // end of "for i"
+				
+				for (int i = 0; i < holesList.size(); i++) {
+					FaceDraw draw = holesList.get(i);
+						if (draw.contains(p)) {
+							controller.getSelectedFacesList().remove((Face) draw.getRepresents());
+						} // end of "if (draw.contains(p))"
+					} // end of "for i"
+				
+			da.recompose();
+		} //end of "if"
+	}
+	
 	/** {@inheritDoc} */
 	public void selectAll() {
 		if (faceVisualizable.isSelectable()) {
@@ -212,14 +234,14 @@ public class FacesComposerCS implements Composable {
 			
 			if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
 				fD.setColor(faceVisualizable.getColorBodyList().get("colorSelection"));
-				//fD.draw(gl);	
+				
 			} else {
 			if (f.getValue("material") != null) {
 				fD.setColor(faceVisualizable.getColorBodyList().get(((Material) f.getValue("material")).getLabel()));
-				//fD.draw(gl);
+			
 			} else {
 				fD.setColor(faceVisualizable.getColor());
-				//fD.draw(gl);
+				
 			}	
 			
 			if (this.getVisualizable().isLabelOn()) {
@@ -616,10 +638,5 @@ public class FacesComposerCS implements Composable {
 		public void errorData(int errnum, Object polygonData) {
 		}
 	} // tessellCallBack
-
-
-
-
-
 	
 }

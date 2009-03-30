@@ -61,6 +61,12 @@ public interface Composable {
 	 * @param p The given point
 	 */
 	public void select(Point p);
+	
+	/**
+	 * Selects the draws that contains a given point.
+	 * @param p The given point
+	 */
+	public void select(IPoint3d p);
 
 	/**
 	 * Selects all the draw objects of the compose.
