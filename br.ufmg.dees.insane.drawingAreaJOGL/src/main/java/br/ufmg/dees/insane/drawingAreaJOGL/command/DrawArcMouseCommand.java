@@ -137,7 +137,7 @@ public class DrawArcMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-		if (clicks == 2) {
+		if (clicks == 1) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
@@ -148,7 +148,7 @@ public class DrawArcMouseCommand implements Command {
 			da.setRepainting(true);
 		}
 		
-		if (clicks == 4) {
+		if (clicks == 2) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
@@ -162,7 +162,7 @@ public class DrawArcMouseCommand implements Command {
 			da.setMovedCommand(par);
 		} 
 		
-		if (clicks == 6) {
+		if (clicks == 3) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);

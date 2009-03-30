@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -62,7 +61,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	}
 	
 	/**
-	 * This method creates the Circle's {@link HalfEdgeDataStructure}.
+	 * This method creates the Circle's HalfEdgeDataStructure.
 	 */
 	public void computePoints() {
 		

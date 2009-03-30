@@ -44,7 +44,6 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;

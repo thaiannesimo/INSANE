@@ -216,10 +216,10 @@ public class EdgesComposerCS implements Composable {
 		
 		//getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = this.view.getDrawingAreaJOGL().getViewPoint(aux);
+		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldPoint(auxView2));
-		double delta = aux2.distance(aux);
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+		double delta = aux.distance(aux2);
 
 		for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw lD = edgesList.get(i);

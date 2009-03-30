@@ -55,9 +55,11 @@ public class ShowMaterialPointsLabels implements Command {
 		//if show is odd...
 		if (show % 2 != 0) {
 			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(true);
+			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setLabelOn(true);
 		//if show is even...
 		} else { 
-			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(false);	
+			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(true);
+			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setLabelOn(false);
 		}
 		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	

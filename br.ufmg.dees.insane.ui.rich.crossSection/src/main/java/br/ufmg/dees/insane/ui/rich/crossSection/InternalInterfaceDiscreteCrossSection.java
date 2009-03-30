@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.crossSection;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.text.NumberFormat;
@@ -38,7 +37,6 @@ import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
@@ -98,9 +96,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 	private static CmdMenu itemMoveDialog = new CmdMenu("Move");
-	private static CmdMenu itemShowSelection = new CmdMenu("Show only the selected");
-	private static CmdMenu itemHideSelection = new CmdMenu("Hide the selected");
-	private static CmdMenu itemShowAll = new CmdMenu("Show all");
+	private static CmdMenu showMaterialPointsLabelM = new CmdMenu();
+	private static CmdMenu showMaterialPointsCoordsM = new CmdMenu();
 	private static CmdMenu itemProjectionXY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
 	private static CmdMenu itemProjectionYZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
 	private static CmdMenu itemProjectionXZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
@@ -123,7 +120,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdMenu itemVertexSettings = new CmdMenu("Vertex Settings");
 
 	// menu DicreteCrossSection
-	private static JMenu menuDiscreteCrossSection = new JMenu("Discrete Cross Section");
+	private static JMenu menuDiscreteCrossSection = new JMenu();
 	private static CmdMenu discreteCrossSectionPropertiesM = new CmdMenu();
 	private static CmdMenu chooseMaterialsM = new CmdMenu();
 
@@ -131,21 +128,11 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static JToolBar selectToolBar = new JToolBar();
 
 	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
-	private static CmdButton nodeSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
-	private static CmdButton elementSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-	private static CmdButton degenerationSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GaussPoint.gif")));
 	private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
 	// ToolBar Show
 	private static JToolBar showToolBar = new JToolBar();
 	
-	private static CmdButton showAllButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
-	private static CmdButton showDefaultButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowDefault.gif")));
-	private static CmdButton showSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
-	private static CmdButton showRestoreSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
-	private static CmdButton hideSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
-	//private static CmdButton distortButton = new CmdButton("Ds");
-
 	// view Tool Bar
 	private static JToolBar viewToolBar = new JToolBar();
 
@@ -181,8 +168,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	
 	private static JToolBar northtoolBar = new JToolBar();
 	// DiscreteCrossSectionToolBar
-	private static CmdButton discreteCrossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton discreteCrossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
+	private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 	private static CmdButton showMaterialPointsLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
 	private static CmdButton showMaterialPointsCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
 	
@@ -341,10 +328,11 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		zoomToolBar.add(zoomPrevious);
 		setDimensionButtons(zoomPrevious);
 		zoomPrevious.setToolTipText("Zoom Last");
-		// zoomPrevious.setCommand(lastZoomCmd);
+		//zoomPrevious.setCommand(lastZoomCmd);
 		zoomPrevious.removeListeners();
 		zoomPrevious.addActionListener(this);
-
+		zoomPrevious.setEnabled(false);
+		
 		// Setting the PlanBar
 		viewToolBar.removeAll();
 		viewToolBar.setFloatable(true);
@@ -352,86 +340,74 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		viewToolBar.add(xyPlanButton);
 		setDimensionButtons(xyPlanButton);
 		xyPlanButton.setToolTipText("XY");
-		// xyPlanButton.setCommand(setPlanXYCmd);
+		//xyPlanButton.setCommand(setPlanXYCmd);
 		xyPlanButton.removeListeners();
 		xyPlanButton.addActionListener(this);
+		xyPlanButton.setEnabled(false);
 
 		viewToolBar.add(yzPlanButton);
 		setDimensionButtons(yzPlanButton);
 		yzPlanButton.setToolTipText("YZ");
-		// yzPlanButton.setCommand(setPlanYZCmd);
+		//yzPlanButton.setCommand(setPlanYZCmd);
 		yzPlanButton.removeListeners();
 		yzPlanButton.addActionListener(this);
+		yzPlanButton.setEnabled(false);
 
 		viewToolBar.add(xzPlanButton);
 		setDimensionButtons(xzPlanButton);
 		xzPlanButton.setToolTipText("XZ");
-		// xzPlanButton.setCommand(setPlanXZCmd);
+		//xzPlanButton.setCommand(setPlanXZCmd);
 		xzPlanButton.removeListeners();
 		xzPlanButton.addActionListener(this);
+		xzPlanButton.setEnabled(false);
 
 		viewToolBar.add(isoSEButton);
 		setDimensionButtons(isoSEButton);
 		isoSEButton.setToolTipText("Perspective SE");
-		// isoSEButton.setCommand(setPerspectiveSECmd);
+		//isoSEButton.setCommand(setPerspectiveSECmd);
 		isoSEButton.removeListeners();
 		isoSEButton.addActionListener(this);
+		isoSEButton.setEnabled(false);
 
 		viewToolBar.add(isoSWButton);
 		setDimensionButtons(isoSWButton);
 		isoSWButton.setToolTipText("Perspective SW");
-		// isoSWButton.setCommand(setPerspectiveSWCmd);
+		//isoSWButton.setCommand(setPerspectiveSWCmd);
 		isoSWButton.removeListeners();
 		isoSWButton.addActionListener(this);
+		isoSWButton.setEnabled(false);
 
 		viewToolBar.add(perspectiveButton);
 		setDimensionButtons(perspectiveButton);
 		perspectiveButton.setToolTipText("Perspective");
-		// perspectiveButton.setCommand(setPerspectiveCmd);
+		//perspectiveButton.setCommand(setPerspectiveCmd);
 		perspectiveButton.removeListeners();
 		perspectiveButton.addActionListener(this);
-
-		// Angle text field
-		//angle.setFont(new Font("Arial", Font.PLAIN, 9));
-		//viewToolBar.add(angle);
-
-		setAngleStepField.setFormat(numberFormat);
-		// setAngleStepField.setValue(((PostpViewState)
-		// this.view.getViewState()).getAngleStep());
-		setAngleStepField.setSize(30, 30);
-		setAngleStepField.setMinimumSize(new Dimension(30, 30));
-		setAngleStepField.setMaximumSize(new Dimension(30, 30));
-		setAngleStepField.setPreferredSize(new Dimension(30, 30));
-		setAngleStepField.setEditable(true);
-		setAngleStepField.setBackground(Color.WHITE);
-		setAngleStepField.setAlignmentX(0.0F);
-		setAngleStepField.setAlignmentY(0.0F);
-		setAngleStepField.setHorizontalAlignment(JTextField.CENTER);
-		viewToolBar.add(setAngleStepField);
-		setAngleStepField.setToolTipText("Angle Step");
-		setAngleStepField.removeListeners();
-		setAngleStepField.addActionListener(this);
-
+		perspectiveButton.setEnabled(false);
+		
 		viewToolBar.add(xRotationButton);
 		setDimensionButtons(xRotationButton);
 		xRotationButton.setToolTipText("Rotation in X");
-		// xRotationButton.setCommand(setRotationXCmd);
+		//xRotationButton.setCommand(setRotationXCmd);
 		xRotationButton.removeListeners();
 		xRotationButton.addActionListener(this);
-
+		xRotationButton.setEnabled(false);
+		
 		viewToolBar.add(yRotationButton);
 		setDimensionButtons(yRotationButton);
 		yRotationButton.setToolTipText("Rotation in Y");
-		// yRotationButton.setCommand(setRotationYCmd);
+		//yRotationButton.setCommand(setRotationYCmd);
 		yRotationButton.removeListeners();
 		yRotationButton.addActionListener(this);
+		yRotationButton.setEnabled(false);
 
 		viewToolBar.add(zRotationButton);
 		setDimensionButtons(zRotationButton);
 		zRotationButton.setToolTipText("Rotation in Z");
-		// zRotationButton.setCommand(setRotationZCmd);
+		//zRotationButton.setCommand(setRotationZCmd);
 		zRotationButton.removeListeners();
 		zRotationButton.addActionListener(this);
+		zRotationButton.setEnabled(false);
 
 		// Setting tool bar
 		mouseToolBar.removeAll();
@@ -440,30 +416,34 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		mouseToolBar.add(scaleButton);
 		setDimensionButtons(scaleButton);
 		scaleButton.setToolTipText("Scale");
-		// scaleButton.setCommand(setScaleMouseCmd);
+		//scaleButton.setCommand(setScaleMouseCmd);
 		scaleButton.removeListeners();
 		scaleButton.addActionListener(this);
+		scaleButton.setEnabled(false);
 
 		mouseToolBar.add(spinButton);
 		setDimensionButtons(spinButton);
 		spinButton.setToolTipText("Spin");
-		// spinButton.setCommand(setSpinMouseCmd);
+		//spinButton.setCommand(setSpinMouseCmd);
 		spinButton.removeListeners();
 		spinButton.addActionListener(this);
-
+		spinButton.setEnabled(false);
+		
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
-		// rotationButton.setCommand(setRotationMouseCmd);
+		//rotationButton.setCommand(setRotationMouseCmd);
 		rotationButton.removeListeners();
 		rotationButton.addActionListener(this);
-
+		rotationButton.setEnabled(false);
+		
 		mouseToolBar.add(moveButton);
 		setDimensionButtons(moveButton);
 		moveButton.setToolTipText("Move");
-		// moveButton.setCommand(setMoveMouseCmd);
+		//moveButton.setCommand(setMoveMouseCmd);
 		moveButton.removeListeners();
 		moveButton.addActionListener(this);
+		moveButton.setEnabled(false);
 
 		toolBars.add(zoomToolBar);
 		toolBars.add(viewToolBar);
@@ -591,22 +571,17 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		itemLastZoom.setEnabled(false);
 
 		menuView.addSeparator();
-
-		menuView.add(itemShowSelection);
-		itemShowSelection.removeListeners();
-		// itemShowSelection.setCommand(showSelectionCmd);
-		itemShowSelection.addActionListener(this);
-
-		menuView.add(itemHideSelection);
-		itemHideSelection.removeListeners();
-		// itemHideSelection.setCommand(hideSelectionCmd);
-		itemHideSelection.addActionListener(this);
-
-		menuView.add(itemShowAll);
-		itemShowAll.removeListeners();
-		// itemShowAll.setCommand(showAllCmd);
-		itemShowAll.addActionListener(this);
-
+		
+		menuView.add(showMaterialPointsLabelM);
+		showMaterialPointsLabelM.setCommand(addCmdShowLabels);
+		showMaterialPointsLabelM.removeListeners();
+		showMaterialPointsLabelM.addActionListener(this);
+		
+		menuView.add(showMaterialPointsCoordsM);
+		showMaterialPointsCoordsM.setCommand(cdmShowVerticesCoords);
+		showMaterialPointsCoordsM.removeListeners();
+		showMaterialPointsCoordsM.addActionListener(this);
+		
 		menuView.addSeparator();
 
 		menuView.add(itemProjectionXY);
@@ -716,32 +691,36 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		fileToolBar.add(open);
 		setDimensionButtons(open);
 		open.setToolTipText("Open Model");
-		// open.setCommand(openCmd);
+		//open.setCommand(openCmd);
 		open.removeListeners();
 		open.addActionListener(this);
+		open.setEnabled(false);
 
 		fileToolBar.add(save);
 		setDimensionButtons(save);
 		save.setToolTipText("Save Model");
-		// save.setCommand(saveFileCmd);
+		//save.setCommand(saveFileCmd);
 		save.removeListeners();
 		save.addActionListener(this);
-
+		save.setEnabled(false);
+		
 		fileToolBar.add(saveAs);
 		setDimensionButtons(saveAs);
 		saveAs.setToolTipText("Save Model As");
-		// saveAs.setCommand(saveFileAsCmd);
+		//saveAs.setCommand(saveFileAsCmd);
 		saveAs.removeListeners();
 		saveAs.addActionListener(this);
-
+		saveAs.setEnabled(false);
+		
 		fileToolBar.addSeparator();
 
 		fileToolBar.add(modelSelectionButton);
 		setDimensionButtons(modelSelectionButton);
 		modelSelectionButton.setToolTipText("Model Selection");
-		// modelSelectionButton.setCommand(modelSelectionCmd);
+		//modelSelectionButton.setCommand(modelSelectionCmd);
 		modelSelectionButton.removeListeners();
 		modelSelectionButton.addActionListener(this);
+		modelSelectionButton.setEnabled(false);
 
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
@@ -758,35 +737,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		selectToolBar.add(selectButton);
 		setDimensionButtons(selectButton);
-		selectButton.setToolTipText("Select");
 		selectButton.setCommand(addCmdSel);
 		selectButton.removeListeners();
 		selectButton.addActionListener(this);
 
-		selectToolBar.add(nodeSelectButton);
-		setDimensionButtons(nodeSelectButton);
-		nodeSelectButton.setToolTipText("Select Nodes");
-		// nodeSelectButton.setCommand(nodesSelectionCmd);
-		nodeSelectButton.removeListeners();
-		nodeSelectButton.addActionListener(this);
-
-		selectToolBar.add(elementSelectButton);
-		setDimensionButtons(elementSelectButton);
-		elementSelectButton.setToolTipText("Select Elements");
-		// elementSelectButton.setCommand(elementsSelectionCmd);
-		elementSelectButton.removeListeners();
-		elementSelectButton.addActionListener(this);
-
-		selectToolBar.add(degenerationSelectButton);
-		setDimensionButtons(degenerationSelectButton);
-		degenerationSelectButton.setToolTipText("Select Degenerations");
-		// degenerationSelectButton.setCommand(gaussSelectionCmd);
-		degenerationSelectButton.removeListeners();
-		degenerationSelectButton.addActionListener(this);
-
 		selectToolBar.add(clearSelectionButton);
 		setDimensionButtons(clearSelectionButton);
-		clearSelectionButton.setToolTipText("Clear Selection");
 		clearSelectionButton.setCommand(addCmdClearSelection);
 		clearSelectionButton.removeListeners();
 		clearSelectionButton.addActionListener(this);
@@ -794,59 +750,15 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		// Setting Show tool bar
 		showToolBar.removeAll();
 		showToolBar.setFloatable(true);
-		
-		showToolBar.add(showAllButton);
-		// showAllButton.setBackground(Color.orange);
-		setDimensionButtons(showAllButton);
-		showAllButton.setToolTipText("Show All");
-		// showAllButton.setCommand(showAllCmd);
-		showAllButton.removeListeners();
-		showAllButton.addActionListener(this);
-
-		showToolBar.add(showDefaultButton);
-		// showDefaultButton.setBackground(Color.orange);
-		setDimensionButtons(showDefaultButton);
-		showDefaultButton.setToolTipText("Show Default");
-		// showDefaultButton.setCommand(showDefaultCmd);
-		showDefaultButton.removeListeners();
-		showDefaultButton.addActionListener(this);
-
-		showToolBar.addSeparator();
-
-		showToolBar.add(showSelectionButton);
-		// showSelectionButton.setBackground(new Color(153, 153, 255));
-		setDimensionButtons(showSelectionButton);
-		showSelectionButton.setToolTipText("Show Selection");
-		// showSelectionButton.setCommand(showSelectionCmd);
-		showSelectionButton.removeListeners();
-		showSelectionButton.addActionListener(this);
-
-		showToolBar.add(showRestoreSelectionButton);
-		// showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
-		setDimensionButtons(showRestoreSelectionButton);
-		showRestoreSelectionButton.setToolTipText("Restore");
-		// showRestoreSelectionButton.setCommand(showRestoreSelectionCmd);
-		showRestoreSelectionButton.removeListeners();
-		showRestoreSelectionButton.addActionListener(this);
-
-		showToolBar.add(hideSelectionButton);
-		// hideSelectionButton.setBackground(new Color(153, 153, 255));
-		setDimensionButtons(hideSelectionButton);
-		hideSelectionButton.setToolTipText("Hide Selection");
-		// hideSelectionButton.setCommand(hideSelectionCmd);
-		hideSelectionButton.removeListeners();
-		hideSelectionButton.addActionListener(this);
-				
+						
 		toolBar.add(showMaterialPointsLabelButton);
 		setDimensionButtons(clearSelectionButton);
-		showMaterialPointsLabelButton.setToolTipText("Show Material Points Label");
 		showMaterialPointsLabelButton.setCommand(addCmdShowLabels);
 		showMaterialPointsLabelButton.removeListeners();
 		showMaterialPointsLabelButton.addActionListener(this);
 		
 		toolBar.add(showMaterialPointsCoordsButton);
 		setDimensionButtons(clearSelectionButton);
-		showMaterialPointsCoordsButton.setToolTipText("Show Material Points Coordinates");
 		showMaterialPointsCoordsButton.setCommand(cdmShowVerticesCoords);
 		showMaterialPointsCoordsButton.removeListeners();
 		showMaterialPointsCoordsButton.addActionListener(this);
@@ -981,11 +893,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		selectButton.setToolTipText(bundle.getString("toolTipSelect"));
 		clearSelectionButton.setToolTipText(bundle.getString("toolTipClearSelection"));
 
-	//  Show toolbar
+	    //Show toolbar
 		showToolBar.setName(bundle.getString("showToolBarName"));
+		showMaterialPointsCoordsButton.setToolTipText(bundle.getString("toolTipShowMatPointsCoords"));
+		showMaterialPointsLabelButton.setToolTipText("Show Material Points Label");
 		
 		// Zoom Tool Bar
-		// zoomToolBar.setName(bundle.getString("zoomToolBarName"));
 		redraw.setToolTipText(bundle.getString("toolTipRedraw"));
 		zoom.setToolTipText(bundle.getString("toolTipZoomWindow"));
 		zoomIn.setToolTipText(bundle.getString("toolTipZoomIn"));
@@ -994,7 +907,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		fit.setToolTipText(bundle.getString("toolTipFit"));
 		zoomPrevious.setToolTipText(bundle.getString("toolTipZoomPrevious"));
 
-		// viewToolBar.setName(bundle.getString("viewToolBarName"));
 		xyPlanButton.setToolTipText(bundle.getString("toolTipXYPlane"));
 		xzPlanButton.setToolTipText(bundle.getString("toolTipXZPlane"));
 		yzPlanButton.setToolTipText(bundle.getString("toolTipYZPlane"));
@@ -1004,11 +916,9 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		xRotationButton.setToolTipText(bundle.getString("toolTipRotationX"));
 		yRotationButton.setToolTipText(bundle.getString("toolTipRotationY"));
 		zRotationButton.setToolTipText(bundle.getString("toolTipRotationZ"));
-		//angle.setText(bundle.getString("angleJLabel"));
 		setAngleStepField.setToolTipText(bundle.getString("toolTipAngleStep"));
 
 		// Setting tool bar
-		// mouseToolBar.setName(bundle.getString("mouseToolBar"));
 		scaleButton.setToolTipText(bundle.getString("toolTipScale"));
 		spinButton.setToolTipText(bundle.getString("toolTipSpin"));
 		rotationButton.setToolTipText(bundle.getString("toolTipRotate"));

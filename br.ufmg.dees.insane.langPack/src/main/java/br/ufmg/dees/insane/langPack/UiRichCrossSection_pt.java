@@ -157,7 +157,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 			
 		
 		//draw Tool Bar
-		{"toolTipDrawRectangle", "Desenhar Rect\u00e2ngulo"},		
+		{"toolTipDrawRectangle", "Desenhar Ret\u00e2ngulo"},		
 		{"toolTipDrawPolygon", "Desenhar Pol\u00edgono"},		
 		{"toolTipDrawCircle", "Desenhar C\u00edrculo"},	
 		{"toolTipDrawUniversalBeam", "Desenhar Perfil I"},	
@@ -194,6 +194,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipAllVerticesSelect","Selecionar V\u00e9rtices"},
 		{"toolTipAllEdgesSelect","Selecionar Arestas"},
 		{"toolTipAllFacesSelect","Selecionar Faces"},				
+		{"toolTipSelectAll", "Selecionar Tudo"},
 		{"toolTipClearSelection", "Limpar Sele\u00e7\u00e3o"},
 		{"toolTipDelete", "Apagar"},
 
@@ -211,6 +212,8 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
        		{"toolTipHideSelection", "Esconder Sele\u00e7\u00e3o"},
         	{"toolTipShowAll", "Mostrar todos"},
 		{"toolTipShowDefaut", "Mostrar Defaut"},
+		{"toolTipShowMatPointsCoords", "Mostrar Coordenadas dos Pontos Materiais"},
+		{"toolTipShowMatPointsLabel", "Mostrar Nome dos Pontos Materiais"},
 		
 		//EastToolBar
 		

@@ -133,7 +133,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		//Redraws the discretized cross section with each material point's label.
 		DiscreteCrossSectionModel model = intFrame.getModel();
-		((DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(true);
+		state.getMaterialPointVisualizable().setIsOn(true);
+		state.getMaterialPointVisualizable().setLabelOn(true);
 		((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getMaterialPointComposer().setModel(model);
 						
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
@@ -303,7 +304,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 				
 				state.getMaterialPointVisualizable().setIsOn(false);
-				
+								
 				if (!apllyTest) {
 					apply();
 				}

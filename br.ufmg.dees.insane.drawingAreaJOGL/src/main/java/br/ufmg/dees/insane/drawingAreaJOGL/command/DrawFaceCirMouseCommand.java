@@ -140,7 +140,7 @@ public class DrawFaceCirMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-		if (clicks == 2) {
+		if (clicks == 1) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
@@ -150,7 +150,7 @@ public class DrawFaceCirMouseCommand implements Command {
 			da.setMovedCommand(pc);
 			da.setRepainting(true);
 		}
-		if (clicks == 4) {
+		if (clicks == 2) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);

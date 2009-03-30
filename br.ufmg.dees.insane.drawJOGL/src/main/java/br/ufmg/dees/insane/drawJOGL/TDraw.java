@@ -124,7 +124,6 @@ public class TDraw extends CrossSectionDraw {
 		shape[0].addPoint(pv2.x, pv2.y);
 		Point pv7 = da.getViewPoint(this.getPointsList().get(3));
 		shape[0].addPoint(pv7.x, pv7.y);
-		// isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
 		isPointInPolygon = shape[0].contains(p);
 
 		if (isPointInPolygon) {
@@ -137,7 +136,6 @@ public class TDraw extends CrossSectionDraw {
 			shape[1].addPoint(pv4.x, pv4.y);
 			Point pv5 = da.getViewPoint(this.getPointsList().get(3));
 			shape[1].addPoint(pv5.x, pv5.y);
-			// isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
 			isPointInPolygon = shape[1].contains(p);
 
 		}

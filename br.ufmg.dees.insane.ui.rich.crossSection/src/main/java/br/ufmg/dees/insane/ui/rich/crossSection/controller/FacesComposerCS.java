@@ -193,7 +193,7 @@ public class FacesComposerCS implements Composable {
 		float[] colorsB = new float[3];
 		
 		glu = new GLU();
-		tessellCallBack tessCallback = new tessellCallBack(gl, glu);
+		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesList.size());
 		GLUtessellator tobj = glu.gluNewTess();
@@ -201,11 +201,11 @@ public class FacesComposerCS implements Composable {
 		
 		//getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = this.view.getDrawingAreaJOGL().getViewPoint(aux);
+		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldPoint(auxView2));
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux2.distance(aux) * 2;
-				
+	
 		for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw fD = facesList.get(i);
 			f = (Face) fD.getRepresents();
@@ -444,90 +444,20 @@ public class FacesComposerCS implements Composable {
 		} // end of "for iii"
 	}
 	
-	/**
-	 * Tessellator callback implemenation with all the callback routines. You
-	 * could use GLUtesselatorCallBackAdapter instead. But
-	 */
-	class tessellCallBack implements GLUtessellatorCallback {
-		private GL gl;
-		private GLU glu;
-
-		public tessellCallBack(GL gl, GLU glu) {
-			this.gl = gl;
-			this.glu = glu;
-		}
-
-		public void begin(int type) {
-			gl.glBegin(type);
-		}
-
-		public void end() {
-			gl.glEnd();
-		}
-
-		public void vertex(Object vertexData) {
-			double[] pointer;
-			if (vertexData instanceof double[]) {
-				pointer = (double[]) vertexData;
-				if (pointer.length == 6)
-					gl.glColor3dv(pointer, 3);
-				gl.glVertex3dv(pointer, 0);
-			}
-		}
-
-		public void vertexData(Object vertexData, Object polygonData) {
-
-		}
-
-		/**
-		 * CombineCallback is used to create a new vertex when edges intersect.
-		 * coordinate location is trivial to calculate, but weight[4] may be
-		 * used to average color, normal, or texture coordinate data. In this
-		 * program, color is weighted.
-		 */
-		public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
-			double[] vertex = new double[6];
-			int i;
-
-			vertex[0] = coords[0];
-			vertex[1] = coords[1];
-			vertex[2] = coords[2];
-			for (i = 3; i < 6/* 7OutOfBounds from C! */; i++)
-				vertex[i] = weight[0] //
-						* ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
-			outData[0] = vertex;
-		}
-
-		public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
-
-		}
-
-		public void error(int errnum) {
-//			String estring;
-//
-//			estring = glu.gluErrorString(errnum);
-//			System.err.println("Tessellation Error: " + estring);
-//			System.exit(0);
-		}
-
-		public void beginData(int type, Object polygonData) {
-
-		}
-
-		public void endData(Object polygonData) {
-		}
-
-		public void edgeFlag(boolean boundaryEdge) {
-		}
-
-		public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
-		}
-
-		public void errorData(int errnum, Object polygonData) {
-		}
-	}// tessellCallBack
-
+	/** {@inheritDoc} */
 	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	/** {@inheritDoc} */
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 		
 	}
@@ -546,17 +476,150 @@ public class FacesComposerCS implements Composable {
 		this.crossSection = crossSection;
 	}
 	
-	/** {@inheritDoc} */
-	public HalfEdgeDataStructure getDataStructure() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
-	/** {@inheritDoc} */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		// TODO Auto-generated method stub
+	
+	/**
+	 * Tessellator callback implemenation with all the callback routines. You
+	 * could use GLUtesselatorCallBackAdapter instead. But
+	 */
+	class TessellCallBack implements GLUtessellatorCallback {
+		private GL gl;
+//		private GLU glu;
 		
-	}
+		/**
+		 * 
+		 * @param gl gl
+		 * @param glu glu
+		 */
+		public TessellCallBack(GL gl, GLU glu) {
+			this.gl = gl;
+//			this.glu = glu;
+		}
+		
+		/**
+		 * 
+		 * @param type type
+		 */
+		public void begin(int type) {
+			gl.glBegin(type);
+		}
+		
+		/**
+		 * 
+		 */
+		public void end() {
+			gl.glEnd();
+		}
 
+		/**
+		 * 
+		 * @param vertexData vertexData
+		 */
+		public void vertex(Object vertexData) {
+			double[] pointer;
+			if (vertexData instanceof double[]) {
+				pointer = (double[]) vertexData;
+				if (pointer.length == 6) {
+					gl.glColor3dv(pointer, 3);
+				}
+				gl.glVertex3dv(pointer, 0);
+				
+			}
+		}
+
+		/**
+		 * 
+		 * @param vertexData vertexData
+		 * @param polygonData polygonData
+		 */
+		public void vertexData(Object vertexData, Object polygonData) {
+
+		}
+
+		/**
+		 * CombineCallback is used to create a new vertex when edges intersect.
+		 * coordinate location is trivial to calculate, but weight[4] may be
+		 * used to average color, normal, or texture coordinate data. In this
+		 * program, color is weighted.
+		 * @param coords coords
+		 * @param data Object[] data
+		 * @param weight weight
+		 * @param outData Object[] outData
+		 */
+		public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
+			double[] vertex = new double[6];
+
+			vertex[0] = coords[0];
+			vertex[1] = coords[1];
+			vertex[2] = coords[2];
+			
+			for (int i = 3; i < 6; i++) {
+				vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+			}
+			outData[0] = vertex;
+		
+		}
+
+		/**
+		 * @param coords coords
+		 * @param data Object[] data
+		 * @param weight weight
+		 * @param outData Object[] outData
+		 * @param polygonData the polygonData
+		 */
+		public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
+
+		}
+
+		/**
+		 * @param errnum the number of the error
+		 */
+		public void error(int errnum) {
+//			String estring;
+//
+//			estring = glu.gluErrorString(errnum);
+//			System.err.println("Tessellation Error: " + estring);
+//			System.exit(0);
+		}
+
+		/**
+		 * @param type type
+		 * @param polygonData polygonData
+		 */
+		public void beginData(int type, Object polygonData) {
+
+		}
+
+		/**
+		 * @param polygonData polygonData
+		 */
+		public void endData(Object polygonData) {
+		}
+
+		/**
+		 * @param boundaryEdge the boundary edge
+		 */
+		public void edgeFlag(boolean boundaryEdge) {
+		}
+
+		/**
+		 * @param boundaryEdge the boundary edge
+		 * @param polygonData polygonData
+		 */
+		public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
+		}
+
+		/**
+		 * @param errnum the number of the error
+ 		 * @param polygonData polygonData
+		 */
+		public void errorData(int errnum, Object polygonData) {
+		}
+	} // tessellCallBack
+
+
+
+
+
+	
 }
-

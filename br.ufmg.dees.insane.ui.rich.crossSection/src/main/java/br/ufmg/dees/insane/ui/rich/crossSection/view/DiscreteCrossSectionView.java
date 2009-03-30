@@ -33,14 +33,19 @@ import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSe
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 
 /**
- * @author Débora Cordeiro
+ * The view.
+ * @author Debora Cordeiro
  *
  */
 public class DiscreteCrossSectionView extends IViewJOGL {
 
 	private InternalInterfaceDiscreteCrossSection parent;
-
-	public DiscreteCrossSectionView (InternalInterfaceDiscreteCrossSection parent){
+	
+	/**
+	 * The constructor of this class.
+	 * @param parent the interface
+	 */
+	public DiscreteCrossSectionView(InternalInterfaceDiscreteCrossSection parent) {
 		this.parent = parent;
 		super.setViewStateJOGL(new DiscreteCrossSectionViewState());
 
@@ -49,7 +54,7 @@ public class DiscreteCrossSectionView extends IViewJOGL {
 		caps.setHardwareAccelerated(true);
 		caps.setPbufferFloatingPointBuffers(true);
 
-		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this,caps);
+		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
 
 		super.setDrawingAreaJOGL(canvas);
 		super.setControllerJOGL(new DiscreteCrossSectionController(this));
@@ -62,7 +67,7 @@ public class DiscreteCrossSectionView extends IViewJOGL {
 	public InternalInterfaceDiscreteCrossSection getParent() {
 		return parent;
 	}
-
+	/** {@inheritDoc} */
 	@Override
 	public void setCoord(String x, String y) {
 		// TODO Auto-generated method stub

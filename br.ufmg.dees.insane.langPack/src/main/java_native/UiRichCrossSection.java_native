@@ -185,6 +185,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipAllVerticesSelect","Select all Vertices"},
 		{"toolTipAllEdgesSelect","Select all edges"},
 		{"toolTipAllFacesSelect","Select all faces"},
+		{"toolTipSelectAll", "Select All"},
 		{"toolTipClearSelection", "Clear Selection"},
 		{"toolTipDelete", "Delete"},
 		
@@ -202,7 +203,9 @@ public class UiRichCrossSection extends ListResourceBundle {
        		{"toolTipHideSelection", "Hide Selection"},
         	{"toolTipShowAll", "Show All"},
 		{"toolTipShowDefaut", "Show Default"},
-
+		{"toolTipShowMatPointsCoords", "Show Material Points Coordinates"},
+		{"toolTipShowMatPointsLabel", "Show Material Points Label"},
+		
 		//EastToolBar
 		
 		//Zoom Tool Bar

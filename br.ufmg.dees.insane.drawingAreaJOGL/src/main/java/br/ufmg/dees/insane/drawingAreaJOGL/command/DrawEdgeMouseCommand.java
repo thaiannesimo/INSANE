@@ -92,8 +92,8 @@ public class DrawEdgeMouseCommand implements Command {
 	 * If it's not, makes a new vertex with the points coordinates.
 	 */
 	private void getVertex() {
-		point = da.getWorldPoint();
-		controller.select(da.getViewPoint(point));
+		point = new IPoint3d(da.getWorldPoint());
+		//controller.select(da.getViewPoint(point));
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
@@ -115,6 +115,7 @@ public class DrawEdgeMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
 					da.recompose();	
@@ -133,18 +134,18 @@ public class DrawEdgeMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-		if (clicks == 2) {
+		if (clicks == 1) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v1 = dataStructure.getVertex(point);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
-			pl.setInitialPoint(point);
+			pl.setInitialPoint(v1.getCoords());
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
 		}
 		
-		if (clicks == 4) {
+		if (clicks == 2) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
@@ -155,6 +156,33 @@ public class DrawEdgeMouseCommand implements Command {
 			da.setClickedCommand(new DrawEdgeMouseCommand(intFrame));
 		}
 		
+//		if (clicks == 1) {
+//			da.repaint();
+//			point = new IPoint3d(da.getWorldPoint());
+//			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+//			opMV.addVertex(point);
+//			//dataStructure.getVertex(point).setCtrlVertex(false);
+//			v1 = dataStructure.getVertex(point);
+//			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+//			pl.setInitialPoint(point);
+//			//pl.execute();
+//			da.setMovedCommand(pl);
+//			da.setRepainting(true);
+//		}
+//		
+//		if (clicks == 2) {
+//			da.repaint();
+//			point = new IPoint3d(da.getWorldPoint());
+//			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+//			opMV.addVertex(point);
+//			//dataStructure.getVertex(point).setCtrlVertex(false);
+//			v2 = dataStructure.getVertex(point);
+//			da.setMovedCommand(null);
+//			da.setRepainting(false);
+//			da.setShape(null);
+//			da.setClickedCommand(new DrawEdgeMouseCommand(intFrame));
+//		}
+//		
 	}
 	
 // *************************************************************************************************************************************

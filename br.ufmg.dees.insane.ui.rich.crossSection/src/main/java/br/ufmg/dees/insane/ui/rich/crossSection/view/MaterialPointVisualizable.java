@@ -37,13 +37,14 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 public class MaterialPointVisualizable implements Visualizable {
 
 	private Color colorPoint = new Color(0, 0, 0);
-
+		
 	private boolean isOn = false;
 
 	private boolean selectable = true;
 	
 	private boolean isCoordsOn = false;
 
+	private boolean isLabelOn = false;
 	/** 
 	 * The constructor. 
 	 *  
@@ -89,7 +90,7 @@ public class MaterialPointVisualizable implements Visualizable {
 	
 	/** {@inheritDoc} */
 	public boolean isLabelOn() {
-		return false;
+		return isLabelOn;
 	}
 	
 	/** {@inheritDoc} */
@@ -132,9 +133,9 @@ public class MaterialPointVisualizable implements Visualizable {
 	}
 	/** {@inheritDoc} */
 	public void setLabelOn(boolean arg0) {
-		// TODO Auto-generated method stub
-
+		this.isLabelOn = arg0;
 	}
+	
 	/** {@inheritDoc} */
 	public void setLabelSize(int arg0) {
 		// TODO Auto-generated method stub

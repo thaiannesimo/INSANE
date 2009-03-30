@@ -55,7 +55,9 @@ public class DrawMultilineMouseCommand implements Command {
 	private Vertex						start;
 	private int							clicks = 0;
 	private ArrayList<Edge> 			eList = new ArrayList<Edge>();
-
+	private IPoint3d                    p;
+	private Vertex                      v1;
+	private Vertex                      v2;
 // *************************************************************************************************************************************
 
 	/**
@@ -80,7 +82,6 @@ public class DrawMultilineMouseCommand implements Command {
 		
 		countClicks();
 		da.repaint();
-		getVertex();
 		
 	}
 
@@ -91,14 +92,14 @@ public class DrawMultilineMouseCommand implements Command {
 	 * If it's not, makes a new vertex with the points coordinates.
 	 */
 	private void getVertex() {
+		controller.deSelectAll();
 		point = da.getWorldPoint();
-//		controller.select(da.getViewPoint(point));
-//		
-//		if (!controller.getSelectedVerticesList().isEmpty()) {
-//			
-//			point = controller.getSelectedVerticesList().get(0).getCoords();
-//			
-//		} else {
+		controller.select(da.getViewPoint(point));
+	
+		if (!controller.getSelectedVerticesList().isEmpty()) {
+			point = controller.getSelectedVerticesList().get(0).getCoords();
+			p = point;
+		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
@@ -111,9 +112,10 @@ public class DrawMultilineMouseCommand implements Command {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 					}	
 				}
-			
+								
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+								
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
 					da.recompose();	
@@ -121,7 +123,7 @@ public class DrawMultilineMouseCommand implements Command {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
 			}
-//		}
+		}
 		
 		if (clicks >= 4) {
 			makeEdges();	
@@ -136,7 +138,9 @@ public class DrawMultilineMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-		if (clicks == 2) {
+		if (clicks == 1) {
+			getVertex();
+			//point = da.getWorldPoint();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			start = dataStructure.getVertex(point);
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
@@ -145,15 +149,11 @@ public class DrawMultilineMouseCommand implements Command {
 			da.setRepainting(true);
 		}
 		
-		if (clicks == 3) {
-			da.setMovedCommand(null);
-			da.setRepainting(false);
-			da.setShape(null);
-		}
-		
-		if (clicks >= 4) {
+		if (clicks >= 2) {
+			
+			getVertex();
+			start = dataStructure.getVertex(v2.getCoords());
 			dataStructure.getVertex(point).setCtrlVertex(false);
-			start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
@@ -168,10 +168,17 @@ public class DrawMultilineMouseCommand implements Command {
 	 * Makes lines connecting the vertices.
 	 */
 	private void makeEdges() {
+		
 		int size = dataStructure.getVerticesList().size();
-		Vertex v1 = dataStructure.getVerticesList().get(size - 1);
-		Vertex v2 = dataStructure.getVerticesList().get(size - 2);
-
+		if (p != null) {
+			 v1 = dataStructure.getVerticesList().get(size - 1);
+			 v2 = dataStructure.getVertex(p);
+		} else {
+			 v2 = dataStructure.getVerticesList().get(size - 1);
+			 v1 = dataStructure.getVerticesList().get(size - 2);
+			 
+		}
+		
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(v1, v2);

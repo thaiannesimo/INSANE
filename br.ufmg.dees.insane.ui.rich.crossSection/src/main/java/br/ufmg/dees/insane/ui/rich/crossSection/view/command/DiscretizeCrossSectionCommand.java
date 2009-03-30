@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
-import java.lang.reflect.Constructor;
-
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -46,8 +44,8 @@ public class DiscretizeCrossSectionCommand implements Command {
 	private InternalInterfaceCrossSection parent;
 
 	/**
-	 * the {@link Constructor}.
-	 * @param parent the {@link InternalInterfaceCrossSection}
+	 * the Constructor.
+	 * @param parent the InternalInterfaceCrossSection
 	 */
 	public DiscretizeCrossSectionCommand(InternalInterfaceCrossSection parent) {
 		this.parent = parent;

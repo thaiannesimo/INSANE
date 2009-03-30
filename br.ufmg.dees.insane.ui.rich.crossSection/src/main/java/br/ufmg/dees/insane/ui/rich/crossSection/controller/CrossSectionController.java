@@ -29,7 +29,6 @@ import java.awt.Color;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.nio.FloatBuffer;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -38,7 +37,6 @@ import java.util.Locale;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
-import javax.media.opengl.glu.GLU;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
@@ -49,8 +47,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.sun.opengl.util.BufferUtil;
 
 /**
  * The controller for this application.
@@ -80,8 +76,6 @@ public class CrossSectionController extends ControllerJOGL {
 	
 	private boolean alreadyHasCS = false;
 	
-	private GLU glu = new GLU();
-
 	/**
 	 * The constructor of this class.
 	 * 
@@ -240,18 +234,18 @@ public class CrossSectionController extends ControllerJOGL {
 			gl.glEnd();
 			gl.glFlush();
 			
-			//teste
-			FloatBuffer  m = BufferUtil.newFloatBuffer(16); 
-			System.out.println("buffer: " + m);
-			gl.glGetFloatv(GL.GL_MODELVIEW_MATRIX, m);
-			float[] e = new float[16];
-			
-			for (int j = 1; j <= m.capacity(); j++) {
-				e[j - 1] = m.get(j - 1);
-				System.out.println("element " + j + " = " + e[j - 1]);
-			}		
-			
-			//glu.gluUnProject();
+//			//teste
+//			FloatBuffer  m = BufferUtil.newFloatBuffer(16); 
+//			System.out.println("buffer: " + m);
+//			gl.glGetFloatv(GL.GL_MODELVIEW_MATRIX, m);
+//			float[] e = new float[16];
+//			
+//			for (int j = 1; j <= m.capacity(); j++) {
+//				e[j - 1] = m.get(j - 1);
+//				System.out.println("element " + j + " = " + e[j - 1]);
+//			}		
+//			
+//			//glu.gluUnProject();
 		}		   
 	}
 
@@ -280,7 +274,7 @@ public class CrossSectionController extends ControllerJOGL {
 		
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
-		
+				
 	}
 	
 	/**
@@ -411,7 +405,7 @@ public class CrossSectionController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public List removeSelection() {
+	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}

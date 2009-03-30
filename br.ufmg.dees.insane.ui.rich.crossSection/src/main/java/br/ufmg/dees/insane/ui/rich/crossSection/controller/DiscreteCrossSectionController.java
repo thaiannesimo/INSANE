@@ -38,14 +38,13 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * The controller for the {@link InternalInterfaceDiscreteCrossSection} .
+ * The controller for the InternalInterfaceDiscreteCrossSection .
  * @author debora cordeiro
  * @since 2008
  *
@@ -198,7 +197,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	@Override
-	public List removeSelection() {
+	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -297,3 +296,4 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	}
 	
 }
+

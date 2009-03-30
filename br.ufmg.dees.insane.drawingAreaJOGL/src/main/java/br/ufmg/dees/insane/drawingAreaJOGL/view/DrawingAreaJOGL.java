@@ -37,7 +37,6 @@ import java.text.NumberFormat;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.GLCapabilities;
-import javax.media.opengl.GLDrawable;
 import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUquadric;
 
@@ -101,13 +100,14 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private double wpY = 0.0;
 	private double wpZ = 0.0;
 	private double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
-	
+	private double[] wcoord2;
 	//view point
 	private double vpX = 0;
 	private double vpY = 0;
 	private double vpZ = 0;
 	private double[] vcoord = new double[4];
-
+	private double[] vcoord2;
+	
 	// World dimesions
 	private double xDim;
 	private double yDim;
@@ -130,6 +130,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	// JOGL objects
 	private GLU glu = new GLU();
 	private GLUquadric quadratic;
+	private GL gl;
 
 	private ArcBall arcBall = new ArcBall((float) DrawingAreaJOGL.WIDTH, (float) DrawingAreaJOGL.HEIGHT);
 	private final Object matrixLock = new Object();
@@ -137,6 +138,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private Matrix4f thisRot = new Matrix4f();
 	private float[] matrix = new float[16];
 	
+	private Point pv;
+	private IPoint3d pw;
 
 	/**
 	 * The constructor method.
@@ -364,13 +367,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
-		this.setViewPoint(new Point(e.getX(), e.getY()));
+		//this.setViewPoint(new Point(e.getX(), e.getY()));
 		// Point p = new Point(e.getX(), e.getY());
 		// System.out.println("X: " + getWorldPoint(p).getX() + " Y: " +
 		// getWorldPoint(p).getY());
 		// getWorldPoint();
 
-		getWorldPoint();
+		//getWorldPoint();
 		
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
@@ -486,6 +489,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		return new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
 	}
 
+//Não deu certo ainda...
+//	public IPoint3d getWorldPoint(Point p) {
+//		this.pv = p; 
+//		wcoord2 = new double[4];
+//		capturing(gl, glu);
+//		IPoint3d p2 = new IPoint3d(wcoord2[0], wcoord2[1], wcoord2[2]);
+//		System.out.println("getWorldPoint(pv) x: " + p2.getX() + "y: " + p2.getY());
+//		return p2;
+//	}
+
 	/**
 	 * @param pw the world point.
 	 * @return the view point.
@@ -497,24 +510,28 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		
 		return new Point((int) vcoord[0], (int) vcoord[1]);
 	}
+	
+//Não deu certo ainda...
+//	public Point getViewPoint(IPoint3d pw) {
+//		this.pw = pw; 
+//		vcoord2 = new double[4];
+//		capturing(gl, glu);
+//		Point p = new Point((int) vcoord2[0], (int) vcoord2[1]);
+//		System.out.println("getViewPoint(pw) x: " + p.x + "y: " + p.y);
+//		return p;
+//	}
 
 	/**
 	 * A method necessary from implementation. It must be overwrote by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
-//		IPoint3d pw = getWorldPoint();
+		
 //		Point p = getViewPoint();
+//		IPoint3d pw = getWorldPoint(p);
+//		
 //		System.out.println("wX: " + pw.getX() + " wY: " + pw.getY() + " wZ: " + pw.getZ());
 //		System.out.println("vX: " + p.getX() + " vY: " + p.getY());
-		
-		Point p = getViewPoint();
-		IPoint3d pw = getWorldPoint(p);
-		
-		System.out.println("wX: " + pw.getX() + " wY: " + pw.getY() + " wZ: " + pw.getZ());
-		System.out.println("vX: " + p.getX() + " vY: " + p.getY());
-		
-		
 		
 		eventMouseClicked = e;
 		if ((e.getModifiers() & Event.META_MASK) != 0) {
@@ -949,12 +966,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
+		gl = dr.getGL();
 		capturing(gl, glu);
 
 		if (shp != null) {
 			gl.glBegin(GL.GL_LINE_LOOP);
 			for (int i = 0; i < shp.length; i++) {
+				gl.glColor3d(155, 155, 155);
 				gl.glVertex3d(shp[i].getX(), shp[i].getY(), 0.0);
 			}
 			gl.glEnd();
@@ -1007,6 +1025,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		glu.gluUnProject((double) x, (double) realY, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
 		glu.gluProject(wcoord[0], wcoord[1], wcoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
 		
+		if (pw != null) {
+			glu.gluProject(pw.getX(), pw.getY(), pw.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord2, 0);		
+		}
+		
+		if (pv != null) {
+			double realY2 = viewport[3] - (int) pv.y - 1;
+			glu.gluUnProject((double) pv.x, (double) realY2 , 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord2, 0);
+		}
+			
+		
 	}
 	
 	/** {@inheritDoc} */
@@ -1016,7 +1044,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable drawable) {
-		GL gl = drawable.getGL();
+		gl = drawable.getGL();
 
 		//init the shade aspect, shade style, and zbuffer (depht test).
 		gl.glDepthFunc(GL.GL_LEQUAL);
@@ -1095,7 +1123,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
-		GL gl = dr.getGL();
+		gl = dr.getGL();
 		
 		int width = this.getBounds().width;
 		int height = this.getBounds().height;

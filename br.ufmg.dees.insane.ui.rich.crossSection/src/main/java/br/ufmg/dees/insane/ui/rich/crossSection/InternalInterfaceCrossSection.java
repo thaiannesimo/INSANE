@@ -56,7 +56,6 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
@@ -70,6 +69,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RotateObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ScaleObjectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
@@ -230,13 +230,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu allVerticesSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdMenu allEdgesSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
 	private static CmdMenu allFacesSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdMenu selectAllM = new CmdMenu();
 	private static CmdMenu clearSelectionButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 	private static CmdMenu btnDeleteM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 	
 	
 	// Menu CrossSection
 	private static JMenu menuCrossSection = new JMenu("CrossSection");
-
 	private static CmdMenu changeColorM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 	private static CmdMenu setLimitsM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdMenu crossSectionPropertiesM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
@@ -255,9 +255,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton allFacesSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
 	private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 	private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	
 	// ToolBar Show
 	private static JToolBar showToolBar = new JToolBar();
-
 	private static CmdButton showVerticesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
 	private static CmdButton showEdgesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
 	private static CmdButton showFacesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
@@ -356,15 +356,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton	btnMoveObj				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
 	private static CmdButton	btnMoveV				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
 	private static CmdButton	btnMoveE				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
-	private static CmdButton	btnStretch				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
 	private static CmdButton	btnMirror				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
 	private static CmdButton	btnRotate				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
 	private static CmdButton	btnScale				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
-	private static CmdButton	btnBreakRelative		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdButton	btnDivide				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdButton	btnParalela				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
-	private static CmdButton	btnMakeHole				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
-	
+		
 	// Commands
 	// Command draw
 	private Command addCmdR = new DrawRectangleCommand(this);
@@ -387,7 +384,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdZI = new ZoomInJOGLCommand(this);
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
-	
+
 	// Command Select
 	private Command cmdSelectwindow = new SelectWindowCommand(this);
 	private Command addCmdSel = new SelectMouseCommandJOGL(this);
@@ -398,6 +395,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdSelectAllFaces = new SelectAllFacesCommand(this);
 	private Command cmdSelectAllEdges = new SelectAllEdgesCommand(this);
 	private Command cmdSelectAllVertices = new SelectAllVerticesCommand(this);
+	private Command cmdSelectAll = new SelectAllCommand(this);
 	private Command cmdDelete = new RemoveObjectsCommand(this);
 
 	// Command Show
@@ -408,14 +406,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cdmShowDefaut = new ShowDefautCommand(this);
 	private Command cmdShowSelection = new ShowSelectionCommand(this);
 	private Command cmdHideSelection = new HideSelectionCommand(this);
-	
+
 	private Command cdmShowVerticesCoords = new ShowVerticesCoordsCommand(this);
 	private Command cdmShowVerticesLabel = new ShowVerticesLabelCommand(this);
 	private Command cdmShowEdgesLabel = new ShowEdgesLabelCommand(this);
 	private Command cdmShowFacesLabel = new ShowFacesLabelCommand(this);
 
 	// Command draw
-	
+
 	private Command addcmdDrawMultiline = new DrawMultilineCommand(this);
 	private Command cmdDrawCircularFace = new DrawFaceCirCommand(this);
 	private Command cmdDrawEdge = new DrawEdgeCommand(this);
@@ -424,34 +422,27 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdDrawQuadCurve = new DrawQuadCommand(this);
 	private Command cmdDrawCubicCurve = new DrawCubicCommand(this);
 	private Command cmdDrawArc = new DrawArcCommand(this);
-	
+
 	private Command cmdDrawRegion = new DrawFaceCommand(this);
-	
+
 	private Command cmdMakeRecHole = new MakeRectangularHoleCommand(this);
 	private Command cmdMakeHole = new MakePolygonalHoleCommand(this);
 	private Command cmdMakeCircularHole = new MakeCircularHoleCommand(this);
-	private Command	cmdDivideEdges	= new DivideEdgesCommand(this);
-	
+	private Command cmdDivideEdges = new DivideEdgesCommand(this);
+
 	// Modify Commands
-	private Command				cmdCancel				= new CancelCommandJOGL(this);
-	private Command				cmdCopyObj				= new CopyObjectCommand(this);
-	private Command				cmdMoveObj				= new MoveObjectCommand(this);
-	private Command				cmdMirror				= new MirrorObjectCommand(this);
-	private Command				cmdRotate				= new RotateObjectCommand(this);
-	private Command				cmdScale				= new ScaleObjectCommand(this);
+	private Command cmdCopyObj = new CopyObjectCommand(this);
+	private Command cmdMoveObj = new MoveObjectCommand(this);
+	private Command cmdMirror = new MirrorObjectCommand(this);
+	private Command cmdRotate = new RotateObjectCommand(this);
+	private Command cmdScale = new ScaleObjectCommand(this);
+
+	private Command cmdOffset = new OffsetObjectCommand(this);
+	private Command cmdMoveEdge = new MoveEdgeCommand(this);
+	private Command cmdMoveVertex = new MoveVertexCommand(this);
+	private Command cmdDivideFrames = new DivideEdgesCommand(this);
 	
-	private Command				cmdDistance;			//= new SetDistanceCommand(this);
-	private Command				cmdOffset				= new OffsetObjectCommand(this);
-	private Command				cmdMoveEdge				= new MoveEdgeCommand(this);
-	private Command				cmdMoveVertex			= new MoveVertexCommand(this);
-	private Command				cmdBreakAt;				//= new BreakAtCommand(this);
-	private Command				cmdBreakRelative;		//= new BreakRelativeCommand(this);
-	private Command				cmdBreakAtLineInters;	//= new BreakAtLinesIntersectionCommand(this);
-	private Command				cmdJoinFrames;			//= new JoinFramesCommand(this);
-	private Command				cmdDivideFrames			= new DivideEdgesCommand(this);
-	private Command				cmdRemoveHole;			//= new SetRemoveHoleCommand(this);
-	
-	
+
 	/**
 	 * The constructor.
 	 */
@@ -660,6 +651,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		allFacesSelectButtonM.setCommand(cmdSelectAllFaces);
 		allFacesSelectButtonM.setAccelerator(KeyStroke.getKeyStroke("F7"));
 		allFacesSelectButtonM.addActionListener(this);
+		
+		menuSelect.add(selectAllM);
+		selectAllM.removeListeners();
+		selectAllM.setCommand(cmdSelectAll);
+		selectAllM.addActionListener(this);
+		selectAllM.setAccelerator(KeyStroke.getKeyStroke("F8"));
 		
 		menuSelect.add(clearSelectionButtonM);
 		clearSelectionButtonM.setCommand(addCmdClearSel);
@@ -1209,14 +1206,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnDivide.removeListeners();
 		btnDivide.setCommand(cmdDivideFrames);
 		btnDivide.addActionListener(this);
-
-		modifyToolBar.add(btnBreakRelative);
-		setDimensionButtons(btnBreakRelative);
-		btnBreakRelative.removeListeners();
-		btnBreakRelative.setCommand(this.cmdBreakRelative);
-		btnBreakRelative.addActionListener(this);
-		btnBreakRelative.setEnabled(false);
-		
+			
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
 		tbs.add(drawToolBar);
@@ -1601,6 +1591,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			allVerticesSelectButtonM.setText(bundle.getString("toolTipAllVerticesSelect"));
 			allEdgesSelectButtonM.setText(bundle.getString("toolTipAllEdgesSelect"));
 			allFacesSelectButtonM.setText(bundle.getString("toolTipAllFacesSelect"));
+			selectAllM.setText(bundle.getString("toolTipSelectAll"));
 			clearSelectionButtonM.setText(bundle.getString("toolTipClearSelection"));
 			btnDeleteM.setText(bundle.getString("toolTipDelete"));
 			
