@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * A command to add rectangles.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 16 jan 2009
  */
 public class DrawFaceRecCommand implements Command {

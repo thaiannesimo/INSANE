@@ -26,8 +26,10 @@
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -51,6 +53,7 @@ public class DrawCircleMouseCommand implements Command {
 	private ControllerJOGL				controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private IPoint3d 					point;
 	private Vertex						vertex;
 	private Vertex						center;
@@ -69,6 +72,9 @@ public class DrawCircleMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDCMsg1"));
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 	}
 
 // *************************************************************************************************************************************
@@ -147,6 +153,8 @@ public class DrawCircleMouseCommand implements Command {
 			pc.setCenterPoint(center.getCoords());
 			da.setMovedCommand(pc);
 			da.setRepainting(true);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDCMsg2"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		if (clicks == 2) {
 			da.repaint();
@@ -158,6 +166,8 @@ public class DrawCircleMouseCommand implements Command {
 			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new DrawCircleMouseCommand(intFrame));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 	}

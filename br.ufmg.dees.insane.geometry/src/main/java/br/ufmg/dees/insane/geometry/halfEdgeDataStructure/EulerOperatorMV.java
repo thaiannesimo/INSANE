@@ -25,26 +25,29 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class represents the Euler operator MV (Make Vertex).
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class EulerOperatorMV {
 
 	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
 	private Vertex vertex;
 	private String message;
-
+	
 	/**
 	 * This class constructor.
 	 * @param dataStructure the half-edge data structure
 	 */
 	public EulerOperatorMV(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
-
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Geometry");
 	}
 
 	/**
@@ -69,7 +72,7 @@ public class EulerOperatorMV {
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfVertices(max + 1);
 		} else {
-			message = "The vertex (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") already exists!";
+			message = bundle.getString("eulerMV1") + p.getX() + "," + p.getY() + "," + p.getZ() + bundle.getString("eulerMV1");
 		}
 
 	}

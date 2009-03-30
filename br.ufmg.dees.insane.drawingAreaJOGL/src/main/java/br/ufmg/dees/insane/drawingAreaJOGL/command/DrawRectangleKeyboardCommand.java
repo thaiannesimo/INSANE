@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawRectangleDialog;
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo.
  * 
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 16 jan 2009
  */
 public class DrawRectangleKeyboardCommand implements Command {

@@ -1011,18 +1011,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int[] viewport = new int[4];
 		double[] mvmatrix = new double[16];
 		double[] projmatrix = new double[16];
-		int realY = 0; // GL y coord pos
+		//int realY = 0; // GL y coord pos
 		wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
 		vcoord = new double[4];
-		int x = e.getX();
-		int y = e.getY();
+		//int x = e.getX();
+		//int y = e.getY();
 
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
 		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
 
-		realY = viewport[3] - (int) y - 1;
-		glu.gluUnProject((double) x, (double) realY, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+		//realY = viewport[3] - (int) y - 1;
+		//glu.gluUnProject((double) x, (double) realY, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
 		glu.gluProject(wcoord[0], wcoord[1], wcoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
 		
 		if (pw != null) {

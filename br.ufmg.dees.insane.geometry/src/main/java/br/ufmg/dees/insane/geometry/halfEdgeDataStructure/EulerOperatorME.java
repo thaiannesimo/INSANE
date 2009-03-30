@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.util.geometry.Curve;
 
 
@@ -36,6 +38,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 public class EulerOperatorME {
 
 	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
 	private Edge edge;
 	private String message;
 		
@@ -45,7 +48,7 @@ public class EulerOperatorME {
 	 */
 	public EulerOperatorME(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
-
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Geometry");
 	}
 
 	/**
@@ -74,9 +77,9 @@ public class EulerOperatorME {
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
 		} else {
-			message = "The edge which vertices are (" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
-						+ v1.getCoords().getZ() + ") and (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
-						+ v2.getCoords().getZ() + ") already exists!";
+			message = bundle.getString("eulerME1") + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
+						+ v1.getCoords().getZ() + bundle.getString("eulerME2") + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
+						+ v2.getCoords().getZ() + bundle.getString("eulerME3");
 		}
 	}
 
@@ -108,9 +111,9 @@ public class EulerOperatorME {
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
 		} else {
-			message = "The edge which vertices are (" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
-						+ v1.getCoords().getZ() + ") and (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
-						+ v2.getCoords().getZ() + ") already exists!";
+			message = bundle.getString("eulerME1") + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
+						+ v1.getCoords().getZ() + bundle.getString("eulerME2") + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
+						+ v2.getCoords().getZ() + bundle.getString("eulerME3");
 		}
 	}
 	

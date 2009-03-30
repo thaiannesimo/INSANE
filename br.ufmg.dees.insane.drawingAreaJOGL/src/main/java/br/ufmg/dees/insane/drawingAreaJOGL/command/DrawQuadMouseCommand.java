@@ -25,9 +25,12 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -42,7 +45,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A command to add circles using the mouse.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 18 dez 2008
  */
 public class DrawQuadMouseCommand implements Command {
@@ -51,6 +54,7 @@ public class DrawQuadMouseCommand implements Command {
 	private ControllerJOGL				controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private IPoint3d 					point;
 	private Vertex						start;
 	private Vertex						control;
@@ -68,6 +72,9 @@ public class DrawQuadMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDQMsg1"));
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 	}
 
 // *************************************************************************************************************************************
@@ -144,6 +151,8 @@ public class DrawQuadMouseCommand implements Command {
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDQMsg2"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 		if (clicks == 2) {
@@ -156,6 +165,8 @@ public class DrawQuadMouseCommand implements Command {
 			pq.setControlPoint(control.getCoords());
 			pq.setEndPoint(point);
 			da.setMovedCommand(pq);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDQMsg3"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		} 
 		
 		if (clicks == 3) {
@@ -167,6 +178,8 @@ public class DrawQuadMouseCommand implements Command {
 			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new DrawQuadMouseCommand(intFrame));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 	}

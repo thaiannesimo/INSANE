@@ -317,7 +317,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		
 		// ID label
 		labelID = new JLabel();
-		labelID.setText("ID : " + edge.getId());
+		labelID.setText("ID : " + bundle.getString("dlgNull"));
 		labelID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdgeID.add(labelID);
 		labelID.setBounds(50, 117, 80, 25);

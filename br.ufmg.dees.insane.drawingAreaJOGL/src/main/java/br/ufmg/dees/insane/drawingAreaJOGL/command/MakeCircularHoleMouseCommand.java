@@ -26,10 +26,12 @@
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -47,7 +49,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to make circular holes using the mouse.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
 public class MakeCircularHoleMouseCommand implements Command {
@@ -56,6 +58,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 	private ControllerJOGL				controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private IPoint3d 					point;
 	private Vertex						vertex;
 	private Vertex						center;
@@ -75,6 +78,9 @@ public class MakeCircularHoleMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMCHMsg1"));
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 	}
 
 // *************************************************************************************************************************************
@@ -142,7 +148,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-		if (clicks == 2) {
+		if (clicks == 1) {
 			controller.deSelectAll();
 			da.repaint();
 			point = da.getWorldPoint();
@@ -156,9 +162,11 @@ public class MakeCircularHoleMouseCommand implements Command {
 				clicks = 0;
 				da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
 			}
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMCHMsg2"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
-		if (clicks == 4) {
+		if (clicks == 2) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
@@ -167,9 +175,11 @@ public class MakeCircularHoleMouseCommand implements Command {
 			pc.setCenterPoint(center.getCoords());
 			da.setMovedCommand(pc);
 			da.setRepainting(true);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMCHMsg3"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
-		if (clicks == 6) {
+		if (clicks == 3) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
@@ -179,6 +189,8 @@ public class MakeCircularHoleMouseCommand implements Command {
 			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 	}

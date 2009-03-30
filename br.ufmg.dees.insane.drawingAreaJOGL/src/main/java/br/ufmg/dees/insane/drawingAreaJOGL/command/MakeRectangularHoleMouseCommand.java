@@ -26,10 +26,12 @@
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -54,6 +56,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 	private ControllerJOGL				controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private IPoint3d 					point;
 	private Vertex						v1;
 	private Vertex						v2;
@@ -72,6 +75,9 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMRHMsg1"));
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 	}
 
 // *************************************************************************************************************************************
@@ -139,7 +145,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-		if (clicks == 2) {
+		if (clicks == 1) {
 			controller.deSelectAll();
 			da.repaint();
 			point = da.getWorldPoint();
@@ -147,14 +153,16 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			if (!controller.getSelectedFacesList().isEmpty()) {
 				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
 			} else {
-				JOptionPane.showMessageDialog(intFrame, "Select a face!", "Ooops...", 2);
+				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMRHMsg4"), "Ooops...", 2);
 				controller.deSelectAll();
 				clicks = 0;
 				da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
 			}
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMRHMsg2"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
-		if (clicks == 4) {
+		if (clicks == 2) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
@@ -163,9 +171,11 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			pr.setInitialPoint(point);
 			da.setMovedCommand(pr);
 			da.setRepainting(true);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMRHMsg3"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
-		if (clicks == 6) {
+		if (clicks == 3) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
@@ -174,6 +184,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 	}

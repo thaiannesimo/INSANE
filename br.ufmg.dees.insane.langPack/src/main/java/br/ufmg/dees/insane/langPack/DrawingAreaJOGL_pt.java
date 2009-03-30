@@ -244,7 +244,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgMODelete", "Deletar os objetos originais."},
 
 		// Move Edge Dialog
-		{"dlgMETitle", "Mover Arestas"},
+		{"dlgMETitle", "Mov. Arestas"},
 		{"dlgMEMove", "Mover"},
 
 		// Move Object Dialog
@@ -281,12 +281,12 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Rotate Object Dialog
 		{"dlgRotOTitle", "Rotacionar Objetos"},
 		{"dlgRotORotAxis", "Eixo de Rota\u00e7\u00e3o"},
-		{"dlgRotOAxisPosition", "Posi\u00e7\u00e3o do Eixo"},
-		{"dlgRotORotAngle", "\u00c2ngulo de rota\u00e7\u00e3o =                  \u00b0."},
+		{"dlgRotOAxisPosition", "Posi\u00e7\u00e3o dos Eixos"},
+		{"dlgRotORotAngle", "\u00c2ng de rota\u00e7\u00e3o =              \u00b0."},
 		{"dlgRotOMakeCopies", "Fazer c\u00f3pias"},
 
 		// Scale Objects Dialog
-		{"dlgSOTitle", "Escalar Objetos"},
+		{"dlgSOTitle", "Escalonar Objetos"},
 		{"dlgSOScaleFactor", "Fator de Escala"},
 		{"dlgSOUniform", "Escala uniforme"},
 
@@ -295,11 +295,91 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgVIGetCoords", "obter coord."},
 		{"dlgVIGetVID", "obter ID do v\u00e9rt."},
 
+		
+		// Mouse Commands
+
+		// Commons
+		{"cmdRight", "Clique com o bot\u00e3o direito para finalizar o comando."}
+
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Selecione o objeto a ser copiado (v\u00e9rtice/aresta/face)."},
 		{"cmdCOMsg2", "Selecione o ponto de base para a c\u00f3pia."},
 		{"cmdCOMsg3", "Selecione o ponto final para a c\u00f3pia."},
-		{"cmdCOMsg4", "Clique com o bot\u00e3o direito para finalizar o comando."},
+
+		// Draw Arc Mouse Command
+		{"cmdDAMsg1", "Selecione o ponto central do arco."},
+		{"cmdDAMsg2", "Selecione o ponto inicial do arco."},
+		{"cmdDAMsg3", "Selecione o ponto final para terminar o arco."},
+
+		// Draw Circle Mouse Command
+		{"cmdDCMsg1", "Selecione o ponto central do c\u00edrculo."},
+		{"cmdDCMsg2", "Determine o raio do c\u00edrculo para terminar."},
+
+		// Draw Cubic Mouse Command
+		{"cmdDCuMsg1", "Selecione o ponto inicial da c\u00fabica."},
+		{"cmdDCuMsg2", "Selecione o primeiro ponto de controle da c\u00fabica."},
+		{"cmdDCuMsg3", "Selecione o segundo ponto de controle da c\u00fabica."},
+		{"cmdDCuMsg4", "Selecione o ponto final da c\u00fabica para terminar."},
+
+		// Draw Edge Mouse Command
+		{"cmdDEMsg1", "Selecione o ponto inicial da aresta."},
+		{"cmdDEMsg2", "Selecione o ponto final da aresta para terminar."},
+
+		// Draw Face Circle Mouse Command
+		{"cmdDFCMsg1", "Selecione o ponto central da face circular."},
+		{"cmdDFCMsg2", "Determine o raio da face circular para terminar."},
+
+		// Draw Face Rectangle Mouse Command
+		{"cmdDFRMsg1", "Selecione o ponto inicial da face retangular."},
+		{"cmdDFRMsg2", "Selecione o ponto final da face retangular para terminar."},
+
+		// Draw Multiline Mouse Command
+		{"cmdDMMsg1", "Selecione o ponto inicial."},
+		{"cmdDMMsg2", "Selecione outros pontos para continuar a multilinha."},
+
+		// Draw Quad Mouse Command
+		{"cmdDQMsg1", "Selecione o ponto inicial da qu\u00e1drica."},
+		{"cmdDQMsg2", "Selecione o ponto de controle da qu\u00e1drica."},
+		{"cmdDQMsg3", "Selecione o ponto final da qu\u00e1drica para terminar."},
+
+		// Draw Rectangle Mouse Command
+		{"cmdDRMsg1", "Selecione o ponto inicial do ret\u00e2ngulo."},
+		{"cmdDRMsg2", "Selecione o ponto final do ret\u00e2ngulo para terminar."},
+
+		// Draw Region Selected Command
+		{"cmdDReMsg1", "Se voc\u00ea deseja criar uma regi\u00e3o usando v\u00e9rtices, aten\u00e7\u00e3o:\n\n"},
+		{"cmdDReMsg2", "Os v\u00e9rtices devem ser selecionados na ordem correta! (hor\u00e1ria ou anti-hor\u00e1ria)\n\n"},
+		{"cmdDReMsg3", "(o novo pol\u00edgono \u00e9 criado usando apenas arestas retas)"},
+		{"cmdDReMsg4", "Aten\u00e7\u00e3o!"},
+		{"cmdDReMsg5", "Erro!!!"},
+		{"cmdDReMsg6", "Voc\u00ea deve selecionar um pol\u00edgono fechado para compor uma face!"},
+		{"cmdDReMsg7", "Voc\u00ea deve selecionar ao menos 3 v\u00e9rtices para compor uma face!"},
+
+		// Draw Vertex Mouse Command
+		{"cmdDVMsg", "Selecione um ponto para desenhar um v\u00e9rtice."},
+
+		// Make Circular Hole Mouse Command
+		{"cmdMCHMsg1", "Selecione uma face para fazer o furo."},
+		{"cmdMCHMsg2", "Selecione o ponto central do furo circular."},
+		{"cmdMCHMsg3", "Determine o raio do furo circular para terminar."},
+
+		// Make Polygonal Hole Mouse Command
+		{"cmdMPHMsg1", "Selecione o ponto inicial do furo poligonal."},
+		{"cmdMPHMsg2", "Selecione outros pontos para continuar o pol\u00edgono."},
+
+		// Make Rectangular Hole Mouse Command
+		{"cmdMRHMsg1", "Selecione uma face para fazer o furo."},
+		{"cmdMRHMsg2", "Selecione o ponto inicial do furo retangular."},
+		{"cmdMRHMsg3", "Selecione o ponto final do furo retangular para terminar."},
+		{"cmdMRHMsg4", "Selecione uma face!"},
+
+
+
+
+
+
+
+
 
 
 

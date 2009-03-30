@@ -25,9 +25,12 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -51,6 +54,7 @@ public class DrawCubicMouseCommand implements Command {
 	private ControllerJOGL				controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private IPoint3d 					point;
 	private Vertex						start;
 	private Vertex						control1;
@@ -69,6 +73,9 @@ public class DrawCubicMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDCuMsg1"));
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 	}
 
 // *************************************************************************************************************************************
@@ -147,6 +154,8 @@ public class DrawCubicMouseCommand implements Command {
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDCuMsg2"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 		if (clicks == 2) {
@@ -159,9 +168,11 @@ public class DrawCubicMouseCommand implements Command {
 			pq.setControlPoint(control1.getCoords());
 			pq.setEndPoint(point);
 			da.setMovedCommand(pq);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDCuMsg3"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
-		if (clicks == 6) {
+		if (clicks == 3) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
@@ -172,9 +183,11 @@ public class DrawCubicMouseCommand implements Command {
 			pc.setControl2Point(control2.getCoords());
 			pc.setEndPoint(point);
 			da.setMovedCommand(pc);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDCuMsg4"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		} 
 		
-		if (clicks == 8) {
+		if (clicks == 4) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
@@ -183,6 +196,8 @@ public class DrawCubicMouseCommand implements Command {
 			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new DrawCubicMouseCommand(intFrame));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 	}

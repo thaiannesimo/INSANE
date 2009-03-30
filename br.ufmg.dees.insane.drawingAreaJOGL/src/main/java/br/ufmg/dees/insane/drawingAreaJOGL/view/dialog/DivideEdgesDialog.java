@@ -101,6 +101,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 	private ArrayList<Edge> eList;
 	private Edge edge;
+	//private Curve curve;
 
 	/**
 	 * The Constructor method for this class.
@@ -215,7 +216,9 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < eList.size(); i++) {
 					
 					edge = eList.get(i);
-				
+					//curve = edge.getShapeCurve();
+					//Circle circle = (Circle) curve;
+										
 					// creating a list of vertices
 					LinkedList<Vertex> vList = new LinkedList<Vertex>();
 					

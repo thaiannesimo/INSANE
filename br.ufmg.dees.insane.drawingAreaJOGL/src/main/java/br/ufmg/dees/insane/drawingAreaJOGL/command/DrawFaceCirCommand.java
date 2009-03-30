@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * A command to add circular faces.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 16 jan 2009
  */
 public class DrawFaceCirCommand implements Command {

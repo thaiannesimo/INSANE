@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * A command to make polygonal holes.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
 public class MakePolygonalHoleCommand implements Command {

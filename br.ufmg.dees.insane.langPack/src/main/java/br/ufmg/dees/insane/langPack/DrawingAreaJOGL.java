@@ -284,7 +284,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		// Rotate Object Dialog
 		{"dlgRotOTitle", "Rotate Objects"},
 		{"dlgRotORotAxis", "Rotation Axis"},
-		{"dlgRotOAxisPosition", "Axis Position"},
+		{"dlgRotOAxisPosition", "Axis Positions"},
 		{"dlgRotORotAngle", "Rotation angle =                  degrees."},
 		{"dlgRotOMakeCopies", "Make copies"},
 		
@@ -301,16 +301,81 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		
 		// Mouse Commands
 
+		// Commons
+		{"cmdRight", "Right click to end command."}
+
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Select the object to copy (node/edge/face)."},
-		{"cmdCOMsg2", "Select the base point."},
+		{"cmdCOMsg2", "Select the base point to copy."},
 		{"cmdCOMsg3", "Select the final point to finish."},
-		{"cmdCOMsg4", "Right click to end command."},
+		
+		// Draw Arc Mouse Command
+		{"cmdDAMsg1", "Select the arc's center point."},
+		{"cmdDAMsg2", "Select the arc's initial point."},
+		{"cmdDAMsg3", "Select the arc's final point to finish."},
+		
+		// Draw Circle Mouse Command
+		{"cmdDCMsg1", "Select the circle's center point."},
+		{"cmdDCMsg2", "Determine the circle's ray to finish."},
 
+		// Draw Cubic Mouse Command
+		{"cmdDCuMsg1", "Select the cubic's initial point."},
+		{"cmdDCuMsg2", "Select the cubic's first control point."},
+		{"cmdDCuMsg3", "Select the cubic's second control point."},
+		{"cmdDCuMsg4", "Select the cubic's final point to finish."},
 
+		// Draw Edge Mouse Command
+		{"cmdDEMsg1", "Select the edge's initial point."},
+		{"cmdDEMsg2", "Select the edge's final point to finish."},
 
+		// Draw Face Circle Mouse Command
+		{"cmdDFCMsg1", "Select the circular face's center point."},
+		{"cmdDFCMsg2", "Determine the circular face's ray to finish."},
 
+		// Draw Face Rectangle Mouse Command
+		{"cmdDFRMsg1", "Select the rectangular face's initial point."},
+		{"cmdDFRMsg2", "Select the rectangular face's final point to finish."},
 
+		// Draw Multiline Mouse Command
+		{"cmdDMMsg1", "Select the initial point."},
+		{"cmdDMMsg2", "Select other points to continue the multiline."},
+
+		// Draw Quad Mouse Command
+		{"cmdDQMsg1", "Select the quad's initial point."},
+		{"cmdDQMsg2", "Select the quad's control point."},
+		{"cmdDQMsg3", "Select the quad's final point to finish."},
+
+		// Draw Rectangle Mouse Command
+		{"cmdDRMsg1", "Select the rectangle's initial point."},
+		{"cmdDRMsg2", "Select the rectangle's final point to finish."},
+
+		// Draw Region Selected Command
+		{"cmdDReMsg1", "If you want to create the region using vertices, attention:\n\n"},
+		{"cmdDReMsg2", "The vertices must be selected in the correct order! (cw or ccw)\n\n"},
+		{"cmdDReMsg3", "(the new polygon created uses only straight lines)"},
+		{"cmdDReMsg4", "Attention!"},
+		{"cmdDReMsg5", "Error!!!"},
+		{"cmdDReMsg6", "You must select a closed polygon to compose a face!"},
+		{"cmdDReMsg7", "You must select at least 3 vertices to compose a face!"},
+
+		// Draw Vertex Mouse Command
+		{"cmdDVMsg", "Select a point to draw a vertex."},
+
+		// Make Circular Hole Mouse Command
+		{"cmdMCHMsg1", "Select a face to make the hole."},
+		{"cmdMCHMsg2", "Select the circular hole's center point."},
+		{"cmdMCHMsg3", "Determine the circular hole's ray to finish."},
+
+		// Make Polygonal Hole Mouse Command
+		{"cmdMPHMsg1", "Select the polygonal hole's initial point."},
+		{"cmdMPHMsg2", "Select other points to continue the polygon."},
+
+		// Make Rectangular Hole Mouse Command
+		{"cmdMRHMsg1", "Select a face to make the hole."},
+		{"cmdMRHMsg2", "Select the rectanglular hole's initial point."},
+		{"cmdMRHMsg3", "Select the rectanglular hole's final point to finish."},
+		{"cmdMRHMsg4", "Select a face!"},
+		
 
 
 	};

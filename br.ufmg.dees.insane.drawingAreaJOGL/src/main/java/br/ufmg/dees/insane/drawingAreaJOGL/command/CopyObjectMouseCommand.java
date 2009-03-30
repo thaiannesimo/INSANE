@@ -108,30 +108,30 @@ public class CopyObjectMouseCommand implements Command {
 	private void countClicks() {
 
 		if (clicks == 1) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			controller.deSelectAll();
 			point = da.getWorldPoint();
 			select(point);
 			da.repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg2"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 		if (clicks == 2) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg3"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			basePoint = da.getWorldPoint();
 			da.repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg3"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 		if (clicks == 3) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg4"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			finalPoint = da.getWorldPoint();
 			copy();
 			controller.deSelectAll();
 			da.repaint();
 			clicks = 0;
 			da.setClickedCommand(new MoveObjectMouseCommand(intFrame));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 	}

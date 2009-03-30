@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawVertexDialog;
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
  *  
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 21 out 2008
  */
 public class DrawVertexKeyboardCommand implements Command {

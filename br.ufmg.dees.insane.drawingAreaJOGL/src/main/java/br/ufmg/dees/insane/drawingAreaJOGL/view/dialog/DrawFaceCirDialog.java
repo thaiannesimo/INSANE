@@ -525,7 +525,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		});
 		downRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelPointPosition.add(downRadioButton);
-		downRadioButton.setBounds(65, 32, 50, 20);
+		downRadioButton.setBounds(65, 32, 53, 20);
 				
 	// ************************************************************************************************************************************
 		

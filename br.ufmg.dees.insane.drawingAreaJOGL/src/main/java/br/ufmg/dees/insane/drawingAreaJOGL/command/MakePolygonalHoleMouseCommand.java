@@ -26,10 +26,12 @@
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -52,6 +54,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	private ControllerJOGL				controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private IPoint3d 					point;
 	private Face						faceOriginal;
 	private int							clicks = 0;
@@ -66,6 +69,9 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMPHMsg1"));
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		vList = new LinkedList<Vertex>();
 	}
 
@@ -125,44 +131,47 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	 */
 	private void countClicks() {
 
-		if (clicks % 2 == 0) {
-			if (clicks == 2) {
-				
-				controller.deSelectAll();
-				da.repaint();
-				point = da.getWorldPoint();
-				controller.select(da.getViewPoint(point));
-				
-//				start = dataStructure.getVertex(point);
-//	    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
-//				pl.setInitialPoint(start.getCoords());
-//				da.setMovedCommand(pl);
-//				da.setRepainting(true);
-//				dataStructure.getVertex(point).setCtrlVertex(false);
-				
-				if (!controller.getSelectedFacesList().isEmpty()) {
-					this.faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
-				} else {
-					JOptionPane.showMessageDialog(intFrame, "Select a face!", "Ooops...", 2);
-					controller.deSelectAll();
-					clicks = 0;
-					da.setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
-				}				
+		if (clicks == 1) {
+			
+			controller.deSelectAll();
+			da.repaint();
+			point = da.getWorldPoint();
+			controller.select(da.getViewPoint(point));
+			
+//			start = dataStructure.getVertex(point);
+//    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+//			pl.setInitialPoint(start.getCoords());
+//			da.setMovedCommand(pl);
+//			da.setRepainting(true);
+//			dataStructure.getVertex(point).setCtrlVertex(false);
+			
+			if (!controller.getSelectedFacesList().isEmpty()) {
+				this.faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
 			} else {
-				da.repaint();
-				getVertex();
-				vList.add(dataStructure.getVertex(point));
-				dataStructure.getVertex(point).setCtrlVertex(false);
-				da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
-				
-//				start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
-//				end = dataStructure.getVertex(point);
-//				PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
-//				pl.setInitialPoint(start.getCoords());
-//				da.setMovedCommand(pl);
-//				da.setRepainting(true);
+				JOptionPane.showMessageDialog(intFrame, "Select a face!", "Ooops...", 2);
+				controller.deSelectAll();
+				clicks = 0;
+				da.setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
 			}
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMPHMsg2"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		} else {
+			da.repaint();
+			getVertex();
+			vList.add(dataStructure.getVertex(point));
+			dataStructure.getVertex(point).setCtrlVertex(false);
+			da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
+			
+//			start = dataStructure.getVertex(dataStructure.getVerticesList().getLast().getCoords());
+//			end = dataStructure.getVertex(point);
+//			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+//			pl.setInitialPoint(start.getCoords());
+//			da.setMovedCommand(pl);
+//			da.setRepainting(true);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
+		
 	}
 	
 	/** The undo method. */
