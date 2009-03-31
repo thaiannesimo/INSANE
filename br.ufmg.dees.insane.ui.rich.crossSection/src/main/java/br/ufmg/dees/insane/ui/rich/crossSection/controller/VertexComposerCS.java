@@ -148,8 +148,7 @@ public class VertexComposerCS implements Composable {
 	
 	/** {@inheritDoc} */
 	public void selectAll() {
-		if (vertexVisualizable.isSelectable()) {
-			
+				
 			for (int i = 0; i < vertexList.size(); i++) {
 				PointDraw draw = vertexList.get(i);
 					if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
@@ -157,7 +156,7 @@ public class VertexComposerCS implements Composable {
 					}
 				}	
 			da.recompose();
-		}
+		
 	}
 
 	// ****************************************************************************

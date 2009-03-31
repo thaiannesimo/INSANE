@@ -197,8 +197,7 @@ public class FacesComposerCS implements Composable {
 	
 	/** {@inheritDoc} */
 	public void selectAll() {
-		if (faceVisualizable.isSelectable()) {
-			
+					
 			for (int i = 0; i < facesList.size(); i++) {
 				FaceDraw draw = facesList.get(i);
 				if (!controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
@@ -206,7 +205,7 @@ public class FacesComposerCS implements Composable {
 				}
 			}
 		da.recompose();
-		}
+		
 	}
 	
 	/** {@inheritDoc} */

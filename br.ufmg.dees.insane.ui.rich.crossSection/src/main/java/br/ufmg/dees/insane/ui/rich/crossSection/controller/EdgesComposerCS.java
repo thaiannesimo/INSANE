@@ -213,8 +213,7 @@ public class EdgesComposerCS implements Composable {
 
 	/** {@inheritDoc} */
 	public void selectAll() {
-		if (visualizable.isSelectable()) {
-			
+					
 			for (int i = 0; i < edgesList.size(); i++) {
 				LineDraw draw = edgesList.get(i);
 				if (!controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
@@ -222,7 +221,7 @@ public class EdgesComposerCS implements Composable {
 				}
 			} //end of "for"
 		da.recompose();
-		} //end of "if"
+		
 	}
 
 	/** {@inheritDoc} */
