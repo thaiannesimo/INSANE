@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -54,6 +55,7 @@ public class MoveObjectMouseCommand implements Command {
 	private ControllerJOGL				controller;
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private IPoint3d 					point;
 	private IPoint3d					basePoint;
 	private IPoint3d					finalPoint;
@@ -77,7 +79,8 @@ public class MoveObjectMouseCommand implements Command {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.verticesList = controller.getSelectedVerticesList();
 		this.edgesList = controller.getSelectedEdgesList();
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the object to move (node/edge/face).");
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMOMsg1"));
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 	}
 
@@ -95,30 +98,30 @@ public class MoveObjectMouseCommand implements Command {
 	private void countClicks() {
 		
 		if (clicks == 2) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the base point.");
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			controller.deSelectAll();
 			point = da.getWorldPoint();
 			select(point);
 			da.repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMOMsg2"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 		if (clicks == 4) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Select the final point to finish.");
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			basePoint = da.getWorldPoint();
 			da.repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMOMsg3"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 		if (clicks == 6) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText("Right click to end command.");
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			finalPoint = da.getWorldPoint();
 			move();
 			controller.deSelectAll();
 			da.repaint();
 			clicks = 0;
 			da.setClickedCommand(new MoveObjectMouseCommand(intFrame));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
 		
 	}

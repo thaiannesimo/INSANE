@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -49,6 +50,7 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
+	private ResourceBundle		bundle;
 
 	/**
 	 * Default constructor.
@@ -58,6 +60,7 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	/**
@@ -71,7 +74,7 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 		da.removeAllCommands();
 
 		if (v && e && f) {
-			JOptionPane.showMessageDialog(intFrame, "Select two vertices.", "Info", 1);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSDMsg1"), "Info", 1);
 		} else {
 			if ((!v && e && f) && (controller.getSelectedVerticesList().size() == 2)) {
 				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
@@ -85,14 +88,14 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 				double distZ = Double.parseDouble(numberFormat.format(Math.sqrt((p1.getZ() - p2.getZ()) * (p1.getZ() - p2.getZ()))));
 				double dist = Double.parseDouble(numberFormat.format(Math.sqrt(distX * distX + distY * distY + distZ * distZ)));
 				
-				String message = "Distances ----> ";
+				String message = bundle.getString("cmdSDMsg2");
 				message += "X: " + distX + "          Y: " + distY + "          Z: " + distZ + "\n";
-				message += "Total distance between vertices: " + dist;
+				message += bundle.getString("cmdSDMsg4") + dist;
 				
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(message);
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, "Select only two vertices.", "Info", 1);
+				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSDMsg4"), "Info", 1);
 			}
 		}
 

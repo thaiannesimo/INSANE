@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -48,6 +49,7 @@ public class ObjectsInfoSelectedCommand implements Command {
 	private InternalInterface			intFrame;
 	private ControllerJOGL				controller;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private ArrayList<Vertex>			vList;
 	private ArrayList<Edge>				eList;
 	private ArrayList<Face>				fList;
@@ -61,6 +63,7 @@ public class ObjectsInfoSelectedCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.execute();
 	}
 
@@ -75,43 +78,43 @@ public class ObjectsInfoSelectedCommand implements Command {
 		int size = fList.size() + eList.size() + vList.size();
 		
 		info = "";
-		info = info + "-- start --\n\n";
+		info = info + bundle.getString("cmdOIS1");
 			
 		if (size == 1) {
-			info = info + size + " selected object.\n\n";
+			info = info + size + bundle.getString("cmdOIS2");
 		} else {
-			info = info + size + " selected objects.\n\n";	
+			info = info + size + bundle.getString("cmdOIS3");
 		}
 		
 		
 		if (vList.size() == 1) {
-			info = info + "1 selected vertex, ";			
+			info = info + bundle.getString("cmdOIS4");			
 		} else {
-			info = info + vList.size() + " selected vertices, ";
+			info = info + vList.size() + bundle.getString("cmdOIS5");
 		}
 		if (eList.size() == 1) {
-			info = info + "1 selected edge, and ";			
+			info = info + bundle.getString("cmdOIS6");			
 		} else {
-			info = info + eList.size() + " selected edges, and ";
+			info = info + eList.size() + bundle.getString("cmdOIS7");
 		}
 		if (fList.size() == 1) {
-			info = info + "1 selected face.\n\n";			
+			info = info + bundle.getString("cmdOIS8");
 		} else {
-			info = info + fList.size() + " selected faces.\n\n";
+			info = info + fList.size() + bundle.getString("cmdOIS9");
 		}
 		
 		if (vList.size() != 0) {
 			for (int v = 0; v < vList.size(); v++) {
-				info = info + "Vertex " + vList.get(v).getId() + " >> coords ( " + vList.get(v).getCoords().getX() + " , "
-				+ vList.get(v).getCoords().getY() + " , " + vList.get(v).getCoords().getZ() + " ).\n";
+				info = info + bundle.getString("cmdOIS10") + vList.get(v).getId() + bundle.getString("cmdOIS11")
+				+ vList.get(v).getCoords().getX() + " , " + vList.get(v).getCoords().getY() + " , " + vList.get(v).getCoords().getZ() + " ).\n";
 			}
 			info = info + "\n";
 		}
 
 		if (eList.size() != 0) {
 			for (int e = 0; e < eList.size(); e++) {
-				info = info + "Edge " + eList.get(e).getId() + " >> vertex 1 (ID: " + eList.get(e).getVStart().getId()
-				+ "), vertex 2 (ID: " + eList.get(e).getVEnd().getId() + ").\n";
+				info = info + bundle.getString("cmdOIS12") + eList.get(e).getId() + bundle.getString("cmdOIS13")
+				+ eList.get(e).getVStart().getId() + bundle.getString("cmdOIS14") + eList.get(e).getVEnd().getId() + ").\n";
 			}
 			info = info + "\n";
 		}
@@ -129,12 +132,12 @@ public class ObjectsInfoSelectedCommand implements Command {
 				for (int b = 0; b < dataStructure.getEdges(fList.get(f)).size(); b++) {
 					eID = eID + dataStructure.getEdges(fList.get(f)).get(b).getId() + ", ";
 				}
-				info = info + "Face " + fList.get(f).getId() + ">> edges "
-				+ eID + "/ vertices " + vID + ".\n";
+				info = info + "Face " + fList.get(f).getId() + bundle.getString("cmdOIS15")
+				+ eID + bundle.getString("cmdOIS16") + vID + ".\n";
 			}
 		}
 		
-		info = info + "-- finish --";
+		info = info + bundle.getString("cmdOIS17");
 
 		JOptionPane.showMessageDialog(intFrame, info, "INFO", 1);
 		

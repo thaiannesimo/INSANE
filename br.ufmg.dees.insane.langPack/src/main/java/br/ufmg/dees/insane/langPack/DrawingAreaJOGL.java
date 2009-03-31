@@ -147,7 +147,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDCCTitle", "Draw Cubic Curve"},
 		{"dlgDCCControl1", "Control 1"},
 		{"dlgDCCControl2", "Control 2"},
-		{"dlgDCCClosePoly", "Make circular region (closed polygon), using Control 1"},
+		{"dlgDCCClosePoly", "Make circular region (closed polygon), using Control 1."},
 
 		// Draw Edge Dialog
 		{"dlgDETitle", "Draw Edge"},
@@ -261,9 +261,6 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgOINumberV", "Number of Vertices: "},
 		{"dlgOINumberE", "Number of Edges: "},
 		{"dlgOINumberF", "Number of Faces: "},
-		{"dlgVITitle", "Vertex Info"},
-		{"dlgEITitle", "Edge Info"},
-		{"dlgFITitle", "Face Info"},
 		{"dlgOIRefreshPanel", "Refresh Panel"},
 		{"dlgOIRenumber", "Renumber Objects"},
 		
@@ -303,6 +300,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 
 		// Commons
 		{"cmdRight", "Right click to end command."},
+		{"cmdSelect", "Select some objects."},
 
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Select the object to copy (node/edge/face)."},
@@ -375,7 +373,50 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdMRHMsg2", "Select the rectanglular hole's initial point."},
 		{"cmdMRHMsg3", "Select the rectanglular hole's final point to finish."},
 		{"cmdMRHMsg4", "Select a face!"},
+
+		// Move Objects Mouse Command
+		{"cmdMOMsg1", "Select the object to move (node/edge/face)."},
+		{"cmdMOMsg2", "Select the base point to move."},
+		{"cmdMOMsg3", "Select the final point to finish."},
+
+		// Move Edge Command
+		{"cmdMEMsg", "Select at least one edge."},
 		
+		// Move Vertex Command
+		{"cmdMVMsg", "Select at least one vertex."},
+
+		// Objects Info Selected Command
+		{"cmdOIS1", "-- start --\n\n"},
+		{"cmdOIS2", " selected object.\n\n"},
+		{"cmdOIS3", " selected objects.\n\n"},
+		{"cmdOIS4", "1 selected vertex, "},
+		{"cmdOIS5", " selected vertices, "},
+		{"cmdOIS6", "1 selected edge, and "},
+		{"cmdOIS7", " selected edges, and "},
+		{"cmdOIS8", "1 selected face.\n\n"},
+		{"cmdOIS9", " selected faces.\n\n"},
+		{"cmdOIS10", "Vertex "},
+		{"cmdOIS11", " >> coords ( "},
+		{"cmdOIS12", "Edge "},
+		{"cmdOIS13", " >> vertex 1 (ID: "},
+		{"cmdOIS14", "), vertex 2 (ID: "},
+		{"cmdOIS15", ">> edges "},
+		{"cmdOIS16", "/ vertices "},
+		{"cmdOIS17", "-- finish --"},
+
+		// Scale Objects None Selected Command
+		{"cmdSOMsg", "Select some edges/faces."},
+
+		// Show Distance Between Vertices Command
+		{"cmdSDMsg1", "Select two vertices."},
+		{"cmdSDMsg2", "Distances ----> "},
+		{"cmdSDMsg3", "Total distance between vertices: "},
+		{"cmdSDMsg4", "Select only two vertices."},
+
+
+
+
+
 
 
 	};

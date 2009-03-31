@@ -147,7 +147,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDCCTitle", "Desenhar Curva C\u00fabica"},
 		{"dlgDCCControl1", "Controle 1"},
 		{"dlgDCCControl2", "Controle 2"},
-		{"dlgDCCClosePoly", "Formar regi\u00e3o circular (pol\u00edgono fechado) usando o ponto Controle 1"},
+		{"dlgDCCClosePoly", "Formar regi\u00e3o circular (pol\u00edgono fechado) usando o ponto Controle 1."},
 
 		// Draw Edge Dialog
 		{"dlgDETitle", "Desenhar Aresta"},
@@ -300,6 +300,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 
 		// Commons
 		{"cmdRight", "Clique com o bot\u00e3o direito para finalizar o comando."},
+		{"cmdSelect", "Selecione alguns objetos."},
 
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Selecione o objeto a ser copiado (v\u00e9rtice/aresta/face)."},
@@ -373,10 +374,44 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdMRHMsg3", "Selecione o ponto final do furo retangular para terminar."},
 		{"cmdMRHMsg4", "Selecione uma face!"},
 
+		// Move Objects Mouse Command
+		{"cmdMOMsg1", "Selecione o objeto a ser movido (v\u00e9rtice/aresta/face)."},
+		{"cmdMOMsg2", "Selecione o ponto de base para mover."},
+		{"cmdMOMsg3", "Selecione o ponto final para mover."},
 
+		// Move Edge Command
+		{"cmdMEMsg", "Selecione pelo menos uma aresta."},
+		
+		// Move Vertex Command
+		{"cmdMVMsg", "Selecione pelo menos um v\u00e9rtice."},
 
+		// Objects Info Selected Command
+		{"cmdOIS1", "-- in\u00edcio --\n\n"},
+		{"cmdOIS2", " objeto selecionado.\n\n"},
+		{"cmdOIS3", " objetos selecionados.\n\n"},
+		{"cmdOIS4", "1 v\u00e9rtice selecionado, "},
+		{"cmdOIS5", " v\u00e9rtices selecionados, "},
+		{"cmdOIS6", "1 aresta selecionada e "},
+		{"cmdOIS7", " arestas selecionadas e "},
+		{"cmdOIS8", "1 face selecionada.\n\n"},
+		{"cmdOIS9", " faces selecionadas.\n\n"},
+		{"cmdOIS10", "V\u00e9rtice "},
+		{"cmdOIS11", " >> coordenadas ( "},
+		{"cmdOIS12", "Aresta "},
+		{"cmdOIS13", " >> v\u00e9rtice 1 (ID: "},
+		{"cmdOIS14", "), v\u00e9rtice 2 (ID: "},
+		{"cmdOIS15", ">> arestas "},
+		{"cmdOIS16", "/ v\u00e9rtices "},
+		{"cmdOIS17", "---- fim ----"},
 
+		// Scale Objects None Selected Command
+		{"cmdSOMsg", "Selecione algumas arestas/faces."},
 
+		// Show Distance Between Vertices Command
+		{"cmdSDMsg1", "Selecione dois v\u00e9rtices."},
+		{"cmdSDMsg2", "Dist\u00e2ncias ----> "},
+		{"cmdSDMsg3", "Dist\u00e2ncia total entre os v\u00e9rtices: "},
+		{"cmdSDMsg4", "Selecione apenas dois v\u00e9rtices."},
 
 
 
