@@ -102,7 +102,7 @@ public class DrawRectangleMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		controller.select(da.getViewPoint(point));
+		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			

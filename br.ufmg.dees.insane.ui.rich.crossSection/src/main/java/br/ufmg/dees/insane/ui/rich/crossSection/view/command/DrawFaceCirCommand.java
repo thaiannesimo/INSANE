@@ -71,6 +71,9 @@ public class DrawFaceCirCommand implements Command {
 		
 		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
 		
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure());
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);

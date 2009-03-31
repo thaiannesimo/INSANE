@@ -34,7 +34,7 @@ import java.util.ListResourceBundle;
  * @author Vilela, Carlos Henrique Belem
  * @since 30 mar 09
  */
-public class DrawingAreaJOGL_pt extends ListResourceBundle {
+public class Geometry_pt extends ListResourceBundle {
 
 	/** {@inheritDoc} */
 	@Override

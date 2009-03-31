@@ -102,8 +102,7 @@ public class ShowSelectionCommand implements Command {
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().setInvisibleList(invisibleList);
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().setInvisibleList(invisibleList);
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().setInvisibleList(invisibleList);
-		
-		
+				
 	}
 
 	/** {@inheritDoc} */

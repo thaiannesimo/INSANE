@@ -302,7 +302,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		// Mouse Commands
 
 		// Commons
-		{"cmdRight", "Right click to end command."}
+		{"cmdRight", "Right click to end command."},
 
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Select the object to copy (node/edge/face)."},

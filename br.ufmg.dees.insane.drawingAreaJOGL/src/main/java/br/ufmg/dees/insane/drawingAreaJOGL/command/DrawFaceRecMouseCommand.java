@@ -102,7 +102,7 @@ public class DrawFaceRecMouseCommand implements Command {
 	private void getVertex() {
 		point = da.getWorldPoint();
 		
-		controller.select(da.getViewPoint(point));
+		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
@@ -195,6 +195,8 @@ public class DrawFaceRecMouseCommand implements Command {
 		// creates the edges and the rectangular face
 		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 		opMF.addFaceByVertices(vList);
+		
+		dataStructure.getPlanarSubdivision();
 		
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);

@@ -61,6 +61,7 @@ public class DrawMultilineMouseCommand implements Command {
 	private IPoint3d                    p;
 	private Vertex                      v1;
 	private Vertex                      v2;
+	private boolean select;
 // *************************************************************************************************************************************
 
 	/**
@@ -75,6 +76,8 @@ public class DrawMultilineMouseCommand implements Command {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDMMsg1"));
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		select = false;
+		
 	}
 
 // *************************************************************************************************************************************
@@ -85,7 +88,6 @@ public class DrawMultilineMouseCommand implements Command {
 	 */
 	public void execute() {
 		clicks++;
-		
 		countClicks();
 		da.repaint();
 		
@@ -100,7 +102,7 @@ public class DrawMultilineMouseCommand implements Command {
 	private void getVertex() {
 		controller.deSelectAll();
 		point = da.getWorldPoint();
-		controller.select(da.getViewPoint(point));
+		controller.select(point);
 	
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			point = controller.getSelectedVerticesList().get(0).getCoords();
@@ -131,7 +133,7 @@ public class DrawMultilineMouseCommand implements Command {
 			}
 		}
 		
-		if (clicks >= 4) {
+		if (clicks >= 2) {
 			makeEdges();	
 		}
 		
@@ -146,7 +148,7 @@ public class DrawMultilineMouseCommand implements Command {
 
 		if (clicks == 1) {
 			getVertex();
-			//point = da.getWorldPoint();
+			
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			start = dataStructure.getVertex(point);
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
@@ -183,10 +185,18 @@ public class DrawMultilineMouseCommand implements Command {
 		if (p != null) {
 			 v1 = dataStructure.getVerticesList().get(size - 1);
 			 v2 = dataStructure.getVertex(p);
+			 select = true;
+			 p = null;
+		
 		} else {
-			 v2 = dataStructure.getVerticesList().get(size - 1);
-			 v1 = dataStructure.getVerticesList().get(size - 2);
-			 
+				if (select) {
+					v2 = dataStructure.getVerticesList().get(size - 1);
+					v1 = dataStructure.getVertex(point);
+					select = false;
+				} else {
+				 v2 = dataStructure.getVerticesList().get(size - 1);
+				 v1 = dataStructure.getVerticesList().get(size - 2);
+				}
 		}
 		
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {

@@ -98,15 +98,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdMenu itemMoveDialog = new CmdMenu("Move");
 	private static CmdMenu showMaterialPointsLabelM = new CmdMenu();
 	private static CmdMenu showMaterialPointsCoordsM = new CmdMenu();
-	private static CmdMenu itemProjectionXY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
-	private static CmdMenu itemProjectionYZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
-	private static CmdMenu itemProjectionXZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
-	private static CmdMenu itemPerpectiveSE = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
-	private static CmdMenu itemPerpectiveSW = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
-	private static CmdMenu itemPerpective = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Perspective.gif")));
-	private static CmdMenu itemRotationX = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
-	private static CmdMenu itemRotationY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
-	private static CmdMenu itemRotationZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
+
 	private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
 	private final CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
 
@@ -135,19 +127,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	
 	// view Tool Bar
 	private static JToolBar viewToolBar = new JToolBar();
-
-	private static CmdButton xyPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
-	private static CmdButton xzPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
-	private static CmdButton yzPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
-	private static CmdButton isoSEButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
-	private static CmdButton isoSWButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
-	private static CmdButton perspectiveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
-	private static CmdButton xRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
-	private static CmdButton yRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
-	private static CmdButton zRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
-	private static DecimalField setAngleStepField = new DecimalField();
-	//private static DecimalField setMoveStepField = new DecimalField();
-
 	// mouse Tool Bar
 	private static JToolBar mouseToolBar = new JToolBar();
 
@@ -336,79 +315,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		// Setting the PlanBar
 		viewToolBar.removeAll();
 		viewToolBar.setFloatable(true);
-
-		viewToolBar.add(xyPlanButton);
-		setDimensionButtons(xyPlanButton);
-		xyPlanButton.setToolTipText("XY");
-		//xyPlanButton.setCommand(setPlanXYCmd);
-		xyPlanButton.removeListeners();
-		xyPlanButton.addActionListener(this);
-		xyPlanButton.setEnabled(false);
-
-		viewToolBar.add(yzPlanButton);
-		setDimensionButtons(yzPlanButton);
-		yzPlanButton.setToolTipText("YZ");
-		//yzPlanButton.setCommand(setPlanYZCmd);
-		yzPlanButton.removeListeners();
-		yzPlanButton.addActionListener(this);
-		yzPlanButton.setEnabled(false);
-
-		viewToolBar.add(xzPlanButton);
-		setDimensionButtons(xzPlanButton);
-		xzPlanButton.setToolTipText("XZ");
-		//xzPlanButton.setCommand(setPlanXZCmd);
-		xzPlanButton.removeListeners();
-		xzPlanButton.addActionListener(this);
-		xzPlanButton.setEnabled(false);
-
-		viewToolBar.add(isoSEButton);
-		setDimensionButtons(isoSEButton);
-		isoSEButton.setToolTipText("Perspective SE");
-		//isoSEButton.setCommand(setPerspectiveSECmd);
-		isoSEButton.removeListeners();
-		isoSEButton.addActionListener(this);
-		isoSEButton.setEnabled(false);
-
-		viewToolBar.add(isoSWButton);
-		setDimensionButtons(isoSWButton);
-		isoSWButton.setToolTipText("Perspective SW");
-		//isoSWButton.setCommand(setPerspectiveSWCmd);
-		isoSWButton.removeListeners();
-		isoSWButton.addActionListener(this);
-		isoSWButton.setEnabled(false);
-
-		viewToolBar.add(perspectiveButton);
-		setDimensionButtons(perspectiveButton);
-		perspectiveButton.setToolTipText("Perspective");
-		//perspectiveButton.setCommand(setPerspectiveCmd);
-		perspectiveButton.removeListeners();
-		perspectiveButton.addActionListener(this);
-		perspectiveButton.setEnabled(false);
-		
-		viewToolBar.add(xRotationButton);
-		setDimensionButtons(xRotationButton);
-		xRotationButton.setToolTipText("Rotation in X");
-		//xRotationButton.setCommand(setRotationXCmd);
-		xRotationButton.removeListeners();
-		xRotationButton.addActionListener(this);
-		xRotationButton.setEnabled(false);
-		
-		viewToolBar.add(yRotationButton);
-		setDimensionButtons(yRotationButton);
-		yRotationButton.setToolTipText("Rotation in Y");
-		//yRotationButton.setCommand(setRotationYCmd);
-		yRotationButton.removeListeners();
-		yRotationButton.addActionListener(this);
-		yRotationButton.setEnabled(false);
-
-		viewToolBar.add(zRotationButton);
-		setDimensionButtons(zRotationButton);
-		zRotationButton.setToolTipText("Rotation in Z");
-		//zRotationButton.setCommand(setRotationZCmd);
-		zRotationButton.removeListeners();
-		zRotationButton.addActionListener(this);
-		zRotationButton.setEnabled(false);
-
+	
 		// Setting tool bar
 		mouseToolBar.removeAll();
 		mouseToolBar.setFloatable(true);
@@ -581,64 +488,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		showMaterialPointsCoordsM.setCommand(cdmShowVerticesCoords);
 		showMaterialPointsCoordsM.removeListeners();
 		showMaterialPointsCoordsM.addActionListener(this);
-		
-		menuView.addSeparator();
-
-		menuView.add(itemProjectionXY);
-		itemProjectionXY.removeListeners();
-		// itemProjectionXY.setCommand(setPlanXYCmd);
-		itemProjectionXY.addActionListener(this);
-		itemProjectionXY.setEnabled(false);
-		
-		menuView.add(itemProjectionYZ);
-		itemProjectionYZ.removeListeners();
-		// itemProjectionYZ.setCommand(setPlanYZCmd);
-		itemProjectionYZ.addActionListener(this);
-		itemProjectionYZ.setEnabled(false);
-		
-		menuView.add(itemProjectionXZ);
-		itemProjectionXZ.removeListeners();
-		// itemProjectionXZ.setCommand(setPlanXZCmd);
-		itemProjectionXZ.addActionListener(this);
-		itemProjectionXZ.setEnabled(false);
-	
-		menuView.add(itemPerpectiveSE);
-		itemPerpectiveSE.removeListeners();
-		// itemPerpectiveSE.setCommand(setPerspectiveSECmd);
-		itemPerpectiveSE.addActionListener(this);
-		itemPerpectiveSE.setEnabled(false);
-		
-		menuView.add(itemPerpectiveSW);
-		itemPerpectiveSW.removeListeners();
-		// itemPerpectiveSW.setCommand(setPerspectiveSWCmd);
-		itemPerpectiveSW.addActionListener(this);
-		itemPerpectiveSW.setEnabled(false);
-		
-		menuView.add(itemPerpective);
-		itemPerpective.removeListeners();
-		// itemPerpective.setCommand(setPerspectiveCmd);
-		itemPerpective.addActionListener(this);
-		itemPerpective.setEnabled(false);
-		
-		menuView.addSeparator();
-
-		menuView.add(itemRotationX);
-		itemRotationX.removeListeners();
-		// itemRotationX.setCommand(setRotationXCmd);
-		itemRotationX.addActionListener(this);
-		itemRotationX.setEnabled(false);	
-		
-		menuView.add(itemRotationY);
-		itemRotationY.removeListeners();
-		// itemRotationY.setCommand(setRotationYCmd);
-		itemRotationY.addActionListener(this);
-		itemRotationY.setEnabled(false);
-		
-		menuView.add(itemRotationZ);
-		itemRotationZ.removeListeners();
-		// itemRotationZ.setCommand(setRotationZCmd);
-		itemRotationZ.addActionListener(this);
-		itemRotationZ.setEnabled(false);
 		
 		menuView.addSeparator();
 
@@ -867,16 +716,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		showMaterialPointsCoordsM.setText(bundle.getString("toolTipShowMatPointsCoords"));
 		showMaterialPointsLabelM.setText(bundle.getString("toolTipShowMatPointsLabel"));
 		
-		itemProjectionXY.setText(bundle.getString("uiItemProjectionXY"));
-		itemProjectionYZ.setText(bundle.getString("uiItemProjectionYZ"));
-		itemProjectionXZ.setText(bundle.getString("uiItemProjectionXZ"));
-		itemPerpectiveSE.setText(bundle.getString("uiItemPerspectiveSE"));
-		itemPerpectiveSW.setText(bundle.getString("uiItemPerspectiveSW"));
-		itemPerpective.setText(bundle.getString("uiItemPerspective"));
-		itemRotationX.setText(bundle.getString("uiItemRotationX"));
-		itemRotationY.setText(bundle.getString("uiItemRotationY"));
-		itemRotationZ.setText(bundle.getString("uiItemRotationZ"));
-
 		itemMoveDialog.setText(bundle.getString("uiItemMove"));
 		itemViewGlobalAxis.setText(bundle.getString("uiItemGlobalAxis"));
 		itemViewLocalAxis.setText(bundle.getString("uiItemLocalAxis"));
@@ -908,18 +747,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		zoomAll.setToolTipText(bundle.getString("toolTipZoomAll"));
 		fit.setToolTipText(bundle.getString("toolTipFit"));
 		zoomPrevious.setToolTipText(bundle.getString("toolTipZoomPrevious"));
-
-		xyPlanButton.setToolTipText(bundle.getString("toolTipXYPlane"));
-		xzPlanButton.setToolTipText(bundle.getString("toolTipXZPlane"));
-		yzPlanButton.setToolTipText(bundle.getString("toolTipYZPlane"));
-		isoSEButton.setToolTipText(bundle.getString("toolTipPerspectiveSE"));
-		isoSWButton.setToolTipText(bundle.getString("toolTipPerspectiveSW"));
-		perspectiveButton.setToolTipText(bundle.getString("toolTipPerspective"));
-		xRotationButton.setToolTipText(bundle.getString("toolTipRotationX"));
-		yRotationButton.setToolTipText(bundle.getString("toolTipRotationY"));
-		zRotationButton.setToolTipText(bundle.getString("toolTipRotationZ"));
-		setAngleStepField.setToolTipText(bundle.getString("toolTipAngleStep"));
-
+		
 		// Setting tool bar
 		scaleButton.setToolTipText(bundle.getString("toolTipScale"));
 		spinButton.setToolTipText(bundle.getString("toolTipSpin"));

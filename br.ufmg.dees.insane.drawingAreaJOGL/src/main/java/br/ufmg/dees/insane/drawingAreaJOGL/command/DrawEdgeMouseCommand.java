@@ -100,7 +100,7 @@ public class DrawEdgeMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = new IPoint3d(da.getWorldPoint());
-		//controller.select(da.getViewPoint(point));
+		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
