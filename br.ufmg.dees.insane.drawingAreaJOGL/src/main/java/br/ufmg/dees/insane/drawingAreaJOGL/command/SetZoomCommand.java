@@ -57,12 +57,13 @@ public class SetZoomCommand implements Command {
 	 */
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		IPoint3d point = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+		IPoint3d point = new IPoint3d(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint());
 		click++;
 		if (click % 2 != 0) {
 			po = point;
 			PreviewZoomCommand pz = new PreviewZoomCommand(parent);
-			pz.setInitialPoint(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint());
+			pz.setInitialPoint(po);
+			//pz.setInitialPoint(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint());
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(pz);
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
 		} else {

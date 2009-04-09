@@ -115,6 +115,8 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.InformationCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ListDataCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MeshStateListCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MeshStateOnCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MeshStateScaleCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MoveCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.NodalContourSelectionCommand;
@@ -178,6 +180,8 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 	// Results commands
 	private final Command meshStateListCmd = new MeshStateListCommand(this);
+	private final Command meshStateOnCommand = new MeshStateOnCommand(this);
+	private final Command meshStateScaleCommand = new MeshStateScaleCommand(this);
 	private final Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
 	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
 	private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
@@ -296,7 +300,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private static CmdMenu itemRotationY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
 	private static CmdMenu itemRotationZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
 	private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
-	private final CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
+	private static CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
 
 	// Menu Settings
 	private static JMenu menuSettings = new JMenu("Settings");
@@ -403,6 +407,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private static CmdButton elementsDiscontinuousResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressDicon.gif")));
 	private static CmdButton diagramResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
 	private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MeshState.gif")));
+	private static CmdButton meshStateScaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
 	private static CmdButton graphButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/graph.gif")));
 	private static CmdButton infoButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListInformation.gif")));
 
@@ -531,8 +536,10 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 
-		//((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(limits.getMinX(),limits.getMinY(),-10,limits.getMaxX(),limits.getMaxY(),10);
-		
+		// ((IViewJOGL)
+		// this.view).getDrawingAreaJOGL().setLimits(limits.getMinX(),limits.getMinY(),-
+		// 10,limits.getMaxX(),limits.getMaxY(),10);
+
 		this.stepLabels = getStepsLabels();
 	}
 
@@ -1119,9 +1126,16 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		resultsToolBar.add(meshStateButton);
 		setDimensionButtons(meshStateButton);
 		meshStateButton.setToolTipText("Mesh State");
-		meshStateButton.setCommand(meshStateListCmd);
+		meshStateButton.setCommand(meshStateOnCommand);
 		meshStateButton.removeListeners();
 		meshStateButton.addActionListener(this);
+		
+		resultsToolBar.add(meshStateScaleButton);
+		setDimensionButtons(meshStateScaleButton);
+		meshStateScaleButton.setToolTipText("Scale");
+		meshStateScaleButton.setCommand(meshStateScaleCommand);
+		meshStateScaleButton.removeListeners();
+		meshStateScaleButton.addActionListener(this);
 
 		resultsToolBar.add(graphButton);
 		setDimensionButtons(graphButton);

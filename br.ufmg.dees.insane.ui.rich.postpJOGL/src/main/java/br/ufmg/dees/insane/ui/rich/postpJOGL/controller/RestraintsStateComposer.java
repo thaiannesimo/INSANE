@@ -384,5 +384,10 @@ public class RestraintsStateComposer implements Composable {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 	}
+	
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		// TODO Auto-generated method stub
+	}
 
 }

@@ -32,7 +32,6 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * @author Samuel Penna, Roque Pitangueira
@@ -58,7 +57,7 @@ public class LastZoomCommand implements Command {
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomPrevious"));
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().lastZoom();
+		//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().lastZoom();
 	}
 
 	/**

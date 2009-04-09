@@ -28,35 +28,30 @@ package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
 import java.awt.Color;
 import java.awt.Cursor;
-import java.awt.Graphics;
-import java.awt.Point;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
-import java.awt.geom.Point2D;
-import java.awt.geom.Rectangle2D;
-import java.awt.print.PageFormat;
-import java.awt.print.Printable;
-import java.awt.print.PrinterException;
 
 import javax.media.opengl.GLCapabilities;
 import javax.media.opengl.GLEventListener;
 import javax.media.opengl.GLJPanel;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 /**
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
  */
-public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printable, MouseListener, MouseMotionListener, GLEventListener {
+public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseListener, MouseMotionListener, GLEventListener {
 
 	private static final long serialVersionUID = 1L;
 
 	private TransformJOGL transform = new TransformJOGL();
-	private Point viewPoint = new Point();
+	//private Point viewPoint = new Point();
 	private boolean isGridOn = false;
 	private Color gridColor = Color.black;
-	private double gridIncX = 1;
-	private double gridIncY = 1;
-	private double gridIncZ = 1;
+	private double gridIncX = 5.0;
+	private double gridIncY = 5.0;
+	private double gridIncZ = 5.0;
 	private boolean isSnapOn = true;
 	private double[] zoom = new double[32];
 	private boolean firstZoom = true;
@@ -69,7 +64,7 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 	 * @param view the view.
 	 */
 	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-		//super(caps);
+		super(caps);
 		this.view = view;
 		this.addMouseListener(this);
 		this.addMouseMotionListener(this);
@@ -91,89 +86,25 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 	public abstract void recompose();
 
 	/**
-	 * @param rec the area of canvas.
-	 */
-	public void setZoom(Rectangle2D rec) {
-
-		if (firstZoom) {
-			zoom[0] = rec.getX();
-			zoom[1] = rec.getY();
-			zoom[2] = rec.getWidth();
-			zoom[3] = rec.getHeight();
-			for (int i = 1; i < 9; i++) {
-				for (int j = 31; j > 3; j--) {
-					zoom[j] = zoom[j - 4];
-				}
-			}
-			firstZoom = false;
-		}
-
-		for (int i = 31; i > 3; i--) {
-			zoom[i] = zoom[i - 4];
-		}
-		zoom[0] = rec.getX();
-		zoom[1] = rec.getY();
-		zoom[2] = rec.getWidth();
-		zoom[3] = rec.getHeight();
-
-		transform.setLimits(rec);
-
-		this.recompose();
-
-	}
-
-	/**
-	 * @return the current zoom.
-	 */
-	public Rectangle2D getCurrentZoom() {
-		return transform.getLimits();
-	}
-
-	/**
-	 * The last zoom.
-	 */
-	public void lastZoom() {
-		for (int i = 0; i < 28; i++) {
-			zoom[i] = zoom[i + 4];
-		}
-		Rectangle2D rec = new Rectangle2D.Double(zoom[0], zoom[1], zoom[2], zoom[3]);
-		transform.setLimits(rec);
-		this.recompose();
-	}
-
-	
-
-	/** {@inheritDoc} */
-	public int print(Graphics arg0, PageFormat arg1, int arg2) throws PrinterException {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/**
-	 * @return  Returns the current mouse position in device coordinates.
-	 */
-	public Point getViewPoint() {
-		return viewPoint;
-	}
-
-	/**
 	 * Snaps point to Grid.
 	 * @param po the view point.
 	 * @return the point.
 	 */
-	protected Point2D snap(Point2D po) {
+	protected IPoint3d snap(IPoint3d po) {
+		IPoint3d p = (IPoint3d) po;
+		IPoint3d inc = new IPoint3d(gridIncX, gridIncY, gridIncZ);
 
-		Point2D.Double p = (Point2D.Double) po;
-		Point2D.Double inc = new Point2D.Double(gridIncX, gridIncY);
-
-		double x = p.x / inc.x;
-		double y = p.y / inc.y;
+		double x = p.getX() / inc.getX();
+		double y = p.getY() / inc.getY();
+		double z = p.getZ() / inc.getZ();
 
 		x = Math.round(x);
 		y = Math.round(y);
+		z = Math.round(z);
 
-		p.x = x * inc.x;
-		p.y = y * inc.y;
+		p.setX(x * inc.getX());
+		p.setY(y * inc.getY());
+		p.setZ(z * inc.getZ());
 
 		return p;
 	}
@@ -354,12 +285,12 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements Printa
 		this.view = view;
 	}
 
-	/**
-	 * Set the Point to viewPoint.
-	 * @param viewPoint the viewPoint to set
-	 */
-	public void setViewPoint(Point viewPoint) {
-		this.viewPoint = viewPoint;
-	}
+//	/**
+//	 * Set the Point to viewPoint.
+//	 * @param viewPoint the viewPoint to set
+//	 */
+//	public void setViewPoint(Point viewPoint) {
+//		this.viewPoint = viewPoint;
+//	}
 
 }

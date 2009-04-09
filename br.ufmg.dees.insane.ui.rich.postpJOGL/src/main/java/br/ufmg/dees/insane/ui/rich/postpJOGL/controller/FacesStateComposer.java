@@ -31,6 +31,9 @@ import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
+import javax.media.opengl.glu.GLU;
+import javax.media.opengl.glu.GLUtessellator;
+import javax.media.opengl.glu.GLUtessellatorCallback;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
@@ -48,8 +51,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-import com.sun.opengl.util.GLUT;
-
 /**
  * The class compose the faces state.
  * @author Samuel Silva Penna
@@ -63,9 +64,9 @@ public class FacesStateComposer implements Composable {
 	private FaceStateVisualizable faceStateVisualizable;
 	private FaceVisualizable faceVisualizable;
 	private MeshVisualizable meshVisualizable;
-	private GLUT glut = new GLUT();
-
-	public static final String FACES_COMPOSER = "FACES_COMPOSER";
+	private int startList;
+	private GLU glu;
+	public static final String FACES_STATE_COMPOSER = "FACES_STATE_COMPOSER";
 
 	/**
 	 * The Constructor method for this class.
@@ -79,7 +80,7 @@ public class FacesStateComposer implements Composable {
 	 * @param view The view.
 	 * @param model The model.
 	 */
-	public FacesStateComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public FacesStateComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
 		this.view = (PostpJOGLView) view;
 		this.modelFemMesh = model;
 		this.faceStateVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceStateVisualizable();
@@ -179,42 +180,118 @@ public class FacesStateComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		if (faceStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
-			LinkedList<Face> faces = this.modelFemMesh.getFacesList();
-			// Drawing the faces state
-			if (meshVisualizable.isMeshStateOnOff()) {
-				for (int k = 0; k < this.faceOnMeshStateDraw.size(); k++) {
-					FaceDraw face = ((FaceDraw) this.faceOnMeshStateDraw.get(k));
-					face.setColor(faceStateVisualizable.getColor());
-					face.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
-					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-					gl.glPolygonOffset(0.75f, 0.75f);
-					face.draw(gl);
-					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-				}
-
-				// drawing the faces labels
-				if (this.faceStateVisualizable.isLabelOn()) {
-					for (int k = 0; k < faces.size(); k++) {
-						if (faceStateVisualizable.isLabelOn()) {
-							Face face = faces.get(k);
-							double[] center = center(face);
-							gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-							glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, face.getId());
-						}
-					}
-				}
-			}
+		if (faceVisualizable.isOn()) {
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.9f, 0.9f);
+			facesDraw(dr);
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 	}
+
+	/** {@inheritDoc} */
+	public void facesDraw(GLAutoDrawable drawable) {
+		GL gl = drawable.getGL();
+		float[] colorsB = new float[3];
+
+		glu = new GLU();
+		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
+		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+		startList = gl.glGenLists(faceOnMeshStateDraw.size());
+		GLUtessellator tobj;
+
+		for (int i = 0; i < faceOnMeshStateDraw.size(); i++) {
+			tobj = glu.gluNewTess();
+			FaceDraw fD = (FaceDraw) faceOnMeshStateDraw.get(i);
+			//Face f = (Face) fD.getRepresents();
+			fD.setColor(faceStateVisualizable.getColor());
+
+			LinkedList<Vertex> faceVList = fD.getVerticesList();
+			LinkedList<double[]> coordsList = new LinkedList<double[]>();
+			for (int j = 0; j < faceVList.size(); j++) {
+
+				double[] temp = new double[3];
+				temp[0] = faceVList.get(j).getCoords().getCoords()[0] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getX();
+				temp[1] = faceVList.get(j).getCoords().getCoords()[1] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getY();
+				temp[2] = faceVList.get(j).getCoords().getCoords()[2] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getZ();
+
+				coordsList.add(temp);
+			}
+
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+			// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_ODD);
+
+			gl.glNewList(startList + i, GL.GL_COMPILE);
+			// gl.glShadeModel(GL.GL_FLAT);
+
+			// start the face
+			glu.gluTessBeginPolygon(tobj, null);
+
+			// draw the outer contour
+			glu.gluTessBeginContour(tobj);
+			for (int a = 0; a < coordsList.size(); a++) {
+				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+			}
+			glu.gluTessEndContour(tobj);
+
+			// finish the face
+			glu.gluTessEndPolygon(tobj);
+			gl.glEndList();
+			glu.gluDeleteTess(tobj);
+
+			fD.getColor().getRGBColorComponents(colorsB);
+
+			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+			gl.glCallList(startList + i);
+			gl.glFlush();
+
+		}
+	}
+
+	// /** {@inheritDoc} */
+	// public void display(GLAutoDrawable dr) {
+	// GL gl = dr.getGL();
+	// if (faceStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() &&
+	// !this.view.getViewState().isInAction()) {
+	// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+	// // Drawing the faces state
+	// if (meshVisualizable.isMeshStateOnOff()) {
+	// for (int k = 0; k < this.faceOnMeshStateDraw.size(); k++) {
+	// FaceDraw face = ((FaceDraw) this.faceOnMeshStateDraw.get(k));
+	// face.setColor(faceStateVisualizable.getColor());
+	// face.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
+	// gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+	// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+	// gl.glPolygonOffset(0.75f, 0.75f);
+	// face.draw(gl);
+	// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+	// }
+	//
+	// // drawing the faces labels
+	// if (this.faceStateVisualizable.isLabelOn()) {
+	// for (int k = 0; k < faces.size(); k++) {
+	// if (faceStateVisualizable.isLabelOn()) {
+	// Face face = faces.get(k);
+	// double[] center = center(face);
+	// gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
+	// glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, face.getId());
+	// }
+	// }
+	// }
+	// }
+	// }
+	// }
 
 	/**
 	 * The method return the center's coordinates of the face passed as parameter.
 	 * @param f the face.
 	 * @return the coordinates.
 	 */
-	private double[] center(Face f) {
+	public double[] center(Face f) {
 		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 		verticesList = this.modelFemMesh.getVerticesFace(f);
 		double x = 0;
@@ -251,7 +328,7 @@ public class FacesStateComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return FacesStateComposer.FACES_COMPOSER;
+		return FacesStateComposer.FACES_STATE_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
@@ -295,7 +372,7 @@ public class FacesStateComposer implements Composable {
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
@@ -307,4 +384,148 @@ public class FacesStateComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		// TODO Auto-generated method stub
+	}
+
+	/**
+	 * Tessellator callback implemenation with all the callback routines. You could use
+	 * GLUtesselatorCallBackAdapter instead. But
+	 */
+	class TessellCallBack implements GLUtessellatorCallback {
+		private GL gl;
+
+		// private GLU glu;
+
+		/**
+		 * 
+		 * @param gl gl
+		 * @param glu glu
+		 */
+		public TessellCallBack(GL gl, GLU glu) {
+			this.gl = gl;
+			// this.glu = glu;
+		}
+
+		/**
+		 * 
+		 * @param type type
+		 */
+		public void begin(int type) {
+			gl.glBegin(type);
+		}
+
+		/**
+		 * 
+		 */
+		public void end() {
+			gl.glEnd();
+		}
+
+		/**
+		 * 
+		 * @param vertexData vertexData
+		 */
+		public void vertex(Object vertexData) {
+			double[] pointer;
+			if (vertexData instanceof double[]) {
+				pointer = (double[]) vertexData;
+				if (pointer.length == 6) {
+					gl.glColor3dv(pointer, 3);
+				}
+				gl.glVertex3dv(pointer, 0);
+
+			}
+		}
+
+		/**
+		 * 
+		 * @param vertexData vertexData
+		 * @param polygonData polygonData
+		 */
+		public void vertexData(Object vertexData, Object polygonData) {
+
+		}
+
+		/**
+		 * CombineCallback is used to create a new vertex when edges intersect. coordinate location
+		 * is trivial to calculate, but weight[4] may be used to average color, normal, or texture
+		 * coordinate data. In this program, color is weighted.
+		 * @param coords coords
+		 * @param data Object[] data
+		 * @param weight weight
+		 * @param outData Object[] outData
+		 */
+		public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
+			double[] vertex = new double[6];
+
+			vertex[0] = coords[0];
+			vertex[1] = coords[1];
+			vertex[2] = coords[2];
+
+			for (int i = 3; i < 6; i++) {
+				vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+			}
+			outData[0] = vertex;
+
+		}
+
+		/**
+		 * @param coords coords
+		 * @param data Object[] data
+		 * @param weight weight
+		 * @param outData Object[] outData
+		 * @param polygonData the polygonData
+		 */
+		public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
+
+		}
+
+		/**
+		 * @param errnum the number of the error
+		 */
+		public void error(int errnum) {
+			// String estring;
+			//
+			// estring = glu.gluErrorString(errnum);
+			// System.err.println("Tessellation Error: " + estring);
+			// System.exit(0);
+		}
+
+		/**
+		 * @param type type
+		 * @param polygonData polygonData
+		 */
+		public void beginData(int type, Object polygonData) {
+
+		}
+
+		/**
+		 * @param polygonData polygonData
+		 */
+		public void endData(Object polygonData) {
+		}
+
+		/**
+		 * @param boundaryEdge the boundary edge
+		 */
+		public void edgeFlag(boolean boundaryEdge) {
+		}
+
+		/**
+		 * @param boundaryEdge the boundary edge
+		 * @param polygonData polygonData
+		 */
+		public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
+		}
+
+		/**
+		 * @param errnum the number of the error
+		 * @param polygonData polygonData
+		 */
+		public void errorData(int errnum, Object polygonData) {
+		}
+	} // tessellCallBack
+	
 }

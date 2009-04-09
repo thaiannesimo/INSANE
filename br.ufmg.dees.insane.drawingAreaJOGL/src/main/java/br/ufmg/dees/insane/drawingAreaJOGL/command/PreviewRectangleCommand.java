@@ -105,7 +105,7 @@ public class PreviewRectangleCommand implements Command {
             } else {
             	array[3] = new IPoint3d(ini.getX(), ini.getY() - h);
             }
-            da.setShape(array);
+            da.setBox(array);
         } catch (NullPointerException e) {
             Toolkit.getDefaultToolkit().beep();
             System.out.print(e.toString());

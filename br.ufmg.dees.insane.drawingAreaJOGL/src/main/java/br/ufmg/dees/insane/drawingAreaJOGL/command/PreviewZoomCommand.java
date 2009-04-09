@@ -68,7 +68,7 @@ public class PreviewZoomCommand implements Command {
 			shape[1] = p2;
 			shape[2] = p3;
 			shape[3] = p4;
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setShape(shape);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(shape);
 		} catch (NullPointerException e) {
 			Toolkit.getDefaultToolkit().beep();
 			System.out.print(e.toString());

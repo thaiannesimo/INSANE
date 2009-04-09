@@ -302,4 +302,9 @@ public class ElementValuesComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		
+	}
+
 }

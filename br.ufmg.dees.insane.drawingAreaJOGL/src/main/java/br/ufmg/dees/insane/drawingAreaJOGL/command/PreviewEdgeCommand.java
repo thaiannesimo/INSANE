@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.awt.Point;
 import java.awt.Toolkit;
-import java.awt.geom.Line2D;
 
 import javax.swing.JOptionPane;
 

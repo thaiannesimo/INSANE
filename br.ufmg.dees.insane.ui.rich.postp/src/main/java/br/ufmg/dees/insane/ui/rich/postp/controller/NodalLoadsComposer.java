@@ -366,6 +366,7 @@ public class NodalLoadsComposer implements Composable {
 					((NodalLoadDraw)draw).setLoadColor(Color.GREEN);
 				}else {
 					((NodalLoadDraw)draw).setLoadColor(new Color(0,0,150));
+					((NodalLoadDraw)draw).setLoadColor(new Color(0,0,0));
 				}
 				
 				draw.draw(g);

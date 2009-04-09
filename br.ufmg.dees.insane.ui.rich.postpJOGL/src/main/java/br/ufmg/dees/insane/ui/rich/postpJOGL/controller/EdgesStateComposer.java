@@ -274,4 +274,9 @@ public class EdgesStateComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		// TODO Auto-generated method stub
+	}
+	
 }

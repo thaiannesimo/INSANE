@@ -139,12 +139,12 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 		jButton1.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				view.getDrawingAreaJOGL().setXMin(Double.parseDouble((jTextField1.getText())));
-				view.getDrawingAreaJOGL().setXMax(Double.parseDouble((jTextField2.getText())));
-				view.getDrawingAreaJOGL().setYMin(Double.parseDouble((jTextField3.getText())));
-				view.getDrawingAreaJOGL().setYMax(Double.parseDouble((jTextField4.getText())));
-				view.getDrawingAreaJOGL().setZMin(Double.parseDouble((jTextField5.getText())));
-				view.getDrawingAreaJOGL().setZMax(Double.parseDouble((jTextField6.getText())));
+				view.getViewStateJOGL().setLimits(Double.parseDouble((jTextField1.getText())),
+						Double.parseDouble((jTextField2.getText())), Double.parseDouble((jTextField3.getText())),
+						Double.parseDouble((jTextField4.getText())), Double.parseDouble((jTextField5.getText())),
+						Double.parseDouble((jTextField6.getText())));
+				view.getViewStateJOGL().setLimitsHasChanged(true);
+				view.getDrawingAreaJOGL().display();
 				view.getDrawingAreaJOGL().recompose();
 				close();
 			}
@@ -156,12 +156,12 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 		jButton2.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				view.getDrawingAreaJOGL().setXMin(Double.parseDouble((jTextField1.getText())));
-				view.getDrawingAreaJOGL().setXMax(Double.parseDouble((jTextField2.getText())));
-				view.getDrawingAreaJOGL().setYMin(Double.parseDouble((jTextField3.getText())));
-				view.getDrawingAreaJOGL().setYMax(Double.parseDouble((jTextField4.getText())));
-				view.getDrawingAreaJOGL().setZMin(Double.parseDouble((jTextField5.getText())));
-				view.getDrawingAreaJOGL().setZMax(Double.parseDouble((jTextField6.getText())));
+				view.getViewStateJOGL().setLimits(Double.parseDouble((jTextField1.getText())),
+						Double.parseDouble((jTextField2.getText())), Double.parseDouble((jTextField3.getText())),
+						Double.parseDouble((jTextField4.getText())), Double.parseDouble((jTextField5.getText())),
+						Double.parseDouble((jTextField6.getText())));
+				view.getViewStateJOGL().setLimitsHasChanged(true);
+				view.getDrawingAreaJOGL().display();
 				view.getDrawingAreaJOGL().recompose();
 			}
 		});
@@ -172,6 +172,7 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 		jButton3.setText("Cancel");
 		jButton3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
+				view.getDrawingAreaJOGL().display();
 				view.getDrawingAreaJOGL().recompose();
 				close();
 			}

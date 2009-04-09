@@ -77,10 +77,10 @@ public class PostpJOGLController extends ControllerJOGL {
 	private RestraintsComposer restraintsComposer;
 	private RestraintsStateComposer restraintsStateComposer;
 	private FacesComposer facesComposer;
-	//private FacesStateComposer facesStateComposer;
+	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	private ContoursElementResultsComposer contoursElementResultsComposer;
-	// private DiagramsComposer diagramsComposer;
+	//private DiagramsComposer diagramsComposer;
 	// private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
@@ -142,8 +142,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		contoursElementResultsComposer = new ContoursElementResultsComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
 		this.addComposer(contoursElementResultsComposer);
 				
-		// diagramsComposer = new DiagramsComposer(this.view, this.modelFemMesh);
-		// this.addComposer(diagramsComposer);
+		//diagramsComposer = new DiagramsComposer(this.view, this.modelFemMesh);
+		//this.addComposer(diagramsComposer);
 		
 		edgesComposer = new EdgesComposer(this.view, this.edges);
 		this.addComposer(edgesComposer);
@@ -170,8 +170,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		// verticesStateComposer = new VerticesStateComposer(this.view, this.vertices);
 		// this.addComposer(verticesStateComposer);
 		
-	//	facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
-	//	this.addComposer(facesStateComposer);
+		facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
+		this.addComposer(facesStateComposer);
 		
 		// meshTriangleComposer = new MeshTriangleComposer(this.view, this.modelFemMesh,
 		// this.modelDegenerationMesh);
@@ -253,13 +253,17 @@ public class PostpJOGLController extends ControllerJOGL {
 		synchronized (this.view.getDrawingAreaJOGL().getMatrixLock()) {
 			this.view.getDrawingAreaJOGL().getThisRot().get(this.view.getDrawingAreaJOGL().getMatrix());
 		}
-
+		
+	//	gl.glTranslatef(-(float)barycenter.getCoords().getX(), 
+//				-(float)barycenter.getCoords().getY(), -(float)barycenter.getCoords().getZ());
+		
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
 			if (composable.getVisualizable().isOn()) {
 				gl.glPushMatrix();
 				gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
+				
 				composable.display(drawable);
 				gl.glPopMatrix();
 			}
@@ -291,12 +295,20 @@ public class PostpJOGLController extends ControllerJOGL {
 //		 glut.glutSolidCube(2);
 //		 gl.glPopMatrix();
 //
-//		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
-//			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-//			double[] limits = this.view.getViewStateJOGL().getLimits();
-//			this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
-//			this.view.getDrawingAreaJOGL().init(drawable);
-//		}
+		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
+			this.view.getViewStateJOGL().setLimitsHasChanged(false);
+			double[] limits = this.view.getViewStateJOGL().getLimits();
+			this.view.getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
+			
+			view.getDrawingAreaJOGL().setXMin(limits[0]);
+			view.getDrawingAreaJOGL().setXMax(limits[1]);
+			view.getDrawingAreaJOGL().setYMin(limits[2]);
+			view.getDrawingAreaJOGL().setYMax(limits[3]);
+			view.getDrawingAreaJOGL().setZMin(limits[4]);
+			view.getDrawingAreaJOGL().setZMax(limits[5]);
+			
+			this.view.getDrawingAreaJOGL().init(drawable);
+		}
 		gl.glFlush();
 	}
 
