@@ -2094,7 +2094,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	/**
 	 * @param btn CmdButton
 	 */
-	@SuppressWarnings("unused")
 	private void setDimensionButtons(CmdButton btn) {
 		Dimension dim = new Dimension(30, 30);
 		btn.setSize(dim);

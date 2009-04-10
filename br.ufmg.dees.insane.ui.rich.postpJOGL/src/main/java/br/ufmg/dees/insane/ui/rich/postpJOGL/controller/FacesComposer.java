@@ -35,14 +35,13 @@ import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUtessellator;
-import javax.media.opengl.glu.GLUtessellatorCallback;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -61,15 +60,23 @@ import com.sun.opengl.util.GLUT;
  */
 public class FacesComposer implements Composable {
 
+	/*The view*/
 	private PostpJOGLView view;
-	private LinkedList<Face> selectedFaces = new LinkedList<Face>();
-	private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
-	private int startList;
+	
+	/*Halfedge model data*/
 	private HalfEdgeDataStructure modelFemMesh;
 	private FaceVisualizable faceVisualizable;
 	private MeshVisualizable meshVisualizable;
+	
+	/*Internal variables*/
+	private LinkedList<Face> selectedFaces = new LinkedList<Face>();
+	private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
+	
+	/*Jogl Variables*/
+	private int startList;
 	private GLUT glut = new GLUT();
 	private GLU glu;
+	
 	public static final String FACES_COMPOSER = "FACES_COMPOSER";
 
 	/**
@@ -92,7 +99,6 @@ public class FacesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-
 	public synchronized void compose() {
 		if (meshVisualizable.isMeshOnOff()) {
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
@@ -137,12 +143,12 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
+		// GL gl = dr.getGL();
 		if (faceVisualizable.isOn()) {
-			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(1f, 1f);
-			facesDrawT(dr);
-			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+			// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			// gl.glPolygonOffset(1f, 1f);
+			facesDraw(dr);
+			// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 	}
 
@@ -155,7 +161,7 @@ public class FacesComposer implements Composable {
 		float[] colorsB = new float[3];
 
 		glu = new GLU();
-		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
+		TessellatorCallBackFunction tessCallback = new TessellatorCallBackFunction(gl);
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesDraw.size());
 		GLUtessellator tobj;
@@ -218,43 +224,31 @@ public class FacesComposer implements Composable {
 
 		}
 	}
-
+	
 	/**
 	 * The method draws the faces.
 	 * @param dr the jogl drawable.
 	 */
-	public synchronized void facesDraw(GLAutoDrawable dr) {
+	private synchronized void facesDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
-		ArrayList<Face> selectedFaces = new ArrayList<Face>();
-		ArrayList<Draw> selectedFacesDraw = new ArrayList<Draw>();
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < this.facesDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
-			// get the selected faces to be draw later
-			if (face.isSelected()) {
-				selectedFaces.add(faces.get(k));
-				selectedFacesDraw.add(face);
-			} else if (!face.isSelected()) {
-				// drawing the unselected faces
+			
+			if (selectedFaces.contains(face.getRepresents())) {
+				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+			} else {
 				face.setColor(faceVisualizable.getColor());
-				face.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
-				gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-				gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-				gl.glPolygonOffset(1f, 1f);
-				face.draw(gl);
-				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-
 			}
-		}
 
-		// Drawing the selected faces
-		if (((IViewJOGL) this.view).getControllerJOGL().getSelection().size() != 0) {
-			for (int k = 0; k < selectedFaces.size(); k++) {
-				FaceDraw face = ((FaceDraw) selectedFacesDraw.get(k));
-				face.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
-				face.draw(gl);
-			}
+			face.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(1f, 1f);
+			face.draw(gl);
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+
 		}
 
 		// drawing the faces labels
@@ -302,26 +296,19 @@ public class FacesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-
-	public void select(Point p) {
-		ArrayList<Object> selections = ((IViewJOGL) this.view).getControllerJOGL().getSelection();
+	public void select(IPoint3d p) {
 		Draw draw;
-		int index;
 		if (((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable().isSelectable()) {
 			ListIterator<Draw> fcs = facesDraw.listIterator();
 			while (fcs.hasNext()) {
 				draw = fcs.next();
-				if (draw.contains(p)) {
-					if (draw.isSelected()) {
-						draw.setSelected(false);
-						index = selections.indexOf(draw.getRepresents());
-						selections.remove(index);
-						selectedFaces.remove(index);
+				Face aux = (Face) ((FaceDraw) draw).getRepresents();
+				if (((FaceDraw) draw).contains(p)) {
+					if (selectedFaces.contains(aux)) {
+						selectedFaces.remove(aux);
 						return;
 					} else {
-						draw.setSelected(true);
-						selections.add(draw.getRepresents());
-						selectedFaces.add((Face) draw.getRepresents());
+						selectedFaces.add(aux);
 						return;
 					}
 				}
@@ -329,15 +316,15 @@ public class FacesComposer implements Composable {
 			this.view.getDrawingAreaJOGL().recompose();
 		}
 	}
-
+	
 	/** {@inheritDoc} */
 	public void selectAll() {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public String getLabel() {
-		return FacesComposer.FACES_COMPOSER;
+		ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
+		while (fcs.hasNext()) {
+			Face aux = fcs.next();
+			selectedFaces.add(aux);
+		}
+		this.view.getDrawingAreaJOGL().recompose();
 	}
 
 	/** {@inheritDoc} */
@@ -347,22 +334,25 @@ public class FacesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	public void deSelectAll() {
-		ArrayList<Object> selections = ((IViewJOGL) this.view).getControllerJOGL().getSelection();
-		ListIterator<Draw> pts = facesDraw.listIterator();
-		while (pts.hasNext()) {
-			Draw draw = pts.next();
-			draw.setSelected(false);
-		}
-		selections.clear();
+	public void unSelectAll() {
+		selectedFaces = new LinkedList<Face>();
 	}
 
 	/** {@inheritDoc} */
+	public void removeAll() {
+		this.facesDraw = new ArrayList<Draw>();
+	}
+	
+	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
 		return faceVisualizable;
 	}
 
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return FacesComposer.FACES_COMPOSER;
+	}
+	
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
 		this.faceVisualizable = (FaceVisualizable) visualizable;
@@ -386,188 +376,32 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return false;
+		return this.faceVisualizable.isOn();
 	}
 
 	/** {@inheritDoc} */
-	public void setIsOn(boolean arg0) {
-
-	}
-
-	/** {@inheritDoc} */
-	public void select(IPoint3d p) {
-		if (faceVisualizable.isSelectable()) {
-
-			for (int i = 0; i < facesDraw.size(); i++) {
-				FaceDraw draw = (FaceDraw) facesDraw.get(i);
-				if (draw.contains(p) & !this.view.getControllerJOGL().getSelectedFacesList().contains((Face) draw.getRepresents())) {
-					selectedFaces.add((Face) draw.getRepresents());
-					this.view.getControllerJOGL().getSelectedFacesList().add((Face) draw.getRepresents());
-				} // end of "if (draw.contains(p))"
-			} // end of "for i"
-
-			this.view.getDrawingAreaJOGL().recompose();
-		} // end of "if"
-	}
-
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-
-	}
-
-	/** {@inheritDoc} */
-	public void removeAll() {
-		// TODO Auto-generated method stub
+	public void setIsOn(boolean isOn) {
+		this.faceVisualizable.setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
-		// TODO Auto-generated method stub
-		return null;
+		return this.modelFemMesh;
 	}
 
 	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.modelFemMesh = dataStructure;
+	}
+
+	/** {@inheritDoc} */
+	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 
-	/**
-	 * Tessellator callback implemenation with all the callback routines. You could use
-	 * GLUtesselatorCallBackAdapter instead. But
-	 */
-	class TessellCallBack implements GLUtessellatorCallback {
-		private GL gl;
-
-		// private GLU glu;
-
-		/**
-		 * 
-		 * @param gl gl
-		 * @param glu glu
-		 */
-		public TessellCallBack(GL gl, GLU glu) {
-			this.gl = gl;
-			// this.glu = glu;
-		}
-
-		/**
-		 * 
-		 * @param type type
-		 */
-		public void begin(int type) {
-			gl.glBegin(type);
-		}
-
-		/**
-		 * 
-		 */
-		public void end() {
-			gl.glEnd();
-		}
-
-		/**
-		 * 
-		 * @param vertexData vertexData
-		 */
-		public void vertex(Object vertexData) {
-			double[] pointer;
-			if (vertexData instanceof double[]) {
-				pointer = (double[]) vertexData;
-				if (pointer.length == 6) {
-					gl.glColor3dv(pointer, 3);
-				}
-				gl.glVertex3dv(pointer, 0);
-
-			}
-		}
-
-		/**
-		 * 
-		 * @param vertexData vertexData
-		 * @param polygonData polygonData
-		 */
-		public void vertexData(Object vertexData, Object polygonData) {
-
-		}
-
-		/**
-		 * CombineCallback is used to create a new vertex when edges intersect. coordinate location
-		 * is trivial to calculate, but weight[4] may be used to average color, normal, or texture
-		 * coordinate data. In this program, color is weighted.
-		 * @param coords coords
-		 * @param data Object[] data
-		 * @param weight weight
-		 * @param outData Object[] outData
-		 */
-		public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
-			double[] vertex = new double[6];
-
-			vertex[0] = coords[0];
-			vertex[1] = coords[1];
-			vertex[2] = coords[2];
-
-			for (int i = 3; i < 6; i++) {
-				vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
-			}
-			outData[0] = vertex;
-
-		}
-
-		/**
-		 * @param coords coords
-		 * @param data Object[] data
-		 * @param weight weight
-		 * @param outData Object[] outData
-		 * @param polygonData the polygonData
-		 */
-		public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
-
-		}
-
-		/**
-		 * @param errnum the number of the error
-		 */
-		public void error(int errnum) {
-			// String estring;
-			//
-			// estring = glu.gluErrorString(errnum);
-			// System.err.println("Tessellation Error: " + estring);
-			// System.exit(0);
-		}
-
-		/**
-		 * @param type type
-		 * @param polygonData polygonData
-		 */
-		public void beginData(int type, Object polygonData) {
-
-		}
-
-		/**
-		 * @param polygonData polygonData
-		 */
-		public void endData(Object polygonData) {
-		}
-
-		/**
-		 * @param boundaryEdge the boundary edge
-		 */
-		public void edgeFlag(boolean boundaryEdge) {
-		}
-
-		/**
-		 * @param boundaryEdge the boundary edge
-		 * @param polygonData polygonData
-		 */
-		public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
-		}
-
-		/**
-		 * @param errnum the number of the error
-		 * @param polygonData polygonData
-		 */
-		public void errorData(int errnum, Object polygonData) {
-		}
-	} // tessellCallBack
+	/** {@inheritDoc} */
+	public void select(Point p) {
+		// TODO Auto-generated method stub
+	}
 
 }

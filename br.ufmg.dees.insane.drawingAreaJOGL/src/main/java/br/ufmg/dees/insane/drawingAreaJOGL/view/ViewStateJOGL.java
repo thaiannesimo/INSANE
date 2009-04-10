@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
@@ -71,6 +72,7 @@ public class ViewStateJOGL implements Serializable {
 	private RestraintsStateVisualizable restraintsStateVisualizable = new RestraintsStateVisualizable();
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
+	private SelectionVisualizable selectionVisualizable = new SelectionVisualizable();
 
 	private IPoint3d basePoint = new IPoint3d(0.0, 0.0, 0.0);
 	private boolean isTranslating;
@@ -980,6 +982,22 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setPerspectiveOn(boolean isPerspectiveOn) {
 		this.isPerspectiveOn = isPerspectiveOn;
+	}
+
+	/**
+	 * Return the SelectionVisualizable.
+	 * @return the selectionVisualizable the SelectionVisualizable.
+	 */
+	public SelectionVisualizable getSelectionVisualizable() {
+		return selectionVisualizable;
+	}
+
+	/**
+	 * Set the SelectionVisualizable to selectionVisualizable.
+	 * @param selectionVisualizable the selectionVisualizable to set
+	 */
+	public void setSelectionVisualizable(SelectionVisualizable selectionVisualizable) {
+		this.selectionVisualizable = selectionVisualizable;
 	}
 
 }

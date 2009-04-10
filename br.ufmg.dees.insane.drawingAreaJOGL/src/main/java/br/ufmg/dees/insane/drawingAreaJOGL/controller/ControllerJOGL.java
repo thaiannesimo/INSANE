@@ -55,13 +55,13 @@ public abstract class ControllerJOGL {
 	private IViewJOGL view;
 	private ArrayList<Composable> composers = new ArrayList<Composable>();
 	private ArrayList<Object> selections = new ArrayList<Object>();
-	private Vertex barycenter; 
+	private Vertex barycenter = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-	
+
 	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
-    private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
-    private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
-   	
+	private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
+	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
+
 	/**
 	 * Initialize all composers of this controller.
 	 */
@@ -74,8 +74,8 @@ public abstract class ControllerJOGL {
 	public abstract void add(Object obj);
 
 	/**
-	 * Receives a Draw object and removes it from the draws list and removes the
-	 * referent part of the model.
+	 * Receives a Draw object and removes it from the draws list and removes the referent part of
+	 * the model.
 	 * @param obj The object to be removed
 	 */
 	public abstract void remove(Object obj);
@@ -86,8 +86,7 @@ public abstract class ControllerJOGL {
 	public abstract void removeAll();
 
 	/**
-	 * Removes all the selected draw in the list and the referent part of the
-	 * model.
+	 * Removes all the selected draw in the list and the referent part of the model.
 	 * @return The list of selected draws
 	 */
 	public abstract List<ArrayList<Object>> removeSelection();
@@ -115,7 +114,7 @@ public abstract class ControllerJOGL {
 			it.next().select(p);
 		}
 	}
-	
+
 	/**
 	 * Selects a draw that contains the given point.
 	 * @param p The given point
@@ -126,7 +125,7 @@ public abstract class ControllerJOGL {
 			it.next().select(p);
 		}
 	}
-	
+
 	/**
 	 * Selects all draw in the draws list.
 	 */
@@ -150,17 +149,16 @@ public abstract class ControllerJOGL {
 	/**
 	 * Returns true if some draw of the list contains the given point.
 	 * @param p3d The given point
-	 * @return true if some draw of the list contains the given point 
+	 * @return true if some draw of the list contains the given point
 	 */
 	public boolean contains(IPoint3d p3d) {
-		boolean b = false; 
+		boolean b = false;
 		Iterator<Composable> it = composers.iterator();
 		while (it.hasNext()) {
 			it.next().contains(p3d);
 		}
 		return b;
 	}
-
 
 	/**
 	 * Creates all drawings necessary to display the model.
@@ -177,7 +175,7 @@ public abstract class ControllerJOGL {
 
 	/**
 	 * Draw the composed model - The draws list.
-	 * @param dr The JOGL Graphics. 
+	 * @param dr The JOGL Graphics.
 	 */
 	public synchronized void display(GLAutoDrawable dr) {
 		Iterator<Composable> it = composers.iterator();
@@ -196,7 +194,7 @@ public abstract class ControllerJOGL {
 		Rectangle2D.Double limits = findMinMax();
 		limits.x = limits.x - 0.15 * limits.getWidth();
 		limits.y = limits.y - 0.15 * limits.getHeight();
-		limits.width =  1.15 * limits.width;
+		limits.width = 1.15 * limits.width;
 		limits.height = 1.15 * limits.height;
 		this.view.getViewState().setLimits(limits);
 		this.view.getDrawingArea().setZoom(limits);
@@ -238,12 +236,11 @@ public abstract class ControllerJOGL {
 
 	/**
 	 * Sets the location of the barycenter of the model.
-	 * @param  barycenter The location of the barycenter of the model.
+	 * @param barycenter The location of the barycenter of the model.
 	 */
 	public void setBarycenter(Vertex barycenter) {
 		this.barycenter = barycenter;
 	}
-
 
 	/**
 	 * Clears all composers of the controller.
@@ -275,7 +272,6 @@ public abstract class ControllerJOGL {
 		}
 	}
 
-
 	/**
 	 * Gets the view of the controller.
 	 * @return The view of the controller
@@ -286,7 +282,7 @@ public abstract class ControllerJOGL {
 
 	/**
 	 * Sets the view of the controller.
-	 * @param view  The view of to be set
+	 * @param view The view of to be set
 	 */
 	public void setView(IViewJOGL view) {
 		this.view = view;
@@ -294,7 +290,7 @@ public abstract class ControllerJOGL {
 
 	/**
 	 * Gets a composer.
-	 * @param  label The composer label
+	 * @param label The composer label
 	 * @return The composer with the given label
 	 */
 	public Composable getComposer(String label) {
@@ -309,7 +305,6 @@ public abstract class ControllerJOGL {
 		return null;
 	}
 
-
 	/**
 	 * Gets all the composers of the controller.
 	 * @return A list with all the composers of the controller
@@ -320,7 +315,7 @@ public abstract class ControllerJOGL {
 
 	/**
 	 * Sets all the composers of the controller.
-	 * @param  composers A list with all the composers to be set
+	 * @param composers A list with all the composers to be set
 	 */
 	public void setComposers(ArrayList<Composable> composers) {
 		this.composers = composers;
@@ -339,7 +334,7 @@ public abstract class ControllerJOGL {
 	public void setSelections(ArrayList<Object> selections) {
 		this.selections = selections;
 	}
-	
+
 	/**
 	 * @return the dataStructure
 	 */
@@ -352,7 +347,7 @@ public abstract class ControllerJOGL {
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
-		
+
 		Iterator<Composable> it = composers.iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -361,7 +356,7 @@ public abstract class ControllerJOGL {
 			}
 		}
 	}
-	
+
 	/**
 	 * @return the list of selected vertices
 	 */
@@ -403,5 +398,5 @@ public abstract class ControllerJOGL {
 	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
 		this.selectedFacesList = selectedFacesList;
 	}
-	
+
 }

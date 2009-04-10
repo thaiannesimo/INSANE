@@ -77,7 +77,6 @@ public class FaceDraw extends Draw {
 			gl.glVertex3d(x, y, z);
 		}
 		gl.glEnd();
-		gl.glFlush();
 	}
 
 	/** {@inheritDoc} */

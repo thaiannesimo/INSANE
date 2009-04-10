@@ -29,7 +29,7 @@ import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 
@@ -68,9 +68,9 @@ public class SetSelectCommand implements Command {
 		InternalInterfacePostpJOGL.getElementSelectButton().setBackground(new Color(238, 238, 238));
 		InternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(new Color(238, 238, 238));
 
-		parent.getView().getDrawingArea().removeAllCommands();
-		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
-		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(parent));
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 	}
 
 	/** {@inheritDoc} */

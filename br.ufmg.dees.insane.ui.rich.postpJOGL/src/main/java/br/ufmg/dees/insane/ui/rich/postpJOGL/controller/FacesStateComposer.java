@@ -210,9 +210,9 @@ public class FacesStateComposer implements Composable {
 			for (int j = 0; j < faceVList.size(); j++) {
 
 				double[] temp = new double[3];
-				temp[0] = faceVList.get(j).getCoords().getCoords()[0] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getX();
-				temp[1] = faceVList.get(j).getCoords().getCoords()[1] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getY();
-				temp[2] = faceVList.get(j).getCoords().getCoords()[2] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getZ();
+				temp[0] = faceVList.get(j).getCoords().getCoords()[0];
+				temp[1] = faceVList.get(j).getCoords().getCoords()[1];
+				temp[2] = faceVList.get(j).getCoords().getCoords()[2];
 
 				coordsList.add(temp);
 			}
