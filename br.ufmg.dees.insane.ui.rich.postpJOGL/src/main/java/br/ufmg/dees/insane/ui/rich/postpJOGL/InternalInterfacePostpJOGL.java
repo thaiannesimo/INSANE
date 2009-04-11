@@ -532,8 +532,8 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		((IViewJOGL) this.view).getControllerJOGL().init();
 		Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
-		double w = limits.width;
-		double h = limits.width;
+		double w = Math.abs(limits.width - limits.x);
+		double h = Math.abs(limits.height - limits.y);
 		double d = 0.0;
 		if (w >= h) {
 			d = w;

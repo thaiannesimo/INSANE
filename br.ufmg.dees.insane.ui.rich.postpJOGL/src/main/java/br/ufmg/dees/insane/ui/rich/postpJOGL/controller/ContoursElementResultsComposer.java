@@ -414,9 +414,16 @@ public class ContoursElementResultsComposer implements Composable {
 		for (int k = 0; k < this.contours.size(); k++) {
 			LinkedList<Contour> contoursList = new LinkedList<Contour>();
 			contoursList = this.contours.get(k);
-			for (int j = 0; j < contoursList.size() - 2; j++) {
-				Contour contour = contoursList.get(j);
-				Color color = (scaleColorsVisualizable.getColorsPalette().get(j));
+			float inc = 1.0f;
+			// This "for" is in regressive way
+			for (int j = (contoursList.size() - 2); j > 0; j--) {
+				Contour contour = contoursList.get(j - 1);
+				Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
+
+				gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+				gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+				gl.glPolygonOffset(inc, inc);
+				
 				gl.glBegin(GL.GL_POLYGON);
 				float[] colorsB = new float[3];
 				color.getRGBColorComponents(colorsB);
@@ -427,6 +434,8 @@ public class ContoursElementResultsComposer implements Composable {
 				}
 				gl.glEnd();
 				gl.glFlush();
+				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+				inc -= 0.01;
 			}
 		}
 
@@ -448,9 +457,16 @@ public class ContoursElementResultsComposer implements Composable {
 		for (int k = 0; k < this.contours.size(); k++) {
 			LinkedList<Contour> contoursList = new LinkedList<Contour>();
 			contoursList = this.contours.get(k);
-			for (int j = 0; j < contoursList.size() - 2; j++) {
-				Contour contour = contoursList.get(j);
-				Color color = (scaleColorsVisualizable.getColorsPalette().get(j));
+			float inc = 1.0f;
+			// This "for" is in regressive way
+			for (int j = (contoursList.size() - 2); j > 0; j--) {
+				Contour contour = contoursList.get(j - 1);
+				Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
+
+				gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+				gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+				gl.glPolygonOffset(inc, inc);
+				
 				gl.glBegin(GL.GL_POLYGON);
 				float[] colorsB = new float[3];
 				color.getRGBColorComponents(colorsB);
@@ -461,6 +477,8 @@ public class ContoursElementResultsComposer implements Composable {
 				}
 				gl.glEnd();
 				gl.glFlush();
+				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+				inc -= 0.01;
 			}
 		}
 	}

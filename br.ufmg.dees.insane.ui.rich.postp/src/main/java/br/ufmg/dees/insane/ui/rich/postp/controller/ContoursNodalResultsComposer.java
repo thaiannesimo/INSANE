@@ -99,7 +99,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void compose() {
 		// drawing the nodal plot contours
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()) {
@@ -153,7 +153,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				min = this.scaleColorsState.getEspecifiedMin();
 			}
 		}
-		
+
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = faces.get(k);
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
@@ -163,7 +163,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				this.resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
-					
+
 					double value = ((Double) he.getVertex().getValue(key)).doubleValue();
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
 						if (value > this.scaleColorsState.getEspecifiedMax()) {
@@ -180,6 +180,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				calc.end();
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
 				contoursList = calc.getContoursMap();
+
 				contours.add(contoursList);
 			}
 		}
@@ -208,7 +209,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			max = this.findMaxNodeValueSelection();
 		}
 
-		//run trough the selected list 
+		// run trough the selected list
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = modelFemMesh.getFace(faces.get(k).getId());
 			Loop loop = t.getLoopList().get(0);
@@ -254,7 +255,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
-				
+
 				if (this.scaleColorsState.getEspecifiedMax() != null) {
 					if (max > this.scaleColorsState.getEspecifiedMax()) {
 						max = this.scaleColorsState.getEspecifiedMax();
@@ -265,7 +266,7 @@ public class ContoursNodalResultsComposer implements Composable {
 						min = this.scaleColorsState.getEspecifiedMin();
 					}
 				}
-				
+
 				ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
 				resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
@@ -284,7 +285,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
 					double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 					IPoint3d p = new IPoint3d(x, y, z);
-					
+
 					double value = ((Double) v.getValue(key)).doubleValue();
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
 						if (value > this.scaleColorsState.getEspecifiedMax()) {
@@ -296,7 +297,7 @@ public class ContoursNodalResultsComposer implements Composable {
 							value = this.scaleColorsState.getEspecifiedMin();
 						}
 					}
-					
+
 					calc.addVertex(p, value);
 				}
 				calc.end();
@@ -330,12 +331,12 @@ public class ContoursNodalResultsComposer implements Composable {
 			max = this.findMaxNodeValueSelection();
 		}
 
-		//run trough the selected list 
+		// run trough the selected list
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = modelFemMesh.getFace(faces.get(k).getId());
 			Loop loop = t.getLoopList().get(0);
 			ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
-			
+
 			if (this.scaleColorsState.getEspecifiedMax() != null) {
 				if (max > this.scaleColorsState.getEspecifiedMax()) {
 					max = this.scaleColorsState.getEspecifiedMax();
@@ -346,7 +347,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					min = this.scaleColorsState.getEspecifiedMin();
 				}
 			}
-			
+
 			ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
 			resLimits = calc.getRespLimits();
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
@@ -365,7 +366,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
 				double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 				IPoint3d p = new IPoint3d(x, y, z);
-				
+
 				double value = ((Double) v.getValue(key)).doubleValue();
 				if (this.scaleColorsState.getEspecifiedMax() != null) {
 					if (value > this.scaleColorsState.getEspecifiedMax()) {
@@ -377,7 +378,7 @@ public class ContoursNodalResultsComposer implements Composable {
 						value = this.scaleColorsState.getEspecifiedMin();
 					}
 				}
-				
+
 				calc.addVertex(p, value);
 			}
 			calc.end();
@@ -389,7 +390,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void draw(Graphics2D g) {
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.postpViewState.isInAction()) {
 			IMatrix m = geoTransform.getMatrix();
@@ -660,45 +661,45 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public String getLabel() {
 		return ContoursNodalResultsComposer.CONTOURS_NODAL_RESULTS;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return nodalsPlotContoursState;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setVisualizable(Visualizable visualizable) {
 		this.nodalsPlotContoursState = (ContoursNodalResultsVisualizable) visualizable;
 

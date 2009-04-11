@@ -398,13 +398,15 @@ public class ContoursNodalResultsComposer implements Composable {
 			for (int k = 0; k < this.contours.size(); k++) {
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
 				contoursList = this.contours.get(k);
-				for (int j = 0; j < contoursList.size() - 2; j++) {
-					Contour contour = contoursList.get(j);
-					Color color = (this.scaleColorsState.getColorsPalette().get(j));
+				float inc = 1.0f;
+				// This "for" is in regressive way
+				for (int j = (contoursList.size() - 2); j > 0; j--) {
+					Contour contour = contoursList.get(j - 1);
+					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
 
 					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-					gl.glPolygonOffset(1f, 1f);
+					gl.glPolygonOffset(inc, inc);
 
 					gl.glBegin(GL.GL_POLYGON);
 					float[] colorsB = new float[3];
@@ -416,10 +418,10 @@ public class ContoursNodalResultsComposer implements Composable {
 					}
 					gl.glEnd();
 					gl.glFlush();
-
 					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-
+					inc -= 0.01;
 				}
+				
 			}
 		}
 
@@ -427,13 +429,15 @@ public class ContoursNodalResultsComposer implements Composable {
 			for (int k = 0; k < this.contoursOnMeshState.size(); k++) {
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
 				contoursList = this.contoursOnMeshState.get(k);
-				for (int j = 0; j < contoursList.size() - 2; j++) {
-					Contour contour = contoursList.get(j);
-					Color color = (this.scaleColorsState.getColorsPalette().get(j));
+				float inc = 0.75f;
+				// This "for" is in regressive way
+				for (int j = (contoursList.size() - 2); j > 0; j--) {
+					Contour contour = contoursList.get(j - 1);
+					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
 
 					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-					gl.glPolygonOffset(0.75f, 0.75f);
+					gl.glPolygonOffset(inc, inc);
 
 					gl.glBegin(GL.GL_POLYGON);
 					float[] colorsB = new float[3];
@@ -445,8 +449,8 @@ public class ContoursNodalResultsComposer implements Composable {
 					}
 					gl.glEnd();
 					gl.glFlush();
-
 					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+					inc -= 0.01;
 				}
 			}
 		}

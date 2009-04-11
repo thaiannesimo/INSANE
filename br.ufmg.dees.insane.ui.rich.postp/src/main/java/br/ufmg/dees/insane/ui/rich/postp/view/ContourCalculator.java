@@ -146,6 +146,7 @@ public class ContourCalculator {
 			Contour c = this.contoursMap.get(i);
 			if (c.getLevel() == level) {
 				c.getContoursVertices().add(v);
+				break;
 			} else {
 				continue;
 			}
