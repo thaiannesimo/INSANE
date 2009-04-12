@@ -100,7 +100,7 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-		if (meshVisualizable.isMeshOnOff()) {
+		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewStateJOGL().isInAction())) {
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				facesCompose();
 			} else {
@@ -144,7 +144,7 @@ public class FacesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		// GL gl = dr.getGL();
-		if (faceVisualizable.isOn()) {
+		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			// gl.glPolygonOffset(1f, 1f);
 			facesDraw(dr);

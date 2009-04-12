@@ -84,3 +84,4 @@ public class SelectAllVerticesCommand implements Command {
 
 // ****************************************************************************
 } // end of this class
+

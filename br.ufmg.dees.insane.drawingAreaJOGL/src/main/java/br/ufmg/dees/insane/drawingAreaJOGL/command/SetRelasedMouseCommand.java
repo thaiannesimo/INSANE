@@ -31,10 +31,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
- * 
- * @author Penna Samuel & Pitangueira, Roque
- * @since november 2006
- * @version 15/05/2007
+ * @author Samuel Silva Penna.
+ * @since 12/04/2009
  */
 public class SetRelasedMouseCommand implements Command {
 
@@ -43,7 +41,6 @@ public class SetRelasedMouseCommand implements Command {
 
 	/**
 	 * Creates new SetRelasedMouseCommand.
-	 * 
 	 * @param parent The parent InternalInterface
 	 * @param cmd The command to be set when the mouse released
 	 */
@@ -58,6 +55,7 @@ public class SetRelasedMouseCommand implements Command {
 	 */
 	public void execute() {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setReleasedCommand(cmd);
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setInAction(false);
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	}

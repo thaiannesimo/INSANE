@@ -23,33 +23,31 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
+package br.ufmg.dees.insane.drawingAreaJOGL.command;
+
+import java.awt.Image;
+import java.awt.Point;
+import java.awt.Toolkit;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
- * 
- * @author Penna Samuel & Pitangueira, Roque
- * @since november 2006
- * @version 15/05/2007
+ * @author Samuel Silva Penna.
+ * @since 12/04/2009
  */
-public class SetRelasedMouseCommand implements Command {
+public class SetRotationMouseCommandJOGL implements Command {
 
 	private InternalInterface intFrame;
-	private Command cmd;
 
 	/**
-	 * Creates new SetRelasedMouseCommand.
-	 * 
+	 * Creates new SetRotationMouseCommand.
 	 * @param parent The parent InternalInterface
-	 * @param cmd The command to be set when the mouse released
 	 */
-	public SetRelasedMouseCommand(InternalInterface parent, Command cmd) {
+	public SetRotationMouseCommandJOGL(InternalInterface parent) {
 		this.intFrame = parent;
-		this.cmd = cmd;
 	}
 
 	/**
@@ -57,9 +55,19 @@ public class SetRelasedMouseCommand implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().setReleasedCommand(cmd);
-		((PostpJOGLView) intFrame.getView()).getControllerJOGL().compose();
-		((PostpJOGLView) intFrame.getView()).getDrawingAreaJOGL().display();
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateCursor.gif"));
+		try {
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+		} catch (IndexOutOfBoundsException obe) {
+			System.out.println(obe.toString());
+		}
+		
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setDraggedCommand(new RotationMouseCommand(intFrame));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setPressedCommand(new RotationMouseCommand(intFrame));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMouseReleasedCmd(new SetRotationMouseCommandJOGL(intFrame));
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetRotationMouseCommandJOGL(intFrame));
+		rlsCmd.execute();
+		
 	}
 
 	/** Impossible to undo - not implemented. */

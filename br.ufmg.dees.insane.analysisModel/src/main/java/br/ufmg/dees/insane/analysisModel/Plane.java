@@ -40,6 +40,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class Plane extends AnalysisModel {
 
+	private static final long serialVersionUID = 1L;
+	
 	protected static final double ZERO = 0.000000001;
 	
 	/**

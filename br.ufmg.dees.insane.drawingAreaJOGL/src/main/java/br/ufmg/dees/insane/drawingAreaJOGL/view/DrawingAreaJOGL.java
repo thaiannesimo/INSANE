@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
 import java.awt.Color;
 import java.awt.Cursor;
-import java.awt.Event;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseWheelEvent;
 import java.nio.FloatBuffer;
 import java.text.NumberFormat;
 
@@ -47,10 +47,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
- */
-/**
- * @author Samuel Silva Penna
- * 
  */
 public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
@@ -170,9 +166,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setWheelCommand(Command cmd) {
 		mouseWheelMovedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -183,7 +178,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mouseMovedCmd = cmd;
 		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -194,7 +189,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mouseDraggedCmd = cmd;
 		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -221,9 +216,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setRightClickedCommand(Command cmd) {
 		rigthMouseClickedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -232,9 +226,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setWheelClickedCommand(Command cmd) {
 		wheelMouseClickedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -245,7 +238,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mouseEnteredCmd = cmd;
 		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -256,7 +249,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mouseExitedCmd = cmd;
 		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -267,7 +260,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mousePressedCmd = cmd;
 		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -276,9 +269,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setWheelMousePressedCommand(Command cmd) {
 		wheelMousePressedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -289,7 +281,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mouseReleasedCmd = cmd;
 		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -309,7 +301,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mouseReleasedCmd = null;
 		setRepainting(false);
 		setShape(null);
-		this.repaint();
+		this.display();
 	}
 
 	/**
@@ -380,43 +372,38 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
-
-		//getWorldPoint();
-
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 		nf.setMaximumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
-		this.repaint();
+		this.display();
 	}
-
+	
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
 		eventMouseDragged = e;
-		Point p = new Point(e.getX(), e.getY());
-		@SuppressWarnings("unused")
-		double xw = 0;
-		@SuppressWarnings("unused")
-		double yw = 0;
-		if (this.getBounds().width <= this.getBounds().height) {
-			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
-			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		} else {
-			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
-			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		dCX = e.getX();
+		dCY = e.getY();
+		if (e.getModifiers() == 16) {
+			if (mouseDraggedCmd != null) {
+				mouseDraggedCmd.execute();
+			}
 		}
-
-		if (mouseDraggedCmd != null) {
-			dCX = e.getX();
-			dCY = e.getY();
-			mouseDraggedCmd.execute();
+		if (e.getModifiers() == 8) {
+			if (mouseWheelDraggedCmd != null) {
+				mouseWheelDraggedCmd.execute();
+			}
 		}
-
-		drag(e.getPoint());
-
+		if (e.getModifiers() == 4) {
+			if (mouseRightDraggedCmd != null) {
+				mouseRightDraggedCmd.execute();
+			}
+		}
 	}
+	
 
 	/**
 	 * Compute a standard unity of world in view space.
@@ -505,26 +492,27 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.wpZ = pw.getZ();
 		return new Point((int) vcoord[0], (int) vcoord[1]);
 	}
-
-
+	
 	/**
-	 * A method necessary from implementation. It must be overwrote by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
-		Point p = getViewPoint();
-		IPoint3d pw = getWorldPoint();
-		System.out.println("wX: " + pw.getX() + " wY: " + pw.getY() + " wZ: " + pw.getZ());
-		System.out.println("vX: " + p.getX() + " vY: " + p.getY());
-
 		eventMouseClicked = e;
-		if ((e.getModifiers() & Event.META_MASK) != 0) {
-			if (rigthMouseClickedCmd != null) {
-				rigthMouseClickedCmd.execute();
-			}
-		} else {
+		if (e.getButton() == MouseEvent.BUTTON1) {
 			if (mouseClickedCmd != null) {
 				mouseClickedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON2) {
+			if (wheelMouseClickedCmd != null) {
+				wheelMouseClickedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON3) {
+			if (rigthMouseClickedCmd != null) {
+				rigthMouseClickedCmd.execute();
 			}
 		}
 	}
@@ -550,34 +538,71 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			mouseExitedCmd.execute();
 		}
 	}
-
+	
 	/**
-	 * A method necessary from implementation. It must be overwrote by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mousePressed(MouseEvent e) {
 		eventMousePressed = e;
 		pCX = e.getX();
 		pCY = e.getY();
-		if (mousePressedCmd != null) {
-			mousePressedCmd.execute();
+		if (e.getButton() == MouseEvent.BUTTON1) {
+			if (mousePressedCmd != null) {
+				mousePressedCmd.execute();
+			}
 		}
-		startDrag(e.getPoint());
+		if (e.getButton() == MouseEvent.BUTTON2) {
+			if (wheelMousePressedCmd != null) {
+				wheelMousePressedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON3) {
+			if (rigthMousePressedCmd != null) {
+				rigthMousePressedCmd.execute();
+			}
+		}
 	}
-
+	
 	/**
-	 * A method necessary from implementation. It must be overwrote by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
 		eventMouseReleased = e;
 		rCX = e.getX();
 		rCY = e.getY();
-		if (mouseReleasedCmd != null) {
-			mouseReleasedCmd.execute();
+		if (e.getButton() == MouseEvent.BUTTON1) {
+			if (mouseReleasedCmd != null) {
+				mouseReleasedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON2) {
+			if (mouseWheelReleasedCmd != null) {
+				mouseWheelReleasedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON3) {
+			if (mouseRightReleasedCmd != null) {
+				mouseRightReleasedCmd.execute();
+			}
 		}
 	}
 
+	/**
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * @param e The mouse event.
+	 */
+	public void mouseWheelMoved(MouseWheelEvent e) {
+		wheelRotantion = e.getWheelRotation();
+		if (mouseWheelMovedCmd != null) {
+			mouseWheelMovedCmd.execute();
+		}
+	}
+	
 	/**
 	 * Returns dcx.
 	 * @return dcx
@@ -961,54 +986,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
-	/**
-	 * @param gl graphic library.
-	 */
-	private void drawGrid(GL gl) {
-		if (isGridOn()) {
-			gl.glColor4d(150, 150, 150, 0.5);
-
-			int zCont = 0;
-			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
-				int cont = 0;
-				for (double i = yGridMin; i <= xGridMax; i += gridIncX) {
-					gl.glBegin(GL.GL_LINES);
-					gl.glVertex3d(xGridMin + (gridIncX * cont), yGridMin, zGridMin + (gridIncZ * zCont));
-					gl.glVertex3d(xGridMin + (gridIncX * cont), yGridMax, zGridMin + (gridIncZ * zCont));
-					gl.glEnd();
-					cont++;
-				}
-				zCont++;
-			}
-
-			zCont = 0;
-			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
-				int cont = 0;
-				for (double i = xGridMin; i <= yGridMax; i += gridIncY) {
-					gl.glBegin(GL.GL_LINES);
-					gl.glVertex3d(xGridMin, yGridMin + (gridIncX * cont), zGridMin + (gridIncZ * zCont));
-					gl.glVertex3d(xGridMax, yGridMin + (gridIncX * cont), zGridMin + (gridIncZ * zCont));
-					gl.glEnd();
-					cont++;
-				}
-				zCont++;
-			}
-
-			int xCont = 0;
-			for (double j = xGridMin; j <= xGridMax; j += gridIncX) {
-				int cont = 0;
-				for (double i = xGridMin; i <= yGridMax; i += gridIncY) {
-					gl.glBegin(GL.GL_LINES);
-					gl.glVertex3d(xGridMin + (gridIncX * xCont), yGridMin + (gridIncX * cont), zGridMin);
-					gl.glVertex3d(xGridMin + (gridIncX * xCont), yGridMin + (gridIncX * cont), zGridMax);
-					gl.glEnd();
-					cont++;
-				}
-				xCont++;
-			}
-		}
-	}
-
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		synchronized (matrixLock) {
@@ -1070,63 +1047,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glFlush();
 	}
 	
-	/**
-	 * Capturing view and world coords.
-	 * @param gl the current gl.
-	 * @param glu the current glu.
-	 */
-	private void capturing(GL gl, GLU glu) {
-		MouseEvent e;
-		if (eventMouseMoved != null) {
-			e = eventMouseMoved;
-		} else if (eventMouseDragged != null) {
-			e = eventMouseDragged;
-		} else if (eventMouseClicked != null) {
-			e = eventMouseClicked;
-		} else if (eventMouseEntered != null) {
-			e = eventMouseEntered;
-		} else if (eventMouseExited != null) {
-			e = eventMouseExited;
-		} else if (eventMousePressed != null) {
-			e = eventMousePressed;
-		} else if (eventMouseReleased != null) {
-			e = eventMouseReleased;
-		} else {
-			e = eventMouseClicked;
-		}
-
-		int[] viewport = new int[4];
-		double[] mvmatrix = new double[16];
-		double[] projmatrix = new double[16];
-
-		int realY = 0; // GL y coord pos
-		wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
-		vcoord = new double[4];
-		int x = e.getX();
-		int y = e.getY();
-
-		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
-
-		realY = viewport[3] - (int) y - 1;
-
-		int winX = x;
-		int winY = realY;
-
-		gl.glReadBuffer(GL.GL_FRONT);
-		FloatBuffer buffer = FloatBuffer.allocate(3);
-		gl.glReadPixels(winX, winY, 1, 1, GL.GL_DEPTH_COMPONENT, GL.GL_FLOAT, buffer);
-		float[] pixels = new float[3];
-		pixels = buffer.array();
-		// System.out.println(pixels[0] + " " + pixels[1] + " " + pixels[2]);
-
-		glu.gluUnProject((double) x, (double) realY, pixels[0], mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-//		glu.gluUnProject((double) x, (double) realY, 0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-		glu.gluProject(wcoord[0], wcoord[1], wcoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
-
-	}
-
 	/** {@inheritDoc} */
 	public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
 		init(drawable);
@@ -1204,6 +1124,63 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
+	/**
+	 * Capturing view and world coords.
+	 * @param gl the current gl.
+	 * @param glu the current glu.
+	 */
+	private void capturing(GL gl, GLU glu) {
+		MouseEvent e;
+		if (eventMouseMoved != null) {
+			e = eventMouseMoved;
+		} else if (eventMouseDragged != null) {
+			e = eventMouseDragged;
+		} else if (eventMouseClicked != null) {
+			e = eventMouseClicked;
+		} else if (eventMouseEntered != null) {
+			e = eventMouseEntered;
+		} else if (eventMouseExited != null) {
+			e = eventMouseExited;
+		} else if (eventMousePressed != null) {
+			e = eventMousePressed;
+		} else if (eventMouseReleased != null) {
+			e = eventMouseReleased;
+		} else {
+			e = eventMouseClicked;
+		}
+
+		int[] viewport = new int[4];
+		double[] mvmatrix = new double[16];
+		double[] projmatrix = new double[16];
+
+		int realY = 0; // GL y coord pos
+		wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
+		vcoord = new double[4];
+		int x = e.getX();
+		int y = e.getY();
+
+		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+
+		realY = viewport[3] - (int) y - 1;
+
+		int winX = x;
+		int winY = realY;
+
+		gl.glReadBuffer(GL.GL_FRONT);
+		FloatBuffer buffer = FloatBuffer.allocate(3);
+		gl.glReadPixels(winX, winY, 1, 1, GL.GL_DEPTH_COMPONENT, GL.GL_FLOAT, buffer);
+		float[] pixels = new float[3];
+		pixels = buffer.array();
+		// System.out.println(pixels[0] + " " + pixels[1] + " " + pixels[2]);
+
+		glu.gluUnProject((double) x, (double) realY, pixels[0], mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+//		glu.gluUnProject((double) x, (double) realY, 0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
+		glu.gluProject(wcoord[0], wcoord[1], wcoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
+
+	}
+	
 	/**
 	 * Setup limits.
 	 * @param gl gl
@@ -1300,6 +1277,54 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 	
+	/**
+	 * @param gl graphic library.
+	 */
+	private void drawGrid(GL gl) {
+		if (isGridOn()) {
+			gl.glColor4d(150, 150, 150, 0.5);
+
+			int zCont = 0;
+			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
+				int cont = 0;
+				for (double i = yGridMin; i <= xGridMax; i += gridIncX) {
+					gl.glBegin(GL.GL_LINES);
+					gl.glVertex3d(xGridMin + (gridIncX * cont), yGridMin, zGridMin + (gridIncZ * zCont));
+					gl.glVertex3d(xGridMin + (gridIncX * cont), yGridMax, zGridMin + (gridIncZ * zCont));
+					gl.glEnd();
+					cont++;
+				}
+				zCont++;
+			}
+
+			zCont = 0;
+			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
+				int cont = 0;
+				for (double i = xGridMin; i <= yGridMax; i += gridIncY) {
+					gl.glBegin(GL.GL_LINES);
+					gl.glVertex3d(xGridMin, yGridMin + (gridIncX * cont), zGridMin + (gridIncZ * zCont));
+					gl.glVertex3d(xGridMax, yGridMin + (gridIncX * cont), zGridMin + (gridIncZ * zCont));
+					gl.glEnd();
+					cont++;
+				}
+				zCont++;
+			}
+
+			int xCont = 0;
+			for (double j = xGridMin; j <= xGridMax; j += gridIncX) {
+				int cont = 0;
+				for (double i = xGridMin; i <= yGridMax; i += gridIncY) {
+					gl.glBegin(GL.GL_LINES);
+					gl.glVertex3d(xGridMin + (gridIncX * xCont), yGridMin + (gridIncX * cont), zGridMin);
+					gl.glVertex3d(xGridMin + (gridIncX * xCont), yGridMin + (gridIncX * cont), zGridMax);
+					gl.glEnd();
+					cont++;
+				}
+				xCont++;
+			}
+		}
+	}
+
 	
 	// start of rotation methods
 
@@ -1364,14 +1389,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public void drag(Point mousePt) {
 		// Perform Motion Updates Here
 		Quat4f thisQuat = new Quat4f();
-
 		arcBall.drag(mousePt, thisQuat); // Update End Vector And Get Rotation As Quaternion
 		synchronized (matrixLock) {
 			thisRot.setRotation(thisQuat); // Convert Quaternion Into Matrix3fT
 			thisRot.mul(thisRot, lastRot); // Accumulate Last Rotation Into This One
 		}
 	}
-
 	// end of rotation methods
 
 	/**

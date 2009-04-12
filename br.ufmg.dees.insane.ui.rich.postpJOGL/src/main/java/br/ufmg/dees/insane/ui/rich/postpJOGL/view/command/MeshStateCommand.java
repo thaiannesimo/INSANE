@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 /**
  * Command to set on/off the mesh state on/off the current model.
  * @author Samuel Penna, Roque Pitangueira
- * @since January 2005
+ * @since 11/04/2009
  */
 public class MeshStateCommand implements Command {
 
@@ -51,12 +51,14 @@ public class MeshStateCommand implements Command {
 	public synchronized void execute() {
 		if (((PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMeshVisualizable().isMeshStateOnOff()) {
 			((PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
-		} else {
-			((PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(true);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 		}
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
+		if (!((PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMeshVisualizable().isMeshStateOnOff()) {
+			((PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(true);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
+		}
 	}
 
 	/** {@inheritDoc} */

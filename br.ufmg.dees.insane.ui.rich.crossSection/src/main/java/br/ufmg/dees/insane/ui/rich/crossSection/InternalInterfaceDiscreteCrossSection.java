@@ -44,7 +44,6 @@ import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.view.CmdMenu;

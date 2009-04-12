@@ -84,4 +84,3 @@ public class SelectAllEdgesCommand implements Command {
 
 // ****************************************************************************
 } // end of this class
-

@@ -365,7 +365,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @throws Exception An Exception can be thrown
 	 */
 	//@SuppressWarnings({ "unchecked" })
-	@SuppressWarnings("unchecked")
 	public void fillInsaneFromFile(String fileName) throws Exception {
 		fillModelFromFile(fileName);
 		fillSolutionFromFile(fileName);
@@ -785,7 +784,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
-	@SuppressWarnings("unchecked")
 	public void fillProblemDriverFromFile(String fileName) throws Exception {
 		// All the classes which will be instantiated are declared here
 		ProblemDriver probDriver;
@@ -863,7 +861,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
-	@SuppressWarnings("unchecked")
 	public void fillGlobalAnalysisModelFromFile(String fileName) throws Exception {
 		// All the classes which will be instantiated are declared here
 		AnalysisModel globAnl;

@@ -30,6 +30,7 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+import java.awt.event.MouseWheelListener;
 
 import javax.media.opengl.GLCapabilities;
 import javax.media.opengl.GLEventListener;
@@ -41,7 +42,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
  */
-public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseListener, MouseMotionListener, GLEventListener {
+public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseListener, MouseMotionListener, MouseWheelListener, GLEventListener {
 
 	private static final long serialVersionUID = 1L;
 
@@ -67,6 +68,7 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseL
 		super(caps);
 		this.view = view;
 		this.addMouseListener(this);
+		this.addMouseWheelListener(this);
 		this.addMouseMotionListener(this);
 		this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
 		setupJOGL();

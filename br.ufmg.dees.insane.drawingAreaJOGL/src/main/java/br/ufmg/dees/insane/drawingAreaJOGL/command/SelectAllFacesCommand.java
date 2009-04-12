@@ -84,3 +84,4 @@ public class SelectAllFacesCommand implements Command {
 
 // ****************************************************************************
 } // end of this class
+

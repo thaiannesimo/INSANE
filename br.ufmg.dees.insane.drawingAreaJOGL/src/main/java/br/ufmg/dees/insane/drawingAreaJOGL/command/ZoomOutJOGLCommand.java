@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * @author Débora Cordeiro
- *  
+ * @author Samuel Silva Penna, Debora Cordeiro
+ * @since 12/04/2009.
  */
 public class ZoomOutJOGLCommand implements Command {
 
@@ -44,27 +44,24 @@ public class ZoomOutJOGLCommand implements Command {
 	public ZoomOutJOGLCommand(InternalInterface parent) {
 		this.parent = parent;
 	}
-	
-	/**
-	 * 
-	 */	
+
+	/** {@inheritDoc} */
 	public void execute() {
-		 
 		double[] limits = ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits();
 		double w = limits[3];
 		double h = limits[4];
 		double d = limits[5];
-				
+
 		double[] newLimits = limits;
-		newLimits[3] = w * 1.4;
-		newLimits[4] = h * 1.4;
-		newLimits[5] = d * 1.4;
-        
-        ((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(newLimits);
-        ((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits);
-        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().repaint();
-        		
+		newLimits[3] = w + (w * 0.5);
+		newLimits[4] = h + (h * 0.5);
+		newLimits[5] = d + (d * 0.5);
+
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(newLimits);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits);
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/**

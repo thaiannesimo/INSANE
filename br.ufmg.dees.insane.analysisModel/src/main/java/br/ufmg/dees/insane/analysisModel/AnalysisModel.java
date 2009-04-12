@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 public abstract class AnalysisModel implements Serializable {
 	
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * Returns the IVector containing dual internal variables of the point.
 	 * @param s The IVector containing dual internal variables of the point.

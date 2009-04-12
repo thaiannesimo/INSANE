@@ -80,5 +80,3 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 		}
 		
 	}
-
-

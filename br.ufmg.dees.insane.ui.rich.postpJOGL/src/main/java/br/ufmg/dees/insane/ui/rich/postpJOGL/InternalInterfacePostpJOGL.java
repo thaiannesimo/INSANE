@@ -80,10 +80,12 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsDialogCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -128,7 +130,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ScaleColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SelectClearCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationZCommand;
@@ -249,19 +250,18 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private final Command showRestoreSelectionCmd = new ShowRestoreSelectionCommand();
 	private final Command hideSelectionCmd = new RideSelectionCommand();
 
-	
 	// Command Zoom
-	//private Command redrawCmd = new RedrawCommandJOGL(this);
+	// private Command redrawCmd = new RedrawCommandJOGL(this);
 	private Command zoomCmd = new ZoomCommand(this);
 	private Command zoomInCmd = new ZoomInJOGLCommand(this);
 	private Command zoomOutCmd = new ZoomOutJOGLCommand(this);
 	private Command fitCmd = new ZoomExtendsCommandJOGL(this);
-	
+
 	private final Command distortCmd = new DistortCommand();
-//	private final Command zoomCmd = new ZoomCommand();
-//	private final Command zoomInCmd = new ZoomInCommand();
-//	private final Command zoomOutCmd = new ZoomOutCommand();
-//	private final Command fitCmd = new FitCommand();
+	// private final Command zoomCmd = new ZoomCommand();
+	// private final Command zoomInCmd = new ZoomInCommand();
+	// private final Command zoomOutCmd = new ZoomOutCommand();
+	// private final Command fitCmd = new FitCommand();
 	private final Command zoomAllCmd = new ZoomAllCommand(this);
 	private final Command lastZoomCmd = new LastZoomCommand();
 	private final Command redrawCmd = new LimitsDialogCommand();
@@ -510,15 +510,15 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// PopUpCommand(this));
 		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setClickedCommand(new
 		// SelectCommand(this));
-		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setWheelCommand(new
-		// ZoomWheelCommand(this));
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
 		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
 		// SetWheelMoveMouseCommand(this));
 
 		// ((PostpJOGLView) this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState)
 		// ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
 
-		//((IViewJOGL) this.view).getViewStateJOGL().setBasePoint(((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords());
+		// ((IViewJOGL) this.view).getViewStateJOGL().setBasePoint(((PostpJOGLView)
+		// this.view).getControllerJOGL().getBarycenter().getCoords());
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(false);
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setGridColor(((PostpJOGLView) this.view).getViewStateJOGL().getGridColor());
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setGridOn(false);
@@ -606,8 +606,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// SelectCommand(this));
 		// (this.view).getDrawingArea().setRightClickedCommand(new
 		// PopUpCommand(this));
-		// (this.view).getDrawingArea().setWheelCommand(new
-		// ZoomWheelCommand(this));
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
 		// (this.view).getDrawingArea().setMouseWheelDraggedCmd(new
 		// SetWheelMoveMouseCommand(this));
 		// this.getView().getViewState().setDistort(false);
@@ -1137,7 +1136,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		meshStateButton.setCommand(meshStateOnCommand);
 		meshStateButton.removeListeners();
 		meshStateButton.addActionListener(this);
-		
+
 		resultsToolBar.add(meshStateScaleButton);
 		setDimensionButtons(meshStateScaleButton);
 		meshStateScaleButton.setToolTipText("Scale");
@@ -1618,12 +1617,18 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	 * The method sets the Interface in use.
 	 */
 	public void setInterfaceCommands() {
-//		((ZoomCommand) this.zoomCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-//		((ZoomInCommand) this.zoomInCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-//		((ZoomOutCommand) this.zoomOutCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-//		((FitCommand) this.fitCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-//		((ZoomAllCommand) this.zoomAllCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-//		((LastZoomCommand) this.lastZoomCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		// ((ZoomCommand) this.zoomCmd).setParent((InternalInterfacePostpJOGL)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ZoomInCommand) this.zoomInCmd).setParent((InternalInterfacePostpJOGL)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ZoomOutCommand) this.zoomOutCmd).setParent((InternalInterfacePostpJOGL)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((FitCommand) this.fitCmd).setParent((InternalInterfacePostpJOGL)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((ZoomAllCommand) this.zoomAllCmd).setParent((InternalInterfacePostpJOGL)
+		// this.getOwner().getDesktop().getSelectedFrame());
+		// ((LastZoomCommand) this.lastZoomCmd).setParent((InternalInterfacePostpJOGL)
+		// this.getOwner().getDesktop().getSelectedFrame());
 		((LimitsDialogCommand) this.redrawCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 
 		((SetPlanXYCommand) this.setPlanXYCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
