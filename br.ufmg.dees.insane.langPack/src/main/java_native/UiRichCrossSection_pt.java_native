@@ -114,13 +114,13 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
         	{"uiItemLocalAxis", "Visualizar Eixos Locais"},
 		
 		// Menu Settings
-		{"uiMenuSettings", "Atribuir"},
-		{"uiItemGenSettings", "Atribuições Gerais"},
+		{"uiMenuSettings", "Configurar"},
+		{"uiItemGenSettings", "Configurações Gerais"},
 		{"uiItemLimitsSettings", "Area de desenho"},
-		{"uiItemFaceSettings", "Atribuições de Faces"},
-		{"uiItemEdgeSettings", "Atribuições de Arestas"},
-		{"uiItemVertexSettings", "Atribuições de Vertices"},
-		{"uiItemScaleColorsSettings", "Atribuições da Escala de Cores"},
+		{"uiItemFaceSettings", "Configurações de Faces"},
+		{"uiItemEdgeSettings", "Configurações de Arestas"},
+		{"uiItemVertexSettings", "Configurações de Vertices"},
+		{"uiItemColorsSettings", "Configurações de Cores"},
 		
 		//Tool bars		
 		//NorthToollBar

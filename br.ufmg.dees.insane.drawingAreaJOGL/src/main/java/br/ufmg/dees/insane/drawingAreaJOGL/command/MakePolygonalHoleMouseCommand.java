@@ -93,7 +93,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		controller.select(da.getViewPoint(point));
+		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
@@ -136,7 +136,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			controller.deSelectAll();
 			da.repaint();
 			point = da.getWorldPoint();
-			controller.select(da.getViewPoint(point));
+			controller.select(point);
 			
 //			start = dataStructure.getVertex(point);
 //    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);

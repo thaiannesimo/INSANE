@@ -57,7 +57,8 @@ public class ShowMaterialPointsCoords implements Command {
 		if (show % 2 != 0) {
 			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(true);
 			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setCoordsOn(true);
-		//if show is even...
+		
+			//if show is even...
 		} else { 
 			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(true);
 			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setCoordsOn(false);	

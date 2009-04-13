@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
@@ -175,14 +176,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	
 	// Menu Settings
 	private static JMenu menuSettings = new JMenu("Settings");
-
+	
 	private static CmdMenu itemGenSettings = new CmdMenu("General Settings");
 	private static CmdMenu itemLimitsSettings = new CmdMenu("Limits Settings");
-	private static CmdMenu itemScaleColorsSettings = new CmdMenu("Scale Colors Settings");
-	private static CmdMenu itemFaceSettings = new CmdMenu("Face Settings");
-	private static CmdMenu itemEdgesSettings = new CmdMenu("Edge Settings");
-	private static CmdMenu itemVertexSettings = new CmdMenu("Vertex Settings");
-
+	private static CmdMenu itemColorsSettings = new CmdMenu("Colors Settings");
+	
 	// Menu Draw
 	private static JMenu menuDraw = new JMenu("Draw");
 
@@ -209,9 +207,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu itemMakeHoleRec = new CmdMenu();
 	private static CmdMenu itemMakeHoleCir = new CmdMenu();
 	//private static CmdMenu itemRemoveHole = new CmdMenu();
-	
-	
-	
+		
 	// Menu Selection
 	private static JMenu menuSelect = new JMenu("Select");
     private static CmdMenu selectWindowButtonM = new CmdMenu("SW");
@@ -229,8 +225,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	
 	// Menu CrossSection
 	private static JMenu menuCrossSection = new JMenu("CrossSection");
-	private static CmdMenu changeColorM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
-	private static CmdMenu setLimitsM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdMenu crossSectionPropertiesM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
 	private static CmdMenu discretizeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdMenu chooseFacesMaterialM	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
@@ -275,9 +269,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
-	// view Tool Bar
-	private static JToolBar viewToolBar = new JToolBar();
-
 	// mouse Tool Bar
 	private static JToolBar mouseToolBar = new JToolBar();
 
@@ -296,13 +287,16 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	
 	// north tool bar
 	private static JToolBar northtoolBar = new JToolBar();
-	
-	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
-	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton crossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
 	private static CmdButton discretizeCrossSectionCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdButton chooseFacesMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
-
+	
+	//settings tool bar
+	private static JToolBar settingsToolBar = new JToolBar();
+	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
+	private static CmdButton btnGeneralSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
+	
 	// draw tool bar
 	private static JToolBar drawToolBar = new JToolBar();
 
@@ -333,16 +327,16 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton btnMakePolygonalHole = new CmdButton("PH");
 	
 	// ToolBar Modify
-	private static JToolBar		modifyToolBar			= new JToolBar();
-	private static CmdButton	btnCopyObj				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
-	private static CmdButton	btnMoveObj				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
-	private static CmdButton	btnMoveV				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
-	private static CmdButton	btnMoveE				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
-	private static CmdButton	btnMirror				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
-	private static CmdButton	btnRotate				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
-	private static CmdButton	btnScale				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
-	private static CmdButton	btnDivide				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdButton	btnParalela				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
+	private static JToolBar modifyToolBar = new JToolBar();
+	private static CmdButton btnCopyObj = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
+	private static CmdButton btnMoveObj = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
+	private static CmdButton btnMoveV = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
+	private static CmdButton btnMoveE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
+	private static CmdButton btnMirror = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
+	private static CmdButton btnRotate = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
+	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
+	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+	private static CmdButton btnParalela = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
 		
 	// Commands
 	// Command draw
@@ -356,6 +350,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	//Command Settings
 	private Command addCmdC = new ChangeColorCommand(this);
 	private Command addCmdL = new SetLimitsCommand(this);
+	private Command	cmdGeneralSettings = new ConfigureElementsCommand(this);
 	
 	// Command CrossSection
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
@@ -461,9 +456,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 				
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getDepth());
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
 		
 	}
 
@@ -653,12 +648,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnDeleteM.addActionListener(this);
 				
 		//menu Cross Section
-		menuCrossSection.removeAll();
-		menuCrossSection.add(changeColorM);
-		changeColorM.setCommand(addCmdC);
-		changeColorM.removeListeners();
-		changeColorM.addActionListener(this);
-		
+				
 		menuCrossSection.add(crossSectionPropertiesM);
 		crossSectionPropertiesM.setCommand(addCmdProp);
 		crossSectionPropertiesM.removeListeners();
@@ -668,11 +658,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		discretizeCrossSectionM.setCommand(addCmdD);
 		discretizeCrossSectionM.removeListeners();
 		discretizeCrossSectionM.addActionListener(this);
-		
-		menuCrossSection.add(setLimitsM);
-		setLimitsM.setCommand(addCmdL);
-		setLimitsM.removeListeners();
-		setLimitsM.addActionListener(this);
 		
 		menuCrossSection.add(chooseFacesMaterialM);
 		chooseFacesMaterialM.setCommand(addCmdCM);
@@ -684,43 +669,22 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		menuSettings.setMnemonic(KeyEvent.VK_S);
 
 		menuSettings.add(itemGenSettings);
-		// itemGenSettings.setCommand(genSettingsCmd);
+		itemGenSettings.setCommand(cmdGeneralSettings);
 		itemGenSettings.setMnemonic(KeyEvent.VK_G);
 		itemGenSettings.removeListeners();
 		itemGenSettings.addActionListener(this);
-		itemGenSettings.setEnabled(false);
-
+	
 		menuSettings.add(itemLimitsSettings);
 		itemLimitsSettings.setCommand(addCmdL);
 		itemLimitsSettings.setMnemonic(KeyEvent.VK_S);
 		itemLimitsSettings.removeListeners();
 		itemLimitsSettings.addActionListener(this);
 
-		menuSettings.add(itemScaleColorsSettings);
-		itemScaleColorsSettings.setCommand(addCmdC);
-		itemScaleColorsSettings.setMnemonic(KeyEvent.VK_H);
-		itemScaleColorsSettings.removeListeners();
-		itemScaleColorsSettings.addActionListener(this);
-
-		menuSettings.addSeparator();
-
-		menuSettings.add(itemFaceSettings);
-		// itemFaceSettings.setCommand(faceSettingsCmd);
-		itemFaceSettings.setMnemonic(KeyEvent.VK_F);
-		itemFaceSettings.removeListeners();
-		itemFaceSettings.addActionListener(this);
-
-		menuSettings.add(itemEdgesSettings);
-		// itemEdgesSettings.setCommand(edgeSettingsCmd);
-		itemEdgesSettings.setMnemonic(KeyEvent.VK_G);
-		itemEdgesSettings.removeListeners();
-		itemEdgesSettings.addActionListener(this);
-
-		menuSettings.add(itemVertexSettings);
-		// itemVertexSettings.setCommand(verticesSettingsCmd);
-		itemVertexSettings.setMnemonic(KeyEvent.VK_G);
-		itemVertexSettings.removeListeners();
-		itemVertexSettings.addActionListener(this);
+		menuSettings.add(itemColorsSettings);
+		itemColorsSettings.setCommand(addCmdC);
+		itemColorsSettings.setMnemonic(KeyEvent.VK_H);
+		itemColorsSettings.removeListeners();
+		itemColorsSettings.addActionListener(this);
 		
 		// Setting menu View
 		menuView.removeAll();
@@ -916,20 +880,27 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		modelSelectionButton.addActionListener(this);
 		modelSelectionButton.setEnabled(false);
 				
-		northtoolBar.add(changeColor);
+		settingsToolBar.removeAll();
+		settingsToolBar.setFloatable(true);
+		
+		settingsToolBar.add(btnGeneralSettings);
+		setDimensionButtons(btnGeneralSettings);
+		btnGeneralSettings.setCommand(cmdGeneralSettings);
+		btnGeneralSettings.removeListeners();
+		btnGeneralSettings.addActionListener(this);
+				
+		settingsToolBar.add(changeColor);
 		setDimensionButtons(changeColor);
 		changeColor.setCommand(addCmdC);
 		changeColor.removeListeners();
 		changeColor.addActionListener(this);
 		
-		northtoolBar.add(setLimitsCommand);
+		settingsToolBar.add(setLimitsCommand);
 		setDimensionButtons(setLimitsCommand);
 		setLimitsCommand.setCommand(addCmdL);
 		setLimitsCommand.removeListeners();
 		setLimitsCommand.addActionListener(this);
-		
-		northtoolBar.addSeparator();
-
+				
 		northtoolBar.add(crossSectionPropertiesCommand);
 		setDimensionButtons(crossSectionPropertiesCommand);
 		crossSectionPropertiesCommand.setCommand(addCmdProp);
@@ -941,20 +912,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		discretizeCrossSectionCommand.setCommand(addCmdD);
 		discretizeCrossSectionCommand.removeListeners();
 		discretizeCrossSectionCommand.addActionListener(this);
-		
-		northtoolBar.add(changeColor);
-		setDimensionButtons(changeColor);
-		changeColor.setCommand(addCmdC);
-		changeColor.removeListeners();
-		changeColor.addActionListener(this);
-				
+						
 		northtoolBar.add(chooseFacesMaterialCommand);
 		setDimensionButtons(chooseFacesMaterialCommand);
 		chooseFacesMaterialCommand.setCommand(addCmdCM);
 		chooseFacesMaterialCommand.removeListeners();
 		chooseFacesMaterialCommand.addActionListener(this);
 		
-		// Setting drawToolBar
 		drawToolBar.removeAll();
 		drawToolBar.setFloatable(true);
 			
@@ -1141,6 +1105,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
+		tbs.add(settingsToolBar);
 		tbs.add(drawToolBar);
 		tbs.add(mouseDrawToolBar);
 		tbs.add(modifyToolBar);
@@ -1204,11 +1169,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		zoomPrevious.removeListeners();
 		zoomPrevious.addActionListener(this);
 		zoomPrevious.setEnabled(false);
-		
-		// Setting the PlanBar
-		viewToolBar.removeAll();
-		viewToolBar.setFloatable(true);
-
+				
 		// Setting tool bar
 		mouseToolBar.removeAll();
 		mouseToolBar.setFloatable(true);
@@ -1302,7 +1263,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnDivide.addActionListener(this);
 		
 		tbs.add(zoomToolBar);
-		tbs.add(viewToolBar);
 		tbs.add(mouseToolBar);
 		tbs.add(modifyToolBar);
 
@@ -1493,10 +1453,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			
 			//MenuCrossSection
 			menuCrossSection.setText(bundle.getString("menuCrossSection"));
-			changeColorM.setText(bundle.getString("textChangeColorM"));
 			crossSectionPropertiesM.setText(bundle.getString("textCrossSectionpropertiesM"));
 			discretizeCrossSectionM.setText(bundle.getString("textDiscretizeCrossSectionM"));
-			setLimitsM.setText(bundle.getString("textSetLimitsM"));
 			chooseFacesMaterialM.setText(bundle.getString("toolTipChooseFacesMaterial"));
 			
 			// menu Select
@@ -1516,10 +1474,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			menuSettings.setText(bundle.getString("uiMenuSettings"));
 			itemGenSettings.setText(bundle.getString("uiItemGenSettings"));
 			itemLimitsSettings.setText(bundle.getString("uiItemLimitsSettings"));
-			itemFaceSettings.setText(bundle.getString("uiItemFaceSettings"));
-			itemEdgesSettings.setText(bundle.getString("uiItemEdgeSettings"));
-			itemVertexSettings.setText(bundle.getString("uiItemVertexSettings"));
-			itemScaleColorsSettings.setText(bundle.getString("uiItemScaleColorsSettings"));
+			itemColorsSettings.setText(bundle.getString("toolTipChangeColor"));
 			
 			// Menu View
 			menuView.setText(bundle.getString("uiMenuView"));

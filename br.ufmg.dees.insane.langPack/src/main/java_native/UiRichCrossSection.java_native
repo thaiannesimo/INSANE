@@ -140,7 +140,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipFaceSettings", "Face Settings"},
 		{"toolTipEdgesSettings", "Edges Settings"},
 		{"toolTipVertexSettings", "Vertex Settings"},
-		{"toolTipScaleColorsSettings", "Scale Colors Settings"},
+		{"toolTipColorsSettings", "Colors Settings"},
 		{"toolTipLimitsSettings", "Drawing Area Settings"},
 		
 		//North tool bar

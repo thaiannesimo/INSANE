@@ -420,12 +420,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				mouseClickedCmd.execute();
 			}
 
-			IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
-			System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
-
-			Point b = this.getViewPoint(a);
-			System.out.println("vX: " + b.getX() + " vY: " + b.getY());
-			System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
+//			IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
+//			System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
+//
+//			Point b = this.getViewPoint(a);
+//			System.out.println("vX: " + b.getX() + " vY: " + b.getY());
+//			System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
 		}
 		if (e.getButton() == MouseEvent.BUTTON2) {
 			if (wheelMouseClickedCmd != null) {
@@ -472,6 +472,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (e.getButton() == MouseEvent.BUTTON1) {
 			if (mousePressedCmd != null) {
 				mousePressedCmd.execute();
+				
+			
 			}
 		}
 		if (e.getButton() == MouseEvent.BUTTON2) {
@@ -484,6 +486,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				rigthMousePressedCmd.execute();
 			}
 		}
+		IPoint3d a = this.getWorldPoint();
+		System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
+		
+		
 	}
 
 	/**
@@ -1027,10 +1033,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			float[] especularidade = { 1.0f, 1.0f, 1.0f, 1.0f };
 			int especMaterial = 60;
 
-			// Define a reflectância do material
+			// Define a reflectï¿½ncia do material
 			gl.glMaterialfv(GL.GL_FRONT, GL.GL_SPECULAR, especularidade, 0);
 
-			// Define a concentração do brilho
+			// Define a concentraï¿½ï¿½o do brilho
 			gl.glMateriali(GL.GL_FRONT, GL.GL_SHININESS, especMaterial);
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);

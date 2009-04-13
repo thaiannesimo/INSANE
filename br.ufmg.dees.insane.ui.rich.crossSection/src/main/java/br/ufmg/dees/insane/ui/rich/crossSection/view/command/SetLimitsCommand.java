@@ -26,22 +26,23 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.SetLimitsDialog;
 
 /**
- * @author Débora Cordeiro
+ * This command allows the user to change the current limits of the drawing area.
+ * @author Debora Cordeiro
  *  
  */
 public class SetLimitsCommand implements Command {
 
-	private InternalInterfaceCrossSection parent;
+	private InternalInterface parent;
 
 	/**
 	 * The constructor.
 	 * @param parent the InternalInterfaceCrossSection
 	 */
-	public SetLimitsCommand(InternalInterfaceCrossSection parent) {
+	public SetLimitsCommand(InternalInterface parent) {
 		this.parent = parent;
 
 	}

@@ -42,8 +42,8 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 /**This is the dialog box for the DiscretizeCrossSectionCommand. 
@@ -69,7 +69,7 @@ public class SetLimitsDialog extends JDialog {
 	private JButton cancelButton;
 
 	private JPanel panel;
-	private InternalInterfaceCrossSection intFrame;
+	private InternalInterface intFrame;
 	private CrossSectionViewState state;
 
 	/**
@@ -77,7 +77,7 @@ public class SetLimitsDialog extends JDialog {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public SetLimitsDialog(InternalInterfaceCrossSection parent, boolean modal) {
+	public SetLimitsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();

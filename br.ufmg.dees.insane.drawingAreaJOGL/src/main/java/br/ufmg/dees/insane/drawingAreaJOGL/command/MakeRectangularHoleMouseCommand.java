@@ -105,7 +105,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		controller.select(da.getViewPoint(point));
+		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
@@ -149,7 +149,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			controller.deSelectAll();
 			da.repaint();
 			point = da.getWorldPoint();
-			controller.select(da.getViewPoint(point));
+			controller.select(point);
 			if (!controller.getSelectedFacesList().isEmpty()) {
 				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
 			} else {
