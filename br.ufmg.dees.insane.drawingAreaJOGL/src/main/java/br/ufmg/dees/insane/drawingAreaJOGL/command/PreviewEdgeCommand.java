@@ -93,7 +93,6 @@ public class PreviewEdgeCommand implements Command {
             array[0] = new IPoint3d(ini.getX(), ini.getY());
             array[1] = new IPoint3d(fin.getX(), fin.getY());
             da.setShape(array);
-            da.display();
         } catch (NullPointerException e) {
             Toolkit.getDefaultToolkit().beep();
             System.out.print(e.toString());

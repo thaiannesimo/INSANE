@@ -60,7 +60,12 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to break an edge into smaller edges. <br>
@@ -101,7 +106,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 	private ArrayList<Edge> eList;
 	private Edge edge;
-	//private Curve curve;
+	private Curve curve;
 
 	/**
 	 * The Constructor method for this class.
@@ -210,59 +215,99 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				eList = controller.getSelectedEdgesList();
-				double segments = Double.parseDouble(numberField.getText());
+				int segments = (int) Double.parseDouble(numberField.getText());
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				
 				// for each selected edge
 				for (int i = 0; i < eList.size(); i++) {
-					
 					edge = eList.get(i);
-					//curve = edge.getShapeCurve();
-					//Circle circle = (Circle) curve;
-										
+					
 					// creating a list of vertices
 					LinkedList<Vertex> vList = new LinkedList<Vertex>();
 					
 					// adding the original vStart to the vList
 					vList.add(edge.getVStart());
 					
-					// getting the deltas
-					double deltaX = Math.abs((edge.getVStart().getCoords().getX() - edge.getVEnd().getCoords().getX()) / segments);
-					double deltaY = Math.abs((edge.getVStart().getCoords().getY() - edge.getVEnd().getCoords().getY()) / segments);
-					double deltaZ = Math.abs((edge.getVStart().getCoords().getZ() - edge.getVEnd().getCoords().getZ()) / segments);
+					// getting the edge's shape curve
+					curve = edge.getShapeCurve();
 					
-					// for each segment
-					for (int j = 1; j < segments; j++) {
-						// setting the coords of the new vertex
-						double x = 0;
-						double y = 0;
-						double z = 0;
+					if (curve instanceof Circle) {
+						Circle circle = (Circle) curve;
+						IPoint3d[] aux = circle.getAuxiliarPoints();
+						edge.getVStart().setCoords(aux[0]);
+						edge.getVEnd().setCoords(aux[0]);
+						int size = aux.length;
+						int parts = (int) Math.ceil(size / segments);
+						for (int j = 0; j < segments; j++) {
+							IPoint3d p = aux[parts * j];
+							opMV.addVertex(p);
+							vList.add(dataStructure.getVertex(p));
+						}
+					} else if (curve instanceof Arc) {
+						Arc arc = (Arc) curve;
+						IPoint3d[] aux = arc.getAuxiliarPoints();
+						int size = aux.length;
+						int parts = (int) Math.ceil(size / segments);
+						for (int j = 0; j < segments; j++) {
+							IPoint3d p = aux[parts * j];
+							opMV.addVertex(p);
+							vList.add(dataStructure.getVertex(p));
+						}
+					} else if (curve instanceof QuadraticCurve) {
+						QuadraticCurve quad = (QuadraticCurve) curve;
+						IPoint3d[] aux = quad.getDiscrete();
+						int size = aux.length;
+						int parts = (int) Math.ceil(size / segments);
+						for (int j = 0; j < segments; j++) {
+							IPoint3d p = aux[parts * j];
+							opMV.addVertex(p);
+							vList.add(dataStructure.getVertex(p));
+						}
+					} else if (curve instanceof CubicCurve) {
+						CubicCurve cubic = (CubicCurve) curve;
+						IPoint3d[] aux = cubic.getDiscrete();
+						int size = aux.length;
+						int parts = (int) Math.ceil(size / segments);
+						for (int j = 0; j < segments; j++) {
+							IPoint3d p = aux[parts * j];
+							opMV.addVertex(p);
+							vList.add(dataStructure.getVertex(p));
+						}
+					} else if (curve == null) {
+						// getting the deltas
+						double deltaX = Math.abs((edge.getVStart().getCoords().getX() - edge.getVEnd().getCoords().getX()) / segments);
+						double deltaY = Math.abs((edge.getVStart().getCoords().getY() - edge.getVEnd().getCoords().getY()) / segments);
+						double deltaZ = Math.abs((edge.getVStart().getCoords().getZ() - edge.getVEnd().getCoords().getZ()) / segments);
+						
+						// for each segment
+						for (int j = 1; j < segments; j++) {
+							// setting the coords of the new vertex
+							double x = 0;
+							double y = 0;
+							double z = 0;
 
-						if (edge.getVStart().getCoords().getX() > edge.getVEnd().getCoords().getX()) {
-							x = edge.getVStart().getCoords().getX() - j * deltaX;
-						} else {
-							x = edge.getVStart().getCoords().getX() + j * deltaX;
+							if (edge.getVStart().getCoords().getX() > edge.getVEnd().getCoords().getX()) {
+								x = edge.getVStart().getCoords().getX() - j * deltaX;
+							} else {
+								x = edge.getVStart().getCoords().getX() + j * deltaX;
+							}
+							if (edge.getVStart().getCoords().getY() > edge.getVEnd().getCoords().getY()) {
+								y = edge.getVStart().getCoords().getY() - j * deltaY;
+							} else {
+								y = edge.getVStart().getCoords().getY() + j * deltaY;
+							}
+							if (edge.getVStart().getCoords().getZ() > edge.getVEnd().getCoords().getZ()) {
+								z = edge.getVStart().getCoords().getZ() - j * deltaZ;
+							} else {
+								z = edge.getVStart().getCoords().getZ() + j * deltaZ;
+							}
+							
+							IPoint3d p = new IPoint3d(x, y, z);
+							opMV.addVertex(p);	
+							vList.add(dataStructure.getVertex(p));
 						}
-						if (edge.getVStart().getCoords().getY() > edge.getVEnd().getCoords().getY()) {
-							y = edge.getVStart().getCoords().getY() - j * deltaY;
-						} else {
-							y = edge.getVStart().getCoords().getY() + j * deltaY;
-						}
-						if (edge.getVStart().getCoords().getZ() > edge.getVEnd().getCoords().getZ()) {
-							z = edge.getVStart().getCoords().getZ() - j * deltaZ;
-						} else {
-							z = edge.getVStart().getCoords().getZ() + j * deltaZ;
-						}
-						
-						IPoint3d p = new IPoint3d(x, y, z);
-						
-						// creating the new vertex
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(p);	
-						
-						// adding the new vertex
-						vList.add(dataStructure.getVertex(p));
 					}
-					
+										
 					// create new edges? yes
 					if (newEdgesRadioButton.isSelected()) {
 						// adding the original vEnd to the vList
