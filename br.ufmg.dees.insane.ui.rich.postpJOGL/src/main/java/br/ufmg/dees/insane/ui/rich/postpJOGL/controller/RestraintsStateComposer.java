@@ -306,7 +306,6 @@ public class RestraintsStateComposer implements Composable {
 			ListIterator<Draw> sts = restraintsOnMeshStateDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
-				draw.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
 				draw.draw(gl);
 			}
 		}

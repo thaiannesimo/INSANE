@@ -64,23 +64,15 @@ public abstract class RestraintsDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			// computing delta value;
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-			double delta = aux2.distance(aux);
+			// delta value;
+			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
-			IPoint3d bp = this.getBasePoint();
-			double x = bp.getX();
-			double y = bp.getY();
-			double z = bp.getZ();
-			IPoint3d p0 = new IPoint3d(this.getVo().getX() - x, this.getVo().getY() - y, this.getVo().getZ() - z);
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta - x, this.getVo().getY() - ((delta / 2.0)) - y, this.getVo().getZ() + (delta / 2.0) - z);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta - x, this.getVo().getY() + ((delta / 2.0)) - y, this.getVo().getZ() + (delta / 2.0) - z);
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta - x, this.getVo().getY() + ((delta / 2.0)) - y, this.getVo().getZ() - (delta / 2.0) - z);
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta - x, this.getVo().getY() - ((delta / 2.0)) - y, this.getVo().getZ() - (delta / 2.0) - z);
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() + ((delta / 2.0)), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() + ((delta / 2.0)), this.getVo().getZ() - (delta / 2.0));
+			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ() - (delta / 2.0));
 
 			Color color1 = new Color(0.0f, 0.0f, 1.0f);
 			float[] colors1 = new float[3];
@@ -194,23 +186,15 @@ public abstract class RestraintsDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			// computing delta value;
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-			double delta = aux2.distance(aux);
-
+			// delta value;
+			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			
 			// computing the points of this draw
-			IPoint3d bp = this.getBasePoint();
-			double x = bp.getX();
-			double y = bp.getY();
-			double z = bp.getZ();
-			IPoint3d p0 = new IPoint3d(this.getVo().getX() - x, this.getVo().getY() - y, this.getVo().getZ() - z);
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0) - x, this.getVo().getY() - delta - y, this.getVo().getZ() + (delta / 2.0) - z);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0) - x, this.getVo().getY() - delta - y, this.getVo().getZ() + (delta / 2.0) - z);
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0) - x, this.getVo().getY() - delta - y, this.getVo().getZ() - (delta / 2.0) - z);
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0) - x, this.getVo().getY() - delta - y, this.getVo().getZ() - (delta / 2.0) - z);
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() - (delta / 2.0));
+			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() - (delta / 2.0));
 
 			Color color = new Color(1.0f, 0.0f, 0.0f);
 			float[] colors = new float[3];
@@ -318,23 +302,15 @@ public abstract class RestraintsDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			// computing delta value;
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-			double delta = aux2.distance(aux);
+			// delta value;
+			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
-			IPoint3d bp = this.getBasePoint();
-			double x = bp.getX();
-			double y = bp.getY();
-			double z = bp.getZ();
-			IPoint3d p0 = new IPoint3d(this.getVo().getX() - x, this.getVo().getY() - y, this.getVo().getZ() - z);
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0) - x, this.getVo().getY() - (delta / 2.0) - y, this.getVo().getZ() - delta - z);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0) - x, this.getVo().getY() - (delta / 2.0) - y, this.getVo().getZ() - delta - z);
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0) - x, this.getVo().getY() + (delta / 2.0) - y, this.getVo().getZ() - delta - z);
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0) - x, this.getVo().getY() + (delta / 2.0) - y, this.getVo().getZ() - delta - z);
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - delta);
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - delta);
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - delta);
+			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - delta);
 
 			Color color = new Color(0.0f, 1.0f, 0.0f);
 			float[] colors = new float[3];
@@ -442,22 +418,14 @@ public abstract class RestraintsDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			// computing delta value;
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-			double delta = aux2.distance(aux);
+			// delta value;
+			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
-			IPoint3d bp = this.getBasePoint();
-			double x = bp.getX();
-			double y = bp.getY();
-			double z = bp.getZ();
-			IPoint3d p0 = new IPoint3d(this.getVo().getX() - x, this.getVo().getY() - (delta / 2.0) - y, this.getVo().getZ() + (delta / 2.0) - z);
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - x, this.getVo().getY() + (delta / 2.0) - y, this.getVo().getZ() + (delta / 2.0) - z);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - x, this.getVo().getY() + (delta / 2.0) - y, this.getVo().getZ() - (delta / 2.0) - z);
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() - x, this.getVo().getY() - (delta / 2.0) - y, this.getVo().getZ() - (delta / 2.0) - z);
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
+			IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
 
 			Color color = new Color(0.0f, 0.0f, 1.0f);
 			float[] colors = new float[3];
@@ -506,22 +474,14 @@ public abstract class RestraintsDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			// computing delta value;
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-			double delta = aux2.distance(aux);
+			// delta value;
+			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
-			IPoint3d bp = this.getBasePoint();
-			double x = bp.getX();
-			double y = bp.getY();
-			double z = bp.getZ();
-			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0) - x, this.getVo().getY() - y, this.getVo().getZ() + (delta / 2.0) - z);
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0) - x, this.getVo().getY() - y, this.getVo().getZ() + (delta / 2.0) - z);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0) - x, this.getVo().getY() - y, this.getVo().getZ() - (delta / 2.0) - z);
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0) - x, this.getVo().getY() - y, this.getVo().getZ() - (delta / 2.0) - z);
+			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
 
 			Color color = new Color(1.0f, 0.0f, 0.0f);
 			float[] colors = new float[3];
@@ -569,22 +529,14 @@ public abstract class RestraintsDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			// computing delta value;
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-			double delta = aux2.distance(aux);
+			// delta value;
+			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
-			IPoint3d bp = this.getBasePoint();
-			double x = bp.getX();
-			double y = bp.getY();
-			double z = bp.getZ();
-			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0) - x, this.getVo().getY() + (delta / 2.0) - y, this.getVo().getZ() - z);
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0) - x, this.getVo().getY() + (delta / 2.0) - y, this.getVo().getZ() - z);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0) - x, this.getVo().getY() - (delta / 2.0) - y, this.getVo().getZ() - z);
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0) - x, this.getVo().getY() - (delta / 2.0) - y, this.getVo().getZ() - z);
+			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ());
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ());
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ());
 
 			Color color = new Color(0.0f, 1.0f, 0.0f);
 			float[] colors = new float[3];

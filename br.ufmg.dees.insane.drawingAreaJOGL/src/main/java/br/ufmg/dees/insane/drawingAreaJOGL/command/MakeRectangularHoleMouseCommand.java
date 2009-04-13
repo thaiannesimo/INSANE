@@ -170,7 +170,6 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
 			pr.setInitialPoint(point);
 			da.setMovedCommand(pr);
-			da.setRepainting(true);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMRHMsg3"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
@@ -181,7 +180,6 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v2 = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
-			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));

@@ -33,7 +33,6 @@ import java.awt.Rectangle;
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing a generic draw.
@@ -56,7 +55,6 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	private double angle = 0;
 	private boolean selectable = true;
 	private boolean selected = false;
-	private IPoint3d basePoint = new IPoint3d(0.0, 0.0, 0.0);
 
 	/**
 	 * Constructor.
@@ -327,22 +325,6 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	 */
 	public void setAngle(double angle) {
 		this.angle = angle;
-	}
-
-	/**
-	 * Return the IPoint3d.
-	 * @return the base the IPoint3d.
-	 */
-	public IPoint3d getBasePoint() {
-		return basePoint;
-	}
-
-	/**
-	 * Set the IPoint3d to base.
-	 * @param base the base to set
-	 */
-	public void setBasePoint(IPoint3d base) {
-		basePoint = base;
 	}
 
 }

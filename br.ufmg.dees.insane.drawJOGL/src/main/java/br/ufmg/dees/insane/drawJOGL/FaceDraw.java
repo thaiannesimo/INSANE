@@ -71,9 +71,9 @@ public class FaceDraw extends Draw {
 		gl.glColor3f(colors[0], colors[1], colors[2]);
 		for (int i = 0; i < verticesList.size(); i++) {
 			IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
-			double x = p.getX() - this.getBasePoint().getX();
-			double y = p.getY() - this.getBasePoint().getY();
-			double z = p.getZ() - this.getBasePoint().getZ();
+			double x = p.getX();
+			double y = p.getY();
+			double z = p.getZ();
 			gl.glVertex3d(x, y, z);
 		}
 		gl.glEnd();

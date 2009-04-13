@@ -152,7 +152,6 @@ public class DrawArcMouseCommand implements Command {
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(center.getCoords());
 			da.setMovedCommand(pl);
-			da.setRepainting(true);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDAMsg2"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
@@ -179,7 +178,6 @@ public class DrawArcMouseCommand implements Command {
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			end = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
-			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new DrawArcMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));

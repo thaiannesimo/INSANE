@@ -183,7 +183,6 @@ public class DegenerationComposer implements Composable {
 				gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float) dg.getCoords().getZ());
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
 			}
-			gaussMark.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
 			gaussMark.draw(gl);
 		}
 

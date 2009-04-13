@@ -48,7 +48,7 @@ public class PointDraw extends Draw {
 	private IPoint3d point;
 	private int size;
 	private int tol = 10;
-	private int name;
+	private int label;
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -68,20 +68,21 @@ public class PointDraw extends Draw {
 		this.setView(view);
 		this.setRepresents(represents);
 		this.size = view.getViewStateJOGL().getVertexVisualizable().getMarkSize();
-		this.name = Integer.parseInt(((Vertex) represents).getId());
+		this.label = Integer.parseInt(((Vertex) represents).getId());
+		super.setLabel("" + label);
 	}
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		gl.glLoadName(name);
+		gl.glLoadName(label);
 		gl.glPointSize(size);
 		gl.glBegin(GL.GL_POINTS);
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
-		double x = point.getX() - this.getBasePoint().getX();
-		double y = point.getY() - this.getBasePoint().getY();
-		double z = point.getZ() - this.getBasePoint().getZ();
+		double x = point.getX();
+		double y = point.getY();
+		double z = point.getZ();
 		gl.glVertex3d(x, y, z);
 		gl.glEnd();
 		gl.glFlush();

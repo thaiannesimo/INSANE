@@ -75,12 +75,12 @@ public class PostpJOGLController extends ControllerJOGL {
 	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	private ContoursElementResultsComposer contoursElementResultsComposer;
-	// private DiagramsComposer diagramsComposer;
+	private DiagramsComposer diagramsComposer;
 	// private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
-	// private VerticesComposer verticesComposer;
-	// private VerticesStateComposer verticesStateComposer;
+	private VerticesComposer verticesComposer;
+	//private VerticesStateComposer verticesStateComposer;
 	private DegenerationComposer degenerationComposer;
 	// private ModalAnalysisComposer modalAnalysisComposer;
 	// private ElementValuesComposer elementValuesComposer;
@@ -137,14 +137,14 @@ public class PostpJOGLController extends ControllerJOGL {
 		contoursElementResultsComposer = new ContoursElementResultsComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
 		this.addComposer(contoursElementResultsComposer);
 
-		// diagramsComposer = new DiagramsComposer(this.view, this.modelFemMesh);
-		// this.addComposer(diagramsComposer);
+		diagramsComposer = new DiagramsComposer(this.view, this.modelFemMesh);
+		this.addComposer(diagramsComposer);
 
 		edgesComposer = new EdgesComposer(this.view, this.edges);
 		this.addComposer(edgesComposer);
 
-		// verticesComposer = new VerticesComposer(this.view, this.vertices);
-		// this.addComposer(verticesComposer);
+		verticesComposer = new VerticesComposer(this.view, this.vertices);
+		this.addComposer(verticesComposer);
 
 		// modalAnalysisComposer = new ModalAnalysisComposer(this.view, this.modelFemMesh);
 		// modalAnalysisComposer.reset();
@@ -233,25 +233,22 @@ public class PostpJOGLController extends ControllerJOGL {
 		while (it.hasNext()) {
 			Composable composable = it.next();
 			if (composable.getVisualizable().isOn()) {
-				//gl.glPushMatrix();
-				//gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
 				composable.display(drawable);
-				//gl.glPopMatrix();
 			}
 		}
 		
-		gl.glPushMatrix();
-		gl.glLoadIdentity();
-		gl.glBegin(GL.GL_LINES);
-			gl.glVertex3d(0.0, 0.0, 0.0);
-			gl.glVertex3d(100.0, 0.0, 0.0);
-		gl.glEnd();
-
-		gl.glBegin(GL.GL_LINES);
-			gl.glVertex3d(0.0, 0.0, 0.0);
-			gl.glVertex3d(0.0, 100.0, 0.0);
-		gl.glEnd();
-		gl.glPopMatrix();
+//		gl.glPushMatrix();
+//		gl.glLoadIdentity();
+//		gl.glBegin(GL.GL_LINES);
+//			gl.glVertex3d(0.0, 0.0, 0.0);
+//			gl.glVertex3d(100.0, 0.0, 0.0);
+//		gl.glEnd();
+//
+//		gl.glBegin(GL.GL_LINES);
+//			gl.glVertex3d(0.0, 0.0, 0.0);
+//			gl.glVertex3d(0.0, 100.0, 0.0);
+//		gl.glEnd();
+//		gl.glPopMatrix();
 
 		// gl.glPushMatrix();
 		// gl.glTranslatef(0, 0, -10);

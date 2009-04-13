@@ -149,7 +149,6 @@ public class DrawEdgeMouseCommand implements Command {
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(v1.getCoords());
 			da.setMovedCommand(pl);
-			da.setRepainting(true);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDEMsg2"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
@@ -160,7 +159,6 @@ public class DrawEdgeMouseCommand implements Command {
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v2 = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
-			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new DrawEdgeMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));

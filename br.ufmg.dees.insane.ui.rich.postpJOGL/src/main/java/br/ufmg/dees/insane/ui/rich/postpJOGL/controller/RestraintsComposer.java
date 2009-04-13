@@ -275,7 +275,6 @@ public class RestraintsComposer implements Composable {
 			ListIterator<Draw> sts = restraintsDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
-				draw.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
 				draw.draw(gl);
 			}
 		}

@@ -33,7 +33,7 @@ import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
-import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -46,18 +46,48 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class DiagramDraw extends Draw {
 
 	private Color color = Color.red;
-	//private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 	private IPoint3d vi;
-	//private IPoint3d vf;
+	/**
+	 * Return the IPoint3d.
+	 * @return the vi the IPoint3d.
+	 */
+	public IPoint3d getVi() {
+		return vi;
+	}
+
+	/**
+	 * Set the IPoint3d to vi.
+	 * @param vi the vi to set
+	 */
+	public void setVi(IPoint3d vi) {
+		this.vi = vi;
+	}
+
+	/**
+	 * Return the IPoint3d.
+	 * @return the vf the IPoint3d.
+	 */
+	public IPoint3d getVf() {
+		return vf;
+	}
+
+	/**
+	 * Set the IPoint3d to vf.
+	 * @param vf the vf to set
+	 */
+	public void setVf(IPoint3d vf) {
+		this.vf = vf;
+	}
+
+	private IPoint3d vf;
 	/** Factor used to compute the scale of this draw. */
 	private double factor;
 	private IMatrix rotationMatrix;
 	private int pixelSize;
-	private double delta;
 	private float width = 1.0f;
 	private boolean fillOnOff = false;
 	private boolean lineOnOff = true;
-	//private GeneralPath path;
 
 	/**
 	 * @param points points
@@ -65,55 +95,67 @@ public class DiagramDraw extends Draw {
 	 * @param vf final point
 	 * @param view view
 	 */
-	public DiagramDraw(ArrayList<IPoint3d> points, IPoint3d vi, IPoint3d vf, IView view) {
+	public DiagramDraw(ArrayList<IPoint3d> points, IPoint3d vi, IPoint3d vf, IViewJOGL view) {
 		this.setView(view);
 		this.setRepresents(points);
-		//this.points = points;
+		this.points = points;
 		this.vi = vi;
-		//this.vf = vf;
+		this.vf = vf;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-//		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-//		Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
-//		Point auxView2 = new Point(auxView.x + pixelSize, auxView.y + pixelSize);
-//		IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-//		delta = aux2.distance(aux);
-//		
-//		ArrayList<Point> pointsView = this.toView(points);
-//		IPoint3d pwi = new IPoint3d(vi.getX(), vi.getY(), vi.getZ());
-//		IPoint3d pwf = new IPoint3d(vf.getX(), vf.getY(), vf.getZ());
-//		Point pi = transform(pwi);
-//		Point pf = transform(pwf);
-//
-//		g.setStroke(new BasicStroke(width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-//		g.setColor(this.color);
-//		
-//		path = new GeneralPath();
-//		path.moveTo(pi.x, pi.y);
-//		for (int i = 0; i < pointsView.size(); i++) {
-//			Point p = pointsView.get(i);
-//			path.lineTo(p.x, p.y);
-//		}
-//		path.lineTo(pf.x, pf.y);
-//
-//		if (lineOnOff) {
-//			g.draw(path);
-//		}
-//		if (fillOnOff) {
-//			Color c = new Color(color.getRed() / 255f, color.getGreen() / 255f, color.getBlue() / 255f, 0.4f);
-//			g.setColor(c);
-//			g.fill(path);
-//		}
-//		
+		if (lineOnOff) {
+			gl.glBegin(GL.GL_LINE_STRIP);
+			float[] colors = new float[3];
+			this.getColor().getRGBColorComponents(colors);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+
+			gl.glVertex3d(vi.getX(), vi.getY(), vi.getZ());
+
+			for (int i = 0; i < points.size(); i++) {
+				IPoint3d p = toGlobal(points.get(i));
+				gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+			}
+
+			gl.glVertex3d(vf.getX(), vf.getY(), vf.getZ());
+
+			gl.glEnd();
+			gl.glFlush();
+		}
+		if (fillOnOff) {
+			gl.glEnable(GL.GL_BLEND);
+			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
+
+			gl.glBegin(GL.GL_POLYGON);
+			float[] colors = new float[3];
+			this.getColor().getRGBColorComponents(colors);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.4f);
+
+			gl.glVertex3d(vi.getX(), vi.getY(), vi.getZ());
+			for (int i = 0; i < points.size(); i++) {
+				IPoint3d p = toGlobal(points.get(i));
+				gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+			}
+			gl.glVertex3d(vf.getX(), vf.getY(), vf.getZ());
+			gl.glEnd();
+
+			gl.glEnable(GL.GL_DEPTH_TEST);
+			gl.glDisable(GL.GL_BLEND);
+			gl.glFlush();
+		}
+
 	}
-	
-	/** Transforms a point from local to global coordinate system.
+
+	/**
+	 * Transforms a point from local to global coordinate system.
 	 * @param point A point in local coordinate system
 	 * @return The point in global coordinate system.
 	 */
 	public IPoint3d toGlobal(IPoint3d point) {
+		// delta value;
+		double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() * pixelSize;
+
 		double scale = 1.0;
 		if (Math.abs(factor) > 0.00000000001) {
 			scale = delta / Math.abs(factor);
@@ -123,33 +165,19 @@ public class DiagramDraw extends Draw {
 		IPoint3d initialNode = new IPoint3d(vi);
 		IMatrix rot = new IMatrix(this.getRotationMatrix());
 		rot.transpose();
-		IVector temp = new IVector(pVector.getSize()); 
+		IVector temp = new IVector(pVector.getSize());
 		temp.mul(rot, pVector);
 		IVector ini = initialNode.toVector();
 		temp.add(ini);
+
 		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
 	}
-	
-//	/**
-//	 * To view.
-//	 * @param points points.
-//	 * @return to local points
-//	 */
-//	protected ArrayList<Point> toView(ArrayList<IPoint3d> points) {
-//		ArrayList<Point> pointsView = new ArrayList<Point>();
-//		for (int i = 0; i < points.size(); i++) {
-//			IPoint3d p = toGlobal(points.get(i));
-//			pointsView.add(this.transform(p));
-//		}
-//		return pointsView;
-//	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Rectangle getBounds() {
 		return null;
 	}
-	
 
 	/**
 	 * The method return the rotationMatrix.
@@ -160,7 +188,7 @@ public class DiagramDraw extends Draw {
 	}
 
 	/**
-	 * Set the rotationMatrix to rotationMatrix. 
+	 * Set the rotationMatrix to rotationMatrix.
 	 * @param rotationMatrix the rotationMatrix to set
 	 */
 	public void setRotationMatrix(IMatrix rotationMatrix) {
@@ -176,7 +204,7 @@ public class DiagramDraw extends Draw {
 	}
 
 	/**
-	 * Set the factor to factor. 
+	 * Set the factor to factor.
 	 * @param factor the factor to set
 	 */
 	public void setFactor(double factor) {
@@ -192,7 +220,7 @@ public class DiagramDraw extends Draw {
 	}
 
 	/**
-	 * Set the size to size. 
+	 * Set the size to size.
 	 * @param size the size to set
 	 */
 	public void setPixelSize(int size) {
@@ -208,7 +236,7 @@ public class DiagramDraw extends Draw {
 	}
 
 	/**
-	 * Set the color to color. 
+	 * Set the color to color.
 	 * @param color the color to set
 	 */
 	public void setColor(Color color) {
@@ -224,7 +252,7 @@ public class DiagramDraw extends Draw {
 	}
 
 	/**
-	 * Set the width to width. 
+	 * Set the width to width.
 	 * @param width the width to set
 	 */
 	public void setWidth(float width) {
@@ -240,7 +268,7 @@ public class DiagramDraw extends Draw {
 	}
 
 	/**
-	 * Set the fillOnOff to fillOnOff. 
+	 * Set the fillOnOff to fillOnOff.
 	 * @param fillOnOff the fillOnOff to set
 	 */
 	public void setFillOnOff(boolean fillOnOff) {
@@ -256,13 +284,12 @@ public class DiagramDraw extends Draw {
 	}
 
 	/**
-	 * Set the lineOnOff to lineOnOff. 
+	 * Set the lineOnOff to lineOnOff.
 	 * @param lineOnOff the lineOnOff to set
 	 */
 	public void setLineOnOff(boolean lineOnOff) {
 		this.lineOnOff = lineOnOff;
 	}
-
 
 	/** {@inheritDoc} */
 	public Point getLocation() {
@@ -285,13 +312,29 @@ public class DiagramDraw extends Draw {
 	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
-		
+
+	}
+
+	/**
+	 * Return the ArrayList.
+	 * @return the points the ArrayList.
+	 */
+	public ArrayList<IPoint3d> getPoints() {
+		return points;
+	}
+
+	/**
+	 * Set the ArrayList to points.
+	 * @param points the points to set
+	 */
+	public void setPoints(ArrayList<IPoint3d> points) {
+		this.points = points;
 	}
 
 }

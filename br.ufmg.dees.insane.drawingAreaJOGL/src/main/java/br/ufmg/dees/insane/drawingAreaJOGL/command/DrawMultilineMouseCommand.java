@@ -154,7 +154,6 @@ public class DrawMultilineMouseCommand implements Command {
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
-			da.setRepainting(true);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDMMsg2"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
@@ -167,7 +166,6 @@ public class DrawMultilineMouseCommand implements Command {
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
-			da.setRepainting(true);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}

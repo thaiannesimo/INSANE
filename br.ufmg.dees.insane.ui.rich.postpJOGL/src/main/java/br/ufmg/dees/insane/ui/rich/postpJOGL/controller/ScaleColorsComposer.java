@@ -28,9 +28,11 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 import java.awt.Graphics2D;
 import java.awt.Point;
 
-import br.ufmg.dees.insane.commons.controller.Composable;
+import javax.media.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -63,18 +65,21 @@ public class ScaleColorsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public synchronized void compose() {
 
 	}
 
 	
 	/** {@inheritDoc} */
-	
 	public synchronized void draw(Graphics2D g) {
 		
 	}
 
+	/** {@inheritDoc} */
+	public void display(GLAutoDrawable drawable) {
+		// TODO Auto-generated method stub
+		
+	}
 	
 
 	
@@ -120,6 +125,47 @@ public class ScaleColorsComposer implements Composable {
 	
 	public void setVisualizable(Visualizable visualizable) {
 		this.visualizable =  visualizable;
+	}
+	
+	/** {@inheritDoc} */
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public boolean isOn() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc} */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	/** {@inheritDoc} */
+	public void setIsOn(boolean isOn) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	/** {@inheritDoc} */
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

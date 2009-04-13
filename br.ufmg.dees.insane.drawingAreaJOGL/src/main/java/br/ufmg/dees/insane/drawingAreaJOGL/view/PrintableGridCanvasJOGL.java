@@ -28,13 +28,16 @@ package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Point;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.awt.event.MouseWheelListener;
 
+import javax.media.opengl.GL;
 import javax.media.opengl.GLCapabilities;
 import javax.media.opengl.GLEventListener;
 import javax.media.opengl.GLJPanel;
+import javax.media.opengl.glu.GLU;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -47,7 +50,7 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseL
 	private static final long serialVersionUID = 1L;
 
 	private TransformJOGL transform = new TransformJOGL();
-	//private Point viewPoint = new Point();
+	// private Point viewPoint = new Point();
 	private boolean isGridOn = false;
 	private Color gridColor = Color.black;
 	private double gridIncX = 5.0;
@@ -58,7 +61,23 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseL
 	private boolean firstZoom = true;
 	private boolean drawRect = false;
 	private IViewJOGL view;
-	
+
+	// World max and min coords ;
+	private double xMin = 0.0;
+	private double xMax = 0.0;
+	private double yMin = 0.0;
+	private double yMax = 0.0;
+	private double zMin = 0.0;
+	private double zMax = 0.0;
+	// World dimesions
+	private double xDim;
+	private double yDim;
+	private double zDim;
+	// World origin
+	private double oX;
+	private double oY;
+	private double oZ;
+
 	/**
 	 * The constructor of this class.
 	 * @param caps the jogl capabilities.
@@ -109,6 +128,201 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseL
 		p.setZ(z * inc.getZ());
 
 		return p;
+	}
+
+	/**
+	 * Compute a standard unity of world in view space.
+	 * @param pw world point.
+	 * @return view point.
+	 */
+	public Point getViewUnity(IPoint3d pw) {
+		int xv = 0;
+		int yv = 0;
+
+		double xmn = 0.0;
+		double xmx = 0.0;
+		double ymn = 0.0;
+		double ymx = 0.0;
+
+		if (this.getBounds().width <= this.getBounds().height) {
+			xmn = this.xMin;
+			xmx = this.xMax;
+			ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+			ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+		} else {
+			xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+			xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+			ymn = this.yMin;
+			ymx = this.yMax;
+		}
+
+		xv = (int) ((pw.getX() - xmn) * ((this.getBounds().getMaxX() - this.getBounds().getMinX()) / (xmx - xmn)) + (this.getBounds().getMinX()));
+		yv = -((int) ((pw.getY() - ymn) * ((this.getBounds().getMaxY() - this.getBounds().getMinY()) / (ymx - ymn)) + (this.getBounds().getMinY())) - this.getBounds().height);
+
+		return new Point(xv, yv);
+	}
+
+	/**
+	 * Compute a standard unity of view in world space.
+	 * @param p view point.
+	 * @return world point.
+	 */
+	public IPoint3d getWorldUnity(Point p) {
+		double xw = 0;
+		double yw = 0;
+		if (this.getBounds().width <= this.getBounds().height) {
+			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
+			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		} else {
+			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
+			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
+		}
+		return new IPoint3d(xw, yw, 0.0);
+	}
+
+	/**
+	 * Setup limits.
+	 * @param gl gl
+	 * @param glu glu.
+	 */
+	public void setUpLimits(GL gl, GLU glu) {
+		int width = this.getBounds().width;
+		int height = this.getBounds().height;
+		if (this.view.getViewStateJOGL().isPerspectiveOn()) {
+			width = this.getBounds().width;
+			height = this.getBounds().height;
+			glu.gluPerspective(60.0f, (float) (width) / (float) (height), 1, 100);
+			glu.gluLookAt(0, 0, this.getZDim() / 2.0, 0, 0, 0, 0, 1, 0);
+		} else {
+
+			// computing delta value;
+			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
+			Point auxView2 = new Point(auxView.x + 1, auxView.y + 1);
+			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
+			double delta = aux2.distance(aux);
+
+			// Avoid infinity scale.
+			if (this.xMin == 0.0) {
+				this.xMin = this.xMin - delta;
+			}
+			if (this.yMin == 0.0) {
+				this.yMin = this.yMin - delta;
+			}
+			if (this.zMin == 0.0) {
+				this.zMin = this.zMin - delta;
+			}
+			if (this.xMax == 0.0) {
+				this.xMax = this.xMax + delta;
+			}
+			if (this.yMax == 0.0) {
+				this.yMax = this.yMin + delta;
+			}
+			if (this.zMin == 0.0) {
+				this.zMin = this.zMin + delta;
+			}
+
+			if (this.getBounds().width <= this.getBounds().height) {
+				double xmn = this.xMin;
+				double xmx = this.xMax;
+				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
+				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			} else {
+				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
+				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
+				double ymn = this.yMin;
+				double ymx = this.yMax;
+				double zmn = this.zMin;
+				double zmx = this.zMax;
+				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+			}
+		}
+	}
+
+	/**
+	 * @return the limits.
+	 */
+	public double[] getLimits() {
+		double[] limits = new double[6];
+		limits[0] = oX;
+		limits[1] = oY;
+		limits[2] = oZ;
+		limits[3] = xDim;
+		limits[4] = yDim;
+		limits[5] = zDim;
+		return limits;
+	}
+
+	/**
+	 * @param oX x origin.
+	 * @param oY y origin.
+	 * @param oZ z origin.
+	 * @param xDim x dimension.
+	 * @param yDim y dimension.
+	 * @param zDim z dimension.
+	 */
+	public void setLimits(double oX, double oY, double oZ, double xDim, double yDim, double zDim) {
+		this.oX = oX;
+		this.oY = oY;
+		this.oZ = oZ;
+		this.xDim = xDim;
+		this.yDim = yDim;
+		this.zDim = zDim;
+
+		xMin = oX - xDim / 2.0;
+		xMax = oX + xDim / 2.0;
+		yMin = oY - yDim / 2.0;
+		yMax = oY + yDim / 2.0;
+		zMin = oZ - zDim / 2.0;
+		zMax = oZ + zDim / 2.0;
+	}
+
+	/**
+	 * @param limits the limits origin and dimensions.
+	 */
+	public void setLimits(double[] limits) {
+		this.oX = limits[0];
+		this.oY = limits[1];
+		this.oZ = limits[2];
+		this.xDim = limits[3];
+		this.yDim = limits[4];
+		this.zDim = limits[5];
+
+		xMin = oX - xDim / 2.0;
+		xMax = oX + xDim / 2.0;
+		yMin = oY - yDim / 2.0;
+		yMax = oY + yDim / 2.0;
+		zMin = oZ - zDim / 2.0;
+		zMax = oZ + zDim / 2.0;
+	}
+
+	/**
+	 * @param xDim x limits.
+	 * @param yDim y limits
+	 * @param zDim z limits
+	 */
+	public void setLimits(double xDim, double yDim, double zDim) {
+		this.xDim = xDim;
+		this.yDim = yDim;
+		this.zDim = zDim;
+		if (xDim / 2.0 > yDim / 2.0) {
+			xMin = (-xDim / 2.0);
+			xMax = (xDim / 2.0);
+			yMin = (-xDim / 2.0);
+			yMax = (xDim / 2.0);
+			zMin = (-zDim / 2.0);
+			zMax = (zDim / 2.0);
+		} else {
+			xMin = (-yDim / 2.0);
+			xMax = (yDim / 2.0);
+			yMin = (-yDim / 2.0);
+			yMax = (yDim / 2.0);
+			zMin = (-zDim / 2.0);
+			zMax = (zDim / 2.0);
+		}
 	}
 
 	/**
@@ -287,12 +501,132 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseL
 		this.view = view;
 	}
 
-//	/**
-//	 * Set the Point to viewPoint.
-//	 * @param viewPoint the viewPoint to set
-//	 */
-//	public void setViewPoint(Point viewPoint) {
-//		this.viewPoint = viewPoint;
-//	}
+	/**
+	 * Return the double.
+	 * @return the xMin the double.
+	 */
+	public double getXMin() {
+		return xMin;
+	}
+
+	/**
+	 * Set the double to min.
+	 * @param min the xMin to set
+	 */
+	public void setXMin(double min) {
+		xMin = min;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the xMax the double.
+	 */
+	public double getXMax() {
+		return xMax;
+	}
+
+	/**
+	 * Set the double to max.
+	 * @param max the xMax to set
+	 */
+	public void setXMax(double max) {
+		xMax = max;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the yMin the double.
+	 */
+	public double getYMin() {
+		return yMin;
+	}
+
+	/**
+	 * Set the double to min.
+	 * @param min the yMin to set
+	 */
+	public void setYMin(double min) {
+		yMin = min;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the yMax the double.
+	 */
+	public double getYMax() {
+		return yMax;
+	}
+
+	/**
+	 * Set the double to max.
+	 * @param max the yMax to set
+	 */
+	public void setYMax(double max) {
+		yMax = max;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the zMin the double.
+	 */
+	public double getZMin() {
+		return zMin;
+	}
+
+	/**
+	 * Set the double to min.
+	 * @param min the zMin to set
+	 */
+	public void setZMin(double min) {
+		zMin = min;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the zMax the double.
+	 */
+	public double getZMax() {
+		return zMax;
+	}
+
+	/**
+	 * Set the double to max.
+	 * @param max the zMax to set
+	 */
+	public void setZMax(double max) {
+		zMax = max;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the yDim the double.
+	 */
+	public double getYDim() {
+		return yDim;
+	}
+
+	/**
+	 * Set the double to dim.
+	 * @param dim the yDim to set
+	 */
+	public void setYDim(double dim) {
+		yDim = dim;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the zDim the double.
+	 */
+	public double getZDim() {
+		return zDim;
+	}
+
+	/**
+	 * Set the double to dim.
+	 * @param dim the zDim to set
+	 */
+	public void setZDim(double dim) {
+		zDim = dim;
+	}
 
 }

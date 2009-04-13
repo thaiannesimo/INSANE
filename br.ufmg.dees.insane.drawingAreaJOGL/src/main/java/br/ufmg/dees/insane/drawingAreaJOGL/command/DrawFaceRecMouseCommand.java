@@ -150,7 +150,6 @@ public class DrawFaceRecMouseCommand implements Command {
 			PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
 			pr.setInitialPoint(point);
 			da.setMovedCommand(pr);
-			da.setRepainting(true);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDFRMsg2"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
@@ -161,7 +160,6 @@ public class DrawFaceRecMouseCommand implements Command {
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v2 = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
-			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new DrawFaceRecMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));

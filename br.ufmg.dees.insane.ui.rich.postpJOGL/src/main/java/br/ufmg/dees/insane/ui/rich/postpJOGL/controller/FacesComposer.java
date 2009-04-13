@@ -242,7 +242,6 @@ public class FacesComposer implements Composable {
 				face.setColor(faceVisualizable.getColor());
 			}
 
-			face.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(1f, 1f);

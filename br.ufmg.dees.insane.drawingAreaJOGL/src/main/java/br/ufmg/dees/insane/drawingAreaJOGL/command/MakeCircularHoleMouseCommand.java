@@ -174,7 +174,6 @@ public class MakeCircularHoleMouseCommand implements Command {
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
 			pc.setCenterPoint(center.getCoords());
 			da.setMovedCommand(pc);
-			da.setRepainting(true);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMCHMsg3"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
@@ -186,7 +185,6 @@ public class MakeCircularHoleMouseCommand implements Command {
 			vertex = dataStructure.getVertex(point);
 			ray = (center.getCoords()).distance(vertex.getCoords());
 			da.setMovedCommand(null);
-			da.setRepainting(false);
 			da.setShape(null);
 			da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));

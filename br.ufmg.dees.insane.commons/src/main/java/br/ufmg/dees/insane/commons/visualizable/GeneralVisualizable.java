@@ -51,7 +51,7 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 	private boolean isOn;
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
-
+	private double drawUnit;
 	
 	/**
 	 * The Constructor method for this class.
@@ -230,4 +230,20 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 		this.invisibleList = invisibleList;
 	}
 
+	/**
+	 * Return the double.
+	 * @return the drawUnit the double.
+	 */
+	public double getDrawUnit() {
+		return drawUnit;
+	}
+
+	/**
+	 * Set the double to drawUnit.
+	 * @param drawUnit the drawUnit to set
+	 */
+	public void setDrawUnit(double drawUnit) {
+		this.drawUnit = drawUnit;
+	}
+	
 } // End Of This Class

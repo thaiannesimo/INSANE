@@ -94,14 +94,14 @@ public class LineDraw extends Draw {
 			this.getColor().getRGBColorComponents(colors);
 			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		
-			double xi = pi.getX() - this.getBasePoint().getX();
-			double yi = pi.getY() - this.getBasePoint().getY();
-			double zi = pi.getZ() - this.getBasePoint().getZ();
+			double xi = pi.getX();
+			double yi = pi.getY();
+			double zi = pi.getZ();
 			gl.glVertex3d(xi, yi, zi);
 		
-			double xf = pf.getX() - this.getBasePoint().getX();
-			double yf = pf.getY() - this.getBasePoint().getY();
-			double zf = pf.getZ() - this.getBasePoint().getZ();
+			double xf = pf.getX();
+			double yf = pf.getY();
+			double zf = pf.getZ();
 			gl.glVertex3d(xf, yf, zf);
 		
 			gl.glEnd();

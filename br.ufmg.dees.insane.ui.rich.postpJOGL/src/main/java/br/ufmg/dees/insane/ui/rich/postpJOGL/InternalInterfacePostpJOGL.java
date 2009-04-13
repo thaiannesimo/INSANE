@@ -541,6 +541,8 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 			d = h;
 		}
 
+		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
+		
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 

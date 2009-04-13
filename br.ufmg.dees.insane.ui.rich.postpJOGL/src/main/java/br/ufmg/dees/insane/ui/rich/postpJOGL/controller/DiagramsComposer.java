@@ -33,18 +33,21 @@ import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
+import javax.media.opengl.glu.GLU;
+import javax.media.opengl.glu.GLUtessellator;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.DeformedShapeDraw;
 import br.ufmg.dees.insane.drawJOGL.DiagramDraw;
 import br.ufmg.dees.insane.drawJOGL.Draw;
+import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
@@ -63,6 +66,10 @@ public class DiagramsComposer implements Composable {
 	private DiagramVisualizable diagramVisualizable;
 	public static final String DIAGRAM_COMPOSER = "DIAGRAM_COMPOSER";
 
+	/*Jogl Variables*/
+	private int startList;
+	private GLU glu;
+	
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -78,7 +85,7 @@ public class DiagramsComposer implements Composable {
 	public DiagramsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.modelFemMesh = model;
-		this.diagramVisualizable = ((PostpViewState) view.getViewState()).getDiagramViewState();
+		this.diagramVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getDiagramViewState();
 	}
 
 	/** {@inheritDoc} */
@@ -173,7 +180,10 @@ public class DiagramsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		diagramDraw(dr);
+		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+			diagramDraw(dr);
+			//diagramDrawT(dr);
+		}
 	}
 
 	/**
@@ -182,12 +192,91 @@ public class DiagramsComposer implements Composable {
 	 */
 	private void diagramDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
+		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			Iterator<Draw> it = diagramDraw.iterator();
 			while (it.hasNext()) {
 				Draw draw = it.next();
 				draw.draw(gl);
 			}
+		}
+	}
+	
+	/**
+	 * The method draws the faces.
+	 * @param dr the jogl drawable.
+	 */
+	public void diagramDrawT(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+		float[] colorsB = new float[3];
+
+		glu = new GLU();
+		TessellatorCallBackFunction tessCallback = new TessellatorCallBackFunction(gl);
+		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+		startList = gl.glGenLists(diagramDraw.size());
+		GLUtessellator tobj;
+
+		for (int i = 0; i < diagramDraw.size(); i++) {
+			tobj = glu.gluNewTess();
+			DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
+			//Face f = (Face) fD.getRepresents();
+
+			
+
+			ArrayList<IPoint3d> pointsList = fD.getPoints();
+			LinkedList<double[]> coordsList = new LinkedList<double[]>();
+			double[] temp = new double[3];
+			temp[0] = fD.getVi().getX();
+			temp[1] = fD.getVi().getY();
+			temp[2] = fD.getVi().getZ();
+			coordsList.add(temp);
+			for (int j = 0; j < pointsList.size(); j++) {
+				IPoint3d p = fD.toGlobal(pointsList.get(j));
+				//IPoint3d p = fD.toGlobal(pointsList.get(i));
+				temp = new double[3];
+				temp[0] = p.getX();
+				temp[1] = p.getY();
+				temp[2] = p.getZ();
+
+				coordsList.add(temp);
+			}
+			temp = new double[3];
+			temp[0] = fD.getVf().getX();
+			temp[1] = fD.getVf().getY();
+			temp[2] = fD.getVf().getZ();
+			coordsList.add(temp);
+
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+			// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_ABS_GEQ_TWO, GLU.GLU_TESS_WINDING_ODD);
+
+			gl.glNewList(startList + i, GL.GL_COMPILE);
+			// gl.glShadeModel(GL.GL_FLAT);
+
+			// start the face
+			glu.gluTessBeginPolygon(tobj, null);
+
+			// draw the outer contour
+			glu.gluTessBeginContour(tobj);
+			for (int a = 0; a < coordsList.size(); a++) {
+				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+			}
+			glu.gluTessEndContour(tobj);
+
+			// finish the face
+			glu.gluTessEndPolygon(tobj);
+			gl.glEndList();
+			glu.gluDeleteTess(tobj);
+
+			fD.getColor().getRGBColorComponents(colorsB);
+
+			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+			gl.glCallList(startList + i);
+			gl.glFlush();
+
 		}
 	}
 
@@ -196,6 +285,11 @@ public class DiagramsComposer implements Composable {
 
 	}
 
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		// TODO Auto-generated method stub
+	}
+	
 	/** {@inheritDoc} */
 	public void selectAll() {
 		// TODO Auto-generated method stub
@@ -258,11 +352,6 @@ public class DiagramsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub
 	}
 

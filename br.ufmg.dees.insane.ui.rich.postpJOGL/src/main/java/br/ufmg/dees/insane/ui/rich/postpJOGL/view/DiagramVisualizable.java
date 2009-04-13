@@ -55,7 +55,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
 	private ArrayList<String> keyValues = new ArrayList<String>();
 	private HashMap<String, Color> colorsMap = new HashMap<String, Color>();
 	private double[] deformedScale = { 1.0, 1.0, 1.0 };
-	private int diagramSize = 50;
+	private int diagramSize = 10;
 	private float width = 1.0f;
 	private boolean isDiagramOnOff = false;
 

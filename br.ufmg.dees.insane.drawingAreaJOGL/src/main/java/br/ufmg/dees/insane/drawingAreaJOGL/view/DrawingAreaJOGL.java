@@ -98,32 +98,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private int rCY;
 
 	// world point
-	private double wpX = 0.0;
-	private double wpY = 0.0;
-	private double wpZ = 0.0;
+	private IPoint3d pW = new IPoint3d();
+	private IPoint3d inputWPoint = new IPoint3d();
 	private double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
-
 	// view point
-	private double vpX = 0;
-	private double vpY = 0;
-	private double vpZ = 0;
+	private Point pV = new Point();
+	private Point inputVPoint = new Point();
 	private double[] vcoord = new double[4];
-
-	// World dimesions
-	private double xDim;
-	private double yDim;
-	private double zDim;
-	// World origin
-	private double oX;
-	private double oY;
-	private double oZ;
-	// World max and min coords ;
-	private double xMin = 0.0;
-	private double xMax = 0.0;
-	private double yMin = 0.0;
-	private double yMax = 0.0;
-	private double zMin = 0.0;
-	private double zMax = 0.0;
 
 	// World max and min grid ;
 	private double xGridMin = -10.0;
@@ -135,9 +116,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private double gridIncX = 5;
 	private double gridIncY = 5;
 	private double gridIncZ = 5;
-
-	// Variables to control the real state of jogl machine.
-	private boolean repainting = false;
 
 	// JOGL objects
 	private GLU glu = new GLU();
@@ -176,7 +154,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setMovedCommand(Command cmd) {
 		mouseMovedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
 		this.display();
 	}
@@ -187,7 +164,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setDraggedCommand(Command cmd) {
 		mouseDraggedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
 		this.display();
 	}
@@ -198,7 +174,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setClickedCommand(Command cmd) {
 		mouseClickedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
 	}
 
@@ -236,7 +211,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setEnteredCommand(Command cmd) {
 		mouseEnteredCmd = cmd;
-		setRepainting(false);
 		setShape(null);
 		this.display();
 	}
@@ -247,7 +221,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setExitedCommand(Command cmd) {
 		mouseExitedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
 		this.display();
 	}
@@ -258,7 +231,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setPressedCommand(Command cmd) {
 		mousePressedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
 		this.display();
 	}
@@ -279,7 +251,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setReleasedCommand(Command cmd) {
 		mouseReleasedCmd = cmd;
-		setRepainting(false);
 		setShape(null);
 		this.display();
 	}
@@ -299,7 +270,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mouseExitedCmd = null;
 		mousePressedCmd = null;
 		mouseReleasedCmd = null;
-		setRepainting(false);
 		setShape(null);
 		this.display();
 	}
@@ -377,10 +347,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		nf.setMaximumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 		this.display();
 	}
-	
+
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
@@ -402,57 +371,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				mouseRightDraggedCmd.execute();
 			}
 		}
-	}
-	
-
-	/**
-	 * Compute a standard unity of world in view space.
-	 * @param pw world point.
-	 * @return view point.
-	 */
-	public Point getViewUnity(IPoint3d pw) {
-		int xv = 0;
-		int yv = 0;
-
-		double xmn = 0.0;
-		double xmx = 0.0;
-		double ymn = 0.0;
-		double ymx = 0.0;
-
-		if (this.getBounds().width <= this.getBounds().height) {
-			xmn = this.xMin;
-			xmx = this.xMax;
-			ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-			ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-		} else {
-			xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-			xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-			ymn = this.yMin;
-			ymx = this.yMax;
-		}
-
-		xv = (int) ((pw.getX() - xmn) * ((this.getBounds().getMaxX() - this.getBounds().getMinX()) / (xmx - xmn)) + (this.getBounds().getMinX()));
-		yv = -((int) ((pw.getY() - ymn) * ((this.getBounds().getMaxY() - this.getBounds().getMinY()) / (ymx - ymn)) + (this.getBounds().getMinY())) - this.getBounds().height);
-
-		return new Point(xv, yv);
-	}
-
-	/**
-	 * Compute a standard unity of view in world space.
-	 * @param p view point.
-	 * @return world point.
-	 */
-	public IPoint3d getWorldUnity(Point p) {
-		double xw = 0;
-		double yw = 0;
-		if (this.getBounds().width <= this.getBounds().height) {
-			xw = (p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin);
-			yw = -(this.getBounds().getHeight() / this.getBounds().getWidth()) * ((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		} else {
-			xw = (this.getBounds().getWidth() / this.getBounds().getHeight()) * ((p.x - this.getBounds().getMinX()) * ((this.xMax - this.xMin) / (this.getBounds().getMaxX() - this.getBounds().getMinX())) + (this.xMin));
-			yw = -((p.y - this.getBounds().getMinY()) * ((this.yMax - this.yMin) / (this.getBounds().getMaxY() - this.getBounds().getMinY())) + (this.yMin));
-		}
-		return new IPoint3d(xw, yw, 0.0);
 	}
 
 	/**
@@ -476,26 +394,23 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @return the world point.
 	 */
 	public IPoint3d getWorldPoint(Point p) {
-		this.vpX = p.getX();
-		this.vpY = p.getY();
-		this.vpZ = 0;
-		return new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
+		this.inputVPoint = p;
+		this.display();
+		return pW;
 	}
 
 	/**
-	 * @param pw the world point.
+	 * @param p the world point.
 	 * @return the view point.
 	 */
-	public Point getViewPoint(IPoint3d pw) {
-		this.wpX = pw.getX();
-		this.wpY = pw.getY();
-		this.wpZ = pw.getZ();
-		return new Point((int) vcoord[0], (int) vcoord[1]);
+	public Point getViewPoint(IPoint3d p) {
+		this.inputWPoint = p;
+		this.display();
+		return pV;
 	}
-	
+
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
@@ -504,6 +419,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			if (mouseClickedCmd != null) {
 				mouseClickedCmd.execute();
 			}
+
+			IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
+			System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
+
+			Point b = this.getViewPoint(a);
+			System.out.println("vX: " + b.getX() + " vY: " + b.getY());
+			System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
 		}
 		if (e.getButton() == MouseEvent.BUTTON2) {
 			if (wheelMouseClickedCmd != null) {
@@ -538,10 +460,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			mouseExitedCmd.execute();
 		}
 	}
-	
+
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mousePressed(MouseEvent e) {
@@ -564,10 +485,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			}
 		}
 	}
-	
+
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
@@ -592,8 +512,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseWheelMoved(MouseWheelEvent e) {
@@ -602,7 +521,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			mouseWheelMovedCmd.execute();
 		}
 	}
-	
+
 	/**
 	 * Returns dcx.
 	 * @return dcx
@@ -649,22 +568,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public int getRCY() {
 		return rCY;
-	}
-
-	/**
-	 * Returns if is repainting.
-	 * @return if is repainting
-	 */
-	public boolean isRepainting() {
-		return repainting;
-	}
-
-	/**
-	 * Sets repainting.
-	 * @param on repainting
-	 */
-	public void setRepainting(boolean on) {
-		repainting = on;
 	}
 
 	/**
@@ -903,89 +806,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.mouseWheelMovedCmd = mouseWheelMovedCmd;
 	}
 
-	/**
-	 * @return the limits.
-	 */
-	public double[] getLimits() {
-		double[] limits = new double[6];
-		limits[0] = oX;
-		limits[1] = oY;
-		limits[2] = oZ;
-		limits[3] = xDim;
-		limits[4] = yDim;
-		limits[5] = zDim;
-		return limits;
-	}
-
-	/**
-	 * @param oX x origin.
-	 * @param oY y origin.
-	 * @param oZ z origin.
-	 * @param xDim x dimension.
-	 * @param yDim y dimension.
-	 * @param zDim z dimension.
-	 */
-	public void setLimits(double oX, double oY, double oZ, double xDim, double yDim, double zDim) {
-		this.oX = oX;
-		this.oY = oY;
-		this.oZ = oZ;
-		this.xDim = xDim;
-		this.yDim = yDim;
-		this.zDim = zDim;
-
-		xMin = oX - xDim / 2.0;
-		xMax = oX + xDim / 2.0;
-		yMin = oY - yDim / 2.0;
-		yMax = oY + yDim / 2.0;
-		zMin = oZ - zDim / 2.0;
-		zMax = oZ + zDim / 2.0;
-	}
-
-	/**
-	 * @param limits the limits origin and dimensions.
-	 */
-	public void setLimits(double[] limits) {
-		this.oX = limits[0];
-		this.oY = limits[1];
-		this.oZ = limits[2];
-		this.xDim = limits[3];
-		this.yDim = limits[4];
-		this.zDim = limits[5];
-
-		xMin = oX - xDim / 2.0;
-		xMax = oX + xDim / 2.0;
-		yMin = oY - yDim / 2.0;
-		yMax = oY + yDim / 2.0;
-		zMin = oZ - zDim / 2.0;
-		zMax = oZ + zDim / 2.0;
-	}
-
-	/**
-	 * @param xDim x limits.
-	 * @param yDim y limits
-	 * @param zDim z limits
-	 */
-	public void setLimits(double xDim, double yDim, double zDim) {
-		this.xDim = xDim;
-		this.yDim = yDim;
-		this.zDim = zDim;
-		if (xDim / 2.0 > yDim / 2.0) {
-			xMin = (-xDim / 2.0);
-			xMax = (xDim / 2.0);
-			yMin = (-xDim / 2.0);
-			yMax = (xDim / 2.0);
-			zMin = (-zDim / 2.0);
-			zMax = (zDim / 2.0);
-		} else {
-			xMin = (-yDim / 2.0);
-			xMax = (yDim / 2.0);
-			yMin = (-yDim / 2.0);
-			yMax = (yDim / 2.0);
-			zMin = (-zDim / 2.0);
-			zMax = (zDim / 2.0);
-		}
-	}
-
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		synchronized (matrixLock) {
@@ -998,24 +818,23 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glPushMatrix();
 		gl.glMultMatrixf(matrix, 0);
-			gl.glPushMatrix();
-				Vertex barycenter = this.view.getControllerJOGL().getBarycenter();
-				gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
-				this.view.getControllerJOGL().display(dr);
-				capturing(gl, glu);
-				//drawing reference point
-				gl.glPointSize(5);
-				gl.glBegin(GL.GL_POINTS);
-					gl.glColor3d(255, 0, 0);
-					IPoint3d po = this.getWorldPoint();
-					gl.glVertex3d(po.getX(), po.getY(), po.getZ());
-				gl.glEnd();
-			gl.glPopMatrix();
-			drawGrid(gl);
+		gl.glPushMatrix();
+		Vertex barycenter = this.view.getControllerJOGL().getBarycenter();
+		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
+		this.view.getControllerJOGL().display(dr);
+		capturing(gl, glu);
+		// drawing reference point
+		gl.glPointSize(5);
+		gl.glBegin(GL.GL_POINTS);
+		gl.glColor3d(255, 0, 0);
+		IPoint3d po = this.getWorldPoint();
+		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
+		gl.glEnd();
+		gl.glPopMatrix();
+		drawGrid(gl);
 		gl.glPopMatrix();
 		gl.glFlush();
-		
-		
+
 		if (this.getBox() != null) {
 			gl.glBegin(GL.GL_LINE_LOOP);
 			for (int i = 0; i < this.getBox().length; i++) {
@@ -1036,17 +855,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.setShape(null);
 		}
 
-		
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
 			double[] limits = this.view.getViewStateJOGL().getLimits();
 			this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
 			this.view.getDrawingAreaJOGL().init(dr);
 		}
-		
+
 		gl.glFlush();
 	}
-	
+
 	/** {@inheritDoc} */
 	public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
 		init(drawable);
@@ -1055,14 +873,14 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable dr) {
 		gl = dr.getGL();
-		
+
 		// init the shade aspect, shade style, and zbuffer (depht test).
 		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
 		// gl.glShadeModel(GL.GL_SMOOTH);
 		gl.glShadeModel(GL.GL_FLAT);
 		gl.glHint(GL.GL_PERSPECTIVE_CORRECTION_HINT, GL.GL_NICEST);
-		gl.glClearDepth(zDim);
+		gl.glClearDepth(this.getZDim());
 
 		// quadratic: tool for modeling 3d objects.
 		quadratic = glu.gluNewQuadric();
@@ -1070,33 +888,33 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		glu.gluQuadricTexture(quadratic, true);
 
 		ligthting(gl);
-		
+
 		// sets the background color
 		Color bg = this.view.getViewStateJOGL().getBgcolor();
 		float[] bcf = new float[3];
 		bg.getRGBColorComponents(bcf);
 		gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
-		
+
 		// init the matrices of viewport (view), modelView (world), projection model.
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
 
 		setUpLimits(gl, glu);
-		
+
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 		gl.glLoadIdentity();
-		
-//		this.display(dr);
+
+		// this.display(dr);
 	}
 
 	/** {@inheritDoc} */
 	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
-			
+
 		GL gl = dr.getGL();
 
 		ligthting(gl);
-		
+
 		int width = this.getBounds().width;
 		int height = this.getBounds().height;
 
@@ -1104,17 +922,17 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		float[] bcf = new float[3];
 		bg.getRGBColorComponents(bcf);
 		gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
-		
+
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
-		
+
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
-		
+
 		setUpLimits(gl, glu);
-		
+
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 		gl.glLoadIdentity();
-		
+
 		arcBall.setBounds((float) width, (float) height);
 		try {
 			view.getControllerJOGL().compose();
@@ -1173,74 +991,17 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glReadPixels(winX, winY, 1, 1, GL.GL_DEPTH_COMPONENT, GL.GL_FLOAT, buffer);
 		float[] pixels = new float[3];
 		pixels = buffer.array();
-		// System.out.println(pixels[0] + " " + pixels[1] + " " + pixels[2]);
 
 		glu.gluUnProject((double) x, (double) realY, pixels[0], mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
-//		glu.gluUnProject((double) x, (double) realY, 0, mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
 		glu.gluProject(wcoord[0], wcoord[1], wcoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
 
-	}
-	
-	/**
-	 * Setup limits.
-	 * @param gl gl
-	 * @param glu glu.
-	 */
-	public void setUpLimits(GL gl, GLU glu) {
-		int width = this.getBounds().width;
-		int height = this.getBounds().height;
-		if (this.view.getViewStateJOGL().isPerspectiveOn()) {
-			width = this.getBounds().width;
-			height = this.getBounds().height;
-			glu.gluPerspective(60.0f, (float) (width) / (float) (height), 1, 100);
-			glu.gluLookAt(0, 0, this.zDim / 2, 0, 0, 0, 0, 1, 0);
-		} else {
+		double[] auxWc = new double[4];
+		glu.gluUnProject((double) inputVPoint.x, (double) viewport[3] - (int) inputVPoint.y, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, auxWc, 0);
+		this.pW = new IPoint3d(auxWc[0], auxWc[1], auxWc[2]);
 
-			// computing delta value;
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 1, auxView.y + 1);
-			IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-			double delta = aux2.distance(aux);
-
-			// Avoid infinity scale.
-			if (this.xMin == 0.0) {
-				this.xMin = this.xMin - delta;
-			}
-			if (this.yMin == 0.0) {
-				this.yMin = this.yMin - delta;
-			}
-			if (this.zMin == 0.0) {
-				this.zMin = this.zMin - delta;
-			}
-			if (this.xMax == 0.0) {
-				this.xMax = this.xMax + delta;
-			}
-			if (this.yMax == 0.0) {
-				this.yMax = this.yMin + delta;
-			}
-			if (this.zMin == 0.0) {
-				this.zMin = this.zMin + delta;
-			}
-
-			if (this.getBounds().width <= this.getBounds().height) {
-				double xmn = this.xMin;
-				double xmx = this.xMax;
-				double ymn = this.yMin * this.getBounds().height / this.getBounds().width;
-				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
-				double zmn = this.zMin;
-				double zmx = this.zMax;
-				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-			} else {
-				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
-				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
-				double ymn = this.yMin;
-				double ymx = this.yMax;
-				double zmn = this.zMin;
-				double zmx = this.zMax;
-				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
-			}
-		}
+		double[] auxVc = new double[4];
+		glu.gluProject(inputWPoint.getX(), inputWPoint.getY(), inputWPoint.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, auxVc, 0);
+		this.pV = new Point((int) auxVc[0], (int) auxVc[1]);
 	}
 
 	/**
@@ -1276,7 +1037,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glColorMaterial(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE);
 		}
 	}
-	
+
 	/**
 	 * @param gl graphic library.
 	 */
@@ -1325,7 +1086,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
-	
 	// start of rotation methods
 
 	/**
@@ -1395,175 +1155,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			thisRot.mul(thisRot, lastRot); // Accumulate Last Rotation Into This One
 		}
 	}
+
 	// end of rotation methods
-
-	/**
-	 * Return the double.
-	 * @return the yDim the double.
-	 */
-	public double getYDim() {
-		return yDim;
-	}
-
-	/**
-	 * Set the double to dim.
-	 * @param dim the yDim to set
-	 */
-	public void setYDim(double dim) {
-		yDim = dim;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the zDim the double.
-	 */
-	public double getZDim() {
-		return zDim;
-	}
-
-	/**
-	 * Set the double to dim.
-	 * @param dim the zDim to set
-	 */
-	public void setZDim(double dim) {
-		zDim = dim;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the xMin the double.
-	 */
-	public double getXMin() {
-		return xMin;
-	}
-
-	/**
-	 * Set the double to min.
-	 * @param min the xMin to set
-	 */
-	public void setXMin(double min) {
-		xMin = min;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the xMax the double.
-	 */
-	public double getXMax() {
-		return xMax;
-	}
-
-	/**
-	 * Set the double to max.
-	 * @param max the xMax to set
-	 */
-	public void setXMax(double max) {
-		xMax = max;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the yMin the double.
-	 */
-	public double getYMin() {
-		return yMin;
-	}
-
-	/**
-	 * Set the double to min.
-	 * @param min the yMin to set
-	 */
-	public void setYMin(double min) {
-		yMin = min;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the yMax the double.
-	 */
-	public double getYMax() {
-		return yMax;
-	}
-
-	/**
-	 * Set the double to max.
-	 * @param max the yMax to set
-	 */
-	public void setYMax(double max) {
-		yMax = max;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the zMin the double.
-	 */
-	public double getZMin() {
-		return zMin;
-	}
-
-	/**
-	 * Set the double to min.
-	 * @param min the zMin to set
-	 */
-	public void setZMin(double min) {
-		zMin = min;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the zMax the double.
-	 */
-	public double getZMax() {
-		return zMax;
-	}
-
-	/**
-	 * Set the double to max.
-	 * @param max the zMax to set
-	 */
-	public void setZMax(double max) {
-		zMax = max;
-	}
-
-	/**
-	 * @param wcoord world coords to set.
-	 */
-	public void setWcoord(double[] wcoord) {
-		this.wpX = wcoord[0];
-		this.wpY = wcoord[1];
-		this.wpZ = wcoord[2];
-	}
-
-	/**
-	 * @param vcoord view coords to set.
-	 */
-	public void setVcoord(int[] vcoord) {
-		this.vpX = vcoord[0];
-		this.vpY = vcoord[1];
-		this.vpZ = vcoord[2];
-	}
-
-	/**
-	 * @return the world coords.
-	 */
-	public double[] getWcoord() {
-		double[] wcoord = new double[3];
-		wcoord[0] = this.wpX;
-		wcoord[1] = this.wpY;
-		wcoord[2] = this.wpZ;
-		return wcoord;
-	}
-
-	/**
-	 * @return the view coords.
-	 */
-	public double[] getVcoord() {
-		double[] vcoord = new double[3];
-		vcoord[0] = this.vpX;
-		vcoord[1] = this.vpY;
-		vcoord[2] = this.vpZ;
-		return vcoord;
-	}
 
 	/**
 	 * Return the MouseEvent.

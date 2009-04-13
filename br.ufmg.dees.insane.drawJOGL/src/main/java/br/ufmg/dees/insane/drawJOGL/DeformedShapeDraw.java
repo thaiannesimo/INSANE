@@ -83,6 +83,24 @@ public class DeformedShapeDraw extends Draw {
 //			Point p2 = pointsView.get(i + 1);
 //			g.drawLine(p1.x, p1.y, p2.x, p2.y);
 //		}
+		
+		gl.glBegin(GL.GL_LINE_STRIP);
+		float[] colors = new float[3];
+		this.getColor().getRGBColorComponents(colors);
+		gl.glColor3f(colors[0], colors[1], colors[2]);
+		ArrayList<IPoint3d> points = computeDeformedDraw();
+		
+		//gl.glVertex3d(vi.getX(), vi.getY(), vi.getZ());
+
+		for (int i = 0; i < points.size(); i++) {
+			IPoint3d p = points.get(i);
+			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+		}
+
+		//gl.glVertex3d(vf.getX(), vf.getY(), vf.getZ());
+		
+		gl.glEnd();
+		gl.glFlush();
 	}
 
 	/**
