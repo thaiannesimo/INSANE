@@ -81,6 +81,15 @@ public abstract class Concrete extends Material {
 	/**The tension resistance limit of this Material .*/
 	public static final String F_T = "Ft";
 	
+	/**The tension resistance limit of this Material .*/
+	public static final String F_T_R1 = "Ftr1";
+	
+	/**The tension resistance limit of this Material .*/
+	public static final String F_T_R3 = "Ftr3";
+	
+	/**The tension resistance limit of this Material .*/
+	public static final String L_C_S = "lcs";
+	
 	/**The fracture energy of this Material .*/
 	public static final String GF = "gf";
 	

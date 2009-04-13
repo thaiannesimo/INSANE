@@ -142,6 +142,7 @@ import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreira;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraBilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
+import br.ufmg.dees.insane.materialMedia.material.FMBMTrilinear;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
@@ -1344,6 +1345,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new FMBMBilinearIngraffea();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinearCarreira")) {
 							mat = new FMBMBilinearCarreira();
+						}else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMTrilinear")) {
+							mat = new FMBMTrilinear();
 						} else {
 							throw new Exception("Invalid Material Class");
 						}
@@ -1530,6 +1533,30 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
 						}
+						
+						
+						
+						// Read "<Ftr1 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr1"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Concrete.F_T_R1, Double.parseDouble(text));
+						}
+						// Read "<Ftr3 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr3"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Concrete.F_T_R3, Double.parseDouble(text));
+						}
+						// Read "<lcs ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "lcs"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Concrete.L_C_S, Double.parseDouble(text));
+						}
+						
+						
+						
 						// Read "<ec ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
 						if (!(xmlElement == null)) {
@@ -1542,6 +1569,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.E_T, Double.parseDouble(text));
 						}
+						
 						// Read "<E0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E0"));
 						if (!(xmlElement == null)) {

@@ -188,6 +188,9 @@
 				<xs:element minOccurs="0" ref="Fck"/>
 				<xs:element minOccurs="0" ref="Fc"/>
 				<xs:element minOccurs="0" ref="Ft"/>
+				<xs:element minOccurs="0" ref="Ftr1"/>
+				<xs:element minOccurs="0" ref="Ftr3"/>
+				<xs:element minOccurs="0" ref="lcs"/>
 				<xs:element minOccurs="0" ref="Es"/>
 				<xs:element minOccurs="0" ref="gf"/>
 				<xs:element minOccurs="0" ref="BETA"/>
@@ -264,6 +267,9 @@
 	<xs:element name="Fck" type="xs:double"/>
 	<xs:element name="Fc" type="xs:double"/>
 	<xs:element name="Ft" type="xs:double"/>
+	<xs:element name="Ftr1" type="xs:double"/>
+	<xs:element name="Ftr3" type="xs:double"/>
+	<xs:element name="lcs" type="xs:double"/>
 	<xs:element name="Es" type="xs:double"/>
 	<xs:element name="gf" type="xs:double"/>
 	<xs:element name="BETA" type="xs:double"/>
