@@ -107,6 +107,7 @@ public class PreviewCircleCommand implements Command {
 			}
         	
             da.setShape(auxiliarPoints);
+            
         } catch (NullPointerException e) {
             Toolkit.getDefaultToolkit().beep();
             System.out.print(e.toString());

@@ -192,7 +192,7 @@ public class Circle extends Curve implements Serializable {
 				angle = angleIncr * i;
 				c1 = this.getRadius() * Math.cos(angle * Math.PI / 180);
 				c2 = this.getRadius() * Math.sin(angle * Math.PI / 180);
-
+				
 				switch (drawPlane) {
 				case 1: // draw plane = XY
 					x = c1 + pCenter.getX();

@@ -67,17 +67,18 @@ public class DrawArcCommand implements Command {
 	 */
 	public void execute() {
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
-
 		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
-		
-		
+
 		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
-			
+
+		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure());
 		
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
 		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		
 		if (intFrame.isKeyboardOn()) {
 			new DrawArcKeyboardCommand(intFrame).execute();

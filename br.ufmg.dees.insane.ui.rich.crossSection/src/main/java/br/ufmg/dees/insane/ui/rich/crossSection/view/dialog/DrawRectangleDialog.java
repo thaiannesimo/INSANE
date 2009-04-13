@@ -154,7 +154,9 @@ public class DrawRectangleDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 				
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
-
+				 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				
+				
 				double b = Double.parseDouble(fieldForBase.getText());
 				double h = Double.parseDouble(fieldForHeight.getText());
 								
@@ -166,7 +168,7 @@ public class DrawRectangleDialog extends JDialog {
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);			
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();			
-				 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().repaint();
+				 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				
 			    //test		
 			    System.out.println(" I draw polygons!");
