@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * and sets its Shape as a line of a given initial point to
  * this new one.
  *
- * The initial point must be set wen this class is instantiated,
+ * The initial point must be set when this class is instantiated,
  * otherwise an NullPointerException will occur.
  *
  * It does exists to be set as a command of the DrawingArea to do
@@ -61,13 +61,13 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class PreviewEdgeCommand implements Command {
     
-    private InternalInterface	intFrame;
-    private DrawingAreaJOGL				da;
-    private IPoint3d					ini;
-    private IPoint3d					fin;
-    private Point						point;
+    private InternalInterface intFrame;
+	private DrawingAreaJOGL da;
+	private IPoint3d ini;
+	private IPoint3d fin;
+	private Point point;
     
-//  ****************************************************************************
+// ****************************************************************************
 	
     /**
      * Creates new PreviewLineCommand and gets the
@@ -80,7 +80,6 @@ public class PreviewEdgeCommand implements Command {
         this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
     }
     
-
     /**
      * Gets the DrawingArea current view point and sets
      * its Shape as a line from the initial set point to this one.
@@ -93,6 +92,7 @@ public class PreviewEdgeCommand implements Command {
             array[0] = new IPoint3d(ini.getX(), ini.getY());
             array[1] = new IPoint3d(fin.getX(), fin.getY());
             da.setShape(array);
+            
         } catch (NullPointerException e) {
             Toolkit.getDefaultToolkit().beep();
             System.out.print(e.toString());
