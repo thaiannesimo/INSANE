@@ -90,9 +90,9 @@ public class Delaunay extends Triangulation {
 	 * @param px The coordinate x of the point
 	 * @param py The coordinate y of the point
 	 */
-	public void insert(double px, double py) {
+	public void insert(double px, double py, double pz) {
 		int eid;
-		NodeD nd = new NodeD(px, py);
+		NodeD nd = new NodeD(px, py, pz);
 		nodes.addElement(nd);
 
 		if (nodes.size() < 3) {
@@ -540,11 +540,11 @@ public class Delaunay extends Triangulation {
 	 */
 	public static void main(String[] args) {
 		Delaunay dt = new Delaunay(0);
-		dt.insert(0.0, 0.0);
-		dt.insert(1.0, 0.0);
-		dt.insert(1.0, 1.0);
-		dt.insert(0.0, 1.0);
-		dt.insert(0.5, 0.5);
+		dt.insert(0.0, 0.0, 0.0);
+		dt.insert(1.0, 0.0, 0.0);
+		dt.insert(1.0, 1.0, 0.0);
+		dt.insert(0.0, 1.0, 0.0);
+		dt.insert(0.5, 0.5, 0.0);
 		for (int i = 0; i < dt.tris.size(); i++) {
 			TriangleD t = dt.tris.elementAt(i);
 			System.out.println("*********** " + dt.tris.size() + " *******************");
@@ -572,6 +572,7 @@ class NodeD {
 
 	private double x;
 	private double y;
+	private double z;
 	private EdgeD anEdge;
 	private char type;
 	private String label = "";
@@ -582,9 +583,10 @@ class NodeD {
 	 * @param x The x node coordinate
 	 * @param y The y node coordinate
 	 */
-	public NodeD(double x, double y) {
+	public NodeD(double x, double y, double z) {
 		this.x = x;
 		this.y = y;
+		this.z = z;
 		anEdge = null;
 	}
 
@@ -594,9 +596,10 @@ class NodeD {
 	 * @param y The y node coordinate
 	 * @param aLabel The node label
 	 */
-	public NodeD(double x, double y, String aLabel) {
+	public NodeD(double x, double y, double z, String aLabel) {
 		this.x = x;
 		this.y = y;
+		this.z = z;
 		anEdge = null;
 		this.label = aLabel;
 	}
@@ -651,6 +654,22 @@ class NodeD {
 	 */
 	public void setY(double y) {
 		this.y = y;
+	}
+	
+	/**
+	 * The method return the z.
+	 * @return the z
+	 */
+	public double getZ() {
+		return z;
+	}
+
+	/**
+	 * The method sets the z to z.  
+	 * @param z the z to set
+	 */
+	public void setZ(double z) {
+		this.z = z;
 	}
 
 	/**

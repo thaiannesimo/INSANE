@@ -53,7 +53,7 @@ public class Triangulation {
 		this.halfEdge = new HalfEdgeDataStructure();
 		pointArray = new NodeD[vertices.size()];
 		for (int i = 0; i < vertices.size(); i++) {
-			NodeD node = new NodeD(vertices.get(i).getCoords().getX(), (vertices.get(i)).getCoords().getY(), (vertices.get(i)).getId());
+			NodeD node = new NodeD(vertices.get(i).getCoords().getX(), (vertices.get(i)).getCoords().getY(), vertices.get(i).getCoords().getZ(), (vertices.get(i)).getId());
 			node.setValues(vertices.get(i).getValues());
 			pointArray[i] = node;
 		}
@@ -85,11 +85,11 @@ public class Triangulation {
 		for (int i = 0; i < this.delaunay.getTris().size(); i++) {
 			TriangleD t = this.delaunay.getTris().elementAt(i);
 			LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-			Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), 0));
+			Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
 			v1.setValues(t.getEdge().getP1().getValues());
-			Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), 0));
+			Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getP1().getZ()));
 			v2.setValues(t.getEdge().getNextE().getP1().getValues());
-			Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), 0));
+			Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getP1().getZ()));
 			v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
 			vertices.add(v1);
 			vertices.add(v2);
@@ -104,13 +104,13 @@ public class Triangulation {
 	 * Returns the new points after triangulation.
 	 */
 	public void getNewPoints() {
-		//System.out.println("Triangula��o");
+		//System.out.println("Triangulacao");
 		for (int i = 0; i < this.delaunay.getTris().size(); i++) {
 			TriangleD t = this.delaunay.getTris().elementAt(i);
 			ArrayList<IPoint3d> triPoints = new ArrayList<IPoint3d>();
-			IPoint3d p1 = new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), 0);
-			IPoint3d p2 = new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), 0);
-			IPoint3d p3 = new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), 0);
+			IPoint3d p1 = new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ());
+			IPoint3d p2 = new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getP1().getZ());
+			IPoint3d p3 = new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getP1().getZ());
 			triPoints.add(p1);
 			triPoints.add(p2);
 			triPoints.add(p3);

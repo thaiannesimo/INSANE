@@ -94,7 +94,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 					ipCoords = (element).getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
 
 					if (ipCoords.length == 2) {
-						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], 0));
+						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
 					} else {
 						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
 					}

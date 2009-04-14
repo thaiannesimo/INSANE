@@ -481,6 +481,36 @@ public final class ComputationalGeometry {
 
 		return res;
 	}
+	
+	/**
+	 * Cross product to normal's face generation.
+	 * @param v1 the first vertex.
+	 * @param v2 the second vertex.
+	 * @param v3 the third vertex
+	 * @return An array with the components of the normal. 
+	 */
+	public static double[] crossProductSpaceNormalized(Vertex v1, Vertex v2, Vertex v3) {
+		double[] vec1 = new double[3];
+		vec1[0] = v2.getCoords().getX() - v1.getCoords().getX();
+		vec1[1] = v2.getCoords().getY() - v1.getCoords().getY();
+		vec1[2] = v2.getCoords().getZ() - v1.getCoords().getZ();
+
+		double[] vec2 = new double[3];
+		vec2[0] = v3.getCoords().getX() - v2.getCoords().getX();
+		vec2[1] = v3.getCoords().getY() - v2.getCoords().getY();
+		vec2[2] = v3.getCoords().getZ() - v2.getCoords().getZ();
+
+		double[] vec3 = new double[3];
+		vec3[0] = vec1[1] * vec2[2] - vec2[1] * vec1[2];
+		vec3[1] = -(vec1[0] * vec2[2] - vec2[2] * vec1[2]);
+		vec3[2] = vec1[0] * vec2[1] - vec2[0] * vec1[1];
+
+		double norma = Math.sqrt(Math.pow(vec3[0], 2) + Math.pow(vec3[1], 2) + Math.pow(vec3[2], 2));
+		vec3[0] = vec3[0] / norma;
+		vec3[1] = vec3[1] / norma;
+		vec3[2] = vec3[2] / norma;
+		return vec3;
+	}
 
 	/**
 	 * This method returns the cross product on the plane formed by the vectors v1v2 and v2v3.

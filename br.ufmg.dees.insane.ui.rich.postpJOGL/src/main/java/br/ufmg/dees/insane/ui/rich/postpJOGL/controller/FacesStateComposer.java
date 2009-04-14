@@ -35,6 +35,8 @@ import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUtessellator;
 import javax.media.opengl.glu.GLUtessellatorCallback;
 
+import com.sun.opengl.util.GLUT;
+
 import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -42,6 +44,7 @@ import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -66,6 +69,7 @@ public class FacesStateComposer implements Composable {
 	private MeshVisualizable meshVisualizable;
 	private int startList;
 	private GLU glu;
+	private GLUT glut = new GLUT();
 	public static final String FACES_STATE_COMPOSER = "FACES_STATE_COMPOSER";
 
 	/**
@@ -132,7 +136,13 @@ public class FacesStateComposer implements Composable {
 
 					deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
 				}
+				
+				Vertex v1 = deformedFacePoints.get(0);
+				Vertex v2 = deformedFacePoints.get(1);
+				Vertex v3 = deformedFacePoints.get(verticesList.size() - 1);
+				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
+				draw.setNormal(normal);
 				this.faceOnMeshStateDraw.add(draw);
 			}
 		}
@@ -180,7 +190,7 @@ public class FacesStateComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		if (faceVisualizable.isOn()) {
+		if (faceStateVisualizable.isOn()) {
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.9f, 0.9f);
 			facesDraw(dr);
@@ -188,8 +198,47 @@ public class FacesStateComposer implements Composable {
 		}
 	}
 
+	/**
+	 * The method draws the faces.
+	 * @param dr the jogl drawable.
+	 */
+	private synchronized void facesDraw(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+
+		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		for (int k = 0; k < this.faceOnMeshStateDraw.size(); k++) {
+			FaceDraw face = ((FaceDraw) this.faceOnMeshStateDraw.get(k));
+			
+//			if (selectedFaces.contains(face.getRepresents())) {
+//				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+//			} else {
+				face.setColor(faceStateVisualizable.getColor());
+//			}
+
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(1f, 1f);
+			face.draw(gl);
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+
+		}
+
+		// drawing the faces labels
+		if (this.faceVisualizable.isLabelOn()) {
+			for (int k = 0; k < faces.size(); k++) {
+				if (faceVisualizable.isLabelOn()) {
+					Face face = faces.get(k);
+					double[] center = center(face);
+					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, face.getId());
+				}
+			}
+		}
+	}
+
+	
 	/** {@inheritDoc} */
-	public void facesDraw(GLAutoDrawable drawable) {
+	public void facesDrawT(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 		float[] colorsB = new float[3];
 
