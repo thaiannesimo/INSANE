@@ -271,7 +271,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mousePressedCmd = null;
 		mouseReleasedCmd = null;
 		setShape(null);
-		this.display();
 	}
 
 	/**
@@ -420,12 +419,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				mouseClickedCmd.execute();
 			}
 
-//			IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
-//			System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
-//
-//			Point b = this.getViewPoint(a);
-//			System.out.println("vX: " + b.getX() + " vY: " + b.getY());
-//			System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
+			IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
+			System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
+
+			Point b = this.getViewPoint(a);
+			System.out.println("vX: " + b.getX() + " vY: " + b.getY());
+			System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
 		}
 		if (e.getButton() == MouseEvent.BUTTON2) {
 			if (wheelMouseClickedCmd != null) {
@@ -472,8 +471,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (e.getButton() == MouseEvent.BUTTON1) {
 			if (mousePressedCmd != null) {
 				mousePressedCmd.execute();
-				
-			
 			}
 		}
 		if (e.getButton() == MouseEvent.BUTTON2) {
@@ -486,10 +483,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				rigthMousePressedCmd.execute();
 			}
 		}
-		IPoint3d a = this.getWorldPoint();
-		System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
-		
-		
 	}
 
 	/**
@@ -955,7 +948,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	private void capturing(GL gl, GLU glu) {
 		MouseEvent e;
-		int x, y;
 		if (eventMouseMoved != null) {
 			e = eventMouseMoved;
 		} else if (eventMouseDragged != null) {
@@ -972,7 +964,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			e = eventMouseReleased;
 		} else {
 			e = eventMouseClicked;
-		} 
+		}
 
 		int[] viewport = new int[4];
 		double[] mvmatrix = new double[16];
@@ -981,14 +973,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int realY = 0; // GL y coord pos
 		wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
 		vcoord = new double[4];
-		if (e == null) {
-			x = 0;
-			y = 0;
-		} else {
-			x = e.getX();
-			y = e.getY();
-		}
-		
+		int x = e.getX();
+		int y = e.getY();
 
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
@@ -1024,12 +1010,14 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private void ligthting(GL gl) {
 		// if lighting is on this parameters must be set.
 		if (this.view.getViewStateJOGL().isLighting()) {
-			float[] ambient = { 0.0f, 0.0f, 0.0f, 0.0f };
-			float[] diffuse = { 0.0f, 0.0f, 0.0f, 0f };
+			float[] ambient = { 1.0f, 1.0f, 1.0f, 0.0f };
+			float[] diffuse = { 1.0f, 1.0f, 1.0f, 0f };
 			float[] lightpos = { 0, 0, -10, 0.0f };
 
 			gl.glEnable(GL.GL_LIGHTING);
 			gl.glEnable(GL.GL_LIGHT0);
+			gl.glEnable(GL.GL_LIGHT1);
+			gl.glEnable(GL.GL_LIGHT2);
 			gl.glLightModeli(GL.GL_LIGHT_MODEL_LOCAL_VIEWER, 0);
 			gl.glLightfv(GL.GL_LIGHT0, GL.GL_AMBIENT, ambient, 0);
 			gl.glLightfv(GL.GL_LIGHT0, GL.GL_DIFFUSE, diffuse, 0);
@@ -1040,14 +1028,14 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			float[] especularidade = { 1.0f, 1.0f, 1.0f, 1.0f };
 			int especMaterial = 60;
 
-			// Define a reflectï¿½ncia do material
+			// Define a reflectância do material
 			gl.glMaterialfv(GL.GL_FRONT, GL.GL_SPECULAR, especularidade, 0);
 
-			// Define a concentraï¿½ï¿½o do brilho
+			// Define a concentração do brilho
 			gl.glMateriali(GL.GL_FRONT, GL.GL_SHININESS, especMaterial);
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			gl.glColorMaterial(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE);
+		//	gl.glColorMaterial(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE);
 		}
 	}
 

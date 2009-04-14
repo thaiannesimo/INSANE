@@ -100,7 +100,8 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewStateJOGL().isInAction())) {
+//		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (meshVisualizable.isMeshOnOff()) {
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				facesCompose();
 			} else {
@@ -110,6 +111,37 @@ public class FacesComposer implements Composable {
 	}
 
 	/**
+	 * Cross product to normal's face generation.
+	 * @param v1 the first vertex.
+	 * @param v2 the second vertex.
+	 * @param v3 the third vertex
+	 * @return An array with the components of the normal. 
+	 */
+	private double[] crosproduct(Vertex v1, Vertex v2, Vertex v3) {
+		double[] vec1 = new double[3];
+		vec1[0] = v2.getCoords().getX() - v1.getCoords().getX();
+		vec1[1] = v2.getCoords().getY() - v1.getCoords().getY();
+		vec1[2] = v2.getCoords().getZ() - v1.getCoords().getZ();
+
+		double[] vec2 = new double[3];
+		vec2[0] = v3.getCoords().getX() - v2.getCoords().getX();
+		vec2[1] = v3.getCoords().getY() - v2.getCoords().getY();
+		vec2[2] = v3.getCoords().getZ() - v2.getCoords().getZ();
+
+		double[] vec3 = new double[3];
+		vec3[0] = vec1[1] * vec2[2] - vec2[1] * vec1[2];
+		vec3[1] = -(vec1[0] * vec2[2] - vec2[2] * vec1[2]);
+		vec3[2] = vec1[0] * vec2[1] - vec2[0] * vec1[1];
+
+		double norma = Math.sqrt(Math.pow(vec3[0], 2) + Math.pow(vec3[1], 2) + Math.pow(vec3[2], 2));
+		vec3[0] = vec3[0] / norma;
+		vec3[1] = vec3[1] / norma;
+		vec3[2] = vec3[2] / norma;
+		return vec3;
+	}
+	
+	
+	/**
 	 * The method compose the faces.
 	 */
 	private synchronized void facesCompose() {
@@ -117,11 +149,17 @@ public class FacesComposer implements Composable {
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
-				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+				Vertex v1 = verticesList.get(0);
+				Vertex v2 = verticesList.get(1);
+				Vertex v3 = verticesList.get(2);
+				double[]normal = crosproduct(v1, v2, v3);
 				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+				draw.setNormal(normal);
 				this.facesDraw.add(draw);
 			}
+			
 		}
 	}
 
@@ -144,7 +182,8 @@ public class FacesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		// GL gl = dr.getGL();
-		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+//		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (faceVisualizable.isOn()) {
 			// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			// gl.glPolygonOffset(1f, 1f);
 			facesDraw(dr);

@@ -49,6 +49,7 @@ public class FaceDraw extends Draw {
 
 	private Polygon shape;
 	private LinkedList<Vertex> verticesList;
+	private double[] normal = new double[3];
 	
 	/**
 	 * The constructor of this class.
@@ -65,9 +66,15 @@ public class FaceDraw extends Draw {
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		gl.glRenderMode(GL.GL_RENDER);
+		
+		gl.glEnable(GL.GL_LIGHT0);			// Enable Default Light
+        gl.glEnable(GL.GL_LIGHTING);		// Enable Lighting
+        gl.glEnable(GL.GL_COLOR_MATERIAL);  
+		
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
 		gl.glBegin(GL.GL_POLYGON);
+		gl.glNormal3d(normal[0], normal[1], normal[2]);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
 		for (int i = 0; i < verticesList.size(); i++) {
 			IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
@@ -77,6 +84,10 @@ public class FaceDraw extends Draw {
 			gl.glVertex3d(x, y, z);
 		}
 		gl.glEnd();
+		
+		gl.glDisable(GL.GL_LIGHT0);			// Enable Default Light
+        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
+        gl.glDisable(GL.GL_COLOR_MATERIAL);  
 	}
 
 	/** {@inheritDoc} */
@@ -158,5 +169,21 @@ public class FaceDraw extends Draw {
 	 */
 	public void setVerticesList(LinkedList<Vertex> verticesList) {
 		this.verticesList = verticesList;
+	}
+	
+	/**
+	 * Return the double[].
+	 * @return the normal the double[].
+	 */
+	public double[] getNormal() {
+		return normal;
+	}
+
+	/**
+	 * Set the double[] to normal.
+	 * @param normal the normal to set
+	 */
+	public void setNormal(double[] normal) {
+		this.normal = normal;
 	}
 }
