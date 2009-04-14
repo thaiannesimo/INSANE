@@ -72,7 +72,7 @@ public class ReissnerMindlinThinPlate extends Parametric {
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		int[] iO = ((ParametricElement) e).getIntegrationOrder(); 
 		Representation representation = new Representation();
 		while (gns.hasNext()) {

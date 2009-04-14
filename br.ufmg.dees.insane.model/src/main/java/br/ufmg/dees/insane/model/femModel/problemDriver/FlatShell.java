@@ -34,9 +34,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * Class representing a flat shellproblem driver.
+ * Class representing a FlatShell problem driver.
  * 
- * @author Samuel Penna, Roque Pitangueira
+ * @author Samuel Penna, Roque Pitangueira, Flavio Ajeje
  * @since 23/03/2009
  */
 public class FlatShell extends SolidMech {

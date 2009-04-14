@@ -202,7 +202,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * @param shape the shape function.
 	 */
-	public void setMenmbraneShapeFunction(Shape shape) {
+	public void setMembraneShapeFunction(Shape shape) {
 		this.membraneShapeFunction = shape;		
 	} 
 	
