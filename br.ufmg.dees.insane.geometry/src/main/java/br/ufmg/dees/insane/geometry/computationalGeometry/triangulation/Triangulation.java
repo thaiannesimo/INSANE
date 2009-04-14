@@ -87,9 +87,9 @@ public class Triangulation {
 			LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 			Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
 			v1.setValues(t.getEdge().getP1().getValues());
-			Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getP1().getZ()));
+			Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ()));
 			v2.setValues(t.getEdge().getNextE().getP1().getValues());
-			Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getP1().getZ()));
+			Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
 			v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
 			vertices.add(v1);
 			vertices.add(v2);
@@ -109,8 +109,8 @@ public class Triangulation {
 			TriangleD t = this.delaunay.getTris().elementAt(i);
 			ArrayList<IPoint3d> triPoints = new ArrayList<IPoint3d>();
 			IPoint3d p1 = new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ());
-			IPoint3d p2 = new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getP1().getZ());
-			IPoint3d p3 = new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getP1().getZ());
+			IPoint3d p2 = new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ());
+			IPoint3d p3 = new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ());
 			triPoints.add(p1);
 			triPoints.add(p2);
 			triPoints.add(p3);

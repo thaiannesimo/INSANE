@@ -66,11 +66,13 @@ public class FaceDraw extends Draw {
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		gl.glRenderMode(GL.GL_RENDER);
-		
-		gl.glEnable(GL.GL_LIGHT0);			// Enable Default Light
-        gl.glEnable(GL.GL_LIGHTING);		// Enable Lighting
-        gl.glEnable(GL.GL_COLOR_MATERIAL);  
-		
+	
+		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+		gl.glEnable(GL.GL_COLOR_MATERIAL);
+		//float[] lpos0 = {1.0f,0.0f,0.0f,0.0f};
+		//gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lpos0, 0);
+        
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
 		gl.glBegin(GL.GL_POLYGON);
@@ -85,7 +87,7 @@ public class FaceDraw extends Draw {
 		}
 		gl.glEnd();
 		
-		gl.glDisable(GL.GL_LIGHT0);			// Enable Default Light
+		gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
         gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
         gl.glDisable(GL.GL_COLOR_MATERIAL);  
 	}
