@@ -101,7 +101,7 @@ public class DrawQuadMouseCommand implements Command {
 	 * If it's not, makes a new vertex with the points coordinates.
 	 */
 	private void getVertex() {
-		point = da.getWorldPoint();
+		point = new IPoint3d(da.getWorldPoint());
 		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {

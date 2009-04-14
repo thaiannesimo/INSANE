@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.MoveObjectDialog;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.MoveObjectsDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
@@ -35,14 +35,14 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.MoveObjectDialog;
  * @author Vilela, Carlos Henrique Belem
  * @since 04 mar 2009
  */
-public class MoveObjectKeyboardCommand implements Command {
+public class MoveObjectsNoneSelectedCommand implements Command {
 
 	private InternalInterface parent;
 
 	/**
 	 * @param parent the parent internal interface
 	 */
-	public MoveObjectKeyboardCommand(InternalInterface parent) {
+	public MoveObjectsNoneSelectedCommand(InternalInterface parent) {
 		this.parent = parent;
 	
 	}
@@ -51,7 +51,7 @@ public class MoveObjectKeyboardCommand implements Command {
 	 * 	The execute method.
 	 */
 	public void execute() {
-		MoveObjectDialog dlg = new MoveObjectDialog(parent, false);
+		MoveObjectsDialog dlg = new MoveObjectsDialog(parent, false);
 		dlg.setVisible(true);
 	}
 

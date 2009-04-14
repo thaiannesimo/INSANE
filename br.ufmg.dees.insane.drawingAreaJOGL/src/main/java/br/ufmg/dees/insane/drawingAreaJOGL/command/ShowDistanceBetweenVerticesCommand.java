@@ -90,7 +90,7 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 				
 				String message = bundle.getString("cmdSDMsg2");
 				message += "X: " + distX + "          Y: " + distY + "          Z: " + distZ + "\n";
-				message += bundle.getString("cmdSDMsg4") + dist;
+				message += bundle.getString("cmdSDMsg3") + dist;
 				
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(message);
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();

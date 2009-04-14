@@ -31,11 +31,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * A command to move objects.
+ * A command to copy objects.
  * @author Vilela, Carlos Henrique Belem
- * @since 04 mar 2009
+ * @since 19 fev 2009
  */
-public class MoveObjectCommand implements Command {
+public class CopyObjectsCommand implements Command {
 
 	private InternalInterface	intFrame;
 
@@ -43,7 +43,7 @@ public class MoveObjectCommand implements Command {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public MoveObjectCommand(InternalInterface parent) {
+	public CopyObjectsCommand(InternalInterface parent) {
 		this.intFrame = parent;
 	}
 
@@ -51,12 +51,16 @@ public class MoveObjectCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
+		boolean v = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedVerticesList().size() == 0;
+		boolean e = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedEdgesList().size() == 0;
+		boolean f = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedFacesList().size() == 0;
+		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
-		if (intFrame.isKeyboardOn()) {
-			new MoveObjectKeyboardCommand(intFrame).execute();
+		if (v && e && f) {
+			new CopyObjectsNoneSelectedCommand(intFrame).execute();
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MoveObjectMouseCommand(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new CopyObjectsSelectedCommand(intFrame));
 		}
 
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
@@ -64,7 +68,7 @@ public class MoveObjectCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
 	}
-
+	
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}

@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.CopyObjectDialog;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.CopyObjectsDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
@@ -35,14 +35,14 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.CopyObjectDialog;
  * @author Vilela, Carlos Henrique Belem
  * @since 19 fev 2009
  */
-public class CopyObjectKeyboardCommand implements Command {
+public class CopyObjectsNoneSelectedCommand implements Command {
 
 	private InternalInterface parent;
 
 	/**
 	 * @param parent the parent internal interface
 	 */
-	public CopyObjectKeyboardCommand(InternalInterface parent) {
+	public CopyObjectsNoneSelectedCommand(InternalInterface parent) {
 		this.parent = parent;
 	
 	}
@@ -51,7 +51,7 @@ public class CopyObjectKeyboardCommand implements Command {
 	 * 	The execute method.
 	 */
 	public void execute() {
-		CopyObjectDialog dlg = new CopyObjectDialog(parent, false);
+		CopyObjectsDialog dlg = new CopyObjectsDialog(parent, false);
 		dlg.setVisible(true);
 	}
 

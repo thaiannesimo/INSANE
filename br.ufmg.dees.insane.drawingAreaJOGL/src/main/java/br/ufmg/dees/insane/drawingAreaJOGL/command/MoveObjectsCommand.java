@@ -31,11 +31,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * A command to copy objects.
+ * A command to move objects.
  * @author Vilela, Carlos Henrique Belem
- * @since 19 fev 2009
+ * @since 04 mar 2009
  */
-public class CopyObjectCommand implements Command {
+public class MoveObjectsCommand implements Command {
 
 	private InternalInterface	intFrame;
 
@@ -43,7 +43,7 @@ public class CopyObjectCommand implements Command {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public CopyObjectCommand(InternalInterface parent) {
+	public MoveObjectsCommand(InternalInterface parent) {
 		this.intFrame = parent;
 	}
 
@@ -51,12 +51,16 @@ public class CopyObjectCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
+		boolean v = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedVerticesList().size() == 0;
+		boolean e = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedEdgesList().size() == 0;
+		boolean f = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedFacesList().size() == 0;
+		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
-		if (intFrame.isKeyboardOn()) {
-			new CopyObjectKeyboardCommand(intFrame).execute();
+		if (v && e && f) {
+			new MoveObjectsNoneSelectedCommand(intFrame).execute();
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new CopyObjectMouseCommand(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MoveObjectsSelectedCommand(intFrame));
 		}
 
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));

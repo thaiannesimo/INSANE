@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
  * This class represents the Euler operator ME (Make Edge).
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class EulerOperatorME {

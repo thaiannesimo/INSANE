@@ -30,7 +30,7 @@ import java.util.LinkedList;
 
 /**
  * This class represents the Euler operator KV (Kill Vertex).
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class EulerOperatorKV {

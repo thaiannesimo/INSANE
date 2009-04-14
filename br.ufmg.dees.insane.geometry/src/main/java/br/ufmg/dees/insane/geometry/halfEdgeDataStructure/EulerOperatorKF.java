@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 /**
  * This class represents the Euler operator KF (Kill Face).
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class EulerOperatorKF {

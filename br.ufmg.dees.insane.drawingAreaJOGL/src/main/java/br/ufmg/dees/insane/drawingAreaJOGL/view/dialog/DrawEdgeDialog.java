@@ -146,7 +146,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgDETitle"));
+		this.setTitle(bundle.getString("dlgDEdTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 

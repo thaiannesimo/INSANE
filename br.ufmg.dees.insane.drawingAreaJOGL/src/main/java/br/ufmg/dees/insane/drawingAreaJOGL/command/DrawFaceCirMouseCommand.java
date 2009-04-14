@@ -147,6 +147,7 @@ public class DrawFaceCirMouseCommand implements Command {
 	private void countClicks() {
 
 		if (clicks == 1) {
+			controller.deSelectAll();
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);

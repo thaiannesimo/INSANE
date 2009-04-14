@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * @author Vilela, Carlos Henrique Belem
  * @since 17 fev 2009
  */
-public class MoveObjectMouseCommand implements Command {
+public class MoveObjectsSelectedCommand implements Command {
 
 	private InternalInterface			intFrame;
 	private ControllerJOGL				controller;
@@ -72,7 +72,7 @@ public class MoveObjectMouseCommand implements Command {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public MoveObjectMouseCommand(InternalInterface parent) {
+	public MoveObjectsSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
@@ -119,7 +119,7 @@ public class MoveObjectMouseCommand implements Command {
 			controller.deSelectAll();
 			da.repaint();
 			clicks = 0;
-			da.setClickedCommand(new MoveObjectMouseCommand(intFrame));
+			da.setClickedCommand(new MoveObjectsSelectedCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
@@ -144,7 +144,7 @@ public class MoveObjectMouseCommand implements Command {
 		} else {
 			controller.deSelectAll();
 			da.repaint();
-			da.setClickedCommand(new MoveObjectMouseCommand(intFrame));
+			da.setClickedCommand(new MoveObjectsSelectedCommand(intFrame));
 		}
 	}
 	

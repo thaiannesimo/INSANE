@@ -1028,10 +1028,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			float[] especularidade = { 1.0f, 1.0f, 1.0f, 1.0f };
 			int especMaterial = 60;
 
-			// Define a reflectância do material
+			// Define a reflectï¿½ncia do material
 			gl.glMaterialfv(GL.GL_FRONT, GL.GL_SPECULAR, especularidade, 0);
 
-			// Define a concentração do brilho
+			// Define a concentraï¿½ï¿½o do brilho
 			gl.glMateriali(GL.GL_FRONT, GL.GL_SHININESS, especMaterial);
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);

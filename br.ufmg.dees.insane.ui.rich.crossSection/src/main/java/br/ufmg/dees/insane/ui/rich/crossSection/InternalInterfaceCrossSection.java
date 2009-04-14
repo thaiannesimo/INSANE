@@ -57,13 +57,13 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
@@ -410,8 +410,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdDivideEdges = new DivideEdgesCommand(this);
 
 	// Modify Commands
-	private Command cmdCopyObj = new CopyObjectCommand(this);
-	private Command cmdMoveObj = new MoveObjectCommand(this);
+	private Command cmdCopyObj = new CopyObjectsCommand(this);
+	private Command cmdMoveObj = new MoveObjectsCommand(this);
 	private Command cmdMirror = new MirrorObjectCommand(this);
 	private Command cmdRotate = new RotateObjectCommand(this);
 	private Command cmdScale = new ScaleObjectCommand(this);

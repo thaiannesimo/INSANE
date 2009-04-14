@@ -117,9 +117,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDESegments", "segmentos."},
 		{"dlgDEOnlyNew", "Apenas inserir novos v\u00e9rtices."},
 		{"dlgDEBreak", "Quebrar nas interse\u00e7\u00f5es."},
-		{"dlgDEMsg1", "ATEN\u00c7\u00c3O: Este comando apenas cria novas"},
-		{"dlgDEMsg2", "arestas retas, usando os pontos inicial e final"},
-		{"dlgDEMsg3", "da aresta original."},
+		{"dlgDEMsg1", "ATEN\u00c7\u00c3O: Quando se quebra a aresta"},
+		{"dlgDEMsg2", "original, este comando cria arestas retas"},
+		{"dlgDEMsg3", "conectando seus v\u00e9rtices."},
 
 		// Draw Arc Dialog
 		{"dlgDATitle", "Desenhar Arco"},
@@ -150,7 +150,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDCCClosePoly", "Formar regi\u00e3o circular (pol\u00edgono fechado) usando o ponto Controle 1."},
 
 		// Draw Edge Dialog
-		{"dlgDETitle", "Desenhar Aresta"},
+		{"dlgDEdTitle", "Desenhar Aresta"},
 		{"dlgDEPanelV1", "V\u00e9rtice 1"},
 		{"dlgDEPanelV2", "V\u00e9rtice 2"},
 
@@ -348,10 +348,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdDRMsg2", "Selecione o ponto final do ret\u00e2ngulo para terminar."},
 
 		// Draw Region Selected Command
-		{"cmdDReMsg1", "Se voc\u00ea deseja criar uma regi\u00e3o usando v\u00e9rtices, aten\u00e7\u00e3o:\n\n"},
-		{"cmdDReMsg2", "Os v\u00e9rtices devem ser selecionados na ordem correta! (hor\u00e1ria ou anti-hor\u00e1ria)\n\n"},
-		{"cmdDReMsg3", "(o novo pol\u00edgono \u00e9 criado usando apenas arestas retas)"},
-		{"cmdDReMsg4", "Aten\u00e7\u00e3o!"},
 		{"cmdDReMsg5", "Erro!!!"},
 		{"cmdDReMsg6", "Voc\u00ea deve selecionar um pol\u00edgono fechado para compor uma face!"},
 		{"cmdDReMsg7", "Voc\u00ea deve selecionar ao menos 3 v\u00e9rtices para compor uma face!"},

@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class PreviewCubicCommand implements Command {
     
-    private InternalInterface	intFrame;
+    private InternalInterface			intFrame;
     private DrawingAreaJOGL				da;
     private IPoint3d					start;
     private IPoint3d					end;
@@ -67,8 +67,7 @@ public class PreviewCubicCommand implements Command {
 //  ****************************************************************************
 	
     /**
-     * Gets the DrawingArea current view point and sets
-     * its Shape as a line from the initial set point to this one.
+     * The execute method.
      */
     public void execute() {
         try {

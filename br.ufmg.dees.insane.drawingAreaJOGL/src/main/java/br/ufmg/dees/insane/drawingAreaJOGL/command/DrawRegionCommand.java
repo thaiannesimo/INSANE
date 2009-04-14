@@ -71,6 +71,8 @@ public class DrawRegionCommand implements Command {
 		if (v && e && f) {
 			new DrawRegionNoneSelectedCommand(intFrame).execute();
 		} else {
+			controller.getSelectedVerticesList().clear();
+			controller.getSelectedFacesList().clear();
 			da.setClickedCommand(new DrawRegionSelectedCommand(intFrame));
 		}
 

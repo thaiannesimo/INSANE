@@ -117,9 +117,9 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDESegments", "segments."},
 		{"dlgDEOnlyNew", "Only insert new vertices."},
 		{"dlgDEBreak", "Break on the intersections."},
-		{"dlgDEMsg1", "ATTENTION: This command creates only"},
-		{"dlgDEMsg2", "sraight new edges, using the initial and final"},
-		{"dlgDEMsg3", "vertices of the original edge."},
+		{"dlgDEMsg1", "ATTENTION: When breaking the original"},
+		{"dlgDEMsg2", "edge this command creates straight edges"},
+		{"dlgDEMsg3", "connecting its vertices."},
 		
 		// Draw Arc Dialog
 		{"dlgDATitle", "Draw Arc"},
@@ -348,13 +348,9 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdDRMsg2", "Select the rectangle's final point to finish."},
 
 		// Draw Region Selected Command
-		{"cmdDReMsg1", "If you want to create the region using vertices, attention:\n\n"},
-		{"cmdDReMsg2", "The vertices must be selected in the correct order! (cw or ccw)\n\n"},
-		{"cmdDReMsg3", "(the new polygon created uses only straight lines)"},
-		{"cmdDReMsg4", "Attention!"},
-		{"cmdDReMsg5", "Error!!!"},
-		{"cmdDReMsg6", "You must select a closed polygon to compose a face!"},
-		{"cmdDReMsg7", "You must select at least 3 vertices to compose a face!"},
+		{"cmdDReMsg1", "Error!!!"},
+		{"cmdDReMsg2", "You must select a closed polygon to compose a face!"},
+		{"cmdDReMsg3", "You must select at least 3 vertices to compose a face!"},
 
 		// Draw Vertex Mouse Command
 		{"cmdDVMsg", "Select a point to draw a vertex."},

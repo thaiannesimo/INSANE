@@ -117,9 +117,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDESegments", "segmentos."},
 		{"dlgDEOnlyNew", "Apenas inserir novos vértices."},
 		{"dlgDEBreak", "Quebrar nas interseções."},
-		{"dlgDEMsg1", "ATENÇÃO: Este comando apenas cria novas"},
-		{"dlgDEMsg2", "arestas retas, usando os pontos inicial e final"},
-		{"dlgDEMsg3", "da aresta original."},
+		{"dlgDEMsg1", "ATENÇÃO: Quando se quebra a aresta"},
+		{"dlgDEMsg2", "original, este comando cria arestas retas"},
+		{"dlgDEMsg3", "conectando seus vértices."},
 
 		// Draw Arc Dialog
 		{"dlgDATitle", "Desenhar Arco"},
@@ -150,7 +150,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDCCClosePoly", "Formar região circular (polígono fechado) usando o ponto Controle 1."},
 
 		// Draw Edge Dialog
-		{"dlgDETitle", "Desenhar Aresta"},
+		{"dlgDEdTitle", "Desenhar Aresta"},
 		{"dlgDEPanelV1", "Vértice 1"},
 		{"dlgDEPanelV2", "Vértice 2"},
 
@@ -348,10 +348,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdDRMsg2", "Selecione o ponto final do retângulo para terminar."},
 
 		// Draw Region Selected Command
-		{"cmdDReMsg1", "Se você deseja criar uma região usando vértices, atenção:\n\n"},
-		{"cmdDReMsg2", "Os vértices devem ser selecionados na ordem correta! (horária ou anti-horária)\n\n"},
-		{"cmdDReMsg3", "(o novo polígono é criado usando apenas arestas retas)"},
-		{"cmdDReMsg4", "Atenção!"},
 		{"cmdDReMsg5", "Erro!!!"},
 		{"cmdDReMsg6", "Você deve selecionar um polígono fechado para compor uma face!"},
 		{"cmdDReMsg7", "Você deve selecionar ao menos 3 vértices para compor uma face!"},

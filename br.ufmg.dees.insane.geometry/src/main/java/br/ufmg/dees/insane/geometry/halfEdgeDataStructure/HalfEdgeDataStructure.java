@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * This class represents the HalfEdgeDataStructure.
  * 
- * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque & Belém, Carlos.
+ * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque & Belem, Carlos.
  * @since 2006
  * @version 30/12/2008
  */

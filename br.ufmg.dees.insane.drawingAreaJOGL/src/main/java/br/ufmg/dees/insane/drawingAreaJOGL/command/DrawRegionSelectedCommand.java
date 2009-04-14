@@ -71,9 +71,6 @@ public class DrawRegionSelectedCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg1") + bundle.getString("cmdDReMsg2")
-				+ bundle.getString("cmdDReMsg3"), bundle.getString("cmdDReMsg4"), 2);
-		// CONTIUE? YES/NO
 		this.execute();
 	}
 
@@ -90,7 +87,7 @@ public class DrawRegionSelectedCommand implements Command {
 		} else if ((verticesList.size() == 0) && (edgesList.size() != 0)) {
 			defineShape();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg5"), bundle.getString("cmdDReMsg5"), 0);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg1"), bundle.getString("cmdDReMsg5"), 0);
 		}
 		controller.deSelectAll();
 	}
@@ -107,7 +104,7 @@ public class DrawRegionSelectedCommand implements Command {
 			if (shapeCurve instanceof Circle) {
 				createCircle(edgesList.get(0));
 			} else {
-				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg6"), "Ooops...", 1);
+				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg2"), "Ooops...", 1);
 			}
 		} else {
 			this.closedPolygon = dataStructure.putEdgesInOrder(edgesList);
@@ -137,7 +134,7 @@ public class DrawRegionSelectedCommand implements Command {
 			}
 			
 		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg7"), "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg3"), "Ooops...", 1);
 		}
 	}
 	
@@ -176,7 +173,7 @@ public class DrawRegionSelectedCommand implements Command {
 				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg6"), "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg2"), "Ooops...", 1);
 		}
 	}
 	

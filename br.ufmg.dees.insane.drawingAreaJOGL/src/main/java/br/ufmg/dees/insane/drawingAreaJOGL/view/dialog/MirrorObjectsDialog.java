@@ -73,7 +73,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * @author Vilela, Carlos Henrique Belem
  * @since 06 mar 2009
  */
-public class MirrorObjectDialog extends JDialog implements ActionListener {
+public class MirrorObjectsDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
@@ -119,7 +119,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public MirrorObjectDialog(InternalInterface parent, boolean modal) {
+	public MirrorObjectsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
@@ -497,7 +497,7 @@ public class MirrorObjectDialog extends JDialog implements ActionListener {
 			Vertex end = this.mirrorVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			// make a new arc
-			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
+			IPoint3d aux = new IPoint3d(end.getCoords().getX() + 10, end.getCoords().getY(), end.getCoords().getZ());
 			Arc arc = new Arc(center.getCoords(), end.getCoords(), start.getCoords(), aux);
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(start, end, arc);
