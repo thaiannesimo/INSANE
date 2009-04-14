@@ -29,9 +29,9 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing Fracture Mechanics Based Materail Bilinear.
- * @author Samuel Silva Penna  
- * @since 12/06/2008
+ * A class representing Fracture Mechanics Based Material Bilinear in compression and trilinear in tension.
+ * @author Samuel Silva Penna, Tatiana Ribeiro.  
+ * @since 13/04/2009
  */
 public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Serializable {
 
@@ -81,17 +81,11 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
 		double lcs = this.getMaterialValues(Concrete.L_C_S).doubleValue();
 		
-		double ep1 = 0.1+1000*(ft/e0);
-		double ep2 = 2.5/lcs;
+		double ep1 = (0.1+1000.0*(ft/e0))/1000.0;
+		double ep2 = (2.5/lcs)/1000.0;
 		
-		
-		double eut = ep2;
 		double euc = ec + fc / e2;
 		double x = 0.0;
-		
-		
-		double a = (ftr1-ft)/(ep1-et);
-		double b = (ftr3-ftr1)/(ep2-ep1);
 		
 
 		if (e11 > 0.0) {
@@ -104,16 +98,13 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 				x = e0;
 			}
 			if (e11 > et && e11 < ep1) {
-				x = -(ft /(e11*e11))/(a); 
+				x = -(ft-ftr1) /(ep1 - et); 
 			}
 
 			if (e11 > ep1) {
-				x = -(ftr1 /(e11*e11))/(b); 
+				x = -(ftr1-ftr3) /(ep2 - ep1); 
 			}
 			
-			if (Math.abs(e11) > eut) {
-				x = ftr3/ep2;
-			}
 			
 		}
 
@@ -162,14 +153,11 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
 		double lcs = this.getMaterialValues(Concrete.L_C_S).doubleValue();
 		
-		double ep1 = 0.1+1000*(ft/e0);
-		double ep2 = 2.5/lcs;
+		double ep1 = (0.1+1000.0*(ft/e0))/1000.0;
+		double ep2 = (2.5/lcs)/1000.0;
 		
-		
-		double eut = ep2;
 		double euc = ec + fc / e2;
 		double x = 0.0;
-		
 		
 		double a = (ftr1-ft)/(ep1-et);
 		double b = (ftr3-ftr1)/(ep2-ep1);
@@ -184,15 +172,11 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 				x = e0;
 			}
 			if (e11 > et && e11 < ep1) {
-				x = (ft/e11)/(a) -(ft/a)+et; 
+				x = a+(ft-et*a)/e11;
 			}
 
 			if (e11 > ep1) {
-				x = (ftr1/e11)/(b) -(ftr1/b)+ep1;
-			}
-			
-			if (Math.abs(e11) > eut) {
-				x = ftr3/ep2;
+				x = b+(ftr1-ep1*b)/e11;
 			}
 			
 		}
