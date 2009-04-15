@@ -66,7 +66,8 @@ public class DrawCBeamCommand implements Command {
 		DrawCBeamDialog dlg = new DrawCBeamDialog(parent, false);
 		dlg.setVisible(true);
 		
-		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure());
+		
+		((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
 	}
 
 	/**

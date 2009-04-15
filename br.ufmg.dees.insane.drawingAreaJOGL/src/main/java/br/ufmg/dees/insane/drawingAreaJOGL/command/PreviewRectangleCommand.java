@@ -66,10 +66,12 @@ public class PreviewRectangleCommand implements Command {
     private IPoint3d					ini;
     private IPoint3d					fin;
     private Point						point;
-    
+    IPoint3d[] array;
 //  ****************************************************************************
 	
-    /**
+    
+
+	/**
      * Creates new PreviewRectangleCommand and gets the
      * DrawingArea from parent.
      *
@@ -92,7 +94,7 @@ public class PreviewRectangleCommand implements Command {
             double w = Math.abs(fin.getX() - ini.getX());
             double h = Math.abs(fin.getY() - ini.getY());
 
-            IPoint3d[] array = new IPoint3d[4];
+            array = new IPoint3d[4];
             array[0] = new IPoint3d(ini.getX(), ini.getY());
             if (fin.getX() > ini.getX()) {
             	array[1] = new IPoint3d(ini.getX() + w, ini.getY());
@@ -156,4 +158,18 @@ public class PreviewRectangleCommand implements Command {
     public void redo() { }
     
 //  ****************************************************************************
+
+    /**
+	 * @return the array
+	 */
+	public IPoint3d[] getArray() {
+		return array;
+	}
+
+	/**
+	 * @param array the array to set
+	 */
+	public void setArray(IPoint3d[] array) {
+		this.array = array;
+	}
 }

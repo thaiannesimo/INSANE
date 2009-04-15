@@ -65,8 +65,8 @@ public class DrawUniversalBeamCommand implements Command {
 		
 	DrawUniversalBeamDialog dlg = new DrawUniversalBeamDialog(parent, false);
 	dlg.setVisible(true);
-		
-	((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure());
+	
+	((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
 	}
 
 	/**

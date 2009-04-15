@@ -62,7 +62,7 @@ public class SelectWindowCommand implements Command {
 		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		//((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectWindowCommand(parent));
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new LastZoomCommand(parent));
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 		try {
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));

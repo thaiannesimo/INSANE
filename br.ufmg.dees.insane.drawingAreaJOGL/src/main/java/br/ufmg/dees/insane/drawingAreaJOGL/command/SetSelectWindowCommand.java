@@ -25,16 +25,15 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.awt.Point;
-import java.awt.Polygon;
+import java.awt.geom.GeneralPath;
+import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -61,72 +60,75 @@ public class SetSelectWindowCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getControllerJOGL().deSelectAll();
-		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		IPoint3d point = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+	
 		click++;
+		
+		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		IPoint3d point = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
 		IPoint3d[] shp = new IPoint3d[4];
 		
-		if (click % 2 == 0) {
+		if (click % 2 != 0) {
 			po = point;
 			PreviewZoomCommand pz = new PreviewZoomCommand(parent);
-			pz.setInitialPoint(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint());
-			shp = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getShape();
+			pz.setInitialPoint(po);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(pz);
-			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
+			
+			//((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
 		} 
+		
+		if (click % 2 == 0) {
+			
+			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+			IPoint3d p1 = po;
+			IPoint3d p2 = new IPoint3d(fin.getX(), po.getY(), 0.0);
+			IPoint3d p3 = new IPoint3d(fin);
+			IPoint3d p4 = new IPoint3d(po.getX(), fin.getY(), 0.0);
+			
+			shp[0] = p1;
+			shp[1] = p2;
+			shp[2] = p3;
+			shp[3] = p4;
 						
-			Polygon poly = new Polygon();
-			for (int i = 0; i < 4; i++) {
-				Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getViewPoint(shp[i]));
-				poly.addPoint(p.x, p.y);
-			}
+			GeneralPath poly = new GeneralPath();
+			poly.moveTo(shp[0].getX(), shp[0].getY());
+			poly.lineTo(shp[1].getX(), shp[1].getY());
+			poly.lineTo(shp[2].getX(), shp[2].getY());
+			poly.lineTo(shp[3].getX(), shp[3].getY());
+			poly.closePath();
+			
 			
 			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
 			
 			for (int k = 0; k < ds.getVerticesList().size(); k++) {
-				Point p = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getViewPoint(ds.getVerticesList().get(k).getCoords());
-				if (poly.contains(p)) {
+				IPoint3d p = ds.getVerticesList().get(k).getCoords();
+				if (poly.contains(p.getX(), p.getY())) {
 					((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
 					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
 						for (int j = 0; j < eList.size(); j++) {
 							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
-												
+							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
+							for (int i = 0; i < fList.size(); i++) {
+								((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+							}
 						}
+										
 				}
 			}
+		
 			
-			
-			
-//			double minX = poly.getBounds().getMinX();
-//			double minY = poly.getBounds().getMinY();
-//			double w = poly.getBounds().getWidth();
-//			double h = poly.getBounds().getHeight();
-//			double dx = w / 100.0;
-//			double dy = h / 100.0;
-//			
-//			
-//			((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
-						
-			double movX = -(po.getX() + ((point.getX() - po.getX()) / 2.0));
-			double movY = -(po.getY() + ((point.getY() - po.getY()) / 2.0));
-			double movZ = 0.0;
-
-			((IViewJOGL) parent.getView()).getViewStateJOGL().setMovX(movX);
-			((IViewJOGL) parent.getView()).getViewStateJOGL().setMovY(movY);
-			((IViewJOGL) parent.getView()).getViewStateJOGL().setMovZ(movZ);
-			
-			((IViewJOGL) parent.getView()).getViewStateJOGL().setTranslating(true);
-			
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(null);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
 
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
-			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setShape(null);
+			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(null);
+			
+		}
+		
+		
+			
 		}
 
 	

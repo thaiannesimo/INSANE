@@ -68,7 +68,8 @@ public class DrawRectangleCommand implements Command {
 		DrawRectangleDialog dlg = new DrawRectangleDialog(intFrame, false);
 		dlg.setVisible(true);
 			
-		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure());
+		
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
 
 	}
 

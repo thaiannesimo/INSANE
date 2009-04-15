@@ -199,7 +199,7 @@ public class DrawLBeamDialog extends JDialog {
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);	
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().repaint();
-			
+			 ((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
 			
 			
 			System.out.println("I draw L-beams!");
