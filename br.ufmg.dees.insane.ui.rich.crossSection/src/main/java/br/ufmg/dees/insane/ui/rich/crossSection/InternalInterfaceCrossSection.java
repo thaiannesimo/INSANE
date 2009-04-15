@@ -57,14 +57,12 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
@@ -410,8 +408,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdDivideEdges = new DivideEdgesCommand(this);
 
 	// Modify Commands
-	private Command cmdCopyObj = new CopyObjectCommand(this);
-	private Command cmdMoveObj = new MoveObjectCommand(this);
+	//private Command cmdCopyObj = new CopyObjectCommand(this);
+	//private Command cmdMoveObj = new MoveObjectCommand(this);
 	private Command cmdMirror = new MirrorObjectCommand(this);
 	private Command cmdRotate = new RotateObjectCommand(this);
 	private Command cmdScale = new ScaleObjectCommand(this);
@@ -1052,7 +1050,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		modifyToolBar.add(btnCopyObj);
 		setDimensionButtons(btnCopyObj);
 		btnCopyObj.removeListeners();
-		btnCopyObj.setCommand(cmdCopyObj);
+		//btnCopyObj.setCommand(cmdCopyObj);
 		btnCopyObj.addActionListener(this);
 
 		modifyToolBar.add(btnParalela);
@@ -1064,7 +1062,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		modifyToolBar.add(btnMoveObj);
 		setDimensionButtons(btnMoveObj);
 		btnMoveObj.removeListeners();
-		btnMoveObj.setCommand(cmdMoveObj);
+		//btnMoveObj.setCommand(cmdMoveObj);
 		btnMoveObj.addActionListener(this);
 		
 		modifyToolBar.add(btnMoveV);
@@ -1211,7 +1209,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		modifyToolBar.add(btnCopyObj);
 		setDimensionButtons(btnCopyObj);
 		btnCopyObj.removeListeners();
-		btnCopyObj.setCommand(cmdCopyObj);
+		//btnCopyObj.setCommand(cmdCopyObj);
 		btnCopyObj.addActionListener(this);
 
 		modifyToolBar.add(btnParalela);
@@ -1223,7 +1221,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		modifyToolBar.add(btnMoveObj);
 		setDimensionButtons(btnMoveObj);
 		btnMoveObj.removeListeners();
-		btnMoveObj.setCommand(cmdMoveObj);
+	//	btnMoveObj.setCommand(cmdMoveObj);
 		btnMoveObj.addActionListener(this);
 		
 		modifyToolBar.add(btnMoveV);
