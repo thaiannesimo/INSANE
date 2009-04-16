@@ -32,7 +32,6 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * @author Samuel Penna, Roque Pitangueira

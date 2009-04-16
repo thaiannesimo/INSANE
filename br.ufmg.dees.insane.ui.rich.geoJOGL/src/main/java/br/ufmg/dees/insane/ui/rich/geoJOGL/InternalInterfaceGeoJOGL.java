@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
@@ -95,16 +96,18 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectLineCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectWindowCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDistanceBetweenVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowSelectionCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -147,11 +150,11 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	// View Commands
 	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
-	private Command				cmdZoom					= new SetZoomCommand(this);
+	private Command				cmdZoom					= new ZoomCommand(this);
 	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
 //	private Command				cmdZoomWheel;			//= new ZoomWheelCommand(this);
-	private Command				cmdZoomFit;				//= new FitCommand(this);
+	private Command				cmdZoomFit				= new ZoomExtendsCommandJOGL(this);
 	private Command				cmdZoomAll;				//= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
 	private Command				cmdRedraw				= new RedrawCommandJOGL(this);
@@ -167,8 +170,8 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdHideSelected			= new HideSelectionCommand(this);
 	private Command				cmdShowAll				= new ShowAllCommand(this);
 	private Command				setScaleMouseCmd;		//= new SetScaleMouseCommand(this);
-	private Command				setRotationMouseCmd;	//= new SetRotationMouseCommand(this);
-	private Command				setSpinMouseCmd;		//= new SetSpinMouseCommand(this);
+	private Command				setRotationMouseCmd		= new SetRotationMouseCommand(this);
+	private Command				setSpinMouseCmd;		//= new SetSpinMouseCommandJOGL(this);
 
 	// Modify Commands
 	private Command				cmdCancel				= new CancelCommandJOGL(this);
@@ -214,8 +217,8 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	// Select Commands
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
-	private Command				cmdSelectByLine;		//= new SetSelectByLineCommand(this);
-	private Command				cmdSelectByWindow		= new SetSelectWindowCommand(this);
+	private Command				cmdSelectByLine			= new SelectLineCommand(this);
+	private Command				cmdSelectByWindow		= new SelectWindowCommand(this);
 	private Command				cmdSelectAll			= new SelectAllCommand(this);
 	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);
 	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
@@ -496,7 +499,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		this.setInitialInterface();
 		
 		((IViewJOGL) this.view).getControllerJOGL().init();
-		(((IViewJOGL) this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		(((IViewJOGL) this.view).getDrawingAreaJOGL()).setLimits(50, 50, 1000);
 		
 	}
 
@@ -1111,19 +1114,19 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemWindow.removeListeners();
 			itemWindow.setCommand(cmdZoom);
 			itemWindow.addActionListener(this);
-			itemWindow.setEnabled(false);
+			//itemWindow.setEnabled(false);
 			
 			menuView.add(itemZoomIn);
 			itemZoomIn.removeListeners();
 			itemZoomIn.setCommand(cmdZoomIn);
 			itemZoomIn.addActionListener(this);
-			itemZoomIn.setEnabled(false);
+			//itemZoomIn.setEnabled(false);
 			
 			menuView.add(itemZoomOut);
 			itemZoomOut.removeListeners();
 			itemZoomOut.setCommand(cmdZoomOut);
 			itemZoomOut.addActionListener(this);
-			itemZoomOut.setEnabled(false);
+			//itemZoomOut.setEnabled(false);
 			
 			menuView.add(itemAll);
 			itemAll.removeListeners();
@@ -1135,7 +1138,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemExtents.removeListeners();
 			itemExtents.setCommand(cmdZoomFit);
 			itemExtents.addActionListener(this);
-			itemExtents.setEnabled(false);
+			//itemExtents.setEnabled(false);
 
 			menuView.add(itemLastZoom);
 			itemLastZoom.removeListeners();
@@ -1228,8 +1231,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemRotation.removeListeners();
 			itemRotation.setCommand(setRotationMouseCmd);
 			itemRotation.addActionListener(this);
-			itemRotation.setEnabled(false);
-
+			
 			return menuView;
 		}
 
@@ -1377,15 +1379,13 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemSelectByLine.setCommand(cmdSelectByLine);
 			itemSelectByLine.addActionListener(this);
 			itemSelectByLine.setAccelerator(KeyStroke.getKeyStroke("F3"));
-			itemSelectByLine.setEnabled(false);
 
 			menuSelect.add(itemSelectByWindow);
 			itemSelectByWindow.removeListeners();
 			itemSelectByWindow.setCommand(cmdSelectByWindow);
 			itemSelectByWindow.addActionListener(this);
 			itemSelectByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
-			itemSelectByWindow.setEnabled(false);
-			
+						
 			menuSelect.addSeparator();
 
 			menuSelect.add(itemSelAllVertex);
@@ -1550,21 +1550,21 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnZoom.removeListeners();
 			btnZoom.setCommand(cmdZoom);
 			btnZoom.addActionListener(this);
-			btnZoom.setEnabled(false);
+			//btnZoom.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomIn);
 			setDimensionButtons(btnZoomIn);
 			btnZoomIn.removeListeners();
 			btnZoomIn.setCommand(cmdZoomIn);
 			btnZoomIn.addActionListener(this);
-			btnZoomIn.setEnabled(false);
+			//btnZoomIn.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomOut);
 			setDimensionButtons(btnZoomOut);
 			btnZoomOut.removeListeners();
 			btnZoomOut.setCommand(cmdZoomOut);
 			btnZoomOut.addActionListener(this);
-			btnZoomOut.setEnabled(false);
+			//btnZoomOut.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomAll);
 			setDimensionButtons(btnZoomAll);
@@ -1578,7 +1578,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnZoomExtents.removeListeners();
 			btnZoomExtents.setCommand(cmdZoomFit);
 			btnZoomExtents.addActionListener(this);
-			btnZoomExtents.setEnabled(false);
+			//btnZoomExtents.setEnabled(false);
 
 			zoomToolBar.add(btnZoomPrevious);
 			setDimensionButtons(btnZoomPrevious);
@@ -1624,7 +1624,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnRotation.removeListeners();
 			btnRotation.setCommand(setRotationMouseCmd);
 			btnRotation.addActionListener(this);
-			btnRotation.setEnabled(false);
 
 			return mouseToolBar;
 		}
