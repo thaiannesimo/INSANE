@@ -372,6 +372,10 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgSLLLabelZ", "Limite z: "},
 		{"dlgSLBtnOk","OK"},
 		{"dlgSLBtnCancel","Cancelar"},
+
+		//Warnings
+		{"discretizeWarning", "O modelo n\u00e3o cont\u00e9m uma face." + "\n" + "A discretiza\u00e7\u00e3o n\u00e3o \u00e9 poss\u00edvel."},
+		{"discretizeWarningTitle", "Modelo Inv\u00e1lido"},		
 		
 		
 

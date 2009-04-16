@@ -87,10 +87,9 @@ public class PreviewEdgeCommand implements Command {
     public void execute() {
         try {
             fin = (da.getWorldPoint());
-            System.out.println("X: " + fin.getX() + " Y: " + fin.getY());
             IPoint3d[] array = new IPoint3d[2];
-            array[0] = new IPoint3d(ini.getX(), ini.getY());
-            array[1] = new IPoint3d(fin.getX(), fin.getY());
+            array[0] = new IPoint3d(ini.getX(), ini.getY(), ini.getZ());
+            array[1] = new IPoint3d(fin.getX(), fin.getY(), fin.getZ());
             da.setShape(array);
             
         } catch (NullPointerException e) {

@@ -53,7 +53,6 @@ import com.sun.opengl.util.GLUT;
 	 * @since 2008	 
 	 */
 public class DiscretizationComposer implements Composable {
-	
 
 	private ArrayList<FaceDraw> faceList;
 	private ArrayList<LineDraw> lineList;

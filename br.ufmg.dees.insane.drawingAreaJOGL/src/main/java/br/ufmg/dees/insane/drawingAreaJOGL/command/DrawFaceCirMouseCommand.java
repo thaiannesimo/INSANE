@@ -46,8 +46,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add circles using the mouse.
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 18 dez 2008
+ * @version 16 April 2009
  */
 public class DrawFaceCirMouseCommand implements Command {
 
@@ -109,8 +110,8 @@ public class DrawFaceCirMouseCommand implements Command {
 		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
-			point = controller.getSelectedVerticesList().get(0).getCoords();
+			  point = controller.getSelectedVerticesList().get(0).getCoords();
+			//point = new IPoint3d(controller.getSelectedVerticesList().get(0).getCoords().getX(), controller.getSelectedVerticesList().get(0).getCoords().getY(), center.getCoords().getZ());
 			
 		} else {
 			
@@ -162,7 +163,10 @@ public class DrawFaceCirMouseCommand implements Command {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).getCoords().setZ(center.getCoords().getZ());
+			
 			vertex = dataStructure.getVertex(point);
+			
 			ray = (center.getCoords()).distance(vertex.getCoords());
 			da.setMovedCommand(null);
 			da.setShape(null);

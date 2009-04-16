@@ -75,6 +75,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
@@ -168,9 +169,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdCheckBoxMenu showAllM = new CmdCheckBoxMenu();
 	private static CmdCheckBoxMenu showDefaultM = new CmdCheckBoxMenu();
 	private static CmdCheckBoxMenu showSelectionM = new CmdCheckBoxMenu();
-	//private static CmdCheckBoxMenu showRestoreSelectionButton = new CmdCheckBoxMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
 	private static CmdCheckBoxMenu hideSelectionM = new CmdCheckBoxMenu();
-	//private static CmdButton distortButton = new CmdButton("Ds");
 	
 	// Menu Settings
 	private static JMenu menuSettings = new JMenu("Settings");
@@ -361,6 +360,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdZI = new ZoomInJOGLCommand(this);
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
+	
+	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
+	//private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	//private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
 
 	// Command Select
 	private Command cmdSelectwindow = new SelectWindowCommand(this);
@@ -644,6 +647,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnDeleteM.removeListeners();
 		btnDeleteM.setCommand(cmdDelete);
 		btnDeleteM.addActionListener(this);
+		btnDeleteM.setAccelerator(KeyStroke.getKeyStroke("DELETE"));
 				
 		//menu Cross Section
 				
@@ -1191,10 +1195,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
-		//rotationButton.setCommand(setRotationMouseCmd);
+		rotationButton.setCommand(setRotationMouseCmd);
 		rotationButton.removeListeners();
 		rotationButton.addActionListener(this);
-		rotationButton.setEnabled(false);
+		rotationButton.setEnabled(true);
 		
 		mouseToolBar.add(moveButton);
 		setDimensionButtons(moveButton);
@@ -1204,8 +1208,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		moveButton.addActionListener(this);
 		moveButton.setEnabled(false);
 		
-
-
 		modifyToolBar.add(btnCopyObj);
 		setDimensionButtons(btnCopyObj);
 		btnCopyObj.removeListeners();

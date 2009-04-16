@@ -364,7 +364,9 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgSLBtnOk","OK"},
 		{"dlgSLBtnCancel","Cancel"},
 		
-
+		//Warnings
+		{"discretizeWarning", "The model doens't contain a face." + "\n" + "The discretization is not possible."},
+		{"discretizeWarningTitle", "Invalid Model"},	
 			
 		
 

@@ -129,6 +129,7 @@ public class ChangeColorDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorLine.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
 				state.getEdgeVisualizable().setColor(btnColorLine.getBackground());
+				
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
@@ -142,6 +143,7 @@ public class ChangeColorDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
 				state.getFaceVisualizable().setColor(btnColorBody.getBackground());
+				state.getFaceVisualizable().getColorBodyList().put("colorCrossSection", btnColorBody.getBackground());
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}

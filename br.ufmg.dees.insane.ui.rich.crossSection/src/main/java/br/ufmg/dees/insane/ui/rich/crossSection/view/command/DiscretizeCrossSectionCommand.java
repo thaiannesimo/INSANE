@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -57,9 +59,11 @@ public class DiscretizeCrossSectionCommand implements Command {
 	 * Calls the {@link DiscretizeCrossSectionDialog}
 	 */
 	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getOwner().getLocale());
 		int size = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().size();
+				
 		if (size == 0) {
-			JOptionPane.showMessageDialog(parent, "The model doens't contain a face." + "\n" + "The discretization is not possible." , "Invalid Cross Section", 1);
+			JOptionPane.showMessageDialog(parent, bundle.getString("discretizeWarning") , bundle.getString("discretizeWarningTitle"), 1);
 		} else {
 			DiscretizeCrossSectionDialog dlg = new DiscretizeCrossSectionDialog(parent, false);
 			dlg.setVisible(true);

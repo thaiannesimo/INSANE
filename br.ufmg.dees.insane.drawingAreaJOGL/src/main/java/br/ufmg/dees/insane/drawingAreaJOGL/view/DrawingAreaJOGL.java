@@ -838,7 +838,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glBegin(GL.GL_LINE_LOOP);
 			for (int i = 0; i < this.getBox().length; i++) {
 				gl.glColor3d(155, 155, 155);
-				gl.glVertex3d(this.getBox()[i].getX(), this.getBox()[i].getY(), 0.0);
+				gl.glVertex3d(this.getBox()[i].getX(), this.getBox()[i].getY(), this.getBox()[i].getZ());
 			}
 			gl.glEnd();
 			this.setBox(null);
@@ -848,7 +848,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glBegin(GL.GL_LINES);
 			for (int i = 0; i < this.getShape().length; i++) {
 				gl.glColor3d(155, 155, 155);
-				gl.glVertex3d(this.getShape()[i].getX(), this.getShape()[i].getY(), 0.0);
+				gl.glVertex3d(this.getShape()[i].getX(), this.getShape()[i].getY(), this.getShape()[i].getZ());
 			}
 			gl.glEnd();
 			this.setShape(null);

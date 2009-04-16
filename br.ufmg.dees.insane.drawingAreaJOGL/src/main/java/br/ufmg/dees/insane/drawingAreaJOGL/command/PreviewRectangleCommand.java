@@ -97,15 +97,15 @@ public class PreviewRectangleCommand implements Command {
             array = new IPoint3d[4];
             array[0] = new IPoint3d(ini.getX(), ini.getY());
             if (fin.getX() > ini.getX()) {
-            	array[1] = new IPoint3d(ini.getX() + w, ini.getY());
+            	array[1] = new IPoint3d(ini.getX() + w, ini.getY(), ini.getZ());
             } else {
-            	array[1] = new IPoint3d(ini.getX() - w, ini.getY());
+            	array[1] = new IPoint3d(ini.getX() - w, ini.getY(), ini.getZ());
             }
             array[2] = new IPoint3d(fin.getX(), fin.getY());
             if (fin.getY() > ini.getY()) {
-            	array[3] = new IPoint3d(ini.getX(), ini.getY() + h);
+            	array[3] = new IPoint3d(ini.getX(), ini.getY() + h, ini.getZ());
             } else {
-            	array[3] = new IPoint3d(ini.getX(), ini.getY() - h);
+            	array[3] = new IPoint3d(ini.getX(), ini.getY() - h, ini.getZ());
             }
             da.setBox(array);
         } catch (NullPointerException e) {
