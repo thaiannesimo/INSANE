@@ -200,13 +200,13 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		
 		vList.add(dataStructure.getVertex(v1.getCoords()));
 		
-		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY()); 
+		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ()); 
 		opMV.addVertex(p1);
 		vList.add(dataStructure.getVertex(p1));
 		
 		vList.add(dataStructure.getVertex(v2.getCoords()));
 		
-		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY()); 
+		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v2.getCoords().getZ()); 
 		opMV.addVertex(p2);
 		vList.add(dataStructure.getVertex(p2));
 		

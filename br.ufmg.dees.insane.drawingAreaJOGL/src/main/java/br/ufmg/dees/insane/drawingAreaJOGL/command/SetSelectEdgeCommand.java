@@ -63,9 +63,13 @@ public class SetSelectEdgeCommand implements Command {
 	/** The execute method. */
 	public void execute() {
 		da.removeAllCommands();
-		da.setClickedCommand(new SelectMouseCommandJOGL(intFrame));
-		//da.setRightClickedCommand(new SelectClearCommand(intFrame));
-		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		try {
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		} catch (IndexOutOfBoundsException obe) {
+			System.out.println(obe.toString());
+		}
+		da.setClickedCommand(new SelectCommandJOGL(intFrame));
+		da.setRightClickedCommand(new SelectClearCommand(intFrame));
 		da.setShape(null);
 		
 		viewState.getVertexVisualizable().setSelectable(false);

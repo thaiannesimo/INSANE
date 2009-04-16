@@ -131,19 +131,19 @@ public class SetLimitsDialog extends JDialog {
 
 		//fields
 		fieldForX = new TextField();
-		fieldForX.setText("");
+		fieldForX.setText("" + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[3]);
 		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForX);
 		fieldForX.setBounds(110, 20, 50, 25);
 
 		fieldForY = new TextField();
-		fieldForY.setText("");
+		fieldForY.setText("" + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[4]);
 		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForY);
 		fieldForY.setBounds(110, 50, 50, 25);
 
 		fieldForZ = new TextField();
-		fieldForZ.setText("");
+		fieldForZ.setText("" + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[5]);
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(110, 80, 50, 25);
@@ -158,9 +158,9 @@ public class SetLimitsDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				double limX = Integer.parseInt(fieldForX.getText());
-				double limY = Integer.parseInt(fieldForY.getText());
-				double limZ = Integer.parseInt(fieldForZ.getText());
+				double limX = Double.parseDouble(fieldForX.getText());
+				double limY = Double.parseDouble(fieldForY.getText());
+				double limZ = Double.parseDouble(fieldForZ.getText());
 				
 				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimits(limX, limY, limZ);
 				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);

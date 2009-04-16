@@ -60,9 +60,9 @@ public class PreviewZoomCommand implements Command {
 		try {
 			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
 			IPoint3d p1 = init;
-			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), 0.0);
+			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), fin.getZ());
 			IPoint3d p3 = new IPoint3d(fin);
-			IPoint3d p4 = new IPoint3d(init.getX(), fin.getY(), 0.0);
+			IPoint3d p4 = new IPoint3d(init.getX(), fin.getY(), fin.getZ());
 			shape = new IPoint3d[4];
 			shape[0] = p1;
 			shape[1] = p2;
