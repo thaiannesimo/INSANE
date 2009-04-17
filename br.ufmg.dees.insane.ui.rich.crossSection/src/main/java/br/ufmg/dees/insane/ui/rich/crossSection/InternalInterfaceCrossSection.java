@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
@@ -360,6 +361,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdZI = new ZoomInJOGLCommand(this);
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
+	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	
 	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
 	//private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
@@ -458,6 +460,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
+		double[] initialLimits = new double[6];
+		initialLimits = (((IViewJOGL) this.view).getViewStateJOGL().getLimits());
+		System.out.println("initialLimits" + "w: " + initialLimits[3] + " h:" + initialLimits[4]);
+		((IViewJOGL) this.view).getViewStateJOGL().getPriviousLimits().add(initialLimits); 
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
 		
@@ -1124,53 +1130,46 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 		zoomToolBar.add(redraw);
 		setDimensionButtons(redraw);
-		redraw.setToolTipText("Redraw");
 		redraw.setCommand(redrawCmd);
 		redraw.removeListeners();
 		redraw.addActionListener(this);
 
 		zoomToolBar.add(zoom);
 		setDimensionButtons(zoom);
-		zoom.setToolTipText("Zoom Window");
 		zoom.setCommand(zoomCmd);
 		zoom.removeListeners();
 		zoom.addActionListener(this);
 
 		zoomToolBar.add(zoomIn);
 		setDimensionButtons(zoomIn);
-		zoomIn.setToolTipText("Zoom In");
 		zoomIn.setCommand(addCmdZI);
 		zoomIn.removeListeners();
 		zoomIn.addActionListener(this);
 
 		zoomToolBar.add(zoomOut);
 		setDimensionButtons(zoomOut);
-		zoomOut.setToolTipText("Zoom Out");
 		zoomOut.setCommand(addCmdZO);
 		zoomOut.removeListeners();
 		zoomOut.addActionListener(this);
 
 		zoomToolBar.add(zoomAll);
 		setDimensionButtons(zoomAll);
-		zoomAll.setToolTipText("Zoom All");
 		//zoomAll.setCommand(addCmdZE);
 		zoomAll.removeListeners();
 		zoomAll.addActionListener(this);
 
 		zoomToolBar.add(fit);
 		setDimensionButtons(fit);
-		fit.setToolTipText("Zoom Extents");
 		fit.setCommand(addCmdZE);
 		fit.removeListeners();
 		fit.addActionListener(this);
 
 		zoomToolBar.add(zoomPrevious);
 		setDimensionButtons(zoomPrevious);
-		zoomPrevious.setToolTipText("Zoom Last");
-		//zoomPrevious.setCommand(lastZoomCmd);
+		zoomPrevious.setCommand(zoonPreviousCmd);
 		zoomPrevious.removeListeners();
 		zoomPrevious.addActionListener(this);
-		zoomPrevious.setEnabled(false);
+		zoomPrevious.setEnabled(true);
 				
 		// Setting tool bar
 		mouseToolBar.removeAll();

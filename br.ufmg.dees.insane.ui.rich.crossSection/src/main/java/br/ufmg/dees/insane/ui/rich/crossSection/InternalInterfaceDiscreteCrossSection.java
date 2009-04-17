@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
@@ -169,6 +170,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command zoomCmd = new ZoomCommand(this);
 	private Command redrawCmd = new RedrawCommandJOGL(this);
 	private Command addCmdL = new SetLimitsCommand(this);
+	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
 	
 	/**
 	 * The Constructor method for this class.
@@ -259,7 +261,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		zoomToolBar.add(redraw);
 		setDimensionButtons(redraw);
 		redraw.setToolTipText("Redraw");
-		// redraw.setCommand(redrawCmd);
+		redraw.setCommand(redrawCmd);
 		redraw.removeListeners();
 		redraw.addActionListener(this);
 
@@ -333,10 +335,10 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
-		//rotationButton.setCommand(setRotationMouseCmd);
+		rotationButton.setCommand(setRotationMouseCmd);
 		rotationButton.removeListeners();
 		rotationButton.addActionListener(this);
-		rotationButton.setEnabled(false);
+		rotationButton.setEnabled(true);
 		
 		mouseToolBar.add(moveButton);
 		setDimensionButtons(moveButton);
