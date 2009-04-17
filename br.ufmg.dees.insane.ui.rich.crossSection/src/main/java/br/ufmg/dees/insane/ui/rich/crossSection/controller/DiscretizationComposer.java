@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -37,8 +38,10 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
@@ -80,8 +83,14 @@ public class DiscretizationComposer implements Composable {
 		faceList = new ArrayList<FaceDraw>();
 		
 		for (int i = 1; i <= dataStructure.getFacesList().size(); i++) {
-			FaceDraw fD = new FaceDraw(dataStructure.getVerticesFace(dataStructure.getFace("" + i)), view, dataStructure.getFace("" + i));
+			LinkedList<Vertex> verticesList = dataStructure.getVerticesFace(dataStructure.getFace("" + i));
+			FaceDraw fD = new FaceDraw(verticesList, view, dataStructure.getFace("" + i));
 			faceList.add(fD);
+			Vertex v1 = verticesList.get(0);
+			Vertex v2 = verticesList.get(1);
+			Vertex v3 = verticesList.get(verticesList.size() - 1);
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+			fD.setNormal(normal);
 		}
 		
 		lineList = new ArrayList<LineDraw>();
@@ -105,6 +114,10 @@ public class DiscretizationComposer implements Composable {
 		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
 						
 		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
+		
+		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+		 gl.glPolygonOffset(1f, 1f);
+		
 		
 		for (int l = 0; l < faceList.size(); l++) {
 			FaceDraw fD = faceList.get(l);
@@ -130,6 +143,7 @@ public class DiscretizationComposer implements Composable {
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));	
 				}
 		}
+		gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		
 		for (int i = 0; i < lineList.size(); i++) {
 			LineDraw lD = lineList.get(i);

@@ -261,7 +261,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		//Color
 		btnColorBody = new JButton();
-		btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get("LinearElasticIsotropic"));
+		btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get("colorCrossSection"));
 		btnColorBody.setBounds(10, 310, 180, 25);
 		btnColorBody.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {

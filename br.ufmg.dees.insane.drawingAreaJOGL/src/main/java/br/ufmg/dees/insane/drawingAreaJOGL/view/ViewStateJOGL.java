@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.view;
 import java.awt.Color;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
@@ -99,7 +100,8 @@ public class ViewStateJOGL implements Serializable {
 	private double vdepth = 10;
 	private double[] limits = new double[6];
 	private boolean limitsHasChanged = false;
-
+	private ArrayList<double[]> priviousLimits = new ArrayList<double[]>(); 
+	
 	// The limits and increments of the grid
 	private double gx = 1;
 	private double gy = 1;
@@ -998,6 +1000,20 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setSelectionVisualizable(SelectionVisualizable selectionVisualizable) {
 		this.selectionVisualizable = selectionVisualizable;
+	}
+
+	/**
+	 * @return the priviousLimits
+	 */
+	public ArrayList<double[]> getPriviousLimits() {
+		return priviousLimits;
+	}
+
+	/**
+	 * @param priviousLimits the priviousLimits to set
+	 */
+	public void setPriviousLimits(ArrayList<double[]> priviousLimits) {
+		this.priviousLimits = priviousLimits;
 	}
 
 }

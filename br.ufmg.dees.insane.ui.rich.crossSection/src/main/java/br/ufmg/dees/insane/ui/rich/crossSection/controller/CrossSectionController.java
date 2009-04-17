@@ -196,10 +196,13 @@ public class CrossSectionController extends ControllerJOGL {
 
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-			double dimX = this.view.getViewStateJOGL().getLimits()[3];
-			double dimY = this.view.getViewStateJOGL().getLimits()[4];
-			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
+			double[] limits = this.view.getViewStateJOGL().getLimits();
+//			double dimX = this.view.getViewStateJOGL().getLimits()[3];
+//			double dimY = this.view.getViewStateJOGL().getLimits()[4];
+//			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
+			this.view.getViewStateJOGL().getPriviousLimits().add(limits);
+			System.out.println("limits added to priviouslimits" + "w: " + limits[3] + " h:" + limits[4]);
+			this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
 			this.view.getDrawingAreaJOGL().init(drawable);
 		}
 		

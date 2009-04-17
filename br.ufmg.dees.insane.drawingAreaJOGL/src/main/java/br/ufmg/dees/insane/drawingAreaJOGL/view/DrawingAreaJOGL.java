@@ -858,6 +858,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
 			double[] limits = this.view.getViewStateJOGL().getLimits();
 			this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
+//			this.view.getViewStateJOGL().getPriviousLimits().add(limits);
+//			System.out.println("limits added to priviouslimits" + "w: " + limits[3] + " h:" + limits[4]);
 			this.view.getDrawingAreaJOGL().init(dr);
 		}
 
