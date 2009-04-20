@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is a implementation of the interface Command.
@@ -45,7 +47,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 public class ZoomCommand implements Command {
 
 	private InternalInterface parent;
-
+	private int click = 0;
 	/**
 	 * Creates new ZoomCommand.
 	 * @param parent The parent JInternalFrame
@@ -61,8 +63,17 @@ public class ZoomCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
+		click++;
+		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
+		
+			if (click == 1) {
+				Vertex aux = new Vertex();
+				aux.setCoords(new IPoint3d(((IViewJOGL) parent.getView()).getControllerJOGL().getBarycenter().getCoords()));
+				((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(aux);
+			}		
+		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoomCommand(parent));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new LastZoomCommand(parent));
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));

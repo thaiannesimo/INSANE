@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 
 /**
  * This class is a implementation of the interface Command. This is the JOGL version of the redraw command.
@@ -57,6 +58,10 @@ public class RedrawCommandJOGL implements Command {
 	
 	/** The execute method. */
     public void execute() {
+    	
+    	//((IViewJOGL) parent.getView()).getControllerJOGL().setBarycenter(ComputationalGeometry.barycentre(((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure().getVerticesList()));
+    	
+    	((IViewJOGL) parent.getView()).getControllerJOGL().setBarycenter(((IViewJOGL) parent.getView()).getViewStateJOGL().getAuxBary());
     	((IViewJOGL) parent.getView()).getControllerJOGL().compose();
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().repaint();

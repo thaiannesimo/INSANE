@@ -854,12 +854,34 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.setShape(null);
 		}
 
+//		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
+//			this.view.getViewStateJOGL().setLimitsHasChanged(false);
+//			double[] limits = this.view.getViewStateJOGL().getLimits();
+//			this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
+//			this.view.getDrawingAreaJOGL().init(dr);
+//		}
+		
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-			double[] limits = this.view.getViewStateJOGL().getLimits();
+			
+			double[] limits = new double[6];
+			
+			limits[0] = this.view.getViewStateJOGL().getLimits()[0];
+			limits[1] = this.view.getViewStateJOGL().getLimits()[1];
+			limits[2] = this.view.getViewStateJOGL().getLimits()[2];			
+			limits[3] = this.view.getViewStateJOGL().getLimits()[3];
+			limits[4] = this.view.getViewStateJOGL().getLimits()[4];
+			limits[5] = this.view.getViewStateJOGL().getLimits()[5];
+			
 			this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
-//			this.view.getViewStateJOGL().getPriviousLimits().add(limits);
-//			System.out.println("limits added to priviouslimits" + "w: " + limits[3] + " h:" + limits[4]);
+			
+			
+			if (!this.view.getViewStateJOGL().isLastZoom()) {
+				this.view.getViewStateJOGL().getPreviousLimits().add(limits);
+				System.out.println("limits added to priviouslimits " + "w: " + limits[3] + " h:" + limits[4]);
+						
+			}
+			this.view.getViewStateJOGL().setLastZoom(false);
 			this.view.getDrawingAreaJOGL().init(dr);
 		}
 

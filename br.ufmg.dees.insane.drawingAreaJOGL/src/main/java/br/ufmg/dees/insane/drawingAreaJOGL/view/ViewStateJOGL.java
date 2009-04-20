@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -83,6 +84,8 @@ public class ViewStateJOGL implements Serializable {
 	private double movZ;
 	private double rotX;
 	private double rotY;
+	
+	private Vertex auxBary = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
 
 	// the model file path
 	private transient String path = new String();
@@ -1028,6 +1031,20 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setLastZoom(boolean lastZoom) {
 		this.lastZoom = lastZoom;
+	}
+
+	/**
+	 * @return the auxBary
+	 */
+	public Vertex getAuxBary() {
+		return auxBary;
+	}
+
+	/**
+	 * @param auxBary the auxBary to set
+	 */
+	public void setAuxBary(Vertex auxBary) {
+		this.auxBary = auxBary;
 	}
 
 }

@@ -234,7 +234,9 @@ public class EdgesComposerCS implements Composable {
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2);
-
+		
+		
+		
 		for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw lD = edgesList.get(i);
 			Edge edge = (Edge) lD.getRepresents();

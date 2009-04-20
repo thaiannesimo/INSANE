@@ -279,7 +279,10 @@ public class CentroidComposer implements Composable {
 	public void setController(ControllerJOGL controller) {
 		this.controller = controller;
 	}
-
+	
+	/**
+	 * @param p the point
+	 */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub
 		

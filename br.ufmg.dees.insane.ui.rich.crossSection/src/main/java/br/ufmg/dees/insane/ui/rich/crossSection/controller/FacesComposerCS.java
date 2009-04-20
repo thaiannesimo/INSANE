@@ -234,7 +234,11 @@ public class FacesComposerCS implements Composable {
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux2.distance(aux) * 2;
-	
+		
+		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+		 gl.glPolygonOffset(1f, 1f);
+		
+		
 		for (int i = 0; i < facesList.size(); i++) {
 			FaceDraw fD = facesList.get(i);
 			f = (Face) fD.getRepresents();
@@ -344,15 +348,25 @@ public class FacesComposerCS implements Composable {
 			gl.glEndList();
 			glu.gluDeleteTess(tobj);
 			
-//			if (this.getVisualizable().isLabelOn()) {
-//				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
-//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
-//			}
+			gl.glRenderMode(GL.GL_RENDER);
 			
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+			
+			gl.glNormal3d(0, 0, 1);
 			fD.getColor().getRGBColorComponents(colorsB);
 			
 			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glCallList(startList + i);
+			
+			
+			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
+	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
+	        gl.glDisable(GL.GL_COLOR_MATERIAL);
+			
+	        gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+	        
 			gl.glFlush();
 			
 			
