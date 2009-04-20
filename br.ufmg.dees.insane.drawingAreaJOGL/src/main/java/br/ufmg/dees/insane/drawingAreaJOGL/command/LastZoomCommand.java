@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 public class LastZoomCommand implements Command {
 
 	private InternalInterface parent;
-
+	private int count = 0;
 	/**
 	 * Creates new LastZoomCommand.
 	 * @param parent The parent JInternalFrame
@@ -56,14 +56,24 @@ public class LastZoomCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
+		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomPrevious"));
-		double[] limits = ((IViewJOGL) parent.getView()).getViewStateJOGL().getPriviousLimits().get(((IViewJOGL) parent.getView()).getViewStateJOGL().getPriviousLimits().size() - 2);
+	
+		if (count < (((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().size() - 1)) {
+			double[] limits = ((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().get(((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().size() - 2 - count);
+		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
 		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(limits);
+		
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setLastZoom(true);
 		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
+		count++;
+		}
+		
+		
 	}
 
 	/**

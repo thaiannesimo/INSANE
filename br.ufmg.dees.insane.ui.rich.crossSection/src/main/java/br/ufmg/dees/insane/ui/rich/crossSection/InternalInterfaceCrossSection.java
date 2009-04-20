@@ -461,9 +461,16 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
 		double[] initialLimits = new double[6];
-		initialLimits = (((IViewJOGL) this.view).getViewStateJOGL().getLimits());
+		
+		initialLimits[0] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[0];
+		initialLimits[1] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[1];
+		initialLimits[2] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[2];
+		initialLimits[3] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[3];
+		initialLimits[4] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[4];
+		initialLimits[5] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
+				
 		System.out.println("initialLimits" + "w: " + initialLimits[3] + " h:" + initialLimits[4]);
-		((IViewJOGL) this.view).getViewStateJOGL().getPriviousLimits().add(initialLimits); 
+		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
 		

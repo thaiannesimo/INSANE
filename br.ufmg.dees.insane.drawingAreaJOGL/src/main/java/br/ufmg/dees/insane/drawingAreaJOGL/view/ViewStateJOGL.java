@@ -100,8 +100,8 @@ public class ViewStateJOGL implements Serializable {
 	private double vdepth = 10;
 	private double[] limits = new double[6];
 	private boolean limitsHasChanged = false;
-	private ArrayList<double[]> priviousLimits = new ArrayList<double[]>(); 
-	
+	private ArrayList<double[]> previousLimits = new ArrayList<double[]>(); 
+	private boolean lastZoom = false;
 	// The limits and increments of the grid
 	private double gx = 1;
 	private double gy = 1;
@@ -1003,17 +1003,31 @@ public class ViewStateJOGL implements Serializable {
 	}
 
 	/**
-	 * @return the priviousLimits
+	 * @return the previousLimits
 	 */
-	public ArrayList<double[]> getPriviousLimits() {
-		return priviousLimits;
+	public ArrayList<double[]> getPreviousLimits() {
+		return previousLimits;
 	}
 
 	/**
-	 * @param priviousLimits the priviousLimits to set
+	 * @param previousLimits the previousLimits to set
 	 */
-	public void setPriviousLimits(ArrayList<double[]> priviousLimits) {
-		this.priviousLimits = priviousLimits;
+	public void setPreviousLimits(ArrayList<double[]> previousLimits) {
+		this.previousLimits = previousLimits;
+	}
+
+	/**
+	 * @return the lastZoom
+	 */
+	public boolean isLastZoom() {
+		return lastZoom;
+	}
+
+	/**
+	 * @param lastZoom the lastZoom to set
+	 */
+	public void setLastZoom(boolean lastZoom) {
+		this.lastZoom = lastZoom;
 	}
 
 }
