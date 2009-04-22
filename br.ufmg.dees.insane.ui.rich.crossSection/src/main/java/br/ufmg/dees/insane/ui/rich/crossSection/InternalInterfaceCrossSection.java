@@ -185,9 +185,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu drawRectangleM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private static CmdMenu drawPolygonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdMenu drawCBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdMenu drawTBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
+	private static CmdMenu drawLBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
+	private static CmdMenu drawCBeamM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
 	
 	private static CmdMenu drawRectangleMCommandM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
 	private static CmdMenu drawCircleMCommandM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
@@ -301,9 +301,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton drawRectangleCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
 	private static CmdButton drawPolygonCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
 	private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
-	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+	private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
+	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
+	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
 
 	// mouse draw tool bar
 	private static JToolBar mouseDrawToolBar = new JToolBar();
@@ -321,8 +321,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton btnMakeCrossSection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 	
 	private static CmdButton btnMakeRecHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
-	private static CmdButton btnMakeCircularHole = new CmdButton("CH");
-	private static CmdButton btnMakePolygonalHole = new CmdButton("PH");
+	private static CmdButton btnMakeCircularHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoleCir.gif")));
+	private static CmdButton btnMakePolygonalHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HolePoly.gif")));
 	
 	// ToolBar Modify
 	private static JToolBar modifyToolBar = new JToolBar();
