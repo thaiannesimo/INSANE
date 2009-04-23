@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -230,7 +229,7 @@ public class EdgesComposer implements Composable {
 				
 			if (controller.getSelectedEdgesList().contains(edge)) {
 				lD.setSelected(true);
-				lD.setColor(Color.YELLOW);
+				lD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getEdgeSelectedColor());
 			} else {
 				lD.setColor(edgeVisualizable.getColor());
 			}

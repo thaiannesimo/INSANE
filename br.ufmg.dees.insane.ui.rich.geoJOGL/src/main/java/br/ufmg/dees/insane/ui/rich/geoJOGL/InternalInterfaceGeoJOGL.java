@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
@@ -78,6 +79,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
@@ -210,10 +212,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	// Settings Commands
 	private Command				cmdSettings				= new ConfigureElementsCommand(this);
-	private Command				cmdLimitsSettings;		//= new LimitsSettingsCommand(this);
+	private Command				cmdLimitsSettings		= new LimitsSettingsCommand(this);
 	private Command				cmdGridSettings;		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
-	private Command				cmdColorsSettings;		//= new ColorsSettingsCommand(this);
+	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
 
 	// Select Commands
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
@@ -259,9 +261,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdMenu		itemScale				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
 	private static CmdMenu		itemMakeRegion			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 
-	private static CmdMenu		itemMakeHole			= new CmdMenu();
-	private static CmdMenu		itemMakeHoleRet			= new CmdMenu();
-	private static CmdMenu		itemMakeHoleCir			= new CmdMenu();
+	private static CmdMenu		itemMakeHole			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HolePoly.gif")));
+	private static CmdMenu		itemMakeHoleRet			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
+	private static CmdMenu		itemMakeHoleCir			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoleCir.gif")));
 	private static CmdMenu		itemRemoveHole			= new CmdMenu();
 
 	// Menu Inquiry
@@ -499,7 +501,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		this.setInitialInterface();
 		
 		((IViewJOGL) this.view).getControllerJOGL().init();
-		(((IViewJOGL) this.view).getDrawingAreaJOGL()).setLimits(50, 50, 1000);
+		(((IViewJOGL) this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 		
 	}
 
@@ -1057,7 +1059,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemColors.removeListeners();
 			itemColors.setCommand(cmdColorsSettings);
 			itemColors.addActionListener(this);
-			itemColors.setEnabled(false);
 
 			menuSettings.addSeparator();
 
@@ -1065,7 +1066,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemLimits.removeListeners();
 			itemLimits.setCommand(cmdLimitsSettings);
 			itemLimits.addActionListener(this);
-			itemLimits.setEnabled(false);
 
 			menuSettings.add(itemGrid);
 			itemGrid.removeListeners();
@@ -1526,7 +1526,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnColors.removeListeners();
 			btnColors.setCommand(cmdColorsSettings);
 			btnColors.addActionListener(this);
-			btnColors.setEnabled(false);
 
 			return settingsToolBar;
 		}
@@ -1997,7 +1996,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			modifyToolBar.add(btnMakeHole);
 			setDimensionButtons(btnMakeHole);
 			btnMakeHole.removeListeners();
-			btnMakeHole.setCommand(cmdMakeHole);
+			btnMakeHole.setCommand(cmdMakeRetangularHole);
 			btnMakeHole.addActionListener(this);
 
 			return modifyToolBar;

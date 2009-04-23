@@ -150,7 +150,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDCCClosePoly", "Make circular region (closed polygon), using Control 1."},
 
 		// Draw Edge Dialog
-		{"dlgDETitle", "Draw Edge"},
+		{"dlgDEdTitle", "Draw Edge"},
 		{"dlgDEPanelV1", "Vertex 1"},
 		{"dlgDEPanelV2", "Vertex 2"},
 

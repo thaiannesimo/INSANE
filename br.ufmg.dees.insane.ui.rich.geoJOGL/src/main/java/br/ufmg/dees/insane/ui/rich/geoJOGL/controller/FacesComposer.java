@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -55,6 +56,8 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+
+import com.sun.opengl.util.GLUT;
 
 /**
  * This class composes a face.
@@ -72,7 +75,7 @@ public class FacesComposer implements Composable {
 	private ArrayList<FaceDraw>		holesList;
 	private LinkedList<Face> 		fList;
 	private LinkedList<Loop>		loopList;
-//	private GLUT 					glut = new GLUT();
+	private GLUT 					glut = new GLUT();
 	private GLU 					glu;
 	private int 					startList;
 	public static final String		FACES_COMPOSER	= "FACES_COMPOSER";
@@ -109,6 +112,13 @@ public class FacesComposer implements Composable {
 					makeVerticesList(vList, heList);
 					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 					facesList.add(fD);
+					
+					Vertex v1 = vList.get(0);
+					Vertex v2 = vList.get(1);
+					Vertex v3 = vList.get(vList.size() - 1);
+					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+					fD.setNormal(normal);
+					
 				} // end of "if Invisible"
 			} // end of "for i"
 			
@@ -209,8 +219,18 @@ public class FacesComposer implements Composable {
 		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesList.size());
-		GLUtessellator tobj;
+		GLUtessellator tobj = glu.gluNewTess();
+		//GLUtessellator tobj;
 
+		//getting delta value
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+		double delta = aux2.distance(aux) * 2;
+		
+		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+		 gl.glPolygonOffset(1f, 1f);
 		
 		for (int i = 0; i < facesList.size(); i++) {
 			tobj = glu.gluNewTess();
@@ -219,12 +239,50 @@ public class FacesComposer implements Composable {
 			
 			if (controller.getSelectedFacesList().contains(f)) {
 				fD.setSelected(true);
-				fD.setColor(Color.GREEN);
+				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 			} else {
 				fD.setColor(faceVisualizable.getColor());
 			}
 			
-			//fD.draw(gl);
+			if (this.getVisualizable().isLabelOn()) {
+				this.getVisualizable().setLabelColor(Color.WHITE);
+				
+				HalfEdge edge = f.getLoopList().get(0).getHalfEdgeList().get(0);
+				Curve curve = edge.getEdge().getShapeCurve();
+				
+				if (curve instanceof Circle) {
+						gl.glRasterPos3f((float) ((((Circle) curve).getCenter().getX() + ((Circle) curve).getRadius() + delta / 4)),
+							(float) ((((Circle) curve).getCenter().getY() + ((Circle) curve).getRadius() + delta / 4)),
+							(float) ((((Circle) curve).getCenter().getZ())));
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				} else if (curve instanceof Arc) {
+					int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
+					gl.glRasterPos3f((float) ((((Arc) curve).getAuxiliarPoints()[pos]).getX() + delta),
+							(float) ((((Arc) curve).getAuxiliarPoints()[pos]).getY() + delta),
+							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				} else if (curve instanceof QuadraticCurve) {
+					curve.setNParts(100);
+					int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getX() + delta),
+							(float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getY() + delta),
+							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				} else if (curve instanceof CubicCurve) {
+					curve.setNParts(100);
+					int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
+					gl.glRasterPos3f((float) ((((CubicCurve) curve).getDiscrete()[pos]).getX() + delta),
+							(float) ((((CubicCurve) curve).getDiscrete()[pos]).getY() + delta),
+							(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+				} else {
+					gl.glRasterPos3f((float) ((((edge.getVertex().getCoords().getX()  + delta)))),
+							(float) ((((edge.getVertex().getCoords().getY() + delta)))),
+							(float) (((edge.getVertex().getCoords().getZ()))));
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, f.getId());
+					
+				}	
+			}
 			
 			//LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
 			LinkedList<Vertex> faceVList = fD.getVerticesList();
@@ -274,30 +332,49 @@ public class FacesComposer implements Composable {
 				}
 			}
 			
+//			// finish the face
+//			glu.gluTessEndPolygon(tobj);
+//			gl.glEndList();
+//			glu.gluDeleteTess(tobj);
+//			
+////			if (this.getVisualizable().isLabelOn()) {
+////				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
+////				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
+////			}
+//			
+//			fD.getColor().getRGBColorComponents(colorsB);
+//			
+//			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+//			gl.glCallList(startList + i);
+//			gl.glFlush();
+			
 			// finish the face
 			glu.gluTessEndPolygon(tobj);
 			gl.glEndList();
 			glu.gluDeleteTess(tobj);
 			
-//			if (this.getVisualizable().isLabelOn()) {
-//				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
-//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
-//			}
+			gl.glRenderMode(GL.GL_RENDER);
 			
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+			
+			gl.glNormal3d(0, 0, 1);
 			fD.getColor().getRGBColorComponents(colorsB);
 			
 			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glCallList(startList + i);
+			
+			
+			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
+	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
+	        gl.glDisable(GL.GL_COLOR_MATERIAL);
+			
+	        gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+	        
 			gl.glFlush();
 			
 		}
-		
-//		// draw the holes
-//		for (int i = 0; i < holesList.size(); i++) {
-//			FaceDraw hD = holesList.get(i);
-//			hD.setColor(Color.BLACK);
-//			hD.draw(gl);
-//		}
 		
 	}
 

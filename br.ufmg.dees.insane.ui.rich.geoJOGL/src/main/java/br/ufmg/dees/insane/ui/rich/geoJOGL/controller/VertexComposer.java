@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -184,7 +183,7 @@ public class VertexComposer implements Composable {
 			
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
-				pD.setColor(Color.RED);
+				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 			} else if (vertexVisualizable.isCtrlPtsOn()) {
 				if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
 					pD.setSize(1);
