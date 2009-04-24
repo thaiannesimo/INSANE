@@ -53,13 +53,15 @@ public class ShowVerticesCommand implements Command {
 	 * Sets the {@link VertexVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-		
-			 ((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().setIsOn(false);
-			 ((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().setIsOn(false);
-			 ((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().setIsOn(true);
+		if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().isOn()) {
+			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		} else {
+			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		}
 		
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
-		}
+		
+	}
 
 	/** {@inheritDoc} */
 	public void redo() {

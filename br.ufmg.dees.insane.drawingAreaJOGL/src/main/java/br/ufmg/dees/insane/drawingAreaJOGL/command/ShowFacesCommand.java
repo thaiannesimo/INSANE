@@ -53,10 +53,12 @@ public class ShowFacesCommand implements Command {
 	 */
 	public void execute() {
 		
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(false);
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
-		
+			if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().isOn()) {
+				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
+			} else {
+				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
+			}
+				
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
 		}
 		

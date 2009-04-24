@@ -53,11 +53,14 @@ public class ShowEdgesCommand implements Command {
 	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-		
 			
+		
+		if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().isOn()) {
+			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(false);
+		} else {
 			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		}
+			
 			
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		

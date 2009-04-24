@@ -80,7 +80,6 @@ public class DrawPolygonDialog extends JDialog {
 	
 	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 	
-
 	/**
 	 * The Constructor method for this class. 
 	 * @param parent the parent
@@ -91,6 +90,7 @@ public class DrawPolygonDialog extends JDialog {
 		this.intFrame = parent;
 		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
+		
 		initComponents();
 	}
 	/**
@@ -98,6 +98,7 @@ public class DrawPolygonDialog extends JDialog {
 	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+			
 		this.setIconImage(ico);
 		
 		this.setSize(new Dimension(250, 190));
@@ -166,18 +167,16 @@ public class DrawPolygonDialog extends JDialog {
 		getContentPane().add(addPointButton);
 		addPointButton.setBounds(15, 125, 80, 25);
 		addPointButton.addActionListener(new ActionListener() {
-
 			
 			public void actionPerformed(ActionEvent event) {
-
+				
 				IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()), Double.parseDouble(fieldForY.getText()), Double.parseDouble(fieldForZ.getText()));
 				pointList.add(p);
-								
+				
 				fieldForX.setText("0.0");
 			    fieldForY.setText("0.0");
 				fieldForZ.setText("0.0");
 				fieldForX.repaint();
-
 							
 			}
 		});
@@ -200,8 +199,9 @@ public class DrawPolygonDialog extends JDialog {
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);			
+			
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().repaint();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 						
 			close();
 				

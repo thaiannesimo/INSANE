@@ -159,6 +159,7 @@ public class DrawFaceRecMouseCommand implements Command {
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v2 = dataStructure.getVertex(point);
+			v2.getCoords().setZ(v1.getCoords().getZ());
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawFaceRecMouseCommand(intFrame));

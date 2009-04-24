@@ -50,9 +50,11 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
@@ -162,15 +164,17 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdCM = new ChoseCrossSectionMaterialCommand(this);
 	private Command addCmdSel = new SelectMouseCommandJOGL(this);
 	private Command addCmdClearSelection = new ClearSelectionCommand(this);
-	private Command addCmdZI = new ZoomInJOGLCommand(this);
-	private Command addCmdZO = new ZoomOutJOGLCommand(this);
-	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
 	private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
 	private Command cdmShowVerticesCoords = new ShowMaterialPointsCoords(this);	
-	private Command zoomCmd = new ZoomCommand(this);
-	private Command redrawCmd = new RedrawCommandJOGL(this);
 	private Command addCmdL = new SetLimitsCommand(this);
 	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
+	private Command redrawCmd = new RedrawCommandJOGL(this);
+	private Command zoomCmd = new ZoomCommand(this);
+	private Command addCmdZI = new ZoomInJOGLCommand(this);
+	private Command addCmdZO = new ZoomOutJOGLCommand(this);
+	private Command zoomAllCmd = new ZoomAllCommand(this); 
+	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
+	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	
 	/**
 	 * The Constructor method for this class.
@@ -204,7 +208,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-		//((IViewJOGL) view).getControllerJOGL().init();
+		
 	}
 
 	/**
@@ -228,7 +232,24 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		((DiscreteCrossSectionController) ((IViewJOGL) view).getControllerJOGL()).init();
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
-		(((IViewJOGL) view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		//(((IViewJOGL) view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		
+		double[] initialLimits = new double[6];
+		
+		initialLimits[0] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[0];
+		initialLimits[1] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[1];
+		initialLimits[2] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[2];
+		initialLimits[3] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[3];
+		initialLimits[4] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[4];
+		initialLimits[5] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
+		
+		((IViewJOGL) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
+		System.out.println("initialLimits" + "w: " + initialLimits[3] + " h:" + initialLimits[4]);
+		
+		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
+		
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
 
 		this.model = model;
 	}
@@ -260,53 +281,46 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		zoomToolBar.add(redraw);
 		setDimensionButtons(redraw);
-		redraw.setToolTipText("Redraw");
 		redraw.setCommand(redrawCmd);
 		redraw.removeListeners();
 		redraw.addActionListener(this);
 
 		zoomToolBar.add(zoom);
 		setDimensionButtons(zoom);
-		zoom.setToolTipText("Zoom Window");
 		zoom.setCommand(zoomCmd);
 		zoom.removeListeners();
 		zoom.addActionListener(this);
 
 		zoomToolBar.add(zoomIn);
 		setDimensionButtons(zoomIn);
-		zoomIn.setToolTipText("Zoom In");
 		zoomIn.setCommand(addCmdZI);
 		zoomIn.removeListeners();
 		zoomIn.addActionListener(this);
 
 		zoomToolBar.add(zoomOut);
 		setDimensionButtons(zoomOut);
-		zoomOut.setToolTipText("Zoom Out");
 		zoomOut.setCommand(addCmdZO);
 		zoomOut.removeListeners();
 		zoomOut.addActionListener(this);
 
 		zoomToolBar.add(zoomAll);
 		setDimensionButtons(zoomAll);
-		zoomAll.setToolTipText("Zoom All");
-		// zoomAll.setCommand(addCmdZE);
+		zoomAll.setCommand(zoomAllCmd);
 		zoomAll.removeListeners();
 		zoomAll.addActionListener(this);
 
 		zoomToolBar.add(fit);
 		setDimensionButtons(fit);
-		fit.setToolTipText("Zoom Extents");
 		fit.setCommand(addCmdZE);
 		fit.removeListeners();
 		fit.addActionListener(this);
 
 		zoomToolBar.add(zoomPrevious);
 		setDimensionButtons(zoomPrevious);
-		zoomPrevious.setToolTipText("Zoom Last");
-		//zoomPrevious.setCommand(lastZoomCmd);
+		zoomPrevious.setCommand(zoonPreviousCmd);
 		zoomPrevious.removeListeners();
 		zoomPrevious.addActionListener(this);
-		zoomPrevious.setEnabled(false);
+		zoomPrevious.setEnabled(true);
 		
 		// Setting the PlanBar
 		viewToolBar.removeAll();

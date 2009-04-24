@@ -282,10 +282,10 @@ public class CrossSectionController extends ControllerJOGL {
 		double oY = 1.05 * maxX - limY / 2;
 		double oZ = 0.0;
 		
-		System.out.println("limX: " + limX + " limY: " + limY);
-		System.out.println("maxX: " + maxX + " maxY: " + maxY);
-		System.out.println("minX: " + minX + " minY:" + minY);
-		System.out.println("ox: " + oX + " oy: " + oY);
+//		System.out.println("limX: " + limX + " limY: " + limY);
+//		System.out.println("maxX: " + maxX + " maxY: " + maxY);
+//		System.out.println("minX: " + minX + " minY:" + minY);
+//		System.out.println("ox: " + oX + " oy: " + oY);
 		
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);

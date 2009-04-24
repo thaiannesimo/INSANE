@@ -104,7 +104,9 @@ public class ViewStateJOGL implements Serializable {
 	private double[] limits = new double[6];
 	private boolean limitsHasChanged = false;
 	private ArrayList<double[]> previousLimits = new ArrayList<double[]>(); 
+	private double[] firstLimits = new double[6];
 	private boolean lastZoom = false;
+	
 	// The limits and increments of the grid
 	private double gx = 1;
 	private double gy = 1;
@@ -1045,6 +1047,25 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setAuxBary(Vertex auxBary) {
 		this.auxBary = auxBary;
+	}
+
+	/**
+	 * @return the firstLimits
+	 */
+	public double[] getFirstLimits() {
+		return firstLimits;
+	}
+
+	/**
+	 * @param firstLimits the firstLimits to set
+	 */
+	public void setFirstLimits(double[] firstLimits) {
+		this.firstLimits[0] = firstLimits[0];
+		this.firstLimits[1] = firstLimits[1];
+		this.firstLimits[2] = firstLimits[2];
+		this.firstLimits[3] = firstLimits[3];
+		this.firstLimits[4] = firstLimits[4];
+		this.firstLimits[5] = firstLimits[5];
 	}
 
 }

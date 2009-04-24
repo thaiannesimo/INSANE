@@ -201,9 +201,9 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		// Show toolbar/ menuShowHide
 		{"showToolBarName", ""},
 		{"menuShowHideName", "Mostrar/ Esconder"},
-		{"toolTipShowVertices", "Mostrar somente vértices"},
-		{"toolTipShowEdges", "Mostrar somente arestas"},
-		{"toolTipShowFaces", "Mostrar somente faces"},
+		{"toolTipShowVertices", "Mostrar vértices"},
+		{"toolTipShowEdges", "Mostrar arestas"},
+		{"toolTipShowFaces", "Mostrar faces"},
 		{"toolTipShowVerticesCoords", "Mostrar Coordenadas dos vértices"},
 		{"toolTipShowVerticesLabel", "Mostrar nome dos vértices"},		
 		{"toolTipShowEdgesLabel", "Mostrar nome das arestas"},

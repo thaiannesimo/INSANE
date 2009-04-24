@@ -165,34 +165,7 @@ public class DrawEdgeMouseCommand implements Command {
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
 		}
-		
-//		if (clicks == 1) {
-//			da.repaint();
-//			point = new IPoint3d(da.getWorldPoint());
-//			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-//			opMV.addVertex(point);
-//			//dataStructure.getVertex(point).setCtrlVertex(false);
-//			v1 = dataStructure.getVertex(point);
-//			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
-//			pl.setInitialPoint(point);
-//			//pl.execute();
-//			da.setMovedCommand(pl);
-//			da.setRepainting(true);
-//		}
-//		
-//		if (clicks == 2) {
-//			da.repaint();
-//			point = new IPoint3d(da.getWorldPoint());
-//			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-//			opMV.addVertex(point);
-//			//dataStructure.getVertex(point).setCtrlVertex(false);
-//			v2 = dataStructure.getVertex(point);
-//			da.setMovedCommand(null);
-//			da.setRepainting(false);
-//			da.setShape(null);
-//			da.setClickedCommand(new DrawEdgeMouseCommand(intFrame));
-//		}
-//		
+
 	}
 	
 // *************************************************************************************************************************************

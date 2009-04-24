@@ -73,6 +73,7 @@ public class LastZoomCommand implements Command {
 		count++;
 		} else {
 			count = 0;
+			
 			((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().clear();
 			((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().add(((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits());
 			

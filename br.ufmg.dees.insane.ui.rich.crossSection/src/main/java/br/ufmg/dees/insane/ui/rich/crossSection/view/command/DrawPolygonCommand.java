@@ -55,7 +55,8 @@ public class DrawPolygonCommand implements Command {
 	public void execute() {
 		
 	((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
-		
+	((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).clearCS();
+	
 	DrawPolygonDialog dlg = new DrawPolygonDialog(parent, false);
 	dlg.setVisible(true);
 		

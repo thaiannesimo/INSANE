@@ -118,17 +118,17 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 				composable.display(drawable);
 			}
 		}
-
-		if (((DiscreteCrossSectionViewState) this.view.getViewStateJOGL()).isLimitsHasChanged()) {
-			((DiscreteCrossSectionViewState) this.view.getViewStateJOGL()).setLimitsHasChanged(false);
-			double dimX = this.view.getViewStateJOGL().getLimits()[3];
-			double dimY = this.view.getViewStateJOGL().getLimits()[4];
-			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-
-			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
-			this.view.getDrawingAreaJOGL().init(drawable);
-
-		}
+//
+//		if (((DiscreteCrossSectionViewState) this.view.getViewStateJOGL()).isLimitsHasChanged()) {
+//			((DiscreteCrossSectionViewState) this.view.getViewStateJOGL()).setLimitsHasChanged(false);
+//			double dimX = this.view.getViewStateJOGL().getLimits()[3];
+//			double dimY = this.view.getViewStateJOGL().getLimits()[4];
+//			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
+//
+//			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
+//			this.view.getDrawingAreaJOGL().init(drawable);
+//
+//		}
 	}
 	
 	/** {@inheritDoc} */

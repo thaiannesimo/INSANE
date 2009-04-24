@@ -179,7 +179,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		//Select Tool Bar
 		{"selectToolBarName", "Select"},
 		{"toolTipSelect", "Select"},
-		{"toolTipSelectVertex", "Select only vertices"},
+		{"toolTipSelectVertex", "Select onlyvertices"},
 		{"toolTipSelectEdge", "Select only edges"},
 		{"toolTipSelectFace", "Select only faces"},
 		{"toolTipAllVerticesSelect","Select all Vertices"},
@@ -192,9 +192,9 @@ public class UiRichCrossSection extends ListResourceBundle {
 		// Show toolbar
 		{"showToolBarName", ""},
 		{"menuShowHideName", "Show/ Hide"},
-		{"toolTipShowVertices", "Show only vertices"},
-		{"toolTipShowEdges", "Show only edges"},
-		{"toolTipShowFaces", "Show only faces"},
+		{"toolTipShowVertices", "Show vertices"},
+		{"toolTipShowEdges", "Show edges"},
+		{"toolTipShowFaces", "Show faces"},
 		{"toolTipShowVerticesCoords", "Show Vertices Coordinates"},
 		{"toolTipShowVerticesLabel", "Show Vertices Label"},		
 		{"toolTipShowEdgesLabel", "Show Edges Label"},
