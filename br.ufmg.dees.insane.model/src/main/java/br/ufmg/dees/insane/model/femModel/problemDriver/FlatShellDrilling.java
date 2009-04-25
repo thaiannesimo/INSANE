@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -102,8 +100,11 @@ public class FlatShellDrilling extends SolidMech {
 		
 		for (int i = 0; i < nNodes; i++) {
 			for (int j = 0; j < nNodes; j++) {
-				km.copySubMatrix(3 * i, 3 * j, 3, 3, 6 * i, 6 * j, globalStiffnessMatrix);
-				kf.copySubMatrix(3 * i, 3 * j, 4, 4, 6 * i + 3, 6 * j + 3, globalStiffnessMatrix);
+				km.copySubMatrix(2 * i, 2 * j, 2, 2, 6 * i, 6 * j, globalStiffnessMatrix);
+				kf.copySubMatrix(3 * i, 3 * j, 3, 3, 6 * i + 2, 6 * j + 2, globalStiffnessMatrix);
+				km.copySubMatrix(3 * i, 3 * j, 1, 1, 6 * i + 5, 6 * j + 5, globalStiffnessMatrix);
+				km.copySubMatrix(3 * i, 0, 1, 2, 6 * i + 5, 6 * j, globalStiffnessMatrix);
+				km.copySubMatrix(0, 3 * j, 2, 1, 6 * i, 6 * j + 5, globalStiffnessMatrix);
 			}
 		}
 
@@ -271,34 +272,6 @@ public class FlatShellDrilling extends SolidMech {
 			l.copySubMatrix(0, 0, 6, 6, 6 * k, 6 * k, transf);
 		}
 		return (transf);
-	}
-	
-	/**
-	 * Return the volume of the element.
-	 * @param e The element for which the volume will be calculated
-	 * @return the volume
-	 */
-	private double getVol(Element e) {
-		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
-		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-		AnalysisModel analysisModel = e.getAnalysisModel();
-		Shape shape = e.getShape();    
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-		double vol = 0.0;
-		while (gns.hasNext()) {
-			Degeneration degeneration = gns.next();
-			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			double weight = degeneration.getRepresentation().getWeight();
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
-			double coeff = e.getElmCoefficient() * integrationFactor;
-			vol += weight * jac * coeff;
-			}
-		return vol;
 	}
 
 }

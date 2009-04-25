@@ -322,8 +322,7 @@ public class PlaneStressWithDrillingRotation extends PlaneStress {
 	 * Returns the gVector matrix according to this analysis model.
 	 * @param dG The matrix containing local derivates of shape functions.
 	 * @param n The matrix containing the nodal coordinates in cartesian system.
-	 * @param cN The matrix containing the nodal coordinates in cartesian system.
-	 * @param i The number that indicates the node number.
+	 * @param cN18 The matrix containing the nodal coordinates in cartesian system.
 	 * @return The gVector matrix according to this analysis model.
 	 */
 	private IVector getg(IMatrix dG, IVector n, IMatrix cN18) {
@@ -408,6 +407,8 @@ public class PlaneStressWithDrillingRotation extends PlaneStress {
 		return g;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{	
 		IMatrix dl14 = new IMatrix(2, 4);
 		dl.copySubMatrix(0, 0, 2, 4, 0, 0, dl14);

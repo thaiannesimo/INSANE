@@ -38,7 +38,7 @@ public class ReissnerMindlinPlaneShellDrilling extends PlaneShellDrilling implem
 	private static final long serialVersionUID = 1L;
 
 	/** 
-	 * Constructs a new ReissnerMindlinPlaneShell.
+	 * Constructs a new ReissnerMindlinPlaneShellDrilling.
 	 */	
 	public ReissnerMindlinPlaneShellDrilling() {
 		super.setPlateAnalysisModel(new ReissnerMindlinPlate());
@@ -47,7 +47,7 @@ public class ReissnerMindlinPlaneShellDrilling extends PlaneShellDrilling implem
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
-		return "ReissnerMindlinPlaneShell";
+		return "ReissnerMindlinPlaneShellDrilling";
 	}
 
 	
