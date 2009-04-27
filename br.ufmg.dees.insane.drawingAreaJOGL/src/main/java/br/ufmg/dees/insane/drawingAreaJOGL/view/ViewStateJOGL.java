@@ -76,6 +76,9 @@ public class ViewStateJOGL implements Serializable {
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 	private SelectionVisualizable selectionVisualizable = new SelectionVisualizable();
 
+	private boolean zLocked = true;
+	private double z = 0.0;
+	
 	private IPoint3d basePoint = new IPoint3d(0.0, 0.0, 0.0);
 	private boolean isTranslating;
 	private boolean isRotating;
@@ -1066,6 +1069,34 @@ public class ViewStateJOGL implements Serializable {
 		this.firstLimits[3] = firstLimits[3];
 		this.firstLimits[4] = firstLimits[4];
 		this.firstLimits[5] = firstLimits[5];
+	}
+
+	/**
+	 * @return the zLocked
+	 */
+	public boolean isZLocked() {
+		return zLocked;
+	}
+
+	/**
+	 * @param locked the zLocked to set
+	 */
+	public void setZLocked(boolean locked) {
+		zLocked = locked;
+	}
+
+	/**
+	 * @return the z
+	 */
+	public double getZ() {
+		return z;
+	}
+
+	/**
+	 * @param z the z to set
+	 */
+	public void setZ(double z) {
+		this.z = z;
 	}
 
 }

@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
@@ -62,7 +63,6 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
@@ -79,7 +79,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
@@ -215,7 +214,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdLimitsSettings		= new LimitsSettingsCommand(this);
 	private Command				cmdGridSettings;		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
-	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
+	//private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
 
 	// Select Commands
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
@@ -1057,7 +1056,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 			menuSettings.add(itemColors);
 			itemColors.removeListeners();
-			itemColors.setCommand(cmdColorsSettings);
+		//	itemColors.setCommand(cmdColorsSettings);
 			itemColors.addActionListener(this);
 
 			menuSettings.addSeparator();
@@ -1524,7 +1523,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			settingsToolBar.add(btnColors);
 			setDimensionButtons(btnColors);
 			btnColors.removeListeners();
-			btnColors.setCommand(cmdColorsSettings);
+		//	btnColors.setCommand(cmdColorsSettings);
 			btnColors.addActionListener(this);
 
 			return settingsToolBar;

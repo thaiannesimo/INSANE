@@ -31,7 +31,6 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -40,9 +39,7 @@ import java.util.ResourceBundle;
 import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
-import javax.swing.JLabel;
 import javax.swing.JMenu;
-import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
@@ -53,7 +50,6 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
@@ -61,13 +57,16 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LockZCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
@@ -297,12 +296,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton btnGeneralSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
-	
-	// ToolBar Elevation
-	private static DecimalField	zCoord = new DecimalField();
-	private static JToolBar	elevToolBar	= new JToolBar();
-	private static JLabel lblZcoord	= new JLabel();
-	
+	private static CmdButton lockZ = new CmdButton("Z");
 	// draw tool bar
 	private static JToolBar drawToolBar = new JToolBar();
 
@@ -357,6 +351,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdC = new ChangeColorCommand(this);
 	private Command addCmdL = new SetLimitsCommand(this);
 	private Command	cmdGeneralSettings = new ConfigureElementsCommand(this);
+	private Command lockZCmd = new LockZCommand(this);
 	
 	// Command CrossSection
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
@@ -422,8 +417,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdDivideEdges = new DivideEdgesCommand(this);
 
 	// Modify Commands
-	//private Command cmdCopyObj = new CopyObjectCommand(this);
-	//private Command cmdMoveObj = new MoveObjectCommand(this);
+	private Command cmdCopyObj = new CopyObjectsCommand(this);
+	private Command cmdMoveObj = new MoveObjectsCommand(this);
 	private Command cmdMirror = new MirrorObjectCommand(this);
 	private Command cmdRotate = new RotateObjectCommand(this);
 	private Command cmdScale = new ScaleObjectCommand(this);
@@ -924,7 +919,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		setLimitsCommand.setCommand(addCmdL);
 		setLimitsCommand.removeListeners();
 		setLimitsCommand.addActionListener(this);
-				
+		
+		settingsToolBar.add(lockZ);
+		setDimensionButtons(lockZ);
+		lockZ.setCommand(lockZCmd);
+		lockZ.removeListeners();
+		lockZ.addActionListener(this);
+					
 		northtoolBar.add(crossSectionPropertiesCommand);
 		setDimensionButtons(crossSectionPropertiesCommand);
 		crossSectionPropertiesCommand.setCommand(addCmdProp);
@@ -1136,47 +1137,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
 		tbs.add(settingsToolBar);
-		tbs.add(getToolBarZPlane());
 		tbs.add(drawToolBar);
 		tbs.add(mouseDrawToolBar);
 		tbs.add(modifyToolBar);
 		return tbs;
-	}
-
-	
-	/** 
-	 * Makes the ToolBar Elev. 
-	 * @return elevToolBar
-	 */
-	private JToolBar getToolBarZPlane() {
-		elevToolBar.removeAll();
-		elevToolBar.setFloatable(true);
-
-		NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
-		numberFormat.setMaximumFractionDigits(2);
-		numberFormat.setMinimumFractionDigits(2);
-		Dimension dim = new Dimension(50, 28);
-		zCoord.setFormat(numberFormat);
-		zCoord.setColumns(6);
-		zCoord.setValue(0.00);
-		zCoord.setSize(dim);
-		zCoord.setPreferredSize(dim);
-		zCoord.setMinimumSize(dim);
-		zCoord.setMaximumSize(dim);
-
-		zCoord.setHorizontalAlignment(JTextField.CENTER);
-		zCoord.removeListeners();
-		zCoord.addActionListener(this);
-
-		dim = new Dimension(55, 28);
-		lblZcoord.setSize(dim);
-		lblZcoord.setPreferredSize(dim);
-		lblZcoord.setMinimumSize(dim);
-		lblZcoord.setMaximumSize(dim);
-		elevToolBar.add(lblZcoord);
-		elevToolBar.add(zCoord);
-
-		return elevToolBar;
 	}
 
 	/** {@inheritDoc} */
@@ -1267,7 +1231,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		modifyToolBar.add(btnCopyObj);
 		setDimensionButtons(btnCopyObj);
 		btnCopyObj.removeListeners();
-		//btnCopyObj.setCommand(cmdCopyObj);
+		btnCopyObj.setCommand(cmdCopyObj);
 		btnCopyObj.addActionListener(this);
 
 		modifyToolBar.add(btnParalela);
@@ -1279,7 +1243,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		modifyToolBar.add(btnMoveObj);
 		setDimensionButtons(btnMoveObj);
 		btnMoveObj.removeListeners();
-	//	btnMoveObj.setCommand(cmdMoveObj);
+		btnMoveObj.setCommand(cmdMoveObj);
 		btnMoveObj.addActionListener(this);
 		
 		modifyToolBar.add(btnMoveV);
@@ -1895,12 +1859,4 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		InternalInterfaceCrossSection.showFacesM = showFacesM;
 	}
 	
-	/** 
-	 * Return the current Z coord.
-	 * @return zCoord
-	 */
-	public double getZCoord() {
-		return zCoord.getValue();
-	}
-
 } // end of this class

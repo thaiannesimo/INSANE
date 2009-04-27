@@ -1,0 +1,238 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.drawingAreaJOGL.view.dialog;
+
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+
+/**
+ * A dialog to set the z coordinate of the drawings.
+ * @author Debora Coelho Cordeiro
+ * @since 27 April 2009
+ */
+public class LockZDialog extends JDialog implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+	
+	// fields
+	
+	private DecimalField fieldForZ;
+	
+	// labels
+	
+	private JLabel labelZ;
+	
+	// buttons
+	private JButton pickPointButton;
+	private JButton usePickPointButton;
+	private JButton applyButton;
+	private JButton closeButton;
+	
+	// panel
+	private JPanel panel;
+
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private ResourceBundle bundle;
+	private double z = 0.0;
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the parent
+	 * @param modal the modal
+	 */
+	public LockZDialog(InternalInterface parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		initComponents();
+	}
+
+	/**
+	 * Initializes the components of the dialog.
+	 * 
+	 */
+	public void initComponents() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+
+		Dimension dim = new Dimension(170, 280);
+		this.setSize(dim);
+		this.setPreferredSize(dim);
+		this.setMaximumSize(dim);
+		this.setMinimumSize(dim);
+
+		this.setResizable(false);
+		this.setTitle(bundle.getString("dlgLockZTitle"));
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+		getContentPane().setLayout(null);
+
+		// panel
+		panel = new JPanel();
+		panel.setLayout(null);
+		panel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBounds(5, 5, 148, 240);
+		getContentPane().add(panel);
+		
+		// labels
+		
+		// Z
+		labelZ = new JLabel();
+		labelZ.setText("Z = ");
+		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelZ);
+		labelZ.setBounds(35, 78, 30, 25);
+
+		// fields
+		
+		// Z
+		fieldForZ = new DecimalField();
+		fieldForZ.setText("0.0");
+		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(fieldForZ);
+		fieldForZ.setBounds(65, 78, 50, 25);
+
+		// add vertex button
+		pickPointButton = new JButton();
+
+		//pickPointButton.setText(bundle.getString("dlgDMAddV"));
+		pickPointButton.setText("Pick Reference");
+		pickPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(pickPointButton);
+		pickPointButton.setBounds(25, 115, 100, 25);
+		pickPointButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				controller.deSelectAll();
+				Command commandSelection = new SelectMouseCommandJOGL(intFrame);
+				
+				commandSelection.execute();
+								
+			}
+		});
+		
+		// apply button
+		usePickPointButton = new JButton();
+		usePickPointButton.setText("Use Picked Reference");
+		usePickPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(usePickPointButton);
+		usePickPointButton.setBounds(25, 205, 100, 25);
+		usePickPointButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+			
+				if (controller.getSelectedEdgesList().size() == 1) {
+					z = controller.getSelectedEdgesList().get(controller.getSelectedEdgesList().size() - 1).getVEnd().getCoords().getZ();
+				} else {
+					if (controller.getSelectedFacesList().size() == 1) {
+					z = controller.getSelectedFacesList().get(controller.getSelectedFacesList().size() - 1).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ();
+					} else {
+						if (controller.getSelectedVerticesList().size() == 1) {
+							z = controller.getSelectedVerticesList().get(controller.getSelectedVerticesList().size() - 1).getCoords().getZ();
+						} else {
+							z = da.getWorldPoint().getZ();
+						}
+					}
+				}
+				fieldForZ.setText("" + z);
+				fieldForZ.repaint();
+				controller.deSelectAll();		
+			
+			}
+		});	
+		
+		
+		// apply button
+		applyButton = new JButton();
+		//applyButton.setText(bundle.getString("dlgClose"));
+		applyButton.setText("Apply");
+		applyButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(applyButton);
+		applyButton.setBounds(25, 205, 100, 25);
+		applyButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				z = fieldForZ.getValue();
+				((IViewJOGL) controller.getView()).getViewStateJOGL().setZ(z);			
+			}
+		});	
+				
+		// cancel button
+		closeButton = new JButton();
+		closeButton.setText(bundle.getString("dlgClose"));
+		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(closeButton);
+		closeButton.setBounds(25, 205, 100, 25);
+		closeButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close();
+			}
+		});
+
+	} // end of initComponents
+
+	/**
+	 * The method disposes this dialog.
+	 */
+	private void close() {
+		this.dispose();
+	}
+
+	/** {@inheritDoc} */
+	public void actionPerformed(ActionEvent e) { }
+	
+	
+	
+
+} // end

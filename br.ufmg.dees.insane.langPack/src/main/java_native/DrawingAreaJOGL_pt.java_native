@@ -294,7 +294,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgVITitle", "Info Vértices"},
 		{"dlgVIGetCoords", "obter coord."},
 		{"dlgVIGetVID", "obter ID do vért."},
-
+		
+		// Lock Z Dialog
+		{"dlgLockZTitle", "Fixar Z"},
 		
 		// Mouse Commands
 
