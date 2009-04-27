@@ -72,6 +72,19 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgNull", "nulo"},
 		{"dlgSelect", "Selec."},
 
+		// Color Settings Dialog
+		{"dlgCSTitle", "Configurações de Cor"},
+		{"dlgCSElements", "Elementos"},
+		{"dlgCSVertices", "Vértices"},
+		{"dlgCSCtrl", "Pts. de controle"},
+		{"dlgCSEdges", "Arestas"},
+		{"dlgCSFID", "ID de faces"},
+		{"dlgCSDA", "Área de desenho"},
+		{"dlgCSGrid", "Grade"},
+		{"dlgCSSelV", "Vértices selecionados"},
+		{"dlgCSSelE", "Arestas selecionadas"},
+		{"dlgCSSelF", "Faces selecionadas"},
+
 		// Configure Elements Dialog
 		{"dlgCETitle", "Configurar Elementos"},
 		{"dlgCEPanelVertices", "Vértices"},
@@ -294,9 +307,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgVITitle", "Info Vértices"},
 		{"dlgVIGetCoords", "obter coord."},
 		{"dlgVIGetVID", "obter ID do vért."},
-		
-		// Lock Z Dialog
-		{"dlgLockZTitle", "Fixar Z"},
+
 		
 		// Mouse Commands
 

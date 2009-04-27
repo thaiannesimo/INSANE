@@ -53,8 +53,6 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.LimitsSettingsCommand;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
@@ -62,7 +60,11 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.BreakEdgeAtIntersectionCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.BreakEdgeRelativeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.BreakEdgeUsingVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
@@ -79,6 +81,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
@@ -101,6 +104,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectLineCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
@@ -171,7 +175,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdHideSelected			= new HideSelectionCommand(this);
 	private Command				cmdShowAll				= new ShowAllCommand(this);
 	private Command				setScaleMouseCmd;		//= new SetScaleMouseCommand(this);
-	private Command				setRotationMouseCmd		= new SetRotationMouseCommand(this);
+	private Command				setRotationMouseCmd		= new SetRotationMouseCommandJOGL(this);
 	private Command				setSpinMouseCmd;		//= new SetSpinMouseCommandJOGL(this);
 
 	// Modify Commands
@@ -186,9 +190,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdOffset				= new OffsetObjectCommand(this);
 	private Command				cmdMoveEdge				= new MoveEdgeCommand(this);
 	private Command				cmdMoveVertex			= new MoveVertexCommand(this);
-	private Command				cmdBreakAt;				//= new BreakAtCommand(this);
-	private Command				cmdBreakRelative;		//= new BreakRelativeCommand(this);
-	private Command				cmdBreakAtLineInters;	//= new BreakAtLinesIntersectionCommand(this);
+	private Command				cmdBreakAt				= new BreakEdgeUsingVertexCommand(this);
+	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
+	private Command				cmdBreakAtLineInters	= new BreakEdgeAtIntersectionCommand(this);
 	private Command				cmdJoinFrames;			//= new JoinFramesCommand(this);
 	private Command				cmdDivideFrames			= new DivideEdgesCommand(this);
 	private Command				cmdMakeHole				= new MakePolygonalHoleCommand(this);
@@ -214,7 +218,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdLimitsSettings		= new LimitsSettingsCommand(this);
 	private Command				cmdGridSettings;		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
-	//private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
+	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
 
 	// Select Commands
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
@@ -321,10 +325,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JMenu		menuSelect				= new JMenu();
 	private static CmdMenu		itemSelect				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdMenu		itemSelectByLine		= new CmdMenu();
-	private static CmdMenu		itemSelectByWindow		= new CmdMenu();
-	private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
-	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdMenu		itemSelectByWindow		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+	private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
+	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
 	private static CmdMenu		itemSelectAll			= new CmdMenu();
 	private static CmdMenu		itemDeSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
@@ -878,19 +882,16 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemBreakAt.removeListeners();
 			itemBreakAt.setCommand(cmdBreakAt);
 			itemBreakAt.addActionListener(this);
-			itemBreakAt.setEnabled(false);
 
 			menuBreak.add(itemBreakRelative);
 			itemBreakRelative.removeListeners();
 			itemBreakRelative.setCommand(cmdBreakRelative);
 			itemBreakRelative.addActionListener(this);
-			itemBreakRelative.setEnabled(false);
 
 			menuBreak.add(itemBreakAtLineInters);
 			itemBreakAtLineInters.removeListeners();
 			itemBreakAtLineInters.setCommand(cmdBreakAtLineInters);
 			itemBreakAtLineInters.addActionListener(this);
-			itemBreakAtLineInters.setEnabled(false);
 
 			return menuBreak;
 		}
@@ -1056,7 +1057,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 			menuSettings.add(itemColors);
 			itemColors.removeListeners();
-		//	itemColors.setCommand(cmdColorsSettings);
+			itemColors.setCommand(cmdColorsSettings);
 			itemColors.addActionListener(this);
 
 			menuSettings.addSeparator();
@@ -1523,7 +1524,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			settingsToolBar.add(btnColors);
 			setDimensionButtons(btnColors);
 			btnColors.removeListeners();
-		//	btnColors.setCommand(cmdColorsSettings);
+			btnColors.setCommand(cmdColorsSettings);
 			btnColors.addActionListener(this);
 
 			return settingsToolBar;
@@ -1984,7 +1985,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			btnBreakRelative.removeListeners();
 			btnBreakRelative.setCommand(this.cmdBreakRelative);
 			btnBreakRelative.addActionListener(this);
-			btnBreakRelative.setEnabled(false);
 
 			modifyToolBar.add(btnRegion);
 			setDimensionButtons(btnRegion);
