@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * This class is a implementation of the interface Command.
- * @author Samuel Penna, Roque Pitangueira
+ * This class is a implementation of the interface Command. This command set the first limits initialized as the current one.
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ZoomAllCommand implements Command {

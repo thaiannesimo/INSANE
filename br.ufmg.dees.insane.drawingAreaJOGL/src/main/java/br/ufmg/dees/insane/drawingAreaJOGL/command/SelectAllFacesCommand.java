@@ -41,6 +41,7 @@ public class SelectAllFacesCommand implements Command {
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
 	private static final String FACES_COMPOSER = "FACES_COMPOSER";
+	private int clicks = 0;
 
 // ****************************************************************************
 
@@ -60,11 +61,15 @@ public class SelectAllFacesCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		controller.deSelectAll();
-		da.repaint();
+		clicks++;
+		if (clicks % 2 != 0) {
+			controller.getComposer(FACES_COMPOSER).selectAll();
+			da.repaint();			
+		} else {
+			controller.getComposer(FACES_COMPOSER).deSelectAll();
+			da.repaint();
+		}
 		
-		controller.getComposer(FACES_COMPOSER).selectAll();
-		da.repaint();
 	}
 
 // ****************************************************************************

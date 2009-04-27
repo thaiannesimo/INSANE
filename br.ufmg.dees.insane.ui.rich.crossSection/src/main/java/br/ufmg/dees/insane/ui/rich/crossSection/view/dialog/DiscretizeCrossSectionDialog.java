@@ -46,6 +46,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -212,6 +213,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				for (int g = 0; g < crossSection.getDataStructure().getFacesList().size(); g++) {
 					
 					Face f = crossSection.getDataStructure().getFacesList().get(g);
+					double z = crossSection.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ();
 					
 					HashMap<Integer, ArrayList<IPoint3d>> map = crossSection.getPointsFromLoop(f);
 					
@@ -238,7 +240,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 							for (int j = 0; j < divY; j++) {
 
 								MaterialPoint matPointP = new MaterialPoint();
-								IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, 0.0);
+								IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, z);
 								matPointP.setPoint(p);
 								matPointP.setVolume(dx, dy, dz);
 								
@@ -263,13 +265,13 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 									materialPointList.add(matPointP);
 									matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
-								
+									
 									// 1 face for each material point
 																
-									IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, 0.0);
-									IPoint3d p2 = new IPoint3d(minX + (i + 1) * dx, minY + j * dy, 0.0);
-									IPoint3d p3 = new IPoint3d(minX + i * dx, minY + j * dy, 0.0);
-									IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, 0.0);
+									IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, z);
+									IPoint3d p2 = new IPoint3d(minX + (i + 1) * dx, minY + j * dy, z);
+									IPoint3d p3 = new IPoint3d(minX + i * dx, minY + j * dy, z);
+									IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, z);
 								
 									EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
 									mv.addVertex(p1);
@@ -303,7 +305,8 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				discreteIntFrame.setModel(dCS);
 				//Setting the HashMap... 
 				((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IViewJOGL) discreteIntFrame.getView()).getControllerJOGL()).getDiscretizationComposer().getVisualizable()).setColorBodyList(((FaceVisualizable) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable()).getColorBodyList());
-				
+				//Setting the line color...
+				((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IViewJOGL) discreteIntFrame.getView()).getControllerJOGL()).getDiscretizationComposer().getVisualizable()).setColorLine(((EdgeVisualizable) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().getVisualizable()).getColor());
 				
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 				((IViewJOGL) discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();

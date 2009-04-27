@@ -30,23 +30,29 @@ import java.awt.Cursor;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
  * Command which prepares the Interface to receive data to add lines, it works for OpenGl.
  * @author Ferreira Reginaldo &, Fonseca, Flavio & Pitangueira, Roque & Penna,
  *         Samuel, Cordeiro & Debora
  * @since December 2008
- * @version 01/12/08
+ * @version 27/04/09
  */
 public class SelectMouseCommandJOGL implements Command {
 	
 	private InternalInterface intFrame;
+	private IViewJOGL 			view;
+	private ViewStateJOGL		viewState;
+
 		
 	/** This constructor receives a desktop.
 	  * @param parent The parent InternalInterface
 	 */
 	public SelectMouseCommandJOGL(InternalInterface parent) {
 		this.intFrame = parent;
+		this.view = (IViewJOGL) intFrame.getView();
+		this.viewState = (ViewStateJOGL) view.getViewStateJOGL();
 	}
 	
 	/**
@@ -54,7 +60,11 @@ public class SelectMouseCommandJOGL implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-	
+
+		viewState.getVertexVisualizable().setSelectable(true);
+		viewState.getEdgeVisualizable().setSelectable(true);
+		viewState.getFaceVisualizable().setSelectable(true);
+		
 		try {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		} catch (IndexOutOfBoundsException obe) {

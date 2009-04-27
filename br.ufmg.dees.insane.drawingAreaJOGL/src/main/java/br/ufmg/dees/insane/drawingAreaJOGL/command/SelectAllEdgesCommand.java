@@ -41,7 +41,7 @@ public class SelectAllEdgesCommand implements Command {
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
 	private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
-
+	private int clicks = 0;
 // ****************************************************************************
 
 	/**
@@ -60,11 +60,16 @@ public class SelectAllEdgesCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		controller.deSelectAll();
-		da.repaint();
 		
-		controller.getComposer(EDGES_COMPOSER).selectAll();
-		da.repaint();
+		clicks++;
+		if (clicks % 2 != 0) {
+			controller.getComposer(EDGES_COMPOSER).selectAll();
+			da.repaint();			
+		} else {
+			controller.getComposer(EDGES_COMPOSER).deSelectAll();
+			da.repaint();
+		}
+		
 	}
 
 // ****************************************************************************

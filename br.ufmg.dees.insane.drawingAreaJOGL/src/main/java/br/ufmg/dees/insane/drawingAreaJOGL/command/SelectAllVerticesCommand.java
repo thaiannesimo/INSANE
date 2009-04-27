@@ -41,7 +41,7 @@ public class SelectAllVerticesCommand implements Command {
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
 	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
-
+	private int clicks = 0;
 // ****************************************************************************
 
 	/**
@@ -60,11 +60,14 @@ public class SelectAllVerticesCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		controller.deSelectAll();
-		da.repaint();
-		
-		controller.getComposer(VERTEX_COMPOSER).selectAll();
-		da.repaint();
+		clicks++;
+		if (clicks % 2 != 0) {
+			controller.getComposer(VERTEX_COMPOSER).selectAll();
+			da.repaint();			
+		} else {
+			controller.getComposer(VERTEX_COMPOSER).deSelectAll();
+			da.repaint();
+		}
 	}
 
 // ****************************************************************************

@@ -755,7 +755,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	}
 
 	/**
-	 * Returns the half edges that will be form the face.
+	 * Returns the half edges that will form the face.
 	 * @param edgeList a list of face's edges.
 	 * @return heList
 	 */

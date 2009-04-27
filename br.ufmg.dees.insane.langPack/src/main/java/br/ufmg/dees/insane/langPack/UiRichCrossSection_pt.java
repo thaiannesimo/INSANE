@@ -50,6 +50,16 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		
 		//Interface Buttons
 
+		//Menu File
+		{"uiMenuFile", "Arquivo"},
+		{"uiItemNew", "Novo"},
+		{"uiItemOpen", "Abrir"},
+		{"uiItemSave", "Salvar"},
+		{"uiItemSave As", "Salvar Como"},
+		{"uiItemClose", "Fechar"},
+		{"uiItemExit", "Sair"},	
+		
+
 		//Menus
 		//Menu Draw
 		{"menuDraw", "Desenhar"},

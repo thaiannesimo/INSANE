@@ -48,7 +48,16 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"INSANECrossSectionTitle", "INSANE Cross Section "},
 		{"INSANEDiscreteCrossSectionTitle", "INSANE Discrete Cross Section "},
 		//Interface Buttons
-					
+		
+		//Menu File
+		{"uiMenuFile", "File"},
+		{"uiItemNew", "New"},
+		{"uiItemOpen", "Open"},
+		{"uiItemSave", "Save"},
+		{"uiItemSave As", "Save As"},
+		{"uiItemClose", "Close"},
+		{"uiItemExit", "Exit"},
+		
 		//Menus
 		//Menu Draw
 		{"menuDraw", "Draw"},
@@ -179,7 +188,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		//Select Tool Bar
 		{"selectToolBarName", "Select"},
 		{"toolTipSelect", "Select"},
-		{"toolTipSelectVertex", "Select onlyvertices"},
+		{"toolTipSelectVertex", "Select only vertices"},
 		{"toolTipSelectEdge", "Select only edges"},
 		{"toolTipSelectFace", "Select only faces"},
 		{"toolTipAllVerticesSelect","Select all Vertices"},

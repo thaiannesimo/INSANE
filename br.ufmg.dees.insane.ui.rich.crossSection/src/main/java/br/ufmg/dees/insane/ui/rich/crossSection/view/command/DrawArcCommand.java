@@ -90,9 +90,6 @@ public class DrawArcCommand implements Command {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
-			
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setAlreadyHasCS(false);
-			
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().setDataStructure(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure());
 	}
 	

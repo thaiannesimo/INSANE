@@ -76,9 +76,6 @@ public class SetSelectVertexCommand implements Command {
 		viewState.getEdgeVisualizable().setSelectable(false);
 		viewState.getFaceVisualizable().setSelectable(false);
 		
-		//intFrame.getBtnSelectVertex().setBackground(new Color(204, 255, 204));
-		//intFrame.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
-		//intFrame.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);
 	}
 
 // ****************************************************************************

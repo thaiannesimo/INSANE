@@ -31,6 +31,7 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -39,7 +40,9 @@ import java.util.ResourceBundle;
 import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
+import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
@@ -50,6 +53,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
@@ -205,8 +209,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu itemMakeHole = new CmdMenu();
 	private static CmdMenu itemMakeHoleRec = new CmdMenu();
 	private static CmdMenu itemMakeHoleCir = new CmdMenu();
-	//private static CmdMenu itemRemoveHole = new CmdMenu();
-		
+			
 	// Menu Selection
 	private static JMenu menuSelect = new JMenu("Select");
     private static CmdMenu selectWindowButtonM = new CmdMenu("SW");
@@ -230,7 +233,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	
 	// Select ToolBar
 	private static JToolBar selectToolBar = new JToolBar();
-    private static CmdButton selectWindowButton = new CmdButton("SW");
+    private static CmdButton selectWindowButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
 	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdButton vertexSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdButton edgeSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
@@ -278,10 +281,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	// file tool Bar
 	private static JToolBar fileToolBar = new JToolBar();
 
-	private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
-	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
-	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
+//	private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
+//	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+//	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
+//	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
 	
 	// north tool bar
 	private static JToolBar northtoolBar = new JToolBar();
@@ -294,6 +297,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton btnGeneralSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
+	
+	// ToolBar Elevation
+	private static DecimalField	zCoord = new DecimalField();
+	private static JToolBar	elevToolBar	= new JToolBar();
+	private static JLabel lblZcoord	= new JLabel();
 	
 	// draw tool bar
 	private static JToolBar drawToolBar = new JToolBar();
@@ -862,39 +870,39 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		
-		// Setting file tool bar
-		fileToolBar.removeAll();
-		fileToolBar.setFloatable(true);
-
-		fileToolBar.add(open);
-		setDimensionButtons(open);
-		//open.setCommand(openCmd);
-		open.removeListeners();
-		open.addActionListener(this);
-		open.setEnabled(false);
-
-		fileToolBar.add(save);
-		setDimensionButtons(save);
-		//save.setCommand(saveFileCmd);
-		save.removeListeners();
-		save.addActionListener(this);
-		save.setEnabled(false);
-		
-		fileToolBar.add(saveAs);
-		setDimensionButtons(saveAs);
-		//saveAs.setCommand(saveFileAsCmd);
-		saveAs.removeListeners();
-		saveAs.addActionListener(this);
-		saveAs.setEnabled(false);
-		
-		fileToolBar.addSeparator();
-
-		fileToolBar.add(modelSelectionButton);
-		setDimensionButtons(modelSelectionButton);
-		//modelSelectionButton.setCommand(modelSelectionCmd);
-		modelSelectionButton.removeListeners();
-		modelSelectionButton.addActionListener(this);
-		modelSelectionButton.setEnabled(false);
+//		// Setting file tool bar
+//		fileToolBar.removeAll();
+//		fileToolBar.setFloatable(true);
+//
+//		fileToolBar.add(open);
+//		setDimensionButtons(open);
+//		//open.setCommand(openCmd);
+//		open.removeListeners();
+//		open.addActionListener(this);
+//		open.setEnabled(false);
+//
+//		fileToolBar.add(save);
+//		setDimensionButtons(save);
+//		//save.setCommand(saveFileCmd);
+//		save.removeListeners();
+//		save.addActionListener(this);
+//		save.setEnabled(false);
+//		
+//		fileToolBar.add(saveAs);
+//		setDimensionButtons(saveAs);
+//		//saveAs.setCommand(saveFileAsCmd);
+//		saveAs.removeListeners();
+//		saveAs.addActionListener(this);
+//		saveAs.setEnabled(false);
+//		
+//		fileToolBar.addSeparator();
+//
+//		fileToolBar.add(modelSelectionButton);
+//		setDimensionButtons(modelSelectionButton);
+//		//modelSelectionButton.setCommand(modelSelectionCmd);
+//		modelSelectionButton.removeListeners();
+//		modelSelectionButton.addActionListener(this);
+//		modelSelectionButton.setEnabled(false);
 				
 		settingsToolBar.removeAll();
 		settingsToolBar.setFloatable(true);
@@ -934,6 +942,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		chooseFacesMaterialCommand.setCommand(addCmdCM);
 		chooseFacesMaterialCommand.removeListeners();
 		chooseFacesMaterialCommand.addActionListener(this);
+		
+		
+		
+		
 		
 		drawToolBar.removeAll();
 		drawToolBar.setFloatable(true);
@@ -1124,10 +1136,47 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
 		tbs.add(settingsToolBar);
+		tbs.add(getToolBarZPlane());
 		tbs.add(drawToolBar);
 		tbs.add(mouseDrawToolBar);
 		tbs.add(modifyToolBar);
 		return tbs;
+	}
+
+	
+	/** 
+	 * Makes the ToolBar Elev. 
+	 * @return elevToolBar
+	 */
+	private JToolBar getToolBarZPlane() {
+		elevToolBar.removeAll();
+		elevToolBar.setFloatable(true);
+
+		NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(2);
+		numberFormat.setMinimumFractionDigits(2);
+		Dimension dim = new Dimension(50, 28);
+		zCoord.setFormat(numberFormat);
+		zCoord.setColumns(6);
+		zCoord.setValue(0.00);
+		zCoord.setSize(dim);
+		zCoord.setPreferredSize(dim);
+		zCoord.setMinimumSize(dim);
+		zCoord.setMaximumSize(dim);
+
+		zCoord.setHorizontalAlignment(JTextField.CENTER);
+		zCoord.removeListeners();
+		zCoord.addActionListener(this);
+
+		dim = new Dimension(55, 28);
+		lblZcoord.setSize(dim);
+		lblZcoord.setPreferredSize(dim);
+		lblZcoord.setMinimumSize(dim);
+		lblZcoord.setMaximumSize(dim);
+		elevToolBar.add(lblZcoord);
+		elevToolBar.add(zCoord);
+
+		return elevToolBar;
 	}
 
 	/** {@inheritDoc} */
@@ -1438,7 +1487,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			this.currentLocale = currrentLoc;
 			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", currentLocale);
 			this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
-			
+		
 			//menu draw
 			menuDraw.setText(bundle.getString("menuDraw"));
 			drawRectangleM.setText(bundle.getString("textDrawRectangleM"));
@@ -1456,6 +1505,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			btnCubicCurveM.setText(bundle.getString("textBtnCubicCurveM"));
 			btnArcM.setText(bundle.getString("textBtnArcM"));
 			btnMakeCrossSectionM.setText(bundle.getString("textBtnMakeCrossSectionM"));
+			itemMakeHole.setText(bundle.getString("makeHole"));
+			itemMakeHoleCir.setText(bundle.getString("makeCircularHole"));
+			itemMakeHoleRec.setText(bundle.getString("makeRectangularHole"));
 			
 			//MenuCrossSection
 			menuCrossSection.setText(bundle.getString("menuCrossSection"));
@@ -1551,6 +1603,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			btnCubicCurve.setToolTipText(bundle.getString("toolTipBtnCubicCurve"));
 			btnArc.setToolTipText(bundle.getString("toolTipBtnArc"));
 			btnMakeCrossSection.setToolTipText(bundle.getString("toolTipBtnMakeCrossSection"));
+			btnMakePolygonalHole.setToolTipText(bundle.getString("makeHole"));
+			btnMakeCircularHole.setToolTipText(bundle.getString("makeCircularHole"));
+			btnMakeRecHole.setToolTipText(bundle.getString("makeRectangularHole"));
 			
 			// show/hide tool bar
 			showToolBar.setName(bundle.getString("showToolBarName"));
@@ -1838,6 +1893,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	 */
 	public static void setShowFacesM(CmdCheckBoxMenu showFacesM) {
 		InternalInterfaceCrossSection.showFacesM = showFacesM;
+	}
+	
+	/** 
+	 * Return the current Z coord.
+	 * @return zCoord
+	 */
+	public double getZCoord() {
+		return zCoord.getValue();
 	}
 
 } // end of this class

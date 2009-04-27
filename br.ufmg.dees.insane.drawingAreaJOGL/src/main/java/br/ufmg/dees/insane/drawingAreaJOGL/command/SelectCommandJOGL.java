@@ -50,10 +50,7 @@ public class SelectCommandJOGL implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-//		Point p = new Point(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCX(),
-//				            ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPCY());
-//		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
-		
+	
 		IPoint3d p = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
 		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
 		

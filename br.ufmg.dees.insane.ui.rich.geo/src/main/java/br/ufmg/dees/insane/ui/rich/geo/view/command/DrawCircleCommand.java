@@ -73,7 +73,9 @@ public class DrawCircleCommand implements Command {
 //  ****************************************************************************
 	
     /** Impossible to undo - not implemented. */
-    public void undo() {}
+    public void undo() {
+    	
+    }
     
 //  ****************************************************************************
 	

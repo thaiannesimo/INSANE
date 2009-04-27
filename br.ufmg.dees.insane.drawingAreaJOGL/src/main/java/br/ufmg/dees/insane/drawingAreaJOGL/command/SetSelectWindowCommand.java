@@ -102,19 +102,26 @@ public class SetSelectWindowCommand implements Command {
 			for (int k = 0; k < ds.getVerticesList().size(); k++) {
 				IPoint3d p = ds.getVerticesList().get(k).getCoords();
 				if (poly.contains(p.getX(), p.getY())) {
-					((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+					if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
+						((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+					}
+					
 					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
 						for (int j = 0; j < eList.size(); j++) {
-							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
+							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().contains(eList.get(j))) {
+								((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
+							}
+							
 							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
 							for (int i = 0; i < fList.size(); i++) {
-								((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+								if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
+									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+								}
 							}
 						}
 										
 				}
 			}
-		
 			
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			
@@ -122,7 +129,7 @@ public class SetSelectWindowCommand implements Command {
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
 
-			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(null);
 			
 		}
