@@ -1,0 +1,447 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.drawingAreaJOGL.view.dialog;
+
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Insets;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * A dialog to move objects. <br>
+ * @author Vilela, Carlos Henrique Belem
+ * @since 24 abr 2009
+ */
+public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+	
+	// fields
+	private JTextField fieldLenght;
+	private JTextField fieldStart;
+	private JTextField fieldEnd;
+	private JTextField fieldDistance;
+	
+	// labels
+	private JLabel labelLenght;
+	private JLabel labelStart;
+	private JLabel labelEnd;
+	private JLabel labelReference;
+	private JLabel labelDistance;
+	
+	// buttons
+	private JButton buttonOk;
+	private JButton buttonCancel;
+	
+	// radio buttons
+	private JRadioButton radioStart;
+	private JRadioButton radioEnd;
+	
+	// check box
+	private JCheckBox checkHalf;
+	
+	// panels
+	private JPanel panelInfo;
+	private JPanel panelFeatures;
+
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+//	private GeoJOGLViewState state;
+	private ResourceBundle bundle;
+	private HalfEdgeDataStructure dataStructure;
+
+	private Edge edge;
+	private Vertex vS;
+	private Vertex vE;
+	private double lenght;
+
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the parent
+	 * @param modal the modal
+	 */
+	public BreakEdgeRelativeDialog(InternalInterface parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.dataStructure = controller.getDataStructure();
+		this.edge = controller.getSelectedEdgesList().get(0);
+		this.vS = edge.getVStart();
+		this.vE = edge.getVEnd();
+		initComponents();
+	}
+
+	/**
+	 * Initializes the components of the dialog.
+	 * 
+	 */
+	public void initComponents() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+
+		Dimension dim = new Dimension(222, 260);
+		this.setSize(dim);
+		this.setPreferredSize(dim);
+		this.setMaximumSize(dim);
+		this.setMinimumSize(dim);
+
+		this.setResizable(false);
+		this.setTitle(bundle.getString("dlgBERTitle"));
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+		getContentPane().setLayout(null);
+
+		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		double distX = Double.parseDouble(numberFormat.format(Math.sqrt((vS.getCoords().getX() - vE.getCoords().getX()) * (vS.getCoords().getX() - vE.getCoords().getX()))));
+		double distY = Double.parseDouble(numberFormat.format(Math.sqrt((vS.getCoords().getY() - vE.getCoords().getY()) * (vS.getCoords().getY() - vE.getCoords().getY()))));
+		double distZ = Double.parseDouble(numberFormat.format(Math.sqrt((vS.getCoords().getZ() - vE.getCoords().getZ()) * (vS.getCoords().getZ() - vE.getCoords().getZ()))));
+		lenght = Double.parseDouble(numberFormat.format(Math.sqrt(distX * distX + distY * distY + distZ * distZ)));
+		
+		// panel information
+		panelInfo = new JPanel();
+		panelInfo.setLayout(null);
+		panelInfo.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgBERPanelInfo"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelInfo.setBounds(5, 5, 203, 105);
+		getContentPane().add(panelInfo);
+		
+		// label lenght
+		labelLenght = new JLabel();
+		labelLenght.setText(bundle.getString("dlgBERLenght"));
+		labelLenght.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInfo.add(labelLenght);
+		labelLenght.setBounds(10, 15, 60, 25);
+		
+		// field lenght
+		fieldLenght = new JTextField();
+		numberFormat.setMaximumFractionDigits(10);
+		fieldLenght.setText(numberFormat.format(lenght) + "");
+		fieldLenght.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInfo.add(fieldLenght);
+		fieldLenght.setBounds(65, 15, 130, 20);
+		fieldLenght.setEditable(false);
+		
+		// label start
+		labelStart = new JLabel();
+		labelStart.setText(bundle.getString("dlgStart"));
+		labelStart.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInfo.add(labelStart);
+		labelStart.setBounds(10, 45, 60, 25);
+		
+		// field start
+		fieldStart = new JTextField();
+		numberFormat.setMaximumFractionDigits(2);
+		fieldStart.setText("v1 ( " + numberFormat.format(vS.getCoords().getX()) + " , "
+				+ numberFormat.format(vS.getCoords().getY()) + " , " + numberFormat.format(vS.getCoords().getZ()) + " )");
+		fieldStart.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInfo.add(fieldStart);
+		fieldStart.setBounds(65, 45, 130, 20);
+		fieldStart.setEditable(false);
+		
+		// label end
+		labelEnd = new JLabel();
+		labelEnd.setText(bundle.getString("dlgEnd"));
+		labelEnd.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInfo.add(labelEnd);
+		labelEnd.setBounds(10, 75, 60, 25);
+		
+		// field end
+		fieldEnd = new JTextField();
+		numberFormat.setMaximumFractionDigits(2);
+		fieldEnd.setText("v2 ( " + numberFormat.format(vE.getCoords().getX()) + " , "
+				+ numberFormat.format(vE.getCoords().getY()) + " , " + numberFormat.format(vE.getCoords().getZ()) + " )");
+		fieldEnd.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelInfo.add(fieldEnd);
+		fieldEnd.setBounds(65, 75, 130, 20);
+		fieldEnd.setEditable(false);
+		
+		// panel features
+		panelFeatures = new JPanel();
+		panelFeatures.setLayout(null);
+		panelFeatures.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgBERPanelFeat"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelFeatures.setBounds(5, 110, 203, 80);
+		getContentPane().add(panelFeatures);
+		
+		// label reference
+		labelReference = new JLabel();
+		labelReference.setText(bundle.getString("dlgBERRefV"));
+		labelReference.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelFeatures.add(labelReference);
+		labelReference.setBounds(10, 15, 120, 25);
+		
+		// radio button start vertex
+		radioStart = new JRadioButton();
+		radioStart.setText(bundle.getString("dlgBERStart"));
+		radioStart.setFont(new Font("Arial", Font.PLAIN, 11));
+		radioStart.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		radioStart.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (radioStart.isSelected()) {
+					radioEnd.setSelected(false);
+				} else {
+					radioEnd.setSelected(true);
+				}
+			}
+		});
+		radioStart.setMargin(new Insets(0, 0, 0, 0));
+		panelFeatures.add(radioStart);
+		radioStart.setBounds(105, 15, 45, 25);
+		radioStart.setSelected(true);
+		
+		// radio button end vertex
+		radioEnd = new JRadioButton();
+		radioEnd.setText(bundle.getString("dlgBEREnd"));
+		radioEnd.setFont(new Font("Arial", Font.PLAIN, 11));
+		radioEnd.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		radioEnd.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (radioEnd.isSelected()) {
+					radioStart.setSelected(false);
+				} else {
+					radioStart.setSelected(true);
+				}
+			}
+		});
+		radioEnd.setMargin(new Insets(0, 0, 0, 0));
+		panelFeatures.add(radioEnd);
+		radioEnd.setBounds(155, 15, 45, 25);
+		
+		// label distance
+		labelDistance = new JLabel();
+		labelDistance.setText(bundle.getString("dlgBERDist"));
+		labelDistance.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelFeatures.add(labelDistance);
+		labelDistance.setBounds(10, 45, 55, 25);
+		
+		// field distance
+		fieldDistance = new JTextField();
+		fieldDistance.setText("1.0");
+		fieldDistance.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelFeatures.add(fieldDistance);
+		fieldDistance.setBounds(65, 45, 65, 20);
+		
+		// check button half
+		checkHalf = new JCheckBox();
+		checkHalf.setText(bundle.getString("dlgBERHalf"));
+		checkHalf.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelFeatures.add(checkHalf);
+		checkHalf.setBounds(140, 45, 50, 25);
+		checkHalf.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (checkHalf.isSelected()) {
+					fieldDistance.setText((lenght / 2) + "");
+					fieldDistance.setEditable(false);
+				} else {
+					fieldDistance.setText("1.0");
+					fieldDistance.setEditable(true);
+				}
+			}
+		});
+		
+		// move button
+		buttonOk = new JButton();
+		buttonOk.setText("OK");
+		buttonOk.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(buttonOk);
+		buttonOk.setBounds(15, 200, 80, 25);
+		buttonOk.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				
+				// the distance informed by the user
+				double d = Double.parseDouble(fieldDistance.getText());
+				
+				// the angle between the edge and the xy plane
+				double phi = Math.asin((vE.getCoords().getZ() - vS.getCoords().getZ()) / lenght);
+				
+				// the angle between the projection of the edge on the xy plane and the x axis
+				double teta = Math.atan((vE.getCoords().getY() - vS.getCoords().getY()) / (vE.getCoords().getX() - vS.getCoords().getX()));
+				
+				// the distance (given by the user) decomposed
+				double deltaX = d * Math.cos(phi) * Math.cos(teta);
+				double deltaY = d * Math.cos(phi) * Math.sin(teta);
+				double deltaZ = d * Math.sin(phi);
+				
+				// creating the new point
+				double x = 0, y = 0, z = 0;
+				
+				if (radioStart.isSelected()) {
+					if (vS.getCoords().getX() > vE.getCoords().getX()) {
+						x = vS.getCoords().getX() - deltaX;
+					} else {
+						x = vS.getCoords().getX() + deltaX;
+					}
+					if (vS.getCoords().getY() > vE.getCoords().getY()) {
+						y = vS.getCoords().getY() - deltaY;
+					} else {
+						y = vS.getCoords().getY() + deltaY;
+					}
+					if (vS.getCoords().getZ() > vE.getCoords().getZ()) {
+						z = vS.getCoords().getZ() - deltaZ;
+					} else {
+						z = vS.getCoords().getZ() + deltaZ;
+					}
+				}
+				
+				if (radioEnd.isSelected()){
+					if (vE.getCoords().getX() > vS.getCoords().getX()) {
+						x = vE.getCoords().getX() - deltaX;
+					} else {
+						x = vE.getCoords().getX() + deltaX;
+					}
+					if (vE.getCoords().getY() > vS.getCoords().getY()) {
+						y = vE.getCoords().getY() - deltaY;
+					} else {
+						y = vE.getCoords().getY() + deltaY;
+					}
+					if (vE.getCoords().getZ() > vS.getCoords().getZ()) {
+						z = vE.getCoords().getZ() - deltaZ;
+					} else {
+						z = vE.getCoords().getZ() + deltaZ;
+					}
+				}
+				
+				IPoint3d p = new IPoint3d(x, y, z);
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(p);
+				Vertex v = dataStructure.getVertex(p);
+				
+				// removing the original edge
+				ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
+				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+				opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
+				
+				// making the two new edges
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(vS, v);
+				Edge e1 = dataStructure.getEdgesList().getLast();
+				opME.addEdge(v, vE);
+				Edge e2 = dataStructure.getEdgesList().getLast();
+				
+				// recreating the faces that use the broken edge (if they exist)
+				for (int j = 0; j < facesList.size(); j++) {
+					
+					// getting the original edges, without the divided edge
+					ArrayList<Edge> eList = new ArrayList<Edge>();
+					String id = facesList.get(j).getId();
+					for (int k = 0; k < facesList.get(j).getLoopList().size(); k++) {
+						for (int l = 0; l < facesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
+							Edge edgeOld = facesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
+							double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
+							double edgeID = Double.parseDouble(edge.getId().trim());
+							if (edgeOldID != edgeID) {
+								eList.add(edgeOld);
+							}
+						}
+					}
+
+					// adding the new edges
+					eList.add(e1);
+					eList.add(e2);
+					
+					// recreating the old face
+					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+					heList = dataStructure.getHalfEdgesToFace(eList);
+					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+					opMF.addFace(heList);
+					dataStructure.getFacesList().getLast().setIndex(id);
+					
+				} // end of "for j"
+				
+				da.repaint();
+				controller.deSelectAll();
+				close();
+			}
+		});
+
+		// cancel button
+		buttonCancel = new JButton();
+		buttonCancel.setText(bundle.getString("dlgCancel"));
+		buttonCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(buttonCancel);
+		buttonCancel.setBounds(115, 200, 80, 25);
+		buttonCancel.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close();
+			}
+		});
+
+	} // end of initComponents
+
+	/**
+	 * The method disposes this dialog.
+	 */
+	private void close() {
+		this.dispose();
+	}
+
+	/** {@inheritDoc} */
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+} // end

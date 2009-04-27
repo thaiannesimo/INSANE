@@ -62,19 +62,14 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class PreviewRectangleCommand implements Command {
     
     private InternalInterface	intFrame;
-    private DrawingAreaJOGL				da;
-    private IPoint3d					ini;
-    private IPoint3d					fin;
-    private Point						point;
-    IPoint3d[] array;
-//  ****************************************************************************
+    private DrawingAreaJOGL		da;
+    private IPoint3d			ini;
+    private IPoint3d			fin;
+    private Point				point;
+    private IPoint3d[] 			array;
 	
-    
-
 	/**
-     * Creates new PreviewRectangleCommand and gets the
-     * DrawingArea from parent.
-     *
+     * Creates new PreviewRectangleCommand and gets the DrawingArea from parent.
      * @param   parent The parent JInternalFrame
      */
     public PreviewRectangleCommand(InternalInterface parent) {
@@ -144,7 +139,23 @@ public class PreviewRectangleCommand implements Command {
     }
     
 //  ****************************************************************************
-	
+
+	/**
+	 * Return the array.
+	 * @return the array
+	 */
+	public IPoint3d[] getArray() {
+		return array;
+	}
+
+	/**
+	 * @param array the array to set
+	 */
+	public void setArray(IPoint3d[] array) {
+		this.array = array;
+	}
+    
+//  ****************************************************************************
     /**
      * Impossible to undo - not implemented.
      */
@@ -159,17 +170,5 @@ public class PreviewRectangleCommand implements Command {
     
 //  ****************************************************************************
 
-    /**
-	 * @return the array
-	 */
-	public IPoint3d[] getArray() {
-		return array;
-	}
 
-	/**
-	 * @param array the array to set
-	 */
-	public void setArray(IPoint3d[] array) {
-		this.array = array;
-	}
 }

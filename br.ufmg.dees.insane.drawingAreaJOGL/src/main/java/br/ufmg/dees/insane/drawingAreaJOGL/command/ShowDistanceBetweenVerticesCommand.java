@@ -54,13 +54,13 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public ShowDistanceBetweenVerticesCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getLocale());
 	}
 
 	/**
@@ -78,7 +78,7 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 		} else {
 			if ((!v && e && f) && (controller.getSelectedVerticesList().size() == 2)) {
 				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-				numberFormat.setMaximumFractionDigits(5);
+				numberFormat.setMaximumFractionDigits(3);
 				
 				IPoint3d p1 = controller.getSelectedVerticesList().get(0).getCoords();
 				IPoint3d p2 = controller.getSelectedVerticesList().get(1).getCoords();

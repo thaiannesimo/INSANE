@@ -103,23 +103,28 @@ public class SetSelectWindowCommand implements Command {
 				IPoint3d p = ds.getVerticesList().get(k).getCoords();
 				if (poly.contains(p.getX(), p.getY())) {
 					if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
-						((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+						if (((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().isSelectable()) {
+							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+						}
 					}
 					
 					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
 						for (int j = 0; j < eList.size(); j++) {
 							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().contains(eList.get(j))) {
-								((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
+								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().isSelectable()) {
+									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
+								}
 							}
 							
-							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
-							for (int i = 0; i < fList.size(); i++) {
-								if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
+					ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
+						for (int i = 0; i < fList.size(); i++) {
+							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
+								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
 									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
 								}
 							}
 						}
-										
+					}
 				}
 			}
 			

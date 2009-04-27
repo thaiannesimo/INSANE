@@ -72,6 +72,30 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgNull", "nulo"},
 		{"dlgSelect", "Selec."},
 
+		// Break Edge Relative Dialog
+		{"dlgBERTitle", "Quebrar Relativo"},
+		{"dlgBERPanelInfo", "Informa\u00e7\u00f5es"},
+		{"dlgBERLenght", "Comprim."},
+		{"dlgBERPanelFeat", "Caracter\u00edsticas"},
+		{"dlgBERRefV", "V. de refer\u00eancia:"},
+		{"dlgBERStart", "inicial"},
+		{"dlgBEREnd", "final"},
+		{"dlgBERDist", "Dist\u00e2ncia"},
+		{"dlgBERHalf", "Meio"},
+
+		// Color Settings Dialog
+		{"dlgCSTitle", "Configura\u00e7\u00f5es de Cor"},
+		{"dlgCSElements", "Elementos"},
+		{"dlgCSVertices", "V\u00e9rtices"},
+		{"dlgCSCtrl", "Pts. de controle"},
+		{"dlgCSEdges", "Arestas"},
+		{"dlgCSFID", "ID de faces"},
+		{"dlgCSDA", "\u00c1rea de desenho"},
+		{"dlgCSGrid", "Grade"},
+		{"dlgCSSelV", "V\u00e9rtices selecionados"},
+		{"dlgCSSelE", "Arestas selecionadas"},
+		{"dlgCSSelF", "Faces selecionadas"},
+
 		// Configure Elements Dialog
 		{"dlgCETitle", "Configurar Elementos"},
 		{"dlgCEPanelVertices", "V\u00e9rtices"},
@@ -301,6 +325,18 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Commons
 		{"cmdRight", "Clique com o bot\u00e3o direito para finalizar o comando."},
 		{"cmdSelect", "Selecione alguns objetos."},
+
+		// Break Edge At Intersection Command
+		{"cmdBEAIMsg1", "N\u00e3o h\u00e1 ponto de interse\u00e7\u00e3o."},
+		{"cmdBEAIMsg2", "Selecione apenas duas arestas que se interceptam."},
+
+		// Break Edge Relative Command
+		{"cmdBERMsg1", "N\u00e3o \u00e9 poss\u00edvel quebrar arestas curvas."},
+		{"cmdBERMsg2", "Selecione uma aresta."},
+		{"cmdBERMsg3", "Selecione apenas uma aresta."},
+
+		// Break Edge Using Vertex Command
+		{"cmdBEUVMsg", "Selecione apenas uma aresta e um v\u00e9rtice."},
 
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Selecione o objeto a ser copiado (v\u00e9rtice/aresta/face)."},

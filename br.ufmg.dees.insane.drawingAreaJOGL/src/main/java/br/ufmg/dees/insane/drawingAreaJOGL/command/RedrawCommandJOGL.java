@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 
 /**
  * This class is a implementation of the interface Command. This is the JOGL version of the redraw command.

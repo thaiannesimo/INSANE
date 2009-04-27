@@ -31,6 +31,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -45,17 +46,16 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
-/**This is the dialog box for the ChangeColorCommand.  It allows the user to choose the colors.
- * @author Debora Cordeiro, Carlos Belem
+/**This is the dialog box for the ColorSettingsCommand. It allows the user to choose the colors of the elements.
+ * @author Carlos Belem, Debora Cordeiro
  * @since 22 abr 2009
  */
 public class ColorSettingsDialog extends JDialog {
-	//Variables declaration
 
 	private static final long serialVersionUID = 1L;
-	//private ResourceBundle bundle;
+	private ResourceBundle bundle;
 	
-	//labels
+	// labels
 	private JLabel labelColorVertices;
 	private JLabel labelColorCtrlPts;
 	private JLabel labelColorEdges;
@@ -67,7 +67,7 @@ public class ColorSettingsDialog extends JDialog {
 	private JLabel labelColorSelectionsE;
 	private JLabel labelColorSelectionsF;
 
-	//buttons
+	// buttons
 	private JButton btnColorVertices;
 	private JButton btnColorCtrlPts;
 	private JButton btnColorEdges;
@@ -85,7 +85,7 @@ public class ColorSettingsDialog extends JDialog {
 
 
 	/**
-	 * The Constructor method for this class.
+	 * The constructor method for this class.
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -93,12 +93,12 @@ public class ColorSettingsDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 	
 	/**
-	 * The method initializes this dialog.
+	 * The constructor initializes this dialog.
 	 */
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -110,7 +110,7 @@ public class ColorSettingsDialog extends JDialog {
 		this.setMinimumSize(new Dimension(280, 370));
 
 		this.setResizable(false);
-		this.setTitle("Color Settings");
+		this.setTitle(bundle.getString("dlgCSTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -118,74 +118,83 @@ public class ColorSettingsDialog extends JDialog {
 
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, "Elements", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCSElements"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 260, 330);
 		getContentPane().add(panel);
 
-		//labels
+		// ------- labels ------- //
 		// vertices
 		labelColorVertices = new JLabel();
-		labelColorVertices.setText("Vertices");
+		labelColorVertices.setText(bundle.getString("dlgCSVertices"));
 		labelColorVertices.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorVertices);
 		labelColorVertices.setBounds(10, 20, 120, 25);
+		
 		// control points
 		labelColorCtrlPts = new JLabel();
-		labelColorCtrlPts.setText("Control points");
+		labelColorCtrlPts.setText(bundle.getString("dlgCSCtrl"));
 		labelColorCtrlPts.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorCtrlPts);
 		labelColorCtrlPts.setBounds(10, 50, 120, 25);
+		
 		// edges
 		labelColorEdges = new JLabel();
-		labelColorEdges.setText("Edges");
+		labelColorEdges.setText(bundle.getString("dlgCSEdges"));
 		labelColorEdges.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorEdges);
 		labelColorEdges.setBounds(10, 80, 120, 25);
+		
 		// faces
 		labelColorFaces = new JLabel();
 		labelColorFaces.setText("Faces");
 		labelColorFaces.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorFaces);
 		labelColorFaces.setBounds(10, 110, 120, 25);
+		
 		// faces' ids
 		labelColorFacesID = new JLabel();
-		labelColorFacesID.setText("Face's ID");
+		labelColorFacesID.setText(bundle.getString("dlgCSFID"));
 		labelColorFacesID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorFacesID);
 		labelColorFacesID.setBounds(10, 140, 120, 25);
+		
 		// drawing area
 		labelColorDrawingArea = new JLabel();
-		labelColorDrawingArea.setText("Drawing area");
+		labelColorDrawingArea.setText(bundle.getString("dlgCSDA"));
 		labelColorDrawingArea.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorDrawingArea);
 		labelColorDrawingArea.setBounds(10, 170, 120, 25);
+		labelColorDrawingArea.setEnabled(false);
+		
 		// grid
 		labelColorGrid = new JLabel();
-		labelColorGrid.setText("Grid");
+		labelColorGrid.setText(bundle.getString("dlgCSGrid"));
 		labelColorGrid.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorGrid);
 		labelColorGrid.setBounds(10, 200, 120, 25);
-		labelColorGrid.setEnabled(false);
+		
 		// selections (vertices)
 		labelColorSelectionsV = new JLabel();
-		labelColorSelectionsV.setText("Selected vertices");
+		labelColorSelectionsV.setText(bundle.getString("dlgCSSelV"));
 		labelColorSelectionsV.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorSelectionsV);
 		labelColorSelectionsV.setBounds(10, 230, 120, 25);
+		
 		// selections (edges)
 		labelColorSelectionsE = new JLabel();
-		labelColorSelectionsE.setText("Selected edges");
+		labelColorSelectionsE.setText(bundle.getString("dlgCSSelE"));
 		labelColorSelectionsE.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorSelectionsE);
 		labelColorSelectionsE.setBounds(10, 260, 120, 25);
+		
 		// selections (faces)
 		labelColorSelectionsF = new JLabel();
-		labelColorSelectionsF.setText("Selected faces");
+		labelColorSelectionsF.setText(bundle.getString("dlgCSSelF"));
 		labelColorSelectionsF.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorSelectionsF);
 		labelColorSelectionsF.setBounds(10, 290, 120, 25);
 
-		// buttons
+		// ------- buttons ------- //
 		// vertices
 		btnColorVertices = new JButton();
 		btnColorVertices.setBackground(state.getVertexVisualizable().getColor());
@@ -199,6 +208,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorVertices);
+		
 		// control points
 		btnColorCtrlPts = new JButton();
 		btnColorCtrlPts.setBackground(state.getVertexVisualizable().getCtrlPtsColor());
@@ -212,6 +222,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorCtrlPts);
+		
 		// edges
 		btnColorEdges = new JButton();
 		btnColorEdges.setBackground(state.getEdgeVisualizable().getColor());
@@ -225,6 +236,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorEdges);
+		
 		// faces
 		btnColorFaces = new JButton();
 		btnColorFaces.setBackground(state.getFaceVisualizable().getColor());
@@ -238,6 +250,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorFaces);
+		
 		// faces' IDs
 		btnColorFacesID = new JButton();
 		btnColorFacesID.setBackground(state.getFaceVisualizable().getLabelColor());
@@ -251,6 +264,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorFacesID);
+		
 		// drawing area
 		btnColorDrawingArea = new JButton();
 		btnColorDrawingArea.setBackground(state.getBgcolor());
@@ -259,12 +273,13 @@ public class ColorSettingsDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorDrawingArea.setBackground(JColorChooser.showDialog(intFrame, "", btnColorDrawingArea.getBackground()));
 				state.setBgcolor(btnColorDrawingArea.getBackground());
-				//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().init(dr);
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorDrawingArea);
+		btnColorDrawingArea.setEnabled(false);
+		
 		// grid
 		btnColorGrid = new JButton();
 		btnColorGrid.setBackground(state.getGridColor());
@@ -278,7 +293,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorGrid);
-		btnColorGrid.setEnabled(false);
+		
 		// selections (vertices)
 		btnColorSelectionsV = new JButton();
 		btnColorSelectionsV.setBackground(state.getSelectionVisualizable().getVertexSelectedColor());
@@ -292,6 +307,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorSelectionsV);
+		
 		// selections (edges)
 		btnColorSelectionsE = new JButton();
 		btnColorSelectionsE.setBackground(state.getSelectionVisualizable().getEdgeSelectedColor());
@@ -305,6 +321,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorSelectionsE);
+		
 		// selections (faces)
 		btnColorSelectionsF = new JButton();
 		btnColorSelectionsF.setBackground(state.getSelectionVisualizable().getFaceSelectedColor());

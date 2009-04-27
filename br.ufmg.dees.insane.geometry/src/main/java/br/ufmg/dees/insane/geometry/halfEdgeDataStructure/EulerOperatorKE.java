@@ -27,6 +27,12 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+
 /**
  * This class represents the Euler operator KE (Kill Edge).
  * @author Vilela, Carlos Henrique Belem
@@ -58,6 +64,18 @@ public class EulerOperatorKE {
 			for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 				if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeId)) {
 					edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					Curve curve = edge.getShapeCurve();
+					if (curve instanceof Circle) {
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Circle) curve).getCenter()).getId());
+					} else if (curve instanceof Arc) {
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Arc) curve).getCenter()).getId());
+					} else if (curve instanceof QuadraticCurve) {
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()).getId());
+					} else if (curve instanceof CubicCurve) {
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()).getId());
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()).getId());
+					}
 					dataStructure.getPlanarSubdivision().getEdgeList().remove(edge);
 				}
 			}

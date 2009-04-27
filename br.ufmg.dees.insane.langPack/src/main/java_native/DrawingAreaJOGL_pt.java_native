@@ -72,6 +72,17 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgNull", "nulo"},
 		{"dlgSelect", "Selec."},
 
+		// Break Edge Relative Dialog
+		{"dlgBERTitle", "Quebrar Relativo"},
+		{"dlgBERPanelInfo", "Informações"},
+		{"dlgBERLenght", "Comprim."},
+		{"dlgBERPanelFeat", "Características"},
+		{"dlgBERRefV", "V. de referência:"},
+		{"dlgBERStart", "inicial"},
+		{"dlgBEREnd", "final"},
+		{"dlgBERDist", "Distância"},
+		{"dlgBERHalf", "Meio"},
+
 		// Color Settings Dialog
 		{"dlgCSTitle", "Configurações de Cor"},
 		{"dlgCSElements", "Elementos"},
@@ -314,6 +325,18 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Commons
 		{"cmdRight", "Clique com o botão direito para finalizar o comando."},
 		{"cmdSelect", "Selecione alguns objetos."},
+
+		// Break Edge At Intersection Command
+		{"cmdBEAIMsg1", "Não há ponto de interseção."},
+		{"cmdBEAIMsg2", "Selecione apenas duas arestas que se interceptam."},
+
+		// Break Edge Relative Command
+		{"cmdBERMsg1", "Não é possível quebrar arestas curvas."},
+		{"cmdBERMsg2", "Selecione uma aresta."},
+		{"cmdBERMsg3", "Selecione apenas uma aresta."},
+
+		// Break Edge Using Vertex Command
+		{"cmdBEUVMsg", "Selecione apenas uma aresta e um vértice."},
 
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Selecione o objeto a ser copiado (vértice/aresta/face)."},

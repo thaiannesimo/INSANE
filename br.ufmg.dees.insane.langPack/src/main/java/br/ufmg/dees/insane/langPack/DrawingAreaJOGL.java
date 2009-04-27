@@ -72,6 +72,17 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgNull", "null"},
 		{"dlgSelect", "Select"},
 
+		// Break Edge Relative Dialog
+		{"dlgBERTitle", "Break Edge Relative"},
+		{"dlgBERPanelInfo", "Information"},
+		{"dlgBERLenght", "Lenght"},
+		{"dlgBERPanelFeat", "Features"},
+		{"dlgBERRefV", "Reference vertex:"},
+		{"dlgBERStart", "start"},
+		{"dlgBEREnd", "end"},
+		{"dlgBERDist", "Distance"},
+		{"dlgBERHalf", "Half"},
+
 		// Color Settings Dialog
 		{"dlgCSTitle", "Color Settings"},
 		{"dlgCSElements", "Elements"},
@@ -313,6 +324,18 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		// Commons
 		{"cmdRight", "Right click to end command."},
 		{"cmdSelect", "Select some objects."},
+
+		// Break Edge At Intersection Command
+		{"cmdBEAIMsg1", "There is no insersection point."},
+		{"cmdBEAIMsg2", "Select only two intersecting edges."},
+
+		// Break Edge Relative Command
+		{"cmdBERMsg1", "It's not possible to break curve edges."},
+		{"cmdBERMsg2", "Select one edge."},
+		{"cmdBERMsg3", "Select only one edge."},
+
+		// Break Edge Using Vertex Command
+		{"cmdBEUVMsg", "Select only one edge and one vertex."},
 
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Select the object to copy (node/edge/face)."},
