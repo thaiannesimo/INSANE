@@ -72,6 +72,19 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgNull", "null"},
 		{"dlgSelect", "Select"},
 
+		// Color Settings Dialog
+		{"dlgCSTitle", "Color Settings"},
+		{"dlgCSElements", "Elements"},
+		{"dlgCSVertices", "Vertices"},
+		{"dlgCSCtrl", "Control points"},
+		{"dlgCSEdges", "Edges"},
+		{"dlgCSFID", "Face's ID"},
+		{"dlgCSDA", "Drawing area"},
+		{"dlgCSGrid", "Grid"},
+		{"dlgCSSelV", "Selected vertices"},
+		{"dlgCSSelE", "Selected edges"},
+		{"dlgCSSelF", "Selected faces"},
+
 		// Configure Elements Dialog
 		{"dlgCETitle", "Configure Elements"},
 		{"dlgCEPanelVertices", "Vertices"},
@@ -294,7 +307,6 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgVITitle", "Vertex Info"},
 		{"dlgVIGetCoords", "get coordinates"},
 		{"dlgVIGetVID", "get vertex ID"},
-		
 		
 		// Mouse Commands
 
