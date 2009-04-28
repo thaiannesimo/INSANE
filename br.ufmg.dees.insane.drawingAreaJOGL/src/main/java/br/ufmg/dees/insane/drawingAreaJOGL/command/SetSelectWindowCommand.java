@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Debora Cordeiro, Samuel Penna, Carlos Henrique
+ * @author Debora Cordeiro, Samuel Penna, Carlos Belem
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SetSelectWindowCommand implements Command {

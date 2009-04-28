@@ -80,6 +80,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.JoinEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
@@ -99,6 +100,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectByNameCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectLineCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
@@ -193,7 +195,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdBreakAt				= new BreakEdgeUsingVertexCommand(this);
 	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
 	private Command				cmdBreakAtLineInters	= new BreakEdgeAtIntersectionCommand(this);
-	private Command				cmdJoinFrames;			//= new JoinFramesCommand(this);
+	private Command				cmdJoinFrames			= new JoinEdgesCommand(this);
 	private Command				cmdDivideFrames			= new DivideEdgesCommand(this);
 	private Command				cmdMakeHole				= new MakePolygonalHoleCommand(this);
 	private Command				cmdMakeCircularHole		= new MakeCircularHoleCommand(this);
@@ -232,6 +234,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdSelectOnlyVertex		= new SetSelectVertexCommand(this);
 	private Command				cmdSelectOnlyEdges		= new SetSelectEdgeCommand(this);
 	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);
+	private Command				cmdSelectByName			= new SelectByNameCommand(this);
 
 	// Inquiry Commands
 //	private Command				cmdList;				//= new InquiryCommand(this);
@@ -326,6 +329,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdMenu		itemSelect				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdMenu		itemSelectByLine		= new CmdMenu();
 	private static CmdMenu		itemSelectByWindow		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+	private static CmdMenu		itemSelectByName		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
 	private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
 	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
 	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
@@ -745,6 +749,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
 		itemSelectAll.setText(bundle.getString("uiSelectAll"));
 		itemDeSelectAll.setText(bundle.getString("uiUnselectAll"));
+itemSelectByName.setText("Select by name");
 
 		selectToolBar.setName(bundle.getString("uiSelectToolBar"));
 		btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
@@ -955,7 +960,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemJoinFrames.removeListeners();
 			itemJoinFrames.setCommand(cmdJoinFrames);
 			itemJoinFrames.addActionListener(this);
-			itemJoinFrames.setEnabled(false);
 
 			menuModify.addSeparator();
 
@@ -1385,6 +1389,11 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 			itemSelectByWindow.setCommand(cmdSelectByWindow);
 			itemSelectByWindow.addActionListener(this);
 			itemSelectByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
+			
+			menuSelect.add(itemSelectByName);
+			itemSelectByName.removeListeners();
+			itemSelectByName.setCommand(cmdSelectByName);
+			itemSelectByName.addActionListener(this);
 						
 			menuSelect.addSeparator();
 

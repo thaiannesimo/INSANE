@@ -207,26 +207,68 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		boolean control = false;
 		
 		IPoint3d vS1 = e1.getVStart().getCoords();
-		IPoint3d vE1 = e1.getVStart().getCoords();
+		IPoint3d vE1 = e1.getVEnd().getCoords();
 		IPoint3d vS2 = e2.getVStart().getCoords();
-		IPoint3d vE2 = e2.getVStart().getCoords();
+		IPoint3d vE2 = e2.getVEnd().getCoords();
 		
-		double r1 = vE1.getX() - vS1.getX();
-		double r2 = vE1.getY() - vS1.getY();
-		double r3 = vE1.getZ() - vS1.getZ();
-		double r4 = vE2.getX() - vS2.getX();
-		double r5 = vE2.getY() - vS2.getY();
-		double r6 = vE2.getZ() - vS2.getZ();
+		double r[] = new double[6];
 		
-		double t1 = (vE2.getX() - vE1.getX()) / (r1 - r4);
-		double t2 = (vE2.getY() - vE1.getY()) / (r2 - r5);
-		double t3 = (vE2.getZ() - vE1.getZ()) / (r3 - r6);
+		r[0] = vE1.getX() - vS1.getX();
+		r[1] = vE1.getY() - vS1.getY();
+		r[2] = vE1.getZ() - vS1.getZ();
+		r[3] = vE2.getX() - vS2.getX();
+		r[4] = vE2.getY() - vS2.getY();
+		r[5] = vE2.getZ() - vS2.getZ();
 		
-		if (t1 == t2 && t2 == t3) {
-			if (0 <= t1 && t1 <= 1) {
+		double t[] = new double[3];
+		for (int i = 0; i < t.length; i++)
+			t[i] = 0.0;
+		
+		if (r[0] != 0.0)
+			t[0] = (vS2.getX() - vS1.getX()) / r[0];
+		if (r[1] != 0.0)
+			t[1] = (vS2.getY() - vS1.getY()) / r[1];
+		if (r[2] != 0.0)
+			t[2] = (vS2.getZ() - vS1.getZ()) / r[2];
+		
+		if (t[0] != 0.0 && t[1] != 0.0 && t[2] != 0.0) {
+			if (t[0] == t[1] && t[1] == t[2]) {
+				if (0 <= t[0] && t[0] <= 1) {
+					control = true;
+				}
+			}
+		} else if (t[0] == 0.0 && t[1] != 0.0 && t[2] != 0.0) {
+			if (t[1] == t[2]) {
+				if (0 <= t[1] && t[1] <= 1) {
+					control = true;
+				}
+			}
+		} else if (t[0] != 0.0 && t[1] == 0.0 && t[2] != 0.0) {
+			if (t[0] == t[2]) {
+				if (0 <= t[0] && t[0] <= 1) {
+					control = true;
+				}
+			}
+		} else if (t[0] != 0.0 && t[1] != 0.0 && t[2] == 0.0) {
+			if (t[1] == t[0]) {
+				if (0 <= t[1] && t[1] <= 1) {
+					control = true;
+				}
+			}
+		} else if (t[0] == 0.0 && t[1] == 0.0 && t[2] != 0.0) {
+			if (0 <= t[2] && t[2] <= 1) {
+				control = true;
+			}
+		} else if (t[0] != 0.0 && t[1] == 0.0 && t[2] == 0.0) {
+			if (0 <= t[0] && t[0] <= 1) {
+				control = true;
+			}
+		} else if (t[0] == 0.0 && t[1] != 0.0 && t[2] == 0.0) {
+			if (0 <= t[1] && t[1] <= 1) {
 				control = true;
 			}
 		}
+		
 		return control;
 	}
 	

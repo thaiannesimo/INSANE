@@ -314,6 +314,22 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgSOScaleFactor", "Fator de Escala"},
 		{"dlgSOUniform", "Escala uniforme"},
 
+		// Select By Name Dialog
+		{"dlgSBNTitle", "Selecionar por Nome"},
+		{"dlgSBNPanelObj", "N\u00e3o selecionados"},
+		{"dlgSBNPanelSel", "Selecionados"},
+		{"dlgSBNPanelShow", "Mostrar/Esconder (listas)"},
+		{"dlgSBNCheckV", "V\u00e9rtices"},
+		{"dlgSBNCheckV_Ctrl", "Pts. de controle"},
+		{"dlgSBNCheckE", "Arestas"},
+		{"dlgSBNCheckE_S", "Linhas retas"},
+		{"dlgSBNCheckE_C", "C\u00edrculos"},
+		{"dlgSBNCheckE_A", "Arcos"},
+		{"dlgSBNCheckE_Q", "Curvas quadr\u00e1ticas"},
+		{"dlgSBNCheckE_Cu", "Curvas c\u00fabicas"},
+		{"dlgSBNCheckF_C", "Completas"},
+		{"dlgSBNCheckF_W", "Com furo"},
+
 		// Vertex Info Dialog
 		{"dlgVITitle", "Info V\u00e9rtices"},
 		{"dlgVIGetCoords", "obter coord."},
@@ -390,6 +406,14 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 
 		// Draw Vertex Mouse Command
 		{"cmdDVMsg", "Selecione um ponto para desenhar um v\u00e9rtice."},
+
+		// Join Edges Command
+		{"cmdJEMsg1", "O comando n\u00e3o pode ser executado devido a um dos seguintes problemas:\n"},
+		{"cmdJEMsg1_1", "1) As duas arestas selecionadas n\u00e3o possuem um v\u00e9rtice em comum;\n"},
+		{"cmdJEMsg1_2", "2) As duas arestas selecionadas possuem mais de um v\u00e9rtice em comum em suas pontas ou\n"},
+		{"cmdJEMsg1_3", "3) O v\u00e9rtice em comum n\u00e3o est\u00e1 na ponta das arestas."},
+		{"cmdJEMsg2", "Selecione apenas duas arestas para unir."},
+		{"cmdJEMsg3", "Selecione duas arestas para unir."},
 
 		// Make Circular Hole Mouse Command
 		{"cmdMCHMsg1", "Selecione uma face para fazer o furo."},

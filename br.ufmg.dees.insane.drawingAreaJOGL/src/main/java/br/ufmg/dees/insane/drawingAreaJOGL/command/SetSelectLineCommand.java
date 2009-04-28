@@ -46,7 +46,7 @@ public class SetSelectLineCommand implements Command {
 	private InternalInterface parent;
 	private int click = 0;
 	private IPoint3d po;
-	
+		
 	/**
 	 * The constructor.
 	 * @param parent the InternalInterfaceCrossSection
@@ -101,13 +101,27 @@ public class SetSelectLineCommand implements Command {
 			for (int k = 0; k < ds.getVerticesList().size(); k++) {
 				IPoint3d p = ds.getVerticesList().get(k).getCoords();
 				if (poly.contains(p.getX(), p.getY())) {
-					((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+					if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
+						if (((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().isSelectable()) {
+							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+						}
+					}
+					
 					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
-					for (int j = 0; j < eList.size(); j++) {
-						((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
-						ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
+						for (int j = 0; j < eList.size(); j++) {
+							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().contains(eList.get(j))) {
+								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().isSelectable()) {
+									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
+								}
+							}
+							
+					ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
 						for (int i = 0; i < fList.size(); i++) {
-							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
+								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
+									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+								}
+							}
 						}
 					}
 				}
