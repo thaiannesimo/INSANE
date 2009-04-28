@@ -115,6 +115,7 @@ public class DrawArcMouseCommand implements Command {
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
+				dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 			} else {
@@ -126,6 +127,8 @@ public class DrawArcMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
 					da.recompose();	

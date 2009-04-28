@@ -192,7 +192,13 @@ public class DrawLBeamDialog extends JDialog {
 			double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 									
 			LCrossSectionGeometricModel cS = new LCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
-						
+			
+			if (state.isZLocked()) {
+				for (int i = 0; i < cS.getDataStructure().getNumberOfVertex(); i++) {
+					cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
+				}					
+			}
+			
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);

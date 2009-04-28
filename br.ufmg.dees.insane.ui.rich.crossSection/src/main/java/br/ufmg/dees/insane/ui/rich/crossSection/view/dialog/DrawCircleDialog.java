@@ -197,6 +197,12 @@ public class DrawCircleDialog extends JDialog {
 				
 				CircularCrossSectionGeometricModel cS = new CircularCrossSectionGeometricModel(p, r);
 				
+				if (state.isZLocked()) {
+					for (int i = 0; i < cS.getDataStructure().getNumberOfVertex(); i++) {
+						cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
+					}					
+				}
+				
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();	
 				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);

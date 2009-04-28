@@ -197,6 +197,12 @@ public class DrawUniversalBeamDialog extends JDialog {
 				
 			ICrossSectionGeometricModel cS = new ICrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 			
+			if (state.isZLocked()) {
+				for (int i = 0; i < cS.getDataStructure().getNumberOfVertex(); i++) {
+					cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
+				}					
+			}
+			
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
@@ -204,7 +210,7 @@ public class DrawUniversalBeamDialog extends JDialog {
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
 			 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			 ((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
-			System.out.println("I draw universal beams!");
+			//System.out.println("I draw universal beams!");
 			
 			close();
 					

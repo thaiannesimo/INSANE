@@ -155,6 +155,9 @@ public class DrawPolygonDialog extends JDialog {
 		
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldForZ.setText("" + state.getZ());
+		}
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(30, 80, 50, 25);
@@ -176,6 +179,11 @@ public class DrawPolygonDialog extends JDialog {
 				fieldForX.setText("0.0");
 			    fieldForY.setText("0.0");
 				fieldForZ.setText("0.0");
+				
+				if (state.isZLocked()) {
+					fieldForZ.setText("" + state.getZ());
+				}
+				
 				fieldForX.repaint();
 							
 			}
@@ -194,11 +202,19 @@ public class DrawPolygonDialog extends JDialog {
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
 							
 			GenericPolygonCrossSectionGeometricModel cS = new GenericPolygonCrossSectionGeometricModel(pointList);
-								
+			
+			if (state.isZLocked()) {
+				for (int i = 0; i < cS.getDataStructure().getNumberOfVertex(); i++) {
+					cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
+				}					
+			}
+			
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);			
+			
+			
 			
 			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();

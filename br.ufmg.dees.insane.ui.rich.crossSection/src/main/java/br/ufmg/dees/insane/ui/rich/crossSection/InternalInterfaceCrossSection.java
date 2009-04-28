@@ -1233,7 +1233,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnCopyObj.removeListeners();
 		btnCopyObj.setCommand(cmdCopyObj);
 		btnCopyObj.addActionListener(this);
-
+		btnCopyObj.setEnabled(true);
+		
 		modifyToolBar.add(btnParalela);
 		setDimensionButtons(btnParalela);
 		btnParalela.removeListeners();
@@ -1245,6 +1246,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnMoveObj.removeListeners();
 		btnMoveObj.setCommand(cmdMoveObj);
 		btnMoveObj.addActionListener(this);
+		btnMoveObj.setEnabled(true);
 		
 		modifyToolBar.add(btnMoveV);
 		setDimensionButtons(btnMoveV);

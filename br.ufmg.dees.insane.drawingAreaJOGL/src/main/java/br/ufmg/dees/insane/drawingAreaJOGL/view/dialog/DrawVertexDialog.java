@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -83,7 +84,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
+	private ViewStateJOGL state;
 	private ResourceBundle bundle;
 
 	private IPoint3d coords;
@@ -99,7 +100,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -167,6 +168,9 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		// Z
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldForZ.setText("" + state.getZ());
+		}
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(55, 78, 50, 25);
@@ -212,6 +216,9 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 				fieldForX.setText("0.0");
 				fieldForY.setText("0.0");
 				fieldForZ.setText("0.0");
+				if (state.isZLocked()) {
+					fieldForZ.setText("" + state.getZ());
+				}
 				fieldForX.repaint();
 				fieldForY.repaint();
 				fieldForZ.repaint();
