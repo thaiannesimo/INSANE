@@ -313,7 +313,23 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgSOTitle", "Scale Objects"},
 		{"dlgSOScaleFactor", "Scale Factor"},
 		{"dlgSOUniform", "Uniform scale"},
-		
+
+		// Select By Name Dialog
+		{"dlgSBNTitle", "Select by Name"},
+		{"dlgSBNPanelObj", "Not selected"},
+		{"dlgSBNPanelSel", "Selected"},
+		{"dlgSBNPanelShow", "Show/Hide (on lists)"},
+		{"dlgSBNCheckV", "Vertices"},
+		{"dlgSBNCheckV_Ctrl", "Control points"},
+		{"dlgSBNCheckE", "Edges"},
+		{"dlgSBNCheckE_S", "Straight lines"},
+		{"dlgSBNCheckE_C", "Circles"},
+		{"dlgSBNCheckE_A", "Arcs"},
+		{"dlgSBNCheckE_Q", "Quadratic curves"},
+		{"dlgSBNCheckE_Cu", "Cubic curves"},
+		{"dlgSBNCheckF_C", "Completes"},
+		{"dlgSBNCheckF_W", "With hole"},
+			
 		// Vertex Info Dialog
 		{"dlgVITitle", "Vertex Info"},
 		{"dlgVIGetCoords", "get coordinates"},
@@ -389,6 +405,14 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 
 		// Draw Vertex Mouse Command
 		{"cmdDVMsg", "Select a point to draw a vertex."},
+
+		// Join Edges Command
+		{"cmdJEMsg1", "The command cannot be executed due to one of the following problems:\n"},
+		{"cmdJEMsg1_1", "1) The two selected edges do not have a common vertex;\n"},
+		{"cmdJEMsg1_2", "2) The two selected edges have more than one common vertex on their ends or\n"},
+		{"cmdJEMsg1_3", "3) The common vertex is not on the end of the edges."},
+		{"cmdJEMsg2", "Select only two edges to join."},
+		{"cmdJEMsg3", "Select two edges to join."},
 
 		// Make Circular Hole Mouse Command
 		{"cmdMCHMsg1", "Select a face to make the hole."},
