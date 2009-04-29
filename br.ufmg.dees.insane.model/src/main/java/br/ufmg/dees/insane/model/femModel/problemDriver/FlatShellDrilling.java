@@ -100,11 +100,11 @@ public class FlatShellDrilling extends SolidMech {
 		
 		for (int i = 0; i < nNodes; i++) {
 			for (int j = 0; j < nNodes; j++) {
-				km.copySubMatrix(2 * i, 2 * j, 2, 2, 6 * i, 6 * j, globalStiffnessMatrix);
+				km.copySubMatrix(3 * i, 3 * j, 2, 2, 6 * i, 6 * j, globalStiffnessMatrix);
 				kf.copySubMatrix(3 * i, 3 * j, 3, 3, 6 * i + 2, 6 * j + 2, globalStiffnessMatrix);
-				km.copySubMatrix(3 * i, 3 * j, 1, 1, 6 * i + 5, 6 * j + 5, globalStiffnessMatrix);
-				km.copySubMatrix(3 * i, 0, 1, 2, 6 * i + 5, 6 * j, globalStiffnessMatrix);
-				km.copySubMatrix(0, 3 * j, 2, 1, 6 * i, 6 * j + 5, globalStiffnessMatrix);
+				km.copySubMatrix(3 * i + 2, 3 * j + 2, 1, 1, 6 * i + 5, 6 * j + 5, globalStiffnessMatrix);
+				km.copySubMatrix(3 * i + 2, 3 * j, 1, 2, 6 * i + 5, 6 * j, globalStiffnessMatrix);
+				km.copySubMatrix(3 * i, 3 * j + 2, 2, 1, 6 * i, 6 * j + 5, globalStiffnessMatrix);
 			}
 		}
 

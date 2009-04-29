@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 20/05/2008
  */
-public abstract class PlaneShellDrilling extends AnalysisModel {
+public abstract class PlaneShellDrilling extends PlaneShell {
 
 	/**
 	 * @uml.property  name="planeAnalysisModel"
