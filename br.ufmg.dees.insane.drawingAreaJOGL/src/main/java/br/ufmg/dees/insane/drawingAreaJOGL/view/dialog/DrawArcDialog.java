@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
@@ -127,7 +128,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
+	private ViewStateJOGL state;
 	private ResourceBundle bundle;
 	
 	private String vStartID;
@@ -155,7 +156,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -244,6 +245,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		// field vertex 1 coordinate Z
 		fieldVStartCoordZ = new DecimalField();
 		fieldVStartCoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldVStartCoordZ.setText("" + state.getZ());
+		}
 		fieldVStartCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartCoordZ);
 		fieldVStartCoordZ.setBounds(80, 135, 50, 25);
@@ -309,6 +313,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		// field vertex 2 coordinate Z
 		fieldVEndCoordZ = new DecimalField();
 		fieldVEndCoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldVEndCoordZ.setText("" + state.getZ());
+		}
 		fieldVEndCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndCoordZ);
 		fieldVEndCoordZ.setBounds(80, 135, 50, 25);
@@ -374,6 +381,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		// field vertex 3 coordinate Z
 		fieldVCenterCoordZ = new DecimalField();
 		fieldVCenterCoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldVCenterCoordZ.setText("" + state.getZ());
+		}
 		fieldVCenterCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVCenterCoordZ);
 		fieldVCenterCoordZ.setBounds(80, 135, 50, 25);
@@ -822,10 +832,16 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		fieldVEndCoordX.setText("0.0");
 		fieldVEndCoordY.setText("0.0");
 		fieldVEndCoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldVEndCoordZ.setText("" + state.getZ());
+		}
 		fieldVEndID.setText("0");
 		fieldVCenterCoordX.setText("0.0");
 		fieldVCenterCoordY.setText("0.0");
 		fieldVCenterCoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldVCenterCoordZ.setText("" + state.getZ());
+		}
 		fieldVCenterID.setText("0");
 
 		fieldVStartCoordX.repaint();
@@ -839,6 +855,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		fieldVCenterCoordX.repaint();
 		fieldVCenterCoordY.repaint();
 		fieldVCenterCoordZ.repaint();
+		if (state.isZLocked()) {
+			fieldVCenterCoordZ.setText("" + state.getZ());
+		}
 		fieldVCenterID.repaint();
 
 		//panelVertex1.repaint();

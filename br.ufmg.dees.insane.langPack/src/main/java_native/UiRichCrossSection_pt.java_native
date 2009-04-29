@@ -280,6 +280,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgCCSMPPoints","Pontos"},
 		{"dlgCCSMBtnSelect", "Selecionar"},
 		{"dlgCCSMPMaterials","Materiais"},
+		{"dlgCCSMBPP","Escolher Pontos"},
 		{"dlgCCSMBtnApply","Aplicar"},
 		{"dlgCCSMBtnOk","OK"},
 		{"dlgCCSMBtnCancel","Cancelar"},

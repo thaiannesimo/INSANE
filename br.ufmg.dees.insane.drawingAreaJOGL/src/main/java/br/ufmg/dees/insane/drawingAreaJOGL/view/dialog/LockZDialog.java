@@ -50,7 +50,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -117,15 +117,12 @@ public class LockZDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		//this.setTitle(bundle.getString("dlgLockZTitle"));
-		this.setTitle("Lock Z Coordinate");
+		this.setTitle(bundle.getString("dlgLockZTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
-		
-		
-		
+				
 		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
@@ -147,6 +144,9 @@ public class LockZDialog extends JDialog implements ActionListener {
 		// Z
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
+		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+			fieldForZ.setText("" + ((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		}
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(85, 40, 50, 25);
@@ -160,8 +160,8 @@ public class LockZDialog extends JDialog implements ActionListener {
 		// add vertex button
 		pickPointButton = new JButton();
 
-		//pickPointButton.setText(bundle.getString("dlgDMAddV"));
-		pickPointButton.setText("Pick Reference");
+		pickPointButton.setText(bundle.getString("dlgLockZPR"));
+		//pickPointButton.setText("Pick Reference");
 		pickPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(pickPointButton);
 		pickPointButton.setBounds(30, 70, 160, 25);
@@ -169,16 +169,16 @@ public class LockZDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				controller.deSelectAll();
-				Command commandSelection = new SelectMouseCommandJOGL(intFrame);
+				Command commandSelection = new SetSelectVertexCommand(intFrame);
 				
 				commandSelection.execute();
 								
 			}
 		});
 		
-		// apply button
+		// use picked reference button
 		usePickPointButton = new JButton();
-		usePickPointButton.setText("Use Picked Reference");
+		usePickPointButton.setText(bundle.getString("dlgLockZUR"));
 		usePickPointButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(usePickPointButton);
 		usePickPointButton.setBounds(30, 100, 160, 25);
@@ -209,8 +209,8 @@ public class LockZDialog extends JDialog implements ActionListener {
 		
 		// apply button
 		applyButton = new JButton();
-		//applyButton.setText(bundle.getString("dlgClose"));
-		applyButton.setText("Apply");
+		applyButton.setText(bundle.getString("dlgApply"));
+		//applyButton.setText("Apply");
 		applyButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(applyButton);
 		applyButton.setBounds(30, 130, 160, 25);
@@ -234,11 +234,10 @@ public class LockZDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-		
-		
+				
 		//Check box
 		checkBoxLockZ = new JCheckBox();
-		checkBoxLockZ.setText("Lock Z Coordidate");
+		checkBoxLockZ.setText(bundle.getString("dlgLockZTitle"));
 		checkBoxLockZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(checkBoxLockZ);
 		checkBoxLockZ.setBounds(30, 10, 150, 25);

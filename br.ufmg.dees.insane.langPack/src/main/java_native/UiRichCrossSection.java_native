@@ -270,6 +270,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgCCSMPPoints","Points"},
 		{"dlgCCSMBtnSelect", "Select"},
 		{"dlgCCSMPMaterials","Materials"},
+		{"dlgCCSMBPP","Pick Points"},
 		{"dlgCCSMBtnApply","Apply"},
 		{"dlgCCSMBtnOk","OK"},
 		{"dlgCCSMBtnCancel","Cancel"},

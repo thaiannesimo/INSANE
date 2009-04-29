@@ -137,7 +137,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private CrossSectionGeometricModel model = new GenericPolygonCrossSectionGeometricModel();
 	private Locale currentLocale;
 	private ResourceBundle bundle;
-	private IView view = new CrossSectionView(this);
+	private IViewJOGL view = new CrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	private GLJPanel drawArea = new GLJPanel();
@@ -175,7 +175,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdCheckBoxMenu showDefaultM = new CmdCheckBoxMenu();
 	private static CmdCheckBoxMenu showSelectionM = new CmdCheckBoxMenu();
 	private static CmdCheckBoxMenu hideSelectionM = new CmdCheckBoxMenu();
-	
+		
 	// Menu Settings
 	private static JMenu menuSettings = new JMenu("Settings");
 	
@@ -205,13 +205,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	private static CmdMenu btnMakeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 	
-	private static CmdMenu itemMakeHole = new CmdMenu();
-	private static CmdMenu itemMakeHoleRec = new CmdMenu();
-	private static CmdMenu itemMakeHoleCir = new CmdMenu();
+	private static CmdMenu itemMakeHole = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
+	private static CmdMenu itemMakeHoleRec = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoleCir.gif")));
+	private static CmdMenu itemMakeHoleCir = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HolePoly.gif")));
 			
 	// Menu Selection
 	private static JMenu menuSelect = new JMenu("Select");
-    private static CmdMenu selectWindowButtonM = new CmdMenu("SW");
+    private static CmdMenu selectWindowButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
 	private static CmdMenu selectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdMenu vertexSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdMenu edgeSelectButtonM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
@@ -296,7 +296,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 	private static CmdButton setLimitsCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton btnGeneralSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
-	private static CmdButton lockZ = new CmdButton("Z");
+	private static CmdButton lockZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LockZ.gif")));
 	// draw tool bar
 	private static JToolBar drawToolBar = new JToolBar();
 
@@ -769,7 +769,19 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		menuView.addSeparator();
 		
 		menuShowHide.removeAll();
-					
+		
+		showVerticesM.setSelected(true); 
+		showEdgesM.setSelected(true);
+		showFacesM.setSelected(true); 
+		showVerticesCoordsM.setSelected(false);
+		showVerticesLabelM.setSelected(false);
+		showEdgesLabelM.setSelected(false); 
+		showFacesLabelM.setSelected(false);
+		showAllM.setSelected(false);
+		showDefaultM.setSelected(true); 
+		showSelectionM.setSelected(false);
+		hideSelectionM.setSelected(false);
+		
 		menuShowHide.add(showVerticesM);
 		showVerticesM.setCommand(cdmShowVertices);
 		showVerticesM.removeListeners();
@@ -1693,44 +1705,55 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	@Override
 	public void actionPerformed(ActionEvent evt) {
 		
-		
-			if (showEdgesM.isSelected()) {
-				showFacesM.setSelected(false);
-				showVerticesM.setSelected(false);
-				showAllM.setSelected(false);
-				showDefaultM.setSelected(false);
-			}
-			
-			if (showFacesM.isSelected()) {
-				showEdgesM.setSelected(false);
-				showVerticesM.setSelected(false);
-				showAllM.setSelected(false);
-				showDefaultM.setSelected(false);
-			}
-			
-			if (showVerticesM.isSelected()) {
-				showEdgesM.setSelected(false);
-				showFacesM.setSelected(false);
-				showAllM.setSelected(false);
-				showDefaultM.setSelected(false);
-			}
-			
+				
 			if (showAllM.isSelected()) {
-				showEdgesM.setSelected(false);
-				showFacesM.setSelected(false);
-				showVerticesM.setSelected(false);
+				showEdgesM.setSelected(true);
+				showFacesM.setSelected(true);
+				showVerticesM.setSelected(true);
 				showDefaultM.setSelected(false);
+				showVerticesCoordsM.setSelected(true);
+				showVerticesLabelM.setSelected(true);
+				showEdgesLabelM.setSelected(true);
+				showFacesLabelM.setSelected(true);
 			}
 			
 			if (showDefaultM.isSelected()) {
-				showEdgesM.setSelected(false);
-				showFacesM.setSelected(false);
-				showVerticesM.setSelected(false);
+				showEdgesM.setSelected(true);
+				showFacesM.setSelected(true);
+				showVerticesM.setSelected(true);
 				showAllM.setSelected(false);
+				showVerticesCoordsM.setSelected(false);
+				showVerticesLabelM.setSelected(false);
+				showEdgesLabelM.setSelected(false);
+				showFacesLabelM.setSelected(false);
 			}
-		
-		CommandHolder obj = (CommandHolder) evt.getSource();
-		obj.getCommand().execute();
+			
+			if (view.getViewStateJOGL().getEdgeVisualizable().isOn()) {
+				showEdgesM.setSelected(true);				
+			}
+			if (view.getViewStateJOGL().getEdgeVisualizable().isLabelOn()) {
+				showEdgesLabelM.setSelected(true);				
+			}
+			
+			if (view.getViewStateJOGL().getFaceVisualizable().isOn()) {
+				showFacesM.setSelected(true);				
+			}
+			if (view.getViewStateJOGL().getFaceVisualizable().isLabelOn()) {
+				showFacesLabelM.setSelected(true);				
+			}
+			
+			if (view.getViewStateJOGL().getVertexVisualizable().isOn()) {
+				showVerticesM.setSelected(true);				
+			}
+			if (view.getViewStateJOGL().getVertexVisualizable().isLabelOn()) {
+				showVerticesLabelM.setSelected(true);				
+			}
+			if (view.getViewStateJOGL().getVertexVisualizable().isCoordsOn()) {
+				showVerticesCoordsM.setSelected(true);				
+			}
+					
+			CommandHolder obj = (CommandHolder) evt.getSource();
+			obj.getCommand().execute();
 	}
 
 	/** Sets the StateButtons of this Interface. */
@@ -1769,7 +1792,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	/** 
 	 * @param viewGL the view
 	 */
-	public void setViewL(IView viewGL) {
+	public void setViewL(IViewJOGL viewGL) {
 		this.view = viewGL;
 	}
 

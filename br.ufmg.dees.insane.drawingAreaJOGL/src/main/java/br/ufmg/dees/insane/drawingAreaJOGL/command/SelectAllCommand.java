@@ -32,15 +32,19 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @version 16 jan 2009
+ * @version 29 April 2009
  */
 public class SelectAllCommand implements Command {
 
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
-
+	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
+	private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
+	private static final String FACES_COMPOSER = "FACES_COMPOSER";
+	private int clicks = 0;
 	// *****************************************************************************
 
 	/**
@@ -59,8 +63,23 @@ public class SelectAllCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		controller.selectAll();
-		da.repaint();
+		clicks++;
+		if (clicks % 2 != 0) {
+			controller.selectAll();
+			
+			controller.getComposer(VERTEX_COMPOSER).selectAll();
+			controller.getComposer(EDGES_COMPOSER).selectAll();
+			controller.getComposer(FACES_COMPOSER).selectAll();
+			da.repaint();
+		} else {
+			controller.deSelectAll();
+			
+			controller.getComposer(VERTEX_COMPOSER).deSelectAll();
+			controller.getComposer(EDGES_COMPOSER).deSelectAll();
+			controller.getComposer(FACES_COMPOSER).deSelectAll();
+			da.repaint();
+		}
+		
 	}
 
 	// *****************************************************************************

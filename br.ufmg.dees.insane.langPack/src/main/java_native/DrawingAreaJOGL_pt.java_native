@@ -71,6 +71,11 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgClose", "Fechar"},
 		{"dlgNull", "nulo"},
 		{"dlgSelect", "Selec."},
+		
+		//Lock Z dialog
+		{"dlgLockZTitle", "Fixar Coordenada Z"},
+		{"dlgLockZPR", "Escolher Referência"},
+		{"dlgLockZUR", "Usar Referência"},
 
 		// Break Edge Relative Dialog
 		{"dlgBERTitle", "Quebrar Relativo"},

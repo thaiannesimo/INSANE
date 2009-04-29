@@ -202,10 +202,10 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		
 		//pickPoitsButton
 		pickPoitsButton = new JButton();
-		pickPoitsButton.setText("Pick Points");
+		pickPoitsButton.setText(bundle.getString("dlgCCSMBPP"));
 		pickPoitsButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		faces.add(pickPoitsButton);
-		pickPoitsButton.setBounds(20, 260, 80, 25);
+		pickPoitsButton.setBounds(20, 260, 100, 25);
 		pickPoitsButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -221,7 +221,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		selectButton.setText(bundle.getString("dlgCFMBtnSelect"));
 		selectButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		faces.add(selectButton);
-		selectButton.setBounds(120, 260, 80, 25);
+		selectButton.setBounds(130, 260, 100, 25);
 		selectButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {

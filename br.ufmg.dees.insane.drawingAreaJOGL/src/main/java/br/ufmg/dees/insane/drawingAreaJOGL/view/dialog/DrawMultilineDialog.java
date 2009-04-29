@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
@@ -93,7 +94,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	private ResourceBundle bundle;
-
+	private ViewStateJOGL state;
+	
 	private IPoint3d coords;
 	private IPoint3d coordsFirst;
 	private int counter;
@@ -110,6 +112,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -178,6 +181,9 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		// Z
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldForZ.setText("" + state.getZ());
+		}
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(65, 78, 50, 25);
@@ -225,6 +231,9 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				fieldForX.setText("0.0");
 				fieldForY.setText("0.0");
 				fieldForZ.setText("0.0");
+				if (state.isZLocked()) {
+					fieldForZ.setText("" + state.getZ());
+				}
 				fieldForX.repaint();
 				fieldForY.repaint();
 				fieldForZ.repaint();

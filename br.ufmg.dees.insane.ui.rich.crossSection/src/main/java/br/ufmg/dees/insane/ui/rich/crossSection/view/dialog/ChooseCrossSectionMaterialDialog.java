@@ -208,7 +208,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		
 		//pickPoitsButton
 		pickPoitsButton = new JButton();
-		pickPoitsButton.setText("Pick Points");
+		pickPoitsButton.setText(bundle.getString("dlgCCSMBPP"));
 		pickPoitsButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		points.add(pickPoitsButton);
 		pickPoitsButton.setBounds(20, 260, 80, 25);

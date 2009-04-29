@@ -113,6 +113,10 @@ public class DrawQuadMouseCommand implements Command {
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
+				//if Z is locked, get its value;
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				}
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 			} else {
@@ -124,6 +128,10 @@ public class DrawQuadMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				//if Z is locked, get its value;
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				}
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
 					da.recompose();	

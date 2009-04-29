@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
@@ -105,7 +106,7 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
+	private ViewStateJOGL state;
 	private ResourceBundle bundle;
 
 	private String v1ID;
@@ -126,7 +127,7 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -213,6 +214,9 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 		// field vertex 1 coordinate Z
 		fieldV1CoordZ = new DecimalField();
 		fieldV1CoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldV1CoordZ.setText("" + state.getZ());
+		}
 		fieldV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldV1CoordZ);
 		fieldV1CoordZ.setBounds(80, 135, 50, 25);
@@ -276,6 +280,9 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 		// field vertex 2 coordinate Z
 		fieldV2CoordZ = new DecimalField();
 		fieldV2CoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldV2CoordZ.setText("" + state.getZ());
+		}
 		fieldV2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldV2CoordZ);
 		fieldV2CoordZ.setBounds(80, 135, 50, 25);
@@ -560,10 +567,16 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 		fieldV1CoordX.setText("0.0");
 		fieldV1CoordY.setText("0.0");
 		fieldV1CoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldV1CoordZ.setText("" + state.getZ());
+		}
 		fieldV1ID.setText("0");
 		fieldV2CoordX.setText("0.0");
 		fieldV2CoordY.setText("0.0");
 		fieldV2CoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldV2CoordZ.setText("" + state.getZ());
+		}
 		fieldV2ID.setText("0");
 
 		fieldV1CoordX.repaint();
