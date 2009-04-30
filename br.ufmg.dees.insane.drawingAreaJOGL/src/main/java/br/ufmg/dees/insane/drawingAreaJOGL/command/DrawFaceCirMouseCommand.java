@@ -76,8 +76,7 @@ public class DrawFaceCirMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDFCMsg1"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFCMsg1"));
 	}
 
 // *************************************************************************************************************************************
@@ -165,8 +164,7 @@ public class DrawFaceCirMouseCommand implements Command {
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
 			pc.setCenterPoint(center.getCoords());
 			da.setMovedCommand(pc);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDFCMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFCMsg2"));
 		}
 		if (clicks == 2) {
 			da.repaint();
@@ -180,8 +178,8 @@ public class DrawFaceCirMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawFaceCirMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFCMsg1") + bundle.getString("cmdOR"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 		
 	}

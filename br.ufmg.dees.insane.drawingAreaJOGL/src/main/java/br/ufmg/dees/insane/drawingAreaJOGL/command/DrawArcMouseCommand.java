@@ -73,8 +73,7 @@ public class DrawArcMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDAMsg1"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDAMsg1"));
 	}
 
 // *************************************************************************************************************************************
@@ -155,8 +154,7 @@ public class DrawArcMouseCommand implements Command {
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(center.getCoords());
 			da.setMovedCommand(pl);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDAMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDAMsg2"));
 		}
 		
 		if (clicks == 2) {
@@ -171,8 +169,7 @@ public class DrawArcMouseCommand implements Command {
 			IPoint3d pAxis = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());
 			par.setAuxPoint(pAxis);
 			da.setMovedCommand(par);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDAMsg3"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDAMsg3"));
 		} 
 		
 		if (clicks == 3) {
@@ -183,8 +180,8 @@ public class DrawArcMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawArcMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDAMsg1") + bundle.getString("cmdOR"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 		
 	}

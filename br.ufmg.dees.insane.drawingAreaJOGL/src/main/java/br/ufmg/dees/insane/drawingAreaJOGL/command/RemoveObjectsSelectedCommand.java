@@ -26,8 +26,10 @@
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -49,6 +51,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 	private InternalInterface			intFrame;
 	private ControllerJOGL				controller;
 	private HalfEdgeDataStructure		dataStructure;
+	private ResourceBundle				bundle;
 	private ArrayList<Vertex>			vList;
 	private ArrayList<Edge>				eList;
 	private ArrayList<Face>				fList;
@@ -61,6 +64,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.execute();
 	}
 
@@ -86,7 +90,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 			opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(v).getId());
 		}
 		
-		controller.deSelectAll();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdROSMsg"));
 	}
 
 	/** The undo method. */

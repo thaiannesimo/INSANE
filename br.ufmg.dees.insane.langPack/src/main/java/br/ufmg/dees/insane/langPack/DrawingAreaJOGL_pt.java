@@ -346,6 +346,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Commons
 		{"cmdRight", "Clique com o bot\u00e3o direito para finalizar o comando."},
 		{"cmdSelect", "Selecione alguns objetos."},
+		{"cmdOR", " (ou)"},
 
 		// Break Edge At Intersection Command
 		{"cmdBEAIMsg1", "N\u00e3o h\u00e1 ponto de interse\u00e7\u00e3o."},
@@ -360,9 +361,8 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdBEUVMsg", "Selecione apenas uma aresta e um v\u00e9rtice."},
 
 		// Copy Objects Mouse Command
-		{"cmdCOMsg1", "Selecione o objeto a ser copiado (v\u00e9rtice/aresta/face)."},
-		{"cmdCOMsg2", "Selecione o ponto de base para a c\u00f3pia."},
-		{"cmdCOMsg3", "Selecione o ponto final para a c\u00f3pia."},
+		{"cmdCOMsg1", "Selecione o ponto de base para a c\u00f3pia."},
+		{"cmdCOMsg2", "Selecione o ponto final para a c\u00f3pia."},
 
 		// Draw Arc Mouse Command
 		{"cmdDAMsg1", "Selecione o ponto central do arco."},
@@ -436,9 +436,8 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdMRHMsg4", "Selecione uma face!"},
 
 		// Move Objects Mouse Command
-		{"cmdMOMsg1", "Selecione o objeto a ser movido (v\u00e9rtice/aresta/face)."},
-		{"cmdMOMsg2", "Selecione o ponto de base para mover."},
-		{"cmdMOMsg3", "Selecione o ponto final para mover."},
+		{"cmdMOMsg1", "Selecione o ponto de base para mover."},
+		{"cmdMOMsg2", "Selecione o ponto final para mover."},
 
 		// Move Edge Command
 		{"cmdMEMsg", "Selecione pelo menos uma aresta."},
@@ -464,6 +463,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdOIS15", ">> arestas "},
 		{"cmdOIS16", "/ v\u00e9rtices "},
 		{"cmdOIS17", "---- fim ----"},
+
+		// Remove Objects Selected Command
+		{"cmdROSMsg", "Objetos removidos."},
 
 		// Scale Objects None Selected Command
 		{"cmdSOMsg", "Selecione algumas arestas/faces."},

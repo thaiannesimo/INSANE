@@ -73,8 +73,7 @@ public class DrawQuadMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDQMsg1"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg1"));
 	}
 
 // *************************************************************************************************************************************
@@ -158,8 +157,7 @@ public class DrawQuadMouseCommand implements Command {
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDQMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg2"));
 		}
 		
 		if (clicks == 2) {
@@ -172,8 +170,7 @@ public class DrawQuadMouseCommand implements Command {
 			pq.setControlPoint(control.getCoords());
 			pq.setEndPoint(point);
 			da.setMovedCommand(pq);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDQMsg3"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg3"));
 		} 
 		
 		if (clicks == 3) {
@@ -184,8 +181,8 @@ public class DrawQuadMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawQuadMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg1") + bundle.getString("cmdOR"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 		
 	}

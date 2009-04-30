@@ -69,8 +69,7 @@ public class DrawEdgeMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDEMsg1"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDEMsg1"));
 	}
 
 // *************************************************************************************************************************************
@@ -160,8 +159,7 @@ public class DrawEdgeMouseCommand implements Command {
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(v1.getCoords());
 			da.setMovedCommand(pl);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDEMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDEMsg2"));
 		}
 		
 		if (clicks == 2) {
@@ -172,8 +170,8 @@ public class DrawEdgeMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawEdgeMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDEMsg1") + bundle.getString("cmdOR"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 
 	}

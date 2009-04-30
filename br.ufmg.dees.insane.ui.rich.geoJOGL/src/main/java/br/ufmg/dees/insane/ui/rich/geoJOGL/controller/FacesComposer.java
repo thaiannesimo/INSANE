@@ -332,22 +332,6 @@ public class FacesComposer implements Composable {
 				}
 			}
 			
-//			// finish the face
-//			glu.gluTessEndPolygon(tobj);
-//			gl.glEndList();
-//			glu.gluDeleteTess(tobj);
-//			
-////			if (this.getVisualizable().isLabelOn()) {
-////				gl.glRasterPos3f((float) ((xMax + xMin) / 2), (float) ((yMax + yMin) / 2), (float) ((zMax + zMin) / 2));
-////				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Face) facesList.get(i).getRepresents()).getId());
-////			}
-//			
-//			fD.getColor().getRGBColorComponents(colorsB);
-//			
-//			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-//			gl.glCallList(startList + i);
-//			gl.glFlush();
-			
 			// finish the face
 			glu.gluTessEndPolygon(tobj);
 			gl.glEndList();
@@ -365,9 +349,8 @@ public class FacesComposer implements Composable {
 			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glCallList(startList + i);
 			
-			
-			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
+			gl.glDisable(GL.GL_LIGHT0);      	// Disable Default Light
+	        gl.glDisable(GL.GL_LIGHTING);		// Disable Lighting
 	        gl.glDisable(GL.GL_COLOR_MATERIAL);
 			
 	        gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);

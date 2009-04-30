@@ -141,8 +141,6 @@ public class ObjectsInfoSelectedCommand implements Command {
 
 		JOptionPane.showMessageDialog(intFrame, info, "INFO", 1);
 		
-		controller.deSelectAll();
-		
 	}
 
 	/** The undo method. */

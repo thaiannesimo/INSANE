@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -73,8 +75,7 @@ public class DrawCircleMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDCMsg1"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg1"));
 	}
 
 // *************************************************************************************************************************************
@@ -152,20 +153,18 @@ public class DrawCircleMouseCommand implements Command {
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
 			pc.setCenterPoint(center.getCoords());
 			da.setMovedCommand(pc);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdDCMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg2"));
 		}
 		if (clicks == 2) {
 			da.repaint();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			vertex = dataStructure.getVertex(point);
-			ray = (center.getCoords()).distance(vertex.getCoords());
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawCircleMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg1") + bundle.getString("cmdOR"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 		
 	}
@@ -177,6 +176,8 @@ public class DrawCircleMouseCommand implements Command {
 	 */
 	private void makeCircularEdge() {
 		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
+			ray = (center.getCoords()).distance(vertex.getCoords());
+			
 			double x = ray * Math.cos(a) + center.getCoords().getX();
 			double y = ray * Math.sin(a) + center.getCoords().getY();
 			
@@ -192,11 +193,14 @@ public class DrawCircleMouseCommand implements Command {
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		Vertex v = dataStructure.getVertex(vertex.getCoords()); 
 		opME.addEdge(v, v, curve);
-		
-		controller.setDataStructure(dataStructure);
-		da.recompose();
 	
-		pList.clear();
+		if (opME.getMessage() == null) {
+			controller.setDataStructure(dataStructure);
+			da.recompose();	
+		} else {
+			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+		}			
+		
 		clicks = 0;
 		
 	}

@@ -76,8 +76,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMRHMsg1"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1"));
 	}
 
 // *************************************************************************************************************************************
@@ -158,8 +157,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 				clicks = 0;
 				da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
 			}
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMRHMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg2"));
 		}
 		
 		if (clicks == 2) {
@@ -170,8 +168,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
 			pr.setInitialPoint(point);
 			da.setMovedCommand(pr);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMRHMsg3"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
 		}
 		
 		if (clicks == 3) {
@@ -182,8 +179,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 		
 	}

@@ -63,7 +63,6 @@ public class CopyObjectsSelectedCommand implements Command {
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private ResourceBundle				bundle;
-	private IPoint3d 					point;
 	private IPoint3d					basePoint;
 	private IPoint3d					finalPoint;
 	private int							clicks = 0;
@@ -90,8 +89,7 @@ public class CopyObjectsSelectedCommand implements Command {
 		this.edgesList = controller.getSelectedEdgesList();
 		this.facesList = controller.getSelectedFacesList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg1"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCOMsg1"));
 	}
 
 	/**
@@ -106,56 +104,22 @@ public class CopyObjectsSelectedCommand implements Command {
 	 * Decides what to do, depending on the number of clicks.
 	 */
 	private void countClicks() {
-
+		
 		if (clicks == 1) {
-			controller.deSelectAll();
-			point = da.getWorldPoint();
-			select(point);
+			basePoint = da.getWorldPoint();
 			da.repaint();
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCOMsg2"));
 		}
 		
 		if (clicks == 2) {
-			basePoint = da.getWorldPoint();
-			da.repaint();
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdCOMsg3"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
-		}
-		
-		if (clicks == 3) {
 			finalPoint = da.getWorldPoint();
 			copy();
 			controller.deSelectAll();
 			da.repaint();
 			clicks = 0;
-			da.setClickedCommand(new MoveObjectsSelectedCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			da.setClickedCommand(new CancelCommandJOGL(intFrame));
 		}
 		
-	}
-	
-	/**
-	 * Selects the face and all the edges and vertices of the selected face.
-	 * @param point the selection point
-	 */
-	private void select(IPoint3d point) {
-		controller.select(da.getViewPoint(point));
-		if (!controller.getSelectedFacesList().isEmpty()) {
-			for (int i = 0; i < controller.getSelectedFacesList().size(); i++) {
-				for (int j = 0; j < dataStructure.getVerticesFace(controller.getSelectedFacesList().get(i)).size(); j++) {
-					controller.getComposer("VERTEX_COMPOSER").select(da.getViewPoint(dataStructure.getVerticesFace(controller.getSelectedFacesList().get(i)).get(j).getCoords()));
-				}
-				for (int j = 0; j < dataStructure.getEdges(controller.getSelectedFacesList().get(i)).size(); j++) {
-					controller.getComposer("EDGES_COMPOSER").select(da.getViewPoint(dataStructure.getEdges(controller.getSelectedFacesList().get(i)).get(j).getVStart().getCoords()));
-				}
-			}
-		} else {
-			controller.deSelectAll();
-			da.repaint();
-			da.setClickedCommand(new CopyObjectsSelectedCommand(intFrame));
-		}
 	}
 	
 	/**

@@ -293,6 +293,7 @@ public class ColorSettingsDialog extends JDialog {
 			}
 		});
 		panel.add(btnColorGrid);
+		btnColorGrid.setEnabled(false);
 		
 		// selections (vertices)
 		btnColorSelectionsV = new JButton();

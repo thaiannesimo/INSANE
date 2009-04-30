@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -38,6 +40,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class MirrorObjectNoneSelectedCommand implements Command {
 
 	private InternalInterface			intFrame;
+	private ResourceBundle				bundle;
 
 	/**
 	 * Default constructor.
@@ -45,13 +48,14 @@ public class MirrorObjectNoneSelectedCommand implements Command {
 	 */
 	public MirrorObjectNoneSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	/**
 	 * The execute method.
 	 */
 	public void execute() {
-		JOptionPane.showMessageDialog(intFrame, "Select some objects.", "Info", 1);
+		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSelect"), "Info", 1);
 	}
 	
 	/** The undo method. */

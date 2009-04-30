@@ -345,6 +345,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		// Commons
 		{"cmdRight", "Right click to end command."},
 		{"cmdSelect", "Select some objects."},
+		{"cmdOR", " (or)"},
 
 		// Break Edge At Intersection Command
 		{"cmdBEAIMsg1", "There is no insersection point."},
@@ -359,9 +360,8 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdBEUVMsg", "Select only one edge and one vertex."},
 
 		// Copy Objects Mouse Command
-		{"cmdCOMsg1", "Select the object to copy (node/edge/face)."},
-		{"cmdCOMsg2", "Select the base point to copy."},
-		{"cmdCOMsg3", "Select the final point to finish."},
+		{"cmdCOMsg1", "Select the base point to copy."},
+		{"cmdCOMsg2", "Select the final point to finish."},
 		
 		// Draw Arc Mouse Command
 		{"cmdDAMsg1", "Select the arc's center point."},
@@ -435,9 +435,8 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdMRHMsg4", "Select a face!"},
 
 		// Move Objects Mouse Command
-		{"cmdMOMsg1", "Select the object to move (node/edge/face)."},
-		{"cmdMOMsg2", "Select the base point to move."},
-		{"cmdMOMsg3", "Select the final point to finish."},
+		{"cmdMOMsg1", "Select the base point to move."},
+		{"cmdMOMsg2", "Select the final point to finish."},
 
 		// Move Edge Command
 		{"cmdMEMsg", "Select at least one edge."},
@@ -463,6 +462,9 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdOIS15", ">> edges "},
 		{"cmdOIS16", "/ vertices "},
 		{"cmdOIS17", "-- finish --"},
+
+		// Remove Objects Selected Command
+		{"cmdROSMsg", "Objects removed."},
 
 		// Scale Objects None Selected Command
 		{"cmdSOMsg", "Select some edges/faces."},

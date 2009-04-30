@@ -70,8 +70,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMPHMsg1"));
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg1"));
 		vList = new LinkedList<Vertex>();
 	}
 
@@ -153,8 +152,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 				clicks = 0;
 				da.setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
 			}
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdMPHMsg2"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg2"));
 		} else {
 			da.repaint();
 			getVertex();
@@ -168,8 +166,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
 //			pl.setInitialPoint(start.getCoords());
 //			da.setMovedCommand(pl);
 //			da.setRepainting(true);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(bundle.getString("cmdRight"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg1") + bundle.getString("cmdOR"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 		
 	}
