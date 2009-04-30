@@ -475,6 +475,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdSDMsg3", "Total distance between vertices: "},
 		{"cmdSDMsg4", "Select only two vertices."},
 
+		{"cmdOr", "ou"}
 
 
 

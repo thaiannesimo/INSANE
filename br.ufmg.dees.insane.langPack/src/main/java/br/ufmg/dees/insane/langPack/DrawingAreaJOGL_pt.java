@@ -475,9 +475,10 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdSDMsg2", "Dist\u00e2ncias ----> "},
 		{"cmdSDMsg3", "Dist\u00e2ncia total entre os v\u00e9rtices: "},
 		{"cmdSDMsg4", "Selecione apenas dois v\u00e9rtices."},
+		
+		{"cmdOr", "ou"}
 
-
-
+		
 
 
 

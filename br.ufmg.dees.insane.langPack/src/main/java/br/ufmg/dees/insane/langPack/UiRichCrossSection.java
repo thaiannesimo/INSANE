@@ -132,6 +132,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"uiItemEdgeSettings", "Edge Settings"},
 		{"uiItemVertexSettings", "Vertex Settings"},
 		{"uiItemScaleColorsSettings", "Scale Colors Settings"},
+		{"lockZ", "Lock Z Coordinate"},
 
 	
 		//Tool bars		
@@ -150,7 +151,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipEdgesSettings", "Edges Settings"},
 		{"toolTipVertexSettings", "Vertex Settings"},
 		{"toolTipColorsSettings", "Colors Settings"},
-		{"toolTipLimitsSettings", "Drawing Area Settings"},
+		{"toolTipLimitsSettings", "Limits Settings"},
 		
 		//North tool bar
 		{"toolTipSetLimits", "Set Limits"},
@@ -188,6 +189,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		//Select Tool Bar
 		{"selectToolBarName", "Select"},
 		{"toolTipSelect", "Select"},
+		{"toolTipSelectWindow", "Select Window"},
 		{"toolTipSelectVertex", "Select only vertices"},
 		{"toolTipSelectEdge", "Select only edges"},
 		{"toolTipSelectFace", "Select only faces"},

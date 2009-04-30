@@ -200,6 +200,7 @@ public class DrawCubicMouseCommand implements Command {
 			da.setShape(null);
 			da.setClickedCommand(new DrawCubicMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCuMsg1") + bundle.getString("cmdOR"));
+			//((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCuMsg1"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 		

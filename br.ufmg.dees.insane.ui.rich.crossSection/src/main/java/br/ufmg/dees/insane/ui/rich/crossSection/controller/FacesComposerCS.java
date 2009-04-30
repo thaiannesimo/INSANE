@@ -255,6 +255,8 @@ public class FacesComposerCS implements Composable {
 				
 			}	
 			
+			gl.glColor3d(255, 255, 255);
+			
 			if (this.getVisualizable().isLabelOn()) {
 				this.getVisualizable().setLabelColor(Color.WHITE);
 				

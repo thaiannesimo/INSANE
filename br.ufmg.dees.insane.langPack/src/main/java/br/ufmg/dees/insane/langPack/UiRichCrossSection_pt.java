@@ -87,7 +87,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"textFitLimitsM", "Enquadrar Limites"},
 		{"textDiscretizeCrossSectionM", "Discretizar"},	
 		{"textCrossSectionpropertiesM", "Propiedades"},	
-		{"textChangeColorM", "Mudar Cor"},	
+		{"textChangeColorM", "Configurar Cor"},	
 
 		//Menu Discrete Cross Section
 		{"menuDiscreteCrossSection", "Se\u00e7\u00e3o Tranversal Discretizada"},
@@ -102,7 +102,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
        
        		{"uiMenuZoom", "Aproximar"},
        		{"uiItemWindow", "Aproximar com janela"},
-        	{"uiItemZoomIn", "Aproximar mais"},
+        	{"uiItemZoomIn", "Aproximar"},
       	  	{"uiItemZoomOut", "Afastar"},
         	{"uiItemZoomExtends", "Enquadrar nos extremos"},
         	{"uiItemZoomAll", "Enquadrar nos limites"},
@@ -126,12 +126,13 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		// Menu Settings
 		{"uiMenuSettings", "Configurar"},
 		{"uiItemGenSettings", "Configura\u00e7\u00f5es Gerais"},
-		{"uiItemLimitsSettings", "Area de desenho"},
+		{"uiItemLimitsSettings", "Configurar limites"},
 		{"uiItemFaceSettings", "Configura\u00e7\u00f5es de Faces"},
 		{"uiItemEdgeSettings", "Configura\u00e7\u00f5es de Arestas"},
 		{"uiItemVertexSettings", "Configura\u00e7\u00f5es de Vertices"},
 		{"uiItemColorsSettings", "Configura\u00e7\u00f5es de Cores"},
-		
+		{"lockZ", "Fixar coordenada Z"},		
+
 		//Tool bars		
 		//NorthToollBar
 
@@ -155,7 +156,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipEdgesSettings", "Atribui\u00e7\u00f5es de arestas"},
 		{"toolTipVertexSettings", "Atribui\u00e7\u00f5es de vertices"},
 		{"toolTipScaleColorsSettings", "Atribui\u00e7\u00f5es de escala de cores"},
-		{"toolTipLimitsSettings", "Atribui\u00e7\u00f5es da \u00e1rea de desenho"},		
+		{"toolTipLimitsSettings", "Configurar Limites"},		
 
 		//North tool bar
 		{"toolTipSetLimits", "Definir Limites"},
@@ -198,6 +199,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		//Select Tool Bar /menuSelect
 		{"selectToolBarName", "Selecionar"},
 		{"toolTipSelect", "Selecionar"},
+		{"toolTipSelectWindow", "Selecionar por janela"},
 		{"toolTipSelectVertex", "Selecionar apenas v\u00e9rtices"},
 		{"toolTipSelectEdge", "Selecionar apenas arestas"},
 		{"toolTipSelectFace", "Selecionar apenas faces"},
@@ -376,7 +378,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgDUBBtnCancel", "Cancelar"},
 		
 		//SetLimitsDialog
-		{"dlgSLTitle", "Set Limits"},
+		{"dlgSLTitle", "Configurar Limites"},
 		{"dlgSLPPanel","Novos Limites"},
 		{"dlgSLLLabelX", "Limite x: "},
 		{"dlgSLLLabelY", "Limite y: "},

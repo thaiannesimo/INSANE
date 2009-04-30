@@ -47,9 +47,7 @@ public class PreviewCircleCommand implements Command {
     private IPoint3d					center;
     private IPoint3d					point;
     private IPoint3d[] 					auxiliarPoints;
-    
-//  ****************************************************************************
-	
+
     /**
      * Creates new PreviewCircleCommand and gets the
      * DrawingArea from parent.
@@ -69,41 +67,60 @@ public class PreviewCircleCommand implements Command {
     public void execute() {
         try {
         	point = da.getWorldPoint();
+        	
+        	System.out.println("pointX: " + point.getX() + " pointY: " + point.getY() + " pointZ: " + point.getZ());
+        	
+//        	IPoint3d aux = new IPoint3d(center.getX() + 1.0, center.getY(), center.getZ());
+//
+//    		double[] vector0 = new double[2];
+//    		vector0[0] = aux.getX() - center.getX();
+//    		vector0[1] = aux.getY() - center.getY();
+//    		IVector iv0 = new IVector(vector0);
+//
+//    		double[] vector2 = new double[2];
+//    		vector2[0] = point.getX() - center.getX();
+//    		vector2[1] = point.getY() - center.getY();
+//    		IVector iv2 = new IVector(vector2);
+//
+//    		double angStart = getAngleBetweenVectors(iv2, iv0);
+//
+//    		double diferY = point.getY() - center.getY();
+//    		if (diferY < 0) {
+//    			angStart = 360 - angStart;
+//    		}
+//
+//    		double angleIncr = 5.0;
+//    		int np = (int) (360.0 / angleIncr);
+//    		double x = 0;
+//    		double y = 0;
+//    		double z = 0;
+//    		double angle;
 
-        	IPoint3d aux = new IPoint3d(center.getX() + 5.0, center.getY(), center.getZ());
-
-    		double[] vector0 = new double[2];
-    		vector0[0] = aux.getX() - center.getX();
-    		vector0[1] = aux.getY() - center.getY();
-    		IVector iv0 = new IVector(vector0);
-
-    		double[] vector2 = new double[2];
-    		vector2[0] = point.getX() - center.getX();
-    		vector2[1] = point.getY() - center.getY();
-    		IVector iv2 = new IVector(vector2);
-
-    		double angStart = getAngleBetweenVectors(iv2, iv0);
-
-    		double diferY = point.getY() - center.getY();
-    		if (diferY < 0) {
-    			angStart = 360 - angStart;
-    		}
-
-    		double angleIncr = 5.0;
-    		int np = (int) (360.0 / angleIncr);
-    		double x = 0;
-    		double y = 0;
-    		double z = 0;
-    		double angle;
-
-    		this.auxiliarPoints = new IPoint3d[np];
+    		//this.auxiliarPoints = new IPoint3d[np];
     		
-    		for (int i = 0; i < np; i++) {
-				angle = angStart + (angleIncr * (i + 1));
-				x = this.getRadius() * Math.cos(angle * Math.PI / 180) + center.getX();
-				y = this.getRadius() * Math.sin(angle * Math.PI / 180) + center.getY();
-				z = center.getZ();
-				auxiliarPoints[i] = new IPoint3d(x, y, z);
+//    		for (int i = 0; i < np; i++) {
+//				angle = angStart + (angleIncr * (i + 1));
+//				x = this.getRadius() * Math.cos(angle * Math.PI / 180.0) + center.getX();
+//				y = this.getRadius() * Math.sin(angle * Math.PI / 180.0) + center.getY();
+//				z = center.getZ();
+//							
+//				auxiliarPoints[i] = new IPoint3d(x, y, z);
+//
+//	        	System.out.println("auxpointX: " + x + " pointY: " + y + " pointZ: " + z);
+//			}
+    		
+    		int count = 0;
+    		this.auxiliarPoints = new IPoint3d[201];
+    		for (double i = 0; i < 2 * Math.PI; i += (Math.PI / 100.0)) {
+				
+    			double angle = i;
+				double x = this.getRadius() * Math.cos(angle) + center.getX();
+			    double y = this.getRadius() * Math.sin(angle) + center.getY();
+				double z = center.getZ();
+							
+				auxiliarPoints[count] = new IPoint3d(x, y, z);
+				count++;
+	        	System.out.println("auxpointX: " + x + " pointY: " + y + " pointZ: " + z);
 			}
         	
             da.setShape(auxiliarPoints);
