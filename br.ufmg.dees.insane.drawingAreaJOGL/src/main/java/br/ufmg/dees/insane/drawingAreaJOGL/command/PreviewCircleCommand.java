@@ -37,8 +37,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * @author Vilela, Carlos Henrique Belem
- * @since 19 dez 2008
+ * The Preview Circle Command.
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
+ * @since 19 December 2008
+ * @version 05 May 2009
  */
 public class PreviewCircleCommand implements Command {
     
@@ -66,10 +68,12 @@ public class PreviewCircleCommand implements Command {
      */
     public void execute() {
         try {
-        	point = da.getWorldPoint();
-        	
-        	System.out.println("pointX: " + point.getX() + " pointY: " + point.getY() + " pointZ: " + point.getZ());
-        	
+        	point = new IPoint3d(da.getWorldPoint().getX(), da.getWorldPoint().getY(), da.getWorldPoint().getZ());
+        	//if Z is locked, get its value;
+			if (((IViewJOGL) intFrame.getView()).getViewStateJOGL().isZLocked()) {
+					point.setZ((((IViewJOGL) intFrame.getView()).getViewStateJOGL().getZ()));
+			}
+        	        	
 //        	IPoint3d aux = new IPoint3d(center.getX() + 1.0, center.getY(), center.getZ());
 //
 //    		double[] vector0 = new double[2];
