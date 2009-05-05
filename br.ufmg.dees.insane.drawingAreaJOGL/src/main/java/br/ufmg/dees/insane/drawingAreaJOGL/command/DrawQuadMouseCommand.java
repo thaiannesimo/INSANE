@@ -83,6 +83,7 @@ public class DrawQuadMouseCommand implements Command {
 	 * It adds points using the mouse to enter its coords.
 	 */
 	public void execute() {
+		controller.deSelectAll();
 		clicks++;
 
 		countClicks();
@@ -91,6 +92,7 @@ public class DrawQuadMouseCommand implements Command {
 			makeQuadEdge();
 		}
 		
+		controller.deSelectAll();
 	}
 
 // *************************************************************************************************************************************
@@ -100,7 +102,7 @@ public class DrawQuadMouseCommand implements Command {
 	 * If it's not, makes a new vertex with the points coordinates.
 	 */
 	private void getVertex() {
-		point = new IPoint3d(da.getWorldPoint());
+		point = da.getWorldPoint();
 		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
@@ -131,6 +133,7 @@ public class DrawQuadMouseCommand implements Command {
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
+				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
 					da.recompose();	

@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -188,7 +190,7 @@ public class DrawEdgeMouseCommand implements Command {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
 		clicks = 0;

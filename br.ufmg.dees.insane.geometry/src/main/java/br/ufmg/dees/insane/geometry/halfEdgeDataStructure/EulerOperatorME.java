@@ -62,9 +62,12 @@ public class EulerOperatorME {
 		
 		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 			Edge auxE = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-			if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
+			if (auxE.getShapeCurve() == null) {
+				if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
 				control = false;
-			}
+				}
+			} 
+			
 		}
 
 		if (control) {
@@ -95,7 +98,7 @@ public class EulerOperatorME {
 		
 		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 			Edge auxE = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-			if (((auxE.getVEnd() == v1) & (auxE.getVStart() == v2)) | ((auxE.getVEnd() == v2) & (auxE.getVStart() == v1))) {
+			if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
 				if (auxE.getShapeCurve() == curve) {
 					control = false;					
 				}
