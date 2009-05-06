@@ -243,7 +243,6 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		
 		// Face Info Dialog
 		{"dlgFITitle", "Face Info"},
-		{"dlgFIFace", "Face"},
 		{"dlgFIGetInfo", "Get Info"},
 		{"dlgFIVertices", "Vertices"},
 		{"dlgFIEdges", "Edges"},
@@ -425,8 +424,9 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdMCHMsg3", "Determine the circular hole's ray to finish."},
 
 		// Make Polygonal Hole Mouse Command
-		{"cmdMPHMsg1", "Select the polygonal hole's initial point."},
-		{"cmdMPHMsg2", "Select other points to continue the polygon."},
+		{"cmdMPHMsg1", "Select a face to make the hole."},
+		{"cmdMPHMsg2", "Select the polygonal hole's initial point."},
+		{"cmdMPHMsg3", "Select other points to continue the polygon."},
 
 		// Make Rectangular Hole Mouse Command
 		{"cmdMRHMsg1", "Select a face to make the hole."},

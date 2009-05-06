@@ -243,7 +243,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 
 		// Face Info Dialog
 		{"dlgFITitle", "Info Faces"},
-		{"dlgFIFace", "Face"},
 		{"dlgFIGetInfo", "Obter Info"},
 		{"dlgFIVertices", "Vértices"},
 		{"dlgFIEdges", "Arestas"},
@@ -426,9 +425,10 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdMCHMsg3", "Determine o raio do furo circular para terminar."},
 
 		// Make Polygonal Hole Mouse Command
-		{"cmdMPHMsg1", "Selecione o ponto inicial do furo poligonal."},
-		{"cmdMPHMsg2", "Selecione outros pontos para continuar o polígono."},
-
+		{"cmdMPHMsg1", "Selecione uma face para fazer o furo."},
+		{"cmdMPHMsg2", "Selecione o ponto inicial do furo poligonal."},
+		{"cmdMPHMsg3", "Selecione outros pontos para continuar o polígono."},
+		
 		// Make Rectangular Hole Mouse Command
 		{"cmdMRHMsg1", "Selecione uma face para fazer o furo."},
 		{"cmdMRHMsg2", "Selecione o ponto inicial do furo retangular."},
