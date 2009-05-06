@@ -68,10 +68,9 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
 	 * The execute method.<br>
 	 */
 	public void execute() {
-		//EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-		//opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
 		makeHole();
-		da.setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
+		da.removeAllCommands();
+		new CancelCommandJOGL(intFrame);
 	}
 
 	/**
@@ -88,9 +87,7 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opKFME.getMessage(), "Ooops...", 2);
 		}
-		
 		controller.deSelectAll();
-		
 	}
 	
 	/** The undo method. */

@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -48,7 +46,6 @@ public class MakePolygonalHoleCommand implements Command {
 	}
 
 	/**
-	 * 
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
@@ -60,7 +57,6 @@ public class MakePolygonalHoleCommand implements Command {
 
 	/**
 	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
@@ -68,8 +64,8 @@ public class MakePolygonalHoleCommand implements Command {
 		if (intFrame.isKeyboardOn()) {
 			new MakePolygonalHoleKeyboardCommand(intFrame).execute();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "THE MOUSE COMMAND IS UNABLED!\n\nPlease use the keyboard command instead.", "Attention!", 1);
-			//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
+			//JOptionPane.showMessageDialog(intFrame, "THE MOUSE COMMAND IS UNABLED!\n\nPlease use the keyboard command instead.", "Attention!", 1);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
 		}
 
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));

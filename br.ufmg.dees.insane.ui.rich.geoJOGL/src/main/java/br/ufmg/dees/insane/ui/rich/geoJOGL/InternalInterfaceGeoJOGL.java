@@ -83,6 +83,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.JoinEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LockZCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
@@ -93,6 +94,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RotateObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ScaleObjectCommand;
@@ -113,6 +115,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDistanceBetweenVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowSelectionCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
@@ -162,7 +165,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
 //	private Command				cmdZoomWheel;			//= new ZoomWheelCommand(this);
 	private Command				cmdZoomFit				= new ZoomExtendsCommandJOGL(this);
-	private Command				cmdZoomAll;				//= new ZoomAllCommand(this);
+	private Command				cmdZoomAll				= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
 	private Command				cmdRedraw				= new RedrawCommandJOGL(this);
 	private Command				cmdSetPlanXY;			//= new SetPlanXYCommand(this);
@@ -200,7 +203,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdMakeHole				= new MakePolygonalHoleCommand(this);
 	private Command				cmdMakeCircularHole		= new MakeCircularHoleCommand(this);
 	private Command				cmdMakeRetangularHole	= new MakeRectangularHoleCommand(this);
-	private Command				cmdRemoveHole;			//= new SetRemoveHoleCommand(this);
+	private Command				cmdRemoveHole			= new RemoveHoleCommand(this);
 
 	// Draw Commands
 	private Command				cmdDrawMultiline		= new DrawMultilineCommand(this);
@@ -221,6 +224,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private Command				cmdGridSettings;		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
+	private Command				cmdLockZ				= new LockZCommand(this);
 
 	// Select Commands
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
@@ -294,10 +298,11 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static JMenu		menuSettings			= new JMenu();
 	private static CmdMenu		itemToolBars			= new CmdMenu();
 	private static CmdMenu		itemShowAxis			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-	private static CmdMenu		itemGrid				= new CmdMenu();
+	private static CmdMenu		itemGrid				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
 	private static CmdMenu		itemLimits				= new CmdMenu();
 	private static CmdMenu		itemVEF					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
 	private static CmdMenu		itemColors				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static CmdMenu		itemLockZ				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LockZ.gif")));
 
 	// Menu Draw
 	private static JMenu		menuDraw				= new JMenu();
@@ -456,6 +461,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdButton	btnAxis					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
 	private static CmdButton	btnVEF					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
 	private static CmdButton	btnColors				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static CmdButton	btnLockZ				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LockZ.gif")));
 
 	// ToolBar WorkPlane
 	private static JToolBar		workPlaneToolBar		= new JToolBar();
@@ -680,6 +686,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 		itemColors.setText(bundle.getString("uiColors"));
 		btnColors.setToolTipText(bundle.getString("uiColors"));
+		
+		itemLockZ.setText("Lock Z");
+		btnLockZ.setToolTipText("Lock Z");
 
 		// Menu Draw
 		menuDraw.setText(bundle.getString("uiMnuDraw"));
@@ -1008,7 +1017,6 @@ itemSelectByName.setText("Select by name");
 			itemRemoveHole.removeListeners();
 			itemRemoveHole.setCommand(cmdRemoveHole);
 			itemRemoveHole.addActionListener(this);
-			itemRemoveHole.setEnabled(false);
 
 			menuModify.addSeparator();
 
@@ -1063,6 +1071,11 @@ itemSelectByName.setText("Select by name");
 			itemColors.removeListeners();
 			itemColors.setCommand(cmdColorsSettings);
 			itemColors.addActionListener(this);
+			
+			menuSettings.add(itemLockZ);
+			itemLockZ.removeListeners();
+			itemLockZ.setCommand(cmdLockZ);
+			itemLockZ.addActionListener(this);
 
 			menuSettings.addSeparator();
 
@@ -1535,6 +1548,12 @@ itemSelectByName.setText("Select by name");
 			btnColors.removeListeners();
 			btnColors.setCommand(cmdColorsSettings);
 			btnColors.addActionListener(this);
+			
+			settingsToolBar.add(btnLockZ);
+			setDimensionButtons(btnLockZ);
+			btnLockZ.removeListeners();
+			btnLockZ.setCommand(cmdLockZ);
+			btnLockZ.addActionListener(this);
 
 			return settingsToolBar;
 		}
@@ -1558,42 +1577,36 @@ itemSelectByName.setText("Select by name");
 			btnZoom.removeListeners();
 			btnZoom.setCommand(cmdZoom);
 			btnZoom.addActionListener(this);
-			//btnZoom.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomIn);
 			setDimensionButtons(btnZoomIn);
 			btnZoomIn.removeListeners();
 			btnZoomIn.setCommand(cmdZoomIn);
 			btnZoomIn.addActionListener(this);
-			//btnZoomIn.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomOut);
 			setDimensionButtons(btnZoomOut);
 			btnZoomOut.removeListeners();
 			btnZoomOut.setCommand(cmdZoomOut);
 			btnZoomOut.addActionListener(this);
-			//btnZoomOut.setEnabled(false);
 			
 			zoomToolBar.add(btnZoomAll);
 			setDimensionButtons(btnZoomAll);
 			btnZoomAll.removeListeners();
 			btnZoomAll.setCommand(cmdZoomAll);
 			btnZoomAll.addActionListener(this);
-			btnZoomAll.setEnabled(false);
 
 			zoomToolBar.add(btnZoomExtents);
 			setDimensionButtons(btnZoomExtents);
 			btnZoomExtents.removeListeners();
 			btnZoomExtents.setCommand(cmdZoomFit);
 			btnZoomExtents.addActionListener(this);
-			//btnZoomExtents.setEnabled(false);
 
 			zoomToolBar.add(btnZoomPrevious);
 			setDimensionButtons(btnZoomPrevious);
 			btnZoomPrevious.removeListeners();
 			btnZoomPrevious.setCommand(cmdLastZoom);
 			btnZoomPrevious.addActionListener(this);
-			btnZoomPrevious.setEnabled(false);
 			
 			return zoomToolBar;
 		}

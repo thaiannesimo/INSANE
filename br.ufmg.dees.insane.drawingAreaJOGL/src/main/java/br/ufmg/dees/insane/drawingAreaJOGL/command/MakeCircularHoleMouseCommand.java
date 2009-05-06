@@ -155,7 +155,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 			if (!controller.getSelectedFacesList().isEmpty()) {
 				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
 			} else {
-				JOptionPane.showMessageDialog(intFrame, "Select a face!", "Ooops...", 2);
+				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMRHMsg4"), "Ooops...", 2);
 				controller.deSelectAll();
 				clicks = 0;
 				da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
