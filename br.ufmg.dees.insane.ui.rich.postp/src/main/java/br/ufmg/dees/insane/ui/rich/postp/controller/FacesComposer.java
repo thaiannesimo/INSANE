@@ -162,11 +162,9 @@ public class FacesComposer implements Composable {
 		for (int k = 0; k < this.facesDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
 			
-			if(!matColor.containsKey(fcs.get(k).getValue("Material"))){
-				matColor.put((String)fcs.get(k).getValue("Material"), this.getFaceColor(matColor.size()));
+			if (!matColor.containsKey(fcs.get(k).getValue("Material"))) {
+				matColor.put((String) fcs.get(k).getValue("Material"), this.getFaceColor(matColor.size()));
 			}
-			
-			
 			
 			// get the selected faces to be draw later
 			if (face.isSelected()) {
@@ -175,7 +173,7 @@ public class FacesComposer implements Composable {
 			} else if (!face.isSelected()) {
 				// drawing the unselected faces
 				//face.setFillColor(faceVisualizable.getColor());
-				face.setFillColor(matColor.get((String)fcs.get(k).getValue("Material")));
+				face.setFillColor(matColor.get((String) fcs.get(k).getValue("Material")));
 
 				if (faceVisualizable.getFillType().equals("NONE")) {
 					face.setFillType((byte) 1);
@@ -290,7 +288,12 @@ public class FacesComposer implements Composable {
 		}
 	}
 
-	public Color getFaceColor(int i){
+	/**
+	 * Face clolor.
+	 * @param i the id.
+	 * @return the color.
+	 */
+	public Color getFaceColor(int i) {
 		ArrayList<Color> colors = new ArrayList<Color>();
 		colors.add(Color.red);
 		colors.add(Color.GREEN);
@@ -300,12 +303,12 @@ public class FacesComposer implements Composable {
 		colors.add(Color.GRAY);
 		colors.add(Color.CYAN);
 		colors.add(Color.MAGENTA);
-		
+
 		Color color = Color.GRAY;
-		if(i<(colors.size()-1)){
+		if (i < (colors.size() - 1)) {
 			color = colors.get(i);
 		}
-		
+
 		return color;
 	}
 	

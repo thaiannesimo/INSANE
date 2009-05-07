@@ -362,11 +362,11 @@ public class NodalLoadsComposer implements Composable {
 				draw.setScale(1);
 				
 				Color bgColor = this.view.getViewState().getBgcolor();
-				if(bgColor.getRed() == 0 && bgColor.getGreen() == 0 && bgColor.getBlue() == 0){
-					((NodalLoadDraw)draw).setLoadColor(Color.GREEN);
-				}else {
-					((NodalLoadDraw)draw).setLoadColor(new Color(0,0,150));
-					((NodalLoadDraw)draw).setLoadColor(new Color(0,0,0));
+				if (bgColor.getRed() == 0 && bgColor.getGreen() == 0 && bgColor.getBlue() == 0) {
+					((NodalLoadDraw) draw).setLoadColor(Color.GREEN);
+				} else {
+					((NodalLoadDraw) draw).setLoadColor(new Color(0, 0, 150));
+					((NodalLoadDraw) draw).setLoadColor(new Color(0, 0, 0));
 				}
 				
 				draw.draw(g);
@@ -384,10 +384,10 @@ public class NodalLoadsComposer implements Composable {
 				draw.setScale(1);
 				
 				Color bgColor = this.view.getViewState().getBgcolor();
-				if(bgColor.getRed() == 0 && bgColor.getGreen() == 0 && bgColor.getBlue() == 0){
-					((NodalLoadDraw)draw).setLoadColor(Color.GREEN);
-				}else {
-					((NodalLoadDraw)draw).setLoadColor(new Color(0,0,150));
+				if (bgColor.getRed() == 0 && bgColor.getGreen() == 0 && bgColor.getBlue() == 0) {
+					((NodalLoadDraw) draw).setLoadColor(Color.GREEN);
+				} else {
+					((NodalLoadDraw) draw).setLoadColor(new Color(0, 0, 150));
 				}
 				
 				draw.draw(g);

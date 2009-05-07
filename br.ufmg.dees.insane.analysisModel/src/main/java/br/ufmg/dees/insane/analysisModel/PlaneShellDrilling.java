@@ -39,6 +39,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class PlaneShellDrilling extends PlaneShell {
 
+	private static final long serialVersionUID = 1L;
+	
 	/**
 	 * @uml.property  name="planeAnalysisModel"
 	 * @uml.associationEnd  multiplicity="(1 1)"
