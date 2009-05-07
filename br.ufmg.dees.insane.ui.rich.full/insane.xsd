@@ -191,6 +191,9 @@
 				<xs:element minOccurs="0" ref="Ftr1"/>
 				<xs:element minOccurs="0" ref="Ftr3"/>
 				<xs:element minOccurs="0" ref="lcs"/>
+				<xs:element minOccurs="0" ref="alpha"/>
+				<xs:element minOccurs="0" ref="sp1"/>
+				<xs:element minOccurs="0" ref="sp2"/>
 				<xs:element minOccurs="0" ref="Es"/>
 				<xs:element minOccurs="0" ref="gf"/>
 				<xs:element minOccurs="0" ref="BETA"/>
@@ -243,6 +246,8 @@
 				<xs:element minOccurs="0" ref="E2"/>
 				<xs:element minOccurs="0" ref="KC"/>
 				<xs:element minOccurs="0" ref="KT"/>
+				<xs:element minOccurs="0" ref="Betha"/>
+				<xs:element minOccurs="0" ref="Aph"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -270,6 +275,9 @@
 	<xs:element name="Ftr1" type="xs:double"/>
 	<xs:element name="Ftr3" type="xs:double"/>
 	<xs:element name="lcs" type="xs:double"/>
+	<xs:element name="alpha" type="xs:double"/>
+	<xs:element name="sp1" type="xs:double"/>
+	<xs:element name="sp2" type="xs:double"/>
 	<xs:element name="Es" type="xs:double"/>
 	<xs:element name="gf" type="xs:double"/>
 	<xs:element name="BETA" type="xs:double"/>
@@ -322,6 +330,8 @@
 	<xs:element name="E2" type="xs:double"/>
 	<xs:element name="KC" type="xs:double"/>
 	<xs:element name="KT" type="xs:double"/>
+	<xs:element name="Betha" type="xs:double"/>
+	<xs:element name="Aph" type="xs:double"/>
 <!-- XML Schema for DEGENERATION_LIST -->
 	
 	<xs:element name="DegenerationList">

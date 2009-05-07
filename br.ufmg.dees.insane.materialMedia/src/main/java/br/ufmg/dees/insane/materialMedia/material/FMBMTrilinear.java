@@ -28,9 +28,10 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-/** 
- * A class representing Fracture Mechanics Based Material Bilinear in compression and trilinear in tension.
- * @author Samuel Silva Penna, Tatiana Ribeiro.  
+/**
+ * A class representing Fracture Mechanics Based Material Bilinear in compression and trilinear in
+ * tension.
+ * @author Samuel Silva Penna, Tatiana Ribeiro.
  * @since 13/04/2009
  */
 public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Serializable {
@@ -41,17 +42,21 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 	 * Constructs a Concrete bilinear Material.
 	 */
 	public FMBMTrilinear() {
-		this.setLabel("FMBMBilinear");
+		this.setLabel("FMBMTrilinear");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 	}
 
 	/**
-	 * Constructs a Concrete bilinear Material and sets its keys.
+	 * Constructs a Concrete bilinear in compression and three-linear in tension Material and sets its keys.
+	 * The constructor of this class.
 	 * @param e0 e0
+	 * @param ni ni
 	 * @param e2 e2
 	 * @param fc fc
 	 * @param ft ft
-	 * @param ni ni
+	 * @param ftr1 ftr1
+	 * @param ftr3 ftr3
+	 * @param lcs lcs. 
 	 */
 	public FMBMTrilinear(double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs) {
 		this.setLabel("FMBMTrilinear");
@@ -66,7 +71,7 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 		this.setMaterialValues(Material.POISSON, ni);
 	}
 
-	/**{@inheritDoc} */
+	/** {@inheritDoc} */
 	@Override
 	protected double getPt(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -80,13 +85,12 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 		double ec = fc / e0;
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
 		double lcs = this.getMaterialValues(Concrete.L_C_S).doubleValue();
-		
-		double ep1 = (0.1+1000.0*(ft/e0))/1000.0;
-		double ep2 = (2.5/lcs)/1000.0;
-		
+
+		double ep1 = (0.1 + 1000.0 * (ft / e0)) / 1000.0;
+		double ep2 = (2.5 / lcs) / 1000.0;
+
 		double euc = ec + fc / e2;
 		double x = 0.0;
-		
 
 		if (e11 > 0.0) {
 
@@ -98,14 +102,13 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 				x = e0;
 			}
 			if (e11 > et && e11 < ep1) {
-				x = -(ft-ftr1) /(ep1 - et); 
+				x = -(ft - ftr1) / (ep1 - et);
 			}
 
 			if (e11 > ep1) {
-				x = -(ftr1-ftr3) /(ep2 - ep1); 
+				x = -(ftr1 - ftr3) / (ep2 - ep1);
 			}
-			
-			
+
 		}
 
 		if (e11 < 0.0) {
@@ -133,12 +136,11 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
 			x = FractureMechanicsBasedMaterials.getZERO();
 		}
-		
-		
+
 		return x;
 	}
 
-	/**{@inheritDoc} */
+	/** {@inheritDoc} */
 	@Override
 	protected double getPs(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -152,15 +154,15 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 		double ec = fc / e0;
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
 		double lcs = this.getMaterialValues(Concrete.L_C_S).doubleValue();
-		
-		double ep1 = (0.1+1000.0*(ft/e0))/1000.0;
-		double ep2 = (2.5/lcs)/1000.0;
-		
+
+		double ep1 = (0.1 + 1000.0 * (ft / e0)) / 1000.0;
+		double ep2 = (2.5 / lcs) / 1000.0;
+
 		double euc = ec + fc / e2;
 		double x = 0.0;
-		
-		double a = (ftr1-ft)/(ep1-et);
-		double b = (ftr3-ftr1)/(ep2-ep1);
+
+		double a = (ftr1 - ft) / (ep1 - et);
+		double b = (ftr3 - ftr1) / (ep2 - ep1);
 
 		if (e11 > 0.0) {
 
@@ -172,13 +174,13 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 				x = e0;
 			}
 			if (e11 > et && e11 < ep1) {
-				x = a+(ft-et*a)/e11;
+				x = a + (ft - et * a) / e11;
 			}
 
 			if (e11 > ep1) {
-				x = b+(ftr1-ep1*b)/e11;
+				x = b + (ftr1 - ep1 * b) / e11;
 			}
-			
+
 		}
 
 		if (e11 < 0.0) {

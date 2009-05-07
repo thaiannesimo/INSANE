@@ -89,6 +89,7 @@ public class Delaunay extends Triangulation {
 	 * The method inserts a point into the triangulation.
 	 * @param px The coordinate x of the point
 	 * @param py The coordinate y of the point
+	 * @param pz The coordinate z of the point
 	 */
 	public void insert(double px, double py, double pz) {
 		int eid;
@@ -582,6 +583,7 @@ class NodeD {
 	 * The constructor of this class.
 	 * @param x The x node coordinate
 	 * @param y The y node coordinate
+	 * @param z The z node coordinate
 	 */
 	public NodeD(double x, double y, double z) {
 		this.x = x;
@@ -594,6 +596,7 @@ class NodeD {
 	 * The constructor of this class.
 	 * @param x The x node coordinate
 	 * @param y The y node coordinate
+	 * @param z The z node coordinate
 	 * @param aLabel The node label
 	 */
 	public NodeD(double x, double y, double z, String aLabel) {

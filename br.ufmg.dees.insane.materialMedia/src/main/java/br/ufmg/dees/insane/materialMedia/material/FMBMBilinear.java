@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing Fracture Mechanics Based Materail Bilinear.
+ * A class representing Fracture Mechanics Based Material Bilinear.
  * @author Samuel Silva Penna  
  * @since 12/06/2008
  */

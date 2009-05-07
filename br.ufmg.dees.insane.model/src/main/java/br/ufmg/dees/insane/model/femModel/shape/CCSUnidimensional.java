@@ -46,6 +46,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public abstract class CCSUnidimensional extends CartesianCoordsShape implements Serializable {
 
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * Returns the lenght of an 1D element.
 	 * @param cN A matrix containing the nodal cartesian coordinates of the initial and final nodes

@@ -118,6 +118,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDSecantEquilibrium
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SODamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -139,6 +140,7 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialMedia.material.DamageMaterials;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearCarreira;
@@ -146,6 +148,7 @@ import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreira;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraBilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
+import br.ufmg.dees.insane.materialMedia.material.FMBMStandardTrilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMTrilinear;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
@@ -1389,6 +1392,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new FMBMBilinearCarreira();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMTrilinear")) {
 							mat = new FMBMTrilinear();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMStandardTrilinear")) {
+							mat = new FMBMStandardTrilinear();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DamageMaterials")) {
+							mat = new DamageMaterials();
 						} else {
 							throw new Exception("Invalid Material Class");
 						}
@@ -1597,7 +1604,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat.setMaterialValues(Concrete.L_C_S, Double.parseDouble(text));
 						}
 						
-						
+						// Read "<alpha ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "alpha"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.ALPHA, Double.parseDouble(text));
+						}
+						// Read "<sp1 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "sp1"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.SP1, Double.parseDouble(text));
+						}
+						// Read "<sp2 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "sp2"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.SP2, Double.parseDouble(text));
+						}
 						
 						// Read "<ec ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
@@ -1905,6 +1929,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.KT, Double.parseDouble(text));
 						}
 
+						// Read "<Betha ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(DamageMaterials.BETHA, Double.parseDouble(text));
+						}
+						
+						// Read "<Aph ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(DamageMaterials.ALPHA, Double.parseDouble(text));
+						}
+						
 						model.add(mat);
 					} // end of read each Material
 				} // end of while (materialListIter.hasNext())
@@ -2078,6 +2116,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 									} else if (text.equals("SCRDSecantEquilibrium")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new SCRDSecantEquilibrium();
+											model.add(cm);
+										}
+									} else if (text.equals("SODamage")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new SODamage();
 											model.add(cm);
 										}
 									} else {
@@ -2946,6 +2989,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("SCRDSecantEquilibrium")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new SCRDSecantEquilibrium();
+									model.add(cm);
+								}
+							} else if (text.equals("SODamage")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new SODamage();
 									model.add(cm);
 								}
 							} else {

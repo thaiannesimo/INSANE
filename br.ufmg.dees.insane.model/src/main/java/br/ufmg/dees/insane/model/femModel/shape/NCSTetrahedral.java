@@ -47,6 +47,8 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  */
 public abstract class NCSTetrahedral extends NaturalCoordsShape implements Serializable  {
 
+	private static final long serialVersionUID = 1L;
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {

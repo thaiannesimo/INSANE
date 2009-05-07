@@ -81,6 +81,15 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 
 	/** The tension stretch limit of this Material.*/
 	public static final String E_T = "et";
+	
+	/** The tension stretch limit of this Material.*/
+	public static final String ALPHA = "alpha";
+	
+	/** The tension stretch limit of this Material.*/
+	public static final String SP1 = "sp1";
+	
+	/** The tension stretch limit of this Material.*/
+	public static final String SP2 = "sp2";
 
 	/** The variable controls the material shear modulus in a cracked state. */
 	private boolean isC12 = false;
