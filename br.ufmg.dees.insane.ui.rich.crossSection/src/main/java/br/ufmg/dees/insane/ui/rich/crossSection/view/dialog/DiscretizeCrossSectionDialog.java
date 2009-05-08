@@ -235,7 +235,8 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 						//adds the gp at the gp's list
 						gPs.add(gp);
 					}
-										
+					EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
+					EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
 						for (int i = 0; i < divX; i++) {
 							for (int j = 0; j < divY; j++) {
 
@@ -259,21 +260,18 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 									}
 									
 								}
-								
-								
+															
 								if (control) {
 
 									materialPointList.add(matPointP);
 									matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
 									
 									// 1 face for each material point
-																
 									IPoint3d p1 = new IPoint3d(minX + (i + 1) * dx, minY + (j + 1) * dy, z);
 									IPoint3d p2 = new IPoint3d(minX + (i + 1) * dx, minY + j * dy, z);
 									IPoint3d p3 = new IPoint3d(minX + i * dx, minY + j * dy, z);
 									IPoint3d p4 = new IPoint3d(minX + i * dx, minY + (j + 1) * dy, z);
-								
-									EulerOperatorMV mv = new EulerOperatorMV(dataStructure);
+																	
 									mv.addVertex(p1);
 									mv.addVertex(p2);
 									mv.addVertex(p3);
@@ -284,8 +282,12 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 									verticesList.add(dataStructure.getVertex(p2));
 									verticesList.add(dataStructure.getVertex(p3));
 									verticesList.add(dataStructure.getVertex(p4));
-								
-									EulerOperatorMF mf = new EulerOperatorMF(dataStructure);
+									
+//									verticesList.add(new Vertex("", p1));
+//									verticesList.add(new Vertex("", p2));
+//									verticesList.add(new Vertex("", p3));
+//									verticesList.add(new Vertex("", p4));
+									
 									mf.addFaceByVertices(verticesList);
 									dataStructure.getFacesList().get(dataStructure.getFacesList().size() - 1).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
 									

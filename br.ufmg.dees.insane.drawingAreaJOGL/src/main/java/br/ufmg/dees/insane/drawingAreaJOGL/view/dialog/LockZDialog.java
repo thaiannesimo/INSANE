@@ -299,6 +299,10 @@ public class LockZDialog extends JDialog implements ActionListener {
 		} else {
 			checkBoxLockZ.setSelected(false);	
 		}
+		
+		if (!checkBoxLockZ.isSelected()) {
+			((IViewJOGL) controller.getView()).getViewStateJOGL().setZLocked(false);
+		}
 	}
 
 } // end

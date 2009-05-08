@@ -124,7 +124,7 @@ public class PreviewCircleCommand implements Command {
 							
 				auxiliarPoints[count] = new IPoint3d(x, y, z);
 				count++;
-	        	System.out.println("auxpointX: " + x + " pointY: " + y + " pointZ: " + z);
+	        	//System.out.println("auxpointX: " + x + " pointY: " + y + " pointZ: " + z);
 			}
         	
             da.setShape(auxiliarPoints);
