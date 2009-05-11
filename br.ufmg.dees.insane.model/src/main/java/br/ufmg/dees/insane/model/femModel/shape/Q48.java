@@ -4,8 +4,6 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneStressWithDrillingRotation;
-import br.ufmg.dees.insane.analysisModel.PolarPlane;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
