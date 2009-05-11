@@ -217,11 +217,11 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 					fieldForRay2.setEnabled(false);
 					okCenterByCoordsButton.setEnabled(false);
 
-					panelPointPosition.setEnabled(false);
-					rightRadioButton.setEnabled(false);
-					leftRadioButton.setEnabled(false);
-					upRadioButton.setEnabled(false);
-					downRadioButton.setEnabled(false);
+					panelPointPosition.setEnabled(true);
+					rightRadioButton.setEnabled(true);
+					leftRadioButton.setEnabled(true);
+					upRadioButton.setEnabled(true);
+					downRadioButton.setEnabled(true);
 					
 					centerByVertexRadioButton.setSelected(true);
 					panelCenterByVertex.setEnabled(true);
@@ -568,11 +568,11 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		fieldForRay2.setEnabled(false);
 		okCenterByCoordsButton.setEnabled(false);
 
-		panelPointPosition.setEnabled(false);
-		rightRadioButton.setEnabled(false);
-		leftRadioButton.setEnabled(false);
-		upRadioButton.setEnabled(false);
-		downRadioButton.setEnabled(false);
+		panelPointPosition.setEnabled(true);
+		rightRadioButton.setEnabled(true);
+		leftRadioButton.setEnabled(true);
+		upRadioButton.setEnabled(true);
+		downRadioButton.setEnabled(true);
 		
 		centerByVertexRadioButton.setSelected(true);
 		panelCenterByVertex.setEnabled(true);

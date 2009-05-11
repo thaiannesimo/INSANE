@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
+import java.awt.geom.GeneralPath;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -946,6 +947,30 @@ public class HalfEdgeDataStructure implements Serializable {
 		
 	}
 	
+	/**
+	 * A method to check if a vertex is on a face.
+	 * @param v the vertex
+	 * @param f the face
+	 * @return if the vertex is on the face
+	 */
+	public boolean isVertexOnFace(Vertex v, Face f) {
+		ArrayList<Vertex> vList = new ArrayList<Vertex>();
+		for (int i = 0; i < f.getLoopList().size(); i++) {
+			for (int j = 0; j < f.getLoopList().get(i).getHalfEdgeList().size(); j++) {
+				vList.add(f.getLoopList().get(i).getHalfEdgeList().get(j).getVertex());
+			}
+		}
+		
+		GeneralPath gp = new GeneralPath();
+		gp.moveTo(vList.get(0).getCoords().getX(), vList.get(0).getCoords().getY());
+		for (int i = 1; i < vList.size(); i++) {
+			IPoint3d pp = vList.get(i).getCoords();
+			gp.lineTo(pp.getX(), pp.getY());			
+		}
+		gp.closePath();
+
+		return gp.contains(v.getCoords().getX(), v.getCoords().getY());
+	}
 	
 	/**
 	 * @return the tolerance

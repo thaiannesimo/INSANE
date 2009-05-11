@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
@@ -163,26 +164,39 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		if (clicks == 2) {
 			da.repaint();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
 			v1 = dataStructure.getVertex(point);
-			PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
-			pr.setInitialPoint(point);
-			da.setMovedCommand(pr);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
+			v1.setCtrlVertex(false);
+			if (dataStructure.isVertexOnFace(v1, faceOriginal)) {
+				PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
+				pr.setInitialPoint(point);
+				da.setMovedCommand(pr);
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
+			} else {
+				clicks--;
+				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+				opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+				v1 = null;
+			}
 		}
 		
 		if (clicks == 3) {
 			da.repaint();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
 			v2 = dataStructure.getVertex(point);
-			da.setMovedCommand(null);
-			da.setShape(null);
-			da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+			v2.setCtrlVertex(false);
+			if (dataStructure.isVertexOnFace(v2, faceOriginal)) {
+				da.setMovedCommand(null);
+				da.setShape(null);
+				da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+			} else {
+				clicks--;
+				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+				opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+				v2 = null;
+			}
 		}
-		
 	}
 	
 // *************************************************************************************************************************************

@@ -72,7 +72,6 @@ public class EulerOperatorKV {
 				opKE.removeEdge(planarSubdivision, edge.getId());
 			}
 			
-			//facesList = dataStructure.getFaces(vertex, planarSubdivision);
 			facesList = dataStructure.getFacesWithTheVertex(vertex.getId());
 			for (int i = 0; i < facesList.size(); i++) {
 				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
@@ -81,6 +80,21 @@ public class EulerOperatorKV {
 			}
 		}
 	}
-
+	
+	/**
+	 * Removes only the vertex by its id.
+	 * @param planarSubdivision the planar subdivision
+	 * @param vertexId the id of the edge
+	 */
+	public void removeVertexOnly(PlanarSubdivision planarSubdivision, String vertexId) {
+		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
+			for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+				if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexId)) {
+					vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+					dataStructure.getPlanarSubdivision().getVertexList().remove(vertex);
+				}
+			}
+		}
+	}
 }
 

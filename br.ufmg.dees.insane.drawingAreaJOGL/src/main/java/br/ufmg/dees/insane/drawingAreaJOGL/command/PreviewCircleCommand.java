@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * The Preview Circle Command.
@@ -138,19 +137,19 @@ public class PreviewCircleCommand implements Command {
 
 //  ****************************************************************************
     
-    /** 
-	 * Returns the angle between two vectors.
-	 * @param v1 first vector
-	 * @param v2 second vector
-	 * @return the angle between two vectors
-	 */
-	private double getAngleBetweenVectors(IVector v1, IVector v2) {
-		double dot = v1.dot(v2);
-		double normV1 = v1.norm();
-		double normV2 = v2.norm();
-		double angle = Math.toDegrees(Math.acos(dot / (normV1 * normV2)));
-		return angle;
-	}
+//    /** 
+//	 * Returns the angle between two vectors.
+//	 * @param v1 first vector
+//	 * @param v2 second vector
+//	 * @return the angle between two vectors
+//	 */
+//	private double getAngleBetweenVectors(IVector v1, IVector v2) {
+//		double dot = v1.dot(v2);
+//		double normV1 = v1.norm();
+//		double normV2 = v2.norm();
+//		double angle = Math.toDegrees(Math.acos(dot / (normV1 * normV2)));
+//		return angle;
+//	}
     
 //  ****************************************************************************
 	

@@ -172,6 +172,7 @@ public class ColorSettingsDialog extends JDialog {
 		labelColorGrid.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorGrid);
 		labelColorGrid.setBounds(10, 200, 120, 25);
+		labelColorGrid.setEnabled(false);
 		
 		// selections (vertices)
 		labelColorSelectionsV = new JLabel();

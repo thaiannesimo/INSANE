@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKHMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
@@ -97,7 +98,6 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 	
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
@@ -113,13 +113,10 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		facesList = dataStructure.getFacesList();
 		initComponents();
 	}
-
-	// ****************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
@@ -136,11 +133,13 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Remove Hole");
+		this.setTitle(bundle.getString("dlgRHTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
+		
+		controller.deSelectAll();
 		
 		if (controller.getView().getViewState().getVertexVisualizable().isLabelOn()) {
 			vertexID = true;
@@ -153,8 +152,6 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 			controller.getView().getViewState().getFaceVisualizable().setLabelOn(true);
 		}
 		
-		controller.deSelectAll();
-		
 		// panel faces
 		panelFaces = new JPanel();
 		panelFaces.setLayout(new GridLayout());
@@ -165,14 +162,14 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		// panel holes
 		panelHoles = new JPanel();
 		panelHoles.setLayout(new GridLayout());
-		panelHoles.setBorder(BorderFactory.createTitledBorder(null, "Holes", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelHoles.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgRHHoles"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelHoles.setBounds(185, 5, 100, 200);
 		getContentPane().add(panelHoles);
 		
 		// panel vertices
 		panelVertices = new JPanel();
 		panelVertices.setLayout(new GridLayout());
-		panelVertices.setBorder(BorderFactory.createTitledBorder(null, "Vertices", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertices.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgRHVertices"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertices.setBounds(365, 5, 100, 200);
 		getContentPane().add(panelVertices);
 		
@@ -198,14 +195,13 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 				controller.deSelectAll();
 				
 				face = dataStructure.getFace(((String) fList.getSelectedValue()).split(" ")[1]); 
-				verticesList.clear();
+				verticesList = new LinkedList<Vertex>();
 				
 				if (face != null) {
 					holesList = face.getLoopList();
-					holesList.remove();
 					controller.getSelectedFacesList().add(face);
 				} else {
-					holesList.clear();
+					holesList = new LinkedList<Loop>();
 				}
 				
 				updateLists();
@@ -225,10 +221,10 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 				controller.deSelectAll();
 				
 				int index = (int) Double.parseDouble(((String) hList.getSelectedValue()).split(" ")[1]);
-				loop = holesList.get(index - 1);
+				loop = holesList.get(index);
+				verticesList = new LinkedList<Vertex>();
 				
 				if (loop != null) {
-					verticesList = new LinkedList<Vertex>();
 					for (int i = 0; i < loop.getHalfEdgeList().size(); i++) {
 						verticesList.add(loop.getHalfEdgeList().get(i).getVertex());
 						controller.getSelectedEdgesList().add(loop.getHalfEdgeList().get(i).getEdge());
@@ -236,7 +232,6 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 					}		
 				} else {
 					controller.getSelectedFacesList().add(face);
-					verticesList.clear();
 				}
 				
 				updateLists();
@@ -246,18 +241,19 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		
 		// remove hole button
 		removeHoleButton = new JButton();
-		removeHoleButton.setText("Remove Selected Hole");
+		removeHoleButton.setText(bundle.getString("dlgRHRemove"));
 		removeHoleButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(removeHoleButton);
 		removeHoleButton.setBounds(160, 220, 150, 25);
 		removeHoleButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				//face.getLoopList().remove(loop);
-				da.repaint();
+				EulerOperatorKHMF opKHMF = new EulerOperatorKHMF(dataStructure);
+				opKHMF.removeHole(face, loop);
+				updateLists();
+				repaintAll();
 			}
 		});
-		removeHoleButton.setEnabled(false);
 		
 		// close button
 		closeButton = new JButton();
@@ -272,8 +268,6 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-
-		// panel.updateUI();
 
 	} // end of initComponents
 
@@ -314,11 +308,11 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		fList.setFont(new Font("Arial", Font.PLAIN, 11));
 		
 		// holes list
-		int sizeH = holesList.size();
-		if (sizeH != 0) {
+		int sizeH = holesList.size() - 1;
+		if (sizeH > 0) {
 			holesLabelList = new String[sizeH];
 			for (int i = 0; i < sizeH; i++) {
-				holesLabelList[i] = "Hole " + (i + 1);
+				holesLabelList[i] = bundle.getString("dlgRHLabelH") + (i + 1);
 			}	
 		} else {
 			holesLabelList = new String[1];
@@ -335,7 +329,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		if (sizeV != 0) {
 			verticesLabelList = new String[sizeV];
 			for (int i = 0; i < sizeV; i++) {
-				verticesLabelList[i] = "Vertex " + verticesList.get(i).getId();
+				verticesLabelList[i] = bundle.getString("dlgRHLabelV") + verticesList.get(i).getId();
 			}	
 		} else {
 			verticesLabelList = new String[1];

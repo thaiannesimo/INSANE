@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -131,10 +132,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		if (clicks == 1) {
 			controller.deSelectAll();
 			da.repaint();
-			
 			point = da.getWorldPoint();
 			controller.select(point);
-			
 			if (!controller.getSelectedFacesList().isEmpty()) {
 				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg2"));
@@ -150,34 +149,41 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			getVertex();
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
-			vList.add(newP);
-			
-			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
-			pl.setInitialPoint(newP.getCoords());
-			da.setMovedCommand(pl);
-			
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg3"));
-			
-			controller.getComposer("VERTEX_COMPOSER").deSelectAll();
-			da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
+			if (dataStructure.isVertexOnFace(newP, faceOriginal)) {
+				vList.add(newP);
+				PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+				pl.setInitialPoint(newP.getCoords());
+				da.setMovedCommand(pl);
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg3"));
+				controller.getComposer("VERTEX_COMPOSER").deSelectAll();
+				da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
+			} else {
+				clicks--;
+				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+				opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+				newP = null;
+			}
 		}
 		
 		if (clicks > 2) {
 			getVertex();
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
-			vList.add(newP);
-			
-			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
-			pl.setInitialPoint(newP.getCoords());
-			da.setMovedCommand(pl);
-			
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg1") + bundle.getString("cmdOR"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-			
-			controller.getComposer("VERTEX_COMPOSER").deSelectAll();
+			if (dataStructure.isVertexOnFace(newP, faceOriginal)) {
+				vList.add(newP);
+				PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+				pl.setInitialPoint(newP.getCoords());
+				da.setMovedCommand(pl);
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg1") + bundle.getString("cmdOR"));
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+				controller.getComposer("VERTEX_COMPOSER").deSelectAll();
+			} else {
+				clicks--;
+				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+				opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+				newP = null;
+			}
 		}
-		
 	}
 	
 	/** The undo method. */
