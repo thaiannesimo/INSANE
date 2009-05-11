@@ -297,6 +297,14 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgOfOPanelAxis", "Eixo"},
 		{"dlgOfONumberOfCopies", "N\u00famero de c\u00f3pias:"},
 		{"dlgOfODistance", "Dist\u00e2ncia (+/-):"},
+		
+		// Remove Hole Dialog
+		{"dlgRHTitle", "Remover Furo"},
+		{"dlgRHHoles", "Furos"},
+		{"dlgRHVertices", "V\u00e9rtices"},
+		{"dlgRHRemove", "Remover Furo Selec."},
+		{"dlgRHLabelH", "Furo "},
+		{"dlgRHLabelV", "V\u00e9rtice "},
 
 		// Remove Objects Dialog
 		{"dlgROTitle", "Remover Objetos"},

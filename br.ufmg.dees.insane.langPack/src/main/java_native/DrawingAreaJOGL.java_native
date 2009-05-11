@@ -298,6 +298,14 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgOfONumberOfCopies", "Number of copies:"},
 		{"dlgOfODistance", "Distance (+/-):"},
 		
+		// Remove Hole Dialog
+		{"dlgRHTitle", "Remove Hole"},
+		{"dlgRHHoles", "Holes"},
+		{"dlgRHVertices", "Vertices"},
+		{"dlgRHRemove", "Remove Selected Hole"},
+		{"dlgRHLabelH", "Hole "},
+		{"dlgRHLabelV", "Vertex "},
+
 		// Remove Objects Dialog
 		{"dlgROTitle", "Remove Objects"},
 		{"dlgROVertex", "Vertex"},
