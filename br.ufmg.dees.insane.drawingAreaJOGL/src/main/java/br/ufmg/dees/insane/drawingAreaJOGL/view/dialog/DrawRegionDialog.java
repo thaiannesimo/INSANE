@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
@@ -229,7 +230,9 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
 						if (edge.getId() != null) {
 							edgesList.add(edge);
-							controller.getSelectedEdgesList().add(edge);
+							if (!controller.getSelectedEdgesList().contains(edge)) {
+								controller.getSelectedEdgesList().add(edge);
+							}
 						}
 						fieldEdgeID.setText("0");
 						fieldEdgeID.repaint();	
@@ -618,8 +621,16 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			if (shapeCurve instanceof Circle) {
 				createCircle(edgesList.get(0));
 			} else {
-				JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
+//				if ((shapeCurve instanceof CubicCurve) && (edgesList.get(0).getVEnd().equals(edgesList.get(0).getVStart()))) {
+//					this.closedPolygon = true;
+//					
+//					control = true;
+//				} else {
+					JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
+//				}
+				
 			}
+			
 		} else {
 			this.closedPolygon = dataStructure.putEdgesInOrder(edgesList);
 			control = true;
