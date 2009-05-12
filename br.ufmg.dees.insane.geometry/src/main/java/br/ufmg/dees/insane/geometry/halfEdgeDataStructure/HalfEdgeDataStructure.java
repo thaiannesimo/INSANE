@@ -55,6 +55,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * The constructor of this class.
 	 */
 	public HalfEdgeDataStructure() {
+		
 	}
 
 	/**
@@ -692,28 +693,30 @@ public class HalfEdgeDataStructure implements Serializable {
 
 	/** 
 	 * Returns a report about the planar subdivision.
-	 * @return The resume.
+	 * @return The summary.
 	 */
-	public String getResume() {
-		String resume = "\n Planar Subdivision:";
+	public String getSummary() {
+		String summary = "\n Planar Subdivision:";
 
-		resume += "\n Vertex: " + this.planarSubdivision.getVertexList().size();
-		resume += "\n Edges:  " + this.planarSubdivision.getEdgeList().size();
-		resume += "\n Faces:  " + this.planarSubdivision.getFaceList().size();
+		summary += "\n Vertices: " + this.planarSubdivision.getVertexList().size();
+		summary += "\n Edges: " + this.planarSubdivision.getEdgeList().size();
+		summary += "\n Faces:  " + this.planarSubdivision.getFaceList().size();
 
-		resume += "\n";
-		resume += "\n The Vertex: ";
+		summary += "\n";
+		summary += "\n The vertices: ";
 
+		// ----------------------------------------------------------------------
+		// Summarize Vertices
 		Vertex v;
 		for (int i = 0; i < this.getNumberOfVertex(); i++) {
 			v = (this.planarSubdivision.getVertexList().get(i));
-			resume += "\n Vertex " + v.getId() + " ( " + v.getCoords().getX() + " , " + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
+			summary += "\n Vertex" + v.getId() + " ( " + v.getCoords().getX() + " , " + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
 		}
 
 		// ----------------------------------------------------------------------
-		// Resume Edges
-		resume += "\n";
-		resume += "\n The Edges: ";
+		// Summarize Edges
+		summary += "\n";
+		summary += "\n The edges: ";
 
 		Edge ed;
 		Vertex vI, vF;
@@ -721,13 +724,13 @@ public class HalfEdgeDataStructure implements Serializable {
 			ed = (this.planarSubdivision.getEdgeList().get(j));
 			vI = ed.getVStart();
 			vF = ed.getVEnd();
-			resume += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + vI.getCoords().getX() + " , " + vI.getCoords().getY() + " , " + vI.getCoords().getZ() + " )" + "  v" + vF.getId() + " ( " + vF.getCoords().getX() + " , " + vF.getCoords().getY() + " , " + vF.getCoords().getZ() + " ) ] ";
+			summary += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + vI.getCoords().getX() + " , " + vI.getCoords().getY() + " , " + vI.getCoords().getZ() + " )" + "  v" + vF.getId() + " ( " + vF.getCoords().getX() + " , " + vF.getCoords().getY() + " , " + vF.getCoords().getZ() + " ) ] ";
 		}
 
 		// ----------------------------------------------------------------------
-		// Resume Faces
-		resume += "\n";
-		resume += "\n The Faces: ";
+		// Summarize Faces
+		summary += "\n";
+		summary += "\n The faces: ";
 
 		Face fc;
 		HalfEdge he;
@@ -736,23 +739,23 @@ public class HalfEdgeDataStructure implements Serializable {
 
 		for (int k = 0; k < this.getNumberOfFaces(); k++) {
 			fc = (this.planarSubdivision.getFaceList().get(k));
-			resume += "\n Face " + fc.getId();
+			summary += "\n Face " + fc.getId();
 
 			loopList = fc.getLoopList();
 
 			for (int i = 0; i < loopList.size(); i++) {
 				Loop loop = loopList.get(i);
 				heList = (LinkedList<HalfEdge>) loop.getHalfEdgeList();
-				resume += "\t" + loop.getId() + " [   ";
+				summary += "\t" + loop.getId() + " [   ";
 				for (int j = 0; j < heList.size(); j++) {
 					he = heList.get(j);
-					resume += he.getId() + " (v" + he.getVertex().getId() + ")   ";
+					summary += he.getId() + " (v" + he.getVertex().getId() + ")   ";
 				}
-				resume += "]\n";
+				summary += "]\n";
 			}
 		}
 
-		return resume;
+		return summary;
 	}
 
 	/**

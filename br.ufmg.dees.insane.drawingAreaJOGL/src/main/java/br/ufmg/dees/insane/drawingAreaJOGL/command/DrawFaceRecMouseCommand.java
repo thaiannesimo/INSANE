@@ -171,8 +171,7 @@ public class DrawFaceRecMouseCommand implements Command {
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawFaceRecMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFRMsg1") + bundle.getString("cmdOR"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdOR") + bundle.getString("cmdRight"));
 		}
 		
 	}

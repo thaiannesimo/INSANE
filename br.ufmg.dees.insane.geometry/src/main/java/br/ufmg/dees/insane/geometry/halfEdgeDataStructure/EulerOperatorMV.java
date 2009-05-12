@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
-import java.util.ResourceBundle;
-
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -37,7 +35,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class EulerOperatorMV {
 
 	private HalfEdgeDataStructure dataStructure;
-	private ResourceBundle bundle;
 	private Vertex vertex;
 	private String message;
 	
@@ -47,7 +44,6 @@ public class EulerOperatorMV {
 	 */
 	public EulerOperatorMV(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Geometry");
 	}
 
 	/**
@@ -72,7 +68,7 @@ public class EulerOperatorMV {
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfVertices(max + 1);
 		} else {
-			message = bundle.getString("eulerMV1") + p.getX() + "," + p.getY() + "," + p.getZ() + bundle.getString("eulerMV1");
+			message = "The vertex (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") already exists!";
 		}
 
 	}

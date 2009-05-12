@@ -218,6 +218,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSelectBoundary", "Selecionar fronteira"},
 		{"uiSelectByLine", "Atrav\u00e9s de uma linha"},
 		{"uiSelectByWindow", "Atrav\u00e9s de uma janela"},
+		{"uiSelectByName", "Atrav\u00e9s do nome"},
 		{"uiSelectAllFaces", "Todas as regi\u00f5es"},
 		{"uiSelectAllEdges", "Todas as arestas"},
 		{"uiSelectAllVertex", "Todos os v\u00e9rtices"},
@@ -227,9 +228,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSelectAllBoundary", "Todas as fronteiras"},
 		{"uiSelectAll", "Todos os elementos"},
 		{"uiUnselectAll", "Remove sele\u00e7\u00e3o"},
-		
-		
-		
+				
 		// Menu View
 		{"uiMnuView", "Vista"},
 		{"uiAddView", "Adiciona uma vista"},

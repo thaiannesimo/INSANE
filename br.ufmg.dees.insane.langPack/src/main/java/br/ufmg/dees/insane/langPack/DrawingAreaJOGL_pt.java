@@ -353,7 +353,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Commons
 		{"cmdRight", "Clique com o bot\u00e3o direito para finalizar o comando."},
 		{"cmdSelect", "Selecione alguns objetos."},
-		{"cmdOR", " (ou)"},
+		{"cmdOR", "[ou] "},
 
 		// Break Edge At Intersection Command
 		{"cmdBEAIMsg1", "N\u00e3o h\u00e1 ponto de interse\u00e7\u00e3o."},

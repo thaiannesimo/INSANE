@@ -29,12 +29,12 @@ import java.util.ListResourceBundle;
 
 /**
  * Class containig localized settings for package br.dees.ufmg.insane.geometry<br>
- * Default (english) version.
+ * Portuguese version.
  * 
  * @author Vilela, Carlos Henrique Belem
  * @since 30 mar 09
  */
-public class Geometry extends ListResourceBundle {
+public class Geometry_pt extends ListResourceBundle {
 
 	/** {@inheritDoc} */
 	@Override
@@ -47,13 +47,23 @@ public class Geometry extends ListResourceBundle {
 		// Half Edge Data Structure
 		
 		// Euler Operator MV
-		{"eulerMV1", "The vertex ("},
-		{"eulerMV2", ") already exists!"},
+		{"eulerMV1", "O v\u00e9rtice ("},
+		{"eulerMV2", ") j\u00e1 existe!"},
 
 		// Euler Operator ME
-		{"eulerME1", "The edge which vertices are ("},
-		{"eulerME2", ") and ("},
-		{"eulerME3", ") already exists!"},
+		{"eulerME1", "A aresta cujos v\u00e9rtices s\u00e3o ("},
+		{"eulerME2", ") e ("},
+		{"eulerME3", ") j\u00e1 existe!"},
+
+		// Half Edge Data Structure
+		{"summary1", "Subdivis\u00e3o Planar"},
+		{"summary2", "V\u00e9rtices"},
+		{"summary3", "Arestas"},
+		{"summary4", "Os v\u00e9rtices"},
+		{"summary5", "V\u00e9rtice"},
+		{"summary6", "As arestas"},
+		{"summary7", "Aresta"},
+		{"summary8", "As faces"},
 
 	};
 
