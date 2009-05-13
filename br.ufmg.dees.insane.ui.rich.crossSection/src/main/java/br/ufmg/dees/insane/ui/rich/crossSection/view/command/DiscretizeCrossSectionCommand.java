@@ -60,6 +60,7 @@ public class DiscretizeCrossSectionCommand implements Command {
 	 */
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getOwner().getLocale());
+	
 		int size = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().size();
 				
 		if (size == 0) {

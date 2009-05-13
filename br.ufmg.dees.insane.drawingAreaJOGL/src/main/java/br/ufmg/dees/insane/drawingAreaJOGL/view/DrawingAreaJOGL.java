@@ -821,19 +821,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		Vertex barycenter = this.view.getControllerJOGL().getBarycenter();
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
 		this.view.getControllerJOGL().display(dr);
-		capturing(gl, glu);
-		// drawing reference point
-		gl.glPointSize(5);
-		gl.glBegin(GL.GL_POINTS);
-		gl.glColor3d(255, 0, 0);
-		IPoint3d po = this.getWorldPoint();
-		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
-		gl.glEnd();
-		gl.glPopMatrix();
-		drawGrid(gl);
-		gl.glPopMatrix();
-		gl.glFlush();
-
 		if (this.getBox() != null) {
 			gl.glBegin(GL.GL_LINE_LOOP);
 			for (int i = 0; i < this.getBox().length; i++) {
@@ -852,7 +839,21 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			}
 			gl.glEnd();
 			this.setShape(null);
-		}
+		}		
+		capturing(gl, glu);
+		// drawing reference point
+		gl.glPointSize(5);
+		gl.glBegin(GL.GL_POINTS);
+		gl.glColor3d(255, 0, 0);
+		IPoint3d po = this.getWorldPoint();
+		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
+		gl.glEnd();
+		gl.glPopMatrix();
+		drawGrid(gl);
+		gl.glPopMatrix();
+		gl.glFlush();
+
+		
 
 		
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
@@ -872,8 +873,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			
 			if (!this.view.getViewStateJOGL().isLastZoom()) {
 				this.view.getViewStateJOGL().getPreviousLimits().add(limits);
-				System.out.println("limits added to priviouslimits " + "w: " + limits[3] + " h:" + limits[4]);
-						
+			
 			}
 			this.view.getViewStateJOGL().setLastZoom(false);
 			this.view.getDrawingAreaJOGL().init(dr);

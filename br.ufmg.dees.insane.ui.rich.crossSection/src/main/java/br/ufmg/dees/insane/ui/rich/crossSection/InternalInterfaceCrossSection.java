@@ -58,12 +58,22 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawArcCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawCubicCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawEdgeCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceCirCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceRecCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawMultilineCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawQuadCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LockZCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectsCommand;
@@ -108,22 +118,12 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChooseFacesMaterial
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CrossSectionPropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscretizeCrossSectionCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DivideEdgesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawArcCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCubicCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawEdgeCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceCirCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawFaceRecCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawPolygonCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawQuadCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawVertexCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.MakeRectangularHoleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 
 /**
@@ -217,7 +217,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu itemCopyObj = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
 	private static CmdMenu itemMoveEdge = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
 	private static CmdMenu itemMoveVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
-	private static CmdMenu itemStretch = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
 	private static CmdMenu itemJoinFrames = new CmdMenu();
 	private static CmdMenu itemDivide = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdMenu itemMirror = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
@@ -490,12 +489,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		initialLimits[5] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
 		
 		((IViewJOGL) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
-		System.out.println("initialLimits" + "w: " + initialLimits[3] + " h:" + initialLimits[4]);
-		
+				
 		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
 		
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
 		
 	}
 

@@ -327,7 +327,7 @@ public class FacesComposerCS implements Composable {
 			
 			//System.out.println("halfedges# face " + i + "= " + f.getLoopList().getFirst().getHalfEdgeList().size());
 			
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_POSITIVE);
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
 			
 
 			gl.glNewList(startList + i, GL.GL_COMPILE);
@@ -544,8 +544,7 @@ public class FacesComposerCS implements Composable {
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
 	}
-	
-	
+
 	
 	/**
 	 * Tessellator callback implemenation with all the callback routines. You

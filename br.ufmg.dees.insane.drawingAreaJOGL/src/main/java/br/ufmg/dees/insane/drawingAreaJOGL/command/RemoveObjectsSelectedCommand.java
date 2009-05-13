@@ -90,6 +90,9 @@ public class RemoveObjectsSelectedCommand implements Command {
 			opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(v).getId());
 		}
 		
+		controller.setDataStructure(dataStructure);
+		((IViewJOGL) controller.getView()).getDrawingAreaJOGL().recompose();
+		
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdROSMsg"));
 	}
 

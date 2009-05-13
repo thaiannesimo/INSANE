@@ -28,8 +28,10 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -63,7 +65,7 @@ public class SetSelectWindowCommand implements Command {
 	
 		click++;
 		
-		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		IPoint3d point = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
 		IPoint3d[] shp = new IPoint3d[4];
 		
@@ -73,7 +75,7 @@ public class SetSelectWindowCommand implements Command {
 			pz.setInitialPoint(po);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(pz);
 			
-			//((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
+			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
 		} 
 		
 		if (click % 2 == 0) {
@@ -116,17 +118,17 @@ public class SetSelectWindowCommand implements Command {
 								}
 							}
 							
-					ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
-						for (int i = 0; i < fList.size(); i++) {
-							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
-								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
-									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
+							for (int i = 0; i < fList.size(); i++) {
+								if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
+									if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
+										((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+									}
 								}
-							}
+							}	
 						}
 					}
 				}
-			}
 			
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			

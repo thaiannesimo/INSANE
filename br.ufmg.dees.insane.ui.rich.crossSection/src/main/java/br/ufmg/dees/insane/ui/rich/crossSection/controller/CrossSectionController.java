@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
@@ -50,7 +51,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The controller for this application.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque & Cordeiro,Debora
  * @since April 2008
  */
 
@@ -193,30 +194,6 @@ public class CrossSectionController extends ControllerJOGL {
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
 		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
-
-//		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
-//			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-//			
-//			double[] limits = new double[6];
-//			
-//			limits[0] = this.view.getViewStateJOGL().getLimits()[0];
-//			limits[1] = this.view.getViewStateJOGL().getLimits()[1];
-//			limits[2] = this.view.getViewStateJOGL().getLimits()[2];			
-//			limits[3] = this.view.getViewStateJOGL().getLimits()[3];
-//			limits[4] = this.view.getViewStateJOGL().getLimits()[4];
-//			limits[5] = this.view.getViewStateJOGL().getLimits()[5];
-//			
-//			this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
-//			
-//			
-//			if (!this.view.getViewStateJOGL().isLastZoom()) {
-//				this.view.getViewStateJOGL().getPreviousLimits().add(limits);
-//				System.out.println("limits added to priviouslimits " + "w: " + limits[3] + " h:" + limits[4]);
-//						
-//			}
-//			this.view.getViewStateJOGL().setLastZoom(false);
-//			this.view.getDrawingAreaJOGL().init(drawable);
-//		}
 		
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
@@ -248,19 +225,7 @@ public class CrossSectionController extends ControllerJOGL {
 			gl.glVertex3d(dim / 2.0, 0.0, 0.0);
 			gl.glEnd();
 			gl.glFlush();
-			
-//			//teste
-//			FloatBuffer  m = BufferUtil.newFloatBuffer(16); 
-//			System.out.println("buffer: " + m);
-//			gl.glGetFloatv(GL.GL_MODELVIEW_MATRIX, m);
-//			float[] e = new float[16];
-//			
-//			for (int j = 1; j <= m.capacity(); j++) {
-//				e[j - 1] = m.get(j - 1);
-//				System.out.println("element " + j + " = " + e[j - 1]);
-//			}		
-//			
-//			//glu.gluUnProject();
+
 		}		   
 	}
 
@@ -441,6 +406,20 @@ public class CrossSectionController extends ControllerJOGL {
 	/**
 	 * @return the crossSection
 	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return model.getDataStructure();
+	}
+
+	/**
+	 * @param dataStructure the data structure to set
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.model.setDataStructure(dataStructure);
+	}
+	
+	/**
+	 * @return the crossSection
+	 */
 	public CrossSectionGeometricModel getCrossSection() {
 		return model;
 	}
@@ -451,7 +430,7 @@ public class CrossSectionController extends ControllerJOGL {
 	public void setCrossSection(CrossSectionGeometricModel model) {
 		this.model = model;
 	}
-
+	
 	/**
 	 * @return the drawable
 	 */
