@@ -101,7 +101,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 	private JRadioButton existingV2RadioButton;
 	private JRadioButton newV2RadioButton;
 
-	// panelprivate Vertex 
+	// panels 
 	private JPanel panelSelectFace;
 	private JPanel panelVertex1;
 	private JPanel panelVertex2;
@@ -110,7 +110,6 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	private String v1ID;
@@ -134,7 +133,6 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -552,7 +550,6 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-
 	}
 
 	/**
@@ -589,6 +586,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 			if (opKFME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -618,9 +616,6 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 		fieldV2CoordY.repaint();
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
-
-		//panelVertex1.repaint();
-		//panelVertex2.repaint();
 	}
 	
 	/**

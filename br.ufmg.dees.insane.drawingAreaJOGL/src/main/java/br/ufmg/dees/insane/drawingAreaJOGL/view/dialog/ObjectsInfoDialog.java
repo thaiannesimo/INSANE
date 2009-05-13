@@ -74,7 +74,6 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	/**
@@ -86,7 +85,6 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -241,14 +239,8 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(dataStructure.getPlanarSubdivision().getVertexList().size());
 				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(dataStructure.getPlanarSubdivision().getEdgeList().size());
 				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getFaceList().size());
-				
 			}
 		});
-
-		// panel.updateUI();
-
-		//JOptionPane.showMessageDialog(intFrame, dataStructure.getResume(), "Info!", 1);
-		
 	} // end of initComponents
 
 	/**
@@ -261,7 +253,6 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-
 	}
 
 } // end

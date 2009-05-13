@@ -83,7 +83,6 @@ public class ColorSettingsDialog extends JDialog {
 	private InternalInterface intFrame;
 	private ViewStateJOGL state;
 
-
 	/**
 	 * The constructor method for this class.
 	 * @param parent the parent

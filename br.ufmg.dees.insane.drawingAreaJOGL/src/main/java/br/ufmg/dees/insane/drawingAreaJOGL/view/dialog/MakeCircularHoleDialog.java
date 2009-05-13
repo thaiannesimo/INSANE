@@ -111,7 +111,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	private String vertexID;
@@ -136,7 +135,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -668,7 +666,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		
 		controller.setDataStructure(dataStructure);
 		da.recompose();
-	
+		da.display();
 	}
 
 } // end

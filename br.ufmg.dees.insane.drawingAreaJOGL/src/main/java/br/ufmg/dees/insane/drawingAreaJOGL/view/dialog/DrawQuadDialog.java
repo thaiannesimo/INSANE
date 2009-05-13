@@ -740,8 +740,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}			
 		}
 		
@@ -793,10 +794,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 			fieldVControlCoordZ.setText("" + state.getZ());
 		}
 		fieldVControlID.repaint();
-
-		//panelVertex1.repaint();
-		//panelVertex2.repaint();
-		//panelVertex3.repaint();
 	}
 	
 	/**
@@ -822,8 +819,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		if (opME.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 	}
 	
@@ -836,7 +834,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		opME.addEdge(vStart, vControl);
 		opME.addEdge(vEnd, vControl);
 		if (opME.getMessage() != null) {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
 		ArrayList<Edge> eList = new ArrayList<Edge>();
@@ -852,9 +850,10 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		opMF.addFace(heList);
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
-			da.recompose();	
+			da.recompose();
+			da.display();	
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
 		
 	}

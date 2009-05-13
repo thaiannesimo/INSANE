@@ -88,7 +88,6 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	/**
@@ -100,7 +99,6 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		//this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -168,9 +166,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 					} 
 				}
 				
-				//if ((vertexIDNum <= 0) | (vertexIDNum > dataStructure.getPlanarSubdivision().getMaxNumOfVertices())) {
 				if (vertex == null) {
-					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
 					labelX.setText("X: " + bundle.getString("dlgNull"));
 					labelY.setText("Y: " + bundle.getString("dlgNull"));
 					labelZ.setText("Z: " + bundle.getString("dlgNull"));
@@ -285,7 +281,6 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 				}
 				
 				if (vertex == null) {
-					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
 					labelID.setText("ID: " + null);
 					labelID.repaint();
 				} else {
@@ -316,9 +311,6 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-
-		// panel.updateUI();
-
 	} // end of initComponents
 
 	/**
@@ -329,9 +321,6 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
+	public void actionPerformed(ActionEvent e) { }
 
 } // end

@@ -102,7 +102,6 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	// array lists
@@ -125,7 +124,6 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -288,8 +286,8 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 					mirrorVertex(verticesList.get(i));
 				}				
 				
-				
 				da.recompose();
+				da.display();
 				controller.deSelectAll();
 				close();
 

@@ -935,8 +935,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}			
 		}
 		
@@ -998,12 +999,6 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl2CoordY.repaint();
 		fieldVControl2CoordZ.repaint();
 		fieldVControl2ID.repaint();
-
-		//panelVertex1.repaint();
-		//panelVertex2.repaint();
-		//panelVertex3.repaint();
-		//panelVertex4.repaint();
-		
 	}
 	
 // ************************************************************************************************************************************	
@@ -1034,8 +1029,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		if (opME.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 	}
 	
@@ -1051,7 +1047,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		opME.addEdge(vStart, vControl1);
 		opME.addEdge(vEnd, vControl1);
 		if (opME.getMessage() != null) {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
 		ArrayList<Edge> eList = new ArrayList<Edge>();
@@ -1067,9 +1063,10 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		opMF.addFace(heList);
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
-			da.recompose();		
+			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
 		
 	}

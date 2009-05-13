@@ -361,7 +361,8 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		verticesScrollPane.repaint();
 		panelVertices.repaint();
 		
-		da.repaint();
+		da.recompose();
+		da.display();
 	}
 	
 	/** {@inheritDoc} */

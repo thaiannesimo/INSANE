@@ -82,7 +82,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	private HalfEdgeDataStructure dataStructure;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	private ArrayList<Vertex> vList;
@@ -98,7 +97,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.dataStructure = controller.getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		vList = controller.getSelectedVerticesList();
 		initComponents();
@@ -204,7 +202,8 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 					} 
 				}
 
-				da.repaint();
+				da.recompose();
+				da.display();
 				controller.deSelectAll();
 				close();
 				

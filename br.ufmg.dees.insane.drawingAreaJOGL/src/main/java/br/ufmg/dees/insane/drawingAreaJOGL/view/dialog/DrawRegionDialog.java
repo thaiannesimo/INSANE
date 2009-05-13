@@ -62,7 +62,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Circle;
-import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
@@ -118,7 +117,6 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	private String[] selectedEdgesLabelList;
@@ -146,7 +144,6 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -248,10 +245,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 				selectedEdgesList.setBackground(new Color(0, 0, 0));
 				selectedEdgesList.setForeground(new Color(0, 255, 0));
 				selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
-				//selectedEdgesList.repaint();
 				selectedEdgesScrollPane.setViewportView(selectedEdgesList);
 				selectedEdgesScrollPane.repaint();
-				//panelSelectedEdges.repaint();
 				
 				clearEdgeButton.setEnabled(true);
 				finishFaceEdgeButton.setEnabled(true);
@@ -384,10 +379,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 				selectedVerticesList.setBackground(new Color(0, 0, 0));
 				selectedVerticesList.setForeground(new Color(0, 255, 0));
 				selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
-				//selectedVerticesList.repaint();
 				selectedVerticesScrollPane.setViewportView(selectedVerticesList);
 				selectedVerticesScrollPane.repaint();
-				//panelSelectedVertices.repaint();
 				
 				clearVertexButton.setEnabled(true);
 				finishFaceVertexButton.setEnabled(true);
@@ -655,9 +648,10 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();	
+				da.recompose();
+				da.display();	
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 			
 		} else {
@@ -677,9 +671,10 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
-			da.recompose();	
+			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
 	}
 	
@@ -697,13 +692,12 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 			opMF.addFace(heList);
 
-//			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
-			
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();	
+				da.recompose();
+				da.display();	
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 		} else {
 			JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to create a face!", "Ooops...", 1);
@@ -758,15 +752,10 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	 * Repaints the lists, panels and scroll panes.
 	 */
 	private void repaintAll() {
-		//selectedEdgesList.repaint();
 		selectedEdgesScrollPane.setViewportView(selectedEdgesList);
 		selectedEdgesScrollPane.repaint();
-		//panelByEdges.repaint();
-		
-		//selectedVerticesList.repaint();
 		selectedVerticesScrollPane.setViewportView(selectedVerticesList);
 		selectedVerticesScrollPane.repaint();
-		//panelByVertices.repaint();
 	}
 	
 // *************************************************************************************************************************************

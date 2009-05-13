@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.text.DecimalFormat;
@@ -126,7 +127,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
  * @author Vilela, Carlos Henrique Belem & Ferreira, Reginaldo & Pitangueira, Roque
  * @since 17 out 2008
  */
-public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
+public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements InternalFrameListener {
 
 	private static final long 	serialVersionUID		= 1L;
 	private Locale				currentLocale;
@@ -471,13 +472,12 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 	private static CmdButton 	btnShowAll         		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
 	private static CmdButton 	btnHideSelected    		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 		
-
 //	private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
 //	private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
 //	private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
 	
 	/**
-	 * 
+	 * The constructor.
 	 */
 	public InternalInterfaceGeoJOGL() {
 		try {
@@ -501,16 +501,31 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.getContentPane().setLayout(new BorderLayout());
 
-		this.drawArea.setLayout(new BorderLayout());
+		this.drawArea.setLayout(new GridLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((GeoJOGLView) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
-		this.addInternalFrameListener(new IntFrameListner());
+		this.addInternalFrameListener(this);
 		this.setInitialInterface();
 		
 		((IViewJOGL) this.view).getControllerJOGL().init();
-		(((IViewJOGL) this.view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+		((GeoJOGLView) this.view).getViewStateJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth());
 		
+		double[] initialLimits = new double[6];
+		
+		initialLimits[0] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[0];
+		initialLimits[1] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[1];
+		initialLimits[2] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[2];
+		initialLimits[3] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[3];
+		initialLimits[4] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[4];
+		initialLimits[5] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[5];
+		
+		((GeoJOGLView) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
+				
+		((GeoJOGLView) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
+		
+		((GeoJOGLView) this.view).getDrawingAreaJOGL().setView((GeoJOGLView) view);
+		((GeoJOGLView) this.view).getDrawingAreaJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 2);
 	}
 
 	/** {@inheritDoc} */
@@ -2011,13 +2026,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 
 	}
 
-//	/**
-//	 * @param arg0 the argument
-//	 */
-//	public void setAllLabels(Locale arg0) {
-//
-//	}
-
 	/** Adds a Command to the undoList.
 	 * @param cmd a the desired command
 	 **/
@@ -2068,11 +2076,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		numberFormat.setMaximumFractionDigits(0);
 	}
 
-	/** Method which executes the desired action to each command.
-	 * @param evt the action event 
-	 */
+	/** Method which executes the desired action to each command. */
+	/** {@inheritDoc} */
+	@Override
 	public void actionPerformed(ActionEvent evt) {
-
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
@@ -2224,5 +2231,48 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface {
 		return btnSelectVertex;
 
     }
+
+	/** {@inheritDoc} */
+	public void internalFrameActivated(InternalFrameEvent e) {
+		getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
+		setInternalFrame();
+	}
+	
+	/**
+	 * Set the internal frame buttons.
+	 */
+	public void setInternalFrame() {
+
+	}
+
+	public void internalFrameClosed(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameClosing(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameDeactivated(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameDeiconified(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameIconified(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameOpened(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
 	
 } //end of this class

@@ -1772,7 +1772,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	 * */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
-		
 				
 			if (showAllM.isSelected()) {
 				showEdgesM.setSelected(true);

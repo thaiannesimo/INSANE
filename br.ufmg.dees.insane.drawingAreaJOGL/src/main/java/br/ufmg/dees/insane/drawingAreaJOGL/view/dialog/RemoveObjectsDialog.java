@@ -93,7 +93,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	/**
@@ -179,6 +178,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					
 					controller.setDataStructure(dataStructure);
 					da.recompose();
+					da.display();
 				}
 				
 				vertex = null;
@@ -235,6 +235,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					
 					controller.setDataStructure(dataStructure);
 					da.recompose();
+					da.display();
 				}
 				
 				edge = null;
@@ -291,6 +292,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					
 					controller.setDataStructure(dataStructure);
 					da.recompose();
+					da.display();
 				}
 				
 				face = null;
@@ -338,6 +340,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 				
 				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
 				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
@@ -358,8 +361,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-
-		// panel.updateUI();
 
 	} // end of initComponents
 

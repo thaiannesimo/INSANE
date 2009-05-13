@@ -42,7 +42,6 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -125,7 +124,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 	private double coordZ;
 	private int pos;
 	private Edge edge;
-//	private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
 
 	/**
 	 * The Constructor method for this class.
@@ -323,8 +321,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					fieldForCenterV.repaint();
 					fieldForRay1.setText("0.0");
 					fieldForRay1.repaint();
-					//panelCenterByVertex.repaint();
-					
 				}
 			}
 		});
@@ -428,8 +424,6 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					fieldForCenterZ.repaint();
 					fieldForRay2.setText("0.0");
 					fieldForRay2.repaint();
-					//panelCenterByCoords.repaint();
-					
 				} 
 			}
 		});
@@ -640,7 +634,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		
 		controller.setDataStructure(dataStructure);
 		da.recompose();
-	
+		da.display();
 	}
 	
 	// ************************************************************************************************************************************
@@ -681,9 +675,10 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 			
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();	
+				da.recompose();
+				da.display();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 		}
 	}

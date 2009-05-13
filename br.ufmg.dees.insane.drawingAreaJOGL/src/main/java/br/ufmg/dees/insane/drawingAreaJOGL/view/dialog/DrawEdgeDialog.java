@@ -527,8 +527,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
 		}
 	}
@@ -554,9 +555,6 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.repaint();
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
-
-		//panelVertex1.repaint();
-		//panelVertex2.repaint();
 	}
 	
 	/**

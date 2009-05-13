@@ -37,6 +37,7 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JColorChooser;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -51,6 +52,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 
 /**
@@ -92,6 +94,9 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	private JCheckBox fOnCheckBox;
 	
 	// buttons
+	private JButton vColorButton;
+	private JButton eColorButton;
+	private JButton fColorButton;
 	private JButton applyButton;
 	private JButton acceptButton;
 	private JButton cancelButton;
@@ -105,8 +110,8 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
+	private ViewStateJOGL state;
 	
 	private VertexVisualizable vertexVisualizable;
 	private EdgeVisualizable edgeVisualizable;
@@ -128,10 +133,10 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
 		this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
 		this.faceVisualizable = (FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		getInitialStatus();
 		initComponents();
@@ -173,9 +178,21 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		vColorLabel.setText(bundle.getString("dlgCEVerticesColor"));
 		vColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesPanel.add(vColorLabel);
-		vColorLabel.setBounds(10, 13, 65, 25);
+		vColorLabel.setBounds(35, 15, 65, 25);
 		
 		// field "vertices' color"
+		vColorButton = new JButton();
+		vColorButton.setBackground(state.getVertexVisualizable().getColor());
+		vColorButton.setBounds(80, 15, 65, 25);
+		vColorButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				vColorButton.setBackground(JColorChooser.showDialog(intFrame, "", vColorButton.getBackground()));
+				state.getVertexVisualizable().setColor(vColorButton.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				setVisible(true);
+			}
+		});
+		verticesPanel.add(vColorButton);
 
 		// checkbox "vertices are on?"
 		vOnCheckBox = new JCheckBox();
@@ -247,9 +264,21 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		eColorLabel.setText(bundle.getString("dlgCEEdgesColor"));
 		eColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesPanel.add(eColorLabel);
-		eColorLabel.setBounds(10, 13, 65, 25);
+		eColorLabel.setBounds(35, 15, 65, 25);
 		
 		// field "edges' color"
+		eColorButton = new JButton();
+		eColorButton.setBackground(state.getEdgeVisualizable().getColor());
+		eColorButton.setBounds(80, 15, 65, 25);
+		eColorButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				eColorButton.setBackground(JColorChooser.showDialog(intFrame, "", eColorButton.getBackground()));
+				state.getEdgeVisualizable().setColor(eColorButton.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				setVisible(true);
+			}
+		});
+		edgesPanel.add(eColorButton);
 
 		// checkbox "edges are on?"
 		eOnCheckBox = new JCheckBox();
@@ -307,9 +336,21 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		fColorLabel.setText(bundle.getString("dlgCEFacesColor"));
 		fColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
 		facesPanel.add(fColorLabel);
-		fColorLabel.setBounds(10, 13, 65, 25);
+		fColorLabel.setBounds(35, 15, 65, 25);
 		
 		// field "faces' color"
+		fColorButton = new JButton();
+		fColorButton.setBackground(state.getFaceVisualizable().getColor());
+		fColorButton.setBounds(80, 15, 65, 25);
+		fColorButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				fColorButton.setBackground(JColorChooser.showDialog(intFrame, "", fColorButton.getBackground()));
+				state.getFaceVisualizable().setColor(fColorButton.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				setVisible(true);
+			}
+		});
+		facesPanel.add(fColorButton);
 		
 		// checkbox "faces are on?"
 		fOnCheckBox = new JCheckBox();
@@ -444,7 +485,8 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 				// filling
 				
 				controller.setDataStructure(dataStructure);
-				da.recompose();	
+				da.recompose();
+				da.display();
 			}
 		});
 		
@@ -536,6 +578,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 				close();
 			}
 		});
@@ -628,66 +671,13 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 				close();
 			}
 		});
 		
 // ************************************************************************************************************************************
 
-//		if (vOnCheckBox.isSelected()) {
-//			vIDCheckBox.setEnabled(true);
-//			vSelectableCheckBox.setEnabled(true);
-//			vFontSizeField.setEnabled(true);
-//			vFontSizeLabel.setEnabled(true);
-//			vMarkSizeField.setEnabled(true);
-//			vMarkSizeLabel.setEnabled(true);
-//			vShowCoordsCheckBox.setEnabled(true);
-//			verticesPanel.repaint();
-//		} else {
-//			vIDCheckBox.setEnabled(false);
-//			vSelectableCheckBox.setEnabled(false);
-//			vFontSizeField.setEnabled(false);
-//			vFontSizeLabel.setEnabled(false);
-//			vMarkSizeField.setEnabled(false);
-//			vMarkSizeLabel.setEnabled(false);
-//			vShowCoordsCheckBox.setEnabled(false);
-//			verticesPanel.repaint();
-//		}
-//		
-//		if (eOnCheckBox.isSelected()) {
-//			eIDCheckBox.setEnabled(true);
-//			eSelectableCheckBox.setEnabled(true);
-//			eFontSizeField.setEnabled(true);
-//			eFontSizeLabel.setEnabled(true);
-//			eShowControlPointsCheckBox.setEnabled(true);
-//			edgesPanel.repaint();
-//		} else {
-//			eIDCheckBox.setEnabled(false);
-//			eSelectableCheckBox.setEnabled(false);
-//			eFontSizeField.setEnabled(false);
-//			eFontSizeLabel.setEnabled(false);
-//			eShowControlPointsCheckBox.setEnabled(false);
-//			edgesPanel.repaint();
-//		}
-//		
-//		if (eOnCheckBox.isSelected()) {
-//			fIDCheckBox.setEnabled(true);
-//			fSelectableCheckBox.setEnabled(true);
-//			fFontSizeField.setEnabled(true);
-//			fFontSizeLabel.setEnabled(true);
-//			fFillingLabel.setEnabled(true);
-//			facesPanel.repaint();
-//		} else {
-//			fIDCheckBox.setEnabled(false);
-//			fSelectableCheckBox.setEnabled(false);
-//			fFontSizeField.setEnabled(false);
-//			fFontSizeLabel.setEnabled(false);
-//			fFillingLabel.setEnabled(false);
-//			facesPanel.repaint();
-//		}
-		
-// ************************************************************************************************************************************
-		
 		// color
 		vColorLabel.setEnabled(false);
 		eColorLabel.setEnabled(false);
@@ -769,10 +759,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		// type of filling
 		fFillingLabel.setEnabled(false);
 		
-// ************************************************************************************************************************************
-				
-		// panel.updateUI();
-
 	} // end of initComponents
 
 	/**
@@ -788,8 +774,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 	}
 
-// ************************************************************************************************************************************	
-	
 	/** */
 	private void getInitialStatus() {
 		vOn = vertexVisualizable.isOn();
@@ -806,6 +790,4 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		vMark = vertexVisualizable.getMarkSize();
 	}
 
-// ************************************************************************************************************************************
-	
 } // end

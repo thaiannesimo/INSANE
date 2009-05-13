@@ -101,7 +101,6 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	private ArrayList<Edge> eList;
@@ -119,7 +118,6 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -363,7 +361,8 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 					
 				} // end of "for each edge" 
 				
-				da.repaint();
+				da.recompose();
+				da.display();
 				controller.deSelectAll();
 				close();
 			}
@@ -402,8 +401,6 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		warning3.setBounds(5, 200, 200, 25);
 		
 		newEdgesRadioButton.setSelected(true);
-		
-		//panel.updateUI();
 		
 	} // end of initComponents
 

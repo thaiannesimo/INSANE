@@ -97,7 +97,6 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	private IPoint3d coords;
@@ -119,7 +118,6 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -236,6 +234,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 					opMVFS.addVertex(coords);
 					controller.setDataStructure(dataStructure);
 					da.recompose();
+					da.display();
 				} else {
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -247,9 +246,10 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 					opMV.addVertex(coords);
 					if (opMV.getMessage() == null) {
 						controller.setDataStructure(dataStructure);
-						da.recompose();	
+						da.recompose();
+						da.display();
 					} else {
-						JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 					}
 				}
 				
@@ -364,8 +364,9 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
 		}
 	}
@@ -386,8 +387,9 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
 		}
 	}
@@ -412,6 +414,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 			if (opKFMH.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opKFME.getMessage(), "Ooops...", 2);
 			}

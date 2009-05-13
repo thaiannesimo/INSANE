@@ -105,7 +105,6 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 	private InternalInterface intFrame;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 	private HalfEdgeDataStructure dataStructure;
 
@@ -124,7 +123,6 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.dataStructure = controller.getDataStructure();
 		this.edge = controller.getSelectedEdgesList().get(0);
@@ -410,7 +408,8 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 					
 				} // end of "for j"
 				
-				da.repaint();
+				da.recompose();
+				da.display();
 				controller.deSelectAll();
 				close();
 			}

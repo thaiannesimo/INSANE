@@ -107,7 +107,6 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-	// private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	// array lists
@@ -353,7 +352,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 					rotateVertex(verticesList.get(i));
 				}
 
-				da.repaint();
+				da.recompose();
+				da.display();
 				controller.deSelectAll();
 				close();
 

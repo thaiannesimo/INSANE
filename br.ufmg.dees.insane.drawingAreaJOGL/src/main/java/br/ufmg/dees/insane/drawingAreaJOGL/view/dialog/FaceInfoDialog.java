@@ -96,7 +96,6 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	/**
@@ -108,7 +107,6 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -177,10 +175,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 				}
 				
 				if (face != null) {
-					//JOptionPane.showMessageDialog(intFrame, "This face doesn't exist!", "Ooops...", 0);
-					//verticesList = dataStructure.getVerticesFace(face);
 					verticesList = dataStructure.getVerticesFace(dataStructure.getFace(face.getId()));
-					//edgesList = dataStructure.getEdgesFromLoop(face.getLoopList().get(0));
 					for (int j = 0; j < face.getLoopList().size(); j++) {
 						edgesList.addAll(dataStructure.getEdgesFromLoop(face.getLoopList().get(j)));						
 					} 
@@ -258,8 +253,6 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		edgesScrollPane = new JScrollPane();
 		panelEdges.add(edgesScrollPane);
 		repaintAll();
-
-		// panel.updateUI();
 
 	} // end of initComponents
 

@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A dialog to draw an arc ---> CENTER - START - END. <br>
+ * A dialog to draw an arc ---> CENTER - START - END
  * @author Vilela, Carlos Henrique Belem
  * @since 03 dez 2008
  */
@@ -859,10 +859,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			fieldVCenterCoordZ.setText("" + state.getZ());
 		}
 		fieldVCenterID.repaint();
-
-		//panelVertex1.repaint();
-		//panelVertex2.repaint();
-		//panelVertex3.repaint();
 	}
 	
 	// ************************************************************************************************************************************
@@ -893,8 +889,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		if (opME.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 	}
 	
@@ -909,7 +906,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		opME.addEdge(vStart, vCenter);
 		opME.addEdge(vEnd, vCenter);
 		if (opME.getMessage() != null) {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
 		ArrayList<Edge> eList = new ArrayList<Edge>();
@@ -925,9 +922,10 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		opMF.addFace(heList);
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
-			da.recompose();	
+			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
 		
 	}

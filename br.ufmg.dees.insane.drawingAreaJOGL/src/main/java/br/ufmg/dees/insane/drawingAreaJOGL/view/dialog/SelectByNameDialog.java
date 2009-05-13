@@ -107,7 +107,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	private int totalObj;
@@ -129,7 +128,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -182,13 +180,11 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		listObjects = new JList();
 		listSelected = new JList();
 		
-		//totalObj = dataStructure.getVerticesList().size() + dataStructure.getEdgesList().size() + dataStructure.getFacesList().size();
 		objects.addAll(dataStructure.getVerticesList());
 		objects.addAll(dataStructure.getEdgesList());
 		objects.addAll(dataStructure.getFacesList());
 		labelListObjects = new String[totalObj];
 		
-		//totalSel = verticesList.size() + edgesList.size() + facesList.size();
 		selected.addAll(controller.getSelectedVerticesList());
 		selected.addAll(controller.getSelectedEdgesList());
 		selected.addAll(controller.getSelectedFacesList());
@@ -599,10 +595,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
+	public void actionPerformed(ActionEvent e) { }
 
 	/**
 	 * This method copies the labels to the selected objects list.

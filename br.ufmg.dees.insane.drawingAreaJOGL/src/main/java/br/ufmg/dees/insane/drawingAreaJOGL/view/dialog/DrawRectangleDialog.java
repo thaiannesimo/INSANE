@@ -99,7 +99,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 	private JRadioButton existingV2RadioButton;
 	private JRadioButton newV2RadioButton;
 
-	// panelprivate Vertex 
+	// panels 
 	private JPanel panelVertex1;
 	private JPanel panelVertex2;
 
@@ -559,6 +559,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -592,9 +593,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.repaint();
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
-
-		//panelVertex1.repaint();
-		//panelVertex2.repaint();
 	}
 	
 	/**

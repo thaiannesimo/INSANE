@@ -79,7 +79,6 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 	private InternalInterface intFrame;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	private ArrayList<Edge> eList;
@@ -94,7 +93,6 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		eList = controller.getSelectedEdgesList();
 		initComponents();
@@ -192,7 +190,8 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 					eList.get(i).getVEnd().getCoords().setZ(eList.get(i).getVEnd().getCoords().getZ() + deltaZ);
 				}
 				
-				da.repaint();
+				da.recompose();
+				da.display();
 				controller.deSelectAll();
 				close();
 			}
@@ -226,7 +225,6 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-
 	}
 
 } // end

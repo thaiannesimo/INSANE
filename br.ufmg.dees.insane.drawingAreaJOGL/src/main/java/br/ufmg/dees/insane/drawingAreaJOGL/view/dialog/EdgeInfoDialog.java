@@ -89,7 +89,6 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-//	private GeoJOGLViewState state;
 	private ResourceBundle bundle;
 
 	/**
@@ -101,7 +100,6 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-//		this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -170,7 +168,6 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				}
 				
 				if (edge == null) {
-					//JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);
 					labelVStart.setText(bundle.getString("dlgEIIniV") + bundle.getString("dlgNull"));
 					labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
 					labelVStart.repaint();
@@ -229,7 +226,6 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				}
 				
 				if (edge == null) {
-					//JOptionPane.showMessageDialog(intFrame, "This edge doesn't exist!", "Ooops...", 0);
 					labelVStart.setText(bundle.getString("dlgEIIniV") + bundle.getString("dlgNull"));
 					labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
 					labelVStart.repaint();
@@ -304,7 +300,6 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				}
 								
 				if (edge == null) {
-					//JOptionPane.showMessageDialog(intFrame, "This vertex doesn't exist!", "Ooops...", 0);
 					labelID.setText("ID : " + bundle.getString("dlgNull"));
 					labelID.repaint();
 				} else {

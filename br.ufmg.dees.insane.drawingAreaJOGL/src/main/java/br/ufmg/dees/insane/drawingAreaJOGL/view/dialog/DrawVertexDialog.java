@@ -38,7 +38,6 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -196,6 +195,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 					opMVFS.addVertex(coords);
 					controller.setDataStructure(dataStructure);
 					da.recompose();
+					da.display();
 				} else {
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -207,9 +207,10 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 					opMV.addVertex(coords);
 					if (opMV.getMessage() == null) {
 						controller.setDataStructure(dataStructure);
-						da.recompose();	
+						da.recompose();
+						da.display();
 					} else {
-						JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 					}
 				}
 				
