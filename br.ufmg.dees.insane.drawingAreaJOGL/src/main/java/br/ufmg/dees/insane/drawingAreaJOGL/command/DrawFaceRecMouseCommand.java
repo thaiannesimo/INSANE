@@ -89,7 +89,6 @@ public class DrawFaceRecMouseCommand implements Command {
 		}
 		
 		controller.deSelectAll();
-		
 	}
 
 // *************************************************************************************************************************************
@@ -100,7 +99,6 @@ public class DrawFaceRecMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		
 		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
@@ -112,6 +110,7 @@ public class DrawFaceRecMouseCommand implements Command {
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
+				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
@@ -119,6 +118,7 @@ public class DrawFaceRecMouseCommand implements Command {
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -128,6 +128,7 @@ public class DrawFaceRecMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
@@ -135,7 +136,8 @@ public class DrawFaceRecMouseCommand implements Command {
 				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
-					da.recompose();	
+					da.recompose();
+					da.display();
 				} else {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
@@ -152,7 +154,8 @@ public class DrawFaceRecMouseCommand implements Command {
 	private void countClicks() {
 
 		if (clicks == 1) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v1 = dataStructure.getVertex(point);
@@ -163,7 +166,8 @@ public class DrawFaceRecMouseCommand implements Command {
 		}
 		
 		if (clicks == 2) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v2 = dataStructure.getVertex(point);
@@ -207,6 +211,7 @@ public class DrawFaceRecMouseCommand implements Command {
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}

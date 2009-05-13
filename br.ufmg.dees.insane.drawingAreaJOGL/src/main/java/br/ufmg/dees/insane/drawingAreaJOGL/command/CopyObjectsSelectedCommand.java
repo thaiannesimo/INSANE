@@ -107,7 +107,8 @@ public class CopyObjectsSelectedCommand implements Command {
 		
 		if (clicks == 1) {
 			basePoint = da.getWorldPoint();
-			da.repaint();
+			da.recompose();
+			da.display();
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCOMsg2"));
 		}
 		
@@ -115,7 +116,8 @@ public class CopyObjectsSelectedCommand implements Command {
 			finalPoint = da.getWorldPoint();
 			copy();
 			controller.deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 			clicks = 0;
 			da.setClickedCommand(new CancelCommandJOGL(intFrame));
 		}

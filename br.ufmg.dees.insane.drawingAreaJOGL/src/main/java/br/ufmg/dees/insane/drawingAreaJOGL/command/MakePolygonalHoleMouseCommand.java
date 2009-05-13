@@ -102,8 +102,15 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
+				
+				//if Z is locked, get its value;
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				}
+				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -113,9 +120,16 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				
+				//if Z is locked, get its value;
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				}
+				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
-					da.recompose();	
+					da.recompose();
+					da.display();
 				} else {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
@@ -131,7 +145,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
 
 		if (clicks == 1) {
 			controller.deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 			point = da.getWorldPoint();
 			controller.select(point);
 			if (!controller.getSelectedFacesList().isEmpty()) {
@@ -146,6 +161,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		}
 		
 		if (clicks == 2) {
+			da.recompose();
+			da.display();
 			getVertex();
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
@@ -166,6 +183,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		}
 		
 		if (clicks > 2) {
+			da.recompose();
+			da.display();
 			getVertex();
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);

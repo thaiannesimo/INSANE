@@ -84,6 +84,7 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
 		if (opKFMH.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opKFME.getMessage(), "Ooops...", 2);
 		}

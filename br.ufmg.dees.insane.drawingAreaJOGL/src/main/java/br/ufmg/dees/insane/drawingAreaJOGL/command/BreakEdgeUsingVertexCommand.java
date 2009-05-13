@@ -131,7 +131,8 @@ public class BreakEdgeUsingVertexCommand implements Command {
 				
 			} // end of "for j"
 			
-			da.repaint();
+			da.recompose();
+			da.display();
 			controller.deSelectAll();
 			
 		} else {

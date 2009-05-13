@@ -86,7 +86,8 @@ public class JoinEdgesCommand implements Command {
 				if (type != 0) {
 					join(e1, e2, type);
 					controller.deSelectAll();
-					da.repaint();
+					da.recompose();
+					da.display();
 				} else {
 					JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdJEMsg1") + bundle.getString("cmdJEMsg1_1")
 							+ bundle.getString("cmdJEMsg1_2") + bundle.getString("cmdJEMsg1_3"), "Ooops...", 1);

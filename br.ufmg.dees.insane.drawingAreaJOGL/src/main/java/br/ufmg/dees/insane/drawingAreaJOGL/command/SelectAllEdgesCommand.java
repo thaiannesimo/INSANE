@@ -64,10 +64,12 @@ public class SelectAllEdgesCommand implements Command {
 		clicks++;
 		if (clicks % 2 != 0) {
 			controller.getComposer(EDGES_COMPOSER).selectAll();
-			da.repaint();			
+			da.recompose();
+			da.display();	
 		} else {
 			controller.getComposer(EDGES_COMPOSER).deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 		}
 		
 	}
@@ -77,7 +79,8 @@ public class SelectAllEdgesCommand implements Command {
 	/** The undo method. */
 	public void undo() {
 		controller.deSelectAll();
-		da.repaint();
+		da.recompose();
+		da.display();
 	}
 
 // ****************************************************************************

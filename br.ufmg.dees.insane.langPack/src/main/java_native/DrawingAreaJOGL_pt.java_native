@@ -483,14 +483,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdSDMsg2", "Distâncias ----> "},
 		{"cmdSDMsg3", "Distância total entre os vértices: "},
 		{"cmdSDMsg4", "Selecione apenas dois vértices."},
-		
-		{"cmdOr", "ou"}
-
-		
-
-
-
-
+	
 
 	};
 

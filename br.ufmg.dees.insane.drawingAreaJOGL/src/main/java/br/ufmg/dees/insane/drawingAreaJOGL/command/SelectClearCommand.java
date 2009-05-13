@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
-
 /**
  * This command calls the controller to deselect all elements.
  * @author Vilela, Carlos Henrique Belem
@@ -71,7 +70,8 @@ public class SelectClearCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		view.getControllerJOGL().deSelectAll();
-		da.repaint();
+		da.recompose();
+		da.display();
 
 		viewState.getVertexVisualizable().setSelectable(true);
 		viewState.getEdgeVisualizable().setSelectable(true);
@@ -93,7 +93,8 @@ public class SelectClearCommand implements Command {
 	/** {@inheritDoc} */
 	public void undo() {
 		view.getController().selectAll();
-		da.repaint();
+		da.recompose();
+		da.display();
 	}
 
 // *****************************************************************************

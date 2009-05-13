@@ -97,7 +97,8 @@ public class MoveObjectsSelectedCommand implements Command {
 		
 		if (clicks == 1) {
 			basePoint = da.getWorldPoint();
-			da.repaint();
+			da.recompose();
+			da.display();
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMOMsg2"));
 		}
 		
@@ -105,7 +106,8 @@ public class MoveObjectsSelectedCommand implements Command {
 			finalPoint = da.getWorldPoint();
 			move();
 			controller.deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 			clicks = 0;
 			da.setClickedCommand(new CancelCommandJOGL(intFrame));
 		}

@@ -79,6 +79,7 @@ public class DrawVertexMouseCommand implements Command {
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 			opMVFS.addVertex(vertex);
+			
 			//if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
@@ -86,6 +87,7 @@ public class DrawVertexMouseCommand implements Command {
 			
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -95,6 +97,7 @@ public class DrawVertexMouseCommand implements Command {
 			
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			opMV.addVertex(vertex);
+			
 			//if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
@@ -103,6 +106,7 @@ public class DrawVertexMouseCommand implements Command {
 			if (opMV.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 			}

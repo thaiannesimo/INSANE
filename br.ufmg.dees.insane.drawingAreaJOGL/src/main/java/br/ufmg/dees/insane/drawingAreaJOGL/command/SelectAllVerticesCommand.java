@@ -63,10 +63,12 @@ public class SelectAllVerticesCommand implements Command {
 		clicks++;
 		if (clicks % 2 != 0) {
 			controller.getComposer(VERTEX_COMPOSER).selectAll();
-			da.repaint();			
+			da.recompose();
+			da.display();	
 		} else {
 			controller.getComposer(VERTEX_COMPOSER).deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 		}
 	}
 
@@ -75,7 +77,8 @@ public class SelectAllVerticesCommand implements Command {
 	/** The undo method. */
 	public void undo() {
 		controller.deSelectAll();
-		da.repaint();
+		da.recompose();
+		da.display();
 	}
 
 // ****************************************************************************

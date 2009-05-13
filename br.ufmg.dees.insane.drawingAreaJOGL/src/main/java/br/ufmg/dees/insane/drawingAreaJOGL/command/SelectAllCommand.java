@@ -70,14 +70,16 @@ public class SelectAllCommand implements Command {
 			controller.getComposer(VERTEX_COMPOSER).selectAll();
 			controller.getComposer(EDGES_COMPOSER).selectAll();
 			controller.getComposer(FACES_COMPOSER).selectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 		} else {
 			controller.deSelectAll();
 			
 			controller.getComposer(VERTEX_COMPOSER).deSelectAll();
 			controller.getComposer(EDGES_COMPOSER).deSelectAll();
 			controller.getComposer(FACES_COMPOSER).deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 		}
 		
 	}
@@ -89,7 +91,8 @@ public class SelectAllCommand implements Command {
 	 */
 	public void undo() {
 		controller.deSelectAll();
-		da.repaint();
+		da.recompose();
+		da.display();
 	}
 
 	// *****************************************************************************

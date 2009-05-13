@@ -97,7 +97,6 @@ public class MakeCircularHoleMouseCommand implements Command {
 		if ((center != null) && (vertex != null) && (ray != 0)) {
 			makeCircularHole();
 		}
-		
 	}
 
 // *************************************************************************************************************************************
@@ -119,8 +118,15 @@ public class MakeCircularHoleMouseCommand implements Command {
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
+				
+				//if Z is locked, get its value;
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				}
+				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -130,9 +136,16 @@ public class MakeCircularHoleMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				
+				//if Z is locked, get its value;
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				}
+				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
-					da.recompose();	
+					da.recompose();
+					da.display();
 				} else {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
@@ -150,7 +163,8 @@ public class MakeCircularHoleMouseCommand implements Command {
 
 		if (clicks == 1) {
 			controller.deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 			point = da.getWorldPoint();
 			controller.select(point);
 			if (!controller.getSelectedFacesList().isEmpty()) {
@@ -165,7 +179,8 @@ public class MakeCircularHoleMouseCommand implements Command {
 		}
 		
 		if (clicks == 2) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			center = dataStructure.getVertex(point);
 			center.setCtrlVertex(true);
@@ -183,7 +198,8 @@ public class MakeCircularHoleMouseCommand implements Command {
 		}
 		
 		if (clicks == 3) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			vertex = dataStructure.getVertex(point);
 			vertex.setCtrlVertex(false);
@@ -236,6 +252,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 		if (opKFME.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}

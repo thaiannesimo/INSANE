@@ -128,9 +128,10 @@ public class DrawRegionSelectedCommand implements Command {
 			
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();	
+				da.recompose();
+				da.display();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 			
 		} else {
@@ -148,9 +149,10 @@ public class DrawRegionSelectedCommand implements Command {
 		
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
-			da.recompose();	
+			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
 	}
 	
@@ -168,9 +170,10 @@ public class DrawRegionSelectedCommand implements Command {
 
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();	
+				da.recompose();
+				da.display();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 		} else {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg2"), "Ooops...", 1);

@@ -74,7 +74,6 @@ public class DrawMultilineMouseCommand implements Command {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDMMsg1"));
-		//select = false;
 	}
 
 // *************************************************************************************************************************************
@@ -86,8 +85,8 @@ public class DrawMultilineMouseCommand implements Command {
 	public void execute() {
 		clicks++;
 		countClicks();
-		da.repaint();
-		
+		da.recompose();
+		da.display();
 	}
 
 // *************************************************************************************************************************************
@@ -117,6 +116,7 @@ public class DrawMultilineMouseCommand implements Command {
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -134,7 +134,8 @@ public class DrawMultilineMouseCommand implements Command {
 								
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
-					da.recompose();	
+					da.recompose();
+					da.display();
 				} else {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
@@ -204,6 +205,7 @@ public class DrawMultilineMouseCommand implements Command {
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}

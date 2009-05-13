@@ -95,7 +95,6 @@ public class DrawFaceCirMouseCommand implements Command {
 		}
 		
 		controller.deSelectAll();
-		
 	}
 
 // *************************************************************************************************************************************
@@ -109,20 +108,22 @@ public class DrawFaceCirMouseCommand implements Command {
 		controller.select(point);
 		
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			  point = controller.getSelectedVerticesList().get(0).getCoords();
-			//point = new IPoint3d(controller.getSelectedVerticesList().get(0).getCoords().getX(), controller.getSelectedVerticesList().get(0).getCoords().getY(), center.getCoords().getZ());
 			
+			  point = controller.getSelectedVerticesList().get(0).getCoords();
+			  
 		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
+				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -132,6 +133,7 @@ public class DrawFaceCirMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
@@ -139,7 +141,8 @@ public class DrawFaceCirMouseCommand implements Command {
 				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
-					da.recompose();	
+					da.recompose();
+					da.display();
 				} else {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
@@ -157,7 +160,8 @@ public class DrawFaceCirMouseCommand implements Command {
 
 		if (clicks == 1) {
 			controller.deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
 			center = dataStructure.getVertex(point);
@@ -167,7 +171,8 @@ public class DrawFaceCirMouseCommand implements Command {
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFCMsg2"));
 		}
 		if (clicks == 2) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			dataStructure.getVertex(point).getCoords().setZ(center.getCoords().getZ());
@@ -213,6 +218,7 @@ public class DrawFaceCirMouseCommand implements Command {
 		
 		controller.setDataStructure(dataStructure);
 		da.recompose();
+		da.display();
 	
 		pList.clear();
 		clicks = 0;

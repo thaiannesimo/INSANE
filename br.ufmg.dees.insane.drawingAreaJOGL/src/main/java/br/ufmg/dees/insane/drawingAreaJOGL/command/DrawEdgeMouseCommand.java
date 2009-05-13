@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ResourceBundle;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -120,6 +118,7 @@ public class DrawEdgeMouseCommand implements Command {
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -129,6 +128,7 @@ public class DrawEdgeMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
@@ -136,7 +136,8 @@ public class DrawEdgeMouseCommand implements Command {
 				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
-					da.recompose();	
+					da.recompose();
+					da.display();
 				} else {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
@@ -154,7 +155,8 @@ public class DrawEdgeMouseCommand implements Command {
 
 		if (clicks == 1) {
 			controller.deSelectAll();
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v1 = dataStructure.getVertex(point);
@@ -165,7 +167,8 @@ public class DrawEdgeMouseCommand implements Command {
 		}
 		
 		if (clicks == 2) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			v2 = dataStructure.getVertex(point);
@@ -189,8 +192,9 @@ public class DrawEdgeMouseCommand implements Command {
 		if (opME.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
 		clicks = 0;

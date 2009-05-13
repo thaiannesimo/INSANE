@@ -92,6 +92,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		
 		controller.setDataStructure(dataStructure);
 		((IViewJOGL) controller.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) controller.getView()).getDrawingAreaJOGL().display();
 		
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdROSMsg"));
 	}

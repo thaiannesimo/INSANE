@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ResourceBundle;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -93,7 +91,6 @@ public class DrawCubicMouseCommand implements Command {
 		} 
 		
 		controller.deSelectAll();
-		
 	}
 
 // *************************************************************************************************************************************
@@ -115,12 +112,14 @@ public class DrawCubicMouseCommand implements Command {
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
+				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				controller.setDataStructure(dataStructure);
 				da.recompose();
+				da.display();
 			} else {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -130,6 +129,7 @@ public class DrawCubicMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
@@ -137,7 +137,8 @@ public class DrawCubicMouseCommand implements Command {
 				
 				if (opMV.getMessage() == null) {
 					controller.setDataStructure(dataStructure);
-					da.recompose();	
+					da.recompose();
+					da.display();
 				} else {
 					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 				}
@@ -154,7 +155,8 @@ public class DrawCubicMouseCommand implements Command {
 	private void countClicks() {
 
 		if (clicks == 1) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			start = dataStructure.getVertex(point);
@@ -165,7 +167,8 @@ public class DrawCubicMouseCommand implements Command {
 		}
 		
 		if (clicks == 2) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
 			control1 = dataStructure.getVertex(point);
@@ -178,7 +181,8 @@ public class DrawCubicMouseCommand implements Command {
 		}
 		
 		if (clicks == 3) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
 			control2 = dataStructure.getVertex(point);
@@ -192,7 +196,8 @@ public class DrawCubicMouseCommand implements Command {
 		} 
 		
 		if (clicks == 4) {
-			da.repaint();
+			da.recompose();
+			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			end = dataStructure.getVertex(point);
@@ -200,7 +205,6 @@ public class DrawCubicMouseCommand implements Command {
 			da.setShape(null);
 			da.setClickedCommand(new DrawCubicMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCuMsg1") + bundle.getString("cmdOR"));
-			//((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCuMsg1"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
 		
@@ -221,8 +225,9 @@ public class DrawCubicMouseCommand implements Command {
 		if (opME.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
+			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
 		clicks = 0;
