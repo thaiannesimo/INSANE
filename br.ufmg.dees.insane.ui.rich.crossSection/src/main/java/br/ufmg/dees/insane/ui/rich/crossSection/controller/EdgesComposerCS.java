@@ -89,6 +89,7 @@ public class EdgesComposerCS implements Composable {
 
 	/** {@inheritDoc} */
 	public void compose() {
+		controller.setCrossSection(crossSection);
 		edgesList = new ArrayList<LineDraw>();
 		eList = this.crossSection.getDataStructure().getEdgesList();
 		for (int i = 0; i < eList.size(); i++) {
@@ -340,6 +341,7 @@ public class EdgesComposerCS implements Composable {
 	 */
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
+		this.controller.setCrossSection(crossSection);
 	}
 	
 	/** {@inheritDoc} */

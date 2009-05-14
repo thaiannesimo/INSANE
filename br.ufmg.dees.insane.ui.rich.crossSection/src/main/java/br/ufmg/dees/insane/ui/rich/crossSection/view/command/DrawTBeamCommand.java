@@ -54,7 +54,6 @@ public class DrawTBeamCommand implements Command {
 	 */
 	public void execute() {
 		
-		((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
 		
 		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).clearCS();
 		
@@ -65,8 +64,6 @@ public class DrawTBeamCommand implements Command {
 		DrawTBeamDialog dlg = new DrawTBeamDialog(parent, false);
 		dlg.setVisible(true);
 		
-		
-		((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
 		
 	}
 

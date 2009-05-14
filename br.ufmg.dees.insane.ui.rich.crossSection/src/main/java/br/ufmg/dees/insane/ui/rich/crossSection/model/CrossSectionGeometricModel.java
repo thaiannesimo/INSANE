@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -113,7 +114,7 @@ public abstract class CrossSectionGeometricModel {
 	
 	
 	/**
-	 * This method gets all the cross section vertices.
+	 * This method gets the cross section points of the first loop of each face.
 	 * @return pointsList the list
 	 */
 	public ArrayList<IPoint3d> getPointsList() {
@@ -126,6 +127,35 @@ public abstract class CrossSectionGeometricModel {
 			pointsList.addAll(auxPoints);
 			
 		}
+		
+		return pointsList;
+	}
+	
+	
+	/**
+	 * This method gets all the cross section's points.
+	 * @return pointsList the list
+	 */
+	public ArrayList<IPoint3d> getAllPointsList() {
+		
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+		
+		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
+			for (int j = 0; j < this.getDataStructure().getFacesList().get(i).getLoopList().size(); j++) {
+				//gets the first loop's points and adds them to the points list;
+				ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(j);
+				pointsList.addAll(auxPoints);
+			}			
+			
+		}
+		
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			if (this.getDataStructure().getEdges(this.getDataStructure().getVerticesList().get(i)).size() != 0) {
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
+			}
+		}
+		
+		
 		
 		return pointsList;
 	}
@@ -153,7 +183,13 @@ public abstract class CrossSectionGeometricModel {
 							if (edge.getShapeCurve() instanceof Circle) {
 								auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
 							} else {
-								auxPoints = edge.getShapeCurve().getDiscrete();
+								
+								if (edge.getShapeCurve() instanceof Arc) {
+									auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
+								} else {
+									auxPoints = edge.getShapeCurve().getDiscrete();
+								}
+								
 							}
 											
 							for (int j = 0; j < auxPoints.length; j++) {

@@ -810,6 +810,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		synchronized (matrixLock) {
 			thisRot.get(matrix);
 		}
+		
 		GL gl = dr.getGL();
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT | GL.GL_STENCIL_BUFFER_BIT);
 
@@ -818,9 +819,22 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glPushMatrix();
 		gl.glMultMatrixf(matrix, 0);
 		gl.glPushMatrix();
-		Vertex barycenter = this.view.getControllerJOGL().getBarycenter();
+		Vertex barycenter;
+		
+		if (view.getViewStateJOGL().getAuxBary() != null) {
+			barycenter = this.view.getViewStateJOGL().getAuxBary();
+		} else {
+			if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 1) {
+				barycenter = this.view.getControllerJOGL().getBarycenter();
+			} else {
+				barycenter = new Vertex("", new IPoint3d(0, 0, 0));
+			}
+		}
+				
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
+		
 		this.view.getControllerJOGL().display(dr);
+		
 		if (this.getBox() != null) {
 			gl.glBegin(GL.GL_LINE_LOOP);
 			for (int i = 0; i < this.getBox().length; i++) {

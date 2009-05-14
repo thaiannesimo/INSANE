@@ -100,7 +100,7 @@ public class FacesComposerCS implements Composable {
 	
 	/** {@inheritDoc} */
 	public void compose() {
-		
+		controller.setCrossSection(crossSection);
 		if (this.crossSection.getDataStructure().getVerticesList().size() != 1) {
 			facesList = new ArrayList<FaceDraw>();
 			holesList = new ArrayList<FaceDraw>();
@@ -543,6 +543,7 @@ public class FacesComposerCS implements Composable {
 	 */
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
+		this.controller.setCrossSection(crossSection);
 	}
 
 	

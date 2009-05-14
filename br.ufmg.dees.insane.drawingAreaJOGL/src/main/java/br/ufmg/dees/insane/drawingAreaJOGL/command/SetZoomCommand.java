@@ -87,12 +87,10 @@ public class SetZoomCommand implements Command {
 			vList.add(p3);
 			vList.add(p4);
 					
-			((IViewJOGL) parent.getView()).getControllerJOGL().setBarycenter(ComputationalGeometry.barycentre(vList));
-			
+			((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(ComputationalGeometry.barycentre(vList));
+			//((IViewJOGL) parent.getView()).getControllerJOGL().setBarycenter(ComputationalGeometry.barycentre(vList));
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(width, heigth, ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits()[5]);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(width, heigth, ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits()[5]);
-
-			
 
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 

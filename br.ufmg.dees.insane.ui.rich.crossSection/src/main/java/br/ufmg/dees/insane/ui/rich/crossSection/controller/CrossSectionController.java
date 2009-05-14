@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
@@ -76,7 +77,7 @@ public class CrossSectionController extends ControllerJOGL {
 	private boolean showAxis = true;
 	
 	private boolean alreadyHasCS = false;
-	
+		
 	/**
 	 * The constructor of this class.
 	 * 
@@ -188,6 +189,7 @@ public class CrossSectionController extends ControllerJOGL {
 		this.drawable = drawable;
 		
 		GL gl = drawable.getGL();
+		computeBarycenter();
 		
 		/* clear all pixels  */
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
@@ -246,12 +248,7 @@ public class CrossSectionController extends ControllerJOGL {
 		double oX = 1.05 * maxX - limX / 2;
 		double oY = 1.05 * maxX - limY / 2;
 		double oZ = 0.0;
-		
-//		System.out.println("limX: " + limX + " limY: " + limY);
-//		System.out.println("maxX: " + maxX + " maxY: " + maxY);
-//		System.out.println("minX: " + minX + " minY:" + minY);
-//		System.out.println("ox: " + oX + " oy: " + oY);
-		
+
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
 				
@@ -406,6 +403,7 @@ public class CrossSectionController extends ControllerJOGL {
 	/**
 	 * @return the crossSection
 	 */
+	@Override
 	public HalfEdgeDataStructure getDataStructure() {
 		return model.getDataStructure();
 	}
@@ -413,8 +411,17 @@ public class CrossSectionController extends ControllerJOGL {
 	/**
 	 * @param dataStructure the data structure to set
 	 */
+	@Override
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.model.setDataStructure(dataStructure);
+		
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.setDataStructure(dataStructure);
+			}
+		}
 	}
 	
 	/**
@@ -448,8 +455,14 @@ public class CrossSectionController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		// TODO Auto-generated method stub
-		return null;
+			ArrayList<Vertex> vList = new ArrayList<Vertex>();
+				for (int i = 0; i < this.model.getAllPointsList().size(); i++) {
+					vList.add(new Vertex("", this.model.getAllPointsList().get(i)));
+				}
+		
+			this.setBarycenter(ComputationalGeometry.barycentre(vList));
+			System.out.println("bary: " + "x: " + this.getBarycenter().getCoords().getX() + "y: " + this.getBarycenter().getCoords().getY());
+		return this.getBarycenter();
 	}
 
 

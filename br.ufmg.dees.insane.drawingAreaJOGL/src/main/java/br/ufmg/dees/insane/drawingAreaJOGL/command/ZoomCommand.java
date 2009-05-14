@@ -68,11 +68,11 @@ public class ZoomCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 		
-			if (click == 1) {
-				Vertex aux = new Vertex();
-				aux.setCoords(new IPoint3d(((IViewJOGL) parent.getView()).getControllerJOGL().getBarycenter().getCoords()));
-				((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(aux);
-			}		
+//			if (click == 1) {
+//				Vertex aux = new Vertex();
+//				aux.setCoords(new IPoint3d(((IViewJOGL) parent.getView()).getControllerJOGL().getBarycenter().getCoords()));
+//				((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(aux);
+//			}		
 		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoomCommand(parent));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new LastZoomCommand(parent));

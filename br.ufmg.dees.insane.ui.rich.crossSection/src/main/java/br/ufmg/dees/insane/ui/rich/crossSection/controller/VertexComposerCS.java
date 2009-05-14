@@ -87,6 +87,7 @@ public class VertexComposerCS implements Composable {
 	
 	/** {@inheritDoc} */
 	public void compose() {
+		controller.setCrossSection(crossSection);
 		vertexList = new ArrayList<PointDraw>();
 		vList = this.crossSection.getDataStructure().getVerticesList();
 		

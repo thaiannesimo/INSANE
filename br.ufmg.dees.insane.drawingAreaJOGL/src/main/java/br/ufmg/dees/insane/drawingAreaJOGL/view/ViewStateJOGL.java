@@ -88,7 +88,7 @@ public class ViewStateJOGL implements Serializable {
 	private double rotX;
 	private double rotY;
 	
-	private Vertex auxBary = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
+	private Vertex auxBary;
 
 	// the model file path
 	private transient String path = new String();
