@@ -193,8 +193,7 @@ public class VertexComposer implements Composable {
 				}
 			} else if (!vertexVisualizable.isCtrlPtsOn()) {
 				if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
-					//pD.setColor(Color.BLACK);
-					//vertexList.remove(pD);
+					vertexList.remove(pD);
 				} else {
 					pD.setColor(vertexVisualizable.getColor());
 				}

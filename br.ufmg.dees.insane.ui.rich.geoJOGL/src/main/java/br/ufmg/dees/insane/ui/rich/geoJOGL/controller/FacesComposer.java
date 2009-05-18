@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 
 import javax.media.opengl.GL;
@@ -79,6 +80,7 @@ public class FacesComposer implements Composable {
 	private GLU 					glu;
 	private int 					startList;
 	public static final String		FACES_COMPOSER	= "FACES_COMPOSER";
+	private HashMap<String, boolean[] > isHoleCirc = new HashMap<String, boolean[]>();
 	
 	/**
 	 * @param view the view
@@ -123,19 +125,27 @@ public class FacesComposer implements Composable {
 			} // end of "for i"
 			
 			for (int i = 0; i < fList.size(); i++) {
+				String id = fList.get(i).getId();
 				if (!faceVisualizable.getInvisibleList().contains(fList.get(i))) {
 					//vList = new LinkedList<Vertex>();
 					LinkedList<HalfEdge> heList;
 					loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
 					
 					// the holes
+					boolean[] a = new boolean[loopList.size()];
 					for (int ii = 1; ii < loopList.size(); ii++) {
 						vList = new LinkedList<Vertex>();
 						heList = (LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList();
+						if (((LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList()).get(0).getEdge().getShapeCurve() instanceof Circle) {
+							a[ii - 1] = true;
+						} else {
+							a[ii - 1] = false;
+						}
 						makeVerticesList(vList, heList);
 						FaceDraw hD = new FaceDraw(vList, this.view, fList.get(i));
 						holesList.add(hD);
 					} // end of "for ii"
+					isHoleCirc.put(id, a);
 				} // end of "if "Invisible"
 			} // end of "for i"
 		} // end of "if"
@@ -220,7 +230,7 @@ public class FacesComposer implements Composable {
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesList.size());
 		GLUtessellator tobj = glu.gluNewTess();
-		//GLUtessellator tobj;
+		Face f;
 
 		//getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
@@ -233,9 +243,8 @@ public class FacesComposer implements Composable {
 		 gl.glPolygonOffset(1f, 1f);
 		
 		for (int i = 0; i < facesList.size(); i++) {
-			tobj = glu.gluNewTess();
 			FaceDraw fD = facesList.get(i);
-			Face f = (Face) fD.getRepresents();
+			f = (Face) fD.getRepresents();
 			
 			if (controller.getSelectedFacesList().contains(f)) {
 				fD.setSelected(true);
@@ -243,6 +252,8 @@ public class FacesComposer implements Composable {
 			} else {
 				fD.setColor(faceVisualizable.getColor());
 			}
+			
+			gl.glColor3d(255, 255, 255);
 			
 			if (this.getVisualizable().isLabelOn()) {
 				this.getVisualizable().setLabelColor(Color.WHITE);
@@ -284,7 +295,6 @@ public class FacesComposer implements Composable {
 				}	
 			}
 			
-			//LinkedList<Vertex> faceVList = dataStructure.getVerticesFace(f);
 			LinkedList<Vertex> faceVList = fD.getVerticesList();
 			LinkedList<double[]> coordsList = new LinkedList<double[]>();
 			for (int j = 0; j < faceVList.size(); j++) {
@@ -297,7 +307,7 @@ public class FacesComposer implements Composable {
 			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
 			//glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
 			
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_ODD);
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
 			
 			gl.glNewList(startList + i, GL.GL_COMPILE);
 			gl.glShadeModel(GL.GL_FLAT);
@@ -313,22 +323,33 @@ public class FacesComposer implements Composable {
 			glu.gluTessEndContour(tobj);
 			
 			// the holes
+			int counter = 0;
 			for (int z = 0; z < holesList.size(); z++) {
 				// verify if hole belongs to this face
 				if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
+					
 					FaceDraw hD = holesList.get(z);
 					//LinkedList<Vertex> holeVList = dataStructure.getVerticesFace(f);
 					LinkedList<Vertex> holeVList = hD.getVerticesList();
 					LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
-					for (int j = 0; j < holeVList.size(); j++) {
-						holeCoordsList.add(holeVList.get(j).getCoords().getCoords());	
-					}
+					
+					if (isHoleCirc.get(f.getId())[counter]) {
+						for (int j = (holeVList.size() - 1); j > 0; j--) {
+							holeCoordsList.add(holeVList.get(j).getCoords().getCoords());	
+						}
+					} else {
+						for (int j = 0; j < holeVList.size(); j++) {
+							holeCoordsList.add(holeVList.get(j).getCoords().getCoords());	
+						}
+					}					
+					
 					// draw the hole
 					glu.gluTessBeginContour(tobj);
 					for (int w = 0; w < holeCoordsList.size(); w++) {
 						glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
 					}
 					glu.gluTessEndContour(tobj);
+					counter++;
 				}
 			}
 			

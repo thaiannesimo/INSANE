@@ -1844,7 +1844,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	 * @param btn the CdmButton
 	 */
 	private void setDimensionButtons(CmdButton btn) {
-		Dimension dim = new Dimension(40, 30);
+		Dimension dim = new Dimension(30, 30);
 		btn.setSize(dim);
 		btn.setPreferredSize(dim);
 		btn.setMinimumSize(dim);

@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -179,12 +178,20 @@ public class VertexComposerCS implements Composable {
 			
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
-				pD.setColor(Color.RED);
-			} else if (v.isCtrlVertex() && this.crossSection.getDataStructure().getEdges(v).isEmpty()) {
-				pD.setSize(1);
-				pD.setColor(vertexVisualizable.getCtrlPtsColor());
-			} else {
-				pD.setColor(vertexVisualizable.getColor());
+				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
+			} else if (vertexVisualizable.isCtrlPtsOn()) {
+				if (v.isCtrlVertex() && this.crossSection.getDataStructure().getEdges(v).isEmpty()) {
+					pD.setSize(1);
+					pD.setColor(vertexVisualizable.getCtrlPtsColor());	
+				} else {
+					pD.setColor(vertexVisualizable.getColor());
+				}
+			} else if (!vertexVisualizable.isCtrlPtsOn()) {
+				if (v.isCtrlVertex() && this.crossSection.getDataStructure().getEdges(v).isEmpty()) {
+					vertexList.remove(pD);
+				} else {
+					pD.setColor(vertexVisualizable.getColor());
+				}
 			}
 			
 			pD.draw(gl);

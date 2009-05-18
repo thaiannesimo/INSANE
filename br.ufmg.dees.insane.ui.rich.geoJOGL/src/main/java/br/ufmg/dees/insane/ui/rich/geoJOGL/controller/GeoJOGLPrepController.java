@@ -31,6 +31,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
@@ -42,16 +43,16 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -61,8 +62,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 
 public class GeoJOGLPrepController extends ControllerJOGL {
-
-	// ****************************************************************************
 	
 	private VertexComposer vertexComposer;
 	private EdgesComposer edgesComposer;
@@ -75,8 +74,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
     private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
     private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
     private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
-	
-	// ****************************************************************************
 	
 	/**
 	 * The default constructor.
@@ -94,8 +91,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		this.view = vs;
 		 setUpFormat();
 	 }
-
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public synchronized void init() {
@@ -115,8 +110,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	}
 	
-	// ****************************************************************************
-	
 	/**
 	 * The method gets the GeoJOGLView.
 	 * @return the GeoJOGLView 
@@ -124,8 +117,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public IViewJOGL getView() {
 		return this.view;
 	}
-
-	// ****************************************************************************
 	
 	/**
 	 * The method sets the GeoJOGLView. 
@@ -135,46 +126,40 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		this.view = newView;
 	}
 	
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public void add(Object obj) {
 
 	}
 	
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public void remove(Object obj) {
-		HalfEdgeDataStructure mdlDataStructure = dataStructure;
-
-		if (obj instanceof Vertex) {
-			EulerOperatorKV op1 = new EulerOperatorKV(mdlDataStructure);
-			Vertex aux = (Vertex) obj;
-			op1.removeVertex(dataStructure.getPlanarSubdivision(), aux.getId());
-
-		}
-
-		if (obj instanceof Edge) {
-			EulerOperatorKE op2 = new EulerOperatorKE(mdlDataStructure);
-			Edge aux = (Edge) obj;
-			op2.removeEdge(dataStructure.getPlanarSubdivision(), aux.getId());
-
-		}
-
-		if (obj instanceof Face) {
-			EulerOperatorKF op3 = new EulerOperatorKF(mdlDataStructure);
-			Face aux = (Face) obj;
-			op3.removeFace(dataStructure.getPlanarSubdivision(), aux.getId());
-
-		}
-
-		this.renumerate(obj);
-		this.compose();
+//		HalfEdgeDataStructure mdlDataStructure = dataStructure;
+//
+//		if (obj instanceof Vertex) {
+//			EulerOperatorKV op1 = new EulerOperatorKV(mdlDataStructure);
+//			Vertex aux = (Vertex) obj;
+//			op1.removeVertex(dataStructure.getPlanarSubdivision(), aux.getId());
+//
+//		}
+//
+//		if (obj instanceof Edge) {
+//			EulerOperatorKE op2 = new EulerOperatorKE(mdlDataStructure);
+//			Edge aux = (Edge) obj;
+//			op2.removeEdge(dataStructure.getPlanarSubdivision(), aux.getId());
+//
+//		}
+//
+//		if (obj instanceof Face) {
+//			EulerOperatorKF op3 = new EulerOperatorKF(mdlDataStructure);
+//			Face aux = (Face) obj;
+//			op3.removeFace(dataStructure.getPlanarSubdivision(), aux.getId());
+//
+//		}
+//
+//		this.renumerate(obj);
+//		this.compose();
 
 	}
-
-	// ****************************************************************************
 	
 	/** Renumerate all faces, edges and vertex of the Planar Subdivision. */
 	public void renumElements() {
@@ -218,8 +203,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		}
 	}
 
-	// ****************************************************************************
-	
 	/** 
 	 * Renumber all faces, edges and vertex of the Planar Subdivision.
 	 * @param obj An object.
@@ -272,8 +255,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 
 	}
 
-	// ****************************************************************************	
-
 	/** 
 	 * Sets up the number format. 
 	 */
@@ -281,8 +262,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(10);
 	}
-	 
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void compose() {
@@ -295,8 +274,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 			}
 		}
 	} //end of compose
-
-	// ****************************************************************************
 	
 	/** 
 	 * Searches if the model already contains a specified 2d point.
@@ -306,8 +283,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public boolean contains(Point2D p2d) {
 		return false;
 	}
-	
-	// ****************************************************************************
 	
 	/** 
 	 * Searches if the model already contains a specified 3d point.
@@ -328,12 +303,12 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		return false;
 	}
 	
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		this.drawable = drawable;
+		
 		GL gl = drawable.getGL();
+		computeBarycenter();
 
 		/* clear all pixels  */
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
@@ -349,116 +324,162 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 				
 			}
 		}
-
-		if (((GeoJOGLView) this.view).getViewStateJOGL().isLimitsHasChanged()) {
-			((GeoJOGLView) this.view).getViewStateJOGL().setLimitsHasChanged(false);
-//			double dimX = this.view.getViewStateJOGL().getLimits()[3];
-//			double dimY = this.view.getViewStateJOGL().getLimits()[4];
-//			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-			double[] limits = ((GeoJOGLView) this.view).getViewStateJOGL().getLimits();
-			((GeoJOGLView) this.view).getDrawingAreaJOGL().setLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5]);
-			//this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
-			//this.setlimits(gl, dimX,dimY, dimZ);
-			((GeoJOGLView) this.view).getDrawingAreaJOGL().init(drawable);
-
-		}
-		
-		/* clear the modeling stack matrix */
-//	    gl.glPushMatrix();
-//		        gl.glLoadIdentity();
-//			    gl.glRotatef(20, 0, 0, 1);
-//			    gl.glRotatef(45, 1, 0, 1);
-//			    gl.glRotatef(20, 0, 1, 1);
-//			    
-//			    gl.glBegin(GL.GL_LINE);
-//				gl.glColor3f(0.0f, 1.0f, 0.0f);
-//				gl.glVertex3d(0.0, 0.0, 0.0);
-//				gl.glVertex3d(0.0, 10.0, 0.0);
-//				gl.glEnd();
-//				
-//				gl.glBegin(GL.GL_LINE);
-//				gl.glColor3f(0.0f, 1.0f, 0.0f);
-//				gl.glVertex3d(0.0, 0.0, 0.0);
-//				gl.glVertex3d(10.0, 0.0, 0.0);
-//				gl.glEnd();
-//		gl.glPopMatrix();
-//		gl.glFlush();	    
 	}
-	
-	// ****************************************************************************
-	
-//	/**
-//	 * Sets the limits.
-//	 * @param gl the OpenGL variable
-//	 * @param xDim the 'X' dimension
-//	 * @param yDim the 'Y' dimension
-//	 * @param zDim the 'Z' dimension
-//	 */
-//	private void setlimits(GL gl, double xDim, double yDim, double zDim) {
-//		double xMin = 0.0;
-//		double xMax = 0.0;
-//		double yMin = 0.0;
-//		double yMax = 0.0;
-//		double zMin = 0.0;
-//		double zMax = 0.0;
-//		
-//		if (xDim / 2 > yDim / 2) {
-//			xMin = -xDim / 2;
-//			xMax = xDim / 2;
-//			yMin = -xDim / 2;
-//			yMax = xDim / 2;
-//			zMin = -zDim / 2;
-//			zMax = zDim / 2;
-//			((GeoJOGLView) this.view).getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, xDim, xDim));
-//		} else {
-//			xMin = -yDim / 2;
-//			xMax = yDim / 2;
-//			yMin = -yDim / 2;
-//			yMax = yDim / 2;
-//			zMin = -zDim / 2;
-//			zMax = zDim / 2;
-//			((GeoJOGLView) this.view).getDrawingAreaJOGL().setZoom(new Rectangle2D.Double(xMin, yMin, yDim, yDim));
-//		}
-//		
-//		int w = ((GeoJOGLView) this.view).getDrawingAreaJOGL().getBounds().width;
-//		int h = ((GeoJOGLView) this.view).getDrawingAreaJOGL().getBounds().height;
-//		if (w <= h) {
-//			gl.glOrtho(xMin, xMax,
-//					   yMin * h / w,
-//					   yMax * h / w,
-//					   zMin, zMax);
-//		System.out.println("Passou Ortho");
-//		System.out.println("1 - " + "xMin: " + xMin + " xMax: " + xMax);
-//		System.out.println("1 - " + "yMin: " + yMin + " yMax: " + yMax);
-//		
-//		
-//		} else {
-//			gl.glOrtho(xMin * w / h,
-//					   xMax * w / h,
-//					   yMin, yMax, zMin, zMax);
-//			
-//			System.out.println("Passou Ortho");
-//			System.out.println("2 - " + "xMin: " + xMin + " xMax: " + xMax);
-//			System.out.println("2 - " + "yMin: " + yMin + " yMax: " + yMax);
-//		}
-//	}
-
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void fit() {
 		
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
+			//gets the first loop's points and adds them to the points list;
+			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
+			pointsList.addAll(auxPoints);
+			
+		}
+		
+		double maxX = calculeMaxX(pointsList);
+		double minX = calculeMinX(pointsList);
+		double maxY = calculeMaxY(pointsList);
+		double minY = calculeMinY(pointsList);
+		
+		//sets the appropriate scale
+		double limX = 1.05 * Math.abs(maxX - minX);
+		double limY = 1.05 * Math.abs(maxY - minY);
+		double limZ = 50;
+		double oX = 1.05 * maxX - limX / 2;
+		double oY = 1.05 * maxX - limY / 2;
+		double oZ = 0.0;
+
+		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+	
 	}
+	
+	/**
+	 * Calculates the maxX. 
+	 * @param pointList the points list.
+	 * @return maxX the maximum x.
+	 */
+	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
+		double maxX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
 
-	// ****************************************************************************
+			if (pointList.get(i).getX() >= maxX) {
 
+				maxX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		return maxX;
+	} // end of cauculeMaxX
+	
+	/**
+	 * Calculates the maxY. 
+	 * @param pointList the points list.
+	 * @return maxY the maximum y.
+	 */
+	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
+		double maxY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() >= maxY) {
+
+				maxY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		return maxY;
+	} // end of cauculeMaxY
+	
+	/**
+	 * Calculates the minX. 
+	 * @param pointList the points list.
+	 * @return minX the minimum x.
+	 */
+	public double calculeMinX(ArrayList<IPoint3d> pointList) {
+		double minX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() <= minX) {
+
+				minX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		
+		return minX;
+	} // end of cauculeMinX
+	
+	/**
+	 * Calculates the minY. 
+	 * @param pointList the points list.
+	 * @return minY the minimum y.
+	 */
+	public double calculeMinY(ArrayList<IPoint3d> pointList) {
+		double minY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() <= minY) {
+
+				minY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		
+		return minY;
+	} // end of cauculeMinY
+
+	/**
+	 * This method gets the vertices of each loop of a particular face.
+	 * @param f the face
+	 * @return map the HashMap
+	 */
+	public HashMap<Integer, ArrayList<IPoint3d>> getPointsFromLoop(Face f) {
+		
+		HashMap<Integer, ArrayList<IPoint3d>> map = new HashMap<Integer, ArrayList<IPoint3d>>();
+						
+				for (int i = 0; i < f.getLoopList().size(); i++) {
+					ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
+					
+					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
+						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
+						Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
+						pList.add(v.getCoords());
+												
+						IPoint3d[] auxPoints;
+						
+						if (edge.getShapeCurve() != null) {
+							if (edge.getShapeCurve() instanceof Circle) {
+								auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+							} else {
+								
+								if (edge.getShapeCurve() instanceof Arc) {
+									auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
+								} else {
+									auxPoints = edge.getShapeCurve().getDiscrete();
+								}
+								
+							}
+											
+							for (int j = 0; j < auxPoints.length; j++) {
+								pList.add(auxPoints[j]);
+							}
+							
+						}
+					}
+					
+					map.put(i, pList);	
+				}				
+			
+		
+		return map;
+	}
+	
 	/** {@inheritDoc} */
 	public synchronized Rectangle2D.Double findMinMax() {
 
 		return null;
 	}
-
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public Object get(Point2D arg0) {
@@ -466,15 +487,11 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		return null;
 	}
 	
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public ArrayList<Object> getSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public boolean isSelected() {
@@ -482,31 +499,26 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		return false;
 	}
 	
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public Point pick(Point arg0) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public void removeAll() {
-		// TODO Auto-generated method stub
-
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			composable.removeAll();
+		}
 	}
-	
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
@@ -515,8 +527,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 			it.next().select(new Point((int) Math.abs(p.getX()), (int) Math.abs(p.getY())));
 		}
 	}
-	
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void select(Point2D p) {
@@ -577,9 +587,15 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
+		
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.setDataStructure(dataStructure);
+			}
+		}
 	}
-
-	// ****************************************************************************
 	
 	/**
 	 * @return the Vertex Composer
@@ -594,8 +610,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public void setVertexComposer(VertexComposer vertexComposer) {
 		this.vertexComposer = vertexComposer;
 	}
-
-	// ****************************************************************************
 	
 	/**
 	 * @return the Edges Composer
@@ -611,8 +625,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		this.edgesComposer = edgesComposer;
 	}
 
-	// ****************************************************************************
-	
 	/**
 	 * @return the Faces Composer
 	 */
@@ -627,16 +639,12 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		this.facesComposer = facesComposer;
 	}
 	
-	// ****************************************************************************
-	
 	/**
 	 * @return the drawable
 	 */
 	public GLAutoDrawable getDrawable() {
 		return drawable;
 	}
-
-	// ****************************************************************************
 	
 	/**
 	 * @param drawable the drawable to set
@@ -644,17 +652,35 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 	}
-
-	// ****************************************************************************
 	
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<Vertex> vList = new ArrayList<Vertex>();
+		
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
+			for (int j = 0; j < this.getDataStructure().getFacesList().get(i).getLoopList().size(); j++) {
+				//gets the first loop's points and adds them to the points list;
+				ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(j);
+				pointsList.addAll(auxPoints);
+			}			
+			
+		}
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			if (this.getDataStructure().getEdges(this.getDataStructure().getVerticesList().get(i)).size() != 0) {
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
+			}
+		}
+		
+		for (int i = 0; i < pointsList.size(); i++) {
+			vList.add(new Vertex("", pointsList.get(i)));
+		}
+
+		this.setBarycenter(ComputationalGeometry.barycentre(vList));
+		System.out.println("bary: " + "x: " + this.getBarycenter().getCoords().getX() + "y: " + this.getBarycenter().getCoords().getY());
+		return this.getBarycenter();
 	}
-	
-	// ****************************************************************************
 	
 	/**
 	 * @return the list of selected vertices
@@ -669,8 +695,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
 		this.selectedVerticesList = selectedVerticesList;
 	}
-
-	// ****************************************************************************
 	
 	/**
 	 * @return the list of selected edges
@@ -685,8 +709,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
 		this.selectedEdgesList = selectedEdgesList;
 	}
-
-	// ****************************************************************************
 	
 	/**
 	 * @return the list of selected faces
@@ -701,7 +723,5 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
 		this.selectedFacesList = selectedFacesList;
 	}
-
-	// ****************************************************************************
 
 } // end of this class

@@ -244,9 +244,9 @@ public class EdgesComposerCS implements Composable {
 				
 			if (controller.getSelectedEdgesList().contains(edge)) {
 				lD.setSelected(true);
-				lD.setColor(Color.GREEN);
+				lD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getEdgeSelectedColor());
 			} else {
-				lD.setColor(visualizable.getColor());
+				lD.setColor(this.controller.getEdgesComposer().getVisualizable().getColor());
 			}
 			
 			lD.draw(gl);

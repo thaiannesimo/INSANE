@@ -115,8 +115,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private ArrayList<Object> selected = new ArrayList<Object>();
 	private ArrayList<Object> removed = new ArrayList<Object>();
 
-// ***************************************************************************************************************************************** //		
-	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent
@@ -131,8 +129,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
-
-// ***************************************************************************************************************************************** //		
 
 	/**
 	 * Initializes the components of the dialog.
@@ -155,8 +151,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 
 		getContentPane().setLayout(null);
 
-// ***************************************************************************************************************************************** //		
-		
 		// initializing all the variables
 		buttonSelect = new JButton();
 		buttonDeselect = new JButton();
@@ -195,8 +189,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			objects.remove(selected.get(i));
 		}
 		totalObj = objects.size();
-		
-// ***************************************************************************************************************************************** //				
 		
 		// panel all objects
 		panelObjects.setLayout(new GridLayout());
@@ -285,8 +277,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		scrollSelected = new JScrollPane();
 		scrollSelected.setViewportView(listSelected);
 		panelSelected.add(scrollSelected);
-
-// ***************************************************************************************************************************************** //		
 
 		// panel show
 		panelShow.setLayout(null);
@@ -568,8 +558,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		});
 		checkF_WithHoles.setSelected(true);
 		
-// ***************************************************************************************************************************************** //
-		
 		// button close
 		buttonClose = new JButton();
 		buttonClose.setText(bundle.getString("dlgClose"));
@@ -585,8 +573,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				
 	} // end of initComponents
 
-// ***************************************************************************************************************************************** //
-	
 	/**
 	 * The method disposes this dialog.
 	 */

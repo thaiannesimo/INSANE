@@ -256,8 +256,8 @@ public class FacesComposerCS implements Composable {
 			f = (Face) fD.getRepresents();
 			
 			if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
-				fD.setColor(faceVisualizable.getColorBodyList().get("colorSelection"));
-				
+				fD.setSelected(true);
+				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 			} else {
 			if (f.getValue("material") != null) {
 				fD.setColor(faceVisualizable.getColorBodyList().get(((Material) f.getValue("material")).getLabel()));

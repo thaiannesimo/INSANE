@@ -678,11 +678,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		
 // ************************************************************************************************************************************
 
-		// color
-		vColorLabel.setEnabled(false);
-		eColorLabel.setEnabled(false);
-		fColorLabel.setEnabled(false);
-		
 		// show?
 		if (vertexVisualizable.isOn()) {
 			vOnCheckBox.setSelected(true);

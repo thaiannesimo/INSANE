@@ -40,7 +40,6 @@ import java.util.ResourceBundle;
 import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
-import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
@@ -103,6 +102,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectByNameCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectLineCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
@@ -132,7 +132,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private static final long 	serialVersionUID		= 1L;
 	private Locale				currentLocale;
 
-	private IViewJOGL 			view					= new GeoJOGLView(this);
+	private IView	 			view					= new GeoJOGLView(this);
 	private InsaneProperties 	properties				= new InsaneProperties();
 	private GLJPanel 			drawArea				= new GLJPanel();
 	private ArrayList<Command> 	undoList				= new ArrayList<Command>();
@@ -140,8 +140,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private NumberFormat 		numberFormat;
 	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
-	private static DecimalField	zCoord					= new DecimalField();
-	private static JLabel		lblZcoord				= new JLabel();
 
 	// File Commands
 	private Command				cmdOpen;				//= new OpenGeoJOGLCommand((InsaneInterface) this.getOwner());
@@ -345,7 +343,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private static CmdMenu		itemHideSelected		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 	private static CmdMenu		itemShowAll				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
 
-
 	private static CmdMenu		itemWindow				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private static CmdMenu		itemZoomIn				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
 	private static CmdMenu		itemZoomOut				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
@@ -463,9 +460,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private static JToolBar		workPlaneToolBar		= new JToolBar();
 //	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z = 0.00");
 
-	// ToolBar Elevation
-	private static JToolBar		elevToolBar				= new JToolBar();
-	
 	// ToolBar Show
 	private static JToolBar		showElemToolBar			= new JToolBar();
 	private static CmdButton 	btnShowSelected 	    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
@@ -503,13 +497,13 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 
 		this.drawArea.setLayout(new GridLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((GeoJOGLView) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
 		
 		((IViewJOGL) this.view).getControllerJOGL().init();
-		((GeoJOGLView) this.view).getViewStateJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth());
+		((GeoJOGLView) this.view).getViewStateJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 3);
 		
 		double[] initialLimits = new double[6];
 		
@@ -561,7 +555,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarFile());
 		tbs.add(getToolBarSettings());
-		tbs.add(getToolBarZPlane());
 		tbs.add(getToolBarDraw());
 
 		return tbs;
@@ -737,7 +730,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		itemDrawBeam.setText(bundle.getString("uiBeam"));
 		itemDrawFrame.setText(bundle.getString("uiFrame"));
 		itemDrawGrid.setText(bundle.getString("uiGrid"));
-		lblZcoord.setText(bundle.getString("uiZPlane"));
 
 		// Menu Edit
 		menuEdit.setText(bundle.getString("uiMnuEdit"));
@@ -915,6 +907,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			itemBreakAtLineInters.removeListeners();
 			itemBreakAtLineInters.setCommand(cmdBreakAtLineInters);
 			itemBreakAtLineInters.addActionListener(this);
+			itemBreakAtLineInters.setEnabled(false);
 
 			return menuBreak;
 		}
@@ -1135,37 +1128,32 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			itemWindow.removeListeners();
 			itemWindow.setCommand(cmdZoom);
 			itemWindow.addActionListener(this);
-			//itemWindow.setEnabled(false);
 			
 			menuView.add(itemZoomIn);
 			itemZoomIn.removeListeners();
 			itemZoomIn.setCommand(cmdZoomIn);
 			itemZoomIn.addActionListener(this);
-			//itemZoomIn.setEnabled(false);
 			
 			menuView.add(itemZoomOut);
 			itemZoomOut.removeListeners();
 			itemZoomOut.setCommand(cmdZoomOut);
 			itemZoomOut.addActionListener(this);
-			//itemZoomOut.setEnabled(false);
 			
 			menuView.add(itemAll);
 			itemAll.removeListeners();
 			itemAll.setCommand(cmdZoomAll);
 			itemAll.addActionListener(this);
-			itemAll.setEnabled(false);
 
 			menuView.add(itemExtents);
 			itemExtents.removeListeners();
 			itemExtents.setCommand(cmdZoomFit);
 			itemExtents.addActionListener(this);
-			//itemExtents.setEnabled(false);
+			itemExtents.setEnabled(false);
 
 			menuView.add(itemLastZoom);
 			itemLastZoom.removeListeners();
 			itemLastZoom.setCommand(cmdLastZoom);
 			itemLastZoom.addActionListener(this);
-			itemLastZoom.setEnabled(false);
 			
 			menuView.addSeparator();
 
@@ -1734,42 +1722,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		}
 
 		/** 
-		 * Makes the ToolBar Elev. 
-		 * @return elevToolBar
-		 */
-		private JToolBar getToolBarZPlane() {
-			elevToolBar.removeAll();
-			elevToolBar.setFloatable(true);
-
-			NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
-			numberFormat.setMaximumFractionDigits(2);
-			numberFormat.setMinimumFractionDigits(2);
-			Dimension dim = new Dimension(50, 28);
-			zCoord.setFormat(numberFormat);
-			zCoord.setColumns(6);
-			zCoord.setValue(0.00);
-			zCoord.setSize(dim);
-			zCoord.setPreferredSize(dim);
-			zCoord.setMinimumSize(dim);
-			zCoord.setMaximumSize(dim);
-			zCoord.setHorizontalAlignment(JTextField.CENTER);
-			zCoord.removeListeners();
-			zCoord.addActionListener(this);
-			zCoord.setEnabled(false);
-			
-			dim = new Dimension(55, 28);
-			lblZcoord.setSize(dim);
-			lblZcoord.setPreferredSize(dim);
-			lblZcoord.setMinimumSize(dim);
-			lblZcoord.setMaximumSize(dim);
-			
-			elevToolBar.add(lblZcoord);
-			elevToolBar.add(zCoord);
-
-			return elevToolBar;
-		}
-
-		/** 
 		 * Makes the ToolBar Draw with its components. 
 		 * @return drawToolBar
 		 */
@@ -2023,7 +1975,15 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 
 	/** {@inheritDoc} */
 	public void setInitialInterface() {
-
+		((GeoJOGLView) view).getDrawingAreaJOGL().recompose();
+		drawArea.removeAll();
+		drawArea.add(((GeoJOGLView) view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		((GeoJOGLView) view).getDrawingAreaJOGL().removeAllCommands();
+		((GeoJOGLView) view).getDrawingAreaJOGL().setCursor();
+		((GeoJOGLView) view).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(this));
+		drawArea.repaint();
+		drawArea.updateUI();
+		this.repaint();
 	}
 
 	/** Adds a Command to the undoList.
@@ -2179,8 +2139,8 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	/**
 	 * @param viewGL the view GL 
 	 */
-	public void setViewGL(IView viewGL) {
-		this.view = (IViewJOGL) viewGL;
+	public void setViewGL(GeoJOGLView viewGL) {
+		this.view = viewGL;
 	}
 
 	/**	 */

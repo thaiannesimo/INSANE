@@ -77,7 +77,7 @@ public class CrossSectionController extends ControllerJOGL {
 	private boolean showAxis = true;
 	
 	private boolean alreadyHasCS = false;
-		
+	
 	/**
 	 * The constructor of this class.
 	 * 
@@ -377,7 +377,6 @@ public class CrossSectionController extends ControllerJOGL {
 			Composable composable = it.next();
 			composable.removeAll();
 		}
-
 	}
 
 	/** {@inheritDoc} */
@@ -390,8 +389,10 @@ public class CrossSectionController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void selectAll() {
-		// TODO Auto-generated method stub
-
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			it.next().selectAll();
+		}
 	}
 
 	/** {@inheritDoc} */
