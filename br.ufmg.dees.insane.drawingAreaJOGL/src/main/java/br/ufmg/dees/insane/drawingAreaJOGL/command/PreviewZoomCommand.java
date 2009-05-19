@@ -60,9 +60,29 @@ public class PreviewZoomCommand implements Command {
 		try {
 			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
 			IPoint3d p1 = init;
-			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), fin.getZ());
+			//if Z is locked, get its value;
+			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
+					p1.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			}
+			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), init.getZ());
+			
+			//if Z is locked, get its value;
+			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
+					p2.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			}
+			
 			IPoint3d p3 = new IPoint3d(fin);
+			//if Z is locked, get its value;
+			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
+					p3.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			}
+			
 			IPoint3d p4 = new IPoint3d(init.getX(), fin.getY(), fin.getZ());
+			//if Z is locked, get its value;
+			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
+					p4.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			}
+			
 			shape = new IPoint3d[4];
 			shape[0] = p1;
 			shape[1] = p2;

@@ -816,22 +816,26 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		ligthting(gl);
 
-		gl.glPushMatrix();
-		gl.glMultMatrixf(matrix, 0);
-		gl.glPushMatrix();
-		Vertex barycenter;
-		
-		if (view.getViewStateJOGL().getAuxBary() != null) {
-			barycenter = this.view.getViewStateJOGL().getAuxBary();
-		} else {
-			if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 1) {
+		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
+		Vertex auxBary = this.view.getViewStateJOGL().getAuxBary();
+		if (view.getViewStateJOGL().getAuxBary() == null) {
+			auxBary = new Vertex("", new IPoint3d(0, 0, 0));
+		} 
+		//else {
+			if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 2) {
 				barycenter = this.view.getControllerJOGL().getBarycenter();
 			} else {
 				barycenter = new Vertex("", new IPoint3d(0, 0, 0));
 			}
-		}
-				
+		//}
+		
+		gl.glPushMatrix();
+		gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
+		gl.glMultMatrixf(matrix, 0);
+		gl.glPushMatrix();
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
+		
+		gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
 		
 		this.view.getControllerJOGL().display(dr);
 		

@@ -825,15 +825,23 @@ public class HalfEdgeDataStructure implements Serializable {
 				if (edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI)) {
 					if (deter >= 0) {
 						if (heL.getVertex().equals(vI)) {
-							heListTemp.add(heL);
+							if (!heListTemp.contains(heL)) {
+								heListTemp.add(heL);
+							}
 						} else {
-							heListTemp.add(heR);
+							if (!heListTemp.contains(heR)) {
+								heListTemp.add(heR);
+							}
 						}
 					} else {
 						if (heL.getVertex().equals(vI)) {
-							heListTemp.add(heR);
+							if (!heListTemp.contains(heR)) {
+								heListTemp.add(heR);
+							}
 						} else {
-							heListTemp.add(heL);
+							if (!heListTemp.contains(heL)) {
+								heListTemp.add(heL);
+							}
 						}
 					}
 				}

@@ -71,9 +71,9 @@ public class EulerOperatorKFMH {
 				HalfEdge he = halfEdgesLoop.get(i);
 				Edge edge = he.getEdge();
 				int pos = he.getId().length() - 1;
-				if (he.getId().charAt(pos) == 'L') {
+				if (he.getId().charAt(pos) == 'L' && !halfEdgesToUse.contains(edge.getRightHalfEdge())) {
 					halfEdgesToUse.add(edge.getRightHalfEdge());
-				} else {
+				} else if (!halfEdgesToUse.contains(edge.getLeftHalfEdge())) {
 					halfEdgesToUse.add(edge.getLeftHalfEdge());
 				}
 			}

@@ -61,7 +61,7 @@ public class ZoomAllCommand implements Command {
 		
 		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[3], ((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[4], ((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[5]);
 		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-		
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(null);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

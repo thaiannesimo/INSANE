@@ -49,9 +49,10 @@ public class ZoomExtendsCommandJOGL implements Command {
 	 * Calls the constroler's fit method.
 	 */
 	public void execute() {
-		
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setAuxBary(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 		

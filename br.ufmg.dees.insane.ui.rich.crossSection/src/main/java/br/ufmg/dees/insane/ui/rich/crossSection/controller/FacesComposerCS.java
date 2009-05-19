@@ -116,7 +116,9 @@ public class FacesComposerCS implements Composable {
 				
 					// the main faces
 					heList = (LinkedList<HalfEdge>) loopList.get(0).getHalfEdgeList();
+					
 					makeVerticesList(vList, heList);
+										
 					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 					facesList.add(fD);
 					
@@ -327,7 +329,7 @@ public class FacesComposerCS implements Composable {
 			
 			//System.out.println("halfedges# face " + i + "= " + f.getLoopList().getFirst().getHalfEdgeList().size());
 			
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
+			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_POSITIVE);
 			
 
 			gl.glNewList(startList + i, GL.GL_COMPILE);
@@ -444,7 +446,9 @@ public class FacesComposerCS implements Composable {
 	 * @param heList the list of half-edges of the loop
 	 */
 	private void makeVerticesList(LinkedList<Vertex> vList, LinkedList<HalfEdge> heList) {
-		for (int iii = 0; iii < heList.size(); iii++) {
+		int size = heList.size();
+		System.out.println("Size: " + size);
+		for (int iii = 0; iii < size; iii++) {
 			
 			// defines the type of face to be composed, based on the type of edge
 			Curve shapeCurve = heList.get(iii).getEdge().getShapeCurve();
@@ -471,28 +475,74 @@ public class FacesComposerCS implements Composable {
 			} else if (shapeCurve instanceof Arc) {
 				Arc auxCurve = (Arc) shapeCurve;
 				Vertex vertex1 = new Vertex("", auxCurve.getStart());
-				vList.add(vertex1);
-				int np = auxCurve.getAuxiliarPoints().length;
-				for (int b = 0; b < (np - 1); b++) {
-					Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
-					vList.add(vertex);
-				}
-				Vertex vertex2 = new Vertex("", auxCurve.getEnd());
-				vList.add(vertex2);
+				
+					vList.add(vertex1);
+					int np = auxCurve.getAuxiliarPoints().length;
+					for (int b = 0; b < (np - 1); b++) {
+						Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
+						vList.add(vertex);
+					}
+					Vertex vertex2 = new Vertex("", auxCurve.getEnd());
+					vList.add(vertex2);
+
+				
+				
 			
 			// composes a face with a quadratic curve
 			} else if (shapeCurve instanceof QuadraticCurve) {
 				QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
 				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-				vList.add(vertex1);
-				auxCurve.setNParts(100);
-				int np = auxCurve.getDiscrete().length;
-				for (int b = 0; b < (np - 1); b++) {
-					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-					vList.add(vertex);
-				}
-				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-				vList.add(vertex2);
+
+				
+				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords()) && (size > 2)) {
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+					vList.add(vertex2);
+					
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					for (int b = (np - 1); b > 0; b--) {
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+						vList.add(vertex);
+					}
+					vList.add(vertex1);
+					
+					} else {
+						
+						vList.add(vertex1);
+						auxCurve.setNParts(100);
+						int np = auxCurve.getDiscrete().length;
+						for (int b = 0; b < (np - 1); b++) {
+							Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+							vList.add(vertex);
+						}
+						Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+						vList.add(vertex2);
+						
+					}
+//				if (vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords())) {
+//				vList.add(vertex1);
+//				auxCurve.setNParts(100);
+//				int np = auxCurve.getDiscrete().length;
+//				for (int b = 0; b < (np - 1); b++) {
+//					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+//					vList.add(vertex);
+//				}
+//				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+//				vList.add(vertex2);
+//				
+//				} else {
+//					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+//					vList.add(vertex2);
+//					
+//					auxCurve.setNParts(100);
+//					int np = auxCurve.getDiscrete().length;
+//					for (int b = (np - 1); b > 0; b--) {
+//						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+//						vList.add(vertex);
+//					}
+//					vList.add(vertex1);
+//					
+//				}
 				
 			// composes a face with a cubic curve
 			} else if (shapeCurve instanceof CubicCurve) {

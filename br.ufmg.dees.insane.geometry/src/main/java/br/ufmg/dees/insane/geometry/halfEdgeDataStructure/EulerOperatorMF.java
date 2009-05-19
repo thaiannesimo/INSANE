@@ -64,22 +64,11 @@ public class EulerOperatorMF {
 		this.loop = new Loop();
 		this.loop.setHalfEdgeList(heList);
 		
-//		if (dataStructure.getVerticesList().size() != 1) {
-//			for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-//				Face auxFace = dataStructure.getFacesList().get(i);
-//				for (int ii = 0; ii < auxFace.getLoopList().size(); ii++) {
-//					Loop auxLoop = auxFace.getLoopList().get(ii);
-//					if (auxLoop.getHalfEdgeList() == heList) {
-//						control = false;
-//					}
-//				}
-//			}	
-//		}
-		
 		if (control) {
 			int num = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.face = new Face((num + 1) + "", loop);
-			this.face.getLoopList().get(0).setId(this.face.getLoopList().size() + "");
+			this.loop.setFace(face);
+			//this.face.getLoopList().get(0).setId(this.face.getLoopList().size() + "");
 			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);	
@@ -109,7 +98,9 @@ public class EulerOperatorMF {
 					for (int j = 0; j < dataStructure.getEdges(v1).size(); j++) {
 						Edge edge = dataStructure.getEdges(v1).get(j);
 						if ((edge.getVStart() == v2) || (edge.getVEnd() == v2)) {
-							edgesList.add(edge);
+							if (!edgesList.contains(edge)) {
+								edgesList.add(edge);
+							}
 						}
 					}
 				}
@@ -125,7 +116,9 @@ public class EulerOperatorMF {
 				for (int j = 0; j < dataStructure.getEdges(vF).size(); j++) {
 					Edge edge = dataStructure.getEdges(vF).get(j);
 					if ((edge.getVStart() == vL) || (edge.getVEnd() == vL)) {
-						edgesList.add(edge);
+						if (!edgesList.contains(edge)) {
+							edgesList.add(edge);
+						}
 					}
 				}
 			}

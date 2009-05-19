@@ -477,7 +477,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 				
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth()*3);
+		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 3.0);
 	
 		double[] initialLimits = new double[6];
 		
@@ -1678,7 +1678,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 						
 			// Setting tool bar
 			lockZ.setToolTipText(bundle.getString("lockZ"));
-			btnGeneralSettings.setText(bundle.getString("uiItemGenSettings"));
+			btnGeneralSettings.setToolTipText(bundle.getString("uiItemGenSettings"));
 			
 			scaleButton.setToolTipText(bundle.getString("toolTipScale"));
 			spinButton.setToolTipText(bundle.getString("toolTipSpin"));
