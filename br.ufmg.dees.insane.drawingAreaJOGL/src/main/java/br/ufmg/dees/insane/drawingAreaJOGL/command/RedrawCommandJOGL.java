@@ -57,15 +57,10 @@ public class RedrawCommandJOGL implements Command {
 	
 	/** The execute method. */
     public void execute() {
-        
-    	((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(null);
-    	
-    	((IViewJOGL) parent.getView()).getControllerJOGL().computeBarycenter();
-    	//((IViewJOGL) parent.getView()).getControllerJOGL().setBarycenter(((IViewJOGL) parent.getView()).getViewStateJOGL().getAuxBary());
+    	//((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(null);
     	((IViewJOGL) parent.getView()).getControllerJOGL().compose();
-    	
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
-        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+        //((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().reset();
         
