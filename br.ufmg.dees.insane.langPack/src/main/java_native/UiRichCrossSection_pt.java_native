@@ -286,6 +286,9 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgCCSMBtnApply","Aplicar"},
 		{"dlgCCSMBtnOk","OK"},
 		{"dlgCCSMBtnCancel","Cancelar"},
+		{"dlgCSPCentroid", "Centróide: "},
+		{"dlgCSPCentroidals", "II) centroidais"}, 
+		{"dlgCSPInertia", "Momentos de Inércia em relação aos eixos:"},
 		
 		//CrossSectionPropertiesDialog
 		{"dlgCSPTitle", "Propriedades"},

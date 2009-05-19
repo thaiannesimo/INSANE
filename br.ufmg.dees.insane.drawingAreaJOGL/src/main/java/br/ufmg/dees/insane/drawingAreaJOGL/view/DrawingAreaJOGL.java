@@ -822,7 +822,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			auxBary = new Vertex("", new IPoint3d(0, 0, 0));
 		} 
 		//else {
-			if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 2) {
+			if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 3) {
 				barycenter = this.view.getControllerJOGL().getBarycenter();
 			} else {
 				barycenter = new Vertex("", new IPoint3d(0, 0, 0));

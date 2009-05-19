@@ -284,7 +284,10 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgCSPPPanelFormFactors","Form Factors"},
 		{"dlgCSPLLabelArea","area: "},
 		{"dlgCSPBtnOk","OK"},
-
+		{"dlgCSPCentroid", "Centroid: "},
+		{"dlgCSPCentroidals", "II) centroidals"}, 
+		{"dlgCSPInertia", "Momentos of inertia towards axis"},
+		
 		//DiscreteCrossSectionPropertiesDialog
 		{"dlgDCSPTitle", "Properties"},
 		{"dlgDCSPPPanelArea","Area"},
@@ -292,6 +295,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgDCSPPPanelFormFactors","Form Factors"},
 		{"dlgDCSPLLabelArea","area: "},
 		{"dlgDCSPBtnOk","OK"},
+	
 		
 		//DiscretizeCrossSectionDialog
 		{"dlgDCSTitle", "Discretize Cross Section"},
