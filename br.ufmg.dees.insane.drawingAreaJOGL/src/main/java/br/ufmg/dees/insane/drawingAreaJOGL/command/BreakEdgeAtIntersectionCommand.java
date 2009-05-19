@@ -238,33 +238,39 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 					control = true;
 				}
 			}
-		} else if (t[0] == 0.0 && t[1] != 0.0 && t[2] != 0.0) {
+		}
+		if (t[0] == 0.0 && t[1] != 0.0 && t[2] != 0.0) {
 			if (t[1] == t[2]) {
 				if (0 <= t[1] && t[1] <= 1) {
 					control = true;
 				}
 			}
-		} else if (t[0] != 0.0 && t[1] == 0.0 && t[2] != 0.0) {
+		}
+		if (t[0] != 0.0 && t[1] == 0.0 && t[2] != 0.0) {
 			if (t[0] == t[2]) {
 				if (0 <= t[0] && t[0] <= 1) {
 					control = true;
 				}
 			}
-		} else if (t[0] != 0.0 && t[1] != 0.0 && t[2] == 0.0) {
+		}
+		if (t[0] != 0.0 && t[1] != 0.0 && t[2] == 0.0) {
 			if (t[1] == t[0]) {
 				if (0 <= t[1] && t[1] <= 1) {
 					control = true;
 				}
 			}
-		} else if (t[0] == 0.0 && t[1] == 0.0 && t[2] != 0.0) {
+		}
+		if (t[0] == 0.0 && t[1] == 0.0 && t[2] != 0.0) {
 			if (0 <= t[2] && t[2] <= 1) {
 				control = true;
 			}
-		} else if (t[0] != 0.0 && t[1] == 0.0 && t[2] == 0.0) {
+		}
+		if (t[0] != 0.0 && t[1] == 0.0 && t[2] == 0.0) {
 			if (0 <= t[0] && t[0] <= 1) {
 				control = true;
 			}
-		} else if (t[0] == 0.0 && t[1] != 0.0 && t[2] == 0.0) {
+		}
+		if (t[0] == 0.0 && t[1] != 0.0 && t[2] == 0.0) {
 			if (0 <= t[1] && t[1] <= 1) {
 				control = true;
 			}

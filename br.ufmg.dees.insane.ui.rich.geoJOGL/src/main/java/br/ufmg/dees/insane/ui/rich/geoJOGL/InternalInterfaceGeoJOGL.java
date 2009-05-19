@@ -907,7 +907,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			itemBreakAtLineInters.removeListeners();
 			itemBreakAtLineInters.setCommand(cmdBreakAtLineInters);
 			itemBreakAtLineInters.addActionListener(this);
-			itemBreakAtLineInters.setEnabled(false);
 
 			return menuBreak;
 		}

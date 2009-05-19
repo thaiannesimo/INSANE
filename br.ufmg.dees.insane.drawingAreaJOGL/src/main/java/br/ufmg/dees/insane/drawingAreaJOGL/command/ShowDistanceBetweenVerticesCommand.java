@@ -79,18 +79,20 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 			if ((!v && e && f) && (controller.getSelectedVerticesList().size() == 2)) {
 				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 				numberFormat.setMaximumFractionDigits(3);
+				numberFormat.setMinimumFractionDigits(3);
 				
 				IPoint3d p1 = controller.getSelectedVerticesList().get(0).getCoords();
 				IPoint3d p2 = controller.getSelectedVerticesList().get(1).getCoords();
 				
-				double distX = Double.parseDouble(numberFormat.format(Math.sqrt((p1.getX() - p2.getX()) * (p1.getX() - p2.getX()))));
-				double distY = Double.parseDouble(numberFormat.format(Math.sqrt((p1.getY() - p2.getY()) * (p1.getY() - p2.getY()))));
-				double distZ = Double.parseDouble(numberFormat.format(Math.sqrt((p1.getZ() - p2.getZ()) * (p1.getZ() - p2.getZ()))));
-				double dist = Double.parseDouble(numberFormat.format(Math.sqrt(distX * distX + distY * distY + distZ * distZ)));
+				double distX = Math.sqrt((p1.getX() - p2.getX()) * (p1.getX() - p2.getX()));
+				double distY = Math.sqrt((p1.getY() - p2.getY()) * (p1.getY() - p2.getY()));
+				double distZ = Math.sqrt((p1.getZ() - p2.getZ()) * (p1.getZ() - p2.getZ()));
+				double dist = Math.sqrt(distX * distX + distY * distY + distZ * distZ);
 				
 				String message = bundle.getString("cmdSDMsg2");
-				message += "X: " + distX + "          Y: " + distY + "          Z: " + distZ + "\n";
-				message += bundle.getString("cmdSDMsg3") + dist;
+				message += "X: " + numberFormat.format(distX) + "          Y: " + numberFormat.format(distY)
+						+ "          Z: " + numberFormat.format(distZ) + "\n";
+				message += bundle.getString("cmdSDMsg3") + numberFormat.format(dist);
 				
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(message);
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();

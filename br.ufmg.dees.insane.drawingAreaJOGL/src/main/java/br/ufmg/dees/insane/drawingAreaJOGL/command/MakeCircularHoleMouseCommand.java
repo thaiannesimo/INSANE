@@ -65,6 +65,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 	private Vertex						center;
 	private double 						ray;
 	private Face						faceOriginal;
+	private PreviewCircleCommand		pc; 
 	private int							clicks = 0;
 	private LinkedList<IPoint3d> 		pList = new LinkedList<IPoint3d>();
 
@@ -182,13 +183,14 @@ public class MakeCircularHoleMouseCommand implements Command {
 			da.recompose();
 			da.display();
 			getVertex();
+			
 			center = dataStructure.getVertex(point);
 			center.setCtrlVertex(true);
+			
 			if (dataStructure.isVertexOnFace(center, faceOriginal)) {
-				PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
+				pc = new PreviewCircleCommand(intFrame);
 				pc.setCenterPoint(center.getCoords());
 				da.setMovedCommand(pc);
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg3"));
 			} else {
 				clicks--;
 				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
@@ -198,12 +200,23 @@ public class MakeCircularHoleMouseCommand implements Command {
 		}
 		
 		if (clicks == 3) {
+			int control = 0;
+			
 			da.recompose();
 			da.display();
 			getVertex();
+			
 			vertex = dataStructure.getVertex(point);
 			vertex.setCtrlVertex(false);
-			if (dataStructure.isVertexOnFace(vertex, faceOriginal)) {
+			
+			for (int i = 0; i < pc.getAuxiliarPoints().length; i++) {
+				Vertex v = new Vertex("", pc.getAuxiliarPoints()[i]);
+				if (dataStructure.isVertexOnFace(v, faceOriginal)) {
+					control++;
+				}
+			}
+			
+			if (dataStructure.isVertexOnFace(vertex, faceOriginal) && control == pc.getAuxiliarPoints().length) {
 				ray = (center.getCoords()).distance(vertex.getCoords());
 				da.setMovedCommand(null);
 				da.setShape(null);

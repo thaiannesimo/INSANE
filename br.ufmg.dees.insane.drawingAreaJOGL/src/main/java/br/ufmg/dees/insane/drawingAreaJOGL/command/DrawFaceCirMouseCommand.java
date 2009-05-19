@@ -76,6 +76,7 @@ public class DrawFaceCirMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		controller.deSelectAll();
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFCMsg1"));
 	}
 
@@ -209,16 +210,12 @@ public class DrawFaceCirMouseCommand implements Command {
 		
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 		Vertex v = dataStructure.getVertex(vertex.getCoords());
-		
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(v, v, curve);
 		
 		Edge edge = dataStructure.getEdgesList().getLast();
 		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 		opMF.addCircularFace(edge);
-		
-		
-		System.out.println("Circular Face: " + dataStructure.getFacesList().getLast().getId() + "loopList: " + dataStructure.getFacesList().getLast().getLoopList() + "1a Edge: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).getFirst().getShapeCurve().getClass() + "# de Edges: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
 		
 		controller.setDataStructure(dataStructure);
 		da.recompose();

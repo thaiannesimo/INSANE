@@ -73,6 +73,7 @@ public class DrawQuadMouseCommand implements Command {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		controller.deSelectAll();
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg1"));
 	}
 
@@ -83,7 +84,6 @@ public class DrawQuadMouseCommand implements Command {
 	 * It adds points using the mouse to enter its coords.
 	 */
 	public void execute() {
-		controller.deSelectAll();
 		clicks++;
 
 		countClicks();

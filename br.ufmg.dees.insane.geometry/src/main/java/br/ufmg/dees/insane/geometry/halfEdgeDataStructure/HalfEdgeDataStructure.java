@@ -27,10 +27,12 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.awt.geom.GeneralPath;
 import java.io.Serializable;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.Locale;
 
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -696,6 +698,10 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @return The summary.
 	 */
 	public String getSummary() {
+		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
+		numberFormat.setMinimumFractionDigits(3);
+		
 		String summary = "\n Planar Subdivision:";
 
 		summary += "\n Vertices: " + this.planarSubdivision.getVertexList().size();
@@ -710,7 +716,8 @@ public class HalfEdgeDataStructure implements Serializable {
 		Vertex v;
 		for (int i = 0; i < this.getNumberOfVertex(); i++) {
 			v = (this.planarSubdivision.getVertexList().get(i));
-			summary += "\n Vertex" + v.getId() + " ( " + v.getCoords().getX() + " , " + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
+			summary += "\n Vertex" + v.getId() + " ( " + numberFormat.format(v.getCoords().getX()) + " , "
+					+ numberFormat.format(v.getCoords().getY()) + " , " + numberFormat.format(v.getCoords().getZ()) + " )";
 		}
 
 		// ----------------------------------------------------------------------
@@ -724,7 +731,10 @@ public class HalfEdgeDataStructure implements Serializable {
 			ed = (this.planarSubdivision.getEdgeList().get(j));
 			vI = ed.getVStart();
 			vF = ed.getVEnd();
-			summary += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + vI.getCoords().getX() + " , " + vI.getCoords().getY() + " , " + vI.getCoords().getZ() + " )" + "  v" + vF.getId() + " ( " + vF.getCoords().getX() + " , " + vF.getCoords().getY() + " , " + vF.getCoords().getZ() + " ) ] ";
+			summary += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + numberFormat.format(vI.getCoords().getX())
+					+ " , " + numberFormat.format(vI.getCoords().getY()) + " , " + numberFormat.format(vI.getCoords().getZ()) + " )"
+					+ "  v" + vF.getId() + " ( " + numberFormat.format(vF.getCoords().getX()) + " , "
+					+ numberFormat.format(vF.getCoords().getY()) + " , " + numberFormat.format(vF.getCoords().getZ()) + " ) ] ";
 		}
 
 		// ----------------------------------------------------------------------
@@ -825,23 +835,15 @@ public class HalfEdgeDataStructure implements Serializable {
 				if (edge.getVStart().equals(vI) && edge.getVEnd().equals(vF) || edge.getVStart().equals(vF) && edge.getVEnd().equals(vI)) {
 					if (deter >= 0) {
 						if (heL.getVertex().equals(vI)) {
-							if (!heListTemp.contains(heL)) {
-								heListTemp.add(heL);
-							}
+							heListTemp.add(heL);
 						} else {
-							if (!heListTemp.contains(heR)) {
-								heListTemp.add(heR);
-							}
+							heListTemp.add(heR);
 						}
 					} else {
 						if (heL.getVertex().equals(vI)) {
-							if (!heListTemp.contains(heR)) {
-								heListTemp.add(heR);
-							}
+							heListTemp.add(heR);
 						} else {
-							if (!heListTemp.contains(heL)) {
-								heListTemp.add(heL);
-							}
+							heListTemp.add(heL);
 						}
 					}
 				}

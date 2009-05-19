@@ -59,10 +59,8 @@ public class PreviewCircleCommand implements Command {
         this.intFrame = parent;
         this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
     }
-    
-//  ****************************************************************************
 	
-    /**
+	/**
      * Gets the DrawingArea current view point and sets its Shape.
      */
     public void execute() {
@@ -134,8 +132,6 @@ public class PreviewCircleCommand implements Command {
             JOptionPane.showMessageDialog(intFrame, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
         }
     }
-
-//  ****************************************************************************
     
 //    /** 
 //	 * Returns the angle between two vectors.
@@ -150,8 +146,6 @@ public class PreviewCircleCommand implements Command {
 //		double angle = Math.toDegrees(Math.acos(dot / (normV1 * normV2)));
 //		return angle;
 //	}
-    
-//  ****************************************************************************
 	
 	/**
 	 * @return the radius
@@ -160,8 +154,6 @@ public class PreviewCircleCommand implements Command {
 		double r = this.center.distance(this.point);
 		return r;
 	}
-	
-//  ****************************************************************************
 	
     /**
      * Sets the center point.
@@ -172,19 +164,21 @@ public class PreviewCircleCommand implements Command {
         center = pC;
     }
     
-//  ****************************************************************************
+    /**
+	 * Return the auxiliarPoints.
+	 * @return the auxiliarPoints
+	 */
+	public IPoint3d[] getAuxiliarPoints() {
+		return auxiliarPoints;
+	}
 	
     /**
      * Impossible to undo - not implemented.
      */
     public void undo() { }
-    
-//  ****************************************************************************
 	
     /**
      * Impossible to redo - not implemented.
      */
     public void redo() { }
-    
-//  ****************************************************************************
 }

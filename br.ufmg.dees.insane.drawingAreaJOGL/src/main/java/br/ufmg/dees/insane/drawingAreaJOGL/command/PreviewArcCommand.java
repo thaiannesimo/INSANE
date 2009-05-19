@@ -63,8 +63,6 @@ public class PreviewArcCommand implements Command {
         this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
     }
     
-
-	
     /**
      * Gets the DrawingArea current view point and sets
      * its Shape as a line from the initial set point to this one.
