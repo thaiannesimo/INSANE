@@ -95,7 +95,6 @@ public class FacesComposerCS implements Composable {
 		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
 		
-		faceVisualizable.setColor(Color.red);
 	}
 	
 	/** {@inheritDoc} */
@@ -447,7 +446,8 @@ public class FacesComposerCS implements Composable {
 	 */
 	private void makeVerticesList(LinkedList<Vertex> vList, LinkedList<HalfEdge> heList) {
 		int size = heList.size();
-		System.out.println("Size: " + size);
+		//System.out.println("Size: " + size);
+		
 		for (int iii = 0; iii < size; iii++) {
 			
 			// defines the type of face to be composed, based on the type of edge
@@ -519,44 +519,37 @@ public class FacesComposerCS implements Composable {
 						vList.add(vertex2);
 						
 					//}
-//				if (vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords())) {
-//				vList.add(vertex1);
-//				auxCurve.setNParts(100);
-//				int np = auxCurve.getDiscrete().length;
-//				for (int b = 0; b < (np - 1); b++) {
-//					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-//					vList.add(vertex);
-//				}
-//				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-//				vList.add(vertex2);
-//				
-//				} else {
-//					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-//					vList.add(vertex2);
-//					
-//					auxCurve.setNParts(100);
-//					int np = auxCurve.getDiscrete().length;
-//					for (int b = (np - 1); b > 0; b--) {
-//						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-//						vList.add(vertex);
-//					}
-//					vList.add(vertex1);
-//					
-//				}
+
 				
 			// composes a face with a cubic curve
 			} else if (shapeCurve instanceof CubicCurve) {
 				CubicCurve auxCurve = (CubicCurve) shapeCurve;
 				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-				vList.add(vertex1);
-				auxCurve.setNParts(100);
-				int np = auxCurve.getDiscrete().length;
-				for (int b = 0; b < (np - 1); b++) {
-					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-					vList.add(vertex);
-				}
-				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-				vList.add(vertex2);
+//				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords()) && (size > 2)) {
+//				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+//				vList.add(vertex2);
+//				
+//				auxCurve.setNParts(100);
+//				int np = auxCurve.getDiscrete().length;
+//				for (int b = (np - 1); b > 0; b--) {
+//					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+//					vList.add(vertex);
+//				}
+//				vList.add(vertex1);
+//				
+//				} else {
+					
+					vList.add(vertex1);
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					for (int b = 0; b < (np - 1); b++) {
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+						vList.add(vertex);
+					}
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+					vList.add(vertex2);
+					
+				//}
 				
 			} // end of "if / else if"
 		

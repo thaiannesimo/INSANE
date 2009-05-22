@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -81,7 +80,6 @@ public class EdgesComposerCS implements Composable {
 		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
 		
-		visualizable.setColor(Color.YELLOW);
 		visualizable.setSelectable(true);
 		visualizable.setLabelOn(false);
 	
