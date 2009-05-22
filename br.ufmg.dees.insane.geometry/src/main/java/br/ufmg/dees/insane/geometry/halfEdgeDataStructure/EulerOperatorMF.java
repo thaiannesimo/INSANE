@@ -75,6 +75,11 @@ public class EulerOperatorMF {
 		} else {
 			message = "This face already exists!";	
 		}
+		
+		System.out.println("heList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
+		System.out.println("edgesList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
+		
+		
 	}
 
 	/**
@@ -158,8 +163,12 @@ public class EulerOperatorMF {
 			
 			LinkedList<HalfEdge> heCircList = new LinkedList<HalfEdge>();
 			heCircList = dataStructure.getHalfEdgesToFace(circleEdgesList);
+			System.out.println("heCircList size EulerMF: " + heCircList.size());
 			
 			this.addFace(heCircList);
+			
+			System.out.println("heCircList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
+			System.out.println("edgesCircList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
 			
 			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
 			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());

@@ -494,19 +494,19 @@ public class FacesComposerCS implements Composable {
 				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
 
 				
-				//if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords()) && (size > 2)) {
-//					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-//					vList.add(vertex2);
-//					
-//					auxCurve.setNParts(100);
-//					int np = auxCurve.getDiscrete().length;
-//					for (int b = (np - 1); b > 0; b--) {
-//						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-//						vList.add(vertex);
-//					}
-//					vList.add(vertex1);
-//					
-//					} else {
+				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords()) && (size > 2)) {
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+					vList.add(vertex2);
+					
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					for (int b = (np - 1); b > 0; b--) {
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+						vList.add(vertex);
+					}
+					vList.add(vertex1);
+					
+					} else {
 						
 						vList.add(vertex1);
 						auxCurve.setNParts(100);
@@ -518,26 +518,26 @@ public class FacesComposerCS implements Composable {
 						Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
 						vList.add(vertex2);
 						
-					//}
+					}
 
 				
 			// composes a face with a cubic curve
 			} else if (shapeCurve instanceof CubicCurve) {
 				CubicCurve auxCurve = (CubicCurve) shapeCurve;
 				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-//				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords()) && (size > 2)) {
-//				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-//				vList.add(vertex2);
-//				
-//				auxCurve.setNParts(100);
-//				int np = auxCurve.getDiscrete().length;
-//				for (int b = (np - 1); b > 0; b--) {
-//					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-//					vList.add(vertex);
-//				}
-//				vList.add(vertex1);
-//				
-//				} else {
+				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords()) && (size > 2)) {
+				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+				vList.add(vertex2);
+				
+				auxCurve.setNParts(100);
+				int np = auxCurve.getDiscrete().length;
+				for (int b = (np - 1); b > 0; b--) {
+					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+					vList.add(vertex);
+				}
+				vList.add(vertex1);
+				
+				} else {
 					
 					vList.add(vertex1);
 					auxCurve.setNParts(100);
@@ -549,7 +549,7 @@ public class FacesComposerCS implements Composable {
 					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
 					vList.add(vertex2);
 					
-				//}
+				}
 				
 			} // end of "if / else if"
 		

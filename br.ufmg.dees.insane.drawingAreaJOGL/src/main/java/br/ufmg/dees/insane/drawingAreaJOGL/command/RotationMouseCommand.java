@@ -51,6 +51,9 @@ public class RotationMouseCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+		
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setInAction(true);
 		if (first) {
 			Point pp = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getEventMousePressed().getPoint();

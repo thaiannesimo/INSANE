@@ -774,6 +774,8 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @return heList
 	 */
 	public LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList) {
+		int curve = 0;
+		
 		// Step 1: put in order the edgeList.
 		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
 		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
@@ -785,7 +787,11 @@ public class HalfEdgeDataStructure implements Serializable {
 		for (int i = 0; i < maxLoop; i++) {
 			for (int j = 0; j < edgeList.size(); j++) {
 				Edge ed = edgeList.get(j);
-
+				
+				if (ed.getShapeCurve() != null) {
+					curve = 1;
+				}
+				
 				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
 					if (ed.getVStart().equals(vLast)) {
 						vLast = ed.getVEnd();
@@ -800,6 +806,7 @@ public class HalfEdgeDataStructure implements Serializable {
 					}
 				}
 			}
+			
 			if (edgeSortedList.size() == edgeList.size()) {
 				maxLoop = i + 1;
 			}
@@ -823,10 +830,19 @@ public class HalfEdgeDataStructure implements Serializable {
 		v3 = vertexList.get(2);
 
 		deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
-
-		for (int i = 0; i < vertexList.size() - 1; i++) {
+		System.out.println("vertexList size: " + vertexList.size());
+		
+		int size;
+		if (curve == 1) {
+			size = vertexList.size() - 2;
+		} else {
+			size = vertexList.size() - 1;
+		}
+		
+		for (int i = 0; i < size; i++) {
 			vI = vertexList.get(i);
 			vF = vertexList.get(i + 1);
+			System.out.println("edgeSortedList.size()" + edgeSortedList.size());
 			for (int j = 0; j < edgeSortedList.size(); j++) {
 				edge = edgeSortedList.get(j);
 				heL = edge.getLeftHalfEdge();

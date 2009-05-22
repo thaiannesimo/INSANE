@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -103,9 +102,8 @@ public class CrossSectionController extends ControllerJOGL {
 	
 		facesComposer = new FacesComposerCS(view, model);
 		this.getComposers().add(facesComposer);
-		
-		((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorSelection", new Color(177, 35, 35));
-		((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorCrossSection", Color.RED);
+				
+		((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorCrossSection", ((FaceVisualizable) facesComposer.getVisualizable()).getColor());
 		
 		edgesComposer = new EdgesComposerCS(view, model);
 		this.getComposers().add(edgesComposer);
@@ -189,7 +187,7 @@ public class CrossSectionController extends ControllerJOGL {
 		this.drawable = drawable;
 		
 		GL gl = drawable.getGL();
-		computeBarycenter();
+		//computeBarycenter();
 		
 		/* clear all pixels  */
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
