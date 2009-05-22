@@ -137,11 +137,11 @@ public abstract class CrossSectionGeometricModel {
 	 * @return pointsList the list
 	 */
 	public ArrayList<IPoint3d> getAllPointsList() {
-			ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 		
-			for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
-				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
-			}
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
+		}
 			
 		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
 			Edge edge = this.getDataStructure().getEdgesList().get(i);
@@ -169,7 +169,7 @@ public abstract class CrossSectionGeometricModel {
 				
 			}
 		}
-		
+					
 		return pointsList;
 	}
 	
