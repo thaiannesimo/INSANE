@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -69,8 +70,6 @@ public class MakeCircularHoleMouseCommand implements Command {
 	private int							clicks = 0;
 	private LinkedList<IPoint3d> 		pList = new LinkedList<IPoint3d>();
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
@@ -83,8 +82,6 @@ public class MakeCircularHoleMouseCommand implements Command {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg1"));
 	}
-
-// *************************************************************************************************************************************
 
 	/**
 	 * The execute method.<br>
@@ -99,8 +96,6 @@ public class MakeCircularHoleMouseCommand implements Command {
 			makeCircularHole();
 		}
 	}
-
-// *************************************************************************************************************************************
 
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
@@ -155,8 +150,6 @@ public class MakeCircularHoleMouseCommand implements Command {
 		
 	}
 	
-// *************************************************************************************************************************************
-	
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -187,7 +180,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 			center = dataStructure.getVertex(point);
 			center.setCtrlVertex(true);
 			
-			if (dataStructure.isVertexOnFace(center, faceOriginal)) {
+			if (this.hasOnlyStraightEdges(faceOriginal) && dataStructure.isVertexOnFace(center, faceOriginal)) {
 				pc = new PreviewCircleCommand(intFrame);
 				pc.setCenterPoint(center.getCoords());
 				da.setMovedCommand(pc);
@@ -216,7 +209,8 @@ public class MakeCircularHoleMouseCommand implements Command {
 				}
 			}
 			
-			if (dataStructure.isVertexOnFace(vertex, faceOriginal) && control == pc.getAuxiliarPoints().length) {
+			if (this.hasOnlyStraightEdges(faceOriginal) && dataStructure.isVertexOnFace(vertex, faceOriginal)
+					&& control == pc.getAuxiliarPoints().length) {
 				ray = (center.getCoords()).distance(vertex.getCoords());
 				da.setMovedCommand(null);
 				da.setShape(null);
@@ -232,8 +226,6 @@ public class MakeCircularHoleMouseCommand implements Command {
 			}
 		}
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Makes a circular hole using the two selected vertices.
@@ -274,20 +266,38 @@ public class MakeCircularHoleMouseCommand implements Command {
 		controller.deSelectAll();
 	}
 	
-// *************************************************************************************************************************************
-
+	/**
+	 * Verifies if the face contains only straight edges.
+	 */
+	public boolean hasOnlyStraightEdges(Face f) {
+		boolean control = true;
+		
+		LinkedList<Edge> eList = new LinkedList<Edge>();
+		
+		for (int i = 0; i < f.getLoopList().size(); i++) {
+			Loop loop = f.getLoopList().get(i);
+			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+				eList.add(loop.getHalfEdgeList().get(j).getEdge());
+			}
+		}
+		
+		for (int i = 0; i < eList.size(); i++) {
+			if (eList.get(i).getShapeCurve() != null) {
+				control = false;
+			}
+		}
+		
+		return control;
+	}
+	
 	/** The undo method. */
 	public void undo() {
 		
 	}
 
-// *************************************************************************************************************************************
-
 	/** The redo method. */
 	public void redo() {
 		
 	}
-
-// *************************************************************************************************************************************
 	
 }
