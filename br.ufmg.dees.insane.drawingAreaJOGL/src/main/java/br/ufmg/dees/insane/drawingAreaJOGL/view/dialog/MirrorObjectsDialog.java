@@ -286,11 +286,14 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 					mirrorVertex(verticesList.get(i));
 				}				
 				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
 				da.recompose();
 				da.display();
 				controller.deSelectAll();
 				close();
-
 			}
 		});
 

@@ -202,8 +202,13 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 					} 
 				}
 
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
 				da.recompose();
 				da.display();
+				
 				controller.deSelectAll();
 				close();
 				

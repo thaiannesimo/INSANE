@@ -189,9 +189,14 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 					eList.get(i).getVEnd().getCoords().setY(eList.get(i).getVEnd().getCoords().getY() + deltaY);
 					eList.get(i).getVEnd().getCoords().setZ(eList.get(i).getVEnd().getCoords().getZ() + deltaZ);
 				}
+
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
 				
 				da.recompose();
 				da.display();
+				
 				controller.deSelectAll();
 				close();
 			}

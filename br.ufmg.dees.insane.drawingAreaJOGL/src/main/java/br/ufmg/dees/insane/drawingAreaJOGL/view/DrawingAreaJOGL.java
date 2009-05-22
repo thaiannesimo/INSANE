@@ -419,10 +419,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				mouseClickedCmd.execute();
 			}
 
-			IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
+			//IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
 			//System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
 
-			Point b = this.getViewPoint(a);
+			//Point b = this.getViewPoint(a);
 			//System.out.println("vX: " + b.getX() + " vY: " + b.getY());
 			//System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
 		}
@@ -822,7 +822,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			auxBary = new Vertex("", new IPoint3d(0, 0, 0));
 		} 
 		
-		if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 0) {
+		if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 1) {
 			barycenter = this.view.getControllerJOGL().getBarycenter();
 		} else {
 			barycenter = new Vertex("", new IPoint3d(0, 0, 0));

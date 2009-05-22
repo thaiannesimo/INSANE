@@ -361,9 +361,13 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				}
 
 				create();
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
 				clearAll();
 				repaintAll();
-
 			}
 		});
 
@@ -593,6 +597,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.repaint();
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
+		
+		da.recompose();
+		da.display();
 	}
 	
 	/**

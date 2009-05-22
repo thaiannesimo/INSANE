@@ -64,6 +64,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgFill", "Preencher pol\u00edgono (face)"},
 		{"dlgExisting", "Usar v\u00e9rtice existente"},
 		{"dlgCreateNew", "Criar novo v\u00e9rtice"},
+		{"dlgFit", "Enquadrar o desenho automaticamente."},
 
 		{"dlgApply", "Aplicar"},
 		{"dlgAccept", "Aceitar"},

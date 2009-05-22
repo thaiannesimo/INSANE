@@ -194,8 +194,6 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 					EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 					opMVFS.addVertex(coords);
 					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
 				} else {
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -207,8 +205,6 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 					opMV.addVertex(coords);
 					if (opMV.getMessage() == null) {
 						controller.setDataStructure(dataStructure);
-						da.recompose();
-						da.display();
 					} else {
 						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 					}
@@ -223,6 +219,13 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 				fieldForX.repaint();
 				fieldForY.repaint();
 				fieldForZ.repaint();
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
+				da.recompose();
+				da.display();
 				
 			}
 		});

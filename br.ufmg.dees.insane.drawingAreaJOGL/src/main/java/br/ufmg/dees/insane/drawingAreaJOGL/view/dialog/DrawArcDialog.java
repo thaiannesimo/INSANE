@@ -512,6 +512,11 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 				verify();
 				if (verify) {
 					create();
+					
+					if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+						controller.fit();
+					}
+					
 					clearAll();
 					repaintAll();
 				} else {
@@ -806,7 +811,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();
 			} else {
 				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}			
@@ -859,6 +863,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			fieldVCenterCoordZ.setText("" + state.getZ());
 		}
 		fieldVCenterID.repaint();
+		
+		da.recompose();
+		da.display();
 	}
 	
 	// ************************************************************************************************************************************

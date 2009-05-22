@@ -827,6 +827,11 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				da.recompose();
 				da.display();
 				controller.deSelectAll();
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
 				clearAll();
 				repaintAll();
 			}

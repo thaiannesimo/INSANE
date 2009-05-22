@@ -64,6 +64,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgFill", "Preencher polígono (face)"},
 		{"dlgExisting", "Usar vértice existente"},
 		{"dlgCreateNew", "Criar novo vértice"},
+		{"dlgFit", "Enquadrar o desenho automaticamente."},
 
 		{"dlgApply", "Aplicar"},
 		{"dlgAccept", "Aceitar"},

@@ -329,7 +329,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	public void fit() {
 		
-		ArrayList<IPoint3d> pointsList = this.getPointsList();
+		ArrayList<IPoint3d> pointsList = this.getAllPointsList();
 		
 		double maxX = calculeMaxX(pointsList);
 		double minX = calculeMinX(pointsList);
@@ -354,20 +354,15 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 * @return pointsList the list
 	 */
 	public ArrayList<IPoint3d> getPointsList() {
-		
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-		
 		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
 			//gets the first loop's points and adds them to the points list;
 			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
 			pointsList.addAll(auxPoints);
 			
 		}
-		
 		return pointsList;
 	}
-	
-	
 	
 	/**
 	 * Calculates the maxX. 

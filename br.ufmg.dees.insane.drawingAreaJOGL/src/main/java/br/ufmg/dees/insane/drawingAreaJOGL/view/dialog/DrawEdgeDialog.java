@@ -358,9 +358,13 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 				}
 
 				create();
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
 				clearAll();
 				repaintAll();
-
 			}
 		});
 
@@ -513,7 +517,6 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-
 	}
 
 	/**
@@ -528,6 +531,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
+				controller.fit();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -555,6 +559,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.repaint();
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
+		
+		da.recompose();
+		da.display();
 	}
 	
 	/**

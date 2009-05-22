@@ -802,13 +802,17 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < verticesList.size(); i++) {
 					moveVertex(verticesList.get(i));
 				}
+
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
 				
 				da.recompose();
 				da.display();
+				
 				controller.deSelectAll();
 				clearAll();
 				repaintAll();
-
 			}
 		});
 

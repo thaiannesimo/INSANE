@@ -385,6 +385,11 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 
 				if (faceOriginal.getId() != null) {
 					create();
+					
+					if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+						controller.fit();
+					}
+					
 					clearAll();
 					repaintAll();
 				} else {
@@ -585,8 +590,6 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 			
 			if (opKFME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -616,6 +619,9 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 		fieldV2CoordY.repaint();
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
+		
+		da.recompose();
+		da.display();
 	}
 	
 	/**

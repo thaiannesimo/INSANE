@@ -36,6 +36,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -47,7 +48,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**This is the dialog box for the DiscretizeCrossSectionCommand. 
- * @author Débora Cordeiro, Carlos Belem
+ * @author Debora Cordeiro, Carlos Belem
  * @since 22 abr 2009
  */
 public class LimitsSettingsDialog extends JDialog {
@@ -67,6 +68,9 @@ public class LimitsSettingsDialog extends JDialog {
 	//buttons
 	private JButton okButton;
 	private JButton cancelButton;
+	
+	// check box
+	private JCheckBox fit;
 
 	private JPanel panel;
 	private InternalInterface intFrame;
@@ -91,10 +95,10 @@ public class LimitsSettingsDialog extends JDialog {
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		this.setSize(new Dimension(250, 190));
-		this.setPreferredSize(new Dimension(250, 190));
-		this.setMaximumSize(new Dimension(250, 190));
-		this.setMinimumSize(new Dimension(250, 190));
+		this.setSize(new Dimension(250, 220));
+		this.setPreferredSize(new Dimension(250, 220));
+		this.setMaximumSize(new Dimension(250, 220));
+		this.setMinimumSize(new Dimension(250, 220));
 
 		this.setResizable(false);
 		this.setTitle(bundle.getString("dlgSLTitle"));
@@ -166,6 +170,11 @@ public class LimitsSettingsDialog extends JDialog {
 				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			
+				if (fit.isSelected()) {
+					((IViewJOGL) intFrame.getView()).getViewStateJOGL().setFit(true);
+				} else {
+					((IViewJOGL) intFrame.getView()).getViewStateJOGL().setFit(false);
+				}
 				close();
 			}
 		});
@@ -177,12 +186,22 @@ public class LimitsSettingsDialog extends JDialog {
 		getContentPane().add(cancelButton);
 		cancelButton.setBounds(140, 130, 80, 25);
 		cancelButton.addActionListener(new ActionListener() {
-
 			public void actionPerformed(ActionEvent event) {
-								
 				close();
 			}
 		});
+		
+		fit = new JCheckBox();
+		ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		fit.setText(bundle2.getString("dlgFit"));
+		fit.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(fit);
+		fit.setBounds(10, 163, 250, 25);
+		if (((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFit()) {
+			fit.setSelected(true);
+		} else {
+			fit.setSelected(false);
+		}
 
 	} //end of initComponents
 

@@ -350,6 +350,13 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 					}
 										
 				}
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
+				da.recompose();
+				da.display();
 			}
 		});
 
@@ -452,7 +459,14 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 					} else {
 						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMCHMsg"), "Ooops...", 2);
 					}
-				} 
+				}
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
+				da.recompose();
+				da.display();
 			}
 		});
 
@@ -665,8 +679,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		opKFME.makeCircularHole(faceOriginal, edge);
 		
 		controller.setDataStructure(dataStructure);
-		da.recompose();
-		da.display();
 	}
 
 } // end

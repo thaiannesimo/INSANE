@@ -321,6 +321,13 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					fieldForCenterV.repaint();
 					fieldForRay1.setText("0.0");
 					fieldForRay1.repaint();
+					
+					if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+						controller.fit();
+					}
+					
+					da.recompose();
+					da.display();
 				}
 			}
 		});
@@ -421,7 +428,14 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					fieldForCenterZ.repaint();
 					fieldForRay2.setText("0.0");
 					fieldForRay2.repaint();
-				} 
+				}
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
+				da.recompose();
+				da.display();
 			}
 		});
 
@@ -627,8 +641,6 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		this.edge = dataStructure.getEdgesList().getLast();
 		
 		controller.setDataStructure(dataStructure);
-		da.recompose();
-		da.display();
 		ray = 0;
 	
 	}
@@ -672,8 +684,6 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 			
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}

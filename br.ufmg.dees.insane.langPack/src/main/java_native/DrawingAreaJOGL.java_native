@@ -64,6 +64,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgFill", "Fill polygon (make face)"},
 		{"dlgExisting", "Use existing vertex"},
 		{"dlgCreateNew", "Create new vertex"},
+		{"dlgFit", "Fit the drawing automatically."},
 
 		{"dlgApply", "Apply"},
 		{"dlgAccept", "Accept"},

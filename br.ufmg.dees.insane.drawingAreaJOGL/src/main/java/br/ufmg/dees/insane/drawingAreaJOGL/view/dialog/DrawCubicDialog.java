@@ -600,6 +600,11 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 				}
 
 				create();
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
 				clearAll();
 				repaintAll();
 			}
@@ -920,8 +925,6 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 	}
 
-// ************************************************************************************************************************************	
-	
 	/**
 	 * This method creates the new edge.
 	 */
@@ -934,8 +937,6 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 			
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}			
@@ -948,8 +949,6 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		}
 	}
 
-// ************************************************************************************************************************************	
-	
 	/**
 	 * Clears and repaints all fields.
 	 */
@@ -999,9 +998,10 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl2CoordY.repaint();
 		fieldVControl2CoordZ.repaint();
 		fieldVControl2ID.repaint();
+		
+		da.recompose();
+		da.display();
 	}
-	
-// ************************************************************************************************************************************	
 	
 	/**
 	 * Clears the initial variables. 
@@ -1014,8 +1014,6 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		vEnd = null;
 		vControl1 = null;
 	}
-
-// ************************************************************************************************************************************
 	
 	/**
 	 * Closes the polygon as a circular region.
@@ -1028,14 +1026,10 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		opME.addEdge(vEnd, vControl1);
 		if (opME.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 	}
-	
-// ************************************************************************************************************************************
 	
 	/**
 	 * Makes a face using the circular region.
@@ -1063,12 +1057,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		opMF.addFace(heList);
 		if (opMF.getMessage() == null) {
 			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
-		
 	}
-
 } // end

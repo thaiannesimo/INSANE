@@ -210,8 +210,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 					EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 					opMVFS.addVertex(coords);
 					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
 				} else {
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -223,8 +221,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 					opMV.addVertex(coords);
 					if (opMV.getMessage() == null) {
 						controller.setDataStructure(dataStructure);
-						da.recompose();
-						da.display();
 					} else {
 						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 					}
@@ -252,6 +248,12 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 					closePolyButton.setEnabled(true);
 				}
 				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
+				da.recompose();
+				da.display();
 			}
 		});
 
@@ -270,6 +272,11 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				addVertexButton.setEnabled(false);
 				closePolyButton.setEnabled(false);
 				makeFaceButton.setEnabled(true);
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				da.recompose();
+				da.display();
 			}
 		});
 		closePolyButton.setEnabled(false);
@@ -288,6 +295,11 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				eList.clear();
 				addVertexButton.setEnabled(true);
 				makeFaceButton.setEnabled(false);
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				da.recompose();
+				da.display();
 			}
 		});
 		makeFaceButton.setEnabled(false);
@@ -334,8 +346,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -357,8 +367,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			
 			if (opME.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -379,8 +387,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			
 			if (opMF.getMessage() == null) {
 				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}

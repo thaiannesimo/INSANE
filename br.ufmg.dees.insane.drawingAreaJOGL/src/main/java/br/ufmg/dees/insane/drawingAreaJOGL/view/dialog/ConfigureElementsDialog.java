@@ -92,7 +92,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 	private JCheckBox fIDCheckBox;
 	private JCheckBox fSelectableCheckBox;
 	private JCheckBox fOnCheckBox;
-	
+
 	// buttons
 	private JButton vColorButton;
 	private JButton eColorButton;

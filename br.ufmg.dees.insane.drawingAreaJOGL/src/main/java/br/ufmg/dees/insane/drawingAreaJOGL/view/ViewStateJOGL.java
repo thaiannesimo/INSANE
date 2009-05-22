@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing the state of the view.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Penna, Samuel & Pitangueira, Roque & Vilela, Carlos Henrique Belem
  */
 public class ViewStateJOGL implements Serializable {
 
@@ -89,6 +89,8 @@ public class ViewStateJOGL implements Serializable {
 	private double rotY;
 	
 	private Vertex auxBary;
+	
+	private boolean fit = false;
 
 	// the model file path
 	private transient String path = new String();
@@ -1097,6 +1099,21 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setZ(double z) {
 		this.z = z;
+	}
+
+	/**
+	 * Return the fit.
+	 * @return the fit
+	 */
+	public boolean getFit() {
+		return fit;
+	}
+
+	/**
+	 * @param fit the fit to set
+	 */
+	public void setFit(boolean fit) {
+		this.fit = fit;
 	}
 
 }

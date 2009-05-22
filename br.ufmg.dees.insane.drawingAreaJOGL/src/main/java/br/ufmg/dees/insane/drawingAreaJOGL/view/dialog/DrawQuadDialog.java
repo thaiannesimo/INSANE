@@ -478,6 +478,11 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 				}
 
 				create();
+				
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
+					controller.fit();
+				}
+				
 				clearAll();
 				repaintAll();
 			}
@@ -794,6 +799,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 			fieldVControlCoordZ.setText("" + state.getZ());
 		}
 		fieldVControlID.repaint();
+		
+		da.recompose();
+		da.display();
 	}
 	
 	/**
