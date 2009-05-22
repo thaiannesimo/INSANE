@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
@@ -43,6 +44,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -65,8 +67,6 @@ public class MakeRectangularHoleMouseCommand implements Command {
 	private Face						faceHole;
 	private int							clicks = 0;
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
@@ -79,8 +79,6 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1"));
 	}
-
-// *************************************************************************************************************************************
 
 	/**
 	 * The execute method.<br>
@@ -95,8 +93,6 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			makeRectangularHole();
 		}
 	}
-
-// *************************************************************************************************************************************
 
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
@@ -151,8 +147,6 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		
 	}
 	
-// *************************************************************************************************************************************
-	
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -162,8 +156,10 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			controller.deSelectAll();
 			da.recompose();
 			da.display();
+			
 			point = da.getWorldPoint();
 			controller.select(point);
+			
 			if (!controller.getSelectedFacesList().isEmpty()) {
 				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());	
 			} else {
@@ -179,18 +175,27 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			da.recompose();
 			da.display();
 			getVertex();
+			
 			v1 = dataStructure.getVertex(point);
 			v1.setCtrlVertex(false);
-			if (dataStructure.isVertexOnFace(v1, faceOriginal)) {
+			
+			if (this.hasOnlyStraightEdges(faceOriginal)) {
+				if (dataStructure.isVertexOnFace(v1, faceOriginal)) {
+					PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
+					pr.setInitialPoint(point);
+					da.setMovedCommand(pr);
+					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
+				} else {
+					clicks--;
+					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+					v1 = null;
+				}
+			} else {
 				PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
 				pr.setInitialPoint(point);
 				da.setMovedCommand(pr);
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
-			} else {
-				clicks--;
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
-				v1 = null;
 			}
 		}
 		
@@ -198,24 +203,32 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			da.recompose();
 			da.display();
 			getVertex();
+			
 			v2 = dataStructure.getVertex(point);
 			v2.setCtrlVertex(false);
-			if (dataStructure.isVertexOnFace(v2, faceOriginal)) {
+			
+			if (this.hasOnlyStraightEdges(faceOriginal)) {
+				if (dataStructure.isVertexOnFace(v2, faceOriginal)) {
+					da.setMovedCommand(null);
+					da.setShape(null);
+					da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
+					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
+					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+				} else {
+					clicks--;
+					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+					v2 = null;
+				}
+			} else {
 				da.setMovedCommand(null);
 				da.setShape(null);
 				da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-			} else {
-				clicks--;
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
-				v2 = null;
 			}
 		}
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Makes a rectangular hole using the two selected vertices.
@@ -257,21 +270,39 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		clicks = 0;
 		controller.deSelectAll();
 	}
-	
-// *************************************************************************************************************************************
 
+	/**
+	 * Verifies if the face contains only straight edges.
+	 */
+	public boolean hasOnlyStraightEdges(Face f) {
+		boolean control = true;
+		
+		LinkedList<Edge> eList = new LinkedList<Edge>();
+		
+		for (int i = 0; i < f.getLoopList().size(); i++) {
+			Loop loop = f.getLoopList().get(i);
+			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+				eList.add(loop.getHalfEdgeList().get(j).getEdge());
+			}
+		}
+		
+		for (int i = 0; i < eList.size(); i++) {
+			if (eList.get(i).getShapeCurve() != null) {
+				control = false;
+			}
+		}
+		
+		return control;
+	}
+	
 	/** The undo method. */
 	public void undo() {
 		
 	}
-
-// *************************************************************************************************************************************
 
 	/** The redo method. */
 	public void redo() {
 		
 	}
 
-// *************************************************************************************************************************************
-	
 }

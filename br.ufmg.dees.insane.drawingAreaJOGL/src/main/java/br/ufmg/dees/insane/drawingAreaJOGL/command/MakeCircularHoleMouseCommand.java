@@ -180,15 +180,21 @@ public class MakeCircularHoleMouseCommand implements Command {
 			center = dataStructure.getVertex(point);
 			center.setCtrlVertex(true);
 			
-			if (this.hasOnlyStraightEdges(faceOriginal) && dataStructure.isVertexOnFace(center, faceOriginal)) {
+			if (this.hasOnlyStraightEdges(faceOriginal)) {
+				if (dataStructure.isVertexOnFace(center, faceOriginal)) {
+					pc = new PreviewCircleCommand(intFrame);
+					pc.setCenterPoint(center.getCoords());
+					da.setMovedCommand(pc);
+				} else {
+					clicks--;
+					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+					center = null;
+				}
+			} else {
 				pc = new PreviewCircleCommand(intFrame);
 				pc.setCenterPoint(center.getCoords());
 				da.setMovedCommand(pc);
-			} else {
-				clicks--;
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
-				center = null;
 			}
 		}
 		
@@ -209,20 +215,28 @@ public class MakeCircularHoleMouseCommand implements Command {
 				}
 			}
 			
-			if (this.hasOnlyStraightEdges(faceOriginal) && dataStructure.isVertexOnFace(vertex, faceOriginal)
-					&& control == pc.getAuxiliarPoints().length) {
+			if (this.hasOnlyStraightEdges(faceOriginal)) {
+				if (dataStructure.isVertexOnFace(vertex, faceOriginal) && control == pc.getAuxiliarPoints().length) {
+					ray = (center.getCoords()).distance(vertex.getCoords());
+					da.setMovedCommand(null);
+					da.setShape(null);
+					da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg1") + bundle.getString("cmdOR"));
+					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+				} else {
+					clicks--;
+					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+					vertex = null;
+					ray = 0;
+				}
+			} else {
 				ray = (center.getCoords()).distance(vertex.getCoords());
 				da.setMovedCommand(null);
 				da.setShape(null);
 				da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg1") + bundle.getString("cmdOR"));
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-			} else {
-				clicks--;
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
-				vertex = null;
-				ray = 0;
 			}
 		}
 	}

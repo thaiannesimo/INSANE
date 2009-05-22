@@ -170,12 +170,6 @@ public abstract class CrossSectionGeometricModel {
 			}
 		}
 		
-		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
-			if (this.getDataStructure().getEdges(this.getDataStructure().getVerticesList().get(i)).size() != 0) {
-				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
-			}
-		}
-			
 		return pointsList;
 	}
 	
