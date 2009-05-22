@@ -420,11 +420,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			}
 
 			IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
-			System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
+			//System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
 
 			Point b = this.getViewPoint(a);
-			System.out.println("vX: " + b.getX() + " vY: " + b.getY());
-			System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
+			//System.out.println("vX: " + b.getX() + " vY: " + b.getY());
+			//System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
 		}
 		if (e.getButton() == MouseEvent.BUTTON2) {
 			if (wheelMouseClickedCmd != null) {
@@ -821,13 +821,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (view.getViewStateJOGL().getAuxBary() == null) {
 			auxBary = new Vertex("", new IPoint3d(0, 0, 0));
 		} 
-		//else {
-			if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 3) {
-				barycenter = this.view.getControllerJOGL().getBarycenter();
-			} else {
-				barycenter = new Vertex("", new IPoint3d(0, 0, 0));
-			}
-		//}
+		
+		if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 0) {
+			barycenter = this.view.getControllerJOGL().getBarycenter();
+		} else {
+			barycenter = new Vertex("", new IPoint3d(0, 0, 0));
+		}
+		
 		
 		gl.glPushMatrix();
 		gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
@@ -870,9 +870,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		drawGrid(gl);
 		gl.glPopMatrix();
 		gl.glFlush();
-
-		
-
 		
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);

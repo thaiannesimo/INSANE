@@ -137,16 +137,37 @@ public abstract class CrossSectionGeometricModel {
 	 * @return pointsList the list
 	 */
 	public ArrayList<IPoint3d> getAllPointsList() {
+			ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 		
-		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-		
-		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
-			for (int j = 0; j < this.getDataStructure().getFacesList().get(i).getLoopList().size(); j++) {
-				//gets the first loop's points and adds them to the points list;
-				ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(j);
-				pointsList.addAll(auxPoints);
-			}			
+			for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
+			}
 			
+		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
+			Edge edge = this.getDataStructure().getEdgesList().get(i);
+			IPoint3d[] auxPoints;
+			
+			if (edge.getShapeCurve() != null) {
+				if (edge.getShapeCurve() instanceof Circle) {
+					auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+				} else {
+					
+					if (edge.getShapeCurve() instanceof Arc) {
+						auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
+					} else {
+						auxPoints = edge.getShapeCurve().getDiscrete();
+					}
+					
+				}
+								
+				for (int j = 0; j < auxPoints.length; j++) {
+					if (!pointsList.contains(auxPoints[j])) {
+						pointsList.add(auxPoints[j]);
+
+					}
+				}
+				
+			}
 		}
 		
 		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
@@ -154,9 +175,7 @@ public abstract class CrossSectionGeometricModel {
 				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
 			}
 		}
-		
-		
-		
+			
 		return pointsList;
 	}
 	
