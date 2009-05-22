@@ -462,7 +462,7 @@ public class CrossSectionController extends ControllerJOGL {
 				}
 		
 			this.setBarycenter(ComputationalGeometry.barycentre(vList));
-			//System.out.println("bary: " + "x: " + this.getBarycenter().getCoords().getX() + "y: " + this.getBarycenter().getCoords().getY());
+		
 		return this.getBarycenter();
 	}
 
