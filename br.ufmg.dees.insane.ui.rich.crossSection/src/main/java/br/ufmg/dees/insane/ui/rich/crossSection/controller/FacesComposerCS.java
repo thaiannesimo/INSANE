@@ -64,7 +64,7 @@ import com.sun.opengl.util.GLUT;
 
 /**
  * This class composes a face.
- * @author Vilela, Carlos Henrique Belém & Cordeiro, Debora Coelho
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 01 Jan 2009
  */
 public class FacesComposerCS implements Composable {
