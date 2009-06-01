@@ -49,6 +49,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -194,11 +195,11 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					fieldForRay2.setEnabled(false);
 					okCenterByCoordsButton.setEnabled(false);
 					
-					panelPointPosition.setEnabled(false);
-					rightRadioButton.setEnabled(false);
-					leftRadioButton.setEnabled(false);
-					upRadioButton.setEnabled(false);
-					downRadioButton.setEnabled(false);
+					panelPointPosition.setEnabled(true);
+					rightRadioButton.setEnabled(true);
+					leftRadioButton.setEnabled(true);
+					upRadioButton.setEnabled(true);
+					downRadioButton.setEnabled(true);
 					
 					centerByVertexRadioButton.setSelected(true);
 					panelCenterByVertex.setEnabled(true);
@@ -323,7 +324,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					fieldForRay1.repaint();
 					
 					if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-						controller.fit();
+						new ZoomExtendsCommandJOGL(intFrame).execute();
 					}
 					
 					da.recompose();
@@ -431,7 +432,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 				}
 				
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					controller.fit();
+					new ZoomExtendsCommandJOGL(intFrame).execute();
 				}
 				
 				da.recompose();

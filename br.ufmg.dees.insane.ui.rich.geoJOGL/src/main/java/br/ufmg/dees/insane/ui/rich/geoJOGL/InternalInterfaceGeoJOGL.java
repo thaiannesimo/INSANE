@@ -1147,7 +1147,6 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			itemExtents.removeListeners();
 			itemExtents.setCommand(cmdZoomFit);
 			itemExtents.addActionListener(this);
-			itemExtents.setEnabled(false);
 
 			menuView.add(itemLastZoom);
 			itemLastZoom.removeListeners();

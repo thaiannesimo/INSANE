@@ -48,6 +48,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -293,7 +294,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 				}
 
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					controller.fit();
+					new ZoomExtendsCommandJOGL(intFrame).execute();
 				}
 				
 				da.recompose();

@@ -287,7 +287,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 	public IPoint3d getIntersection(Edge e1, Edge e2) {
 		double x = 0.0;
 		double y = 0.0;
-		double z = 0.0;
+		double z = -9876543210.0;
 		
 		IPoint3d vS1 = e1.getVStart().getCoords();
 		IPoint3d vE1 = e1.getVStart().getCoords();

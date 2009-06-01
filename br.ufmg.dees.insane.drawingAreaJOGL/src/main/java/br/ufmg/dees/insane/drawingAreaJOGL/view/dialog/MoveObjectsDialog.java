@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -804,7 +805,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				}
 
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					controller.fit();
+					new ZoomExtendsCommandJOGL(intFrame).execute();
 				}
 				
 				da.recompose();
