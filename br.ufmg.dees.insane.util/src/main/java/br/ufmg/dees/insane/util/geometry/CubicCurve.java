@@ -60,6 +60,7 @@ public class CubicCurve extends Curve implements Serializable {
 		this.ctrl1 = ctrl1;
 		this.ctrl2 = ctrl2;
 		this.pEnd = p2;
+		this.setControl(ctrl1);
 	}
 
 	/** 

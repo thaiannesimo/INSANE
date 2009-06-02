@@ -38,6 +38,20 @@ public class Curve implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private IPoint3d[] discrete;
 	private int nParts = 1;
+	private IPoint3d control;
+	/**
+	 * @return the control
+	 */
+	public IPoint3d getControl() {
+		return control;
+	}
+
+	/**
+	 * @param control the control to set
+	 */
+	public void setControl(IPoint3d control) {
+		this.control = control;
+	}
 
 	/** 
 	 * The default constructor.

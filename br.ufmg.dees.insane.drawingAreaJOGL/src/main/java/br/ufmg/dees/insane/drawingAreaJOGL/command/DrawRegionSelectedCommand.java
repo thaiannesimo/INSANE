@@ -163,8 +163,15 @@ public class DrawRegionSelectedCommand implements Command {
 	private void create(ArrayList<Edge> eList) {
 		if (closedPolygon) {
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = dataStructure.getHalfEdgesToFace(eList);
 			
+			
+			
+			if ((dataStructure.areVerticesAligned(eList))) {
+				heList = dataStructure.get2HalfEdges(eList);
+			} else {
+				heList = dataStructure.getHalfEdgesToFace(eList);
+			}
+						
 			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 			opMF.addFace(heList);
 

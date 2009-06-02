@@ -865,7 +865,7 @@ public class HalfEdgeDataStructure implements Serializable {
 			heList = heListTemp;
 		} else {
 			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
-			while (itr.hasNext()) {
+		while (itr.hasNext()) {
 				heList.add(itr.next());
 			}
 		}
@@ -985,6 +985,79 @@ public class HalfEdgeDataStructure implements Serializable {
 				heList.add(itr.next());
 			}
 		}
+		return heList;
+	}
+	
+	/**
+	 * Returns the half edges that will form the face.
+	 * @param eList a list of face's edges.
+	 * @return heList
+	 */
+	public LinkedList<HalfEdge> get2HalfEdges(ArrayList<Edge> eList) {
+		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+		LinkedList<Vertex> vList = new LinkedList<Vertex>();
+		LinkedList<Edge> edgeList = new LinkedList<Edge>();
+				
+		for (int i = 0; i < eList.size(); i++) {
+			if (eList.get(i).getShapeCurve() != null) {
+				edgeList.add(eList.get(i));
+			} 	
+		}
+		
+		for (int i = 0; i < eList.size(); i++) {
+			if (eList.get(i).getShapeCurve() == null) {
+				edgeList.add(eList.get(i));
+			}
+		}
+						
+				
+		if (edgeList.size() == 2) {
+			double deter = ComputationalGeometry.crossProductAtVectorPlane(edgeList.get(0).getVStart(), edgeList.get(0).getVEnd(), new Vertex("control", edgeList.get(0).getShapeCurve().getControl()));
+						
+				if (edgeList.get(0).getVStart().equals(edgeList.get(1).getVStart())) {
+					
+					if (deter < 0.0) {
+						heList.add(edgeList.get(0).getRightHalfEdge());		
+						heList.add(edgeList.get(1).getLeftHalfEdge());
+					}
+					
+					if (deter > 0.0) {
+						heList.add(edgeList.get(0).getLeftHalfEdge());		
+						heList.add(edgeList.get(1).getRightHalfEdge());
+						
+					}
+							
+				} else {
+					if (deter < 0.0) {
+						heList.add(edgeList.get(0).getRightHalfEdge());
+						heList.add(edgeList.get(1).getRightHalfEdge());
+					}
+				
+					if (deter > 0.0) {
+						heList.add(edgeList.get(0).getLeftHalfEdge());
+						heList.add(edgeList.get(1).getLeftHalfEdge());
+					}
+				}
+				
+		} else {
+			
+//			if (edgeList.get(0).getLeftHalfEdge().getVertex().equals(edgeList.get(0).getVStart())) {
+//					heList.add(edgeList.get(0).getLeftHalfEdge());
+//				} else {
+//					heList.add(edgeList.get(0).getRightHalfEdge());
+//				}
+//				
+//				if (edgeList.get(1).getLeftHalfEdge().getVertex().equals(vList.get(1))) {
+//					heList.add(edgeList.get(1).getLeftHalfEdge());
+//				} else {
+//					heList.add(edgeList.get(1).getRightHalfEdge());
+//				}
+					
+		}
+				
+											
+				
+				
 		return heList;
 	}
 	
@@ -1127,6 +1200,39 @@ public class HalfEdgeDataStructure implements Serializable {
 	 */
 	public void setTolerance(double tolerance) {
 		this.tolerance = tolerance;
+	}
+	
+	/**
+	 * This method return true if all vertices are aligned.
+	 * @param eList the edges list
+	 * @return aligned 
+	 */
+	public boolean areVerticesAligned(ArrayList<Edge> eList) {
+		boolean aligned = true;
+		if (eList.size() == 2) {
+			aligned = true;
+		} else {
+			LinkedList<Vertex> vList =  new LinkedList<Vertex>();
+			for (int i = 0; i < eList.size(); i++) {
+				if (!vList.contains(eList.get(i).getVStart())) {
+					vList.add(eList.get(i).getVStart());
+				}
+				if (!vList.contains(eList.get(i).getVEnd())) {
+					vList.add(eList.get(i).getVEnd());
+				}
+			}
+			
+			while (aligned) {
+				for (int i = 2; i < vList.size(); i++) {
+					double deter = ComputationalGeometry.crossProduct(vList.get(i - 2), vList.get(i - 1), vList.get(i));
+					if (deter != 0.0) {
+						aligned = false;
+					}
+				}	
+			}
+		}
+				
+		return aligned;
 	}
 
 }

@@ -57,6 +57,7 @@ public class QuadraticCurve extends Curve implements Serializable {
 		this.pIni = p1;
 		this.ctrl = ctrl;
 		this.pEnd = p2;
+		this.setControl(ctrl);
 	}
 
 	/** 
