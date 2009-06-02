@@ -66,7 +66,7 @@ public class PreviewRectangleCommand implements Command {
     private IPoint3d			ini;
     private IPoint3d			fin;
     private Point				point;
-    private IPoint3d[] 			array;
+    private IPoint3d[]			array;
 	
 	/**
      * Creates new PreviewRectangleCommand and gets the DrawingArea from parent.

@@ -107,6 +107,11 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectLineCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSECommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSWCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXYCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXZCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanYZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
@@ -164,14 +169,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private Command				cmdZoomAll				= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
 	private Command				cmdRedraw				= new RedrawCommandJOGL(this);
-	private Command				cmdSetPlanXY;			//= new SetPlanXYCommand(this);
-	private Command				cmdSetPlanXZ;			//= new SetPlanXZCommand(this);
-	private Command				cmdSetPlanYZ;			//= new SetPlanYZCommand(this);
-	private Command				cmdRotationX;			//= new SetRotationXCommand(this);
-	private Command				cmdRotationY;			//= new SetRotationYCommand(this);
-	private Command				cmdRotationZ;			//= new SetRotationZCommand(this);
-	private Command				cmdPerspectiveSE;		//= new SetPerspectiveSECommand(this);
-	private Command				cmdPerspectiveSW;		//= new SetPerspectiveSWCommand(this);
+	private Command				cmdSetPlanXY			= new SetPlanXYCommandJOGL(this);
+	private Command				cmdSetPlanXZ			= new SetPlanXZCommandJOGL(this);
+	private Command				cmdSetPlanYZ			= new SetPlanYZCommandJOGL(this);
+	private Command				cmdRotationX;			//= new SetRotationXCommandJOGL(this);
+	private Command				cmdRotationY;			//= new SetRotationYCommandJOGL(this);
+	private Command				cmdRotationZ;			//= new SetRotationZCommandJOGL(this);
+	private Command				cmdPerspectiveSE		= new SetPerspectiveSECommandJOGL(this);
+	private Command				cmdPerspectiveSW		= new SetPerspectiveSWCommandJOGL(this);
 	private Command				cmdShowSelected			= new ShowSelectionCommand(this);
 	private Command				cmdHideSelected			= new HideSelectionCommand(this);
 	private Command				cmdShowAll				= new ShowAllCommand(this);
@@ -1176,31 +1181,26 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			itemXYPlan.removeListeners();
 			itemXYPlan.setCommand(cmdSetPlanXY);
 			itemXYPlan.addActionListener(this);
-			itemXYPlan.setEnabled(false);
 
 			menuView.add(itemXZPlan);
 			itemXZPlan.removeListeners();
 			itemXZPlan.setCommand(cmdSetPlanXZ);
 			itemXZPlan.addActionListener(this);
-			itemXZPlan.setEnabled(false);
 
 			menuView.add(itemYZPlan);
 			itemYZPlan.removeListeners();
 			itemYZPlan.setCommand(cmdSetPlanYZ);
 			itemYZPlan.addActionListener(this);
-			itemYZPlan.setEnabled(false);
 
 			menuView.add(itemPerspectSE);
 			itemPerspectSE.removeListeners();
 			itemPerspectSE.setCommand(cmdPerspectiveSE);
 			itemPerspectSE.addActionListener(this);
-			itemPerspectSE.setEnabled(false);
 
 			menuView.add(itemPerspectSW);
 			itemPerspectSW.removeListeners();
 			itemPerspectSW.setCommand(cmdPerspectiveSW);
 			itemPerspectSW.addActionListener(this);
-			itemPerspectSW.setEnabled(false);
 
 			menuView.addSeparator();
 
@@ -1647,35 +1647,30 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			btnXY.removeListeners();
 			btnXY.setCommand(cmdSetPlanXY);
 			btnXY.addActionListener(this);
-			btnXY.setEnabled(false);
 
 			viewToolBar.add(btnYZ);
 			setDimensionButtons(btnYZ);
 			btnYZ.removeListeners();
 			btnYZ.setCommand(cmdSetPlanYZ);
 			btnYZ.addActionListener(this);
-			btnYZ.setEnabled(false);
 
 			viewToolBar.add(btnXZ);
 			setDimensionButtons(btnXZ);
 			btnXZ.removeListeners();
 			btnXZ.setCommand(cmdSetPlanXZ);
 			btnXZ.addActionListener(this);
-			btnXZ.setEnabled(false);
 
 			viewToolBar.add(btnIsoSE);
 			setDimensionButtons(btnIsoSE);
 			btnIsoSE.removeListeners();
 			btnIsoSE.setCommand(cmdPerspectiveSE);
 			btnIsoSE.addActionListener(this);
-			btnIsoSE.setEnabled(false);
 
 			viewToolBar.add(btnIsoSW);
 			setDimensionButtons(btnIsoSW);
 			btnIsoSW.removeListeners();
 			btnIsoSW.setCommand(cmdPerspectiveSW);
 			btnIsoSW.addActionListener(this);
-			btnIsoSW.setEnabled(false);
 
 			NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 			numberFormat.setMaximumFractionDigits(0);

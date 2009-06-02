@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ResourceBundle;
 
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -46,8 +44,8 @@ public class RedrawCommandJOGL implements Command {
     /** Constructor method.
      *  @param parent The parent JInternalFrame
 	 */
-    public RedrawCommandJOGL(JInternalFrame parent) {
-    	this.parent = (InternalInterface) parent;
+    public RedrawCommandJOGL(InternalInterface parent) {
+    	this.parent = parent;
     }
     
     /** Constructor method. */
