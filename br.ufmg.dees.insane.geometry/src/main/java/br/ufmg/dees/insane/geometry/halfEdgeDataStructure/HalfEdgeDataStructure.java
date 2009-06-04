@@ -508,6 +508,13 @@ public class HalfEdgeDataStructure implements Serializable {
 			if ((halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR))) {
 				faceList.add(face);
 			}
+			for (int j = 0; j < halfEdgesFace.size(); j++) {
+				if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex()))) || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex()))) ) {
+					faceList.add(face);
+				}
+			}
+			
+			
 		}
 
 		return faceList;
