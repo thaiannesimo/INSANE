@@ -878,8 +878,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @return heList
 	 */
 	public LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList) {
-		//int curve = 0;
-		
+			
 		// Step 1: put in order the edgeList.
 		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
 		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
@@ -891,10 +890,6 @@ public class HalfEdgeDataStructure implements Serializable {
 		for (int i = 0; i < maxLoop; i++) {
 			for (int j = 0; j < edgeList.size(); j++) {
 				Edge ed = edgeList.get(j);
-				
-//				if (ed.getShapeCurve() != null) {
-//					curve = 1;
-//				}
 				
 				if ((ed.getVStart().equals(vLast)) || (ed.getVEnd().equals(vLast))) {
 					if (ed.getVStart().equals(vLast)) {
@@ -995,8 +990,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 */
 	public LinkedList<HalfEdge> get2HalfEdges(ArrayList<Edge> eList) {
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-		LinkedList<Vertex> vList = new LinkedList<Vertex>();
-		LinkedList<Edge> edgeList = new LinkedList<Edge>();
+		ArrayList<Edge> edgeList = new ArrayList<Edge>();
 				
 		for (int i = 0; i < eList.size(); i++) {
 			if (eList.get(i).getShapeCurve() != null) {
@@ -1010,10 +1004,10 @@ public class HalfEdgeDataStructure implements Serializable {
 			}
 		}
 						
-				
+		double deter = ComputationalGeometry.crossProductAtVectorPlane(edgeList.get(0).getVStart(), edgeList.get(0).getVEnd(), new Vertex("control", edgeList.get(0).getShapeCurve().getControl()));		
+		
 		if (edgeList.size() == 2) {
-			double deter = ComputationalGeometry.crossProductAtVectorPlane(edgeList.get(0).getVStart(), edgeList.get(0).getVEnd(), new Vertex("control", edgeList.get(0).getShapeCurve().getControl()));
-						
+							
 				if (edgeList.get(0).getVStart().equals(edgeList.get(1).getVStart())) {
 					
 					if (deter < 0.0) {
@@ -1041,22 +1035,31 @@ public class HalfEdgeDataStructure implements Serializable {
 				
 		} else {
 			
-//			if (edgeList.get(0).getLeftHalfEdge().getVertex().equals(edgeList.get(0).getVStart())) {
-//					heList.add(edgeList.get(0).getLeftHalfEdge());
-//				} else {
-//					heList.add(edgeList.get(0).getRightHalfEdge());
-//				}
-//				
-//				if (edgeList.get(1).getLeftHalfEdge().getVertex().equals(vList.get(1))) {
-//					heList.add(edgeList.get(1).getLeftHalfEdge());
-//				} else {
-//					heList.add(edgeList.get(1).getRightHalfEdge());
-//				}
-					
-		}
+			LinkedList<Vertex> vList = getVerticesList(edgeList);				
+						
+			if (deter < 0.0) {
+				heList.add(edgeList.get(0).getRightHalfEdge());		
+				for (int i = 1; i < edgeList.size(); i++) {
+					if (edgeList.get(i).getLeftHalfEdge().getVertex().equals(vList.get(i))) {
+						heList.add(edgeList.get(i).getLeftHalfEdge());
+					} else {
+						heList.add(edgeList.get(i).getRightHalfEdge());
+					}
+				}
 				
-											
-				
+			} 
+			
+			if (deter > 0.0) {
+				heList.add(edgeList.get(0).getLeftHalfEdge());		
+				for (int i = 1; i < edgeList.size(); i++) {
+					if (edgeList.get(i).getLeftHalfEdge().getVertex().equals(vList.get(i))) {
+						heList.add(edgeList.get(i).getLeftHalfEdge());
+					} else {
+						heList.add(edgeList.get(i).getRightHalfEdge());
+					}
+				}
+			}
+		}			
 				
 		return heList;
 	}
@@ -1203,7 +1206,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	}
 	
 	/**
-	 * This method return true if all vertices are aligned.
+	 * This method returns true if all vertices are aligned.
 	 * @param eList the edges list
 	 * @return aligned 
 	 */
@@ -1212,27 +1215,39 @@ public class HalfEdgeDataStructure implements Serializable {
 		if (eList.size() == 2) {
 			aligned = true;
 		} else {
-			LinkedList<Vertex> vList =  new LinkedList<Vertex>();
-			for (int i = 0; i < eList.size(); i++) {
-				if (!vList.contains(eList.get(i).getVStart())) {
-					vList.add(eList.get(i).getVStart());
-				}
-				if (!vList.contains(eList.get(i).getVEnd())) {
-					vList.add(eList.get(i).getVEnd());
-				}
-			}
+			LinkedList<Vertex> vList = getVerticesList(eList);	
 			
-			while (aligned) {
 				for (int i = 2; i < vList.size(); i++) {
 					double deter = ComputationalGeometry.crossProduct(vList.get(i - 2), vList.get(i - 1), vList.get(i));
-					if (deter != 0.0) {
-						aligned = false;
-					}
-				}	
-			}
+						if (Math.abs(deter) > 0.0000001) {
+							aligned = false;
+							i = vList.size();
+						}
+			    	
+				}
 		}
 				
 		return aligned;
 	}
+	
+	/**
+	 * This method returns the vertices inside an edges list.
+	 * @param eList the edges list
+	 * @return vList
+	 */
+	public LinkedList<Vertex> getVerticesList(ArrayList<Edge> eList) {
+		LinkedList<Vertex> vList =  new LinkedList<Vertex>();
+		for (int i = 0; i < eList.size(); i++) {
+			if (!vList.contains(eList.get(i).getVStart())) {
+				vList.add(eList.get(i).getVStart());
+			}
+			if (!vList.contains(eList.get(i).getVEnd())) {
+				vList.add(eList.get(i).getVEnd());
+			}
+		}	
+	
+	return vList;
+	}
+	
 
 }
