@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * This class represents the HalfEdgeDataStructure.
  * 
- * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque & Belem, Carlos.
+ * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque & Belem, Carlos & Cordeiro, Debora.
  * @since 2006
  * @version 30/12/2008
  */
@@ -505,11 +505,12 @@ public class HalfEdgeDataStructure implements Serializable {
 
 			halfEdgesFace = new LinkedList<HalfEdge>();
 			halfEdgesFace = this.getHalfEdges(face);
-			if ((halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR))) {
-				faceList.add(face);
-			}
+//			if ((halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR))) {
+//				faceList.add(face);
+//			}
+			
 			for (int j = 0; j < halfEdgesFace.size(); j++) {
-				if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex()))) || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex()))) ) {
+				if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex()))) || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex())))) {
 					faceList.add(face);
 				}
 			}

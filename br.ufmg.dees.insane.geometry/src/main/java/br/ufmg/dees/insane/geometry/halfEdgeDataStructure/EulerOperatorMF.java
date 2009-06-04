@@ -170,9 +170,11 @@ public class EulerOperatorMF {
 			System.out.println("heCircList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
 			System.out.println("edgesCircList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
 			
+			
+			// to set this elements is important for the getHalfEdges(Face face) method; 
 			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
-		//	dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
-		//	dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heCircList);
+			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
+			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heCircList);
 		}
 	}
 	
