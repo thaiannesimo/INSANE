@@ -123,7 +123,7 @@ public class DiscretizationComposer implements Composable {
 			FaceDraw fD = faceList.get(l);
 			Face face = (Face) fD.getRepresents();
 			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(face)) {
-				fD.setColor(discretizationVisualizable.getColorBodyList().get("colorSelection"));
+				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 				fD.draw(gl);	
 			} else {
 				if (matPointList.get(l).getMaterial() != null) {

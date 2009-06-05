@@ -40,8 +40,7 @@ public class DiscretizationVisualizable implements Visualizable {
 	
 	private Color colorLine = new Color(255, 255, 0);
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
-	private Color colorSelectionL = new Color(153, 153, 81);
-	private Color colorSelectionB = new Color(177, 35, 35);
+	
 	private ArrayList<Object> invisibleList;
 	
 	private boolean isOn = true;
@@ -176,35 +175,7 @@ public class DiscretizationVisualizable implements Visualizable {
 	public void setSelectable(boolean selectable) {
 		this.selectable = selectable;
 	}
-
-	/**
-	 * @return the colorSelectionL
-	 */
-	public Color getColorSelectionL() {
-		return colorSelectionL;
-	}
-
-	/**
-	 * @param colorSelectionL the colorSelectionL to set
-	 */
-	public void setColorSelectionL(Color colorSelectionL) {
-		this.colorSelectionL = colorSelectionL;
-	}
-
-	/**
-	 * @return the colorSelectionB
-	 */
-	public Color getColorSelectionB() {
-		return colorSelectionB;
-	}
-
-	/**
-	 * @param colorSelectionB the colorSelectionB to set
-	 */
-	public void setColorSelectionB(Color colorSelectionB) {
-		this.colorSelectionB = colorSelectionB;
-	}
-
+	
 	/**
 	 * @return the colorBodyList
 	 */

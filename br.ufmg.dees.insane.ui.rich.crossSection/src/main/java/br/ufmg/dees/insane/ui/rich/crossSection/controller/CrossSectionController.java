@@ -38,6 +38,7 @@ import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -104,6 +105,7 @@ public class CrossSectionController extends ControllerJOGL {
 		this.getComposers().add(facesComposer);
 				
 		((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorCrossSection", ((FaceVisualizable) facesComposer.getVisualizable()).getColor());
+		
 		
 		edgesComposer = new EdgesComposerCS(view, model);
 		this.getComposers().add(edgesComposer);
