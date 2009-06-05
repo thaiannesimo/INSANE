@@ -37,6 +37,7 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
@@ -117,26 +118,9 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 				composable.display(drawable);
 			}
 		}
-//
-//		if (((DiscreteCrossSectionViewState) this.view.getViewStateJOGL()).isLimitsHasChanged()) {
-//			((DiscreteCrossSectionViewState) this.view.getViewStateJOGL()).setLimitsHasChanged(false);
-//			double dimX = this.view.getViewStateJOGL().getLimits()[3];
-//			double dimY = this.view.getViewStateJOGL().getLimits()[4];
-//			double dimZ = this.view.getViewStateJOGL().getLimits()[5];
-//
-//			this.view.getDrawingAreaJOGL().setLimits(dimX, dimY, dimZ);
-//			this.view.getDrawingAreaJOGL().init(drawable);
-//
-//		}
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public void fit() {
-		// TODO Auto-generated method stub
 
 	}
-	
+		
 	/** {@inheritDoc} */
 	@Override
 	public Object get(Point2D po) {
@@ -166,6 +150,30 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		
 		
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void fit() {
+		 ArrayList<IPoint3d> pointsList = ((ArrayList<IPoint3d>) model.getMap().get("Points"));
+		
+		double maxX = calculeMaxX(pointsList);
+		double minX = calculeMinX(pointsList);
+		double maxY = calculeMaxY(pointsList);
+		double minY = calculeMinY(pointsList);
+		
+		//sets the appropriate scale
+		double limX = 1.05 * Math.abs(maxX - minX);
+		double limY = 1.05 * Math.abs(maxY - minY);
+		double limZ = 50;
+		double oX = 1.05 * maxX - limX / 2;
+		double oY = 1.05 * maxX - limY / 2;
+		double oZ = 0.0;
+
+		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+				
+	}
+	
 	
 	/** {@inheritDoc} */
 	@Override
@@ -235,6 +243,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	 */
 	public void setModel(DiscreteCrossSectionModel model) {
 		this.model = model;
+		this.setBarycenter(computeBarycenter());
 	}
 
 	/**
@@ -279,12 +288,18 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		// TODO Auto-generated method stub
-		return null;
+			ArrayList<Vertex> vList = new ArrayList<Vertex>();
+				for (int i = 0; i < this.model.getDg().getMaterialPoints().size(); i++) {
+					vList.add(new Vertex("", this.model.getDg().getGeometricPoints().get(i).getPoint()));
+				}
+		
+			this.setBarycenter(ComputationalGeometry.barycentre(vList));
+		
+		return this.getBarycenter();
 	}
 	
 	/** {@inheritDoc} */
@@ -294,5 +309,78 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		return null;
 	}
 	
+	/**
+	 * Calculates the maxX. 
+	 * @param pointList the points list.
+	 * @return maxX the maximum x.
+	 */
+	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
+		double maxX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() >= maxX) {
+
+				maxX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		return maxX;
+	} // end of cauculeMaxX
+	
+	/**
+	 * Calculates the maxY. 
+	 * @param pointList the points list.
+	 * @return maxY the maximum y.
+	 */
+	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
+		double maxY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() >= maxY) {
+
+				maxY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		return maxY;
+	} // end of cauculeMaxY
+	
+	/**
+	 * Calculates the minX. 
+	 * @param pointList the points list.
+	 * @return minX the minimum x.
+	 */
+	public double calculeMinX(ArrayList<IPoint3d> pointList) {
+		double minX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() <= minX) {
+
+				minX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		
+		return minX;
+	} // end of cauculeMinX
+	
+	/**
+	 * Calculates the minY. 
+	 * @param pointList the points list.
+	 * @return minY the minimum y.
+	 */
+	public double calculeMinY(ArrayList<IPoint3d> pointList) {
+		double minY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() <= minY) {
+
+				minY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		
+		return minY;
+	} // end of cauculeMinY
 }
 

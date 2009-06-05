@@ -189,7 +189,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				CrossSectionGeometricModel crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();
 				
 				pointList = crossSection.getPointsList();			
-								
+						
 				double maxX = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMaxX(pointList);
 				double minX = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMinX(pointList);
 
@@ -300,6 +300,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
 				dCS.getDg().setMaterialPoints(materialPointList);
 				dCS.setDiscreteDataStructure(dataStructure);
+				dCS.getMap().put("Points", pointList);
 				InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
 												
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
