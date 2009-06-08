@@ -980,6 +980,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param glu the current glu.
 	 */
 	private void capturing(GL gl, GLU glu) {
+		int x = 0;
+		int y = 0;
+		
+		
 		MouseEvent e;
 		if (eventMouseMoved != null) {
 			e = eventMouseMoved;
@@ -1006,8 +1010,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int realY = 0; // GL y coord pos
 		wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
 		vcoord = new double[4];
-		int x = e.getX();
-		int y = e.getY();
+		
+		if (e != null) {
+			 x = e.getX();
+			 y = e.getY();
+		} 
+		
 
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
