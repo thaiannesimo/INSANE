@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.OrthographicsXY;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 
 /**
@@ -48,6 +49,7 @@ public class SetPlanXYCommandJOGL implements Command {
 	public SetPlanXYCommandJOGL(InternalInterface parent) {
 		this.parent = parent;
 		this.projection = new Axonometric(0, 0);
+		//this.projection = new OrthographicsXY(0.0);
 	}
 	
 	/**
@@ -55,6 +57,7 @@ public class SetPlanXYCommandJOGL implements Command {
 	 */
 	public SetPlanXYCommandJOGL() {
 		this.projection = new Axonometric(0, 0);
+		//this.projection = new OrthographicsXY(0.0);
 	}
 	
 	/**
@@ -63,6 +66,8 @@ public class SetPlanXYCommandJOGL implements Command {
 	public void execute() {
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(projection);
+		((IViewJOGL) parent.getView()).getControllerJOGL().computeBarycenter();
+		//((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(((IViewJOGL) parent.getView()).getControllerJOGL().getBarycenter());
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

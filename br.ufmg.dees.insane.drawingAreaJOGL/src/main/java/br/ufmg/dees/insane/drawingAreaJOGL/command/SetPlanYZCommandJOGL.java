@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 
@@ -43,6 +44,7 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Tra
 public class SetPlanYZCommandJOGL implements Command {
 	
 	private InternalInterface parent;
+	private Projection projection;
 	
 	/**
 	 * The constructor.
@@ -50,12 +52,14 @@ public class SetPlanYZCommandJOGL implements Command {
 	 */
 	public SetPlanYZCommandJOGL(JInternalFrame parent) {
 		this.parent = (InternalInterface) parent;
+		this.projection = new Axonometric(0, 0);
 	}
 
 	/**
 	 * The default constructor.
 	 */
 	public SetPlanYZCommandJOGL() {
+		this.projection = new Axonometric(0, 0);
 	}
 	
 	/**
@@ -63,9 +67,10 @@ public class SetPlanYZCommandJOGL implements Command {
 	 */
 	public void execute() {
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(projection);
 		
 		ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
+		controller.computeBarycenter();
 		
 		double t1 = controller.getBarycenter().getCoords().getX();
 		double t2 = controller.getBarycenter().getCoords().getY();

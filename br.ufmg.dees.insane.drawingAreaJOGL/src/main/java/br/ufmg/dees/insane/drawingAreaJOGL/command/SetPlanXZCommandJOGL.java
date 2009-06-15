@@ -67,6 +67,7 @@ public class SetPlanXZCommandJOGL implements Command {
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
 		
 		ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
+		controller.computeBarycenter();
 		
 		double t1 = controller.getBarycenter().getCoords().getX();
 		double t2 = controller.getBarycenter().getCoords().getY();
