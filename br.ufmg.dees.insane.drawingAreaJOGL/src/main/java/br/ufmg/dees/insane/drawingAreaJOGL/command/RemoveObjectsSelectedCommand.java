@@ -76,18 +76,28 @@ public class RemoveObjectsSelectedCommand implements Command {
 		eList = controller.getSelectedEdgesList();
 		vList = controller.getSelectedVerticesList();
 		
-		EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-		EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-		EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+		while (fList.size() != 0) {
+			for (int i = 0; i < fList.size(); i++) {
+				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+				opKF.removeFace(dataStructure.getPlanarSubdivision(), fList.get(i).getId());
+				fList.remove(fList.get(i));
+			}
+		}
 		
-		for (int f = 0; f < fList.size(); f++) {
-			opKF.removeFace(dataStructure.getPlanarSubdivision(), fList.get(f).getId());
+		while (eList.size() != 0) {
+			for (int i = 0; i < eList.size(); i++) {
+				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+				opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(i).getId());
+				eList.remove(eList.get(i));
+			}
 		}
-		for (int e = 0; e < eList.size(); e++) {
-			opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(e).getId());
-		}
-		for (int v = 0; v < vList.size(); v++) {
-			opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(v).getId());
+		
+		while (vList.size() != 0) {
+			for (int i = 0; i < vList.size(); i++) {
+				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+				opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(i).getId());
+				vList.remove(vList.get(i));
+			}
 		}
 		
 		controller.setDataStructure(dataStructure);

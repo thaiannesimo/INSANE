@@ -43,7 +43,6 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
-import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -115,11 +114,11 @@ public class FacesComposer implements Composable {
 					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 					facesList.add(fD);
 					
-					Vertex v1 = vList.get(0);
-					Vertex v2 = vList.get(1);
-					Vertex v3 = vList.get(vList.size() - 1);
-					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-					fD.setNormal(normal);
+//					Vertex v1 = vList.get(0);
+//					Vertex v2 = vList.get(1);
+//					Vertex v3 = vList.get(vList.size() - 1);
+//					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+//					fD.setNormal(normal);
 					
 				} // end of "if Invisible"
 			} // end of "for i"
