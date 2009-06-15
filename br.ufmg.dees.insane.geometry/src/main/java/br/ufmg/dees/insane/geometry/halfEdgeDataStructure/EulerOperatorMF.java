@@ -68,7 +68,7 @@ public class EulerOperatorMF {
 			int num = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.face = new Face((num + 1) + "", loop);
 			this.loop.setFace(face);
-			//this.face.getLoopList().get(0).setId(this.face.getLoopList().size() + "");
+			
 			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);	
@@ -76,8 +76,7 @@ public class EulerOperatorMF {
 			message = "This face already exists!";	
 		}
 		
-		System.out.println("heList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
-		System.out.println("edgesList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
+		
 		
 		
 	}

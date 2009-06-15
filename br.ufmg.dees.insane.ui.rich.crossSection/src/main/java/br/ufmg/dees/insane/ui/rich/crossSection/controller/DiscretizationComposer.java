@@ -35,6 +35,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -59,6 +60,7 @@ public class DiscretizationComposer implements Composable {
 
 	private ArrayList<FaceDraw> faceList;
 	private ArrayList<LineDraw> lineList;
+	private ArrayList<PointDraw> pList;
 	private DiscretizationVisualizable discretizationVisualizable;
 	private DiscreteCrossSectionModel discreteCrossSection;
 	private DrawingAreaJOGL da;
@@ -82,9 +84,9 @@ public class DiscretizationComposer implements Composable {
 		HalfEdgeDataStructure dataStructure = discreteCrossSection.getDiscreteDataStructure();
 		faceList = new ArrayList<FaceDraw>();
 		
-		for (int i = 1; i <= dataStructure.getFacesList().size(); i++) {
-			LinkedList<Vertex> verticesList = dataStructure.getVerticesFace(dataStructure.getFace("" + i));
-			FaceDraw fD = new FaceDraw(verticesList, view, dataStructure.getFace("" + i));
+		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+			LinkedList<Vertex> verticesList = dataStructure.getVerticesFace(dataStructure.getFacesList().get(i));
+			FaceDraw fD = new FaceDraw(verticesList, view, dataStructure.getFacesList().get(i));
 			faceList.add(fD);
 			Vertex v1 = verticesList.get(0);
 			Vertex v2 = verticesList.get(1);
@@ -95,10 +97,18 @@ public class DiscretizationComposer implements Composable {
 		
 		lineList = new ArrayList<LineDraw>();
 		
-		for (int j = 1; j <= dataStructure.getEdgesList().size(); j++) {
-			LineDraw lD = new LineDraw(dataStructure.getEdge("" + j).getVStart().getCoords(), dataStructure.getEdge("" + j).getVEnd().getCoords());
+		for (int j = 0; j < dataStructure.getEdgesList().size(); j++) {
+			LineDraw lD = new LineDraw(dataStructure.getEdgesList().get(j).getVStart().getCoords(), dataStructure.getEdgesList().get(j).getVEnd().getCoords());
 			lineList.add(lD);
 		}
+		
+		pList = new ArrayList<PointDraw>();
+		
+		for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
+			PointDraw pD = new PointDraw(dataStructure.getVerticesList().get(j).getCoords(), view, dataStructure.getVerticesList().get(j) );
+			pList.add(pD);
+		}
+		
 	}
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d p3d) {
@@ -137,11 +147,11 @@ public class DiscretizationComposer implements Composable {
 				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
 				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
 								
-				if (fD.contains(p)) {
-					gl.glColor3f(0.0f, 0.0f, 0.0f);
-					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));	
-				}
+//				if (fD.contains(p)) {
+//					gl.glColor3f(0.0f, 0.0f, 0.0f);
+//					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
+//					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));	
+//				}
 		}
 		gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		
@@ -149,6 +159,17 @@ public class DiscretizationComposer implements Composable {
 			LineDraw lD = lineList.get(i);
 			lD.setColor(discretizationVisualizable.getColorLine());
 			lD.draw(gl);
+		}
+		
+		LinkedList<Vertex> vl = discreteCrossSection.getDiscreteDataStructure().getVerticesList();
+		for (int i = 0; i < vl.size(); i++) {
+			PointDraw lD = pList.get(i);
+			lD.setColor(discretizationVisualizable.getColorLine());
+			lD.draw(gl);
+			gl.glColor3f(1.0f, 0.0f, 0.0f);
+			gl.glRasterPos3d(((Vertex) lD.getRepresents()).getCoords().getX(), ((Vertex) lD.getRepresents()).getCoords().getY(), ((Vertex) lD.getRepresents()).getCoords().getZ());
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + vl.get(i).getId());	
+
 		}
 		
 	}

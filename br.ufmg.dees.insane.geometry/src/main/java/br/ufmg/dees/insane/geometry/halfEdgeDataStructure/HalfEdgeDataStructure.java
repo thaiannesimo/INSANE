@@ -833,8 +833,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		v3 = vertexList.get(2);
 
 		deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
-		System.out.println("vertexList size: " + vertexList.size());
-		
+	
 		int size;
 //		if (curve == 1) {
 //			size = vertexList.size() - 2;
@@ -845,7 +844,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		for (int i = 0; i < size; i++) {
 			vI = vertexList.get(i);
 			vF = vertexList.get(i + 1);
-			System.out.println("edgeSortedList.size()" + edgeSortedList.size());
+	
 			for (int j = 0; j < edgeSortedList.size(); j++) {
 				edge = edgeSortedList.get(j);
 				heL = edge.getLeftHalfEdge();
@@ -938,8 +937,7 @@ public class HalfEdgeDataStructure implements Serializable {
 
 		deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
 		
-		System.out.println("vertexList size: " + vertexList.size());
-		System.out.println("deter: " + deter);
+		
 		int size;
 		
 		if (Math.abs(deter) < 0.000000001) {
@@ -952,7 +950,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		for (int i = 0; i < size; i++) {
 			vI = vertexList.get(i);
 			vF = vertexList.get(i + 1);
-			System.out.println("edgeSortedList.size()" + edgeSortedList.size());
+			
 			for (int j = 0; j < edgeSortedList.size(); j++) {
 				edge = edgeSortedList.get(j);
 				heL = edge.getLeftHalfEdge();

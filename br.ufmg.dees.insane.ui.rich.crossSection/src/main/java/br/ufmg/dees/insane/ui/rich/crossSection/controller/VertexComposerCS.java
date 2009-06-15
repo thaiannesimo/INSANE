@@ -82,6 +82,8 @@ public class VertexComposerCS implements Composable {
 		vertexVisualizable.setSelectable(true);
 	}
 	
+		
+	
 	// ****************************************************************************
 	
 	/** {@inheritDoc} */
