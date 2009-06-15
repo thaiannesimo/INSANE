@@ -116,7 +116,7 @@ public class VertexComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return VertexComposer.VERTEX_COMPOSER;
+		return VERTEX_COMPOSER;
 	}
 
 	// ****************************************************************************

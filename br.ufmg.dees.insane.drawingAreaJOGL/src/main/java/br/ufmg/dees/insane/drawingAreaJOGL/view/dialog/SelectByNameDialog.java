@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * A dialog to copy an object.
+ * A dialog to select objects by their names.
  * @author Vilela, Carlos Henrique Belem
  * @since 19 fev 2009
  */
@@ -177,13 +177,11 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		objects.addAll(dataStructure.getVerticesList());
 		objects.addAll(dataStructure.getEdgesList());
 		objects.addAll(dataStructure.getFacesList());
-		labelListObjects = new String[totalObj];
 		
 		selected.addAll(controller.getSelectedVerticesList());
 		selected.addAll(controller.getSelectedEdgesList());
 		selected.addAll(controller.getSelectedFacesList());
 		totalSel = selected.size();
-		labelListSelected = new String[totalSel];
 		
 		for (int i = 0; i < selected.size(); i++) {
 			objects.remove(selected.get(i));
@@ -204,7 +202,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					labelListObjects[i] = "Vertex " + ((Vertex) objects.get(i)).getId();
 				} else if (objects.get(i) instanceof Edge) {
 					labelListObjects[i] = "Edge " + ((Edge) objects.get(i)).getId();
-				} else if (objects.get(i) instanceof Edge) {
+				} else if (objects.get(i) instanceof Face) {
 					labelListObjects[i] = "Face " + ((Face) objects.get(i)).getId();
 				}
 			}	
@@ -262,7 +260,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					labelListSelected[i] = "Vertex " + ((Vertex) selected.get(i)).getId();
 				} else if (selected.get(i) instanceof Edge) {
 					labelListSelected[i] = "Edge " + ((Edge) selected.get(i)).getId();
-				} else if (selected.get(i) instanceof Edge) {
+				} else if (selected.get(i) instanceof Face) {
 					labelListSelected[i] = "Face " + ((Face) selected.get(i)).getId();
 				}
 			}	
@@ -655,7 +653,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					labelListObjects[i] = "Vertex " + ((Vertex) objects.get(i)).getId();
 				} else if (objects.get(i) instanceof Edge) {
 					labelListObjects[i] = "Edge " + ((Edge) objects.get(i)).getId();
-				} else if (objects.get(i) instanceof Edge) {
+				} else if (objects.get(i) instanceof Face) {
 					labelListObjects[i] = "Face " + ((Face) objects.get(i)).getId();
 				}
 			}	
@@ -680,7 +678,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					labelListSelected[i] = "Vertex " + ((Vertex) selected.get(i)).getId();
 				} else if (selected.get(i) instanceof Edge) {
 					labelListSelected[i] = "Edge " + ((Edge) selected.get(i)).getId();
-				} else if (selected.get(i) instanceof Edge) {
+				} else if (selected.get(i) instanceof Face) {
 					labelListSelected[i] = "Face " + ((Face) selected.get(i)).getId();
 				}
 			}	

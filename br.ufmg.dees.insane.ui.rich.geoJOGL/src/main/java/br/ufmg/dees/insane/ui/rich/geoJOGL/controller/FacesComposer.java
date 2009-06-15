@@ -158,7 +158,7 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return FacesComposer.FACES_COMPOSER;
+		return FACES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */

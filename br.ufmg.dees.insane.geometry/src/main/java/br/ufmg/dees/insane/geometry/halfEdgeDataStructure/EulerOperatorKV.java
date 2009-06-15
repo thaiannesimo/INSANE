@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
-import java.util.LinkedList;
+import br.ufmg.dees.insane.util.geometry.Circle;
 
 
 /**
@@ -37,10 +37,7 @@ public class EulerOperatorKV {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Vertex vertex;
-	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
-	private LinkedList<Face> facesList = new LinkedList<Face>();
 	private Edge edge;
-	private Face face;
 	
 	/**
 	 * This class constructor.
@@ -65,18 +62,20 @@ public class EulerOperatorKV {
 				}
 			}
 			
-			edgesList = dataStructure.getEdges(vertex);
-			for (int i = 0; i < edgesList.size(); i++) {
+			for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+				
 				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-				edge = edgesList.get(i);
-				opKE.removeEdge(planarSubdivision, edge.getId());
-			}
-			
-			facesList = dataStructure.getFacesWithTheVertex(vertex.getId());
-			for (int i = 0; i < facesList.size(); i++) {
-				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-				face = facesList.get(i);
-				opKF.removeFace(planarSubdivision, face.getId());
+				edge = dataStructure.getEdgesList().get(i);
+				
+				if (edge.getShapeCurve() instanceof Circle) {
+					if (edge.getVStart().getId() == vertex.getId()) {
+						opKE.removeEdge(planarSubdivision, edge.getId());
+					}
+				} else {
+					if (edge.getVStart().getId() == vertex.getId() || edge.getVEnd().getId() == vertex.getId()) {
+						opKE.removeEdge(planarSubdivision, edge.getId());
+					}
+				}
 			}
 		}
 	}

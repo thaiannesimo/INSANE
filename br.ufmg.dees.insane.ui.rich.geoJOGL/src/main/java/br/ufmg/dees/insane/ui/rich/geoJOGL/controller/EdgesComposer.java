@@ -172,7 +172,7 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return EdgesComposer.EDGES_COMPOSER;
+		return EDGES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */

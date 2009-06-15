@@ -326,7 +326,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
 						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-						opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
+						opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), edge.getId());
 					}
 				}
 				
@@ -334,7 +334,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
+						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), vertex.getId());
 					}
 				}
 				

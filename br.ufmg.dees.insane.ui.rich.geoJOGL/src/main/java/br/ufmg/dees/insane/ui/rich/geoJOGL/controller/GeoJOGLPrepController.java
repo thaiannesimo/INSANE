@@ -70,7 +70,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	private GLAutoDrawable drawable;
 	private NumberFormat numberFormat;
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-	private ArrayList<Composable> composers = this.getComposers();
     private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
     private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
     private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
@@ -523,6 +522,8 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		}
 	}
 	
+	// ****************************************************************************
+	
 	/** {@inheritDoc} */
 	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
@@ -530,48 +531,11 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	}
 	
 	/** {@inheritDoc} */
-	public void select(IPoint3d p) {
-		Iterator<Composable> it = this.composers.iterator();
-		while (it.hasNext()) {
-			it.next().select(new Point((int) Math.abs(p.getX()), (int) Math.abs(p.getY())));
-		}
-	}
-	
-	/** {@inheritDoc} */
-	public void select(Point2D p) {
-		Iterator<Composable> it = this.composers.iterator();
-		while (it.hasNext()) {
-			it.next().select((Point) p);
-		}
-	}
-	
-	// ****************************************************************************
-	
-	/** {@inheritDoc} */
-	public void select(Point p) {
-		Iterator<Composable> it = this.composers.iterator();
-		while (it.hasNext()) {
-			it.next().select(p);
-		}
-	}
-	
-	// ****************************************************************************
-	
-	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
-		Iterator<Composable> it = this.composers.iterator();
+		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			it.next().selectAll();
-		}
-	}
-	
-	// ****************************************************************************
-	
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-		Iterator<Composable> it = this.composers.iterator();
-		while (it.hasNext()) {
-			it.next().deSelectAll();
 		}
 	}
 
