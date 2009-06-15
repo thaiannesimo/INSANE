@@ -87,7 +87,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		while (eList.size() != 0) {
 			for (int i = 0; i < eList.size(); i++) {
 				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-				opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(i).getId());
+				opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), eList.get(i).getId());
 				eList.remove(eList.get(i));
 			}
 		}
@@ -95,7 +95,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		while (vList.size() != 0) {
 			for (int i = 0; i < vList.size(); i++) {
 				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(i).getId());
+				opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), vList.get(i).getId());
 				vList.remove(vList.get(i));
 			}
 		}
