@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.geometry.Curve;
 
@@ -45,6 +46,21 @@ public class Edge implements Serializable {
 	private Vertex vStart;
 	private Vertex vEnd;
 	private Curve shapeCurve = null;
+	private HashMap<String, Object> values;
+
+	/**
+	 * @return the values
+	 */
+	public HashMap<String, Object> getValues() {
+		return values;
+	}
+
+	/**
+	 * @param values the values to set
+	 */
+	public void setValues(HashMap<String, Object> values) {
+		this.values = values;
+	}
 
 	/**
 	 * The constructor default.
@@ -76,6 +92,20 @@ public class Edge implements Serializable {
 		this.leftHalfEdge = new HalfEdge(v2, this);
 	}
 
+	/**
+	 * The constructor of this class.
+	 * @param v1 The first vertex.
+	 * @param v2 The second vertex.
+	 * @param iD The vertex id.
+	 */
+	public Edge(String iD, Vertex v1, Vertex v2) {
+		this.vStart = v1;
+		this.vEnd = v2;
+		this.rightHalfEdge = new HalfEdge(v1, this);
+		this.leftHalfEdge = new HalfEdge(v2, this);
+		this.id = iD;
+	}
+	
 	/**
 	 * @return Returns the leftHalfEdge.
 	 */

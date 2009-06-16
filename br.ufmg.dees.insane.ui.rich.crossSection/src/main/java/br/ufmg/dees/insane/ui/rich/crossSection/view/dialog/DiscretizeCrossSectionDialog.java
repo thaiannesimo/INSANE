@@ -210,6 +210,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				double dy = deltaY / divY;
 
 				double dz = 1.0;
+
 				
 				for (int g = 0; g < crossSection.getDataStructure().getFacesList().size(); g++) {
 				Face f = crossSection.getDataStructure().getFacesList().get(g);
@@ -234,16 +235,42 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 					//adds the gp at the gp's list
 					gPs.add(gp);
 				}
-					double z = crossSection.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ();
+				
+				double z = crossSection.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ();
 				
 				LinkedList<Vertex> vList = new LinkedList<Vertex>();
-				int auxID = 1;
+				int auxIDVertex = 1;
 				for (int i = 0; i <= divX; i++) {
 					for (int j = 0; j <= divY; j++) {
-						vList.add(new Vertex("" + (auxID), new IPoint3d(minX + dx * i, minY + dy * j, z)));
-						auxID++;
+						vList.add(new Vertex("" + (auxIDVertex), new IPoint3d(minX + dx * i, minY + dy * j, z)));
+						auxIDVertex++;
 					}
 				}
+				
+				LinkedList<Edge> eList = new LinkedList<Edge>();
+				int auxIDEdge = 1;
+				for (int i = 0; i <= divX; i++) {
+					
+					eList.add(new Edge("" + (auxIDEdge), vList.get(divY * i) , vList.get((1) + divY * i)));
+					System.out.println("Edge: " + auxIDEdge + "vi: " + vList.get(divY * i).getId() + "vf: " + vList.get((1) + divY * i).getId());
+					
+					for (int j = 1; j < divY; j++) {
+						
+						eList.add(new Edge("" + (auxIDEdge), vList.get(j + divY * i) , vList.get((j + 1) + divY * i)));
+						System.out.println("Edge: " + auxIDEdge + "vi: " + vList.get(j + divY * i).getId() + "vf: " + vList.get((j + 1) + divY * i).getId());
+						auxIDEdge++;
+						
+					}
+				}
+				
+				for (int j = 0; j <= divY; j++) {
+					for (int i = 0; i < divX; i++) {
+						eList.add(new Edge("" + (auxIDEdge), vList.get(i + divX * j) , vList.get((i + 1) + divX * j)));
+						auxIDEdge++;
+					}
+				}
+				
+				
 				LinkedList<Face> fList = new LinkedList<Face>();
 				int aux = 0;
 				int aux2 = 0;
@@ -272,49 +299,67 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 						
 						if (control) {
 							LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
-							if (j == (divY - 1)) {
-								int aux3 = aux++;
-								Edge e1 = new Edge(vList.get(aux3), vList.get(aux3 + divY + 1));
-								Edge e2 = new Edge(vList.get(aux3 + divY + 1), vList.get(aux3 + divY + 2));
-								Edge e3 = new Edge(vList.get(aux3 + divY + 2), vList.get(aux3 + 1));
-								Edge e4 = new Edge(vList.get(aux3 + 1), vList.get(aux3));
+											
+								Edge e1 = eList.get(((divX + 1) * divY + i + divX * i));
+								Edge e2 = eList.get(j + divY * (i + 1));
+								Edge e3 = eList.get(((divX + 1) * divY + i + divX * i) + divX);
+								Edge e4 = eList.get(j + divY * i);
 								
-//								System.out.println("" + (aux2 + 1));
-//								System.out.println("Edge 1: vS: " + e1.getVStart().getId() + " vE: " + e1.getVEnd().getId());
-//								System.out.println("Edge 2: vS: " + e2.getVStart().getId() + " vE: " + e2.getVEnd().getId());
-//								System.out.println("Edge 3: vS: " + e3.getVStart().getId() + " vE: " + e3.getVEnd().getId());
-//								System.out.println("Edge 4: vS: " + e4.getVStart().getId() + " vE: " + e4.getVEnd().getId());						
+								System.out.println("Edge 1: v: " + e1.getRightHalfEdge().getVertex().getId());
+								System.out.println("Edge 2: v: " + e2.getRightHalfEdge().getVertex().getId());
+								System.out.println("Edge 3: v: " + e3.getLeftHalfEdge().getVertex().getId());
+								System.out.println("Edge 4: v: " + e4.getLeftHalfEdge().getVertex().getId());						
 
 								halfEdgeList.add(e1.getRightHalfEdge());
 								halfEdgeList.add(e2.getRightHalfEdge());
-								halfEdgeList.add(e3.getRightHalfEdge());
-								halfEdgeList.add(e4.getRightHalfEdge());
-							} else {
-								Edge e1 = new Edge(vList.get(aux), vList.get(aux + divY + 1));
-								Edge e2 = new Edge(vList.get(aux + divY + 1), vList.get(aux + divY + 2));
-								Edge e3 = new Edge(vList.get(aux + divY + 2), vList.get(aux + 1));
-								Edge e4 = new Edge(vList.get(aux + 1), vList.get(aux));
+								halfEdgeList.add(e3.getLeftHalfEdge());
+								halfEdgeList.add(e4.getLeftHalfEdge());
 								
-//								System.out.println("" + (aux2 + 1));
-//								System.out.println("Edge 1: vS: " + e1.getVStart().getId() + " vE: " + e1.getVEnd().getId());
-//								System.out.println("Edge 2: vS: " + e2.getVStart().getId() + " vE: " + e2.getVEnd().getId());
-//								System.out.println("Edge 3: vS: " + e3.getVStart().getId() + " vE: " + e3.getVEnd().getId());
-//								System.out.println("Edge 4: vS: " + e4.getVStart().getId() + " vE: " + e4.getVEnd().getId());						
-
-													
-								halfEdgeList.add(e1.getRightHalfEdge());
-								halfEdgeList.add(e2.getRightHalfEdge());
-								halfEdgeList.add(e3.getRightHalfEdge());
-								halfEdgeList.add(e4.getRightHalfEdge());
-							}
+								GeneralPath gp = new GeneralPath();
+								gp.moveTo(e1.getRightHalfEdge().getVertex().getCoords().getX(), e1.getRightHalfEdge().getVertex().getCoords().getY());
+								gp.lineTo(e2.getRightHalfEdge().getVertex().getCoords().getX(), e2.getRightHalfEdge().getVertex().getCoords().getY());
+								gp.lineTo(e3.getLeftHalfEdge().getVertex().getCoords().getX(), e3.getLeftHalfEdge().getVertex().getCoords().getY());
+								gp.lineTo(e4.getLeftHalfEdge().getVertex().getCoords().getX(), e4.getLeftHalfEdge().getVertex().getCoords().getY());
+								gp.closePath();
+								
+								if (!gp.contains(p.getX(), p.getY())) {
+									 e1 = eList.get(((divX + 1) * divY + i + divX * i) + 1);
+									 e2 = eList.get(j + divY * (i + 1) + 1);
+									 e3 = eList.get(((divX + 1) * divY + i + divX * i) + divX + 1);
+									 e4 = eList.get(j + divY * i + 1);
+																	 
+									 	System.out.println("!!!!!!");
+										System.out.println("Edge 1: v: " + e1.getRightHalfEdge().getVertex().getId());
+										System.out.println("Edge 2: v: " + e2.getRightHalfEdge().getVertex().getId());
+										System.out.println("Edge 3: v: " + e3.getLeftHalfEdge().getVertex().getId());
+										System.out.println("Edge 4: v: " + e4.getLeftHalfEdge().getVertex().getId());						
 										
+									e1.getValues().put("isIn", true);
+									e2.getValues().put("isIn", true);
+									e3.getValues().put("isIn", true);
+									e4.getValues().put("isIn", true);
+									
+									e1.getRightHalfEdge().getVertex().getValues().put("isIn", true);
+									e2.getRightHalfEdge().getVertex().getValues().put("isIn", true);
+									e3.getLeftHalfEdge().getVertex().getValues().put("isIn", true);
+									e4.getLeftHalfEdge().getVertex().getValues().put("isIn", true);
+									
+									halfEdgeList.add(e1.getRightHalfEdge());
+									halfEdgeList.add(e2.getRightHalfEdge());
+									halfEdgeList.add(e3.getLeftHalfEdge());
+									halfEdgeList.add(e4.getLeftHalfEdge());
+								}
+								
+								
+																								
 						Loop loop = new Loop();
 						loop.setHalfEdgeList(halfEdgeList);
 						Face face = new Face("" + (aux2 + 1), loop);
+						
 						fList.add(face);
 										
-							materialPointList.add(matPointP);
-							matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+						materialPointList.add(matPointP);
+						matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
 							
 						aux2++;
 						}
@@ -323,16 +368,168 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 					}
 				}				
 				
-				dataStructure.setFacesList(fList);
 				
 				for (int i = 0; i < fList.size(); i++) {
-					dataStructure.getFacesList().get(dataStructure.getFacesList().size() - 1).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+					fList.get(i).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
 				}
 				
-				//dS.setVerticesList(eList);
-				//dS.setEdgesList(edgesList);
+				dataStructure.getFacesList().addAll(fList);
+				
+				LinkedList<Edge> edgesList = new LinkedList<Edge>();
+				
+				for (int i = 0; i < eList.size(); i++) {
+					if (eList.get(i).getValues().get("isIn") != null) {
+						edgesList.add(eList.get(i));
+					}
+				}
+				
+				LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+				
+				for (int i = 0; i < eList.size(); i++) {
+					if (vList.get(i).getValues().get("isIn") != null) {
+						verticesList.add(vList.get(i));
+					}
+				}
+				
+				
+				dataStructure.setVerticesList(verticesList);
+				dataStructure.setEdgesList(edgesList);
 				
 				}
+				
+				
+// 1a mudança
+//				for (int g = 0; g < crossSection.getDataStructure().getFacesList().size(); g++) {
+//				Face f = crossSection.getDataStructure().getFacesList().get(g);
+//				
+//				HashMap<Integer, ArrayList<IPoint3d>> map = crossSection.getPointsFromLoop(f);
+//				
+//				ArrayList<GeneralPath> gPs = new ArrayList<GeneralPath>();
+//				
+//				//a general path for each loop
+//			
+//				for (int m = 0; m < f.getLoopList().size(); m++) {
+//					GeneralPath gp = new GeneralPath();
+//					gp.moveTo(map.get(m).get(0).getX(), map.get(m).get(0).getY());
+//					
+//					for (int p = 1; p < map.get(m).size(); p++) {
+//						IPoint3d auxp = map.get(m).get(p);
+//						gp.lineTo(auxp.getX(), auxp.getY());
+//					}
+//					
+//					gp.closePath();
+//					
+//					//adds the gp at the gp's list
+//					gPs.add(gp);
+//				}
+//				
+//				double z = crossSection.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ();
+//				
+//				LinkedList<Vertex> vList = new LinkedList<Vertex>();
+//				int auxID = 1;
+//				for (int i = 0; i <= divX; i++) {
+//					for (int j = 0; j <= divY; j++) {
+//						vList.add(new Vertex("" + (auxID), new IPoint3d(minX + dx * i, minY + dy * j, z)));
+//						auxID++;
+//					}
+//				}
+//				
+//				LinkedList<Face> fList = new LinkedList<Face>();
+//				int aux = 0;
+//				int aux2 = 0;
+//				for (int i = 0; i < divX; i++) {
+//					for (int j = 0; j < divY; j++) {
+//						MaterialPoint matPointP = new MaterialPoint();
+//						IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, z);
+//						matPointP.setPoint(p);
+//						matPointP.setVolume(dx, dy, dz);
+//						
+//						//if control is false, p is not part of the face;
+//						boolean control = false;
+//						if (gPs.get(0).contains(p.getX(), p.getY())) {
+//							control = true;
+//							
+//							//checks if p is at one of the holes
+//							if (gPs.size() > 1) {
+//								for (int k = 1; k < gPs.size(); k++) {
+//									if (gPs.get(k).contains(p.getX(), p.getY())) {
+//										control = false;										
+//									}									
+//								}	
+//							}
+//							
+//						}
+//						
+//						if (control) {
+//							LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
+//							if (j == (divY - 1)) {
+//								int aux3 = aux++;
+//								Edge e1 = new Edge(vList.get(aux3), vList.get(aux3 + divY + 1));
+//								Edge e2 = new Edge(vList.get(aux3 + divY + 1), vList.get(aux3 + divY + 2));
+//								Edge e3 = new Edge(vList.get(aux3 + divY + 2), vList.get(aux3 + 1));
+//								Edge e4 = new Edge(vList.get(aux3 + 1), vList.get(aux3));
+//								
+//								System.out.println("aux3: " + aux3);
+//								System.out.println("" + (aux2 + 1));
+//								System.out.println("(divY - 1)");
+//								System.out.println("Edge 1: vS: " + e1.getVStart().getId() + " vE: " + e1.getVEnd().getId());
+//								System.out.println("Edge 2: vS: " + e2.getVStart().getId() + " vE: " + e2.getVEnd().getId());
+//								System.out.println("Edge 3: vS: " + e3.getVStart().getId() + " vE: " + e3.getVEnd().getId());
+//								System.out.println("Edge 4: vS: " + e4.getVStart().getId() + " vE: " + e4.getVEnd().getId());						
+//
+//								halfEdgeList.add(e1.getRightHalfEdge());
+//								halfEdgeList.add(e2.getRightHalfEdge());
+//								halfEdgeList.add(e3.getRightHalfEdge());
+//								halfEdgeList.add(e4.getRightHalfEdge());
+//							} else {
+//								Edge e1 = new Edge(vList.get(aux), vList.get(aux + divY + 1));
+//								Edge e2 = new Edge(vList.get(aux + divY + 1), vList.get(aux + divY + 2));
+//								Edge e3 = new Edge(vList.get(aux + divY + 2), vList.get(aux + 1));
+//								Edge e4 = new Edge(vList.get(aux + 1), vList.get(aux));
+//								
+//								System.out.println("aux: " + aux);
+//								System.out.println("" + (aux2 + 1));
+//								System.out.println("Edge 1: vS: " + e1.getVStart().getId() + " vE: " + e1.getVEnd().getId());
+//								System.out.println("Edge 2: vS: " + e2.getVStart().getId() + " vE: " + e2.getVEnd().getId());
+//								System.out.println("Edge 3: vS: " + e3.getVStart().getId() + " vE: " + e3.getVEnd().getId());
+//								System.out.println("Edge 4: vS: " + e4.getVStart().getId() + " vE: " + e4.getVEnd().getId());						
+//
+//													
+//								halfEdgeList.add(e1.getRightHalfEdge());
+//								halfEdgeList.add(e2.getRightHalfEdge());
+//								halfEdgeList.add(e3.getRightHalfEdge());
+//								halfEdgeList.add(e4.getRightHalfEdge());
+//							}
+//										
+//						Loop loop = new Loop();
+//						loop.setHalfEdgeList(halfEdgeList);
+//						Face face = new Face("" + (aux2 + 1), loop);
+//						fList.add(face);
+//										
+//						materialPointList.add(matPointP);
+//						matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+//							
+//						aux2++;
+//						}
+//						
+//						aux++;
+//					}
+//				}				
+//				
+//				
+//				for (int i = 0; i < fList.size(); i++) {
+//					fList.get(i).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+//				}
+//				
+//				dataStructure.getFacesList().addAll(fList);
+//											
+//				//dS.setVerticesList(eList);
+//				//dS.setEdgesList(edgesList);
+//				
+//				}
+
+				
+//antiga
 //				for (int g = 0; g < crossSection.getDataStructure().getFacesList().size(); g++) {
 //					
 //					Face f = crossSection.getDataStructure().getFacesList().get(g);
