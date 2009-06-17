@@ -619,7 +619,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 //					
 //					control = true;
 //				} else {
-					JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDReMsg4"), "Ooops...", 1);
 //				}
 				
 			}
@@ -643,19 +643,18 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	private void createByVertices() {
 		if (verticesList.size() > 2) {
 		
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFaceByVertices(verticesList);
-			
-			if (opMF.getMessage() == null) {
+			if (dataStructure.verifyFaceV(verticesList)) {
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFaceByVertices(verticesList);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
-				da.display();	
+				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 			
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 vertices to compose a face!", "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDReMsg5"), "Ooops...", 1);
 		}
 	}
 	
@@ -666,10 +665,9 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	 * @param edge the circular edge
 	 */
 	private void createCircle(Edge edge) {
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-		opMF.addCircularFace(edge);
-		
-		if (opMF.getMessage() == null) {
+		if (dataStructure.verifyFaceE(edge)) {
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addCircularFace(edge);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
@@ -689,18 +687,17 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 			heList = dataStructure.getHalfEdgesToFace(eList);
 			
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFace(heList);
-
-			if (opMF.getMessage() == null) {
+			if (dataStructure.verifyFaceHE(heList)) {
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFace(heList);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
-				da.display();	
+				da.display();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to create a face!", "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDReMsg4"), "Ooops...", 1);
 		}
 	}
 	

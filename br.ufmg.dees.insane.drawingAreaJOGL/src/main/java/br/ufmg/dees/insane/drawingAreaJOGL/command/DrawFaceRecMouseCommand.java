@@ -58,11 +58,9 @@ public class DrawFaceRecMouseCommand implements Command {
 	private Vertex						v2;
 	private int							clicks = 0;
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public DrawFaceRecMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -74,11 +72,8 @@ public class DrawFaceRecMouseCommand implements Command {
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFRMsg1"));
 	}
 
-// *************************************************************************************************************************************
-
 	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
+	 * The execute method.
 	 */
 	public void execute() {
 		clicks++;
@@ -92,11 +87,9 @@ public class DrawFaceRecMouseCommand implements Command {
 		controller.deSelectAll();
 	}
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, makes a new vertex with the points coordinates.
+	 * If it's not, it makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
@@ -127,27 +120,19 @@ public class DrawFaceRecMouseCommand implements Command {
 					}	
 				}
 			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
-				if (opMV.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
-				} else {
-					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-				}
+
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				da.display();
 			}
 		}
-		
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Decides what to do, depending on the number of clicks.
@@ -181,8 +166,6 @@ public class DrawFaceRecMouseCommand implements Command {
 		
 	}
 	
-// *************************************************************************************************************************************
-	
 	/**
 	 * Makes a rectangular face using the two selected vertices.
 	 */
@@ -204,12 +187,9 @@ public class DrawFaceRecMouseCommand implements Command {
 		vList.add(dataStructure.getVertex(p2));
 		
 		// creates the edges and the rectangular face
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-		opMF.addFaceByVertices(vList);
-		
-		dataStructure.getPlanarSubdivision();
-		
-		if (opMF.getMessage() == null) {
+		if (dataStructure.verifyFaceV(vList)) {
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addFaceByVertices(vList);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
@@ -219,21 +199,15 @@ public class DrawFaceRecMouseCommand implements Command {
 		
 		clicks = 0;
 	}
-	
-// *************************************************************************************************************************************
 
 	/** The undo method. */
 	public void undo() {
 		
 	}
 
-// *************************************************************************************************************************************
-
 	/** The redo method. */
 	public void redo() {
 		
 	}
-
-// *************************************************************************************************************************************
 	
 }

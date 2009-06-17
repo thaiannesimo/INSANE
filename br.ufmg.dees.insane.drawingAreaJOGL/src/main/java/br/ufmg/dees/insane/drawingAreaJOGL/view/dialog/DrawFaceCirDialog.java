@@ -661,14 +661,14 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 			heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
 			
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFace(heList);
-			
-			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
-			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
-			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
-			
-			if (opMF.getMessage() == null) {
+			if (dataStructure.verifyFaceHE(heList)) {
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFace(heList);
+				
+				dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
+				dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
+				dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
+				
 				controller.setDataStructure(dataStructure);
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);

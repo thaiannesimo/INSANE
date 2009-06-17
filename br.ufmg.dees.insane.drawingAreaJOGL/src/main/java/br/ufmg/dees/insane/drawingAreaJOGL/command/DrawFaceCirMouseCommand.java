@@ -64,11 +64,9 @@ public class DrawFaceCirMouseCommand implements Command {
 	private int							clicks = 0;
 	private LinkedList<IPoint3d> 		pList = new LinkedList<IPoint3d>();
 	
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public DrawFaceCirMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -80,11 +78,8 @@ public class DrawFaceCirMouseCommand implements Command {
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFCMsg1"));
 	}
 
-// *************************************************************************************************************************************
-
 	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
+	 * The execute method.
 	 */
 	public void execute() {
 		clicks++;
@@ -98,11 +93,9 @@ public class DrawFaceCirMouseCommand implements Command {
 		controller.deSelectAll();
 	}
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, makes a new vertex with the points coordinates.
+	 * If it's not, it makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
@@ -132,27 +125,19 @@ public class DrawFaceCirMouseCommand implements Command {
 					}	
 				}
 			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
-				if (opMV.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
-				} else {
-					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-				}
+
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				da.display();
 			}
 		}
-		
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Decides what to do, depending on the number of clicks.
@@ -189,8 +174,6 @@ public class DrawFaceCirMouseCommand implements Command {
 		}
 		
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Makes a circular face.
@@ -233,21 +216,15 @@ public class DrawFaceCirMouseCommand implements Command {
 		clicks = 0;
 		
 	}
-	
-// *************************************************************************************************************************************
 
 	/** The undo method. */
 	public void undo() {
 		
 	}
 
-// *************************************************************************************************************************************
-
 	/** The redo method. */
 	public void redo() {
 		
 	}
-
-// *************************************************************************************************************************************
 	
 }

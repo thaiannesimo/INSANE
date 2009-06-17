@@ -72,8 +72,12 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgClose", "Fechar"},
 		{"dlgNull", "nulo"},
 		{"dlgSelect", "Selec."},
+
+		{"dlgVertexExists", "Este vértice já existe!"},
+		{"dlgEdgeExists", "Esta aresta já existe!"},
+		{"dlgFaceExists", "Esta face já existe!"},
 		
-		//Lock Z dialog
+		// Lock Z Dialog
 		{"dlgLockZTitle", "Fixar Coordenada Z"},
 		{"dlgLockZPR", "Escolher Referência"},
 		{"dlgLockZUR", "Usar Referência"},
@@ -226,6 +230,8 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDReMsg1", "ATENÇÃO: Ao usar o método 'Criar por vértices', tenha"},
 		{"dlgDReMsg2", "a certeza de que os vértices são selecionados na"},
 		{"dlgDReMsg3", "ordem correta (horária ou anti-horária)."},
+		{"dlgDReMsg4", "Você deve selecionar um polígono fechado para criar uma face!"},
+		{"dlgDReMsg5", "Você deve selecionar ao menos 3 vértices para compor uma face!"},
 
 		// Draw Vertex Dialog
 		{"dlgDVTitle", "Des. Vértice"},

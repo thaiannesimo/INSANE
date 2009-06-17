@@ -368,9 +368,9 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			v.setCoords(coords);
 			newV = dataStructure.getVertex(coords);
 		} else {
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(coords);
-			if (opMV.getMessage() == null) {
+			if (dataStructure.verifyVertex(coords)) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(coords);
 				newV = opMV.getVertex();
 			} else {
 				newV = dataStructure.getVertex(coords);

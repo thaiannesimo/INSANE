@@ -37,7 +37,6 @@ public class EulerOperatorKFMH {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Face faceHole;
-	private String message;
 			
 	/**
 	 * This class constructor.
@@ -55,44 +54,34 @@ public class EulerOperatorKFMH {
 	 * @return the original face with the hole
 	 */
 	public Face makeHole(Face faceOriginal, Face faceHole) {
-		boolean control = true;
-		message = null;
-		
-		//control = false;
-		
-		if (control) {
-			Loop loopFaceHole = faceHole.getLoopList().get(0);
+		Loop loopFaceHole = faceHole.getLoopList().get(0);
 
-			// Getting the half edges at the clock wise orientation.
-			LinkedList<HalfEdge> halfEdgesToUse = new LinkedList<HalfEdge>();
-			LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>) loopFaceHole.getHalfEdgeList();
+		// Getting the half edges at the clock wise orientation.
+		LinkedList<HalfEdge> halfEdgesToUse = new LinkedList<HalfEdge>();
+		LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>) loopFaceHole.getHalfEdgeList();
 
-			for (int i = halfEdgesLoop.size() - 1; i >= 0; i--) {
-				HalfEdge he = halfEdgesLoop.get(i);
-				Edge edge = he.getEdge();
-				int pos = he.getId().length() - 1;
-				if (he.getId().charAt(pos) == 'L' && !halfEdgesToUse.contains(edge.getRightHalfEdge())) {
-					halfEdgesToUse.add(edge.getRightHalfEdge());
-				} else if (!halfEdgesToUse.contains(edge.getLeftHalfEdge())) {
-					halfEdgesToUse.add(edge.getLeftHalfEdge());
-				}
+		for (int i = halfEdgesLoop.size() - 1; i >= 0; i--) {
+			HalfEdge he = halfEdgesLoop.get(i);
+			Edge edge = he.getEdge();
+			int pos = he.getId().length() - 1;
+			if (he.getId().charAt(pos) == 'L' && !halfEdgesToUse.contains(edge.getRightHalfEdge())) {
+				halfEdgesToUse.add(edge.getRightHalfEdge());
+			} else if (!halfEdgesToUse.contains(edge.getLeftHalfEdge())) {
+				halfEdgesToUse.add(edge.getLeftHalfEdge());
 			}
-			
-			// Making the internal loop. 
-			//Loop intLoop = new Loop((faceOriginal.getLoopList().size() + 1) + "");
-			Loop intLoop = new Loop();
-			intLoop.setHalfEdgeList(halfEdgesToUse);
-			
-			// Adding the internal loop to the main face.
-			faceOriginal.getLoopList().add(intLoop);
-			EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-			opKF.removeFace(dataStructure.getPlanarSubdivision(), faceHole.getId());
-
-			return faceOriginal;
-		} else {
-			message = "The hole already exists!";
-			return null;
 		}
+		
+		// Making the internal loop. 
+		//Loop intLoop = new Loop((faceOriginal.getLoopList().size() + 1) + "");
+		Loop intLoop = new Loop();
+		intLoop.setHalfEdgeList(halfEdgesToUse);
+		
+		// Adding the internal loop to the main face.
+		faceOriginal.getLoopList().add(intLoop);
+		EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+		opKF.removeFace(dataStructure.getPlanarSubdivision(), faceHole.getId());
+
+		return faceOriginal;
 	}
 
 	/**
@@ -154,14 +143,6 @@ public class EulerOperatorKFMH {
 	 */
 	public HalfEdgeDataStructure getDataStructure() {
 		return dataStructure;
-	}
-
-	/**
-	 * Return the message.
-	 * @return the message
-	 */
-	public String getMessage() {
-		return message;
 	}
 	
 }

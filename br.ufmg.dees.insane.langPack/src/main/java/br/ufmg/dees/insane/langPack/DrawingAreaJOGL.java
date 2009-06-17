@@ -72,8 +72,12 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgClose", "Close"},
 		{"dlgNull", "null"},
 		{"dlgSelect", "Select"},
+
+		{"dlgVertexExists", "This vertex already exists!"},
+		{"dlgEdgeExists", "This edge already exists!"},
+		{"dlgFaceExists", "This face already exists!"},
 		
-		//Lock Z dialog
+		// Lock Z Dialog
 		{"dlgLockZTitle", "Lock Z Coordinate"},
 		{"dlgLockZPR", "Pick Reference"},
 		{"dlgLockZUR", "Use Picked Reference"},
@@ -226,6 +230,8 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDReMsg1", "ATTENTION: If you use the method 'Create by Vertices'"},
 		{"dlgDReMsg2", "be sure that the vertices are selected in the correct"},
 		{"dlgDReMsg3", "order (clockwise or counter-clockwise)."},
+		{"dlgDReMsg4", "You must select a closed polygon to create a face!"},
+		{"dlgDReMsg5", "You must select at least 3 vertices to compose a face!"},
 		
 		// Draw Vertex Dialog
 		{"dlgDVTitle", "Draw Vertex"},

@@ -36,7 +36,7 @@ public class EulerOperatorMV {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Vertex vertex;
-	private String message;
+//	private String message;
 	
 	/**
 	 * This class constructor.
@@ -51,25 +51,25 @@ public class EulerOperatorMV {
 	 * @param p the vertex coords
 	 */
 	public void addVertex(IPoint3d p) {
-		boolean control = true;
-		message = null;
+//		boolean control = true;
+//		message = null;
+//
+//		for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+//			IPoint3d auxC = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
+//			if ((auxC.getX() == p.getX()) && (auxC.getY() == p.getY()) && (auxC.getZ() == p.getZ())) {
+//				control = false;
+//			}
+//		}
 
-		for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-			IPoint3d auxC = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
-			if ((auxC.getX() == p.getX()) && (auxC.getY() == p.getY()) && (auxC.getZ() == p.getZ())) {
-				control = false;
-			}
-		}
-
-		if (control) {
+//		if (control) {
 			int num = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
 			this.vertex = new Vertex((num + 1) + "", p);
 			this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfVertices(max + 1);
-		} else {
-			message = "The vertex (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") already exists!";
-		}
+//		} else {
+//			message = "The vertex (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") already exists!";
+//		}
 
 	}
 
@@ -87,12 +87,12 @@ public class EulerOperatorMV {
 		this.vertex = vertex;
 	}
 
-	/**
-	 * @return the error message (if it exists)
-	 */
-	public String getMessage() {
-		return message;
-	}
+//	/**
+//	 * @return the error message (if it exists)
+//	 */
+//	public String getMessage() {
+//		return message;
+//	}
 
 }
 

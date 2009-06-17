@@ -79,8 +79,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	}
 
 	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
+	 * The execute method.
 	 */
 	public void execute() {
 		clicks++;
@@ -89,7 +88,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, makes a new vertex with the points coordinates.
+	 * If it's not, it makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
@@ -120,24 +119,18 @@ public class MakePolygonalHoleMouseCommand implements Command {
 					}	
 				}
 			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				
-				if (opMV.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
-				} else {
-					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-				}
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				da.display();
 			}
 		}
-		
 	}
 	
 	/**

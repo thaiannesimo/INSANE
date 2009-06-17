@@ -37,6 +37,7 @@ import java.util.Locale;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -1255,5 +1256,98 @@ public class HalfEdgeDataStructure implements Serializable {
 	return vList;
 	}
 	
-
+	/**
+	 * This method checks if the vertex already exist on the current data structure.
+	 * @param p the vertex's coordinates to verify
+	 * @return true if the vertex doesn't exist on the current data structure
+	 */
+	public boolean verifyVertex(IPoint3d p) {
+		boolean control = true;
+		
+		for (int i = 0; i < this.getPlanarSubdivision().getVertexList().size(); i++) {
+			IPoint3d auxC = this.getPlanarSubdivision().getVertexList().get(i).getCoords();
+			if ((auxC.getX() == p.getX()) && (auxC.getY() == p.getY()) && (auxC.getZ() == p.getZ())) {
+				control = false;
+			}
+		}
+			
+		return control;
+	}
+	
+	/**
+	 * This method checks if the edge already exist on the current data structure.
+	 * @param v1 the first vertex of the edge
+	 * @param v2 the second vertex of the edge
+	 * @return true if the edge doesn't exist on the current data structure
+	 */
+	public boolean verifyEdge(Vertex v1, Vertex v2) {
+		boolean control = true;
+		
+		for (int i = 0; i < this.getPlanarSubdivision().getEdgeList().size(); i++) {
+			Edge auxE = this.getPlanarSubdivision().getEdgeList().get(i);
+			if (auxE.getShapeCurve() == null) {
+				if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
+					control = false;
+				}
+			}
+		}
+			
+		return control;
+	}
+	
+	/**
+	 * This method checks if the edge already exist on the current data structure.
+	 * @param v1 the first vertex of the edge
+	 * @param v2 the second vertex of the edge
+	 * @param curve the edge's curve
+	 * @return true if the edge doesn't exist on the current data structure
+	 */
+	public boolean verifyEdge(Vertex v1, Vertex v2, Curve curve) {
+		boolean control = true;
+		
+		for (int i = 0; i < this.getPlanarSubdivision().getEdgeList().size(); i++) {
+			Edge auxE = this.getPlanarSubdivision().getEdgeList().get(i);
+			if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
+				if (auxE.getShapeCurve() == curve) {
+					control = false;					
+				}
+			}
+		}
+			
+		return control;
+	}
+	
+	/**
+	 * This method checks if the face already exist on the current data structure.
+	 * @param dataStructure the current data structure
+	 * @param heList the list of half-edges of the face
+	 * @return true (should be implemented)
+	 */
+	public boolean verifyFaceHE(LinkedList<HalfEdge> heList) {
+		boolean control = true;
+		return control;
+	}
+	
+	/**
+	 * This method checks if the face already exist on the current data structure.
+	 * @param dataStructure the current data structure
+	 * @param vList the list of vertices of the face
+	 * @return true (should be implemented)
+	 */
+	public boolean verifyFaceV(LinkedList<Vertex> vList) {
+		boolean control = true;
+		return control;
+	}
+	
+	/**
+	 * This method checks if the face already exist on the current data structure.
+	 * @param dataStructure the current data structure
+	 * @param edge the circular edge of the face
+	 * @return true (should be implemented)
+	 */
+	public boolean verifyFaceE(Edge edge) {
+		boolean control = true;
+		return control;
+	}
+	
 }

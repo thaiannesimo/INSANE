@@ -31,7 +31,6 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-
 /**
  * This class represents the Euler operator MF (Make Face).
  * @author Vilela, Carlos Henrique Belem
@@ -42,7 +41,7 @@ public class EulerOperatorMF {
 	private HalfEdgeDataStructure dataStructure;
 	private Face face;
 	private Loop loop;
-	private String message;
+//	private String message;
 			
 	/**
 	 * This class constructor.
@@ -58,13 +57,13 @@ public class EulerOperatorMF {
 	 * @param heList the list of half-edges of the loop
 	 */
 	public void addFace(LinkedList<HalfEdge> heList) {
-		boolean control = true;
-		message = null;
+//		boolean control = true;
+//		message = null;
 
 		this.loop = new Loop();
 		this.loop.setHalfEdgeList(heList);
 		
-		if (control) {
+//		if (control) {
 			int num = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.face = new Face((num + 1) + "", loop);
 			this.loop.setFace(face);
@@ -72,12 +71,9 @@ public class EulerOperatorMF {
 			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);	
-		} else {
-			message = "This face already exists!";	
-		}
-		
-		
-		
+//		} else {
+//			message = "This face already exists!";	
+//		}
 		
 	}
 
@@ -197,14 +193,14 @@ public class EulerOperatorMF {
 	public Loop getLoop() {
 		return loop;
 	}
-
-	/**
-	 * A method to return the error message (if it exists).
-	 * @return the error message
-	 */
-	public String getMessage() {
-		return message;
-	}
+//
+//	/**
+//	 * A method to return the error message (if it exists).
+//	 * @return the error message
+//	 */
+//	public String getMessage() {
+//		return message;
+//	}
 
 }
 

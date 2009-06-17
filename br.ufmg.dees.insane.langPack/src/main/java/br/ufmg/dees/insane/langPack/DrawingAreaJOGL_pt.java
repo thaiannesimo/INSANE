@@ -72,8 +72,12 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgClose", "Fechar"},
 		{"dlgNull", "nulo"},
 		{"dlgSelect", "Selec."},
+
+		{"dlgVertexExists", "Este v\u00e9rtice j\u00e1 existe!"},
+		{"dlgEdgeExists", "Esta aresta j\u00e1 existe!"},
+		{"dlgFaceExists", "Esta face j\u00e1 existe!"},
 		
-		//Lock Z dialog
+		// Lock Z Dialog
 		{"dlgLockZTitle", "Fixar Coordenada Z"},
 		{"dlgLockZPR", "Escolher Refer\u00eancia"},
 		{"dlgLockZUR", "Usar Refer\u00eancia"},
@@ -226,6 +230,8 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDReMsg1", "ATEN\u00c7\u00c3O: Ao usar o m\u00e9todo 'Criar por v\u00e9rtices', tenha"},
 		{"dlgDReMsg2", "a certeza de que os v\u00e9rtices s\u00e3o selecionados na"},
 		{"dlgDReMsg3", "ordem correta (hor\u00e1ria ou anti-hor\u00e1ria)."},
+		{"dlgDReMsg4", "Voc\u00ea deve selecionar um pol\u00edgono fechado para criar uma face!"},
+		{"dlgDReMsg5", "Voc\u00ea deve selecionar ao menos 3 v\u00e9rtices para compor uma face!"},
 
 		// Draw Vertex Dialog
 		{"dlgDVTitle", "Des. V\u00e9rtice"},

@@ -81,13 +81,10 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
 		EulerOperatorKFMH opKFMH = new EulerOperatorKFMH(dataStructure);
 		opKFMH.makeHoleByVertices(faceOriginal, vList);
 		
-		if (opKFMH.getMessage() == null) {
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opKFME.getMessage(), "Ooops...", 2);
-		}
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
+		
 		controller.deSelectAll();
 	}
 	

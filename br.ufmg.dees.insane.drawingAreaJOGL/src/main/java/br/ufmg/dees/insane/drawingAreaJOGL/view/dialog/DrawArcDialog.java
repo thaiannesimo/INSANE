@@ -451,10 +451,11 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vStartCoords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vStartCoords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vStartCoords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vStart = dataStructure.getVertex(vStartCoords);
@@ -476,10 +477,11 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vEndCoords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vEndCoords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vEndCoords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vEnd = dataStructure.getVertex(vEndCoords);
@@ -500,10 +502,11 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vCenterCoords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vCenterCoords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vCenterCoords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
@@ -807,13 +810,12 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			Arc curve = new Arc(vCenter.getCoords(), vStart.getCoords(), vEnd.getCoords(), aux);
 											
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vEnd, curve);
-			
-			if (opME.getMessage() == null) {
+			if (dataStructure.verifyEdge(vStart, vEnd, curve)) {
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(vStart, vEnd, curve);
 				controller.setDataStructure(dataStructure);
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgEdgeExists"), "Ooops...", 2);
 			}			
 		}
 		
@@ -891,16 +893,18 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	 */
 	private void closePoly() {
 		dataStructure.getVertex(vCenterCoords).setCtrlVertex(false);
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(vStart, vCenter);
-		opME.addEdge(vEnd, vCenter);
-		if (opME.getMessage() == null) {
+		
+		if (dataStructure.verifyEdge(vStart, vCenter) && dataStructure.verifyEdge(vEnd, vCenter)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(vStart, vCenter);
+			opME.addEdge(vEnd, vCenter);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
+		
 	}
 	
 	// ************************************************************************************************************************************
@@ -910,10 +914,15 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	 */
 	private void makeFace() {
 		dataStructure.getVertex(vCenterCoords).setCtrlVertex(false);
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(vStart, vCenter);
-		opME.addEdge(vEnd, vCenter);
-		if (opME.getMessage() != null) {
+		
+		if (dataStructure.verifyEdge(vStart, vCenter) && dataStructure.verifyEdge(vEnd, vCenter)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(vStart, vCenter);
+			opME.addEdge(vEnd, vCenter);
+			controller.setDataStructure(dataStructure);
+			da.recompose();
+			da.display();
+		} else {
 			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
@@ -926,14 +935,12 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		heList = dataStructure.getHalfEdgesToFace(eList);
 		
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-		opMF.addFace(heList);
-		if (opMF.getMessage() == null) {
+		if (dataStructure.verifyFaceHE(heList)) {
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addFace(heList);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
 		
 	}

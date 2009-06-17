@@ -438,9 +438,9 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		IPoint3d coords = new IPoint3d(x, y, z);
 
 		if (checkBoxCopy.isSelected()) {
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(coords);
-			if (opMV.getMessage() == null) {
+			if (dataStructure.verifyVertex(coords)) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(coords);
 				v = opMV.getVertex();
 			} else {
 				v = dataStructure.getVertex(coords);

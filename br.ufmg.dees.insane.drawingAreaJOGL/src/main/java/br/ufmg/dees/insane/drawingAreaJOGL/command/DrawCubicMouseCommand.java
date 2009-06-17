@@ -60,11 +60,9 @@ public class DrawCubicMouseCommand implements Command {
 	private Vertex						end;
 	private int							clicks = 0;
 	
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public DrawCubicMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -76,11 +74,8 @@ public class DrawCubicMouseCommand implements Command {
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCuMsg1"));
 	}
 
-// *************************************************************************************************************************************
-
 	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
+	 * The execute method.
 	 */
 	public void execute() {
 		clicks++;
@@ -94,11 +89,9 @@ public class DrawCubicMouseCommand implements Command {
 		controller.deSelectAll();
 	}
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, makes a new vertex with the points coordinates.
+	 * If it's not, it makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
@@ -128,27 +121,19 @@ public class DrawCubicMouseCommand implements Command {
 					}	
 				}
 			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
-				if (opMV.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
-				} else {
-					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-				}
+
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				da.display();
 			}
 		}
-		
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Decides what to do, depending on the number of clicks.
@@ -211,19 +196,16 @@ public class DrawCubicMouseCommand implements Command {
 		
 	}
 	
-// *************************************************************************************************************************************
-	
 	/**
 	 * Makes a cubic edge.
 	 */
 	private void makeQuadEdge() {
 		
 		CubicCurve curve = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(start, end, curve);
 		
-		if (opME.getMessage() == null) {
+		if (dataStructure.verifyEdge(start, end, curve)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(start, end, curve);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
@@ -235,20 +217,14 @@ public class DrawCubicMouseCommand implements Command {
 		
 	}
 	
-// *************************************************************************************************************************************
-
 	/** The undo method. */
 	public void undo() {
 		
 	}
-
-// *************************************************************************************************************************************
 
 	/** The redo method. */
 	public void redo() {
 		
 	}
 
-// *************************************************************************************************************************************
-	
 }

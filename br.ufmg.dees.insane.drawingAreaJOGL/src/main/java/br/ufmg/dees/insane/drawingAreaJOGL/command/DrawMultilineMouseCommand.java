@@ -61,11 +61,9 @@ public class DrawMultilineMouseCommand implements Command {
 	private int							clicks = 0;
 	private ArrayList<Edge> 			eList = new ArrayList<Edge>();
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public DrawMultilineMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -76,12 +74,9 @@ public class DrawMultilineMouseCommand implements Command {
 		controller.deSelectAll();
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDMMsg1"));
 	}
-
-// *************************************************************************************************************************************
 	
 	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
+	 * The execute method.
 	 */
 	public void execute() {
 		clicks++;
@@ -90,11 +85,9 @@ public class DrawMultilineMouseCommand implements Command {
 		da.display();
 	}
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, makes a new vertex with the points coordinates.
+	 * If it's not, it makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
@@ -125,26 +118,19 @@ public class DrawMultilineMouseCommand implements Command {
 					}	
 				}
 								
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				
 				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 								
-				if (opMV.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
-				} else {
-					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-				}
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				da.display();
 			}
 		}
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Decides what to do, depending on the number of clicks.
@@ -190,20 +176,18 @@ public class DrawMultilineMouseCommand implements Command {
 		
 	}
 	
-// *************************************************************************************************************************************
-	
 	/**
 	 * Makes lines connecting the vertices.
 	 */
 	private void makeEdges(Vertex v1, Vertex v2) {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(v1, v2);
-			
-			Edge edge = dataStructure.getEdgesList().getLast();
-			eList.add(edge);
-			
-			if (opME.getMessage() == null) {
+			if (dataStructure.verifyEdge(v1, v2)) {
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(v1, v2);
+				
+				Edge edge = dataStructure.getEdgesList().getLast();
+				eList.add(edge);
+				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -212,21 +196,15 @@ public class DrawMultilineMouseCommand implements Command {
 			}
 		}
 	}
-	
-// *************************************************************************************************************************************
 
 	/** The undo method. */
 	public void undo() {
 		
 	}
 
-// *************************************************************************************************************************************
-
 	/** The redo method. */
 	public void redo() {
 		
 	}
 
-// *************************************************************************************************************************************
-	
 }

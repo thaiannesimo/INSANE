@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import java.util.ResourceBundle;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -60,12 +58,10 @@ public class DrawQuadMouseCommand implements Command {
 	private Vertex						control;
 	private Vertex						end;
 	private int							clicks = 0;
-	
-// *************************************************************************************************************************************
 
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public DrawQuadMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -77,11 +73,8 @@ public class DrawQuadMouseCommand implements Command {
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg1"));
 	}
 
-// *************************************************************************************************************************************
-
 	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
+	 * The execute method.
 	 */
 	public void execute() {
 		clicks++;
@@ -95,11 +88,9 @@ public class DrawQuadMouseCommand implements Command {
 		controller.deSelectAll();
 	}
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, makes a new vertex with the points coordinates.
+	 * If it's not, it makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
@@ -129,27 +120,19 @@ public class DrawQuadMouseCommand implements Command {
 					}	
 				}
 			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				
-				if (opMV.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();	
-				} else {
-					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-				}
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				da.display();	
 			}
 		}
-		
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Decides what to do, depending on the number of clicks.
@@ -197,8 +180,6 @@ public class DrawQuadMouseCommand implements Command {
 		
 	}
 	
-// *************************************************************************************************************************************
-	
 	/**
 	 * Makes a quadratic edge.
 	 */
@@ -206,35 +187,28 @@ public class DrawQuadMouseCommand implements Command {
 		
 		QuadraticCurve curve = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
 		
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(start, end, curve);
-		
-		if (opME.getMessage() == null) {
+		if (dataStructure.verifyEdge(start, end, curve)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(start, end, curve);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
 		clicks = 0;
 		
 	}
-	
-// *************************************************************************************************************************************
 
 	/** The undo method. */
 	public void undo() {
 		
 	}
 
-// *************************************************************************************************************************************
-
 	/** The redo method. */
 	public void redo() {
 		
 	}
-
-// *************************************************************************************************************************************
 	
 }

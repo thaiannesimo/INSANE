@@ -42,7 +42,6 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -419,10 +418,11 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vStartCoords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vStartCoords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vStartCoords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vStart = dataStructure.getVertex(vStartCoords);
@@ -444,10 +444,11 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vEndCoords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vEndCoords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vEndCoords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vEnd = dataStructure.getVertex(vEndCoords);
@@ -468,10 +469,11 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vControlCoords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vControlCoords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vControlCoords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vControl = dataStructure.getVertex(vControlCoords);
@@ -740,10 +742,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			QuadraticCurve curve = new QuadraticCurve(vStart.getCoords(), vControl.getCoords(), vEnd.getCoords());
 			
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vEnd, curve);
-			
-			if (opME.getMessage() == null) {
+			if (dataStructure.verifyEdge(vStart, vEnd, curve)) {
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(vStart, vEnd, curve);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -822,10 +823,11 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	 */
 	private void closePoly() {
 		dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(vStart, vControl);
-		opME.addEdge(vEnd, vControl);
-		if (opME.getMessage() == null) {
+		
+		if (dataStructure.verifyEdge(vStart, vControl) && dataStructure.verifyEdge(vEnd, vControl)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(vStart, vControl);
+			opME.addEdge(vEnd, vControl);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
@@ -839,10 +841,15 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	 */
 	private void makeFace() {
 		dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(vStart, vControl);
-		opME.addEdge(vEnd, vControl);
-		if (opME.getMessage() != null) {
+		
+		if (dataStructure.verifyEdge(vStart, vControl) && dataStructure.verifyEdge(vEnd, vControl)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(vStart, vControl);
+			opME.addEdge(vEnd, vControl);
+			controller.setDataStructure(dataStructure);
+			da.recompose();
+			da.display();
+		} else {
 			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
 		
@@ -855,16 +862,15 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		heList = dataStructure.getHalfEdgesToFace(eList);
 		
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-		opMF.addFace(heList);
-		if (opMF.getMessage() == null) {
+		if (dataStructure.verifyFaceHE(heList)) {
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addFace(heList);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
-			da.display();	
+			da.display();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 		}
-		
 	}
 
 } // end

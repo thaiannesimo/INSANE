@@ -40,7 +40,6 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -324,11 +323,11 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(v1Coords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-							dataStructure.removeVertexList(v1);
+						if (dataStructure.verifyVertex(v1Coords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(v1Coords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					v1 = dataStructure.getVerticesList().getLast();
@@ -350,11 +349,11 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(v2Coords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-							dataStructure.removeVertexList(v2);
+						if (dataStructure.verifyVertex(v2Coords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(v2Coords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					v2 = dataStructure.getVerticesList().getLast();
@@ -553,11 +552,10 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 			vList.add(dataStructure.getVerticesList().getLast());
 			
 			// creates the edges and the rectangular face
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFaceByVertices(vList);
-			
-			if (opMF.getMessage() == null) {
-				controller.setDataStructure(dataStructure);
+			if (dataStructure.verifyFaceV(vList)) {
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFaceByVertices(vList);
+				controller.setDataStructure(dataStructure);	
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}

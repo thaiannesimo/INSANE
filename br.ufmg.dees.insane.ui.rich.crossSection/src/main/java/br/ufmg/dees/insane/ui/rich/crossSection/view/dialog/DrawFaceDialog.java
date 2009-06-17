@@ -37,6 +37,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -49,6 +50,7 @@ import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
+import javax.xml.crypto.Data;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -112,8 +114,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	private CrossSectionGeometricModel crossSection;
 	private CrossSectionController controller;
 	private DrawingAreaJOGL da;
-//	private GeoJOGLViewState state;
-
+	private ResourceBundle bundle;
+	
 	private String[] selectedEdgesLabelList;
 	private String edgeID;
 	private Edge edge;
@@ -139,9 +141,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 		this.crossSection = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection();
 		this.controller = (CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		
-		// this.state = (GeoJOGLViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -351,7 +351,6 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 						
 				for (int i = 0; i < crossSection.getDataStructure().getPlanarSubdivision().getVertexList().size(); i++) {
 					if ((crossSection.getDataStructure().getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
-						//vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 						vertex = crossSection.getDataStructure().getVertex(vertexID.trim());
 						verticesList.add(vertex);
 						controller.getSelectedVerticesList().add(vertex);
@@ -369,10 +368,8 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				selectedVerticesList.setBackground(new Color(0, 0, 0));
 				selectedVerticesList.setForeground(new Color(0, 255, 0));
 				selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
-				//selectedVerticesList.repaint();
 				selectedVerticesScrollPane.setViewportView(selectedVerticesList);
 				selectedVerticesScrollPane.repaint();
-				//panelSelectedVertices.repaint();
 				
 				clearVertexButton.setEnabled(true);
 				finishFaceVertexButton.setEnabled(true);
@@ -590,7 +587,7 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 			if (shapeCurve instanceof Circle) {
 				createCircle(edgesList.get(0));
 			} else {
-				JOptionPane.showMessageDialog(intFrame, "You must select a closed polygon to compose a face!", "Ooops...", 1);
+				JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDReMsg4"), "Ooops...", 1);
 			}
 		} else {
 			this.closedPolygon = this.crossSection.getDataStructure().putEdgesInOrder(edgesList);
@@ -611,10 +608,10 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 	private void createByVertices() {
 		if (verticesList.size() > 2) {
 		
-			EulerOperatorMF opMF = new EulerOperatorMF(this.crossSection.getDataStructure());
-			opMF.addFaceByVertices(verticesList);
-			
-			if (opMF.getMessage() == null) {
+			if (this.crossSection.getDataStructure().verifyFaceV(verticesList)) {
+				EulerOperatorMF opMF = new EulerOperatorMF(this.crossSection.getDataStructure());
+				opMF.addFaceByVertices(verticesList);
+				
 				controller.setCrossSection(crossSection);
 				controller.getFacesComposer().setCrossSection(crossSection);
 				controller.getEdgesComposer().setCrossSection(crossSection);
@@ -622,13 +619,13 @@ public class DrawFaceDialog extends JDialog implements ActionListener {
 				controller.getFacesComposer().compose();
 				controller.getEdgesComposer().compose();
 				controller.getVertexComposer().compose();
-				da.recompose();	
+				da.recompose();
 			} else {
-				JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
 			}
 			
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "You must select at least 3 vertices to compose a face!", "Ooops...", 1);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDReMsg5"), "Ooops...", 1);
 		}
 	}
 	

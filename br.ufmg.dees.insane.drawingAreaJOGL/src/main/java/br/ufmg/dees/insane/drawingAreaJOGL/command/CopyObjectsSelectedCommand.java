@@ -74,8 +74,6 @@ public class CopyObjectsSelectedCommand implements Command {
 	private double 						deltaZ;
 	private Face						face;
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
@@ -158,9 +156,9 @@ public class CopyObjectsSelectedCommand implements Command {
 		
 		IPoint3d coords = new IPoint3d(x, y, z);
 		
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		opMV.addVertex(coords);
-		if (opMV.getMessage() == null) {
+		if (dataStructure.verifyVertex(coords)) {
+			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			opMV.addVertex(coords);
 			newV = opMV.getVertex();
 		} else {
 			newV = dataStructure.getVertex(coords);

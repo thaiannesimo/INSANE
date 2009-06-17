@@ -202,9 +202,9 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 						}	
 					}
 					
-					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-					opMV.addVertex(coords);
-					if (opMV.getMessage() == null) {
+					if (dataStructure.verifyVertex(coords)) {
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						opMV.addVertex(coords);
 						controller.setDataStructure(dataStructure);
 					} else {
 						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);

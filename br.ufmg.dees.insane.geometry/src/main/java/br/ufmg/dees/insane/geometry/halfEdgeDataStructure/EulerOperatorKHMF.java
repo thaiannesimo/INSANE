@@ -35,7 +35,6 @@ import java.util.LinkedList;
 public class EulerOperatorKHMF {
 
 	private HalfEdgeDataStructure dataStructure;
-	private String message;
 			
 	/**
 	 * This class constructor.
@@ -65,28 +64,20 @@ public class EulerOperatorKHMF {
 			System.out.println("Hole Vertex (" + (i + 1) + "):" + holeVList.get(i).getId());
 		}
 		
-		boolean control = true;
-		message = null;
-		
-		//control = false;
-		
-		if (control) {
-			for (int i = 0; i < face.getLoopList().size(); i++) {
-				if (face.getLoopList().get(i).equals(loop)) {
-					for (int j = 0; j < face.getLoopList().get(i).getHalfEdgeList().size(); j++) {
-						Edge e = face.getLoopList().get(i).getHalfEdgeList().get(j).getEdge();
-						opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), e.getId());
-						Vertex v = face.getLoopList().get(i).getHalfEdgeList().get(j).getVertex();
-						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), v.getId());
-					}
-					face.getLoopList().remove(i);
+		for (int i = 0; i < face.getLoopList().size(); i++) {
+			if (face.getLoopList().get(i).equals(loop)) {
+				for (int j = 0; j < face.getLoopList().get(i).getHalfEdgeList().size(); j++) {
+					Edge e = face.getLoopList().get(i).getHalfEdgeList().get(j).getEdge();
+					opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), e.getId());
+					Vertex v = face.getLoopList().get(i).getHalfEdgeList().get(j).getVertex();
+					opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), v.getId());
 				}
+				face.getLoopList().remove(i);
 			}
-			return face;
-		} else {
-			message = "The hole can't be removed!";
-			return null;
 		}
+		
+		return face;
+		
 	}
 
 	/**
@@ -97,11 +88,4 @@ public class EulerOperatorKHMF {
 		return dataStructure;
 	}
 
-	/**
-	 * Return the message.
-	 * @return the message
-	 */
-	public String getMessage() {
-		return message;
-	}
 }

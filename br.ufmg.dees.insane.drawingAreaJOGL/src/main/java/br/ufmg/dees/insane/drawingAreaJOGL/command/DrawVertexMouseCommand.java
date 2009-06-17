@@ -51,11 +51,9 @@ public class DrawVertexMouseCommand implements Command {
 	private HalfEdgeDataStructure	dataStructure;
 	private ResourceBundle			bundle;
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public DrawVertexMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -68,11 +66,8 @@ public class DrawVertexMouseCommand implements Command {
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 	}
 
-// *************************************************************************************************************************************
-
 	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
+	 * The execute method.
 	 */
 	public void execute() {
 		IPoint3d vertex = da.getWorldPoint();
@@ -96,32 +91,23 @@ public class DrawVertexMouseCommand implements Command {
 				}	
 			}
 			
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(vertex);
-			
 			//if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 			}
-		
-			if (opMV.getMessage() == null) {
-				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-			}
+
+			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			opMV.addVertex(vertex);
+			controller.setDataStructure(dataStructure);
+			da.recompose();
+			da.display();
 		}
 	}
-
-// *************************************************************************************************************************************
 
 	/** The undo method. */
 	public void undo() {
 		
 	}
-
-// *************************************************************************************************************************************
 
 	/** The redo method. */
 	public void redo() {

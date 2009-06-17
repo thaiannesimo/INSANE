@@ -45,7 +45,6 @@ import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JList;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
@@ -773,11 +772,11 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 								}
 							}
 
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-							opMV.addVertex(v1Coords);
-							if (opMV.getMessage() != null) {
-								JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-								dataStructure.removeVertexList(v1);
+							if (dataStructure.verifyVertex(v1Coords)) {
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								opMV.addVertex(v1Coords);
+							} else {
+								//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 							}
 						}
 					}
@@ -801,11 +800,11 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 								}
 							}
 
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-							opMV.addVertex(v2Coords);
-							if (opMV.getMessage() != null) {
-								JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-								dataStructure.removeVertexList(v2);
+							if (dataStructure.verifyVertex(v2Coords)) {
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								opMV.addVertex(v2Coords);
+							} else {
+								//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 							}
 						}
 					}
@@ -914,9 +913,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 		
 		IPoint3d coords = new IPoint3d(x, y, z);
 		
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		opMV.addVertex(coords);
-		if (opMV.getMessage() == null) {
+		if (dataStructure.verifyVertex(coords)) {
+			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			opMV.addVertex(coords);
 			newV = opMV.getVertex();
 		} else {
 			newV = dataStructure.getVertex(coords);

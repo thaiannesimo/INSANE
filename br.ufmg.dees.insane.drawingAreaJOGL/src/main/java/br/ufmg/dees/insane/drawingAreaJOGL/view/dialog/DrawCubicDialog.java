@@ -42,7 +42,6 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -516,10 +515,11 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vStartCoords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vStartCoords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vStartCoords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vStart = dataStructure.getVertex(vStartCoords);
@@ -541,10 +541,11 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vEndCoords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vEndCoords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vEndCoords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vEnd = dataStructure.getVertex(vEndCoords);
@@ -565,10 +566,11 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vControl1Coords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vControl1Coords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vControl1Coords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vControl1 = dataStructure.getVertex(vControl1Coords);
@@ -590,10 +592,11 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vControl2Coords);
-						if (opMV.getMessage() != null) {
-							JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
+						if (dataStructure.verifyVertex(vControl2Coords)) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							opMV.addVertex(vControl2Coords);
+						} else {
+							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					vControl2 = dataStructure.getVertex(vControl2Coords);
@@ -933,10 +936,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			CubicCurve curve = new CubicCurve(vStart.getCoords(), vControl1.getCoords(), vControl2.getCoords(), vEnd.getCoords());
 
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vEnd, curve);
-			
-			if (opME.getMessage() == null) {
+			if (dataStructure.verifyEdge(vStart, vEnd, curve)) {
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(vStart, vEnd, curve);
 				controller.setDataStructure(dataStructure);
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
@@ -1022,13 +1024,14 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 	private void closePoly() {
 		dataStructure.getVertex(vControl1Coords).setCtrlVertex(false);
 		dataStructure.getVertex(vControl2Coords).setCtrlVertex(false);
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(vStart, vControl1);
-		opME.addEdge(vEnd, vControl1);
-		if (opME.getMessage() == null) {
+		
+		if (dataStructure.verifyEdge(vStart, vControl1) && dataStructure.verifyEdge(vEnd, vControl1)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(vStart, vControl1);
+			opME.addEdge(vEnd, vControl1);
 			controller.setDataStructure(dataStructure);
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			da.recompose();
+			da.display();
 		}
 	}
 	
@@ -1038,11 +1041,14 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 	private void makeFace() {
 		dataStructure.getVertex(vControl1Coords).setCtrlVertex(false);
 		dataStructure.getVertex(vControl2Coords).setCtrlVertex(false);
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(vStart, vControl1);
-		opME.addEdge(vEnd, vControl1);
-		if (opME.getMessage() != null) {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+		
+		if (dataStructure.verifyEdge(vStart, vControl1) && dataStructure.verifyEdge(vEnd, vControl1)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(vStart, vControl1);
+			opME.addEdge(vEnd, vControl1);
+			controller.setDataStructure(dataStructure);
+			da.recompose();
+			da.display();
 		}
 		
 		ArrayList<Edge> eList = new ArrayList<Edge>();
@@ -1054,9 +1060,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		heList = dataStructure.getHalfEdgesToFace(eList);
 		
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-		opMF.addFace(heList);
-		if (opMF.getMessage() == null) {
+		if (dataStructure.verifyFaceHE(heList)) {
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addFace(heList);
 			controller.setDataStructure(dataStructure);
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);

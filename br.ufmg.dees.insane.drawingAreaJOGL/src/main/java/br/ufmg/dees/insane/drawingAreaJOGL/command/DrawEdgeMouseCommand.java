@@ -57,11 +57,9 @@ public class DrawEdgeMouseCommand implements Command {
 	private Vertex						v2;
 	private int							clicks = 0;
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public DrawEdgeMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -73,11 +71,8 @@ public class DrawEdgeMouseCommand implements Command {
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDEMsg1"));
 	}
 
-// *************************************************************************************************************************************
-
 	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
+	 * The execute method.
 	 */
 	public void execute() {
 		clicks++;
@@ -92,11 +87,9 @@ public class DrawEdgeMouseCommand implements Command {
 		
 	}
 
-// *************************************************************************************************************************************
-
 	/**
 	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, makes a new vertex with the points coordinates.
+	 * If it's not, it makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = new IPoint3d(da.getWorldPoint());
@@ -127,27 +120,19 @@ public class DrawEdgeMouseCommand implements Command {
 					}	
 				}
 			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				
-				if (opMV.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
-				} else {
-					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-				}
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				da.display();
 			}
 		}
-		
 	}
-	
-// *************************************************************************************************************************************
 	
 	/**
 	 * Decides what to do, depending on the number of clicks.
@@ -182,15 +167,13 @@ public class DrawEdgeMouseCommand implements Command {
 
 	}
 	
-// *************************************************************************************************************************************
-	
 	/**
 	 * Makes a line connecting the two selected vertices.
 	 */
 	private void makeEdge() {
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(v1, v2);
-		if (opME.getMessage() == null) {
+		if (dataStructure.verifyEdge(v1, v2)) {
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			opME.addEdge(v1, v2);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
@@ -200,21 +183,15 @@ public class DrawEdgeMouseCommand implements Command {
 		
 		clicks = 0;
 	}
-	
-// *************************************************************************************************************************************
 
 	/** The undo method. */
 	public void undo() {
 		
 	}
 
-// *************************************************************************************************************************************
-
 	/** The redo method. */
 	public void redo() {
 		
 	}
-
-// *************************************************************************************************************************************
 	
 }

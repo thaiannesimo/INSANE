@@ -127,24 +127,18 @@ public class MakeRectangularHoleMouseCommand implements Command {
 					}	
 				}
 			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				
-				if (opMV.getMessage() == null) {
-					controller.setDataStructure(dataStructure);
-					da.recompose();
-					da.display();
-				} else {
-					//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-				}
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+				controller.setDataStructure(dataStructure);
+				da.recompose();
+				da.display();
 			}
 		}
-		
 	}
 	
 	/**
@@ -259,13 +253,9 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
 		opKFME.makeHole(faceOriginal, faceHole);
 		
-		if (opKFME.getMessage() == null) {
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
 		
 		clicks = 0;
 		controller.deSelectAll();

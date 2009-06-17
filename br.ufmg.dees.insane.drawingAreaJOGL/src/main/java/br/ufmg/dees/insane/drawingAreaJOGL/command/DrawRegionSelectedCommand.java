@@ -63,7 +63,7 @@ public class DrawRegionSelectedCommand implements Command {
 	
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
+	 * @param parent The InternalInterface
 	 */
 	public DrawRegionSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -75,7 +75,7 @@ public class DrawRegionSelectedCommand implements Command {
 	}
 
 	/**
-	 * The execute method.<br>
+	 * The execute method.
 	 */
 	public void execute() {
 		vList = controller.getSelectedVerticesList();
@@ -123,10 +123,9 @@ public class DrawRegionSelectedCommand implements Command {
 	private void createByVertices() {
 		if (verticesList.size() > 2) {
 		
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFaceByVertices(verticesList);
-			
-			if (opMF.getMessage() == null) {
+			if (dataStructure.verifyFaceV(verticesList)) {
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFaceByVertices(verticesList);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -144,10 +143,9 @@ public class DrawRegionSelectedCommand implements Command {
 	 * @param edge the circular edge
 	 */
 	private void createCircle(Edge edge) {
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-		opMF.addCircularFace(edge);
-		
-		if (opMF.getMessage() == null) {
+		if (dataStructure.verifyFaceE(edge)) {
+			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			opMF.addCircularFace(edge);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
@@ -164,18 +162,15 @@ public class DrawRegionSelectedCommand implements Command {
 		if (closedPolygon) {
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 			
-			
-			
 			if ((dataStructure.areVerticesAligned(eList))) {
 				heList = dataStructure.get2HalfEdges(eList);
 			} else {
 				heList = dataStructure.getHalfEdgesToFace(eList);
 			}
 						
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-			opMF.addFace(heList);
-
-			if (opMF.getMessage() == null) {
+			if (dataStructure.verifyFaceHE(heList)) {
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFace(heList);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();

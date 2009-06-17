@@ -241,9 +241,9 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 						}	
 					}
 					
-					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-					opMV.addVertex(coords);
-					if (opMV.getMessage() == null) {
+					if (dataStructure.verifyVertex(coords)) {
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						opMV.addVertex(coords);
 						controller.setDataStructure(dataStructure);
 					} else {
 						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
@@ -369,13 +369,14 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		Vertex v2 = dataStructure.getVerticesList().get(size - 2);
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(v1, v2);
 			
-			Edge edge = dataStructure.getEdgesList().getLast();
-			eList.add(edge);
-			
-			if (opME.getMessage() == null) {
+			if (dataStructure.verifyEdge(v1, v2)) {
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(v1, v2);
+				
+				Edge edge = dataStructure.getEdgesList().getLast();
+				eList.add(edge);
+				
 				controller.setDataStructure(dataStructure);
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
@@ -390,13 +391,13 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 	 */
 	private void closePoly(Vertex v1, Vertex v2) {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(v1, v2);
-
-			Edge edge = dataStructure.getEdgesList().getLast();
-			eList.add(edge);
-			
-			if (opME.getMessage() == null) {
+			if (dataStructure.verifyEdge(v1, v2)) {
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(v1, v2);
+				
+				Edge edge = dataStructure.getEdgesList().getLast();
+				eList.add(edge);
+				
 				controller.setDataStructure(dataStructure);
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
@@ -421,11 +422,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 			EulerOperatorKFMH opKFMH = new EulerOperatorKFMH(dataStructure);
 			opKFMH.makeHole(faceOriginal, faceHole);
 
-			if (opKFMH.getMessage() == null) {
-				controller.setDataStructure(dataStructure);
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, opKFME.getMessage(), "Ooops...", 2);
-			}
+			controller.setDataStructure(dataStructure);
 			
 			controller.deSelectAll();
 			heList.clear();
