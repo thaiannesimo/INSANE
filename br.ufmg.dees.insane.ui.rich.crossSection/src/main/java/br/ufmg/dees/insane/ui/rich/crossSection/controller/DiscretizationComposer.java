@@ -35,7 +35,6 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
-import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -49,8 +48,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewSta
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import com.sun.opengl.util.GLUT;
-
 	/**
 	 * This is the discretization composer.
 	 * @author deboracordeiro
@@ -60,7 +57,6 @@ public class DiscretizationComposer implements Composable {
 
 	private ArrayList<FaceDraw> faceList;
 	private ArrayList<LineDraw> lineList;
-	private ArrayList<PointDraw> pList;
 	private DiscretizationVisualizable discretizationVisualizable;
 	private DiscreteCrossSectionModel discreteCrossSection;
 	private DrawingAreaJOGL da;
@@ -101,7 +97,7 @@ public class DiscretizationComposer implements Composable {
 			lineList.add(lD);
 		}
 		
-		pList = new ArrayList<PointDraw>();
+//      pList = new ArrayList<PointDraw>();
 		
 //		for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
 //			PointDraw pD = new PointDraw(dataStructure.getVerticesList().get(j).getCoords(), view, dataStructure.getVerticesList().get(j));
