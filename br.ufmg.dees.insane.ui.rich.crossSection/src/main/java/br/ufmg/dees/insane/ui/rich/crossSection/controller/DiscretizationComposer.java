@@ -65,7 +65,6 @@ public class DiscretizationComposer implements Composable {
 	private DiscreteCrossSectionModel discreteCrossSection;
 	private DrawingAreaJOGL da;
 	private IViewJOGL view;
-	private GLUT glut = new GLUT();
 
 	/**
 	 * The Constructor method for this class.
@@ -104,10 +103,10 @@ public class DiscretizationComposer implements Composable {
 		
 		pList = new ArrayList<PointDraw>();
 		
-		for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
-			PointDraw pD = new PointDraw(dataStructure.getVerticesList().get(j).getCoords(), view, dataStructure.getVerticesList().get(j) );
-			pList.add(pD);
-		}
+//		for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
+//			PointDraw pD = new PointDraw(dataStructure.getVerticesList().get(j).getCoords(), view, dataStructure.getVerticesList().get(j));
+//			pList.add(pD);
+//		}
 		
 	}
 	/** {@inheritDoc} */
@@ -120,9 +119,7 @@ public class DiscretizationComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-	
-		Point p = new Point(view.getDrawingAreaJOGL().getViewPoint());
-						
+							
 		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
 		
 		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
@@ -144,15 +141,18 @@ public class DiscretizationComposer implements Composable {
 					fD.draw(gl);
 				}		
 			}	
-				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
-				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
-								
+			
+//				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
+//				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
+//								
 //				if (fD.contains(p)) {
 //					gl.glColor3f(0.0f, 0.0f, 0.0f);
 //					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
 //					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));	
 //				}
+			
 		}
+		
 		gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		
 		for (int i = 0; i < lineList.size(); i++) {
@@ -161,16 +161,16 @@ public class DiscretizationComposer implements Composable {
 			lD.draw(gl);
 		}
 		
-		LinkedList<Vertex> vl = discreteCrossSection.getDiscreteDataStructure().getVerticesList();
-		for (int i = 0; i < vl.size(); i++) {
-			PointDraw lD = pList.get(i);
-			lD.setColor(discretizationVisualizable.getColorLine());
-			lD.draw(gl);
-			gl.glColor3f(1.0f, 0.0f, 0.0f);
-			gl.glRasterPos3d(((Vertex) lD.getRepresents()).getCoords().getX(), ((Vertex) lD.getRepresents()).getCoords().getY(), ((Vertex) lD.getRepresents()).getCoords().getZ());
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + vl.get(i).getId());	
-
-		}
+//		LinkedList<Vertex> vl = discreteCrossSection.getDiscreteDataStructure().getVerticesList();
+//		for (int i = 0; i < vl.size(); i++) {
+//			PointDraw lD = pList.get(i);
+//			lD.setColor(discretizationVisualizable.getColorLine());
+//			lD.draw(gl);
+////			gl.glColor3f(1.0f, 0.0f, 0.0f);
+////			gl.glRasterPos3d(((Vertex) lD.getRepresents()).getCoords().getX(), ((Vertex) lD.getRepresents()).getCoords().getY(), ((Vertex) lD.getRepresents()).getCoords().getZ());
+////			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + vl.get(i).getId());	
+//
+//		}
 		
 	}
 	
