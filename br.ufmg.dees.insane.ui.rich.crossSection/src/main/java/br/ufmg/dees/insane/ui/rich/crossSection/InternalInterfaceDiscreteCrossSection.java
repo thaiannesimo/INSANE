@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMa
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialInformationCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialPointsCoords;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialPointsLabels;
 
@@ -147,6 +148,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 	private static CmdButton showMaterialPointsLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
 	private static CmdButton showMaterialPointsCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+	private static CmdButton showMaterialInformationCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 	
 	// zoom Tool bar
 	private static JToolBar zoomToolBar = new JToolBar();
@@ -166,6 +168,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdClearSelection = new ClearSelectionCommand(this);
 	private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
 	private Command cdmShowVerticesCoords = new ShowMaterialPointsCoords(this);	
+	private Command cmdShowMatInfo = new ShowMaterialInformationCommand(this);
 	private Command addCmdL = new SetLimitsCommand(this);
 	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
 	private Command redrawCmd = new RedrawCommandJOGL(this);
@@ -589,6 +592,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		showMaterialPointsCoordsButton.setCommand(cdmShowVerticesCoords);
 		showMaterialPointsCoordsButton.removeListeners();
 		showMaterialPointsCoordsButton.addActionListener(this);
+		
+		toolBar.add(showMaterialInformationCommand);
+		setDimensionButtons(showMaterialInformationCommand);
+		showMaterialInformationCommand.setCommand(cmdShowMatInfo);
+		showMaterialInformationCommand.removeListeners();
+		showMaterialInformationCommand.addActionListener(this);
 
 		tbs.add(selectToolBar);
 		tbs.add(showToolBar);

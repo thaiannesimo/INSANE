@@ -245,6 +245,8 @@ public class ColorSettingsDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorFaces.setBackground(JColorChooser.showDialog(intFrame, "", btnColorFaces.getBackground()));
 				state.getFaceVisualizable().setColor(btnColorFaces.getBackground());
+				state.getFaceVisualizable().getColorBodyList().put("colorCrossSection", btnColorFaces.getBackground());
+				//((FaceVisualizable) ((IViewJOGL) parent.getView()).getControllerJOGL().getComposer("FACES_COMPOSER").getVisualizable()).getColorBodyList().put("colorCrossSection", ((FaceVisualizable) ((IViewJOGL) parent.getView()).getControllerJOGL().getComposer("FACES_COMPOSER").getVisualizable()).getColor());
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}

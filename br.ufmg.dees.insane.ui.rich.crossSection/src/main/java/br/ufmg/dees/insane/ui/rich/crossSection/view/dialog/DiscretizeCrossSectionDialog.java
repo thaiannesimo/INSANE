@@ -330,7 +330,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 							e2.getValues().put("isIn", true);
 							e3.getValues().put("isIn", true);
 							e4.getValues().put("isIn", true);
-							
+														
 							e1.getRightHalfEdge().getVertex().getValues().put("isIn", true);
 							e2.getRightHalfEdge().getVertex().getValues().put("isIn", true);
 							e3.getLeftHalfEdge().getVertex().getValues().put("isIn", true);

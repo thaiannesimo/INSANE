@@ -152,6 +152,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 			materialsLabelList[j] = instanciables.get(j).getLabel();			
 		}
 		
+		//materialsLabelList[size2] = "Delete";
+		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -423,14 +425,31 @@ private void apply() {
 selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getStrings();
 
 	int index = materialsList.getSelectedIndex();
-	Material material = instanciables.get(index);
-	for (int i = 0; i < selectedPointsLabelList.length; i++) {
-		MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]) - 1);
-		//p.setLabel(selectedPointsLabelList[i]);
-		p.setMaterial(material);
+//	if (materialsList.getSelectedValue().equals("Delete")) {
+//		
+//		for (int i = 0; i < selectedPointsLabelList.length; i++) {
+//			materialPointList.remove(Integer.parseInt(selectedPointsLabelList[i]) - 1);
+//			
+//			Loop l = intFrame.getModel().getDiscreteDataStructure().getFacesList().get(Integer.parseInt(selectedPointsLabelList[i]) - 1).getLoopList().get(0);
+//			for (int j = 0; j < 4; j++) {
+//				//intFrame.getModel().getDiscreteDataStructure().getEdgesList().remove(l.getHalfEdgeList().get(j))
+//			}
+//			intFrame.getModel().getDiscreteDataStructure().getFacesList().remove(Integer.parseInt(selectedPointsLabelList[i]) - 1);
+//				
+//			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+//		}
+//		
+//	} else {
+		Material material = instanciables.get(index);
 		
-	}
-	state.getDiscretizationVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
+		for (int i = 0; i < selectedPointsLabelList.length; i++) {
+			MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]) - 1);
+			p.setMaterial(material);
+			
+		}
+		state.getDiscretizationVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
+		
+//	}
 	
 }
 

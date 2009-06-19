@@ -26,8 +26,11 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.ColorSettingsDialog;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChangeColorDialog;
 
 
 /**
@@ -38,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChangeColorDialog;
  */
 public class ChangeColorCommand implements Command {
 
-	private InternalInterfaceCrossSection parent;
+	private InternalInterface parent;
 
 	/**
 	 * The constructor. 
@@ -54,9 +57,11 @@ public class ChangeColorCommand implements Command {
 	 */
 	public void execute() {
 		
-		ChangeColorDialog dlg = new ChangeColorDialog(parent, false);
+		ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false);
 		dlg.setVisible(true);	
-			
+		
+		
+		
 	}
 
 	/**

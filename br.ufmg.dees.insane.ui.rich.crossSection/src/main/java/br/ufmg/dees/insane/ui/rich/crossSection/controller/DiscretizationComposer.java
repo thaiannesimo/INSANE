@@ -31,6 +31,9 @@ import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
+import javax.media.opengl.glu.GLU;
+
+import com.sun.opengl.util.GLUT;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
@@ -61,6 +64,8 @@ public class DiscretizationComposer implements Composable {
 	private DiscreteCrossSectionModel discreteCrossSection;
 	private DrawingAreaJOGL da;
 	private IViewJOGL view;
+	private GLUT glut = new GLUT();
+
 
 	/**
 	 * The Constructor method for this class.
@@ -138,14 +143,15 @@ public class DiscretizationComposer implements Composable {
 				}		
 			}	
 			
-//				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
-//				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
-//								
-//				if (fD.contains(p)) {
-//					gl.glColor3f(0.0f, 0.0f, 0.0f);
-//					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
-//					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));	
-//				}
+				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
+				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
+				
+				IPoint3d p = da.getWorldPoint();
+				if (fD.contains(p)) {
+					gl.glColor3f(0.0f, 0.0f, 0.0f);
+					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));	
+				}
 			
 		}
 		
