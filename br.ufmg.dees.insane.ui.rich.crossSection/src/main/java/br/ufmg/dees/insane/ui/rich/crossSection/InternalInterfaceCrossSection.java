@@ -1145,79 +1145,32 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnMakePolygonalHole.setCommand(cmdMakeHole);
 		btnMakePolygonalHole.addActionListener(this);
 		
-		mouseDrawToolBar.add(btnDivide);
-		setDimensionButtons(btnDivide);
-		btnDivide.removeListeners();
-		btnDivide.setCommand(cmdDivideEdges);
-		btnDivide.addActionListener(this);
+			
+		northtoolBar.add(crossSectionPropertiesCommand);
+		setDimensionButtons(crossSectionPropertiesCommand);
+		crossSectionPropertiesCommand.setCommand(addCmdProp);
+		crossSectionPropertiesCommand.removeListeners();
+		crossSectionPropertiesCommand.addActionListener(this);
+
+		northtoolBar.add(discretizeCrossSectionCommand);
+		setDimensionButtons(discretizeCrossSectionCommand);
+		discretizeCrossSectionCommand.setCommand(addCmdD);
+		discretizeCrossSectionCommand.removeListeners();
+		discretizeCrossSectionCommand.addActionListener(this);
+						
+		northtoolBar.add(chooseFacesMaterialCommand);
+		setDimensionButtons(chooseFacesMaterialCommand);
+		chooseFacesMaterialCommand.setCommand(addCmdCM);
+		chooseFacesMaterialCommand.removeListeners();
+		chooseFacesMaterialCommand.addActionListener(this);
 		
-		modifyToolBar.removeAll();
-		modifyToolBar.setFloatable(true);
 
-		
-
-		modifyToolBar.add(btnCopyObj);
-		setDimensionButtons(btnCopyObj);
-		btnCopyObj.removeListeners();
-		//btnCopyObj.setCommand(cmdCopyObj);
-		btnCopyObj.addActionListener(this);
-		btnCopyObj.setEnabled(false);
-
-		modifyToolBar.add(btnParalela);
-		setDimensionButtons(btnParalela);
-		btnParalela.removeListeners();
-		btnParalela.setCommand(cmdOffset);
-		btnParalela.addActionListener(this);
-
-		modifyToolBar.add(btnMoveObj);
-		setDimensionButtons(btnMoveObj);
-		btnMoveObj.removeListeners();
-		//btnMoveObj.setCommand(cmdMoveObj);
-		btnMoveObj.addActionListener(this);
-		btnMoveObj.setEnabled(false);
-		
-		modifyToolBar.add(btnMoveV);
-		setDimensionButtons(btnMoveV);
-		btnMoveV.removeListeners();
-		btnMoveV.setCommand(cmdMoveVertex);
-		btnMoveV.addActionListener(this);
-
-		modifyToolBar.add(btnMoveE);
-		setDimensionButtons(btnMoveE);
-		btnMoveE.removeListeners();
-		btnMoveE.setCommand(cmdMoveEdge);
-		btnMoveE.addActionListener(this);
-
-		modifyToolBar.add(btnMirror);
-		setDimensionButtons(btnMirror);
-		btnMirror.removeListeners();
-		btnMirror.setCommand(this.cmdMirror);
-		btnMirror.addActionListener(this);
-
-		modifyToolBar.add(btnRotate);
-		setDimensionButtons(btnRotate);
-		btnRotate.removeListeners();
-		btnRotate.setCommand(cmdRotate);
-		btnRotate.addActionListener(this);
-
-		modifyToolBar.add(btnScale);
-		setDimensionButtons(btnScale);
-		btnScale.removeListeners();
-		btnScale.setCommand(cmdScale);
-		btnScale.addActionListener(this);
-		
-		modifyToolBar.add(btnDivide);
-		setDimensionButtons(btnDivide);
-		btnDivide.removeListeners();
-		btnDivide.setCommand(cmdDivideFrames);
-		btnDivide.addActionListener(this);
 			
 		tbs.add(fileToolBar);
-		tbs.add(northtoolBar);
 		tbs.add(settingsToolBar);
 		tbs.add(drawToolBar);
 		tbs.add(mouseDrawToolBar);
-		tbs.add(modifyToolBar);
+		tbs.add(northtoolBar);
 		return tbs;
 	}
 
