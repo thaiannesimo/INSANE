@@ -265,7 +265,10 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgCFMPMaterials","Materials"},
 		{"dlgCFMBtnApply","Apply"},
 		{"dlgCFMBtnOk","OK"},
-		{"dlgCFMBtnCancel","Cancel"},		
+		{"dlgCFMBtnCancel","Cancel"},	
+		{"dlgShowMatInfoTitle", "Material Information"},
+		{"dlgShowMatInfoSee", "SEE INFO"},
+		{"dlgShowMatInfo", "Points with the selected material:"},
 
 		//ChooseCrossSectionMaterialDialog
 		{"dlgCCSMTitle", "Choose Material"},

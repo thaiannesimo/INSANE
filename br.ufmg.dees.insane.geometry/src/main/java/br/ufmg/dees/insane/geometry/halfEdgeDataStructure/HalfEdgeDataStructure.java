@@ -1319,7 +1319,6 @@ public class HalfEdgeDataStructure implements Serializable {
 	
 	/**
 	 * This method checks if the face already exist on the current data structure.
-	 * @param dataStructure the current data structure
 	 * @param heList the list of half-edges of the face
 	 * @return true (should be implemented)
 	 */
@@ -1330,7 +1329,6 @@ public class HalfEdgeDataStructure implements Serializable {
 	
 	/**
 	 * This method checks if the face already exist on the current data structure.
-	 * @param dataStructure the current data structure
 	 * @param vList the list of vertices of the face
 	 * @return true (should be implemented)
 	 */
@@ -1341,7 +1339,6 @@ public class HalfEdgeDataStructure implements Serializable {
 	
 	/**
 	 * This method checks if the face already exist on the current data structure.
-	 * @param dataStructure the current data structure
 	 * @param edge the circular edge of the face
 	 * @return true (should be implemented)
 	 */

@@ -288,6 +288,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 						IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, z);
 						matPointP.setPoint(p);
 						matPointP.setVolume(dx, dy, dz);
+						matPointP.setLabel("" + (aux2 + 1));
 						
 						//if control is false, p is not part of the face;
 						boolean control = false;
