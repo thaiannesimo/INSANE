@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -726,7 +727,14 @@ public abstract class Element implements java.io.Serializable {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
-		IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix matrixB;
+		if (analysisModel instanceof PlaneShell){
+			Shape ms = this.getMenmbraneShapeFunction();
+			Shape bs = this.getBendingShapeFunction();
+			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()),bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		} else {
+			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		}
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(t.mul(displ)));
 	}
@@ -812,7 +820,14 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getPointInternalVariables(double[] a) {
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
-		IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix matrixB;
+		if (analysisModel instanceof PlaneShell){
+			Shape ms = this.getMenmbraneShapeFunction();
+			Shape bs = this.getBendingShapeFunction();
+			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()),bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		} else {
+			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		}
 		matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(t.mul(displ)));
 	}

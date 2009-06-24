@@ -77,14 +77,12 @@ import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
-import br.ufmg.dees.insane.analysisModel.PlaneStressWithDrillingRotation;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrainMicroplane;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlaneShell;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlaneShellDrilling;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
@@ -192,14 +190,11 @@ import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FlatShell;
-import br.ufmg.dees.insane.model.femModel.problemDriver.FlatShellCoplanar;
-import br.ufmg.dees.insane.model.femModel.problemDriver.FlatShellDrilling;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.KirchhoffThinPlate;
-import br.ufmg.dees.insane.model.femModel.problemDriver.MembraneWithDrilling;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -217,7 +212,6 @@ import br.ufmg.dees.insane.model.femModel.shape.L4;
 import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.model.femModel.shape.MZC;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
-import br.ufmg.dees.insane.model.femModel.shape.Q48;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
@@ -846,28 +840,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 					probDriver = new FlatShell();
 					((FlatShell) probDriver).setBendingProblemDriver(new Parametric());
 					((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
-				} else if (text.equals("FlatShellCoplanar")) {
-					probDriver = new FlatShellCoplanar();
-					((FlatShellCoplanar) probDriver).setBendingProblemDriver(new Parametric());
-					((FlatShellCoplanar) probDriver).setMembraneProblemDriver(new Parametric());
 				} else if (text.equals("FlatShellRMCI")) {
 					probDriver = new FlatShell();
 					((FlatShell) probDriver).setBendingProblemDriver(new RMThinPlateSubstituteShearStrain());
 					((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
-				} else if (text.equals("FlatShellCoplanarRMCI")) {
-					probDriver = new FlatShellCoplanar();
-					((FlatShellCoplanar) probDriver).setBendingProblemDriver(new RMThinPlateSubstituteShearStrain());
-					((FlatShellCoplanar) probDriver).setMembraneProblemDriver(new Parametric());
 				} else if (text.equals("FlatShellRMSI")) {
 					probDriver = new FlatShell();
 					((FlatShell) probDriver).setBendingProblemDriver(new ReissnerMindlinThinPlate());
 					((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
-				} else if (text.equals("FlatShellDrillingRMCI")) {
-					probDriver = new FlatShellDrilling();
-					((FlatShellDrilling) probDriver).setBendingProblemDriver(new RMThinPlateSubstituteShearStrain());
-					((FlatShellDrilling) probDriver).setMembraneProblemDriver(new MembraneWithDrilling());
-				} else if (text.equals("MembraneWithDrilling")) {
-					probDriver = new MembraneWithDrilling();
 				} else {
 					throw new Exception("Invalid ProblemDriver");
 				}
@@ -1073,11 +1053,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 						globAnl = new ReissnerMindlinPlaneShell();
 						model.add(globAnl);
 					}
-				} else if (text.equals("ReissnerMindlinPlaneShellDrilling")) {
-					if (model.getAnalysisModel(text) == null) {
-						globAnl = new ReissnerMindlinPlaneShellDrilling();
-						model.add(globAnl);
-					}
 				} else if (text.equals("DiscreteKirchhoffQuadrilateralShell")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new DiscreteKirchhoffQuadrilateralShell();
@@ -1106,11 +1081,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 				} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new DiscreteKirchhoffTriangularPlate();
-						model.add(globAnl);
-					}
-				} else if (text.equals("PlaneStressWithDrillingRotation")) {
-					if (model.getAnalysisModel(text) == null) {
-						globAnl = new PlaneStressWithDrillingRotation();
 						model.add(globAnl);
 					}
 				} else {
@@ -2494,14 +2464,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("RMCIQ4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q48") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q48")) {
-							if (model.getShape("Q48") == null) {
-								shp = new Q48();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q48"));
-							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
 							if (model.getShape("Q8") == null) {
 								shp = new Q8();
@@ -2619,16 +2581,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("Q4"));
-							elm.setMembraneShapeFunction(elm.getShape());
-							elm.setBendingShapeFunction(new RMCIQ4());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIDRQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIDRQ4")) {
-							if (model.getShape("Q48") == null) {
-								shp = new Q48();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q48"));
 							elm.setMembraneShapeFunction(elm.getShape());
 							elm.setBendingShapeFunction(new RMCIQ4());
 							elm.setMyProblemDriver(model.getProblemDriver());
@@ -2925,7 +2877,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							elm = new FrameElement();
 							elm.setShape(model.getShape("LinearCubic1DCart"));
-							elm.setMyProblemDriver(model.getProblemDriver());
+							elm.setMyProblemDriver(new Frame());
 						} else {
 							throw new Exception("Invalid Element Class");
 						}
@@ -3174,11 +3126,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 									anl = new ReissnerMindlinPlaneShell();
 									model.add(anl);
 								}
-							} else if (text.equals("ReissnerMindlinPlaneShellDrilling")) {
-								if (model.getAnalysisModel(text) == null) {
-									anl = new ReissnerMindlinPlaneShellDrilling();
-									model.add(anl);
-								}
 							} else if (text.equals("DiscreteKirchhoffQuadrilateralShell")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new DiscreteKirchhoffQuadrilateralShell();
@@ -3207,11 +3154,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new DiscreteKirchhoffTriangularPlate();
-									model.add(anl);
-								}
-							} else if (text.equals("PlaneStressWithDrillingRotation")) {
-								if (model.getAnalysisModel(text) == null) {
-									anl = new PlaneStressWithDrillingRotation();
 									model.add(anl);
 								}	
 							} else {

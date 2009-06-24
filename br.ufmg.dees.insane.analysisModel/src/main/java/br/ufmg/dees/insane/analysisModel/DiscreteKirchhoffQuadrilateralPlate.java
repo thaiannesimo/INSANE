@@ -378,9 +378,9 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
 		IMatrix n = new IMatrix(3, 12);
 		n.setZero();
 		for (int i = 0; i < 4; i++) {
-			n.setElement(0, i * 3, n1.getElement(i * 2));
-			n.setElement(1, (i * 3) + 1, n1.getElement(i * 2));
-			n.setElement(2, (i * 3) + 2, n1.getElement(i * 2));
+			n.setElement(0, i * 3, n1.getElement(i));
+			n.setElement(1, (i * 3) + 1, n1.getElement(i));
+			n.setElement(2, (i * 3) + 2, n1.getElement(i));
 		}
 		return n;
 	}

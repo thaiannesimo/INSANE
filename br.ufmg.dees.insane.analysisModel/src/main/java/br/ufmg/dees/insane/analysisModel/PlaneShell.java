@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since 20/05/2008
  */
 public abstract class PlaneShell extends AnalysisModel {
-
 	private static final long serialVersionUID = 1L;
 	
 	/**
@@ -69,19 +68,13 @@ public abstract class PlaneShell extends AnalysisModel {
 		double ym = cN.getElement(m, 1);
 		double zm = cN.getElement(m, 2);
 
-		// Calculates the direction cosines of the x local axis 
-		double xij = xj - xi;
-		double yij = yj - yi;
-		double zij = zj - zi;
-		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
-		double lxx = xij / lij;
-		double lxy = yij / lij;
-		double lxz = zij / lij;
-
 		// Calculates the direction cosines of the z local axis
 		double xim = xm - xi;
 		double yim = ym - yi;
 		double zim = zm - zi;
+		double xij = xj - xi;
+		double yij = yj - yi;
+		double zij = zj - zi;
 		double lzx = yij * zim - zij * yim;
 		double lzy = xim * zij - zim * xij;
 		double lzz = xij * yim - yij * xim;
@@ -89,12 +82,43 @@ public abstract class PlaneShell extends AnalysisModel {
 		lzx = lzx / dz;
 		lzy = lzy / dz;
 		lzz = lzz / dz;
-
+		
+		double lxx = 0.0;
+		double lxy = 0.0;
+		double lxz = 0.0;
+		double lyx = 0.0;
+		double lyy = 0.0;
+		double lyz = 0.0;
+		
+		
+		// Calculates the direction cosines of the x local axis 
+		if (lzx == 0.0 && lzy == 0) {
+			lxx = 1.0;
+			lxy = 0.0;
+			lxz = 0.0;
+		} else {
+			lxx = 1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
+			lxy = -1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
+			lxz = 0.0;
+		}
+		
 		// Calculates the direction cosines of the y local axis
-		double lyx = lzy * lxz - lxy * lzz;
-		double lyy = lxx * lzz - lzx * lxz;
-		double lyz = lzx * lxy - lzy * lxx;
+		if (lzx == 0.0 && lzy == 0) {
+			lyx = 0.0;
+			lyy = 1.0;
+			lyz = 0.0;
+		} else {
+			lyx = -lxy * lzz;
+			lyy = lzz * lxx;
+			lyz = lzx * lxy - lzy * lxx;
+			double dy = Math.sqrt(lyx * lyx + lyy * lyy + lyz * lyz);
+			lyx = lyx / dy;
+			lyy = lyy / dy;
+			lyz = lyz / dy;
+		}
+		
 
+		
 		IMatrix l = new IMatrix(5, 6);
 		l.setZero();
 		l.setElement(0, 0, lxx);
@@ -214,6 +238,31 @@ public abstract class PlaneShell extends AnalysisModel {
 		return b;
 	}
 
+	
+	
+	public IMatrix getInternalVariablesOperator(IMatrix dm, IMatrix dm2, IVector nm, IMatrix db, IMatrix db2, IVector nb, IMatrix c) {
+		IMatrix cl = this.getLocalCoords(this.getRotationMatrix(dm, c), c);
+		IMatrix bm = this.getPlaneAnalysisModel().getInternalVariablesOperator(dm, dm2, nm, cl);
+		IMatrix bf = this.getPlateAnalysisModel().getInternalVariablesOperator(db, db2, nb, cl);
+		int numberOfMembraneDOF = this.getPlaneAnalysisModel().getDOFLabels().getSize();
+		int numberOfPlateDOF = this.getPlateAnalysisModel().getDOFLabels().getSize();
+
+		IMatrix b = new IMatrix(bm.getNumRow() + bf.getNumRow(), bm.getNumCol() + bf.getNumCol());
+		b.setZero();
+
+		int contM = 0;
+		int contF = 0;
+		for (int i = 0; i < c.getNumRow(); i++) {
+			bm.copySubMatrix(0, contM, bm.getNumRow(), numberOfMembraneDOF, 0, contM + contF, b);
+			bf.copySubMatrix(0, contF, bf.getNumRow(), numberOfPlateDOF, bm.getNumRow(), numberOfMembraneDOF + contM + contF, b);
+
+			contM = contM + numberOfMembraneDOF;
+			contF = contF + numberOfPlateDOF;
+		}
+
+		return b;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public boolean containsDOFlabel(String s) {
@@ -332,7 +381,8 @@ public abstract class PlaneShell extends AnalysisModel {
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 
 		double t = gps.getThickness();
-		double cf = t * t / 12;
+		double cf = t;
+		//double cf = t * t * t / 12;
 		for (int i = 3; i < s.getSize(); i++) {
 			s.setElement(i, s.getElement(i) * cf);
 		}
@@ -379,19 +429,13 @@ public abstract class PlaneShell extends AnalysisModel {
 		double ym = cN.getElement(m, 1);
 		double zm = cN.getElement(m, 2);
 
-		// Calculates the direction cosines of the x local axis 
-		double xij = xj - xi;
-		double yij = yj - yi;
-		double zij = zj - zi;
-		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
-		double lxx = xij / lij;
-		double lxy = yij / lij;
-		double lxz = zij / lij;
-
-		// Calculates the direction cosines of the z local axis 
+		// Calculates the direction cosines of the z local axis
 		double xim = xm - xi;
 		double yim = ym - yi;
 		double zim = zm - zi;
+		double xij = xj - xi;
+		double yij = yj - yi;
+		double zij = zj - zi;
 		double lzx = yij * zim - zij * yim;
 		double lzy = xim * zij - zim * xij;
 		double lzz = xij * yim - yij * xim;
@@ -399,11 +443,40 @@ public abstract class PlaneShell extends AnalysisModel {
 		lzx = lzx / dz;
 		lzy = lzy / dz;
 		lzz = lzz / dz;
-
-		// Calculates the direction cosines of the y local axis 
-		double lyx = lzy * lxz - lxy * lzz;
-		double lyy = lxx * lzz - lzx * lxz;
-		double lyz = lzx * lxy - lzy * lxx;
+		
+		double lxx = 0.0;
+		double lxy = 0.0;
+		double lxz = 0.0;
+		double lyx = 0.0;
+		double lyy = 0.0;
+		double lyz = 0.0;
+		
+		
+		// Calculates the direction cosines of the x local axis 
+		if (lzx == 0.0 && lzy == 0) {
+			lxx = 1.0;
+			lxy = 0.0;
+			lxz = 0.0;
+		} else {
+			lxx = 1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
+			lxy = -1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
+			lxz = 0.0;
+		}
+		
+		// Calculates the direction cosines of the y local axis
+		if (lzx == 0.0 && lzy == 0) {
+			lyx = 0.0;
+			lyy = 1.0;
+			lyz = 0.0;
+		} else {
+			lyx = -lxy * lzz;
+			lyy = lzz * lxx;
+			lyz = lzx * lxy - lzy * lxx;
+			double dy = Math.sqrt(lyx * lyx + lyy * lyy + lyz * lyz);
+			lyx = lyx / dy;
+			lyy = lyy / dy;
+			lyz = lyz / dy;
+		}
 
 		IMatrix l = new IMatrix(3, 3);
 		l.setZero();
@@ -439,5 +512,6 @@ public abstract class PlaneShell extends AnalysisModel {
 		}
 		return localCoords;
 	}
+
 
 }

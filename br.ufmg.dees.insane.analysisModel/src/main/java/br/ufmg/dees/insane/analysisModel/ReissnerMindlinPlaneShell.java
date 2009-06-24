@@ -27,6 +27,9 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
 
 /** 
  * A class representing analysis model referring to the elements of Reissner-Mindlin Plane Shell.
@@ -48,6 +51,28 @@ public class ReissnerMindlinPlaneShell extends PlaneShell implements Serializabl
 	@Override
 	public String getLabel() {
 		return "ReissnerMindlinPlaneShell";
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+
+		
+		double t = gps.getThickness();
+		s.setElement(0, s.getElement(0) * t);
+		s.setElement(1, s.getElement(1) * t);
+		s.setElement(2, s.getElement(2) * t);
+		//s.setElement(6, s.getElement(6) * t);
+		//s.setElement(7, s.getElement(7) * t);
+		
+		double cf = t * t * t / 12;
+		s.setElement(3, s.getElement(3) * cf);
+		s.setElement(4, s.getElement(4) * cf);
+		s.setElement(5, s.getElement(5) * cf);		
+
+		
+		return s;
+
 	}
 
 	

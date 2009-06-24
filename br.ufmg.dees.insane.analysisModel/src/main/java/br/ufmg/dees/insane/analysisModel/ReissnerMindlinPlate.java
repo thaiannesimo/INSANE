@@ -197,7 +197,7 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		double t = gps.getThickness();
-		double cf = t * t / 12;
+		double cf = t * t * t / 12;
 		for (int i = 0; i < 3; i++) {
 			s.setElement(i, s.getElement(i) * cf);
 		}
