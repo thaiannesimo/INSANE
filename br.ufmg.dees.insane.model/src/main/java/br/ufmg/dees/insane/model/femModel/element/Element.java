@@ -189,7 +189,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Return the membrane shape of a shell element.
 	 * @return the shape function.
 	 */
-	public Shape getMenmbraneShapeFunction() {
+	public Shape getMembraneShapeFunction() {
 		return membraneShapeFunction;
 	}
 
@@ -729,7 +729,7 @@ public abstract class Element implements java.io.Serializable {
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell){
-			Shape ms = this.getMenmbraneShapeFunction();
+			Shape ms = this.getMembraneShapeFunction();
 			Shape bs = this.getBendingShapeFunction();
 			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()),bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		} else {
@@ -822,7 +822,7 @@ public abstract class Element implements java.io.Serializable {
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell){
-			Shape ms = this.getMenmbraneShapeFunction();
+			Shape ms = this.getMembraneShapeFunction();
 			Shape bs = this.getBendingShapeFunction();
 			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()),bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		} else {

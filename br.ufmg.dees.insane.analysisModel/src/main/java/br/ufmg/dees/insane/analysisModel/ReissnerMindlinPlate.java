@@ -513,19 +513,13 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 		double ym = cN.getElement(m, 1);
 		double zm = cN.getElement(m, 2);
 
-		// Calculates the direction cosines of the x local axis 
-		double xij = xj - xi;
-		double yij = yj - yi;
-		double zij = zj - zi;
-		double lij = Math.sqrt(xij * xij + yij * yij + zij * zij);
-		double lxx = xij / lij;
-		double lxy = yij / lij;
-		double lxz = zij / lij;
-
-		// Calculates the direction cosines of the z local axis 
+		// Calculates the direction cosines of the z local axis
 		double xim = xm - xi;
 		double yim = ym - yi;
 		double zim = zm - zi;
+		double xij = xj - xi;
+		double yij = yj - yi;
+		double zij = zj - zi;
 		double lzx = yij * zim - zij * yim;
 		double lzy = xim * zij - zim * xij;
 		double lzz = xij * yim - yij * xim;
@@ -533,11 +527,40 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 		lzx = lzx / dz;
 		lzy = lzy / dz;
 		lzz = lzz / dz;
-
-		// Calculates the direction cosines of the y local axis 
-		double lyx = lzy * lxz - lxy * lzz;
-		double lyy = lxx * lzz - lzx * lxz;
-		double lyz = lzx * lxy - lzy * lxx;
+		
+		double lxx = 0.0;
+		double lxy = 0.0;
+		double lxz = 0.0;
+		double lyx = 0.0;
+		double lyy = 0.0;
+		double lyz = 0.0;
+		
+		
+		// Calculates the direction cosines of the x local axis 
+		if (lzx == 0.0 && lzy == 0) {
+			lxx = 1.0;
+			lxy = 0.0;
+			lxz = 0.0;
+		} else {
+			lxx = -1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
+			lxy = 1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
+			lxz = 0.0;
+		}
+		
+		// Calculates the direction cosines of the y local axis
+		if (lzx == 0.0 && lzy == 0) {
+			lyx = 0.0;
+			lyy = 1.0;
+			lyz = 0.0;
+		} else {
+			lyx = -lxy * lzz;
+			lyy = lzz * lxx;
+			lyz = lzx * lxy - lzy * lxx;
+			double dy = Math.sqrt(lyx * lyx + lyy * lyy + lyz * lyz);
+			lyx = lyx / dy;
+			lyy = lyy / dy;
+			lyz = lyz / dy;
+		}
 
 		IMatrix l = new IMatrix(3, 3);
 		l.setZero();

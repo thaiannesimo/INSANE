@@ -97,8 +97,8 @@ public abstract class PlaneShell extends AnalysisModel {
 			lxy = 0.0;
 			lxz = 0.0;
 		} else {
-			lxx = 1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
-			lxy = -1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
+			lxx = -1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
+			lxy = 1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
 			lxz = 0.0;
 		}
 		
@@ -458,8 +458,8 @@ public abstract class PlaneShell extends AnalysisModel {
 			lxy = 0.0;
 			lxz = 0.0;
 		} else {
-			lxx = 1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
-			lxy = -1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
+			lxx = -1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
+			lxy = 1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
 			lxz = 0.0;
 		}
 		
