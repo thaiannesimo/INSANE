@@ -93,6 +93,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"menuDiscreteCrossSection", "Seção Tranversal Discretizada"},
 		{"textDiscreteCrossSectionPropertiesM", "Propriedades"},	
 		{"textChooseCrossSectionMaterialsM", "Escolher Material"},
+		
 
 
 		// Menu View
@@ -193,7 +194,9 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		//North tool bar (DiscreteCrossSectionInterface)
 		{"toolTipDiscreteCrossSectionproperties", "Propiedades"},
 		{"toolTipChooseCrossSectionMaterials", "Escolher Material"},
-
+		{"toolTipShowMaterialInfo","Mostrar informações dos materiais"},
+		{"toolTipShowMaterialPointsLabel", "Mostrar nome dos pontos materiais"},
+		
 		//WestToolBar
 		
 		//Select Tool Bar /menuSelect

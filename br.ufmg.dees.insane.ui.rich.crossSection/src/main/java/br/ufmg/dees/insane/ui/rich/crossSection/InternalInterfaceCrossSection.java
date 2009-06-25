@@ -428,8 +428,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdMakeRecHole = new MakeRectangularHoleCommand(this);
 	private Command cmdMakeHole = new MakePolygonalHoleCommand(this);
 	private Command cmdMakeCircularHole = new MakeCircularHoleCommand(this);
-	private Command cmdDivideEdges = new DivideEdgesCommand(this);
-
+	
 	// Modify Commands
 	private Command cmdCopyObj = new CopyObjectsCommand(this);
 	private Command cmdMoveObj = new MoveObjectsCommand(this);

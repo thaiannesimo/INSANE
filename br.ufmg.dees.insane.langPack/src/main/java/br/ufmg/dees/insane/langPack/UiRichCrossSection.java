@@ -183,6 +183,8 @@ public class UiRichCrossSection extends ListResourceBundle {
 		//North tool bar (DiscreteCrossSectionInterface)
 		{"toolTipDiscreteCrossSectionproperties", "Properties"},
 		{"toolTipChooseCrossSectionMaterials", "Choose Material"},
+		{"toolTipShowMaterialInfo","Show material information"},
+		{"toolTipShowMaterialPointsLabel", "Show Material Points Label"},
 
 		 //WestToolBar
 		
@@ -265,10 +267,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgCFMPMaterials","Materials"},
 		{"dlgCFMBtnApply","Apply"},
 		{"dlgCFMBtnOk","OK"},
-		{"dlgCFMBtnCancel","Cancel"},	
-		{"dlgShowMatInfoTitle", "Material Information"},
-		{"dlgShowMatInfoSee", "SEE INFO"},
-		{"dlgShowMatInfo", "Points with the selected material:"},
+		{"dlgCFMBtnCancel","Cancel"},		
 
 		//ChooseCrossSectionMaterialDialog
 		{"dlgCCSMTitle", "Choose Material"},
@@ -279,6 +278,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgCCSMBtnApply","Apply"},
 		{"dlgCCSMBtnOk","OK"},
 		{"dlgCCSMBtnCancel","Cancel"},
+		
 		
 		//CrossSectionPropertiesDialog
 		{"dlgCSPTitle", "Properties"},

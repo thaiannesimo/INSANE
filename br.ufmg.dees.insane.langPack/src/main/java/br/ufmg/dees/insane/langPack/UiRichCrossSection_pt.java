@@ -93,6 +93,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"menuDiscreteCrossSection", "Se\u00e7\u00e3o Tranversal Discretizada"},
 		{"textDiscreteCrossSectionPropertiesM", "Propriedades"},	
 		{"textChooseCrossSectionMaterialsM", "Escolher Material"},
+		
 
 
 		// Menu View
@@ -193,7 +194,9 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		//North tool bar (DiscreteCrossSectionInterface)
 		{"toolTipDiscreteCrossSectionproperties", "Propiedades"},
 		{"toolTipChooseCrossSectionMaterials", "Escolher Material"},
-
+		{"toolTipShowMaterialInfo","Mostrar informa\u00e7\u00f5es dos materiais"},
+		{"toolTipShowMaterialPointsLabel", "Mostrar nome dos pontos materiais"},
+		
 		//WestToolBar
 		
 		//Select Tool Bar /menuSelect
@@ -276,9 +279,6 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgCFMBtnApply","Aplicar"},
 		{"dlgCFMBtnOk","OK"},
 		{"dlgCFMBtnCancel","Cancelar"},
-		{"dlgShowMatInfoTitle", "Informações"},
-		{"dlgShowMatInfoSee", "VER DADOS"},
-		{"dlgShowMatInfo", "Pontos com o material selecionado:"},
 		
 		//ChooseCrossSectionMaterialDialog
 		{"dlgCCSMTitle", "Escolher Material"},

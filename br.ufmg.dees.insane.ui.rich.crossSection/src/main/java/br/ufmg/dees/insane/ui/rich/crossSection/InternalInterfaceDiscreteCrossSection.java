@@ -148,7 +148,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 	private static CmdButton showMaterialPointsLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
 	private static CmdButton showMaterialPointsCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
-	private static CmdButton showMaterialInformationCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
+	private static CmdButton showMaterialInformationCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material16.gif")));
 	
 	// zoom Tool bar
 	private static JToolBar zoomToolBar = new JToolBar();
@@ -442,10 +442,10 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		itemZoomOut.addActionListener(this);
 
 		menuView.add(itemAll);
-		//itemAll.setCommand(zoomAllCmd);
+		itemAll.setCommand(zoomAllCmd);
 		itemAll.removeListeners();
 		itemAll.addActionListener(this);
-		itemAll.setEnabled(false);
+		itemAll.setEnabled(true);
 		
 		menuView.add(itemExtents);
 		itemExtents.setCommand(addCmdZE);
@@ -453,10 +453,10 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		itemExtents.addActionListener(this);
 
 		menuView.add(itemLastZoom);
-		//itemLastZoom.setCommand(lastZoomCmd);
+		itemLastZoom.setCommand(zoonPreviousCmd);
 		itemLastZoom.removeListeners();
 		itemLastZoom.addActionListener(this);
-		itemLastZoom.setEnabled(false);
+		itemLastZoom.setEnabled(true);
 
 		menuView.addSeparator();
 		
@@ -708,6 +708,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		itemViewLocalAxis.setText(bundle.getString("uiItemLocalAxis"));
 
 		// Menu Settings
+		menuSettings.setText(bundle.getString("uiMenuSettings"));
 		itemLimitsSettings.setText(bundle.getString("uiItemLimitsSettings"));
 	
 		// Select Tool Bar
@@ -718,8 +719,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	    //Show toolbar
 		showToolBar.setName(bundle.getString("showToolBarName"));
 		showMaterialPointsCoordsButton.setToolTipText(bundle.getString("toolTipShowMatPointsCoords"));
-		showMaterialPointsLabelButton.setToolTipText("Show Material Points Label");
-		
+		showMaterialPointsLabelButton.setToolTipText(bundle.getString("toolTipShowMaterialPointsLabel"));
+		showMaterialInformationCommand.setToolTipText(bundle.getString("toolTipShowMaterialInfo"));
 		// Zoom Tool Bar
 		redraw.setToolTipText(bundle.getString("toolTipRedraw"));
 		zoom.setToolTipText(bundle.getString("toolTipZoomWindow"));
