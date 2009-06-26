@@ -26,15 +26,12 @@
 
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import javax.media.opengl.GL;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 
 /**
  * This is a class to set the view plan to the XZ plan (adapted for OpenGL).
@@ -63,24 +60,41 @@ public class SetPlanXZCommandJOGL implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
+		GL gl = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getGL();
 		
-		ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
-		controller.computeBarycenter();
+		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		
-		double t1 = controller.getBarycenter().getCoords().getX();
-		double t2 = controller.getBarycenter().getCoords().getY();
-		double t3 = controller.getBarycenter().getCoords().getZ();
+		gl.glPushMatrix();
 		
-		Translation translation1 = new Translation(-t1, -t2, -t3);
-		RotationInX rotation1 = new RotationInX(-90);
-		Translation translation2 = new Translation(t1, t2, t3);
+		gl.glOrtho(0, 256, 0, 256, -1, 1);
+		gl.glMatrixMode(GL.GL_PROJECTION);
+		gl.glLoadIdentity();
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glLoadIdentity();
+		gl.glRotatef(30.0f, 1.0f, 0.0f, 0.0f);
 		
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(translation1);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotation1);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(translation2);
+		gl.glPopMatrix();
 		
+		
+		
+//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
+//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
+//		
+//		ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
+//		controller.computeBarycenter();
+//		
+//		double t1 = controller.getBarycenter().getCoords().getX();
+//		double t2 = controller.getBarycenter().getCoords().getY();
+//		double t3 = controller.getBarycenter().getCoords().getZ();
+//		
+//		Translation translation1 = new Translation(-t1, -t2, -t3);
+//		RotationInX rotation1 = new RotationInX(-90);
+//		Translation translation2 = new Translation(t1, t2, t3);
+//		
+//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(translation1);
+//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotation1);
+//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(translation2);
+//		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

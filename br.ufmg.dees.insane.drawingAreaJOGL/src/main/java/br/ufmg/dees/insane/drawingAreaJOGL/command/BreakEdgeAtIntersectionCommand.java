@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A command to break edges (at 2 edges' intersection).
@@ -212,68 +213,20 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		IPoint3d vS2 = e2.getVStart().getCoords();
 		IPoint3d vE2 = e2.getVEnd().getCoords();
 		
-		double r[] = new double[6];
+		double r1[] = new double[3];
+		r1[0] = vE1.getX() - vS1.getX();
+		r1[1] = vE1.getY() - vS1.getY();
+		r1[2] = vE1.getZ() - vS1.getZ();
+		IVector vec1 = new IVector(r1);
 		
-		r[0] = vE1.getX() - vS1.getX();
-		r[1] = vE1.getY() - vS1.getY();
-		r[2] = vE1.getZ() - vS1.getZ();
-		r[3] = vE2.getX() - vS2.getX();
-		r[4] = vE2.getY() - vS2.getY();
-		r[5] = vE2.getZ() - vS2.getZ();
-		
-		double t[] = new double[3];
-		for (int i = 0; i < t.length; i++)
-			t[i] = 0.0;
-		
-		if (r[0] != 0.0)
-			t[0] = (vS2.getX() - vS1.getX()) / r[0];
-		if (r[1] != 0.0)
-			t[1] = (vS2.getY() - vS1.getY()) / r[1];
-		if (r[2] != 0.0)
-			t[2] = (vS2.getZ() - vS1.getZ()) / r[2];
-		
-		if (t[0] != 0.0 && t[1] != 0.0 && t[2] != 0.0) {
-			if (t[0] == t[1] && t[1] == t[2]) {
-				if (0 <= t[0] && t[0] <= 1) {
-					control = true;
-				}
-			}
-		}
-		if (t[0] == 0.0 && t[1] != 0.0 && t[2] != 0.0) {
-			if (t[1] == t[2]) {
-				if (0 <= t[1] && t[1] <= 1) {
-					control = true;
-				}
-			}
-		}
-		if (t[0] != 0.0 && t[1] == 0.0 && t[2] != 0.0) {
-			if (t[0] == t[2]) {
-				if (0 <= t[0] && t[0] <= 1) {
-					control = true;
-				}
-			}
-		}
-		if (t[0] != 0.0 && t[1] != 0.0 && t[2] == 0.0) {
-			if (t[1] == t[0]) {
-				if (0 <= t[1] && t[1] <= 1) {
-					control = true;
-				}
-			}
-		}
-		if (t[0] == 0.0 && t[1] == 0.0 && t[2] != 0.0) {
-			if (0 <= t[2] && t[2] <= 1) {
-				control = true;
-			}
-		}
-		if (t[0] != 0.0 && t[1] == 0.0 && t[2] == 0.0) {
-			if (0 <= t[0] && t[0] <= 1) {
-				control = true;
-			}
-		}
-		if (t[0] == 0.0 && t[1] != 0.0 && t[2] == 0.0) {
-			if (0 <= t[1] && t[1] <= 1) {
-				control = true;
-			}
+		double r2[] = new double[3];
+		r2[0] = vE2.getX() - vS2.getX();
+		r2[1] = vE2.getY() - vS2.getY();
+		r2[2] = vE2.getZ() - vS2.getZ();
+		IVector vec2 = new IVector(r2);
+
+		if (Math.abs(vec1.dot(vec2)) != (vec1.norm()*vec2.norm())) {
+			control = true;
 		}
 		
 		return control;
