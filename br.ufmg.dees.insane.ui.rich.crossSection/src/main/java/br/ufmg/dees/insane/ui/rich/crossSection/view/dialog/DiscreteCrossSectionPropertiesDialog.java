@@ -171,8 +171,6 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 	double xC = auxQy / a;
 	double yC = auxQx / a;
 	
-	System.out.println("xC: " + xC + "yC: " + yC);
-	
 	model.setCentroid(new IPoint3d(xC, yC, 0.0));
 	
 	//Moment of inertia (xC, yC)
@@ -204,7 +202,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 		// panel inertia
 		panelInertia = new JPanel();
 		panelInertia.setLayout(null);
-		panelInertia.setBorder(BorderFactory.createTitledBorder(null, "Momentos de Inércia em relação aos eixos:", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelInertia.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCSPInertia"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelInertia.setBounds(5, 70, 230, 240);
 		getContentPane().add(panelInertia);		
 		
@@ -230,7 +228,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 		fieldForArea.setEditable(false);
 		
 		labelOrigin = new JLabel();
-		labelOrigin.setText("I) x e y ");
+		labelOrigin.setText("I) x & y ");
 		labelOrigin.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelInertia.add(labelOrigin);
 		labelOrigin.setBounds(10, 10, 230, 25);
@@ -279,7 +277,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 		fieldForIZ.setEditable(false);
 		
 		labelCentroid1 = new JLabel();
-		labelCentroid1.setText("II) centroidais ");
+		labelCentroid1.setText(bundle.getString("dlgCSPCentroidals"));
 		labelCentroid1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelInertia.add(labelCentroid1);
 		labelCentroid1.setBounds(10, 115, 230, 25);
@@ -330,7 +328,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 		numberFormat.setMaximumFractionDigits(3);
 		
 		labelCentroid2 = new JLabel();
-		labelCentroid2.setText("Centróide: " + "(" + numberFormat.format(model.getCentroid().getX()) + ", " +  numberFormat.format(model.getCentroid().getY()) + ", " + numberFormat.format(model.getCentroid().getZ()) + ")");
+		labelCentroid2.setText(bundle.getString("dlgCSPCentroid") + "(" + numberFormat.format(model.getCentroid().getX()) + ", " +  numberFormat.format(model.getCentroid().getY()) + ", " + numberFormat.format(model.getCentroid().getZ()) + ")");
 		labelCentroid2.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelInertia.add(labelCentroid2);
 		labelCentroid2.setBounds(10, 220, 230, 25);

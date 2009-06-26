@@ -182,7 +182,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
 		fieldForArea.setBounds(60, 20, 130, 25);
 		fieldForArea.setEditable(false);
 		labelOrigin = new JLabel();
-		labelOrigin.setText("I) x e y ");
+		labelOrigin.setText("I) x & y ");
 		labelOrigin.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelInertia.add(labelOrigin);
 		labelOrigin.setBounds(10, 10, 230, 25);
