@@ -107,8 +107,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 		this.materialPointList = intFrame.getModel().getDg().getMaterialPoints();
 		this.instanciables = Material.getInstanciables();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		
-							
+									
 		initComponents();
 	}
 
@@ -261,7 +260,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 	}
 
 /**
- * Changes the material.
+ * This method goes trough the material points list and checks if the point has the material selected.
  */
 private void apply() {
 	
