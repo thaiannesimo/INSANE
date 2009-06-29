@@ -301,6 +301,10 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgCSPLLabelArea","área: "},
 		{"dlgCSPBtnOk","OK"},
 
+		{"dlgShowMatInfoTitle", "Informações"},	
+		{"dlgShowMatInfo", "Pontos com o material:"},	
+		{"dlgShowMatInfoSee", "Ver Info"},	
+
 		//DiscreteCrossSectionPropertiesDialog
 		{"dlgDCSPTitle", "Propriedades"},
 		{"dlgDCSPPPanelArea","Área"},

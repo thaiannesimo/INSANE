@@ -410,15 +410,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		itemModelsSelection.setMnemonic(KeyEvent.VK_S);
 		itemModelsSelection.removeListeners();
 		itemModelsSelection.addActionListener(this);
-
-		menuView.addSeparator();
-
-		menuView.add(itemDisplay);
-		// itemDisplay.setCommand(displayCmd);
-		itemDisplay.setMnemonic(KeyEvent.VK_S);
-		itemDisplay.removeListeners();
-		itemDisplay.addActionListener(this);
-
+		itemModelsSelection.setEnabled(false);
+		
 		menuView.addSeparator();
 
 		menuView.add(itemRedraw);
