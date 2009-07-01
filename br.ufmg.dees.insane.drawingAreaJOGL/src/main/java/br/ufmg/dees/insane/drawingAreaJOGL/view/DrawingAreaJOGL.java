@@ -86,6 +86,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	// DrawingArea Default shape.
 	private IPoint3d[] shp;
 	private IPoint3d[] box;
+	private IPoint3d[] zoomBox;
 
 	// mouse cursor dragged coords
 	private int dCX;
@@ -101,6 +102,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private IPoint3d pW = new IPoint3d();
 	private IPoint3d inputWPoint = new IPoint3d();
 	private double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
+	private double[] zoomCoord = new double[4]; // wx, wy, wz; // returned xyz coords	
 	// view point
 	private Point pV = new Point();
 	private Point inputVPoint = new Point();
@@ -383,6 +385,14 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/**
 	 * @return the world point.
 	 */
+	public IPoint3d getZoomCoord() {
+		IPoint3d p = new IPoint3d(zoomCoord[0], zoomCoord[1], zoomCoord[2]);
+		return p;
+	}
+	
+	/**
+	 * @return the world point.
+	 */
 	public Point getViewPoint() {
 		Point p = new Point((int) vcoord[0], (int) vcoord[1]);
 		return p;
@@ -599,6 +609,22 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public IPoint3d[] getBox() {
 		return box;
+	}
+	
+	/**
+	 * Sets shape.
+	 * @param s shape
+	 */
+	public void setZoomBox(IPoint3d[] s) {
+		zoomBox = s;
+	}
+
+	/**
+	 * Returns shape.
+	 * @return shape
+	 */
+	public IPoint3d[] getZoomBox() {
+		return zoomBox;
 	}
 
 	/**
@@ -830,12 +856,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		
 		
 		gl.glPushMatrix();
+
+		gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
+		
 		gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
 		gl.glMultMatrixf(matrix, 0);
-		gl.glPushMatrix();
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
-		
-		gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
 		
 		this.view.getControllerJOGL().display(dr);
 		
@@ -866,11 +892,26 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		IPoint3d po = this.getWorldPoint();
 		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
 		gl.glEnd();
-		gl.glPopMatrix();
 		drawGrid(gl);
 		gl.glPopMatrix();
 		gl.glFlush();
 		
+	gl.glPushMatrix();
+		gl.glLoadIdentity();
+		capturingZoom(gl, glu);
+		if (this.getZoomBox() != null) {
+			gl.glDisable(GL.GL_DEPTH_TEST);
+			gl.glBegin(GL.GL_LINE_LOOP);
+			for (int i = 0; i < this.getZoomBox().length; i++) {
+				gl.glColor3d(155, 155, 155);
+				gl.glVertex3d(this.getZoomBox()[i].getX(), this.getZoomBox()[i].getY(), this.getZoomBox()[i].getZ());
+			}
+			gl.glEnd();
+			gl.glEnable(GL.GL_DEPTH_TEST);
+			this.setZoomBox(null);
+		}
+	gl.glPopMatrix();
+	
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
 			
@@ -1042,6 +1083,66 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		double[] auxVc = new double[4];
 		glu.gluProject(inputWPoint.getX(), inputWPoint.getY(), inputWPoint.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, auxVc, 0);
 		this.pV = new Point((int) auxVc[0], (int) auxVc[1]);
+	}
+	
+	/**
+	 * Capturing view and world coords.
+	 * @param gl the current gl.
+	 * @param glu the current glu.
+	 */
+	private void capturingZoom(GL gl, GLU glu) {
+		int x = 0;
+		int y = 0;
+		
+		MouseEvent e;
+		if (eventMouseMoved != null) {
+			e = eventMouseMoved;
+		} else if (eventMouseDragged != null) {
+			e = eventMouseDragged;
+		} else if (eventMouseClicked != null) {
+			e = eventMouseClicked;
+		} else if (eventMouseEntered != null) {
+			e = eventMouseEntered;
+		} else if (eventMouseExited != null) {
+			e = eventMouseExited;
+		} else if (eventMousePressed != null) {
+			e = eventMousePressed;
+		} else if (eventMouseReleased != null) {
+			e = eventMouseReleased;
+		} else {
+			e = eventMouseClicked;
+		}
+
+		int[] viewport = new int[4];
+		double[] mvmatrix = new double[16];
+		double[] projmatrix = new double[16];
+
+		int realY = 0; // GL y coord pos
+		zoomCoord = new double[4]; // wx, wy, wz; // returned xyz coords
+		double[] vcoord = new double[4];
+		
+		if (e != null) {
+			 x = e.getX();
+			 y = e.getY();
+		} 
+
+		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+
+		realY = viewport[3] - (int) y - 1;
+
+		int winX = x;
+		int winY = realY;
+
+		gl.glReadBuffer(GL.GL_FRONT);
+		FloatBuffer buffer = FloatBuffer.allocate(3);
+		gl.glReadPixels(winX, winY, 1, 1, GL.GL_DEPTH_COMPONENT, GL.GL_FLOAT, buffer);
+		float[] pixels = new float[3];
+		pixels = buffer.array();
+
+		glu.gluUnProject((double) x, (double) realY, pixels[0], mvmatrix, 0, projmatrix, 0, viewport, 0, zoomCoord, 0);
+		glu.gluProject(zoomCoord[0], zoomCoord[1], zoomCoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
 	}
 
 	/**

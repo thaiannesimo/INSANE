@@ -58,7 +58,7 @@ public class PreviewZoomCommand implements Command {
 	 */
 	public void execute() {
 		try {
-			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getZoomCoord();
 			IPoint3d p1 = init;
 			//if Z is locked, get its value;
 			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
@@ -88,7 +88,7 @@ public class PreviewZoomCommand implements Command {
 			shape[1] = p2;
 			shape[2] = p3;
 			shape[3] = p4;
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(shape);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setZoomBox(shape);
 		} catch (NullPointerException e) {
 			Toolkit.getDefaultToolkit().beep();
 			System.out.print(e.toString());

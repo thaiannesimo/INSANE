@@ -45,7 +45,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
  */
-public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseListener, MouseMotionListener, MouseWheelListener, GLEventListener {
+public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseListener, 
+MouseMotionListener, MouseWheelListener, GLEventListener {
 
 	private static final long serialVersionUID = 1L;
 
@@ -84,7 +85,7 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseL
 	 * @param view the view.
 	 */
 	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-		//super(caps);
+		super(caps);
 		this.view = view;
 		this.addMouseListener(this);
 		this.addMouseWheelListener(this);
@@ -628,5 +629,5 @@ public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseL
 	public void setZDim(double dim) {
 		zDim = dim;
 	}
-
+	
 }

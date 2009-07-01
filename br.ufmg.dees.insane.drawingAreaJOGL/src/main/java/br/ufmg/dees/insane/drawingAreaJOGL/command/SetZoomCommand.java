@@ -60,7 +60,7 @@ public class SetZoomCommand implements Command {
 	 */
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		IPoint3d point = new IPoint3d(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint());
+		IPoint3d point = new IPoint3d(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getZoomCoord());
 		click++;
 		
 				
@@ -74,7 +74,7 @@ public class SetZoomCommand implements Command {
 			double width = Math.abs(point.getX() - po.getX());
 			double heigth = Math.abs(point.getY() - po.getY());
 			
-			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getZoomCoord();
 			ArrayList<Vertex> vList = new ArrayList<Vertex>();
 			
 			Vertex p1 = new Vertex("", po);
@@ -86,14 +86,14 @@ public class SetZoomCommand implements Command {
 			vList.add(p2);
 			vList.add(p3);
 			vList.add(p4);
-					
+			
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(ComputationalGeometry.barycentre(vList));
-			//((IViewJOGL) parent.getView()).getControllerJOGL().setBarycenter(ComputationalGeometry.barycentre(vList));
+			
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(width, heigth, ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits()[5]);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(width, heigth, ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits()[5]);
 
-			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 
+			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			
 			double movX = -(point.getX() - po.getX());
@@ -113,7 +113,6 @@ public class SetZoomCommand implements Command {
 
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setShape(null);
-			
 		}
 	}
 
