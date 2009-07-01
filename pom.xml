@@ -35,9 +35,9 @@
 	<module>br.ufmg.dees.insane.ui.rich.geo</module>
 	<module>br.ufmg.dees.insane.ui.rich.geoJOGL</module>
 	<module>br.ufmg.dees.insane.ui.rich.postp</module>
-	<module>br.ufmg.dees.insane.ui.web</module>
+	<!--<module>br.ufmg.dees.insane.ui.web</module>-->
 	<module>br.ufmg.dees.insane.util</module>
-	<module>br.ufmg.dees.insane.webServiceClient</module>
+	<!--<module>br.ufmg.dees.insane.webServiceClient</module>-->
 	<module>br.ufmg.dees.insane.xyplot</module>
 	<module>br.ufmg.dees.insane.drawingAreaJOGL</module>
 	<module>br.ufmg.dees.insane.drawJOGL</module>

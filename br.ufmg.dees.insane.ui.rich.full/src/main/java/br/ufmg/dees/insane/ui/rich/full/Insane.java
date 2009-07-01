@@ -222,6 +222,25 @@ public class Insane {
 			}
 		} catch (Exception e) {
 		}
+		
+//		String system = System.getProperty("os.name");
+//		String libExtension =".dll";
+//				
+//		if(system.contains("Windows")){
+//			libExtension = ".dll";
+//		}
+//		if(system.contains("Unix")){
+//			libExtension = ".so";
+//		}
+//		String gluegen = "gluegen-rt";
+//		String joglAWT = "jogl_awt";
+//		String joglCG = "joglcg";
+//		String jogl = "jogl";
+//		
+//		System.loadLibrary(gluegen);  
+//		System.loadLibrary(joglAWT);  
+//		System.loadLibrary(joglCG);  
+//		System.loadLibrary(jogl);  
 		new Insane(currentLocale);
 	}
 
