@@ -124,6 +124,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private GLUquadric quadratic;
 	private GL gl;
 
+	//Rotations mapping.
 	private ArcBall arcBall = new ArcBall((float) DrawingAreaJOGL.WIDTH, (float) DrawingAreaJOGL.HEIGHT);
 	private final Object matrixLock = new Object();
 	private Matrix4f lastRot = new Matrix4f();
@@ -273,6 +274,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		mousePressedCmd = null;
 		mouseReleasedCmd = null;
 		setShape(null);
+		setBox(null);
+		setZoomBox(null);
 	}
 
 	/**
@@ -383,7 +386,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * @return the world point.
+	 * @return the world point to compute zoom limits.
 	 */
 	public IPoint3d getZoomCoord() {
 		IPoint3d p = new IPoint3d(zoomCoord[0], zoomCoord[1], zoomCoord[2]);
@@ -428,13 +431,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			if (mouseClickedCmd != null) {
 				mouseClickedCmd.execute();
 			}
-
-			//IPoint3d a = this.getWorldPoint(new Point(e.getX(), e.getY()));
-			//System.out.println("wX: " + a.getX() + " wY: " + a.getY() + " wZ: " + a.getZ());
-
-			//Point b = this.getViewPoint(a);
-			//System.out.println("vX: " + b.getX() + " vY: " + b.getY());
-			//System.out.println("evvX: " + e.getX() + " evvY: " + e.getY());
 		}
 		if (e.getButton() == MouseEvent.BUTTON2) {
 			if (wheelMouseClickedCmd != null) {
@@ -856,87 +852,86 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		
 		
 		gl.glPushMatrix();
-
-		gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
-		
-		gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
-		gl.glMultMatrixf(matrix, 0);
-		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
-		
-		this.view.getControllerJOGL().display(dr);
-		
-		if (this.getBox() != null) {
-			gl.glBegin(GL.GL_LINE_LOOP);
-			for (int i = 0; i < this.getBox().length; i++) {
-				gl.glColor3d(155, 155, 155);
-				gl.glVertex3d(this.getBox()[i].getX(), this.getBox()[i].getY(), this.getBox()[i].getZ());
+			// setting limits
+			if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
+				this.view.getViewStateJOGL().setLimitsHasChanged(false);
+				double[] limits = new double[6];
+				limits[0] = this.view.getViewStateJOGL().getLimits()[0];
+				limits[1] = this.view.getViewStateJOGL().getLimits()[1];
+				limits[2] = this.view.getViewStateJOGL().getLimits()[2];
+				limits[3] = this.view.getViewStateJOGL().getLimits()[3];
+				limits[4] = this.view.getViewStateJOGL().getLimits()[4];
+				limits[5] = this.view.getViewStateJOGL().getLimits()[5];
+				this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
+				if (!this.view.getViewStateJOGL().isLastZoom()) {
+					this.view.getViewStateJOGL().getPreviousLimits().add(limits);
+				}
+				this.view.getViewStateJOGL().setLastZoom(false);
+				this.view.getDrawingAreaJOGL().init(dr);
 			}
-			gl.glEnd();
-			this.setBox(null);
-		}
-
-		if (this.getShape() != null) {
-			gl.glBegin(GL.GL_LINES);
-			for (int i = 0; i < this.getShape().length; i++) {
-				gl.glColor3d(155, 155, 155);
-				gl.glVertex3d(this.getShape()[i].getX(), this.getShape()[i].getY(), this.getShape()[i].getZ());
+	
+			double translationX = -auxBary.getCoords().getX();
+			double translationY = -auxBary.getCoords().getY();
+			double translationZ = -auxBary.getCoords().getZ();
+			gl.glTranslated(translationX, translationY, translationZ);
+	
+			gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
+			gl.glMultMatrixf(matrix, 0);
+			gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
+	
+			this.view.getControllerJOGL().display(dr);
+	
+			if (this.getBox() != null) {
+				gl.glBegin(GL.GL_LINE_LOOP);
+				for (int i = 0; i < this.getBox().length; i++) {
+					gl.glColor3d(155, 155, 155);
+					gl.glVertex3d(this.getBox()[i].getX(), this.getBox()[i].getY(), this.getBox()[i].getZ());
+				}
+				gl.glEnd();
+				this.setBox(null);
 			}
+	
+			if (this.getShape() != null) {
+				gl.glBegin(GL.GL_LINES);
+				for (int i = 0; i < this.getShape().length; i++) {
+					gl.glColor3d(155, 155, 155);
+					gl.glVertex3d(this.getShape()[i].getX(), this.getShape()[i].getY(), this.getShape()[i].getZ());
+				}
+				gl.glEnd();
+				this.setShape(null);
+			}
+	
+			capturing(gl, glu);
+			// drawing reference point
+			gl.glPointSize(5);
+			gl.glBegin(GL.GL_POINTS);
+			gl.glColor3d(255, 0, 0);
+			IPoint3d po = this.getWorldPoint();
+			gl.glVertex3d(po.getX(), po.getY(), po.getZ());
 			gl.glEnd();
-			this.setShape(null);
-		}		
-		capturing(gl, glu);
-		// drawing reference point
-		gl.glPointSize(5);
-		gl.glBegin(GL.GL_POINTS);
-		gl.glColor3d(255, 0, 0);
-		IPoint3d po = this.getWorldPoint();
-		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
-		gl.glEnd();
-		drawGrid(gl);
+			drawGrid(gl);
 		gl.glPopMatrix();
 		gl.glFlush();
-		
-	gl.glPushMatrix();
-		gl.glLoadIdentity();
-		gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
-		capturingZoom(gl, glu);
-		if (this.getZoomBox() != null) {
-			gl.glDisable(GL.GL_DEPTH_TEST);
-			gl.glBegin(GL.GL_LINE_LOOP);
-			for (int i = 0; i < this.getZoomBox().length; i++) {
-				gl.glColor3d(155, 155, 155);
-				gl.glVertex3d(this.getZoomBox()[i].getX(), this.getZoomBox()[i].getY(), this.getZoomBox()[i].getZ());
-			}
-			gl.glEnd();
-			gl.glEnable(GL.GL_DEPTH_TEST);
-			this.setZoomBox(null);
-		}
-	gl.glPopMatrix();
-	
-		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
-			this.view.getViewStateJOGL().setLimitsHasChanged(false);
-			
-			double[] limits = new double[6];
-			
-			limits[0] = this.view.getViewStateJOGL().getLimits()[0];
-			limits[1] = this.view.getViewStateJOGL().getLimits()[1];
-			limits[2] = this.view.getViewStateJOGL().getLimits()[2];			
-			limits[3] = this.view.getViewStateJOGL().getLimits()[3];
-			limits[4] = this.view.getViewStateJOGL().getLimits()[4];
-			limits[5] = this.view.getViewStateJOGL().getLimits()[5];
-			
-			this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
-			
-			
-			if (!this.view.getViewStateJOGL().isLastZoom()) {
-				this.view.getViewStateJOGL().getPreviousLimits().add(limits);
-			
-			}
-			this.view.getViewStateJOGL().setLastZoom(false);
-			this.view.getDrawingAreaJOGL().init(dr);
-		}
 
-		gl.glFlush();
+		// Capturing and computing new limits for zoom command.
+		gl.glPushMatrix();
+			gl.glLoadIdentity();
+			gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
+			capturingZoom(gl, glu);
+			if (this.getZoomBox() != null) {
+				gl.glDisable(GL.GL_DEPTH_TEST);
+				gl.glBegin(GL.GL_LINE_LOOP);
+				for (int i = 0; i < this.getZoomBox().length; i++) {
+					gl.glColor3d(155, 155, 155);
+					gl.glVertex3d(this.getZoomBox()[i].getX(), this.getZoomBox()[i].getY(), this.getZoomBox()[i].getZ());
+				}
+				gl.glEnd();
+				gl.glEnable(GL.GL_DEPTH_TEST);
+				this.setZoomBox(null);
+			}
+		gl.glPopMatrix();
+
+	gl.glFlush();
 	}
 
 	/** {@inheritDoc} */
@@ -978,13 +973,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 		gl.glLoadIdentity();
-
-		// this.display(dr);
 	}
 
 	/** {@inheritDoc} */
 	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
-
 		GL gl = dr.getGL();
 
 		ligthting(gl);
@@ -1025,7 +1017,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int x = 0;
 		int y = 0;
 		
-		
 		MouseEvent e;
 		if (eventMouseMoved != null) {
 			e = eventMouseMoved;
@@ -1057,7 +1048,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			 x = e.getX();
 			 y = e.getY();
 		} 
-		
 
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);

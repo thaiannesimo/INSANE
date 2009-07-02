@@ -45,12 +45,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
  */
-public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseListener, 
-MouseMotionListener, MouseWheelListener, GLEventListener {
+public abstract class PrintableGridCanvasJOGL extends GLJPanel implements MouseListener, MouseMotionListener, MouseWheelListener, GLEventListener {
 
 	private static final long serialVersionUID = 1L;
 
-	private TransformJOGL transform = new TransformJOGL();
 	// private Point viewPoint = new Point();
 	private boolean isGridOn = false;
 	private Color gridColor = Color.black;
@@ -85,7 +83,7 @@ MouseMotionListener, MouseWheelListener, GLEventListener {
 	 * @param view the view.
 	 */
 	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-		//super(caps);
+		super(caps);
 		this.view = view;
 		this.addMouseListener(this);
 		this.addMouseWheelListener(this);
@@ -324,22 +322,6 @@ MouseMotionListener, MouseWheelListener, GLEventListener {
 			zMin = (-zDim / 2.0);
 			zMax = (zDim / 2.0);
 		}
-	}
-
-	/**
-	 * Return the TransformJOGL.
-	 * @return the transform the TransformJOGL.
-	 */
-	public TransformJOGL getTransform() {
-		return transform;
-	}
-
-	/**
-	 * Set the TransformJOGL to transform.
-	 * @param transform the transform to set
-	 */
-	public void setTransform(TransformJOGL transform) {
-		this.transform = transform;
 	}
 
 	/**
@@ -629,5 +611,5 @@ MouseMotionListener, MouseWheelListener, GLEventListener {
 	public void setZDim(double dim) {
 		zDim = dim;
 	}
-	
+
 }
