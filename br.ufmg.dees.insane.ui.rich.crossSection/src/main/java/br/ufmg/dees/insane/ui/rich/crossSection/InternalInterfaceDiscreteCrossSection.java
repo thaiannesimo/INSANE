@@ -102,7 +102,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdMenu itemMoveDialog = new CmdMenu("Move");
 	private static CmdMenu showMaterialPointsLabelM = new CmdMenu();
 	private static CmdMenu showMaterialPointsCoordsM = new CmdMenu();
-
+	private static CmdMenu showMaterialInformationCommandM = new CmdMenu();
 	private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
 	private final CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
 
@@ -390,7 +390,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		chooseMaterialsM.setText(bundle.getString("textChooseCrossSectionMaterialsM"));
 		chooseMaterialsM.removeListeners();
 		chooseMaterialsM.addActionListener(this);
-
+		
+		
 		// Setting menu Settings
 		menuSettings.removeAll();
 		menuSettings.setMnemonic(KeyEvent.VK_S);
@@ -462,6 +463,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		showMaterialPointsCoordsM.setCommand(cdmShowVerticesCoords);
 		showMaterialPointsCoordsM.removeListeners();
 		showMaterialPointsCoordsM.addActionListener(this);
+		
+		menuView.add(showMaterialInformationCommandM);
+		showMaterialInformationCommandM.setCommand(cmdShowMatInfo);
+		showMaterialInformationCommandM.setText(bundle.getString("toolTipShowMaterialInfo"));
+		showMaterialInformationCommandM.removeListeners();
+		showMaterialInformationCommandM.addActionListener(this);
+		
 		
 		menuView.addSeparator();
 

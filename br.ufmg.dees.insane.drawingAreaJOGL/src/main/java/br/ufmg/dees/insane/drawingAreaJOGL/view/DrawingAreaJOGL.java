@@ -898,6 +898,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		
 	gl.glPushMatrix();
 		gl.glLoadIdentity();
+		gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
 		capturingZoom(gl, glu);
 		if (this.getZoomBox() != null) {
 			gl.glDisable(GL.GL_DEPTH_TEST);
