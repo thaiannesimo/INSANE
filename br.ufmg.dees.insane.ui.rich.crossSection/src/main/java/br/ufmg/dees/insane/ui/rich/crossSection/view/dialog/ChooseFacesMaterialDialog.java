@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 
 /**
  * This dialog allows the user to choose different materials for each face by giving it's label.
@@ -90,14 +91,14 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	private JButton pickPoitsButton;
 	private JButton applyButton; 
 	private JButton okButton;
-	private JButton calcelButton;
+	private JButton materialButton;
 	private JButton btnColorBody;
 	
 		
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionGeometricModel crossSection;
 	private ViewStateJOGL state;
-	private ArrayList<Material>  instanciables;
+	private ArrayList<Material>  materialsAvailable;
 	private ArrayList<Face> selectedFacesList;
 		
 	private String[] facesLabelList;
@@ -105,7 +106,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	private String[] materialsLabelList;
 	private InnerListModel listModel = new InnerListModel();
 	private boolean apllyTest = false; 
-			
+	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent interface
@@ -115,10 +116,10 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		this.instanciables = Material.getInstanciables();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.selectedFacesList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
 		this.crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();				
+		this.materialsAvailable = crossSection.getMaterialsList();
 		initComponents();
 	}
 
@@ -140,10 +141,10 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		}
 				
 		
-		int size2 = instanciables.size();
+		int size2 = materialsAvailable.size();
 		materialsLabelList = new String[size2];
 		for (int j = 0; j < size2; j++) {
-			materialsLabelList[j] = instanciables.get(j).getLabel();			
+			materialsLabelList[j] = materialsAvailable.get(j).getLabel();			
 		}
 		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -305,16 +306,30 @@ public class ChooseFacesMaterialDialog extends JDialog {
 			}
 		});
 		
-		// Cancel button
-		calcelButton = new JButton();
-		calcelButton.setText(bundle.getString("dlgCFMBtnCancel"));
-		calcelButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(calcelButton);
-		calcelButton.setBounds(180, 315, 70, 25);
-		calcelButton.addActionListener(new ActionListener() {
+		// Material button
+		materialButton = new JButton();
+		materialButton.setText(bundle.getString("dlgCFMBtnCancel"));
+		materialButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(materialButton);
+		materialButton.setBounds(180, 315, 70, 25);
+		materialButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				close();
+				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
+				mat.execute();
+				
+				
+				materialsAvailable = crossSection.getMaterialsList();
+				int size2 = materialsAvailable.size();
+				materialsLabelList = new String[size2];
+				for (int j = 0; j < size2; j++) {
+					materialsLabelList[j] = materialsAvailable.get(j).getLabel();			
+				}
+					
+				materialsList.setListData(materialsLabelList);
+				materialsList.repaint();
+				materialsPanel.repaint();
+				
 			}
 		});
 				
@@ -411,7 +426,7 @@ private void apply() {
 selectedFacesLabelList = ((InnerListModel) selectedFList.getModel()).getStrings();
 
 	int index = materialsList.getSelectedIndex();
-	Material material = instanciables.get(index);
+	Material material = materialsAvailable.get(index);
 	for (int i = 0; i < selectedFacesLabelList.length; i++) {
 		Face f = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(selectedFacesLabelList[i]);
 		f.setValue("material", material);

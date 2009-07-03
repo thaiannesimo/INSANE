@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialInformationCommand;
@@ -114,6 +115,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static JMenu menuDiscreteCrossSection = new JMenu();
 	private static CmdMenu discreteCrossSectionPropertiesM = new CmdMenu();
 	private static CmdMenu chooseMaterialsM = new CmdMenu();
+	
 
 	// Select ToolBar
 	private static JToolBar selectToolBar = new JToolBar();
@@ -149,7 +151,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdButton showMaterialPointsLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
 	private static CmdButton showMaterialPointsCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
 	private static CmdButton showMaterialInformationCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material16.gif")));
-	
+	private static CmdButton createMaterialBtn = new CmdButton(); 
 	// zoom Tool bar
 	private static JToolBar zoomToolBar = new JToolBar();
 
@@ -178,6 +180,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command zoomAllCmd = new ZoomAllCommand(this); 
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
+	//private Command createMaterialCmd = new CreateMaterialCommand(this); 
 	
 	/**
 	 * The Constructor method for this class.

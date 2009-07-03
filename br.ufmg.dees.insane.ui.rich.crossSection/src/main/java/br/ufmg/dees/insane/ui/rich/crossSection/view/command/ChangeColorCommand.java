@@ -60,8 +60,6 @@ public class ChangeColorCommand implements Command {
 		ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false);
 		dlg.setVisible(true);	
 		
-		
-		
 	}
 
 	/**

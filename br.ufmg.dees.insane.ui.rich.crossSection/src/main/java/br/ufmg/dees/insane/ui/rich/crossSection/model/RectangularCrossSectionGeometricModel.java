@@ -25,9 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -59,6 +62,7 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 		this.b = b;
 		this.h = h;
 		super.setDataStructure(new HalfEdgeDataStructure());
+		super.setMaterialsList(new ArrayList<Material>());
 		computePoints();
 	}
 	

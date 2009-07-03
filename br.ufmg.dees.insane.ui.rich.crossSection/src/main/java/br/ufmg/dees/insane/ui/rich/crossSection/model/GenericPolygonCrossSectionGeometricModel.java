@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -49,7 +50,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	 */
 	public GenericPolygonCrossSectionGeometricModel() {
 		this.setDegeneration(new PrescribedDegeneration());
-		
+		this.setMaterialsList(new ArrayList<Material>());
 	}
 	
 	/**

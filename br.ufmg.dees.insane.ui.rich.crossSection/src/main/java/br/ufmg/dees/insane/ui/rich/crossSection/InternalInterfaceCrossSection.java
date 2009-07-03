@@ -116,6 +116,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChangeColorCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChooseFacesMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CrossSectionPropertiesCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscretizeCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand;
@@ -243,7 +244,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu crossSectionPropertiesM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
 	private static CmdMenu discretizeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdMenu chooseFacesMaterialM	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
-	
+	private static CmdButton createMaterialBtn = new CmdButton(); 
 	// Select ToolBar
 	private static JToolBar selectToolBar = new JToolBar();
     private static CmdButton selectWindowButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
@@ -371,7 +372,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdProp = new CrossSectionPropertiesCommand(this);
 	private Command addCmdD = new DiscretizeCrossSectionCommand(this);
 	private Command addCmdCM = new ChooseFacesMaterialCommand(this);
-
+	private Command createMaterialCmd = new CreateMaterialCommand(this); 
+		
 	// Command Zoom
 	private Command redrawCmd = new RedrawCommandJOGL(this);
 	private Command zoomCmd = new ZoomCommand(this);
@@ -1021,9 +1023,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		chooseFacesMaterialCommand.removeListeners();
 		chooseFacesMaterialCommand.addActionListener(this);
 		
-		
-		
-		
+		northtoolBar.add(createMaterialBtn);
+		setDimensionButtons(createMaterialBtn);
+		createMaterialBtn.setCommand(createMaterialCmd);
+		createMaterialBtn.removeListeners();
+		createMaterialBtn.addActionListener(this);
 		
 		drawToolBar.removeAll();
 		drawToolBar.setFloatable(true);

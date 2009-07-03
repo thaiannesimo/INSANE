@@ -36,12 +36,13 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * This is the CrossSection geometric model. It's composed by a degeneration(only used as a Prescribed Degeneration) and a points list.
+ * This is the CrossSection geometric model. It's composed by a degeneration(only used as a Prescribed Degeneration) and a half edge data structure.
  * @author deboracordeiro
  * @since 2008
  */
@@ -51,20 +52,7 @@ public abstract class CrossSectionGeometricModel {
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
 	private IPoint3d centroid;
 	private HashMap<String, Object> map = new HashMap<String, Object>();
-	
-	/**
-	 * @return the map
-	 */
-	public HashMap<String, Object> getMap() {
-		return map;
-	}
-
-	/**
-	 * @param map the map to set
-	 */
-	public void setMap(HashMap<String, Object> map) {
-		this.map = map;
-	}
+	private ArrayList<Material> materialsList = new ArrayList<Material>();	
 
 	/**
 	 * The Constructor method for this class.
@@ -269,6 +257,33 @@ public abstract class CrossSectionGeometricModel {
 		this.centroid = centroid;
 	}
 	
+	/**
+	 * @return the map
+	 */
+	public HashMap<String, Object> getMap() {
+		return map;
+	}
+
+	/**
+	 * @param map the map to set
+	 */
+	public void setMap(HashMap<String, Object> map) {
+		this.map = map;
+	}
+	
+	/**
+	 * @return the materialsList
+	 */
+	public ArrayList<Material> getMaterialsList() {
+		return materialsList;
+	}
+
+	/**
+	 * @param materialsList the materialsList to set
+	 */
+	public void setMaterialsList(ArrayList<Material> materialsList) {
+		this.materialsList = materialsList;
+	}
 	
 
 }
