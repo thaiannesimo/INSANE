@@ -55,8 +55,8 @@ public class ValidateSAXStream {
 	 * @throws SAXException A SAXException can be thrown
 	 */
 	public ValidateSAXStream(String schema) throws SAXException {
-	//	SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-		SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.DEFAULT_NS_PREFIX);
+		//SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+		SchemaFactory sf = SchemaFactory.newInstance("http://www.w3.org/2001/XMLSchema");
 		this.compiledSchema = sf.newSchema(new File(schema));
 	}
 
