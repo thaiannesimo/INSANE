@@ -38,6 +38,7 @@ import javax.swing.JInternalFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
 import javax.swing.event.InternalFrameEvent;
@@ -437,6 +438,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	/** {@inheritDoc} */
 	@Override
 	public JMenuBar getJMenuBar() {
+		JPopupMenu.setDefaultLightWeightPopupEnabled(false);
 		return jMenuBar;
 	}
 
