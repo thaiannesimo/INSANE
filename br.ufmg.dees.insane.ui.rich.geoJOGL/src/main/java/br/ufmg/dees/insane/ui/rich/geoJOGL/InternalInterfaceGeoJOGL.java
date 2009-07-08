@@ -37,10 +37,10 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
@@ -139,7 +139,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 
 	private IView	 			view					= new GeoJOGLView(this);
 	private InsaneProperties 	properties				= new InsaneProperties();
-	private GLJPanel 			drawArea				= new GLJPanel();
+	private JPanel 			drawArea				= new JPanel();
 	private ArrayList<Command> 	undoList				= new ArrayList<Command>();
 	
 	private NumberFormat 		numberFormat;

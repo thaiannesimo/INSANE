@@ -36,10 +36,10 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
+import javax.swing.JPanel;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
@@ -141,7 +141,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private IViewJOGL view = new CrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
-	private GLJPanel drawArea = new GLJPanel();
+	private JPanel drawArea = new JPanel();
 
 	// menus
 	// Menu View

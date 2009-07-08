@@ -39,13 +39,13 @@ import java.util.Locale;
 import java.util.Observable;
 import java.util.ResourceBundle;
 
-import javax.media.opengl.GLJPanel;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
@@ -169,7 +169,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private Locale currentLocale;
 	private InsaneProperties properties = new InsaneProperties();
 	private IView view = new PostpJOGLView(this);
-	private GLJPanel drawArea = new GLJPanel();
+	private JPanel drawArea = new JPanel();
 	private ParserHalfEdge parser;
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private PostpModel postpModel;
