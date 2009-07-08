@@ -268,6 +268,8 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"dlgCFMBtnApply","Apply"},
 		{"dlgCFMBtnOk","OK"},
 		{"dlgCFMBtnCancel","Cancel"},	
+		{"dlgCFMBtbCreateMaterial", "New"},
+		{"dlgCFMBtbColor", "Color"},
 
 		{"dlgShowMatInfoTitle", "Material Information"},	
 		{"dlgShowMatInfo", "Points with the given material:"},	

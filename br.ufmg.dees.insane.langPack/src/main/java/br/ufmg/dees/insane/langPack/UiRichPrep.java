@@ -746,11 +746,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg7", "Remove the material:  "},
 		{"dlgMaterial_msg8", "New material"},
 		{"dlgMaterial_msg9", "Name"},
-		{"dlgMaterial_msg10", "Already exist a material with this name."},
+		{"dlgMaterial_msg10", "A material with this name already exist."},
 		{"dlgMaterial_msg11", "This field needs a real number."},
 		{"dlgMaterial_msg12", "Not defined yet."},
 		{"dlgMaterial_msg13", "The materials wasn't defined yet!"},
-		{"dlgMaterial_msg14", "This material is defined at any sections."},
+		{"dlgMaterial_msg14", "This material is being used, can not be removed!"},
 		{"dlgMaterial_msg15", "None"},
 
 

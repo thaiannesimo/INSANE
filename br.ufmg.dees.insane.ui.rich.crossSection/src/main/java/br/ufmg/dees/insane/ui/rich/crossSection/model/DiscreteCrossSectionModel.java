@@ -25,11 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -43,7 +45,8 @@ public class DiscreteCrossSectionModel {
 	private HalfEdgeDataStructure discreteDataStructure = new HalfEdgeDataStructure();
 	private IPoint3d centroid;
 	private HashMap<String, Object> map = new HashMap<String, Object>();
-	
+	private ArrayList<Material> materialsList = new ArrayList<Material>();	
+
 
 	/**
 	 * The Constructor method for this class.
@@ -124,5 +127,19 @@ public class DiscreteCrossSectionModel {
 	 */
 	public void setMap(HashMap<String, Object> map) {
 		this.map = map;
+	}
+	
+	/**
+	 * @return the materialsList
+	 */
+	public ArrayList<Material> getMaterialsList() {
+		return materialsList;
+	}
+
+	/**
+	 * @param materialsList the materialsList to set
+	 */
+	public void setMaterialsList(ArrayList<Material> materialsList) {
+		this.materialsList = materialsList;
 	}
 }

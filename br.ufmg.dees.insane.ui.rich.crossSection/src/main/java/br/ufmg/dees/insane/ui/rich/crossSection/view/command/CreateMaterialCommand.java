@@ -26,25 +26,25 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChooseFacesMaterialDialog;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ModelMaterialListDialog;
 
 
 /**
- * This command is used to choose the face's material and the correspondent color. 
+ * This command is used to create a new material. 
  * @author deboracordeiro
  * @since 2009
  */
 public class CreateMaterialCommand implements Command {
 	
-	private InternalInterfaceCrossSection parent;
+	private InternalInterface parent;
 	
 	/**
 	 * The Constructor.
-	 * @param parent the {@link InternalInterfaceCrossSection}
+	 * @param parent the {@link InternalInterface}
 	 */
-	public CreateMaterialCommand(InternalInterfaceCrossSection parent) {
+	public CreateMaterialCommand(InternalInterface parent) {
 		this.parent = parent;
 	}
 	

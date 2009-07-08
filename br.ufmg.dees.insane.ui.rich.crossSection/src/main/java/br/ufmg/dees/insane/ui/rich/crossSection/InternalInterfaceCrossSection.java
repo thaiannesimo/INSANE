@@ -244,7 +244,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu crossSectionPropertiesM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
 	private static CmdMenu discretizeCrossSectionM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdMenu chooseFacesMaterialM	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
-	private static CmdButton createMaterialBtn = new CmdButton(); 
+	private static CmdButton createMaterialBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif"))); 
 	// Select ToolBar
 	private static JToolBar selectToolBar = new JToolBar();
     private static CmdButton selectWindowButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
@@ -1004,30 +1004,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		lockZ.setCommand(lockZCmd);
 		lockZ.removeListeners();
 		lockZ.addActionListener(this);
-					
-		northtoolBar.add(crossSectionPropertiesCommand);
-		setDimensionButtons(crossSectionPropertiesCommand);
-		crossSectionPropertiesCommand.setCommand(addCmdProp);
-		crossSectionPropertiesCommand.removeListeners();
-		crossSectionPropertiesCommand.addActionListener(this);
-
-		northtoolBar.add(discretizeCrossSectionCommand);
-		setDimensionButtons(discretizeCrossSectionCommand);
-		discretizeCrossSectionCommand.setCommand(addCmdD);
-		discretizeCrossSectionCommand.removeListeners();
-		discretizeCrossSectionCommand.addActionListener(this);
-						
-		northtoolBar.add(chooseFacesMaterialCommand);
-		setDimensionButtons(chooseFacesMaterialCommand);
-		chooseFacesMaterialCommand.setCommand(addCmdCM);
-		chooseFacesMaterialCommand.removeListeners();
-		chooseFacesMaterialCommand.addActionListener(this);
-		
-		northtoolBar.add(createMaterialBtn);
-		setDimensionButtons(createMaterialBtn);
-		createMaterialBtn.setCommand(createMaterialCmd);
-		createMaterialBtn.removeListeners();
-		createMaterialBtn.addActionListener(this);
 		
 		drawToolBar.removeAll();
 		drawToolBar.setFloatable(true);
@@ -1148,6 +1124,17 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		btnMakePolygonalHole.setCommand(cmdMakeHole);
 		btnMakePolygonalHole.addActionListener(this);
 		
+		northtoolBar.add(createMaterialBtn);
+		setDimensionButtons(createMaterialBtn);
+		createMaterialBtn.setCommand(createMaterialCmd);
+		createMaterialBtn.removeListeners();
+		createMaterialBtn.addActionListener(this);
+								
+		northtoolBar.add(chooseFacesMaterialCommand);
+		setDimensionButtons(chooseFacesMaterialCommand);
+		chooseFacesMaterialCommand.setCommand(addCmdCM);
+		chooseFacesMaterialCommand.removeListeners();
+		chooseFacesMaterialCommand.addActionListener(this);
 			
 		northtoolBar.add(crossSectionPropertiesCommand);
 		setDimensionButtons(crossSectionPropertiesCommand);
@@ -1160,15 +1147,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		discretizeCrossSectionCommand.setCommand(addCmdD);
 		discretizeCrossSectionCommand.removeListeners();
 		discretizeCrossSectionCommand.addActionListener(this);
-						
-		northtoolBar.add(chooseFacesMaterialCommand);
-		setDimensionButtons(chooseFacesMaterialCommand);
-		chooseFacesMaterialCommand.setCommand(addCmdCM);
-		chooseFacesMaterialCommand.removeListeners();
-		chooseFacesMaterialCommand.addActionListener(this);
-		
-
-			
+					
 		tbs.add(fileToolBar);
 		tbs.add(settingsToolBar);
 		tbs.add(drawToolBar);

@@ -90,6 +90,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	private JButton selectButton;
 	private JButton pickPoitsButton;
 	private JButton applyButton; 
+	private JButton cancelButton;
 	private JButton okButton;
 	private JButton materialButton;
 	private JButton btnColorBody;
@@ -255,8 +256,9 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		
 		//Color
 		btnColorBody = new JButton();
-		btnColorBody.setBackground(state.getFaceVisualizable().getColor());
-		btnColorBody.setBounds(10, 310, 180, 25);
+		btnColorBody.setBackground(state.getFaceVisualizable().getColorBodyList().get("colorCrossSection"));
+		btnColorBody.setText(bundle.getString("dlgCFMBtbColor"));
+		btnColorBody.setBounds(10, 310, 90, 25);
 		btnColorBody.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
@@ -265,6 +267,31 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		});
 		materials.add(btnColorBody);
 		
+		// Material button
+		materialButton = new JButton();
+		materialButton.setText(bundle.getString("dlgCFMBtbCreateMaterial"));
+		materialButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		materials.add(materialButton);
+		materialButton.setBounds(100, 310, 90, 25);
+		materialButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
+				mat.execute();
+							
+				materialsAvailable = crossSection.getMaterialsList();
+				int size2 = materialsAvailable.size();
+				materialsLabelList = new String[size2];
+				for (int j = 0; j < size2; j++) {
+					materialsLabelList[j] = materialsAvailable.get(j).getLabel();			
+				}
+					
+				materialsList.setListData(materialsLabelList);
+				materialsList.repaint();
+				materialsPanel.repaint();
+				
+			}
+		});
 		// apply button
 		applyButton = new JButton();
 
@@ -307,28 +334,15 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		});
 		
 		// Material button
-		materialButton = new JButton();
-		materialButton.setText(bundle.getString("dlgCFMBtnCancel"));
-		materialButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(materialButton);
-		materialButton.setBounds(180, 315, 70, 25);
-		materialButton.addActionListener(new ActionListener() {
+		cancelButton = new JButton();
+		cancelButton.setText(bundle.getString("dlgCFMBtnCancel"));
+		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(cancelButton);
+		cancelButton.setBounds(180, 315, 70, 25);
+		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
-				mat.execute();
-				
-				
-				materialsAvailable = crossSection.getMaterialsList();
-				int size2 = materialsAvailable.size();
-				materialsLabelList = new String[size2];
-				for (int j = 0; j < size2; j++) {
-					materialsLabelList[j] = materialsAvailable.get(j).getLabel();			
-				}
-					
-				materialsList.setListData(materialsLabelList);
-				materialsList.repaint();
-				materialsPanel.repaint();
+				close();
 				
 			}
 		});

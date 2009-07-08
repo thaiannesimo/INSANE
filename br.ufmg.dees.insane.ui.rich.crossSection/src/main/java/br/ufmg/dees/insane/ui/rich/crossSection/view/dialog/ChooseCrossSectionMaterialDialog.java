@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionC
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 
 /**
  * This dialog allows the user to choose different materials for each material
@@ -94,6 +95,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private JButton applyButton; 
 	private JButton okButton;
 	private JButton calcelButton;
+	private JButton materialButton;
 	private JButton btnColorBody;
 				
 	private InternalInterfaceDiscreteCrossSection intFrame;
@@ -118,7 +120,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		this.intFrame = parent;
 		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.materialPointList = intFrame.getModel().getDg().getMaterialPoints();
-		this.instanciables = Material.getInstanciables();
+		this.instanciables = intFrame.getModel().getMaterialsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.selectedFacesList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
 							
@@ -143,8 +145,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		pointsLabelList = new String[size1];
 		for (int i = 0; i < size1; i++) {
 			pointsLabelList[i] = "" + (i + 1);
-		}
-				
+		}				
 		
 		int size2 = instanciables.size();
 		materialsLabelList = new String[size2];
@@ -264,7 +265,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		//Color
 		btnColorBody = new JButton();
 		btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get("colorCrossSection"));
-		btnColorBody.setBounds(10, 310, 180, 25);
+		btnColorBody.setText(bundle.getString("dlgCFMBtbColor"));
+		btnColorBody.setBounds(10, 310, 90, 25);
 		btnColorBody.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
@@ -272,6 +274,32 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 			}
 		});
 		materials.add(btnColorBody);
+		
+		// Material button
+		materialButton = new JButton();
+		materialButton.setText(bundle.getString("dlgCFMBtbCreateMaterial"));
+		materialButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		materials.add(materialButton);
+		materialButton.setBounds(100, 310, 90, 25);
+		materialButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
+				mat.execute();
+							
+				instanciables = intFrame.getModel().getMaterialsList();
+				int size2 = instanciables.size();
+				materialsLabelList = new String[size2];
+				for (int j = 0; j < size2; j++) {
+					materialsLabelList[j] = instanciables.get(j).getLabel();			
+				}
+					
+				materialsList.setListData(materialsLabelList);
+				materialsList.repaint();
+				materialsPanel.repaint();
+				
+			}
+		});
 		
 		// apply button
 		applyButton = new JButton();
@@ -289,9 +317,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				clearSelectionList();
 				clearSelection();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				
-				
-				
+							
 			}
 		});
 
@@ -315,6 +341,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				close();
 			}
 		});
+		
+	
 		
 		// Cancel button
 		calcelButton = new JButton();
@@ -376,9 +404,8 @@ private void copy() {
 	
 	listModel = new InnerListModel();
 	listModel.add(((InnerListModel) selectedPointsList.getModel()).getStrings());
-	//for (int i = 0; i < selectedPoints.length; i++) {
-		listModel.add(choices);
-	//}
+	listModel.add(choices);
+
 	selectedPointsList.setModel(listModel);
 }
 
@@ -445,7 +472,8 @@ selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getSt
 		for (int i = 0; i < selectedPointsLabelList.length; i++) {
 			MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]) - 1);
 			p.setMaterial(material);
-			
+			Face f = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getModel().getDiscreteDataStructure().getFace(selectedPointsLabelList[i]);
+			f.setValue("material", material);
 		}
 		state.getDiscretizationVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
 		

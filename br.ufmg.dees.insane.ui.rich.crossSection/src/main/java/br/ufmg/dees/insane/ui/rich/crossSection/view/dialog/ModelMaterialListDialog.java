@@ -31,6 +31,7 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -40,6 +41,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -61,7 +63,9 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
@@ -78,14 +82,17 @@ import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 
 /**
  * This class allows the user to create new materials.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora
  * @since 01/10/2007
- * @version 05/10/2007
+ * @version 08/07/2009
  */
 public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
@@ -99,29 +106,43 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	private JList listPanel;
 	private JTable tableMat;
-	private InternalInterfaceCrossSection intFrame;
+	
+	private InternalInterface intFrame;
 	private InsaneInterface frame;
+	
 	private int w;
 	private Container container;
 	private NumberFormat nf;
 	private ResourceBundle bundle;
-	private CrossSectionGeometricModel model;
+	private Object model;
+	private ArrayList<Material> materialsList;
+	private LinkedList<Face> facesList;
 	private int matIndex;
 	private String[] columnName;
 	private Object[][] tabLines;
 	private String[] materialNames;
 	private JComboBox cmbMatMedia;
-
-// ****************************************************************************
 	
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceMesh
+	 * @param parent The InternalInterfaceCrossSection
 	 */
-	public ModelMaterialListDialog(InternalInterfaceCrossSection parent) {
+	public ModelMaterialListDialog(InternalInterface parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection();		
+		
+		if (parent instanceof InternalInterfaceCrossSection) {
+			this.model = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection();		
+			materialsList = ((CrossSectionGeometricModel) model).getMaterialsList();
+			facesList = ((CrossSectionGeometricModel) model).getDataStructure().getFacesList();
+		} 
+		
+		if (parent instanceof InternalInterfaceDiscreteCrossSection) {
+			this.model = ((DiscreteCrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();		
+			materialsList = ((DiscreteCrossSectionModel) model).getMaterialsList();
+			facesList = ((DiscreteCrossSectionModel) model).getDiscreteDataStructure().getFacesList();
+		}
+		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
 		columnName = new String[2];
@@ -134,13 +155,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		this.setResizable(false);
 		this.setModal(true);
 		this.validate();
-		this.setVisible(true);
+		
 	}
 
-// ****************************************************************************
+
 
 	/** Initializes the components of the dialog. */
 	public void init() {
+		
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);		
 		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
@@ -152,7 +176,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, getButtonsPanel());
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Return the tab Restraints.
@@ -168,7 +192,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		return sectionPanel;
 	}
 
-// ****************************************************************************
+
 
 	/**
 	 * @return materialPanel
@@ -223,7 +247,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 					matIndex = listPanel.getSelectedIndex();
 
-					ArrayList<Material> matList = model.getMaterialsList();
+					ArrayList<Material> matList = materialsList;
 					Material mat = matList.get(matIndex);
 					updateMatPropertiesPanel(mat);
 				}
@@ -232,6 +256,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 		JScrollPane scrollPanel = new JScrollPane(listPanel);
 		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+		listPanel.setForeground(new Color(0, 255, 0));
+		listPanel.setBackground(new Color(0, 0, 0));
 		this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
 		panel2.add(scrollPanel);
@@ -248,7 +274,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		return materialPanel;
 	}
 
-// ****************************************************************************
+
 
 	/**
 	 * @return propertiesPanel
@@ -263,8 +289,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
-		// ----------------------------------------------------------------------
-
+	
 		tabLines = new Object[11][2];
 
 		TableModel tblModel = new MaterialTableModel(tabLines, columnName);
@@ -286,7 +311,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 		propertiesPanel.add(scrollPanel);
 
-		ArrayList<Material> matList = model.getMaterialsList();
+		ArrayList<Material> matList = materialsList;
 		if (!matList.isEmpty()) {
 			Material mat = matList.get(0);
 			this.updateMatPropertiesPanel(mat);
@@ -295,7 +320,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		return propertiesPanel;
 	}
 
-// ****************************************************************************
+
 
 	/**
 	 * @return panelButtons
@@ -342,17 +367,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 		btnClose = new JButton(bundle.getString("btnClose"));
 		this.setDimensionComponent(btnClose, dimButtons);
-		btnClose.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent event) {
-				close();
-			}
-		});
-		
+		btnClose.addActionListener(this);
 		getRootPane().setDefaultButton(btnClose);
-		
-		
-		
+				
 		JPanel panelButtons2 = new JPanel();
 		this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
 		panelButtons2.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 5));
@@ -368,7 +385,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialNames
 	 */
 	private String[] updatesMaterialNames() {
-		ArrayList<Material> materialList = model.getMaterialsList();
+		ArrayList<Material> materialList = materialsList;
 
 		int nMat = materialList.size();
 		materialNames = new String[nMat];
@@ -379,8 +396,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 		return materialNames;
 	}
-
-// ****************************************************************************
 
 	/** 
 	 * Updates the names CrossSections. 
@@ -410,6 +425,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			}
 
 			tableMat.setEnabled(false);
+			tableMat.setForeground(new Color(0, 255, 0));
 			tableMat.setBackground(new Color(0, 0, 0));
 			TableColumn column0 = tableMat.getColumnModel().getColumn(0);
 			TableColumn column1 = tableMat.getColumnModel().getColumn(1);
@@ -419,9 +435,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			tableMat.repaint();
 		}
 	}
-
-// ****************************************************************************
-
+	
 	/**
 	 * Adds a new material.
 	 */
@@ -439,63 +453,63 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				mat = new LinearElasticIsotropic(1.0, shearmod, 0.2, 1.0, 1.0);
 				mat.setLabel(newName);
 				//mat.setMaterialMedia("LinearElasticIsotropic");
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("PolarLinearElasticIsotropic")) {
 				// ( elast, shearmod, ni, thermalcoeff, alpha, eta, lf, lt )
 				mat = new PolarLinearElasticIsotropic(1.0, shearmod, 0.2, 1.0, 1.0, 1.0, 1.0, 1.0);
 				mat.setLabel(newName);
 				//mat.setMaterialMedia("PolarLinearElasticIsotropic");
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("LinearElasticOrthotropic")) {
 				// ( E1, E2, E3, nu12, nu13, nu23, G12, G13, G23, thermalcoeff,
 				// shearfactor )
 				mat = new LinearElasticOrthotropic(1.0, 1.0, 1.0, 0.2, 0.2, 0.2, shearmod, shearmod, shearmod, 1.0, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("LinearPlasticIsotropic")) {
 				// ( elast, shearmod, ni, fy, thermalcoeff, shearfactor )
 				mat = new LinearPlasticIsotropic(1.0, shearmod, 0.2, 1.0, 1.0, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("BilinearPlasticIsotropic")) {
 				// ( elast, shearmod, ni, fy, thermalcoeff )
 				mat = new BilinearPlasticIsotropic(1.0, shearmod, 0.2, 1.0, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("ConcreteNB1")) {
 				// ( fck, ni, shearfactor )
 				mat = new ConcreteNB1(1.0, 0.2, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("ConcreteEC2")) {
 				// ( Ecm, Fcm, Dc1, Dcu, ni, shearfactor )
 				mat = new ConcreteEC2(1.0, 1.0, 1.0, 1.0, 0.2, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("ConcreteCarreira")) {
 				// ( E0, Fc, ec, Ft, et, ni, shearfactor)
 				mat = new ConcreteCarreira(1.0, 1.0, 1.0, 1.0, 1.0, 0.2, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("ConcreteIzzudin2002")) {
 				// ( Fc, Ec0, ni, shearfactor )
 				mat = new ConcreteIzzudin2002(1.0, 1.0, 0.2, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("ConcreteSun1993")) {
 				// ( Fc, ni, shearfactor )
 				mat = new ConcreteSun1993(1.0, 0.2, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 				
 			} else if (currentMatMedia.equals("CarreiraIngraffea")) {
 //				// (e0, es, nu, fc, ec, ft, gf, b )
@@ -507,19 +521,19 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				// (elast, hardening, ni, fy )
 				mat = new VonMises(1.0, 1.0, 0.2, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			
 			} else if (currentMatMedia.equals("PolarVonMises")) {
 				// (elast, hardening, ni, fy, alpha, eta, lf, lt)
 				mat = new PolarVonMises(1.0, 1.0, 0.2, 1.0, 1.0, 1.0, 1.0, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 						
 			} else if (currentMatMedia.equals("Ozbolt")) {
 				// MeshOzbolt(elast, nu, a1, p1, a, b, p, q, a2, p2, a3, p3, etaO, ka, a30)
 				mat = new Ozbolt(1.0, 0.2, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0);
 				mat.setLabel(newName);
-				model.getMaterialsList().add(mat);
+				materialsList.add(mat);
 			}
 
 			listPanel.setListData(this.updatesMaterialNames());
@@ -528,6 +542,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			matIndex = listPanel.getSelectedIndex();
 
 			tableMat.setEnabled(true);
+			tableMat.setForeground(new Color(0, 0, 0));
 			tableMat.setBackground(Color.WHITE);
 
 			btnApply.setEnabled(true);
@@ -539,72 +554,58 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	}
 
-	// ****************************************************************************
+	
 
 	/**
-	 * Removes a cross section from a FEM Model.
+	 * Removes a material from the list, as long as it's not used.
 	 */
 	private void removeMaterial() {
-//		if (listPanel.getSelectedValues().length != 0) {
-//			String matName = model.getMaterialsList().get(matIndex).getLabel();
-//
-//			int value;
-//			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgMaterial_msg7") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-//
-//			if (value == JOptionPane.YES_OPTION) {
-//				int total = 0;
-//			//	ArrayList<MeshSection> sectionList = model.getSectionsList();
-//
-//				if (!sectionList.isEmpty()) {
-//					for (int i = 0; i < sectionList.size(); i++) {
-//
-//						MeshSection sec = sectionList.get(i);
-//
-//						if (sec instanceof MeshLayersSection) {
-//
-//							MeshLayersSection mLayerSec = (MeshLayersSection) sec;
-//							ArrayList<MeshMaterial> matList = mLayerSec.getLayerMaterial();
-//							for (int j = 0; j < matList.size(); j++) {
-//								MeshMaterial matSearch = matList.get(j);
-//								if (matSearch.getLabel().equalsIgnoreCase(matName)) {
-//									total++;
-//								}
-//							}
-//						} else {
-//							if (sec.getMaterial().getLabel().equalsIgnoreCase(matName)) {
-//								total++;
-//							}
-//						}
-//					}
-//					if (total != 0) {
-//						String msg = bundle.getString("dlgMaterial_msg14");
-//						frame.getStatusBar().addText(msg);
-//						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-//					} else {
-//						model.getMaterialsList().remove(matIndex);
-//						listPanel.setListData(this.updatesMaterialNames());
-//						listPanel.repaint();
-//						listPanel.setSelectedIndex(0);
-//					}
-//				} else {
-//					model.getMaterialsList().remove(matIndex);
-//					listPanel.setListData(this.updatesMaterialNames());
-//					listPanel.repaint();
-//					listPanel.setSelectedIndex(0);
-//				}
-//				intFrame.setFemModel(null);
-//				intFrame.updateMenuAndToolBarModel();
-//			}
-//		}
-//		if (listPanel.getSelectedValues().length == 0) {
-//			tabLines = new Object[11][2];
-//			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-//			tableMat.setModel(tblModel);
-//			tableMat.repaint();
-//		}
-	}
+		if (listPanel.getSelectedValues().length != 0) {
+			String matName = materialsList.get(matIndex).getLabel();
 
-	// ****************************************************************************
+			int value;
+			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgMaterial_msg7") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+			if (value == JOptionPane.YES_OPTION) {
+				int total = 0;
+		
+				if (!facesList.isEmpty()) {
+					
+					for (int i = 0; i < facesList.size(); i++) {
+						for (int j = 0; j < facesList.size(); j++) {
+							if (facesList.get(j).getValue("material").equals(materialsList.get(matIndex))) {
+								total++;
+								i = facesList.size();
+							}
+						}
+					}
+					
+					if (total != 0) {
+						String msg = bundle.getString("dlgMaterial_msg14");
+						frame.getStatusBar().addText(msg);
+						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					} else {
+						materialsList.remove(matIndex);
+						listPanel.setListData(this.updatesMaterialNames());
+						listPanel.repaint();
+						listPanel.setSelectedIndex(0);
+					}
+				} else {
+					materialsList.remove(matIndex);
+					listPanel.setListData(this.updatesMaterialNames());
+					listPanel.repaint();
+					listPanel.setSelectedIndex(0);
+				}
+			
+			}
+		}
+		if (listPanel.getSelectedValues().length == 0) {
+			tabLines = new Object[11][2];
+			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
+			tableMat.setModel(tblModel);
+			tableMat.repaint();
+		}
+	}	
 
 	/** 
 	 * Modifies a cross section from a FEM Model.
@@ -614,6 +615,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			matIndex = listPanel.getSelectedIndex();
 
 			tableMat.setEnabled(true);
+			tableMat.setForeground(new Color(0, 0, 0));
 			tableMat.setBackground(Color.WHITE);
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
@@ -622,8 +624,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		}
 
 	}
-
-	// ****************************************************************************
 
 	/** 
 	 * Sets the dimensions for the components. 
@@ -637,13 +637,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
-
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnApply) {
-			Material mat = model.getMaterialsList().get(this.matIndex);
+			Material mat = materialsList.get(this.matIndex);
 
 			ArrayList<String> keys = new ArrayList<String>();
 			Iterator<String> itr = mat.getMaterialValues().keySet().iterator();
@@ -660,13 +658,13 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			this.updateShearModulus(mat);
 
 			tableMat.setEnabled(false);
-			tableMat.setBackground(new Color(255, 255, 204));
+			tableMat.setForeground(new Color(0, 255, 0));
+			tableMat.setBackground(new Color(0, 0, 0));
 
 			btnApply.setEnabled(false);
 			btnAdd.setEnabled(true);
 			btnRemove.setEnabled(true);
 			btnModify.setEnabled(true);
-
 
 			this.setVisible(true);
 		} else if (e.getSource() == btnAdd) {
@@ -675,14 +673,12 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			this.removeMaterial();
 		} else if (e.getSource() == btnModify) {
 			this.modifyMaterial();
-//		} else {
-//			this.setVisible(false);
+		} else {
+			this.setVisible(false);
+			this.dispose();
 		}
 	}
-	
-// ****************************************************************************
-	
-	
+		
 	/**
 	 * @param mat The MeshMaterial
 	 */
@@ -719,18 +715,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		}
 	}
 
-	/**
-	 * The method disposes this dialog. 
-	 */
-	private void close() {
-		this.dispose();
 			
-	}
-	
-	
-// ****************************************************************************
-
-	
 	/**
 	 * @author Reginaldo
 	 *
@@ -810,5 +795,4 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	}
 
-// ****************************************************************************
 }

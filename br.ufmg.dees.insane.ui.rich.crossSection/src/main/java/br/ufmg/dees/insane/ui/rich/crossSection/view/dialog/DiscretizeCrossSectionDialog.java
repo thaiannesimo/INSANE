@@ -382,11 +382,14 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				dCS.getDg().setMaterialPoints(materialPointList);
 				dCS.setDiscreteDataStructure(dataStructure);
 				dCS.getMap().put("Points", pointList);
+				//Setting the material list...
+				dCS.setMaterialsList(crossSection.getMaterialsList());
 				InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
 												
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 						
 				discreteIntFrame.setModel(dCS);
+								
 				//Setting the HashMap... 
 				((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IViewJOGL) discreteIntFrame.getView()).getControllerJOGL()).getDiscretizationComposer().getVisualizable()).setColorBodyList(((FaceVisualizable) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable()).getColorBodyList());
 				//Setting the line color...

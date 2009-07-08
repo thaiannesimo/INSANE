@@ -279,6 +279,8 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgCFMBtnApply","Aplicar"},
 		{"dlgCFMBtnOk","OK"},
 		{"dlgCFMBtnCancel","Cancelar"},
+		{"dlgCFMBtbCreateMaterial", "Novo"},
+		{"dlgCFMBtbColor", "Cor"},
 		
 		//ChooseCrossSectionMaterialDialog
 		{"dlgCCSMTitle", "Escolher Material"},
@@ -300,7 +302,6 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"dlgCSPPPanelFormFactors","Fatores de Forma"},
 		{"dlgCSPLLabelArea","\u00e1rea: "},
 		{"dlgCSPBtnOk","OK"},
-
 		{"dlgShowMatInfoTitle", "Informa\u00e7\u00f5es"},	
 		{"dlgShowMatInfo", "Pontos com o material:"},	
 		{"dlgShowMatInfoSee", "Ver Info"},	

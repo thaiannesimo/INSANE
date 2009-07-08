@@ -105,7 +105,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 		this.intFrame = parent;
 		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.materialPointList = intFrame.getModel().getDg().getMaterialPoints();
-		this.instanciables = Material.getInstanciables();
+		this.instanciables = intFrame.getModel().getMaterialsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 									
 		initComponents();

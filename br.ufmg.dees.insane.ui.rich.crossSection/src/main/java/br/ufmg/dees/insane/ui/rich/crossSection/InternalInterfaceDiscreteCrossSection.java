@@ -151,7 +151,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdButton showMaterialPointsLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
 	private static CmdButton showMaterialPointsCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
 	private static CmdButton showMaterialInformationCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material16.gif")));
-	private static CmdButton createMaterialBtn = new CmdButton(); 
+	private static CmdButton createMaterialBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif"))); 
 	// zoom Tool bar
 	private static JToolBar zoomToolBar = new JToolBar();
 
@@ -180,7 +180,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command zoomAllCmd = new ZoomAllCommand(this); 
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
-	//private Command createMaterialCmd = new CreateMaterialCommand(this); 
+	private Command createMaterialCmd = new CreateMaterialCommand(this); 
 	
 	/**
 	 * The Constructor method for this class.
@@ -503,14 +503,21 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		northtoolBar.removeAll();
 		northtoolBar.setFloatable(false);
-
+		
 		northtoolBar.add(discreteCrossSectionPropertiesCommand);
 		setDimensionButtons(discreteCrossSectionPropertiesCommand);
 		discreteCrossSectionPropertiesCommand.setToolTipText(bundle.getString("toolTipDiscreteCrossSectionproperties"));
 		discreteCrossSectionPropertiesCommand.setCommand(addCmdDisProp);
 		discreteCrossSectionPropertiesCommand.removeListeners();
 		discreteCrossSectionPropertiesCommand.addActionListener(this);
-
+		
+		northtoolBar.add(createMaterialBtn);
+		setDimensionButtons(createMaterialBtn);
+		discreteCrossSectionPropertiesCommand.setToolTipText(bundle.getString("toolTipDiscreteCrossSectionproperties"));
+		createMaterialBtn.setCommand(createMaterialCmd);
+		createMaterialBtn.removeListeners();
+		createMaterialBtn.addActionListener(this);
+		
 		northtoolBar.add(chooseCrossSectionMaterialCommand);
 		setDimensionButtons(chooseCrossSectionMaterialCommand);
 		chooseCrossSectionMaterialCommand.setToolTipText(bundle.getString("textChooseCrossSectionMaterialsM"));
