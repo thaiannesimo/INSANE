@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import javax.media.opengl.GL;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -60,41 +59,7 @@ public class SetPlanXZCommandJOGL implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		GL gl = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getGL();
-		
-		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-		
-		gl.glPushMatrix();
-		
-		gl.glOrtho(0, 256, 0, 256, -1, 1);
-		gl.glMatrixMode(GL.GL_PROJECTION);
-		gl.glLoadIdentity();
-		gl.glMatrixMode(GL.GL_MODELVIEW);
-		gl.glLoadIdentity();
-		gl.glRotatef(30.0f, 1.0f, 0.0f, 0.0f);
-		
-		gl.glPopMatrix();
-		
-		
-		
-//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
-//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
-//		
-//		ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
-//		controller.computeBarycenter();
-//		
-//		double t1 = controller.getBarycenter().getCoords().getX();
-//		double t2 = controller.getBarycenter().getCoords().getY();
-//		double t3 = controller.getBarycenter().getCoords().getZ();
-//		
-//		Translation translation1 = new Translation(-t1, -t2, -t3);
-//		RotationInX rotation1 = new RotationInX(-90);
-//		Translation translation2 = new Translation(t1, t2, t3);
-//		
-//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(translation1);
-//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotation1);
-//		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(translation2);
-//		
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setXZ(true);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

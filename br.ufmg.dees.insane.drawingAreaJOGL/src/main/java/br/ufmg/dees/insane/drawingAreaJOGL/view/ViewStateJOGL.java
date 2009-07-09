@@ -149,6 +149,10 @@ public class ViewStateJOGL implements Serializable {
 	private boolean isLighting = false;
 	private boolean isPerspectiveOn = false;
 
+	private boolean isXY = false;
+	private boolean isYZ = false;
+	private boolean isXZ = false;
+	
 	/**
 	 * The constructor default.
 	 */
@@ -1116,4 +1120,55 @@ public class ViewStateJOGL implements Serializable {
 		this.fit = fit;
 	}
 
+	/**
+	 * Return the isXY.
+	 * @return the isXY
+	 */
+	public boolean isXY() {
+		return isXY;
+	}
+
+	/**
+	 * @param isXY the isXY to set
+	 */
+	public void setXY(boolean isXY) {
+		this.isXY = isXY;
+		this.isXZ = false;
+		this.isYZ = false;
+	}
+
+	/**
+	 * Return the isYZ.
+	 * @return the isYZ
+	 */
+	public boolean isYZ() {
+		return isYZ;
+	}
+
+	/**
+	 * @param isYZ the isYZ to set
+	 */
+	public void setYZ(boolean isYZ) {
+		this.isYZ = isYZ;
+		this.isXY = false;
+		this.isXZ = false;
+	}
+
+	/**
+	 * Return the isXZ.
+	 * @return the isXZ
+	 */
+	public boolean isXZ() {
+		return isXZ;
+	}
+
+	/**
+	 * @param isXZ the isXZ to set
+	 */
+	public void setXZ(boolean isXZ) {
+		this.isXZ = isXZ;
+		this.isXY = false;
+		this.isYZ = false;
+	}
+	
 }

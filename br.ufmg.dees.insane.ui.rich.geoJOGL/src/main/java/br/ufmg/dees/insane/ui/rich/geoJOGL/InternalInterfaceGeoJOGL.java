@@ -139,7 +139,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 
 	private IView	 			view					= new GeoJOGLView(this);
 	private InsaneProperties 	properties				= new InsaneProperties();
-	private JPanel 			drawArea				= new JPanel();
+	private JPanel 				drawArea				= new JPanel();
 	private ArrayList<Command> 	undoList				= new ArrayList<Command>();
 	
 	private NumberFormat 		numberFormat;

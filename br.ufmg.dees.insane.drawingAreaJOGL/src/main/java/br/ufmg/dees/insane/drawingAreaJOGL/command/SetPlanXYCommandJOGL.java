@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import javax.swing.JInternalFrame;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 
 /**
  * This is a class to set the view plan to the XY plan (adapted for OpenGL).
@@ -39,34 +39,26 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Project
 public class SetPlanXYCommandJOGL implements Command {
 	
 	private InternalInterface parent;
-	private Projection projection;
 	
 	/**
 	 * The constructor.
 	 * @param parent The JFrame parent.
 	 */
-	public SetPlanXYCommandJOGL(InternalInterface parent) {
-		this.parent = parent;
-		this.projection = new Axonometric(0, 0);
-		//this.projection = new OrthographicsXY(0.0);
+	public SetPlanXYCommandJOGL(JInternalFrame parent) {
+		this.parent = (InternalInterface) parent;
 	}
 	
 	/**
 	 * The default constructor.
 	 */
 	public SetPlanXYCommandJOGL() {
-		this.projection = new Axonometric(0, 0);
-		//this.projection = new OrthographicsXY(0.0);
 	}
 	
 	/**
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(projection);
-		((IViewJOGL) parent.getView()).getControllerJOGL().computeBarycenter();
-		//((IViewJOGL) parent.getView()).getViewStateJOGL().setAuxBary(((IViewJOGL) parent.getView()).getControllerJOGL().getBarycenter());
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setXY(true);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

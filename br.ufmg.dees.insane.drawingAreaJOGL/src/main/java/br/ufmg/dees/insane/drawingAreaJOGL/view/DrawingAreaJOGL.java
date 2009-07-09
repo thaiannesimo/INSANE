@@ -41,6 +41,7 @@ import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUquadric;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -850,6 +851,15 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			barycenter = new Vertex("", new IPoint3d(0, 0, 0));
 		}
 		
+//**************************************************************
+		if (this.view.getViewStateJOGL().isXY()) {
+			setXY(gl, glu);
+		} else if (this.view.getViewStateJOGL().isYZ()) {
+			setYZ(gl, glu);
+		} else if (this.view.getViewStateJOGL().isXZ()) {
+			setXZ(gl, glu);
+		}
+//**************************************************************		
 		
 		gl.glPushMatrix();
 			// setting limits
@@ -1220,6 +1230,63 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 	}
 
+	// start of view transformation methods
+	
+	/**
+	 * A method to set the view plan to the XY plan (adapted for OpenGL).
+	 */
+	public void setXY(GL gl, GLU glu) {
+		this.reset();
+		
+		ControllerJOGL controller = this.getView().getControllerJOGL();
+		controller.computeBarycenter();
+		
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glLoadIdentity();
+	}
+	
+	/**
+	 * A method to set the view plan to the YZ plan (adapted for OpenGL).
+	 */
+	public void setYZ(GL gl, GLU glu) {
+		this.reset();
+		
+		ControllerJOGL controller = this.getView().getControllerJOGL();
+		controller.computeBarycenter();
+		
+		double t1 = controller.getBarycenter().getCoords().getX();
+		double t2 = controller.getBarycenter().getCoords().getY();
+		double t3 = controller.getBarycenter().getCoords().getZ();
+		
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glLoadIdentity();
+		gl.glTranslated(-t1, -t2, -t3);
+		gl.glRotated(90.0, 0.0, 1.0, 0.0);
+		gl.glTranslated(t1, t2, t3);
+	}
+	
+	/**
+	 * A method to set the view plan to the XZ plan (adapted for OpenGL).
+	 */
+	public void setXZ(GL gl, GLU glu) {
+		this.reset();
+		
+		ControllerJOGL controller = this.getView().getControllerJOGL();
+		controller.computeBarycenter();
+		
+		double t1 = controller.getBarycenter().getCoords().getX();
+		double t2 = controller.getBarycenter().getCoords().getY();
+		double t3 = controller.getBarycenter().getCoords().getZ();
+		
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glLoadIdentity();
+		gl.glTranslated(-t1, -t2, -t3);
+		gl.glRotated(90.0, 1.0, 0.0, 0.0);
+		gl.glTranslated(t1, t2, t3);
+	}
+	
+	// end of view transformation methods
+	
 	// start of rotation methods
 
 	/**

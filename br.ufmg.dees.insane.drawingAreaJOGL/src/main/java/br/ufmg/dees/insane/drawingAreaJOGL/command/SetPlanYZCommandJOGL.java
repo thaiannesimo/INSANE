@@ -29,12 +29,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 
 /**
  * This is a class to set the view plan to the YZ plan (adapted for OpenGL).
@@ -44,7 +39,6 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Tra
 public class SetPlanYZCommandJOGL implements Command {
 	
 	private InternalInterface parent;
-	private Projection projection;
 	
 	/**
 	 * The constructor.
@@ -52,38 +46,19 @@ public class SetPlanYZCommandJOGL implements Command {
 	 */
 	public SetPlanYZCommandJOGL(JInternalFrame parent) {
 		this.parent = (InternalInterface) parent;
-		this.projection = new Axonometric(0, 0);
 	}
-
+	
 	/**
 	 * The default constructor.
 	 */
 	public SetPlanYZCommandJOGL() {
-		this.projection = new Axonometric(0, 0);
 	}
 	
 	/**
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(projection);
-		
-		ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
-		controller.computeBarycenter();
-		
-		double t1 = controller.getBarycenter().getCoords().getX();
-		double t2 = controller.getBarycenter().getCoords().getY();
-		double t3 = controller.getBarycenter().getCoords().getZ();
-		
-		Translation translation1 = new Translation(-t1, -t2, -t3);
-		RotationInX rotation1 = new RotationInX(90);
-		Translation translation2 = new Translation(t1, t2, t3);
-		
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(translation1);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotation1);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(translation2);
-		
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setYZ(true);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

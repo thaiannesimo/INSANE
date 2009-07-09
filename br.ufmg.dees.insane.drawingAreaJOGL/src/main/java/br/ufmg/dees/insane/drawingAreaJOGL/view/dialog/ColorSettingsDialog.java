@@ -275,6 +275,7 @@ public class ColorSettingsDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorDrawingArea.setBackground(JColorChooser.showDialog(intFrame, "", btnColorDrawingArea.getBackground()));
 				state.setBgcolor(btnColorDrawingArea.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setBackground(btnColorDrawingArea.getBackground());
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
