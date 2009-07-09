@@ -59,7 +59,7 @@ public class SetPlanXZCommandJOGL implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setXZ(true);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setXZ();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

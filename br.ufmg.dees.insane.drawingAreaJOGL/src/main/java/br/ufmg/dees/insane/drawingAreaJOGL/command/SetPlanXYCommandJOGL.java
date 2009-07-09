@@ -58,7 +58,7 @@ public class SetPlanXYCommandJOGL implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setXY(true);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setXY();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

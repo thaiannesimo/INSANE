@@ -26,15 +26,8 @@
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * This class is used to apply a geometric transformation over the elements.
@@ -45,7 +38,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 public class SetPerspectiveSWCommandJOGL implements Command {
 	
 	private InternalInterface parent;
-	private InsaneInterface frame;
 	
 	/**
 	 * Sets a Axonometric Projection (angle 1: 45, angle 2: 35.26).
@@ -66,33 +58,9 @@ public class SetPerspectiveSWCommandJOGL implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		this.frame = (InsaneInterface) parent.getOwner();
-		
-		ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
-		ViewStateJOGL viewState = ((IViewJOGL) parent.getView()).getViewStateJOGL();
-		
-		Vertex baricenter = controller.computeBarycenter();
-		
-		double t1 = baricenter.getCoords().getX();
-		double t2 = baricenter.getCoords().getY();
-		double t3 = baricenter.getCoords().getZ();
-		
-		Translation translation1 = new Translation(-t1, -t2, -t3);
-		Projection projection = new Axonometric(45, 35.26);
-		Translation translation2 = new Translation(t1, t2, t3);
-		
-		viewState.getGeoTransform().clearTransformation();
-		viewState.getGeoTransform().addTransformation(new Axonometric(0, 0));
-		viewState.getGeoTransform().addTransformation(translation1);
-		viewState.getGeoTransform().addTransformation(projection);
-		viewState.getGeoTransform().addTransformation(translation2);
-		
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setPerspSW();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
-		
-		viewState.setSnap(false);
-		//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setSnap(false);
-		frame.getStatusBar().setStateButtons();
 	}
 	
 	/**

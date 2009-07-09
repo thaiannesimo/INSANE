@@ -858,6 +858,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			setYZ(gl, glu);
 		} else if (this.view.getViewStateJOGL().isXZ()) {
 			setXZ(gl, glu);
+		} else if (this.view.getViewStateJOGL().isPerspective()) {
+			setPerspective(gl, glu);
+		} else if (this.view.getViewStateJOGL().isPerspSE()) {
+			setPerspSE(gl, glu);
+		} else if (this.view.getViewStateJOGL().isPerspSW()) {
+			setPerspSW(gl, glu);
 		}
 //**************************************************************		
 		
@@ -1254,21 +1260,52 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		ControllerJOGL controller = this.getView().getControllerJOGL();
 		controller.computeBarycenter();
 		
-		double t1 = controller.getBarycenter().getCoords().getX();
-		double t2 = controller.getBarycenter().getCoords().getY();
-		double t3 = controller.getBarycenter().getCoords().getZ();
+		double x = controller.getBarycenter().getCoords().getX();
+		double y = controller.getBarycenter().getCoords().getY();
+		double z = controller.getBarycenter().getCoords().getZ();
+		
+		double[] M = {0, 0, 0, 0,
+					  0, 1, 0, 0,
+					  0, 0, 1, 0,
+					  x, 0, 0, 1};
 		
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 		gl.glLoadIdentity();
-		gl.glTranslated(-t1, -t2, -t3);
-		gl.glRotated(90.0, 0.0, 1.0, 0.0);
-		gl.glTranslated(t1, t2, t3);
+		gl.glTranslated(-x, -y, -z);
+		gl.glMultMatrixd(M, 0);
+		gl.glTranslated(x, y, z);
 	}
 	
 	/**
 	 * A method to set the view plan to the XZ plan (adapted for OpenGL).
 	 */
 	public void setXZ(GL gl, GLU glu) {
+		this.reset();
+		
+		ControllerJOGL controller = this.getView().getControllerJOGL();
+		controller.computeBarycenter();
+		
+		double x = controller.getBarycenter().getCoords().getX();
+		double y = controller.getBarycenter().getCoords().getY();
+		double z = controller.getBarycenter().getCoords().getZ();
+		
+		double[] M = {1, 0, 0, 0,
+					  0, 0, 0, 0,
+					  0, 0, 1, 0,
+					  0, y, 0, 1};
+		
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glLoadIdentity();
+		gl.glTranslated(-x, -y, -z);
+		gl.glMultMatrixd(M, 0);
+		gl.glTranslated(x, y, z);
+		
+	}
+	
+	/**
+	 * A method to set the view plan to a Perspective (adapted for OpenGL).
+	 */
+	public void setPerspective(GL gl, GLU glu) {
 		this.reset();
 		
 		ControllerJOGL controller = this.getView().getControllerJOGL();
@@ -1281,7 +1318,63 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 		gl.glLoadIdentity();
 		gl.glTranslated(-t1, -t2, -t3);
-		gl.glRotated(90.0, 1.0, 0.0, 0.0);
+		gl.glRotated(-75.0, 1.0, 0.0, 0.0);
+		gl.glTranslated(t1, t2, t3);
+	}
+	
+	/**
+	 * A method to set the view plan to a PerspectiveSE (adapted for OpenGL).
+	 */
+	public void setPerspSE(GL gl, GLU glu) {
+		this.reset();
+		
+		ControllerJOGL controller = this.getView().getControllerJOGL();
+		controller.computeBarycenter();
+		
+		double t1 = controller.getBarycenter().getCoords().getX();
+		double t2 = controller.getBarycenter().getCoords().getY();
+		double t3 = controller.getBarycenter().getCoords().getZ();
+		
+		double angle1 = -45.0;
+		double angle2 = 35.26;
+		
+		double[] matrix = {Math.cos(Math.toRadians(angle1)),  Math.sin(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)), 0, 0,
+						   								  0,  									 Math.cos(Math.toRadians(angle2)), 0, 0,
+						   Math.sin(Math.toRadians(angle1)), -Math.cos(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)), 0, 0,
+						   								  0, 																	0, 0, 1};
+		
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glLoadIdentity();
+		gl.glTranslated(-t1, -t2, -t3);
+		gl.glMultMatrixd(matrix, 0);
+		gl.glTranslated(t1, t2, t3);
+	}
+	
+	/**
+	 * A method to set the view plan to a PerspectiveSW (adapted for OpenGL).
+	 */
+	public void setPerspSW(GL gl, GLU glu) {
+		this.reset();
+		
+		ControllerJOGL controller = this.getView().getControllerJOGL();
+		controller.computeBarycenter();
+		
+		double t1 = controller.getBarycenter().getCoords().getX();
+		double t2 = controller.getBarycenter().getCoords().getY();
+		double t3 = controller.getBarycenter().getCoords().getZ();
+		
+		double angle1 = 45.00;
+		double angle2 = 35.26;
+		
+		double[] matrix = {Math.cos(Math.toRadians(angle1)),  Math.sin(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)), 0, 0,
+						   								  0,  									 Math.cos(Math.toRadians(angle2)), 0, 0,
+						   Math.sin(Math.toRadians(angle1)), -Math.cos(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)), 0, 0,
+						   								  0, 																	0, 0, 1};
+		
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glLoadIdentity();
+		gl.glTranslated(-t1, -t2, -t3);
+		gl.glMultMatrixd(matrix, 0);
 		gl.glTranslated(t1, t2, t3);
 	}
 	

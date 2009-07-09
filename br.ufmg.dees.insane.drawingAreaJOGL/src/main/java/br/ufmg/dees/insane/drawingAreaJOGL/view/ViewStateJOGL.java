@@ -152,6 +152,9 @@ public class ViewStateJOGL implements Serializable {
 	private boolean isXY = false;
 	private boolean isYZ = false;
 	private boolean isXZ = false;
+	private boolean isPerspective = false;
+	private boolean isPerspSE = false;
+	private boolean isPerspSW = false;
 	
 	/**
 	 * The constructor default.
@@ -1129,12 +1132,15 @@ public class ViewStateJOGL implements Serializable {
 	}
 
 	/**
-	 * @param isXY the isXY to set
+	 * Sets true.
 	 */
-	public void setXY(boolean isXY) {
-		this.isXY = isXY;
+	public void setXY() {
+		this.isXY = true;
 		this.isXZ = false;
 		this.isYZ = false;
+		this.isPerspective = false;
+		this.isPerspSE = false;
+		this.isPerspSW = false;
 	}
 
 	/**
@@ -1146,12 +1152,15 @@ public class ViewStateJOGL implements Serializable {
 	}
 
 	/**
-	 * @param isYZ the isYZ to set
+	 * Sets true.
 	 */
-	public void setYZ(boolean isYZ) {
-		this.isYZ = isYZ;
+	public void setYZ() {
+		this.isYZ = true;
 		this.isXY = false;
 		this.isXZ = false;
+		this.isPerspective = false;
+		this.isPerspSE = false;
+		this.isPerspSW = false;
 	}
 
 	/**
@@ -1163,12 +1172,75 @@ public class ViewStateJOGL implements Serializable {
 	}
 
 	/**
-	 * @param isXZ the isXZ to set
+	 * Sets true.
 	 */
-	public void setXZ(boolean isXZ) {
-		this.isXZ = isXZ;
+	public void setXZ() {
+		this.isXZ = true;
 		this.isXY = false;
 		this.isYZ = false;
+		this.isPerspective = false;
+		this.isPerspSE = false;
+		this.isPerspSW = false;
+	}
+
+	/**
+	 * Return the isPerspective.
+	 * @return the isPerspective
+	 */
+	public boolean isPerspective() {
+		return isPerspective;
+	}
+
+	/**
+	 * Sets true.
+	 */
+	public void setPerspective() {
+		this.isXY = false;
+		this.isXZ = false;
+		this.isYZ = false;
+		this.isPerspective = true;
+		this.isPerspSE = false;
+		this.isPerspSW = false;
+	}
+
+	/**
+	 * Return the isPerspSE.
+	 * @return the isPerspSE
+	 */
+	public boolean isPerspSE() {
+		return isPerspSE;
+	}
+
+	/**
+	 * Sets true.
+	 */
+	public void setPerspSE() {
+		this.isXY = false;
+		this.isXZ = false;
+		this.isYZ = false;
+		this.isPerspective = false;
+		this.isPerspSE = true;
+		this.isPerspSW = false;
+	}
+
+	/**
+	 * Return the isPerspSW.
+	 * @return the isPerspSW
+	 */
+	public boolean isPerspSW() {
+		return isPerspSW;
+	}
+
+	/**
+	 * Sets true.
+	 */
+	public void setPerspSW() {
+		this.isXY = false;
+		this.isXZ = false;
+		this.isYZ = false;
+		this.isPerspective = false;
+		this.isPerspSE = false;
+		this.isPerspSW = true;
 	}
 	
 }

@@ -58,7 +58,7 @@ public class SetPlanYZCommandJOGL implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setYZ(true);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setYZ();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}
