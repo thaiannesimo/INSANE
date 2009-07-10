@@ -116,6 +116,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDSecantEquilibrium
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SODamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
@@ -2093,6 +2094,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new SODamage();
 											model.add(cm);
 										}
+									} else if (text.equals("SIDamage")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new SIDamage();
+											model.add(cm);
+										}
 									} else {
 										throw new Exception("Invalid PointConstitutiveModel");
 									}
@@ -2946,6 +2952,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("SODamage")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new SODamage();
+									model.add(cm);
+								}
+							} else if (text.equals("SIDamage")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new SIDamage();
 									model.add(cm);
 								}
 							} else {

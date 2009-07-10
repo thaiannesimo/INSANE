@@ -36,46 +36,49 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * This class represents a seared constitutive model. 
- * @author Samuel Silva Penna  
+ * This class represents a seared constitutive model.
+ * @author Samuel Silva Penna
  * @since 12/06/2008
  */
 public class SODamage extends ConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The transformation matrix.*/
+	/** The transformation matrix. */
 	public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
 
-	/** The strain eigenvalues matrix.*/
+	/** The strain eigenvalues matrix. */
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
-	/** The strain eigenvalues matrix.*/
+	/** The strain eigenvalues matrix. */
+	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
+
+	/** The strain eigenvalues matrix. */
 	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
 
-	/** The strains matrix.*/
+	/** The strains matrix. */
 	public static final String STRAINS = "STRAINS";
 
-	/** The stresses matrix.*/
+	/** The stresses matrix. */
 	public static final String STRESSES = "STRESSES";
 
-	/** The first damage variable.*/
+	/** The first damage variable. */
 	public static final String W1 = "W1";
-	
-	/** The second damage variable.*/
+
+	/** The second damage variable. */
 	public static final String W2 = "W2";
-	
-	/** The secant material properties.*/
+
+	/** The secant material properties. */
 	public static final String MAT_CS = "MAT_CS";
 
-	/** The tangent material properties.*/
+	/** The tangent material properties. */
 	public static final String MAT_CT = "MAT_CT";
 
 	public static final double ZERO = 0.000000001;
 
 	public static final String IS_DAMAGE = "IS_DAMAGE";
 
-	/**Constructs this Constitutive Model.*/
+	/** Constructs this Constitutive Model. */
 	public SODamage() {
 
 	}
@@ -97,25 +100,50 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		IMatrix dS =  mountCs(am, mat, cv);
+		IMatrix matPt = (IMatrix) cv.get(SODamage.MAT_CT);
+
+		double enn = ((IVector) cv.get(SODamage.STRAIN_EIGENVALUES)).getElement(0);
+		double ess = ((IVector) cv.get(SODamage.STRAIN_EIGENVALUES)).getElement(1);
+		double eo = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
+		double dwdk = matPt.getElement(0, 3);
+		double w = matPt.getElement(0, 4);
+
+		double d11 = dwdk * eo * (enn + v * ess) / Math.pow((1 - (1 - w) * v * v), 2);
+
+		double[][] aux = new double[3][3];
+		IMatrix deltaD = new IMatrix(aux);
+		deltaD.setZero();
+		deltaD.setElement(0, 0, d11);
+		deltaD.setElement(1, 0, v * d11);
+		deltaD.scale(-1.0);
+
+		IMatrix dS = mountCs(am, mat, cv);
+
+		if (w > 0.5) {
+			System.out.print("");
+		}
+
+		dS.add(deltaD);
+
 		return dS;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		//Local secant matrix
-		//matrix containing the secant material's properties
+		// Local secant matrix
+		// matrix containing the secant material's properties
 		IMatrix matPs = (IMatrix) cv.get(SODamage.MAT_CS);
-		IMatrix dSL = am.getDualInternalVariablesOperator(matPs);
+		IMatrix dSL = am.getConstitutiveMatrix(matPs, 0.0, 0.0);
 
-		//the strains transformation matrix
+		// the strains transformation matrix
 		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
 
 		IMatrix tet = new IMatrix(te);
 		tet.transpose();
 
-		//Operation local to global
+		// Operation local to global
 		tet.mul(dSL);
 		tet.mul(te);
 
@@ -123,53 +151,51 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 		temp.transpose();
 		temp.add(tet);
 		temp.scale(0.5);
-		
+
 		return temp;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		
+
 		if (!((Boolean) previous.get(SODamage.IS_DAMAGE)).booleanValue()) {
 
 			IVector eigenvalues = am.getPrincipalValues(e);
 			IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+
+			double eqvStrain = this.getEquivalentStrain(eigenvalues);
+
 			cv.put(SODamage.STRAIN_EIGENVALUES, eigenvalues);
+			cv.put(SODamage.EQUIVALENT_STRAIN, eqvStrain);
 			cv.put(SODamage.TRANSFORMATION_MATRIX, transMatrix);
-			
+
 			double et = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
 
-			if (eigenvalues.getElement(0) >= 0.0) {
-				if (Math.abs(et) - Math.abs(eigenvalues.getElement(0)) < SODamage.ZERO) {
-					cv.put(SODamage.IS_DAMAGE, new Boolean(true));
-					previous.put(SODamage.TRANSFORMATION_MATRIX, transMatrix);
-				}
+			if (Math.abs(et) - Math.abs(eqvStrain) < SODamage.ZERO) {
+				cv.put(SODamage.IS_DAMAGE, new Boolean(true));
+				previous.put(SODamage.TRANSFORMATION_MATRIX, transMatrix);
 			}
 
-			if (eigenvalues.getElement(1) >= 0.0) {
-				if (Math.abs(et) - Math.abs(eigenvalues.getElement(1)) < SODamage.ZERO) {
-					cv.put(SODamage.IS_DAMAGE, new Boolean(true));
-					previous.put(SODamage.TRANSFORMATION_MATRIX, transMatrix);
-				}
-			}
-			
 		} else {
 			cv.put(SODamage.TRANSFORMATION_MATRIX, previous.get(SODamage.TRANSFORMATION_MATRIX));
 			IVector localStrain;
 			if (Math.abs(am.getPrincipalDirection(e)) < SODamage.ZERO) {
 				localStrain = am.getPrincipalValues(e);
-			} else {			
+			} else {
 				localStrain = ((IMatrix) cv.get(SODamage.TRANSFORMATION_MATRIX)).mul(e);
 			}
+
+			double eqvStrain = this.getEquivalentStrain(localStrain);
+			cv.put(SODamage.EQUIVALENT_STRAIN, eqvStrain);
 			cv.put(SODamage.STRAIN_EIGENVALUES, localStrain);
 		}
-		
+
 		this.unLoadLaw((IVector) cv.get(SODamage.STRAIN_EIGENVALUES), am, mat, cv, previous);
 
 		IMatrix dCS = mountCs(am, mat, cv);
 		IVector res = dCS.mul(e);
-		
+
 		return res;
 	}
 
@@ -179,32 +205,29 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 	 * @param am analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
-	 * @param previous constitutive variables. 
+	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		IVector previouStrainEigenvalues = (IVector) previous.get(SODamage.STRAIN_EIGENVALUES);
+		double previousEQVStrain = (Double) previous.get(SODamage.EQUIVALENT_STRAIN);
 		IMatrix previousMatPs = (IMatrix) previous.get(SODamage.MAT_CS);
 
-		IVector ev = new IVector(eigenvalues);
-		ev.setSize(3);
-		ev.setElement(2, 0.0);
+		IMatrix eqvsMatrix = new IMatrix(new double[3][3]);
+		eqvsMatrix.setZero();
+		eqvsMatrix.setElement(0, 0, ((Double) cv.get(SODamage.EQUIVALENT_STRAIN)).doubleValue());
 
-		//matrix containing the secant material's properties
-		IMatrix matPs = mat.getPs(this.diagonalize(ev));
+		// matrix containing the secant material's properties
+		IMatrix matPs = mat.getPs(eqvsMatrix);
 		cv.put(SODamage.MAT_CS, matPs);
 
-		//matrix containing the tangent material's properties
-		IMatrix matPt = mat.getPt(this.diagonalize(ev));
+		// matrix containing the tangent material's properties
+		IMatrix matPt = mat.getPt(eqvsMatrix);
 		cv.put(SODamage.MAT_CT, matPt);
 
 		double aux1Secant = matPs.getElement(0, 0);
-		double aux2Secant = matPs.getElement(1, 1);
 
 		double aux1Tan = matPt.getElement(0, 0);
-		double aux2Tan = matPt.getElement(1, 1);
 
-		//Test the first eigenvalue.
-		if (Math.abs(eigenvalues.getElement(0)) - Math.abs(previouStrainEigenvalues.getElement(0)) < SODamage.ZERO) {
+		if (Math.abs(eqvsMatrix.getElement(0, 0)) - Math.abs(previousEQVStrain) < SODamage.ZERO) {
 			aux1Secant = previousMatPs.getElement(0, 0);
 			aux1Tan = previousMatPs.getElement(0, 0);
 		} else {
@@ -220,136 +243,46 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 			}
 		}
 
-		//Test the second eigenvalue.
-		if (Math.abs(eigenvalues.getElement(1)) - Math.abs(previouStrainEigenvalues.getElement(1)) < SODamage.ZERO) {
-			aux2Secant = previousMatPs.getElement(1, 1);
-			aux2Tan = previousMatPs.getElement(1, 1);
-		} else {
-			double dam = matPs.getElement(1, 1) / mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
-			double eCur = matPs.getElement(1, 1);
-			double ePre = previousMatPs.getElement(1, 1);
-			if (Math.abs(eCur - ePre) <= SODamage.ZERO) {
-				eCur = ePre;
-			}
-			if ((eCur - ePre) > SODamage.ZERO && dam > SODamage.ZERO) {
-				aux2Secant = ePre;
-				aux2Tan = ePre;
-			}
-		}
-
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double bth = mat.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON).doubleValue();
 		double g0 = e0 / (2.0 * (1.0 + v));
 
 		double e1s = aux1Secant;
-		double e2s = aux2Secant;
-		double g12s = (e0 * e1s * e2s) / (e0 * e1s + e0 * e2s + 2.0 * v * e1s * e2s);
+		double g12s = (e0 * e1s * e0) / (e0 * e1s + e0 * e0 + 2.0 * v * e1s * e0);
 
 		if (g12s < bth * g0) {
 			g12s = bth * g0;
 		}
 
 		matPs.setElement(0, 0, aux1Secant);
-		matPs.setElement(1, 1, aux2Secant);
 		matPs.setElement(3, 3, g12s);
 		cv.put(SODamage.MAT_CS, matPs);
 
 		matPt.setElement(0, 0, aux1Tan);
-		matPt.setElement(1, 1, aux2Tan);
 		matPt.setElement(3, 3, 0.0);
 		cv.put(SODamage.MAT_CT, matPt);
-
 	}
-	
-//	/**
-//	 * The method computes the unload law.
-//	 * @param eigenvalues strain eigenvalues.
-//	 * @param am analysis model.
-//	 * @param mat material.
-//	 * @param cv constitutive variables.
-//	 * @param previous constitutive variables. 
-//	 */
-//	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-//		IVector previouStrainEigenvalues = (IVector) previous.get(SODamge.STRAIN_EIGENVALUES);
-//		IMatrix previousMatPs = (IMatrix) previous.get(SODamge.MAT_CS);
-//
-//		IVector ev = new IVector(eigenvalues);
-//		ev.setSize(3);
-//		ev.setElement(2, 0.0);
-//
-//		//matrix containing the secant material's properties
-//		IMatrix matPs = mat.getPs(this.diagonalize(ev));
-//		cv.put(SODamge.MAT_CS, matPs);
-//
-//		//matrix containing the tangent material's properties
-//		IMatrix matPt = mat.getPt(this.diagonalize(ev));
-//		cv.put(SODamge.MAT_CT, matPt);
-//
-//		double aux1Secant = matPs.getElement(0, 0);
-//		double aux2Secant = matPs.getElement(1, 1);
-//
-//		double aux1Tan = matPt.getElement(0, 0);
-//		double aux2Tan = matPt.getElement(1, 1);
-//
-//		//Test the first eigenvalue.
-//		if (Math.abs(eigenvalues.getElement(0)) - Math.abs(previouStrainEigenvalues.getElement(0)) < SODamge.ZERO) {
-//			aux1Secant = previousMatPs.getElement(0, 0);
-//			aux1Tan = previousMatPs.getElement(0, 0);
-//		} else {
-//			double dam = matPs.getElement(0, 0) / mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
-//			double eCur = matPs.getElement(0, 0);
-//			double ePre = previousMatPs.getElement(0, 0);
-//			if (Math.abs(eCur - ePre) <= SODamge.ZERO) {
-//				eCur = ePre;
-//			}
-//			if ((eCur - ePre) > SODamge.ZERO && dam > SODamge.ZERO) {
-//				aux1Secant = ePre;
-//				aux1Tan = ePre;
-//			}
-//		}
-//
-//		//Test the second eigenvalue.
-//		if (Math.abs(eigenvalues.getElement(1)) - Math.abs(previouStrainEigenvalues.getElement(1)) < SODamge.ZERO) {
-//			aux2Secant = previousMatPs.getElement(1, 1);
-//			aux2Tan = previousMatPs.getElement(1, 1);
-//		} else {
-//			double dam = matPs.getElement(1, 1) / mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
-//			double eCur = matPs.getElement(1, 1);
-//			double ePre = previousMatPs.getElement(1, 1);
-//			if (Math.abs(eCur - ePre) <= SODamge.ZERO) {
-//				eCur = ePre;
-//			}
-//			if ((eCur - ePre) > SODamge.ZERO && dam > SODamge.ZERO) {
-//				aux2Secant = ePre;
-//				aux2Tan = ePre;
-//			}
-//		}
-//
-//		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-//		double bth = mat.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
-//		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON).doubleValue();
-//		double g0 = e0 / (2.0 * (1.0 + v));
-//
-//		double e1s = aux1Secant;
-//		double e2s = aux2Secant;
-//		double g12s = (e0 * e1s * e2s) / (e0 * e1s + e0 * e2s + 2.0 * v * e1s * e2s);
-//
-//		if (g12s < bth * g0) {
-//			g12s = bth * g0;
-//		}
-//
-//		matPs.setElement(0, 0, aux1Secant);
-//		matPs.setElement(1, 1, aux2Secant);
-//		matPs.setElement(3, 3, g12s);
-//		cv.put(SODamge.MAT_CS, matPs);
-//
-//		matPt.setElement(0, 0, aux1Tan);
-//		matPt.setElement(1, 1, aux2Tan);
-//		matPt.setElement(3, 3, 0.0);
-//		cv.put(SODamge.MAT_CT, matPt);
-//
-//	}
+
+	/**
+	 * @param eigenvalues the vector containing the eigenvalues.
+	 * @return Mazar's equivalente strain
+	 */
+	public double getEquivalentStrain(IVector eigenvalues) {
+		double es = 0.0;
+		for (int i = 0; i < eigenvalues.getSize(); i++) {
+			double aux = eigenvalues.getElement(i);
+			if (aux > 0) {
+				aux = Math.pow(eigenvalues.getElement(i), 2);
+			} else {
+				aux = 0.0;
+			}
+			es += aux;
+		}
+		es = Math.sqrt(es);
+
+		return es;
+	}
 
 	/**
 	 * @param eigenvalues a vector containing the eigenvalues.
@@ -368,8 +301,9 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 		return diag;
 	}
 
-	/** 
-	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
+	/**
+	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and
+	 * throws the exception, if necessary.
 	 * @param am The AnalysisModel to check.
 	 * @param mat The Material to check.
 	 * @throws Exception An Exception can be thrown
@@ -400,17 +334,19 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public void check(Material mat) throws MaterialNotValid {
-//		if (!(mat instanceof FractureMechanicsBasedMaterials)) {
-//			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
-//		}
+		// if (!(mat instanceof FractureMechanicsBasedMaterials)) {
+		// throw new MaterialNotValid(this.getLabel() + " and " +
+		// mat.getClass());
+		// }
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
-//		if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric) {
-//			return true;
-//		}
+		// if (am instanceof PlaneStrain || am instanceof PlaneStress || am
+		// instanceof Axisymmetric) {
+		// return true;
+		// }
 		return true;
 	}
 
@@ -418,8 +354,9 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		int nIV = am.getNumberOfInternalVariables();
-				
+
 		previous.put(SODamage.STRAIN_EIGENVALUES, new IVector(nIV));
+		previous.put(SODamage.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SODamage.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		previous.put(SODamage.IS_DAMAGE, new Boolean(false));
 
@@ -430,6 +367,7 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 
 		cv.put(SODamage.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		cv.put(SODamage.STRAIN_EIGENVALUES, new IVector(nIV));
+		cv.put(SODamage.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(SODamage.MAT_CS, mat.getPs(e1));
 		cv.put(SODamage.MAT_CT, mat.getPs(e1));
 		cv.put(SODamage.IS_DAMAGE, new Boolean(false));
@@ -440,11 +378,12 @@ public class SODamage extends ConstitutiveModel implements Serializable {
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(SODamage.STRAIN_EIGENVALUES, cv.get(SODamage.STRAIN_EIGENVALUES));
 		previous.put(SODamage.TRANSFORMATION_MATRIX, cv.get(SODamage.TRANSFORMATION_MATRIX));
+		previous.put(SODamage.EQUIVALENT_STRAIN, cv.get(SODamage.EQUIVALENT_STRAIN));
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CS, cv.get(SODamage.MAT_CS));
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CT, cv.get(SODamage.MAT_CT));
 		previous.put(SODamage.IS_DAMAGE, cv.get(SODamage.IS_DAMAGE));
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {

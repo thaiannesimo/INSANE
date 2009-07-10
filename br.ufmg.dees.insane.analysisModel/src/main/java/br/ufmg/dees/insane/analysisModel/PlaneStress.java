@@ -79,7 +79,7 @@ public class PlaneStress extends Plane implements Serializable {
 		d.setElement(2, 2, k * (1.0 - vxy * vyx) * gxy);
 		return d;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getConstitutiveMatrix(IMatrix e, double eo, double poisson) {

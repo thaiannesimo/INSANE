@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class representing Damage Material.
- *
+ * 
  * @author Samuel Silva Penna
  * @since May 2009
  */
@@ -47,26 +47,25 @@ public class DamageMaterials extends Material {
 
 	/* The keys for the Map. */
 
-	/** The initial modulus of elasticity of this Material.*/
+	/** The initial modulus of elasticity of this Material. */
 	public static final String E0 = "E0";
 
-	/** The modulus of Poisson of this Material.*/
+	/** The modulus of Poisson of this Material. */
 	public static final String POISSON = "POISSON";
 
-	/**The Retention Coeficient .*/
+	/** The Retention Coeficient . */
 	public static final String BTH = "Bth";
 
-	/**The tension resistance limit of this Material .*/
+	/** The tension resistance limit of this Material . */
 	public static final String F_T = "Ft";
 
-	/** The tension stretch limit of this Material.*/
+	/** The tension stretch limit of this Material. */
 	public static final String ALPHA = "Aph";
-	
-	/** The tension stretch limit of this Material.*/
+
+	/** The tension stretch limit of this Material. */
 	public static final String BETHA = "Betha";
 
-	
-	/** The zero value of this Material.*/
+	/** The zero value of this Material. */
 	private static final double ZERO = 0.000000001;
 
 	/**
@@ -92,8 +91,7 @@ public class DamageMaterials extends Material {
 		this.setMaterialValues(DamageMaterials.F_T, ft);
 		this.setMaterialValues(Material.POISSON, ni);
 	}
-	
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
@@ -107,9 +105,10 @@ public class DamageMaterials extends Material {
 
 		double e0 = this.getMaterialValues(DamageMaterials.E0).doubleValue();
 		double v = this.getMaterialValues(DamageMaterials.POISSON).doubleValue();
-		double w1 = getDamageT(e.getElement(0, 0));
+		double dw1 = getDamageT(e.getElement(0, 0));
+		double w1 = getDamageS(e.getElement(0, 0));
 
-		double e1 = (1.0 - w1) * e0;
+		double e1 = (1.0 - dw1) * e0;
 		double e2 = e0;
 		double e3 = e0;
 
@@ -118,17 +117,20 @@ public class DamageMaterials extends Material {
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
 
 		pt.setElement(0, 0, e1);
-		pt.setElement(0, 1, (1.0 - w1) * v);
-		pt.setElement(0, 2, (1.0 - w1) * v);
-		pt.setElement(1, 0, (1.0 - w1) * v);
+		pt.setElement(0, 1, (1.0 - dw1) * v);
+		pt.setElement(0, 2, (1.0 - dw1) * v);
+		pt.setElement(1, 0, (1.0 - dw1) * v);
 		pt.setElement(1, 1, e2);
-		pt.setElement(1, 2, (1.0 - w1) * v);
-		pt.setElement(2, 0, (1.0 - w1) * v);
-		pt.setElement(2, 1, (1.0 - w1) * v);
+		pt.setElement(1, 2, (1.0 - dw1) * v);
+		pt.setElement(2, 0, (1.0 - dw1) * v);
+		pt.setElement(2, 1, (1.0 - dw1) * v);
 		pt.setElement(2, 2, e3);
 		pt.setElement(3, 3, g12);
 		pt.setElement(4, 4, g13);
 		pt.setElement(5, 5, g23);
+		
+		pt.setElement(0, 3, dw1);
+		pt.setElement(0, 4, w1);
 
 		return pt;
 	}
@@ -158,7 +160,7 @@ public class DamageMaterials extends Material {
 		ps.setElement(3, 3, g12);
 		ps.setElement(4, 4, g13);
 		ps.setElement(5, 5, g23);
-
+		
 		return ps;
 	}
 
@@ -166,11 +168,11 @@ public class DamageMaterials extends Material {
 	@Override
 	public IMatrix getPs(IMatrix e) {
 		IMatrix ps = new IMatrix(6, 6);
-		
+
 		double e0 = this.getMaterialValues(DamageMaterials.E0).doubleValue();
 		double v = this.getMaterialValues(DamageMaterials.POISSON).doubleValue();
 		double w1 = getDamageS(e.getElement(0, 0));
-
+		
 		double e1 = (1.0 - w1) * e0;
 		double e2 = e0;
 		double e3 = e0;
@@ -179,21 +181,23 @@ public class DamageMaterials extends Material {
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
 
 		ps.setElement(0, 0, e1);
-		ps.setElement(0, 1, (1.0 - w1) * v);
-		ps.setElement(0, 2, (1.0 - w1) * v);
-		ps.setElement(1, 0, (1.0 - w1) * v);
+		ps.setElement(0, 1, v);
+		ps.setElement(0, 2, v);
+		ps.setElement(1, 0, v);
 		ps.setElement(1, 1, e2);
-		ps.setElement(1, 2, (1.0 - w1) * v);
-		ps.setElement(2, 0, (1.0 - w1) * v);
-		ps.setElement(2, 1, (1.0 - w1) * v);
+		ps.setElement(1, 2, v);
+		ps.setElement(2, 0, v);
+		ps.setElement(2, 1, v);
 		ps.setElement(2, 2, e3);
 		ps.setElement(3, 3, g12);
 		ps.setElement(4, 4, g13);
 		ps.setElement(5, 5, g23);
+		
+		ps.setElement(0, 3, w1);
 
 		return ps;
 	}
-	
+
 	/**
 	 * Return an specified tangent material properties.
 	 * @param e11 strain.
@@ -245,7 +249,7 @@ public class DamageMaterials extends Material {
 				w = 0.0;
 			}
 			if (e11 > ki) {
-				w = (ki / Math.pow(e11, 2)) * (1 - alpha + alpha * Math.exp((-betha * (e11 - ki)))) + (ki / e11) * (alpha * betha * Math.exp((-betha * (e11 - ki))));
+				 w = (ki / Math.pow(e11, 2)) * (1 - alpha + alpha * Math.exp((-betha * (e11 - ki)))) + (ki / e11) * (alpha * betha * Math.exp((-betha * (e11 - ki))));
 			}
 		}
 
@@ -259,7 +263,6 @@ public class DamageMaterials extends Material {
 
 		return w;
 	}
-	
 
 	/** {@inheritDoc} */
 	@Override
@@ -278,7 +281,8 @@ public class DamageMaterials extends Material {
 		return constModels;
 	}
 
-	/**The method return the getZERO.
+	/**
+	 * The method return the getZERO.
 	 * @return the zERO
 	 */
 	public static double getZERO() {
