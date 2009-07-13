@@ -100,7 +100,10 @@ public class DrawCubicMouseCommand implements Command {
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
 			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
+			//if Z is locked, get its value;
+			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+			}
 		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
