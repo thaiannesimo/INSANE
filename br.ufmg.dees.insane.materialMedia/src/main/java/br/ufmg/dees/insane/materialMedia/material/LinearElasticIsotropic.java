@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -166,14 +165,6 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 	@Override
 	public IMatrix getPs(IMatrix e) {
 		return this.getPt();
-	}
-
-	
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		return true;
 	}
 
 }

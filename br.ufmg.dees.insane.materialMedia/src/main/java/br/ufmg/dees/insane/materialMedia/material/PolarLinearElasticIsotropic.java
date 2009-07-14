@@ -177,4 +177,14 @@ public class PolarLinearElasticIsotropic extends MicromorphicMaterial {
 		al.add(new LinearElasticConstModel());
 		return al;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof LinearElasticConstModel) {
+			return true;
+		}
+		return false;
+	}
+	
 }

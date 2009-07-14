@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Plane;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -169,14 +167,5 @@ public class T6QP extends NCSTriangular {
 	public int getNumberOfNodes() {
 		return 6;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof Plane) {
-			return true;
-		}
-		return false;
-	} 
 	
 }

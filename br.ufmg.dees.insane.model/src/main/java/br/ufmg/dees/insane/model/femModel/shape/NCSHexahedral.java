@@ -288,4 +288,13 @@ public abstract class NCSHexahedral extends NaturalCoordsShape implements Serial
 		return new Hexahedral();
 	} 
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(Element elm) {
+		if (elm instanceof Hexahedral) {
+			return true;
+		}
+		return false;
+	} 
+	
 }

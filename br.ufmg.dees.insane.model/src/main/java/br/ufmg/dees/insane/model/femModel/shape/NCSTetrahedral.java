@@ -211,5 +211,14 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
 	public Element getElement() {
 		return new Tetrahedral();
 	} 
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(Element elm) {
+		if (elm instanceof Tetrahedral) {
+			return true;
+		}
+		return false;
+	} 
 
 }

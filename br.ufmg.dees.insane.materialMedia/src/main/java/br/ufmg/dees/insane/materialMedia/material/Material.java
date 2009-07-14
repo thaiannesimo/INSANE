@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -129,22 +128,10 @@ public abstract class Material implements Serializable {
 	}
 	
 	/** 
-	 * Checks if an given analysisModel is combinable with this material.
-	 * @param a The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with this material.
-	 */
-	public boolean isCombinable(AnalysisModel a) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** 
 	 * Returns an instance of Constitutive Model corresponding to this material.
 	 * @return An instance of Constitutive Model corresponding to this material.
 	 */
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
+	public abstract ArrayList<ConstitutiveModel> getConstitutiveModels();
 	/** 
 	 * Returns the material value.
 	 * @param key The key of the material value.
@@ -213,18 +200,25 @@ public abstract class Material implements Serializable {
 		return shearModulus;
 	}
 	
+	/** 
+	 * Checks if an given analysisModel is combinable with this material.
+	 * @param constModel The Constitutive model to be checked.
+	 * @return Returns true if the analysis model is combinable with this material.
+	 */
+	public abstract boolean isCombinable(ConstitutiveModel constModel); 
+
 	
 	/**
 	 * Generates a list of the materials that combine with a given analysis model.
-	 * @param am The given analysis model
+	 * @param constModel The given Constitutive model
 	 * @return An array with the materials that combine with the given analysis model
 	 */
-	public static ArrayList<Material> getCombinables(AnalysisModel am) {
+	public static ArrayList<Material> getCombinables(ConstitutiveModel constModel) {
 		ArrayList<Material> materialList  = new ArrayList<Material>();
 		ArrayList<Material> all =  Material.getInstanciables();
 		for (int i = 0; i < all.size(); i++) {
 			Material m = all.get(i);
-			if (m.isCombinable(am)) {
+			if (m.isCombinable(constModel)) {
 				materialList.add(m);
 			}
 		}

@@ -49,4 +49,13 @@ public class LinearMaterial extends Material {
 		al.add(new LinearElasticConstModel());
 		return al;		
 	}
+	
+	 /** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof LinearElasticConstModel) {
+			return true;
+		}
+		return false;
+	}
 }

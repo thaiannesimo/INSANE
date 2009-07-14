@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 
@@ -135,14 +133,4 @@ public class RMCIQ9 extends Q9 implements Colocation, Serializable {
 		return sp;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof ReissnerMindlinPlate) {
-			return true;
-		}
-		return false;
-	} 
-	
-
 }

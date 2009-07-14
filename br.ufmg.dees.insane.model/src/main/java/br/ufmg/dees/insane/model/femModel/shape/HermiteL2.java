@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -170,13 +168,4 @@ public class HermiteL2 extends NCSUnidimensional implements Serializable  {
 		return 2;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof EulerSpaceFrame) {
-			return true;
-		}
-		return false;
-	}
-
 }

@@ -27,10 +27,11 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDSecantEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -253,23 +254,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 	 */
 	protected abstract double getPt(double e);
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		if (a instanceof TimoSpaceFrame || a instanceof EulerSpaceFrame) {
-			return true;
-		}
-		return false;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
-		constModels.add(new SmearedCrackingConstitutiveModel());
-		return constModels;
-	}
-
 	/**The method return the isC12.
 	 * @return the isC12
 	 */
@@ -361,4 +345,24 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 		return ZERO;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof SmearedCrackingConstitutiveModel) {
+			return true;
+		}
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
+		constModels.add(new SCFDSecantEquilibrium());
+		constModels.add(new SCRDSecantEquilibrium());
+		constModels.add(new SCFDTangentEquilibrium());
+		constModels.add(new SCRDTangentEquilibrium());
+		return constModels;
+	}
+	
 }

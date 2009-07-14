@@ -131,6 +131,15 @@ public abstract class NCSQuadrilateral extends NaturalCoordsShape implements Ser
 	public Element getElement() {
 		return new Quadrilateral();
 	} 
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(Element elm) {
+		if (elm instanceof Quadrilateral) {
+			return true;
+		}
+		return false;
+	} 
 
 
 }

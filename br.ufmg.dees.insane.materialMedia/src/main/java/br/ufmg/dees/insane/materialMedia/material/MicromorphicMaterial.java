@@ -25,10 +25,6 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 
 /**
  * A class representing MicromorphicMaterial.
@@ -68,14 +64,5 @@ public abstract class MicromorphicMaterial extends Material {
 	/** The isotropic hardening modulus of this Material.*/
 	public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
 	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		if (a instanceof PolarPlaneStress 
-				|| a instanceof PolarPlaneStrain
-				|| a instanceof StretchPolarPlaneStress) {
-			return true;
-		}
-		return false;
-	}
+	
 }

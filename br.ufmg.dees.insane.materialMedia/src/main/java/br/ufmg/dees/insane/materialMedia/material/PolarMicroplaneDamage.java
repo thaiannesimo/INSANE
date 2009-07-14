@@ -25,8 +25,13 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicropolar;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicropolarSimo;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicropolarVree;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -223,4 +228,22 @@ public class PolarMicroplaneDamage extends MicromorphicMaterial {
 		return k2;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof MicroplaneConstModelMicropolar) {
+			return true;
+		}
+		return false;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new MicroplaneConstModelMicropolarSimo());
+		al.add(new MicroplaneConstModelMicropolarVree());
+		return al;		
+	}
+	
 }

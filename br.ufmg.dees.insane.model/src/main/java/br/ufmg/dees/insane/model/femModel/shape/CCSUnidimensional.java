@@ -144,5 +144,14 @@ public abstract class CCSUnidimensional extends CartesianCoordsShape implements 
 	public Element getElement() {
 		return new FrameElement();
 	} 
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(Element elm) {
+		if (elm instanceof FrameElement) {
+			return true;
+		}
+		return false;
+	} 
 
 }

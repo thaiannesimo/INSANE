@@ -299,4 +299,13 @@ public class Ozbolt extends MicroplaneMaterial {
 		al.add(new MicroplaneConstModelOzbolt());
 		return al;		
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof MicroplaneConstModelOzbolt) {
+			return true;
+		}
+		return false;
+	}
 }

@@ -25,14 +25,6 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
-import br.ufmg.dees.insane.analysisModel.Line_1D;
-import br.ufmg.dees.insane.analysisModel.Line_2D;
-import br.ufmg.dees.insane.analysisModel.Line_3D;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -110,21 +102,6 @@ public abstract class MicroplaneMaterial extends Material {
 		return this.getPs();
 	}		
 	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		if (a instanceof PlaneStress 
-				|| a instanceof PlaneStrain
-				|| a instanceof Axisymmetric
-				|| a instanceof Line_1D
-				|| a instanceof Line_2D
-				|| a instanceof Line_3D
-				|| a instanceof Solid) {
-			return true;
-		}
-		return false;
-	}
-	
 	/** 
 	 * Returns the initial volumetric elasticity module.
 	 * @return the initial volumetric elasticity module.
@@ -144,5 +121,5 @@ public abstract class MicroplaneMaterial extends Material {
 	public double getEto() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-
+	
 }

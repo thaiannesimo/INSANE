@@ -108,4 +108,14 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
 	public Element getElement() {
 		return new Bar();
 	} 
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(Element elm) {
+		if (elm instanceof Bar) {
+			return true;
+		}
+		return false;
+	} 
+	
 }

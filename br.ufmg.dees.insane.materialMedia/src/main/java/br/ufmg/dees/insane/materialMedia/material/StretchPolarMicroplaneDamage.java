@@ -25,8 +25,13 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretch;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchSimo;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -270,6 +275,23 @@ public class StretchPolarMicroplaneDamage extends MicromorphicMaterial {
 		double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO) * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
 		return k2;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof MicroplaneConstModelMicrostretch) {
+			return true;
+		}
+		return false;
+	}
 
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new MicroplaneConstModelMicrostretchSimo());
+		al.add(new MicroplaneConstModelMicrostretchVree());
+		return al;		
+	}
 
 }

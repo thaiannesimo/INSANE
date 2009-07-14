@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -510,15 +508,6 @@ public class H20 extends NCSHexahedral implements Serializable  {
 		nodes.add(incidence.get(0)); nodes.add(incidence.get(1)); nodes.add(incidence.get(2)); nodes.add(incidence.get(9));
 		nodes.add(incidence.get(14)); nodes.add(incidence.get(13)); nodes.add(incidence.get(12)); nodes.add(incidence.get(8));
 		return nodes;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof Solid) {
-			return true;
-		}
-		return false;
 	}
 	
 }

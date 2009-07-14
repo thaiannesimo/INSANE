@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
@@ -140,22 +139,22 @@ public abstract class Shape {
 
 	/** 
 	 * Checks if an given analysisModel is combinable with this Shape.
-	 * @param a The analysis model to be checked.
+	 * @param a The element model to be checked.
 	 * @return Returns true if the analysis model is combinable with this Shape.
 	 */
-	public abstract boolean isCombinable(AnalysisModel a);
+	public abstract boolean isCombinable(Element a);
 
 	/**
 	 * Generates a list of the shapes that combine with a given analysis model.
-	 * @param am The given analysis model
+	 * @param elm The given analysis model
 	 * @return An array with the shapes that combine with the given analysis model
 	 */
-	public static ArrayList<Shape> getCombinables(AnalysisModel am) {
+	public static ArrayList<Shape> getCombinables(Element elm) {
 		ArrayList<Shape> shapeList  = new ArrayList<Shape>();
 		ArrayList<Shape> all =  Shape.getInstanciables();
 		for (int i = 0; i < all.size(); i++) {
 			Shape s = all.get(i);
-			if (s.isCombinable(am)) {
+			if (s.isCombinable(elm)) {
 				shapeList.add(s);
 			}
 		}

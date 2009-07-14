@@ -28,11 +28,9 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SODamageEPT;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -53,6 +51,21 @@ public class DamageMaterials extends Material {
 	/** The modulus of Poisson of this Material. */
 	public static final String POISSON = "POISSON";
 
+	/** The modulus of Poisson of this Material. */
+	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
+
+	/** The modulus of Poisson of this Material. */
+	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
+
+	/** The secante damage value. */
+	public static final String W1 = "W1";
+
+	/** The tangent damage value. */
+	public static final String DW1 = "DW1";
+
+	/** The damage value. */
+	public static final String W2 = "W2";
+
 	/** The Retention Coeficient . */
 	public static final String BTH = "Bth";
 
@@ -68,12 +81,15 @@ public class DamageMaterials extends Material {
 	/** The zero value of this Material. */
 	private static final double ZERO = 0.000000001;
 
+	private HashMap<String, Object> variables;
+
 	/**
 	 * Constructs a Concrete bilinear Material.
 	 */
 	public DamageMaterials() {
 		this.setLabel("DamageMaterials");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
+		variables = new HashMap<String, Object>();
 	}
 
 	/**
@@ -96,43 +112,6 @@ public class DamageMaterials extends Material {
 	@Override
 	public IMatrix getPt() {
 		return getPs();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPt(IMatrix e) {
-		IMatrix pt = new IMatrix(6, 6);
-
-		double e0 = this.getMaterialValues(DamageMaterials.E0).doubleValue();
-		double v = this.getMaterialValues(DamageMaterials.POISSON).doubleValue();
-		double dw1 = getDamageT(e.getElement(0, 0));
-		double w1 = getDamageS(e.getElement(0, 0));
-
-		double e1 = (1.0 - dw1) * e0;
-		double e2 = e0;
-		double e3 = e0;
-
-		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
-		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
-
-		pt.setElement(0, 0, e1);
-		pt.setElement(0, 1, (1.0 - dw1) * v);
-		pt.setElement(0, 2, (1.0 - dw1) * v);
-		pt.setElement(1, 0, (1.0 - dw1) * v);
-		pt.setElement(1, 1, e2);
-		pt.setElement(1, 2, (1.0 - dw1) * v);
-		pt.setElement(2, 0, (1.0 - dw1) * v);
-		pt.setElement(2, 1, (1.0 - dw1) * v);
-		pt.setElement(2, 2, e3);
-		pt.setElement(3, 3, g12);
-		pt.setElement(4, 4, g13);
-		pt.setElement(5, 5, g23);
-		
-		pt.setElement(0, 3, dw1);
-		pt.setElement(0, 4, w1);
-
-		return pt;
 	}
 
 	/** {@inheritDoc} */
@@ -160,50 +139,16 @@ public class DamageMaterials extends Material {
 		ps.setElement(3, 3, g12);
 		ps.setElement(4, 4, g13);
 		ps.setElement(5, 5, g23);
-		
-		return ps;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPs(IMatrix e) {
-		IMatrix ps = new IMatrix(6, 6);
-
-		double e0 = this.getMaterialValues(DamageMaterials.E0).doubleValue();
-		double v = this.getMaterialValues(DamageMaterials.POISSON).doubleValue();
-		double w1 = getDamageS(e.getElement(0, 0));
-		
-		double e1 = (1.0 - w1) * e0;
-		double e2 = e0;
-		double e3 = e0;
-		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
-		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
-
-		ps.setElement(0, 0, e1);
-		ps.setElement(0, 1, v);
-		ps.setElement(0, 2, v);
-		ps.setElement(1, 0, v);
-		ps.setElement(1, 1, e2);
-		ps.setElement(1, 2, v);
-		ps.setElement(2, 0, v);
-		ps.setElement(2, 1, v);
-		ps.setElement(2, 2, e3);
-		ps.setElement(3, 3, g12);
-		ps.setElement(4, 4, g13);
-		ps.setElement(5, 5, g23);
-		
-		ps.setElement(0, 3, w1);
 
 		return ps;
 	}
 
 	/**
 	 * Return an specified tangent material properties.
-	 * @param e11 strain.
+	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	private double getDamageS(double e11) {
+	public double getDamageS(double eps) {
 		double alpha = this.getMaterialValues(DamageMaterials.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(DamageMaterials.BETHA).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -211,20 +156,20 @@ public class DamageMaterials extends Material {
 		double ki = ft / e0;
 		double w = 0;
 
-		if (e11 > 0.0) {
-			if (e11 <= ki) {
+		if (eps > 0.0) {
+			if (eps <= ki) {
 				w = 0.0;
 			}
-			if (e11 > ki) {
-				w = 1 - (ki / e11) * (1 - alpha + alpha * (Math.exp(-betha * (e11 - ki))));
+			if (eps > ki) {
+				w = 1 - (ki / eps) * (1 - alpha + alpha * (Math.exp(-betha * (eps - ki))));
 			}
 		}
 
-		if (e11 < 0.0) {
+		if (eps < 0.0) {
 			w = 0.0;
 		}
 
-		if (e11 == 0.0) {
+		if (eps == 0.0) {
 			w = 0.0;
 		}
 
@@ -233,10 +178,10 @@ public class DamageMaterials extends Material {
 
 	/**
 	 * Return an specified secant material properties.
-	 * @param e11 strain.
+	 * @param eps equivalente strain.
 	 * @return an secante material properties
 	 */
-	protected double getDamageT(double e11) {
+	public double getDamageT(double eps) {
 		double alpha = this.getMaterialValues(DamageMaterials.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(DamageMaterials.BETHA).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -244,20 +189,20 @@ public class DamageMaterials extends Material {
 		double ki = ft / e0;
 		double w = 0;
 
-		if (e11 > 0.0) {
-			if (e11 <= ki) {
+		if (eps > 0.0) {
+			if (eps <= ki) {
 				w = 0.0;
 			}
-			if (e11 > ki) {
-				 w = (ki / Math.pow(e11, 2)) * (1 - alpha + alpha * Math.exp((-betha * (e11 - ki)))) + (ki / e11) * (alpha * betha * Math.exp((-betha * (e11 - ki))));
+			if (eps > ki) {
+				w = (ki / Math.pow(eps, 2)) * (1 - alpha + alpha * Math.exp((-betha * (eps - ki)))) + (ki / eps) * (alpha * betha * Math.exp((-betha * (eps - ki))));
 			}
 		}
 
-		if (e11 < 0.0) {
+		if (eps < 0.0) {
 			w = 0.0;
 		}
 
-		if (e11 == 0.0) {
+		if (eps == 0.0) {
 			w = 0.0;
 		}
 
@@ -266,18 +211,9 @@ public class DamageMaterials extends Material {
 
 	/** {@inheritDoc} */
 	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		if (a instanceof TimoSpaceFrame || a instanceof EulerSpaceFrame) {
-			return true;
-		}
-		return false;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
 		ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
-		constModels.add(new SmearedCrackingConstitutiveModel());
+		constModels.add(new SODamageEPT());
 		return constModels;
 	}
 
@@ -287,6 +223,25 @@ public class DamageMaterials extends Material {
 	 */
 	public static double getZERO() {
 		return ZERO;
+	}
+
+	/** {@inheritDoc} */
+	public HashMap<String, Object> getVariables() {
+		return variables;
+	}
+
+	/** {@inheritDoc} */
+	public void setVariables(HashMap<String, Object> variables) {
+		this.variables = variables;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof ScalarDamageConstitutiveModel) {
+			return true;
+		}
+		return false;
 	}
 
 }

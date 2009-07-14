@@ -103,6 +103,7 @@ import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MazarsEquivalenteStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicropolarSimo;
@@ -118,6 +119,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SODamage;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -275,19 +277,21 @@ import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
- * A class representing PersistenceAsXML using XML Schema for validation
- * and Axiom (Axis2) to handle xml files.
- *  
- * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
+ * A class representing PersistenceAsXML using XML Schema for validation and
+ * Axiom (Axis2) to handle xml files.
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara 
- * @since September 2003, last modified February 2008 
+ * The Class ValidateSAXStream, validates the xml file against the Insane XML
+ * Schema
+ * 
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
+ *         Jamile Fuina, Samuel Penna, Luciana Camara
+ * @since September 2003, last modified February 2008
  */
 public class PersistenceAsXML implements Persistence, Observer {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The Model of this persistence.*/
+	/** The Model of this persistence. */
 	private static Model model;
 
 	private int q = 0;
@@ -296,7 +300,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	private static int printSteps = 1;
 
-	/** The Solution of this persistence.*/
+	/** The Solution of this persistence. */
 	private static Solution solution;
 
 	private static String path = "";
@@ -315,7 +319,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	// Creating root element "Model"
 	private static OMElement elmModel;
 
-	/**  The OMElement (root xml element=insane) which will be serialized.*/
+	/** The OMElement (root xml element=insane) which will be serialized. */
 	private static OMElement docOutput;
 
 	/**
@@ -366,12 +370,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 	}
 
 	/**
-	 * Generates an Insane Model Object from  a XML file.
-	 * The AXIOM (Axis2 api) is used to handle the reading of the xml
+	 * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api)
+	 * is used to handle the reading of the xml
 	 * @param fileName The output file name
 	 * @throws Exception An Exception can be thrown
 	 */
-	//@SuppressWarnings({ "unchecked" })
+	// @SuppressWarnings({ "unchecked" })
 	public void fillInsaneFromFile(String fileName) throws Exception {
 		fillModelFromFile(fileName);
 		fillSolutionFromFile(fileName);
@@ -384,7 +388,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		fillLoadingsFromFile(fileName);
 	}
 
-	/** 
+	/**
 	 * This method fill the solution.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -400,8 +404,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************			
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -410,7 +415,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
 
-			// ***TAGS FOR SOLUTION DATA INPUT***						
+			// ***TAGS FOR SOLUTION DATA INPUT***
 			// Read "<Solution ...>"
 			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
 			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
@@ -454,8 +459,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 				printSteps = 1;
 			}
 
-			// ================================ doubt note: ====================================
-			// missing following handlers for insane.xsd elements: "StepNumber"and "FinalLoadFactor"
+			// ================================ doubt note:
+			// ====================================
+			// missing following handlers for insane.xsd elements:
+			// "StepNumber"and "FinalLoadFactor"
 			// Should this happen at the results only?
 
 			// Read "<Step ...>"
@@ -491,10 +498,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 					step.setConvType(Byte.parseByte(text));
 				}
 
-				// ================================ doubt note: ====================================
+				// ================================ doubt note:
+				// ====================================
 				// Read "<DisplacementMax ...>"
-				// DisplacementMax DOES NOT EXIST AT insane.xsd is it a step element or solution element?
-				// ================================ doubt note: ====================================
+				// DisplacementMax DOES NOT EXIST AT insane.xsd is it a step
+				// element or solution element?
+				// ================================ doubt note:
+				// ====================================
 
 				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "DisplacementMax"));
 				if (!(xmlElement == null)) {
@@ -567,10 +577,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 							throw new Exception("Invalid IterativeStrategy Class");
 						}
 
-						// ================================ doubt note: ====================================
+						// ================================ doubt note:
+						// ====================================
 						// Read "<LoadFactor ...>"
 						// The element LoadFactor does not exist at insane.xsd
-						// ================================ doubt note: ====================================
+						// ================================ doubt note:
+						// ====================================
 						xmlElement = isNode.getFirstChildWithName(new QName(ns, "LoadFactor"));
 						if (!(xmlElement == null)) {
 						}
@@ -750,7 +762,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		}
 	}
 
-	/** 
+	/**
 	 * This method fill the model.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -759,8 +771,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************			
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -786,7 +799,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		}
 	}
 
-	/** 
+	/**
 	 * This method fill the problem driver.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -798,8 +811,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************		
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -863,7 +877,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	}
 
-	/** 
+	/**
 	 * This method fill the global analysis model.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -875,8 +889,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************		
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -1099,7 +1114,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	}
 
-	/** 
+	/**
 	 * This method fill the nodes list.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -1113,8 +1128,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************			
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -1152,13 +1168,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							node.setPoint(coord);
 						} // end of Read "<Coord ...>"
-						//	Read all the Node children
+						// Read all the Node children
 						Iterator nodeValuesIter = isNode.getChildElements();
 						while (nodeValuesIter.hasNext()) {
 							OMElement nodeValuesElement = (OMElement) nodeValuesIter.next();
 							// read each NodeValues
 							if (!(nodeValuesElement == null) && (nodeValuesElement.getLocalName().trim().equals("NodeValues"))) {
-								// read the nodevalues: DOFLabels Restraints PreDisplacements Coefficients
+								// read the nodevalues: DOFLabels Restraints
+								// PreDisplacements Coefficients
 
 								// Read "<Angle ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Angle"));
@@ -1277,7 +1294,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	}
 
-	/** 
+	/**
 	 * This method fill the material list.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -1290,8 +1307,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************			
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -1553,9 +1571,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
 						}
-						
-						
-						
+
 						// Read "<Ftr1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr1"));
 						if (!(xmlElement == null)) {
@@ -1574,7 +1590,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.L_C_S, Double.parseDouble(text));
 						}
-						
+
 						// Read "<alpha ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "alpha"));
 						if (!(xmlElement == null)) {
@@ -1593,7 +1609,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.SP2, Double.parseDouble(text));
 						}
-						
+
 						// Read "<ec ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
 						if (!(xmlElement == null)) {
@@ -1606,7 +1622,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.E_T, Double.parseDouble(text));
 						}
-						
+
 						// Read "<E0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E0"));
 						if (!(xmlElement == null)) {
@@ -1906,14 +1922,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(DamageMaterials.BETHA, Double.parseDouble(text));
 						}
-						
+
 						// Read "<Aph ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(DamageMaterials.ALPHA, Double.parseDouble(text));
 						}
-						
+
 						model.add(mat);
 					} // end of read each Material
 				} // end of while (materialListIter.hasNext())
@@ -1924,7 +1940,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	}
 
-	/** 
+	/**
 	 * This method fill the cross sections list.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -1945,8 +1961,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************			
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -2089,9 +2106,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new SCRDSecantEquilibrium();
 											model.add(cm);
 										}
-									} else if (text.equals("SODamage")) {
+									} else if (text.equals("MazarsSODamage")) {
 										if (model.getConstitutiveModel(text) == null) {
-											cm = new SODamage();
+											cm = ScalarDamageConstitutiveModel.getInstance(model.getGlobalAnalysisModel());
+											MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
+											((SODamage) cm).setEquivalentStrain(eqv);
 											model.add(cm);
 										}
 									} else if (text.equals("SIDamage")) {
@@ -2160,9 +2179,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 									degenerationPoint.setMaterial(model.getMaterial(text));
 								} // end of Read "<PointMaterial ...>"
 								// Read "<Area ...>"
-								// ================================ doubt note: ====================================
-								// doubt: its referenced at degenerationPoint but has no definition after that.
-								// confirm the attributions at degeneration Point ADN degeneration!!! Both have Area element!
+								// ================================ doubt note:
+								// ====================================
+								// doubt: its referenced at degenerationPoint
+								// but has no definition after that.
+								// confirm the attributions at degeneration
+								// Point ADN degeneration!!! Both have Area
+								// element!
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Area"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
@@ -2176,9 +2199,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} // end of Read each "<DegenerationPoint ...>"
 						} // end of while (DegenerationPointListIter.hasNext())
 						// Read "<Area ...>"
-						// ================================ doubt note: ====================================
-						// doubt: its referenced at degenerationPoint but has no definition after that.
-						// confirm the attributions at degeneration Point ADN degeneration!!! Both have Area element!
+						// ================================ doubt note:
+						// ====================================
+						// doubt: its referenced at degenerationPoint but has no
+						// definition after that.
+						// confirm the attributions at degeneration Point ADN
+						// degeneration!!! Both have Area element!
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -2411,7 +2437,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		}
 	}
 
-	/** 
+	/**
 	 * This method fill the elements list.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -2430,8 +2456,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************			
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -2569,7 +2596,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							elm = new Triangular();
 							elm.setShape(model.getShape("T6"));
-							elm.setMyProblemDriver(model.getProblemDriver());						
+							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
 							if (model.getShape("Q4") == null) {
 								shp = new Q4();
@@ -2669,7 +2696,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm.setShape(model.getShape("Q9"));
 							elm.setMembraneShapeFunction(model.getShape("Q9"));
 							elm.setBendingShapeFunction(new Q9());
-							elm.setMyProblemDriver(model.getProblemDriver());	
+							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
 							if (model.getShape("T3") == null) {
 								shp = new T3();
@@ -2949,9 +2976,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new SCRDSecantEquilibrium();
 									model.add(cm);
 								}
-							} else if (text.equals("SODamage")) {
+							} else if (text.equals("MazarsSODamage")) {
 								if (model.getConstitutiveModel(text) == null) {
-									cm = new SODamage();
+									cm = ScalarDamageConstitutiveModel.getInstance(model.getGlobalAnalysisModel());
+									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
+									((SODamage) cm).setEquivalentStrain(eqv);
 									model.add(cm);
 								}
 							} else if (text.equals("SIDamage")) {
@@ -3166,7 +3195,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new DiscreteKirchhoffTriangularPlate();
 									model.add(anl);
-								}	
+								}
 							} else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}
@@ -3218,7 +3247,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	}
 
-	/** 
+	/**
 	 * This method fill the loadings.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -3245,8 +3274,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************			
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -3581,15 +3611,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 		}
 	}
 
-	//	***********************************************************************************************************
+	// ***********************************************************************************************************
 
-	//	END OF FILLMODELFROMFILE**********************************************************
+	// END OF
+	// FILLMODELFROMFILE**********************************************************
 
-	//	***********************************************************************************************************
+	// ***********************************************************************************************************
 
 	/**
-	 * Generates a XML file from the Insane Model Object.
-	 * The AXIOM (Axis2 api) is used to handle the creation of the xml.
+	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api)
+	 * is used to handle the creation of the xml.
 	 */
 	public void fillFileFromModelInputData() {
 		fillFileFromSolution();
@@ -3604,8 +3635,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 	}
 
 	/**
-	 * Generates a XML file from the Insane Model Object.
-	 * The AXIOM (Axis2 api) is used to handle the creation of the xml.
+	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api)
+	 * is used to handle the creation of the xml.
 	 */
 	public void fillFileFromModelOutputData() {
 		fillFileFromSolution();
@@ -3615,7 +3646,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
 		fillFileFromNodesOutputData();
-		//	fillFileFromElementsOutputData();
+		// fillFileFromElementsOutputData();
 		fillFileFromLoadings();
 	}
 
@@ -3649,7 +3680,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmStep.addAttribute("class", "" + ((StaticEquilibriumPath) solution).getStep().getClass().getSimpleName(), null);
 				elmSolution.addChild(elmStep);
 
-				// Creating  element "NumMaxIterations"
+				// Creating element "NumMaxIterations"
 				OMElement elmNumberMaxIterations = fac.createOMElement("NumMaxIterations", null);
 				elmNumberMaxIterations.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getNumMaxIterations())));
 				elmStep.addChild(elmNumberMaxIterations);
@@ -3696,7 +3727,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 				}
 
-				// Creating element "StepNumber"				
+				// Creating element "StepNumber"
 				OMElement elmStepNumber = fac.createOMElement("StepNumber", null);
 				elmStepNumber.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getLabel())));
 				elmSolution.addChild(elmStepNumber);
@@ -3924,7 +3955,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 			Material material;
 
-			//OMElement elmModel = fac.createOMElement("Model", null);
+			// OMElement elmModel = fac.createOMElement("Model", null);
 
 			// ***MATERIALS TREE***
 
@@ -4486,7 +4517,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			while (dgns.hasNext()) {
 
 				dg = dgns.next();
-				//	Creating element "Degeneration"
+				// Creating element "Degeneration"
 				OMElement elmDegeneration = fac.createOMElement("Degeneration", null);
 				elmDegeneration.addAttribute("class", "" + dg.getClass().getSimpleName(), null);
 				elmDegeneration.addAttribute("label", "" + dg.getOriginalLabel(), null);
@@ -5373,7 +5404,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
 				elmElement.addChild(elmElmDegenerations);
 
-				//Creating elements "IntVarLabels"
+				// Creating elements "IntVarLabels"
 				OMElement elmIntVarLabels = fac.createOMElement("IntVarLabels", null);
 				String[] labels = elm.getAnalysisModel().getInternalVariablesLabels();
 				for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
@@ -5849,11 +5880,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	/**
 	 * Serializes the root OMElement into a XML file.
-	 * @param  resultFile  The name of the output file.
+	 * @param resultFile The name of the output file.
 	 */
 	public void serializeTreeIntoXMLDocument(String resultFile) {
 		try {
-			// preparing to write the file 
+			// preparing to write the file
 			OutputStream os = new FileOutputStream(resultFile);
 
 			// setting output properties (indentation and so on...)
@@ -5861,7 +5892,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			factory.setProperty(StaxUtilsXMLOutputFactory.INDENTING, Boolean.TRUE);
 			XMLStreamWriter writer = factory.createXMLStreamWriter(os);
 
-			// creating a factory 
+			// creating a factory
 			OMFactory fac = OMAbstractFactory.getOMFactory();
 
 			// creating a new documentelement
@@ -5889,8 +5920,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 	} // end of serializeTreeIntoXMLDocument
 
 	/**
-	 * This method is actioned by Observable class when any insane parameters changes.
-	 * The "newdir" indicates the full path to the result file.
+	 * This method is actioned by Observable class when any insane parameters
+	 * changes. The "newdir" indicates the full path to the result file.
 	 * @param o observable
 	 * @param arg object
 	 */
@@ -5974,9 +6005,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 
 		} // end of else
-	} // end of update	
+	} // end of update
 
-	/** 
+	/**
 	 * Reads the root element from a xml file.
 	 * @param filename The File Name that will be read
 	 * @return The xml file root element - an Axiom OMElement object
@@ -5996,9 +6027,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 			// create the builder
 			StAXOMBuilder builder = new StAXOMBuilder(parser);
 			// todo: discover how to use schema with this parser
-			// load a W3C XML Schema Schema schema = schemaFac.newSchema(new File("myschema.xsd"));
+			// load a W3C XML Schema Schema schema = schemaFac.newSchema(new
+			// File("myschema.xsd"));
 
-			// create the document element to send to the webservice (read from the file)!
+			// create the document element to send to the webservice (read from
+			// the file)!
 			OMElement elem = builder.getDocumentElement();
 			// docElement=builder.getDocument();
 			return elem;
@@ -6035,14 +6068,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 		PersistenceAsXML.fileName = fileName;
 	}
 
-	/**The method return the getPrintSteps.
+	/**
+	 * The method return the getPrintSteps.
 	 * @return the printSteps
 	 */
 	public static int getPrintSteps() {
 		return printSteps;
 	}
 
-	/**The method sets the int.
+	/**
+	 * The method sets the int.
 	 * @param printSteps the printSteps to set
 	 */
 	public static void setPrintSteps(int printSteps) {

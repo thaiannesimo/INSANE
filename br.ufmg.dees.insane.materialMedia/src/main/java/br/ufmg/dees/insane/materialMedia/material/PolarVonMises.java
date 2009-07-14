@@ -119,4 +119,13 @@ public class PolarVonMises extends MicromorphicMaterial {
 		al.add(new PolarVonMisesConstModel());
 		return al;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof PolarVonMisesConstModel) {
+			return true;
+		}
+		return false;
+	}
 }

@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -332,14 +330,5 @@ public class BFS extends NCSQuadrilateral implements Serializable  {
 	public int getNumberOfNodes() {
 		return 4;
 	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof BFSKirchhoffPlate) {
-			return true;
-		}
-		return false;
-	} 
 	
 }

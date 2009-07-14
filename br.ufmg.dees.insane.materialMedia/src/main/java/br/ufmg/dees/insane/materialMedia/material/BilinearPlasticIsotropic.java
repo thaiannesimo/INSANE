@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
  * @since 13/06/2005, last modified June 2008
  */
-public class BilinearPlasticIsotropic  extends Steel implements Serializable {
+public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

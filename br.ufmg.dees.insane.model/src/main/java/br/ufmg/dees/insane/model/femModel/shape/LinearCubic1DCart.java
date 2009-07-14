@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -209,14 +207,5 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
 	public Shape getVolumeShape() {
 		return this;
 	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof FrameElmAnalysis) {
-			return true;
-		}
-		return false;
-	} 
 	
 }

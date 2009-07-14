@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 
@@ -197,13 +195,4 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 		return t;
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof ReissnerMindlinPlate) {
-			return true;
-		}
-		return false;
-	} 
-	
 }

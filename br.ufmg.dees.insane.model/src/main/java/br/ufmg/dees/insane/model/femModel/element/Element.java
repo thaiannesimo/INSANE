@@ -74,7 +74,7 @@ public abstract class Element implements java.io.Serializable {
 
 	private Shape bendingShapeFunction;
 	private Shape membraneShapeFunction;
-	
+
 	/** The Problem drive of this Element. */
 	private ProblemDriver problemDriver;
 
@@ -123,8 +123,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Sets the label of this Element.
 	 * 
-	 * @param a
-	 *            The label of this Element.
+	 * @param a The label of this Element.
 	 */
 	public void setLabel(String a) {
 		label = a;
@@ -142,8 +141,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Sets the AnalysisModel of this Element.
 	 * 
-	 * @param a
-	 *            The AnalysisModel of this Element.
+	 * @param a The AnalysisModel of this Element.
 	 */
 	public void setAnalysisModel(AnalysisModel a) {
 		this.analysisModel = a;
@@ -161,8 +159,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Sets the constitutiveModel of this Element.
 	 * 
-	 * @param constitutiveModel
-	 *            The constitutiveModel to set.
+	 * @param constitutiveModel The constitutiveModel to set.
 	 */
 	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
 		this.constitutiveModel = constitutiveModel;
@@ -197,21 +194,20 @@ public abstract class Element implements java.io.Serializable {
 	 * @param shape the shape function.
 	 */
 	public void setBendingShapeFunction(Shape shape) {
-		this.bendingShapeFunction = shape;		
+		this.bendingShapeFunction = shape;
 	}
 
 	/**
 	 * @param shape the shape function.
 	 */
 	public void setMembraneShapeFunction(Shape shape) {
-		this.membraneShapeFunction = shape;		
-	} 
-	
+		this.membraneShapeFunction = shape;
+	}
+
 	/**
 	 * Sets the Shape of this Element.
 	 * 
-	 * @param a
-	 *            The Shape of this Element.
+	 * @param a The Shape of this Element.
 	 */
 	public void setShape(Shape a) {
 		shape = a;
@@ -229,8 +225,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Sets the problem driver of this element.
 	 * 
-	 * @param myProblemDriver
-	 *            The ProblemDriver to set.
+	 * @param myProblemDriver The ProblemDriver to set.
 	 */
 	public void setMyProblemDriver(ProblemDriver myProblemDriver) {
 		this.problemDriver = myProblemDriver;
@@ -248,8 +243,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Sets the incidence of this Element.
 	 * 
-	 * @param a
-	 *            The incidence of this Element.
+	 * @param a The incidence of this Element.
 	 */
 	public void setIncidence(ArrayList<ElementNode> a) {
 		incidence = a;
@@ -259,8 +253,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the Node in the specified position of the incidence of this
 	 * Element.
 	 * 
-	 * @param a
-	 *            The position of the desired Node in the incidence.
+	 * @param a The position of the desired Node in the incidence.
 	 * @return The Node in the specified position of the incidence of this
 	 *         Element.
 	 */
@@ -271,8 +264,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Returns the Node with the specified label.
 	 * 
-	 * @param a
-	 *            The label of the desired Node.
+	 * @param a The label of the desired Node.
 	 * @return The Node with the specified label.
 	 */
 	public ElementNode getNode(String a) {
@@ -290,10 +282,8 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Sets the node to this Element.
 	 * 
-	 * @param a
-	 *            A Node a in a specified position b.
-	 * @param b
-	 *            The position of the Node in the incidence.
+	 * @param a A Node a in a specified position b.
+	 * @param b The position of the Node in the incidence.
 	 */
 	public void setNode(ElementNode a, int b) {
 		if (incidence.size() != b) {
@@ -307,8 +297,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Adds the specified Node to the incidence.
 	 * 
-	 * @param a
-	 *            The Node to be added to the incidence.
+	 * @param a The Node to be added to the incidence.
 	 */
 	public void addNode(Node a) {
 		incidence.add(new ElementNode(a));
@@ -326,8 +315,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Returns the degeneration with the specified label.
 	 * 
-	 * @param label
-	 *            The specified label.
+	 * @param label The specified label.
 	 * @return The degeneration with the specified label.
 	 */
 	public Degeneration getDegeneration(String label) {
@@ -344,8 +332,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Add a degeneration to this Element(cloned from model).
 	 * 
-	 * @param dg
-	 *            The Degeneration to clone.
+	 * @param dg The Degeneration to clone.
 	 */
 	public abstract void addDegeneration(Degeneration dg);
 
@@ -355,10 +342,8 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * The method return a IVector with the extrapolated values.
 	 * 
-	 * @param a
-	 *            The natural coords of a set of points.
-	 * @param d
-	 *            The values of a set of points.
+	 * @param a The natural coords of a set of points.
+	 * @param d The values of a set of points.
 	 * @return values The extrapolated values to the element nodes.
 	 */
 	public abstract IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d);
@@ -416,8 +401,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the matrix C of this Element in the global coords.
 	 * 
 	 * @return The matrix C of this Element in the global coords.
-	 * @throws Exception
-	 *             An Exception can be thrown
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getC() throws Exception {
 		return this.problemDriver.getC(this);
@@ -436,8 +420,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the vector F of this Element in the global coords.
 	 * 
 	 * @return The vector F of this Element in the global coords.
-	 * @throws Exception
-	 *             An Exception can be thrown
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getF() throws Exception {
 		return this.problemDriver.getF(this);
@@ -471,8 +454,7 @@ public abstract class Element implements java.io.Serializable {
 	 * 
 	 * @return The incremental form of matrix C of this Element in the global
 	 *         coords.
-	 * @throws Exception
-	 *             An Exception can be thrown
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getIncrementalC() throws Exception {
 		return this.problemDriver.getIncrementalC(this);
@@ -500,8 +482,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the total form of matrix C of this Element in the global coords.
 	 * 
 	 * @return The total form of matrix C of this Element in the global coords.
-	 * @throws Exception
-	 *             An Exception can be thrown
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getTotalC() throws Exception {
 		return this.problemDriver.getTotalC(this);
@@ -534,14 +515,14 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return (cN);
 	}
-	
+
 	/**
 	 * Returns the cartesian nodal coordinates matrix of this Element.
 	 * 
 	 * @return The cartesian nodal coordinates matrix.
 	 */
 	public IMatrix getLocalCartesianNodalCoordsMatrix() {
-		
+
 		return this.getAnalysisModel().getLocalCartesianNodalCoordsMatrix(this.getGlobalCartesianNodalCoordsMatrix());
 	}
 
@@ -563,7 +544,7 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return (cN);
 	}
-	
+
 	/**
 	 * Returns the cartesian nodal coordinates vector of this Element.
 	 * 
@@ -708,8 +689,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Return the IVector containing the cartesian coordinates of a point.
 	 * 
-	 * @param point
-	 *            The natural coordinates of the point.
+	 * @param point The natural coordinates of the point.
 	 * @return The IVector containing the cartesian coordinates of a point.
 	 */
 	public IVector getCartesianPointCoords(double[] point) {
@@ -719,8 +699,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Return the Internal Variables in a provided point.
 	 * 
-	 * @param dg
-	 *            The Degeneration located in the point.
+	 * @param dg The Degeneration located in the point.
 	 * @return The IVector containing the Internal Variables in a provided point
 	 */
 	public IVector getPointInternalVariables(Degeneration dg) {
@@ -728,10 +707,11 @@ public abstract class Element implements java.io.Serializable {
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		IMatrix matrixB;
-		if (analysisModel instanceof PlaneShell){
+		if (analysisModel instanceof PlaneShell) {
 			Shape ms = this.getMembraneShapeFunction();
 			Shape bs = this.getBendingShapeFunction();
-			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()),bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this
+					.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		} else {
 			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		}
@@ -742,8 +722,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Return the Almansi Internal Variables in a provided point.
 	 * 
-	 * @param dg
-	 *            The Degeneration located in the point.
+	 * @param dg The Degeneration located in the point.
 	 * @return The IVector containing the Almansi Internal Variables in a
 	 *         provided point
 	 */
@@ -763,8 +742,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Return the Green Internal Variables in a provided point.
 	 * 
-	 * @param dg
-	 *            The Degeneration located in the point.
+	 * @param dg The Degeneration located in the point.
 	 * @return The IVector containing the Gree Internal Variables in a provided
 	 *         point
 	 */
@@ -811,9 +789,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Return the Internal Variables in a provided point.
 	 * 
-	 * @param a
-	 *            The array containing the tree natural coordinates of the
-	 *            point.
+	 * @param a The array containing the tree natural coordinates of the point.
 	 * @return iv The IVector containing the internal variables in a provided
 	 *         point
 	 */
@@ -821,10 +797,11 @@ public abstract class Element implements java.io.Serializable {
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		IMatrix matrixB;
-		if (analysisModel instanceof PlaneShell){
+		if (analysisModel instanceof PlaneShell) {
 			Shape ms = this.getMembraneShapeFunction();
 			Shape bs = this.getBendingShapeFunction();
-			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()),bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this
+					.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		} else {
 			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		}
@@ -835,12 +812,10 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Return the Stresses in a provided point.
 	 * 
-	 * @param a
-	 *            The array containing the tree natural coordinates of point.
+	 * @param a The array containing the tree natural coordinates of point.
 	 * @return sigma The IVector containing the dual internal variables in a
 	 *         provided point
-	 * @throws Exception
-	 *             An Exception can be thrown
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {
 		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
@@ -874,8 +849,7 @@ public abstract class Element implements java.io.Serializable {
 	 * column of output matrix.
 	 * 
 	 * @return nodalInternalVar The Internal Variables in all element nodes.
-	 * @throws Exception
-	 *             An Exception can be thrown
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getNodalPointDualInternalVariables() throws Exception {
 		IMatrix natCoords = shape.getNaturalNodalCoords();
@@ -927,8 +901,7 @@ public abstract class Element implements java.io.Serializable {
 	 * 
 	 * @return nodalInternalVar The Extrapolated Internal Variables in all
 	 *         element nodes.
-	 * @throws Exception
-	 *             An Exception can be thrown
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
@@ -953,8 +926,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Return the Internal Variables in a provided degeneration.
 	 * 
-	 * @param dg
-	 *            The degeneration.
+	 * @param dg The degeneration.
 	 * @return The IVector containing the InternalVariables in a provided
 	 *         degeneration
 	 */
@@ -966,10 +938,8 @@ public abstract class Element implements java.io.Serializable {
 	 * Return the Internal Variables in a provided material point of a
 	 * degeneration.
 	 * 
-	 * @param dg
-	 *            The degeneration.
-	 * @param mplabel
-	 *            The material point label.
+	 * @param dg The degeneration.
+	 * @param mplabel The material point label.
 	 * @return The IVector containing the InternalVariables in a provided
 	 *         material point of a degeneration.
 	 */
@@ -981,14 +951,11 @@ public abstract class Element implements java.io.Serializable {
 	 * Return the Dual Internal Variables in a provided material point of a
 	 * degeneration.
 	 * 
-	 * @param dg
-	 *            The degeneration.
-	 * @param mplabel
-	 *            The material point label.
+	 * @param dg The degeneration.
+	 * @param mplabel The material point label.
 	 * @return sigma The IVector containing the DualInternalVariables in a
 	 *         provided material point of a degeneration.
-	 * @throws Exception
-	 *             An Exception can be thrown
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
 		return dg.getMPDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
@@ -1006,8 +973,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * The method set the field elementValues from the parameter elementValues.
 	 * 
-	 * @param elementValues
-	 *            The elementValues to set.
+	 * @param elementValues The elementValues to set.
 	 */
 	public void setElementValues(HashMap<String, Object> elementValues) {
 		this.elementValues = elementValues;
@@ -1016,10 +982,8 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Sets an object at a key of Element Values.
 	 * 
-	 * @param key
-	 *            The key to set the object.
-	 * @param obj
-	 *            The object to set.
+	 * @param key The key to set the object.
+	 * @param obj The object to set.
 	 */
 	public void setElementValues(String key, Object obj) {
 		this.elementValues.put(key, obj);
@@ -1028,8 +992,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Returns true if the element has the values for the key.
 	 * 
-	 * @param key
-	 *            The key of the values.
+	 * @param key The key of the values.
 	 * @return True if the element has the values for the key.
 	 */
 	public boolean elementValuesContainsKey(String key) {
@@ -1039,8 +1002,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Returns the element point values.
 	 * 
-	 * @param key
-	 *            The key of the point values.
+	 * @param key The key of the point values.
 	 * @return The node point values.
 	 */
 	public Object getElementValues(String key) {
@@ -1050,22 +1012,21 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Returns the given point in natural coordinates.
 	 * 
-	 * @param aPoint
-	 *            The XYZ coordinates of the point.
+	 * @param aPoint The XYZ coordinates of the point.
 	 * @return natCoord The natural coordinates of the point.
 	 */
 	public IPoint3d getNaturalCoords(IPoint3d aPoint) {
 		IMatrix cn = this.getCartesianNodalCoordsMatrix(); // Nodes Coordinates
 		IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); // Local
-																		// derivatives
+		// derivatives
 		int numberOfComponents = dl.getNumRow();
 		IVector stepXYZ = aPoint.toVector(); // Cartesian coordinates
 		stepXYZ.setSize(numberOfComponents);
 		IVector stepRST = new IVector(numberOfComponents); // Natural
-															// coordinates
+		// coordinates
 		IVector rstInc = new IVector(numberOfComponents); // Natural
-															// coordinates
-															// increment
+		// coordinates
+		// increment
 
 		double tol = 1.0e-8; // Tolerance for convergence
 		int numberOfIterations = 100;
@@ -1095,12 +1056,9 @@ public abstract class Element implements java.io.Serializable {
 
 	/**
 	 * 
-	 * @param dV
-	 *            dv
-	 * @param v
-	 *            v
-	 * @param tol
-	 *            tol
+	 * @param dV dv
+	 * @param v v
+	 * @param tol tol
 	 * @return convergence
 	 */
 	private boolean convergence(IVector dV, IVector v, double tol) {
@@ -1115,17 +1073,15 @@ public abstract class Element implements java.io.Serializable {
 	}
 
 	/**
-	 * @param problemDriver
-	 *            the problemDriver to set
+	 * @param problemDriver the problemDriver to set
 	 */
 	public void setProblemDriver(ProblemDriver problemDriver) {
 		this.problemDriver = problemDriver;
 	}
 
 	/**
-	 * Tells the element that the non-linear analysis iteration has
-	 * ended. Then, the element makes what he is supposed to do (default:
-	 * does nothing).<br>
+	 * Tells the element that the non-linear analysis iteration has ended. Then,
+	 * the element makes what he is supposed to do (default: does nothing).<br>
 	 * Used in FrameElement non-linear analysis.
 	 */
 	public void setIterationEnd() {
@@ -1139,8 +1095,7 @@ public abstract class Element implements java.io.Serializable {
 	}
 
 	/**
-	 * @param globalAnalysisModel
-	 *            the globalAnalysisModel to set
+	 * @param globalAnalysisModel the globalAnalysisModel to set
 	 */
 	public void setGlobalAnalysisModel(AnalysisModel globalAnalysisModel) {
 		this.globalAnalysisModel = globalAnalysisModel;
@@ -1168,22 +1123,25 @@ public abstract class Element implements java.io.Serializable {
 			node.setGlobalDOFIndexes(indexes);
 		}
 	}
-	
-	/** 
+
+	/**
 	 * Checks if an given analysisModel is combinable with this element.
 	 * @param a The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with this element.
+	 * @return Returns true if the analysis model is combinable with this
+	 *         element.
 	 */
 	public abstract boolean isCombinable(AnalysisModel a);
 
 	/**
-	 * Generates a list of the elements that combine with a given analysis model.
+	 * Generates a list of the elements that combine with a given analysis
+	 * model.
 	 * @param am The given analysis model
-	 * @return An array with the elements that combine with the given analysis model
+	 * @return An array with the elements that combine with the given analysis
+	 *         model
 	 */
 	public static ArrayList<Element> getCombinables(AnalysisModel am) {
-		ArrayList<Element> elementList  = new ArrayList<Element>();
-		ArrayList<Element> all =  Element.getInstanciables();
+		ArrayList<Element> elementList = new ArrayList<Element>();
+		ArrayList<Element> all = Element.getInstanciables();
 		for (int i = 0; i < all.size(); i++) {
 			Element e = all.get(i);
 			if (e.isCombinable(am)) {
@@ -1225,7 +1183,7 @@ public abstract class Element implements java.io.Serializable {
 		}
 		return null;
 	}
-	
+
 	/**
 	 * Returns the local stiffness.
 	 * @return localStifness
@@ -1233,6 +1191,5 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getLocalStiffness() {
 		return this.problemDriver.getLocalC(this);
 	}
-	
 
 }

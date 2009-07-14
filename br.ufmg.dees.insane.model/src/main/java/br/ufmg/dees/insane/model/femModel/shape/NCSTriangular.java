@@ -125,4 +125,13 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
 		return new Triangular();
 	} 
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(Element elm) {
+		if (elm instanceof Triangular) {
+			return true;
+		}
+		return false;
+	} 
+	
 }

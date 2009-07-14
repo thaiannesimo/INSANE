@@ -138,5 +138,15 @@ public class Leukart extends MicroplaneMaterial {
 		al.add(new MicroplaneConstModelLeukartSimo());
 		return al;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof MicroplaneConstModelLeukartSimo
+				|| a instanceof MicroplaneConstModelLeukartVree) {
+			return true;
+		}
+		return false;
+	}
 
 }

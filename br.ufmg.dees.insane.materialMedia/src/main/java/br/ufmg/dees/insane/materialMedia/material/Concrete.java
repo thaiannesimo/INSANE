@@ -27,9 +27,6 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 
@@ -104,8 +101,8 @@ public abstract class Concrete extends Material {
 	
     /** {@inheritDoc} */
 	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		if (a instanceof TimoSpaceFrame || a instanceof EulerSpaceFrame) {
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof OnePointConstModel) {
 			return true;
 		}
 		return false;

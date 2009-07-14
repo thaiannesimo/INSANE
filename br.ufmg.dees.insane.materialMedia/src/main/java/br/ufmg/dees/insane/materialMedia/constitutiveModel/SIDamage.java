@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class SIDamage extends ConstitutiveModel implements Serializable {
+public class SIDamage extends ScalarDamageConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -372,6 +372,20 @@ public class SIDamage extends ConstitutiveModel implements Serializable {
 	@Override
 	public int getNumberOfVariables() {
 		return 5;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getTangentMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

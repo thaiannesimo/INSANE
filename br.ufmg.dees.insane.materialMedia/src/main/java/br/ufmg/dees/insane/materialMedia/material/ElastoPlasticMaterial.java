@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 
@@ -35,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina
  * @since 12/06/2008
  */
-public class ElastoPlasticMaterial extends Material {
+public abstract class ElastoPlasticMaterial extends Material {
 	
 	
 	private static final long serialVersionUID = 1L;
@@ -66,6 +68,13 @@ public class ElastoPlasticMaterial extends Material {
 		return pt;
 	}
 
-	
+	 /** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof ElastoPlasticConstModel) {
+			return true;
+		}
+		return false;
+	}
 	
 }

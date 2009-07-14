@@ -28,14 +28,6 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
-import br.ufmg.dees.insane.analysisModel.Line_1D;
-import br.ufmg.dees.insane.analysisModel.Line_2D;
-import br.ufmg.dees.insane.analysisModel.Line_3D;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -363,21 +355,6 @@ public class VonMises extends ElastoPlasticMaterial {
 		return x;
 	}	
 
-		/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel a) {
-		if (a instanceof PlaneStress 
-				|| a instanceof PlaneStrain
-				|| a instanceof Axisymmetric
-				|| a instanceof Line_1D
-				|| a instanceof Line_2D
-				|| a instanceof Line_3D
-				|| a instanceof Solid) {
-			return true;
-		}
-		return false;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
@@ -386,5 +363,15 @@ public class VonMises extends ElastoPlasticMaterial {
 		return al;
 		
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel a) {
+		if (a instanceof VonMisesConstModel) {
+			return true;
+		}
+		return false;
+	}
+	
 
 }
