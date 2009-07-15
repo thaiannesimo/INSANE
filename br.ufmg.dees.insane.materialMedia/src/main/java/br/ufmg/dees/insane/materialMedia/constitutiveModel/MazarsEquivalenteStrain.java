@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
+ * A class to compute the Mazar's equivalent strain.
  * @author Samuel Silva Penna
  * @since 13/07/2009
  * 

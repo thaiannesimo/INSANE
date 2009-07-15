@@ -61,7 +61,7 @@ public class SetRotationMouseCommandJOGL implements Command {
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		
+		//((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setDraggedCommand(new RotationMouseCommand(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setPressedCommand(new RotationMouseCommand(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMouseReleasedCmd(new SetRotationMouseCommandJOGL(intFrame));

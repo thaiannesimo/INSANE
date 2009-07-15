@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotropic;
 
 /**
+ * A class to combine the numerical core classes resulting in a static linear analysis. 
  * @author Samuel Penna & Roque Pitangueira
  * @since 14/07/2009
  *

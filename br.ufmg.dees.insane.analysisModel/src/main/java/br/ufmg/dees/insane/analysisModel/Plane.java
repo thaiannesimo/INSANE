@@ -200,13 +200,21 @@ public abstract class Plane extends AnalysisModel {
 			angle = -0.5 * Math.atan(exy / (ex - ey));
 		} else if (exy > 0.0 && ex < ey) {
 			angle = 0.5 * Math.atan(exy / (ex - ey));
-		} else if (exy < 0.0 && ex < ey) {
-			angle = -0.5 * Math.atan(exy / (ex - ey));
+		} else if (exy == 0.0 && ex < ey) {
+			angle = 0.5 * Math.PI;
 		} else if (exy == 0.0 && ex > ey) {
 			angle = 0.0;
 		} else if (exy == 0.0 && ex < ey) {
 			angle = 0.5 * Math.PI;
-		} 
+		} else if (exy < 0.0 && ex < ey) {
+			angle = -0.5 * Math.atan(exy / (ex - ey));
+		}
+//		else if (exy > 0.0 && ex == 0.0 && ey == 0.0) {
+//			angle = 0.25 * Math.PI;
+//		}else if (exy < 0.0 && ex == 0.0 && ey == 0.0) {
+//			angle = -0.25 * Math.PI;
+//		} 
+		
 		
 		return angle;
 	}

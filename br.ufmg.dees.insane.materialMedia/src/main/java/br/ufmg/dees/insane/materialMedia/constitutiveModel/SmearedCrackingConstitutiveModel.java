@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * This class represents a seared constitutive model. 
+ * This class represents a smeared constitutive model. 
  * @author Samuel Silva Penna  
  * @since 12/06/2008
  */

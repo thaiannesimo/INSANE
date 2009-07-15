@@ -29,13 +29,16 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.DamageMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * This class represents a seared constitutive model.
+ * This class represents a damage constitutive model.
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
@@ -108,7 +111,7 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 			IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
 			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
 			
-			double eqvStrain = this.getEquivalentStrain(eigenvalues);
+			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
 			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 			
 			double et = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
@@ -119,16 +122,13 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 
 		} else {
 			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, previous.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
-			IVector localStrain;
-			if (Math.abs(am.getPrincipalDirection(e)) < ScalarDamageConstitutiveModel.ZERO) {
-				localStrain = am.getPrincipalValues(e);
-			} else {
-				localStrain = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e);
-			}
-
-			double eqvStrain = this.getEquivalentStrain(localStrain);
+			
+			IVector eigenvalues = am.getPrincipalValues(e);
+			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
+			
+			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
 			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
-			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, localStrain);
+			
 		}
 		
 		double preEQVS = (Double) previous.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN_MAX);
@@ -144,27 +144,6 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 		IVector res = dCS.mul(e);
 
 		return res;
-	}
-	
-	/**
-	 * @param eigenvalues eigenvalues.
-	 * @return Mazar's equivalente strain
-	 */
-	public double getEquivalentStrain(IVector eigenvalues) {
-		
-		double es = 0.0;
-		for (int i = 0; i < eigenvalues.getSize(); i++) {
-			double aux = eigenvalues.getElement(i);
-			if (aux > 0) {
-				aux = Math.pow(eigenvalues.getElement(i), 2);
-			} else {
-				aux = 0.0;
-			}
-			es += aux;
-		}
-		es = Math.sqrt(es);
-
-		return es;
 	}
 
 	/**
@@ -233,55 +212,18 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 //		cv.put(ScalarDamageConstitutiveModel.MAT_CT, matPt);
 	}
 
-	/**
-	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-	 * throws the exception, if necessary.
-	 * @param am The AnalysisModel to check.
-	 * @param mat The Material to check.
-	 * @throws Exception An Exception can be thrown
-	 */
-	public void check(AnalysisModel am, Material mat) throws Exception {
-		try {
-			this.check(am);
-			this.check(mat);
-		} catch (AnalysisModelNotValid e) {
-			e.printStackTrace();
-			// System.exit(0);
-			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
-		} catch (MaterialNotValid e) {
-			e.printStackTrace();
-			// System.exit(0);
-			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
-		}
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfPreviousVariables() {
+		return 6;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		if (!(this.isCombinable(am))) {
-			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
-		}
+	public int getNumberOfVariables() {
+		return 6;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void check(Material mat) throws MaterialNotValid {
-		// if (!(mat instanceof FractureMechanicsBasedMaterials)) {
-		// throw new MaterialNotValid(this.getLabel() + " and " +
-		// mat.getClass());
-		// }
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		// if (am instanceof PlaneStrain || am instanceof PlaneStress || am
-		// instanceof Axisymmetric) {
-		// return true;
-		// }
-		return true;
-	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
@@ -319,18 +261,51 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, cv.get(ScalarDamageConstitutiveModel.IS_DAMAGE));
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfPreviousVariables() {
-		return 5;
+	/**
+	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and
+	 * throws the exception, if necessary.
+	 * @param am The AnalysisModel to check.
+	 * @param mat The Material to check.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public void check(AnalysisModel am, Material mat) throws Exception {
+		try {
+			this.check(am);
+			this.check(mat);
+		} catch (AnalysisModelNotValid e) {
+			e.printStackTrace();
+			// System.exit(0);
+			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+		} catch (MaterialNotValid e) {
+			e.printStackTrace();
+			// System.exit(0);
+			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+		}
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfVariables() {
-		return 5;
+	public void check(AnalysisModel am) throws AnalysisModelNotValid {
+		if (!(this.isCombinable(am))) {
+			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
+		}
 	}
 
-	
+	/** {@inheritDoc} */
+	@Override
+	public void check(Material mat) throws MaterialNotValid {
+		if (!(mat instanceof DamageMaterials)) {
+			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+		}
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric) {
+			return true;
+		}
+		return true;
+	}
 
 }

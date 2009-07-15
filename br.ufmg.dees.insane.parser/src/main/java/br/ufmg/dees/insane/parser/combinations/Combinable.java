@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 
 /**
+ * A class to represents a general combination between the classes of the fem model, analysis model, materials and constitutive models.
  * @author Samuel Penna & Roque Pitangueira
  * @since 14/07/2009
  *
