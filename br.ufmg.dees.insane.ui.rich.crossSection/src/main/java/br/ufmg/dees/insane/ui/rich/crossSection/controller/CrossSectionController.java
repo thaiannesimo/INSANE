@@ -233,19 +233,27 @@ public class CrossSectionController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
-		 ArrayList<IPoint3d> pointsList = model.getPointsList();
+		 ArrayList<IPoint3d> pointsList = model.getAllPointsList();
 		
 		double maxX = calculeMaxX(pointsList);
 		double minX = calculeMinX(pointsList);
 		double maxY = calculeMaxY(pointsList);
 		double minY = calculeMinY(pointsList);
 		
+		System.out.println("maxX: " + maxX );
+		System.out.println("minX: " + minX);
+		System.out.println("maxY: " + maxY);
+		System.out.println("minY: " + minY);
+		
+		
 		//sets the appropriate scale
 		double limX = 1.05 * Math.abs(maxX - minX);
 		double limY = 1.05 * Math.abs(maxY - minY);
 		double limZ = 50;
-		double oX = 1.05 * maxX - limX / 2;
-		double oY = 1.05 * maxX - limY / 2;
+		//double oX = (1.05 * maxX - limX) / 2;
+		//double oY = (1.05 * maxX - limY) / 2;
+		double oX = 0.0;
+		double oY = 0.0;
 		double oZ = 0.0;
 
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);

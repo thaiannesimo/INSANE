@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import java.awt.geom.Area;
+import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -39,7 +41,9 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * This is the CrossSection geometric model. It's composed by a degeneration(only used as a Prescribed Degeneration) and a half edge data structure.
@@ -121,40 +125,58 @@ public abstract class CrossSectionGeometricModel {
 	
 	
 	/**
-	 * This method gets all the cross section's points.
+	 * This method gets the cross section's points that are necessary to compute the barycenter.
 	 * @return pointsList the list
 	 */
 	public ArrayList<IPoint3d> getAllPointsList() {
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-		
-		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
-			pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
-		}
-			
+					
 		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
 			Edge edge = this.getDataStructure().getEdgesList().get(i);
-			IPoint3d[] auxPoints;
 			
 			if (edge.getShapeCurve() != null) {
 				if (edge.getShapeCurve() instanceof Circle) {
-					auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+					
+					IPoint3d pCenter = ((Circle) edge.getShapeCurve()).getCenter();
+					double r = ((Circle) edge.getShapeCurve()).getRadius();
+					
+					pointsList.add(pCenter);
+					pointsList.add(new IPoint3d(pCenter.getX() - r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() + r, pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX() + r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() - r, pCenter.getZ()));
+						
 				} else {
 					
 					if (edge.getShapeCurve() instanceof Arc) {
-						auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
-					} else {
-						auxPoints = edge.getShapeCurve().getDiscrete();
+						pointsList.add(((Arc) edge.getShapeCurve()).getStart());
+						pointsList.add(((Arc) edge.getShapeCurve()).getEnd());
+						pointsList.add(((Arc) edge.getShapeCurve()).getCenter());
+						pointsList.add(((Arc) edge.getShapeCurve()).getDiscrete()[((Arc) edge.getShapeCurve()).getDiscrete().length/2]);
+					} 
+					
+					if(edge.getShapeCurve() instanceof QuadraticCurve){
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getControlPoint());
+					
 					}
 					
-				}
-								
-				for (int j = 0; j < auxPoints.length; j++) {
-					if (!pointsList.contains(auxPoints[j])) {
-						pointsList.add(auxPoints[j]);
-
+					if(edge.getShapeCurve() instanceof CubicCurve){
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint1());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint2());
+					
 					}
 				}
-				
+			}
+					
+			}
+		
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			if (!pointsList.contains(this.getDataStructure().getVerticesList().get(i).getCoords())) {
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());	
 			}
 		}
 					
@@ -206,8 +228,74 @@ public abstract class CrossSectionGeometricModel {
 		
 		return map;
 	}
-
+	
+	/**
+	 * This method makes a general path of each loop of a particular face.
+	 * @param f the face
+	 * @return map the HashMap
+	 */
+	public ArrayList<GeneralPath> getGeneralPathsForFace(Face f) {
+//		Area a = new Area(gPs.get(0));
+//		Area b = new Area(gPs2.get(0));
+//		a.intersect(b);
+//		
+//		if (a.isEmpty()) {
+//			System.out.println("No Intersection!!!");
+//		}		
 		
+	HashMap<Integer, ArrayList<IPoint3d>> map = this.getPointsFromLoop(f);
+	
+	ArrayList<GeneralPath> gPs = new ArrayList<GeneralPath>();
+	
+	//a general path for each loop
+
+	for (int m = 0; m < f.getLoopList().size(); m++) {
+		GeneralPath gp = new GeneralPath();
+		gp.moveTo(map.get(m).get(0).getX(), map.get(m).get(0).getY());
+		
+		for (int p = 1; p < map.get(m).size(); p++) {
+			IPoint3d auxp = map.get(m).get(p);
+			gp.lineTo(auxp.getX(), auxp.getY());
+		}
+		
+		gp.closePath();
+		
+		//adds the gp at the gp's list
+		gPs.add(gp);
+	}
+	return gPs;
+	}	
+	
+	/**
+	 * This method verifies if the faces composing this model intersects each other.
+	 * @param f the face
+	 * @return boolean
+	 */
+	public boolean isModelValid() {
+	
+	boolean control = true;
+		
+	for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+		Area a = new Area(this.getGeneralPathsForFace(dataStructure.getFacesList().get(i)).get(0));
+		
+		for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
+			if (i != j) {
+				Area b = new Area(this.getGeneralPathsForFace(dataStructure.getFacesList().get(j)).get(0));
+				a.intersect(b);
+				if (!a.isEmpty()) {
+					control = false;
+					i = dataStructure.getFacesList().size();
+					j = i;
+				}
+			}
+		}
+	}	
+		
+	return control;
+	}	
+	
+	
+	
 	/**
 	 * The abstract method that calculates the cross section properties. 
 	 * Each geometric model has it's own way of calculating it. 

@@ -215,28 +215,9 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				
 				for (int g = 0; g < crossSection.getDataStructure().getFacesList().size(); g++) {
 				Face f = crossSection.getDataStructure().getFacesList().get(g);
-				
-				HashMap<Integer, ArrayList<IPoint3d>> map = crossSection.getPointsFromLoop(f);
-				
-				ArrayList<GeneralPath> gPs = new ArrayList<GeneralPath>();
-				
-				//a general path for each loop
-			
-				for (int m = 0; m < f.getLoopList().size(); m++) {
-					GeneralPath gp = new GeneralPath();
-					gp.moveTo(map.get(m).get(0).getX(), map.get(m).get(0).getY());
-					
-					for (int p = 1; p < map.get(m).size(); p++) {
-						IPoint3d auxp = map.get(m).get(p);
-						gp.lineTo(auxp.getX(), auxp.getY());
-					}
-					
-					gp.closePath();
-					
-					//adds the gp at the gp's list
-					gPs.add(gp);
-				}
-				
+								
+				ArrayList<GeneralPath> gPs = crossSection.getGeneralPathsForFace(f);
+								
 				double z = crossSection.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ();
 				
 				//Vertices
