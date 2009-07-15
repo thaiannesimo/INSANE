@@ -110,6 +110,16 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
 		
+		IMatrix eivc = new IMatrix(2, 2);
+		eivc.setZero();
+
+		IMatrix aux = am.getActiveInternalVariablesTensor(e);
+		aux.trim(2, 2);
+
+		//IVector eigenvalues1 = new IVector(this.getPrincipalValues(aux, eivc));
+		//IMatrix transMatrix1 = am.getStrainTransformationMatrix(eivc);
+		
+		
 		if (!((Boolean) previous.get(SmearedCrackingConstitutiveModel.IS_CRACKED)).booleanValue()) {
 
 			IVector eigenvalues = am.getPrincipalValues(e);

@@ -59,7 +59,7 @@ public class TriangulateCommand implements Command {
 	private LinkedList<Face> faces;
 	private boolean check = true;
 
-	private double l = 5;
+	private double l = 0.3;
 
 	/**
 	 * Creates new ExitCommand.
@@ -73,6 +73,7 @@ public class TriangulateCommand implements Command {
 	 * Closes the model and exits the system.
 	 */
 	public void execute() {
+		long st1  = System.currentTimeMillis();
 		check = true;
 		Face face = ((PostpController) this.intFrame.getView().getController()).getFacesComposer().getSelectedFaces().get(0);
 		faces = ((PostpController) this.intFrame.getView().getController()).getFacesComposer().getSelectedFaces();
@@ -92,8 +93,16 @@ public class TriangulateCommand implements Command {
 		((PostpController) this.intFrame.getView().getController()).getMeshTriangleComposer().setTrianglesHalfEdgesList(hedts);
 		((PostpController) this.intFrame.getView().getController()).getMeshTriangleComposer().getVisualizable().setIsOn(true);
 		((PostpController) this.intFrame.getView().getController()).getFacesComposer().setSelectedFaces(new LinkedList<Face>());
+		
+		long et1  = System.currentTimeMillis();
+		long t1 = et1-st1;
+		
+		System.out.println(t1);
+		
+		
 		this.intFrame.getView().getController().compose();
 		this.intFrame.getView().getDrawingArea().repaint();
+		
 	}
 
 	/**

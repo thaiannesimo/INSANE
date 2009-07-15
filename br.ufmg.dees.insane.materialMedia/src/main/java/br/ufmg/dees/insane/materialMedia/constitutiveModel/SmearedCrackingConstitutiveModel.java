@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvalueSolver.JacobiMethod;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -283,6 +284,200 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	public int getNumberOfVariables() {
 		// TODO Auto-generated method stub
 		return 0;
+	}
+	
+	/**
+	 * Return the principal values and the eigenvectors put in a matrix passed as parameters.
+	 * @param eigenvectors a matrix to be filled with the directions.
+	 * @param values the values to compute the principal values.
+	 * @return The principal values.
+	 */
+	public IVector getPrincipalValues(IMatrix values, IMatrix eigenvectors) {
+		eigenvectors.setZero();
+		
+		JacobiMethod j = new JacobiMethod(values);
+		j.setNumMaxIterations(20);
+		j.solve();
+		IVector eigenvalues = new IVector(j.getEigenvalues());
+		eigenvectors.setMatrix(j.getEigenvectors().getMatrix());
+		
+		
+//		EigenvalueSolver solver = new InverseIteration();
+//		IMatrix identity = new IMatrix(values.getNumRow(), values.getNumCol());
+//		solver.setModalProblem(values, identity);
+//		solver.setNumOfModes(2);
+//		solver.setPrecision(0.0000000001);
+//		solver.modalSolver();
+//		
+//		IVector eigenvalues = solver.getEigenValues();
+//		eigenvectors.setMatrix(solver.getEigenVectors().getMatrix());
+		
+		sortValues(eigenvalues, eigenvectors);
+		return eigenvalues;
+	}
+
+//	/**
+//	 * Return the principal values and the eigenvectors ordering.
+//	 * @param eigenvectors a matrix to be filled with the directions.
+//	 * @param eigenvalues the eigenvalues to be sorted.
+//	 */
+//	public void sortValues(IVector eigenvalues, IMatrix eigenvectors) {
+//		double temp1 = eigenvalues.getElement(0);
+//		double temp2 = eigenvalues.getElement(1);
+//		double temp3 = eigenvalues.getElement(2);
+//		
+//		IVector auxV = new IVector(eigenvalues.getSize());
+//		IMatrix auxM = new IMatrix(eigenvectors.getNumRow(), eigenvectors.getNumCol());
+//		
+//		if (temp1 > temp2 && temp1 > temp3) { 
+//			if (temp2 > temp3) {
+//				auxV.setElement(0, temp1);
+//				auxV.setElement(1, temp2);
+//				auxV.setElement(2, temp3);
+//				
+//				double[] ev1 = new double[3];
+//				eigenvectors.getRow(0, ev1);
+//				auxM.setRow(0, ev1);
+//
+//				double[] ev2 = new double[3];
+//				eigenvectors.getRow(1, ev2);
+//				auxM.setRow(1, ev2);
+//
+//				double[] ev3 = new double[3];
+//				eigenvectors.getRow(2, ev3);
+//				auxM.setRow(2, ev3);
+//				
+//			} else {
+//				auxV.setElement(0, temp1);
+//				auxV.setElement(1, temp3);
+//				auxV.setElement(2, temp2);
+//				
+//				double[] ev1 = new double[3];
+//				eigenvectors.getRow(0, ev1);
+//				auxM.setRow(0, ev1);
+//
+//				double[] ev2 = new double[3];
+//				eigenvectors.getRow(2, ev2);
+//				auxM.setRow(1, ev2);
+//
+//				double[] ev3 = new double[3];
+//				eigenvectors.getRow(1, ev3);
+//				auxM.setRow(2, ev3);
+//			}
+//		} else if (temp2 > temp1 && temp2 > temp3) {
+//			if (temp1 > temp3) {
+//				auxV.setElement(0, temp2);
+//				auxV.setElement(1, temp1);
+//				auxV.setElement(2, temp3);
+//				
+//				double[] ev1 = new double[3];
+//				eigenvectors.getRow(1, ev1);
+//				auxM.setRow(0, ev1);
+//
+//				double[] ev2 = new double[3];
+//				eigenvectors.getRow(0, ev2);
+//				auxM.setRow(1, ev2);
+//
+//				double[] ev3 = new double[3];
+//				eigenvectors.getRow(2, ev3);
+//				auxM.setRow(2, ev3);
+//				
+//			} else {
+//				auxV.setElement(0, temp2);
+//				auxV.setElement(1, temp3);
+//				auxV.setElement(2, temp1);
+//				
+//				double[] ev1 = new double[3];
+//				eigenvectors.getRow(1, ev1);
+//				auxM.setRow(0, ev1);
+//
+//				double[] ev2 = new double[3];
+//				eigenvectors.getRow(2, ev2);
+//				auxM.setRow(1, ev2);
+//
+//				double[] ev3 = new double[3];
+//				eigenvectors.getRow(0, ev3);
+//				auxM.setRow(2, ev3);
+//			}
+//		} else if (temp3 > temp1 && temp3 > temp2) {
+//			if (temp1 > temp2) {
+//				auxV.setElement(0, temp3);
+//				auxV.setElement(1, temp1);
+//				auxV.setElement(2, temp2);
+//				
+//				double[] ev1 = new double[3];
+//				eigenvectors.getRow(2, ev1);
+//				auxM.setRow(0, ev1);
+//
+//				double[] ev2 = new double[3];
+//				eigenvectors.getRow(0, ev2);
+//				auxM.setRow(1, ev2);
+//
+//				double[] ev3 = new double[3];
+//				eigenvectors.getRow(1, ev3);
+//				auxM.setRow(2, ev3);
+//				
+//			} else {
+//				auxV.setElement(0, temp3);
+//				auxV.setElement(1, temp2);
+//				auxV.setElement(2, temp1);
+//				
+//				double[] ev1 = new double[3];
+//				eigenvectors.getRow(2, ev1);
+//				auxM.setRow(0, ev1);
+//
+//				double[] ev2 = new double[3];
+//				eigenvectors.getRow(1, ev2);
+//				auxM.setRow(1, ev2);
+//
+//				double[] ev3 = new double[3];
+//				eigenvectors.getRow(0, ev3);
+//				auxM.setRow(2, ev3);
+//			}
+//		}
+//		eigenvalues.set(auxV);
+//		eigenvectors.setMatrix(auxM.getMatrix());
+//	}
+	
+	/**
+	 * Return the principal values and the eigenvectors ordering.
+	 * @param eigenvectors a matrix to be filled with the directions.
+	 * @param eigenvalues the eigenvalues to be sorted.
+	 */
+	public void sortValues(IVector eigenvalues, IMatrix eigenvectors) {
+		double temp1 = eigenvalues.getElement(0);
+		double temp2 = eigenvalues.getElement(1);
+
+		IVector auxV = new IVector(eigenvalues.getSize());
+		IMatrix auxM = new IMatrix(eigenvectors.getNumRow(), eigenvectors.getNumCol());
+
+		if (temp1 > temp2) {
+			auxV.setElement(0, temp1);
+			auxV.setElement(1, temp2);
+
+			double[] ev1 = new double[2];
+			eigenvectors.getRow(0, ev1);
+			auxM.setRow(0, ev1);
+
+			double[] ev2 = new double[2];
+			eigenvectors.getRow(1, ev2);
+			auxM.setRow(1, ev2);
+
+		} else {
+			auxV.setElement(0, temp2);
+			auxV.setElement(1, temp1);
+
+			double[] ev1 = new double[2];
+			eigenvectors.getRow(1, ev1);
+			auxM.setRow(0, ev1);
+
+			double[] ev2 = new double[2];
+			eigenvectors.getRow(0, ev2);
+			auxM.setRow(1, ev2);
+
+		}
+		eigenvalues.set(auxV);
+		eigenvectors.setMatrix(auxM.getMatrix());
 	}
 
 }

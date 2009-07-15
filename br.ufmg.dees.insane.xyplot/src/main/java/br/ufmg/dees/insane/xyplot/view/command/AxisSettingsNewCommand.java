@@ -50,7 +50,6 @@ public class AxisSettingsNewCommand implements Command {
     }
     
 	/** {@inheritDoc} */
-	
     public void execute() {
         AxisSettingsDialog dlg = new AxisSettingsDialog(parent, parent.getView().getViewState());
         dlg.setVisible(true);

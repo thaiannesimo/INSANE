@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postp.controller;
 
 import java.awt.BasicStroke;
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.util.ArrayList;
@@ -34,7 +35,8 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.draw.FaceDraw;
+import br.ufmg.dees.insane.draw.LineDraw;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -94,33 +96,51 @@ public class MeshTriangleComposer implements Composable {
 	 * @param g The java graphics 2D.
 	 */
 	private synchronized void drawTriangulation(Graphics2D g) {
+		long st2  = System.currentTimeMillis();
 		LinkedList<Face> tfaces = new LinkedList<Face>();
+		LinkedList<Edge> edges = new LinkedList<Edge>();
 		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 		// Drawing the faces
 		ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
 		int cont = 0;
 		for (int i = 0; i < trianglesHalfEdgesList.size(); i++) {
 			HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
-			tfaces = triangulation.getFacesList();
-			for (int k = 0; k < tfaces.size(); k++) {
-				verticesList = new LinkedList<Vertex>();
-				verticesList = triangulation.getVerticesFace(tfaces.get(k));
-				facePoints = new ArrayList<IPoint3d>();
-				for (int j = 0; j < verticesList.size(); j++) {
-					facePoints.add(verticesList.get(j).getCoords());
-				}
-				FaceDraw face = new FaceDraw(facePoints, this.view, tfaces.get(k));
-				face.setFillType((byte) 1);
-				face.setFillOn(false);
-				face.setBoundaryOn(true);
+			edges = triangulation.getEdgesList();
+			for (int k = 0; k < edges.size(); k++) {
+				Edge ed = edges.get(k);
+				LineDraw line = new LineDraw(ed.getVStart().getCoords(), ed.getVEnd().getCoords(), this.view, ed);
+				line.setColor(Color.red);
 				g.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-				face.draw(g);
-				cont++;
-				if (cont == 36) {
-					cont = 0;
-				}
+				line.draw(g);
 			}
+			
+			
+			
+			//			tfaces = triangulation.getFacesList();
+//			for (int k = 0; k < tfaces.size(); k++) {
+//				verticesList = new LinkedList<Vertex>();
+//				verticesList = triangulation.getVerticesFace(tfaces.get(k));
+//				facePoints = new ArrayList<IPoint3d>();
+//				for (int j = 0; j < verticesList.size(); j++) {
+//					facePoints.add(verticesList.get(j).getCoords());
+//				}
+//				FaceDraw face = new FaceDraw(facePoints, this.view, tfaces.get(k));
+//				face.setFillType((byte) 1);
+//				face.setFillOn(false);
+//				face.setBoundaryOn(true);
+//				g.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+//				face.draw(g);
+//				cont++;
+//				if (cont == 36) {
+//					cont = 0;
+//				}
+//			}
 		}
+		
+		long et2  = System.currentTimeMillis();
+		long t2 = et2-st2;
+		
+		System.out.println(t2);
 	}
 
 	/** {@inheritDoc} */

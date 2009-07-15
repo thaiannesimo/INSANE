@@ -29,6 +29,8 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Menu;
+import java.awt.MenuItem;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.geom.Rectangle2D;
@@ -44,6 +46,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
@@ -148,6 +152,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowRestraintsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.StepBackwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.StepForwardCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.TriangulateCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsElementsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VerticesSettingsCommand;
@@ -426,6 +431,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton limitsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
 
 	private static JLabel angle = new JLabel("Angle:");
+	
+	private final Command triangulateCmd = new TriangulateCommand(this);
+	private static CmdButton triButton = new CmdButton("T");
+	
 
 //	private final Command triangulateCmd = new TriangulateCommand(this);
 //	private static CmdButton triangulateButton = new CmdButton("T");
@@ -595,7 +604,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		// Setting menu Settings
 		menuSettings.removeAll();
 		menuSettings.setMnemonic(KeyEvent.VK_S);
-
+		
 		menuSettings.add(itemGenSettings);
 		itemGenSettings.setCommand(genSettingsCmd);
 		itemGenSettings.setMnemonic(KeyEvent.VK_G);
@@ -1099,6 +1108,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		infoButton.setCommand(informationCmd);
 		infoButton.removeListeners();
 		infoButton.addActionListener(this);
+		
+		resultsToolBar.add(triButton);
+		setDimensionButtons(triButton);
+		triButton.setToolTipText("tri");
+		triButton.setCommand(triangulateCmd);
+		triButton.removeListeners();
+		triButton.addActionListener(this);
 
 		// Setting stepModeBar tool bar
 		stepModeToolBar.removeAll();
