@@ -28,10 +28,13 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.Matrix4f;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
 
 /**
  * This class is used to apply a geometric transformation over the elements.
- * This class sets the SW type of perspective to the view (adapted to OpenGL).
  * @author Vilela, Carlos Henrique Belem & Ferreira, Reginaldo & Pitangueira, Roque & Penna, Samuel.
  * @since 2 June 2009
  */
@@ -40,7 +43,7 @@ public class SetPerspectiveSWCommandJOGL implements Command {
 	private InternalInterface parent;
 	
 	/**
-	 * Sets a Axonometric Projection (angle 1: 45, angle 2: 35.26).
+	 * Sets two rotations (angle x: 45, angle y: 35).
 	 * @param parent The parent InternalInterface
 	 */
 	public SetPerspectiveSWCommandJOGL(InternalInterface parent) {
@@ -58,8 +61,16 @@ public class SetPerspectiveSWCommandJOGL implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setPerspSW();
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
+		
+		RotationInX rotation1 = new RotationInX(45);
+		RotationInY rotation2 = new RotationInY(35);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotation1);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotation2);
+		
+		Matrix4f thisRot = new Matrix4f(((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().getMatrix());
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setThisRot(thisRot);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}
 	

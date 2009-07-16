@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.Matrix4f;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 
 /**
  * This is a class to set the view plan to the XY plan (adapted for OpenGL).
@@ -42,7 +41,6 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Project
 public class SetPlanXYCommandJOGL implements Command {
 
 	private InternalInterface parent;
-	private Projection projection;
 
 	/**
 	 * The constructor.
@@ -50,21 +48,23 @@ public class SetPlanXYCommandJOGL implements Command {
 	 */
 	public SetPlanXYCommandJOGL(JInternalFrame parent) {
 		this.parent = (InternalInterface) parent;
-		this.projection = new Axonometric(0, 0);
 	}
 
 	/**
 	 * The default constructor.
 	 */
 	public SetPlanXYCommandJOGL() {
-		this.projection = new Axonometric(0, 0);
+
 	}
 
 	/**
 	 * The execute method.
 	 */
 	public void execute() {
-		Matrix4f thisRot = new Matrix4f(this.projection.getMatrix());
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
+		
+		Matrix4f thisRot = new Matrix4f(((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().getMatrix());
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setThisRot(thisRot);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

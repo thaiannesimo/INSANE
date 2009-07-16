@@ -31,6 +31,9 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.Matrix4f;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 
 /**
  * This is a class to set the view plan to the XZ plan (adapted for OpenGL).
@@ -59,8 +62,14 @@ public class SetPlanXZCommandJOGL implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setXZ();
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
+		
+		RotationInX rotation1 = new RotationInX(-90);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotation1);
+		
+		Matrix4f thisRot = new Matrix4f(((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().getMatrix());
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setThisRot(thisRot);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}
 	
