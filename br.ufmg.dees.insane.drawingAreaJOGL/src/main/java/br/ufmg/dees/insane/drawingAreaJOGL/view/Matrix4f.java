@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.drawingAreaJOGL.view;
 
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
 /**
  *This class represents a float matrix necessary to operates rotations in jogl.
  *@author Samuel Penna
@@ -58,6 +60,29 @@ public class Matrix4f {
 	 */
 	public Matrix4f() {
 		setIdentity();
+	}
+	
+	/**
+	 * The constructor of this class.
+	 * @param matrix a imatrix.
+	 */
+	public Matrix4f(IMatrix matrix) {
+		this.m00 = (float) matrix.getElement(0, 0);
+		this.m10 = (float) matrix.getElement(1, 0);
+		this.m20 = (float) matrix.getElement(2, 0);
+		this.m30 = (float) matrix.getElement(3, 0);
+		this.m01 = (float) matrix.getElement(0, 1);
+		this.m11 = (float) matrix.getElement(1, 1);
+		this.m21 = (float) matrix.getElement(2, 1);
+		this.m31 = (float) matrix.getElement(3, 1);
+		this.m02 = (float) matrix.getElement(0, 2);
+		this.m12 = (float) matrix.getElement(1, 2);
+		this.m22 = (float) matrix.getElement(2, 2);
+		this.m32 = (float) matrix.getElement(3, 2);
+		this.m03 = (float) matrix.getElement(0, 3);
+		this.m13 = (float) matrix.getElement(1, 3);
+		this.m23 = (float) matrix.getElement(2, 3);
+		this.m33 = (float) matrix.getElement(3, 3);
 	}
 
 	/**

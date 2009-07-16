@@ -30,6 +30,9 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.Matrix4f;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 
 /**
  * This is a class to set the view plan to the XY plan (adapted for OpenGL).
@@ -37,44 +40,47 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
  * @since 2 June 2009
  */
 public class SetPlanXYCommandJOGL implements Command {
-	
+
 	private InternalInterface parent;
-	
+	private Projection projection;
+
 	/**
 	 * The constructor.
 	 * @param parent The JFrame parent.
 	 */
 	public SetPlanXYCommandJOGL(JInternalFrame parent) {
 		this.parent = (InternalInterface) parent;
+		this.projection = new Axonometric(0, 0);
 	}
-	
+
 	/**
 	 * The default constructor.
 	 */
 	public SetPlanXYCommandJOGL() {
+		this.projection = new Axonometric(0, 0);
 	}
-	
+
 	/**
 	 * The execute method.
 	 */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setXY();
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		Matrix4f thisRot = new Matrix4f(this.projection.getMatrix());
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setThisRot(thisRot);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}
-	
+
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
 	public void undo() {
 	}
-	
+
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
 	public void redo() {
 	}
-	
+
 	/**
 	 * Gets the parent InternalInterface of the command.
 	 * @return return the parent InternalInterface of the command
@@ -82,7 +88,7 @@ public class SetPlanXYCommandJOGL implements Command {
 	public InternalInterface getParent() {
 		return parent;
 	}
-	
+
 	/**
 	 * Sets the parent InternalInterface of the command.
 	 * @param parent The parent InternalInterface to be set
@@ -90,5 +96,5 @@ public class SetPlanXYCommandJOGL implements Command {
 	public void setParent(InternalInterface parent) {
 		this.parent = parent;
 	}
-	
+
 }
