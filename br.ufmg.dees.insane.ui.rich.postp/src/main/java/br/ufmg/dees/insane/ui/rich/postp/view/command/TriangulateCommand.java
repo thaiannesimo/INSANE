@@ -95,7 +95,7 @@ public class TriangulateCommand implements Command {
 		((PostpController) this.intFrame.getView().getController()).getFacesComposer().setSelectedFaces(new LinkedList<Face>());
 		
 		long et1  = System.currentTimeMillis();
-		long t1 = et1-st1;
+		long t1 = et1 - st1;
 		
 		System.out.println(t1);
 		

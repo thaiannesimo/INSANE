@@ -603,3 +603,4 @@ public class SmearedCrackingPlaneStrain extends Plane implements Serializable {
 	}
 
 }
+

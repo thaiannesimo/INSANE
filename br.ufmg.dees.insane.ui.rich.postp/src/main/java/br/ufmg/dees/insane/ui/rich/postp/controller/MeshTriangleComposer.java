@@ -29,7 +29,6 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -37,9 +36,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshTriangleVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -97,12 +94,12 @@ public class MeshTriangleComposer implements Composable {
 	 */
 	private synchronized void drawTriangulation(Graphics2D g) {
 		long st2  = System.currentTimeMillis();
-		LinkedList<Face> tfaces = new LinkedList<Face>();
+		//LinkedList<Face> tfaces = new LinkedList<Face>();
 		LinkedList<Edge> edges = new LinkedList<Edge>();
-		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		//LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 		// Drawing the faces
-		ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
-		int cont = 0;
+		//ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
+		//int cont = 0;
 		for (int i = 0; i < trianglesHalfEdgesList.size(); i++) {
 			HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
 			edges = triangulation.getEdgesList();
@@ -138,7 +135,7 @@ public class MeshTriangleComposer implements Composable {
 		}
 		
 		long et2  = System.currentTimeMillis();
-		long t2 = et2-st2;
+		long t2 = et2 - st2;
 		
 		System.out.println(t2);
 	}

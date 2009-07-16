@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.util.eigenvalueSolver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
 /**
  * This class compute the eigenvalues and eigenvectors of a symmetric matrix by Jacobi method.
  * @author Samuel Silva Penna
@@ -41,31 +40,22 @@ public class JacobiMethod {
 	private IMatrix matrix;
 	private IMatrix epqMatrix;
 	private IMatrix pMatrix;
-	
 	private IMatrix bMatrix;
-	
-	private double precision = 0.00001;
-	private double tol = 0.0000000000000001;
-	
+	private IMatrix eigenvectors;
+	private IVector eigenvalues;
 	private int p;
 	private int q;
-	
+	private double alfa;
+	private double beta;
 	private double apq;
 	private double f;
 	private double g;
 	private double h;
-	
-	private double alfa;
-	private double beta;
-	
-	private IVector eigenvalues;
-	private IMatrix eigenvectors;
-	
-	private double error = 0.0;
-	
 	private int numMaxIterations = 20;
-	
-	
+	private double precision = 0.00001;
+	private double tol = 0.0000000000000001;
+	private double error = 0.0;
+
 	/**
 	 * The Constructor method for this class.
 	 * @param matrix the symmetric matrix.
@@ -76,8 +66,8 @@ public class JacobiMethod {
 	}
 
 	/**
-	 * Compute the element apq and set the position in the matrix (row p and column q).
-	 * The element apq is the element of the matrix (out of diagonal) of maximum absolute value.  
+	 * Compute the element apq and set the position in the matrix (row p and column q). The element
+	 * apq is the element of the matrix (out of diagonal) of maximum absolute value.
 	 */
 	private void getApq() {
 		double max = 0.0;
@@ -97,7 +87,7 @@ public class JacobiMethod {
 			}
 		}
 	}
-	
+
 	/**
 	 * The method compute the parameters f, g, h, alfa e beta.
 	 */
@@ -112,24 +102,22 @@ public class JacobiMethod {
 			signal = -1.0;
 		}
 		this.h = signal * this.f / (Math.sqrt(Math.pow(this.f, 2) + Math.pow(this.g, 2)));
-	
+
 		this.alfa = this.h / (Math.sqrt(2.0 * (1.0 + Math.sqrt(1.0 - (Math.pow(this.h, 2))))));
 		this.beta = Math.sqrt(1.0 - Math.pow(this.alfa, 2));
 	}
-	
+
 	/**
 	 * This method computes the Epq matrix.
 	 */
 	private void computeEpqMatrix() {
 		this.epqMatrix = new IMatrix(this.matrix.getNumRow(), this.matrix.getNumCol());
-
 		this.epqMatrix.setElement(p, p, this.beta);
 		this.epqMatrix.setElement(p, q, this.alfa);
 		this.epqMatrix.setElement(q, p, -this.alfa);
 		this.epqMatrix.setElement(q, q, this.beta);
 	}
-	
-	
+
 	/**
 	 * This method verify the error.
 	 */
@@ -151,7 +139,7 @@ public class JacobiMethod {
 
 		double errorMax = Math.abs(a.getElement(0, 0));
 		this.error = Math.abs(a.getElement(0, 0));
-		
+
 		for (int i = 0; i < a.getNumRow(); i++) {
 			for (int j = 0; j < a.getNumCol(); j++) {
 				if (Math.abs(a.getElement(i, j)) > errorMax) {
@@ -160,23 +148,20 @@ public class JacobiMethod {
 				}
 			}
 		}
-		
 	}
 
-	
 	/**
 	 * Computes the eigenvalues and eigenvectors.
 	 */
 	public void solve() {
 		this.pMatrix = new IMatrix(this.matrix.getNumRow(), this.matrix.getNumCol());
-		
 		getApq();
-		
-		// The  "if (Math.abs(this.apq) > tol)"  verify if the element "apq" is non zero.
-		// If all terms out of diagonal of aMatrix are equals to zero 
+
+		// The "if (Math.abs(this.apq) > tol)" verify if the element "apq" is non zero.
+		// If all terms out of diagonal of aMatrix are equals to zero
 		// the eigenvalue is the same aMatrix and the eigenvectors are
 		// the rows of an identity matrix.
-		if (Math.abs(this.apq) > tol) { 
+		if (Math.abs(this.apq) > tol) {
 			for (int cont = 0; cont < numMaxIterations - 1; cont++) {
 				IMatrix a = new IMatrix(this.matrix);
 				getApq();
@@ -197,7 +182,7 @@ public class JacobiMethod {
 				this.matrix = new IMatrix(this.bMatrix);
 			}
 		} else {
-			
+
 			if (Math.abs(this.apq) == 0.0) {
 				this.pMatrix.setZero();
 				this.bMatrix = new IMatrix(this.aMatrix);
@@ -206,9 +191,9 @@ public class JacobiMethod {
 				this.bMatrix = new IMatrix(this.aMatrix);
 			}
 		}
-		
-		this.verify();		
-		
+
+		this.verify();
+
 		this.eigenvectors = new IMatrix(this.pMatrix.getNumRow(), this.pMatrix.getNumCol());
 		this.eigenvectors.transpose(this.pMatrix);
 
@@ -223,81 +208,86 @@ public class JacobiMethod {
 		this.eigenvalues = new IVector(ev);
 
 		return;
-
 	}
-	                    
-	
-	
-	
-	
-	/**The method return the getEigenvalues.
+
+	/**
+	 * The method return the getEigenvalues.
 	 * @return the eigenvalues
 	 */
 	public IVector getEigenvalues() {
 		return eigenvalues;
 	}
 
-	/**The method sets the IVector.
+	/**
+	 * The method sets the IVector.
 	 * @param eigenvalues the eigenvalues to set
 	 */
 	public void setEigenvalues(IVector eigenvalues) {
 		this.eigenvalues = eigenvalues;
 	}
 
-	/**The method return the getEigenvectors.
+	/**
+	 * The method return the getEigenvectors.
 	 * @return the eigenvectors
 	 */
 	public IMatrix getEigenvectors() {
 		return eigenvectors;
 	}
 
-	/**The method sets the IMatrix.
+	/**
+	 * The method sets the IMatrix.
 	 * @param eigenvectors the eigenvectors to set
 	 */
 	public void setEigenvectors(IMatrix eigenvectors) {
 		this.eigenvectors = eigenvectors;
 	}
 
-	/**The method return the getNumMaxIteration.
+	/**
+	 * The method return the getNumMaxIteration.
 	 * @return the numMaxIterations
 	 */
 	public int getNumMaxIterations() {
 		return numMaxIterations;
 	}
 
-	/**The method sets the int.
+	/**
+	 * The method sets the int.
 	 * @param numMaxIterations the numMaxIteration to set
 	 */
 	public void setNumMaxIterations(int numMaxIterations) {
 		this.numMaxIterations = numMaxIterations;
 	}
 
-	/**The method return the getError.
+	/**
+	 * The method return the getError.
 	 * @return the error
 	 */
 	public double getError() {
 		return error;
 	}
 
-	/**The method sets the double.
+	/**
+	 * The method sets the double.
 	 * @param error the error to set
 	 */
 	public void setError(double error) {
 		this.error = error;
 	}
 
-	/**The method return the getPrecision.
+	/**
+	 * The method return the getPrecision.
 	 * @return the precision
 	 */
 	public double getPrecision() {
 		return precision;
 	}
 
-	/**The method sets the double.
+	/**
+	 * The method sets the double.
 	 * @param precision the precision to set
 	 */
 	public void setPrecision(double precision) {
 		this.precision = precision;
 	}
-	
+
 }
