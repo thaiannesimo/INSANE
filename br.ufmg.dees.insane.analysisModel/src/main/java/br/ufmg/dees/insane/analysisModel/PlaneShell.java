@@ -376,19 +376,42 @@ public abstract class PlaneShell extends AnalysisModel {
 		return matrixN;
 	}
 
+//	/** {@inheritDoc} */
+//	@Override
+//	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+//
+//		double t = gps.getThickness();
+//		//double cf = t;
+//		double cf = t * t * t / 12;
+//		for (int i = 3; i < s.getSize(); i++) {
+//			s.setElement(i, s.getElement(i) * cf);
+//		}
+//		return s;
+//
+//	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 
+		
 		double t = gps.getThickness();
-		double cf = t;
-		//double cf = t * t * t / 12;
-		for (int i = 3; i < s.getSize(); i++) {
-			s.setElement(i, s.getElement(i) * cf);
-		}
+		s.setElement(0, s.getElement(0) * t);
+		s.setElement(1, s.getElement(1) * t);
+		s.setElement(2, s.getElement(2) * t);
+		//s.setElement(6, s.getElement(6) * t);
+		//s.setElement(7, s.getElement(7) * t);
+		
+		double cf = t * t * t / 12;
+		s.setElement(3, s.getElement(3) * cf);
+		s.setElement(4, s.getElement(4) * cf);
+		s.setElement(5, s.getElement(5) * cf);		
+
+		
 		return s;
 
 	}
+
 
 	/** {@inheritDoc} */
 	@Override
@@ -499,7 +522,7 @@ public abstract class PlaneShell extends AnalysisModel {
 	 * @param c The global coordinates matrix
 	 * @return A matrix with the local coordinates
 	 */
-	private IMatrix getLocalCoords(IMatrix r, IMatrix c) {
+	public IMatrix getLocalCoords(IMatrix r, IMatrix c) {
 		int nNos = c.getNumRow();
 		IMatrix localCoords = new IMatrix(nNos, 2);
 		for (int i = 0; i < nNos; i++) {
