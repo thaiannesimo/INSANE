@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
@@ -34,10 +36,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since 13/07/2009
  * 
  */
-public class MazarsEquivalenteStrain extends EquivalenteStrain {
+public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serializable{
 
+	private static final long serialVersionUID = 1L;
 	private IVector eigenvalues;
-
+	
 	/**
 	 * The constructor.
 	 */
@@ -50,6 +53,7 @@ public class MazarsEquivalenteStrain extends EquivalenteStrain {
 	 */
 	public double getEquivalentStrain() {
 		double es = 0.0;
+		eigenvalues = (IVector) this.getVariables().get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES);
 		for (int i = 0; i < eigenvalues.getSize(); i++) {
 			double aux = eigenvalues.getElement(i);
 			if (aux > 0) {

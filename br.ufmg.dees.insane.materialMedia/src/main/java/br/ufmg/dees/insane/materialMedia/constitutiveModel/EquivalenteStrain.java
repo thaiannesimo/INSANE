@@ -26,14 +26,20 @@
 
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 /**
  * @author Samuel Silva Penna
  * @since 13/07/2009
  *
  */
-public abstract class EquivalenteStrain {
+public abstract class EquivalenteStrain implements Serializable{
 
+	private static final long serialVersionUID = 1L;
+	
 	private ConstitutiveModel cm;
+	private HashMap<Object, Object> variables;
 	
 	/**
 	 * @return the equivalente strain
@@ -52,6 +58,20 @@ public abstract class EquivalenteStrain {
 	 */
 	public void setCm(ConstitutiveModel cm) {
 		this.cm = cm;
+	}
+
+	/**
+	 * @return the variables
+	 */
+	public HashMap<Object, Object> getVariables() {
+		return variables;
+	}
+
+	/**
+	 * @param variables the variables to set
+	 */
+	public void setVariables(HashMap<Object, Object> variables) {
+		this.variables = variables;
 	}
 
 }

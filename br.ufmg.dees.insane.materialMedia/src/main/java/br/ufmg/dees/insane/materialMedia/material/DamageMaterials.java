@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -39,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class DamageMaterials extends Material {
+public class DamageMaterials extends Material implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 

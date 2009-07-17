@@ -52,7 +52,7 @@ public class SODamageEPT extends SODamage implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
-		return "SODamageEPT";
+		return "SODamage";
 	}
 
 	/**
@@ -64,21 +64,26 @@ public class SODamageEPT extends SODamage implements Serializable {
 	 */
 	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix material = ((DamageMaterials) mat).getPs();
-		double w = ((DamageMaterials) mat).getDamageS((Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN));
+		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
 		IMatrix d = new IMatrix(3, 3);
 		d.setZero();
 
+		double e0 = material.getElement(0, 0);
+		double v = material.getElement(0, 1);
+		
 		double e1 = (1 - w) * material.getElement(0, 0);
 		double vxy = material.getElement(0, 1);
 
 		double vyx = material.getElement(1, 0);
-		double e2 = material.getElement(1, 1);
-
-		double gxy = material.getElement(3, 3);
+		double e2 =  material.getElement(1, 1);
 
 		double k = 1.0 / (1.0 - (1 - w) * vxy * vyx);
-
+		
+		double gxy = (e2 *e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * Math.sqrt((1 - w))*v * e1 * e2);
+		
+		//double gxy = (1 - w) *material.getElement(3, 3);
+		
 		d.setElement(0, 0, k * e1);
 		d.setElement(0, 1, k * vxy * e1);
 		d.setElement(0, 2, 0.0);
@@ -87,7 +92,7 @@ public class SODamageEPT extends SODamage implements Serializable {
 		d.setElement(1, 2, 0.0);
 		d.setElement(2, 0, 0.0);
 		d.setElement(2, 1, 0.0);
-		d.setElement(2, 2, k * (1.0 - vxy * vyx) * gxy);
+		d.setElement(2, 2, gxy);
 		return d;
 	}
 
@@ -103,8 +108,8 @@ public class SODamageEPT extends SODamage implements Serializable {
 		double ess = ((IVector) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES)).getElement(1);
 		double eo = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
-		double dwdk = ((DamageMaterials) mat).getDamageT((Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN));
-		double w = ((DamageMaterials) mat).getDamageS((Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN));
+		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
+		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
 		double d11 = dwdk * eo * (enn + v * ess) / Math.pow((1 - (1 - w) * v * v), 2);
 

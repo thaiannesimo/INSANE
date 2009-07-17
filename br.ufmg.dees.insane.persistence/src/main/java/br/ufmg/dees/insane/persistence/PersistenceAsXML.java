@@ -2976,7 +2976,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new SCRDSecantEquilibrium();
 									model.add(cm);
 								}
-							} else if (text.equals("MazarsSODamage")) {
+							} else if (text.equals("SODamage")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = ScalarDamageConstitutiveModel.getInstance(model.getGlobalAnalysisModel());
 									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
