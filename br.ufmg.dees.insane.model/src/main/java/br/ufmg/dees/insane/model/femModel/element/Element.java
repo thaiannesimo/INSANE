@@ -794,16 +794,17 @@ public abstract class Element implements java.io.Serializable {
 	 *         point
 	 */
 	public IVector getPointInternalVariables(double[] a) {
+		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
-		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell) {
 			Shape ms = this.getMembraneShapeFunction();
 			Shape bs = this.getBendingShapeFunction();
-			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this
-					.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+			IMatrix cl = ((PlaneShell) analysisModel).getLocalCoords(analysisModel.getRotationMatrix(null, c), c);
+			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
 		} else {
-			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
 		}
 		matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(t.mul(displ)));
