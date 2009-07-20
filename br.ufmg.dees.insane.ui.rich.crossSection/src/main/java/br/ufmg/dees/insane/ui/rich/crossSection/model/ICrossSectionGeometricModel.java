@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
@@ -37,7 +38,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Débora Cordeiro
  * @since 2008
  */
-public class ICrossSectionGeometricModel extends CrossSectionGeometricModel {
+public class ICrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 	//web thickness	
 	private double wThic; 
 	//flange thickness

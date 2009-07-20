@@ -27,9 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ChooseFacesMaterialDialog;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ModelMaterialListDialog;
-
 
 /**
  * This command is used to create a new material. 
@@ -50,7 +48,7 @@ public class CreateMaterialCommand implements Command {
 	
 	/**
 	 * The execute method.<br>
-	 * Initializes the {@link ChooseFacesMaterialDialog}.
+	 * Initializes the {@link ModelMaterialListDialog}.
 	 */
 	public void execute() {
 			

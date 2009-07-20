@@ -90,6 +90,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"textDiscretizeCrossSectionM", "Discretize"},	
 		{"textCrossSectionpropertiesM", "Properties"},	
 		{"textChangeColorM", "Change Color"},	
+		{"textVerifyCS", "Verify model"},
 
 		//Menu Discrete Cross Section
 		{"menuDiscreteCrossSection", "Discrete Cross Section"},
@@ -159,7 +160,9 @@ public class UiRichCrossSection extends ListResourceBundle {
 		{"toolTipCrossSectionproperties", "Cross section properties"},	
 		{"toolTipDiscretizeCrossSection", "Discretize cross section"},	
 		{"toolTipChangeColor", "ChangeColor"},	
-		{"toolTipChooseFacesMaterial", "Choose Material"},		
+		{"toolTipChooseFacesMaterial", "Choose Material"},
+		{"tooltipVerifyCS", "Verify if the model is valid"},
+		{"textCreateMaterial", "Creatre material"},
 		
 		//draw Tool Bar
 		{"toolTipDrawRectangle", "Draw Rectangle"},		
@@ -392,7 +395,9 @@ public class UiRichCrossSection extends ListResourceBundle {
 		//Warnings
 		{"discretizeWarning", "The model doens't contain a face." + "\n" + "The discretization is not possible."},
 		{"discretizeWarningTitle", "Invalid Model"},	
-			
+		{"discretizeWarningTitle2", "Valid Model"},	
+		{"intersectionWarning1", "This cross section has areas intersecting each other."},
+		{"intersectionWarning2", "This cross section doesn't have areas intersecting each other."},	
 		
 
 	};

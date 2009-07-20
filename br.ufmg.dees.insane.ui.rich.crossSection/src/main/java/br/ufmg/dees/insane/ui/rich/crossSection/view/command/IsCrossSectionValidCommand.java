@@ -25,13 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.SetLimitsDialog;
 
 /**
  * This command allows the user to verify if the drawn crossSection is valid.
@@ -54,8 +55,12 @@ public class IsCrossSectionValidCommand implements Command {
 	 * Verifies.
 	 */	
 	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getLocale());
+		
 		if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid()) {
-			JOptionPane.showMessageDialog(parent, "This cross section has areas intersecting each other", "INVALID MODEL",JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(parent, "intersectionWarning1", "discretizeWarningTitle", JOptionPane.WARNING_MESSAGE);
+		} else {
+			JOptionPane.showMessageDialog(parent, "intersectionWarning2", "discretizeWarningTitle2", JOptionPane.INFORMATION_MESSAGE);
 		}
 
 	}

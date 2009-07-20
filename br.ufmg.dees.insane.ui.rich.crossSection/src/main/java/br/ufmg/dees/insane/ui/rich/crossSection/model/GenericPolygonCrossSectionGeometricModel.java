@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -41,7 +42,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Débora Cordeiro
  * @since 2008
  */
-public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel {
+public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 	
 	private ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 	

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.awt.geom.Area;
 import java.awt.geom.GeneralPath;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -46,17 +47,23 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * This is the CrossSection geometric model. It's composed by a degeneration(only used as a Prescribed Degeneration) and a half edge data structure.
+ * This is the CrossSection geometric model. It's composed by a
+ * degeneration(only used as a Prescribed Degeneration) and a half edge data
+ * structure.
  * @author deboracordeiro
  * @since 2008
  */
-public abstract class CrossSectionGeometricModel {
+public abstract class CrossSectionGeometricModel implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	private String label;
+	
 
 	private Degeneration degeneration;
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
 	private IPoint3d centroid;
 	private HashMap<String, Object> map = new HashMap<String, Object>();
-	private ArrayList<Material> materialsList = new ArrayList<Material>();	
+	private ArrayList<Material> materialsList = new ArrayList<Material>();
 
 	/**
 	 * The Constructor method for this class.
@@ -72,102 +79,101 @@ public abstract class CrossSectionGeometricModel {
 	public CrossSectionGeometricModel(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
 	}
-	
+
 	/**
 	 * This method creates edges connecting all vertices.
 	 */
 	public void createEdges() {
-	//Creates the edges.
+		// Creates the edges.
 		EulerOperatorME me = new EulerOperatorME(dataStructure);
 		for (int i = 0; i < (dataStructure.getPlanarSubdivision().getVertexList().size() - 1); i++) {
 			me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().get(i), dataStructure.getPlanarSubdivision().getVertexList().get(i + 1));
 		}
-		me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getFirst());	
-	}  
-	
+		me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getFirst());
+	}
+
 	/**
 	 * This method creates a face with all edges of the list.
 	 */
 	public void createsFace() {
-	
-	//Creates an ArrayList from the linkedList;
+
+		// Creates an ArrayList from the linkedList;
 		ArrayList<Edge> edgesList = new ArrayList<Edge>();
-		
+
 		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 			Edge edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
 			if (edge.getId() != null) {
 				edgesList.add(edge);
-			}			
-		}	
-	//Creates the face.
+			}
+		}
+		// Creates the face.
 		EulerOperatorMF mf = new EulerOperatorMF(this.getDataStructure());
-		mf.addFace(dataStructure.getHalfEdgesToFace(edgesList));	
+		mf.addFace(dataStructure.getHalfEdgesToFace(edgesList));
 	}
-	
-	
+
 	/**
 	 * This method gets the cross section points of the first loop of each face.
 	 * @return pointsList the list
 	 */
 	public ArrayList<IPoint3d> getPointsList() {
-		
+
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-		
+
 		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
-			//gets the first loop's points and adds them to the points list;
+			// gets the first loop's points and adds them to the points list;
 			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
 			pointsList.addAll(auxPoints);
-			
+
 		}
-		
+
 		return pointsList;
 	}
-	
-	
+
 	/**
-	 * This method gets the cross section's points that are necessary to compute the barycenter.
+	 * This method gets the cross section's points that are necessary to compute
+	 * the barycenter.
 	 * @return pointsList the list
 	 */
 	public ArrayList<IPoint3d> getAllPointsList() {
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-					
+
 		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
 			Edge edge = this.getDataStructure().getEdgesList().get(i);
-			
+
 			if (edge.getShapeCurve() != null) {
 				if (edge.getShapeCurve() instanceof Circle) {
-					
+
 					IPoint3d pCenter = ((Circle) edge.getShapeCurve()).getCenter();
 					double r = ((Circle) edge.getShapeCurve()).getRadius();
-					
+
 					pointsList.add(pCenter);
 					pointsList.add(new IPoint3d(pCenter.getX() - r, pCenter.getY(), pCenter.getZ()));
 					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() + r, pCenter.getZ()));
 					pointsList.add(new IPoint3d(pCenter.getX() + r, pCenter.getY(), pCenter.getZ()));
 					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() - r, pCenter.getZ()));
-						
+
 				} else {
-					
+
 					if (edge.getShapeCurve() instanceof Arc) {
 						pointsList.add(((Arc) edge.getShapeCurve()).getStart());
 						pointsList.add(((Arc) edge.getShapeCurve()).getEnd());
 						pointsList.add(((Arc) edge.getShapeCurve()).getCenter());
-						pointsList.add(((Arc) edge.getShapeCurve()).getDiscrete()[((Arc) edge.getShapeCurve()).getDiscrete().length/2]);
-					} 
-					
-					if(edge.getShapeCurve() instanceof QuadraticCurve){
+						pointsList.add(((Arc) edge.getShapeCurve()).getDiscrete()[((Arc) edge.getShapeCurve()).getDiscrete().length / 2]);
+					}
+
+					if (edge.getShapeCurve() instanceof QuadraticCurve) {
 						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPIni());
 						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPEnd());
 						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getControlPoint());
-					
+
 					}
-					
-					if(edge.getShapeCurve() instanceof CubicCurve){
+
+					if (edge.getShapeCurve() instanceof CubicCurve) {
 						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPIni());
 						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPEnd());
 						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint1());
 						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint2());
-					
+
 					}
 				}
 			}
@@ -235,13 +241,6 @@ public abstract class CrossSectionGeometricModel {
 	 * @return map the HashMap
 	 */
 	public ArrayList<GeneralPath> getGeneralPathsForFace(Face f) {
-//		Area a = new Area(gPs.get(0));
-//		Area b = new Area(gPs2.get(0));
-//		a.intersect(b);
-//		
-//		if (a.isEmpty()) {
-//			System.out.println("No Intersection!!!");
-//		}		
 		
 	HashMap<Integer, ArrayList<IPoint3d>> map = this.getPointsFromLoop(f);
 	
@@ -268,7 +267,6 @@ public abstract class CrossSectionGeometricModel {
 	
 	/**
 	 * This method verifies if the faces composing this model intersects each other.
-	 * @param f the face
 	 * @return boolean
 	 */
 	public boolean isModelValid() {
@@ -371,6 +369,20 @@ public abstract class CrossSectionGeometricModel {
 	 */
 	public void setMaterialsList(ArrayList<Material> materialsList) {
 		this.materialsList = materialsList;
+	}
+	
+	/**
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
 	}
 	
 

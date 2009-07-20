@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
@@ -36,7 +38,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /** The model of a circular Cross Section.
  * @author Debora Cordeiro
  */
-public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel {
+public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
+
+	private static final long serialVersionUID = 1L;
      
 	private IPoint3d p;
 	private double r;

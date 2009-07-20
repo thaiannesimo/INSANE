@@ -88,6 +88,8 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"textDiscretizeCrossSectionM", "Discretizar"},	
 		{"textCrossSectionpropertiesM", "Propiedades"},	
 		{"textChangeColorM", "Configurar Cor"},	
+		{"textCreateMaterial", "Criar material"},
+		{"textVerifyCS", "Verificar modelo"},
 
 		//Menu Discrete Cross Section
 		{"menuDiscreteCrossSection", "Se\u00e7\u00e3o Tranversal Discretizada"},
@@ -166,7 +168,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 		{"toolTipDiscretizeCrossSection", "Discretizar"},	
 		{"toolTipChangeColor", "Mudar Cor"},
 		{"toolTipChooseFacesMaterial", "Escolher Material"},
-			
+		{"tooltipVerifyCS", "Verificar se o modelo \u00e9 v\u00e1lido"},
 		
 		//draw Tool Bar
 		{"toolTipDrawRectangle", "Desenhar Ret\u00e2ngulo"},		
@@ -399,7 +401,10 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 
 		//Warnings
 		{"discretizeWarning", "O modelo n\u00e3o cont\u00e9m uma face." + "\n" + "A discretiza\u00e7\u00e3o n\u00e3o \u00e9 poss\u00edvel."},
-		{"discretizeWarningTitle", "Modelo Inv\u00e1lido"},		
+		{"discretizeWarningTitle", "Modelo Inv\u00e1lido"},	
+		{"discretizeWarningTitle2", "Modelo V\u00e1lido"},	
+		{"intersectionWarning1", "O modelo possui \u00e1reas que se intersectam."},
+		{"intersectionWarning2", "O modelo n\u00e3o possui \u00e1reas que se intersectam. \n Dados OK"},
 		
 		
 

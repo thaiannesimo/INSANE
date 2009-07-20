@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -39,7 +40,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Debora Cordeiro
  * @since 2008
  */
-public class DiscreteCrossSectionModel {
+public class DiscreteCrossSectionModel implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 	
 	private Degeneration dg = new CrossSection();
 	private HalfEdgeDataStructure discreteDataStructure = new HalfEdgeDataStructure();
