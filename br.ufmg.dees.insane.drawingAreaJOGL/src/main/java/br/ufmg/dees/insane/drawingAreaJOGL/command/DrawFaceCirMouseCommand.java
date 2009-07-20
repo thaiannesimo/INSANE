@@ -200,16 +200,9 @@ public class DrawFaceCirMouseCommand implements Command {
 		Vertex v = dataStructure.getVertex(vertex.getCoords());
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		opME.addEdge(v, v, curve);
-		System.out.println("drawFaceCirMouse vertex: x: " +  v.getCoords().getX() + " y: " + v.getCoords().getY() );
-		
+				
 		Edge edge = dataStructure.getEdgesList().getLast();
-		
-		System.out.println("drawFaceCirMouse edge.getvStart:  x: " +  edge.getVStart().getCoords().getX() + " y: " +  edge.getVStart().getCoords().getY() );
-		System.out.println("drawFaceCirMouse edge.getvEnd:  x: " +  edge.getVEnd().getCoords().getX() + " y: " +  edge.getVEnd().getCoords().getY() );
-		
-		System.out.println("drawFaceCirMouse edge.getLeft.getvertex:  x: " +  edge.getLeftHalfEdge().getVertex().getCoords().getX() + " y: " + edge.getLeftHalfEdge().getVertex().getCoords().getY() );
-		System.out.println("drawFaceCirMouse edge.getRight.getvertex:  x: " +  edge.getRightHalfEdge().getVertex().getCoords().getX() + " y: " + edge.getRightHalfEdge().getVertex().getCoords().getY() );
-		
+				
 		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 		opMF.addCircularFace(edge);
 		
