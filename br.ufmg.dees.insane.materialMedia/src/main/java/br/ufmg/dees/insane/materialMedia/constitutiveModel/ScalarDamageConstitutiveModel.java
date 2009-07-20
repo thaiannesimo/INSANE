@@ -61,6 +61,8 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	/** The strain eigenvalues matrix. */
 	public static final String EQUIVALENT_STRAIN_MAX = "EQUIVALENT_STRAIN_MAX";
 	
+	public static final String FUNCTION = "FUNCTION";
+	
 	/** The secant material properties. */
 	public static final String SDAMAGE = "SDAMAGE";
 
@@ -69,10 +71,6 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	
 	public static final String IS_DAMAGE = "IS_DAMAGE";
 	
-	public static final String MATERIAL = "MATERIAL";
-	
-	public static final String ANALYSIS_MODEL = "ANALYSIS_MODEL";
-
 	public static final double ZERO = 0.000000001;
 	
 	private EquivalenteStrain equivalentStrain;
