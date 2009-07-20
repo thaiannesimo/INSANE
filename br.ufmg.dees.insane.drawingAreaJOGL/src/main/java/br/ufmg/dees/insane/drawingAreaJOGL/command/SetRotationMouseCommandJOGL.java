@@ -55,13 +55,16 @@ public class SetRotationMouseCommandJOGL implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();		
+		
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateCursor.gif"));
 		try {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		//((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
+		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setDraggedCommand(new RotationMouseCommand(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setPressedCommand(new RotationMouseCommand(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMouseReleasedCmd(new SetRotationMouseCommandJOGL(intFrame));
