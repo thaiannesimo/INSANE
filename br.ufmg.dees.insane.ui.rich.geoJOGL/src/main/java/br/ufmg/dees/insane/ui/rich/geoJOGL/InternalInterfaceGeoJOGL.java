@@ -113,6 +113,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXYCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanYZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationXCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationYCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
@@ -126,6 +129,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 
 /**
@@ -172,9 +176,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private Command				cmdSetPlanXY			= new SetPlanXYCommandJOGL(this);
 	private Command				cmdSetPlanXZ			= new SetPlanXZCommandJOGL(this);
 	private Command				cmdSetPlanYZ			= new SetPlanYZCommandJOGL(this);
-	private Command				cmdRotationX;			//= new SetRotationXCommandJOGL(this);
-	private Command				cmdRotationY;			//= new SetRotationYCommandJOGL(this);
-	private Command				cmdRotationZ;			//= new SetRotationZCommandJOGL(this);
+	private Command				cmdRotationX			= new SetRotationXCommandJOGL(this);
+	private Command				cmdRotationY			= new SetRotationYCommandJOGL(this);
+	private Command				cmdRotationZ			= new SetRotationZCommandJOGL(this);
 	private Command				cmdPerspectiveSE		= new SetPerspectiveSECommandJOGL(this);
 	private Command				cmdPerspectiveSW		= new SetPerspectiveSWCommandJOGL(this);
 	private Command				cmdShowSelected			= new ShowSelectionCommand(this);
@@ -1208,19 +1212,16 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			itemRotationX.removeListeners();
 			itemRotationX.setCommand(cmdRotationX);
 			itemRotationX.addActionListener(this);
-			itemRotationX.setEnabled(false);
 
 			menuView.add(itemRotationY);
 			itemRotationY.removeListeners();
 			itemRotationY.setCommand(cmdRotationY);
 			itemRotationY.addActionListener(this);
-			itemRotationY.setEnabled(false);
 
 			menuView.add(itemRotationZ);
 			itemRotationZ.removeListeners();
 			itemRotationZ.setCommand(cmdRotationZ);
 			itemRotationZ.addActionListener(this);
-			itemRotationZ.setEnabled(false);
 			
 			menuView.add(itemViewScale);
 			itemViewScale.removeListeners();
@@ -1677,7 +1678,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			Dimension dim = new Dimension(30, 30);
 			dcfAngIncr.setFormat(numberFormat);
 			dcfAngIncr.setColumns(4);
-			dcfAngIncr.setValue(10);
+			dcfAngIncr.setValue(((ViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getAngleStep());
 			dcfAngIncr.setSize(dim);
 			dcfAngIncr.setPreferredSize(dim);
 			dcfAngIncr.setMinimumSize(dim);
@@ -1688,28 +1689,24 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			viewToolBar.add(dcfAngIncr);
 			dcfAngIncr.removeListeners();
 			dcfAngIncr.addActionListener(this);
-			dcfAngIncr.setEnabled(false);
 
 			viewToolBar.add(btnRotationX);
 			setDimensionButtons(btnRotationX);
 			btnRotationX.removeListeners();
 			btnRotationX.setCommand(cmdRotationX);
 			btnRotationX.addActionListener(this);
-			btnRotationX.setEnabled(false);
 
 			viewToolBar.add(btnRotationY);
 			setDimensionButtons(btnRotationY);
 			btnRotationY.removeListeners();
 			btnRotationY.setCommand(cmdRotationY);
 			btnRotationY.addActionListener(this);
-			btnRotationY.setEnabled(false);
 
 			viewToolBar.add(btnRotationZ);
 			setDimensionButtons(btnRotationZ);
 			btnRotationZ.removeListeners();
 			btnRotationZ.setCommand(cmdRotationZ);
 			btnRotationZ.addActionListener(this);
-			btnRotationZ.setEnabled(false);
 
 			return viewToolBar;
 		}
