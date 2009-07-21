@@ -274,6 +274,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 				composable.compose();
 			}
 		}
+		
 	} //end of compose
 	
 	/** 
@@ -524,8 +525,6 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		}
 	}
 	
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
@@ -541,15 +540,11 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		}
 	}
 
-	// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public void setView(IViewJOGL view) {
 		this.view = (GeoJOGLView) view;
 	}
 
-	// ****************************************************************************
-	
 	/**
 	 * @return the Data Structure
 	 */

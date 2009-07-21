@@ -65,14 +65,10 @@ public class MoveVertexCommand implements Command {
 	 * The execute method.<br>
 	 */
 	public void execute() {
-		boolean v = controller.getSelectedVerticesList().size() == 0;
-		boolean e = controller.getSelectedEdgesList().size() == 0;
-		boolean f = controller.getSelectedFacesList().size() == 0;
-		
 		da.removeAllCommands();
 
-		if (v && e && f) {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMEMsg"), "Ooops...", 1);
+		if (controller.getSelectedVerticesList().size() == 0) {
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMVMsg"), "Ooops...", 1);
 		} else {
 			MoveVertexDialog dlg = new MoveVertexDialog(intFrame, false);
 			dlg.setVisible(true);
