@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseB2Command;
-import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;

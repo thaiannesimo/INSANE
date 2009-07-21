@@ -158,7 +158,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 						pointsList.add(((Arc) edge.getShapeCurve()).getStart());
 						pointsList.add(((Arc) edge.getShapeCurve()).getEnd());
 						pointsList.add(((Arc) edge.getShapeCurve()).getCenter());
-						pointsList.add(((Arc) edge.getShapeCurve()).getDiscrete()[((Arc) edge.getShapeCurve()).getDiscrete().length / 2]);
+						pointsList.add(((Arc) edge.getShapeCurve()).getAuxiliarPoints()[((Arc) edge.getShapeCurve()).getAuxiliarPoints().length / 2]);
 					}
 
 					if (edge.getShapeCurve() instanceof QuadraticCurve) {

@@ -240,31 +240,74 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 	public IPoint3d getIntersection(Edge e1, Edge e2) {
 		double x = 0.0;
 		double y = 0.0;
-		double z = -9876543210.0;
+		double z = 0.0;
 		
 		IPoint3d vS1 = e1.getVStart().getCoords();
-		IPoint3d vE1 = e1.getVStart().getCoords();
+		IPoint3d vE1 = e1.getVEnd().getCoords();
+		
 		IPoint3d vS2 = e2.getVStart().getCoords();
-		IPoint3d vE2 = e2.getVStart().getCoords();
+		IPoint3d vE2 = e2.getVEnd().getCoords();
 		
 		double r1 = vE1.getX() - vS1.getX();
 		double r2 = vE1.getY() - vS1.getY();
 		double r3 = vE1.getZ() - vS1.getZ();
+		
+		System.out.println("r1 = " + r1);
+		System.out.println("r2 = " + r2);
+		System.out.println("r3 = " + r3);
+		
 		double r4 = vE2.getX() - vS2.getX();
 		double r5 = vE2.getY() - vS2.getY();
 		double r6 = vE2.getZ() - vS2.getZ();
 		
-		double t1 = (vE2.getX() - vE1.getX()) / (r1 - r4);
-		double t2 = (vE2.getY() - vE1.getY()) / (r2 - r5);
-		double t3 = (vE2.getZ() - vE1.getZ()) / (r3 - r6);
+		System.out.println("r4 = " + r4);
+		System.out.println("r5 = " + r5);
+		System.out.println("r6 = " + r6);
 		
-		if (t1 == t2 && t2 == t3) {
-			if (0 <= t1 && t1 <= 1) {
+		double t1 = 0.0;
+		double t2 = 0.0;
+		double t3 = 0.0;
+		
+		if (r1 != r4)
+			t1 = (vE2.getX() - vE1.getX()) / (r1 - r4);
+		
+		if (r2 != r5)
+			t2 = (vE2.getY() - vE1.getY()) / (r2 - r5);
+		
+		if (r3 != r6)
+			t3 = (vE2.getZ() - vE1.getZ()) / (r3 - r6);
+		
+		System.out.println("t1 = " + t1);
+		System.out.println("t2 = " + t2);
+		System.out.println("t3 = " + t3);
+		
+		if (0.0 <= Math.abs(t1) && Math.abs(t1) <= 1.0) {
+			if (r1 != 0.0) {
 				x = r1 * t1 + vE1.getX();
-				y = r1 * t1 + vE1.getX();
-				z = r1 * t1 + vE1.getX();
+			} else if (r4 != 0.0) {
+				x = r4 * t1 + vE1.getX();
 			}
 		}
+		
+		if (0.0 <= Math.abs(t2) && Math.abs(t2) <= 1.0) {
+			if (r2 != 0.0) {
+				y = r2 * t2 + vE1.getY();
+			} else if (r5 != 0.0) {
+				y = r5 * t2 + vE1.getY();
+			}
+		}
+		
+		if (0.0 <= Math.abs(t3) && Math.abs(t3) <= 1.0) {
+			if (r3 != 0.0) {
+				z = r3 * t3 + vE1.getZ();
+			} else if (r6 != 0.0) {
+				z = r6 * t3 + vE1.getZ();
+			}
+		}
+		
+		System.out.println("x = " + x);
+		System.out.println("y = " + y);
+		System.out.println("z = " + z);
 		
 		IPoint3d point = new IPoint3d(x, y, z);
 		

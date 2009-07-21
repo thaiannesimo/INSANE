@@ -78,7 +78,7 @@ public class DrawVertexMouseCommand implements Command {
 			
 			//if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 			}
 			
 			controller.setDataStructure(dataStructure);
@@ -91,13 +91,14 @@ public class DrawVertexMouseCommand implements Command {
 				}	
 			}
 			
-			//if Z is locked, get its value;
-			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
-			}
-
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			opMV.addVertex(vertex);
+			
+			//if Z is locked, get its value;
+			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+				dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+			}
+			
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();

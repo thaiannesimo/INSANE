@@ -100,38 +100,42 @@ public class DrawArcMouseCommand implements Command {
 			
 			point = controller.getSelectedVerticesList().get(0).getCoords();
 			
+			//if Z is locked, get its value;
+			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+			}
+			
 		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
+				Vertex v = dataStructure.getVertex(point);
 				
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
-				
 			} else {
-				
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 					}	
 				}
-				
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
-				}
-				dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
-				
+			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
+				Vertex v = dataStructure.getVertex(point);
+
+				//if Z is locked, get its value;
+				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				}
+				
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();

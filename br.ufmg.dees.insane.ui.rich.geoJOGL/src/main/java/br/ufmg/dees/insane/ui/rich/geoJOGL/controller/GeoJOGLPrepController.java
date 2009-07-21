@@ -53,7 +53,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * The geometric controller for the Data Structure.
@@ -643,39 +645,57 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 * @return pointsList the list
 	 */
 	public ArrayList<IPoint3d> getAllPointsList() {
-			ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-		
-			for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
-				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
-			}
-			
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+
 		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
 			Edge edge = this.getDataStructure().getEdgesList().get(i);
-			IPoint3d[] auxPoints;
-			
+
 			if (edge.getShapeCurve() != null) {
 				if (edge.getShapeCurve() instanceof Circle) {
-					auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+
+					IPoint3d pCenter = ((Circle) edge.getShapeCurve()).getCenter();
+					double r = ((Circle) edge.getShapeCurve()).getRadius();
+
+					pointsList.add(pCenter);
+					pointsList.add(new IPoint3d(pCenter.getX() - r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() + r, pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX() + r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() - r, pCenter.getZ()));
+
 				} else {
-					
+
 					if (edge.getShapeCurve() instanceof Arc) {
-						auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
-					} else {
-						auxPoints = edge.getShapeCurve().getDiscrete();
+						pointsList.add(((Arc) edge.getShapeCurve()).getStart());
+						pointsList.add(((Arc) edge.getShapeCurve()).getEnd());
+						pointsList.add(((Arc) edge.getShapeCurve()).getCenter());
+						pointsList.add(((Arc) edge.getShapeCurve()).getAuxiliarPoints()[((Arc) edge.getShapeCurve()).getAuxiliarPoints().length / 2]);
 					}
-					
-				}
-								
-				for (int j = 0; j < auxPoints.length; j++) {
-					if (!pointsList.contains(auxPoints[j])) {
-						pointsList.add(auxPoints[j]);
+
+					if (edge.getShapeCurve() instanceof QuadraticCurve) {
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getControlPoint());
+
+					}
+
+					if (edge.getShapeCurve() instanceof CubicCurve) {
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint1());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint2());
 
 					}
 				}
-				
+			}
+					
+			}
+		
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			if (!pointsList.contains(this.getDataStructure().getVerticesList().get(i).getCoords())) {
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());	
 			}
 		}
-		
+					
 		return pointsList;
 	}
 	
