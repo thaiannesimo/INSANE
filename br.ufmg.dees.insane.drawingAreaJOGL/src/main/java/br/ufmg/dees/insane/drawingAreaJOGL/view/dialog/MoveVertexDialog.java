@@ -51,7 +51,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to move objects. <br>
@@ -86,6 +88,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	private ArrayList<Vertex> vList;
+	private ArrayList<Vertex> vCtrlList = new ArrayList<Vertex>();
 
 	/**
 	 * The Constructor method for this class.
@@ -187,20 +190,74 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 				double deltaZ = Double.parseDouble(fieldForZ.getText());
 				
 				for (int i = 0; i < vList.size(); i++) {
+					if (vList.get(i).isCtrlVertex()) {
+						vCtrlList.add(vList.get(i));
+						vList.remove(i);
+					}
+				}
+				
+				for (int i = 0; i < vList.size(); i++) {
 					vList.get(i).getCoords().setX(vList.get(i).getCoords().getX() + deltaX);
 					vList.get(i).getCoords().setY(vList.get(i).getCoords().getY() + deltaY);
 					vList.get(i).getCoords().setZ(vList.get(i).getCoords().getZ() + deltaZ);
 					
 					for (int j = 0; j < dataStructure.getEdges(vList.get(i)).size(); j++) {
 						if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() instanceof Circle) {
-							((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().setX(
-									((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().getX() + deltaX);
-							((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().setY(
-									((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().getY() + deltaY);
-							((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().setZ(
-									((Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve()).getCenter().getZ() + deltaZ);
+							Circle circle = (Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve();
+							
+							IPoint3d newCenter = new IPoint3d(circle.getCenter().getX() + deltaX,
+															  circle.getCenter().getY() + deltaY,
+															  circle.getCenter().getZ() + deltaZ);
+							
+							circle.getCenter().setX(newCenter.getX());
+							circle.getCenter().setY(newCenter.getY());
+							circle.getCenter().setZ(newCenter.getZ());
+							
+							circle.makeAuxiliarPoints();
+							vCtrlList.remove(dataStructure.getVertex(newCenter));
+						} else if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() instanceof Arc) {
+							Arc arc = (Arc) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve();
+							
+							IPoint3d newCenter = new IPoint3d(arc.getCenter().getX() + deltaX,
+									  						  arc.getCenter().getY() + deltaY,
+									  						  arc.getCenter().getZ() + deltaZ);
+	
+							arc.getCenter().setX(newCenter.getX());
+							arc.getCenter().setY(newCenter.getY());
+							arc.getCenter().setZ(newCenter.getZ());
+							
+							IPoint3d newAux = new IPoint3d(arc.getAuxiliarPoint().getX() + deltaX,
+			  						  					   arc.getAuxiliarPoint().getY() + deltaY,
+			  						  					   arc.getAuxiliarPoint().getZ() + deltaZ);
+
+							arc.getAuxiliarPoint().setX(newAux.getX());
+							arc.getAuxiliarPoint().setY(newAux.getY());
+							arc.getAuxiliarPoint().setZ(newAux.getZ());
+							
+							vCtrlList.remove(dataStructure.getVertex(newCenter));
+							vCtrlList.remove(dataStructure.getVertex(newAux));
+							
+							if (vList.get(i).getCoords().equals(arc.getStart())) {
+								vList.remove(arc.getEnd());
+								arc.getEnd().setX(arc.getEnd().getX() + deltaX);
+								arc.getEnd().setY(arc.getEnd().getY() + deltaY);
+								arc.getEnd().setZ(arc.getEnd().getZ() + deltaZ);
+							} else if (vList.get(i).getCoords().equals(arc.getEnd())) {
+								vList.remove(arc.getStart());
+								arc.getStart().setX(arc.getStart().getX() + deltaX);
+								arc.getStart().setY(arc.getStart().getY() + deltaY);
+								arc.getStart().setZ(arc.getStart().getZ() + deltaZ);
+							}
+							
+							arc.makeAuxiliarPoints();
 						}
 					} 
+				}
+				
+				for (int i = 0; i < vCtrlList.size(); i++) {
+					vCtrlList.get(i).getCoords().setX(vCtrlList.get(i).getCoords().getX() + deltaX);
+					vCtrlList.get(i).getCoords().setY(vCtrlList.get(i).getCoords().getY() + deltaY);
+					vCtrlList.get(i).getCoords().setZ(vCtrlList.get(i).getCoords().getZ() + deltaZ);
 				}
 
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {

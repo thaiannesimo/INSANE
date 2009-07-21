@@ -33,6 +33,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -50,6 +51,13 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to move objects. <br>
@@ -79,10 +87,12 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 
 	private InternalInterface intFrame;
 	private ControllerJOGL controller;
+	private HalfEdgeDataStructure dataStructure;
 	private DrawingAreaJOGL da;
 	private ResourceBundle bundle;
 
 	private ArrayList<Edge> eList;
+	private LinkedList<Vertex> vList;
 
 	/**
 	 * The Constructor method for this class.
@@ -93,9 +103,11 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.dataStructure = controller.getDataStructure();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		eList = controller.getSelectedEdgesList();
+		vList = dataStructure.getVerticesList(eList);
 		initComponents();
 	}
 
@@ -183,14 +195,52 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 				double deltaZ = Double.parseDouble(fieldForZ.getText());
 				
 				for (int i = 0; i < eList.size(); i++) {
-					eList.get(i).getVStart().getCoords().setX(eList.get(i).getVStart().getCoords().getX() + deltaX);
-					eList.get(i).getVStart().getCoords().setY(eList.get(i).getVStart().getCoords().getY() + deltaY);
-					eList.get(i).getVStart().getCoords().setZ(eList.get(i).getVStart().getCoords().getZ() + deltaZ);
-					eList.get(i).getVEnd().getCoords().setX(eList.get(i).getVEnd().getCoords().getX() + deltaX);
-					eList.get(i).getVEnd().getCoords().setY(eList.get(i).getVEnd().getCoords().getY() + deltaY);
-					eList.get(i).getVEnd().getCoords().setZ(eList.get(i).getVEnd().getCoords().getZ() + deltaZ);
+					Curve curve = eList.get(i).getShapeCurve();
+					
+					if (curve instanceof Circle) {
+						
+						if (!vList.contains(dataStructure.getVertex(((Circle) curve).getCenter()))) 
+							vList.add(dataStructure.getVertex(((Circle) curve).getCenter()));
+						
+					} else if (curve instanceof Arc) {
+						
+						if (!vList.contains(dataStructure.getVertex(((Arc) curve).getCenter())))
+							vList.add(dataStructure.getVertex(((Arc) curve).getCenter()));
+						
+						if (!vList.contains(dataStructure.getVertex(((Arc) curve).getAuxiliarPoint())))
+							vList.add(dataStructure.getVertex(((Arc) curve).getAuxiliarPoint()));
+						
+					} else if (curve instanceof QuadraticCurve) {
+						
+						if (!vList.contains(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint())))
+							vList.add(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()));
+						
+					} else if (curve instanceof CubicCurve) {
+						
+						if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1())))
+							vList.add(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()));
+						
+						if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2())))
+							vList.add(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()));
+					}
 				}
-
+				
+				for (int i = 0; i < vList.size(); i++) {
+					vList.get(i).getCoords().setX(vList.get(i).getCoords().getX() + deltaX);
+					vList.get(i).getCoords().setY(vList.get(i).getCoords().getY() + deltaY);
+					vList.get(i).getCoords().setZ(vList.get(i).getCoords().getZ() + deltaZ);
+				}
+				
+				for (int i = 0; i < eList.size(); i++) {
+					Curve curve = eList.get(i).getShapeCurve();
+					
+					if (curve instanceof Circle) {
+						((Circle) curve).makeAuxiliarPoints();
+					} else if (curve instanceof Arc) {
+						((Arc) curve).makeAuxiliarPoints();
+					}
+				}
+				
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
 					new ZoomExtendsCommandJOGL(intFrame).execute();
 				}
