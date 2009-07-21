@@ -1243,4 +1243,15 @@ public class ViewStateJOGL implements Serializable {
 		this.isPerspSW = true;
 	}
 	
+	/**
+	 * Sets isXY, isXY, isYZ, isPerspective, isPerspSE, and isPerspSW false.
+	 */
+	public void setNormal() {
+		this.isXY = false;
+		this.isXZ = false;
+		this.isYZ = false;
+		this.isPerspective = false;
+		this.isPerspSE = false;
+		this.isPerspSW = false;
+	}
 }
