@@ -171,9 +171,9 @@ public class LimitsSettingsDialog extends JDialog {
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			
 				if (fit.isSelected()) {
-					((IViewJOGL) intFrame.getView()).getViewStateJOGL().setFit(true);
+					((IViewJOGL) intFrame.getView()).getViewStateJOGL().setFit();
 				} else {
-					((IViewJOGL) intFrame.getView()).getViewStateJOGL().setFit(false);
+					((IViewJOGL) intFrame.getView()).getViewStateJOGL().setNoFit();
 				}
 				close();
 			}

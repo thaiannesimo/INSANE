@@ -231,13 +231,21 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 					
 					if (curve instanceof Circle) {
 						Circle circle = (Circle) curve;
+						LinkedList<IPoint3d> pts = new LinkedList<IPoint3d>();
+						pts.add(edge.getVStart().getCoords());
 						IPoint3d[] aux = circle.getAuxiliarPoints();
-						edge.getVStart().setCoords(aux[0]);
-						edge.getVEnd().setCoords(aux[0]);
-						int size = aux.length;
+						for (int j = 0; j < aux.length; j++) {
+							pts.add(aux[j]);
+						}
+						//edge.getVStart().setCoords(aux[0]);
+						//edge.getVEnd().setCoords(aux[0]);
+						pts.add(edge.getVEnd().getCoords());
+						//int size = aux.length;
+						int size = pts.size();
 						int parts = (int) Math.ceil(size / segments);
 						for (int j = 0; j < segments; j++) {
-							IPoint3d p = aux[parts * j];
+							//IPoint3d p = aux[parts * j];
+							IPoint3d p = pts.get(parts * j);
 							opMV.addVertex(p);
 							vList.add(dataStructure.getVertex(p));
 						}
