@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.awt.Color;
+import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
@@ -34,8 +35,13 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
  * @author Debora Cordeiro
  *
  */
-public class CentroidVisualizable implements Visualizable {
+public class CentroidVisualizable implements Visualizable, Serializable {
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	private Color color = new Color(0, 255, 0);
 	
 	private boolean isOn = true;

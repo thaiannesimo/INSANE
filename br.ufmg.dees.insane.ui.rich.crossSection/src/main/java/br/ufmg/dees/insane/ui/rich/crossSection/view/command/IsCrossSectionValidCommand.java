@@ -58,9 +58,9 @@ public class IsCrossSectionValidCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getLocale());
 		
 		if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid()) {
-			JOptionPane.showMessageDialog(parent, "intersectionWarning1", "discretizeWarningTitle", JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(parent, bundle.getString("intersectionWarning1"), bundle.getString("discretizeWarningTitle"), JOptionPane.WARNING_MESSAGE);
 		} else {
-			JOptionPane.showMessageDialog(parent, "intersectionWarning2", "discretizeWarningTitle2", JOptionPane.INFORMATION_MESSAGE);
+			JOptionPane.showMessageDialog(parent, bundle.getString("intersectionWarning2"), bundle.getString("discretizeWarningTitle2"), JOptionPane.INFORMATION_MESSAGE);
 		}
 
 	}

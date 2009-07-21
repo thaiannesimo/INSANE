@@ -67,6 +67,9 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMa
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenDiscreteCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileAsDiscreteCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileDiscreteCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialInformationCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ShowMaterialPointsCoords;
@@ -182,6 +185,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	private Command createMaterialCmd = new CreateMaterialCommand(this); 
 	
+	// Command file
+	private final Command openCmd = new OpenDiscreteCommand(this);
+	private final Command saveFileCmd = new SaveFileDiscreteCommand(this);
+	private final Command saveFileAsCmd = new SaveFileAsDiscreteCommand(this);
+	//private final Command closeCmd = new CloseCommand(this);
+		
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -500,7 +509,42 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+		// Setting file tool bar
+		fileToolBar.removeAll();
+		fileToolBar.setFloatable(true);
 
+		fileToolBar.add(open);
+		setDimensionButtons(open);
+		open.setToolTipText("Open Model");
+		open.setCommand(openCmd);
+		open.removeListeners();
+		open.addActionListener(this);
+		
+		fileToolBar.add(save);
+		setDimensionButtons(save);
+		save.setToolTipText("Save Model");
+		save.setCommand(saveFileCmd);
+		save.removeListeners();
+		save.addActionListener(this);
+	
+		fileToolBar.add(saveAs);
+		setDimensionButtons(saveAs);
+		saveAs.setToolTipText("Save Model As");
+		saveAs.setCommand(saveFileAsCmd);
+		saveAs.removeListeners();
+		saveAs.addActionListener(this);
+		
+		fileToolBar.addSeparator();
+
+		fileToolBar.add(modelSelectionButton);
+		setDimensionButtons(modelSelectionButton);
+		modelSelectionButton.setToolTipText("Model Selection");
+		//modelSelectionButton.setCommand(modelSelectionCmd);
+		modelSelectionButton.removeListeners();
+		modelSelectionButton.addActionListener(this);
+		modelSelectionButton.setEnabled(false);
+		
+		
 		northtoolBar.removeAll();
 		northtoolBar.setFloatable(false);
 		
@@ -525,43 +569,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		chooseCrossSectionMaterialCommand.removeListeners();
 		chooseCrossSectionMaterialCommand.addActionListener(this);
 
-		// Setting file tool bar
-		fileToolBar.removeAll();
-		fileToolBar.setFloatable(true);
-
-		fileToolBar.add(open);
-		setDimensionButtons(open);
-		open.setToolTipText("Open Model");
-		//open.setCommand(openCmd);
-		open.removeListeners();
-		open.addActionListener(this);
-		open.setEnabled(false);
-
-		fileToolBar.add(save);
-		setDimensionButtons(save);
-		save.setToolTipText("Save Model");
-		//save.setCommand(saveFileCmd);
-		save.removeListeners();
-		save.addActionListener(this);
-		save.setEnabled(false);
 		
-		fileToolBar.add(saveAs);
-		setDimensionButtons(saveAs);
-		saveAs.setToolTipText("Save Model As");
-		//saveAs.setCommand(saveFileAsCmd);
-		saveAs.removeListeners();
-		saveAs.addActionListener(this);
-		saveAs.setEnabled(false);
-		
-		fileToolBar.addSeparator();
-
-		fileToolBar.add(modelSelectionButton);
-		setDimensionButtons(modelSelectionButton);
-		modelSelectionButton.setToolTipText("Model Selection");
-		//modelSelectionButton.setCommand(modelSelectionCmd);
-		modelSelectionButton.removeListeners();
-		modelSelectionButton.addActionListener(this);
-		modelSelectionButton.setEnabled(false);
 
 		tbs.add(fileToolBar);
 		tbs.add(northtoolBar);
@@ -572,7 +580,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-			
+		
+		
 		selectToolBar.removeAll();
 		selectToolBar.setFloatable(true);
 

@@ -48,7 +48,6 @@ import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
-import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.view.CmdButton;
@@ -128,6 +127,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.IsCrossSectionValidCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
 
@@ -365,8 +365,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	// Command file
 	private final Command openCmd = new OpenCommand(this);
 	private final Command saveFileCmd = new SaveFileCommand(this);
-	//private final Command saveFileAsCmd = new SaveFileAsCommand(this);
-	private final Command closeCmd = new CloseCommand(this);
+	private final Command saveFileAsCmd = new SaveFileAsCommand(this);
+	//private final Command closeCmd = new CloseCommand(this);
 	
 	
 	// Command draw
@@ -992,10 +992,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		fileToolBar.add(saveAs);
 		setDimensionButtons(saveAs);
-		//saveAs.setCommand(saveFileAsCmd);
+		saveAs.setCommand(saveFileAsCmd);
 		saveAs.removeListeners();
 		saveAs.addActionListener(this);
-		saveAs.setEnabled(false);
+		saveAs.setEnabled(true);
 		
 		fileToolBar.addSeparator();
 

@@ -33,13 +33,13 @@ import java.io.ObjectOutputStream;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 
 /**
@@ -54,7 +54,7 @@ public class SaveFileAsCommand implements Command {
 
 	private InternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("css", "INSANE-CROSSECTION Files");
+	private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
 	private boolean validFile;
 
 	/**
@@ -91,8 +91,8 @@ public class SaveFileAsCommand implements Command {
 							ext = s.substring(i + 1).toLowerCase();
 						}
 						// Comparing the extension
-						if (!ext.equals("ipp")) {
-							s = s + ".ipp";
+						if (!ext.equals("icss")) {
+							s = s + ".icss";
 							File file = fileChooser.getSelectedFile();
 							// Changing the file in case of no good extensions
 							fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
@@ -115,98 +115,32 @@ public class SaveFileAsCommand implements Command {
 						return;
 					}
 				}
-				if (((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getName() == "untitled.css") {
+				if (((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getName().equals("untitled.icss")) {
 					((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
 				}
+				
+				((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
 				save();
 			}
-		} else if (this.parent instanceof InternalInterfaceDiscreteCrossSection) {
-			if (((InternalInterfaceDiscreteCrossSection) this.parent).getModel() != null) {
-				validFile = false;
-				while (!validFile) {
-					fileChooser.setCurrentDirectory(new File(((InternalInterfaceDiscreteCrossSection) this.parent).getView().getViewState().getPath()));
-					fileChooser.setDialogTitle("Save as");
-					int retVal = fileChooser.showSaveDialog(parent);
-					if (retVal == JFileChooser.APPROVE_OPTION) {
-						// Getting the file name
-						String s = fileChooser.getSelectedFile().getName();
-						// Getting the file extension
-						String ext = new String();
-						int i = s.lastIndexOf('.');
-						if (i > 0 && i < s.length() - 1) {
-							ext = s.substring(i + 1).toLowerCase();
-						}
-						// Comparing the extension
-						if (!ext.equals("ipp")) {
-							s = s + ".ipp";
-							File file = fileChooser.getSelectedFile();
-							// Changing the file in case of no good extensions
-							fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-						}
-						// Checks if the file exists
-						if (fileChooser.getSelectedFile().exists()) {
-							if (((InternalInterfaceDiscreteCrossSection) this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
-								validFile = true;
-							} else {
-								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-								if (value == JOptionPane.YES_OPTION) {
-									validFile = true;
-								}
-							}
-						} else {
-							validFile = true;
-						}
-					} else {
-						return;
-					}
-				}
-				if (((InternalInterfaceDiscreteCrossSection) this.parent).getView().getViewState().getName().equals("untitled.ipp")) {
-					((InternalInterfaceDiscreteCrossSection) this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-				}
-				save();
-			}
-		}
+		} 
 	}
 
 	/**
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-//		if (this.parent instanceof InternalInterfaceCrossSection) {
-//			try {
-//				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-//				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-//
-//				PostpFile file = new PostpFile();
-//				file.setModel(((InternalInterfaceCrossSection) this.parent).getPostpModel());
-//				file.setViewState((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL());
-//
-//				stream.writeObject(file);
-//				serialStream.flush();
-//			} catch (Exception exc) {
-//				Toolkit.getDefaultToolkit().beep();
-//				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
-//			}
-//		} else if (this.parent instanceof InternalInterfaceDiscreteCrossSection) {
-//			try {
-//				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-//				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-//
-//				FileSave file = new FileSave();
-//				file.setModel(((InternalInterfaceDiscreteCrossSection) this.parent).getModel());
-//				file.setState(((XYPlotViewState) ((InternalInterfaceDiscreteCrossSection) this.parent).getView().getViewState()));
-//
-//				stream.writeObject(file);
-//				serialStream.flush();
-//			} catch (Exception exc) {
-//
-//				System.out.print(exc);
-//
-//				Toolkit.getDefaultToolkit().beep();
-//				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
-//			}
-//		}
+		if (this.parent instanceof InternalInterfaceCrossSection) {
+			try {
+				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+				stream.writeObject(((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection());
+				serialStream.flush();
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getName());
+			} catch (Exception exc) {
+				Toolkit.getDefaultToolkit().beep();
+				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
+			}
+		} 
 	}
 
 	/**

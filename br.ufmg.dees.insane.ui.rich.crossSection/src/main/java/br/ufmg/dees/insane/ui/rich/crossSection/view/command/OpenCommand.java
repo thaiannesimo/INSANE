@@ -39,8 +39,9 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionFile;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -94,8 +95,8 @@ public class OpenCommand implements Command {
 			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 
-		if (objAux instanceof CrossSectionGeometricModel) {
-			CrossSectionGeometricModel model = (CrossSectionGeometricModel) objAux;
+		if (objAux instanceof CrossSectionFile) {
+			CrossSectionGeometricModel model = ((CrossSectionFile) objAux).getModel();
 
 			model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".icss", ""));
 
@@ -104,6 +105,7 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().put(model.getLabel(), model);
 				InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
 				intFrame.validate();
+				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).setCrossSection(model);
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
@@ -119,6 +121,7 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().put(model.getLabel(), model);
 				InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
 				intFrame.validate();
+				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
@@ -127,16 +130,6 @@ public class OpenCommand implements Command {
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 			}
 
-//		} else if (objAux instanceof FileSave) {
-//			PlotModel xyPlot = ((FileSave) objAux).getModel();
-//			XYPlotViewState state = ((FileSave) objAux).getState();
-//			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
-//			intFrame.validate();
-//			intFrame.setModel(xyPlot);
-//			intFrame.getView().setViewState(state);
-//			parent.getOwner().addInternalFrame(intFrame);
-//			intFrame.toFront();
-//			intFrame.getView().getController().fit();
 		}
 
 	}

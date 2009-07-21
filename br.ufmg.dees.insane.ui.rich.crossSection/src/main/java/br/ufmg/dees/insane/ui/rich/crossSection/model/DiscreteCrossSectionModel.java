@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DiscreteCrossSectionModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+	private String label;
 	private Degeneration dg = new CrossSection();
 	private HalfEdgeDataStructure discreteDataStructure = new HalfEdgeDataStructure();
 	private IPoint3d centroid;
@@ -144,5 +144,19 @@ public class DiscreteCrossSectionModel implements Serializable {
 	 */
 	public void setMaterialsList(ArrayList<Material> materialsList) {
 		this.materialsList = materialsList;
+	}
+	
+	/**
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
 	}
 }
