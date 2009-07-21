@@ -57,7 +57,7 @@ public class QuadraticCurve extends Curve implements Serializable {
 		this.pIni = p1;
 		this.ctrl = ctrl;
 		this.pEnd = p2;
-		this.setControl(ctrl);
+		this.setControlPoint(ctrl);
 	}
 
 	/** 
@@ -115,17 +115,9 @@ public class QuadraticCurve extends Curve implements Serializable {
 	}
 
 	/**
-	 * Return the ctrl.
-	 * @return the ctrl
-	 */
-	public IPoint3d getCtrl() {
-		return ctrl;
-	}
-
-	/**
 	 * @param ctrl the ctrl to set
 	 */
-	public void setCtrl(IPoint3d ctrl) {
+	public void setControlPoint(IPoint3d ctrl) {
 		this.ctrl = ctrl;
 	}
 

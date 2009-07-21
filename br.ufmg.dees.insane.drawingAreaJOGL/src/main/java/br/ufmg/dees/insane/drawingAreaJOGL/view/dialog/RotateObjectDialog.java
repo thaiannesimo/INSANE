@@ -489,7 +489,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			// move the control point
 			Vertex control = this.rotateVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
 			verticesList.remove((Vertex) control);
-			((QuadraticCurve) e.getShapeCurve()).setCtrl((control.getCoords()));
+			((QuadraticCurve) e.getShapeCurve()).setControlPoint((control.getCoords()));
 			// move the start point
 			Vertex start = this.rotateVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
 			verticesList.remove((Vertex) start);

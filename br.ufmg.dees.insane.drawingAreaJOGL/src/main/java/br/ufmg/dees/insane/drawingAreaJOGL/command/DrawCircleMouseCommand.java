@@ -83,7 +83,7 @@ public class DrawCircleMouseCommand implements Command {
 
 		countClicks();
 
-		if ((center != null) && (vertex != null) && (ray != 0)) {
+		if ((center != null) && (vertex != null)) {
 			makeCircularEdge();
 		}
 		
@@ -151,8 +151,6 @@ public class DrawCircleMouseCommand implements Command {
 	private void countClicks() {
 
 		if (clicks == 1) {
-			da.recompose();
-			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
 			center = dataStructure.getVertex(point);
@@ -161,9 +159,8 @@ public class DrawCircleMouseCommand implements Command {
 			da.setMovedCommand(pc);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg2"));
 		}
+		
 		if (clicks == 2) {
-			da.recompose();
-			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			vertex = dataStructure.getVertex(point);
