@@ -35,7 +35,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 
-import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
@@ -89,8 +88,6 @@ public class PostpJOGLController extends ControllerJOGL {
 	private ArrayList<Vertex> visibleVerticesList = new ArrayList<Vertex>();
 	private ArrayList<Face> visibleFacesList = new ArrayList<Face>();
 	private ArrayList<Edge> visibleEdgesList = new ArrayList<Edge>();
-
-	private Vertex barycenter;
 
 	private String key = "";
 	private String keyDiagram = "";
@@ -218,17 +215,6 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void display(GLAutoDrawable drawable) {
-		GL gl = drawable.getGL();
-		computeBarycenter();
-
-		if (this.view.getViewStateJOGL().isTranslating()) {
-			this.view.getViewStateJOGL().setTranslating(false);
-			float xMov = (float) this.view.getViewStateJOGL().getMovX();
-			float yMov = (float) this.view.getViewStateJOGL().getMovY();
-			float zMov = (float) this.view.getViewStateJOGL().getMovZ();
-			gl.glTranslatef(xMov, yMov, zMov);
-		}
-
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -236,51 +222,35 @@ public class PostpJOGLController extends ControllerJOGL {
 				composable.display(drawable);
 			}
 		}
-		
-//		gl.glPushMatrix();
-//		gl.glLoadIdentity();
-//		gl.glBegin(GL.GL_LINES);
-//			gl.glVertex3d(0.0, 0.0, 0.0);
-//			gl.glVertex3d(100.0, 0.0, 0.0);
-//		gl.glEnd();
-//
-//		gl.glBegin(GL.GL_LINES);
-//			gl.glVertex3d(0.0, 0.0, 0.0);
-//			gl.glVertex3d(0.0, 100.0, 0.0);
-//		gl.glEnd();
-//		gl.glPopMatrix();
-
-		// gl.glPushMatrix();
-		// gl.glTranslatef(0, 0, -10);
-		// gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
-		// gl.glColor3f(1.0f, 0.75f, 0.75f);
-		// glu.gluSphere(quadratic,1.0, 20, 20);
-		// glut.glutSolidCube(2);
-		// gl.glPopMatrix();
-		//		
-		// gl.glPushMatrix();
-		// gl.glTranslatef(3, 0, -10);
-		// gl.glMultMatrixf(this.view.getDrawingAreaJOGL().getMatrix(), 0);
-		// gl.glColor3f(1.0f, 0.75f, 0.75f);
-		// glut.glutSolidIcosahedron();
-		// glut.glutSolidCube(2);
-		// gl.glPopMatrix();
-
-
-		gl.glFlush();
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
+		Rectangle2D.Double limits = findMinMax();
+
+		double maxX = limits.width;
+		double minX = limits.x;
+		double maxY = limits.height;
+		double minY = limits.y;
+
+		// sets the appropriate scale
+		double limX = 1.05 * Math.abs(maxX - minX);
+		double limY = 1.05 * Math.abs(maxY - minY);
+		double limZ = 50*limX;
+		double oX = 0.0;
+		double oY = 0.0;
+		double oZ = 0.0;
+
+		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getViewStateJOGL().setLimitsHasChanged(true);
 
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public synchronized Rectangle2D.Double findMinMax() {
-		IMatrix m = new IMatrix(4, 4);
-		// m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1, 4);
 
 		double xMin = ((this.vertices.get(0)).getCoords()).getX();
@@ -293,7 +263,6 @@ public class PostpJOGLController extends ControllerJOGL {
 			pt.setElement(0, 1, ((this.vertices.get(i)).getCoords()).getY());
 			pt.setElement(0, 2, ((this.vertices.get(i)).getCoords()).getZ());
 			pt.setElement(0, 3, 1);
-			pt.mul(m);
 
 			if (pt.getElement(0, 0) <= xMin) {
 				xMin = pt.getElement(0, 0);
@@ -308,15 +277,15 @@ public class PostpJOGLController extends ControllerJOGL {
 				yMax = pt.getElement(0, 1);
 			}
 		}
-		// yMin -= 0.000005;
-		// yMax += 0.000005;
-		// xMin -= 0.000005;
-		// xMax += 0.000005;
-		// Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin),
-		// Math.abs(yMax - yMin));
+		yMin -= 0.000005;
+		yMax += 0.000005;
+		xMin -= 0.000005;
+		xMax += 0.000005;
+
 		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
 		return limits;
 	}
+
 
 	/** {@inheritDoc} */
 	@Override
@@ -399,7 +368,7 @@ public class PostpJOGLController extends ControllerJOGL {
 			this.edges = modelFemMesh.getEdgesList();
 			this.vertices = modelFemMesh.getVerticesList();
 			this.faces = modelFemMesh.getFacesList();
-			this.barycenter = ComputationalGeometry.barycentre(this.vertices);
+			this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
 		} else {
 			this.modelFemMesh = heModelList.get(0);
 			this.modelDegenerationMesh = heModelList.get(0);
@@ -407,7 +376,7 @@ public class PostpJOGLController extends ControllerJOGL {
 			this.edges = modelFemMesh.getEdgesList();
 			this.vertices = modelFemMesh.getVerticesList();
 			this.faces = modelFemMesh.getFacesList();
-			this.barycenter = ComputationalGeometry.barycentre(this.vertices);
+			this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
 		}
 	}
 
@@ -479,20 +448,6 @@ public class PostpJOGLController extends ControllerJOGL {
 	 */
 	public void setGaussVertex(LinkedList<Vertex> gaussVertex) {
 		this.gaussVertex = gaussVertex;
-	}
-
-	/**
-	 * @return the barycenter
-	 */
-	public Vertex getBarycenter() {
-		return barycenter;
-	}
-
-	/**
-	 * @param barycenter the barycenter to set
-	 */
-	public void setBarycenter(Vertex barycenter) {
-		this.barycenter = barycenter;
 	}
 
 	/** {@inheritDoc} */
@@ -661,8 +616,8 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		this.barycenter = ComputationalGeometry.barycentre(this.vertices);
-		return this.barycenter;
+		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
+		return this.getBarycenter();
 	}
 
 	/** {@inheritDoc} */

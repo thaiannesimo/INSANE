@@ -168,9 +168,10 @@ public abstract class Plane extends AnalysisModel {
 		double e1 = em + rr;
 		double e2 = em - rr;
 		
-		double[] r = new double[2];
+		double[] r = new double[3];
 		r[0] = e1;
 		r[1] = e2;
+		r[2] = 0.0;
 		IVector res = new IVector(r);
 
 		return res;

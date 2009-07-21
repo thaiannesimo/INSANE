@@ -58,6 +58,9 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	/** The strain eigenvalues matrix. */
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 	
+	/** The strain local strains. */
+	public static final String LOCAL_STRAINS = "LOCAL_STRAINS";
+	
 	/** The strain eigenvalues matrix. */
 	public static final String EQUIVALENT_STRAIN_MAX = "EQUIVALENT_STRAIN_MAX";
 	
@@ -71,7 +74,7 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	
 	public static final String IS_DAMAGE = "IS_DAMAGE";
 	
-	public static final double ZERO = 0.000000001;
+	public static final double ZERO = 0.00000000001;
 	
 	private EquivalenteStrain equivalentStrain;
 	

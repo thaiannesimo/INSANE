@@ -101,8 +101,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	// world point
 	private IPoint3d pW = new IPoint3d();
 	private IPoint3d inputWPoint = new IPoint3d();
-	private double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
-	private double[] zoomCoord = new double[4]; // wx, wy, wz; // returned xyz coords	
+	private double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz
+												// coords
+	private double[] zoomCoord = new double[4]; // wx, wy, wz; // returned xyz
+												// coords
 	// view point
 	private Point pV = new Point();
 	private Point inputVPoint = new Point();
@@ -124,7 +126,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private GLUquadric quadratic;
 	private GL gl;
 
-	//Rotations mapping.
+	// Rotations mapping.
 	private ArcBall arcBall = new ArcBall((float) DrawingAreaJOGL.WIDTH, (float) DrawingAreaJOGL.HEIGHT);
 	private final Object matrixLock = new Object();
 	private Matrix4f lastRot = new Matrix4f();
@@ -337,8 +339,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * Gets the mouse coords, transform and sets the message field on Interface (The parent) status
-	 * bar according to that.
+	 * Gets the mouse coords, transform and sets the message field on Interface
+	 * (The parent) status bar according to that.
 	 * @param e The mouse event.
 	 */
 	public void mouseMoved(MouseEvent e) {
@@ -353,7 +355,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
@@ -392,7 +395,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		IPoint3d p = new IPoint3d(zoomCoord[0], zoomCoord[1], zoomCoord[2]);
 		return p;
 	}
-	
+
 	/**
 	 * @return the world point.
 	 */
@@ -422,7 +425,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
@@ -445,7 +449,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseEntered(MouseEvent e) {
@@ -456,7 +461,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseExited(MouseEvent e) {
@@ -467,7 +473,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mousePressed(MouseEvent e) {
@@ -492,7 +499,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
@@ -517,7 +525,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseWheelMoved(MouseWheelEvent e) {
@@ -606,7 +615,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public IPoint3d[] getBox() {
 		return box;
 	}
-	
+
 	/**
 	 * Sets shape.
 	 * @param s shape
@@ -832,105 +841,101 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		synchronized (matrixLock) {
 			thisRot.get(matrix);
 		}
-		
+
 		GL gl = dr.getGL();
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT | GL.GL_STENCIL_BUFFER_BIT);
 
 		ligthting(gl);
 
 		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
+		barycenter = this.view.getControllerJOGL().getBarycenter();
 		Vertex auxBary = this.view.getViewStateJOGL().getAuxBary();
 		if (view.getViewStateJOGL().getAuxBary() == null) {
 			auxBary = new Vertex("", new IPoint3d(0, 0, 0));
-		} 
-		
-		if (this.view.getControllerJOGL().getDataStructure().getVerticesList().size() > 1) {
-			barycenter = this.view.getControllerJOGL().getBarycenter();
-		} else {
-			barycenter = new Vertex("", new IPoint3d(0, 0, 0));
 		}
-		
+
+		// setting limits
+		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
+			this.view.getViewStateJOGL().setLimitsHasChanged(false);
+			double[] limits = new double[6];
+			limits[0] = this.view.getViewStateJOGL().getLimits()[0];
+			limits[1] = this.view.getViewStateJOGL().getLimits()[1];
+			limits[2] = this.view.getViewStateJOGL().getLimits()[2];
+			limits[3] = this.view.getViewStateJOGL().getLimits()[3];
+			limits[4] = this.view.getViewStateJOGL().getLimits()[4];
+			limits[5] = this.view.getViewStateJOGL().getLimits()[5];
+			this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
+			if (!this.view.getViewStateJOGL().isLastZoom()) {
+				this.view.getViewStateJOGL().getPreviousLimits().add(limits);
+			}
+			this.view.getViewStateJOGL().setLastZoom(false);
+			this.view.getDrawingAreaJOGL().init(dr);
+		}
+
 		gl.glPushMatrix();
-			// setting limits
-			if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
-				this.view.getViewStateJOGL().setLimitsHasChanged(false);
-				double[] limits = new double[6];
-				limits[0] = this.view.getViewStateJOGL().getLimits()[0];
-				limits[1] = this.view.getViewStateJOGL().getLimits()[1];
-				limits[2] = this.view.getViewStateJOGL().getLimits()[2];
-				limits[3] = this.view.getViewStateJOGL().getLimits()[3];
-				limits[4] = this.view.getViewStateJOGL().getLimits()[4];
-				limits[5] = this.view.getViewStateJOGL().getLimits()[5];
-				this.view.getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
-				if (!this.view.getViewStateJOGL().isLastZoom()) {
-					this.view.getViewStateJOGL().getPreviousLimits().add(limits);
-				}
-				this.view.getViewStateJOGL().setLastZoom(false);
-				this.view.getDrawingAreaJOGL().init(dr);
+
+		double translationX = -auxBary.getCoords().getX();
+		double translationY = -auxBary.getCoords().getY();
+		double translationZ = -auxBary.getCoords().getZ();
+		gl.glTranslated(translationX, translationY, translationZ);
+		
+		gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
+		gl.glMultMatrixf(matrix, 0);
+		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
+
+		this.view.getControllerJOGL().display(dr);
+
+		if (this.getBox() != null) {
+			gl.glBegin(GL.GL_LINE_LOOP);
+			for (int i = 0; i < this.getBox().length; i++) {
+				gl.glColor3d(155, 155, 155);
+				gl.glVertex3d(this.getBox()[i].getX(), this.getBox()[i].getY(), this.getBox()[i].getZ());
 			}
-	
-			double translationX = -auxBary.getCoords().getX();
-			double translationY = -auxBary.getCoords().getY();
-			double translationZ = -auxBary.getCoords().getZ();
-			gl.glTranslated(translationX, translationY, translationZ);
-	
-			gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
-			gl.glMultMatrixf(matrix, 0);
-			gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
-	
-			this.view.getControllerJOGL().display(dr);
-	
-			if (this.getBox() != null) {
-				gl.glBegin(GL.GL_LINE_LOOP);
-				for (int i = 0; i < this.getBox().length; i++) {
-					gl.glColor3d(155, 155, 155);
-					gl.glVertex3d(this.getBox()[i].getX(), this.getBox()[i].getY(), this.getBox()[i].getZ());
-				}
-				gl.glEnd();
-				this.setBox(null);
-			}
-	
-			if (this.getShape() != null) {
-				gl.glBegin(GL.GL_LINES);
-				for (int i = 0; i < this.getShape().length; i++) {
-					gl.glColor3d(155, 155, 155);
-					gl.glVertex3d(this.getShape()[i].getX(), this.getShape()[i].getY(), this.getShape()[i].getZ());
-				}
-				gl.glEnd();
-				this.setShape(null);
-			}
-	
-			capturing(gl, glu);
-			// drawing reference point
-			gl.glPointSize(5);
-			gl.glBegin(GL.GL_POINTS);
-			gl.glColor3d(255, 0, 0);
-			IPoint3d po = this.getWorldPoint();
-			gl.glVertex3d(po.getX(), po.getY(), po.getZ());
 			gl.glEnd();
-			drawGrid(gl);
+			this.setBox(null);
+		}
+
+		if (this.getShape() != null) {
+			gl.glBegin(GL.GL_LINES);
+			for (int i = 0; i < this.getShape().length; i++) {
+				gl.glColor3d(155, 155, 155);
+				gl.glVertex3d(this.getShape()[i].getX(), this.getShape()[i].getY(), this.getShape()[i].getZ());
+			}
+			gl.glEnd();
+			this.setShape(null);
+		}
+
+		capturing(gl, glu);
+		// drawing reference point
+		gl.glPointSize(5);
+		gl.glBegin(GL.GL_POINTS);
+		gl.glColor3d(255, 0, 0);
+		IPoint3d po = this.getWorldPoint();
+		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
+		gl.glEnd();
+		drawGrid(gl);
 		gl.glPopMatrix();
 		gl.glFlush();
 
 		// Capturing and computing new limits for zoom command.
 		gl.glPushMatrix();
-			gl.glLoadIdentity();
-			gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
-			capturingZoom(gl, glu);
-			if (this.getZoomBox() != null) {
-				gl.glDisable(GL.GL_DEPTH_TEST);
-				gl.glBegin(GL.GL_LINE_LOOP);
-				for (int i = 0; i < this.getZoomBox().length; i++) {
-					gl.glColor3d(155, 155, 155);
-					gl.glVertex3d(this.getZoomBox()[i].getX(), this.getZoomBox()[i].getY(), this.getZoomBox()[i].getZ());
-				}
-				gl.glEnd();
-				gl.glEnable(GL.GL_DEPTH_TEST);
-				this.setZoomBox(null);
+		gl.glLoadIdentity();
+		gl.glTranslated(-auxBary.getCoords().getX(), -auxBary.getCoords().getY(), -auxBary.getCoords().getZ());
+		capturingZoom(gl, glu);
+		if (this.getZoomBox() != null) {
+			gl.glDisable(GL.GL_DEPTH_TEST);
+			gl.glBegin(GL.GL_LINE_LOOP);
+			for (int i = 0; i < this.getZoomBox().length; i++) {
+				gl.glColor3d(155, 155, 155);
+				gl.glVertex3d(this.getZoomBox()[i].getX(), this.getZoomBox()[i].getY(), this.getZoomBox()[i].getZ());
 			}
+			gl.glEnd();
+			gl.glEnable(GL.GL_DEPTH_TEST);
+			this.setZoomBox(null);
+		}
 		gl.glPopMatrix();
 
-	gl.glFlush();
+		gl.glFlush();
 	}
 
 	/** {@inheritDoc} */
@@ -963,7 +968,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		bg.getRGBColorComponents(bcf);
 		gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
 
-		// init the matrices of viewport (view), modelView (world), projection model.
+		// init the matrices of viewport (view), modelView (world), projection
+		// model.
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
@@ -1015,7 +1021,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private void capturing(GL gl, GLU glu) {
 		int x = 0;
 		int y = 0;
-		
+
 		MouseEvent e;
 		if (eventMouseMoved != null) {
 			e = eventMouseMoved;
@@ -1042,11 +1048,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int realY = 0; // GL y coord pos
 		wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
 		vcoord = new double[4];
-		
+
 		if (e != null) {
-			 x = e.getX();
-			 y = e.getY();
-		} 
+			x = e.getX();
+			y = e.getY();
+		}
 
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
@@ -1074,7 +1080,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		glu.gluProject(inputWPoint.getX(), inputWPoint.getY(), inputWPoint.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, auxVc, 0);
 		this.pV = new Point((int) auxVc[0], (int) auxVc[1]);
 	}
-	
+
 	/**
 	 * Capturing view and world coords.
 	 * @param gl the current gl.
@@ -1083,7 +1089,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private void capturingZoom(GL gl, GLU glu) {
 		int x = 0;
 		int y = 0;
-		
+
 		MouseEvent e;
 		if (eventMouseMoved != null) {
 			e = eventMouseMoved;
@@ -1110,11 +1116,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int realY = 0; // GL y coord pos
 		zoomCoord = new double[4]; // wx, wy, wz; // returned xyz coords
 		double[] vcoord = new double[4];
-		
+
 		if (e != null) {
-			 x = e.getX();
-			 y = e.getY();
-		} 
+			x = e.getX();
+			y = e.getY();
+		}
 
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
@@ -1167,7 +1173,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glMateriali(GL.GL_FRONT, GL.GL_SHININESS, especMaterial);
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-		//	gl.glColorMaterial(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE);
+			// gl.glColorMaterial(GL.GL_FRONT_AND_BACK,
+			// GL.GL_AMBIENT_AND_DIFFUSE);
 		}
 	}
 
@@ -1271,7 +1278,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void startDrag(Point mousePt) {
 		synchronized (matrixLock) {
-			lastRot.set(thisRot); // Set Last Static Rotation To Last Dynamic One
+			lastRot.set(thisRot); // Set Last Static Rotation To Last Dynamic
+									// One
 		}
 		arcBall.click(mousePt); // Update Start Vector And Prepare For Dragging
 	}
@@ -1282,10 +1290,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public void drag(Point mousePt) {
 		// Perform Motion Updates Here
 		Quat4f thisQuat = new Quat4f();
-		arcBall.drag(mousePt, thisQuat); // Update End Vector And Get Rotation As Quaternion
+		arcBall.drag(mousePt, thisQuat); // Update End Vector And Get Rotation
+											// As Quaternion
 		synchronized (matrixLock) {
 			thisRot.setRotation(thisQuat); // Convert Quaternion Into Matrix3fT
-			thisRot.mul(thisRot, lastRot); // Accumulate Last Rotation Into This One
+			thisRot.mul(thisRot, lastRot); // Accumulate Last Rotation Into This
+											// One
 		}
 	}
 

@@ -104,20 +104,32 @@ public class SODamageEPT extends SODamage implements Serializable {
 	 * @return the constitutive matrix.
 	 */
 	public IMatrix getTangentMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		double enn = ((IVector) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES)).getElement(0);
-		double ess = ((IVector) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES)).getElement(1);
-		double eo = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+		IMatrix material = ((DamageMaterials) mat).getPs();
+		double enn = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0);
+		double ess = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1);
+		double ens = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(2);
+		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
 		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
 		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
-		double d11 = dwdk * eo * (enn + v * ess) / Math.pow((1 - (1 - w) * v * v), 2);
-
+		if(w>0.0){
+			System.out.println("");
+		}
+		
+		double e1 = (1 - w) * material.getElement(0, 0);
+		double e2 =  material.getElement(1, 1);
+		double gxy = (e2 *e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * Math.sqrt((1 - w))*v * e1 * e2);
+		
+		double d11 = dwdk * e0 * (enn + v * ess) / Math.pow((1 - (1 - w) * v * v), 2);
+		double d31 = dwdk *gxy*ens;
+		
 		double[][] aux = new double[3][3];
 		IMatrix deltaD = new IMatrix(aux);
 		deltaD.setZero();
 		deltaD.setElement(0, 0, d11);
 		deltaD.setElement(1, 0, v * d11);
+		deltaD.setElement(2, 0, v * d31);
 		deltaD.scale(-1.0);
 
 		return deltaD;

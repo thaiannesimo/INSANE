@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.parser;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SODamage;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -128,7 +129,14 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 							gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
 						}
 					}
-
+					
+					if(dg.getRepresentation().getConstitutiveVariables().containsKey(SODamage.SDAMAGE)){
+						gaussPointModel.putValue("D", (Double)dg.getRepresentation().getConstitutiveVariables().get(SODamage.SDAMAGE));
+						gaussPointModel.putValue("W",(1.0 - (Double)dg.getRepresentation().getConstitutiveVariables().get(SODamage.SDAMAGE)));
+						gaussPointModel.putValue("dD", (Double)dg.getRepresentation().getConstitutiveVariables().get(SODamage.TDAMAGE));
+						gaussPointModel.putValue("dW",(1.0 - (Double)dg.getRepresentation().getConstitutiveVariables().get(SODamage.TDAMAGE)));
+					}
+					
 					if (!this.checkPointModel(gaussPointModel, gaussPoints)) {
 						gaussPoints.add(gaussPointModel);
 						patchLabels[j] = gaussPointModel.getLabel();

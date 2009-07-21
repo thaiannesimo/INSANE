@@ -58,14 +58,7 @@ import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.DistortCommand;
 import br.ufmg.dees.insane.commons.command.LimitsSettingsCommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveCommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
 import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
@@ -80,6 +73,12 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsDialogCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSECommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSWCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXYCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXZCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanYZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
@@ -256,22 +255,16 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private Command zoomInCmd = new ZoomInJOGLCommand(this);
 	private Command zoomOutCmd = new ZoomOutJOGLCommand(this);
 	private Command fitCmd = new ZoomExtendsCommandJOGL(this);
-
-	private final Command distortCmd = new DistortCommand();
-	// private final Command zoomCmd = new ZoomCommand();
-	// private final Command zoomInCmd = new ZoomInCommand();
-	// private final Command zoomOutCmd = new ZoomOutCommand();
-	// private final Command fitCmd = new FitCommand();
 	private final Command zoomAllCmd = new ZoomAllCommand(this);
 	private final Command lastZoomCmd = new LastZoomCommand();
 	private final Command redrawCmd = new LimitsDialogCommand();
 
-	private final Command setPlanXYCmd = new SetPlanXYCommand();
-	private final Command setPlanXZCmd = new SetPlanXZCommand();
-	private final Command setPlanYZCmd = new SetPlanYZCommand();
-	private final Command setPerspectiveSECmd = new SetPerspectiveSECommand();
-	private final Command setPerspectiveSWCmd = new SetPerspectiveSWCommand();
-	private final Command setPerspectiveCmd = new SetPerspectiveCommand();
+	private final Command setPlanXYCmd = new SetPlanXYCommandJOGL();
+	private final Command setPlanXZCmd = new SetPlanXZCommandJOGL();
+	private final Command setPlanYZCmd = new SetPlanYZCommandJOGL();
+	private final Command setPerspectiveSECmd = new SetPerspectiveSECommandJOGL();
+	private final Command setPerspectiveSWCmd = new SetPerspectiveSWCommandJOGL();
+	private final Command setPerspectiveCmd = new SetPerspectiveCommandJOGL();
 	private final Command setRotationXCmd = new SetRotationXCommand();
 	private final Command setRotationYCmd = new SetRotationYCommand();
 	private final Command setRotationZCmd = new SetRotationZCommand();
@@ -475,19 +468,6 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		this.setInitialInterface();
 
 		((IViewJOGL) this.view).getControllerJOGL().init();
-
-		// Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
-		// double w = limits.width;
-		// double h = limits.width;
-		// double d = 0.0;
-		// if (w >= h) {
-		// d = w;
-		// } else {
-		// d = h;
-		// }
-		//
-		// ((IViewJOGL) this.view).getViewStateJOGL().setLimits(w, h, d);
-		// ((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(w, h, d);
 	}
 
 	/**
@@ -517,7 +497,6 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// ((PostpJOGLView) this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState)
 		// ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
 
-		// ((IViewJOGL) this.view).getViewStateJOGL().setBasePoint(((PostpJOGLView)
 		// this.view).getControllerJOGL().getBarycenter().getCoords());
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(false);
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setGridColor(((PostpJOGLView) this.view).getViewStateJOGL().getGridColor());
@@ -527,7 +506,6 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// this.view).getViewState().getGridYInc());
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setBackground(((PostpJOGLView) this.view).getViewStateJOGL().getBgcolor());
 		((PostpJOGLView) this.view).getControllerJOGL().compose();
-		// this.view.getController().fit();
 		this.stepLabels = getStepLabels();
 
 		((IViewJOGL) this.view).getControllerJOGL().init();
@@ -542,14 +520,14 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		}
 
 		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
-		
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 
-		// ((IViewJOGL)
-		// this.view).getDrawingAreaJOGL().setLimits(limits.getMinX(),limits.getMinY(),-
-		// 10,limits.getMaxX(),limits.getMaxY(),10);
-
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setAuxBary(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
+		((PostpJOGLView) this.view).getControllerJOGL().fit();
+		((PostpJOGLView) this.view).getControllerJOGL().compose();
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().display();
 		this.stepLabels = getStepsLabels();
 	}
 
@@ -1633,12 +1611,12 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// this.getOwner().getDesktop().getSelectedFrame());
 		((LimitsDialogCommand) this.redrawCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 
-		((SetPlanXYCommand) this.setPlanXYCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((SetPlanXZCommand) this.setPlanXZCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((SetPlanYZCommand) this.setPlanYZCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((SetPerspectiveSECommand) this.setPerspectiveSECmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((SetPerspectiveSWCommand) this.setPerspectiveSWCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((SetPerspectiveCommand) this.setPerspectiveCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetPlanXYCommandJOGL) this.setPlanXYCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetPlanXZCommandJOGL) this.setPlanXZCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetPlanYZCommandJOGL) this.setPlanYZCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetPerspectiveSECommandJOGL) this.setPerspectiveSECmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetPerspectiveSWCommandJOGL) this.setPerspectiveSWCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetPerspectiveCommandJOGL) this.setPerspectiveCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((SetRotationXCommand) this.setRotationXCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((SetRotationYCommand) this.setRotationYCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((SetRotationZCommand) this.setRotationZCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
@@ -1670,8 +1648,6 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((ShowSelectionCommand) this.showSelectionCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((ShowRestoreSelectionCommand) this.showRestoreSelectionCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((RideSelectionCommand) this.hideSelectionCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((DistortCommand) this.distortCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-
 	}
 
 	/** {@inheritDoc} */
