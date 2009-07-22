@@ -93,7 +93,6 @@ public class ElementAreaLoadsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	@SuppressWarnings("unchecked")
 	public void compose() {
 		elemPointLoadsDrawList = new ArrayList<Draw>();
 		elemAreaLoadsDrawList  = new ArrayList<Draw>();
@@ -185,7 +184,6 @@ public class ElementAreaLoadsComposer implements Composable {
 	 * @param face The element
 	 * @param dpv The DoublePointValues
 	 */
-	@SuppressWarnings("unchecked")
 	private void composePointLoad(MeshLoading loading, IPoint3d pt, DoublePointValues dpv, Face face) {
 		NodalLoadVisualizable nodalLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
 		

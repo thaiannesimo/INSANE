@@ -650,7 +650,6 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 	/** 
 	 * Removes the point load of the selected line table. 
 	 */
-	@SuppressWarnings("unchecked")
 	private void removePointLoad() {
 		this.closeCellEditor();
 

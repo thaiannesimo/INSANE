@@ -77,7 +77,6 @@ public class ElementAreaLoadsCommand implements Command, Cloneable {
 // ****************************************************************************
 
 	/** Execute method. */
-	@SuppressWarnings("unchecked")
 	public void execute() {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());

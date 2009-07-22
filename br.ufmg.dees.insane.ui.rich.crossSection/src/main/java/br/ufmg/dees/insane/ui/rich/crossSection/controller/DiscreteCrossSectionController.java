@@ -152,6 +152,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	}
 	
 	/** {@inheritDoc} */
+	@SuppressWarnings("unchecked")
 	@Override
 	public void fit() {
 		 ArrayList<IPoint3d> pointsList = ((ArrayList<IPoint3d>) model.getMap().get("Points"));

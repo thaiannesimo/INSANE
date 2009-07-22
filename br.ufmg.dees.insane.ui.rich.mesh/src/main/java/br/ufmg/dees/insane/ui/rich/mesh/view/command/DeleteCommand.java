@@ -76,7 +76,6 @@ public class DeleteCommand implements Command, Cloneable {
 // ****************************************************************************
 
 	/** Execute method. */
-	@SuppressWarnings("unchecked")
 	public void execute() {
 		frame = (InsaneInterface) intFrame.getOwner();
 		controller = this.intFrame.getController();

@@ -183,6 +183,7 @@ public final class ConvexHull {
 		 * The method return the p0.
 		 * @return the p0
 		 */
+		@SuppressWarnings("unused")
 		public Point2D.Double getP0() {
 			return p0;
 		}
@@ -191,6 +192,7 @@ public final class ConvexHull {
 		 * The method sets the p0 to p0.  
 		 * @param p0 the p0 to set
 		 */
+		@SuppressWarnings("unused")
 		public void setP0(Point2D.Double p0) {
 			this.p0 = p0;
 		}

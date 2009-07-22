@@ -813,8 +813,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     /** 
      * Removes the point load of the selected line table.
      */
-    @SuppressWarnings("unchecked")
-	private void removePointLoad() {
+    private void removePointLoad() {
     	int sel = tablePointLoads.getSelectedRow();
  
     	if (sel >= 0) {
@@ -928,8 +927,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 //  ****************************************************************************
     
     /** Applies area loads for the first element only. */
-    @SuppressWarnings("unused")
-	private void applyLoadsForFirstElem() {
+    private void applyLoadsForFirstElem() {
     	
     	// Applying to the current loading...
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);

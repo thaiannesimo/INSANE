@@ -56,6 +56,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
 	private ArrayList<Object>			selected	= new ArrayList<Object>();
 	private ArrayList<Edge>				newEdgeList;
 	private HalfEdgeDataStructure		dataStructure;
+	@SuppressWarnings("unused")
 	private Edge						oldEdge, edge1, edge2;
 	private Vertex						newVertex;
 	private ResourceBundle				bundle;

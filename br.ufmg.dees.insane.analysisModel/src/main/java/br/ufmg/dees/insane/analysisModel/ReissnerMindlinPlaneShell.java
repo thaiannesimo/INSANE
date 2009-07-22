@@ -27,9 +27,6 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-
 
 /** 
  * A class representing analysis model referring to the elements of Reissner-Mindlin Plane Shell.

@@ -88,7 +88,6 @@ public class ElementPointLoadsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	@SuppressWarnings("unchecked")
 	public void compose() {
 		if (nodalLoadVisualizable.isOn()) {
 			elemPointLoadsDrawList = new ArrayList<Draw>();

@@ -52,13 +52,17 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class MakeVertexListCommand implements Command, Cloneable {
 	
     private InternalInterfaceGeo intFrame;
-    private InsaneInterface frame;
+    @SuppressWarnings("unused")
+	private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeSortedList;
-    private DrawingArea da;
+    @SuppressWarnings("unused")
+	private DrawingArea da;
+	@SuppressWarnings("unused")
 	private HalfEdgeDataStructure dataStructure;
+	@SuppressWarnings("unused")
 	private ResourceBundle bundle;
     
 //  ****************************************************************************
@@ -118,6 +122,7 @@ public class MakeVertexListCommand implements Command, Cloneable {
     	Vertex vLast = edgeList.get(0).getVStart();
 		vertexList.add(vLast);
 		
+		@SuppressWarnings("unused")
 		int cont = 0;
 		int maxLoop = edgeList.size();
 

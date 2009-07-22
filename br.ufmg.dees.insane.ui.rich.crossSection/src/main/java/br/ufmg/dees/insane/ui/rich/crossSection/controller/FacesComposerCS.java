@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.ui.rich.crossSection.controller;
 
 import java.awt.Color;
 import java.awt.Point;
-import java.awt.geom.Area;
-import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
