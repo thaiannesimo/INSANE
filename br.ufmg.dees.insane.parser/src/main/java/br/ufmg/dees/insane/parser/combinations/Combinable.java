@@ -46,6 +46,13 @@ public abstract class Combinable {
 	private Material material;
 	
 	/**
+	 * @return the label of this class.
+	 */
+	public String getLabel(){
+		return "Combinable";
+	}
+	
+	/**
 	 * @return the analysis type list.
 	 */
 	public abstract ArrayList<AnalysisModel> getAnalysisModelList();
@@ -67,7 +74,7 @@ public abstract class Combinable {
 	/**
 	 * @return the constitutive model list.
 	 */
-	public abstract ArrayList<Material> getMaterialList();
+	protected abstract ArrayList<Material> getMaterials();
 	
 	/**
 	 * @return the element list.
@@ -75,13 +82,6 @@ public abstract class Combinable {
 	public ArrayList<ConstitutiveModel> getConstitutiveModelList() {
 		return this.material.getConstitutiveModels();
 	}
-	
-	
-	
-	
-	
-	
-	
 	
 	/**
 	 * @return the analysisModel
@@ -125,4 +125,15 @@ public abstract class Combinable {
 		this.material = material;
 	}
 	
+	/**
+	 * The method creates a instance of a specified class. 
+	 * @param s the label of the "instanciable" class
+	 * @return a "combinable" object.
+	 */
+	public static Combinable getInstance(String s) {
+		if (s.equals("FramedStaticLinearAnalysis")) {
+			return new FramedStaticLinearAnalysis();
+		}
+		return null;
+	}
 }

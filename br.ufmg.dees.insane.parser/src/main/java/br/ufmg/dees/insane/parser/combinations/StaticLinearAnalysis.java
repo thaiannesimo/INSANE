@@ -59,6 +59,13 @@ public class StaticLinearAnalysis extends Combinable {
 		
 	}
 	
+	/**
+	 * @return the label of this class.
+	 */
+	public String getLabel(){
+		return "StaticLinearAnalysis";
+	}
+	
 	/** {@inheritDoc} */
 	public ArrayList<AnalysisModel> getAnalysisModelList() {
 		ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
@@ -75,7 +82,7 @@ public class StaticLinearAnalysis extends Combinable {
 	}
 
 	/** {@inheritDoc} */
-	public ArrayList<Material> getMaterialList() {
+	protected ArrayList<Material> getMaterials() {
 		ArrayList<Material> materialList = new ArrayList<Material>();
 		materialList.add(new LinearElasticIsotropic());
 		materialList.add(new LinearElasticOrthotropic());

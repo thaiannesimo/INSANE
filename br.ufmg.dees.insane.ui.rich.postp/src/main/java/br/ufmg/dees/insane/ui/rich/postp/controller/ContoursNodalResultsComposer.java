@@ -164,7 +164,10 @@ public class ContoursNodalResultsComposer implements Composable {
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
 
-					double value = ((Double) he.getVertex().getValue(key)).doubleValue();
+					double value = 0.0;
+					if(he.getVertex().getValues().containsKey(key)){
+						value = ((Double) he.getVertex().getValue(key)).doubleValue();
+					}
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
 						if (value > this.scaleColorsState.getEspecifiedMax()) {
 							value = this.scaleColorsState.getEspecifiedMax();
@@ -218,7 +221,11 @@ public class ContoursNodalResultsComposer implements Composable {
 			this.resLimits = calc.getRespLimits();
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 				HalfEdge he = loop.getHalfEdgeList().get(j);
-				calc.addVertex(he.getVertex().getCoords(), (Double) he.getVertex().getValue(key));
+				double value = 0.0;
+				if(he.getVertex().getValues().containsKey(key)){
+					value = ((Double) he.getVertex().getValue(key)).doubleValue();
+				}
+				calc.addVertex(he.getVertex().getCoords(), value);
 			}
 			calc.end();
 			LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -286,7 +293,10 @@ public class ContoursNodalResultsComposer implements Composable {
 					double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 					IPoint3d p = new IPoint3d(x, y, z);
 
-					double value = ((Double) v.getValue(key)).doubleValue();
+					double value = 0.0;
+					if(v.getValues().containsKey(key)){
+						value = ((Double) v.getValue(key)).doubleValue();
+					}
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
 						if (value > this.scaleColorsState.getEspecifiedMax()) {
 							value = this.scaleColorsState.getEspecifiedMax();
@@ -367,7 +377,10 @@ public class ContoursNodalResultsComposer implements Composable {
 				double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 				IPoint3d p = new IPoint3d(x, y, z);
 
-				double value = ((Double) v.getValue(key)).doubleValue();
+				double value = 0.0;
+				if(v.getValues().containsKey(key)){
+					value = ((Double) v.getValue(key)).doubleValue();
+				}
 				if (this.scaleColorsState.getEspecifiedMax() != null) {
 					if (value > this.scaleColorsState.getEspecifiedMax()) {
 						value = this.scaleColorsState.getEspecifiedMax();
