@@ -106,7 +106,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectLineCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSECommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSWCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXYCommandJOGL;
@@ -168,7 +167,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private Command				cmdModelView;			//= new GeoModelListCommand(this);
 
 	// View Commands
-	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
+	private Command				cmdPan;					//= new SetMoveMouseCommandJOGL(this);
 	private Command				cmdZoom					= new ZoomCommand(this);
 	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);

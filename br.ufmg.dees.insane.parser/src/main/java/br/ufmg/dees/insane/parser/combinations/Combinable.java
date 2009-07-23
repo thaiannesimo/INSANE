@@ -136,4 +136,14 @@ public abstract class Combinable {
 		}
 		return null;
 	}
+	
+	public static String[] getInstanciables(){
+		String[] s = new String[5];
+		s[0]= "FramedStaticLinearAnalysis";
+		s[1]= "Caralho";
+		s[2]= "Puta que Pariu";
+		s[3]= "Imbecil";
+		s[4]= "Análise da porra";
+		return s;
+	}
 }
