@@ -343,7 +343,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 					}
 				}
 				
-				if (radioEnd.isSelected()){
+				if (radioEnd.isSelected()) {
 					if (vE.getCoords().getX() > vS.getCoords().getX()) {
 						x = vE.getCoords().getX() - deltaX;
 					} else {

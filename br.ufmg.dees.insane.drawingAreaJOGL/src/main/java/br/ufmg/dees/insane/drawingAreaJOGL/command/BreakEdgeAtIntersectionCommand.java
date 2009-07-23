@@ -213,19 +213,19 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		IPoint3d vS2 = e2.getVStart().getCoords();
 		IPoint3d vE2 = e2.getVEnd().getCoords();
 		
-		double r1[] = new double[3];
+		double[] r1 = new double[3];
 		r1[0] = vE1.getX() - vS1.getX();
 		r1[1] = vE1.getY() - vS1.getY();
 		r1[2] = vE1.getZ() - vS1.getZ();
 		IVector vec1 = new IVector(r1);
 		
-		double r2[] = new double[3];
+		double[] r2 = new double[3];
 		r2[0] = vE2.getX() - vS2.getX();
 		r2[1] = vE2.getY() - vS2.getY();
 		r2[2] = vE2.getZ() - vS2.getZ();
 		IVector vec2 = new IVector(r2);
 
-		if (Math.abs(vec1.dot(vec2)) != (vec1.norm()*vec2.norm())) {
+		if (Math.abs(vec1.dot(vec2)) != (vec1.norm() * vec2.norm())) {
 			control = true;
 		}
 		
@@ -268,14 +268,17 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		double t2 = 0.0;
 		double t3 = 0.0;
 		
-		if (r1 != r4)
+		if (r1 != r4) {
 			t1 = (vE2.getX() - vE1.getX()) / (r1 - r4);
+		}
 		
-		if (r2 != r5)
+		if (r2 != r5) {
 			t2 = (vE2.getY() - vE1.getY()) / (r2 - r5);
+		}
 		
-		if (r3 != r6)
+		if (r3 != r6) {
 			t3 = (vE2.getZ() - vE1.getZ()) / (r3 - r6);
+		}
 		
 		System.out.println("t1 = " + t1);
 		System.out.println("t2 = " + t2);

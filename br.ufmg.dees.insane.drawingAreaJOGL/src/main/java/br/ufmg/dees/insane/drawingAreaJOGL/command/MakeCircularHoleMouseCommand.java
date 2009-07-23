@@ -272,6 +272,8 @@ public class MakeCircularHoleMouseCommand implements Command {
 	
 	/**
 	 * Verifies if the face contains only straight edges.
+	 * @param f the face to verify
+	 * @return true if it contains only straight edges
 	 */
 	public boolean hasOnlyStraightEdges(Face f) {
 		boolean control = true;

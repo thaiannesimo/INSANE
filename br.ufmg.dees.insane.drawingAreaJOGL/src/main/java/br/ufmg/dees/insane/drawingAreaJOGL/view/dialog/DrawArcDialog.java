@@ -67,7 +67,7 @@ import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A dialog to draw an arc ---> CENTER - START - END
+ * A dialog to draw an arc ---> CENTER - START - END.
  * @author Vilela, Carlos Henrique Belem
  * @since 03 dez 2008
  */

@@ -86,7 +86,7 @@ public class ListElementsCommand implements Command {
 	}
 	
 	/**
-	 * A method to check if the two edges have one, and only one, common vertex (on the tip of the edges)
+	 * A method to check if the two edges have one, and only one, common vertex (on the tip of the edges).
 	 * @param e1 the first edge
 	 * @param e2 the second edge
 	 * @return the result
@@ -160,6 +160,8 @@ public class ListElementsCommand implements Command {
 			v1 = e1.getVStart();
 			v2 = e2.getVStart();
 			vDelete = e2.getVStart();
+			break;
+		default:
 			break;
 		}
 		

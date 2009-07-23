@@ -1118,7 +1118,6 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Sets the fit boolean variable to 'false'.
-	 * @param fit the fit to set
 	 */
 	public void setNoFit() {
 		this.fit = false;
@@ -1126,7 +1125,6 @@ public class ViewStateJOGL implements Serializable {
 	
 	/**
 	 * Sets the fit boolean variable to 'true'.
-	 * @param fit the fit to set
 	 */
 	public void setFit() {
 		this.fit = true;

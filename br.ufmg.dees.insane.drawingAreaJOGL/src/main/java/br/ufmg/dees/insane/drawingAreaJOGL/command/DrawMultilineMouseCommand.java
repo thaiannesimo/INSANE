@@ -189,6 +189,8 @@ public class DrawMultilineMouseCommand implements Command {
 	
 	/**
 	 * Makes lines connecting the vertices.
+	 * @param v1 the vertex 1
+	 * @param v2 the vertex 2
 	 */
 	private void makeEdges(Vertex v1, Vertex v2) {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {

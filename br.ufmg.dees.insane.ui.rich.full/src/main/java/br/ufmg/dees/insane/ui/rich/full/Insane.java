@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshModuleCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshJOGLModuleCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportFemBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportSettingsCommand;
@@ -101,7 +101,7 @@ public class Insane {
 		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
-		frame.getItemOpenMesh().setCommand(new OpenMeshModuleCommand(frame));
+		frame.getItemOpenMesh().setCommand(new OpenMeshJOGLModuleCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 		frame.getItemOpenJOGLResults().setCommand(new ImportFemBinCommandJOGL(frame));
 		

@@ -78,7 +78,7 @@ public class BreakEdgeRelativeCommand implements Command {
 			} else {
 				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg1"), "Ooops...", 1);
 			}
-		} else if (e){
+		} else if (e) {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg2"), "Ooops...", 1);
 		} else if (!v || !f || controller.getSelectedEdgesList().size() > 1) {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg3"), "Ooops...", 1);

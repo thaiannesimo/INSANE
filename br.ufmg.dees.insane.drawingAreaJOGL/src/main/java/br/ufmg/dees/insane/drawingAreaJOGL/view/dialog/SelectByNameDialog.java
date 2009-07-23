@@ -75,16 +75,16 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	
 	// check boxes
 	private JCheckBox checkVertices;
-	private JCheckBox checkV_CtrlPts;
+	private JCheckBox checkVCtrlPts;
 	private JCheckBox checkEdges;
-	private JCheckBox checkE_Straights;
-	private JCheckBox checkE_Circles;
-	private JCheckBox checkE_Arcs;
-	private JCheckBox checkE_Quads;
-	private JCheckBox checkE_Cubics;
+	private JCheckBox checkEStraights;
+	private JCheckBox checkECircles;
+	private JCheckBox checkEArcs;
+	private JCheckBox checkEQuads;
+	private JCheckBox checkECubics;
 	private JCheckBox checkFaces;
-	private JCheckBox checkF_Completes;
-	private JCheckBox checkF_WithHoles;
+	private JCheckBox checkFCompletes;
+	private JCheckBox checkFWithHoles;
 	
 	// panels
 	private JPanel panelObjects;
@@ -156,16 +156,16 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		buttonDeselect = new JButton();
 		buttonClose = new JButton();
 		checkVertices = new JCheckBox();
-		checkV_CtrlPts = new JCheckBox();
+		checkVCtrlPts = new JCheckBox();
 		checkEdges = new JCheckBox();
-		checkE_Straights = new JCheckBox();
-		checkE_Circles = new JCheckBox();
-		checkE_Arcs = new JCheckBox();
-		checkE_Quads = new JCheckBox();
-		checkE_Cubics = new JCheckBox();
+		checkEStraights = new JCheckBox();
+		checkECircles = new JCheckBox();
+		checkEArcs = new JCheckBox();
+		checkEQuads = new JCheckBox();
+		checkECubics = new JCheckBox();
 		checkFaces = new JCheckBox();
-		checkF_Completes = new JCheckBox();
-		checkF_WithHoles = new JCheckBox();
+		checkFCompletes = new JCheckBox();
+		checkFWithHoles = new JCheckBox();
 		panelObjects = new JPanel();
 		panelSelected = new JPanel();
 		panelShow = new JPanel();
@@ -290,15 +290,15 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkVertices.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkVertices.isSelected()) {
-					checkV_CtrlPts.setSelected(false);
-					checkV_CtrlPts.setEnabled(false);
+					checkVCtrlPts.setSelected(false);
+					checkVCtrlPts.setEnabled(false);
 					while (contains(objects, 1) || contains(selected, 1)) { // repeat while contains vertices
 						hideVertices();
 					}
 					updateLists();
 				} else {
-					checkV_CtrlPts.setSelected(true);
-					checkV_CtrlPts.setEnabled(true);
+					checkVCtrlPts.setSelected(true);
+					checkVCtrlPts.setEnabled(true);
 					while (contains(removed, 1)) { // repeat while contains vertices
 						showVertices();
 					}
@@ -309,13 +309,13 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkVertices.setSelected(true);
 		
 		// check box vertices - control points
-		checkV_CtrlPts.setText(bundle.getString("dlgSBNCheckV_Ctrl"));
-		checkV_CtrlPts.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelShow.add(checkV_CtrlPts);
-		checkV_CtrlPts.setBounds(30, 35, 100, 25);
-		checkV_CtrlPts.addActionListener(new ActionListener() {
+		checkVCtrlPts.setText(bundle.getString("dlgSBNCheckV_Ctrl"));
+		checkVCtrlPts.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkVCtrlPts);
+		checkVCtrlPts.setBounds(30, 35, 100, 25);
+		checkVCtrlPts.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!checkV_CtrlPts.isSelected()) {
+				if (!checkVCtrlPts.isSelected()) {
 					while (contains(objects, 2) || contains(selected, 2)) { // repeat while contains control points
 						hideCtrlPts();
 					}
@@ -328,7 +328,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		checkV_CtrlPts.setSelected(true);
+		checkVCtrlPts.setSelected(true);
 		
 		// check box edges
 		checkEdges.setText(bundle.getString("dlgSBNCheckE"));
@@ -338,31 +338,31 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEdges.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkEdges.isSelected()) {
-					checkE_Straights.setSelected(false);
-					checkE_Straights.setEnabled(false);
-					checkE_Circles.setSelected(false);
-					checkE_Circles.setEnabled(false);
-					checkE_Arcs.setSelected(false);
-					checkE_Arcs.setEnabled(false);
-					checkE_Quads.setSelected(false);
-					checkE_Quads.setEnabled(false);
-					checkE_Cubics.setSelected(false);
-					checkE_Cubics.setEnabled(false);
+					checkEStraights.setSelected(false);
+					checkEStraights.setEnabled(false);
+					checkECircles.setSelected(false);
+					checkECircles.setEnabled(false);
+					checkEArcs.setSelected(false);
+					checkEArcs.setEnabled(false);
+					checkEQuads.setSelected(false);
+					checkEQuads.setEnabled(false);
+					checkECubics.setSelected(false);
+					checkECubics.setEnabled(false);
 					while (contains(objects, 3) || contains(selected, 3)) { // repeat while contains edges
 						hideEdges();
 					}
 					updateLists();
 				} else {
-					checkE_Straights.setSelected(true);
-					checkE_Straights.setEnabled(true);
-					checkE_Circles.setSelected(true);
-					checkE_Circles.setEnabled(true);
-					checkE_Arcs.setSelected(true);
-					checkE_Arcs.setEnabled(true);
-					checkE_Quads.setSelected(true);
-					checkE_Quads.setEnabled(true);
-					checkE_Cubics.setSelected(true);
-					checkE_Cubics.setEnabled(true);
+					checkEStraights.setSelected(true);
+					checkEStraights.setEnabled(true);
+					checkECircles.setSelected(true);
+					checkECircles.setEnabled(true);
+					checkEArcs.setSelected(true);
+					checkEArcs.setEnabled(true);
+					checkEQuads.setSelected(true);
+					checkEQuads.setEnabled(true);
+					checkECubics.setSelected(true);
+					checkECubics.setEnabled(true);
 					while (contains(removed, 3)) { // repeat while contains edges
 						showEdges();						
 					}
@@ -373,13 +373,13 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEdges.setSelected(true);
 		
 		// check box edges - straight lines
-		checkE_Straights.setText(bundle.getString("dlgSBNCheckE_S"));
-		checkE_Straights.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelShow.add(checkE_Straights);
-		checkE_Straights.setBounds(30, 80, 100, 25);
-		checkE_Straights.addActionListener(new ActionListener() {
+		checkEStraights.setText(bundle.getString("dlgSBNCheckE_S"));
+		checkEStraights.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkEStraights);
+		checkEStraights.setBounds(30, 80, 100, 25);
+		checkEStraights.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!checkE_Straights.isSelected()) {
+				if (!checkEStraights.isSelected()) {
 					while (contains(objects, 4) || contains(selected, 4)) { // repeat while contains straight lines
 						hideStraights();						
 					}
@@ -392,16 +392,16 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		checkE_Straights.setSelected(true);
+		checkEStraights.setSelected(true);
 		
 		// check box edges - circles
-		checkE_Circles.setText(bundle.getString("dlgSBNCheckE_C"));
-		checkE_Circles.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelShow.add(checkE_Circles);
-		checkE_Circles.setBounds(30, 100, 100, 25);
-		checkE_Circles.addActionListener(new ActionListener() {
+		checkECircles.setText(bundle.getString("dlgSBNCheckE_C"));
+		checkECircles.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkECircles);
+		checkECircles.setBounds(30, 100, 100, 25);
+		checkECircles.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!checkE_Circles.isSelected()) {
+				if (!checkECircles.isSelected()) {
 					while (contains(objects, 5) || contains(selected, 5)) { // repeat while contains circles
 						hideCircles();
 					}
@@ -414,16 +414,16 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		checkE_Circles.setSelected(true);
+		checkECircles.setSelected(true);
 		
 		// check box edges - arcs
-		checkE_Arcs.setText(bundle.getString("dlgSBNCheckE_A"));
-		checkE_Arcs.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelShow.add(checkE_Arcs);
-		checkE_Arcs.setBounds(30, 120, 100, 25);
-		checkE_Arcs.addActionListener(new ActionListener() {
+		checkEArcs.setText(bundle.getString("dlgSBNCheckE_A"));
+		checkEArcs.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkEArcs);
+		checkEArcs.setBounds(30, 120, 100, 25);
+		checkEArcs.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!checkE_Arcs.isSelected()) {
+				if (!checkEArcs.isSelected()) {
 					while (contains(objects, 6) || contains(selected, 6)) { // repeat while contains arcs
 						hideArcs();
 					}
@@ -436,16 +436,16 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		checkE_Arcs.setSelected(true);
+		checkEArcs.setSelected(true);
 		
 		// check box edges - quadratic curves
-		checkE_Quads.setText(bundle.getString("dlgSBNCheckE_Q"));
-		checkE_Quads.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelShow.add(checkE_Quads);
-		checkE_Quads.setBounds(30, 140, 120, 25);
-		checkE_Quads.addActionListener(new ActionListener() {
+		checkEQuads.setText(bundle.getString("dlgSBNCheckE_Q"));
+		checkEQuads.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkEQuads);
+		checkEQuads.setBounds(30, 140, 120, 25);
+		checkEQuads.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!checkE_Quads.isSelected()) {
+				if (!checkEQuads.isSelected()) {
 					while (contains(objects, 7) || contains(selected, 7)) { // repeat while contains quadratic curves
 						hideQuads();	
 					}
@@ -458,16 +458,16 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		checkE_Quads.setSelected(true);
+		checkEQuads.setSelected(true);
 		
 		// check box edges - cubic curves
-		checkE_Cubics.setText(bundle.getString("dlgSBNCheckE_Cu"));
-		checkE_Cubics.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelShow.add(checkE_Cubics);
-		checkE_Cubics.setBounds(30, 160, 120, 25);
-		checkE_Cubics.addActionListener(new ActionListener() {
+		checkECubics.setText(bundle.getString("dlgSBNCheckE_Cu"));
+		checkECubics.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkECubics);
+		checkECubics.setBounds(30, 160, 120, 25);
+		checkECubics.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!checkE_Cubics.isSelected()) {
+				if (!checkECubics.isSelected()) {
 					while (contains(objects, 8) || contains(selected, 8)) { // repeat while contains cubic curves
 						hideCubics();						
 					}
@@ -480,7 +480,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		checkE_Cubics.setSelected(true);
+		checkECubics.setSelected(true);
 		
 		// check box faces
 		checkFaces.setText("Faces");
@@ -490,19 +490,19 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkFaces.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkFaces.isSelected()) {
-					checkF_Completes.setSelected(false);
-					checkF_Completes.setEnabled(false);
-					checkF_WithHoles.setSelected(false);
-					checkF_WithHoles.setEnabled(false);
+					checkFCompletes.setSelected(false);
+					checkFCompletes.setEnabled(false);
+					checkFWithHoles.setSelected(false);
+					checkFWithHoles.setEnabled(false);
 					while (contains(objects, 9) || contains(selected, 9)) { // repeat while contains faces
 						hideFaces();	
 					}
 					updateLists();
 				} else {
-					checkF_Completes.setSelected(true);
-					checkF_Completes.setEnabled(true);
-					checkF_WithHoles.setSelected(true);
-					checkF_WithHoles.setEnabled(true);
+					checkFCompletes.setSelected(true);
+					checkFCompletes.setEnabled(true);
+					checkFWithHoles.setSelected(true);
+					checkFWithHoles.setEnabled(true);
 					while (contains(removed, 9)) { // repeat while contains faces
 						showFaces();						
 					}
@@ -513,13 +513,13 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkFaces.setSelected(true);
 		
 		// check box faces - completes
-		checkF_Completes.setText(bundle.getString("dlgSBNCheckF_C"));
-		checkF_Completes.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelShow.add(checkF_Completes);
-		checkF_Completes.setBounds(30, 205, 100, 25);
-		checkF_Completes.addActionListener(new ActionListener() {
+		checkFCompletes.setText(bundle.getString("dlgSBNCheckF_C"));
+		checkFCompletes.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkFCompletes);
+		checkFCompletes.setBounds(30, 205, 100, 25);
+		checkFCompletes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!checkF_Completes.isSelected()) {
+				if (!checkFCompletes.isSelected()) {
 					while (contains(objects, 10) || contains(selected, 10)) { // repeat while contains faces without holes
 						hideFCompletes();
 					}
@@ -532,16 +532,16 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		checkF_Completes.setSelected(true);
+		checkFCompletes.setSelected(true);
 		
 		// check box faces - with holes
-		checkF_WithHoles.setText(bundle.getString("dlgSBNCheckF_W"));
-		checkF_WithHoles.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelShow.add(checkF_WithHoles);
-		checkF_WithHoles.setBounds(30, 225, 100, 25);
-		checkF_WithHoles.addActionListener(new ActionListener() {
+		checkFWithHoles.setText(bundle.getString("dlgSBNCheckF_W"));
+		checkFWithHoles.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkFWithHoles);
+		checkFWithHoles.setBounds(30, 225, 100, 25);
+		checkFWithHoles.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!checkF_WithHoles.isSelected()) {
+				if (!checkFWithHoles.isSelected()) {
 					while (contains(objects, 11) || contains(selected, 11)) { // repeat while contains faces with holes
 						hideFWithHoles();
 					}
@@ -554,7 +554,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		checkF_WithHoles.setSelected(true);
+		checkFWithHoles.setSelected(true);
 		
 		// button close
 		buttonClose = new JButton();
@@ -714,24 +714,24 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		}
 		
 		checkVertices.setSelected(true);
-		checkV_CtrlPts.setEnabled(true);
-		checkV_CtrlPts.setSelected(true);
+		checkVCtrlPts.setEnabled(true);
+		checkVCtrlPts.setSelected(true);
 		checkEdges.setSelected(true);
-		checkE_Straights.setSelected(true);
-		checkE_Straights.setEnabled(true);
-		checkE_Circles.setSelected(true);
-		checkE_Circles.setEnabled(true);
-		checkE_Arcs.setSelected(true);
-		checkE_Arcs.setEnabled(true);
-		checkE_Quads.setSelected(true);
-		checkE_Quads.setEnabled(true);
-		checkE_Cubics.setSelected(true);
-		checkE_Cubics.setEnabled(true);
+		checkEStraights.setSelected(true);
+		checkEStraights.setEnabled(true);
+		checkECircles.setSelected(true);
+		checkECircles.setEnabled(true);
+		checkEArcs.setSelected(true);
+		checkEArcs.setEnabled(true);
+		checkEQuads.setSelected(true);
+		checkEQuads.setEnabled(true);
+		checkECubics.setSelected(true);
+		checkECubics.setEnabled(true);
 		checkFaces.setSelected(true);
-		checkF_Completes.setSelected(true);
-		checkF_Completes.setEnabled(true);
-		checkF_WithHoles.setSelected(true);
-		checkF_WithHoles.setEnabled(true);
+		checkFCompletes.setSelected(true);
+		checkFCompletes.setEnabled(true);
+		checkFWithHoles.setSelected(true);
+		checkFWithHoles.setEnabled(true);
 	}
 	
 	/**
@@ -748,6 +748,9 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	 * (9) faces<br>
 	 * (10) complete faces<br>
 	 * (11) faces with holes<br>
+	 * @param list the list of objects
+	 * @param obj the object to verify
+	 * @return true if the list contains the object
 	 */
 	private boolean contains(ArrayList<Object> list, int obj) {
 		boolean contains = false;

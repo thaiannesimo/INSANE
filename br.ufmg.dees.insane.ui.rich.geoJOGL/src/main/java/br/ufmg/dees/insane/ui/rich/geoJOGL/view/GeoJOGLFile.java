@@ -61,7 +61,7 @@ public class GeoJOGLFile implements Serializable {
 		return dataStructure;
 	}
 	/**
-	 * @param model the model to set
+	 * @param dataStructure the data structure to set
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;

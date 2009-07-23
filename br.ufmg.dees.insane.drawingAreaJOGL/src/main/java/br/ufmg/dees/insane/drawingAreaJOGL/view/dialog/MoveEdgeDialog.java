@@ -199,29 +199,35 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 					
 					if (curve instanceof Circle) {
 						
-						if (!vList.contains(dataStructure.getVertex(((Circle) curve).getCenter()))) 
+						if (!vList.contains(dataStructure.getVertex(((Circle) curve).getCenter()))) {
 							vList.add(dataStructure.getVertex(((Circle) curve).getCenter()));
+						}
 						
 					} else if (curve instanceof Arc) {
 						
-						if (!vList.contains(dataStructure.getVertex(((Arc) curve).getCenter())))
+						if (!vList.contains(dataStructure.getVertex(((Arc) curve).getCenter()))) {
 							vList.add(dataStructure.getVertex(((Arc) curve).getCenter()));
+						}
 						
-						if (!vList.contains(dataStructure.getVertex(((Arc) curve).getAuxiliarPoint())))
+						if (!vList.contains(dataStructure.getVertex(((Arc) curve).getAuxiliarPoint()))) {
 							vList.add(dataStructure.getVertex(((Arc) curve).getAuxiliarPoint()));
+						}
 						
 					} else if (curve instanceof QuadraticCurve) {
 						
-						if (!vList.contains(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint())))
+						if (!vList.contains(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()))) {
 							vList.add(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()));
+						}
 						
 					} else if (curve instanceof CubicCurve) {
 						
-						if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1())))
+						if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()))) {
 							vList.add(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()));
+						}
 						
-						if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2())))
+						if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()))) {
 							vList.add(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()));
+						}
 					}
 				}
 				

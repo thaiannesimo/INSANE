@@ -2195,31 +2195,37 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 
 	}
 
+	/** {@inheritDoc} */
 	public void internalFrameClosed(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void internalFrameClosing(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void internalFrameDeiconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void internalFrameIconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void internalFrameOpened(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
