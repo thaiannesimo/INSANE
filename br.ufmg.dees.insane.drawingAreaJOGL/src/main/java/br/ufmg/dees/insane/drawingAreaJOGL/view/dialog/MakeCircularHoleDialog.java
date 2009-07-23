@@ -444,6 +444,9 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 					if (faceOriginal.getId() != null) {
 						EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
 						opMVc.addVertex(center);
+						
+						dataStructure.getVertex(center).setCtrlVertex(true);
+						dataStructure.getVertex(center).setNotMovable(true);
 
 						create();
 						

@@ -172,6 +172,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			
 			v1 = dataStructure.getVertex(point);
 			v1.setCtrlVertex(false);
+			v1.setNotMovable(false);
 			
 			if (this.hasOnlyStraightEdges(faceOriginal)) {
 				if (dataStructure.isVertexOnFace(v1, faceOriginal)) {
@@ -200,6 +201,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 			
 			v2 = dataStructure.getVertex(point);
 			v2.setCtrlVertex(false);
+			v2.setNotMovable(false);
 			
 			if (this.hasOnlyStraightEdges(faceOriginal)) {
 				if (dataStructure.isVertexOnFace(v2, faceOriginal)) {

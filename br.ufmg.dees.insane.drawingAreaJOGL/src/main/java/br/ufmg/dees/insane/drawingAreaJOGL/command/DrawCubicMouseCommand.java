@@ -154,6 +154,7 @@ public class DrawCubicMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			start = dataStructure.getVertex(point);
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
@@ -166,6 +167,7 @@ public class DrawCubicMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
+			dataStructure.getVertex(point).setNotMovable(false);
 			control1 = dataStructure.getVertex(point);
 			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
 			pq.setStartPoint(start.getCoords());
@@ -180,6 +182,7 @@ public class DrawCubicMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
+			dataStructure.getVertex(point).setNotMovable(false);
 			control2 = dataStructure.getVertex(point);
 			PreviewCubicCommand pc = new PreviewCubicCommand(intFrame);
 			pc.setStartPoint(start.getCoords());
@@ -195,6 +198,7 @@ public class DrawCubicMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			end = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);

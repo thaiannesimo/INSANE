@@ -153,6 +153,7 @@ public class DrawArcMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
+			dataStructure.getVertex(point).setNotMovable(true);
 			center = dataStructure.getVertex(point);
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(center.getCoords());
@@ -165,6 +166,7 @@ public class DrawArcMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			start = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			PreviewArcCommand par = new PreviewArcCommand(intFrame);
@@ -181,6 +183,7 @@ public class DrawArcMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			end = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);

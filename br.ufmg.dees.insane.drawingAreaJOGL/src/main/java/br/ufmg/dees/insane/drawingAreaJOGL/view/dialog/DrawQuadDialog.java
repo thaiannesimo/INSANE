@@ -462,6 +462,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vControlCoords);
+						dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
+						dataStructure.getVertex(vControlCoords).setNotMovable(true);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -472,6 +474,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 						if (dataStructure.verifyVertex(vControlCoords)) {
 							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 							opMV.addVertex(vControlCoords);
+							dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
+							dataStructure.getVertex(vControlCoords).setNotMovable(true);
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}

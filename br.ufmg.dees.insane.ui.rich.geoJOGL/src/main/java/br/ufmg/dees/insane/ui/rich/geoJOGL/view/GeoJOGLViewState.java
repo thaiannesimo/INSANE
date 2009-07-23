@@ -35,10 +35,10 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
  * A class representing the state of the model.
- * @author Vilela, Carlos Henrique Belém
+ * @author Vilela, Carlos Henrique Belem
  * @see postp.DesktopPostp
  * @see postp.DrawingArea
- * @since 17 out 2008
+ * @since 17 October 2008
  */
 public class GeoJOGLViewState extends ViewStateJOGL implements Serializable {
 

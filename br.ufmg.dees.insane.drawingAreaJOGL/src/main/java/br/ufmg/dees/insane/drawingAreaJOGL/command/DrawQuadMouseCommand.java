@@ -152,6 +152,7 @@ public class DrawQuadMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			start = dataStructure.getVertex(point);
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
@@ -164,6 +165,7 @@ public class DrawQuadMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
+			dataStructure.getVertex(point).setNotMovable(false);
 			control = dataStructure.getVertex(point);
 			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
 			pq.setStartPoint(start.getCoords());
@@ -178,6 +180,7 @@ public class DrawQuadMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			end = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);

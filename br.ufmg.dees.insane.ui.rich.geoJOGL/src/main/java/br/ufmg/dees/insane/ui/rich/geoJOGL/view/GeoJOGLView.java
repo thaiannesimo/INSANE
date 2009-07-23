@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 
 /**
- * @author Vilela, Carlos Henrique Belém Vilela
- * @since 22 out 2008
+ * @author Vilela, Carlos Henrique Belem
+ * @since 22 October 2008
  */
 public class GeoJOGLView extends IViewJOGL {
 

@@ -162,6 +162,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
+			newP.setNotMovable(false);
 			
 			if (this.hasOnlyStraightEdges(faceOriginal)) {
 				if (dataStructure.isVertexOnFace(newP, faceOriginal)) {
@@ -196,6 +197,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
+			newP.setNotMovable(false);
 			
 			if (this.hasOnlyStraightEdges(faceOriginal)) {
 				if (dataStructure.isVertexOnFace(newP, faceOriginal)) {

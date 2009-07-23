@@ -48,6 +48,7 @@ public class Vertex implements Serializable {
 	private HashMap<String, Object> values;
 	private ArrayList<String> keys;
 	private boolean isCtrlVertex = false;
+	private boolean isNotMovable = false;
 
 	/**
 	 * Default Constructor.
@@ -185,6 +186,21 @@ public class Vertex implements Serializable {
 	 */
 	public void setCtrlVertex(boolean isCtrlVertex) {
 		this.isCtrlVertex = isCtrlVertex;
+	}
+
+	/**
+	 * Return the isNotMovable.
+	 * @return the isNotMovable
+	 */
+	public boolean isNotMovable() {
+		return isNotMovable;
+	}
+
+	/**
+	 * @param isNotMovable the isNotMovable to set
+	 */
+	public void setNotMovable(boolean isNotMovable) {
+		this.isNotMovable = isNotMovable;
 	}
 
 }

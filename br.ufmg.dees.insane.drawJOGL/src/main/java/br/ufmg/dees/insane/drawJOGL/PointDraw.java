@@ -47,7 +47,7 @@ public class PointDraw extends Draw {
 	private Polygon shape;
 	private IPoint3d point;
 	private int size;
-	private int tol = 10;
+	private int tol = 20;
 	private int label;
 	/**
 	 * The constructor of this class.
@@ -110,7 +110,7 @@ public class PointDraw extends Draw {
 		
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		Point auxView2 = new Point(auxView.x + tol, auxView.y + tol);
 		IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2) / 2.0;
 		

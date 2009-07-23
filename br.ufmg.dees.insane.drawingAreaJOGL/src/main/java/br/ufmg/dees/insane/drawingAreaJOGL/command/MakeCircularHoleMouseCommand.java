@@ -172,6 +172,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 			
 			center = dataStructure.getVertex(point);
 			center.setCtrlVertex(true);
+			center.setNotMovable(true);
 			
 			if (this.hasOnlyStraightEdges(faceOriginal)) {
 				if (dataStructure.isVertexOnFace(center, faceOriginal)) {

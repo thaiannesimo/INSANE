@@ -255,9 +255,11 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 				}
 				
 				for (int i = 0; i < vCtrlList.size(); i++) {
-					vCtrlList.get(i).getCoords().setX(vCtrlList.get(i).getCoords().getX() + deltaX);
-					vCtrlList.get(i).getCoords().setY(vCtrlList.get(i).getCoords().getY() + deltaY);
-					vCtrlList.get(i).getCoords().setZ(vCtrlList.get(i).getCoords().getZ() + deltaZ);
+					if (!vCtrlList.get(i).isNotMovable()) {
+						vCtrlList.get(i).getCoords().setX(vCtrlList.get(i).getCoords().getX() + deltaX);
+						vCtrlList.get(i).getCoords().setY(vCtrlList.get(i).getCoords().getY() + deltaY);
+						vCtrlList.get(i).getCoords().setZ(vCtrlList.get(i).getCoords().getZ() + deltaZ);
+					}
 				}
 
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {

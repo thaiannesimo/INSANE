@@ -159,6 +159,7 @@ public class DrawFaceCirMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(true);
+			dataStructure.getVertex(point).setNotMovable(true);
 			center = dataStructure.getVertex(point);
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
 			pc.setCenterPoint(center.getCoords());
@@ -170,6 +171,7 @@ public class DrawFaceCirMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			dataStructure.getVertex(point).getCoords().setZ(center.getCoords().getZ());
 			
 			vertex = dataStructure.getVertex(point);

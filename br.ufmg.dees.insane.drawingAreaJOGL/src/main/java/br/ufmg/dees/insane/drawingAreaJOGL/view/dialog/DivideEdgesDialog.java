@@ -251,11 +251,19 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 						}
 					} else if (curve instanceof Arc) {
 						Arc arc = (Arc) curve;
+						LinkedList<IPoint3d> pts = new LinkedList<IPoint3d>();
+						pts.add(edge.getVStart().getCoords());
 						IPoint3d[] aux = arc.getAuxiliarPoints();
-						int size = aux.length;
+						for (int j = 0; j < aux.length; j++) {
+							pts.add(aux[j]);
+						}
+						pts.add(edge.getVEnd().getCoords());
+						//int size = aux.length;
+						int size = pts.size() - 1;
 						int parts = (int) Math.ceil(size / segments);
 						for (int j = 0; j < segments; j++) {
-							IPoint3d p = aux[parts * j];
+							//IPoint3d p = aux[parts * j];
+							IPoint3d p = pts.get(parts * j);
 							opMV.addVertex(p);
 							vList.add(dataStructure.getVertex(p));
 						}

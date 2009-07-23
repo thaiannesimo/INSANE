@@ -149,6 +149,7 @@ public class DrawMultilineMouseCommand implements Command {
 			getVertex();
 			first = dataStructure.getVertex(point);
 			first.setCtrlVertex(false);
+			first.setNotMovable(false);
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(first.getCoords());
 			da.setMovedCommand(pl);
@@ -160,6 +161,7 @@ public class DrawMultilineMouseCommand implements Command {
 			getVertex();
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
+			newP.setNotMovable(false);
 			makeEdges(first, newP);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(newP.getCoords());
@@ -173,6 +175,7 @@ public class DrawMultilineMouseCommand implements Command {
 			getVertex();
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
+			newP.setNotMovable(false);
 			makeEdges(oldP, newP);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(newP.getCoords());

@@ -430,6 +430,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vCenterID.trim())) {
 							vCenter = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 							dataStructure.getPlanarSubdivision().getVertexList().get(i).setCtrlVertex(true);
+							dataStructure.getPlanarSubdivision().getVertexList().get(i).setNotMovable(true);
 							vCenterCoords = vCenter.getCoords();
 						}
 					}
@@ -495,6 +496,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vCenterCoords);
+						dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
+						dataStructure.getVertex(vCenterCoords).setNotMovable(true);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -505,6 +508,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 						if (dataStructure.verifyVertex(vCenterCoords)) {
 							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 							opMV.addVertex(vCenterCoords);
+							dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
+							dataStructure.getVertex(vCenterCoords).setNotMovable(true);
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}

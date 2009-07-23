@@ -153,6 +153,7 @@ public class DrawRectangleMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			v1 = dataStructure.getVertex(point);
 			PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
 			pr.setInitialPoint(point);
@@ -165,6 +166,7 @@ public class DrawRectangleMouseCommand implements Command {
 			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			v2 = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);

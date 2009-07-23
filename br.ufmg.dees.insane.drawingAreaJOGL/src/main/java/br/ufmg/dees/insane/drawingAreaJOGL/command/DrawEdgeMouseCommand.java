@@ -149,10 +149,9 @@ public class DrawEdgeMouseCommand implements Command {
 
 		if (clicks == 1) {
 			controller.deSelectAll();
-			da.recompose();
-			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			v1 = dataStructure.getVertex(point);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(v1.getCoords());
@@ -161,10 +160,9 @@ public class DrawEdgeMouseCommand implements Command {
 		}
 		
 		if (clicks == 2) {
-			da.recompose();
-			da.display();
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
+			dataStructure.getVertex(point).setNotMovable(false);
 			v2 = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);

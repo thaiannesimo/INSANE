@@ -75,6 +75,8 @@ public class DrawVertexMouseCommand implements Command {
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 			opMVFS.addVertex(vertex);
+			dataStructure.getVertex(vertex).setCtrlVertex(false);
+			dataStructure.getVertex(vertex).setNotMovable(false);
 			
 			//if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
@@ -93,6 +95,8 @@ public class DrawVertexMouseCommand implements Command {
 			
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			opMV.addVertex(vertex);
+			dataStructure.getVertex(vertex).setCtrlVertex(false);
+			dataStructure.getVertex(vertex).setNotMovable(false);
 			
 			//if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {

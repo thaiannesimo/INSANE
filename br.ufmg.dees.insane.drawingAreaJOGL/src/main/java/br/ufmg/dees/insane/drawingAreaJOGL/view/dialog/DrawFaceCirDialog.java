@@ -295,6 +295,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
 						center = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
 						dataStructure.getPlanarSubdivision().getVertexList().get(i).setCtrlVertex(true);
+						dataStructure.getPlanarSubdivision().getVertexList().get(i).setNotMovable(true);
 					}
 				}
 
@@ -402,6 +403,9 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 				if ((center != null) & (ray != 0)) {
 					EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
 					opMVc.addVertex(center);
+					
+					dataStructure.getVertex(center).setCtrlVertex(true);
+					dataStructure.getVertex(center).setNotMovable(true);
 					
 					create();
 					

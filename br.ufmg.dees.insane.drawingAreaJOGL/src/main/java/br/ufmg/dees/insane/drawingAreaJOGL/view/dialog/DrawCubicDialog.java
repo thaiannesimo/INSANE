@@ -491,12 +491,14 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					vControl1ID = fieldVControl1ID.getText().trim();
 					vControl1 = dataStructure.getVertex(vControl1ID);
 					dataStructure.getVertex(vControl1ID).setCtrlVertex(true);
+					dataStructure.getVertex(vControl1ID).setNotMovable(false);
 				}
 				if (existingVControl2RadioButton.isSelected()) {
 					//vControl2 = null;
 					vControl2ID = fieldVControl2ID.getText().trim();
 					vControl2 = dataStructure.getVertex(vControl2ID);
 					dataStructure.getVertex(vControl2ID).setCtrlVertex(true);
+					dataStructure.getVertex(vControl2ID).setNotMovable(false);
 				}
 				if (newVStartRadioButton.isSelected()) {
 					double x = Double.parseDouble(fieldVStartCoordX.getText());
@@ -559,6 +561,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vControl1Coords);
+						dataStructure.getVertex(vControl1Coords).setCtrlVertex(true);
+						dataStructure.getVertex(vControl1Coords).setNotMovable(false);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -585,6 +589,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vControl2Coords);
+						dataStructure.getVertex(vControl2Coords).setCtrlVertex(true);
+						dataStructure.getVertex(vControl2Coords).setNotMovable(false);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
