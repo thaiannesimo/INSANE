@@ -79,10 +79,13 @@ public class SODamageEPT extends SODamage implements Serializable {
 		double e2 =  material.getElement(1, 1);
 
 		double k = 1.0 / (1.0 - (1 - w) * vxy * vyx);
-		
-		double gxy = (e2 *e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * Math.sqrt((1 - w))*v * e1 * e2);
-		
-		//double gxy = (1 - w) *material.getElement(3, 3);
+
+		double gxy = (e2 *e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+		double bth = mat.getMaterialValues(DamageMaterials.BTH);
+		double g = e0/(2*(1.0+v));
+		if(gxy<bth*g){
+			gxy = g*bth;
+		}
 		
 		d.setElement(0, 0, k * e1);
 		d.setElement(0, 1, k * vxy * e1);
@@ -112,17 +115,25 @@ public class SODamageEPT extends SODamage implements Serializable {
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
 		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
 		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
-
-		if(w>0.0){
-			System.out.println("");
-		}
 		
 		double e1 = (1 - w) * material.getElement(0, 0);
 		double e2 =  material.getElement(1, 1);
-		double gxy = (e2 *e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * Math.sqrt((1 - w))*v * e1 * e2);
+		double gxy = (e2 *e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		
-		double d11 = dwdk * e0 * (enn + v * ess) / Math.pow((1 - (1 - w) * v * v), 2);
-		double d31 = dwdk *gxy*ens;
+		double bth = mat.getMaterialValues(DamageMaterials.BTH);
+		double g = e0/(2*(1.0+v));
+		if(gxy<bth*g){
+			gxy = g*bth;
+		}
+		
+		double dkde = 1.0;
+		
+		if(((Boolean)cv.get("IS_LOADING")).booleanValue()){
+			dkde = 0.0;
+		}
+		
+		double d11 = dwdk * dkde * e0 * (enn + v * ess) / Math.pow((1 - (1 - w) * v * v), 2);
+		double d31 = dwdk * dkde * gxy*ens;
 		
 		double[][] aux = new double[3][3];
 		IMatrix deltaD = new IMatrix(aux);

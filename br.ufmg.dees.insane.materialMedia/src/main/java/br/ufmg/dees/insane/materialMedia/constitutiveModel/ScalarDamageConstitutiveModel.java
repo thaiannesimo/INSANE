@@ -62,7 +62,7 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	public static final String LOCAL_STRAINS = "LOCAL_STRAINS";
 	
 	/** The strain eigenvalues matrix. */
-	public static final String EQUIVALENT_STRAIN_MAX = "EQUIVALENT_STRAIN_MAX";
+	public static final String STRAIN_MAX = "STRAIN_MAX";
 	
 	public static final String FUNCTION = "FUNCTION";
 	

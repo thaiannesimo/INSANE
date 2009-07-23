@@ -316,7 +316,13 @@ public final class ComputationalGeometry {
 		for (int i = 0; i < vertices.size(); i++) {
 			z += (vertices.get(i)).getCoords().getZ();
 		}
-		Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
+		double dem = 1.0;
+		if(vertices.size()>0){
+			dem = vertices.size();
+		}
+		
+		
+		Vertex o = new Vertex("o", new IPoint3d(x / dem, y / dem, z / dem));
 		return o;
 	}
 

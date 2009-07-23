@@ -59,7 +59,7 @@ public class TriangulateCommand implements Command {
 	private LinkedList<Face> faces;
 	private boolean check = true;
 
-	private double l = 0.3;
+	private double l = 0.25;
 
 	/**
 	 * Creates new ExitCommand.
