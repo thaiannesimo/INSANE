@@ -33,15 +33,21 @@ import java.io.ObjectInputStream;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionFile;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionFile;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -52,17 +58,19 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
  */
 public class OpenCommand implements Command {
 
-	private InternalInterfaceCrossSection parent;
+	private InternalInterface parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
+	private final ExtensionFileFilter filter2 = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
 	private boolean validFile;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenCommand(InternalInterfaceCrossSection parent) {
+	public OpenCommand(InternalInterface parent) {
 		this.parent = parent;
+		fileChooser.setFileFilter(filter2);
 		fileChooser.setFileFilter(filter);
 	}
 
@@ -106,12 +114,13 @@ public class OpenCommand implements Command {
 				InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
 				intFrame.validate();
 				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
-				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).setCrossSection(model);
-				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).init();
+				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
+				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 				
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -126,11 +135,55 @@ public class OpenCommand implements Command {
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
 				parent.getOwner().addInternalFrame(intFrame);
+				intFrame.toFront();
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				// ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+			}
+
+		} else if (objAux instanceof DiscreteCrossSectionFile) {
+			DiscreteCrossSectionModel model = ((DiscreteCrossSectionFile) objAux).getModel();
+
+			model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".idcs", ""));
+
+			if (ModelList.getModelList().containsKey(model.getLabel())) {
+				ModelList.getModelList().remove(model.getLabel());
+				ModelList.getModelList().put(model.getLabel(), model);
+				InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
+				intFrame.validate();
 				
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
+				intFrame.setModel(model);
+				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).setModel(model);
+				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).init();
+				intFrame.setTitle(model.getLabel());
+				parent.getOwner().addInternalFrame(intFrame);
+				intFrame.toFront();
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				
+				String message = "A model with same name was found and overrided!";
+				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+
+			} else {
+				model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".idcs", ""));
+				ModelList.getModelList().put(model.getLabel(), model);
+				InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
+				intFrame.validate();
+				
+				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
+				intFrame.setModel(model);
+				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).setModel(model);
+				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).init();
+				intFrame.setTitle(model.getLabel());
+				
+				parent.getOwner().addInternalFrame(intFrame);
+				intFrame.toFront();
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+			 //	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 			}
 
 		}
+
 
 	}
 

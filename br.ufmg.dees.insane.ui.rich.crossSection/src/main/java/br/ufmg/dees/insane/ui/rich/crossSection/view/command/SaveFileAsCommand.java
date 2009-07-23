@@ -41,6 +41,9 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionFile;
+import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 /**
  * This class is a implementation of the interface Command. Its unabled to undo or redo. Its
@@ -77,8 +80,6 @@ public class SaveFileAsCommand implements Command {
 			if (((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection() != null) {
 				validFile = false;
 				while (!validFile) {
-					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
-					// this.parent).getView().getViewState().getPath()));
 					fileChooser.setDialogTitle("Save as");
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -120,6 +121,7 @@ public class SaveFileAsCommand implements Command {
 				}
 				
 				((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+				((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
 				save();
 			}
 		} 
@@ -133,9 +135,15 @@ public class SaveFileAsCommand implements Command {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject(((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection());
+				
+				CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection();
+				CrossSectionViewState viewState = ((CrossSectionViewState) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getViewStateJOGL());
+				CrossSectionFile file = new CrossSectionFile(model, viewState);
+				
+				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getName());
+			
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);

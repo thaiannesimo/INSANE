@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.ListIterator;
 
@@ -41,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Marcos Fonseca
  * @since 31/05/2005
  */
-public class CrossSection extends Degeneration {
+public class CrossSection extends Degeneration implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

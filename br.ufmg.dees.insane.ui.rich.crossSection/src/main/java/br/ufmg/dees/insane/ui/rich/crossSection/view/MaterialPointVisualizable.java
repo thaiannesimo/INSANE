@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.awt.Color;
+import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
@@ -34,7 +35,12 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
  * @author Debora Cordeiro
  *
  */
-public class MaterialPointVisualizable implements Visualizable {
+public class MaterialPointVisualizable implements Visualizable, Serializable {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	private Color colorPoint = new Color(0, 0, 0);
 		

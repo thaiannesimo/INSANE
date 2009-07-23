@@ -67,7 +67,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMa
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenDiscreteCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileAsDiscreteCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileDiscreteCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SetLimitsCommand;
@@ -186,7 +186,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command createMaterialCmd = new CreateMaterialCommand(this); 
 	
 	// Command file
-	private final Command openCmd = new OpenDiscreteCommand(this);
+	private final Command openCmd = new OpenCommand(this);
 	private final Command saveFileCmd = new SaveFileDiscreteCommand(this);
 	private final Command saveFileAsCmd = new SaveFileAsDiscreteCommand(this);
 	//private final Command closeCmd = new CloseCommand(this);

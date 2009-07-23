@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.awt.Color;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -36,8 +37,12 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
  * @author Debora Cordeiro
  *
  */
-public class DiscretizationVisualizable implements Visualizable {
+public class DiscretizationVisualizable implements Visualizable, Serializable {
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private Color colorLine = new Color(255, 255, 0);
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
 	

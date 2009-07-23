@@ -55,7 +55,7 @@ public class SaveFileCommand implements Command {
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
 	private boolean validFile;
-	private String path;
+	
 	/**
 	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
@@ -63,7 +63,6 @@ public class SaveFileCommand implements Command {
 	public SaveFileCommand(JInternalFrame parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
-		path = "";
 	}
 
 	/**
@@ -74,7 +73,7 @@ public class SaveFileCommand implements Command {
 	public void execute() {
 		if (this.parent instanceof InternalInterfaceCrossSection) {
 			if (((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection() != null) {
-				if (path.equals("")) {
+				if (((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -106,13 +105,13 @@ public class SaveFileCommand implements Command {
 								validFile = true;
 							}
 							
-							path = fileChooser.getSelectedFile().getPath();
+						
 						} else {
 							return;
 						}
 					}
 					((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-					((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setPath(path);
+					((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
 					save();
 				} else {
 				fileChooser.setSelectedFile(new File(((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getPath()));
