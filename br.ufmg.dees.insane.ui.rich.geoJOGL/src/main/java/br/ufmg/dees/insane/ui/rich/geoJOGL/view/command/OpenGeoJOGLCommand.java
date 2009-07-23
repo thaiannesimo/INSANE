@@ -36,14 +36,14 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
  * This class is an implementation of the interface Command. It's unabled to undo or redo.
  * Its "execute" opens a stored model calling a file chooser to get the file.
  * @author Vilela, Carlos Henrique Belem
- * @since 19 jan 2009
+ * @since 19 January 2009
  * @see gui.command.Command
  */
 public class OpenGeoJOGLCommand implements Command {
 
 	private final InsaneInterface owner;
 	private final JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
+	private final ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEO Files");
 //	private boolean validFile;
 
 	/**

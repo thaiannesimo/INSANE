@@ -131,6 +131,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileAsGeoCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileGeoCommand;
 
 /**
  * @author Vilela, Carlos Henrique Belem & Ferreira, Reginaldo & Pitangueira, Roque
@@ -151,9 +154,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
 	// File Commands
-	private Command				cmdOpen;				//= new OpenGeoJOGLCommand((InsaneInterface) this.getOwner());
-	private Command				cmdSaveFile;			//= new SaveFileCommand(this);
-	private Command				cmdSaveFileAs;			//= new SaveFileAsCommand(this);
+	private Command				cmdOpen					= new OpenGeoCommand(this);
+	private Command				cmdSaveFile				= new SaveFileGeoCommand(this);
+	private Command				cmdSaveFileAs			= new SaveFileAsGeoCommand(this);
 	private Command				cmdClose;				//= new CloseCommand(this);
 	private Command				cmdExit;				//= new ExitCommand(this);
 	private Command				cmdNewModel;			//= new NewGeoModelCommand((InsaneInterface) this.getOwner());
@@ -1462,21 +1465,18 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			btnOpen.removeListeners();
 			btnOpen.setCommand(cmdOpen);
 			btnOpen.addActionListener(this);
-			btnOpen.setEnabled(false);
 			
 			fileToolBar.add(btnSave);
 			setDimensionButtons(btnSave);
 			btnSave.removeListeners();
 			btnSave.setCommand(cmdSaveFile);
 			btnSave.addActionListener(this);
-			btnSave.setEnabled(false);
 
 			fileToolBar.add(btnSaveAs);
 			setDimensionButtons(btnSaveAs);
 			btnSaveAs.removeListeners();
 			btnSaveAs.setCommand(cmdSaveFileAs);
 			btnSaveAs.addActionListener(this);
-			btnSaveAs.setEnabled(false);
 
 			fileToolBar.addSeparator();
 
