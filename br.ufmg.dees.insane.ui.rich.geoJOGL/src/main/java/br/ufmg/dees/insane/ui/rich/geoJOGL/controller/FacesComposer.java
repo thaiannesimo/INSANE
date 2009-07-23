@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -62,7 +63,7 @@ import com.sun.opengl.util.GLUT;
 /**
  * This class composes a face.
  * @author Vilela, Carlos Henrique Belem
- * @since 17 out 2008
+ * @since 17 October 2008
  */
 public class FacesComposer implements Composable {
 
@@ -114,11 +115,11 @@ public class FacesComposer implements Composable {
 					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 					facesList.add(fD);
 					
-//					Vertex v1 = vList.get(0);
-//					Vertex v2 = vList.get(1);
-//					Vertex v3 = vList.get(vList.size() - 1);
-//					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-//					fD.setNormal(normal);
+					Vertex v1 = vList.get(0);
+					Vertex v2 = vList.get(1);
+					Vertex v3 = vList.get(vList.size() - 1);
+					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+					fD.setNormal(normal);
 					
 				} // end of "if Invisible"
 			} // end of "for i"
@@ -475,30 +476,53 @@ public class FacesComposer implements Composable {
 			} else if (shapeCurve instanceof QuadraticCurve) {
 				QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
 				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-				vList.add(vertex1);
-				auxCurve.setNParts(100);
-				int np = auxCurve.getDiscrete().length;
-				for (int b = 0; b < (np - 1); b++) {
-					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-					vList.add(vertex);
-				}
-				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-				vList.add(vertex2);
+				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords())) {
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+					vList.add(vertex2);
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					for (int b = (np - 1); b > 0; b--) {
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+						vList.add(vertex);
+					}
+					vList.add(vertex1);
+					} else {
+						vList.add(vertex1);
+						auxCurve.setNParts(100);
+						int np = auxCurve.getDiscrete().length;
+						for (int b = 0; b < (np - 1); b++) {
+							Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+							vList.add(vertex);
+						}
+						Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+						vList.add(vertex2);
+					}
 				
 			// composes a face with a cubic curve
 			} else if (shapeCurve instanceof CubicCurve) {
 				CubicCurve auxCurve = (CubicCurve) shapeCurve;
 				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
-				vList.add(vertex1);
-				auxCurve.setNParts(100);
-				int np = auxCurve.getDiscrete().length;
-				for (int b = 0; b < (np - 1); b++) {
-					Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
-					vList.add(vertex);
+				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords())) {
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+					vList.add(vertex2);
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					for (int b = (np - 1); b > 0; b--) {
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+						vList.add(vertex);
+					}
+					vList.add(vertex1);
+				} else {
+					vList.add(vertex1);
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					for (int b = 0; b < (np - 1); b++) {
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+						vList.add(vertex);
+					}
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+					vList.add(vertex2);
 				}
-				Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
-				vList.add(vertex2);
-				
 			} // end of "if / else if"
 		
 		} // end of "for iii"
