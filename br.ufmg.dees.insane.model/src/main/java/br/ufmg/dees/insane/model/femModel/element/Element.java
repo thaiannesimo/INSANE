@@ -802,7 +802,10 @@ public abstract class Element implements java.io.Serializable {
 			Shape ms = this.getMembraneShapeFunction();
 			Shape bs = this.getBendingShapeFunction();
 			IMatrix cl = ((PlaneShell) analysisModel).getLocalCoords(analysisModel.getRotationMatrix(null, c), c);
-			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
+			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), 
+					ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
+					bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), 
+					bs.getShapeFunction(a, cl), c);
 		} else {
 			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
 		}

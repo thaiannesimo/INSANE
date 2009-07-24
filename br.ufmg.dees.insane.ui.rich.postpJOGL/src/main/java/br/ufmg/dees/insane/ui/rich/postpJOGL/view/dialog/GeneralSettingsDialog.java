@@ -314,16 +314,18 @@ public final class GeneralSettingsDialog extends JDialog {
 		verticesPane.add(verticesCoordsOffCheckBox);
 		// set the sequences mark
 		/*
-		 * marksTypeChosen = new String[10]; marksTypeChosen[0] = "VLINE"; marksTypeChosen[1] =
-		 * "HLINE"; marksTypeChosen[2] = "PLUS"; marksTypeChosen[3] = "TIMES"; marksTypeChosen[4] =
-		 * "STAR"; marksTypeChosen[5] = "CIRC"; marksTypeChosen[6] = "SQUARE"; marksTypeChosen[7] =
-		 * "TRIANGLE"; marksTypeChosen[8] = "DIAMOND"; marksTypeChosen[9] = "NONE";
-		 * verticesMarksTypeCombo = new JComboBox(marksTypeChosen); verticesPane.add(new
-		 * JLabel("Marks Type")); verticesMarksTypeCombo.setMaximumSize(new Dimension(75,25));
-		 * verticesMarksTypeCombo.setPreferredSize(new Dimension(75,25));
-		 * verticesMarksTypeCombo.setMinimumSize(new Dimension(75,25));
-		 * verticesMarksTypeCombo.setSize(new Dimension(75,25));
-		 * verticesPane.add(verticesMarksTypeCombo);
+		 * marksTypeChosen = new String[10]; marksTypeChosen[0] = "VLINE";
+		 * marksTypeChosen[1] = "HLINE"; marksTypeChosen[2] = "PLUS";
+		 * marksTypeChosen[3] = "TIMES"; marksTypeChosen[4] = "STAR";
+		 * marksTypeChosen[5] = "CIRC"; marksTypeChosen[6] = "SQUARE";
+		 * marksTypeChosen[7] = "TRIANGLE"; marksTypeChosen[8] = "DIAMOND";
+		 * marksTypeChosen[9] = "NONE"; verticesMarksTypeCombo = new
+		 * JComboBox(marksTypeChosen); verticesPane.add(new
+		 * JLabel("Marks Type")); verticesMarksTypeCombo.setMaximumSize(new
+		 * Dimension(75,25)); verticesMarksTypeCombo.setPreferredSize(new
+		 * Dimension(75,25)); verticesMarksTypeCombo.setMinimumSize(new
+		 * Dimension(75,25)); verticesMarksTypeCombo.setSize(new
+		 * Dimension(75,25)); verticesPane.add(verticesMarksTypeCombo);
 		 */
 		// Sets the vertices size
 		verticesPane.add(new JLabel("Marks Size:"));
@@ -442,11 +444,13 @@ public final class GeneralSettingsDialog extends JDialog {
 		gridPane.add(gridheightField);
 		/*
 		 * gridPane.add(new JLabel("Line Width:")); lineWidthDecimalField = new
-		 * DecimalField(1,10,numberFormat); lineWidthDecimalField.setMaximumSize(new
-		 * Dimension(75,25)); lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
+		 * DecimalField(1,10,numberFormat);
+		 * lineWidthDecimalField.setMaximumSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
 		 * lineWidthDecimalField.setMinimumSize(new Dimension(75,25));
 		 * lineWidthDecimalField.setSize(new Dimension(75,25));
-		 * lineWidthDecimalField.setEditable(true); gridPane.add(lineWidthDecimalField);
+		 * lineWidthDecimalField.setEditable(true);
+		 * gridPane.add(lineWidthDecimalField);
 		 */
 		gridColorField.setEditable(false);
 		gridColorField.setBackground(gridColor);
@@ -663,7 +667,7 @@ public final class GeneralSettingsDialog extends JDialog {
 					// ((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).
 					// interfaceSettingsUpdate();
 
-					((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().display();
+					((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().display();
 				}
 			}
 
@@ -703,7 +707,7 @@ public final class GeneralSettingsDialog extends JDialog {
 			this.desktop.repaint();
 			for (int i = 0; i < this.desktop.getDesktop().getAllFrames().length; i++) {
 				if (this.desktop.getDesktop().getAllFrames()[i] instanceof InternalInterfacePostpJOGL) {
-					((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
+					((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
 				}
 			}
 		} else if (selectedFrame.isSelected()) {
@@ -743,11 +747,13 @@ public final class GeneralSettingsDialog extends JDialog {
 			vs.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue(), this.gridheightField.getValue());
 			vs.setGridColor(this.gridColorField.getBackground());
 			vs.setBgcolor(this.backgroundColorField.getBackground());
-			//((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).interfaceSettingsUpdate
+			// ((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).interfaceSettingsUpdate
 			// ();
-			((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridColor(this.gridColorField.getBackground());
-			//((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
-			((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().repaint();
+			((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridColor(this.gridColorField.getBackground());
+			// ((PostpJOGLView)((InternalInterfacePostpJOGL)
+			// this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridIncs(this.gridwidthField.getValue(),
+			// this.gridheightField.getValue());
+			((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().repaint();
 
 			this.state.getEdgeVisualizable().setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
 			this.state.getEdgeVisualizable().setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
@@ -783,7 +789,7 @@ public final class GeneralSettingsDialog extends JDialog {
 			this.state.setBgcolor(this.backgroundColorField.getBackground());
 
 			this.desktop.repaint();
-			((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
+			((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
 		}
 
 	}

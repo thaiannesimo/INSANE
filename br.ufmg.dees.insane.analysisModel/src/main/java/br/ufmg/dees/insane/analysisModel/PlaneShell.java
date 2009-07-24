@@ -240,6 +240,16 @@ public abstract class PlaneShell extends AnalysisModel {
 
 	
 	
+	/**
+	 * @param dm dm
+	 * @param dm2 dm2
+	 * @param nm nm
+	 * @param db db
+	 * @param db2 db2
+	 * @param nb nb
+	 * @param c c
+	 * @return the internal variables operator.
+	 */
 	public IMatrix getInternalVariablesOperator(IMatrix dm, IMatrix dm2, IVector nm, IMatrix db, IMatrix db2, IVector nb, IMatrix c) {
 		IMatrix cl = this.getLocalCoords(this.getRotationMatrix(dm, c), c);
 		IMatrix bm = this.getPlaneAnalysisModel().getInternalVariablesOperator(dm, dm2, nm, cl);

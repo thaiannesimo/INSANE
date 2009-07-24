@@ -317,10 +317,10 @@ public final class ComputationalGeometry {
 			z += (vertices.get(i)).getCoords().getZ();
 		}
 		double dem = 1.0;
-		if(vertices.size()>0){
+		if (vertices.size() > 0) {
 			dem = vertices.size();
 		}
-		
+
 		Vertex o = new Vertex("o", new IPoint3d(x / dem, y / dem, z / dem));
 		return o;
 	}

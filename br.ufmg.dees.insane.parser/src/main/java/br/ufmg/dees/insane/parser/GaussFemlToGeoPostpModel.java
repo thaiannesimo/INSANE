@@ -130,11 +130,11 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 						}
 					}
 					
-					if(dg.getRepresentation().getConstitutiveVariables().containsKey(SODamage.SDAMAGE)){
-						gaussPointModel.putValue("D", (Double)dg.getRepresentation().getConstitutiveVariables().get(SODamage.SDAMAGE));
-						gaussPointModel.putValue("W",(1.0 - (Double)dg.getRepresentation().getConstitutiveVariables().get(SODamage.SDAMAGE)));
-						gaussPointModel.putValue("dD", (Double)dg.getRepresentation().getConstitutiveVariables().get(SODamage.TDAMAGE));
-						gaussPointModel.putValue("dW",(1.0 - (Double)dg.getRepresentation().getConstitutiveVariables().get(SODamage.TDAMAGE)));
+					if (dg.getRepresentation().getConstitutiveVariables().containsKey(SODamage.SDAMAGE)) {
+						gaussPointModel.putValue("D", (Double) dg.getRepresentation().getConstitutiveVariables().get(SODamage.SDAMAGE));
+						gaussPointModel.putValue("W", (1.0 - (Double) dg.getRepresentation().getConstitutiveVariables().get(SODamage.SDAMAGE)));
+						gaussPointModel.putValue("dD", (Double) dg.getRepresentation().getConstitutiveVariables().get(SODamage.TDAMAGE));
+						gaussPointModel.putValue("dW", (1.0 - (Double) dg.getRepresentation().getConstitutiveVariables().get(SODamage.TDAMAGE)));
 					}
 					
 					if (!this.checkPointModel(gaussPointModel, gaussPoints)) {

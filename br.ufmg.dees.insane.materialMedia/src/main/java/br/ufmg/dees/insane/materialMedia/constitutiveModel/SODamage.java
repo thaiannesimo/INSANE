@@ -57,9 +57,9 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		IMatrix dSL = this.getConstitutiveMatrix(am, mat, cv);
 		IMatrix delta = this.getTangentMatrix(am, mat, cv);
-		
+
 		dSL.add(delta);
-		
+
 		// the strains transformation matrix
 		IMatrix te = (IMatrix) cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX);
 
@@ -74,7 +74,7 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 		temp.transpose();
 		temp.add(tet);
 		temp.scale(0.5);
-		
+
 		return temp;
 	}
 
@@ -83,7 +83,7 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		// Local secant matrix
 		IMatrix dSL = this.getConstitutiveMatrix(am, mat, cv);
-		
+
 		// the strains transformation matrix
 		IMatrix te = (IMatrix) cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX);
 
@@ -105,65 +105,75 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		//if (!((Boolean) previous.get(ScalarDamageConstitutiveModel.IS_DAMAGE)).booleanValue()) {
-			IVector eigenvalues = am.getPrincipalValues(e);
-			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
-			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, eigenvalues);
-			
-			IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
-			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-			
-			this.getEquivalentStrain().setVariables(cv);
-			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
-			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
-			
-			//Computing the crack limit
-//			double et = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
-			//Getting the maximum positive eigenvalue
-			double evCur = eigenvalues.getElement(0);
-			for(int i = 0;i< eigenvalues.getSize();i++){
-				double aux = eigenvalues.getElement(i);
-				if(evCur<aux && aux >0.0){
-					evCur = aux;
-				}
-			}
-//			//Checking if starts cracking
-//			if (Math.abs(et) - Math.abs(evCur) < ScalarDamageConstitutiveModel.ZERO && evCur>0.0) {
-//				cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(true));
-//				previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-//			}
-//
-//		} else {
-//			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, previous.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
-//			
-//			IVector eigenvalues = am.getPrincipalValues(e);
-//			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
-//			
-//			IVector localStrain;
-//			if (Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO) {
-//				localStrain = am.getPrincipalValues(e);
-//			} else {			
-//				localStrain = ((IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e);
-//			}
-//			
-//			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, localStrain);
-//			
-//			this.getEquivalentStrain().setVariables(cv);
-//			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
-//			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
-//			
-//		}
-		
-		 eigenvalues = (IVector)cv.get(SODamage.STRAIN_EIGENVALUES);
-		//Getting the maximum positive eigenvalue
-		 evCur = eigenvalues.getElement(0);
-		for(int i = 0;i< eigenvalues.getSize();i++){
+		// if (!((Boolean)
+		// previous.get(ScalarDamageConstitutiveModel.IS_DAMAGE)).booleanValue())
+		// {
+		IVector eigenvalues = am.getPrincipalValues(e);
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
+		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, eigenvalues);
+
+		IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
+
+		this.getEquivalentStrain().setVariables(cv);
+		double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
+		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
+
+		// Computing the crack limit
+		// double et = ((DamageMaterials)
+		// mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials)
+		// mat).getMaterialValues(DamageMaterials.E0);
+		// Getting the maximum positive eigenvalue
+		double evCur = eigenvalues.getElement(0);
+		for (int i = 0; i < eigenvalues.getSize(); i++) {
 			double aux = eigenvalues.getElement(i);
-			if(evCur<aux && aux >0.0){
+			if (evCur < aux && aux > 0.0) {
 				evCur = aux;
 			}
 		}
-		
+		// //Checking if starts cracking
+		// if (Math.abs(et) - Math.abs(evCur) <
+		// ScalarDamageConstitutiveModel.ZERO && evCur>0.0) {
+		// cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(true));
+		// previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX,
+		// transMatrix);
+		// }
+		//
+		// } else {
+		// cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX,
+		// previous.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
+		//			
+		// IVector eigenvalues = am.getPrincipalValues(e);
+		// cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,
+		// eigenvalues);
+		//			
+		// IVector localStrain;
+		// if (Math.abs(am.getPrincipalDirection(e)) <
+		// SmearedCrackingConstitutiveModel.ZERO) {
+		// localStrain = am.getPrincipalValues(e);
+		// } else {
+		// localStrain = ((IMatrix)
+		// cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e);
+		// }
+		//			
+		// cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, localStrain);
+		//			
+		// this.getEquivalentStrain().setVariables(cv);
+		// double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
+		// cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
+		//			
+		// }
+
+		eigenvalues = (IVector) cv.get(SODamage.STRAIN_EIGENVALUES);
+		// Getting the maximum positive eigenvalue
+		evCur = eigenvalues.getElement(0);
+		for (int i = 0; i < eigenvalues.getSize(); i++) {
+			double aux = eigenvalues.getElement(i);
+			if (evCur < aux && aux > 0.0) {
+				evCur = aux;
+			}
+		}
+
 		double preMaxEQVS = (Double) previous.get(ScalarDamageConstitutiveModel.STRAIN_MAX);
 		double curEQVS = evCur;
 		if (preMaxEQVS <= curEQVS) {
@@ -187,11 +197,11 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw1(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		IVector curValues = (IVector)cv.get(SODamage.STRAIN_EIGENVALUES);
-		IVector prevValues = (IVector)previous.get(SODamage.STRAIN_EIGENVALUES);
-		
+		IVector curValues = (IVector) cv.get(SODamage.STRAIN_EIGENVALUES);
+		IVector prevValues = (IVector) previous.get(SODamage.STRAIN_EIGENVALUES);
+
 		double evCur = 0.0;
-		for(int i = 0;i< curValues.getSize();i++){
+		for (int i = 0; i < curValues.getSize(); i++) {
 			double aux = curValues.getElement(i);
 			if (aux > 0.0) {
 				if (evCur < aux) {
@@ -199,9 +209,9 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 				}
 			}
 		}
-		
+
 		double evPrev = 0.0;
-		for(int i = 0;i< prevValues.getSize();i++){
+		for (int i = 0; i < prevValues.getSize(); i++) {
 			double aux = prevValues.getElement(i);
 			if (aux > 0.0) {
 				if (evPrev < aux) {
@@ -209,53 +219,50 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 				}
 			}
 		}
-		
+
 		double curEQVStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
 		double auxSecant = 0.0;
 		double auxTan = 0.0;
-		auxSecant = ((DamageMaterials)mat).getDamageS(curEQVStrain);
-		auxTan = ((DamageMaterials)mat).getDamageT(curEQVStrain);
-		
+		auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
+		auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
+
 		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
 		double maxStrain = (Double) previous.get(ScalarDamageConstitutiveModel.STRAIN_MAX);
-		
-		
+
 		double k0 = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
 		double k = 0.0;
-		if(evCur > k0){
+		if (evCur > k0) {
 			k = maxStrain;
-		}else{
+		} else {
 			k = k0;
 		}
-		
+
 		double f = evCur - k;
-		//double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.FUNCTION));
+		// double fp = f - ((Double)
+		// previous.get(ScalarDamageConstitutiveModel.FUNCTION));
 		double kp = ((Double) cv.get(ScalarDamageConstitutiveModel.STRAIN_MAX)) - ((Double) previous.get(ScalarDamageConstitutiveModel.STRAIN_MAX));
-	
+
 		cv.put("IS_LOADING", new Boolean(true));
-		//Elastic behavior
-		if(f<=0.0){
+		if (f <= 0.0) {
+			// Elastic behavior
 			auxSecant = 0.0;
 			auxTan = 0.0;
-		}
-		// Loading with damage	
-		else if(f>0.0 && kp>0.0){
-			auxSecant = ((DamageMaterials)mat).getDamageS(curEQVStrain);
-			auxTan = ((DamageMaterials)mat).getDamageT(curEQVStrain);
-		}
-		// Unloading
-		else if(f<0.0 && kp<=0.0){
-			//cv.put("IS_LOADING", new Boolean(false));
+		} else if (f > 0.0 && kp > 0.0) {
+			// Loading with damage	
+			auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
+			auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
+		} else if (f < 0.0 && kp <= 0.0) {
+			// Unloading
+			// cv.put("IS_LOADING", new Boolean(false));
 			auxSecant = prevSDAMAGE;
 			auxTan = prevSDAMAGE;
-		} 
-		// Reloading
-		else if(f>0.0 && kp<=0.0){
+		} else if (f > 0.0 && kp <= 0.0) {
+			// Reloading
 			cv.put("IS_LOADING", new Boolean(true));
 			auxSecant = prevSDAMAGE;
-			auxTan = ((DamageMaterials)mat).getDamageT(curEQVStrain);
+			auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
 		}
-		
+
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, auxSecant);
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, auxTan);
 	}
@@ -269,11 +276,11 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		IVector curValues = (IVector)cv.get(SODamage.STRAIN_EIGENVALUES);
-		IVector prevValues = (IVector)previous.get(SODamage.STRAIN_EIGENVALUES);
-		
+		IVector curValues = (IVector) cv.get(SODamage.STRAIN_EIGENVALUES);
+		IVector prevValues = (IVector) previous.get(SODamage.STRAIN_EIGENVALUES);
+
 		double evCur = 0.0;
-		for(int i = 0;i< curValues.getSize();i++){
+		for (int i = 0; i < curValues.getSize(); i++) {
 			double aux = curValues.getElement(i);
 			if (aux > 0.0) {
 				if (evCur < aux) {
@@ -281,9 +288,9 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 				}
 			}
 		}
-		
+
 		double evPrev = 0.0;
-		for(int i = 0;i< prevValues.getSize();i++){
+		for (int i = 0; i < prevValues.getSize(); i++) {
 			double aux = prevValues.getElement(i);
 			if (aux > 0.0) {
 				if (evPrev < aux) {
@@ -291,15 +298,15 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 				}
 			}
 		}
-		
+
 		double curEQVStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
 		double auxSecant = 0.0;
 		double auxTan = 0.0;
-		auxSecant = ((DamageMaterials)mat).getDamageS(curEQVStrain);
-		auxTan = ((DamageMaterials)mat).getDamageT(curEQVStrain);
-		
+		auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
+		auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
+
 		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
-		
+
 		cv.put("IS_LOADING", new Boolean(true));
 		if (evCur < evPrev) {
 			// unloading
@@ -314,11 +321,11 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 				auxTan = 0.0;
 			}
 		}
-		
+
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, auxSecant);
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, auxTan);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
@@ -330,14 +337,14 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 	public int getNumberOfVariables() {
 		return 6;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		int nIV = am.getNumberOfInternalVariables();
 
 		cv.put("IS_LOADING", new Boolean(true));
-		
+
 		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
 		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IVector(nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
@@ -347,9 +354,9 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 
 		IMatrix e1 = new IMatrix(3, 3);
 		e1.setZero();
-		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterials)mat).getDamageS(0.0));
-		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials)mat).getDamageT(0.0));
-		
+		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterials) mat).getDamageS(0.0));
+		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials) mat).getDamageT(0.0));
+
 		previous.put(ScalarDamageConstitutiveModel.FUNCTION, new Double(0.0));
 
 		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
@@ -360,9 +367,9 @@ public abstract class SODamage extends ScalarDamageConstitutiveModel implements 
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
-		
+
 		cv.put(ScalarDamageConstitutiveModel.FUNCTION, new Double(0.0));
-		
+
 	}
 
 	/** {@inheritDoc} */

@@ -165,7 +165,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
 
 					double value = 0.0;
-					if(he.getVertex().getValues().containsKey(key)){
+					if (he.getVertex().getValues().containsKey(key)) {
 						value = ((Double) he.getVertex().getValue(key)).doubleValue();
 					}
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
@@ -222,7 +222,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 				HalfEdge he = loop.getHalfEdgeList().get(j);
 				double value = 0.0;
-				if(he.getVertex().getValues().containsKey(key)){
+				if (he.getVertex().getValues().containsKey(key)) {
 					value = ((Double) he.getVertex().getValue(key)).doubleValue();
 				}
 				calc.addVertex(he.getVertex().getCoords(), value);
@@ -294,7 +294,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					IPoint3d p = new IPoint3d(x, y, z);
 
 					double value = 0.0;
-					if(v.getValues().containsKey(key)){
+					if (v.getValues().containsKey(key)) {
 						value = ((Double) v.getValue(key)).doubleValue();
 					}
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
@@ -378,7 +378,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				IPoint3d p = new IPoint3d(x, y, z);
 
 				double value = 0.0;
-				if(v.getValues().containsKey(key)){
+				if (v.getValues().containsKey(key)) {
 					value = ((Double) v.getValue(key)).doubleValue();
 				}
 				if (this.scaleColorsState.getEspecifiedMax() != null) {

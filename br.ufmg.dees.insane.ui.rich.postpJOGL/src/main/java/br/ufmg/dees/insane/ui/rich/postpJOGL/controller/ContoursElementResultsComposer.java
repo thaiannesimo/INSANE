@@ -405,11 +405,6 @@ public class ContoursElementResultsComposer implements Composable {
 	 */
 	private void drawContours(GL gl) {
 
-		IPoint3d bp = this.view.getViewStateJOGL().getBasePoint();
-		double x = bp.getX();
-		double y = bp.getY();
-		double z = bp.getZ();
-
 		// IMatrix m = geoTransform.getMatrix();
 		for (int k = 0; k < this.contours.size(); k++) {
 			LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -430,7 +425,7 @@ public class ContoursElementResultsComposer implements Composable {
 				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 				for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 					IPoint3d p = contour.getContoursVertices().get(i);
-					gl.glVertex3d(p.getX() - x, p.getY() - y, p.getZ() - z);
+					gl.glVertex3d(p.getX(), p.getY(), p.getZ());
 				}
 				gl.glEnd();
 				gl.glFlush();
@@ -448,12 +443,6 @@ public class ContoursElementResultsComposer implements Composable {
 	 * @param gl jogl Graphic library.
 	 */
 	private void drawDiscontinuousContours(GL gl) {
-
-		IPoint3d bp = this.view.getViewStateJOGL().getBasePoint();
-		double x = bp.getX();
-		double y = bp.getY();
-		double z = bp.getZ();
-
 		for (int k = 0; k < this.contours.size(); k++) {
 			LinkedList<Contour> contoursList = new LinkedList<Contour>();
 			contoursList = this.contours.get(k);
@@ -473,7 +462,7 @@ public class ContoursElementResultsComposer implements Composable {
 				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 				for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 					IPoint3d p = contour.getContoursVertices().get(i);
-					gl.glVertex3d(p.getX() - x, p.getY() - y, p.getZ() - z);
+					gl.glVertex3d(p.getX(), p.getY(), p.getZ());
 				}
 				gl.glEnd();
 				gl.glFlush();

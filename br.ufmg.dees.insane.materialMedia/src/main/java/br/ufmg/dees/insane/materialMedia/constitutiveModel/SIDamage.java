@@ -77,7 +77,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		// Local secant matrix
 		IMatrix dSL = am.getDualInternalVariablesOperator(mat.getPs());
-		dSL.scale((1.0-(Double)cv.get(ScalarDamageConstitutiveModel.SDAMAGE)));
+		dSL.scale((1.0 - (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE)));
 		return dSL;
 	}
 
@@ -109,22 +109,22 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	 */
 	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
-		
+
 		double prevEQVStrain = (Double) previous.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
 		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
 		double prevTDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.TDAMAGE);
-		
-		double auxSecant = ((DamageMaterials)mat).getDamageS(curEQVStrain);
-		double auxTan = ((DamageMaterials)mat).getDamageT(curEQVStrain);
-		
-		if(Math.abs(Math.abs(curEQVStrain)-Math.abs(prevEQVStrain)) < ScalarDamageConstitutiveModel.ZERO){
+
+		double auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
+		double auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
+
+		if (Math.abs(Math.abs(curEQVStrain) - Math.abs(prevEQVStrain)) < ScalarDamageConstitutiveModel.ZERO) {
 			auxSecant = prevSDAMAGE;
 			auxTan = prevTDAMAGE;
 		} else {
-			auxSecant = ((DamageMaterials)mat).getDamageS(curEQVStrain);
-			auxTan = ((DamageMaterials)mat).getDamageT(curEQVStrain);
+			auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
+			auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
 		}
-		
+
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, auxSecant);
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, auxTan);
 	}
@@ -140,7 +140,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	public int getNumberOfVariables() {
 		return 4;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
@@ -151,8 +151,8 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 
 		IMatrix e1 = new IMatrix(3, 3);
 		e1.setZero();
-		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterials)mat).getDamageS(0.0));
-		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials)mat).getDamageT(0.0));
+		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterials) mat).getDamageS(0.0));
+		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials) mat).getDamageT(0.0));
 
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));

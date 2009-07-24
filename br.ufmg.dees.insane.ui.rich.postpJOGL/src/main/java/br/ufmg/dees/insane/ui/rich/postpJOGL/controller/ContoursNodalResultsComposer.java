@@ -162,7 +162,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
 
 					double value = 0.0;
-					if(he.getVertex().getValues().containsKey(key)){
+					if (he.getVertex().getValues().containsKey(key)) {
 						value = ((Double) he.getVertex().getValue(key)).doubleValue();
 					}
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
@@ -218,7 +218,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 				HalfEdge he = loop.getHalfEdgeList().get(j);
 				double value = 0.0;
-				if(he.getVertex().getValues().containsKey(key)){
+				if (he.getVertex().getValues().containsKey(key)) {
 					value = ((Double) he.getVertex().getValue(key)).doubleValue();
 				}
 				calc.addVertex(he.getVertex().getCoords(), value);
@@ -290,7 +290,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					IPoint3d p = new IPoint3d(x, y, z);
 
 					double value = 0.0;
-					if(v.getValues().containsKey(key)){
+					if (v.getValues().containsKey(key)) {
 						value = ((Double) v.getValue(key)).doubleValue();
 					}
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
@@ -374,7 +374,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				IPoint3d p = new IPoint3d(x, y, z);
 
 				double value = 0.0;
-				if(v.getValues().containsKey(key)){
+				if (v.getValues().containsKey(key)) {
 					value = ((Double) v.getValue(key)).doubleValue();
 				}
 				if (this.scaleColorsState.getEspecifiedMax() != null) {
@@ -402,11 +402,6 @@ public class ContoursNodalResultsComposer implements Composable {
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 
-		IPoint3d bp = this.view.getViewStateJOGL().getBasePoint();
-		double x = bp.getX();
-		double y = bp.getY();
-		double z = bp.getZ();
-
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.postpViewState.isInAction()) {
 			for (int k = 0; k < this.contours.size(); k++) {
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -427,14 +422,14 @@ public class ContoursNodalResultsComposer implements Composable {
 					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 						IPoint3d p = contour.getContoursVertices().get(i);
-						gl.glVertex3d(p.getX() - x, p.getY() - y, p.getZ() - z);
+						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
 					}
 					gl.glEnd();
 					gl.glFlush();
 					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 					inc -= 0.01;
 				}
-				
+
 			}
 		}
 
@@ -458,7 +453,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 						IPoint3d p = contour.getContoursVertices().get(i);
-						gl.glVertex3d(p.getX() - x, p.getY() - y, p.getZ() - z);
+						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
 					}
 					gl.glEnd();
 					gl.glFlush();
@@ -736,7 +731,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub

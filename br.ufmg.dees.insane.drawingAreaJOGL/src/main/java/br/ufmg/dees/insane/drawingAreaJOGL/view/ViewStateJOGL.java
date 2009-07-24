@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing the state of the view.
@@ -79,16 +78,12 @@ public class ViewStateJOGL implements Serializable {
 	private boolean zLocked = true;
 	private double z = 0.0;
 	
-	private IPoint3d basePoint = new IPoint3d(0.0, 0.0, 0.0);
 	private boolean isTranslating;
-	private boolean isRotating;
-	private double movX;
-	private double movY;
-	private double movZ;
-	private double rotX;
-	private double rotY;
+	private double movX = 0.0;
+	private double movY = 0.0;
+	private double movZ = 0.0;
 	
-	private Vertex auxBary;
+	private Vertex basePoint;
 	
 	private boolean fit = false;
 
@@ -847,54 +842,6 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the boolean.
-	 * @return the isRotating the boolean.
-	 */
-	public boolean isRotating() {
-		return isRotating;
-	}
-
-	/**
-	 * Set the boolean to isRotating.
-	 * @param isRotating the isRotating to set
-	 */
-	public void setRotating(boolean isRotating) {
-		this.isRotating = isRotating;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the rotX the double.
-	 */
-	public double getRotX() {
-		return rotX;
-	}
-
-	/**
-	 * Set the double to rotX.
-	 * @param rotX the rotX to set
-	 */
-	public void setRotX(double rotX) {
-		this.rotX = rotX;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the rotY the double.
-	 */
-	public double getRotY() {
-		return rotY;
-	}
-
-	/**
-	 * Set the double to rotY.
-	 * @param rotY the rotY to set
-	 */
-	public void setRotY(double rotY) {
-		this.rotY = rotY;
-	}
-
-	/**
-	 * Return the boolean.
 	 * @return the isInAction the boolean.
 	 */
 	public boolean isInAction() {
@@ -955,22 +902,6 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setAngleStep(double angleStep) {
 		this.angleStep = angleStep;
-	}
-
-	/**
-	 * Return the IPoint3d.
-	 * @return the basePoint the IPoint3d.
-	 */
-	public IPoint3d getBasePoint() {
-		return basePoint;
-	}
-
-	/**
-	 * Set the IPoint3d to basePoint.
-	 * @param basePoint the basePoint to set
-	 */
-	public void setBasePoint(IPoint3d basePoint) {
-		this.basePoint = basePoint;
 	}
 
 	/**
@@ -1050,15 +981,15 @@ public class ViewStateJOGL implements Serializable {
 	/**
 	 * @return the auxBary
 	 */
-	public Vertex getAuxBary() {
-		return auxBary;
+	public Vertex getBasePoint() {
+		return basePoint;
 	}
 
 	/**
-	 * @param auxBary the auxBary to set
+	 * @param basePoint the central point to set
 	 */
-	public void setAuxBary(Vertex auxBary) {
-		this.auxBary = auxBary;
+	public void setBasePoint(Vertex basePoint) {
+		this.basePoint = basePoint;
 	}
 
 	/**

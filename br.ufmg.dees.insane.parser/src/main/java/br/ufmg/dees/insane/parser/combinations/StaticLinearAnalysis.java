@@ -45,27 +45,28 @@ import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotropic;
 
 /**
- * A class to combine the numerical core classes resulting in a static linear analysis. 
+ * A class to combine the numerical core classes resulting in a static linear
+ * analysis.
  * @author Samuel Penna & Roque Pitangueira
  * @since 14/07/2009
- *
+ * 
  */
 public class StaticLinearAnalysis extends Combinable {
-	
+
 	/**
 	 * Constructor default.
 	 */
 	public StaticLinearAnalysis() {
-		
+
 	}
-	
+
 	/**
 	 * @return the label of this class.
 	 */
-	public String getLabel(){
+	public String getLabel() {
 		return "StaticLinearAnalysis";
 	}
-	
+
 	/** {@inheritDoc} */
 	public ArrayList<AnalysisModel> getAnalysisModelList() {
 		ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();

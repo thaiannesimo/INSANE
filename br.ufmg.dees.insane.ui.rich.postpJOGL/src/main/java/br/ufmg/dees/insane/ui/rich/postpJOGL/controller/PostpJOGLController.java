@@ -79,7 +79,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
 	private VerticesComposer verticesComposer;
-	//private VerticesStateComposer verticesStateComposer;
+	// private VerticesStateComposer verticesStateComposer;
 	private DegenerationComposer degenerationComposer;
 	// private ModalAnalysisComposer modalAnalysisComposer;
 	// private ElementValuesComposer elementValuesComposer;
@@ -143,29 +143,34 @@ public class PostpJOGLController extends ControllerJOGL {
 		verticesComposer = new VerticesComposer(this.view, this.vertices);
 		this.addComposer(verticesComposer);
 
-		// modalAnalysisComposer = new ModalAnalysisComposer(this.view, this.modelFemMesh);
+		// modalAnalysisComposer = new ModalAnalysisComposer(this.view,
+		// this.modelFemMesh);
 		// modalAnalysisComposer.reset();
 		// this.addComposer(modalAnalysisComposer);
 
 		degenerationComposer = new DegenerationComposer(this.view, this.gaussVertex);
 		this.addComposer(degenerationComposer);
 
-		// nodalLoadsComposer = new NodalLoadsComposer(this.view, this.vertices);
+		// nodalLoadsComposer = new NodalLoadsComposer(this.view,
+		// this.vertices);
 		// this.addComposer(nodalLoadsComposer);
 
-		// elementValuesComposer = new ElementValuesComposer(this.view, this.modelFemMesh);
+		// elementValuesComposer = new ElementValuesComposer(this.view,
+		// this.modelFemMesh);
 		// this.addComposer(elementValuesComposer);
 
 		edgesStateComposer = new EdgesStateComposer(this.view, this.edges);
 		this.addComposer(edgesStateComposer);
 
-		// verticesStateComposer = new VerticesStateComposer(this.view, this.vertices);
+		// verticesStateComposer = new VerticesStateComposer(this.view,
+		// this.vertices);
 		// this.addComposer(verticesStateComposer);
 
 		facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
 		this.addComposer(facesStateComposer);
 
-		// meshTriangleComposer = new MeshTriangleComposer(this.view, this.modelFemMesh,
+		// meshTriangleComposer = new MeshTriangleComposer(this.view,
+		// this.modelFemMesh,
 		// this.modelDegenerationMesh);
 		// meshTriangleComposer.getVisualizable().setIsOn(false);
 		// this.addComposer(meshTriangleComposer);
@@ -237,7 +242,7 @@ public class PostpJOGLController extends ControllerJOGL {
 		// sets the appropriate scale
 		double limX = 1.05 * Math.abs(maxX - minX);
 		double limY = 1.05 * Math.abs(maxY - minY);
-		double limZ = 50*limX;
+		double limZ = 50 * limX;
 		double oX = 0.0;
 		double oY = 0.0;
 		double oZ = 0.0;
@@ -285,7 +290,6 @@ public class PostpJOGLController extends ControllerJOGL {
 		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
 		return limits;
 	}
-
 
 	/** {@inheritDoc} */
 	@Override

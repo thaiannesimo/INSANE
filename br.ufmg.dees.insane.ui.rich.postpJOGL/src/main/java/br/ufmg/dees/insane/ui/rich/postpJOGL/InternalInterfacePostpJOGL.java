@@ -80,6 +80,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXYCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanYZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationXCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationYCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
@@ -129,9 +132,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ScaleColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SelectClearCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationXCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationYCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetRotationZCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetSelectCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SetStepCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ShowAllCommand;
@@ -265,9 +265,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private final Command setPerspectiveSECmd = new SetPerspectiveSECommandJOGL();
 	private final Command setPerspectiveSWCmd = new SetPerspectiveSWCommandJOGL();
 	private final Command setPerspectiveCmd = new SetPerspectiveCommandJOGL();
-	private final Command setRotationXCmd = new SetRotationXCommand();
-	private final Command setRotationYCmd = new SetRotationYCommand();
-	private final Command setRotationZCmd = new SetRotationZCommand();
+	private final Command setRotationXCmd = new SetRotationXCommandJOGL();
+	private final Command setRotationYCmd = new SetRotationYCommandJOGL();
+	private final Command setRotationZCmd = new SetRotationZCommandJOGL();
 
 	private final Command forwardStepCmd = new StepForwardCommand();
 	private final Command backwardStepCmd = new StepBackwardCommand();
@@ -524,7 +524,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setAuxBary(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
 		((PostpJOGLView) this.view).getControllerJOGL().fit();
 		((PostpJOGLView) this.view).getControllerJOGL().compose();
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().display();
@@ -1617,9 +1617,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((SetPerspectiveSECommandJOGL) this.setPerspectiveSECmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((SetPerspectiveSWCommandJOGL) this.setPerspectiveSWCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((SetPerspectiveCommandJOGL) this.setPerspectiveCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((SetRotationXCommand) this.setRotationXCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((SetRotationYCommand) this.setRotationYCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((SetRotationZCommand) this.setRotationZCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetRotationXCommandJOGL) this.setRotationXCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetRotationYCommandJOGL) this.setRotationYCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((SetRotationZCommandJOGL) this.setRotationZCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 
 		((StepForwardCommand) this.forwardStepCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((StepBackwardCommand) this.backwardStepCmd).setParent((InternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());

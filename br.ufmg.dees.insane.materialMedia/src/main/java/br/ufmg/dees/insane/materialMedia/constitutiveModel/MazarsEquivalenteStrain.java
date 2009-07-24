@@ -36,11 +36,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since 13/07/2009
  * 
  */
-public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serializable{
+public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private IVector eigenvalues;
-	
+
 	/**
 	 * The constructor.
 	 */

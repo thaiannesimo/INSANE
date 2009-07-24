@@ -34,55 +34,56 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 
 /**
- * A class to represents a general combination between the classes of the fem model, analysis model, materials and constitutive models.
+ * A class to represents a general combination between the classes of the fem
+ * model, analysis model, materials and constitutive models.
  * @author Samuel Penna & Roque Pitangueira
  * @since 14/07/2009
- *
+ * 
  */
 public abstract class Combinable {
-	
+
 	private AnalysisModel analysisModel;
 	private Element element;
 	private Material material;
-	
+
 	/**
 	 * @return the label of this class.
 	 */
-	public String getLabel(){
+	public String getLabel() {
 		return "Combinable";
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
 	public abstract ArrayList<AnalysisModel> getAnalysisModelList();
-	
+
 	/**
 	 * @return the element list.
 	 */
 	public ArrayList<Element> getElementList() {
 		return Element.getCombinables(this.analysisModel);
 	}
-	
+
 	/**
 	 * @return the shape list.
 	 */
 	public ArrayList<Shape> getShapeList() {
 		return Shape.getCombinables(this.element);
 	}
-	
+
 	/**
 	 * @return the constitutive model list.
 	 */
 	protected abstract ArrayList<Material> getMaterials();
-	
+
 	/**
 	 * @return the element list.
 	 */
 	public ArrayList<ConstitutiveModel> getConstitutiveModelList() {
 		return this.material.getConstitutiveModels();
 	}
-	
+
 	/**
 	 * @return the analysisModel
 	 */
@@ -124,9 +125,9 @@ public abstract class Combinable {
 	public void setMaterial(Material material) {
 		this.material = material;
 	}
-	
+
 	/**
-	 * The method creates a instance of a specified class. 
+	 * The method creates a instance of a specified class.
 	 * @param s the label of the "instanciable" class
 	 * @return a "combinable" object.
 	 */
@@ -136,14 +137,17 @@ public abstract class Combinable {
 		}
 		return null;
 	}
-	
-	public static String[] getInstanciables(){
+
+	/**
+	 * @return an instance.
+	 */
+	public static String[] getInstanciables() {
 		String[] s = new String[5];
-		s[0]= "FramedStaticLinearAnalysis";
-		s[1]= "Caralho";
-		s[2]= "Puta que Pariu";
-		s[3]= "Imbecil";
-		s[4]= "Análise da porra";
+		s[0] = "FramedStaticLinearAnalysis";
+		s[1] = "Caralho";
+		s[2] = "Puta que Pariu";
+		s[3] = "Imbecil";
+		s[4] = "Análise da porra";
 		return s;
 	}
 }

@@ -40,27 +40,28 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 
 /**
- * A class to combine the numerical core classes resulting in a framed static linear analysis. 
+ * A class to combine the numerical core classes resulting in a framed static
+ * linear analysis.
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 22/07/2009
- *
+ * 
  */
 public class FramedStaticLinearAnalysis extends StaticLinearAnalysis {
-	
+
 	/**
 	 * Constructor default.
 	 */
 	public FramedStaticLinearAnalysis() {
-		
+
 	}
-	
+
 	/**
 	 * @return the label of this class.
 	 */
-	public String getLabel(){
+	public String getLabel() {
 		return "FramedStaticLinearAnalysis";
 	}
-	
+
 	/** {@inheritDoc} */
 	public ArrayList<AnalysisModel> getAnalysisModelList() {
 		ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
@@ -79,23 +80,22 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis {
 		materialList.add(new LinearElasticIsotropic());
 		return materialList;
 	}
-	
+
 	/** {@inheritDoc} */
 	public String[] getMaterialList() {
 		ArrayList<Material> materialList = this.getMaterials();
 		String[] m = new String[materialList.size()];
-		for(int i=0;i<m.length;i++){
+		for (int i = 0; i < m.length; i++) {
 			m[i] = materialList.get(i).getLabel();
 		}
 		return m;
 	}
-	
+
 	/** {@inheritDoc} */
 	public HashMap<String, Double> getMaterialValues(String s) {
 		ArrayList<Material> materialList = this.getMaterials();
 		materialList.get(0).getMaterialValues();
 		return materialList.get(0).getMaterialValues();
 	}
-	
 
 }

@@ -32,7 +32,7 @@
 	<module>br.ufmg.dees.insane.ui.rich.learn</module>
 	<module>br.ufmg.dees.insane.ui.rich.prep</module>
 	<module>br.ufmg.dees.insane.ui.rich.mesh</module>
-	<module>br.ufmg.dees.insane.ui.rich.meshJOGL</module>
+	<!--<module>br.ufmg.dees.insane.ui.rich.meshJOGL</module>-->
 	<module>br.ufmg.dees.insane.ui.rich.geo</module>
 	<module>br.ufmg.dees.insane.ui.rich.geoJOGL</module>
 	<module>br.ufmg.dees.insane.ui.rich.postp</module>
