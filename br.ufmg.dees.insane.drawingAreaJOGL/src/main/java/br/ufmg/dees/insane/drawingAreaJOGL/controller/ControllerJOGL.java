@@ -35,7 +35,6 @@ import java.util.List;
 
 import javax.media.opengl.GLAutoDrawable;
 
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -276,7 +275,7 @@ public abstract class ControllerJOGL {
 	 * Gets the view of the controller.
 	 * @return The view of the controller
 	 */
-	public IView getView() {
+	public IViewJOGL getView() {
 		return view;
 	}
 

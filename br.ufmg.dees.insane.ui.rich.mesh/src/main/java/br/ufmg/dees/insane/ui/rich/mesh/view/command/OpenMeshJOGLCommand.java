@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.prep.view.ModelStateSaveFile;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
@@ -50,16 +50,15 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  * get the file.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 13/11/2006
- * @version 18/05/2007
+ * @version 19/05/2007
  */
-public class OpenMeshCommand implements Command {
+public class OpenMeshJOGLCommand implements Command {
 
-	private final InternalInterfaceMesh	intFrame;
-	private InsaneInterface				frame;
+	private final InsaneInterface		frame;
 	private final JFileChooser			fileChooser	= new JFileChooser();
 	private final ExtensionFileFilter	filter		= new ExtensionFileFilter("msh", "INSANE-PREP Files");
 	private boolean						validFile;
-	private ResourceBundle				bundle;
+	private final ResourceBundle		bundle;
 
 	// *****************************************************************************
 
@@ -67,19 +66,15 @@ public class OpenMeshCommand implements Command {
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenMeshCommand(InternalInterfaceMesh parent) {
-		this.intFrame = parent;
+	public OpenMeshJOGLCommand(InsaneInterface parent) {
+		this.frame = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 	}
 
 	// *****************************************************************************
 
-	/**
-	 * Calls the file chooser and opens a stored model.
-	 * @see gui.command.AAAcommand#execute()
-	 */
+	/** Calls the file chooser and opens a stored model. */
 	public void execute() {
-		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		fileChooser.setFileFilter(filter);
 		validFile = false;
 		while (!validFile) {
@@ -91,24 +86,21 @@ public class OpenMeshCommand implements Command {
 				if (file.exists() && file.isFile() && file.canRead()) {
 					validFile = true;
 				} else {
-					// {"cmdOpen_msg2", "O arquivo"}, {"cmdOpen_msg5", "n�o
-					// existe."},
-					JOptionPane.showMessageDialog(frame, bundle.getString("cmdOpen_msg2") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " + bundle.getString("cmdOpen_msg5"), bundle
-							.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(frame, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
 				}
 			} else {
-				return;
+				return;	
 			}
-		}
 
+		}
+		
 		Object objAux = new Object();
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 			objAux = stream.readObject();
 		} catch (Exception exc) {
 			Toolkit.getDefaultToolkit().beep();
-			// {"cmdOpen_msg4", "O arquivo n�o pode ser aberto."},
-			JOptionPane.showMessageDialog(frame, bundle.getString("cmdOpen_msg4"), bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 
 		if (objAux instanceof ModelStateSaveFile) {
@@ -126,7 +118,7 @@ public class OpenMeshCommand implements Command {
 			}
 			if (!modelIsOpen) {
 				modelToOpen.setName(fileChooser.getSelectedFile().getName().replaceAll(".msh", ""));
-				InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
+				InternalInterfaceMeshJOGL newIntFrame = new InternalInterfaceMeshJOGL();
 				newIntFrame.getView().setViewState(stateSaved);
 				newIntFrame.getView().getDrawingArea().setBackground(stateSaved.getBgcolor());
 				newIntFrame.getView().getDrawingArea().setGridColor(stateSaved.getGridColor());
@@ -140,29 +132,28 @@ public class OpenMeshCommand implements Command {
 				
 				frame.setMeshName(modelToOpen.getName().replaceAll(".msh", ""));
 				frame.setPath(modelToOpen.getFileParent());
-
+				
 				modelToOpen.addObserver(newIntFrame);
 				modelToOpen.setIsModified(false);
 				modelToOpen.setHasFile(true);
 				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
-				
+
 				ModelList.getMeshModelList().add(modelToOpen);
 				frame.nothingToUndo();
 				frame.nothingToRedo();
-				intFrame.getView().getViewState().setLimits(intFrame.getView().getViewState().getInitialLimits());
-				intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getInitialLimits());
-				intFrame.getView().getDrawingArea().repaint();
-
+				newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getInitialLimits());
+				newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getInitialLimits());
+				newIntFrame.getView().getDrawingArea().repaint();
 				frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + modelToOpen.getPath());
 			} else {
-				String message = bundle.getString("cmdOpen_msg2") + "  [  " + modelToOpen.getName() + "  ]  " + bundle.getString("cmdOpen_msg3");
+				String message = "The file  [  " + modelToOpen.getName() + "  ]  already is open.";
 				frame.getStatusBar().addText(message);
-				JOptionPane.showMessageDialog(frame, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(frame, message, "Information Message", JOptionPane.INFORMATION_MESSAGE);
 			}
 		}
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Impossible to undo - not implemented.
@@ -176,6 +167,6 @@ public class OpenMeshCommand implements Command {
 	public void redo() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 } // end of this class
 

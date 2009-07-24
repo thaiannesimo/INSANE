@@ -49,8 +49,9 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLView;
 
 /**
  * This is a dialog to define the solution type..
@@ -232,7 +233,7 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     			solution.setAssembler(femAssembler);
     			LearnModel learnModel = new LearnModel(femModel);
 				InternalInterfaceLearn learnIntFrame = new InternalInterfaceLearn(learnModel, solution);
-				learnIntFrame.setTitle(((MeshPrepController) intFrame.getView().getController()).getMeshModel().getName());
+				learnIntFrame.setTitle(((MeshJOGLPrepController) ((MeshJOGLView) intFrame.getView()).getControllerJOGL()).getMeshModel().getName());
 				intFrame.getOwner().addInternalFrame(learnIntFrame);
 			}
     		this.setVisible(false);

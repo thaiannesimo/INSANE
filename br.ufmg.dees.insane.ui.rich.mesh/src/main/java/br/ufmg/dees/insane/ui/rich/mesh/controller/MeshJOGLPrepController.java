@@ -36,15 +36,15 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.AxisDrawGlobal;
 import br.ufmg.dees.insane.draw.AxisDrawLocal;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.MarkDraw;
+import br.ufmg.dees.insane.drawJOGL.PointDraw;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -59,21 +59,28 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLView;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The geometric controller for the model.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since february 2007
- * @version 01/11/2007
+ * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 24 July 2009
  */
 
-public class MeshPrepController extends Controller {
+public class MeshJOGLPrepController extends ControllerJOGL {
 
-	private MeshPrepModel		meshModel;
+	private MeshPrepModel				meshModel;
+	private BoundaryComposer			boundaryComposer;
+	private ElementAreaLoadsComposer	elementAreaLoadsComposer;
+	private ElementLineLoadsComposer	elementLineLoadsComposer;
+	private ElementPointLoadsComposer	elementPointLoadsComposer;
+	private ElementsComposer			elementsComposer;
+	private NodalLoadsComposer			nodalLoadsComposer;
+	private NodesComposer				nodesComposer;
+	private	RestraintsComposer			restraintsComposer;
 
 // ****************************************************************************
 
@@ -82,7 +89,7 @@ public class MeshPrepController extends Controller {
 	 * @param vs a IView
 	 * @see XYPlotInterface
 	 */
-	public MeshPrepController(IView vs) {
+	public MeshJOGLPrepController(IViewJOGL vs) {
 		this.setView(vs);
 		this.setSelections(new ArrayList<Object>());
 		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
@@ -97,44 +104,44 @@ public class MeshPrepController extends Controller {
 		if (meshModel.hasAttributes()) {
 			meshModel.getTempCurveList().clear();
 
-			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
+			elementsComposer = new ElementsComposer(this.getView(), meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(elementsComposer);
+			//this.addComposer(elementsComposer);
 
-			NodesComposer nodesComposer = new NodesComposer(this.getView(), meshModel);
+			nodesComposer = new NodesComposer(this.getView(), meshModel);
 			nodesComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodesComposer);
 
-			RestraintsComposer restraintsComposer = new RestraintsComposer(this.getView(), meshModel);
+			restraintsComposer = new RestraintsComposer(this.getView(), meshModel);
 			restraintsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(restraintsComposer);
+			//this.addComposer(restraintsComposer);
 
-			NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.getView(), meshModel);
+			nodalLoadsComposer = new NodalLoadsComposer(this.getView(), meshModel);
 			nodalLoadsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(nodalLoadsComposer);
+			//this.addComposer(nodalLoadsComposer);
 
-			ElementPointLoadsComposer elPointLoadsComposer = new ElementPointLoadsComposer(this.getView(), meshModel);
-			elPointLoadsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(elPointLoadsComposer);
+			elementPointLoadsComposer = new ElementPointLoadsComposer(this.getView(), meshModel);
+			elementPointLoadsComposer.getVisualizable().setIsOn(true);
+			//this.addComposer(elementPointLoadsComposer);
 			
-			ElementLineLoadsComposer elLineLoadsComposer = new ElementLineLoadsComposer(this.getView(), meshModel);
-			elLineLoadsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(elLineLoadsComposer);
+			elementLineLoadsComposer = new ElementLineLoadsComposer(this.getView(), meshModel);
+			elementLineLoadsComposer.getVisualizable().setIsOn(true);
+			//this.addComposer(elementLineLoadsComposer);
 			
-			ElementAreaLoadsComposer elAreaLoadsComposer = new ElementAreaLoadsComposer(this.getView(), meshModel);
-			elAreaLoadsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(elAreaLoadsComposer);
+			elementAreaLoadsComposer = new ElementAreaLoadsComposer(this.getView(), meshModel);
+			elementAreaLoadsComposer.getVisualizable().setIsOn(true);
+			//this.addComposer(elementAreaLoadsComposer);
 			
 		} else {
-			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
+			elementsComposer = new ElementsComposer(this.getView(), meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(elementsComposer);
+			//this.addComposer(elementsComposer);
 
-			BoundaryComposer boundaryComposer = new BoundaryComposer(this.getView(), meshModel);
+			boundaryComposer = new BoundaryComposer(this.getView(), meshModel);
 			boundaryComposer.getVisualizable().setIsOn(true);
-			this.addComposer(boundaryComposer);
+			//this.addComposer(boundaryComposer);
 
-			NodesComposer nodesComposer = new NodesComposer(this.getView(), meshModel);
+			nodesComposer = new NodesComposer(this.getView(), meshModel);
 			nodesComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodesComposer);
 		}
@@ -221,7 +228,7 @@ public class MeshPrepController extends Controller {
 		while (it.hasNext()) {
 			composable = it.next();
 			if (composable.getVisualizable().isOn()) {
-				composable.draw(g);
+				//composable.draw(g);
 			}
 		}
 
@@ -233,7 +240,7 @@ public class MeshPrepController extends Controller {
 		((AxisDrawGlobal) drawObj).setLabel1("X");
 		((AxisDrawGlobal) drawObj).setLabel2("Y");
 		((AxisDrawGlobal) drawObj).setLabel3("Z");
-		drawObj.setLocation(new Point(25, ((MeshView) this.getView()).getDrawingArea().getHeight() - 25));
+		drawObj.setLocation(new Point(25, ((MeshJOGLView) this.getView()).getDrawingArea().getHeight() - 25));
 		drawObj.draw(g);
 
 		// ----------------------------------------------------------------------
@@ -420,9 +427,9 @@ public class MeshPrepController extends Controller {
 		ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
 
 		if (!this.getPointsDraw().isEmpty()) {
-			ListIterator<Draw> itrPt = this.getPointsDraw().listIterator();
+			ListIterator<PointDraw> itrPt = this.getPointsDraw().listIterator();
 			while (itrPt.hasNext()) {
-				MarkDraw pd = (MarkDraw) itrPt.next();
+				PointDraw pd = (PointDraw) itrPt.next();
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
@@ -482,11 +489,9 @@ public class MeshPrepController extends Controller {
 
 	/** {@inheritDoc} */
 	public boolean isSelected() {
-		Draw draw;
-
-		ListIterator<Draw> itPts = this.getPointsDraw().listIterator();
+		ListIterator<PointDraw> itPts = this.getPointsDraw().listIterator();
 		while (itPts.hasNext()) {
-			draw = itPts.next();
+			PointDraw draw = itPts.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -494,7 +499,7 @@ public class MeshPrepController extends Controller {
 
 		ListIterator<Draw> itFcs = this.getFacesDraw().listIterator();
 		while (itFcs.hasNext()) {
-			draw = itFcs.next();
+			Draw draw = itFcs.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -502,7 +507,7 @@ public class MeshPrepController extends Controller {
 
 		ListIterator<Draw> itr = this.getBoundaryDraw().listIterator();
 		while (itr.hasNext()) {
-			draw = itr.next();
+			Draw draw = itr.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -519,12 +524,10 @@ public class MeshPrepController extends Controller {
 	 * @return drawObj.getRepresents()
 	 */
 	public Object getRepresents(Point pView) {
-		Draw drawObj;
-
 		// Points
-		ListIterator<Draw> pts = this.getPointsDraw().listIterator();
+		ListIterator<PointDraw> pts = this.getPointsDraw().listIterator();
 		while (pts.hasNext()) {
-			drawObj = pts.next();
+			PointDraw drawObj = pts.next();
 			if (drawObj.contains(pView)) {
 				drawObj.setSelected(true);
 				return drawObj.getRepresents();
@@ -534,7 +537,7 @@ public class MeshPrepController extends Controller {
 		// Faces
 		ListIterator<Draw> fcs = this.getFacesDraw().listIterator();
 		while (fcs.hasNext()) {
-			drawObj = fcs.next();
+			Draw drawObj = fcs.next();
 			if (drawObj.contains(pView)) {
 				drawObj.setSelected(true);
 				return drawObj.getRepresents();
@@ -558,7 +561,7 @@ public class MeshPrepController extends Controller {
 	 * Return the pointsDrawList.
 	 * @return composer.getPointsDrawList()
 	 */
-	public ArrayList<Draw> getPointsDraw() {
+	public ArrayList<PointDraw> getPointsDraw() {
 		NodesComposer composer = (NodesComposer) this.getComposer(NodesComposer.NODES_COMPOSER);
 		return composer.getPointsDrawList();
 	}
@@ -626,17 +629,17 @@ public class MeshPrepController extends Controller {
 		if (this.getPointsDraw().size() >= 2) {
 			Point leftUp = new Point();
 			Point rightDown = new Point();
-			MarkDraw po;
+			PointDraw po;
 
-			ListIterator<Draw> pts = this.getPointsDraw().listIterator();
-			po = (MarkDraw) pts.next();
+			ListIterator<PointDraw> pts = this.getPointsDraw().listIterator();
+			po = (PointDraw) pts.next();
 			leftUp.x = po.getLocation().x;
 			leftUp.y = po.getLocation().y;
 			rightDown.x = po.getLocation().x;
 			rightDown.y = po.getLocation().y;
 
 			while (pts.hasNext()) {
-				po = (MarkDraw) pts.next();
+				po = (PointDraw) pts.next();
 
 				if (po.getLocation().x < leftUp.x) {
 					leftUp.x = po.getLocation().x;
@@ -680,7 +683,7 @@ public class MeshPrepController extends Controller {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	protected Rectangle2D.Double findMinMax() {
+	public Rectangle2D.Double findMinMax() {
 		LinkedList<Vertex> vertexList = meshModel.getDataStructure().getPlanarSubdivision().getVertexList();
 		IPoint3d pI = vertexList.get(0).getCoords();
 
