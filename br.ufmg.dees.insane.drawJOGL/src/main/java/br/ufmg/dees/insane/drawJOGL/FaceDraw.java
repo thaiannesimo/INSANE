@@ -70,7 +70,7 @@ public class FaceDraw extends Draw {
 		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 		gl.glEnable(GL.GL_COLOR_MATERIAL);
-		//float[] lpos0 = {1.0f,0.0f,0.0f,0.0f};
+		//float[] lpos0 = {0.0f,0.0f,-100.0f,0.5f};
 		//gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lpos0, 0);
         
 		float[] colors = new float[3];

@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -662,7 +663,7 @@ public final class GeneralSettingsDialog extends JDialog {
 					// ((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).
 					// interfaceSettingsUpdate();
 
-					((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
+					((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().display();
 				}
 			}
 
@@ -702,7 +703,7 @@ public final class GeneralSettingsDialog extends JDialog {
 			this.desktop.repaint();
 			for (int i = 0; i < this.desktop.getDesktop().getAllFrames().length; i++) {
 				if (this.desktop.getDesktop().getAllFrames()[i] instanceof InternalInterfacePostpJOGL) {
-					((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().repaint();
+					((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
 				}
 			}
 		} else if (selectedFrame.isSelected()) {
@@ -744,9 +745,9 @@ public final class GeneralSettingsDialog extends JDialog {
 			vs.setBgcolor(this.backgroundColorField.getBackground());
 			//((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).interfaceSettingsUpdate
 			// ();
-			((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().setGridColor(this.gridColorField.getBackground());
-			((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
-			((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+			((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridColor(this.gridColorField.getBackground());
+			//((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
+			((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().repaint();
 
 			this.state.getEdgeVisualizable().setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
 			this.state.getEdgeVisualizable().setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
@@ -782,7 +783,7 @@ public final class GeneralSettingsDialog extends JDialog {
 			this.state.setBgcolor(this.backgroundColorField.getBackground());
 
 			this.desktop.repaint();
-			((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+			((PostpJOGLView)((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
 		}
 
 	}

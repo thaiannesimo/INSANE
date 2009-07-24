@@ -321,7 +321,6 @@ public final class ComputationalGeometry {
 			dem = vertices.size();
 		}
 		
-		
 		Vertex o = new Vertex("o", new IPoint3d(x / dem, y / dem, z / dem));
 		return o;
 	}
