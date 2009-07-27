@@ -88,7 +88,7 @@ public class ViewStateJOGL implements Serializable {
 	private boolean fit = false;
 
 	// the model file path
-	private transient String path = new String();
+	private String path = new String("");
 	private String name = new String("untitled.isn");
 
 	// The number view precision

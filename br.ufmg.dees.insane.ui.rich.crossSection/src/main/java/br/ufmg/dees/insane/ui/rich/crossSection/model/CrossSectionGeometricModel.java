@@ -292,6 +292,51 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	return control;
 	}	
 	
+	/**
+	 * This method verifies if the edges composing this model have at least one vertex in common.
+	 * @return boolean
+	 */
+	public boolean isModelValid2() {
+	
+	int control = 0;
+	
+	int size = dataStructure.getFacesList().size();
+	if (size > 1) {
+		for (int i = 0; i < size; i++) {
+			Face a = dataStructure.getFacesList().get(i);
+			
+			for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
+				if (i != j) {
+					
+					Face b = dataStructure.getFacesList().get(j);
+					
+					for (int k = 0; k < dataStructure.getVerticesFace(a).size(); k++) {
+						for (int k2 = 0; k2 < dataStructure.getVerticesFace(b).size(); k2++) {
+							if (dataStructure.getVerticesFace(a).get(k).equals(dataStructure.getVerticesFace(b).get(k2))) {
+								control++ ;
+								k = dataStructure.getVerticesFace(a).size();
+								k2 = k;
+							}
+						}
+						
+						
+					}
+					
+				}
+			}
+	} 
+	} else {
+		control = dataStructure.getFacesList().size();
+	
+	}
+	
+	if (control < dataStructure.getFacesList().size()) {
+		return false;
+	} else 
+		return true;
+	}
+	
+	
 	
 	
 	/**

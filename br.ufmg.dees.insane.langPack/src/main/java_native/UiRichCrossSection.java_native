@@ -235,7 +235,13 @@ public class UiRichCrossSection extends ListResourceBundle {
 			{ "dlgSLTitle", "Set Limits" }, { "dlgSLPPanel", "New Limits" }, { "dlgSLLLabelX", "Limit x: " }, { "dlgSLLLabelY", "Limit y: " }, { "dlgSLLLabelZ", "Limit z: " }, { "dlgSLBtnOk", "OK" }, { "dlgSLBtnCancel", "Cancel" },
 
 			// Warnings
-			{ "discretizeWarning", "The model doens't contain a face." + "\n" + "The discretization is not possible." }, { "discretizeWarningTitle", "Invalid Model" }, { "discretizeWarningTitle2", "Valid Model" }, { "intersectionWarning1", "This cross section has areas intersecting each other." }, { "intersectionWarning2", "This cross section doesn't have areas intersecting each other." },
+			{ "discretizeWarning", "The model doens't contain a face." + "\n" }, 
+			{ "discretizeWarningTitle", "Invalid Model" }, 
+			{ "discretizeWarningTitle2", "Valid Model" }, 
+			{ "intersectionWarning1", "This cross section has areas intersecting each other." + "\n"}, 
+			{ "intersectionWarning2", "This cross section doesn't have areas intersecting each other." + "\n" },
+			{ "intersectionWarning3", "This cross section's faces dont't have vertices in common." + "\n"}, 
+			{ "intersectionWarning4", "This cross section's faces have vertices in common. Dados OK" + "\n" },
 
 	};
 

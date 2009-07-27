@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,6 +34,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CrossSectionPropertiesDialog;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DiscretizeCrossSectionDialog;
 
 /**
  * This command calculates the cross section's properties.
@@ -52,13 +55,30 @@ public class CrossSectionPropertiesCommand implements Command {
 	
 	/** {@inheritDoc} */
 	public void execute() {
+		String msg1 = "";
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getLocale());
 					
 		int size = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().size();
-		if (size == 0) {
-			JOptionPane.showMessageDialog(parent, "The model does not contain a face." + "\n" + "The discretization is not possible." , "Invalid Cross Section", 1);
+		if (size != 0) {
+			if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid()) {
+				msg1 += bundle.getString("intersectionWarning1");
+			
+			} 
+			
+			if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid2()) {
+				msg1 += bundle.getString("intersectionWarning3");
+						
+			}
 		} else {
+			msg1 = bundle.getString("discretizeWarning");
+		
+		}		
+		
+		if (msg1.equals("")) {
 			CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog(parent, false);
-			dlg.setVisible(true);
+			dlg.setVisible(true);	
+		} else {
+			JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"), JOptionPane.INFORMATION_MESSAGE);
 		}
 
 	}

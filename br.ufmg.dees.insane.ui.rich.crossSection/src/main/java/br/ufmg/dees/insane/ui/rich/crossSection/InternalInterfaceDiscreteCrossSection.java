@@ -515,21 +515,18 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		fileToolBar.add(open);
 		setDimensionButtons(open);
-		open.setToolTipText("Open Model");
 		open.setCommand(openCmd);
 		open.removeListeners();
 		open.addActionListener(this);
 		
 		fileToolBar.add(save);
 		setDimensionButtons(save);
-		save.setToolTipText("Save Model");
 		save.setCommand(saveFileCmd);
 		save.removeListeners();
 		save.addActionListener(this);
 	
 		fileToolBar.add(saveAs);
 		setDimensionButtons(saveAs);
-		saveAs.setToolTipText("Save Model As");
 		saveAs.setCommand(saveFileAsCmd);
 		saveAs.removeListeners();
 		saveAs.addActionListener(this);
@@ -538,7 +535,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		fileToolBar.add(modelSelectionButton);
 		setDimensionButtons(modelSelectionButton);
-		modelSelectionButton.setToolTipText("Model Selection");
 		//modelSelectionButton.setCommand(modelSelectionCmd);
 		modelSelectionButton.removeListeners();
 		modelSelectionButton.addActionListener(this);
@@ -557,7 +553,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		
 		northtoolBar.add(createMaterialBtn);
 		setDimensionButtons(createMaterialBtn);
-		discreteCrossSectionPropertiesCommand.setToolTipText(bundle.getString("toolTipDiscreteCrossSectionproperties"));
+		createMaterialBtn.setToolTipText(bundle.getString("textCreateMaterial"));
 		createMaterialBtn.setCommand(createMaterialCmd);
 		createMaterialBtn.removeListeners();
 		createMaterialBtn.addActionListener(this);
@@ -730,7 +726,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		// Menu Settings
 		menuSettings.setText(bundle.getString("uiMenuSettings"));
 		itemLimitsSettings.setText(bundle.getString("uiItemLimitsSettings"));
-	
+		
+		// File tool bar
+		fileToolBar.setName(bundle.getString("uiMenuFile"));
+		open.setToolTipText(bundle.getString("uiItemOpen"));
+		save.setToolTipText(bundle.getString("uiItemSave"));
+		saveAs.setToolTipText(bundle.getString("uiItemSave As"));
+		
 		// Select Tool Bar
 		selectToolBar.setName(bundle.getString("selectToolBarName"));
 		selectButton.setToolTipText(bundle.getString("toolTipSelect"));
@@ -741,6 +743,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		showMaterialPointsCoordsButton.setToolTipText(bundle.getString("toolTipShowMatPointsCoords"));
 		showMaterialPointsLabelButton.setToolTipText(bundle.getString("toolTipShowMaterialPointsLabel"));
 		showMaterialInformationCommand.setToolTipText(bundle.getString("toolTipShowMaterialInfo"));
+		
 		// Zoom Tool Bar
 		redraw.setToolTipText(bundle.getString("toolTipRedraw"));
 		zoom.setToolTipText(bundle.getString("toolTipZoomWindow"));

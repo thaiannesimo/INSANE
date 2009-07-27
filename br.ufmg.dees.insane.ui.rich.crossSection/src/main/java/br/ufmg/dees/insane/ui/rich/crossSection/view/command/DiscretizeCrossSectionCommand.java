@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DiscretizeCrossSecti
 public class DiscretizeCrossSectionCommand implements Command {
 
 	private InternalInterfaceCrossSection parent;
-
+	
 	/**
 	 * the Constructor.
 	 * @param parent the InternalInterfaceCrossSection
@@ -59,17 +59,31 @@ public class DiscretizeCrossSectionCommand implements Command {
 	 * Calls the {@link DiscretizeCrossSectionDialog}
 	 */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getOwner().getLocale());
-	
+		String msg1 = "";
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getLocale());
+					
 		int size = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().size();
-				
-		if (size == 0) {
-			JOptionPane.showMessageDialog(parent, bundle.getString("discretizeWarning") , bundle.getString("discretizeWarningTitle"), 1);
+		if (size != 0) {
+			if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid()) {
+				msg1 += bundle.getString("intersectionWarning1");
+			
+			} 
+			
+			if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid2()) {
+				msg1 += bundle.getString("intersectionWarning3");
+						
+			}
 		} else {
+			msg1 = bundle.getString("discretizeWarning");
+		
+		}		
+		
+		if (msg1.equals("")) {
 			DiscretizeCrossSectionDialog dlg = new DiscretizeCrossSectionDialog(parent, false);
-			dlg.setVisible(true);
+			dlg.setVisible(true);	
+		} else {
+			JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"), JOptionPane.INFORMATION_MESSAGE);
 		}
-				
 	}
 
 	/**

@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
@@ -89,6 +90,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
@@ -400,8 +402,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	
 	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
-	//private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
-	//private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
+	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
 
 	// Command Select
 	private Command cmdSelectwindow = new SelectWindowCommand(this);
@@ -1247,7 +1249,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 		mouseToolBar.add(scaleButton);
 		setDimensionButtons(scaleButton);
-		scaleButton.setToolTipText("Scale");
 		//scaleButton.setCommand(setScaleMouseCmd);
 		scaleButton.removeListeners();
 		scaleButton.addActionListener(this);
@@ -1256,7 +1257,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		mouseToolBar.add(spinButton);
 		setDimensionButtons(spinButton);
 		spinButton.setToolTipText("Spin");
-		//spinButton.setCommand(setSpinMouseCmd);
+		spinButton.setCommand(setSpinMouseCmd);
 		spinButton.removeListeners();
 		spinButton.addActionListener(this);
 		spinButton.setEnabled(false);
@@ -1270,7 +1271,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		mouseToolBar.add(moveButton);
 		setDimensionButtons(moveButton);
-		//moveButton.setCommand(setMoveMouseCmd);
+		moveButton.setCommand(setMoveMouseCmd);
 		moveButton.removeListeners();
 		moveButton.addActionListener(this);
 		moveButton.setEnabled(false);
@@ -1501,7 +1502,9 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", currentLocale);
 			ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
 			this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
-		
+			
+			
+						
 			//menu draw
 			menuDraw.setText(bundle.getString("menuDraw"));
 			drawRectangleM.setText(bundle.getString("textDrawRectangleM"));
@@ -1569,6 +1572,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			itemViewGlobalAxis.setText(bundle.getString("uiItemGlobalAxis"));
 			itemViewLocalAxis.setText(bundle.getString("uiItemLocalAxis"));
 			
+			
 			// menu show/hide
 			menuShowHide.setName(bundle.getString("menuShowHideName"));
 			showVerticesM.setText(bundle.getString("toolTipShowVertices"));
@@ -1582,7 +1586,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			showDefaultM.setText(bundle.getString("toolTipShowDefaut"));
 			showSelectionM.setText(bundle.getString("toolTipShowSelection"));
 			hideSelectionM.setText(bundle.getString("toolTipHideSelection"));
-							
+			
+			
+			// File tool bar
+			fileToolBar.setName(bundle.getString("uiMenuFile"));
+			open.setToolTipText(bundle.getString("uiItemOpen"));
+			save.setToolTipText(bundle.getString("uiItemSave"));
+			saveAs.setToolTipText(bundle.getString("uiItemSave As"));
+			
 			// Select Tool Bar
 			selectToolBar.setName(bundle.getString("selectToolBarName"));
 			selectWindowButton.setToolTipText(bundle.getString("toolTipSelectWindow"));
@@ -1648,8 +1659,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 			zoomAll.setToolTipText(bundle.getString("toolTipZoomAll"));
 			fit.setToolTipText(bundle.getString("toolTipFit"));
 			zoomPrevious.setToolTipText(bundle.getString("toolTipZoomPrevious"));
-						
-			// Setting tool bar
+					
+			// View toll bar
+			scaleButton.setToolTipText("Scale");
+			
+			// Settings tool bar
 			lockZ.setToolTipText(bundle.getString("lockZ"));
 			btnGeneralSettings.setToolTipText(bundle.getString("uiItemGenSettings"));
 			
@@ -1686,6 +1700,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 			itemRotate.setText(bundle2.getString("uiRotation"));
 			btnRotate.setToolTipText(bundle2.getString("uiRotation"));
+
+			itemScale.setText(bundle2.getString("uiScale"));
+			btnScale.setToolTipText(bundle2.getString("uiScale"));
+
+			itemDivide.setText(bundle2.getString("uiDivide"));
+			btnDivide.setToolTipText(bundle2.getString("uiDivide"));
 	}
 
 	/**

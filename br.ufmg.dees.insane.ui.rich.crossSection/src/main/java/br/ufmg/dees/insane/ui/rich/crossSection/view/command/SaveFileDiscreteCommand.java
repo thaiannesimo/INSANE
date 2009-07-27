@@ -74,7 +74,7 @@ public class SaveFileDiscreteCommand implements Command {
 	public void execute() {
 		if (this.parent instanceof InternalInterfaceDiscreteCrossSection) {
 			if (((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getModel() != null) {
-				if (((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().getPath() == null) {
+				if (((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);

@@ -42,7 +42,9 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionControlle
 public class IsCrossSectionValidCommand implements Command {
 
 	private InternalInterface parent;
-
+	private String msg1 = "";
+	private String msg2 = "";
+	
 	/**
 	 * The constructor.
 	 * @param parent the InternalInterfaceCrossSection
@@ -57,14 +59,60 @@ public class IsCrossSectionValidCommand implements Command {
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getLocale());
 		
-		if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid()) {
-			JOptionPane.showMessageDialog(parent, bundle.getString("intersectionWarning1"), bundle.getString("discretizeWarningTitle"), JOptionPane.WARNING_MESSAGE);
+		int size = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().size();
+		if (size != 0) {
+			if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid()) {
+				msg1 += bundle.getString("intersectionWarning1");
+			
+			} else {
+				msg2 += bundle.getString("intersectionWarning2");
+				
+			}
+			
+			if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid2()) {
+				msg1 += bundle.getString("intersectionWarning3");
+				
+			} else {
+				msg2 += bundle.getString("intersectionWarning4");
+				
+			}
 		} else {
-			JOptionPane.showMessageDialog(parent, bundle.getString("intersectionWarning2"), bundle.getString("discretizeWarningTitle2"), JOptionPane.INFORMATION_MESSAGE);
+			msg1 = bundle.getString("discretizeWarning");
+		}
+		
+				
+		if (msg1.equals("")) {
+			JOptionPane.showMessageDialog(parent, msg2, bundle.getString("discretizeWarningTitle2"), JOptionPane.WARNING_MESSAGE);
+		} else {
+			JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"), JOptionPane.INFORMATION_MESSAGE);
 		}
 
 	}
 
+	/**
+	 * @return the msg1
+	 */
+	public String getMsg1() {
+		return msg1;
+	}
+	/**
+	 * @param msg1 the msg1 to set
+	 */
+	public void setMsg1(String msg1) {
+		this.msg1 = msg1;
+	}
+	/**
+	 * @return the msg2
+	 */
+	public String getMsg2() {
+		return msg2;
+	}
+	/**
+	 * @param msg2 the msg2 to set
+	 */
+	public void setMsg2(String msg2) {
+		this.msg2 = msg2;
+	}
 	/**
 	 * Impossible to undo - not implemented.
 	 */

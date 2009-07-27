@@ -187,7 +187,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 			{ "removeHole", "Remover Buraco" },
 
 			// North tool bar (DiscreteCrossSectionInterface)
-			{ "toolTipDiscreteCrossSectionproperties", "Propiedades" },
+			{ "toolTipDiscreteCrossSectionproperties", "Propriedades" },
 			{ "toolTipChooseCrossSectionMaterials", "Escolher Material" },
 			{ "toolTipShowMaterialInfo", "Mostrar informa\u00e7\u00f5es dos materiais" },
 			{ "toolTipShowMaterialPointsLabel", "Mostrar nome dos pontos materiais" },
@@ -278,8 +278,13 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 			{ "dlgSLTitle", "Configurar Limites" }, { "dlgSLPPanel", "Novos Limites" }, { "dlgSLLLabelX", "Limite x: " }, { "dlgSLLLabelY", "Limite y: " }, { "dlgSLLLabelZ", "Limite z: " }, { "dlgSLBtnOk", "OK" }, { "dlgSLBtnCancel", "Cancelar" },
 
 			// Warnings
-			{ "discretizeWarning", "O modelo n\u00e3o cont\u00e9m uma face." + "\n" + "A discretiza\u00e7\u00e3o n\u00e3o \u00e9 poss\u00edvel." }, { "discretizeWarningTitle", "Modelo Inv\u00e1lido" }, { "discretizeWarningTitle2", "Modelo V\u00e1lido" }, { "intersectionWarning1", "O modelo possui \u00e1reas que se intersectam." },
-			{ "intersectionWarning2", "O modelo n\u00e3o possui \u00e1reas que se intersectam. \n Dados OK" },
+			{ "discretizeWarning", "O modelo n\u00e3o cont\u00e9m uma face." + "\n"}, 
+			{ "discretizeWarningTitle", "Modelo Inv\u00e1lido" }, 
+			{ "discretizeWarningTitle2", "Modelo V\u00e1lido" }, 
+			{ "intersectionWarning1", "O modelo possui \u00e1reas que se intersectam." + "\n"},
+			{ "intersectionWarning2", "O modelo n\u00e3o possui \u00e1reas que se intersectam. \n Dados OK" + "\n" },
+			{ "intersectionWarning3", "As faces dessa se\u00e7\u00e3o n\u00e3o possuem v\u00e9rtices em comum." + "\n"}, 
+			{ "intersectionWarning4", "As faces dessa se\u00e7\u00e3o possuem v\u00e9rtices em comum. Dados OK" + "\n" },
 
 	};
 
