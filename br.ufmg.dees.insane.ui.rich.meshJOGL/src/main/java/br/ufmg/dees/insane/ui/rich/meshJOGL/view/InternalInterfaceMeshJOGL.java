@@ -95,9 +95,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 
 /**
@@ -164,39 +163,16 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);
 	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
 	private Command				cmdSelectAllVertex		= new SelectAllVerticesCommand(this);
-	private Command				cmdSelectAllBoundaries;	//= new SelectAllBoundariesCommand(this);
 	private Command				cmdSelectAll			= new SelectAllCommand(this);
 	private Command				cmdSelectClear			= new SelectClearCommand(this);
 	private Command				cmdSelectOnlyVertex		= new SetSelectVertexCommand(this);
 	private Command				cmdSelectOnlyEdges		= new SetSelectEdgeCommand(this);
 	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);
-	private Command				cmdSelectOnlyBoundary;	//= new SetSelectBoundaryCommand(this);
 
 	// Mesh Command
 	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
 	private Command				cmdDivideOpenFace		= new DivideEdgesCommand(this);
-	private Command				cmdDivideFaceBoundary;	//= new DivideFaceBoundaryCommand(this);
-	private Command				cmdL2ToL3OrL4;			//= new DivideElemL2Command(this);
-	private Command				cmdMappingLofting;		//= new SetMappingLoftingCommand(this);
-	private Command				cmdMappingTrilinear;	//= new SetMappingTrilinearCommand(this);
-	private Command				cmdMappingBilinear;		//= new SetMappingBilinearCommand(this);
-	private Command				cmdMakeBoundary;		//= new MakeBoundaryCommand(this);
-	private Command				cmdMakeAllBoundaries;	//= new MakeAutomaticMesh(this);
-	private Command				cmdDelBoundary;			//= new RemoveBoundaryCommand(this);
 	private Command				cmdDelete				= new RemoveObjectsCommand(this);
-	private Command				cmdTriangulate;			//= new TriangulateCommand(this);
-
-	// Node Attribute Commands
-	private Command				cmdNodeAttributes;		//= new NodeAttributesCommand(this);
-	private Command				cmdNodeForces;			//= new NodalLoadsCommand(this);
-
-	// Element Attribute Commands
-	private Command				cmdElPointLoads;		//= new FramedPointLoadsCommand(this);
-	private Command				cmdElPlanePointLoads;	//= new ElemPlanePointLoadsCommand(this);
-	private Command				cmdFrameElLineLoads;    //= new FramedLineLoadsCommand(this);
-	private Command		        cmdPlaneElLineLoads;	//= new ElementLineLoadsCommand(this);
-	private Command				cmdElAreaLoads;			//= new ElementAreaLoadsCommand(this);
-	private Command				cmdElAttributes;		//= new ElementAttributesCommand(this);
 
 	// Inquiry Commands
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
@@ -209,30 +185,15 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
 
-	// Mesh Commands
-	private Command				cmdSetAttributes;		//= new SetGlobalAnalysisModelCommand(this);
-	private Command				cmdCrossSectionList;	//= new ModelCrossSectionCommand(this);
-	private Command				cmdMaterialList;		//= new ModelMaterialListCommand(this);
-	private Command				cmdLoadingList;			//= new ModelLoadinglListCommand(this);
-
 	private Command				cmdListElements			= new ListElementsCommand(this);
 	
-	private Command				cmdCheckData;			//= new CheckDataCommand(this);
-	private Command				cmdBuildFemModel;		//= new MakeFemModelCommand(this);
-	private Command             cmdExportFemModel;      //= new ExportXMLCommand(this);
+//	private Command				cmdCheckData;			//= new CheckDataCommand(this);
+//	private Command				cmdBuildFemModel;		//= new MakeFemModelCommand(this);
+//	private Command             cmdExportFemModel;      //= new ExportXMLCommand(this);
 	
-	private Command				cmdTempChanges;			//= new FramedElemAttrCommand(this, 0);
-	private Command				cmdIniEqNodalForces;	//= new FramedElemAttrCommand(this, 1);
-	private Command				cmdEndReleases;			//= new FramedElemAttrCommand(this, 2);
-	private Command				cmdPreStrains;			//= new FramedElemAttrCommand(this, 3);
-	
-	private Command             showNodalLoadsCmd;      //= new ShowNodalLoadsCommand(this);
-	private Command             showElementLoadsCmd;    //= new ShowElementLoadsCommand(this);
-
 	private Command 			cmdShowNodesLabels 		= new ShowVerticesLabelCommand(this);
 	private Command 			cmdShowNodesCoords 		= new ShowVerticesCoordsCommand(this);
 	private Command 			cmdShowElementsLabels 	= new ShowEdgesLabelCommand(this);
-	private Command 			cmdShowElementsSection;	//= new ShowElementsSectionsCommand(this);
 
 
 	
@@ -473,7 +434,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	private static CmdButton	btnSectionList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
 	private static CmdButton	btnMaterialList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
 	
-	private static JToolBar		modelToolBar		    = new JToolBar();
+//	private static JToolBar		modelToolBar		    = new JToolBar();
 	private static CmdButton	btnCheckData            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdButton	btnBuildFem             = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
 
@@ -577,8 +538,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	 * Sets the Mesh Model to this Internal Interface.
 	 * @param mdl The PrepModel
 	 */
-	public void setMeshModel(PrepModel mdl) {
-		this.getController().setMeshModel(mdl);
+	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
+		this.getController().setDataStructure(dataStructure);
 		this.getController().init();
 		this.getController().compose();
 	}
@@ -589,10 +550,10 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	 * Gets the Geometric Model.
 	 * @return MeshPrepModel
 	 */
-	public MeshPrepModel getModel() {
-		MeshPrepModel mdl;
-		mdl = ((MeshJOGLPrepController) ((MeshJOGLView) this.getView()).getControllerJOGL()).getMeshModel();
-		return mdl;
+	public HalfEdgeDataStructure getModel() {
+		HalfEdgeDataStructure dataStructure;
+		dataStructure = ((MeshJOGLPrepController) ((MeshJOGLView) this.getView()).getControllerJOGL()).getDataStructure();
+		return dataStructure;
 	}
 
 // ****************************************************************************
@@ -610,8 +571,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
 		this.getView().getDrawingArea().recompose();
-		this.getModel().setIsModified(true);
-		this.setTitle("<+>  " + this.getController().getMeshModel().getName() + " - " + this.getName());
+		//this.getModel().setIsModified(true);
+		this.setTitle("<+>  " + this.getController().getDataStructure().getId() + " - " + this.getName());
 		this.setFemModel(null);
 		this.updateMenuAndToolBarModel();
 	}
@@ -640,79 +601,14 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 
-		if (!this.getController().getMeshModel().hasAttributes()) {
-			menus.add(getMenuEdit());
-			menus.add(getMenuView());
-			menus.add(getMenuSelect());
-			menus.add(getMenuSettings());
-			menus.add(getMenuMesh());
-			menus.add(getMenuWindow());
-			if (this.getModel().getCombinedElemType().equalsIgnoreCase("PLANE")) {
-				itemDivideFramed.setEnabled(false);
-				itemBreak.setEnabled(false);
-				itemL2ToL3OrL4.setEnabled(false);
-				itemDivideBoundary.setEnabled(true);
-			} else if (this.getModel().getCombinedElemType().equalsIgnoreCase("FRAMED")) {
-				itemDivideFramed.setEnabled(true);
-				itemBreak.setEnabled(true);
-				itemL2ToL3OrL4.setEnabled(true);
-				itemDivideBoundary.setEnabled(false);
-			} else {
-				itemDivideFramed.setEnabled(true);
-				itemBreak.setEnabled(true);
-				itemL2ToL3OrL4.setEnabled(true);
-				itemDivideBoundary.setEnabled(true);
-			}
-		} else {
-			menus.add(getMenuEdit());
-			menus.add(getMenuView());
-			menus.add(getMenuSelect());
-			menus.add(getMenuSettings());
-			menus.add(getMenuModel());
-			menus.add(getMenuNode());
-			menus.add(getMenuElement());
-			menus.add(getMenuWindow());
-			
-			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
-			String anModelTxt = this.getController().getMeshModel().getGlobalAnTypeId();
-			if ((anModelTxt.equals(bundle.getString("dlgAnalysis_msg18")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg19")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg20")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg21")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg22")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg23")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg24")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg25")))) {
-				this.enableLoadButtons(false);					
-			} else {
-				this.enableLoadButtons(true);
-			}
-			
-			if ((anModelTxt.equals(bundle.getString("dlgAnalysis_msg1")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg2")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg3")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg4")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg5")))
-			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg6")))) {
-				itemElemTempChanges.setEnabled(true);
-				itemElemEndReleases.setEnabled(true);
-				itemElemPreStrains.setEnabled(true);
-				itemElemIniEqNForce.setEnabled(true);
-				btnTempChanges.setEnabled(true);
-				btnEndReleases.setEnabled(true);
-				btnPreStrains.setEnabled(true);
-				btnIniEqNForce.setEnabled(true);
-			} else {
-				itemElemTempChanges.setEnabled(false);
-				itemElemEndReleases.setEnabled(false);
-				itemElemPreStrains.setEnabled(false);
-				itemElemIniEqNForce.setEnabled(false);
-				btnTempChanges.setEnabled(false);
-				btnEndReleases.setEnabled(false);
-				btnPreStrains.setEnabled(false);
-				btnIniEqNForce.setEnabled(false);
-			}
-		}
+		menus.add(getMenuEdit());
+		menus.add(getMenuView());
+		menus.add(getMenuSelect());
+		menus.add(getMenuSettings());
+		menus.add(getMenuMesh());
+		menus.add(getMenuWindow());
+		itemDivideFramed.setEnabled(true);
+		itemBreak.setEnabled(true);
 
 		this.getView().getDrawingArea().removeAllCommands();
 		this.setMenuFile();
@@ -728,35 +624,11 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
-		if (!this.getController().getMeshModel().hasAttributes()) {
-			tbs.add(getToolBarFile());
-			tbs.add(getToolBarSettings());
-			tbs.add(getToolBarMesh());
-			if (this.getModel().getCombinedElemType().equalsIgnoreCase("PLANE")) {
-				btnDivideFramed.setEnabled(false);
-				btnBreak.setEnabled(false);
-				btnL3L4.setEnabled(false);
-				btnDivideBoundary.setEnabled(true);
-			} else if (this.getModel().getCombinedElemType().equalsIgnoreCase("FRAMED")) {
-				btnDivideFramed.setEnabled(true);
-				btnBreak.setEnabled(true);
-				btnL3L4.setEnabled(true);
-				btnDivideBoundary.setEnabled(false);
-			} else {
-				btnDivideFramed.setEnabled(true);
-				btnBreak.setEnabled(true);
-				btnL3L4.setEnabled(true);
-				btnDivideBoundary.setEnabled(true);
-			}
-		} else {
-			tbs.add(getToolBarFile());
-			tbs.add(getToolBarSettings());
-			tbs.add(getToolBarSecMat());
-			tbs.add(getToolBarLoads());
-			tbs.add(getToolBarNode());
-			tbs.add(getToolBarElement());
-			tbs.add(getToolBarModel());
-		}
+		tbs.add(getToolBarFile());
+		tbs.add(getToolBarSettings());
+		tbs.add(getToolBarMesh());
+		btnDivideFramed.setEnabled(true);
+		btnBreak.setEnabled(true);
 
 		return tbs;
 	}
@@ -778,16 +650,10 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarSelect());
-		if (!this.getController().getMeshModel().hasAttributes()) {
-			tbs.add(getToolBarModify());
-			tbs.add(getToolBarInquiry());
-			tbs.add(getToolBarOnOff());
-			tbs.add(getToolBarShowHideObjects());
-		} else {
-			tbs.add(getToolBarInquiry());
-			tbs.add(getToolBarOnOff());
-			tbs.add(getToolBarShowHideObjects());
-		}
+		tbs.add(getToolBarModify());
+		tbs.add(getToolBarInquiry());
+		tbs.add(getToolBarOnOff());
+		tbs.add(getToolBarShowHideObjects());
 		
 		return tbs;
 	}
@@ -1403,14 +1269,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		itemSelAllFaces.addActionListener(this);
 		itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));
 		
-		if (!this.getController().getMeshModel().hasAttributes()) {
-			menuSelect.add(itemSelAllBoundaries);
-			itemSelAllBoundaries.removeListeners();
-			itemSelAllBoundaries.setCommand(cmdSelectAllBoundaries);
-			itemSelAllBoundaries.addActionListener(this);
-			itemSelAllBoundaries.setEnabled(false);
-		}
-
 		menuSelect.addSeparator();
 
 		menuSelect.add(itemSelectAll);
@@ -1445,81 +1303,17 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		itemBreak.setCommand(cmdBreakRelative);
 		itemBreak.addActionListener(this);
 
-		menuMesh.add(itemL2ToL3OrL4);
-		itemL2ToL3OrL4.removeListeners();
-		itemL2ToL3OrL4.setCommand(cmdL2ToL3OrL4);
-		itemL2ToL3OrL4.addActionListener(this);
-		itemL2ToL3OrL4.setEnabled(false);
-
 		menuMesh.add(itemDivideFramed);
 		itemDivideFramed.removeListeners();
 		itemDivideFramed.setCommand(cmdDivideOpenFace);
 		itemDivideFramed.addActionListener(this);
 
-		menuMesh.add(itemDivideBoundary);
-		itemDivideBoundary.removeListeners();
-		itemDivideBoundary.setCommand(cmdDivideFaceBoundary);
-		itemDivideBoundary.addActionListener(this);
-		itemDivideBoundary.setEnabled(false);
-
 		menuMesh.addSeparator();
 		
-		menuMesh.add(itemMkMesh);
-		itemMkMesh.removeListeners();
-		itemMkMesh.setCommand(cmdMakeAllBoundaries);
-		itemMkMesh.addActionListener(this);
-		itemMkMesh.setEnabled(false);
-
-		menuMesh.add(itemMkBoundary);
-		itemMkBoundary.removeListeners();
-		itemMkBoundary.setCommand(cmdMakeBoundary);
-		itemMkBoundary.addActionListener(this);
-		itemMkBoundary.setEnabled(false);
-		
-		menuMesh.add(itemMkRegion2);
-		itemMkRegion2.removeListeners();
-		itemMkRegion2.setCommand(cmdMappingLofting);
-		itemMkRegion2.addActionListener(this);
-		itemMkRegion2.setEnabled(false);
-
-		menuMesh.add(itemMkRegion3);
-		itemMkRegion3.removeListeners();
-		itemMkRegion3.setCommand(cmdMappingTrilinear);
-		itemMkRegion3.addActionListener(this);
-		itemMkRegion3.setEnabled(false);
-
-		menuMesh.add(itemMkRegion4);
-		itemMkRegion4.removeListeners();
-		itemMkRegion4.setCommand(cmdMappingBilinear);
-		itemMkRegion4.addActionListener(this);
-		itemMkRegion4.setEnabled(false);
-		
-		menuMesh.add(itemTriangulate);
-		itemTriangulate.removeListeners();
-		itemTriangulate.setCommand(cmdTriangulate);
-		itemTriangulate.addActionListener(this);
-		itemTriangulate.setEnabled(false);
-		
-		menuMesh.addSeparator();
-		
-		menuMesh.add(itemDelBoundary);
-		itemDelBoundary.removeListeners();
-		itemDelBoundary.setCommand(cmdDelBoundary);
-		itemDelBoundary.addActionListener(this);
-		itemDelBoundary.setEnabled(false);
-
 		menuMesh.add(itemRemoveElem);
 		itemRemoveElem.removeListeners();
 		itemRemoveElem.setCommand(cmdDelete);
 		itemRemoveElem.addActionListener(this);
-
-		menuMesh.addSeparator();
-
-		menuMesh.add(itemSetAttributes);
-		itemSetAttributes.removeListeners();
-		itemSetAttributes.setCommand(cmdSetAttributes);
-		itemSetAttributes.addActionListener(this);
-		itemSetAttributes.setEnabled(false);
 
 		menuMesh.addSeparator();
 
@@ -1528,159 +1322,50 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		itemListElements.setCommand(cmdListElements);
 		itemListElements.addActionListener(this);
 
-		this.updateMapMenuItems();
-
 		return menuMesh;
 	}
 
 	// ****************************************************************************
 
-	/** 
-	 * Returns the Model menu with its components.
-	 * @return menuModel
-	 */
-	private JMenu getMenuModel() {
-		menuModel.removeAll();
-		menuModel.setMnemonic(KeyEvent.VK_M);
-		
-		menuModel.add(itemModelMatList);
-		itemModelMatList.setCommand(cmdMaterialList);
-		itemModelMatList.addActionListener(this);
-		itemModelMatList.setEnabled(false);
-
-		menuModel.add(itemModelSecList);
-		itemModelSecList.setCommand(cmdCrossSectionList);
-		itemModelSecList.addActionListener(this);
-		itemModelSecList.setEnabled(false);
-
-		menuModel.addSeparator();
-		   
-		menuModel.add(itemLoadings);
-		itemListData.removeListeners();
-		itemLoadings.setCommand(cmdLoadingList);
-		itemLoadings.addActionListener(this);
-		itemLoadings.setEnabled(false);
-		
-		menuModel.addSeparator();
-		
-		menuModel.add(itemListData);
-		itemListData.removeListeners();
-		itemListData.setCommand(cmdListElements);
-		itemListData.addActionListener(this);
-		
-		menuModel.addSeparator();
-		
-		menuModel.add(itemCheckData);
-		itemCheckData.removeListeners();
-		itemCheckData.setCommand(cmdCheckData);
-		itemCheckData.addActionListener(this);
-		itemCheckData.setEnabled(false);
-		
-		menuModel.add(itemBuiltFEM);
-		itemBuiltFEM.removeListeners();
-		itemBuiltFEM.setCommand(cmdBuildFemModel);
-		itemBuiltFEM.addActionListener(this);
-		itemBuiltFEM.setEnabled(false);
-		
-		menuModel.add(itemExportFEM);
-		itemExportFEM.removeListeners();
-		itemExportFEM.setCommand(cmdExportFemModel);
-		itemExportFEM.addActionListener(this);
-		itemExportFEM.setEnabled(false);
-		
-		this.updateMenuAndToolBarModel();
-
-		return menuModel;
-	}
+//	/** 
+//	 * Returns the Model menu with its components.
+//	 * @return menuModel
+//	 */
+//	private JMenu getMenuModel() {
+//		menuModel.removeAll();
+//		menuModel.setMnemonic(KeyEvent.VK_M);
+//		
+//		menuModel.add(itemListData);
+//		itemListData.removeListeners();
+//		itemListData.setCommand(cmdListElements);
+//		itemListData.addActionListener(this);
+//		
+//		menuModel.addSeparator();
+//		
+//		menuModel.add(itemCheckData);
+//		itemCheckData.removeListeners();
+//		itemCheckData.setCommand(cmdCheckData);
+//		itemCheckData.addActionListener(this);
+//		itemCheckData.setEnabled(false);
+//		
+//		menuModel.add(itemBuiltFEM);
+//		itemBuiltFEM.removeListeners();
+//		itemBuiltFEM.setCommand(cmdBuildFemModel);
+//		itemBuiltFEM.addActionListener(this);
+//		itemBuiltFEM.setEnabled(false);
+//		
+//		menuModel.add(itemExportFEM);
+//		itemExportFEM.removeListeners();
+//		itemExportFEM.setCommand(cmdExportFemModel);
+//		itemExportFEM.addActionListener(this);
+//		itemExportFEM.setEnabled(false);
+//		
+//		this.updateMenuAndToolBarModel();
+//
+//		return menuModel;
+//	}
 			
 	
-// ****************************************************************************
-
-	/** 
-	 * Makes the Node menu with its components.
-	 * @return menuNode
-	 */
-	private JMenu getMenuNode() {
-		menuNode.removeAll();
-		menuNode.setMnemonic(KeyEvent.VK_N);
-
-		menuNode.add(itemNodeAttributes);
-		itemNodeAttributes.setCommand(cmdNodeAttributes);
-		itemNodeAttributes.addActionListener(this);
-		itemNodeAttributes.setEnabled(false);
-		
-		menuNode.add(itemNodalLoads);
-		itemNodalLoads.setCommand(cmdNodeForces);
-		itemNodalLoads.addActionListener(this);
-		itemNodalLoads.setEnabled(false);
-
-		return menuNode;
-	}
-
-// ****************************************************************************
-
-	/**
-	 * Makes the Element menu with its components.
-	 * @return MenuElement
-	 */
-	private JMenu getMenuElement() {
-		menuElement.removeAll();
-		menuElement.setMnemonic(KeyEvent.VK_N);
-
-		menuElement.add(itemElemAttr);
-		itemElemAttr.setCommand(cmdElAttributes);
-		itemElemAttr.addActionListener(this);
-		itemElemAttr.setMnemonic(KeyEvent.VK_A);
-		itemElemAttr.setEnabled(false);
-		
-		menuElement.add(itemElemPtLoads);
-		itemElemPtLoads.setCommand(cmdElPointLoads);
-		itemElemPtLoads.addActionListener(this);
-		itemElemPtLoads.setEnabled(false);
-
-		menuElement.add(itemElemLineLoads);
-		itemElemLineLoads.setCommand(cmdFrameElLineLoads);
-		itemElemLineLoads.addActionListener(this);
-		itemElemLineLoads.setEnabled(false);
-		
-		menuElement.add(itemElemPlanePtLoads);
-		itemElemPlanePtLoads.setCommand(cmdElPlanePointLoads);
-		itemElemPlanePtLoads.addActionListener(this);
-		itemElemPlanePtLoads.setEnabled(false);
-		itemElemPlanePtLoads.setEnabled(false);
-		
-		menuElement.add(itemElemPlaneLineLoads);
-		itemElemPlaneLineLoads.setCommand(cmdPlaneElLineLoads);
-		itemElemPlaneLineLoads.addActionListener(this);
-
-		menuElement.add(itemElemAreaLoads);
-		itemElemAreaLoads.setCommand(cmdElAreaLoads);
-		itemElemAreaLoads.addActionListener(this);
-		itemElemAreaLoads.setEnabled(false);
-		
-		menuElement.add(itemElemTempChanges);
-		itemElemTempChanges.setCommand(cmdTempChanges);
-		itemElemTempChanges.addActionListener(this);
-		itemElemTempChanges.setEnabled(false);
-
-		menuElement.add(itemElemEndReleases);
-		itemElemEndReleases.setCommand(cmdEndReleases);
-		itemElemEndReleases.addActionListener(this);
-		itemElemEndReleases.setEnabled(false);
-
-		menuElement.add(itemElemPreStrains);
-		itemElemPreStrains.setCommand(cmdPreStrains);
-		itemElemPreStrains.addActionListener(this);
-		itemElemPreStrains.setEnabled(false);
-
-		menuElement.add(itemElemIniEqNForce);
-		itemElemIniEqNForce.setCommand(cmdIniEqNodalForces);
-		itemElemIniEqNForce.addActionListener(this);
-		itemElemIniEqNForce.setEnabled(false);
-		
-		return menuElement;
-	}
-
 // ****************************************************************************
 // ToolBars
 // ****************************************************************************
@@ -1749,39 +1434,39 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	
 // ****************************************************************************
 
-	/** 
-	 * Makes the ToolBar Model with its components.
-	 * @return modelToolBar
-	 */
-	private JToolBar getToolBarModel() {
-		modelToolBar.removeAll();
-		modelToolBar.setFloatable(true);
-		
-		modelToolBar.add(btnCheckData);
-		setDimensionButtons(btnCheckData);
-		btnCheckData.removeListeners();
-		btnCheckData.setCommand(cmdCheckData);
-		btnCheckData.addActionListener(this);
-		btnCheckData.setEnabled(false);
-		
-		modelToolBar.add(btnBuildFem);
-		setDimensionButtons(btnBuildFem);
-		btnBuildFem.removeListeners();
-		btnBuildFem.setCommand(cmdBuildFemModel);
-		btnBuildFem.addActionListener(this);
-		btnBuildFem.setEnabled(false);
-		
-		modelToolBar.add(btnExportXMLFem);
-		setDimensionButtons(btnExportXMLFem);
-		btnExportXMLFem.removeListeners();
-		btnExportXMLFem.setCommand(cmdExportFemModel);
-		btnExportXMLFem.addActionListener(this);
-		btnExportXMLFem.setEnabled(false);
-		
-		this.updateMenuAndToolBarModel();
-		
-		return modelToolBar;
-	}
+//	/** 
+//	 * Makes the ToolBar Model with its components.
+//	 * @return modelToolBar
+//	 */
+//	private JToolBar getToolBarModel() {
+//		modelToolBar.removeAll();
+//		modelToolBar.setFloatable(true);
+//		
+//		modelToolBar.add(btnCheckData);
+//		setDimensionButtons(btnCheckData);
+//		btnCheckData.removeListeners();
+//		btnCheckData.setCommand(cmdCheckData);
+//		btnCheckData.addActionListener(this);
+//		btnCheckData.setEnabled(false);
+//		
+//		modelToolBar.add(btnBuildFem);
+//		setDimensionButtons(btnBuildFem);
+//		btnBuildFem.removeListeners();
+//		btnBuildFem.setCommand(cmdBuildFemModel);
+//		btnBuildFem.addActionListener(this);
+//		btnBuildFem.setEnabled(false);
+//		
+//		modelToolBar.add(btnExportXMLFem);
+//		setDimensionButtons(btnExportXMLFem);
+//		btnExportXMLFem.removeListeners();
+//		btnExportXMLFem.setCommand(cmdExportFemModel);
+//		btnExportXMLFem.addActionListener(this);
+//		btnExportXMLFem.setEnabled(false);
+//		
+//		this.updateMenuAndToolBarModel();
+//		
+//		return modelToolBar;
+//	}
 
 // ****************************************************************************
 
@@ -1799,239 +1484,13 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		btnBreak.setCommand(cmdBreakRelative);
 		btnBreak.addActionListener(this);
 
-		meshToolBar.add(btnL3L4);
-		setDimensionButtons(btnL3L4);
-		btnL3L4.removeListeners();
-		btnL3L4.setCommand(cmdL2ToL3OrL4);
-		btnL3L4.addActionListener(this);
-		btnL3L4.setEnabled(false);
-
 		meshToolBar.add(btnDivideFramed);
 		setDimensionButtons(btnDivideFramed);
 		btnDivideFramed.removeListeners();
 		btnDivideFramed.setCommand(cmdDivideOpenFace);
 		btnDivideFramed.addActionListener(this);
 
-		meshToolBar.add(btnDivideBoundary);
-		setDimensionButtons(btnDivideBoundary);
-		btnDivideBoundary.removeListeners();
-		btnDivideBoundary.setCommand(cmdDivideFaceBoundary);
-		btnDivideBoundary.addActionListener(this);
-		btnDivideBoundary.setEnabled(false);
-		
-		meshToolBar.add(btnMkMesh);
-		setDimensionButtons(btnMkMesh);
-		btnMkMesh.removeListeners();
-		btnMkMesh.setCommand(cmdMakeAllBoundaries);
-		btnMkMesh.addActionListener(this);
-		btnMkMesh.setEnabled(false);
-
-		meshToolBar.addSeparator();
-
-		meshToolBar.add(btnMkBoundary);
-		setDimensionButtons(btnMkBoundary);
-		btnMkBoundary.removeListeners();
-		btnMkBoundary.setCommand(cmdMakeBoundary);
-		btnMkBoundary.addActionListener(this);
-		btnMkBoundary.setEnabled(false);
-		
-		meshToolBar.add(btnMkRegion2);
-		setDimensionButtons(btnMkRegion2);
-		btnMkRegion2.removeListeners();
-		btnMkRegion2.setCommand(cmdMappingLofting);
-		btnMkRegion2.addActionListener(this);
-		btnMkRegion2.setEnabled(false);
-
-		meshToolBar.add(btnMkRegion3);
-		setDimensionButtons(btnMkRegion3);
-		btnMkRegion3.removeListeners();
-		btnMkRegion3.setCommand(cmdMappingTrilinear);
-		btnMkRegion3.addActionListener(this);
-		btnMkRegion3.setEnabled(false);
-
-		meshToolBar.add(btnMkRegion4);
-		setDimensionButtons(btnMkRegion4);
-		btnMkRegion4.removeListeners();
-		btnMkRegion4.setCommand(cmdMappingBilinear);
-		btnMkRegion4.addActionListener(this);
-		btnMkRegion4.setEnabled(false);
-				
-		meshToolBar.add(btnTriangulate);
-		setDimensionButtons(btnTriangulate);
-		btnTriangulate.removeListeners();
-		btnTriangulate.setCommand(cmdTriangulate);
-		btnTriangulate.addActionListener(this);
-		btnTriangulate.setEnabled(false);
-		
-		meshToolBar.addSeparator();
-		
-		meshToolBar.add(btnSetAttributes);
-		setDimensionButtons(btnSetAttributes);
-		btnSetAttributes.removeListeners();
-		btnSetAttributes.setCommand(cmdSetAttributes);
-		btnSetAttributes.addActionListener(this);
-		btnSetAttributes.setEnabled(false);
-
-		this.updateMapButtons();
-
 		return meshToolBar;
-	}
-
-// ****************************************************************************
-
-	/** 
-	 * Makes the ToolBar Node with its components.
-	 * @return nodeToolBar
-	 */
-	private JToolBar getToolBarNode() {
-		nodeToolBar.removeAll();
-		nodeToolBar.setFloatable(true);
-
-		nodeToolBar.add(btnNodeAttributes);
-		setDimensionButtons(btnNodeAttributes);
-		btnNodeAttributes.removeListeners();
-		btnNodeAttributes.setCommand(cmdNodeAttributes);
-		btnNodeAttributes.addActionListener(this);
-		btnNodeAttributes.setEnabled(false);
-
-		return nodeToolBar;
-	}
-
-// ****************************************************************************
-
-	/** 
-	 * Makes the ToolBar Element with its components.
-	 * @return elmToolBar
-	 */
-	private JToolBar getToolBarElement() {
-		elmToolBar.removeAll();
-		elmToolBar.setFloatable(true);
-
-		elmToolBar.add(btnElmAttributes);
-		setDimensionButtons(btnElmAttributes);
-		btnElmAttributes.removeListeners();
-		btnElmAttributes.setCommand(cmdElAttributes);
-		btnElmAttributes.addActionListener(this);
-		btnElmAttributes.setEnabled(false);
-		
-		elmToolBar.add(btnTempChanges);
-		setDimensionButtons(btnTempChanges);
-		btnTempChanges.removeListeners();
-		btnTempChanges.setCommand(cmdTempChanges);
-		btnTempChanges.addActionListener(this);
-		btnTempChanges.setEnabled(false);
-
-		elmToolBar.add(btnEndReleases);
-		setDimensionButtons(btnEndReleases);
-		btnEndReleases.removeListeners();
-		btnEndReleases.setCommand(cmdEndReleases);
-		btnEndReleases.addActionListener(this);
-		btnEndReleases.setEnabled(false);
-
-		elmToolBar.add(btnPreStrains);
-		setDimensionButtons(btnPreStrains);
-		btnPreStrains.removeListeners();
-		btnPreStrains.setCommand(cmdPreStrains);
-		btnPreStrains.addActionListener(this);
-		btnPreStrains.setEnabled(false);
-
-		elmToolBar.add(btnIniEqNForce);
-		setDimensionButtons(btnIniEqNForce);
-		btnIniEqNForce.removeListeners();
-		btnIniEqNForce.setCommand(cmdIniEqNodalForces); 
-		btnIniEqNForce.addActionListener(this);
-		btnIniEqNForce.setEnabled(false);
-		
-		return elmToolBar;
-	}
-
-// ****************************************************************************
-
-	/** 
-	 * Makes the ToolBar Section/Material with its components.
-	 * @return secmatToolBar
-	 */
-	private JToolBar getToolBarSecMat() {
-		secmatToolBar.removeAll();
-		secmatToolBar.setFloatable(true);
-
-		secmatToolBar.add(btnMaterialList);
-		setDimensionButtons(btnMaterialList);
-		btnMaterialList.removeListeners();
-		btnMaterialList.setCommand(cmdMaterialList);
-		btnMaterialList.addActionListener(this);
-		btnMaterialList.setEnabled(false);
-
-		secmatToolBar.add(btnSectionList);
-		setDimensionButtons(btnSectionList);
-		btnSectionList.removeListeners();
-		btnSectionList.setCommand(cmdCrossSectionList);
-		btnSectionList.addActionListener(this);
-		btnSectionList.setEnabled(false);
-
-		return secmatToolBar;
-	}
-
-// ****************************************************************************
-
-	/** 
-	 * Makes the ToolBar Loads with its components.
-	 * @return loadsToolBar
-	 */
-	private JToolBar getToolBarLoads() {
-		loadsToolBar.removeAll();
-		loadsToolBar.setFloatable(true);
-
-		loadsToolBar.add(btnLoadings);
-		setDimensionButtons(btnLoadings);
-		btnLoadings.removeListeners();
-		btnLoadings.setCommand(cmdLoadingList);
-		btnLoadings.addActionListener(this);
-		btnLoadings.setEnabled(false);
-
-		loadsToolBar.add(btnNodalLoads);
-		setDimensionButtons(btnNodalLoads);
-		btnNodalLoads.removeListeners();
-		btnNodalLoads.setCommand(cmdNodeForces);
-		btnNodalLoads.addActionListener(this);
-		btnNodalLoads.setEnabled(false);
-		
-		loadsToolBar.add(btnElemPtLoads);
-		setDimensionButtons(btnElemPtLoads);
-		btnElemPtLoads.removeListeners();
-		btnElemPtLoads.setCommand(cmdElPointLoads);
-		btnElemPtLoads.addActionListener(this);
-		btnElemPtLoads.setEnabled(false);
-		
-		loadsToolBar.add(btnElemLineLoads);
-		setDimensionButtons(btnElemLineLoads);
-		btnElemLineLoads.removeListeners();
-		btnElemLineLoads.setCommand(cmdFrameElLineLoads);
-		btnElemLineLoads.addActionListener(this);
-		btnElemLineLoads.setEnabled(false);
-		
-		loadsToolBar.add(btnElemPlanePtLoads);
-		setDimensionButtons(btnElemPlanePtLoads);
-		btnElemPlanePtLoads.removeListeners();
-		btnElemPlanePtLoads.setCommand(cmdElPlanePointLoads);
-		btnElemPlanePtLoads.addActionListener(this);
-		btnElemPlanePtLoads.setEnabled(false);
-		btnElemPlanePtLoads.setEnabled(false);
-		
-		loadsToolBar.add(btnElemPlaneLineLoads);
-		setDimensionButtons(btnElemPlaneLineLoads);
-		btnElemPlaneLineLoads.removeListeners();
-		btnElemPlaneLineLoads.setCommand(cmdPlaneElLineLoads);
-		btnElemPlaneLineLoads.addActionListener(this);
-		
-		loadsToolBar.add(btnElemAreaLoads);
-		setDimensionButtons(btnElemAreaLoads);
-		btnElemAreaLoads.removeListeners();
-		btnElemAreaLoads.setCommand(cmdElAreaLoads);
-		btnElemAreaLoads.addActionListener(this);
-		btnElemAreaLoads.setEnabled(false);
-		
-		return loadsToolBar;
 	}
 
 // ****************************************************************************
@@ -2280,13 +1739,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		btnRemoveElem.setCommand(cmdDelete);
 		btnRemoveElem.addActionListener(this);
 		
-		modifyToolBar.add(btnDelBoundary);
-		setDimensionButtons(btnDelBoundary);
-		btnDelBoundary.removeListeners();
-		btnDelBoundary.setCommand(cmdDelBoundary);
-		btnDelBoundary.addActionListener(this);
-		btnDelBoundary.setEnabled(false);
-
 		return modifyToolBar;
 	}
 
@@ -2324,15 +1776,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		btnSelectFace.setCommand(cmdSelectOnlyFaces);
 		btnSelectFace.addActionListener(this);
 
-		if (!this.getController().getMeshModel().hasAttributes()) {
-			selectToolBar.add(btnSelectBoundary);
-			setDimensionButtons(btnSelectBoundary);
-			btnSelectBoundary.removeListeners();
-			btnSelectBoundary.setCommand(cmdSelectOnlyBoundary);
-			btnSelectBoundary.addActionListener(this);
-			btnSelectBoundary.setEnabled(false);
-		}
-
 		selectToolBar.add(btnSelectClear);
 		setDimensionButtons(btnSelectClear);
 		btnSelectClear.removeListeners();
@@ -2352,29 +1795,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		onOffToolBar.removeAll();
 		onOffToolBar.setFloatable(true);
 
-		if (this.getController().getMeshModel().hasAttributes()) {
-			onOffToolBar.add(showNodalLoadsButton);
-			setDimensionButtons(showNodalLoadsButton);
-			showNodalLoadsButton.removeListeners();
-			showNodalLoadsButton.setCommand(showNodalLoadsCmd);
-			showNodalLoadsButton.addActionListener(this);
-			showNodalLoadsButton.setEnabled(false);
-			
-			onOffToolBar.add(showElementLoadsButton);
-			setDimensionButtons(showElementLoadsButton);
-			showElementLoadsButton.removeListeners();
-			showElementLoadsButton.setCommand(showElementLoadsCmd);
-			showElementLoadsButton.addActionListener(this);
-			showElementLoadsButton.setEnabled(false);
-			
-			onOffToolBar.add(showElementsSectionButton);
-			setDimensionButtons(showElementsSectionButton);
-			showElementsSectionButton.removeListeners();
-			showElementsSectionButton.setCommand(cmdShowElementsSection);
-			showElementsSectionButton.addActionListener(this);
-			showElementsSectionButton.setEnabled(false);
-		}
-		
 		onOffToolBar.add(showNodesLabelButton);
 		setDimensionButtons(showNodesLabelButton);
 		showNodesLabelButton.removeListeners();
@@ -2637,93 +2057,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/**
-	 * This method updates the items and buttons for mapping.
-	 */
-	public void updateMapMenuAndBar() {
-		this.updateMapMenuItems();
-		this.updateMapButtons();
-	}
-
-// ****************************************************************************
-
-	/**
-	 * This method updates the buttons for mapping.
-	 */
-	private void updateMapButtons() {
-
-		int nb = this.getModel().getBoundaryList().size();
-
-		if (nb == 2) {
-			btnMkRegion2.setEnabled(true);
-			btnMkRegion3.setEnabled(false);
-			btnMkRegion4.setEnabled(false);
-			btnMkBoundary.setEnabled(true);
-		} else if (nb == 3) {
-			btnMkRegion2.setEnabled(false);
-			btnMkRegion3.setEnabled(true);
-			btnMkRegion4.setEnabled(false);
-			btnMkBoundary.setEnabled(true);
-		} else if (nb == 4) {
-			btnMkRegion2.setEnabled(false);
-			btnMkRegion3.setEnabled(false);
-			btnMkRegion4.setEnabled(true);
-			btnMkBoundary.setEnabled(false);
-		} else {
-			btnMkRegion2.setEnabled(false);
-			btnMkRegion3.setEnabled(false);
-			btnMkRegion4.setEnabled(false);
-			if (this.getModel().getCombinedElemType().equalsIgnoreCase("FRAMED")) {
-				btnMkBoundary.setEnabled(false);
-				btnDelBoundary.setEnabled(false);
-			} else {
-				btnMkBoundary.setEnabled(true);
-				btnDelBoundary.setEnabled(true);
-			}
-		}
-	}
-
-// ****************************************************************************
-
-	/**
-	 * This method updates the menu items for mapping.
-	 */
-	private void updateMapMenuItems() {
-
-		int nb = this.getModel().getBoundaryList().size();
-
-		if (nb == 2) {
-			itemMkRegion2.setEnabled(true);
-			itemMkRegion3.setEnabled(false);
-			itemMkRegion4.setEnabled(false);
-			itemMkBoundary.setEnabled(true);
-		} else if (nb == 3) {
-			itemMkRegion2.setEnabled(false);
-			itemMkRegion3.setEnabled(true);
-			itemMkRegion4.setEnabled(false);
-			itemMkBoundary.setEnabled(true);
-		} else if (nb == 4) {
-			itemMkRegion2.setEnabled(false);
-			itemMkRegion3.setEnabled(false);
-			itemMkRegion4.setEnabled(true);
-			itemMkBoundary.setEnabled(false);
-		} else {
-			itemMkRegion2.setEnabled(false);
-			itemMkRegion3.setEnabled(false);
-			itemMkRegion4.setEnabled(false);
-
-			if (this.getModel().getCombinedElemType().equalsIgnoreCase("FRAMED")) {
-				itemMkBoundary.setEnabled(false);
-				itemDelBoundary.setEnabled(false);
-			} else {
-				itemMkBoundary.setEnabled(true);
-				itemDelBoundary.setEnabled(true);
-			}
-		}
-	}
-
-// ****************************************************************************
-	
 	/**
 	 * @return the femModel
 	 */

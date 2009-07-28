@@ -100,7 +100,7 @@ public class Insane {
 		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
-		//frame.getItemOpenMesh().setCommand(new OpenMeshJOGLModuleCommand(frame));
+		frame.getItemOpenMesh().setCommand(new OpenMeshJOGLCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 		frame.getItemOpenJOGLResults().setCommand(new ImportFemBinCommandJOGL(frame));
 		

@@ -25,133 +25,43 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
-import java.awt.Toolkit;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
-import java.util.ListIterator;
-import java.util.ResourceBundle;
-
 import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
- * undo or redo. Its "execute" opens a stored model calling a file chooser to
- * get the file.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 13/11/2006
- * @version 19/05/2007
+ * This class is an implementation of the interface Command. It's unabled to undo or redo.
+ * Its "execute" opens a stored model calling a file chooser to get the file.
+ * @author Vilela, Carlos Henrique Belem
+ * @since 28 July 2009
+ * @see gui.command.Command
  */
 public class OpenMeshJOGLCommand implements Command {
 
-	private final InsaneInterface		frame;
-	private final JFileChooser			fileChooser	= new JFileChooser();
-	private final ExtensionFileFilter	filter		= new ExtensionFileFilter("msh", "INSANE-PREP Files");
-	private boolean						validFile;
-	private final ResourceBundle		bundle;
-
-	// *****************************************************************************
+	private final InsaneInterface owner;
+	private final JFileChooser fileChooser = new JFileChooser();
+	private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
+//	private boolean validFile;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
 	public OpenMeshJOGLCommand(InsaneInterface parent) {
-		this.frame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-	}
-
-	// *****************************************************************************
-
-	/** Calls the file chooser and opens a stored model. */
-	public void execute() {
+		this.owner = parent;
 		fileChooser.setFileFilter(filter);
-		validFile = false;
-		while (!validFile) {
-			int retVal = fileChooser.showOpenDialog(frame);
-
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()) {
-					validFile = true;
-				} else {
-					JOptionPane.showMessageDialog(frame, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
-				}
-			} else {
-				return;	
-			}
-
-		}
-		
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
-
-		if (objAux instanceof ModelStateSaveFile) {
-			ModelStateSaveFile fileSaved = (ModelStateSaveFile) objAux;
-			PrepViewState stateSaved = fileSaved.getState();
-			MeshPrepModel modelToOpen = (MeshPrepModel) fileSaved.getModel();
-			Boolean modelIsOpen = false;
-
-			ListIterator<MeshPrepModel> it = ModelList.getMeshModelList().listIterator();
-			while (it.hasNext()) {
-				MeshPrepModel mdlOpened = it.next();
-				if (modelToOpen.getName().equals(mdlOpened.getName())) {
-					modelIsOpen = true;
-				}
-			}
-			if (!modelIsOpen) {
-				modelToOpen.setName(fileChooser.getSelectedFile().getName().replaceAll(".msh", ""));
-				InternalInterfaceMeshJOGL newIntFrame = new InternalInterfaceMeshJOGL();
-				newIntFrame.getView().setViewState(stateSaved);
-				newIntFrame.getView().getDrawingArea().setBackground(stateSaved.getBgcolor());
-				newIntFrame.getView().getDrawingArea().setGridColor(stateSaved.getGridColor());
-				newIntFrame.validate();
-				newIntFrame.setMeshModel(modelToOpen);
-				newIntFrame.setName("v1");
-				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + modelToOpen.getName() + " - " + newIntFrame.getName());
-
-				frame.addInternalFrame(newIntFrame);
-				newIntFrame.toFront();
-				
-				frame.setMeshName(modelToOpen.getName().replaceAll(".msh", ""));
-				frame.setPath(modelToOpen.getFileParent());
-				
-				modelToOpen.addObserver(newIntFrame);
-				modelToOpen.setIsModified(false);
-				modelToOpen.setHasFile(true);
-				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
-
-				ModelList.getMeshModelList().add(modelToOpen);
-				frame.nothingToUndo();
-				frame.nothingToRedo();
-				newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getInitialLimits());
-				newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getInitialLimits());
-				newIntFrame.getView().getDrawingArea().repaint();
-				frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + modelToOpen.getPath());
-			} else {
-				String message = "The file  [  " + modelToOpen.getName() + "  ]  already is open.";
-				frame.getStatusBar().addText(message);
-				JOptionPane.showMessageDialog(frame, message, "Information Message", JOptionPane.INFORMATION_MESSAGE);
-			}
-		}
 	}
 
-	// ****************************************************************************
+	/**
+	 * Calls the file chooser and opens a stored model.
+	 * @see gui.command.Command#execute()
+	 */
+	public void execute() {
+		owner.addInternalFrame(new InternalInterfaceGeoJOGL());
+	}
 
 	/**
 	 * Impossible to undo - not implemented.
@@ -165,6 +75,4 @@ public class OpenMeshJOGLCommand implements Command {
 	public void redo() {
 	}
 
-	// ****************************************************************************
-} // end of this class
-
+}

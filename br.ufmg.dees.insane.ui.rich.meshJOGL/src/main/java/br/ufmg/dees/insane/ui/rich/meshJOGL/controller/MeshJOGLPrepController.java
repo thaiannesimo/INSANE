@@ -25,22 +25,16 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.controller;
 
-import java.awt.BasicStroke;
-import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.commons.view.DrawingArea;
-import br.ufmg.dees.insane.draw.AreaGPDraw;
-import br.ufmg.dees.insane.draw.AxisDrawGlobal;
-import br.ufmg.dees.insane.draw.AxisDrawLocal;
-import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
@@ -52,15 +46,16 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKE;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKFV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * The geometric controller for the model.
@@ -70,15 +65,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 public class MeshJOGLPrepController extends ControllerJOGL {
 
-	private MeshPrepModel				meshModel;
-	//private BoundaryComposer			boundaryComposer;
-	//private ElementAreaLoadsComposer	elementAreaLoadsComposer;
-	//private ElementLineLoadsComposer	elementLineLoadsComposer;
-	//private ElementPointLoadsComposer	elementPointLoadsComposer;
-	//private ElementsComposer			elementsComposer;
-	//private NodalLoadsComposer			nodalLoadsComposer;
-	//private NodesComposer				nodesComposer;
-	//private RestraintsComposer			restraintsComposer;
+	private IViewJOGL					view;
+	private HalfEdgeDataStructure		dataStructure;
+	private ElementsComposer			elementsComposer;
+	private NodesComposer				nodesComposer;
 
 // ****************************************************************************
 
@@ -88,7 +78,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	 * @see XYPlotInterface
 	 */
 	public MeshJOGLPrepController(IViewJOGL vs) {
-		this.setView(vs);
+		this.view = vs;
 		this.setSelections(new ArrayList<Object>());
 		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
 	}
@@ -98,51 +88,15 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	public void init() {
 		this.clearComposers();
+		
+		elementsComposer = new ElementsComposer((MeshJOGLView) this.getView(), dataStructure);
+		elementsComposer.getVisualizable().setIsOn(true);
+		this.addComposer(elementsComposer);
 
-		if (meshModel.hasAttributes()) {
-			meshModel.getTempCurveList().clear();
+		nodesComposer = new NodesComposer((MeshJOGLView) this.getView(), dataStructure);
+		nodesComposer.getVisualizable().setIsOn(true);
+		this.addComposer(nodesComposer);
 
-			elementsComposer = new ElementsComposer(this.getView(), meshModel);
-			elementsComposer.getVisualizable().setIsOn(true);
-			//this.addComposer(elementsComposer);
-
-			nodesComposer = new NodesComposer(this.getView(), meshModel);
-			nodesComposer.getVisualizable().setIsOn(true);
-			this.addComposer(nodesComposer);
-
-			restraintsComposer = new RestraintsComposer(this.getView(), meshModel);
-			restraintsComposer.getVisualizable().setIsOn(true);
-			//this.addComposer(restraintsComposer);
-
-			nodalLoadsComposer = new NodalLoadsComposer(this.getView(), meshModel);
-			nodalLoadsComposer.getVisualizable().setIsOn(true);
-			//this.addComposer(nodalLoadsComposer);
-
-			elementPointLoadsComposer = new ElementPointLoadsComposer(this.getView(), meshModel);
-			elementPointLoadsComposer.getVisualizable().setIsOn(true);
-			//this.addComposer(elementPointLoadsComposer);
-			
-			elementLineLoadsComposer = new ElementLineLoadsComposer(this.getView(), meshModel);
-			elementLineLoadsComposer.getVisualizable().setIsOn(true);
-			//this.addComposer(elementLineLoadsComposer);
-			
-			elementAreaLoadsComposer = new ElementAreaLoadsComposer(this.getView(), meshModel);
-			elementAreaLoadsComposer.getVisualizable().setIsOn(true);
-			//this.addComposer(elementAreaLoadsComposer);
-			
-		} else {
-			elementsComposer = new ElementsComposer(this.getView(), meshModel);
-			elementsComposer.getVisualizable().setIsOn(true);
-			//this.addComposer(elementsComposer);
-
-			boundaryComposer = new BoundaryComposer(this.getView(), meshModel);
-			boundaryComposer.getVisualizable().setIsOn(true);
-			//this.addComposer(boundaryComposer);
-
-			nodesComposer = new NodesComposer(this.getView(), meshModel);
-			nodesComposer.getVisualizable().setIsOn(true);
-			this.addComposer(nodesComposer);
-		}
 	}
 	
 // ****************************************************************************	
@@ -161,21 +115,6 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	
 // ****************************************************************************	
 	
-	/**
-	 * Changes the state of all composers and composes only the loads.
-	 */
-	public void composeOnlyLoads() {
-		this.setStateOfAllComposers(false);
-		this.getComposer(NodalLoadsComposer.NODELOADS_COMPOSER).getVisualizable().setIsOn(true);
-		this.getComposer(ElementPointLoadsComposer.ELEMPTLOADS_COMPOSER).getVisualizable().setIsOn(true);
-		this.getComposer(ElementLineLoadsComposer.LINELOADS_COMPOSER).getVisualizable().setIsOn(true);
-		this.getComposer(ElementAreaLoadsComposer.ELEMAREALOADS_COMPOSER).getVisualizable().setIsOn(true);
-		this.compose();
-		this.setStateOfAllComposers(true);
-	}
-	
-// ****************************************************************************
-
 	/** Composes the lists of draws. */
 	@Override
 	public void compose() {
@@ -200,8 +139,8 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	 * Sets the MeshModel and calculates its barycenter.
 	 * @param mdl The PrepModel
 	 */
-	public void setMeshModel(PrepModel mdl) {
-		this.meshModel = (MeshPrepModel) mdl;
+	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = (HalfEdgeDataStructure) dataStructure;
 		this.setBarycenter(new Vertex());
 		this.setBarycenter(this.computeBarycenter());
 	}
@@ -212,73 +151,9 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	 * Returns the MeshModel.
 	 * @return meshModel
 	 */
-	public MeshPrepModel getMeshModel() {
-		return this.meshModel;
+	public HalfEdgeDataStructure getDataStructure() {
+		return this.dataStructure;
 	}
-
-// ****************************************************************************
-
-	/** {@inheritDoc} */
-	public void draw(Graphics2D g) {
-		Composable composable;
-
-		Iterator<Composable> it = this.getComposers().iterator();
-		while (it.hasNext()) {
-			composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				//composable.draw(g);
-			}
-		}
-
-		// ----------------------------------------------------------------------
-		// Draw the Global Axis
-		g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		Draw drawObj = new AxisDrawGlobal();
-		drawObj.setAngle(0);
-		((AxisDrawGlobal) drawObj).setLabel1("X");
-		((AxisDrawGlobal) drawObj).setLabel2("Y");
-		((AxisDrawGlobal) drawObj).setLabel3("Z");
-		drawObj.setLocation(new Point(25, ((MeshJOGLView) this.getView()).getDrawingArea().getHeight() - 25));
-		drawObj.draw(g);
-
-		// ----------------------------------------------------------------------
-		// Draw the Axis3D at baricenter
-		PrepViewState viewState = (PrepViewState) this.getView().getViewState();
-		
-		if (viewState.getAxisVisible()) {
-			double x, y, z;
-			//double inc = viewState.getAxisMarkSize();
-
-			if (viewState.getAxisAtBaricenter()) {
-				x = this.getBarycenter().getCoords().getX();
-				y = this.getBarycenter().getCoords().getY();
-				z = this.getBarycenter().getCoords().getZ();
-			} else {
-				x = viewState.getAxisXPosition();
-				y = viewState.getAxisYPosition();
-				z = viewState.getAxisZPosition();
-			}
-			
-			IPoint3d pt = new IPoint3d(x, y, z);
-
-			AxisDrawLocal axisDrawLocal = new AxisDrawLocal(pt, this.getView(), pt);
-			axisDrawLocal.draw(g);
-
-//			IPoint3d cen = new IPoint3d(x, y, z);
-//			IPoint3d p1 = new IPoint3d(x + inc, y, z);
-//			IPoint3d p2 = new IPoint3d(x, y + inc, z);
-//			IPoint3d p3 = new IPoint3d(x, y, z + inc);
-//
-//			Point pc = InquiryView.getPointTransformed(this.getView(), cen);
-//			Point pv1 = InquiryView.getPointTransformed(this.getView(), p1);
-//			Point pv2 = InquiryView.getPointTransformed(this.getView(), p2);
-//			Point pv3 = InquiryView.getPointTransformed(this.getView(), p3);
-//
-//			AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
-//			drawAxis.setPenWidth(2.0f);
-//			drawAxis.draw(g);
-		}
-	} // end Draw
 
 // ****************************************************************************
 
@@ -290,7 +165,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 
 	/** Renumerate all faces, edges and vertex of the Planar Subdivision. */
 	public void renumElements() {
-		HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
+		HalfEdgeDataStructure mdlDataStructure = dataStructure;
 		int cont;
 
 		// Renumerate Vertex
@@ -337,7 +212,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	 * @param obj The Object to be renumber.
 	 */
 	public void renumerate(Object obj) {
-		HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
+		HalfEdgeDataStructure mdlDataStructure = dataStructure;
 		int cont;
 
 		// Renumber Vertex
@@ -388,7 +263,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	public void remove(Object obj) {
-		HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
+		HalfEdgeDataStructure mdlDataStructure = dataStructure;
 
 		if (obj instanceof Vertex) {
 			OpEulerKV op1 = new OpEulerKV(mdlDataStructure);
@@ -431,22 +306,10 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
-					OpEulerKVF opKVF = new OpEulerKVF(meshModel.getDataStructure());
+					OpEulerKVF opKVF = new OpEulerKVF(dataStructure);
 					opKVF.removeVertex(vert);
 					sel.add(opKVF.getObjectsRemoved());
 				}
-			}
-		}
-
-		ListIterator<Draw> itrFcs = this.getFacesDraw().listIterator();
-		while (itrFcs.hasNext()) {
-			AreaGPDraw fd = (AreaGPDraw) itrFcs.next();
-			if (fd.isSelected()) {
-				Face face = (Face) fd.getRepresents();
-				this.getSelections().remove(face);
-				OpEulerKFV opKFV = new OpEulerKFV(meshModel.getDataStructure());
-				opKFV.removeFace(face);
-				sel.add(opKFV.getObjectsRemoved());
 			}
 		}
 
@@ -487,31 +350,17 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	public boolean isSelected() {
+		boolean control = false;
+		
 		ListIterator<PointDraw> itPts = this.getPointsDraw().listIterator();
 		while (itPts.hasNext()) {
 			PointDraw draw = itPts.next();
 			if (draw.isSelected()) {
-				return true;
+				control = true;
 			}
 		}
 
-		ListIterator<Draw> itFcs = this.getFacesDraw().listIterator();
-		while (itFcs.hasNext()) {
-			Draw draw = itFcs.next();
-			if (draw.isSelected()) {
-				return true;
-			}
-		}
-
-		ListIterator<Draw> itr = this.getBoundaryDraw().listIterator();
-		while (itr.hasNext()) {
-			Draw draw = itr.next();
-			if (draw.isSelected()) {
-				return true;
-			}
-		}
-
-		return false;
+		return control;
 	}
 
 // ****************************************************************************
@@ -532,16 +381,6 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 			}
 		}
 
-		// Faces
-		ListIterator<Draw> fcs = this.getFacesDraw().listIterator();
-		while (fcs.hasNext()) {
-			Draw drawObj = fcs.next();
-			if (drawObj.contains(pView)) {
-				drawObj.setSelected(true);
-				return drawObj.getRepresents();
-			}
-		}
-
 		return null;
 
 	}
@@ -553,8 +392,6 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 		return null;
 	}
 
-// ****************************************************************************
-
 	/** 
 	 * Return the pointsDrawList.
 	 * @return composer.getPointsDrawList()
@@ -564,155 +401,246 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 		return composer.getPointsDrawList();
 	}
 
-// ****************************************************************************
-
-	/** 
-	 * Return the facesDrawList.
-	 * @return composer.getFacesDrawList()
-	 */
-	public ArrayList<Draw> getFacesDraw() {
-		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-		return composer.getFacesDrawList();
-	}
-
-// ****************************************************************************
-
-	/** 
-	 * Return the boundaryDrawList.
-	 * @return composer.getBoundaryDrawList()
-	 */
-	public ArrayList<Draw> getBoundaryDraw() {
-		BoundaryComposer composer = (BoundaryComposer) this.getComposer(BoundaryComposer.BOUNDARY_COMPOSER);
-		return composer.getBoundaryDrawList();
-	}
-
-// ****************************************************************************
-
-	/** 
-	 * Return the openedDrawList.
-	 * @return composer.getOpenFacesDrawList()
-	 */
-	public ArrayList<Draw> getOpenedFacesDraw() {
-		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-		return composer.getOpenFacesDrawList();
-	}
-
-// ****************************************************************************
-
-	/** 
-	 * Return the closedDrawList.
-	 * @return composer.getClosedFacesDrawList();
-	 */
-	public ArrayList<Draw> getClosedFacesDraw() {
-		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-		return composer.getClosedFacesDrawList();
-	}
-	
-// ****************************************************************************
-
 	/** 
 	 * Return the lineDrawList.
 	 * @return composer.getClosedFacesDrawList();
 	 */
-	public ArrayList<Draw> getLinesDraw() {
+	public ArrayList<LineDraw> getLinesDraw() {
 		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-		return composer.getLinesDrawList();
+		return composer.getLineDrawList();
 	}	
 
 // ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void fit() {
-		// Calculating bounds
-		if (this.getPointsDraw().size() >= 2) {
-			Point leftUp = new Point();
-			Point rightDown = new Point();
-			PointDraw po;
 
-			ListIterator<PointDraw> pts = this.getPointsDraw().listIterator();
-			po = (PointDraw) pts.next();
-			leftUp.x = po.getLocation().x;
-			leftUp.y = po.getLocation().y;
-			rightDown.x = po.getLocation().x;
-			rightDown.y = po.getLocation().y;
+		ArrayList<IPoint3d> pointsList = this.getAllPointsList();
+		
+		double maxX = calculeMaxX(pointsList);
+		double minX = calculeMinX(pointsList);
+		double maxY = calculeMaxY(pointsList);
+		double minY = calculeMinY(pointsList);
+		
+		//sets the appropriate scale
+		double limX = 1.05 * Math.abs(maxX - minX);
+		double limY = 1.05 * Math.abs(maxY - minY);
+		double limZ = 50;
+		double oX = 1.05 * maxX - limX / 2;
+		double oY = 1.05 * maxX - limY / 2;
+		double oZ = 0.0;
 
-			while (pts.hasNext()) {
-				po = (PointDraw) pts.next();
-
-				if (po.getLocation().x < leftUp.x) {
-					leftUp.x = po.getLocation().x;
-				}
-				if (po.getLocation().x > rightDown.x) {
-					rightDown.x = po.getLocation().x;
-				}
-				if (po.getLocation().y < leftUp.y) {
-					leftUp.y = po.getLocation().y;
-				}
-				if (po.getLocation().y > rightDown.y) {
-					rightDown.y = po.getLocation().y;
-				}
-			}
-
-			// Adding some border
-			DrawingArea da = this.getView().getDrawingArea();
-
-			leftUp.x = leftUp.x - 15;
-			leftUp.y = leftUp.y - 15;
-			rightDown.x = rightDown.x + 15;
-			rightDown.y = rightDown.y + 15;
-
-			Point2D p1 = da.getWorldPoint(leftUp);
-			Point2D p2 = da.getWorldPoint(rightDown);
-			Rectangle2D r = new Rectangle2D.Double(p1.getX(), p2.getY(), p2.getX(), p1.getY());
-
-			da.setZoom(r);
-		}
+		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+		
 	}
 
+	/**
+	 * This method gets the cross section points of the first loop of each face.
+	 * @return pointsList the list
+	 */
+	public ArrayList<IPoint3d> getPointsList() {
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
+			//gets the first loop's points and adds them to the points list;
+			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
+			pointsList.addAll(auxPoints);
+			
+		}
+		return pointsList;
+	}
+	
+	/**
+	 * Calculates the maxX. 
+	 * @param pointList the points list.
+	 * @return maxX the maximum x.
+	 */
+	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
+		double maxX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() >= maxX) {
+
+				maxX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		return maxX;
+	} // end of cauculeMaxX
+	
+	/**
+	 * Calculates the maxY. 
+	 * @param pointList the points list.
+	 * @return maxY the maximum y.
+	 */
+	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
+		double maxY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() >= maxY) {
+
+				maxY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		return maxY;
+	} // end of cauculeMaxY
+	
+	/**
+	 * Calculates the minX. 
+	 * @param pointList the points list.
+	 * @return minX the minimum x.
+	 */
+	public double calculeMinX(ArrayList<IPoint3d> pointList) {
+		double minX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() <= minX) {
+
+				minX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		
+		return minX;
+	} // end of cauculeMinX
+	
+	/**
+	 * Calculates the minY. 
+	 * @param pointList the points list.
+	 * @return minY the minimum y.
+	 */
+	public double calculeMinY(ArrayList<IPoint3d> pointList) {
+		double minY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() <= minY) {
+
+				minY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		
+		return minY;
+	} // end of cauculeMinY
+	
+	/**
+	 * This method gets the vertices of each loop of a particular face.
+	 * @param f the face
+	 * @return map the HashMap
+	 */
+	public HashMap<Integer, ArrayList<IPoint3d>> getPointsFromLoop(Face f) {
+		
+		HashMap<Integer, ArrayList<IPoint3d>> map = new HashMap<Integer, ArrayList<IPoint3d>>();
+						
+				for (int i = 0; i < f.getLoopList().size(); i++) {
+					ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
+					
+					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
+						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
+						Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
+						pList.add(v.getCoords());
+												
+						IPoint3d[] auxPoints;
+						
+						if (edge.getShapeCurve() != null) {
+							if (edge.getShapeCurve() instanceof Circle) {
+								auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+							} else {
+								
+								if (edge.getShapeCurve() instanceof Arc) {
+									auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
+								} else {
+									auxPoints = edge.getShapeCurve().getDiscrete();
+								}
+								
+							}
+											
+							for (int j = 0; j < auxPoints.length; j++) {
+								pList.add(auxPoints[j]);
+							}
+							
+						}
+					}
+					
+					map.put(i, pList);	
+				}				
+			
+		
+		return map;
+	}
+	
+	/**
+	 * This method gets all the cross section's points.
+	 * @return pointsList the list
+	 */
+	public ArrayList<IPoint3d> getAllPointsList() {
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+
+		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
+			Edge edge = this.getDataStructure().getEdgesList().get(i);
+
+			if (edge.getShapeCurve() != null) {
+				if (edge.getShapeCurve() instanceof Circle) {
+
+					IPoint3d pCenter = ((Circle) edge.getShapeCurve()).getCenter();
+					double r = ((Circle) edge.getShapeCurve()).getRadius();
+
+					pointsList.add(pCenter);
+					pointsList.add(new IPoint3d(pCenter.getX() - r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() + r, pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX() + r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() - r, pCenter.getZ()));
+
+				} else {
+
+					if (edge.getShapeCurve() instanceof Arc) {
+						pointsList.add(((Arc) edge.getShapeCurve()).getStart());
+						pointsList.add(((Arc) edge.getShapeCurve()).getEnd());
+						pointsList.add(((Arc) edge.getShapeCurve()).getCenter());
+						pointsList.add(((Arc) edge.getShapeCurve()).getAuxiliarPoints()[((Arc) edge.getShapeCurve()).getAuxiliarPoints().length / 2]);
+					}
+
+					if (edge.getShapeCurve() instanceof QuadraticCurve) {
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getControlPoint());
+
+					}
+
+					if (edge.getShapeCurve() instanceof CubicCurve) {
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint1());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint2());
+
+					}
+				}
+			}
+					
+			}
+		
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			if (!pointsList.contains(this.getDataStructure().getVerticesList().get(i).getCoords())) {
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());	
+			}
+		}
+					
+		return pointsList;
+	}
+	
 // ****************************************************************************
 
 	/** {@inheritDoc} */
+	@Override
 	public Vertex computeBarycenter() {
-		PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
-		this.setBarycenter(ComputationalGeometry.barycentre(plnSub.getVertexList()));
-		return this.getBarycenter();
-	}
-
-// ****************************************************************************
-
-	/** {@inheritDoc} */
-	public Rectangle2D.Double findMinMax() {
-		LinkedList<Vertex> vertexList = meshModel.getDataStructure().getPlanarSubdivision().getVertexList();
-		IPoint3d pI = vertexList.get(0).getCoords();
-
-		double xMin = pI.getX();
-		double yMin = pI.getY();
-		double xMax = pI.getX();
-		double yMax = pI.getY();
-
-		Iterator<Vertex> it = vertexList.iterator();
-		while (it.hasNext()) {
-
-			Vertex temp = it.next();
-
-			if (temp.getCoords().getX() > xMax) {
-				xMax = temp.getCoords().getX();
-			}
-			if (temp.getCoords().getY() > yMax) {
-				yMax = temp.getCoords().getY();
-			}
-
-			if (temp.getCoords().getX() < xMin) {
-				xMin = temp.getCoords().getX();
-			}
-			if (temp.getCoords().getY() < yMin) {
-				yMin = temp.getCoords().getY();
-			}
+		ArrayList<Vertex> vList = new ArrayList<Vertex>();
+		for (int i = 0; i < this.getAllPointsList().size(); i++) {
+			vList.add(new Vertex("", this.getAllPointsList().get(i)));
 		}
 
-		Rectangle2D.Double r = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
-
-		return r;
+		this.setBarycenter(ComputationalGeometry.barycentre(vList));
+		return this.getBarycenter();
 	}
 
 // ****************************************************************************
@@ -723,29 +651,20 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 		composer.selectAll();
 	}
 
-// ****************************************************************************
-
-	/** Select only all vertex. */
-	public void selectAllFramedElements() {
-		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-		composer.selectAllOpendedFaces();
-	}
-
-// ****************************************************************************
-
 	/** Select only all vertex. */
 	public void selectAllParametricElements() {
 		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-		composer.selectAllClosedFaces();
-	}
-
-// ****************************************************************************
-
-	/** Select only all Boundaries. */
-	public void selectAllBoundaries() {
-		BoundaryComposer composer = (BoundaryComposer) this.getComposer(BoundaryComposer.BOUNDARY_COMPOSER);
 		composer.selectAll();
 	}
 
 // ****************************************************************************
+	
+	/** {@inheritDoc} */
+	public synchronized Rectangle2D.Double findMinMax() {
+
+		return null;
+	}
+	
+// ****************************************************************************
+	
 } // end of this class
