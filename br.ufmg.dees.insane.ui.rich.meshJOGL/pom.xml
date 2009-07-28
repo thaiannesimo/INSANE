@@ -82,12 +82,6 @@
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>geoJOGL</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
     
     <!-- Axis 2 dependencies -->
 		<dependency>

@@ -142,12 +142,8 @@ public abstract class Combinable {
 	 * @return an instance.
 	 */
 	public static String[] getInstanciables() {
-		String[] s = new String[5];
+		String[] s = new String[1];
 		s[0] = "FramedStaticLinearAnalysis";
-		s[1] = "Caralho";
-		s[2] = "Puta que Pariu";
-		s[3] = "Imbecil";
-		s[4] = "Análise da porra";
 		return s;
 	}
 }
