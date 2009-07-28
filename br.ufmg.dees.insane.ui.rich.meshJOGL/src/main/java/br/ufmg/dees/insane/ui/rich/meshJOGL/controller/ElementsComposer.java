@@ -58,7 +58,7 @@ import com.sun.opengl.util.GLUT;
  */
 public class ElementsComposer implements Composable {
 
-	private HalfEdgeDataStructure 	dataStructure;
+	private HalfEdgeDataStructure 	meshModel;
 	private DrawingAreaJOGL 		da;
 	private MeshJOGLView 			view;
 	private MeshJOGLPrepController	controller;
@@ -70,20 +70,20 @@ public class ElementsComposer implements Composable {
 
 	/**
 	 * @param view the view
-	 * @param dataStructure the data structure
+	 * @param meshModel the data structure
 	 */
-	public ElementsComposer(MeshJOGLView view, HalfEdgeDataStructure dataStructure) {
+	public ElementsComposer(MeshJOGLView view, HalfEdgeDataStructure meshModel) {
 		this.view = view;
 		this.edgeVisualizable = ((MeshJOGLViewState) view.getViewStateJOGL()).getEdgeVisualizable();
 		this.da = (DrawingAreaJOGL) ((MeshJOGLView) this.view).getDrawingAreaJOGL();
 		this.controller = (MeshJOGLPrepController) ((MeshJOGLView) this.view).getControllerJOGL();
-		this.dataStructure = dataStructure;
+		this.meshModel = meshModel;
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
 		edgesList = new ArrayList<LineDraw>();
-		eList = this.dataStructure.getEdgesList();
+		eList = this.meshModel.getEdgesList();
 		for (int i = 0; i < eList.size(); i++) {
 			if (!edgeVisualizable.getInvisibleList().contains(eList.get(i))) {
 				// defines the type of edge to be composed
@@ -312,14 +312,14 @@ public class ElementsComposer implements Composable {
 	 * @return the data structure
 	 */
 	public HalfEdgeDataStructure getDataStructure() {
-		return dataStructure;
+		return meshModel;
 	}
 
 	/**
-	 * @param dataStructure the data structure to set
+	 * @param meshModel the data structure to set
 	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
+	public void setDataStructure(HalfEdgeDataStructure meshModel) {
+		this.meshModel = meshModel;
 	}
 
 	/** {@inheritDoc} */

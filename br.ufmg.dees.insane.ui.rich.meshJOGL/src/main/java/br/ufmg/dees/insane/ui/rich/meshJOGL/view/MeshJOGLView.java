@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view;
 
 import javax.media.opengl.GLCapabilities;
 
+import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
@@ -46,7 +47,7 @@ public class MeshJOGLView extends IViewJOGL {
 	 */
 	public MeshJOGLView(InternalInterfaceMeshJOGL parent) {
 		this.parent = parent;
-//		super.setViewStateJOGL(new MeshJOGLViewState());
+		super.setViewStateJOGL(new MeshJOGLViewState());
 
 		GLCapabilities caps = new GLCapabilities();
 		caps.setDoubleBuffered(true);
@@ -58,15 +59,15 @@ public class MeshJOGLView extends IViewJOGL {
 		super.setDrawingAreaJOGL(canvas);
 		super.setControllerJOGL(new MeshJOGLPrepController(this));
 		
-//		PrepViewState meshViewState = new PrepViewState();
-//		meshViewState.setSnap(false);
-//		meshViewState.setGrid(false);
-//		meshViewState.setDistort(false);
-//		meshViewState.initMeshVisualizables();
-//	    
-//		super.setViewState(meshViewState);
-//		super.setDrawingArea(new DrawingArea(this));
-//		super.setController(new MeshJOGLPrepController(this));
+		MeshJOGLViewState meshViewState = new MeshJOGLViewState();
+		meshViewState.setSnap(false);
+		meshViewState.setGrid(false);
+		meshViewState.setDistort(false);
+		//meshViewState.initMeshVisualizables;
+	    
+		super.setViewStateJOGL(meshViewState);
+		super.setDrawingArea(new DrawingArea(this));
+		super.setControllerJOGL(new MeshJOGLPrepController(this));
 	}
 	
 	/** {@inheritDoc} */

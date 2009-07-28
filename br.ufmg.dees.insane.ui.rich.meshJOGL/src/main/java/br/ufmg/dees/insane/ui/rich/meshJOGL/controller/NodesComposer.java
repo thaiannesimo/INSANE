@@ -59,7 +59,7 @@ public class NodesComposer implements Composable {
 	private DrawingAreaJOGL			da;
 	private IViewJOGL				view;
 	private MeshJOGLPrepController	controller;
-	private HalfEdgeDataStructure	dataStructure;
+	private HalfEdgeDataStructure	meshModel;
 	private ArrayList<PointDraw>	pointsDrawList;
 	private GLUT 					glut = new GLUT();
 	private VertexVisualizable		vertexVisualizable;
@@ -78,11 +78,11 @@ public class NodesComposer implements Composable {
 	 * @param view The view.
 	 * @param mdl The MeshPrepModel.
 	 */
-	public NodesComposer(MeshJOGLView view, HalfEdgeDataStructure dataStructure) {
+	public NodesComposer(MeshJOGLView view, HalfEdgeDataStructure meshModel) {
 		this.view = view;
 		this.da = view.getDrawingAreaJOGL();
 		this.controller = (MeshJOGLPrepController) view.getControllerJOGL();
-		this.dataStructure = dataStructure;
+		this.meshModel = meshModel;
 		this.vertexVisualizable = ((MeshJOGLViewState) view.getViewStateJOGL()).getVertexVisualizable();
 	}
 
@@ -91,7 +91,7 @@ public class NodesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		pointsDrawList = new ArrayList<PointDraw>();
-		LinkedList<Vertex> vList = this.dataStructure.getVerticesList();
+		LinkedList<Vertex> vList = this.meshModel.getVerticesList();
 		
 		for (int i = 0; i < vList.size(); i++) {
 			if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {
@@ -182,14 +182,14 @@ public class NodesComposer implements Composable {
 				pD.setSelected(true);
 				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 			} else if (vertexVisualizable.isCtrlPtsOn()) {
-				if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
+				if (v.isCtrlVertex() && meshModel.getEdges(v).isEmpty()) {
 					pD.setSize(1);
 					pD.setColor(vertexVisualizable.getCtrlPtsColor());	
 				} else {
 					pD.setColor(vertexVisualizable.getColor());
 				}
 			} else if (!vertexVisualizable.isCtrlPtsOn()) {
-				if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
+				if (v.isCtrlVertex() && meshModel.getEdges(v).isEmpty()) {
 					pointsDrawList.remove(pD);
 				} else {
 					pD.setColor(vertexVisualizable.getColor());
@@ -273,7 +273,7 @@ public class NodesComposer implements Composable {
 	}
 
 	public HalfEdgeDataStructure getDataStructure() {
-		return dataStructure;
+		return meshModel;
 	}
 
 	/** {@inheritDoc} */
@@ -286,8 +286,8 @@ public class NodesComposer implements Composable {
 		
 	}
 
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
+	public void setDataStructure(HalfEdgeDataStructure meshModel) {
+		this.meshModel = meshModel;
 	}
 
 	public void setIsOn(boolean isOn) {

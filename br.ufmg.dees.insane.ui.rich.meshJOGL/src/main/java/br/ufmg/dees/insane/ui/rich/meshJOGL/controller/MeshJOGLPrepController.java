@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -128,8 +127,8 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 
 		this.setBarycenter(new Vertex());
 		this.setBarycenter(this.computeBarycenter());
-		IPoint3d p3d = this.getBarycenter().getCoords();
-		this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
+		//IPoint3d p3d = this.getBarycenter().getCoords();
+		//this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
 
 	} // end Compose
 
