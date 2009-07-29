@@ -535,7 +535,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 
 	/** {@inheritDoc} */
 	public int getModule() {
-		return InsaneConstants.MODULE_PROCESSOR;
+		return InsaneConstants.MODULE_GEOMETRY;
 	}
 
 	/** {@inheritDoc} */
@@ -2047,6 +2047,9 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		
 		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
+		
+		frame.getStatusBar().getMeshBtn().setEnabled(true);
+		frame.getStatusBar().getMeshBtn().setSelected(false);
 	}
 
 	/**

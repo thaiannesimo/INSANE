@@ -42,6 +42,8 @@ import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
+import javax.swing.event.InternalFrameEvent;
+import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -49,6 +51,7 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
+import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.BreakEdgeRelativeCommand;
@@ -95,26 +98,29 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 
 /**
  * This class makes an Intenalframe for a Desktop, adapted for OpenGL.
- * @author Ferreira, Reginaldo, Pitangueira, Roque, Vilela, Carlos
+ * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos & Cordeiro, Debora
  * @since october 2006
  * @version 18/02/2008
  * @version 24 July 2009 (adapted to OpenGL)
  */
-public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
+public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implements InternalFrameListener {
 
 	private static final long	serialVersionUID		= 1L;
 
 	private static FemModel		femModel 				= null;
 	private Locale				currentLocale;
 	
+	private IView	 			view					= new MeshJOGLView(this);
+	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
-
+		
 	//private Command			cmdInformation			= new NotImplementedCommand(this);
 
 	// File Commands
@@ -463,6 +469,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	 * Calls the setInitialInterface() method throwing an exception.
 	 */
 	public InternalInterfaceMeshJOGL() {
+		
 		try {
 			init();
 		} catch (Exception e) {
@@ -487,31 +494,33 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 
 	/** Sets the initial Interface. */
 	public void setInitialInterface() {
-		this.setView(new MeshJOGLView(this));
-
+		this.addInternalFrameListener(this);
 		// Makes the panelDraw
 		this.getDrawArea().setLayout(new BorderLayout());
 		this.getDrawArea().removeAll();
-		this.getDrawArea().add(((MeshJOGLView) this.getView()).getDrawingArea(), BorderLayout.CENTER);
+		this.getDrawArea().add(((MeshJOGLView) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getDrawArea().repaint();
 		this.getDrawArea().updateUI();
 
 		// Updates the DrawingArea
-		DrawingAreaJOGL da = ((MeshJOGLView) this.getView()).getDrawingAreaJOGL();
+		DrawingAreaJOGL da = ((MeshJOGLView) this.view).getDrawingAreaJOGL();
 
-		da.setBackground(this.getView().getViewState().getBgcolor());
-		da.setGridColor(this.getView().getViewState().getGridColor());
+		da.setBackground(((IViewJOGL)this.view).getViewState().getBgcolor());
+		da.setGridColor(((IViewJOGL)this.view).getViewState().getGridColor());
 		da.removeAllCommands();
 		da.setWheelCommand(cmdZoomWheel);
 		//da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
 		da.setCursor();
 		da.setClickedCommand(null);
+		
+		
+		((MeshJOGLPrepController) ((IViewJOGL) this.view).getControllerJOGL()).init();
 		//da.setZoom(((PrepViewState) this.getView().getViewState()).getLimits());
 		//da.setRepainting(true);
 		//da.setGrid(false);
 		//da.setSnap(false);
 
-		this.repaint();
+		//this.repaint();
 	}
 
 // ****************************************************************************
@@ -539,9 +548,9 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	 * @param mdl The PrepModel
 	 */
 	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
-		this.getController().setDataStructure(dataStructure);
-		this.getController().init();
-		this.getController().compose();
+		((IViewJOGL) this.view).getControllerJOGL().setDataStructure(dataStructure);
+		((IViewJOGL) this.view).getControllerJOGL().init();
+		((IViewJOGL) this.view).getControllerJOGL().compose();
 	}
 
 // ****************************************************************************
@@ -572,7 +581,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 	public void update(Observable arg0, Object arg1) {
 		this.getView().getDrawingArea().recompose();
 		//this.getModel().setIsModified(true);
-		this.setTitle("<+>  " + this.getController().getDataStructure().getId() + " - " + this.getName());
+		this.setTitle("<+>  " + 	((IViewJOGL) this.view).getControllerJOGL().getDataStructure().getId() + " - " + this.getName());
 		this.setFemModel(null);
 		this.updateMenuAndToolBarModel();
 	}
@@ -610,7 +619,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		itemDivideFramed.setEnabled(true);
 		itemBreak.setEnabled(true);
 
-		this.getView().getDrawingArea().removeAllCommands();
+		((IViewJOGL)this.view).getDrawingAreaJOGL().removeAllCommands();
 		this.setMenuFile();
 		this.setStateButtons();
 
@@ -704,6 +713,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 		frame.getStatusBar().setStateButtons();
 		frame.getStatusBar().getKeyBoardButton().setEnabled(false);
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
+		
 	}
 
 // ****************************************************************************
@@ -2083,6 +2093,56 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface {
 			itemBuiltFEM.setEnabled(false);
 			btnBuildFem.setEnabled(false);
 		}
+	}
+	
+	
+	/**
+	 * @return the view
+	 */
+	public IView getView() {
+		return view;
+	}
+
+	/**
+	 * @param view the view to set
+	 */
+	public void setView(IView view) {
+		this.view = view;
+	}
+
+	public void internalFrameActivated(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameClosed(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameClosing(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameDeactivated(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameDeiconified(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameIconified(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameOpened(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
 	}
 
 // ****************************************************************************

@@ -37,8 +37,10 @@ import java.util.Locale;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * This class represents the HalfEdgeDataStructure.
@@ -47,13 +49,19 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 2006
  * @version 30/12/2008
  */
-public class HalfEdgeDataStructure implements Serializable {
+public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
 	private PlanarSubdivision planarSubdivision = new PlanarSubdivision();
 	private String id = new String();
 	private double tolerance = 0.0000001;
-
+	
+	//used at clone()
+	private HalfEdgeDataStructure newDataStructure;
+	private LinkedList<Vertex> newVerticesList;
+	private LinkedList<Edge> newEdgesList;
+	private LinkedList<Face> newFacesList;
+	
 	/**
 	 * The constructor of this class.
 	 */
@@ -1347,4 +1355,220 @@ public class HalfEdgeDataStructure implements Serializable {
 		return control;
 	}
 	
+	public HalfEdgeDataStructure clone(){
+		newDataStructure = new HalfEdgeDataStructure();
+		newVerticesList = this.getVerticesList();
+		newEdgesList = this.getEdgesList();
+		newFacesList = this.getFacesList();
+		
+		for (int i = 0; i < newFacesList.size(); i++) {
+			copyFace(newFacesList.get(i));
+		}
+		for (int i = 0; i < newEdgesList.size(); i++) {
+			copyEdge(newEdgesList.get(i));
+		}
+		for (int i = 0; i < newVerticesList.size(); i++) {
+			copyVertex(newVerticesList.get(i));
+		}
+		
+		return newDataStructure;
+		
+	}
+	
+	/**
+	 * This method copies the selected vertex.
+	 * @param v the vertex to copy
+	 * @return the vertex copied
+	 */
+	private Vertex copyVertex(Vertex v) {
+		IPoint3d p = new IPoint3d(v.getCoords());
+		Vertex newV = new Vertex();
+		IPoint3d coords = new IPoint3d(p.getX(), p.getY(), p.getZ());
+		
+		if (newDataStructure.verifyVertex(coords)) {
+			EulerOperatorMV opMV = new EulerOperatorMV(newDataStructure);
+			opMV.addVertex(coords);
+			newV = opMV.getVertex();
+			newV.setId(v.getId());
+		} else {
+			newV = newDataStructure.getVertex(coords);
+		}
+		
+		return newV;
+	}
+	
+	/**
+	 * This method copies the selected edge.
+	 * @param e the edge to copy
+	 * @return the copied edge
+	 */
+	private Edge copyEdge(Edge e) {
+		Curve curve = e.getShapeCurve();
+		Edge edge = new Edge();
+		
+		if (curve == null) {
+			// copy the start point
+			Vertex start = this.copyVertex(e.getVStart());
+			newVerticesList.remove((Vertex) e.getVStart());
+			// copy the end point
+			Vertex end = this.copyVertex(e.getVEnd());
+			newVerticesList.remove((Vertex) e.getVEnd());
+			// make a new straight edge
+			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			opME.addEdge(start, end);
+			edge = opME.getEdge();
+		} else if (curve instanceof Circle) {
+			// copy the center point
+			Vertex center = this.copyVertex(this.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			if (this.getEdges(center).isEmpty()) {
+				center.setCtrlVertex(true);
+			}
+			newVerticesList.remove(this.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			// copy the start point
+			Vertex start = this.copyVertex(this.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			newVerticesList.remove(this.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			// make a new circle
+			Circle circle = new Circle(center.getCoords(), start.getCoords());
+			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			opME.addEdge(start, start, circle);
+			edge = opME.getEdge();
+		} else if (curve instanceof Arc) {
+			// copy the center point
+			Vertex center = this.copyVertex(this.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			if (this.getEdges(center).isEmpty()) {
+				center.setCtrlVertex(true);
+			}
+			newVerticesList.remove(this.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			// copy the start point
+			Vertex start = this.copyVertex(this.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			newVerticesList.remove(this.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			// copy the end point
+			Vertex end = this.copyVertex(this.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			newVerticesList.remove(this.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			// make a new arc
+			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
+			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
+			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			opME.addEdge(start, end, arc);
+			edge = opME.getEdge();
+		} else if (curve instanceof QuadraticCurve) {
+			// copy the control point
+			Vertex control = this.copyVertex(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			if (this.getEdges(control).isEmpty()) {
+				control.setCtrlVertex(true);
+			}
+			newVerticesList.remove(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			// copy the start point
+			Vertex start = this.copyVertex(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			newVerticesList.remove(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			// copy the end point
+			Vertex end = this.copyVertex(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			newVerticesList.remove(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			// make a new quadratic curve
+			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
+			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			opME.addEdge(start, end, quad);
+			edge = opME.getEdge();
+		} else if (curve instanceof CubicCurve) {
+			// copy the control point 1
+			Vertex control1 = this.copyVertex(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			if (this.getEdges(control1).isEmpty()) {
+				control1.setCtrlVertex(true);
+			}
+			newVerticesList.remove(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			// copy the control point 2
+			Vertex control2 = this.copyVertex(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			if (this.getEdges(control2).isEmpty()) {
+				control2.setCtrlVertex(true);
+			}
+			newVerticesList.remove(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			// copy the start point
+			Vertex start = this.copyVertex(this.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			newVerticesList.remove(this.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			// copy the end point
+			Vertex end = this.copyVertex(this.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			newVerticesList.remove(this.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			// make a new quadratic curve
+			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
+			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			opME.addEdge(start, end, cubic);
+			edge = opME.getEdge();
+		}
+		
+		edge.setId(e.getId());
+		
+		return edge;
+		
+	}
+	
+	/**
+	 * This method copies the face.
+	 * @param f the face to copy
+	 */
+	private void copyFace(Face f) {
+		for (int i = 0; i < f.getLoopList().size(); i++) {
+			boolean isCircle = false;
+			Edge e = new Edge();
+			ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
+			// coping the edges (and vertices) of the face
+			if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if it's a circle
+				isCircle = true;
+				e = this.copyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
+				newEdgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
+				
+				Circle auxCurve = (Circle) e.getShapeCurve();
+				int np = auxCurve.getAuxiliarPoints().length;
+				for (int a = 0; a < (np - 1); a++) {
+					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
+					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
+					Vertex v1 = new Vertex("", coord1);
+					Vertex v2 = new Vertex("", coord2);
+					Edge aux = new Edge(v1, v2);
+					copiedEdgesForFaceList.add(aux);
+				}
+				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
+				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
+				Vertex v1 = new Vertex("", coord1);
+				Vertex v2 = new Vertex("", coord2);
+				Edge aux = new Edge(v1, v2);
+				copiedEdgesForFaceList.add(aux);
+			} else { // if it isn't a circle
+				isCircle = false;
+				LinkedList<Edge> edgesOfFaceList = new LinkedList<Edge>();
+				for (int j = 0; j < f.getLoopList().get(i).getHalfEdgeList().size(); j++) {
+					if (!edgesOfFaceList.contains((Edge) f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge())) {
+						edgesOfFaceList.add(f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge());
+					}
+				}
+				for (int j = 0; j < edgesOfFaceList.size(); j++) {
+					e = this.copyEdge(edgesOfFaceList.get(j));
+					copiedEdgesForFaceList.add(e);
+					newEdgesList.remove((Edge) edgesOfFaceList.get(j));
+				}
+			}
+			Face face = new Face();
+			// composing the face
+			LinkedList<HalfEdge> heList = newDataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
+			if (i == 0) { // if external loop, create new face
+				EulerOperatorMF opMF = new EulerOperatorMF(newDataStructure);
+				opMF.addFace(heList);
+				if (isCircle) {
+					newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
+					newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
+					newDataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+				}
+				face = this.getFacesList().getLast();
+				face.setIndex(f.getId());
+			} else { // if internal loop, add hole to the face
+				Loop loop = new Loop();
+				loop.setHalfEdgeList(heList);
+				face.getLoopList().add(loop);
+				if (isCircle) {
+					newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
+					newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
+					newDataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+				}
+			}
+		}
+	}
 }

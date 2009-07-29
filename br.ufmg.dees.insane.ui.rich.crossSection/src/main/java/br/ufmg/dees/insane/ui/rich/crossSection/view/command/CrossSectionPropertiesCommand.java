@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.CrossSectionPropertiesDialog;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DiscretizeCrossSectionDialog;
 
 /**
  * This command calculates the cross section's properties.
@@ -75,7 +74,8 @@ public class CrossSectionPropertiesCommand implements Command {
 		}		
 		
 		if (msg1.equals("")) {
-			CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog(parent, false);
+			CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog
+			(parent, false);
 			dlg.setVisible(true);	
 		} else {
 			JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"), JOptionPane.INFORMATION_MESSAGE);

@@ -147,7 +147,7 @@ public class CopyObjectsSelectedCommand implements Command {
 	 * @return the vertex copied
 	 */
 	private Vertex copyVertex(Vertex v) {
-		IPoint3d p = v.getCoords();
+		IPoint3d p = new IPoint3d(v.getCoords());
 		Vertex newV = new Vertex();
 		
 		double x = p.getX() + deltaX;

@@ -65,7 +65,6 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class MeshJOGLPrepController extends ControllerJOGL {
 
 	private IViewJOGL					view;
-	private HalfEdgeDataStructure		dataStructure;
 	private ElementsComposer			elementsComposer;
 	private NodesComposer				nodesComposer;
 
@@ -88,11 +87,11 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	public void init() {
 		this.clearComposers();
 		
-		elementsComposer = new ElementsComposer((MeshJOGLView) this.getView(), dataStructure);
+		elementsComposer = new ElementsComposer((MeshJOGLView) this.view, this.getDataStructure());
 		elementsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(elementsComposer);
 
-		nodesComposer = new NodesComposer((MeshJOGLView) this.getView(), dataStructure);
+		nodesComposer = new NodesComposer((MeshJOGLView) this.view, this.getDataStructure());
 		nodesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodesComposer);
 
@@ -139,22 +138,10 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	 * @param mdl The PrepModel
 	 */
 	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = (HalfEdgeDataStructure) dataStructure;
+		this.setDataStructure((HalfEdgeDataStructure) dataStructure);
 		this.setBarycenter(new Vertex());
 		this.setBarycenter(this.computeBarycenter());
 	}
-
-// ****************************************************************************
-
-	/** 
-	 * Returns the MeshModel.
-	 * @return meshModel
-	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return this.dataStructure;
-	}
-
-// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void add(Object obj) {
@@ -164,7 +151,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 
 	/** Renumerate all faces, edges and vertex of the Planar Subdivision. */
 	public void renumElements() {
-		HalfEdgeDataStructure mdlDataStructure = dataStructure;
+		HalfEdgeDataStructure mdlDataStructure = this.getDataStructure();
 		int cont;
 
 		// Renumerate Vertex
@@ -211,7 +198,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	 * @param obj The Object to be renumber.
 	 */
 	public void renumerate(Object obj) {
-		HalfEdgeDataStructure mdlDataStructure = dataStructure;
+		HalfEdgeDataStructure mdlDataStructure = this.getDataStructure();
 		int cont;
 
 		// Renumber Vertex
@@ -262,7 +249,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	public void remove(Object obj) {
-		HalfEdgeDataStructure mdlDataStructure = dataStructure;
+		HalfEdgeDataStructure mdlDataStructure = this.getDataStructure();
 
 		if (obj instanceof Vertex) {
 			OpEulerKV op1 = new OpEulerKV(mdlDataStructure);
@@ -305,7 +292,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
-					OpEulerKVF opKVF = new OpEulerKVF(dataStructure);
+					OpEulerKVF opKVF = new OpEulerKVF(this.getDataStructure());
 					opKVF.removeVertex(vert);
 					sel.add(opKVF.getObjectsRemoved());
 				}
