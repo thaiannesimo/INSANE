@@ -120,7 +120,9 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	private IView	 			view					= new MeshJOGLView(this);
 	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
-		
+
+	
+	
 	//private Command			cmdInformation			= new NotImplementedCommand(this);
 
 	// File Commands
@@ -2019,9 +2021,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	public static CmdMenu getItemSelAllFaces() {
 		return itemSelAllFaces;
 	}
-	
-// ****************************************************************************
-	
+
 	/**
 	 * Updates the state of the show buttons.
 	 */
@@ -2094,6 +2094,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 			btnBuildFem.setEnabled(false);
 		}
 	}
+	
 	
 	
 	/**

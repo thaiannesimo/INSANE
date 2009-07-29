@@ -1,0 +1,292 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+import javax.swing.AbstractListModel;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+
+/**
+ * This dialog allows the user to choose different materials for each face by giving it's label.
+ * @author Débora Cordeiro
+ * @since 2008
+ */
+public class ChooseCombinableDialog extends JDialog {
+		
+	private static final long serialVersionUID = 1L;
+	private ResourceBundle bundle;
+	
+	//lists
+	private JList combinablesList;
+	
+	//scrollPanes
+	private JScrollPane combinablesListScrollPane;
+	
+	//panels
+	private JPanel combinablesPanel;
+			
+	//buttons 
+	private JButton cancelButton;
+	private JButton okButton;
+			
+	private InternalInterface intFrame;
+	
+	private ViewStateJOGL state;
+		
+	private String[] combinablesLabelList;
+	private InnerListModel listModel = new InnerListModel();
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the parent interface
+	 * @param modal the modal
+	 */
+	public ChooseCombinableDialog(InternalInterface parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.state = (ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
+		this.combinablesLabelList = Combinable.getInstanciables();
+		initComponents();
+	}
+
+	/**
+	 * This method initializes the dialog. It's called by the constructor.
+	 * 
+	 */
+	private void initComponents() {
+				
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+
+		this.setSize(new Dimension(220, 200));
+		this.setPreferredSize(new Dimension(220, 200));
+		this.setMaximumSize(new Dimension(220, 200));
+		this.setMinimumSize(new Dimension(220, 200));
+
+		this.setResizable(false);
+		this.setTitle("Combinable");
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+		getContentPane().setLayout(null);
+
+		//combinablesPanel
+		combinablesPanel = new JPanel();
+		combinablesPanel.setLayout(new GridLayout());
+		combinablesPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		combinablesPanel.setBounds(20, 10, 180, 80);
+		getContentPane().add(combinablesPanel);
+		
+		//combinablesList
+		combinablesList = new JList(combinablesLabelList);
+		combinablesList.setBackground(new Color(0, 0, 0));
+		combinablesList.setForeground(new Color(0, 255, 0));
+		combinablesListScrollPane = new JScrollPane();
+		combinablesListScrollPane.setViewportView(combinablesList);
+		combinablesList.setSelectionMode(0);
+		combinablesPanel.add(combinablesListScrollPane);
+				
+		// OK button
+		okButton = new JButton();
+		okButton.setText(bundle.getString("dlgCFMBtnOk"));
+		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(okButton);
+		okButton.setBounds(10, 110, 80, 25);
+		okButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				close();
+			}
+		});
+	
+		// Material button
+		cancelButton = new JButton();
+		cancelButton.setText(bundle.getString("dlgCFMBtnCancel"));
+		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(cancelButton);
+		cancelButton.setBounds(110, 110, 80, 25);
+		cancelButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close();
+				
+			}
+		});
+				
+	} //end of initComponents
+	
+	
+
+	/**
+	 * The method disposes this dialog. 
+	 */
+	private void close() {
+		this.dispose();
+			
+	}
+} 
+
+/**
+ * A class to specialize an abstract list.
+ * @author Samuel Silva Penna
+ */
+class InnerListModel extends AbstractListModel {
+
+	private static final long serialVersionUID = 0L;
+
+	private String[] strings = {};
+
+	/**
+	 * The constructor of this class.
+	 * @param strings strings.
+	 */
+	public InnerListModel(String[] strings) {
+		this.strings = strings;
+	}
+
+	/**
+	 * The constructor of this class.
+	 */
+	public InnerListModel() {
+
+	}
+
+	/**
+	 * @param addList addList.
+	 */
+	public void add(String[] addList) {
+		ArrayList<String> aux = toList(addList);
+		ArrayList<String> temp = toList(strings);
+		for (int i = 0; i < aux.size(); i++) {
+			if (!temp.contains(aux.get(i))) {
+				temp.add(aux.get(i));
+			}
+		}
+		this.strings = toArray(temp);
+	}
+
+	/**
+	 * @param removeList removeList.
+	 */
+	public void remove(String[] removeList) {
+		ArrayList<String> aux = toList(removeList);
+		ArrayList<String> temp = toList(strings);
+		for (int i = 0; i < aux.size(); i++) {
+			String s = aux.get(i);
+			for (int j = 0; j < temp.size(); j++) {
+				if (temp.get(j).equals(s)) {
+					temp.remove(j);
+				}
+			}
+		}
+		this.strings = toArray(temp);
+	}
+
+	/**
+	 * @param temp temp.
+	 * @return a list.
+	 */
+	public ArrayList<String> toList(String[] temp) {
+		ArrayList<String> strings = new ArrayList<String>();
+		for (int i = 0; i < temp.length; i++) {
+			strings.add(temp[i]);
+		}
+		return strings;
+	}
+
+	/**
+	 * @param temp temp.
+	 * @return an array.
+	 */
+	public String[] toArray(ArrayList<String> temp) {
+		String[] strings = new String[temp.size()];
+		for (int i = 0; i < temp.size(); i++) {
+			strings[i] = temp.get(i);
+		}
+		return strings;
+	}
+
+	/**
+	 * @param index index.
+	 * @return length.
+	 */
+	public Object getElementAt(int index) {
+		return strings[index];
+	}
+
+	/**
+	 * @return length.
+	 */
+	public int getSize() {
+		return strings.length;
+	}
+
+	/**
+	 * The method return the strings.
+	 * @return the strings.
+	 */
+	public String[] getStrings() {
+		return strings;
+	}
+
+	/**
+	 * Set the strings to strings.
+	 * @param strings the strings to set
+	 */
+	public void setStrings(String[] strings) {
+		this.strings = strings;
+	}
+
+}
+
+
+
+
+

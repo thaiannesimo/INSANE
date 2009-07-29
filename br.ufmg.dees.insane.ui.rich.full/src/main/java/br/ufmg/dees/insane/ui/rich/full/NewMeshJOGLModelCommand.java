@@ -25,11 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -37,14 +33,12 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.parser.ParserGeoJOGLToMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
-import br.ufmg.dees.insane.util.geometry.Circle;
-import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseCombinableDialog;
 
 /**
  * This command makes a new MeshModel using a copy of Planar Subdivision 
@@ -99,19 +93,12 @@ public class NewMeshJOGLModelCommand implements Command {
 		// Getting the GeoDataStructure.
 		HalfEdgeDataStructure geoModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		
-		// Opening a dialog to choose the mesh composition.
-		int nV = geoModel.getNumberOfVertex();
-		int nEd = geoModel.getNumberOfEdge();
-		int nFc = geoModel.getNumberOfFaces();
-		NewMeshModelDialog dlg = new NewMeshModelDialog(frame, nV, nEd, nFc);
-		
-		if (dlg.getOptionButton() == 0) {
-			
-				combOption = dlg.getCombOption(); 
+				// Opening a dialog to choose the combinable.
+		 	
 				ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
-				parser.setCombineElements(combOption); 
-				//meshModel.setCombinedElemType(combOption); // FRAMED or PLANE or COMB
-
+				
+				ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame,false);
+				combDialog.setVisible(true);
 				// Copying the GeoDataStructure
 				meshModel = parser.copyDataStructure(geoModel);
 
@@ -167,10 +154,11 @@ public class NewMeshJOGLModelCommand implements Command {
 				// Clear the undo list.
 				frame.getUndoCmd().getUndoList().clear();
 				((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().display();
-		} else {
-			frame.getStatusBar().addText(bundle.getString("cmdCancel_msg2"));
-			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
-		}
+//		} else {
+//			frame.getStatusBar().addText(bundle.getString("cmdCancel_msg2"));
+//			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
+//		}
+				
 	}
 
 //  ****************************************************************************
