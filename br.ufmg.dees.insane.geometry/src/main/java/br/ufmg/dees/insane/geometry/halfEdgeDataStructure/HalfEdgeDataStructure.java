@@ -58,9 +58,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	
 	//used at clone()
 	private HalfEdgeDataStructure newDataStructure;
-	private LinkedList<Vertex> newVerticesList;
-	private LinkedList<Edge> newEdgesList;
-	private LinkedList<Face> newFacesList;
+	private LinkedList<Vertex> newVerticesList = new LinkedList<Vertex>();
+	private LinkedList<Edge> newEdgesList = new LinkedList<Edge>();
+	private LinkedList<Face> newFacesList = new LinkedList<Face>();
 	
 	/**
 	 * The constructor of this class.
@@ -1355,11 +1355,38 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		return control;
 	}
 	
-	public HalfEdgeDataStructure clone(){
+	/**
+	 * A method to clone the data structure.
+	 * @return the new data structure
+	 */
+	public HalfEdgeDataStructure clone() {
 		newDataStructure = new HalfEdgeDataStructure();
-		newVerticesList = this.getVerticesList();
-		newEdgesList = this.getEdgesList();
-		newFacesList = this.getFacesList();
+		
+		for (int i = 0; i < this.getVerticesList().size(); i++) {
+			Vertex v = new Vertex();
+			v.setId(this.getVerticesList().get(i).getId());
+			v.setCoords(this.getVerticesList().get(i).getCoords());
+			v.setCtrlVertex(this.getVerticesList().get(i).isCtrlVertex());
+			newVerticesList.add(v);
+		}
+		
+		for (int i = 0; i < this.getEdgesList().size(); i++) {
+			Edge e = new Edge();
+			e.setId(this.getEdgesList().get(i).getId());
+			e.setVStart(this.getEdgesList().get(i).getVStart());
+			e.setVEnd(this.getEdgesList().get(i).getVEnd());
+			e.setShapeCurve(this.getEdgesList().get(i).getShapeCurve());
+			e.setLeftHalfEdge(this.getEdgesList().get(i).getLeftHalfEdge());
+			e.setRightHalfEdge(this.getEdgesList().get(i).getRightHalfEdge());
+			newEdgesList.add(e);
+		}
+		
+		for (int i = 0; i < this.getFacesList().size(); i++) {
+			Face f = new Face();
+			f.setIndex(this.getFacesList().get(i).getId());
+			f.setLoopList(this.getFacesList().get(i).getLoopList());
+			newFacesList.add(f);
+		}
 		
 		for (int i = 0; i < newFacesList.size(); i++) {
 			copyFace(newFacesList.get(i));
@@ -1420,7 +1447,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		} else if (curve instanceof Circle) {
 			// copy the center point
 			Vertex center = this.copyVertex(this.getVertex(((Circle) e.getShapeCurve()).getCenter()));
-			if (this.getEdges(center).isEmpty()) {
+			if (newDataStructure.getEdges(center).isEmpty()) {
 				center.setCtrlVertex(true);
 			}
 			newVerticesList.remove(this.getVertex(((Circle) e.getShapeCurve()).getCenter()));
@@ -1435,7 +1462,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		} else if (curve instanceof Arc) {
 			// copy the center point
 			Vertex center = this.copyVertex(this.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-			if (this.getEdges(center).isEmpty()) {
+			if (newDataStructure.getEdges(center).isEmpty()) {
 				center.setCtrlVertex(true);
 			}
 			newVerticesList.remove(this.getVertex(((Arc) e.getShapeCurve()).getCenter()));
@@ -1454,7 +1481,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		} else if (curve instanceof QuadraticCurve) {
 			// copy the control point
 			Vertex control = this.copyVertex(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
-			if (this.getEdges(control).isEmpty()) {
+			if (newDataStructure.getEdges(control).isEmpty()) {
 				control.setCtrlVertex(true);
 			}
 			newVerticesList.remove(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
@@ -1472,13 +1499,13 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		} else if (curve instanceof CubicCurve) {
 			// copy the control point 1
 			Vertex control1 = this.copyVertex(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
-			if (this.getEdges(control1).isEmpty()) {
+			if (newDataStructure.getEdges(control1).isEmpty()) {
 				control1.setCtrlVertex(true);
 			}
 			newVerticesList.remove(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
 			// copy the control point 2
 			Vertex control2 = this.copyVertex(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
-			if (this.getEdges(control2).isEmpty()) {
+			if (newDataStructure.getEdges(control2).isEmpty()) {
 				control2.setCtrlVertex(true);
 			}
 			newVerticesList.remove(this.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
