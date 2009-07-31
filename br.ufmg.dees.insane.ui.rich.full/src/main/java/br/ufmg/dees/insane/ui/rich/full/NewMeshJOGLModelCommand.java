@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.ui.rich.full;
 
 import java.util.ResourceBundle;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -87,81 +85,11 @@ public class NewMeshJOGLModelCommand implements Command {
 	 * Makes a mesh model.
 	 */
 	private void makeMeshModel() {
-		
-		// Making a new MeshPrepModel
-		meshModel = new HalfEdgeDataStructure();
-
-		// Getting the GeoDataStructure.
-		HalfEdgeDataStructure geoModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
-		
-				// Opening a dialog to choose the combinable.
-		 	
-				ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
-								
-				ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame,false);
-				combDialog.setVisible(true);
-
 				
-				// Copying the GeoDataStructure
-				meshModel = parser.copyDataStructure(geoModel);
-
-				// Setting the copy of GeoDataStructure to the MeshModel
-				//meshModel.setDataStructure(copyDataStructure);
-
-				// Setting another attributes
-				//meshModel.setIsModified(false);
-				//meshModel.setHasAttributes(false);
-				int nMdl = ModelList.getMeshModelList().size() + 1; //
-				
-				//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
-				//meshModel.setPath(geoModel.getPath());
-				//meshModel.setFileParent(geoModel.getFileParent());
-				meshModel.setId(geoModel.getId().replace(".geo", "") + "@M" + nMdl);
-				
-				// Setting the mesh name and path to the frame
-				frame.setMeshName(meshModel.getId());
-				//frame.setPath(geoModel.getFileParent());
-
-				// Makes the Internal Interface Mesh
-				InternalInterfaceMeshJOGL newIntFrame = new InternalInterfaceMeshJOGL();
-				
-				((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
-				((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-				newIntFrame.setMeshModel(meshModel);
-				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getId() + " - v1");
-				newIntFrame.setName("v1");
-				
-				// Getting the geoViewState and setting the mesh visualizables
-				IViewJOGL geoView = ((IViewJOGL)intFrame.getView());
-				IViewJOGL meshView = ((IViewJOGL)intFrame.getView());
-				ViewStateJOGL geoViewState = geoView.getViewStateJOGL();
-				ViewStateJOGL meshViewState = meshView.getViewStateJOGL();
-				
-				((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setBackground(geoView.getDrawingAreaJOGL().getBackground());
-				((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(geoView.getDrawingAreaJOGL().getGridColor());
-				
-				meshViewState.getVertexVisualizable().setColor(geoViewState.getVertexVisualizable().getColor());
-				meshViewState.getEdgeVisualizable().setColor(geoViewState.getEdgeVisualizable().getColor());
-				meshViewState.getFaceVisualizable().setColor(geoViewState.getFaceVisualizable().getColor());
-				meshViewState.getGeneralVisualizable().setSelectColor(geoViewState.getGeneralVisualizable().getSelectColor());
-				
-				// Adding the observer and the internal frame.
-				//meshModel.addObserver(newIntFrame);
-				frame.addInternalFrame(newIntFrame);
-				//ModelList.getMeshModelList().add(meshModel);
-				
-				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getId() + bundle.getString("cmdNew_msg2"));
-				
-				
-				// Clear the undo list.
-				frame.getUndoCmd().getUndoList().clear();
-				((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().display();
-//		} else {
-//			frame.getStatusBar().addText(bundle.getString("cmdCancel_msg2"));
-//			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
-//		}
-				
+		// Opening a dialog to choose the combinable.
+		ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame,false);
+		combDialog.setVisible(true);
+					
 	}
 
 //  ****************************************************************************
