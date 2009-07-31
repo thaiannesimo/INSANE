@@ -46,8 +46,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -95,7 +93,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 450;
     	this.init();
-    	this.setDimensionComponent(this, new Dimension(w, 390));
+    	this.setDimensionComponent(this, new Dimension(w, 260));
     	this.setLocationRelativeTo(frame); 
     	this.setResizable(false);
         this.setModal(true);
@@ -113,55 +111,9 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     	this.makePlaneElemList();
     	
         container = getContentPane();
-        container.add(BorderLayout.NORTH, getAnalysisGroupPanel());
         container.add(BorderLayout.CENTER, getAnalysisTypePanel());
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
-    
-//  ****************************************************************************
-    
-    /** 
-     * Returns the loading column 1 panel.
-     * @return loadingColumn1Panel
-     */
-    @SuppressWarnings("static-access")
-	private JPanel getAnalysisGroupPanel() {
-    	Dimension dimGroupPanel     = new Dimension(w, 120);
-    	Dimension dimScrollPanel    = new Dimension(w - 20, 90);
-    	
-    	JPanel anGroupPanel = new JPanel();
-    	anGroupPanel.setLayout(new BoxLayout(anGroupPanel, BoxLayout.Y_AXIS));
-    	anGroupPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg201")));
-  		this.setDimensionComponent(anGroupPanel, dimGroupPanel);
-  		
-  		//----------------------------------------------------------------------
-  		String[] analysisTypeOptions = null;
-  		analysisTypeOptions = combinable.getInstanciables();
-
-  		groupList = new JList(analysisTypeOptions);
-  		groupList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-  		groupList.setSelectedIndex(0);
-  		groupList.setVisibleRowCount(6);
-  		groupList.setFixedCellHeight(20);
-  		groupList.setAutoscrolls(true);
-  		groupList.setForeground(Color.green);
-  		groupList.setBackground(Color.black);
-  		groupList.addListSelectionListener(
-                new ListSelectionListener() {
-             	   public void valueChanged(ListSelectionEvent e) {
-             		  updateAnalysisModelList();
- 					}
- 				});
-
-  		JScrollPane scrollPanel = new JScrollPane(groupList);
-  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-  		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-  		anGroupPanel.add(scrollPanel);
-  		
-  		return anGroupPanel;
-    }  	
     
 //  ****************************************************************************
     
@@ -181,6 +133,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
   		//----------------------------------------------------------------------
   		
   		anModelList = new JList();
+  		anModelList.setListData(combinable.getAnalysisModelTypes());
   		anModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
   		anModelList.setSelectedIndex(0);
   		anModelList.setVisibleRowCount(6);
@@ -188,7 +141,6 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
   		anModelList.setAutoscrolls(true);
   		anModelList.setForeground(Color.green);
   		anModelList.setBackground(Color.black);
-  		this.updateAnalysisModelList();
 
   		JScrollPane scrollPanel = new JScrollPane(anModelList);
   		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
@@ -201,27 +153,6 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     }  	
     
 //  ****************************************************************************
-    
-    /**
-     *  Updates the analysis model list component.
-     */
-    @SuppressWarnings("static-access")
-	private void updateAnalysisModelList() {
-    	String anTypeId = (String) groupList.getSelectedValue();
-    	String[] anModelOptions = null;
-    	
-    	if (anTypeId.equals("Framed Static Linear Analysis")) {
-    		anModelOptions = combinable.getInstance(anTypeId).getAnalysisModelTypes();
-    	} else {
-    		anModelOptions = new String[0];
-    	}
-    	
-		anModelList.setListData(anModelOptions);
-		anModelList.setSelectedIndex(0);
-		anModelList.repaint();
-    }
-    
-//  ****************************************************************************    
     
     /**
      * @return panelButtons

@@ -84,14 +84,12 @@ import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GridSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.SettingsCommand;
 
-
 /**
- * This class makes an Intenalframe for a Desktop.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since october 2006
- * @version 18/02/2008
+ * A class to represent the internal interface for Attributes.
+ * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
+ * @version 31 July 2009
  */
-public class InternalInterfaceAtributtes extends InsaneInternalInterface {
+public class InternalInterfaceAttributes extends InsaneInternalInterface {
 
 	private static final long	serialVersionUID		= 1L;
 
@@ -102,8 +100,8 @@ public class InternalInterfaceAtributtes extends InsaneInternalInterface {
 	private Command				cmdOpenMesh;			//= new OpenMeshCommand(this);
 	private Command				cmdSaveFile;			//= new SaveFileCommand(this);
 	private Command				cmdSaveFileAs;			//= new SaveFileAsCommand(this);
-	private Command				cmdClose;				//	= new CloseCommand(this);
-	private Command				cmdExit;				//	= new ExitCommand(this);
+	private Command				cmdClose;				//= new CloseCommand(this);
+	private Command				cmdExit;				//= new ExitCommand(this);
 
 	// Windows Commands
 	private Command				cmdTileView;			//= new TileViewCommand(this);
@@ -213,8 +211,6 @@ public class InternalInterfaceAtributtes extends InsaneInternalInterface {
 	private Command 			cmdShowNodesCoords 		= new ShowNodesCoordsCommand(this);
 	private Command 			cmdShowElementsLabels 	= new ShowElementsLabelsCommand(this);
 	private Command 			cmdShowElementsSection 	= new ShowElementsSectionsCommand(this);
-
-
 	
 // ****************************************************************************
 // Menu Itens
@@ -314,7 +310,6 @@ public class InternalInterfaceAtributtes extends InsaneInternalInterface {
 	private static CmdMenu		itemMkRegion4			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
 	private static CmdMenu		itemMkMesh			    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdMenu		itemTriangulate			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));	
-
 	
 	// Menu Model
 	private static JMenu		menuModel				= new JMenu();	
@@ -344,7 +339,7 @@ public class InternalInterfaceAtributtes extends InsaneInternalInterface {
 	private static CmdMenu		itemElemPtLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu		itemElemLineLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
 	private static CmdMenu		itemElemPlaneLineLoads	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
-	private static CmdMenu		itemElemPlanePtLoads		    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
+	private static CmdMenu		itemElemPlanePtLoads	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
 	private static CmdMenu		itemElemAreaLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
 
 
@@ -443,11 +438,11 @@ public class InternalInterfaceAtributtes extends InsaneInternalInterface {
 	private static JToolBar		loadsToolBar			= new JToolBar();
 	private static CmdButton	btnLoadings				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
 	private static CmdButton	btnNodalLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
-	private static CmdButton	btnElemPtLoads				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
-	private static CmdButton	btnElemPlanePtLoads		    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
-	private static CmdButton	btnElemLineLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
-	private static CmdButton	btnElemPlaneLineLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
-	private static CmdButton	btnElemAreaLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
+	private static CmdButton	btnElemPtLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
+	private static CmdButton	btnElemPlanePtLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
+	private static CmdButton	btnElemLineLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
+	private static CmdButton	btnElemPlaneLineLoads	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
+	private static CmdButton	btnElemAreaLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
 
 	private static JToolBar		secmatToolBar			= new JToolBar();
 	private static CmdButton	btnSectionList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
@@ -461,19 +456,19 @@ public class InternalInterfaceAtributtes extends InsaneInternalInterface {
 	private static CmdButton	btnExportXMLFem         = new CmdButton("E");
 	
 	// ToolBar OnOff
-	private static JToolBar		onOffToolBar				= new JToolBar();
-	private static CmdButton    showElementLoadsButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
-	private static CmdButton    showNodalLoadsButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
+	private static JToolBar		onOffToolBar			= new JToolBar();
+	private static CmdButton    showElementLoadsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
+	private static CmdButton    showNodalLoadsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
 	
 	// ToolBar Show
-	private static JToolBar		showToolBar					= new JToolBar();
-	private static CmdButton 	showNodesLabelButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
-	private static CmdButton 	showNodesCoordsButton 	 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
-	private static CmdButton 	showElementsLabelsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+	private static JToolBar		showToolBar				= new JToolBar();
+	private static CmdButton 	showNodesLabelButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+	private static CmdButton 	showNodesCoordsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+	private static CmdButton 	showElementsLabelsButton	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
 	private static CmdButton 	showElementsSectionButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionList.gif")));	
-	private static CmdButton 	btnShowSelected     		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
-	private static CmdButton 	btnShowAll          		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
-	private static CmdButton 	btnHideSelected     		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
+	private static CmdButton 	btnShowSelected     	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
+	private static CmdButton 	btnShowAll          	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+	private static CmdButton 	btnHideSelected     	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 		
 // *****************************************************************************
 
@@ -481,7 +476,7 @@ public class InternalInterfaceAtributtes extends InsaneInternalInterface {
 	 * The constructor method. <br>
 	 * Calls the setInitialInterface() method throwing an exception.
 	 */
-	public InternalInterfaceMesh() {
+	public InternalInterfaceAttributes() {
 		try {
 			init();
 		} catch (Exception e) {
