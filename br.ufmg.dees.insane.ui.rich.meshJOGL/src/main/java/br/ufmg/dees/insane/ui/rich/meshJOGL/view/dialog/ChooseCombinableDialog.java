@@ -86,9 +86,7 @@ public class ChooseCombinableDialog extends JDialog {
 	private InternalInterface intFrame;
 	
 	private String[] combinablesLabelList;
-	
 	private Combinable combinable;
-
 
 	/**
 	 * The Constructor method for this class.
@@ -150,8 +148,9 @@ public class ChooseCombinableDialog extends JDialog {
 		okButton.setBounds(100, 330, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				combinable = Combinable.getInstance((String) combinablesList.getSelectedValue());
-								
+				if ((String) combinablesList.getSelectedValue() != null) {
+					combinable = Combinable.getInstance((String) combinablesList.getSelectedValue());
+				}								
 					if (combinable == null) {
 						JOptionPane.showMessageDialog(intFrame, "Choose another combinable type, the chosen one is not valid!", "Invalid Combinable", JOptionPane.WARNING_MESSAGE);
 					} else {						
@@ -205,13 +204,10 @@ public class ChooseCombinableDialog extends JDialog {
 							newIntFrame.setMeshModel(meshModel);
 							newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() + " - v1");
 							newIntFrame.setName("v1");
-							
-					
-							
+												
 							((InsaneInterface) intFrame.getOwner()).getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 							((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle2.getString("cmdNew_msg1") + meshModel.getId() + bundle2.getString("cmdNew_msg2"));
-							
-							
+												
 							// Clear the undo list.
 							((InsaneInterface) intFrame.getOwner()).getUndoCmd().getUndoList().clear();
 							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().display();
@@ -245,8 +241,6 @@ public class ChooseCombinableDialog extends JDialog {
 				
 	} //end of initComponents
 	
-	
-
 	/**
 	 * @return the combinable
 	 */
