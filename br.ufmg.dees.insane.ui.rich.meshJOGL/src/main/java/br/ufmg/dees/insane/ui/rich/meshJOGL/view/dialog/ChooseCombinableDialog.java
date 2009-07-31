@@ -42,11 +42,13 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -82,6 +84,9 @@ public class ChooseCombinableDialog extends JDialog {
 	private String[] combinablesLabelList;
 	private InnerListModel listModel = new InnerListModel();
 	
+	private boolean isCombinableValid;
+
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent interface
@@ -105,10 +110,10 @@ public class ChooseCombinableDialog extends JDialog {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		this.setSize(new Dimension(220, 200));
-		this.setPreferredSize(new Dimension(220, 200));
-		this.setMaximumSize(new Dimension(220, 200));
-		this.setMinimumSize(new Dimension(220, 200));
+		this.setSize(new Dimension(400, 400));
+		this.setPreferredSize(new Dimension(400, 400));
+		this.setMaximumSize(new Dimension(400, 400));
+		this.setMinimumSize(new Dimension(400, 400));
 
 		this.setResizable(false);
 		this.setTitle("Combinable");
@@ -121,7 +126,7 @@ public class ChooseCombinableDialog extends JDialog {
 		combinablesPanel = new JPanel();
 		combinablesPanel.setLayout(new GridLayout());
 		combinablesPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		combinablesPanel.setBounds(20, 10, 180, 80);
+		combinablesPanel.setBounds(25, 10, 350, 300);
 		getContentPane().add(combinablesPanel);
 		
 		//combinablesList
@@ -130,7 +135,7 @@ public class ChooseCombinableDialog extends JDialog {
 		combinablesList.setForeground(new Color(0, 255, 0));
 		combinablesListScrollPane = new JScrollPane();
 		combinablesListScrollPane.setViewportView(combinablesList);
-		combinablesList.setSelectionMode(0);
+		combinablesList.setSelectionMode(1);
 		combinablesPanel.add(combinablesListScrollPane);
 				
 		// OK button
@@ -138,20 +143,29 @@ public class ChooseCombinableDialog extends JDialog {
 		okButton.setText(bundle.getString("dlgCFMBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(10, 110, 80, 25);
+		okButton.setBounds(100, 330, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				close();
+				Combinable comb = Combinable.getInstance((String) combinablesList.getSelectedValue());
+						
+				((InsaneInterface) intFrame.getOwner()).setCombinable(comb);
+				
+					if (((InsaneInterface) intFrame.getOwner()).getCombinable() == null) {
+						JOptionPane.showMessageDialog(intFrame, "Choose another combinable type, the chosen one is not valid!", "Invalid Combinable", JOptionPane.WARNING_MESSAGE);
+					} else {
+						close();
+					}
+				
+				
 			}
 		});
 	
-		// Material button
+		// cancel button
 		cancelButton = new JButton();
 		cancelButton.setText(bundle.getString("dlgCFMBtnCancel"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
-		cancelButton.setBounds(110, 110, 80, 25);
+		cancelButton.setBounds(220, 330, 80, 25);
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -170,6 +184,20 @@ public class ChooseCombinableDialog extends JDialog {
 	private void close() {
 		this.dispose();
 			
+	}
+	
+	/**
+	 * @return the isCombinableValid
+	 */
+	public boolean isCombinableValid() {
+		return isCombinableValid;
+	}
+
+	/**
+	 * @param isCombinableValid the isCombinableValid to set
+	 */
+	public void setCombinableValid(boolean isCombinableValid) {
+		this.isCombinableValid = isCombinableValid;
 	}
 } 
 
@@ -284,6 +312,7 @@ class InnerListModel extends AbstractListModel {
 		this.strings = strings;
 	}
 
+	
 }
 
 

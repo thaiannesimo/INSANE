@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.ui.rich.full;
 
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -85,8 +87,7 @@ public class NewMeshJOGLModelCommand implements Command {
 	 * Makes a mesh model.
 	 */
 	private void makeMeshModel() {
-		String combOption;
-
+		
 		// Making a new MeshPrepModel
 		meshModel = new HalfEdgeDataStructure();
 
@@ -96,9 +97,11 @@ public class NewMeshJOGLModelCommand implements Command {
 				// Opening a dialog to choose the combinable.
 		 	
 				ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
-				
+								
 				ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame,false);
 				combDialog.setVisible(true);
+
+				
 				// Copying the GeoDataStructure
 				meshModel = parser.copyDataStructure(geoModel);
 
