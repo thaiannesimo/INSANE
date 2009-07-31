@@ -518,7 +518,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	/** {@inheritDoc} */
 	public int getModule() {
-		return InsaneConstants.MODULE_PROCESSOR;
+		return InsaneConstants.MODULE_CROSSSECTION;
 	}
 
 	/**

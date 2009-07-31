@@ -38,6 +38,8 @@ public class InsaneConstants {
 	public static final int MODULE_MESH = 2;
 	public static final int MODULE_PROCESSOR = 3;
 	public static final int MODULE_POSTPROCESSOR = 4;
+	public static final int MODULE_ATRIBUTES = 5;
+	public static final int MODULE_CROSSSECTION = 6;
 	
 	//Toolbar constants
 	public static final int TOOLBAR_NORTH = 1;
