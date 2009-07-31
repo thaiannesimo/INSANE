@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -143,6 +144,8 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
   		groupList.setVisibleRowCount(6);
   		groupList.setFixedCellHeight(20);
   		groupList.setAutoscrolls(true);
+  		groupList.setForeground(Color.green);
+  		groupList.setBackground(Color.black);
   		groupList.addListSelectionListener(
                 new ListSelectionListener() {
              	   public void valueChanged(ListSelectionEvent e) {
@@ -183,6 +186,8 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
   		anModelList.setVisibleRowCount(6);
   		anModelList.setFixedCellHeight(20);
   		anModelList.setAutoscrolls(true);
+  		anModelList.setForeground(Color.green);
+  		anModelList.setBackground(Color.black);
   		this.updateAnalysisModelList();
 
   		JScrollPane scrollPanel = new JScrollPane(anModelList);
