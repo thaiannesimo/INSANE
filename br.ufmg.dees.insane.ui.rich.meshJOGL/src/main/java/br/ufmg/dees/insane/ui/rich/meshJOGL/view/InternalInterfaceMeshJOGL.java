@@ -547,7 +547,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 
 	/**
 	 * Sets the Mesh Model to this Internal Interface.
-	 * @param mdl The PrepModel
+	 * @param dataStructure the half-edge data structure
 	 */
 	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
 		((IViewJOGL) this.view).getControllerJOGL().setDataStructure(dataStructure);

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.commons;
 /**
  * Defines some constants.
  * @author Flavio Fonseca
- * @sice April 2007
+ * @since April 2007
  */
 public class InsaneConstants {
 	
@@ -38,7 +38,7 @@ public class InsaneConstants {
 	public static final int MODULE_MESH = 2;
 	public static final int MODULE_PROCESSOR = 3;
 	public static final int MODULE_POSTPROCESSOR = 4;
-	public static final int MODULE_ATRIBUTES = 5;
+	public static final int MODULE_ATTRIBUTES = 5;
 	public static final int MODULE_CROSSSECTION = 6;
 	
 	//Toolbar constants

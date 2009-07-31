@@ -114,14 +114,19 @@ public class Insane {
 
 		frame.getItemPostpModelList().setCommand(new ModelSelectionCommand(frame));
 
-/*----->frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));*/
-		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
+		if (true) {
+			frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
+		} else {
+			frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
+		}
+		
+		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));
 		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommand(frame));
 	}
 
 	/**
-	 * Sets Look And Feel. Starts Aplication
+	 * Sets Look And Feel. Starts Application
 	 * @param args The arguments
 	 */
 	public static void main(String[] args) {

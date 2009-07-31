@@ -25,9 +25,6 @@
  */
 package br.ufmg.dees.insane.parser;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 
 /**
@@ -37,14 +34,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
  */
 public class ParserGeoJOGLToMeshJOGL {
 
-	private ArrayList<Edge> edgesList;
-	//private String combineElements;
-
 	/**
 	 *  The default constructor.
 	 */
 	public ParserGeoJOGLToMeshJOGL() {
-		edgesList = new ArrayList<Edge>();
 	}
 
 	/** 
@@ -55,21 +48,5 @@ public class ParserGeoJOGLToMeshJOGL {
 	public HalfEdgeDataStructure copyDataStructure(HalfEdgeDataStructure geoModel) {
 		return geoModel.clone();
 	}
-
-	/** 
-	 * Returns the edge with the same id.
-	 * @param id The id of an specified edge.
-	 * @return an edge
-	 */
-	private Edge getEdgeWithId(String id) {
-		Edge edge = new Edge();
-		for (int i = 0; i < edgesList.size(); i++) {
-			if (id.equals((edgesList.get(i).getId()))) {
-				edge = (edgesList.get(i));
-			}
-		}
-		return edge;
-	}
-
 
 }

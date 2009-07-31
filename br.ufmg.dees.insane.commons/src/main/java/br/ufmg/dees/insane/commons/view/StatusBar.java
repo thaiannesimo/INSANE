@@ -65,7 +65,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
 	private final CmdToggleButton geom = new CmdToggleButton();
 	private final CmdToggleButton mesh = new CmdToggleButton();
-	private final CmdToggleButton atbt = new CmdToggleButton();
+	private final CmdToggleButton attb = new CmdToggleButton();
 	private final CmdToggleButton proc = new CmdToggleButton();
 	private final CmdToggleButton post = new CmdToggleButton();
 
@@ -78,7 +78,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
 	private final Command modGeomCmd;
 	private final Command modMeshCmd;
-	private final Command modAtbtCmd;
+	private final Command modAttbCmd;
 	private final Command modProcCmd;
 	private final Command modPostCmd;
 
@@ -111,7 +111,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
 		modGeomCmd = new GeometryCommand(parent);
 		modMeshCmd = new MeshCommand(parent);
-		modAtbtCmd = new AtributesCommand(parent);
+		modAttbCmd = new AtributesCommand(parent);
 		modProcCmd = new ProcessorCommand(parent);
 		modPostCmd = new PostProcessorCommand(parent);
 
@@ -143,10 +143,10 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		mesh.addActionListener(parent);
 		modules.add(mesh);
 		
-		atbt.setMargin(new Insets(0, 1, 0, 1));
-		atbt.setCommand(modAtbtCmd);
-		atbt.addActionListener(parent);
-		modules.add(atbt);
+		attb.setMargin(new Insets(0, 1, 0, 1));
+		attb.setCommand(modAttbCmd);
+		attb.addActionListener(parent);
+		modules.add(attb);
 		
 		proc.setMargin(new Insets(0, 1, 0, 1));
 		proc.setCommand(modProcCmd);
@@ -182,6 +182,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
 		geom.setText(bundle.getString("modGeometry"));
 		mesh.setText(bundle.getString("modMesh"));
+		attb.setText("Attributes");
 		proc.setText(bundle.getString("modProcessor"));
 		post.setText(bundle.getString("modPostProcessor"));
 
@@ -289,8 +290,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.geom.setSelected(false);
 			this.mesh.setEnabled(false);
 			this.mesh.setSelected(false);
-			this.atbt.setEnabled(false);
-			this.atbt.setSelected(false);	
+			this.attb.setEnabled(false);
+			this.attb.setSelected(false);	
 			this.proc.setEnabled(false);
 			this.proc.setSelected(false);
 			this.post.setEnabled(false);
@@ -300,8 +301,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.geom.setSelected(true);
 			this.mesh.setEnabled(true);
 			this.mesh.setSelected(false);
-			this.atbt.setEnabled(false);
-			this.atbt.setSelected(false);
+			this.attb.setEnabled(false);
+			this.attb.setSelected(false);
 			this.proc.setEnabled(false);
 			this.proc.setSelected(false);
 			this.post.setEnabled(false);
@@ -311,30 +312,30 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.geom.setSelected(false);
 			this.mesh.setEnabled(true);
 			this.mesh.setSelected(true);
-			this.atbt.setEnabled(false);
-			this.atbt.setSelected(false);
-			this.proc.setEnabled(true);
+			this.attb.setEnabled(true);
+			this.attb.setSelected(false);
+			this.proc.setEnabled(false);
 			this.proc.setSelected(false);
 			this.post.setEnabled(false);
 			this.post.setSelected(false);
-		} else if (module == InsaneConstants.MODULE_ATRIBUTES) {
+		} else if (module == InsaneConstants.MODULE_ATTRIBUTES) {
 			this.geom.setEnabled(false);
 			this.geom.setSelected(false);
 			this.mesh.setEnabled(false);
 			this.mesh.setSelected(false);
-			this.atbt.setEnabled(true);
-			this.atbt.setSelected(true);			
+			this.attb.setEnabled(true);
+			this.attb.setSelected(true);			
 			this.proc.setEnabled(true);
 			this.proc.setSelected(false);
-			this.post.setEnabled(true);
+			this.post.setEnabled(false);
 			this.post.setSelected(false);
 		} else if (module == InsaneConstants.MODULE_PROCESSOR) {
 			this.geom.setEnabled(false);
 			this.geom.setSelected(false);
 			this.mesh.setEnabled(false);
 			this.mesh.setSelected(false);
-			this.atbt.setEnabled(false);
-			this.atbt.setSelected(false);
+			this.attb.setEnabled(false);
+			this.attb.setSelected(false);
 			this.proc.setEnabled(true);
 			this.proc.setSelected(true);
 			this.post.setEnabled(true);
@@ -344,8 +345,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.geom.setSelected(false);
 			this.mesh.setEnabled(false);
 			this.mesh.setSelected(false);
-			this.atbt.setEnabled(false);
-			this.atbt.setSelected(false);
+			this.attb.setEnabled(false);
+			this.attb.setSelected(false);
 			this.proc.setEnabled(false);
 			this.proc.setSelected(false);
 			this.post.setEnabled(true);
@@ -354,6 +355,14 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
 	}
 
+	/** 
+	 * Returns attributes button.
+	 * @return attb button
+	 */
+	public CmdToggleButton getAttributesBtn() {
+		return this.attb;
+	}
+	
 	/** 
 	 * Returns mesh button.
 	 * @return mesh button
@@ -373,7 +382,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	
 	
 	/** 
-	 * Returns postp button.
+	 * Returns post-processor button.
 	 * @return post button
 	 */
 	public CmdToggleButton getPostBtn() {
