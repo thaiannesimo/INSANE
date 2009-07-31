@@ -25,17 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.util.ResourceBundle;
-
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.parser.ParserGeoJOGLToMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseCombinableDialog;
@@ -51,8 +44,6 @@ public class NewMeshJOGLModelCommand implements Command {
 
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
-	private HalfEdgeDataStructure meshModel;
-	private ResourceBundle bundle;
 
 //  ****************************************************************************	
 	
@@ -70,7 +61,6 @@ public class NewMeshJOGLModelCommand implements Command {
 	 */
 	public void execute() {		
 		this.intFrame = this.frame.getActiveInternalFrame();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		
 		if (intFrame instanceof InternalInterfaceGeoJOGL) {
 			this.makeMeshModel();
@@ -87,7 +77,7 @@ public class NewMeshJOGLModelCommand implements Command {
 	private void makeMeshModel() {
 				
 		// Opening a dialog to choose the combinable.
-		ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame,false);
+		ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame, false);
 		combDialog.setVisible(true);
 					
 	}

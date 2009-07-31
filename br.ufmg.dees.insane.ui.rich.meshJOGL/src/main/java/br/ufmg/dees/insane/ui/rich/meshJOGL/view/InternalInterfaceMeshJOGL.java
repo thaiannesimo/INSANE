@@ -102,6 +102,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ChooseAnalysisModelCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop, adapted for OpenGL.
@@ -121,8 +122,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
-	
-	
 	//private Command			cmdInformation			= new NotImplementedCommand(this);
 
 	// File Commands
@@ -177,7 +176,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	private Command				cmdSelectOnlyEdges		= new SetSelectEdgeCommand(this);
 	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);
 
-	// Mesh Command
+	// Mesh Commands
+	private Command				cmdSetAttributes		= new ChooseAnalysisModelCommand(this);
 	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
 	private Command				cmdDivideOpenFace		= new DivideEdgesCommand(this);
 	private Command				cmdDelete				= new RemoveObjectsCommand(this);
@@ -617,6 +617,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		menus.add(getMenuSelect());
 		menus.add(getMenuSettings());
 		menus.add(getMenuMesh());
+		//menus.add(getMenuModel());
 		menus.add(getMenuWindow());
 		itemDivideFramed.setEnabled(true);
 		itemBreak.setEnabled(true);
@@ -638,6 +639,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		tbs.add(getToolBarFile());
 		tbs.add(getToolBarSettings());
 		tbs.add(getToolBarMesh());
+		//tbs.add(getToolBarModel());
 		btnDivideFramed.setEnabled(true);
 		btnBreak.setEnabled(true);
 
@@ -1329,6 +1331,13 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 
 		menuMesh.addSeparator();
 
+		menuMesh.add(itemSetAttributes);
+		itemSetAttributes.removeListeners();
+		itemSetAttributes.setCommand(cmdSetAttributes);
+		itemSetAttributes.addActionListener(this);
+		
+		menuMesh.addSeparator();
+
 		menuMesh.add(itemListElements);
 		itemListElements.removeListeners();
 		itemListElements.setCommand(cmdListElements);
@@ -1502,6 +1511,14 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		btnDivideFramed.setCommand(cmdDivideOpenFace);
 		btnDivideFramed.addActionListener(this);
 
+		meshToolBar.addSeparator();
+		
+		meshToolBar.add(btnSetAttributes);
+		setDimensionButtons(btnSetAttributes);
+		btnSetAttributes.removeListeners();
+		btnSetAttributes.setCommand(cmdSetAttributes);
+		btnSetAttributes.addActionListener(this);
+		
 		return meshToolBar;
 	}
 

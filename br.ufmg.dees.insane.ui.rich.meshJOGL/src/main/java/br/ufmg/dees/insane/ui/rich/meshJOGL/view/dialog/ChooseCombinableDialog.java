@@ -85,10 +85,7 @@ public class ChooseCombinableDialog extends JDialog {
 			
 	private InternalInterface intFrame;
 	
-	private ViewStateJOGL state;
-		
 	private String[] combinablesLabelList;
-	private InnerListModel listModel = new InnerListModel();
 	
 	private Combinable combinable;
 
@@ -101,7 +98,6 @@ public class ChooseCombinableDialog extends JDialog {
 	public ChooseCombinableDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		

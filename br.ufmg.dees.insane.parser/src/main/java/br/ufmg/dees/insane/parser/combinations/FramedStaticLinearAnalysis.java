@@ -59,7 +59,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis {
 	 * @return the label of this class.
 	 */
 	public String getLabel() {
-		return "FramedStaticLinearAnalysis";
+		return "Framed Static Linear Analysis";
 	}
 
 	/** {@inheritDoc} */

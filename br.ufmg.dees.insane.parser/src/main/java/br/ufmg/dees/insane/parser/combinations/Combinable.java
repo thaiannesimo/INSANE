@@ -127,12 +127,24 @@ public abstract class Combinable {
 	}
 
 	/**
+	 * The method gets all the analysis model types available for the Combinable.
+	 * @return a list of all ananylsis model types
+	 */
+	public String[] getAnalysisModelTypes() {
+		String[] types = new String[getAnalysisModelList().size()];
+		for (int i = 0; i < types.length; i++) {
+			types[i] = this.getAnalysisModelList().get(i).getLabel();
+		}
+		return types;
+	}
+	
+	/**
 	 * The method creates a instance of a specified class.
 	 * @param s the label of the "instanciable" class
 	 * @return a "combinable" object.
 	 */
 	public static Combinable getInstance(String s) {
-		if (s.equals("FramedStaticLinearAnalysis")) {
+		if (s.equals("Framed Static Linear Analysis")) {
 			return new FramedStaticLinearAnalysis();
 		}
 		return null;
@@ -143,7 +155,7 @@ public abstract class Combinable {
 	 */
 	public static String[] getInstanciables() {
 		String[] s = new String[4];
-		s[0] = "FramedStaticLinearAnalysis";
+		s[0] = "Framed Static Linear Analysis";
 		s[1] = "Ulalá!!!";
 		s[2] = "Albert Eisntein@@@@@@";
 		s[3] = "INSANEEEE";

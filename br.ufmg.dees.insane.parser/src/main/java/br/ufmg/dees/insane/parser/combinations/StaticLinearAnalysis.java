@@ -64,7 +64,7 @@ public class StaticLinearAnalysis extends Combinable {
 	 * @return the label of this class.
 	 */
 	public String getLabel() {
-		return "StaticLinearAnalysis";
+		return "Static Linear Analysis";
 	}
 
 	/** {@inheritDoc} */
