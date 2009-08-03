@@ -99,7 +99,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 
 /**
  * This class makes an Intenalframe for a Desktop.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Ferreira, Reginaldo & Pitangueira, Roque & Belem, Carlos & Cordeiro, Debora
  * @since 31 July 2009
  */
 public class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
@@ -474,7 +474,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		// Makes the panelDraw
 		this.getDrawArea().setLayout(new BorderLayout());
 		this.getDrawArea().removeAll();
-		this.getDrawArea().add(((MeshJOGLView) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.getDrawArea().add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
 		this.getDrawArea().repaint();
 		this.getDrawArea().updateUI();
 
@@ -633,7 +633,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 //			btnIniEqNForce.setEnabled(false);
 //		}
 		
-		this.getView().getDrawingArea().removeAllCommands();
+		((IViewJOGL)this.getView()).getDrawingAreaJOGL().removeAllCommands();
 		this.setMenuFile();
 		this.setStateButtons();
 
@@ -2026,7 +2026,22 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemElemPlaneLineLoads.setEnabled(op);
 		itemElemAreaLoads.setEnabled(op);
 	}
+	
+	
+	/**
+	 * @return the view
+	 */
+	public IView getView() {
+		return view;
+	}
 
+	/**
+	 * @param view the view to set
+	 */
+	public void setView(IView view) {
+		this.view = view;
+	}
+	
 	/**
 	 * @return the btnSelect
 	 */

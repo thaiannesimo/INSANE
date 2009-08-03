@@ -87,11 +87,11 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	public void init() {
 		this.clearComposers();
 		
-		elementsComposer = new ElementsComposer((MeshJOGLView) this.view, this.getDataStructure());
+		elementsComposer = new ElementsComposer((IViewJOGL) this.view, this.getDataStructure());
 		elementsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(elementsComposer);
 
-		nodesComposer = new NodesComposer((MeshJOGLView) this.view, this.getDataStructure());
+		nodesComposer = new NodesComposer((IViewJOGL) this.view, this.getDataStructure());
 		nodesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodesComposer);
 

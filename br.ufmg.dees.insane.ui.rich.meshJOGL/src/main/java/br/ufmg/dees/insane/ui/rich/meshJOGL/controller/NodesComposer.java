@@ -78,12 +78,12 @@ public class NodesComposer implements Composable {
 	 * @param view The view.
 	 * @param mdl The MeshPrepModel.
 	 */
-	public NodesComposer(MeshJOGLView view, HalfEdgeDataStructure meshModel) {
+	public NodesComposer(IViewJOGL view, HalfEdgeDataStructure meshModel) {
 		this.view = view;
 		this.da = view.getDrawingAreaJOGL();
 		this.controller = (MeshJOGLPrepController) view.getControllerJOGL();
 		this.meshModel = meshModel;
-		this.vertexVisualizable = ((MeshJOGLViewState) view.getViewStateJOGL()).getVertexVisualizable();
+		this.vertexVisualizable = (view.getViewStateJOGL()).getVertexVisualizable();
 	}
 
 // ****************************************************************************

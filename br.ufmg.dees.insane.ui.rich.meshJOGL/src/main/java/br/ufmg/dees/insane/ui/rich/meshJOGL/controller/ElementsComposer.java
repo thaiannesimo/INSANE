@@ -38,10 +38,10 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -60,7 +60,7 @@ public class ElementsComposer implements Composable {
 
 	private HalfEdgeDataStructure 	meshModel;
 	private DrawingAreaJOGL 		da;
-	private MeshJOGLView 			view;
+	private IViewJOGL 	    		view;
 	private MeshJOGLPrepController	controller;
 	private EdgeVisualizable 		edgeVisualizable;
 	private ArrayList<LineDraw> 	edgesList;
@@ -72,11 +72,11 @@ public class ElementsComposer implements Composable {
 	 * @param view the view
 	 * @param meshModel the data structure
 	 */
-	public ElementsComposer(MeshJOGLView view, HalfEdgeDataStructure meshModel) {
+	public ElementsComposer(IViewJOGL view, HalfEdgeDataStructure meshModel) {
 		this.view = view;
-		this.edgeVisualizable = ((MeshJOGLViewState) view.getViewStateJOGL()).getEdgeVisualizable();
-		this.da = (DrawingAreaJOGL) ((MeshJOGLView) this.view).getDrawingAreaJOGL();
-		this.controller = (MeshJOGLPrepController) ((MeshJOGLView) this.view).getControllerJOGL();
+		this.edgeVisualizable = (view.getViewStateJOGL()).getEdgeVisualizable();
+		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
+		this.controller = (MeshJOGLPrepController) ((IViewJOGL) this.view).getControllerJOGL();
 		this.meshModel = meshModel;
 	}
 
