@@ -354,8 +354,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				dataStructure.getFacesList().addAll(fList);
 				dataStructure.setEdgesList(edgesList);
 				dataStructure.setVerticesList(verticesList);
-				}
-				
+				}				
 
 										
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();

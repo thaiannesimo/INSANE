@@ -57,7 +57,6 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private String label;
-	
 
 	private Degeneration degeneration;
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
@@ -177,171 +176,168 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 					}
 				}
 			}
-					
-			}
-		
+
+		}
+
 		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
 			if (!pointsList.contains(this.getDataStructure().getVerticesList().get(i).getCoords())) {
-				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());	
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());
 			}
 		}
-					
+
 		return pointsList;
 	}
-	
+
 	/**
 	 * This method gets the vertices of each loop of a particular face.
 	 * @param f the face
 	 * @return map the HashMap
 	 */
 	public HashMap<Integer, ArrayList<IPoint3d>> getPointsFromLoop(Face f) {
-		
+
 		HashMap<Integer, ArrayList<IPoint3d>> map = new HashMap<Integer, ArrayList<IPoint3d>>();
-						
-				for (int i = 0; i < f.getLoopList().size(); i++) {
-					ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
-					
-					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
-						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
-						Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
-						pList.add(v.getCoords());
-												
-						IPoint3d[] auxPoints;
-						
-						if (edge.getShapeCurve() != null) {
-							if (edge.getShapeCurve() instanceof Circle) {
-								auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
-							} else {
-								
-								if (edge.getShapeCurve() instanceof Arc) {
-									auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
-								} else {
-									auxPoints = edge.getShapeCurve().getDiscrete();
-								}
-								
-							}
-											
-							for (int j = 0; j < auxPoints.length; j++) {
-								pList.add(auxPoints[j]);
-							}
-							
+
+		for (int i = 0; i < f.getLoopList().size(); i++) {
+			ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
+
+			for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
+				Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
+				Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
+				pList.add(v.getCoords());
+
+				IPoint3d[] auxPoints;
+
+				if (edge.getShapeCurve() != null) {
+					if (edge.getShapeCurve() instanceof Circle) {
+						auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+					} else {
+
+						if (edge.getShapeCurve() instanceof Arc) {
+							auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
+						} else {
+							auxPoints = edge.getShapeCurve().getDiscrete();
 						}
+
 					}
-					
-					map.put(i, pList);	
-				}				
-			
-		
+
+					for (int j = 0; j < auxPoints.length; j++) {
+						pList.add(auxPoints[j]);
+					}
+
+				}
+			}
+
+			map.put(i, pList);
+		}
+
 		return map;
 	}
-	
+
 	/**
 	 * This method makes a general path of each loop of a particular face.
 	 * @param f the face
 	 * @return map the HashMap
 	 */
 	public ArrayList<GeneralPath> getGeneralPathsForFace(Face f) {
-		
-	HashMap<Integer, ArrayList<IPoint3d>> map = this.getPointsFromLoop(f);
-	
-	ArrayList<GeneralPath> gPs = new ArrayList<GeneralPath>();
-	
-	//a general path for each loop
 
-	for (int m = 0; m < f.getLoopList().size(); m++) {
-		GeneralPath gp = new GeneralPath();
-		gp.moveTo(map.get(m).get(0).getX(), map.get(m).get(0).getY());
-		
-		for (int p = 1; p < map.get(m).size(); p++) {
-			IPoint3d auxp = map.get(m).get(p);
-			gp.lineTo(auxp.getX(), auxp.getY());
+		HashMap<Integer, ArrayList<IPoint3d>> map = this.getPointsFromLoop(f);
+
+		ArrayList<GeneralPath> gPs = new ArrayList<GeneralPath>();
+
+		// a general path for each loop
+
+		for (int m = 0; m < f.getLoopList().size(); m++) {
+			GeneralPath gp = new GeneralPath();
+			gp.moveTo(map.get(m).get(0).getX(), map.get(m).get(0).getY());
+
+			for (int p = 1; p < map.get(m).size(); p++) {
+				IPoint3d auxp = map.get(m).get(p);
+				gp.lineTo(auxp.getX(), auxp.getY());
+			}
+
+			gp.closePath();
+
+			// adds the gp at the gp's list
+			gPs.add(gp);
 		}
-		
-		gp.closePath();
-		
-		//adds the gp at the gp's list
-		gPs.add(gp);
+		return gPs;
 	}
-	return gPs;
-	}	
-	
+
 	/**
-	 * This method verifies if the faces composing this model intersects each other.
+	 * This method verifies if the faces composing this model intersects each
+	 * other.
 	 * @return boolean
 	 */
 	public boolean isModelValid() {
-	
-	boolean control = true;
-		
-	for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-		Area a = new Area(this.getGeneralPathsForFace(dataStructure.getFacesList().get(i)).get(0));
-		
-		for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
-			if (i != j) {
-				Area b = new Area(this.getGeneralPathsForFace(dataStructure.getFacesList().get(j)).get(0));
-				a.intersect(b);
-				if (!a.isEmpty()) {
-					control = false;
-					i = dataStructure.getFacesList().size();
-					j = i;
+
+		boolean control = true;
+
+		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+			Area a = new Area(this.getGeneralPathsForFace(dataStructure.getFacesList().get(i)).get(0));
+
+			for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
+				if (i != j) {
+					Area b = new Area(this.getGeneralPathsForFace(dataStructure.getFacesList().get(j)).get(0));
+					a.intersect(b);
+					if (!a.isEmpty()) {
+						control = false;
+						i = dataStructure.getFacesList().size();
+						j = i;
+					}
 				}
 			}
 		}
-	}	
-		
-	return control;
-	}	
-	
+
+		return control;
+	}
+
 	/**
-	 * This method verifies if the edges composing this model have at least one vertex in common.
+	 * This method verifies if the edges composing this model have at least one
+	 * vertex in common.
 	 * @return boolean
 	 */
 	public boolean isModelValid2() {
-	
-	int control = 0;
-	
-	int size = dataStructure.getFacesList().size();
-	if (size > 1) {
-		for (int i = 0; i < size; i++) {
-			Face a = dataStructure.getFacesList().get(i);
-			
-			for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
-				if (i != j) {
-					
-					Face b = dataStructure.getFacesList().get(j);
-					
-					for (int k = 0; k < dataStructure.getVerticesFace(a).size(); k++) {
-						for (int k2 = 0; k2 < dataStructure.getVerticesFace(b).size(); k2++) {
-							if (dataStructure.getVerticesFace(a).get(k).equals(dataStructure.getVerticesFace(b).get(k2))) {
-								control++ ;
-								k = dataStructure.getVerticesFace(a).size();
-								k2 = k;
+
+		int control = 0;
+
+		int size = dataStructure.getFacesList().size();
+		if (size > 1) {
+			for (int i = 0; i < size; i++) {
+				Face a = dataStructure.getFacesList().get(i);
+
+				for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
+					if (i != j) {
+
+						Face b = dataStructure.getFacesList().get(j);
+
+						for (int k = 0; k < dataStructure.getVerticesFace(a).size(); k++) {
+							for (int k2 = 0; k2 < dataStructure.getVerticesFace(b).size(); k2++) {
+								if (dataStructure.getVerticesFace(a).get(k).equals(dataStructure.getVerticesFace(b).get(k2))) {
+									control++;
+									k = dataStructure.getVerticesFace(a).size();
+									k2 = k;
+								}
 							}
+
 						}
-						
-						
+
 					}
-					
 				}
 			}
-	} 
-	} else {
-		control = dataStructure.getFacesList().size();
-	
+		} else {
+			control = dataStructure.getFacesList().size();
+
+		}
+
+		if (control < dataStructure.getFacesList().size()) {
+			return false;
+		} else
+			return true;
 	}
-	
-	if (control < dataStructure.getFacesList().size()) {
-		return false;
-	} else 
-		return true;
-	}
-	
-	
-	
-	
+
 	/**
-	 * The abstract method that calculates the cross section properties. 
-	 * Each geometric model has it's own way of calculating it. 
+	 * The abstract method that calculates the cross section properties. Each
+	 * geometric model has it's own way of calculating it.
 	 * @return (PrescribedDegeneration) this.getDegeneration()
 	 */
 	public abstract PrescribedDegeneration calculateProperties();
@@ -359,7 +355,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	public void setDegeneration(Degeneration degeneration) {
 		this.degeneration = degeneration;
 	}
-	
+
 	/**
 	 * @return the dataStructure
 	 */
@@ -387,7 +383,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	public void setCentroid(IPoint3d centroid) {
 		this.centroid = centroid;
 	}
-	
+
 	/**
 	 * @return the map
 	 */
@@ -401,7 +397,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	public void setMap(HashMap<String, Object> map) {
 		this.map = map;
 	}
-	
+
 	/**
 	 * @return the materialsList
 	 */
@@ -415,7 +411,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	public void setMaterialsList(ArrayList<Material> materialsList) {
 		this.materialsList = materialsList;
 	}
-	
+
 	/**
 	 * @return the label
 	 */
@@ -429,6 +425,5 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	public void setLabel(String label) {
 		this.label = label;
 	}
-	
 
 }
