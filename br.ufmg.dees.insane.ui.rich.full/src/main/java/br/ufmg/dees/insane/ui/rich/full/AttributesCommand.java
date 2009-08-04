@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -67,7 +69,12 @@ public class AttributesCommand implements Command {
 		this.intFrame = this.frame.getActiveInternalFrame();
 		
 		if (intFrame instanceof InternalInterfaceMeshJOGL) {
-			this.makeModel();
+			if (frame.getCombinable().getAnalysisModel() != null) {
+				this.makeModel();
+			} else {
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+				JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
+			}
 		} else if (intFrame instanceof InternalInterfaceAttributes) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_ATTRIBUTES);
 		}

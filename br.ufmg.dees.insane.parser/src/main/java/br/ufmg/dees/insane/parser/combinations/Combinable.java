@@ -139,6 +139,21 @@ public abstract class Combinable {
 	}
 	
 	/**
+	 * The method gets the specified Analysis Model.
+	 * @param s the name of the Analysis Model to get
+	 * @return the AnalysisModel
+	 */
+	public AnalysisModel getAnalysisModel(String s) {
+		AnalysisModel an = null;
+		for (int i = 0; i < this.getAnalysisModelTypes().length; i++) {
+			if (this.getAnalysisModelTypes()[i].equals(s)) {
+				an = this.getAnalysisModelList().get(i);
+			}
+		}
+		return an;
+	}
+	
+	/**
 	 * The method creates a instance of a specified class.
 	 * @param s the label of the "instanciable" class
 	 * @return a "combinable" object.

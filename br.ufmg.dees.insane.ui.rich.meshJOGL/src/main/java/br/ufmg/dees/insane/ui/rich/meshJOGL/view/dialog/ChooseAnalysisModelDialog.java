@@ -31,10 +31,9 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -42,16 +41,11 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JList;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
 
@@ -65,7 +59,6 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 	private static final long			serialVersionUID = 1L;
 	public static final int				OK_OPTION = 0;
     public static final int 			CANCEL_OPTION = 1;
-    private int 						optionButton = CANCEL_OPTION;
     private JButton 					btnOk, btnCancel;
     private Container 					container;
 	private InternalInterfaceMeshJOGL	intFrame;
@@ -73,12 +66,8 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 	private String						gAnModelChoosed;
 	private ResourceBundle				bundle;
 	private final int 					w;
-	private ArrayList<Face>				framedElemList, planeElemList;
-	private JList 						groupList, anModelList;
+	private JList 						anModelList;
 	private Combinable					combinable;
-	
-
-// ****************************************************************************
 
 	/**
 	 * Default constructor.
@@ -98,22 +87,13 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
         this.validate();
 	}
 	
-//	****************************************************************************     
-    
     /** Initializes the components of the dialog. */
     public void init() {    	
-
     	this.setTitle(bundle.getString("dlgAnalysis_msg0"));
-    	
-    	this.makeFrameElemList();
-    	this.makePlaneElemList();
-    	
         container = getContentPane();
         container.add(BorderLayout.CENTER, getAnalysisTypePanel());
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
-    
-//  ****************************************************************************
     
     /** 
      * Returns the loading column 1 panel.
@@ -127,8 +107,6 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     	anTypePanel.setLayout(new BoxLayout(anTypePanel, BoxLayout.Y_AXIS));
     	anTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg301")));
   		this.setDimensionComponent(anTypePanel, dimAnalysisPanel);
-  		
-  		//----------------------------------------------------------------------
   		
   		anModelList = new JList();
   		anModelList.setListData(combinable.getAnalysisModelTypes());
@@ -150,8 +128,6 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
   		return anTypePanel;
     }  	
     
-//  ****************************************************************************
-    
     /**
      * @return panelButtons
      */
@@ -164,132 +140,33 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
         
         btnOk = new JButton(bundle.getString("btnOk"));
         this.setDimensionComponent(btnOk, dimButtons);
-        btnOk.addActionListener(this);
-        
+        btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnOk.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				combinable.setAnalysisModel(combinable.getAnalysisModel((String) anModelList.getSelectedValue()));
+				dispose();
+			}
+		});
+	
         btnCancel = new JButton(bundle.getString("btnCancel"));
         this.setDimensionComponent(btnCancel, dimButtons);
-        btnCancel.addActionListener(this);
-       
+		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnCancel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("Cancel");
+				dispose();
+			}
+		});
+
         panelButtons.add(btnOk);
         panelButtons.add(btnCancel);
         
     	return panelButtons;
     }   
  	
-// ****************************************************************************
-    
     /** {@inheritDoc} */
-    public void actionPerformed(ActionEvent e) {
-		
-    	if (e.getSource() == btnOk) {
-    		
-    		if (this.verifyFramedModel()) {
-    			this.optionButton = OK_OPTION;
-    			this.setVisible(false);
-    			this.dispose(); 
-    		} else {
-    			this.optionButton = CANCEL_OPTION;
-    			this.setVisible(true);
-    		}
-   	
-    	} else {
-			this.optionButton = CANCEL_OPTION;
-			this.setVisible(false);
-			this.dispose();
-		} 
-	}
+    public void actionPerformed(ActionEvent e) { }
     
-// ****************************************************************************
-    
-    /**
-     * Verifies if the framed model has plane elements.
-     * @return validModel
-     */
-    private Boolean verifyFramedModel() {
-    	String anTypeId = (String) groupList.getSelectedValue();
-
-		gAnModelChoosed  = (String) anModelList.getSelectedValue();
-		
-    	boolean validModel = true;
-
-    	if ((anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg202")))    //  Framed elements
-    	 || (anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg206")))) { //  Unidimensional
-			validModel = false;
-			
-			String msg = bundle.getString("dlgAnalysis_msg99") + gAnModelChoosed
-					   + bundle.getString("dlgAnalysis_msg100")
-					   + bundle.getString("dlgAnalysis_msg102");
-			this.showMessage(msg);
-    	}
-    	
-		return validModel;
-    }
-    
-// ****************************************************************************
-    
-	/**
-	 * Shows a message.
-	 * @param msg A string.
-	 */
-	private void showMessage(String msg) {
-		frame.getStatusBar().addText(msg);
-		JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-	}
-	
-// ****************************************************************************	
-	
-	/**
-	 * Gets the number of plane elements at the MeshModel.
-	 */
-	private void makePlaneElemList() {
-		String faceType = "";
-		HalfEdgeDataStructure meshModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
-		PlanarSubdivision plnSub = meshModel.getPlanarSubdivision();
-    	planeElemList  = new ArrayList<Face>();
-		
-    	ListIterator<Face> itr = plnSub.getFaceList().listIterator();
-		while (itr.hasNext()) {
-			Face face = itr.next();
-			faceType = (String) face.getValue("FACETYPE");
-			if (faceType.equals("AREA")) {
-				planeElemList.add(face);
-			}
-		}
-	}
-
-// ****************************************************************************	
-	
-	/**
-	 * Gets the number of plane elements at the MeshModel.
-	 */
-	private void makeFrameElemList() {
-		String faceType = "";
-		HalfEdgeDataStructure meshModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
-		PlanarSubdivision plnSub = meshModel.getPlanarSubdivision();
-    	framedElemList = new ArrayList<Face>();
-		
-		ListIterator<Face> itr = plnSub.getFaceList().listIterator();
-		while (itr.hasNext()) {
-			Face face = itr.next();
-			faceType = (String) face.getValue("FACETYPE");
-			if (faceType.equals("L2") || faceType.equals("L3") || faceType.equals("L4")) {
-		    	framedElemList.add(face);
-			}
-		}
-	}	
-	
-// ****************************************************************************
-	
-    /** 
-     * Returns the option_button.
-     * @return option_Button
-     */
-    public int getOptionButton() {
-    	return this.optionButton;
-    }
-    
-//  ****************************************************************************
-	
     /** 
      * Sets the dimensions for the components.
      * @param comp the component that will be dimensioned.
@@ -302,8 +179,6 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     	comp.setMaximumSize(dim);
     }
 
-//  ****************************************************************************
-
 	/**
 	 * Returns a string to identifies the analysis type.
 	 * @return the globalAnModelType
@@ -312,5 +187,4 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 		return gAnModelChoosed;
 	}  
 
-//  ****************************************************************************
 }
