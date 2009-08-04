@@ -138,6 +138,7 @@ public class ChooseCombinableDialog extends JDialog {
 		combinablesListScrollPane = new JScrollPane();
 		combinablesListScrollPane.setViewportView(combinablesList);
 		combinablesList.setSelectionMode(1);
+		combinablesList.setSelectedIndex(0);
 		combinablesPanel.add(combinablesListScrollPane);
 				
 		// OK button
