@@ -46,6 +46,12 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 	public LinearElasticIsotropic() {
 		this.setLabel("LinearElasticIsotropic");
 		this.setMaterialValues(new HashMap<String, Double>(4));
+		double elasticity = 1.0;
+		double poisson = 0.2;
+		double shearModulus = elasticity / (2.0 * (1.0 + poisson));
+		this.setMaterialValues(Material.ELASTICITY, elasticity);
+		this.setMaterialValues(Material.POISSON, poisson);
+		this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
 
