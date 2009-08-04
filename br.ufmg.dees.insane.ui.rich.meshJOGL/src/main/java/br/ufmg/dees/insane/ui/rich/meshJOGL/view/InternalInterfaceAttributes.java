@@ -93,9 +93,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ConfigureMeshElementsCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.
@@ -105,12 +105,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ConfigureMeshElementsCo
 public class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
 
 	private static final long	serialVersionUID		= 1L;
-
-	private static FemModel		femModel 				= null;
 	private Locale				currentLocale;
-	
 	private IView	 			view					= new AttributesView(this);
-	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
 	//private Command			cmdInformation			= new NotImplementedCommand(this);
@@ -192,7 +188,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 
 	// Mesh Commands
 	private Command				cmdCrossSectionList;	//= new ModelCrossSectionCommand(this);
-	private Command				cmdMaterialList;		//= new ModelMaterialListCommand(this);
+	private Command				cmdMaterialList		      = new CreateMaterialCommand(this);
 	private Command				cmdLoadingList;			//= new ModelLoadinglListCommand(this);
 
 	private Command				cmdListElements			= new ListElementsCommand(this);
@@ -491,12 +487,24 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		
 		
 		((MeshJOGLPrepController) ((IViewJOGL) this.view).getControllerJOGL()).init();
-		//da.setZoom(((PrepViewState) this.getView().getViewState()).getLimits());
-		//da.setRepainting(true);
-		//da.setGrid(false);
-		//da.setSnap(false);
-
-		//this.repaint();
+		//Setting the initial limits to use at the zoom commands...
+		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 3.0);
+	
+		double[] initialLimits = new double[6];
+		
+		initialLimits[0] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[0];
+		initialLimits[1] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[1];
+		initialLimits[2] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[2];
+		initialLimits[3] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[3];
+		initialLimits[4] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[4];
+		initialLimits[5] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
+		
+		((IViewJOGL) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
+				
+		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
+		
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
 	}
 
 // ****************************************************************************
@@ -556,8 +564,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		((IViewJOGL) this.getView()).getDrawingAreaJOGL().recompose();
 		//this.getModel().setIsModified(true);
 		this.setTitle("<+>  " + 	((IViewJOGL) this.view).getControllerJOGL().getDataStructure().getId() + " - " + this.getName());
-		this.setFemModel(null);
-		this.updateMenuAndToolBarModel();
+		
 	}
 
 // ****************************************************************************
@@ -1335,8 +1342,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemExportFEM.addActionListener(this);
 		itemExportFEM.setEnabled(false);
 		
-		this.updateMenuAndToolBarModel();
-
 		return menuModel;
 	}
 			
@@ -1525,7 +1530,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnExportXMLFem.addActionListener(this);
 		btnExportXMLFem.setEnabled(false);
 		
-		this.updateMenuAndToolBarModel();
 		
 		return modelToolBar;
 	}
@@ -1613,7 +1617,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnMaterialList.removeListeners();
 		btnMaterialList.setCommand(cmdMaterialList);
 		btnMaterialList.addActionListener(this);
-		btnMaterialList.setEnabled(false);
+		btnMaterialList.setEnabled(true);
 
 		secmatToolBar.add(btnSectionList);
 		setDimensionButtons(btnSectionList);
@@ -2269,33 +2273,9 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 
 // ****************************************************************************
 
-	/**
-	 * @return the femModel
-	 */
-	public FemModel getFemModel() {
-		return femModel;
-	}
-
-	/**
-	 * @param femModel the femModel to set
-	 */
-	public void setFemModel(FemModel femModel) {
-		InternalInterfaceAttributes.femModel = femModel;
-	}
 	
 	
-	/**
-	 * Updates the menu model after the model's update.
-	 */
-	public void updateMenuAndToolBarModel() {
-		if (this.getFemModel() == null) {
-			itemBuiltFEM.setEnabled(true);
-			btnBuildFem.setEnabled(true);
-		} else {
-			itemBuiltFEM.setEnabled(false);
-			btnBuildFem.setEnabled(false);
-		}
-	}
+	
 
 	public void internalFrameActivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub

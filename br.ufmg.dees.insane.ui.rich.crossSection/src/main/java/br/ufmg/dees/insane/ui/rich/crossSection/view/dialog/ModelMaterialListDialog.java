@@ -193,7 +193,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	}
 
 
-
 	/**
 	 * @return materialPanel
 	 */

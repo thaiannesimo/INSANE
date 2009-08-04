@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.parser.combinations;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
@@ -90,6 +91,12 @@ public class StaticLinearAnalysis extends Combinable {
 		materialList.add(new PolarLinearElasticIsotropic());
 		materialList.add(new StretchPolarLinearElasticIsotropic());
 		return materialList;
+	}
+
+	@Override
+	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

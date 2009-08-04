@@ -52,7 +52,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis {
 	 * Constructor default.
 	 */
 	public FramedStaticLinearAnalysis() {
-
+		super.setMaterialsMap(new HashMap<String, Material>());
 	}
 
 	/**
@@ -80,22 +80,22 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis {
 		materialList.add(new LinearElasticIsotropic());
 		return materialList;
 	}
-
-	/** {@inheritDoc} */
-	public String[] getMaterialList() {
-		ArrayList<Material> materialList = this.getMaterials();
-		String[] m = new String[materialList.size()];
-		for (int i = 0; i < m.length; i++) {
-			m[i] = materialList.get(i).getLabel();
+	
+	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
+		
+		if (super.getMaterialList().contains(instance)){
+			
+			if (instance.equals("LinearElasticIsotropic")) {
+				LinearElasticIsotropic mat = new LinearElasticIsotropic();
+				mat.setMaterialValues(map);
+				super.getMaterialsMap().put(label, mat);
+			}
+			
+			
 		}
-		return m;
+		
 	}
-
-	/** {@inheritDoc} */
-	public HashMap<String, Double> getMaterialValues(String s) {
-		ArrayList<Material> materialList = this.getMaterials();
-		materialList.get(0).getMaterialValues();
-		return materialList.get(0).getMaterialValues();
-	}
+	
+	
 
 }

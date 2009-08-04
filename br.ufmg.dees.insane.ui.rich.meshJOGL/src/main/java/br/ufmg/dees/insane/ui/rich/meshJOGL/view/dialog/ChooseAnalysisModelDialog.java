@@ -143,7 +143,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
         btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				combinable.setAnalysisModel(combinable.getAnalysisModel((String) anModelList.getSelectedValue()));
+				combinable.setAnalysisModel((String) anModelList.getSelectedValue());
 				dispose();
 			}
 		});

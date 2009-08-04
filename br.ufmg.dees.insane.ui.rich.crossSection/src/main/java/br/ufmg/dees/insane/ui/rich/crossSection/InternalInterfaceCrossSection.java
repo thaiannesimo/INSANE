@@ -496,6 +496,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 				
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
+	
+		//Setting the initial limits to use at the zoom commands...
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 3.0);
 	
 		double[] initialLimits = new double[6];

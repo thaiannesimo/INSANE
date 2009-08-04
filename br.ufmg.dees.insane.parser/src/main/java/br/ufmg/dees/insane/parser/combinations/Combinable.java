@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.parser.combinations;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -36,7 +37,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 /**
  * A class to represents a general combination between the classes of the fem
  * model, analysis model, materials and constitutive models.
- * @author Samuel Penna & Roque Pitangueira
+ * @author Samuel Penna & Roque Pitangueira & Debora Cordeiro.
  * @since 14/07/2009
  * 
  */
@@ -44,7 +45,7 @@ public abstract class Combinable {
 
 	private AnalysisModel analysisModel;
 	private Element element;
-	private Material material;
+	private HashMap<String, Material> materialsMap;
 
 	/**
 	 * @return the label of this class.
@@ -71,17 +72,66 @@ public abstract class Combinable {
 	public ArrayList<Shape> getShapeList() {
 		return Shape.getCombinables(this.element);
 	}
-
+	
 	/**
-	 * @return the constitutive model list.
+	 * This method returns a String array list with the existing materials names.
+	 */
+	public ArrayList<String> getExistingMaterialsList() {
+		ArrayList<String> matList = new ArrayList<String>();	
+		matList.addAll( materialsMap.keySet());
+					
+		return matList;
+	}	
+	
+	/**
+	 * This method returns a Hash Map with the existing materials values.
+	 */
+	public HashMap<String, Double> getExistingMaterialsValues(String key) {
+		return materialsMap.get(key).getMaterialValues();
+	}	
+	
+	
+	/**
+	 * @return the arraylist of materials.
 	 */
 	protected abstract ArrayList<Material> getMaterials();
-
+	
+	/**
+	 * This method returns a String array list with the instanciable material classes
+	 */
+	public ArrayList<String> getMaterialList() {
+		ArrayList<Material> materialList = this.getMaterials();
+		ArrayList<String> m = new ArrayList<String>();
+		for (int i = 0; i < materialList.size(); i++) {
+			m.add(materialList.get(i).getLabel());
+		}
+		return m;
+	}	
+	
+	
+	/**
+	 * This method returns a hash map with the necessary keys for a given instance  
+	 */
+	public HashMap<String, Double> getMaterialValues(String s) {
+		ArrayList<Material> materialList = this.getMaterials();
+		Material mat = null;
+		for (int i = 0; i < materialList.size(); i++) {
+			if (materialList.get(i).getLabel().equals(s)) {
+				mat = materialList.get(i);
+				i = materialList.size();
+			}
+		}
+		return  mat.getMaterialValues();		
+	}
+	
+	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
+	
+	
 	/**
 	 * @return the element list.
 	 */
-	public ArrayList<ConstitutiveModel> getConstitutiveModelList() {
-		return this.material.getConstitutiveModels();
+	public ArrayList<ConstitutiveModel> getConstitutiveModelList(Material material) {
+		return material.getConstitutiveModels();
 	}
 
 	/**
@@ -94,8 +144,8 @@ public abstract class Combinable {
 	/**
 	 * @param analysisModel the analysisModel to set
 	 */
-	public void setAnalysisModel(AnalysisModel analysisModel) {
-		this.analysisModel = analysisModel;
+	public void setAnalysisModel(String s) {
+		this.analysisModel = this.getAnalysisModel(s);
 	}
 
 	/**
@@ -110,20 +160,6 @@ public abstract class Combinable {
 	 */
 	public void setElement(Element element) {
 		this.element = element;
-	}
-
-	/**
-	 * @return the material
-	 */
-	public Material getMaterial() {
-		return material;
-	}
-
-	/**
-	 * @param material the material to set
-	 */
-	public void setMaterial(Material material) {
-		this.material = material;
 	}
 
 	/**
@@ -175,5 +211,19 @@ public abstract class Combinable {
 		s[2] = "Albert Eisntein@@@@@@";
 		s[3] = "INSANEEEE";
 		return s;
+	}
+	
+	/**
+	 * @return the materialsMap
+	 */
+	public HashMap<String, Material> getMaterialsMap() {
+		return materialsMap;
+	}
+
+	/**
+	 * @param materialsMap the materialsMap to set
+	 */
+	public void setMaterialsMap(HashMap<String, Material> materialsMap) {
+		this.materialsMap = materialsMap;
 	}
 }

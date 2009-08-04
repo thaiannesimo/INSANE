@@ -44,7 +44,7 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
- * A dialog to read a cross section name. <br>
+ * A dialog to read the material name. <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/09/2007
  * @version 04/10/2007

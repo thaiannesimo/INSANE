@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.parser.ParserGeoJOGLToMeshJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
@@ -191,12 +190,12 @@ public class ChooseCombinableDialog extends JDialog {
 							// Setting another attributes
 							//meshModel.setIsModified(false);
 							//meshModel.setHasAttributes(false);
-							int nMdl = ModelList.getMeshModelList().size() + 1; //
+						//	int nMdl = ModelList.getMeshModelList().size() + 1; //
 							
 							//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
 							//meshModel.setPath(geoModel.getPath());
 							//meshModel.setFileParent(geoModel.getFileParent());
-							meshModel.setId(geoModel.getId().replace(".geo", "") + "@M" + nMdl);
+							meshModel.setId(geoModel.getId().replace(".geo", "") + "@M" );
 							
 							// Setting the mesh name and path to the frame
 							((InsaneInterface) intFrame.getOwner()).setMeshName(meshModel.getId());
