@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
 /**
  * This dialog allows the user to choose different materials for each face by giving it's label.
  * @author Débora Cordeiro
- * @since 2008
+ * @since 2009
  */
 public class ChooseCombinableDialog extends JDialog {
 		

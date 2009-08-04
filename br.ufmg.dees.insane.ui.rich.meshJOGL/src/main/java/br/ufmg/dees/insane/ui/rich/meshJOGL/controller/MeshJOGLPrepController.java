@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -58,7 +57,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * The geometric controller for the model.
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Vilela, Carlos Henrique Belem
  * @since 24 July 2009
  */
 

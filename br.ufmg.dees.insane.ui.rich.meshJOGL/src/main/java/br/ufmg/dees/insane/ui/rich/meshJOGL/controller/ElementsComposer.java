@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -66,7 +65,7 @@ public class ElementsComposer implements Composable {
 	private ArrayList<LineDraw> 	edgesList;
 	private LinkedList<Edge> 		eList;
 	private GLUT 					glut = new GLUT();
-	public static final String		ELEMENTS_COMPOSER	= "ELEMENTS_COMPOSER";
+	public static final String		ELEMENTS_COMPOSER	= "EDGES_COMPOSER";
 
 	/**
 	 * @param view the view

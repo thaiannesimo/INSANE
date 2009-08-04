@@ -106,7 +106,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ChooseAnalysisModelComm
 
 /**
  * This class makes an Intenalframe for a Desktop, adapted for OpenGL.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos & Cordeiro, Debora
+ * @author Pitangueira, Roque & Vilela, Carlos & Cordeiro, Debora
  * @since october 2006
  * @version 18/02/2008
  * @version 24 July 2009 (adapted to OpenGL)

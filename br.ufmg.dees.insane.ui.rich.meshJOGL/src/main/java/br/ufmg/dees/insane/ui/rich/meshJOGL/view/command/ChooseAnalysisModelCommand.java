@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseAnalysisModelDialo
 /**
  * A command to open the "Choose Analysis Model" dialog.
  * @author Carlos Henrique Belem Vilela
- * @since April 2009
+ * @since 28 July 2009
  */
 public class ChooseAnalysisModelCommand implements Command {
 	

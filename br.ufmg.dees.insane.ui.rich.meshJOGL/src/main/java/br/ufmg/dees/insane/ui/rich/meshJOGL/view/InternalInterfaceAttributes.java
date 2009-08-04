@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
@@ -96,10 +95,11 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ConfigureMeshElementsCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Belem, Carlos & Cordeiro, Debora
+ * @author Pitangueira, Roque & Vilela, Carlos & Cordeiro, Debora
  * @since 31 July 2009
  */
 public class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
@@ -174,7 +174,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	// Element Attribute Commands
 	private Command				cmdElPointLoads;		//= new FramedPointLoadsCommand(this);
 	private Command				cmdElPlanePointLoads;	//= new ElemPlanePointLoadsCommand(this);
-	private Command				cmdFrameElLineLoads	;   //= new FramedLineLoadsCommand(this);
+	private Command				cmdFrameElLineLoads;	//= new FramedLineLoadsCommand(this);
 	private Command		        cmdPlaneElLineLoads;	//= new ElementLineLoadsCommand(this);
 	private Command				cmdElAreaLoads;			//= new ElementAreaLoadsCommand(this);
 	private Command				cmdElAttributes;		//= new ElementAttributesCommand(this);
@@ -184,7 +184,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdInquiry				= new ObjectsInfoCommand(this);
 
 	// Settings Commands
-	private Command				cmdSettings				= new ConfigureElementsCommand(this);
+	private Command				cmdSettings				= new ConfigureMeshElementsCommand(this);
 	private Command 			cmdLimitsSettings 		= new LimitsSettingsCommand(this);
 	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
@@ -328,7 +328,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private static CmdMenu		itemElemPtLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu		itemElemLineLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
 	private static CmdMenu		itemElemPlaneLineLoads	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
-	private static CmdMenu		itemElemPlanePtLoads		    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
+	private static CmdMenu		itemElemPlanePtLoads	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
 	private static CmdMenu		itemElemAreaLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
 
 
@@ -479,7 +479,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		this.getDrawArea().updateUI();
 
 		// Updates the DrawingArea
-		DrawingAreaJOGL da = ((MeshJOGLView) this.view).getDrawingAreaJOGL();
+		DrawingAreaJOGL da = ((IViewJOGL) this.view).getDrawingAreaJOGL();
 
 		da.setBackground(((IViewJOGL)this.view).getViewState().getBgcolor());
 		da.setGridColor(((IViewJOGL)this.view).getViewState().getGridColor());
@@ -704,8 +704,10 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 			itemUndo.setEnabled(false);
 			btnUndo.setEnabled(false);
 		} else {
-			itemUndo.setEnabled(true);
-			btnUndo.setEnabled(true);
+//			itemUndo.setEnabled(true);
+//			btnUndo.setEnabled(true);
+			itemUndo.setEnabled(false);
+			btnUndo.setEnabled(false);
 		}
 
 		int contRedo = frame.getRedoCmd().getRedoList().size();
@@ -713,8 +715,10 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 			itemRedo.setEnabled(false);
 			btnRedo.setEnabled(false);
 		} else {
-			itemRedo.setEnabled(true);
-			btnRedo.setEnabled(true);
+//			itemRedo.setEnabled(true);
+//			btnRedo.setEnabled(true);
+			itemUndo.setEnabled(false);
+			btnUndo.setEnabled(false);
 		}
 	}
 
@@ -970,11 +974,13 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemCascade.setCommand(cmdCascadeView);
 		itemCascade.addActionListener(this);
 		itemCascade.setMnemonic(KeyEvent.VK_C);
+		itemCascade.setEnabled(false);
 
 		menuWindow.add(itemTile);
 		itemTile.setCommand(cmdTileView);
 		itemTile.addActionListener(this);
 		itemTile.setMnemonic(KeyEvent.VK_T);
+		itemTile.setEnabled(false);
 
 		return menuWindow;
 	}
@@ -993,6 +999,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemShowAxis.removeListeners();
 		itemShowAxis.setCommand(cmdAxisSettings);
 		itemShowAxis.addActionListener(this);
+		itemShowAxis.setEnabled(false);
 		
 		menuSettings.add(itemVEF);
 		itemVEF.removeListeners();
@@ -1015,6 +1022,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemGrid.removeListeners();
 		itemGrid.setCommand(cmdGridSettings);
 		itemGrid.addActionListener(this);
+		itemGrid.setEnabled(false);
 
 		return menuSettings;
 	}
@@ -1033,12 +1041,14 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemAddView.removeListeners();
 		itemAddView.setCommand(cmdAddView);
 		itemAddView.addActionListener(this);
+		itemAddView.setEnabled(false);
 
 		menuView.add(itemViews);
 		itemViews.removeListeners();
 		itemViews.setToolTipText("Manager Models and Views.");
 		itemViews.setCommand(cmdModelsAndViews);
 		itemViews.addActionListener(this);
+		itemViews.setEnabled(false);
 
 		menuView.addSeparator();
 
@@ -1051,6 +1061,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemPan.removeListeners();
 		itemPan.setCommand(cmdPan);
 		itemPan.addActionListener(this);
+		itemPan.setEnabled(false);
 
 		menuView.add(itemWindow);
 		itemWindow.removeListeners();
@@ -1147,11 +1158,13 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemScale.removeListeners();
 		itemScale.setCommand(setScaleMouseCmd);
 		itemScale.addActionListener(this);
+		itemScale.setEnabled(false);
 		
 		menuView.add(itemSpin);
 		itemSpin.removeListeners();
 		itemSpin.setCommand(setSpinMouseCmd);
 		itemSpin.addActionListener(this);
+		itemSpin.setEnabled(false);
 
 		menuView.add(itemRotation);
 		itemRotation.removeListeners();
@@ -1246,6 +1259,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemSelAllFaces.setCommand(cmdSelectAllFaces);
 		itemSelAllFaces.addActionListener(this);
 		itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));
+		itemSelAllFaces.setEnabled(false);
 		
 		menuSelect.addSeparator();
 
@@ -1279,10 +1293,12 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		menuModel.add(itemModelMatList);
 		itemModelMatList.setCommand(cmdMaterialList);
 		itemModelMatList.addActionListener(this);
+		itemModelMatList.setEnabled(false);
 
 		menuModel.add(itemModelSecList);
 		itemModelSecList.setCommand(cmdCrossSectionList);
 		itemModelSecList.addActionListener(this);
+		itemModelSecList.setEnabled(false);
 
 		menuModel.addSeparator();
 		   
@@ -1290,6 +1306,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemListData.removeListeners();
 		itemLoadings.setCommand(cmdLoadingList);
 		itemLoadings.addActionListener(this);
+		itemLoadings.setEnabled(false);
 		
 		menuModel.addSeparator();
 		
@@ -1304,16 +1321,19 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemCheckData.removeListeners();
 		itemCheckData.setCommand(cmdCheckData);
 		itemCheckData.addActionListener(this);
+		itemCheckData.setEnabled(false);
 		
 		menuModel.add(itemBuiltFEM);
 		itemBuiltFEM.removeListeners();
 		itemBuiltFEM.setCommand(cmdBuildFemModel);
 		itemBuiltFEM.addActionListener(this);
+		itemBuiltFEM.setEnabled(false);
 		
 		menuModel.add(itemExportFEM);
 		itemExportFEM.removeListeners();
 		itemExportFEM.setCommand(cmdExportFemModel);
 		itemExportFEM.addActionListener(this);
+		itemExportFEM.setEnabled(false);
 		
 		this.updateMenuAndToolBarModel();
 
@@ -1334,10 +1354,12 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		menuNode.add(itemNodeAttributes);
 		itemNodeAttributes.setCommand(cmdNodeAttributes);
 		itemNodeAttributes.addActionListener(this);
+		itemNodeAttributes.setEnabled(false);
 		
 		menuNode.add(itemNodalLoads);
 		itemNodalLoads.setCommand(cmdNodeForces);
 		itemNodalLoads.addActionListener(this);
+		itemNodalLoads.setEnabled(false);
 
 		return menuNode;
 	}
@@ -1356,42 +1378,52 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemElemAttr.setCommand(cmdElAttributes);
 		itemElemAttr.addActionListener(this);
 		itemElemAttr.setMnemonic(KeyEvent.VK_A);
+		itemElemAttr.setEnabled(false);
 		
 		menuElement.add(itemElemPtLoads);
 		itemElemPtLoads.setCommand(cmdElPointLoads);
 		itemElemPtLoads.addActionListener(this);
+		itemElemPtLoads.setEnabled(false);
 
 		menuElement.add(itemElemLineLoads);
 		itemElemLineLoads.setCommand(cmdFrameElLineLoads);
 		itemElemLineLoads.addActionListener(this);
+		itemElemLineLoads.setEnabled(false);
 		
 		menuElement.add(itemElemPlanePtLoads);
 		itemElemPlanePtLoads.setCommand(cmdElPlanePointLoads);
 		itemElemPlanePtLoads.addActionListener(this);
+		itemElemPlanePtLoads.setEnabled(false);
 		
 		menuElement.add(itemElemPlaneLineLoads);
 		itemElemPlaneLineLoads.setCommand(cmdPlaneElLineLoads);
 		itemElemPlaneLineLoads.addActionListener(this);
+		itemElemPlaneLineLoads.setEnabled(false);
 
 		menuElement.add(itemElemAreaLoads);
 		itemElemAreaLoads.setCommand(cmdElAreaLoads);
 		itemElemAreaLoads.addActionListener(this);
+		itemElemAreaLoads.setEnabled(false);
 		
 		menuElement.add(itemElemTempChanges);
 		itemElemTempChanges.setCommand(cmdTempChanges);
 		itemElemTempChanges.addActionListener(this);
+		itemElemTempChanges.setEnabled(false);
 
 		menuElement.add(itemElemEndReleases);
 		itemElemEndReleases.setCommand(cmdEndReleases);
 		itemElemEndReleases.addActionListener(this);
+		itemElemEndReleases.setEnabled(false);
 
 		menuElement.add(itemElemPreStrains);
 		itemElemPreStrains.setCommand(cmdPreStrains);
 		itemElemPreStrains.addActionListener(this);
+		itemElemPreStrains.setEnabled(false);
 
 		menuElement.add(itemElemIniEqNForce);
 		itemElemIniEqNForce.setCommand(cmdIniEqNodalForces);
 		itemElemIniEqNForce.addActionListener(this);
+		itemElemIniEqNForce.setEnabled(false);
 		
 		return menuElement;
 	}
@@ -1413,18 +1445,21 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnOpen.removeListeners();
 		btnOpen.setCommand(cmdOpenMesh);
 		btnOpen.addActionListener(this);
+		btnOpen.setEnabled(false);
 
 		fileToolBar.add(btnSave);
 		setDimensionButtons(btnSave);
 		btnSave.removeListeners();
 		btnSave.setCommand(cmdSaveFile);
 		btnSave.addActionListener(this);
+		btnSave.setEnabled(false);
 
 		fileToolBar.add(btnSaveAs);
 		setDimensionButtons(btnSaveAs);
 		btnSaveAs.removeListeners();
 		btnSaveAs.setCommand(cmdSaveFileAs);
 		btnSaveAs.addActionListener(this);
+		btnSaveAs.setEnabled(false);
 
 		fileToolBar.addSeparator();
 
@@ -1447,12 +1482,14 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnMdlViews.removeListeners();
 		btnMdlViews.setCommand(cmdModelsAndViews);
 		btnMdlViews.addActionListener(this);
+		btnMdlViews.setEnabled(false);
 
 		fileToolBar.add(btnAddView);
 		setDimensionButtons(btnAddView);
 		btnAddView.removeListeners();
 		btnAddView.setCommand(cmdAddView);
 		btnAddView.addActionListener(this);
+		btnAddView.setEnabled(false);
 
 		return fileToolBar;
 	}
@@ -1472,18 +1509,21 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnCheckData.removeListeners();
 		btnCheckData.setCommand(cmdCheckData);
 		btnCheckData.addActionListener(this);
+		btnCheckData.setEnabled(false);
 		
 		modelToolBar.add(btnBuildFem);
 		setDimensionButtons(btnBuildFem);
 		btnBuildFem.removeListeners();
 		btnBuildFem.setCommand(cmdBuildFemModel);
 		btnBuildFem.addActionListener(this);
+		btnBuildFem.setEnabled(false);
 		
 		modelToolBar.add(btnExportXMLFem);
 		setDimensionButtons(btnExportXMLFem);
 		btnExportXMLFem.removeListeners();
 		btnExportXMLFem.setCommand(cmdExportFemModel);
 		btnExportXMLFem.addActionListener(this);
+		btnExportXMLFem.setEnabled(false);
 		
 		this.updateMenuAndToolBarModel();
 		
@@ -1505,6 +1545,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnNodeAttributes.removeListeners();
 		btnNodeAttributes.setCommand(cmdNodeAttributes);
 		btnNodeAttributes.addActionListener(this);
+		btnNodeAttributes.setEnabled(false);
 
 		return nodeToolBar;
 	}
@@ -1524,30 +1565,35 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnElmAttributes.removeListeners();
 		btnElmAttributes.setCommand(cmdElAttributes);
 		btnElmAttributes.addActionListener(this);
+		btnElmAttributes.setEnabled(false);
 		
 		elmToolBar.add(btnTempChanges);
 		setDimensionButtons(btnTempChanges);
 		btnTempChanges.removeListeners();
 		btnTempChanges.setCommand(cmdTempChanges);
 		btnTempChanges.addActionListener(this);
+		btnTempChanges.setEnabled(false);
 
 		elmToolBar.add(btnEndReleases);
 		setDimensionButtons(btnEndReleases);
 		btnEndReleases.removeListeners();
 		btnEndReleases.setCommand(cmdEndReleases);
 		btnEndReleases.addActionListener(this);
+		btnEndReleases.setEnabled(false);
 
 		elmToolBar.add(btnPreStrains);
 		setDimensionButtons(btnPreStrains);
 		btnPreStrains.removeListeners();
 		btnPreStrains.setCommand(cmdPreStrains);
 		btnPreStrains.addActionListener(this);
+		btnPreStrains.setEnabled(false);
 
 		elmToolBar.add(btnIniEqNForce);
 		setDimensionButtons(btnIniEqNForce);
 		btnIniEqNForce.removeListeners();
 		btnIniEqNForce.setCommand(cmdIniEqNodalForces); 
 		btnIniEqNForce.addActionListener(this);
+		btnIniEqNForce.setEnabled(false);
 		
 		return elmToolBar;
 	}
@@ -1567,12 +1613,14 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnMaterialList.removeListeners();
 		btnMaterialList.setCommand(cmdMaterialList);
 		btnMaterialList.addActionListener(this);
+		btnMaterialList.setEnabled(false);
 
 		secmatToolBar.add(btnSectionList);
 		setDimensionButtons(btnSectionList);
 		btnSectionList.removeListeners();
 		btnSectionList.setCommand(cmdCrossSectionList);
 		btnSectionList.addActionListener(this);
+		btnSectionList.setEnabled(false);
 
 		return secmatToolBar;
 	}
@@ -1592,42 +1640,49 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnLoadings.removeListeners();
 		btnLoadings.setCommand(cmdLoadingList);
 		btnLoadings.addActionListener(this);
+		btnLoadings.setEnabled(false);
 
 		loadsToolBar.add(btnNodalLoads);
 		setDimensionButtons(btnNodalLoads);
 		btnNodalLoads.removeListeners();
 		btnNodalLoads.setCommand(cmdNodeForces);
 		btnNodalLoads.addActionListener(this);
+		btnNodalLoads.setEnabled(false);
 		
 		loadsToolBar.add(btnElemPtLoads);
 		setDimensionButtons(btnElemPtLoads);
 		btnElemPtLoads.removeListeners();
 		btnElemPtLoads.setCommand(cmdElPointLoads);
 		btnElemPtLoads.addActionListener(this);
+		btnElemPtLoads.setEnabled(false);
 		
 		loadsToolBar.add(btnElemLineLoads);
 		setDimensionButtons(btnElemLineLoads);
 		btnElemLineLoads.removeListeners();
 		btnElemLineLoads.setCommand(cmdFrameElLineLoads);
 		btnElemLineLoads.addActionListener(this);
+		btnElemLineLoads.setEnabled(false);
 		
 		loadsToolBar.add(btnElemPlanePtLoads);
 		setDimensionButtons(btnElemPlanePtLoads);
 		btnElemPlanePtLoads.removeListeners();
 		btnElemPlanePtLoads.setCommand(cmdElPlanePointLoads);
 		btnElemPlanePtLoads.addActionListener(this);
+		btnElemPlanePtLoads.setEnabled(false);
 		
 		loadsToolBar.add(btnElemPlaneLineLoads);
 		setDimensionButtons(btnElemPlaneLineLoads);
 		btnElemPlaneLineLoads.removeListeners();
 		btnElemPlaneLineLoads.setCommand(cmdPlaneElLineLoads);
 		btnElemPlaneLineLoads.addActionListener(this);
+		btnElemPlaneLineLoads.setEnabled(false);
 		
 		loadsToolBar.add(btnElemAreaLoads);
 		setDimensionButtons(btnElemAreaLoads);
 		btnElemAreaLoads.removeListeners();
 		btnElemAreaLoads.setCommand(cmdElAreaLoads);
-		btnElemAreaLoads.addActionListener(this);	
+		btnElemAreaLoads.addActionListener(this);
+		btnElemAreaLoads.setEnabled(false);
 		
 		return loadsToolBar;
 	}
@@ -1647,6 +1702,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnAxis.removeListeners();
 		btnAxis.setCommand(cmdAxisSettings);
 		btnAxis.addActionListener(this);
+		btnAxis.setEnabled(false);
 
 		settingsToolBar.add(btnVEF);
 		setDimensionButtons(btnVEF);
@@ -1733,18 +1789,21 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnPan.removeListeners();
 		btnPan.setCommand(cmdPan);
 		btnPan.addActionListener(this);
+		btnPan.setEnabled(false);
 
 		mouseToolBar.add(btnScale);
 		setDimensionButtons(btnScale);
 		btnScale.removeListeners();
 		btnScale.setCommand(setScaleMouseCmd);
 		btnScale.addActionListener(this);
+		btnScale.setEnabled(false);
 
 		mouseToolBar.add(btnSpin);
 		setDimensionButtons(btnSpin);
 		btnSpin.removeListeners();
 		btnSpin.setCommand(setSpinMouseCmd);
 		btnSpin.addActionListener(this);
+		btnSpin.setEnabled(false);
 
 		mouseToolBar.add(btnRotation);
 		setDimensionButtons(btnRotation);
@@ -1891,6 +1950,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnSelectFace.removeListeners();
 		btnSelectFace.setCommand(cmdSelectOnlyFaces);
 		btnSelectFace.addActionListener(this);
+		btnSelectFace.setEnabled(false);
 
 		selectToolBar.add(btnSelectClear);
 		setDimensionButtons(btnSelectClear);
@@ -1916,36 +1976,42 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		showNodalLoadsButton.removeListeners();
 		showNodalLoadsButton.setCommand(showNodalLoadsCmd);
 		showNodalLoadsButton.addActionListener(this);
+		showNodalLoadsButton.setEnabled(false);
 		
 		onOffToolBar.add(showElementLoadsButton);
 		setDimensionButtons(showElementLoadsButton);
 		showElementLoadsButton.removeListeners();
 		showElementLoadsButton.setCommand(showElementLoadsCmd);
 		showElementLoadsButton.addActionListener(this);
+		showElementLoadsButton.setEnabled(false);
 		
 		onOffToolBar.add(showElementsSectionButton);
 		setDimensionButtons(showElementsSectionButton);
 		showElementsSectionButton.removeListeners();
 		showElementsSectionButton.setCommand(cmdShowElementsSection);
 		showElementsSectionButton.addActionListener(this);
+		showElementsSectionButton.setEnabled(false);
 		
 		onOffToolBar.add(showNodesLabelButton);
 		setDimensionButtons(showNodesLabelButton);
 		showNodesLabelButton.removeListeners();
 		showNodesLabelButton.setCommand(cmdShowNodesLabels);
 		showNodesLabelButton.addActionListener(this);
+		showNodesLabelButton.setEnabled(false);
 		
 		onOffToolBar.add(showNodesCoordsButton);
 		setDimensionButtons(showNodesCoordsButton);
 		showNodesCoordsButton.removeListeners();
 		showNodesCoordsButton.setCommand(cmdShowNodesCoords);
 		showNodesCoordsButton.addActionListener(this);
+		showNodesCoordsButton.setEnabled(false);
 		
 		onOffToolBar.add(showElementsLabelsButton);
 		setDimensionButtons(showElementsLabelsButton);
 		showElementsLabelsButton.removeListeners();
 		showElementsLabelsButton.setCommand(cmdShowElementsLabels);
 		showElementsLabelsButton.addActionListener(this);
+		showElementsLabelsButton.setEnabled(false);
 		
 		this.updateShowButtons();
 		

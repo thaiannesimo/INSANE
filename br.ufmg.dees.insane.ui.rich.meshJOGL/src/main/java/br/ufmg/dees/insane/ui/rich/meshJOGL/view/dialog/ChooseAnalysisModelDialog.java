@@ -57,10 +57,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
- * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
- * @see gui.Interface
- * @since April 2004
- * @version 09/05/2008
+ * @author Vilela, Carlos Henrique Belem
+ * @since 28 July 2009
  */
 public class ChooseAnalysisModelDialog extends JDialog implements ActionListener { 
 

@@ -43,15 +43,13 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import com.sun.opengl.util.GLUT;
 
 /**
  * The vertex composer for the Mesh/FEM model (OpenGL).
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Vilela, Carlos Henrique Belem
  * @since 28 July 2009
  */
 public class NodesComposer implements Composable {
@@ -63,7 +61,7 @@ public class NodesComposer implements Composable {
 	private ArrayList<PointDraw>	pointsDrawList;
 	private GLUT 					glut = new GLUT();
 	private VertexVisualizable		vertexVisualizable;
-	public static final String		NODES_COMPOSER	= "NODES_COMPOSER";
+	public static final String		NODES_COMPOSER	= "VERTEX_COMPOSER";
 
 // ****************************************************************************
 

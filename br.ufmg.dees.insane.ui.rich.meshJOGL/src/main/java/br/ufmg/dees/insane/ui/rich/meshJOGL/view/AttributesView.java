@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 
 /**
  * This class makes the view for the preprocessor (adapted do JOGL).
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora
+ * @author Vilela, Carlos & Pitangueira, Roque & Cordeiro, Debora
  * @since 31 July 2009
  */
 public class AttributesView extends IViewJOGL {
