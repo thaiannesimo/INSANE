@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportFemBinCommand;
@@ -50,7 +49,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportFemBinCommandJOGL;
-import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers
@@ -95,9 +93,10 @@ public class Insane {
 	 */
 	private void initMenuFileCommands(InsaneInterface frame) {
 		frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
-		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
+		frame.getItemOpen().setCommand(new OpenCommand(frame));
+		//frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
 		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
-		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
+		//frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		//frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
 		//frame.getItemOpenMesh().setCommand(new OpenMeshCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));

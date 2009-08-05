@@ -50,6 +50,7 @@ public class UiRichFull extends ListResourceBundle {
 		{"mFile", "File"},
 		{"itmNew", "New"},
 		{"mOpen", "Open"},
+		{"itmOpen", "Open..."},
 		{"itmOpenGeometry", "Open Geometry"},
 		{"itmOpenMesh", "Open Mesh"},
 		{"itmOpenSolution", "Open Solution"},

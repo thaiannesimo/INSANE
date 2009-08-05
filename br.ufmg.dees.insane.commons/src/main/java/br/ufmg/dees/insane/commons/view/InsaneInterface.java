@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.commons.command.RedoCommand;
 import br.ufmg.dees.insane.commons.command.SetToEnglishCommand;
 import br.ufmg.dees.insane.commons.command.SetToPortugueseCommand;
 import br.ufmg.dees.insane.commons.command.UndoCommand;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.persistence.StepModel;
 
 /**
@@ -70,7 +71,9 @@ import br.ufmg.dees.insane.persistence.StepModel;
 public class InsaneInterface extends Interface {
 
 	private static final long serialVersionUID = 1L;
-
+	
+	private Combinable combinable; 
+	
 	private ImportSettings importSettings;
 	private StepModel stepModel;
 	private boolean isSolved = false;
@@ -91,6 +94,7 @@ public class InsaneInterface extends Interface {
 	private final JMenu menuFile = new JMenu("File");
 	private final JMenu menuOpen = new JMenu("Open");
 	private final CmdMenu itemNew = new CmdMenu("New", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
+	private final CmdMenu itemOpen = new CmdMenu("Open...");
 	private final CmdMenu itemOpenGeometry = new CmdMenu("Geometry");
 	private final CmdMenu itemOpenGeometryJOGL = new CmdMenu("JOGL Geometry");	
 	private final CmdMenu itemOpenMesh = new CmdMenu("Mesh");
@@ -427,6 +431,7 @@ public class InsaneInterface extends Interface {
 		menuImport.setText(bundle.getString("mImport"));
 		menuLoad.setText(bundle.getString("mLoad"));
 		itemNew.setText(bundle.getString("itmNew"));
+		itemOpen.setText(bundle.getString("itmOpen"));
 		itemOpenGeometry.setText(bundle.getString("itmOpenGeometry"));
 		itemOpenMesh.setText(bundle.getString("itmOpenMesh"));
 		itemOpenSolution.setText(bundle.getString("itmOpenSolution"));
@@ -471,6 +476,10 @@ public class InsaneInterface extends Interface {
 		itemNew.setMnemonic(KeyEvent.VK_N);
 
 		// Setting menu Open
+		menuOpen.add(itemOpen);
+		itemOpen.removeListeners();
+		itemOpen.addActionListener(this);
+		
 		menuOpen.add(itemOpenGeometry);
 		itemOpenGeometry.removeListeners();
 		itemOpenGeometry.addActionListener(this);
@@ -931,6 +940,28 @@ public class InsaneInterface extends Interface {
 	 */
 	public CmdMenu getItemOpenJOGLResults() {
 		return itemOpenJOGLResults;
+	}
+	
+	/**
+	 * @return the combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+
+	/**
+	 * @param combinable the combinable to set
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
+	}
+
+	/**
+	 * Return the itemOpen.
+	 * @return the itemOpen
+	 */
+	public CmdMenu getItemOpen() {
+		return itemOpen;
 	}
 
 }

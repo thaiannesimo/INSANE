@@ -50,6 +50,7 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"mFile", "Arquivo"},
 		{"itmNew", "Novo"},
 		{"mOpen", "Abrir"},
+		{"itmOpen", "Abrir..."},
 		{"itmOpenGeometry", "Abrir Geometria"},
 		{"itmOpenMesh", "Abrir Malha"},
 		{"itmOpenSolution", "Abrir Solução"},

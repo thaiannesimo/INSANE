@@ -52,7 +52,7 @@ public class OpenGeoCommand implements Command {
 
 	private InternalInterfaceGeoJOGL parent;
 	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEO Files");
+	private ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
 	private boolean validFile;
 
 	/**
@@ -124,7 +124,7 @@ public class OpenGeoCommand implements Command {
 				intFrame.setTitle(dataStructure.getId());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				//intFrame.getView().getController().fit();
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 			}
 
 		}

@@ -43,7 +43,7 @@ public class OpenGeoJOGLCommand implements Command {
 
 	private final InsaneInterface owner;
 	private final JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEO Files");
+	private final ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
 //	private boolean validFile;
 
 	/**
