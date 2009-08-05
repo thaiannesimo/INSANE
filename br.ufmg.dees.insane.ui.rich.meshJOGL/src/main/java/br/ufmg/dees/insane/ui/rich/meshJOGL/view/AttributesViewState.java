@@ -55,6 +55,11 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
     public AttributesViewState() {
         setSnap(false);
         setGrid(false);
+		super.setAxisMarkSize(0.5);
+		super.setAxisAtBaricenter(true);
+		super.setAxisXPosition(0.0);
+		super.setAxisYPosition(0.0);
+		super.setAxisZPosition(0.0);
     }
 
 	/**

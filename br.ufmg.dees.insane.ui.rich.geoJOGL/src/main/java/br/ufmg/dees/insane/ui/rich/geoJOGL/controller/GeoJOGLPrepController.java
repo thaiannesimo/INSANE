@@ -68,6 +68,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	private VertexComposer vertexComposer;
 	private EdgesComposer edgesComposer;
 	private FacesComposer facesComposer;
+	private AxisComposer axisComposer;
 	private GeoJOGLView view;
 	private GLAutoDrawable drawable;
 	private NumberFormat numberFormat;
@@ -108,6 +109,10 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		vertexComposer = new VertexComposer((GeoJOGLView) view, dataStructure);
 		vertexComposer.getVisualizable().setIsOn(true);
 		this.getComposers().add(vertexComposer);
+		
+		axisComposer = new AxisComposer((GeoJOGLView) view);
+		axisComposer.getVisualizable().setIsOn(true);
+		this.getComposers().add(axisComposer);
 	
 	}
 	
@@ -609,6 +614,23 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		this.facesComposer = facesComposer;
 	}
 	
+	
+	
+	/**
+	 * Return the axisComposer.
+	 * @return the axisComposer
+	 */
+	public AxisComposer getAxisComposer() {
+		return axisComposer;
+	}
+
+	/**
+	 * @param axisComposer the axisComposer to set
+	 */
+	public void setAxisComposer(AxisComposer axisComposer) {
+		this.axisComposer = axisComposer;
+	}
+
 	/**
 	 * @return the drawable
 	 */

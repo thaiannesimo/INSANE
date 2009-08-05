@@ -102,6 +102,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ChooseAnalysisModelCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenMeshCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsMeshCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileMeshCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop, adapted for OpenGL.
@@ -123,9 +126,9 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	//private Command			cmdInformation			= new NotImplementedCommand(this);
 
 	// File Commands
-	private Command				cmdOpenMesh;			//= new OpenMeshCommand(this);
-	private Command				cmdSaveFile;			//= new SaveFileCommand(this);
-	private Command				cmdSaveFileAs;			//= new SaveFileAsCommand(this);
+	private Command				cmdOpenMesh				= new OpenMeshCommand(this);
+	private Command				cmdSaveFile				= new SaveFileMeshCommand(this);
+	private Command				cmdSaveFileAs			= new SaveFileAsMeshCommand(this);
 	private Command				cmdClose;				//= new CloseCommand(this);
 	private Command				cmdExit;				//= new ExitCommand(this);
 
@@ -218,9 +221,9 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 
 	// Menu Inquiry
 	private static JMenu		menuInquiry				= new JMenu();
-	private static CmdMenu		itemInquiry				= new CmdMenu();
-	private static CmdMenu		itemDist				= new CmdMenu();
-	private static CmdMenu		itemListElements		= new CmdMenu();
+	private static CmdMenu		itemInquiry				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
+	private static CmdMenu		itemDist				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Distance.gif")));
+	private static CmdMenu		itemListElements		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 
 	// Menu Window
 	private static JMenu		menuWindow				= new JMenu();
@@ -231,11 +234,10 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	private static JMenu		menuSettings			= new JMenu();
 	private static CmdMenu		itemToolBars			= new CmdMenu();
 	private static CmdMenu		itemShowAxis			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-	private static CmdMenu		itemGrid				= new CmdMenu();
+	private static CmdMenu		itemGrid				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
 	private static CmdMenu		itemLimits				= new CmdMenu();
 	private static CmdMenu		itemVEF					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
 	private static CmdMenu		itemColors				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
-
 
 	// Menu Edit
 	private static JMenu		menuEdit				= new JMenu();
@@ -250,10 +252,10 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	private static JMenu		menuSelect				= new JMenu();
 	private static CmdMenu		itemSelect				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdMenu		itemSelectByLine		= new CmdMenu();
-	private static CmdMenu		itemSelectByWindow		= new CmdMenu();
-	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
-	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
-	private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdMenu		itemSelectByWindow		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
+	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+	private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
 	private static CmdMenu		itemSelAllBoundaries	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
 	private static CmdMenu		itemSelectAll			= new CmdMenu();
 	private static CmdMenu		itemDeSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
@@ -291,50 +293,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	private static JMenu		menuMesh				= new JMenu();
 	private static CmdMenu		itemBreak				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdMenu		itemDivideFramed		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdMenu		itemDivideBoundary		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
-	private static CmdMenu		itemL2ToL3OrL4			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));
 	private static CmdMenu		itemSetAttributes		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
-	private static CmdMenu		itemMkBoundary			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeBoundary.gif")));
-	private static CmdMenu		itemDelBoundary			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DelBoundary.gif")));
-	private static CmdMenu		itemMkRegion2			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
-	private static CmdMenu		itemMkRegion3			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
-	private static CmdMenu		itemMkRegion4			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
-	private static CmdMenu		itemMkMesh			    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdMenu		itemTriangulate			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));	
-
 	
-	// Menu Model
-	private static JMenu		menuModel				= new JMenu();	
-	private static CmdMenu		itemListData            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
-	private static CmdMenu		itemCheckData           = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private static CmdMenu		itemBuiltFEM            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
-	private static CmdMenu		itemExportFEM           = new CmdMenu();
-	
-	// Menu Node
-	private static JMenu		menuNode				= new JMenu();
-	private static CmdMenu		itemNodeAttributes		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
-
-	// Menu Element
-	private static JMenu		menuElement				= new JMenu();
-	private static CmdMenu		itemElemAttr			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
-	private static CmdMenu		itemModelMatList		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
-	private static CmdMenu		itemModelSecList		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
-	private static CmdMenu		itemElemEndReleases		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Liberation16.gif")));
-	private static CmdMenu		itemElemTempChanges		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange16.gif")));
-	private static CmdMenu		itemElemPreStrains		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains16.gif")));
-	private static CmdMenu		itemElemIniEqNForce		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce16.gif")));
-
-	// Menu Loads
-	private static JMenu		menuLoads				= new JMenu();
-	private static CmdMenu		itemLoadings			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
-	private static CmdMenu		itemNodalLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
-	private static CmdMenu		itemElemPtLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
-	private static CmdMenu		itemElemLineLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
-	private static CmdMenu		itemElemPlaneLineLoads	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
-	private static CmdMenu		itemElemPlanePtLoads		    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
-	private static CmdMenu		itemElemAreaLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
-
-
 // ****************************************************************************
 // ToolBars Butons
 // ****************************************************************************
@@ -405,48 +365,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	private static JToolBar		meshToolBar				= new JToolBar();
 	private static CmdButton	btnBreak				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdButton	btnDivideFramed			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdButton	btnDivideBoundary		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
-	private static CmdButton	btnL3L4					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));
-	private static CmdButton	btnMkBoundary			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeBoundary.gif")));
-	private static CmdButton	btnMkMesh		        = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdButton	btnDelBoundary			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DelBoundary.gif")));
-	private static CmdButton	btnMkRegion2			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
-	private static CmdButton	btnMkRegion3			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
-	private static CmdButton	btnMkRegion4			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
-	private static CmdButton	btnTriangulate			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 	private static CmdButton	btnSetAttributes		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
-	
 
-	private static JToolBar		nodeToolBar				= new JToolBar();
-	private static CmdButton	btnNodeAttributes		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
-
-	private static JToolBar		elmToolBar				= new JToolBar();
-	private static CmdButton	btnElmAttributes		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
-	private static CmdButton	btnEndReleases			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Liberation16.gif")));
-	private static CmdButton	btnTempChanges			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange16.gif")));
-	private static CmdButton	btnPreStrains			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains16.gif")));
-	private static CmdButton	btnIniEqNForce			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce16.gif")));
-
-	private static JToolBar		loadsToolBar			= new JToolBar();
-	private static CmdButton	btnLoadings				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
-	private static CmdButton	btnNodalLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
-	private static CmdButton	btnElemPtLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
-	private static CmdButton	btnElemPlanePtLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
-	private static CmdButton	btnElemLineLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
-	private static CmdButton	btnElemPlaneLineLoads	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
-	private static CmdButton	btnElemAreaLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
-
-	private static JToolBar		secmatToolBar			= new JToolBar();
-	private static CmdButton	btnSectionList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
-	private static CmdButton	btnMaterialList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
-	
-//	private static JToolBar		modelToolBar		    = new JToolBar();
-	private static CmdButton	btnCheckData            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private static CmdButton	btnBuildFem             = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
-
-
-	private static CmdButton	btnExportXMLFem         = new CmdButton("E");
-	
 	// ToolBar OnOff
 	private static JToolBar		onOffToolBar				= new JToolBar();
 	private static CmdButton    showElementLoadsButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
@@ -702,8 +622,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 			itemUndo.setEnabled(false);
 			btnUndo.setEnabled(false);
 		} else {
-			itemUndo.setEnabled(true);
-			btnUndo.setEnabled(true);
+			//itemUndo.setEnabled(true);
+			//btnUndo.setEnabled(true);
 		}
 
 		int contRedo = frame.getRedoCmd().getRedoList().size();
@@ -711,8 +631,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 			itemRedo.setEnabled(false);
 			btnRedo.setEnabled(false);
 		} else {
-			itemRedo.setEnabled(true);
-			btnRedo.setEnabled(true);
+			//itemRedo.setEnabled(true);
+			//btnRedo.setEnabled(true);
 		}
 	}
 
@@ -759,95 +679,16 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		menuMesh.setText(bundle.getString("uiMesh"));
 
 		itemDivideFramed.setText(bundle.getString("uiDivideFrame"));
-		itemDivideBoundary.setText(bundle.getString("uiDivideBoundary"));
-		itemL2ToL3OrL4.setText(bundle.getString("uiMesh_L2ToL3OrL4"));
-		itemBreak.setText(bundle.getString("uiBreak"));
-
 		btnDivideFramed.setToolTipText(bundle.getString("uiDivideFrame"));
-		btnDivideBoundary.setToolTipText(bundle.getString("uiDivideBoundary"));
-		btnL3L4.setToolTipText(bundle.getString("uiMesh_L2ToL3OrL4"));
+		
+		itemBreak.setText(bundle.getString("uiBreak"));
 		btnBreak.setToolTipText(bundle.getString("uiBreak"));
 
 		itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
 		btnSetAttributes.setToolTipText(bundle.getString("uiMesh_SetAttributes"));
-
-		itemMkMesh.setText(bundle.getString("uiMesh_MkMesh"));
-		itemMkBoundary.setText(bundle.getString("uiMesh_MkBoundary"));
-		itemDelBoundary.setText(bundle.getString("uiMesh_DelBoundary"));
-		itemMkRegion2.setText(bundle.getString("uiMesh_MkRegion2"));
-		itemMkRegion3.setText(bundle.getString("uiMesh_MkRegion3"));
-		itemMkRegion4.setText(bundle.getString("uiMesh_MkRegion4"));
-		itemTriangulate.setText(bundle.getString("uiMeshTriangulate"));
 		
-		btnMkMesh.setToolTipText(bundle.getString("uiMesh_MkMesh"));
-		btnMkBoundary.setToolTipText(bundle.getString("uiMesh_MkBoundary"));
-		btnDelBoundary.setToolTipText(bundle.getString("uiMesh_DelBoundary"));
-		btnMkRegion2.setToolTipText(bundle.getString("uiMesh_MkRegion2"));
-		btnMkRegion3.setToolTipText(bundle.getString("uiMesh_MkRegion3"));
-		btnMkRegion4.setToolTipText(bundle.getString("uiMesh_MkRegion4"));
-		btnTriangulate.setToolTipText(bundle.getString("uiMeshTriangulate"));
-
 		itemRemoveElem.setText(bundle.getString("uiRemoveElem"));
 		btnRemoveElem.setToolTipText(bundle.getString("uiRemoveElem"));
-
-		// Menu Node
-		menuNode.setText(bundle.getString("uiFem_Node"));
-		itemNodeAttributes.setText(bundle.getString("uiFem_NodeAtt"));
-		nodeToolBar.setName(bundle.getString("uiFem_Node"));
-		btnNodeAttributes.setToolTipText(bundle.getString("uiFem_NodeAtt"));
-		
-		
-		// Menu Model
-		menuModel.setText(bundle.getString("uiModel"));
-		itemListData.setText(bundle.getString("uiModel_DataStructute"));
-		itemCheckData.setText(bundle.getString("uiModel_CheckDate"));
-		itemBuiltFEM.setText(bundle.getString("uiModel_BuiltFEM"));
-		itemExportFEM.setText(bundle.getString("uiModel_ExportFEM"));
-		btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
-		btnBuildFem.setToolTipText(bundle.getString("uiModel_BuiltFEM"));
-		btnExportXMLFem.setToolTipText(bundle.getString("uiModel_ExportFEM"));
-
-		
-		// Menu Element
-		menuElement.setText(bundle.getString("uiFem_Element"));
-		itemElemAttr.setText(bundle.getString("uiFem_ElemAtt"));
-		itemModelMatList.setText(bundle.getString("uiFem_MaterialList"));
-		itemModelSecList.setText(bundle.getString("uiFem_SectionList"));
-		itemElemEndReleases.setText(bundle.getString("uiFem_EndReleases"));
-		itemElemTempChanges.setText(bundle.getString("uiFem_TempChanges"));
-		itemElemPreStrains.setText(bundle.getString("uiFem_PreStrains"));
-		itemElemIniEqNForce.setText(bundle.getString("uiFem_IniEquiNodeForces"));
-
-		elmToolBar.setName(bundle.getString("uiFem_Element"));
-		btnElmAttributes.setToolTipText(bundle.getString("uiFem_ElemAtt"));
-		btnEndReleases.setToolTipText(bundle.getString("uiFem_EndReleases"));
-		btnTempChanges.setToolTipText(bundle.getString("uiFem_TempChanges"));
-		btnPreStrains.setToolTipText(bundle.getString("uiFem_PreStrains"));
-		btnIniEqNForce.setToolTipText(bundle.getString("uiFem_IniEquiNodeForces"));
-
-		// ToolBar Section/Material
-		secmatToolBar.setName(bundle.getString("uiSecMatToolBar"));
-		btnMaterialList.setToolTipText(bundle.getString("uiFem_MaterialList"));
-		btnSectionList.setToolTipText(bundle.getString("uiFem_SectionList"));
-
-		// Menu Loads
-		menuLoads.setText(bundle.getString("uiFem_Load"));
-		itemLoadings.setText(bundle.getString("uiFem_Combin"));
-		itemNodalLoads.setText(bundle.getString("uiFem_NForces"));
-		itemElemPtLoads.setText(bundle.getString("uiFem_ECForces"));
-		itemElemLineLoads.setText(bundle.getString("uiFem_EDForces"));
-		itemElemPlaneLineLoads.setText(bundle.getString("uiFem_EPlnLoad"));
-		itemElemPlanePtLoads.setText(bundle.getString("uiFem_EPtForces"));
-		itemElemAreaLoads.setText(bundle.getString("uiFem_ESForces"));
-
-		loadsToolBar.setName(bundle.getString("uiFem_Load"));
-		btnLoadings.setToolTipText(bundle.getString("uiFem_Combin"));
-		btnNodalLoads.setToolTipText(bundle.getString("uiFem_NForces"));
-		btnElemPtLoads.setToolTipText(bundle.getString("uiFem_ECForces"));
-		btnElemLineLoads.setToolTipText(bundle.getString("uiFem_EDForces"));
-		btnElemPlaneLineLoads.setToolTipText(bundle.getString("uiFem_EPlnLoad"));
-		btnElemPlanePtLoads.setToolTipText(bundle.getString("uiFem_EPtForces"));
-		btnElemAreaLoads.setToolTipText(bundle.getString("uiFem_ESForces"));
 
 		// Menu Window
 		menuWindow.setText(bundle.getString("uiMnuWindow"));
@@ -1217,13 +1058,13 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 
 		menuEdit.add(itemUndo);
 		itemUndo.removeListeners();
-		itemUndo.setEnabled(true);
+		itemUndo.setEnabled(false);
 		itemUndo.setCommand(((InsaneInterface) this.getOwner()).getUndoCmd());
 		itemUndo.addActionListener(this);
 
 		menuEdit.add(itemRedo);
 		itemRedo.removeListeners();
-		itemRedo.setEnabled(true);
+		itemRedo.setEnabled(false);
 		itemRedo.setCommand(((InsaneInterface) this.getOwner()).getRedoCmd());
 		itemRedo.addActionListener(this);
 
@@ -1354,47 +1195,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		return menuMesh;
 	}
 
-	// ****************************************************************************
-
-//	/** 
-//	 * Returns the Model menu with its components.
-//	 * @return menuModel
-//	 */
-//	private JMenu getMenuModel() {
-//		menuModel.removeAll();
-//		menuModel.setMnemonic(KeyEvent.VK_M);
-//		
-//		menuModel.add(itemListData);
-//		itemListData.removeListeners();
-//		itemListData.setCommand(cmdListElements);
-//		itemListData.addActionListener(this);
-//		
-//		menuModel.addSeparator();
-//		
-//		menuModel.add(itemCheckData);
-//		itemCheckData.removeListeners();
-//		itemCheckData.setCommand(cmdCheckData);
-//		itemCheckData.addActionListener(this);
-//		itemCheckData.setEnabled(false);
-//		
-//		menuModel.add(itemBuiltFEM);
-//		itemBuiltFEM.removeListeners();
-//		itemBuiltFEM.setCommand(cmdBuildFemModel);
-//		itemBuiltFEM.addActionListener(this);
-//		itemBuiltFEM.setEnabled(false);
-//		
-//		menuModel.add(itemExportFEM);
-//		itemExportFEM.removeListeners();
-//		itemExportFEM.setCommand(cmdExportFemModel);
-//		itemExportFEM.addActionListener(this);
-//		itemExportFEM.setEnabled(false);
-//		
-//		this.updateMenuAndToolBarModel();
-//
-//		return menuModel;
-//	}
-			
-	
 // ****************************************************************************
 // ToolBars
 // ****************************************************************************
@@ -1412,21 +1212,18 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		btnOpen.removeListeners();
 		btnOpen.setCommand(cmdOpenMesh);
 		btnOpen.addActionListener(this);
-		btnOpen.setEnabled(false);
 
 		fileToolBar.add(btnSave);
 		setDimensionButtons(btnSave);
 		btnSave.removeListeners();
 		btnSave.setCommand(cmdSaveFile);
 		btnSave.addActionListener(this);
-		btnSave.setEnabled(false);
 
 		fileToolBar.add(btnSaveAs);
 		setDimensionButtons(btnSaveAs);
 		btnSaveAs.removeListeners();
 		btnSaveAs.setCommand(cmdSaveFileAs);
 		btnSaveAs.addActionListener(this);
-		btnSaveAs.setEnabled(false);
 
 		fileToolBar.addSeparator();
 
@@ -1435,12 +1232,14 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		btnUndo.removeListeners();
 		btnUndo.setCommand(((InsaneInterface) this.getOwner()).getUndoCmd());
 		btnUndo.addActionListener(this);
+		btnUndo.setEnabled(false);
 
 		fileToolBar.add(btnRedo);
 		setDimensionButtons(btnRedo);
 		btnRedo.removeListeners();
 		btnRedo.setCommand(((InsaneInterface) this.getOwner()).getRedoCmd());
 		btnRedo.addActionListener(this);
+		btnRedo.setEnabled(false);
 
 		fileToolBar.addSeparator();
 
@@ -1461,42 +1260,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		return fileToolBar;
 	}
 	
-// ****************************************************************************
-
-//	/** 
-//	 * Makes the ToolBar Model with its components.
-//	 * @return modelToolBar
-//	 */
-//	private JToolBar getToolBarModel() {
-//		modelToolBar.removeAll();
-//		modelToolBar.setFloatable(true);
-//		
-//		modelToolBar.add(btnCheckData);
-//		setDimensionButtons(btnCheckData);
-//		btnCheckData.removeListeners();
-//		btnCheckData.setCommand(cmdCheckData);
-//		btnCheckData.addActionListener(this);
-//		btnCheckData.setEnabled(false);
-//		
-//		modelToolBar.add(btnBuildFem);
-//		setDimensionButtons(btnBuildFem);
-//		btnBuildFem.removeListeners();
-//		btnBuildFem.setCommand(cmdBuildFemModel);
-//		btnBuildFem.addActionListener(this);
-//		btnBuildFem.setEnabled(false);
-//		
-//		modelToolBar.add(btnExportXMLFem);
-//		setDimensionButtons(btnExportXMLFem);
-//		btnExportXMLFem.removeListeners();
-//		btnExportXMLFem.setCommand(cmdExportFemModel);
-//		btnExportXMLFem.addActionListener(this);
-//		btnExportXMLFem.setEnabled(false);
-//		
-//		this.updateMenuAndToolBarModel();
-//		
-//		return modelToolBar;
-//	}
-
 // ****************************************************************************
 
 	/** 
@@ -1910,29 +1673,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		btn.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
-	
-	/**
-	 * Enables the load buttons.
-	 * @param op The boolean option
-	 */
-	public void enableLoadButtons(Boolean op) {
-		btnElemPtLoads.setEnabled(op);
-		btnElemPlanePtLoads.setEnabled(op);
-		btnElemLineLoads.setEnabled(op);
-		btnElemPlaneLineLoads.setEnabled(op);
-		btnElemAreaLoads.setEnabled(op);
-		
-		itemElemPtLoads.setEnabled(op);
-		itemElemPlanePtLoads.setEnabled(op);
-		itemElemLineLoads.setEnabled(op);
-		itemElemPlaneLineLoads.setEnabled(op);
-		itemElemAreaLoads.setEnabled(op);
-	}
-
-	
-	
-
 	/**
 	 * @return the btnSelect
 	 */
@@ -1968,13 +1708,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		return btnSelectBoundary;
 	}
 	
-	/**
-	 * @return the btnBuildFem
-	 */
-	public static CmdButton getBtnBuildFem() {
-		return btnBuildFem;
-	}	
-
 	/**
 	 * The method return the getShowNodesButton.
 	 * @return the showNodesButton
@@ -2017,13 +1750,6 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	 */
 	public static CmdButton getShowElementsSectionButton() {
 		return showElementsSectionButton;
-	}
-
-	/**
-	 * @return the btnBuildFem
-	 */
-	public static CmdMenu getItemBuildFem() {
-		return itemBuiltFEM;
 	}
 
 	/**

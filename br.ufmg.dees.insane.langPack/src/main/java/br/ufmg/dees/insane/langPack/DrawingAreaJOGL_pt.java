@@ -354,7 +354,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgVIGetCoords", "obter coord."},
 		{"dlgVIGetVID", "obter ID do v\u00e9rt."},
 
-		
 		// Mouse Commands
 
 		// Commons
@@ -419,9 +418,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdDRMsg2", "Selecione o ponto final do ret\u00e2ngulo para terminar."},
 
 		// Draw Region Selected Command
-		{"cmdDReMsg5", "Erro!!!"},
-		{"cmdDReMsg6", "Voc\u00ea deve selecionar um pol\u00edgono fechado para compor uma face!"},
-		{"cmdDReMsg7", "Voc\u00ea deve selecionar ao menos 3 v\u00e9rtices para compor uma face!"},
+		{"cmdDReMsg1", "Erro!!!"},
+		{"cmdDReMsg2", "Voc\u00ea deve selecionar um pol\u00edgono fechado para compor uma face!"},
+		{"cmdDReMsg3", "Voc\u00ea deve selecionar ao menos 3 v\u00e9rtices para compor uma face!"},
 
 		// Draw Vertex Mouse Command
 		{"cmdDVMsg", "Selecione um ponto para desenhar um v\u00e9rtice."},
@@ -491,7 +490,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdSDMsg3", "Dist\u00e2ncia total entre os v\u00e9rtices: "},
 		{"cmdSDMsg4", "Selecione apenas dois v\u00e9rtices."},
 	
-
 	};
 
 }

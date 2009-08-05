@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * The geometric controller for the model.
+ * The mesh/attributes controller for the model.
  * @author Vilela, Carlos Henrique Belem
  * @since 24 July 2009
  */
@@ -66,6 +66,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	private IViewJOGL					view;
 	private ElementsComposer			elementsComposer;
 	private NodesComposer				nodesComposer;
+	private AxisComposer				axisComposer;
 
 // ****************************************************************************
 
@@ -93,6 +94,10 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 		nodesComposer = new NodesComposer((IViewJOGL) this.view, this.getDataStructure());
 		nodesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodesComposer);
+		
+		axisComposer = new AxisComposer((IViewJOGL) view);
+		axisComposer.getVisualizable().setIsOn(true);
+		this.addComposer(axisComposer);
 
 	}
 	

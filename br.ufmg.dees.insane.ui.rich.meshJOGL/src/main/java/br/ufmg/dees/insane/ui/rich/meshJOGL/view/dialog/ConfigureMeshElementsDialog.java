@@ -784,10 +784,10 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 		//fOn = faceVisualizable.isOn(); 
 		vID = vertexVisualizable.isLabelOn(); 
 		eID = edgeVisualizable.isLabelOn();
-		fID = faceVisualizable.isLabelOn();
+		//fID = faceVisualizable.isLabelOn();
 		vSel = vertexVisualizable.isSelectable(); 
 		eSel = edgeVisualizable.isSelectable();
-		fSel = faceVisualizable.isSelectable();
+		//fSel = faceVisualizable.isSelectable();
 		vCoords = vertexVisualizable.isCoordsOn();
 		eControl = vertexVisualizable.isCtrlPtsOn();
 		vMark = vertexVisualizable.getMarkSize();

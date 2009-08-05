@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class ModelCrossSectionCommand implements Command {
 	
-    private InternalInterface intFrame;
+	private InternalInterface intFrame;
     
 //*****************************************************************************
 	

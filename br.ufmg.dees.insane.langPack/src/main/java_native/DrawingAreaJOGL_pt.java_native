@@ -354,7 +354,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgVIGetCoords", "obter coord."},
 		{"dlgVIGetVID", "obter ID do vért."},
 
-		
 		// Mouse Commands
 
 		// Commons
@@ -419,9 +418,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdDRMsg2", "Selecione o ponto final do retângulo para terminar."},
 
 		// Draw Region Selected Command
-		{"cmdDReMsg5", "Erro!!!"},
-		{"cmdDReMsg6", "Você deve selecionar um polígono fechado para compor uma face!"},
-		{"cmdDReMsg7", "Você deve selecionar ao menos 3 vértices para compor uma face!"},
+		{"cmdDReMsg1", "Erro!!!"},
+		{"cmdDReMsg2", "Você deve selecionar um polígono fechado para compor uma face!"},
+		{"cmdDReMsg3", "Você deve selecionar ao menos 3 vértices para compor uma face!"},
 
 		// Draw Vertex Mouse Command
 		{"cmdDVMsg", "Selecione um ponto para desenhar um vértice."},
@@ -491,7 +490,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdSDMsg3", "Distância total entre os vértices: "},
 		{"cmdSDMsg4", "Selecione apenas dois vértices."},
 	
-
 	};
 
 }

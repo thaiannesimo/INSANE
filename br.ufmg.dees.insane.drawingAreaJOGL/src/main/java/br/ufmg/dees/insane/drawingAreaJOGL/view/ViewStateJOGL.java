@@ -140,16 +140,24 @@ public class ViewStateJOGL implements Serializable {
 	private Color gridColor = Color.darkGray;
 	private Color boundaryColor = gridColor;
 
-	private boolean isInAction = false;
-	private boolean isLighting = false;
-	private boolean isPerspectiveOn = false;
-
+	// The position of Axis XYZ and its properties
+	private Boolean axisAtBaricenter;
+	private double axisMarkSize;
+	private double axisXPosition;
+	private double axisYPosition;
+	private double axisZPosition;
+	
+	// The perspectives and projections
 	private boolean isXY = false;
 	private boolean isYZ = false;
 	private boolean isXZ = false;
 	private boolean isPerspective = false;
 	private boolean isPerspSE = false;
 	private boolean isPerspSW = false;
+
+	private boolean isInAction = false;
+	private boolean isLighting = false;
+	private boolean isPerspectiveOn = false;
 	
 	/**
 	 * The constructor default.
@@ -1191,5 +1199,75 @@ public class ViewStateJOGL implements Serializable {
 		this.isPerspective = false;
 		this.isPerspSE = false;
 		this.isPerspSW = false;
+	}
+	
+	/**
+	 * @return axisAtBaricenter
+	 */
+	public Boolean getAxisAtBaricenter() {
+		return axisAtBaricenter;
+	}
+
+	/**
+	 * @param axisAtBaricenter axisAtBaricenter
+	 */
+	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
+		this.axisAtBaricenter = axisAtBaricenter;
+	}
+
+	/**
+	 * @return axisXPosition
+	 */
+	public double getAxisXPosition() {
+		return axisXPosition;
+	}
+
+	/**
+	 * @param axisXPosition axisXPosition
+	 */
+	public void setAxisXPosition(double axisXPosition) {
+		this.axisXPosition = axisXPosition;
+	}
+
+	/**
+	 * @return axisYPosition
+	 */
+	public double getAxisYPosition() {
+		return axisYPosition;
+	}
+
+	/**
+	 * @param axisYPosition axisYPosition
+	 */
+	public void setAxisYPosition(double axisYPosition) {
+		this.axisYPosition = axisYPosition;
+	}
+
+	/**
+	 * @return axisZPosition
+	 */
+	public double getAxisZPosition() {
+		return axisZPosition;
+	}
+
+	/**
+	 * @param axisZPosition axisZPosition
+	 */
+	public void setAxisZPosition(double axisZPosition) {
+		this.axisZPosition = axisZPosition;
+	}
+
+	/**
+	 * @return axisMarkSize
+	 */
+	public double getAxisMarkSize() {
+		return axisMarkSize;
+	}
+
+	/**
+	 * @param axisMarkSize axisMarkSize
+	 */
+	public void setAxisMarkSize(double axisMarkSize) {
+		this.axisMarkSize = axisMarkSize;
 	}
 }
