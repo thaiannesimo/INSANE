@@ -69,7 +69,7 @@ public class AttributesCommand implements Command {
 		this.intFrame = this.frame.getActiveInternalFrame();
 		
 		if (intFrame instanceof InternalInterfaceMeshJOGL) {
-			if (frame.getCombinable().getAnalysisModel() != null) {
+			if (intFrame.getCombinable().getAnalysisModel() != null) {
 				this.makeModel();
 			} else {
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
@@ -95,6 +95,7 @@ public class AttributesCommand implements Command {
 						
 		// Makes the Internal Interface Attributes
 		InternalInterfaceAttributes newIntFrame = new InternalInterfaceAttributes();
+		newIntFrame.setCombinable(intFrame.getCombinable());
 		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 		

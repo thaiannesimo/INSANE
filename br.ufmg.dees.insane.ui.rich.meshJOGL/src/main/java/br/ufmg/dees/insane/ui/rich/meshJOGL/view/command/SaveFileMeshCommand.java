@@ -31,14 +31,15 @@ import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 
 import javax.swing.JFileChooser;
-import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
@@ -50,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
  */
 public class SaveFileMeshCommand implements Command {
 
-	private final JInternalFrame parent;
+	private final InternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
 	private boolean validFile;
@@ -59,7 +60,7 @@ public class SaveFileMeshCommand implements Command {
 	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public SaveFileMeshCommand(JInternalFrame parent) {
+	public SaveFileMeshCommand(InternalInterface parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
@@ -129,7 +130,9 @@ public class SaveFileMeshCommand implements Command {
 				
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((InternalInterfaceMeshJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
 				MeshJOGLViewState viewState = (MeshJOGLViewState) ((IViewJOGL) ((InternalInterfaceMeshJOGL) this.parent).getView()).getViewStateJOGL();
-				MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState);
+				Combinable combinable = this.parent.getCombinable();
+				
+				MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState, combinable);
 				
 				stream.writeObject(file);
 				serialStream.flush();

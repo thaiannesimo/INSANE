@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.parser.combinations;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -46,7 +47,12 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
  * @since 22/07/2009
  * 
  */
-public class FramedStaticLinearAnalysis extends StaticLinearAnalysis {
+public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements Serializable {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	/**
 	 * Constructor default.
@@ -81,21 +87,19 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis {
 		return materialList;
 	}
 	
+	/** {@inheritDoc} */
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
-		
-		if (super.getMaterialList().contains(instance)){
-			
+
+		if (super.getMaterialList().contains(instance)) {
+
 			if (instance.equals("LinearElasticIsotropic")) {
 				LinearElasticIsotropic mat = new LinearElasticIsotropic();
 				mat.setMaterialValues(map);
 				super.getMaterialsMap().put(label, mat);
 			}
-			
-			
+
 		}
-		
+
 	}
-	
-	
 
 }

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.parser.combinations;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -41,8 +42,12 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
  * @since 14/07/2009
  * 
  */
-public abstract class Combinable {
+public abstract class Combinable implements Serializable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private AnalysisModel analysisModel;
 	private Element element;
 	private HashMap<String, Material> materialsMap;
@@ -72,32 +77,36 @@ public abstract class Combinable {
 	public ArrayList<Shape> getShapeList() {
 		return Shape.getCombinables(this.element);
 	}
-	
+
 	/**
-	 * This method returns a String array list with the existing materials names.
+	 * This method returns a String array list with the existing materials
+	 * names.
+	 * @return matList the list of existing materials labels.
 	 */
 	public ArrayList<String> getExistingMaterialsList() {
-		ArrayList<String> matList = new ArrayList<String>();	
-		matList.addAll( materialsMap.keySet());
-					
+		ArrayList<String> matList = new ArrayList<String>();
+		matList.addAll(materialsMap.keySet());
+
 		return matList;
-	}	
-	
+	}
+
 	/**
 	 * This method returns a Hash Map with the existing materials values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
 	 */
 	public HashMap<String, Double> getExistingMaterialsValues(String key) {
 		return materialsMap.get(key).getMaterialValues();
-	}	
-	
-	
+	}
+
 	/**
 	 * @return the arraylist of materials.
 	 */
 	protected abstract ArrayList<Material> getMaterials();
-	
+
 	/**
-	 * This method returns a String array list with the instanciable material classes
+	 * This method returns a String array list with the instanciable material classes.
+	 * @return m the string array list
 	 */
 	public ArrayList<String> getMaterialList() {
 		ArrayList<Material> materialList = this.getMaterials();
@@ -106,11 +115,13 @@ public abstract class Combinable {
 			m.add(materialList.get(i).getLabel());
 		}
 		return m;
-	}	
-	
-	
+	}
+
 	/**
-	 * This method returns a hash map with the necessary keys for a given instance  
+	 * This method returns a hash map with the necessary keys for a given
+	 * instance.
+	 * @param s the instance name
+	 * @return the material values
 	 */
 	public HashMap<String, Double> getMaterialValues(String s) {
 		ArrayList<Material> materialList = this.getMaterials();
@@ -121,13 +132,19 @@ public abstract class Combinable {
 				i = materialList.size();
 			}
 		}
-		return  mat.getMaterialValues();		
+		return mat.getMaterialValues();
 	}
-	
-	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
-	
-	
+
 	/**
+	 * Allows the material creation. 
+	 * @param label the material's label.
+	 * @param instance the material's instance.
+	 * @param map the material value's map.
+	 */
+	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
+
+	/**
+	 * @param material the material.
 	 * @return the element list.
 	 */
 	public ArrayList<ConstitutiveModel> getConstitutiveModelList(Material material) {
@@ -142,7 +159,7 @@ public abstract class Combinable {
 	}
 
 	/**
-	 * @param analysisModel the analysisModel to set
+	 * @param s the analysisModel name
 	 */
 	public void setAnalysisModel(String s) {
 		this.analysisModel = this.getAnalysisModel(s);
@@ -163,7 +180,8 @@ public abstract class Combinable {
 	}
 
 	/**
-	 * The method gets all the analysis model types available for the Combinable.
+	 * The method gets all the analysis model types available for the
+	 * Combinable.
 	 * @return a list of all ananylsis model types
 	 */
 	public String[] getAnalysisModelTypes() {
@@ -173,7 +191,7 @@ public abstract class Combinable {
 		}
 		return types;
 	}
-	
+
 	/**
 	 * The method gets the specified Analysis Model.
 	 * @param s the name of the Analysis Model to get
@@ -188,7 +206,7 @@ public abstract class Combinable {
 		}
 		return an;
 	}
-	
+
 	/**
 	 * The method creates a instance of a specified class.
 	 * @param s the label of the "instanciable" class
@@ -212,7 +230,7 @@ public abstract class Combinable {
 		s[3] = "INSANEEEE";
 		return s;
 	}
-	
+
 	/**
 	 * @return the materialsMap
 	 */

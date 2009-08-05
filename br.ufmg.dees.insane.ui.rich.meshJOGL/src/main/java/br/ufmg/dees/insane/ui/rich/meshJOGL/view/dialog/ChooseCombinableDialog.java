@@ -183,7 +183,7 @@ public class ChooseCombinableDialog extends JDialog {
 							meshModel = parser.copyDataStructure(geoModel);
 							
 							intFrame.getOwner().addInternalFrame(newIntFrame);
-							((InsaneInterface)newIntFrame.getOwner()).setCombinable(combinable);
+							newIntFrame.setCombinable(combinable);
 							// Setting the copy of GeoDataStructure to the MeshModel
 							//meshModel.setDataStructure(copyDataStructure);
 

@@ -110,7 +110,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	public ModelMaterialListDialog(InternalInterface parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.combinable = ((InsaneInterface) intFrame.getOwner()).getCombinable();
+		this.combinable = intFrame.getCombinable();
 		materialsList = combinable.getExistingMaterialsList();
 		facesList = ((IViewJOGL)intFrame.getView()).getControllerJOGL().getDataStructure().getFacesList();
 						

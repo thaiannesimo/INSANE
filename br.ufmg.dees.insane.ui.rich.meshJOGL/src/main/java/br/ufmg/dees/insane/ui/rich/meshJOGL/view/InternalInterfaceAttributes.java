@@ -83,7 +83,10 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDistanceBetweenVerticesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowSelectionCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCoordsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesLabelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
@@ -207,10 +210,10 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command             showNodalLoadsCmd;      //= new ShowNodalLoadsCommand(this);
 	private Command             showElementLoadsCmd;    //= new ShowElementLoadsCommand(this);
 
-	private Command 			cmdShowNodesLabels; 	//= new ShowNodesLabelsCommand(this);
-	private Command 			cmdShowNodesCoords; 	//= new ShowNodesCoordsCommand(this);
-	private Command 			cmdShowElementsLabels; 	//= new ShowElementsLabelsCommand(this);
-	private Command 			cmdShowElementsSection;	//= new ShowElementsSectionsCommand(this);
+	private Command 			cmdShowNodesLabels	 	= new ShowVerticesLabelCommand(this);
+	private Command 			cmdShowNodesCoords 		= new ShowVerticesCoordsCommand(this);
+	private Command 			cmdShowElementsLabels 	= new ShowEdgesLabelCommand(this);
+	private Command 			cmdShowElementsSection;//	= new ShowElementsSectionsCommand(this);
 
 
 	
@@ -1944,22 +1947,19 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		showNodesLabelButton.removeListeners();
 		showNodesLabelButton.setCommand(cmdShowNodesLabels);
 		showNodesLabelButton.addActionListener(this);
-		showNodesLabelButton.setEnabled(false);
 		
 		onOffToolBar.add(showNodesCoordsButton);
 		setDimensionButtons(showNodesCoordsButton);
 		showNodesCoordsButton.removeListeners();
 		showNodesCoordsButton.setCommand(cmdShowNodesCoords);
 		showNodesCoordsButton.addActionListener(this);
-		showNodesCoordsButton.setEnabled(false);
-		
+				
 		onOffToolBar.add(showElementsLabelsButton);
 		setDimensionButtons(showElementsLabelsButton);
 		showElementsLabelsButton.removeListeners();
 		showElementsLabelsButton.setCommand(cmdShowElementsLabels);
 		showElementsLabelsButton.addActionListener(this);
-		showElementsLabelsButton.setEnabled(false);
-		
+			
 		this.updateShowButtons();
 		
 		return onOffToolBar;

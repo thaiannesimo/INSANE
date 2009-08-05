@@ -42,6 +42,7 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
  * A class representing an Internal Interface shown in an Interface.
@@ -57,7 +58,10 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 	private JPanel drawArea = new JPanel();
 	private boolean keyboardState = false;
 	private boolean isGhost = false;
+	
 
+	private Combinable combinable; 
+	
 	/**
 	 * @return the isGhost
 	 */
@@ -261,6 +265,20 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 	 */
 	public void setView(IView view) {
 		this.view = view;
+	}
+	
+	/**
+	 * @return the combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+
+	/**
+	 * @param combinable the combinable to set
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
 	}
 
 }

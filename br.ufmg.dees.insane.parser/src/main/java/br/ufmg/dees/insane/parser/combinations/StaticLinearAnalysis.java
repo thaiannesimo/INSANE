@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.parser.combinations;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -50,9 +51,13 @@ import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotr
  * analysis.
  * @author Samuel Penna & Roque Pitangueira
  * @since 14/07/2009
- * 
  */
-public class StaticLinearAnalysis extends Combinable {
+public class StaticLinearAnalysis extends Combinable implements Serializable {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	/**
 	 * Constructor default.
@@ -93,6 +98,8 @@ public class StaticLinearAnalysis extends Combinable {
 		return materialList;
 	}
 
+
+	/** {@inheritDoc} */
 	@Override
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
 		// TODO Auto-generated method stub

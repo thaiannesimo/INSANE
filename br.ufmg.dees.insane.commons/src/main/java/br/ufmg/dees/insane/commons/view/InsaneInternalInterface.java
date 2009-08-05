@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+
 /**
  * A class which defines some common methods to the Insane internal interfaces.
  * @author Flavio Fonseca
@@ -33,7 +35,7 @@ package br.ufmg.dees.insane.commons.view;
 public abstract class InsaneInternalInterface extends InternalInterface {
 
 	private static final long serialVersionUID = 1L;
-
+		
 	/** {@inheritDoc} */
 	public void updateOwner() {
 		super.updateOwner();
@@ -50,5 +52,5 @@ public abstract class InsaneInternalInterface extends InternalInterface {
 	 * @see br.ufmg.dees.insane.commons.InsaneConstants
 	 */
 	public abstract int getModule();
-
+		
 }

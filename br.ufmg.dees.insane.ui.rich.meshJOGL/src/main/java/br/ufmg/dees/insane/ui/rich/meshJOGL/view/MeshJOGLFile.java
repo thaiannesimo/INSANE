@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
  * This class is used to store the data structure and the view state necessary for its visualization.
@@ -43,15 +44,17 @@ public class MeshJOGLFile implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private HalfEdgeDataStructure dataStructure;
 	private MeshJOGLViewState viewState;
-	
+	private Combinable combinable;
+		
 	/**
 	 * The constructor.
 	 * @param dataStructure the data structure
 	 * @param viewState the view state
 	 */
-	public MeshJOGLFile(HalfEdgeDataStructure dataStructure, MeshJOGLViewState viewState) {
+	public MeshJOGLFile(HalfEdgeDataStructure dataStructure, MeshJOGLViewState viewState, Combinable combinable) {
 		this.dataStructure = dataStructure;
 		this.viewState = viewState;
+		this.combinable = combinable;
 	}
 	
 	/**
@@ -80,4 +83,17 @@ public class MeshJOGLFile implements Serializable {
 		this.viewState = viewState;
 	}
 
+	/**
+	 * @return the combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+
+	/**
+	 * @param combinable the combinable to set
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
+	}
 }

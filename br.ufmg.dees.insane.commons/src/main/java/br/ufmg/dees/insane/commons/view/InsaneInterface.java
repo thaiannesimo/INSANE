@@ -59,7 +59,6 @@ import br.ufmg.dees.insane.commons.command.RedoCommand;
 import br.ufmg.dees.insane.commons.command.SetToEnglishCommand;
 import br.ufmg.dees.insane.commons.command.SetToPortugueseCommand;
 import br.ufmg.dees.insane.commons.command.UndoCommand;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.persistence.StepModel;
 
 /**
@@ -71,9 +70,7 @@ import br.ufmg.dees.insane.persistence.StepModel;
 public class InsaneInterface extends Interface {
 
 	private static final long serialVersionUID = 1L;
-	
-	private Combinable combinable; 
-	
+
 	private ImportSettings importSettings;
 	private StepModel stepModel;
 	private boolean isSolved = false;
@@ -934,20 +931,6 @@ public class InsaneInterface extends Interface {
 	 */
 	public CmdMenu getItemOpenJOGLResults() {
 		return itemOpenJOGLResults;
-	}
-	
-	/**
-	 * @return the combinable
-	 */
-	public Combinable getCombinable() {
-		return combinable;
-	}
-
-	/**
-	 * @param combinable the combinable to set
-	 */
-	public void setCombinable(Combinable combinable) {
-		this.combinable = combinable;
 	}
 
 }

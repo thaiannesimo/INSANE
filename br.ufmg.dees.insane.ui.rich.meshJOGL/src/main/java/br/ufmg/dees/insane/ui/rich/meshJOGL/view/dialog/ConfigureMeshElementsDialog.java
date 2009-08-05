@@ -47,7 +47,6 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -70,15 +69,11 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 	private JLabel vMarkSizeLabel;
 	private JLabel eColorLabel;
 	private JLabel eFontSizeLabel;
-	private JLabel fColorLabel;
-	private JLabel fFontSizeLabel;
-	private JLabel fFillingLabel;
 	
 	// fields
 	private DecimalField vFontSizeField;
 	private DecimalField vMarkSizeField;
 	private DecimalField eFontSizeField;
-	private DecimalField fFontSizeField;
 	
 	// check boxes
 	private JCheckBox vIDCheckBox;
@@ -89,14 +84,10 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 	private JCheckBox eSelectableCheckBox;
 	private JCheckBox eOnCheckBox;
 	private JCheckBox eShowControlPointsCheckBox;
-	private JCheckBox fIDCheckBox;
-	private JCheckBox fSelectableCheckBox;
-	private JCheckBox fOnCheckBox;
 
 	// buttons
 	private JButton vColorButton;
 	private JButton eColorButton;
-	private JButton fColorButton;
 	private JButton applyButton;
 	private JButton acceptButton;
 	private JButton cancelButton;
@@ -104,7 +95,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 	// panels
 	private JPanel verticesPanel;
 	private JPanel edgesPanel;
-	private JPanel facesPanel;
 
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
@@ -115,10 +105,9 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 	
 	private VertexVisualizable vertexVisualizable;
 	private EdgeVisualizable edgeVisualizable;
-	private FaceVisualizable faceVisualizable;
 	
-	private boolean vOn, eOn, fOn, vID, eID, fID;
-	private boolean vSel, eSel, fSel;
+	private boolean vOn, eOn, vID, eID;
+	private boolean vSel, eSel;
 	private boolean vCoords, eControl;
 	private int vMark;
 
@@ -323,89 +312,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				
 // ************************************************************************************************************************************
 
-		// panel "faces"
-		facesPanel = new JPanel();
-		facesPanel.setLayout(null);
-		facesPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelFaces"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		facesPanel.setBounds(335, 5, 160, 230);
-		getContentPane().add(facesPanel);
-		facesPanel.setEnabled(false);
-
-		// label "faces' color"
-		fColorLabel = new JLabel();
-		fColorLabel.setText(bundle.getString("dlgCEFacesColor"));
-		fColorLabel.setFont(new Font("Arial", Font.PLAIN, 11));
-		facesPanel.add(fColorLabel);
-		fColorLabel.setBounds(35, 15, 65, 25);
-		fColorLabel.setEnabled(false);
-		
-		// field "faces' color"
-		fColorButton = new JButton();
-		fColorButton.setBackground(state.getFaceVisualizable().getColor());
-		fColorButton.setBounds(80, 15, 65, 25);
-		fColorButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				fColorButton.setBackground(JColorChooser.showDialog(intFrame, "", fColorButton.getBackground()));
-				state.getFaceVisualizable().setColor(fColorButton.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				setVisible(true);
-			}
-		});
-		facesPanel.add(fColorButton);
-		fColorButton.setEnabled(false);
-		
-		// checkbox "faces are on?"
-		fOnCheckBox = new JCheckBox();
-		fOnCheckBox.setText(bundle.getString("dlgCEFacesShow"));
-		fOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-		facesPanel.add(fOnCheckBox);
-		fOnCheckBox.setBounds(10, 40, 140, 25);
-		fOnCheckBox.setEnabled(false);
-	
-		// checkbox "faces' IDs"
-		fIDCheckBox = new JCheckBox();
-		fIDCheckBox.setText(bundle.getString("dlgCEFacesID"));
-		fIDCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-		facesPanel.add(fIDCheckBox);
-		fIDCheckBox.setBounds(10, 70, 140, 25);
-		fIDCheckBox.setEnabled(false);
-		
-		// checkbox "faces are selectable?"
-		fSelectableCheckBox = new JCheckBox();
-		fSelectableCheckBox.setText(bundle.getString("dlgCEFacesSelectable"));
-		fSelectableCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-		facesPanel.add(fSelectableCheckBox);
-		fSelectableCheckBox.setBounds(10, 100, 140, 25);
-		fSelectableCheckBox.setEnabled(false);
-		
-		// label "faces' font size"
-		fFontSizeLabel = new JLabel();
-		fFontSizeLabel.setText(bundle.getString("dlgCEFacesFontSize"));
-		fFontSizeLabel.setFont(new Font("Arial", Font.PLAIN, 11));
-		facesPanel.add(fFontSizeLabel);
-		fFontSizeLabel.setBounds(10, 130, 80, 25);
-		fFontSizeLabel.setEnabled(false);
-		
-		// field "faces' font size"
-		fFontSizeField = new DecimalField();
-		fFontSizeField.setText(faceVisualizable.getLabelSize() + "");
-		fFontSizeField.setFont(new Font("Arial", Font.PLAIN, 11));
-		facesPanel.add(fFontSizeField);
-		fFontSizeField.setBounds(95, 130, 50, 25);
-		fFontSizeField.setEnabled(false);
-		
-		// label "faces' filling"
-		fFillingLabel = new JLabel();
-		fFillingLabel.setText(bundle.getString("dlgCEFacesFilling"));
-		fFillingLabel.setFont(new Font("Arial", Font.PLAIN, 11));
-		facesPanel.add(fFillingLabel);
-		fFillingLabel.setBounds(10, 160, 80, 25);
-		fFillingLabel.setEnabled(false);
-		
-		// field "faces' filling"
-		
-// ************************************************************************************************************************************		
-
 		// apply button
 		applyButton = new JButton();
 		applyButton.setText(bundle.getString("dlgApply"));
@@ -428,11 +334,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				} else {
 					edgeVisualizable.setIsOn(false);
 				}
-				if (fOnCheckBox.isSelected()) {
-					faceVisualizable.setIsOn(true);
-				} else {
-					faceVisualizable.setIsOn(false);
-				}
 				
 				// IDs
 				if (vIDCheckBox.isSelected()) {
@@ -445,11 +346,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				} else {
 					edgeVisualizable.setLabelOn(false);
 				}
-				if (fIDCheckBox.isSelected()) {
-					faceVisualizable.setLabelOn(true);
-				} else {
-					faceVisualizable.setLabelOn(false);
-				}
 				
 				// selectable
 				if (vSelectableCheckBox.isSelected()) {
@@ -461,11 +357,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 					edgeVisualizable.setSelectable(true);
 				} else {
 					edgeVisualizable.setSelectable(false);
-				}
-				if (fSelectableCheckBox.isSelected()) {
-					faceVisualizable.setSelectable(true);
-				} else {
-					faceVisualizable.setSelectable(false);
 				}
 				
 				// font sizes
@@ -520,11 +411,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				} else {
 					edgeVisualizable.setIsOn(false);
 				}
-				if (fOnCheckBox.isSelected()) {
-					faceVisualizable.setIsOn(true);
-				} else {
-					faceVisualizable.setIsOn(false);
-				}
 				
 				// IDs
 				if (vIDCheckBox.isSelected()) {
@@ -537,11 +423,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				} else {
 					edgeVisualizable.setLabelOn(false);
 				}
-				if (fIDCheckBox.isSelected()) {
-					faceVisualizable.setLabelOn(true);
-				} else {
-					faceVisualizable.setLabelOn(false);
-				}
 				
 				// selectable
 				if (vSelectableCheckBox.isSelected()) {
@@ -553,11 +434,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 					edgeVisualizable.setSelectable(true);
 				} else {
 					edgeVisualizable.setSelectable(false);
-				}
-				if (fSelectableCheckBox.isSelected()) {
-					faceVisualizable.setSelectable(true);
-				} else {
-					faceVisualizable.setSelectable(false);
 				}
 				
 				// font sizes
@@ -613,11 +489,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				} else {
 					edgeVisualizable.setIsOn(false);
 				}
-				if (fOn) {
-					faceVisualizable.setIsOn(true);
-				} else {
-					faceVisualizable.setIsOn(false);
-				}
 				
 				// IDs
 				if (vID) {
@@ -630,11 +501,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				} else {
 					edgeVisualizable.setLabelOn(false);
 				}
-				if (fID) {
-					faceVisualizable.setLabelOn(true);
-				} else {
-					faceVisualizable.setLabelOn(false);
-				}
 				
 				// selectable
 				if (vSel) {
@@ -646,11 +512,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 					edgeVisualizable.setSelectable(true);
 				} else {
 					edgeVisualizable.setSelectable(false);
-				}
-				if (fSel) {
-					faceVisualizable.setSelectable(true);
-				} else {
-					faceVisualizable.setSelectable(false);
 				}
 				
 				// font sizes
@@ -697,11 +558,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 		} else {
 			eOnCheckBox.setSelected(false);
 		}
-		if (faceVisualizable.isOn()) {
-			fOnCheckBox.setSelected(true);
-		} else {
-			fOnCheckBox.setSelected(false);
-		}
 		
 		// ID's
 		if (vertexVisualizable.isLabelOn()) {
@@ -713,11 +569,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 			eIDCheckBox.setSelected(true);
 		} else {
 			eIDCheckBox.setSelected(false);
-		}
-		if (faceVisualizable.isLabelOn()) {
-			fIDCheckBox.setSelected(true);
-		} else {
-			fIDCheckBox.setSelected(false);
 		}
 		
 		// selectable?
@@ -731,19 +582,12 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 		} else {
 			eSelectableCheckBox.setSelected(false);
 		}
-		if (faceVisualizable.isSelectable()) {
-			fSelectableCheckBox.setSelected(true);
-		} else {
-			fSelectableCheckBox.setSelected(false);
-		}
 		
 		// fonts
 		vFontSizeLabel.setEnabled(false);
 		vFontSizeField.setEnabled(false);
 		eFontSizeLabel.setEnabled(false);
 		eFontSizeField.setEnabled(false);
-		fFontSizeLabel.setEnabled(false);
-		fFontSizeField.setEnabled(false);
 
 		// show vertices coords?
 		if (vertexVisualizable.isCoordsOn()) {
@@ -758,9 +602,6 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 		} else {
 			eShowControlPointsCheckBox.setSelected(false);
 		}
-		
-		// type of filling
-		fFillingLabel.setEnabled(false);
 		
 	} // end of initComponents
 
@@ -781,13 +622,10 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 	private void getInitialStatus() {
 		vOn = vertexVisualizable.isOn();
 		eOn = edgeVisualizable.isOn();
-		//fOn = faceVisualizable.isOn(); 
 		vID = vertexVisualizable.isLabelOn(); 
 		eID = edgeVisualizable.isLabelOn();
-		//fID = faceVisualizable.isLabelOn();
 		vSel = vertexVisualizable.isSelectable(); 
 		eSel = edgeVisualizable.isSelectable();
-		//fSel = faceVisualizable.isSelectable();
 		vCoords = vertexVisualizable.isCoordsOn();
 		eControl = vertexVisualizable.isCtrlPtsOn();
 		vMark = vertexVisualizable.getMarkSize();

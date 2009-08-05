@@ -32,6 +32,8 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
@@ -76,7 +78,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 	public ChooseAnalysisModelDialog(InternalInterfaceMeshJOGL parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.combinable = frame.getCombinable();
+		this.combinable = intFrame.getCombinable();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 450;
     	this.init();
@@ -90,7 +92,9 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     /** Initializes the components of the dialog. */
     public void init() {    	
     	this.setTitle(bundle.getString("dlgAnalysis_msg0"));
-        container = getContentPane();
+    	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);		
+    	container = getContentPane();
         container.add(BorderLayout.CENTER, getAnalysisTypePanel());
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
