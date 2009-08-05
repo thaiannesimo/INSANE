@@ -31,6 +31,9 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -52,6 +55,7 @@ public abstract class Combinable implements Serializable {
 	private AnalysisModel analysisModel;
 	private Element element;
 	private HashMap<String, Material> materialsMap;
+	private HashMap<String, Degeneration> degenerationsMap;
 
 	/**
 	 * @return the label of this class.
@@ -143,7 +147,54 @@ public abstract class Combinable implements Serializable {
 	 * @param map the material value's map.
 	 */
 	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
+	
+	/**
+	 * This method returns a String array list with the existing degenerations names.
+	 * @return matList the list of existing materials labels.
+	 */
+	public ArrayList<String> getExistingDegenerationsList() {
+		ArrayList<String> cssList = new ArrayList<String>();
+		cssList.addAll(degenerationsMap.keySet());
 
+		return cssList;
+	}
+	
+	
+	
+	/**
+	 * @return the arraylist of degenerations.
+	 */
+	protected abstract ArrayList<Degeneration> getDegenerations();
+
+	/**
+	 * @return the arraylist of materials.
+	 */
+	public ArrayList<String> getDegenerationsList() {
+		ArrayList<Degeneration> degenerationList = this.getDegenerations();
+		ArrayList<String> m = new ArrayList<String>();
+		for (int i = 0; i < degenerationList.size(); i++) {
+			m.add(degenerationList.get(i).getLabel());
+		}
+		return m;
+
+	}	
+	
+	/**
+	 * Allows the degeneration creation. 
+	 * @param label the degeneration's label.
+	 * @param instance the degeneration's instance.
+	 * @param values the degeneration's values.
+	 */
+	public abstract void addDegeneration(String label, String instance, Object values);
+		
+	/**
+	 * This method returns a hash map with the necessary values for a given
+	 * instance.
+	 * @param s the instance name
+	 * @return the material values
+	 */
+	public abstract Object getDegenerationValues(String s);
+			
 	/**
 	 * @param material the material.
 	 * @return the element list.
@@ -259,5 +310,19 @@ public abstract class Combinable implements Serializable {
 	 */
 	public void setMaterialsMap(HashMap<String, Material> materialsMap) {
 		this.materialsMap = materialsMap;
+	}
+	
+	/**
+	 * @return the degenerationsMaps
+	 */
+	public HashMap<String, Degeneration> getDegenerationsMap() {
+		return degenerationsMap;
+	}
+
+	/**
+	 * @param degenerationsMap the degenerationsMap to set
+	 */
+	public void setDegenerationsMap(HashMap<String, Degeneration> degenerationsMap) {
+		this.degenerationsMap = degenerationsMap;
 	}
 }

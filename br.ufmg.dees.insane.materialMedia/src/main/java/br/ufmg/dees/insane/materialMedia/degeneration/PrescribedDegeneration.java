@@ -366,4 +366,9 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		Double od = new Double(d);
 		degenerationValues.put(key, od);
 	}
+	
+	/** {@inheritDoc} */
+	public void setDegenerationValues(HashMap<String, Double> map) {
+		degenerationValues = map;
+	}
 }

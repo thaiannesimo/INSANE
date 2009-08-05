@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -104,6 +105,31 @@ public class StaticLinearAnalysis extends Combinable implements Serializable {
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
 		// TODO Auto-generated method stub
 		
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<String> getDegenerationsList() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected ArrayList<Degeneration> getDegenerations() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void addDegeneration(String label, String instance, Object values) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Object getDegenerationValues(String s) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

@@ -37,6 +37,9 @@ import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 
@@ -97,9 +100,70 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 				mat.setMaterialValues(map);
 				super.getMaterialsMap().put(label, mat);
 			}
-
 		}
-
+	}
+	
+	/** {@inheritDoc} */
+	protected ArrayList<Degeneration> getDegenerations() {
+		ArrayList<Degeneration> degenerationsList = new ArrayList<Degeneration>();
+		degenerationsList.add(new CrossSection());
+		degenerationsList.add(new PrescribedDegeneration());
+		return degenerationsList;
+	}
+	
+	
+	/**
+	 * This method returns a Hash Map with the existing degenerations values.
+	 * @param key the degeneration's name  
+	 * @return the map with the degenerations values
+	 */
+	public HashMap<String, Double> getExistingDegenerationsValues(String key) {
+		HashMap<String, Double>  map = null;
+		
+		if (this.getDegenerationsMap().get(key) instanceof PrescribedDegeneration) {
+			map = ((PrescribedDegeneration) this.getDegenerationsMap().get(key)).getDegenerationValues();
+		}	
+		
+		return map;
+	}
+	
+	/**
+	 * This method returns a hash map with the necessary values for a given
+	 * instance.
+	 * @param s the instance name
+	 * @return the material values
+	 */
+	public Object getDegenerationValues(String s) {
+		ArrayList<Degeneration> degenerationsList = this.getDegenerations();
+		Degeneration deg = null;
+		for (int i = 0; i < degenerationsList.size(); i++) {
+			if (degenerationsList.get(i).getOriginalLabel().equals(s)) {
+				deg = degenerationsList.get(i);
+				i = degenerationsList.size();
+			}
+		}
+		Object values = null;
+		
+		if (deg instanceof PrescribedDegeneration) {
+			 deg.getDegenerationValues();
+		} else if (deg instanceof CrossSection) {
+			 deg.getMaterialPoints();
+		}
+		
+		return values;
+	}
+	
+	/**
+	 * Allows the prescribed degeneration creation. 
+	 * @param label the degeneration's label.
+	 * @param map the degeneration value's map.
+	 */
+	public void addPrescribedDegeneration(String label, HashMap<String, Double> map) {
+		PrescribedDegeneration deg = new PrescribedDegeneration();
+		deg.setLabel(label);
+		deg.setDegenerationValues(map);
+		
+	}
+	
 	}
 
-}
