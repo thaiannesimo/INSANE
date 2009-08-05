@@ -27,14 +27,13 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ModelCrossSectionListDialog;
+
 
 /**
- * This command open a dialog to set a cross section to a FEM Model.
- * @author Ferreira, Reginaldo & Pitangueira, Roque 
- * @since 28/09/2007
- * @version 27/11/2007
+ * 
  */
-public class ModelCrossSectionCommand implements Command {
+public class CreateCrossSectionCommand implements Command {
 	
 	private InternalInterface intFrame;
     
@@ -44,7 +43,7 @@ public class ModelCrossSectionCommand implements Command {
      * Creates new LimitsSettingsCommand.
      * @param parent the InternalInterfaceMesh
      */
-    public ModelCrossSectionCommand(InternalInterface parent) {
+    public CreateCrossSectionCommand(InternalInterface parent) {
     	this.intFrame = parent;
     }
     
@@ -52,7 +51,8 @@ public class ModelCrossSectionCommand implements Command {
 	
     /** {@inheritDoc} */
     public void execute() {
-   //    InternalInterfaceCrossSection parent = new InternalInterfaceCrossSection();
+    	ModelCrossSectionListDialog dlg = new ModelCrossSectionListDialog(intFrame);
+    	dlg.setVisible(true);
     }
 	
 //*****************************************************************************
