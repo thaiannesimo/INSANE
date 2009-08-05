@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class to represents a general combination between the classes of the fem
@@ -151,6 +152,21 @@ public abstract class Combinable implements Serializable {
 		return material.getConstitutiveModels();
 	}
 
+	/**
+	 * A method to get an array of the DOF labels of the analysis model.
+	 * @return an array of the DOF labels of the analysis model
+	 */
+	public StringPointValues getAnalysisModelDOFLabels() {
+		return analysisModel.getDOFLabels();
+	}
+	
+	/**
+	 * @return the analysisModelLabel
+	 */
+	public String getAnalysisModelLabel() {
+		return analysisModel.getLabel();
+	}
+	
 	/**
 	 * @return the analysisModel
 	 */

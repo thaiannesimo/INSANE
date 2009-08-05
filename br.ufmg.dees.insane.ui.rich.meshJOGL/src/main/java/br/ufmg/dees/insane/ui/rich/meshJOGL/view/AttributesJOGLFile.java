@@ -46,8 +46,6 @@ public class AttributesJOGLFile implements Serializable {
 	private AttributesViewState viewState;
 	private Combinable combinable;
 	
-	
-
 	/**
 	 * The constructor.
 	 * @param dataStructure the data structure

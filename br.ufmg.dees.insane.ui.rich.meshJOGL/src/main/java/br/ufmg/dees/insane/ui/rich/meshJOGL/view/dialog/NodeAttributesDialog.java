@@ -26,17 +26,20 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -50,24 +53,22 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import javax.swing.table.AbstractTableModel;
+import javax.swing.table.TableModel;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.mesh.analysis.MeshAnalysisModel;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * This class represents a dialog to set node attributes.
@@ -164,10 +165,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private NumberFormat			nf;
 	private JTabbedPane				tabbedPane;
 	private ResourceBundle			bundle;
-	private HalfEdgeDataStructure	meshModel;
 	private Vertex					firstVertex;
 	private ArrayList<Vertex>		vertexList;
-	private AnalysisModel			gAnalysisModel;
+	private Combinable				combinable;
 	private boolean[]               enableKey;
 
 	private static Dimension		dimPanelC1			= new Dimension(270, 190);
@@ -188,7 +188,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.firstVertex = vertexList.get(0);
-		this.meshModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
+		this.combinable = intFrame.getCombinable();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -205,15 +205,37 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	/** Initializes the components of the dialog. */
 	public void init() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+		
 		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
 		
-    	// Defining the cell that can be changed.
-    	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-    	mam.makeAnalysisModel(meshModel.getGlobalAnTypeId());
-    	gAnalysisModel = mam.getGlobalAnalysisModel();
-    	enableKey = MeshAnalysisModel.getNodeAttrEnableFields(gAnalysisModel);
+    	// Defining the cells that can be changed.
+		StringPointValues labels = combinable.getAnalysisModelDOFLabels();
+		enableKey = new boolean[6];
+		
+		for (int i = 0; i < labels.getSize(); i++) {
+			if (labels.getPointValue(i).equals("Dx")) {
+				enableKey[0] = true;
+			}
+			if (labels.getPointValue(i).equals("Dy")) {
+				enableKey[1] = true;
+			}
+			if (labels.getPointValue(i).equals("Dz")) {
+				enableKey[2] = true;
+			}
+			if (labels.getPointValue(i).equals("Rx")) {
+				enableKey[3] = true;
+			}
+			if (labels.getPointValue(i).equals("Ry")) {
+				enableKey[4] = true;
+			}
+			if (labels.getPointValue(i).equals("Rz")) {
+				enableKey[5] = true;
+			}
+		}
 		
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
@@ -248,7 +270,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     	elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     	this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
-    	JLabel label = new JLabel(meshModel.getGlobalAnTypeId());
+    	JLabel label = new JLabel(combinable.getAnalysisModelLabel());
   		this.setDimensionComponent(label, dimTxtf);
     
 		elemAnalysisPanel.add(label);
@@ -285,8 +307,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			wyy = bpv.getBooleanPointValue(8);
 			
 			// Verifying the plates and changing the attributes
-			if ((gAnalysisModel instanceof ReissnerMindlinPlate) 
-			 || (gAnalysisModel instanceof KirchhoffPlate)) {
+			if ((combinable.getAnalysisModelLabel().equals("ReissnerMindlinPlate")) 
+			 || (combinable.getAnalysisModelLabel().equals("KirchhoffPlate"))) {
 				restraintRrx.setSelected(bpv.getBooleanPointValue(4));
 				restraintRry.setSelected(bpv.getBooleanPointValue(3));
 			}
@@ -449,6 +471,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		restraintRdy = new JCheckBox(bundle.getString("dlgNodeAttr_msg8"));
 		restraintRdy.addActionListener(this);
+		
 		this.setDimensionComponent(restraintRdy, dimCheckBox);
 
 		restraintRdz = new JCheckBox(bundle.getString("dlgNodeAttr_msg9"));
@@ -471,35 +494,65 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.setDimensionComponent(btnBend, new Dimension(260, 20));
 		btnBend.addActionListener(this);
 
-		FlowLayout flow1;
-		flow1 = new FlowLayout();
-		flow1.setAlignment(FlowLayout.LEFT);
-		flow1.setHgap(10);
-		flow1.setVgap(10);
-
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
-		panelC1.setLayout(flow1);
-		panelC1.add(restraintRdx);
-		panelC1.add(restraintRdy);
-		panelC1.add(restraintRdz);
-		panelC1.add(restraintRrx);
-		panelC1.add(restraintRry);
+		//panelC1.add(restraintRdx);
+		//panelC1.add(restraintRdy);
+		//panelC1.add(restraintRdz);
+		//panelC1.add(restraintRrx);
+		//panelC1.add(restraintRry);
 
-		if ((gAnalysisModel instanceof BFSKirchhoffPlate) 
-		 || (gAnalysisModel instanceof CowperKirchhoffPlate)) {
-			panelC1.add(btnBend);
+		if ((combinable.getAnalysisModelLabel().equals("BFSKirchhoffPlate")) 
+		 || (combinable.getAnalysisModelLabel().equals("CowperKirchhoffPlate"))) {
+			//panelC1.add(btnBend);
 		} else {
-			panelC1.add(restraintRrz);
+			//panelC1.add(restraintRrz);
 		}
-
-
+		
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
-		panelC2.setLayout(flow1);
-
+		
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelRestraints.add(getImagePanel(img));
+				
+/*******************************************************************************************/
+		Dimension dimScrollPanel = new Dimension(270, 180);
+		Dimension dimTable = new Dimension(260, 220);
+
+		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
+
+		String[] columnName = new String[2];
+		columnName[0] = "Restraint";
+		columnName[1] = "Value";
+		
+		TableModel tblModel = new PropertiesTableModel(tabLines, columnName);
+
+		JTable table;
+		table = new JTable(tblModel);
+		table.setVisible(true);
+		table.setRowHeight(20);
+		table.setAutoCreateColumnsFromModel(true);
+		table.setShowGrid(true);
+		table.setColumnSelectionAllowed(true);
+		table.setRowSelectionAllowed(true);
+		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+		table.setBackground(Color.black);
+		table.setForeground(Color.green);
+		this.setDimensionComponent(table, dimTable);
+		
+		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
+			table.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
+			//table.setValueAt(combinable.getAnalysisModelDOFLabels().getBooleanPointValue(i), i, 1);
+		}
+		
+		JScrollPane scrollPanel = new JScrollPane(table);
+		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+
+		panelC1.add(scrollPanel);
+
+/*******************************************************************************************/
+		
 		panelRestraints.add(panelC1);
 		panelRestraints.add(panelC2);
 
@@ -970,8 +1023,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 				rrz = restraintRrz.isSelected();
 				
 				// Verifying the plates and changing the attributes
-				if ((gAnalysisModel instanceof ReissnerMindlinPlate) 
-				 || (gAnalysisModel instanceof KirchhoffPlate)) {
+				if ((combinable.getAnalysisModelLabel().equals("ReissnerMindlinPlate")) 
+				 || (combinable.getAnalysisModelLabel().equals("KirchhoffPlate"))) {
 					rrx = restraintRry.isSelected();
 					rry = restraintRrx.isSelected();
 				}
@@ -1008,8 +1061,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 				cry = Double.valueOf(this.txtfCry.getText());
 				crz = Double.valueOf(this.txtfCrz.getText());
 
-	    		intFrame.setFemModel(null);
-	    		intFrame.updateMenuAndToolBarModel();
+	    		//intFrame.setFemModel(null);
+	    		//intFrame.updateMenuAndToolBarModel();
 	
 				this.optionButton = OK_OPTION;
 				this.setVisible(false);
@@ -1021,19 +1074,19 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			}
 		} else if (e.getSource() == btnBend) {
 			
-			PlateBendDialog dlgBend = new PlateBendDialog(intFrame, gAnalysisModel);
+			//PlateBendDialog dlgBend = new PlateBendDialog(intFrame, null);
 			
-			dlgBend.getRestraintWxx().setSelected(wxx);
-			dlgBend.getRestraintWxy().setSelected(wxy);
-			dlgBend.getRestraintWyy().setSelected(wyy);
-			dlgBend.setVisible(true);
-			
-			if (dlgBend.getOptionButton() == 0) {
-				this.wxx = dlgBend.isBendWxx();
-				this.wxy = dlgBend.isBendWxy();
-				this.wyy = dlgBend.isBendWyy();
-				this.setButtonBendText();
-			}
+//			dlgBend.getRestraintWxx().setSelected(wxx);
+//			dlgBend.getRestraintWxy().setSelected(wxy);
+//			dlgBend.getRestraintWyy().setSelected(wyy);
+//			dlgBend.setVisible(true);
+//			
+//			if (dlgBend.getOptionButton() == 0) {
+//				this.wxx = dlgBend.isBendWxx();
+//				this.wxy = dlgBend.isBendWxy();
+//				this.wyy = dlgBend.isBendWyy();
+//				this.setButtonBendText();
+//			}
 		
 		} else if (e.getSource() == restraintRdx) {
 			txtfKx.setText(nf.format(0.0));
@@ -1667,4 +1720,82 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	}
 
 // ****************************************************************************
+	
+	private class PropertiesTableModel extends AbstractTableModel {
+
+		private static final long	serialVersionUID	= 1L;
+		private String[]			columnNames;
+		private Object[][]			cell;
+
+		/**
+		 * 
+		 * Default constructor.
+		 * @param cell The Object[][]
+		 * @param columnNames The String[]
+		 */
+		public PropertiesTableModel(Object[][] cell, String[] columnNames) {
+			this.cell = cell;
+			this.columnNames = columnNames;
+		}
+
+		/**
+		 * {@inheritDoc}
+		 */
+		public int getColumnCount() {
+			return columnNames.length;
+		}
+
+		/**
+		 * {@inheritDoc}
+		 */
+		public int getRowCount() {
+			return cell.length;
+		}
+
+		/**
+		 * {@inheritDoc}
+		 */
+		public Object getValueAt(int row, int col) {
+			return cell[row][col];
+		}
+
+		/**
+		 * {@inheritDoc}
+		 */
+		public String getColumnName(int col) {
+			return columnNames[col];
+		}
+
+		/**
+		 * {@inheritDoc}
+		 */
+		public boolean isCellEditable(int row, int col) {
+			if (col > 1) {
+				return true;
+			}
+			return true;
+		}
+
+		/**
+		 * {@inheritDoc}
+		 */
+		public void setValueAt(Object value, int row, int col) {
+			if ((col == 1) && (value instanceof String)) {
+				try {
+					cell[row][col] = (Double.parseDouble((String) value));
+				} catch (Exception ex) {
+					Toolkit.getDefaultToolkit().beep();
+					//String msg = bundle.getString("dlgMaterial_msg11");
+					String msg = "dlgMaterial_msg11";
+					//JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(null, msg, "dlgAlertMsg1", JOptionPane.INFORMATION_MESSAGE);
+				}
+			} else {
+				cell[row][col] = value;
+			}
+			fireTableCellUpdated(row, col);
+		}
+
+	}
+
 }
