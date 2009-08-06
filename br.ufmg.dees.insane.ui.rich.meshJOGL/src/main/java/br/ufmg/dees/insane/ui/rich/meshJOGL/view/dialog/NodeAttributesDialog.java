@@ -39,7 +39,6 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -60,6 +59,7 @@ import javax.swing.JTextField;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.table.AbstractTableModel;
+import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -72,7 +72,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * This class represents a dialog to set node attributes.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos
+ * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
  * @since 5 August 2009
  */
 public class NodeAttributesDialog extends JDialog implements ActionListener, ChangeListener {
@@ -169,6 +169,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private ArrayList<Vertex>		vertexList;
 	private Combinable				combinable;
 	private boolean[]               enableKey;
+	private TableCellRenderer		renderer;
 
 	private static Dimension		dimPanelC1			= new Dimension(270, 190);
 	private static Dimension		dimPanelC2			= new Dimension(70, 190);
@@ -212,6 +213,49 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
 		
+		renderer = new TableCellRenderer() {
+			
+			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+				Component comp = null;
+				
+				if (value instanceof Boolean) {
+					JCheckBox checkBox = new JCheckBox();
+					checkBox.setBackground(Color.black);
+					checkBox.setForeground(Color.green);
+					if ((Boolean) value) {
+						checkBox.setSelected(true);
+					} else {
+						checkBox.setSelected(false);
+					}
+					
+					comp = checkBox;
+				} else if (value instanceof String) {
+					if (value.equals("false") || value.equals("true")) {
+						JCheckBox checkBox = new JCheckBox();
+						checkBox.setBackground(Color.black);
+						checkBox.setForeground(Color.green);
+						if (value.equals("true")) {
+							checkBox.setSelected(true);
+						} else {
+							checkBox.setSelected(false);
+						}
+						
+						comp = checkBox;
+					} else {
+						JLabel label = new JLabel();
+						label.setText(value.toString());
+						label.setBackground(Color.black);
+						label.setForeground(Color.green);
+						label.setFocusable(false);
+						
+						comp = label;
+					}
+				}
+				
+				return comp;
+			}
+		};
+		
     	// Defining the cells that can be changed.
 		StringPointValues labels = combinable.getAnalysisModelDOFLabels();
 		enableKey = new boolean[6];
@@ -240,13 +284,13 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg1"), getTabRestraints());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabMass());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg5"), getTabPreDesloc());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
+		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
+		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabMass());
+		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
+		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg5"), getTabPreDesloc());
+		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
 		
-		this.initFields();
+		//this.initFields();
 
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, tabbedPane);
@@ -516,16 +560,19 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelRestraints.add(getImagePanel(img));
 				
 /*******************************************************************************************/
-		Dimension dimScrollPanel = new Dimension(270, 180);
-		Dimension dimTable = new Dimension(260, 220);
+		Dimension dimScrollPanel = new Dimension(270, 200);
+		Dimension dimTable = new Dimension(260, 180);
 
 		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
+		for (int i = 0; i < tabLines.length; i++) {
+			tabLines[i][1] = new Boolean(false);
+		}
 
 		String[] columnName = new String[2];
 		columnName[0] = "Restraint";
 		columnName[1] = "Value";
 		
-		TableModel tblModel = new PropertiesTableModel(tabLines, columnName);
+		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
 
 		JTable table;
 		table = new JTable(tblModel);
@@ -541,10 +588,13 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.setDimensionComponent(table, dimTable);
 		
 		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
+			table.setDefaultRenderer(table.getColumnClass(1), renderer);
 			table.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
-			//table.setValueAt(combinable.getAnalysisModelDOFLabels().getBooleanPointValue(i), i, 1);
+			if (combinable.getAnalysisModelDOFLabels().getBooleanPointValue(i)) {
+				tblModel.setValueAt(new Boolean(true), i, 1);
+			}
 		}
-		
+
 		JScrollPane scrollPanel = new JScrollPane(table);
 		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
 		this.setDimensionComponent(scrollPanel, dimScrollPanel);
@@ -1721,7 +1771,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 // ****************************************************************************
 	
-	private class PropertiesTableModel extends AbstractTableModel {
+	private class AttributesTableModel extends AbstractTableModel {
 
 		private static final long	serialVersionUID	= 1L;
 		private String[]			columnNames;
@@ -1733,7 +1783,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		 * @param cell The Object[][]
 		 * @param columnNames The String[]
 		 */
-		public PropertiesTableModel(Object[][] cell, String[] columnNames) {
+		public AttributesTableModel(Object[][] cell, String[] columnNames) {
 			this.cell = cell;
 			this.columnNames = columnNames;
 		}
@@ -1770,29 +1820,18 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		 * {@inheritDoc}
 		 */
 		public boolean isCellEditable(int row, int col) {
-			if (col > 1) {
+			if (col > 0) {
 				return true;
+			} else {
+				return false;
 			}
-			return true;
 		}
 
 		/**
 		 * {@inheritDoc}
 		 */
 		public void setValueAt(Object value, int row, int col) {
-			if ((col == 1) && (value instanceof String)) {
-				try {
-					cell[row][col] = (Double.parseDouble((String) value));
-				} catch (Exception ex) {
-					Toolkit.getDefaultToolkit().beep();
-					//String msg = bundle.getString("dlgMaterial_msg11");
-					String msg = "dlgMaterial_msg11";
-					//JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-					JOptionPane.showMessageDialog(null, msg, "dlgAlertMsg1", JOptionPane.INFORMATION_MESSAGE);
-				}
-			} else {
-				cell[row][col] = value;
-			}
+			cell[row][col] = value;
 			fireTableCellUpdated(row, col);
 		}
 

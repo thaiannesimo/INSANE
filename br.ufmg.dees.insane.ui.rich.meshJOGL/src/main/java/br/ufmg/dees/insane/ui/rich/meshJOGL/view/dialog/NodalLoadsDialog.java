@@ -126,7 +126,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		nf.setMinimumFractionDigits(3);
 
 		MeshAnalysisModel man = new MeshAnalysisModel(bundle);
-		man.makeAnalysisModel(meshModel.getGlobalAnTypeId());
+		//man.makeAnalysisModel(meshModel.getGlobalAnTypeId());
 		AnalysisModel anModel = man.getGlobalAnalysisModel();
 		tableCellsEditable = MeshAnalysisModel.getLoadTableOpenedCell(anModel);
 		
@@ -170,7 +170,8 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		nodalLoadsPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 10));
 		this.setDimensionComponent(nodalLoadsPanel, dimLoadsPanel);
 
-		int nl = meshModel.getLoadingList().size();
+		//int nl = meshModel.getLoadingList().size();
+		int nl = 0;
 		Object[][] cells = new Object[nl][8];
 		columnName = new String[8];
 		columnName[0] = "N";
@@ -238,7 +239,8 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(btnClearLoads, dimButtons);
 		btnClearLoads.addActionListener(this);
 
-		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+		//ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+		ArrayList<MeshLoading> loadingList = null;
 		if (loadingList.isEmpty()) {
 			btnApply.setEnabled(false);
 			btnClearLoads.setEnabled(false);
@@ -324,7 +326,8 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		int value;
 		value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgNodalLoads_msg3"), bundle.getString("dlgNodalLoads_msg0"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 		if (value == JOptionPane.YES_OPTION) {
-			ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+			//ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+			ArrayList<MeshLoading> loadingList = null;
 
 			int nl = loadingList.size();
 			for (int i = 0; i < nl; i++) {
@@ -339,7 +342,8 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 	/** Applies the loads to each loading. */
 	private void applyLoads() {
-		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+		//ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+		ArrayList<MeshLoading> loadingList = null;
 		
 		if (!loadingList.isEmpty()) {
 			TableColumnModel columnModel = tableNodalLoads.getColumnModel();
@@ -363,11 +367,11 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 					currentLoading.setNodalValues(no, dpv);
 				}
 			}
-			meshModel.setIsModified(true);
-			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-    		intFrame.setFemModel(null);
-    		intFrame.updateMenuAndToolBarModel();
-			((IViewJOGL) intFrame.getView()).getControllerJOGL().composeOnlyLoads();
+			//meshModel.setIsModified(true);
+			//intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		//intFrame.setFemModel(null);
+    		//intFrame.updateMenuAndToolBarModel();
+			//((IViewJOGL) intFrame.getView()).getControllerJOGL().composeOnlyLoads();
 			intFrame.getView().getDrawingArea().repaint();
 		}
 	}
@@ -388,7 +392,8 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 	/** Updates the fields of this dialog. */
 	private void updateFields() {
-		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+		//ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+		ArrayList<MeshLoading> loadingList = null;
 
 		if (!loadingList.isEmpty()) {
 			int nl = loadingList.size();
