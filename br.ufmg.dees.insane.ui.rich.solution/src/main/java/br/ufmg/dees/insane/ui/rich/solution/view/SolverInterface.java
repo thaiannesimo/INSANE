@@ -77,7 +77,8 @@ public class SolverInterface extends JFrame {
 	private static JTextArea consoleTextArea;
 	private JTextField loadPathTextField;
 	private JTextField saveToPathTextField;
-	private JFileChooser fileChooser = new JFileChooser();
+	private JFileChooser loadFileChooser = new JFileChooser();
+	private JFileChooser saveFileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
 	private String path;
 	private String parentPath = "";
@@ -146,13 +147,13 @@ public class SolverInterface extends JFrame {
 		loadFileButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				persistence = new PersistenceAsXML();
-				fileChooser = new JFileChooser();
-				fileChooser.setFileFilter(filter);
-				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-				int retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
+				loadFileChooser = new JFileChooser(new File(loadPathTextField.getText()));
+				loadFileChooser.setFileFilter(filter);
+				loadFileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
+				int retVal = loadFileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
-					String s = fileChooser.getSelectedFile().getName();
+					String s = loadFileChooser.getSelectedFile().getName();
 
 					// Getting the file extension
 					String ext = new String();
@@ -163,15 +164,17 @@ public class SolverInterface extends JFrame {
 					// Comparing the extension
 					if (!ext.equals("xml")) {
 						s = s + ".xml";
-						File file = fileChooser.getSelectedFile();
+						File file = loadFileChooser.getSelectedFile();
 						// Changing the file in case of no good extensions
-						fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+						loadFileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 					}
 				}
-				if (fileChooser.getSelectedFile() != null) {
-					path = fileChooser.getSelectedFile().getAbsolutePath();
-					parentPath = fileChooser.getSelectedFile().getParent();
-					name = fileChooser.getSelectedFile().getName();
+				if (loadFileChooser.getSelectedFile() != null) {
+					path = loadFileChooser.getSelectedFile().getAbsolutePath();
+					if (parentPath.equals("")) {
+						parentPath = loadFileChooser.getSelectedFile().getParent();
+					}
+					name = loadFileChooser.getSelectedFile().getName();
 					saveToPathTextField.setText(parentPath);
 					loadPathTextField.setText(path);
 					try {
@@ -203,16 +206,16 @@ public class SolverInterface extends JFrame {
 		saveToButton.setBounds(10, 20, 90, 23);
 		saveToButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				fileChooser = new JFileChooser();
+				saveFileChooser = new JFileChooser();
 				if (name != null) {
 					String aux = name.replace(".xml", "");
-					fileChooser.setSelectedFile(new File(aux));
+					saveFileChooser.setSelectedFile(new File(aux));
 				}
-				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-				int retVal = fileChooser.showDialog(solverInterface, bundle.getString("siSetFile"));
+				saveFileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
+				int retVal = saveFileChooser.showDialog(solverInterface, bundle.getString("siSetFile"));
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
-					String s = fileChooser.getSelectedFile().getName();
+					String s = saveFileChooser.getSelectedFile().getName();
 
 					// Getting the file extension
 					String ext = new String();
@@ -223,14 +226,14 @@ public class SolverInterface extends JFrame {
 					// Comparing the extension
 					if (!ext.equals("xml")) {
 						s = s + ".xml";
-						File file = fileChooser.getSelectedFile();
+						File file = saveFileChooser.getSelectedFile();
 						// Changing the file in case of no good extensions
-						fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+						saveFileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 					}
 				}
-				if (fileChooser.getSelectedFile() != null) {
-					savePath = fileChooser.getSelectedFile().getParent();
-					saveName = fileChooser.getSelectedFile().getName();
+				if (saveFileChooser.getSelectedFile() != null) {
+					savePath = saveFileChooser.getSelectedFile().getParent();
+					saveName = saveFileChooser.getSelectedFile().getName();
 					saveToPathTextField.setText(savePath);
 					if (savePath != "") {
 						isPathSet = true;
@@ -282,7 +285,7 @@ public class SolverInterface extends JFrame {
 			public void actionPerformed(ActionEvent event) {
 				if (!isPathSet) {
 					savePath = parentPath;
-					saveName = name;
+					saveName = loadFileChooser.getSelectedFile().getName();
 				}
 				if (!binCheckBox.isSelected() && !xmlCheckBox.isSelected()) {
 					binCheckBox.setSelected(true);

@@ -116,19 +116,19 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 
 		double auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
 		double auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
-
-		if (Math.abs(Math.abs(curEQVStrain) - Math.abs(prevEQVStrain)) < ScalarDamageConstitutiveModel.ZERO) {
+		
+		if (Math.abs(curEQVStrain) - Math.abs(prevEQVStrain) < ScalarDamageConstitutiveModel.ZERO) {
 			auxSecant = prevSDAMAGE;
 			auxTan = prevTDAMAGE;
 		} else {
 			auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
 			auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
 		}
-
+		
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, auxSecant);
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, auxTan);
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
@@ -214,20 +214,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 			return true;
 		}
 		return true;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getTangentMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 }

@@ -119,7 +119,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SODamage;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -2108,7 +2107,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 										}
 									} else if (text.equals("SODamage")) {
 										if (model.getConstitutiveModel(text) == null) {
-											cm = ScalarDamageConstitutiveModel.getInstance(model.getGlobalAnalysisModel());
+											cm = new SODamage();
 											MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
 											((SODamage) cm).setEquivalentStrain(eqv);
 											model.add(cm);
@@ -2980,7 +2979,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 							} else if (text.equals("SODamage")) {
 								if (model.getConstitutiveModel(text) == null) {
-									cm = ScalarDamageConstitutiveModel.getInstance(model.getGlobalAnalysisModel());
+									cm = new SODamage();
 									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
 									((SODamage) cm).setEquivalentStrain(eqv);
 									model.add(cm);

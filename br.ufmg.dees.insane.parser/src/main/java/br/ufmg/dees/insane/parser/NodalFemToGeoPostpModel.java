@@ -177,7 +177,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					IVector dualIntvar = new IVector(0);
 					IVector intvarExtra = new IVector(0);
 					IVector dualIntvarExtra = new IVector(0);
-
+					
 					if (parserState.isInternalVariableOn()) {
 						intvar = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
 						element.getNodalPointInternalVariables().getColumn(j, intvar);
@@ -256,7 +256,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 							patch.setValue(keySE, (element).getExtrapolatedNodalPointInternalVariables().getRow(m));
 						}
 
-						if (parserState.isExtrapolatedInternalVariableOn()) {
+						if (parserState.isExtrapolatedInternalDualVariableOn()) {
 							String keyTE = (element).getAnalysisModel().getDualInternalVariablesLabels()[m] + "-Extrapolated";
 							if (pointModel.getValues().containsKey(keyTE)) {
 								Integer cont = ((Integer) pointModel.getCont(keyTE) + 1);

@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SODamageEPT;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -213,9 +212,9 @@ public class DamageMaterials extends Material implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-		ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
-		constModels.add(new SODamageEPT());
-		return constModels;
+//		ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
+//		constModels.add(new SODamage());
+		return null;
 	}
 
 	/**

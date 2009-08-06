@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -108,24 +107,6 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-	
-	/**
-	 * The constitutive matrix.
-	 * @param am Analysis model.
-	 * @param mat material.
-	 * @param cv constitutive variables.
-	 * @return the constitutive matrix.
-	 */
-	public abstract IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv);
-	
-	/**
-	 * The constitutive matrix.
-	 * @param am Analysis model.
-	 * @param mat material.
-	 * @param cv constitutive variables.
-	 * @return the constitutive matrix.
-	 */
-	public abstract IMatrix getTangentMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv);
 	
 	/**
 	 * The method computes the unload law.
@@ -236,30 +217,6 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	 */
 	public void setEquivalentStrain(EquivalenteStrain equivalentStrain) {
 		this.equivalentStrain = equivalentStrain;
-	}
-	
-	/**
-	 * @param am Analysis model
-	 * @return a Scalar damage model.
-	 */
-	public static ConstitutiveModel getInstance(AnalysisModel am) {
-		if (am instanceof PlaneStress) {
-			return new SODamageEPT();
-		}
-		
-		if (am instanceof PlaneStrain) {
-			//return new SODamageEPT();
-		}
-		
-		if (am instanceof Axisymmetric) {
-			//return new SODamageEPT();
-		}
-		
-		if (am instanceof Solid) {
-			//return new SODamageEPT();
-		}
-		
-		return null;
 	}
 	
 }
