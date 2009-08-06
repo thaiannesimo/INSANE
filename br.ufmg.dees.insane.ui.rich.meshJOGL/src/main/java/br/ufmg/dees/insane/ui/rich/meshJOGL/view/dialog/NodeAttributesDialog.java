@@ -39,7 +39,6 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -66,8 +65,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -84,20 +81,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private JButton					btnCancel;
 	private JButton					btnOk;
 	private JButton					btnBend;
-
-	private JLabel					lblDx;
-	private JLabel					lblDy;
-	private JLabel					lblDz;
-	private JLabel					lblRx;
-	private JLabel					lblRy;
-	private JLabel					lblRz;
-
-	private JLabel					lblKx;
-	private JLabel					lblKy;
-	private JLabel					lblKz;
-	private JLabel					lblKrx;
-	private JLabel					lblKry;
-	private JLabel					lblKrz;
 
 	private JLabel					lblMsx;
 	private JLabel					lblMsy;
@@ -171,8 +154,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private boolean[]               enableKey;
 	private TableCellRenderer		renderer;
 
-	private static Dimension		dimPanelC1			= new Dimension(270, 190);
-	private static Dimension		dimPanelC2			= new Dimension(70, 190);
+	private static Dimension		dimPanelC1			= new Dimension(20, 190);
+	private static Dimension		dimPanelC2			= new Dimension(270, 190);
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
 	private static Dimension		dimLbl				= new Dimension(270, 20);
 	private static Dimension		dimTxtf				= new Dimension(60, 20);
@@ -284,14 +267,12 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg1"), getTabRestraints());
-		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
+		tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
 		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabMass());
 		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
-		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg5"), getTabPreDesloc());
+		tabbedPane.add(bundle.getString("dlgNodeAttr_msg5"), getTabPreDesloc());
 		//tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
 		
-		//this.initFields();
-
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, tabbedPane);
 		container.add(BorderLayout.CENTER, getAnalysisPanel());
@@ -324,180 +305,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 // ****************************************************************************
 
-	/** Initializes all fields. */
-	private void initFields() {
-
-		this.setTitle(bundle.getString("dlgNodeAttr_msg0"));
-
-		// ---------------------------------------------------------------------
-		// Filling the restraints fields
-		restraintRdx.setEnabled(enableKey[0]);
-		restraintRdy.setEnabled(enableKey[1]);
-		restraintRdz.setEnabled(enableKey[2]);
-		restraintRrx.setEnabled(enableKey[3]);
-		restraintRry.setEnabled(enableKey[4]);
-		restraintRrz.setEnabled(enableKey[5]);
-		
-		if (firstVertex.getValue("RESTRAINTS") != null) {
-			BooleanPointValues bpv = (BooleanPointValues) firstVertex.getValue("RESTRAINTS");
-			restraintRdx.setSelected(bpv.getBooleanPointValue(0));
-			restraintRdy.setSelected(bpv.getBooleanPointValue(1));
-			restraintRdz.setSelected(bpv.getBooleanPointValue(2));
-			restraintRrx.setSelected(bpv.getBooleanPointValue(3));
-			restraintRry.setSelected(bpv.getBooleanPointValue(4));
-			restraintRrz.setSelected(bpv.getBooleanPointValue(5));
-			wxx = bpv.getBooleanPointValue(6);
-			wxy = bpv.getBooleanPointValue(7);
-			wyy = bpv.getBooleanPointValue(8);
-			
-			// Verifying the plates and changing the attributes
-			if ((combinable.getAnalysisModelLabel().equals("ReissnerMindlinPlate")) 
-			 || (combinable.getAnalysisModelLabel().equals("KirchhoffPlate"))) {
-				restraintRrx.setSelected(bpv.getBooleanPointValue(4));
-				restraintRry.setSelected(bpv.getBooleanPointValue(3));
-			}
-
-			this.setButtonBendText();
-		}
-
-		// ---------------------------------------------------------------------
-		// Filling the prescribed displacement fields
-		txtfDx.setEnabled(enableKey[0]);
-		txtfDy.setEnabled(enableKey[1]);
-		txtfDz.setEnabled(enableKey[2]);
-		txtfRx.setEnabled(enableKey[3]);
-		txtfRy.setEnabled(enableKey[4]);
-		txtfRz.setEnabled(enableKey[5]);
-
-		if (firstVertex.getValue("PRE_STATE_VARIABLE") != null) {
-			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("PRE_STATE_VARIABLE");
-
-			txtfDx.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtfDy.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtfDz.setText(nf.format(dpv.getDoublePointValue(2)));
-			txtfRx.setText(nf.format(dpv.getDoublePointValue(3)));
-			txtfRy.setText(nf.format(dpv.getDoublePointValue(4)));
-			txtfRz.setText(nf.format(dpv.getDoublePointValue(5)));
-		}
-
-		// ---------------------------------------------------------------------
-		// Filling the masses fields
-		txtfMsx.setEnabled(enableKey[0]);
-		txtfMsy.setEnabled(enableKey[1]);
-		txtfMsz.setEnabled(enableKey[2]);
-		txtfMsrx.setEnabled(enableKey[3]);
-		txtfMsry.setEnabled(enableKey[4]);
-		txtfMsrz.setEnabled(enableKey[5]);
-
-		if (firstVertex.getValue("COEFFICIENTS_A") != null) {
-			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("COEFFICIENTS_A");
-
-			txtfMsx.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtfMsy.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtfMsz.setText(nf.format(dpv.getDoublePointValue(2)));
-			txtfMsrx.setText(nf.format(dpv.getDoublePointValue(3)));
-			txtfMsry.setText(nf.format(dpv.getDoublePointValue(4)));
-			txtfMsrz.setText(nf.format(dpv.getDoublePointValue(5)));
-		}
-
-		// ---------------------------------------------------------------------
-		// Filling the constraints fields
-		txtfCx.setEnabled(enableKey[0]);
-		txtfCy.setEnabled(enableKey[1]);
-		txtfCz.setEnabled(enableKey[2]);
-		txtfCrx.setEnabled(enableKey[3]);
-		txtfCry.setEnabled(enableKey[4]);
-		txtfCrz.setEnabled(enableKey[5]);
-
-		if (firstVertex.getValue("COEFFICIENTS_B") != null) {
-			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("COEFFICIENTS_B");
-
-			txtfCx.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtfCy.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtfCz.setText(nf.format(dpv.getDoublePointValue(2)));
-			txtfCrx.setText(nf.format(dpv.getDoublePointValue(3)));
-			txtfCry.setText(nf.format(dpv.getDoublePointValue(4)));
-			txtfCrz.setText(nf.format(dpv.getDoublePointValue(5)));
-		}
-
-		// ---------------------------------------------------------------------
-		// Filling the angle fields
-
-		if (firstVertex.getValue("ANGLE") != null) {
-			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("ANGLE");
-
-			txtfAngleX.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtfAngleY.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtfAngleZ.setText(nf.format(dpv.getDoublePointValue(2)));
-		}
-
-		// ---------------------------------------------------------------------
-		// Filling the springs fields
-		txtfKx.setEnabled(enableKey[0]);
-		txtfKy.setEnabled(enableKey[1]);
-		txtfKz.setEnabled(enableKey[2]);
-		txtfKrx.setEnabled(enableKey[3]);
-		txtfKry.setEnabled(enableKey[4]);
-		txtfKrz.setEnabled(enableKey[5]);
-
-		if ((firstVertex.getValue("RESTRAINTS") != null) && (firstVertex.getValue("COEFFICIENTS_C") != null)) {
-			BooleanPointValues bpv = (BooleanPointValues) firstVertex.getValue("RESTRAINTS");
-			DoublePointValues dpv  = (DoublePointValues) firstVertex.getValue("COEFFICIENTS_C");
-			//DoublePointValues ang  = (DoublePointValues) firstVertex.getValue("ANGLE");
-
-			txtfKx.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtfKy.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtfKz.setText(nf.format(dpv.getDoublePointValue(2)));
-			txtfKrx.setText(nf.format(dpv.getDoublePointValue(3)));
-			txtfKry.setText(nf.format(dpv.getDoublePointValue(4)));
-			txtfKrz.setText(nf.format(dpv.getDoublePointValue(5)));
-
-			if (bpv.getBooleanPointValue(0)) { //|| ang.getDoublePointValue(0) != 0.0) {
-				txtfKx.setEnabled(false);
-				txtfMsx.setEnabled(false);
-				txtfCx.setEnabled(false);
-			}
-			if (bpv.getBooleanPointValue(1)) { // || ang.getDoublePointValue(1) != 0.0) {
-				txtfKy.setEnabled(false);
-				txtfMsy.setEnabled(false);
-				txtfCy.setEnabled(false);
-			}
-			if (bpv.getBooleanPointValue(2)) { // || ang.getDoublePointValue(2) != 0.0) {
-				txtfKz.setEnabled(false);
-				txtfMsz.setEnabled(false);
-				txtfCz.setEnabled(false);
-			}	
-			if (bpv.getBooleanPointValue(3)) { // || ang.getDoublePointValue(0) != 0.0) {
-				txtfKrx.setEnabled(false);
-				txtfMsrx.setEnabled(false);
-				txtfCrx.setEnabled(false);
-			}
-			if (bpv.getBooleanPointValue(4)) { // || ang.getDoublePointValue(1) != 0.0) {
-				txtfKry.setEnabled(false);
-				txtfMsry.setEnabled(false);
-				txtfCry.setEnabled(false);
-			}
-			if (bpv.getBooleanPointValue(5)) { // || ang.getDoublePointValue(2) != 0.0) {
-				txtfKrz.setEnabled(false);
-				txtfMsrz.setEnabled(false);
-				txtfCrz.setEnabled(false);
-			}
-		} else {
-			Iterator<Vertex> itr = vertexList.iterator();
-			while (itr.hasNext()) {
-				Vertex vertex = itr.next();
-
-				DoublePointValues dualVar = new DoublePointValues();
-				for (int i = 0; i < 6; i++) {
-					dualVar.addPointValue(0.0);
-				}
-				vertex.setValue("COEFFICIENTS_C", dualVar);
-			}
-		}
-	}
-
-// ****************************************************************************
-
 	/** 
 	 * Return the tab Restraints. 
 	 * @return panelRestraints
@@ -507,59 +314,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelRestraints, new Dimension(w, 190));
 
-		Dimension dimCheckBox = new Dimension(270, 20);
-
-		restraintRdx = new JCheckBox(bundle.getString("dlgNodeAttr_msg7"));
-		restraintRdx.addActionListener(this);
-		this.setDimensionComponent(restraintRdx, dimCheckBox);
-
-		restraintRdy = new JCheckBox(bundle.getString("dlgNodeAttr_msg8"));
-		restraintRdy.addActionListener(this);
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
+		panelRestraints.add(getImagePanel(img));
 		
-		this.setDimensionComponent(restraintRdy, dimCheckBox);
-
-		restraintRdz = new JCheckBox(bundle.getString("dlgNodeAttr_msg9"));
-		restraintRdz.addActionListener(this);
-		this.setDimensionComponent(restraintRdz, dimCheckBox);
-
-		restraintRrx = new JCheckBox(bundle.getString("dlgNodeAttr_msg10"));
-		restraintRrx.addActionListener(this);
-		this.setDimensionComponent(restraintRrx, dimCheckBox);
-
-		restraintRry = new JCheckBox(bundle.getString("dlgNodeAttr_msg11"));
-		restraintRry.addActionListener(this);
-		this.setDimensionComponent(restraintRry, dimCheckBox);
-
-		restraintRrz = new JCheckBox(bundle.getString("dlgNodeAttr_msg12"));
-		restraintRrz.addActionListener(this);
-		this.setDimensionComponent(restraintRrz, dimCheckBox);
-		
-		btnBend = new JButton(bundle.getString("dlgNodeAttr_msg43"));
-		this.setDimensionComponent(btnBend, new Dimension(260, 20));
-		btnBend.addActionListener(this);
-
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
-		//panelC1.add(restraintRdx);
-		//panelC1.add(restraintRdy);
-		//panelC1.add(restraintRdz);
-		//panelC1.add(restraintRrx);
-		//panelC1.add(restraintRry);
-
-		if ((combinable.getAnalysisModelLabel().equals("BFSKirchhoffPlate")) 
-		 || (combinable.getAnalysisModelLabel().equals("CowperKirchhoffPlate"))) {
-			//panelC1.add(btnBend);
-		} else {
-			//panelC1.add(restraintRrz);
-		}
 		
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
-		
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
-		panelRestraints.add(getImagePanel(img));
-				
-/*******************************************************************************************/
+
 		Dimension dimScrollPanel = new Dimension(270, 200);
 		Dimension dimTable = new Dimension(260, 180);
 
@@ -599,10 +362,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
 		this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
-		panelC1.add(scrollPanel);
-
-/*******************************************************************************************/
-		
+		panelC2.add(scrollPanel);
 		panelRestraints.add(panelC1);
 		panelRestraints.add(panelC2);
 
@@ -620,70 +380,55 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelSprings.setLayout(new BoxLayout(panelSprings, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelSprings, new Dimension(w, 190));
 
-		lblKx = new JLabel(bundle.getString("dlgNodeAttr_msg13"));
-		this.setDimensionComponent(lblKx, dimLbl);
-
-		txtfKx = new JTextField("0.000");
-		this.setDimensionComponent(txtfKx, dimTxtf);
-
-		lblKy = new JLabel(bundle.getString("dlgNodeAttr_msg14"));
-		this.setDimensionComponent(lblKy, dimLbl);
-
-		txtfKy = new JTextField("0.000");
-		this.setDimensionComponent(txtfKy, dimTxtf);
-
-		lblKz = new JLabel(bundle.getString("dlgNodeAttr_msg15"));
-		this.setDimensionComponent(lblKz, dimLbl);
-
-		txtfKz = new JTextField("0.000");
-		this.setDimensionComponent(txtfKz, dimTxtf);
-
-		lblKrx = new JLabel(bundle.getString("dlgNodeAttr_msg16"));
-		this.setDimensionComponent(lblKrx, dimLbl);
-
-		txtfKrx = new JTextField("0.000");
-		this.setDimensionComponent(txtfKrx, dimTxtf);
-
-		lblKry = new JLabel(bundle.getString("dlgNodeAttr_msg17"));
-		this.setDimensionComponent(lblKry, dimLbl);
-
-		txtfKry = new JTextField("0.000");
-		this.setDimensionComponent(txtfKry, dimTxtf);
-
-		lblKrz = new JLabel(bundle.getString("dlgNodeAttr_msg18"));
-		this.setDimensionComponent(lblKrz, dimLbl);
-
-		txtfKrz = new JTextField("0.000");
-		this.setDimensionComponent(txtfKrz, dimTxtf);
-
-		FlowLayout flow1;
-		flow1 = new FlowLayout();
-		flow1.setAlignment(FlowLayout.LEFT);
-		flow1.setHgap(10);
-		flow1.setVgap(10);
-
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpring.gif"));
+		panelSprings.add(getImagePanel(img));
+		
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
-		panelC1.setLayout(flow1);
-		panelC1.add(lblKx);
-		panelC1.add(lblKy);
-		panelC1.add(lblKz);
-		panelC1.add(lblKrx);
-		panelC1.add(lblKry);
-		panelC1.add(lblKrz);
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
-		panelC2.setLayout(flow1);
-		panelC2.add(txtfKx);
-		panelC2.add(txtfKy);
-		panelC2.add(txtfKz);
-		panelC2.add(txtfKrx);
-		panelC2.add(txtfKry);
-		panelC2.add(txtfKrz);
+		
+		Dimension dimScrollPanel = new Dimension(270, 200);
+		Dimension dimTable = new Dimension(260, 180);
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpring.gif"));
-		panelSprings.add(getImagePanel(img));
+		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
+		for (int i = 0; i < tabLines.length; i++) {
+			tabLines[i][1] = new Boolean(false);
+		}
+
+		String[] columnName = new String[2];
+		columnName[0] = "Spring Direction";
+		columnName[1] = "Value";
+		
+		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
+
+		JTable table;
+		table = new JTable(tblModel);
+		table.setVisible(true);
+		table.setRowHeight(20);
+		table.setAutoCreateColumnsFromModel(true);
+		table.setShowGrid(true);
+		table.setColumnSelectionAllowed(true);
+		table.setRowSelectionAllowed(true);
+		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+		table.setBackground(Color.black);
+		table.setForeground(Color.green);
+		this.setDimensionComponent(table, dimTable);
+		
+		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
+			table.setDefaultRenderer(table.getColumnClass(1), renderer);
+			table.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
+			if (combinable.getAnalysisModelDOFLabels().getBooleanPointValue(i)) {
+				tblModel.setValueAt(new Boolean(true), i, 1);
+			}
+		}
+
+		JScrollPane scrollPanel = new JScrollPane(table);
+		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+
+		panelC2.add(scrollPanel);
 		panelSprings.add(panelC1);
 		panelSprings.add(panelC2);
 
@@ -702,70 +447,55 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelPreDesloc.setLayout(new BoxLayout(panelPreDesloc, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelPreDesloc, new Dimension(w, 195));
 
-		lblDx = new JLabel(bundle.getString("dlgNodeAttr_msg19"));
-		this.setDimensionComponent(lblDx, dimLbl);
-
-		txtfDx = new JTextField("0.000");
-		this.setDimensionComponent(txtfDx, dimTxtf);
-
-		lblDy = new JLabel(bundle.getString("dlgNodeAttr_msg20"));
-		this.setDimensionComponent(lblDy, dimLbl);
-
-		txtfDy = new JTextField("0.000");
-		this.setDimensionComponent(txtfDy, dimTxtf);
-
-		lblDz = new JLabel(bundle.getString("dlgNodeAttr_msg21"));
-		this.setDimensionComponent(lblDz, dimLbl);
-
-		txtfDz = new JTextField("0.000");
-		this.setDimensionComponent(txtfDz, dimTxtf);
-
-		lblRx = new JLabel(bundle.getString("dlgNodeAttr_msg22"));
-		this.setDimensionComponent(lblRx, dimLbl);
-
-		txtfRx = new JTextField("0.000");
-		this.setDimensionComponent(txtfRx, dimTxtf);
-
-		lblRy = new JLabel(bundle.getString("dlgNodeAttr_msg23"));
-		this.setDimensionComponent(lblRy, dimLbl);
-
-		txtfRy = new JTextField("0.000");
-		this.setDimensionComponent(txtfRy, dimTxtf);
-
-		lblRz = new JLabel(bundle.getString("dlgNodeAttr_msg24"));
-		this.setDimensionComponent(lblRz, dimLbl);
-
-		txtfRz = new JTextField("0.000");
-		this.setDimensionComponent(txtfRz, dimTxtf);
-
-		FlowLayout flow1;
-		flow1 = new FlowLayout();
-		flow1.setAlignment(FlowLayout.LEFT);
-		flow1.setHgap(10);
-		flow1.setVgap(10);
-
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodePreDisplac.gif"));
+		panelPreDesloc.add(getImagePanel(img));
+		
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
-		panelC1.setLayout(flow1);
-		panelC1.add(lblDx);
-		panelC1.add(lblDy);
-		panelC1.add(lblDz);
-		panelC1.add(lblRx);
-		panelC1.add(lblRy);
-		panelC1.add(lblRz);
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
-		panelC2.setLayout(flow1);
-		panelC2.add(txtfDx);
-		panelC2.add(txtfDy);
-		panelC2.add(txtfDz);
-		panelC2.add(txtfRx);
-		panelC2.add(txtfRy);
-		panelC2.add(txtfRz);
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodePreDisplac.gif"));
-		panelPreDesloc.add(getImagePanel(img));
+		Dimension dimScrollPanel = new Dimension(270, 200);
+		Dimension dimTable = new Dimension(260, 180);
+
+		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
+		for (int i = 0; i < tabLines.length; i++) {
+			tabLines[i][1] = new Boolean(false);
+		}
+
+		String[] columnName = new String[2];
+		columnName[0] = "PreDesloc Direction";
+		columnName[1] = "Value";
+		
+		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
+
+		JTable table;
+		table = new JTable(tblModel);
+		table.setVisible(true);
+		table.setRowHeight(20);
+		table.setAutoCreateColumnsFromModel(true);
+		table.setShowGrid(true);
+		table.setColumnSelectionAllowed(true);
+		table.setRowSelectionAllowed(true);
+		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+		table.setBackground(Color.black);
+		table.setForeground(Color.green);
+		this.setDimensionComponent(table, dimTable);
+		
+		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
+			table.setDefaultRenderer(table.getColumnClass(1), renderer);
+			table.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
+			if (combinable.getAnalysisModelDOFLabels().getBooleanPointValue(i)) {
+				tblModel.setValueAt(new Boolean(true), i, 1);
+			}
+		}
+
+		JScrollPane scrollPanel = new JScrollPane(table);
+		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+
+		panelC2.add(scrollPanel);
 		panelPreDesloc.add(panelC1);
 		panelPreDesloc.add(panelC2);
 
