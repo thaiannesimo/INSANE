@@ -32,13 +32,12 @@ import br.ufmg.dees.insane.model.mfreeModel.basis.BasisFunction;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a Mesh Free nodal shape.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified June 2008
+ * @since April 2008, last modified May 2009
  *
  */
 
@@ -62,19 +61,21 @@ public abstract class MfreeShape {
 	}
 	
 	/** 
-	 * Returns the IVector containing the values of shape function evaluated in provided points.
+	 * Returns the IMatrix containing the values of shape function and their first derivatives
+	 * evaluated at xq.
 	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
 	 * @param nodes The array containing all nodes in the MfreeModel.
-	 * @return The IVector containing the values of shape function evaluated at xq.
+	 * @return The IMatrix containing the values of shape function and their first derivatives
+	 * evaluated at xq.
 	 */
-	public abstract IVector getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes);
+	public abstract IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes);
 
-	/** 
-	 * Returns the IMatrix containing the values of the shape function first derivative evaluated at xq.
-	 * @param xq The array containing the Cartesian coordinates at which the derived shape function will be evaluated.
-	 * @param nodes The array containing all nodes in the MfreeModel.
-	 * @return The IMatrix containing the values of the derived shape function evaluated at xq.
-	 */
-	public abstract IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes);
+//	/** 
+//	 * Returns the IMatrix containing the values of the shape function first derivative evaluated at xq.
+//	 * @param xq The array containing the Cartesian coordinates at which the derived shape function will be evaluated.
+//	 * @param nodes The array containing all nodes in the MfreeModel.
+//	 * @return The IMatrix containing the values of the derived shape function evaluated at xq.
+//	 */
+//	public abstract IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes);
 
 }

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * A class representing a Moving Least Square shape function in 2D space.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified June 2008
+ * @since April 2008, last modified May 2009
  *
  */
 
@@ -53,52 +53,9 @@ public class MlsShape2D extends MfreeShape {
 		setBf(new Poly2d(order));
 	}
 
-	/** {@inheritDoc} */
-	public IVector getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes) {
-		int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
-		int nNodes = nodes.size();
-		IMatrix a = new IMatrix(m, m);			// moment matrix
-		a.setZero();
-		IMatrix aux = new IMatrix(m, m);
-		IMatrix b = new IMatrix(m, nNodes);
-		b.setZero();
-		IMatrix bt = new IMatrix(nNodes, m);
-		IVector gamma = new IVector(m);
-		IVector p = new IVector(m);				// basis functions
-		p.zero();
-		
-		double w;
-		
-		MfreeNode node;
-				
-		for (int i = 0; i < nNodes; i++) {
-			node = nodes.get(i);
-			//xI.setElement(0, node.getX());
-			//xI.setElement(1, node.getY());
-			w = node.getNodeWeight(xq);
-			p = ((Polynomial) getBf()).computeBasis(node.getPoint());
-
-			// compute the moment matrix A
-			aux.mul(p, p);			// [p]^T . [p]
-			aux.scale(w);			// w . [p]^T . [p]
-			a.add(aux);				// [A]_I
-
-			// compute the matrix B
-			p.scale(w);				// w . [p]
-			b.setColumn(i, p); 		// [B]_I
-		}
-
-		// compute the shape function
-		IVector phi = new IVector(nodes.size());
-		p = ((Polynomial) getBf()).computeBasis(xq);
-		gamma.mul(p, a.inverse());	// [gamma] =  [A]^-1 . [p]^T
-		bt.transpose(b);
-		phi.mul(bt, gamma);			// [phi]^T = [B]^T . [gamma]
-		return phi;
-	}
 
 	/** {@inheritDoc} */	
-	public IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes) {
+	public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes) {		
 		int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
 		int nNodes = nodes.size();
 		IMatrix a = new IMatrix(m, m);				// moment matrix
@@ -164,13 +121,14 @@ public class MlsShape2D extends MfreeShape {
 		p = ((Polynomial) getBf()).computeBasis(xq);
 		dp = ((Polynomial) getBf()).computeBasisFirstDerivative(xq);
 		IVector phi = new IVector(nodes.size());
-		IMatrix dphi = new IMatrix(nodes.size(), 2);
+		IMatrix dphi = new IMatrix(nodes.size(), 3);
 		
 		// shape function
 		aux = a.inverse();
 		gamma.mul(p, aux);				// [gamma] =  [A]^-1 . [p]^T
-		//Bt.transpose(B);
-		//phi.mul(Bt, gamma);			// [phi]^T = [B]^T . [gamma] 
+		bt.transpose(b);
+		phi.mul(bt, gamma);				// [phi]^T = [B]^T . [gamma] 
+		dphi.setColumn(0, phi);
 		
 		// dphidx
 		p.mul(dAdx, gamma);				// [dAdx] . [gamma]
@@ -179,11 +137,11 @@ public class MlsShape2D extends MfreeShape {
 		dGamma.mul(p, aux);				// [dGammaDx]
 		bt.transpose(b);
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDx]
-		dphi.setColumn(0, phi);
+		dphi.setColumn(1, phi);
 		bt.transpose(dBdx);			
 		phi.mul(bt, gamma);				// [dBdx]^T . [gamma]
-		phi.add(dphi.getColumn(0));		// [B]^T . [dGammaDx] + [dBdx]^T . [gamma]
-		dphi.setColumn(0, phi);			// dphidx
+		phi.add(dphi.getColumn(1));		// [B]^T . [dGammaDx] + [dBdx]^T . [gamma]
+		dphi.setColumn(1, phi);			// dphidx
 		
 		// dphidy
 		p.mul(dAdy, gamma);				// [dAdy] . [gamma]
@@ -192,11 +150,11 @@ public class MlsShape2D extends MfreeShape {
 		dGamma.mul(p, aux);				// [dGammaDy]
 		bt.transpose(b);
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDy] 
-		dphi.setColumn(1, phi);
+		dphi.setColumn(2, phi);
 		bt.transpose(dBdy);
 		phi.mul(bt, gamma);				// [dBdy]^T . [gamma]
-		phi.add(dphi.getColumn(1));		// [B]^T . [dGammaDy] + [dBdy]^T . [gamma]
-		dphi.setColumn(1, phi);			// dphidy
+		phi.add(dphi.getColumn(2));		// [B]^T . [dGammaDy] + [dBdy]^T . [gamma]
+		dphi.setColumn(2, phi);			// dphidy
 	
 		return dphi;
 	}		

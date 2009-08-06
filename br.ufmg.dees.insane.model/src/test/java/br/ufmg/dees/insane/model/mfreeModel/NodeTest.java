@@ -38,7 +38,10 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /** 
  * Unit test for class MfreeNode.
+ * @author Ramon Silva, Roque Pitangueira
+ * @since April 2008, last modified May 2009
  **/
+
 public class NodeTest extends TestCase {
 	private ArrayList<MfreeNode> nodes;			// a list of nodes
 
@@ -101,9 +104,9 @@ public class NodeTest extends TestCase {
 				// set the this node's weight
 				wf = new CubicSpline();
 				weight = new Tensorial();
-				weight.setSupportDomain(sd);
+				weight.setInfluenceDomain(sd);
 				weight.setWeightFunction(wf);
-				node.setNodeWeight(weight);
+				node.setWeight(weight);
 
 				// add this node to the list
 				nodes.add(node);

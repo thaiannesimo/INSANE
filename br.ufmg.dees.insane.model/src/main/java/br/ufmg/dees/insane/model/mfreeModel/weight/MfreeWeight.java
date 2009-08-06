@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.weight;
 
+import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
@@ -80,20 +81,54 @@ public abstract class MfreeWeight {
 	}
 
 	
+//	/** The weight function value for node xI.
+//	 * @param x Cartesian coordinates of point x.
+//	 * @param xI Cartesian coordinates of point xI. 
+//	 * @return The weight function value.
+//	 */
+//	public abstract double getPointWeight(IPoint3d x, IPoint3d xI);
+//	
+//	/** 
+//	 * Returns the first derivative of the weight function value evaluated at x for node xI.
+//	 * @param x The Cartesian coordinate of point x.
+//	 * @param xI The Cartesian coordinate of point xI.
+//	 * @return The value of the derived weight function.
+//	 */	
+//	public abstract IVector getPointWeightFirstDerivative(IPoint3d x, IPoint3d xI);
+
 	/** The weight function value for node xI.
 	 * @param x Cartesian coordinates of point x.
-	 * @param xI Cartesian coordinates of point xI. 
+	 * @param xI The field node xI. 
 	 * @return The weight function value.
 	 */
-	public abstract double getPointWeight(IPoint3d x, IPoint3d xI);
+	public abstract double getPointWeight(IPoint3d x, MfreeNode xI);
 	
 	/** 
 	 * Returns the first derivative of the weight function value evaluated at x for node xI.
 	 * @param x The Cartesian coordinate of point x.
-	 * @param xI The Cartesian coordinate of point xI.
+	 * @param xI The field node xI.
 	 * @return The value of the derived weight function.
 	 */	
-	public abstract IVector getPointWeightFirstDerivative(IPoint3d x, IPoint3d xI);
+	public abstract IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode xI);
 
+	/** Node's influence domain. */
+	private IVector influenceDomain; // = new IVector(3);
+		
+	/**
+	 * Gets the node's influence domain.
+	 * @return The influence domain for this node.
+	 */
+	public IVector getInfluenceDomain() {
+		return this.influenceDomain;
+	}
 
+	/**
+	 * Sets this node's influence domain. If the influence domain is tensorial,
+	 * each component determines half the size in positive axis direction. Otherwise,
+	 * the influence domain is radial, and the first component determines its radius.
+	 * @param id The IVector containing the influence domain to set.
+	 */
+	public void setInfluenceDomain(IVector id) {
+		this.influenceDomain = id;
+	}
 }

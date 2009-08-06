@@ -32,10 +32,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * A class representing a Mesh Free node.
+ * A class representing a Mesh Free node (or field node).
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified April 2008
+ * @since April 2008, last modified May 2009
  *
  */
 
@@ -45,27 +45,60 @@ public class MfreeNode extends Node implements java.io.Serializable {
 	
 	/** Nodal weight function. */
 	private MfreeWeight nodeWeight;
-		
+	
+	/**
+	 * Constructs a free node.
+	 */
+	public MfreeNode() {
+		super.clone();
+	}
+	
+	/**
+	 * Copy constructor for a free node.
+	 * @param n the node to be copied.
+	 */
+	public MfreeNode(MfreeNode n) {
+		this.nodeWeight = n.getWeight();
+	}
+
+	/**
+	 * Returns the node's weight.
+	 * @return The node's weight.
+	 */
+	public MfreeWeight getWeight() {
+		return this.nodeWeight;
+	}
+
+	/**
+	 * Sets the node's weight.
+	 * @param w the node to be copied.
+	 */
+	public void setWeight(MfreeWeight w) {
+		this.nodeWeight = w;
+	}
+	
+//	/**
+//	 * @param nodeWeight the nodeWeight to set
+//	 */
+//	public void setNodeWeight(MfreeWeight nodeWeight) {
+//		this.nodeWeight = nodeWeight;
+//	}
+
+	
 	/**
 	 * @param x The point x.
 	 * @return The weight function value for this node.
 	 */
 	public double getNodeWeight(IPoint3d x) {
-		return this.nodeWeight.getPointWeight(x, this.getPoint());
-	}
-
-	/**
-	 * @param nodeWeight the nodeWeight to set
-	 */
-	public void setNodeWeight(MfreeWeight nodeWeight) {
-		this.nodeWeight = nodeWeight;
+		return this.nodeWeight.getPointWeight(x, this);
 	}
 
 	/**
 	 * @param x The point x.
-	 * @return the nodeWeight
+	 * @return the nodeWeight first derivative w.r.t. (x,y,z)
 	 */
 	public IVector getNodeWeightFirstDerivative(IPoint3d x) {
-		return this.nodeWeight.getPointWeightFirstDerivative(x, this.getPoint());
+		return this.nodeWeight.getPointWeightFirstDerivative(x, this);
 	}
+	
 }

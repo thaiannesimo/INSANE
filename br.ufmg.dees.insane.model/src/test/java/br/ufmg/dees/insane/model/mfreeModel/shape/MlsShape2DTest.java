@@ -42,7 +42,10 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /** 
  * Unit test for class MlsShape2D.
+ * @author Ramon Silva, Roque Pitangueira
+ * @since April 2008, last modified May 2009
  **/
+
 public class MlsShape2DTest extends TestCase {
     
 	private MlsShape2D shape;					// a shape
@@ -137,9 +140,9 @@ public class MlsShape2DTest extends TestCase {
 				// set the this node's weight
 				wf = new CubicSpline();
 				weight = new Tensorial();
-				weight.setSupportDomain(sd);
+				weight.setInfluenceDomain(sd);
 				weight.setWeightFunction(wf);
-				node.setNodeWeight(weight);
+				node.setWeight(weight);
 
 				// add this node to the list
 				nodes.add(node);
@@ -171,9 +174,9 @@ public class MlsShape2DTest extends TestCase {
 		// set the this node's weight
 		wf = new CubicSpline();
 		weight = new Tensorial();
-		weight.setSupportDomain(sd);
+		weight.setInfluenceDomain(sd);
 		weight.setWeightFunction(wf);
-		node.setNodeWeight(weight);
+		node.setWeight(weight);
 
 		// compute weight 
 		assertEquals("*** Error: weight at (0,0)", 4.0 / 9.0, node.getNodeWeight(coord));
@@ -181,18 +184,19 @@ public class MlsShape2DTest extends TestCase {
 		// compute shape function at every field point
 		shape = new MlsShape2D(1);
 		IVector phi = new IVector(nNodes);
-		IMatrix dphi = new IMatrix(nNodes, 2);
+		IMatrix dphi = new IMatrix(nNodes, 3);
 		xI = new IPoint3d();
 		for (int i = 0; i < nNodes; i++) {
 		  xI.setX(nodes.get(i).getX());
 		  xI.setY(nodes.get(i).getY());
-		  phi = shape.getShapeFunction(xI, nodes);
-		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
-		  System.out.println("node  x    y    phi  dphidx  dphidy  point [" + xI.getX() + "," + xI.getY() + "]");
-		  for (int j = 0; j < nNodes; j++) {
-			  System.out.println(j + "   [" + nodes.get(j).getX() + "," + nodes.get(j).getY() + "]   " + phi.getElement(j) + "  " + dphi.getElement(j, 0) + "  " + dphi.getElement(j, 1));
-		  }
-		  System.out.println("-----------------------");
+		  dphi = shape.getShapeFunction(xI, nodes);
+		  phi = dphi.getColumn(0);
+//		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
+//		  System.out.println("node  x    y    phi  dphidx  dphidy  point [" + xI.getX() + "," + xI.getY() + "]");
+//		  for (int j = 0; j < nNodes; j++) {
+//			  System.out.println(j + "   [" + nodes.get(j).getX() + "," + nodes.get(j).getY() + "]   " + dphi.getElement(j, 0) + "  " + dphi.getElement(j, 1) + "  " + dphi.getElement(j, 2));
+//		  }
+//		  System.out.println("-----------------------");
 		}
 		
 		// compute shape function for point (1,1)
@@ -262,9 +266,9 @@ public class MlsShape2DTest extends TestCase {
 				// set the this node's weight				
 				weight = new Tensorial();
 				wf = new QuarticSpline();
-				weight.setSupportDomain(sd);
+				weight.setInfluenceDomain(sd);
 				weight.setWeightFunction(wf);
-				node.setNodeWeight(weight);
+				node.setWeight(weight);
 				
 				// add this node to the list
 				nodes.add(node);
@@ -295,9 +299,9 @@ public class MlsShape2DTest extends TestCase {
 		}
 		wf = new QuarticSpline();
 		weight = new Tensorial();
-		weight.setSupportDomain(sd);
+		weight.setInfluenceDomain(sd);
 		weight.setWeightFunction(wf);
-		node.setNodeWeight(weight);
+		node.setWeight(weight);
 
 		// compute weight 
 		assertEquals("*** Error: Quartic Spline weight at node (0,0) for x(0,0)", 1.0, node.getNodeWeight(coord));
@@ -305,18 +309,19 @@ public class MlsShape2DTest extends TestCase {
 		// compute shape function at every field point
 		shape = new MlsShape2D(1);
 		IVector phi = new IVector(nNodes);
-		IMatrix dphi = new IMatrix(nNodes, 2);
+		IMatrix dphi = new IMatrix(nNodes, 3);
 		xI = new IPoint3d();
 		for (int i = 0; i < nNodes; i++) {
 		  xI.setX(nodes.get(i).getX());
 		  xI.setY(nodes.get(i).getY());
-		  phi = shape.getShapeFunction(xI, nodes);
-		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
-		  System.out.println("node  x    y    phi  dphidx  dphidy  point [" + xI.getX() + "," + xI.getY() + "]");
-		  for (int j = 0; j < nNodes; j++) {
-			  System.out.println(j + "   [" + nodes.get(j).getX() + "," + nodes.get(j).getY() + "]   " + phi.getElement(j) + "  " + dphi.getElement(j, 0) + "  " + dphi.getElement(j, 1));
-		  }
-		  System.out.println("-----------------------");
+		  dphi = shape.getShapeFunction(xI, nodes);
+		  phi = dphi.getColumn(0);
+//		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
+//		  System.out.println("node  x    y    phi  dphidx  dphidy  point [" + xI.getX() + "," + xI.getY() + "]");
+//		  for (int j = 0; j < nNodes; j++) {
+//			  System.out.println(j + "   [" + nodes.get(j).getX() + "," + nodes.get(j).getY() + "]   " + dphi.getElement(j, 0) + "  " + dphi.getElement(j, 1) + "  " + dphi.getElement(j, 2));
+//		  }
+//		  System.out.println("-----------------------");
 		}
 		
 		// compute shape function for point (1,1)

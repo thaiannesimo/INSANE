@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.weight;
 
+import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
@@ -34,7 +35,7 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
  * A class representing a weight function defined on a radial support domain.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2008
+ * @since April 2008, last modified May 2009
  *
  */
 
@@ -44,17 +45,15 @@ public class Radial extends MfreeWeight {
 	
 	/** {@inheritDoc} */
 	@Override
-	public double getPointWeight(IPoint3d x, IPoint3d xI) {
-		int n = this.getSupportDomain().getSize();
+	public double getPointWeight(IPoint3d x, MfreeNode xI) {
+		IVector sd = xI.getWeight().getInfluenceDomain();
+		int n = sd.getSize();
 		double r = 0.0;
-		WeightFunction wf = this.getWeightFunction();
-		IVector sd = new IVector(n);
-		double[] xCoord = new double[3];
-		double[] xICoord = new double[3];
+		WeightFunction wf = xI.getWeight().getWeightFunction();
+		
+		double[] xCoord = x.getCoords();
+		double[] xICoord = xI.getCoords();
 
-		sd = this.getSupportDomain();
-		xCoord = x.getCoords();
-		xICoord = xI.getCoords();
 
 		for (int i = 0; i < n; i++) {
 			r += (xCoord[i] - xICoord[i]) * (xCoord[i] - xICoord[i]);
@@ -65,23 +64,20 @@ public class Radial extends MfreeWeight {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IVector getPointWeightFirstDerivative(IPoint3d x, IPoint3d xI) {
-		int n = this.getSupportDomain().getSize();
+	public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode xI) {
+		IVector sd = xI.getWeight().getInfluenceDomain();
+		int n = sd.getSize();
 		double d;
 		double ad;
 		double jac;
 		double r = 0.0;
 		//double w = getPointWeight(x, xI);
-		WeightFunction wf = this.getWeightFunction();
+		WeightFunction wf = xI.getWeight().getWeightFunction();
 		IVector tw = new IVector(n);
 		IVector dw = new IVector(n);
-		IVector sd = new IVector(n);
-		double[] xCoord  = new double[3];
-		double[] xICoord = new double[3];
-
-		sd = getSupportDomain();
-		xCoord = x.getCoords();
-		xICoord = xI.getCoords();
+		
+		double[] xCoord  = x.getCoords();
+		double[] xICoord = xI.getCoords();
 
 		for (int i = 0; i < n; i++) {
 			r = Math.abs(xCoord[i] - xICoord[i]) / sd.getElement(i);

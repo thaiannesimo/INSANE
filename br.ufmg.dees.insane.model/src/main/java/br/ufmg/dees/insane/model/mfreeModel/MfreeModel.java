@@ -29,21 +29,24 @@ package br.ufmg.dees.insane.model.mfreeModel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.mfreeModel.cell.MfreeCell;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
+import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
+import br.ufmg.dees.insane.model.mfreeModel.weight.MfreeWeight;
 
 /**
  * A class representing a Mesh Free model.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified April 2008
+ * @since April 2008, last modified May 2009
  * @see MfreeNode
  * @see Element
- * @see AnalysisModel
- * @see ContinuousPointModel
- * @see Shape
- * @see Degeneration
- * @see ProblemDriver 
- * @see MaterialMedia
+// * @see AnalysisModel
+// * @see ContinuousPointModel
+// * @see Shape
+// * @see Degeneration
+// * @see ProblemDriver 
+// * @see MaterialMedia
  **/
 
 public class MfreeModel extends FemModel {
@@ -51,13 +54,79 @@ public class MfreeModel extends FemModel {
 	private static final long serialVersionUID = 1L;
 	
 	/** This MfreeModel's Nodes list. */
-	private final ArrayList<MfreeNode> nodes = new ArrayList<MfreeNode>();
+	private ArrayList<MfreeNode> nodes = new ArrayList<MfreeNode>();
+
+	/** This MfreeModel's Cells list. */
+	private ArrayList<MfreeCell> cells = new ArrayList<MfreeCell>();
+
+	/** This MfreeModel's shape. */
+	private MfreeShape shape;
+
+	/** This MfreeModel's weight. */
+	private MfreeWeight weight;
 
 	/**
-	 * @return the nodes
+	 * Returns the MfreeModel's field nodes (or mesh free nodes).
+	 * @return The field nodes list.
 	 */
 	public ArrayList<MfreeNode> getNodes() {
-		return nodes;
+		return this.nodes;
 	}
 
+	/**
+	 * Sets the MfreeModel's field nodes (or mesh free nodes).
+	 * @param n The field nodes list.
+	 */
+	public void setNodes(ArrayList<MfreeNode> n) {
+		this.nodes = n;
+	}
+	
+	/**
+	 * Returns the MfreeModel's cells list.
+	 * @return The cells list.
+	 */
+	public ArrayList<MfreeCell> getCells() {
+		return this.cells;
+	}
+	
+	/**
+	 * Returns the MfreeModel's cells list.
+	 * @param c The cells list.
+	 */
+	public void setCells(ArrayList<MfreeCell> c) {
+		this.cells = c;
+	}
+	
+	/**
+	 * Returns the mesh free model's shape.
+	 * @return The shape
+	 */
+	public MfreeShape getShape() {
+		return this.shape;
+	}
+
+	/**
+	 * Sets the mesh free model's shape.
+	 * @param shp The shape to set.
+	 */
+	public void setShape(MfreeShape shp) {
+		this.shape = shp;
+	}
+
+	/**
+	 * Returns the mesh free model's weight.
+	 * @return The weight
+	 */
+	public MfreeWeight getWeight() {
+		return this.weight;
+	}
+	
+	/**
+	 * Sets the mesh free model's weight.
+	 * @param w The weight to set.
+	 */
+	public void setWeight(MfreeWeight w) {
+		this.weight = w;
+	}
+	
 }
