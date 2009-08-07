@@ -42,13 +42,13 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 
 /**
  * A class to combine the numerical core classes resulting in a framed static
  * linear analysis.
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 22/07/2009
- * 
  */
 public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements Serializable {
 
@@ -62,6 +62,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	 */
 	public FramedStaticLinearAnalysis() {
 		super.setMaterialsMap(new HashMap<String, Material>());
+		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 	}
 
 	/**
@@ -104,6 +105,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	}
 	
 	/** {@inheritDoc} */
+	@Override
 	protected ArrayList<Degeneration> getDegenerations() {
 		ArrayList<Degeneration> degenerationsList = new ArrayList<Degeneration>();
 		degenerationsList.add(new CrossSection());
@@ -111,6 +113,26 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		return degenerationsList;
 	}
 	
+	/**
+	 * @return the arraylist of degenerations.
+	 */
+	public ArrayList<String> getDegenerationsList() {
+		ArrayList<Degeneration> degenerationList = this.getDegenerations();
+		ArrayList<String> m = new ArrayList<String>();
+		for (int i = 0; i < degenerationList.size(); i++) {
+			
+			if (degenerationList.get(i) instanceof CrossSection) {
+				m.add("CrossSection");
+							
+			} else if (degenerationList.get(i) instanceof PrescribedDegeneration)  {
+				m.add("PrescribedDegeneration");
+			}
+			
+			
+		}
+		return m;
+
+	}	
 	
 	/**
 	 * This method returns a Hash Map with the existing degenerations values.
@@ -120,10 +142,8 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	public HashMap<String, Double> getExistingDegenerationsValues(String key) {
 		HashMap<String, Double>  map = null;
 		
-		if (this.getDegenerationsMap().get(key) instanceof PrescribedDegeneration) {
-			map = ((PrescribedDegeneration) this.getDegenerationsMap().get(key)).getDegenerationValues();
-		}	
-		
+		map = (this.getDegenerationsMap().get(key)).getDegenerationValues();
+			
 		return map;
 	}
 	
@@ -134,23 +154,24 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	 * @return the material values
 	 */
 	public Object getDegenerationValues(String s) {
-		ArrayList<Degeneration> degenerationsList = this.getDegenerations();
+		ArrayList<String> degenerationsList = this.getDegenerationsList();
 		Degeneration deg = null;
 		for (int i = 0; i < degenerationsList.size(); i++) {
-			if (degenerationsList.get(i).getOriginalLabel().equals(s)) {
-				deg = degenerationsList.get(i);
+			if (degenerationsList.get(i).equals(s)) {
+				deg = this.getDegenerations().get(i);
 				i = degenerationsList.size();
 			}
 		}
-		Object values = null;
 		
-		if (deg instanceof PrescribedDegeneration) {
-			 deg.getDegenerationValues();
-		} else if (deg instanceof CrossSection) {
-			 deg.getMaterialPoints();
+		Object values = null;
+		if (deg instanceof CrossSection) {
+			values = deg.getMaterialPoints();
+		} else {
+			 values = deg.getDegenerationValues();
 		}
 		
-		return values;
+				
+		return  values;
 	}
 	
 	/**
@@ -164,6 +185,21 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		deg.setDegenerationValues(map);
 		
 	}
+
+	@Override
+	public void addDegeneration(String label, String instance, Object values) {
+		if (instance.equals("PrescribedDegeneration")) {
+			PrescribedDegeneration deg = new PrescribedDegeneration();
+			deg.setOriginalLabel(label);
+			deg.setDegenerationValues((HashMap<String, Double>) values);
+			this.getDegenerationsMap().put(label, deg);
+		} 
+		
+		if (instance.equals("CrossSection")) {
+			CrossSection css = new CrossSection();
+			css.setOriginalLabel(label);
+			css.setMaterialPoints((ArrayList<MaterialPoint>) values);
+		}
 	
 	}
-
+}

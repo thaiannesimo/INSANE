@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
@@ -1945,7 +1946,5 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	public static void setShowFacesM(CmdCheckBoxMenu showFacesM) {
 		InternalInterfaceCrossSection.showFacesM = showFacesM;
 	}
-	
-	
 	
 } // end of this class

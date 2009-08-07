@@ -31,9 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -159,7 +157,15 @@ public abstract class Combinable implements Serializable {
 		return cssList;
 	}
 	
-	
+	/**
+	 * This method returns a objetc with the existing degeneration values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public HashMap<String, Double> getExistingDegenerationsValues(String key) {
+		return degenerationsMap.get(key).getDegenerationValues();
+	}
+
 	
 	/**
 	 * @return the arraylist of degenerations.
@@ -169,16 +175,8 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the arraylist of materials.
 	 */
-	public ArrayList<String> getDegenerationsList() {
-		ArrayList<Degeneration> degenerationList = this.getDegenerations();
-		ArrayList<String> m = new ArrayList<String>();
-		for (int i = 0; i < degenerationList.size(); i++) {
-			m.add(degenerationList.get(i).getLabel());
-		}
-		return m;
-
-	}	
-	
+	public abstract ArrayList<String> getDegenerationsList();
+		
 	/**
 	 * Allows the degeneration creation. 
 	 * @param label the degeneration's label.

@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.parser.combinations;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
@@ -40,7 +39,6 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -53,7 +51,7 @@ import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotr
  * @author Samuel Penna & Roque Pitangueira
  * @since 14/07/2009
  */
-public class StaticLinearAnalysis extends Combinable implements Serializable {
+public abstract class StaticLinearAnalysis extends Combinable implements Serializable {
 
 	/**
 	 * 
@@ -97,39 +95,6 @@ public class StaticLinearAnalysis extends Combinable implements Serializable {
 		materialList.add(new PolarLinearElasticIsotropic());
 		materialList.add(new StretchPolarLinearElasticIsotropic());
 		return materialList;
-	}
-
-
-	/** {@inheritDoc} */
-	@Override
-	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public ArrayList<String> getDegenerationsList() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	protected ArrayList<Degeneration> getDegenerations() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public void addDegeneration(String label, String instance, Object values) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public Object getDegenerationValues(String s) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 }

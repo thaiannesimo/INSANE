@@ -29,7 +29,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ModelCrossSectionListDialog;
 
-
 /**
  * 
  */
@@ -56,7 +55,6 @@ public class CreateCrossSectionCommand implements Command {
     }
 	
 //*****************************************************************************
-	
     
     /** {@inheritDoc} */
     public void undo() {
