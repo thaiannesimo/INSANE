@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-
 /**
  * A class which defines some common methods to the Insane internal interfaces.
  * @author Flavio Fonseca

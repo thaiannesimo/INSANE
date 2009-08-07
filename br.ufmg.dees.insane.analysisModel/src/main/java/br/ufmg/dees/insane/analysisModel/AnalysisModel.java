@@ -92,17 +92,6 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix getCompliance(IMatrix e, double eo, double poisson) {
 		throw new UnsupportedOperationException("Operation not supported");	
 	}
-		
-	/** 
-	 * Mounts the constitutive matrix of the material properties for the analysis model type.
-	 * @param e The matrix of material properties.
-	 * @param eo Young modulus.
-	 * @param poisson Poisson modulus.
-	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
-	 */
-	public IMatrix getConstitutiveMatrix(IMatrix e, double eo, double poisson) {
-		throw new UnsupportedOperationException("Operation not supported");	
-	}
 	
 	/** 
 	 * Modifies matrix of the Internal Variable Operator for the analysis model type.

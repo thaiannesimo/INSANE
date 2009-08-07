@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class representing PlaneStress.
  * @author Samuel Silva Penna
- * @since 06/05/2005
+ * @since June 2008
  * @version 03/05/2009
  */
 public class SmearedCrackingPlaneStrain extends Plane implements Serializable {
@@ -94,38 +94,6 @@ public class SmearedCrackingPlaneStrain extends Plane implements Serializable {
 
 		return (dc);
 
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getConstitutiveMatrix(IMatrix e, double eo, double p) {
-		IMatrix cpl = new IMatrix(3, 3);
-		cpl.setZero();
-
-		double ex = e.getElement(0, 0);
-		double ey = e.getElement(1, 1);
-		double gxy = (eo * ex * ey) / (eo * ex + -eo * ey + 2.0 * ex * ey);
-
-		double a = 1.0 - (ey / eo) * (p * p);
-		double b = p + (p * p);
-		double d = 1.0 - (ex / eo) * (p * p);
-
-		double cst = 1.0 / (1.0 - (((ex * ey) / (eo * eo)) * ((b * b) / (a * d))));
-
-		cpl.setElement(0, 0, ex / d);
-		cpl.setElement(0, 1, (b / (d * a)) * ((ex * ey) / (eo)));
-		cpl.setElement(0, 2, 0.0);
-
-		cpl.setElement(1, 0, (b / (d * a)) * ((ex * ey) / (eo)));
-		cpl.setElement(1, 1, ey / a);
-		cpl.setElement(1, 2, 0.0);
-
-		cpl.setElement(2, 0, 0.0);
-		cpl.setElement(2, 1, 0.0);
-		cpl.setElement(2, 2, (1.0 - (((ex * ey) / (eo * eo)) * ((b * b) / (a * d)))) * gxy);
-		cpl.scale(cst);
-
-		return cpl;
 	}
 
 	/** {@inheritDoc} */

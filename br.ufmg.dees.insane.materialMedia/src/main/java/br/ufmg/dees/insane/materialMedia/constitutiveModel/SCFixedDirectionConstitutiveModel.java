@@ -35,15 +35,15 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * This class represents a seared constitutive model. 
- * @author Samuel Silva Penna  
+ * This class represents a seared constitutive model.
+ * @author Samuel Silva Penna
  * @since 12/06/2008
  */
 public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/**Constructs this Constitutive Model.*/
+	/** Constructs this Constitutive Model. */
 	public SCFixedDirectionConstitutiveModel() {
 
 	}
@@ -59,22 +59,22 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	public int getNumberOfVariables() {
 		return 8;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 
-		//Local secant matrix
-		IMatrix dSL = mountCsLocal(am, mat, cv);
+		// Local secant matrix
+		IMatrix dSL = this.getFilter().getConstitutiveMatrix(am, mat, cv);
 
-		//the strains transformation matrix
+		// the strains transformation matrix
 		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
 
 		IMatrix tet = new IMatrix(te);
 		tet.transpose();
 
-		//Operation local to global
+		// Operation local to global
 		tet.mul(dSL);
 		tet.mul(te);
 
@@ -86,40 +86,21 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		return temp;
 	}
 
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @return The cs local matrix.
-	 * @throws Exception e
-	 */
-	protected IMatrix mountCsLocal(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-
-		//matrix containing the secant material's properties
-		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
-
-		//Local matrix
-		IMatrix dSL = am.getConstitutiveMatrix(matPs, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0), mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON));
-
-		return dSL;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
-		
+
 		IMatrix eivc = new IMatrix(2, 2);
 		eivc.setZero();
 
 		IMatrix aux = am.getActiveInternalVariablesTensor(e);
 		aux.trim(2, 2);
 
-		//IVector eigenvalues1 = new IVector(this.getPrincipalValues(aux, eivc));
-		//IMatrix transMatrix1 = am.getStrainTransformationMatrix(eivc);
-		
-		
+		// IVector eigenvalues1 = new IVector(this.getPrincipalValues(aux,
+		// eivc));
+		// IMatrix transMatrix1 = am.getStrainTransformationMatrix(eivc);
+
 		if (!((Boolean) previous.get(SmearedCrackingConstitutiveModel.IS_CRACKED)).booleanValue()) {
 
 			IVector eigenvalues = am.getPrincipalValues(e);
@@ -162,7 +143,7 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 			IVector localStrain;
 			if (Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO) {
 				localStrain = am.getPrincipalValues(e);
-			} else {			
+			} else {
 				localStrain = ((IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e);
 			}
 			cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, localStrain);
@@ -180,7 +161,7 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		int nIV = am.getNumberOfInternalVariables();
-				
+
 		previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
 		previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		previous.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(false));
@@ -208,4 +189,3 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	}
 
 }
-

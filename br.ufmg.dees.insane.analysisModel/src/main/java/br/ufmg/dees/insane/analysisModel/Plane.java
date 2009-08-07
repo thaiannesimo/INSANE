@@ -92,7 +92,6 @@ public abstract class Plane extends AnalysisModel {
 	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
-	
 
 	/**
 	 * completar.
@@ -215,7 +214,6 @@ public abstract class Plane extends AnalysisModel {
 //		}else if (exy < 0.0 && ex == 0.0 && ey == 0.0) {
 //			angle = -0.25 * Math.PI;
 //		} 
-		
 		
 		return angle;
 	}

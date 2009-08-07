@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -66,7 +65,7 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 		this.check(am, mat);
 
 		//Local secant matrix
-		IMatrix dSL = mountCsLocal(am, mat, cv);
+		IMatrix dSL = this.getFilter().getConstitutiveMatrix(am, mat, cv);
 
 		//the strains transformation matrix
 		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
@@ -84,25 +83,6 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 		temp.scale(0.5);
 
 		return temp;
-	}
-	
-	/**
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @return The cs local matrix.
-	 * @throws Exception e
-	 */
-	protected IMatrix mountCsLocal(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-
-		//matrix containing the secant material's properties
-		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
-
-		//Local matrix
-		IMatrix dSL = am.getConstitutiveMatrix(matPs, mat.getMaterialValues(FractureMechanicsBasedMaterials.E0), mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON));
-
-		return dSL;
 	}
 	
 	/** {@inheritDoc} */
@@ -127,56 +107,6 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 		cv.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES, stresEingevalues);
 		
 		return res;
-	}
-
-	/**
-	 * Return the rotational parcel of tangent constitutive tensor.
-	 *  @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @return the rotational matrix
-	 */
-	protected IMatrix rotationalParcel(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
-		IMatrix r = new IMatrix(3, 3);
-		
-		IVector strains = (IVector) cv.get(SmearedCrackingConstitutiveModel.STRAINS);
-		IVector eigenvaluesStress = (IVector) cv.get(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES);
-
-		double ex = strains.getElement(0);
-		double ey = strains.getElement(1);
-		double exy = strains.getElement(2);
-		double w = 0.0;
-		
-		if (Math.abs(exy) > SmearedCrackingConstitutiveModel.ZERO) {
-			w = (ex - ey) / exy;
-		}
-		
-		double coef = (Math.pow(ex - ey, 2) + Math.pow(exy, 2));
-		double a = 0.0;
-		
-		if (Math.abs(coef) > SmearedCrackingConstitutiveModel.ZERO) {
-			a = (0.5 * (exy) * exy) / coef;
-		}
-
-		double evS = eigenvaluesStress.getElement(0) - eigenvaluesStress.getElement(1);
-
-		r.setElement(0, 0, 1.0);
-		r.setElement(0, 1, -1.0);
-		r.setElement(0, 2, -w);
-
-		r.setElement(1, 0, -1.0);
-		r.setElement(1, 1, 1.0);
-		r.setElement(1, 2, w);
-
-		r.setElement(2, 0, -w);
-		r.setElement(2, 1, w);
-		r.setElement(2, 2, w * w);
-
-		r.scale(evS);
-		r.scale(a);
-
-		return r;
 	}
 	
 	/** {@inheritDoc} */

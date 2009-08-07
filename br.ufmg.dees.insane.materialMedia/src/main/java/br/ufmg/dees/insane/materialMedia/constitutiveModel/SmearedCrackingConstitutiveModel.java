@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvalueSolver.JacobiMethod;
@@ -71,6 +72,8 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	public static final double ZERO = 0.000000001;
 
 	public static final String IS_CRACKED = "IS_CRACKED";
+	
+	private ConstitutiveModelFilter filter; 
 
 	/**Constructs this Constitutive Model.*/
 	public SmearedCrackingConstitutiveModel() {
@@ -478,6 +481,20 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 		}
 		eigenvalues.set(auxV);
 		eigenvectors.setMatrix(auxM.getMatrix());
+	}
+
+	/**
+	 * @return the filter
+	 */
+	public ConstitutiveModelFilter getFilter() {
+		return filter;
+	}
+
+	/**
+	 * @param filter the filter to set
+	 */
+	public void setFilter(ConstitutiveModelFilter filter) {
+		this.filter = filter;
 	}
 
 }

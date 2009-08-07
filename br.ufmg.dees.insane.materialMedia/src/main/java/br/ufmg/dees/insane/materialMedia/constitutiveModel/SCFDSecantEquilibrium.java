@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.FixedSmearedCrackingModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -43,7 +44,8 @@ public class SCFDSecantEquilibrium extends SCFixedDirectionConstitutiveModel imp
 
 	/**Constructs this Constitutive Model.*/
 	public SCFDSecantEquilibrium() {
-
+		FixedSmearedCrackingModelFilter filter = new FixedSmearedCrackingModelFilter();
+		this.setFilter(filter);
 	}
 	
 	/** {@inheritDoc} */
@@ -56,26 +58,8 @@ public class SCFDSecantEquilibrium extends SCFixedDirectionConstitutiveModel imp
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-
-		//Local matrix
-		IMatrix dSL = mountCsLocal(am, mat, cv);
-
-		//the strains transformation matrix
-		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
-
-		IMatrix tet = new IMatrix(te);
-		tet.transpose();
-
-		//Operation local to global
-		tet.mul(dSL);
-		tet.mul(te);
-
-		IMatrix temp = new IMatrix(tet);
-		temp.transpose();
-		temp.add(tet);
-		temp.scale(0.5);
-
-		return temp;
-
+		//Global secant matrix
+		IMatrix dSL = mountCs(am, mat, cv);
+		return dSL;
 	}
 }

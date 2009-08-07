@@ -112,50 +112,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getConstitutiveMatrix(IMatrix e, double eo, double p) {
-		IMatrix cpl = new IMatrix(4, 4);
-		//cpl.setZero();
-
-		double ex = e.getElement(0, 0);
-		double vxy = e.getElement(0, 1);
-		double vxz = e.getElement(0, 2);
-
-		double vyx = e.getElement(1, 0);
-		double ey = e.getElement(1, 1);
-		double vyz = e.getElement(1, 2);
-
-		double vzx = e.getElement(2, 0);
-		double vzy = e.getElement(2, 1);
-		double ez = e.getElement(2, 2);
-
-		double gxy = e.getElement(3, 3);
-
-		double a = 1.0 - vyz * vzy;
-		double b = vxy + vxz * vzy;
-		double c = vyx + vyz * vzx;
-		double d = 1.0 - vxz * vzx;
-
-		cpl.setElement(0, 0, d / ex);
-		cpl.setElement(0, 1, -b / ey);
-		cpl.setElement(0, 2, 0.0);
-
-		cpl.setElement(1, 0, -c / ex);
-		cpl.setElement(1, 1, a / ey);
-		cpl.setElement(1, 2, 0.0);
-
-		cpl.setElement(2, 0, 0.0);
-		cpl.setElement(2, 1, 0.0);
-		cpl.setElement(2, 2, 1.0 / gxy);
-
-		cpl.setElement(3, 0, 1.0 / ex);
-		cpl.setElement(3, 1, 1.0 / ey);
-		cpl.setElement(3, 2, 1.0 / ez);
-		
-		return cpl.inverse();
-	}
-	
-	/** {@inheritDoc} */
-	@Override
 	public IMatrix getCompliance(IMatrix e, double eo, double p) {
 		IMatrix cpl = new IMatrix(4, 4);
 		cpl.setZero();

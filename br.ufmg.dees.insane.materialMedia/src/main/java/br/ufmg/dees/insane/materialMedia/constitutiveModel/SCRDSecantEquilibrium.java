@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.RotationalSmearedCrackingModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -43,7 +44,8 @@ public class SCRDSecantEquilibrium extends SCRotationalDirectionConstitutiveMode
 
 	/**Constructs this Constitutive Model.*/
 	public SCRDSecantEquilibrium() {
-
+		RotationalSmearedCrackingModelFilter filter = new RotationalSmearedCrackingModelFilter();
+		this.setFilter(filter);
 	}
 	
 	/** {@inheritDoc} */
@@ -56,20 +58,9 @@ public class SCRDSecantEquilibrium extends SCRotationalDirectionConstitutiveMode
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-
 		//Global secant matrix
 		IMatrix dSL = mountCs(am, mat, cv);
-		
-		IMatrix rotationalMatrix = rotationalParcel(am, mat, cv); 
-		dSL.add(rotationalMatrix);
-		
-		IMatrix dTL = new IMatrix(dSL);
-
-		IMatrix rot = rotationalParcel(am, mat, cv);
-
-		dTL.add(rot);
-
-		return dTL;
+		return dSL;
 	}
 	
 }

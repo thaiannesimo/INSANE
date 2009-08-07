@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.material.DamageMaterials;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -101,39 +102,31 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 	 * @return the constitutive matrix.
 	 */
 	public IMatrix getEPTSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((DamageMaterials) mat).getPs();
-		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
-
 		IMatrix d = new IMatrix(3, 3);
 		d.setZero();
 
-		double e0 = material.getElement(0, 0);
-		double v = material.getElement(0, 1);
+		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
 		
-		double e1 = (1 - w) * material.getElement(0, 0);
-		double vxy = material.getElement(0, 1);
+		double e1 = matPs.getElement(0, 0);
+		double e2 = matPs.getElement(1, 1);
+		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
+		double g12 = matPs.getElement(3, 3);
 
-		double vyx = material.getElement(1, 0);
-		double e2 =  material.getElement(1, 1);
+		double coef = 1 / (1 - ((e1 * e2 * v * v) / (e0 * e0)));
 
-		double k = 1.0 / (1.0 - (1 - w) * vxy * vyx);
-
-		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double bth = mat.getMaterialValues(DamageMaterials.BTH);
-		double g = e0 / (2 * (1.0 + v));
-		if (gxy < bth * g) {
-			gxy = g * bth;
-		}
-		
-		d.setElement(0, 0, k * e1);
-		d.setElement(0, 1, k * vxy * e1);
+		d.setElement(0, 0, e1);
+		d.setElement(0, 1, (v * e1 * e2) / e0);
 		d.setElement(0, 2, 0.0);
-		d.setElement(1, 0, k * vyx * e1);
-		d.setElement(1, 1, k * e2);
+		d.setElement(1, 0, (v * e1 * e2) / e0);
+		d.setElement(1, 1, e2);
 		d.setElement(1, 2, 0.0);
 		d.setElement(2, 0, 0.0);
 		d.setElement(2, 1, 0.0);
-		d.setElement(2, 2, gxy);
+		d.setElement(2, 2, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
+
+		d.scale(coef);
+
 		return d;
 	}
 
@@ -145,42 +138,89 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 	 * @return the constitutive matrix.
 	 */
 	public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((DamageMaterials) mat).getPs();
-		double enn = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0);
-		double ess = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1);
-		double ens = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(2);
+		IVector strainsEigenvalues = (IVector) cv.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES);
+
+		//matrix containing the tangent material's properties
+		IMatrix matPt = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CT);
+
+		//matrix containing the secant material's properties
+		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
+
+		//Local secant matrix differentiation
+		IMatrix derivedMatrix = new IMatrix(3, 3);
+		if (am instanceof PlaneStrain) {
+			derivedMatrix = new IMatrix(4, 4);
+		}
+		derivedMatrix.setZero();
+
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
-		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
-		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
-		
-		double e1 = (1 - w) * material.getElement(0, 0);
-		double e2 = material.getElement(1, 1);
-		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 
-		double bth = mat.getMaterialValues(DamageMaterials.BTH);
-		double g = e0 / (2 * (1.0 + v));
-		if (gxy < bth * g) {
-			gxy = g * bth;
+		double e1 = matPs.getElement(0, 0);
+		double e2 = matPs.getElement(1, 1);
+
+		double e1l = 0.0;
+		if (Math.abs(strainsEigenvalues.getElement(0)) > SmearedCrackingConstitutiveModel.ZERO) {
+			e1l = (matPt.getElement(0, 0) - matPs.getElement(0, 0)) / strainsEigenvalues.getElement(0);
 		}
 
-		double dkde = 1.0;
-
-		if (((Boolean) cv.get("IS_LOADING")).booleanValue()) {
-			dkde = 0.0;
+		double e2l = 0.0;
+		if (Math.abs(strainsEigenvalues.getElement(1)) > SmearedCrackingConstitutiveModel.ZERO) {
+			e2l = (matPt.getElement(1, 1) - matPs.getElement(1, 1)) / strainsEigenvalues.getElement(1);
 		}
 
-		double d11 = dwdk * dkde * e0 * (enn + v * ess) / Math.pow((1 - (1 - w) * v * v), 2);
-		double d31 = dwdk * dkde * gxy * ens;
+		double coef = Math.pow((e0 * e0) - ((v * v) * e1 * e2), 2);
 
-		double[][] aux = new double[3][3];
-		IMatrix deltaD = new IMatrix(aux);
-		deltaD.setZero();
-		deltaD.setElement(0, 0, d11);
-		deltaD.setElement(1, 0, v * d11);
-		deltaD.setElement(2, 0, v * d31);
-		deltaD.scale(-1.0);
+		double d11de1 = (Math.pow(e0, 4) * e1l) / coef;
+		double d11de2 = (Math.pow(v, 2) * Math.pow(e0, 2) * Math.pow(e1, 2) * e2l) / coef;
+		double d12de1 = (v * Math.pow(e0, 3) * e1l * e2) / coef;
+		double d12de2 = (v * Math.pow(e0, 3) * e1 * e2l) / coef;
+		double d22de1 = (Math.pow(v, 2) * Math.pow(e0, 2) * Math.pow(e2, 2) * e1l) / coef;
+		double d22de2 = (Math.pow(e0, 4) * e2l) / coef;
 
-		return deltaD;
+		derivedMatrix.setElement(0, 0, d11de1 * strainsEigenvalues.getElement(0) + d12de1 * strainsEigenvalues.getElement(1));
+		derivedMatrix.setElement(0, 1, d11de2 * strainsEigenvalues.getElement(0) + d12de2 * strainsEigenvalues.getElement(1));
+		derivedMatrix.setElement(1, 0, d12de1 * strainsEigenvalues.getElement(0) + d22de1 * strainsEigenvalues.getElement(1));
+		derivedMatrix.setElement(1, 1, d12de2 * strainsEigenvalues.getElement(0) + d22de2 * strainsEigenvalues.getElement(1));
+
+		//making the matrix symmetric
+		IMatrix temp = new IMatrix(derivedMatrix);
+		temp.transpose();
+		temp.add(derivedMatrix);
+		temp.scale(0.5);
+
+		return temp;
 	}
+	
+	
+//	public IMatrix getConstitutiveMatrixEPD(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+//		IMatrix cpl = new IMatrix(3, 3);
+//		cpl.setZero();
+//
+//		double ex = e.getElement(0, 0);
+//		double ey = e.getElement(1, 1);
+//		double gxy = (eo * ex * ey) / (eo * ex + -eo * ey + 2.0 * ex * ey);
+//
+//		double a = 1.0 - (ey / eo) * (p * p);
+//		double b = p + (p * p);
+//		double d = 1.0 - (ex / eo) * (p * p);
+//
+//		double cst = 1.0 / (1.0 - (((ex * ey) / (eo * eo)) * ((b * b) / (a * d))));
+//
+//		cpl.setElement(0, 0, ex / d);
+//		cpl.setElement(0, 1, (b / (d * a)) * ((ex * ey) / (eo)));
+//		cpl.setElement(0, 2, 0.0);
+//
+//		cpl.setElement(1, 0, (b / (d * a)) * ((ex * ey) / (eo)));
+//		cpl.setElement(1, 1, ey / a);
+//		cpl.setElement(1, 2, 0.0);
+//
+//		cpl.setElement(2, 0, 0.0);
+//		cpl.setElement(2, 1, 0.0);
+//		cpl.setElement(2, 2, (1.0 - (((ex * ey) / (eo * eo)) * ((b * b) / (a * d)))) * gxy);
+//		cpl.scale(cst);
+//
+//		return cpl;
+//	}
+	
 }
