@@ -314,8 +314,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.mesh.setSelected(true);
 			this.attb.setEnabled(true);
 			this.attb.setSelected(false);
-			this.proc.setEnabled(false);
-			this.proc.setSelected(false);
+			this.proc.setEnabled(true);
+			this.proc.setSelected(true);
 			this.post.setEnabled(false);
 			this.post.setSelected(false);
 		} else if (module == InsaneConstants.MODULE_ATTRIBUTES) {
