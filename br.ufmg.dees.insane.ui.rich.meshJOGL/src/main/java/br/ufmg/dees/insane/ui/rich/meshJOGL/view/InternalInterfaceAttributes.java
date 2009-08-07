@@ -192,7 +192,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
 
 	// Mesh Commands
-	private Command				cmdCrossSectionList;	//= new ModelCrossSectionCommand(this);
+	private Command				cmdCrossSectionList 	= new CreateCrossSectionCommand(this);
 	private Command				cmdMaterialList		    = new CreateMaterialCommand(this);
 	private Command				cmdLoadingList;			//= new ModelLoadinglListCommand(this);
 
@@ -1589,7 +1589,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnSectionList.removeListeners();
 		btnSectionList.setCommand(cmdCrossSectionList);
 		btnSectionList.addActionListener(this);
-		btnSectionList.setEnabled(false);
+		btnSectionList.setEnabled(true);
 
 		return secmatToolBar;
 	}
