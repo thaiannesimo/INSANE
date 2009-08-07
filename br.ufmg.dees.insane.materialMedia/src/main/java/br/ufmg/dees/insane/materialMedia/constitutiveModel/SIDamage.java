@@ -69,6 +69,32 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		IMatrix dS = mountCs(am, mat, cv);
+		IVector strains = ((IVector) cv.get(ScalarDamageConstitutiveModel.STRAINS));
+		IVector stress = am.getDualInternalVariablesOperator(mat.getPs()).mul(strains);
+		
+		double dwde = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
+		double eqvStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
+		
+		IMatrix aux1 = stress.toMatrix();
+		IMatrix aux2 = strains.toMatrix();
+		aux2.transpose();
+		
+		aux1.mul(aux2);
+		if (dwde > 0.0) {
+			aux1.scale(1.0 / dwde);
+			if (eqvStrain > 0.0) {
+				aux1.scale(1.0 / eqvStrain);
+			}
+		}
+//		
+//		IMatrix temp = new IMatrix(aux1);
+//		temp.transpose();
+//		temp.add(aux1);
+//		temp.scale(0.5);
+		
+		aux1.scale(1.0);
+		dS.add(aux1);
+		
 		return dS;
 	}
 
@@ -86,6 +112,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		IVector eigenvalues = am.getPrincipalValues(e);
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
+		cv.put(ScalarDamageConstitutiveModel.STRAINS, e);
 
 		this.getEquivalentStrain().setVariables(cv);
 		double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
@@ -155,6 +182,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials) mat).getDamageT(0.0));
 
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRAINS, new IVector(nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));

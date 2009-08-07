@@ -33,9 +33,7 @@ import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterials;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -57,12 +55,11 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 
 	/** {@inheritDoc} */
 	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
 		if (am instanceof PlaneStress) {
 			return getEPTSecantMatrix(am, mat, cv);
 		}
 		if (am instanceof PlaneStrain) {
-			return null;
+			return getEPDSecantMatrix(am, mat, cv);
 		}
 		if (am instanceof Axisymmetric) {
 			return null;
@@ -70,18 +67,16 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 		if (am instanceof Solid) {
 			return null;
 		}
-		
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
 		if (am instanceof PlaneStress) {
 			return getEPTTangetOperator(am, mat, cv);
 		}
 		if (am instanceof PlaneStrain) {
-			return null;
+			return getEPDTangetOperator(am, mat, cv);
 		}
 		if (am instanceof Axisymmetric) {
 			return null;
@@ -89,11 +84,9 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 		if (am instanceof Solid) {
 			return null;
 		}
-		
 		return null;
 	}
-	
-	
+
 	/**
 	 * The constitutive matrix.
 	 * @param am Analysis model.
@@ -106,7 +99,7 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 		d.setZero();
 
 		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
-		
+
 		double e1 = matPs.getElement(0, 0);
 		double e2 = matPs.getElement(1, 1);
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
@@ -131,7 +124,7 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 	}
 
 	/**
-	 * The constitutive matrix.
+	 * The tangent operator matrix.
 	 * @param am Analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
@@ -140,13 +133,13 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 	public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IVector strainsEigenvalues = (IVector) cv.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES);
 
-		//matrix containing the tangent material's properties
+		// matrix containing the tangent material's properties
 		IMatrix matPt = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CT);
 
-		//matrix containing the secant material's properties
+		// matrix containing the secant material's properties
 		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
 
-		//Local secant matrix differentiation
+		// Local secant matrix differentiation
 		IMatrix derivedMatrix = new IMatrix(3, 3);
 		if (am instanceof PlaneStrain) {
 			derivedMatrix = new IMatrix(4, 4);
@@ -183,7 +176,7 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 		derivedMatrix.setElement(1, 0, d12de1 * strainsEigenvalues.getElement(0) + d22de1 * strainsEigenvalues.getElement(1));
 		derivedMatrix.setElement(1, 1, d12de2 * strainsEigenvalues.getElement(0) + d22de2 * strainsEigenvalues.getElement(1));
 
-		//making the matrix symmetric
+		// making the matrix symmetric
 		IMatrix temp = new IMatrix(derivedMatrix);
 		temp.transpose();
 		temp.add(derivedMatrix);
@@ -191,36 +184,57 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 
 		return temp;
 	}
-	
-	
-//	public IMatrix getConstitutiveMatrixEPD(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-//		IMatrix cpl = new IMatrix(3, 3);
-//		cpl.setZero();
-//
-//		double ex = e.getElement(0, 0);
-//		double ey = e.getElement(1, 1);
-//		double gxy = (eo * ex * ey) / (eo * ex + -eo * ey + 2.0 * ex * ey);
-//
-//		double a = 1.0 - (ey / eo) * (p * p);
-//		double b = p + (p * p);
-//		double d = 1.0 - (ex / eo) * (p * p);
-//
-//		double cst = 1.0 / (1.0 - (((ex * ey) / (eo * eo)) * ((b * b) / (a * d))));
-//
-//		cpl.setElement(0, 0, ex / d);
-//		cpl.setElement(0, 1, (b / (d * a)) * ((ex * ey) / (eo)));
-//		cpl.setElement(0, 2, 0.0);
-//
-//		cpl.setElement(1, 0, (b / (d * a)) * ((ex * ey) / (eo)));
-//		cpl.setElement(1, 1, ey / a);
-//		cpl.setElement(1, 2, 0.0);
-//
-//		cpl.setElement(2, 0, 0.0);
-//		cpl.setElement(2, 1, 0.0);
-//		cpl.setElement(2, 2, (1.0 - (((ex * ey) / (eo * eo)) * ((b * b) / (a * d)))) * gxy);
-//		cpl.scale(cst);
-//
-//		return cpl;
-//	}
-	
+
+	/**
+	 * The tangent operator matrix.
+	 * @param am Analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @return the constitutive matrix.
+	 */
+	public IMatrix getEPDSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		IMatrix cpl = new IMatrix(3, 3);
+		cpl.setZero();
+
+		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
+
+		double e1 = matPs.getElement(0, 0);
+		double e2 = matPs.getElement(1, 1);
+		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
+		double g12 = matPs.getElement(3, 3);
+
+		double a = 1.0 - (e2 / e0) * (v * v);
+		double b = v + (v * v);
+		double d = 1.0 - (e1 / e0) * (v * v);
+
+		double cst = 1.0 / (1.0 - (((e1 * e2) / (e0 * e0)) * ((b * b) / (a * d))));
+
+		cpl.setElement(0, 0, e1 / d);
+		cpl.setElement(0, 1, (b / (d * a)) * ((e1 * e2) / (e0)));
+		cpl.setElement(0, 2, 0.0);
+
+		cpl.setElement(1, 0, (b / (d * a)) * ((e1 * e2) / (e0)));
+		cpl.setElement(1, 1, e2 / a);
+		cpl.setElement(1, 2, 0.0);
+
+		cpl.setElement(2, 0, 0.0);
+		cpl.setElement(2, 1, 0.0);
+		cpl.setElement(2, 2, (1.0 - (((e1 * e2) / (e0 * e0)) * ((b * b) / (a * d)))) * g12);
+		cpl.scale(cst);
+
+		return cpl;
+	}
+
+	/**
+	 * The tangent operator matrix.
+	 * @param am Analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @return the constitutive matrix.
+	 */
+	public IMatrix getEPDTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		return this.getEPTTangetOperator(am, mat, cv);
+	}
+
 }
