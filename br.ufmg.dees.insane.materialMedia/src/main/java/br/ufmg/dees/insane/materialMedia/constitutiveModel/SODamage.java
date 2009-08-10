@@ -126,11 +126,7 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 			this.getEquivalentStrain().setVariables(cv);
 			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
 			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
-
-			// Computing the crack limit
-			 double et = ((DamageMaterials)
-			 mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials)
-			 mat).getMaterialValues(DamageMaterials.E0);
+			 
 			// Getting the maximum positive eigenvalue
 			double evCur = eigenvalues.getElement(0);
 			for (int i = 0; i < eigenvalues.getSize(); i++) {
@@ -139,12 +135,18 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 					evCur = aux;
 				}
 			}
-			// Checking if starts cracking
-			if (Math.abs(et) - Math.abs(evCur) < ScalarDamageConstitutiveModel.ZERO && evCur > 0.0) {
-				cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(true));
-				previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-			}
-
+			
+//			// Computing the crack limit
+//			double et = ((DamageMaterials)
+//					 mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials)
+//					 mat).getMaterialValues(DamageMaterials.E0);
+//			
+//			// Checking if starts cracking
+//			if (Math.abs(et) - Math.abs(evCur) < ScalarDamageConstitutiveModel.ZERO && evCur > 0.0) {
+//				cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(true));
+//				previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
+//			}
+//
 //		} else {
 //			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, previous.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
 //
@@ -182,10 +184,13 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 //			}
 //		}
 
-		double preMaxEQVS = (Double) previous.get(ScalarDamageConstitutiveModel.STRAIN_MAX);
+		//Computing the history variable.
+		double preMaxStrain = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
 		double curEQVS = evCur;
-		if (preMaxEQVS <= curEQVS) {
-			cv.put(ScalarDamageConstitutiveModel.STRAIN_MAX, curEQVS);
+		if (preMaxStrain <= curEQVS) {
+			cv.put(ScalarDamageConstitutiveModel.KAPPA, curEQVS);
+		} else {
+			cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
 		}
 
 		this.unLoadLaw((IVector) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
@@ -204,7 +209,69 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
 	 */
-	protected void unLoadLaw1(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IVector curValues = (IVector) cv.get(SODamage.STRAIN_EIGENVALUES);
+
+		double evCur = 0.0;
+		for (int i = 0; i < curValues.getSize(); i++) {
+			double aux = curValues.getElement(i);
+			if (aux > 0.0) {
+				if (evCur < aux) {
+					evCur = aux;
+				}
+			}
+		}
+
+		double curEQVStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
+		double curSDAMAGE = 0.0;
+		double curTDamage = 0.0;
+		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
+		
+		double k0 = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
+		double kcur = (Double) cv.get(ScalarDamageConstitutiveModel.KAPPA);
+		double kprev = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
+		
+		double f = evCur - kcur;
+		double kp = kcur - kprev;
+		double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.FUNCTION));
+		
+		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+			// Elastic behavior
+			cv.put("IS_LOADING", new Boolean(true));
+			curSDAMAGE = 0.0;
+			curTDamage = 0.0;
+		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+			// Loading with damage	
+			curSDAMAGE = ((DamageMaterials) mat).getDamageS(curEQVStrain);
+			curTDamage = ((DamageMaterials) mat).getDamageT(curEQVStrain);
+		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+			// Unloading
+			cv.put("IS_LOADING", new Boolean(false));
+			curSDAMAGE = prevSDAMAGE;
+			curTDamage = 0.0;
+		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 &&  kcur != k0) {
+			// Reloading
+			cv.put("IS_LOADING", new Boolean(true));
+			curSDAMAGE = prevSDAMAGE;
+			curTDamage = 0.0;
+		} else {
+			System.out.println("Tilt");
+		}
+
+		cv.put(ScalarDamageConstitutiveModel.FUNCTION, f);
+		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, curSDAMAGE);
+		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, curTDamage);
+	}
+	
+	/**
+	 * The method computes the unload law.
+	 * @param eigenvalues strain eigenvalues.
+	 * @param am analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @param previous constitutive variables.
+	 */
+	protected void unLoadLaw2(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector curValues = (IVector) cv.get(SODamage.STRAIN_EIGENVALUES);
 		IVector prevValues = (IVector) previous.get(SODamage.STRAIN_EIGENVALUES);
 
@@ -248,10 +315,10 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 		double f = evCur - k;
 		// double fp = f - ((Double)
 		// previous.get(ScalarDamageConstitutiveModel.FUNCTION));
-		double kp = evCur - ((Double) previous.get(ScalarDamageConstitutiveModel.STRAIN_MAX));
+		double kp = evCur - k;
 
 		cv.put("IS_LOADING", new Boolean(true));
-		if (f <= 0.0) {
+		if (f <= 0.0 && k == k0) {
 			// Elastic behavior
 			auxSecant = 0.0;
 			auxTan = 0.0;
@@ -259,16 +326,16 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 			// Loading with damage	
 			auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
 			auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
-		} else if (f < 0.0 && kp <= 0.0) {
+		} else if (f <= 0.0 && kp <= 0.0) {
 			// Unloading
 			cv.put("IS_LOADING", new Boolean(false));
 			auxSecant = prevSDAMAGE;
-			auxTan = prevSDAMAGE;
+			auxTan = 0.0;
 		} else if (f > 0.0 && kp <= 0.0) {
 			// Reloading
 			cv.put("IS_LOADING", new Boolean(false));
 			auxSecant = prevSDAMAGE;
-			auxTan = prevSDAMAGE;
+			auxTan = 0.0;
 		}
 
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, auxSecant);
@@ -283,7 +350,7 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
 	 */
-	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	protected void unLoadLaw1(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector curValues = (IVector) cv.get(SODamage.STRAIN_EIGENVALUES);
 		IVector prevValues = (IVector) previous.get(SODamage.STRAIN_EIGENVALUES);
 
@@ -356,7 +423,6 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
 		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IVector(nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
-		previous.put(ScalarDamageConstitutiveModel.STRAIN_MAX, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
@@ -365,19 +431,21 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterials) mat).getDamageS(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials) mat).getDamageT(0.0));
 
+		double k0 = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
+		
 		previous.put(ScalarDamageConstitutiveModel.FUNCTION, new Double(0.0));
+		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 
 		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
 		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IVector(nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_MAX, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
 		cv.put(ScalarDamageConstitutiveModel.FUNCTION, new Double(0.0));
-
+		cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 	}
 
 	/** {@inheritDoc} */
@@ -386,11 +454,11 @@ public class SODamage extends ScalarDamageConstitutiveModel implements Serializa
 		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES));
 		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN));
-		previous.put(ScalarDamageConstitutiveModel.STRAIN_MAX, cv.get(ScalarDamageConstitutiveModel.STRAIN_MAX));
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, cv.get(ScalarDamageConstitutiveModel.SDAMAGE));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, cv.get(ScalarDamageConstitutiveModel.TDAMAGE));
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, cv.get(ScalarDamageConstitutiveModel.IS_DAMAGE));
 		previous.put(ScalarDamageConstitutiveModel.FUNCTION, cv.get(ScalarDamageConstitutiveModel.FUNCTION));
+		previous.put(ScalarDamageConstitutiveModel.KAPPA, cv.get(ScalarDamageConstitutiveModel.KAPPA));
 		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS));
 	}
 

@@ -67,6 +67,7 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	public static final String STRAIN_MAX = "STRAIN_MAX";
 	
 	public static final String FUNCTION = "FUNCTION";
+	public static final String KAPPA = "KAPPA";
 	
 	/** The secant material properties. */
 	public static final String SDAMAGE = "SDAMAGE";
