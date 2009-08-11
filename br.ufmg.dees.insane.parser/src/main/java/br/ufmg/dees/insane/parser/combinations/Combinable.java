@@ -54,7 +54,11 @@ public abstract class Combinable implements Serializable {
 	private Element element;
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
-
+	
+	/**
+	 * This method returns a String array list with the materials actually used names.
+	 */
+	private ArrayList<String> usedMaterialsList = new  ArrayList<String>();
 	/**
 	 * @return the label of this class.
 	 */
@@ -137,7 +141,8 @@ public abstract class Combinable implements Serializable {
 		}
 		return mat.getMaterialValues();
 	}
-
+	
+	
 	/**
 	 * Allows the material creation. 
 	 * @param label the material's label.
@@ -323,4 +328,20 @@ public abstract class Combinable implements Serializable {
 	public void setDegenerationsMap(HashMap<String, Degeneration> degenerationsMap) {
 		this.degenerationsMap = degenerationsMap;
 	}
+
+	/**
+	 * @param usedMaterialsList the usedMaterialsList to set
+	 */
+	public void setUsedMaterialsList(ArrayList<String> usedMaterialsList) {
+		this.usedMaterialsList = usedMaterialsList;
+	}
+
+	/**
+	 * @return the usedMaterialsList
+	 */
+	public ArrayList<String> getUsedMaterialsList() {
+		return usedMaterialsList;
+	}
+	
+	
 }

@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ChoseCrossSectionMa
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DiscreteCrossSectionPropertiesCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ExportCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileAsDiscreteCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileDiscreteCommand;
@@ -155,6 +156,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdButton showMaterialPointsCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
 	private static CmdButton showMaterialInformationCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material16.gif")));
 	private static CmdButton createMaterialBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif"))); 
+	private static CmdButton exportModelBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif"))); 
 	// zoom Tool bar
 	private static JToolBar zoomToolBar = new JToolBar();
 
@@ -184,7 +186,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	private Command createMaterialCmd = new CreateMaterialCommand(this); 
-	
+	private Command exportModelCmd = new ExportCrossSectionCommand(this);
 	// Command file
 	private final Command openCmd = new OpenCommand(this);
 	private final Command saveFileCmd = new SaveFileDiscreteCommand(this);
@@ -564,7 +566,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		chooseCrossSectionMaterialCommand.setCommand(addCmdCM);
 		chooseCrossSectionMaterialCommand.removeListeners();
 		chooseCrossSectionMaterialCommand.addActionListener(this);
-
+		
+		northtoolBar.add(exportModelBtn);
+		setDimensionButtons(exportModelBtn);
+		exportModelBtn.setToolTipText(bundle.getString("textChooseCrossSectionMaterialsM"));
+		exportModelBtn.setCommand(exportModelCmd);
+		exportModelBtn.removeListeners();
+		exportModelBtn.addActionListener(this);
 		
 
 		tbs.add(fileToolBar);

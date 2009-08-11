@@ -63,6 +63,7 @@ import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 
@@ -369,10 +370,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 */
 	private void updateCSSPropertiesPanel(String mat) {
 		HashMap<String, Double> matValues = combinable.getExistingDegenerationsValues(mat);
-		
-		
-		
-		
+			
 		if (matValues != null) {
 			ArrayList<String> keys = new ArrayList<String>();
 
@@ -403,6 +401,10 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			column0.setPreferredWidth(140);
 			column1.setPreferredWidth(30);
 			tableMat.repaint();
+		} else {
+			tableMat.setValueAt("Discretized Cross Section", 0, 0);
+			tableMat.setValueAt("# material points: ", 1, 0);
+			tableMat.setValueAt("# material points: ", 1, 0);
 		}
 	}
 	
@@ -417,12 +419,13 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			
 			String newName = dlg.getName();
 			if (currentCSSMedia.equals("CrossSection")) {
-	
-				combinable.addDegeneration(newName, currentCSSMedia, combinable.getDegenerationValues(currentCSSMedia));
-				
+								
 				InternalInterfaceCrossSection newIntFrame = new InternalInterfaceCrossSection();
 				newIntFrame.setCombinable(combinable);
 				intFrame.getOwner().addInternalFrame(newIntFrame);
+				((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setName(newName);
+				dispose();
+				
 				
 			} else {
 				combinable.addDegeneration(newName, currentCSSMedia, combinable.getDegenerationValues(currentCSSMedia));
@@ -450,7 +453,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	/**
 	 * Removes a material from the list, as long as it's not used.
 	 */
-	private void removeMaterial() {
+	private void removeDegeneration() {
 //		if (listPanel.getSelectedValues().length != 0) {
 //			String matName = degenerationsList.get(matIndex);
 //
@@ -546,8 +549,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 				Double value = ((Double) tableMat.getModel().getValueAt(i, 1));
 				combinable.getExistingDegenerationsValues(mat).put(keys.get(i), value);
 			}
-		//	this.updateShearModulus(mat);
-
+		
 			tableMat.setEnabled(false);
 			tableMat.setForeground(new Color(0, 255, 0));
 			tableMat.setBackground(new Color(0, 0, 0));
@@ -561,7 +563,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		} else if (e.getSource() == btnAdd) {
 			this.addDegeneration();
 		} else if (e.getSource() == btnRemove) {
-			this.removeMaterial();
+			this.removeDegeneration();
 		} else if (e.getSource() == btnModify) {
 			this.modifyMaterial();
 		} else {

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 
 /**
@@ -49,8 +50,9 @@ public class ExportCrossSectionCommand implements Command {
 	 * Calls the constroler's fit method.
 	 */
 	public void execute() {
-		
-		intFrame.getCombinable().getDegenerationsMap().put("Section", intFrame.getModel().getDg());
+		intFrame.getCombinable().addDegeneration(((IViewJOGL)intFrame.getView()).getViewStateJOGL().getName(), "CrossSection",intFrame.getModel().getDg().getMaterialPoints());
+	
+		intFrame.setVisible(false);
 		
 	}
 	

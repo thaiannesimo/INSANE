@@ -158,8 +158,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		
 	}
 
-
-
 	/** Initializes the components of the dialog. */
 	public void init() {
 		
@@ -175,8 +173,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.NORTH, getMaterialPanel());
 		container.add(BorderLayout.SOUTH, getButtonsPanel());
 	}
-
-
 
 	/** 
 	 * Return the tab Restraints.
@@ -272,8 +268,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 		return materialPanel;
 	}
-
-
 
 	/**
 	 * @return propertiesPanel

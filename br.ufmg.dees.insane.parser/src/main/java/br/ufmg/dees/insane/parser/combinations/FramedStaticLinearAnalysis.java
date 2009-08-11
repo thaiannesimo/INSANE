@@ -91,6 +91,21 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		return materialList;
 	}
 	
+	@Override
+	public ArrayList<String> getUsedMaterialsList() {
+		ArrayList<String> matList = new  ArrayList<String>();
+		ArrayList<String> degList = this.getExistingDegenerationsList();
+//		for (int i = 0; i < degList.size(); i++) {
+//			if (this.getDegenerationsMap().get(degList.get(i)) instanceof PrescribedDegeneration) {
+//				if (!matList.contains(this.getDegenerationsMap().get(degList.get(i)).getMaterial())) {
+//					matList.add
+//				}
+//			}
+//      }
+		
+		return null;
+	}
+	
 	/** {@inheritDoc} */
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
 
@@ -174,18 +189,13 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		return  values;
 	}
 	
+	
 	/**
-	 * Allows the prescribed degeneration creation. 
+	 * Allows the degeneration creation. 
 	 * @param label the degeneration's label.
-	 * @param map the degeneration value's map.
+	 * @param instance the type.
+	 * @param values the degeneration's value.
 	 */
-	public void addPrescribedDegeneration(String label, HashMap<String, Double> map) {
-		PrescribedDegeneration deg = new PrescribedDegeneration();
-		deg.setLabel(label);
-		deg.setDegenerationValues(map);
-		
-	}
-
 	@Override
 	public void addDegeneration(String label, String instance, Object values) {
 		if (instance.equals("PrescribedDegeneration")) {
@@ -199,7 +209,10 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 			CrossSection css = new CrossSection();
 			css.setOriginalLabel(label);
 			css.setMaterialPoints((ArrayList<MaterialPoint>) values);
+			this.getDegenerationsMap().put(label, css);
 		}
 	
 	}
+
+	
 }

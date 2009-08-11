@@ -65,7 +65,7 @@ import javax.swing.table.TableModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
@@ -96,7 +96,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private NumberFormat nf;
 	private ResourceBundle bundle;
 	private ArrayList<String> materialsList;
-	private LinkedList<Face> facesList;
+	private ArrayList<String> sectionsList;
 	private int matIndex;
 	private String[] columnName;
 	private Object[][] tabLines;
@@ -112,7 +112,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
 		materialsList = combinable.getExistingMaterialsList();
-		facesList = ((IViewJOGL)intFrame.getView()).getControllerJOGL().getDataStructure().getFacesList();
+		sectionsList = combinable.getExistingDegenerationsList();
 						
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
@@ -450,15 +450,13 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			if (value == JOptionPane.YES_OPTION) {
 				int total = 0;
 		
-				if (!facesList.isEmpty()) {
+				if (!sectionsList.isEmpty()) {
 					
-					for (int i = 0; i < facesList.size(); i++) {
-						for (int j = 0; j < facesList.size(); j++) {
-							if (facesList.get(j).getValue("material").equals(materialsList.get(matIndex))) {
+					for (int i = 0; i < sectionsList.size(); i++) {
+							if (sectionsList.get(i).equals(materialsList.get(matIndex))) {
 								total++;
-								i = facesList.size();
+								i = sectionsList.size();
 							}
-						}
 					}
 					
 					if (total != 0) {
