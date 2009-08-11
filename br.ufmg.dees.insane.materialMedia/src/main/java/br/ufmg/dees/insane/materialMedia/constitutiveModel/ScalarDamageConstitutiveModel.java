@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.materialMedia.material.DamageMaterials;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -54,6 +55,9 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	/** The strain eigenvalues matrix. */
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 	
+	/** The stress eigenvalues matrix. */
+	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
+	
 	/** The strain eigenvalues matrix. */
 	public static final String STRAINS = "STRAINS";
 
@@ -63,10 +67,8 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	/** The strain local strains. */
 	public static final String LOCAL_STRAINS = "LOCAL_STRAINS";
 	
-	/** The strain eigenvalues matrix. */
-	public static final String STRAIN_MAX = "STRAIN_MAX";
+	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 	
-	public static final String FUNCTION = "FUNCTION";
 	public static final String KAPPA = "KAPPA";
 	
 	/** The secant material properties. */
@@ -120,23 +122,66 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables. 
 	 */
+	/**
+	 * The method computes the unload law.
+	 * @param eigenvalues strain eigenvalues.
+	 * @param am analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @param previous constitutive variables.
+	 */
 	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
-		// TODO Auto-generated method stub
+		IVector curValues = (IVector) cv.get(SORotationalDamage.STRAIN_EIGENVALUES);
+
+		double evCur = 0.0;
+		for (int i = 0; i < curValues.getSize(); i++) {
+			double aux = curValues.getElement(i);
+			if (aux > 0.0) {
+				if (evCur < aux) {
+					evCur = aux;
+				}
+			}
+		}
+
+		double curEQVStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
+		double curSDAMAGE = 0.0;
+		double curTDamage = 0.0;
+		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
+		
+		double k0 = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
+		double kcur = (Double) cv.get(ScalarDamageConstitutiveModel.KAPPA);
+		double kprev = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
+		
+		double f = evCur - kcur;
+		double kp = kcur - kprev;
+		double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
+		
+		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+			// Elastic behavior
+			cv.put("IS_LOADING", new Boolean(true));
+			curSDAMAGE = 0.0;
+			curTDamage = 0.0;
+		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+			// Loading with damage	
+			curSDAMAGE = ((DamageMaterials) mat).getDamageS(curEQVStrain);
+			curTDamage = ((DamageMaterials) mat).getDamageT(curEQVStrain);
+		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+			// Unloading
+			cv.put("IS_LOADING", new Boolean(false));
+			curSDAMAGE = prevSDAMAGE;
+			curTDamage = 0.0;
+		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 &&  kcur != k0) {
+			// Reloading
+			cv.put("IS_LOADING", new Boolean(true));
+			curSDAMAGE = prevSDAMAGE;
+			curTDamage = 0.0;
+		} else {
+			System.out.println("Tilt");
+		}
+
+		cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, f);
+		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, curSDAMAGE);
+		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, curTDamage);
 	}
 	
 	/** {@inheritDoc} */
@@ -149,20 +194,6 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfPreviousVariables() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfVariables() {
-		// TODO Auto-generated method stub
-		return 0;
 	}
 	
 	/** 

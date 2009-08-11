@@ -118,7 +118,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibriu
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SIDamage;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SODamage;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SOFixedDamage;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SORotationalDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -2105,11 +2106,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new SCRDSecantEquilibrium();
 											model.add(cm);
 										}
-									} else if (text.equals("SODamage")) {
+									} else if (text.equals("SORotationalDamage")) {
 										if (model.getConstitutiveModel(text) == null) {
-											cm = new SODamage();
+											cm = new SORotationalDamage();
 											MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
-											((SODamage) cm).setEquivalentStrain(eqv);
+											((SORotationalDamage) cm).setEquivalentStrain(eqv);
+											model.add(cm);
+										}
+									} else if (text.equals("SOFixedDamage")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new SOFixedDamage();
+											MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
+											((SOFixedDamage) cm).setEquivalentStrain(eqv);
 											model.add(cm);
 										}
 									} else if (text.equals("SIDamage")) {
@@ -2977,11 +2985,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new SCRDSecantEquilibrium();
 									model.add(cm);
 								}
-							} else if (text.equals("SODamage")) {
+							} else if (text.equals("SORotationalDamage")) {
 								if (model.getConstitutiveModel(text) == null) {
-									cm = new SODamage();
+									cm = new SORotationalDamage();
 									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
-									((SODamage) cm).setEquivalentStrain(eqv);
+									((SORotationalDamage) cm).setEquivalentStrain(eqv);
+									model.add(cm);
+								}
+							} else if (text.equals("SOFixedDamage")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new SOFixedDamage();
+									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
+									((SOFixedDamage) cm).setEquivalentStrain(eqv);
 									model.add(cm);
 								}
 							} else if (text.equals("SIDamage")) {

@@ -45,18 +45,17 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class SODamageFilter extends ConstitutiveModelFilter implements Serializable {
+public class SOFixedDamageFilter extends ConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** Constructs this Constitutive Model. */
-	public SODamageFilter() {
+	public SOFixedDamageFilter() {
 
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
 		if (am instanceof PlaneStress) {
 			return getEPTSecantMatrix(am, mat, cv);
 		}
@@ -69,13 +68,11 @@ public class SODamageFilter extends ConstitutiveModelFilter implements Serializa
 		if (am instanceof Solid) {
 			return null;
 		}
-		
 		return null;
 	}
 	
 	/** {@inheritDoc} */
 	public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
 		if (am instanceof PlaneStress) {
 			return getEPTTangetOperator(am, mat, cv);
 		}
@@ -88,7 +85,6 @@ public class SODamageFilter extends ConstitutiveModelFilter implements Serializa
 		if (am instanceof Solid) {
 			return null;
 		}
-		
 		return null;
 	}
 	
@@ -110,17 +106,17 @@ public class SODamageFilter extends ConstitutiveModelFilter implements Serializa
 		double e0 = material.getElement(0, 0);
 		double v = material.getElement(0, 1);
 		
-		double e1 = (1 - w) * material.getElement(0, 0);
+		double e1 = (1.0 - w) * material.getElement(0, 0);
 		double vxy = material.getElement(0, 1);
 
 		double vyx = material.getElement(1, 0);
 		double e2 =  material.getElement(1, 1);
 
-		double k = 1.0 / (1.0 - (1 - w) * vxy * vyx);
+		double k = 1.0 / (1.0 - (1.0 - w) * vxy * vyx);
 
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double bth = mat.getMaterialValues(DamageMaterials.BTH);
-		double g = e0 / (2 * (1.0 + v));
+		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
 		}
@@ -154,12 +150,12 @@ public class SODamageFilter extends ConstitutiveModelFilter implements Serializa
 		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
 		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 		
-		double e1 = (1 - w) * material.getElement(0, 0);
+		double e1 = (1.0 - w) * material.getElement(0, 0);
 		double e2 = material.getElement(1, 1);
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 
 		double bth = mat.getMaterialValues(DamageMaterials.BTH);
-		double g = e0 / (2 * (1.0 + v));
+		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
 		}
@@ -170,7 +166,7 @@ public class SODamageFilter extends ConstitutiveModelFilter implements Serializa
 			dkde = 0.0;
 		}
 
-		double d11 = dwdk * dkde * e0 * (enn + v * ess) / Math.pow((1 - (1 - w) * v * v), 2);
+		double d11 = dwdk * dkde * e0 * (enn + v * ess) / Math.pow((1.0 - (1.0 - w) * v * v), 2);
 		double d31 = dwdk * dkde * gxy * ens;
 
 		double[][] aux = new double[3][3];

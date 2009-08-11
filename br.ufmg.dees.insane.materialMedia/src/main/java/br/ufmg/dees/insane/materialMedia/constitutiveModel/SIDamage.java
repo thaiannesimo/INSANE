@@ -86,13 +86,8 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 				aux1.scale(1.0 / eqvStrain);
 			}
 		}
-//		
-//		IMatrix temp = new IMatrix(aux1);
-//		temp.transpose();
-//		temp.add(aux1);
-//		temp.scale(0.5);
 		
-		aux1.scale(1.0);
+		aux1.scale(-1.0);
 		dS.add(aux1);
 		
 		return dS;
@@ -165,7 +160,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfVariables() {
-		return 4;
+		return 5;
 	}
 
 	/** {@inheritDoc} */
