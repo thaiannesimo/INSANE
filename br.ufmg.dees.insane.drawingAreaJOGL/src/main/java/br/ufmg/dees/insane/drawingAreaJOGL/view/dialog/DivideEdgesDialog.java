@@ -327,6 +327,9 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 						
 						// getting the faces that use the divided edge
 						ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
+
+						// getting the id of the edge
+						String idEdge = edge.getId();
 						
 						// removing the original edge
 						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
@@ -337,7 +340,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 						for (int j = 0; j < (vList.size() - 1); j++) {
 							EulerOperatorME opME = new EulerOperatorME(dataStructure);
 							opME.addEdge(vList.get(j), vList.get(j + 1));
-							newEdges.add(dataStructure.getEdgesList().getLast());
+							newEdges.add(opME.getEdge());
 						}
 						
 						// recreating the old faces with the new edges
@@ -350,7 +353,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 								for (int l = 0; l < facesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
 									Edge edgeOld = facesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
 									double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-									double edgeID = Double.parseDouble(edge.getId().trim());
+									double edgeID = Double.parseDouble(idEdge.trim());
 									if (edgeOldID != edgeID) {
 										eList.add(edgeOld);
 									} // end of "if"

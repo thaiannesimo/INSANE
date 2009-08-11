@@ -39,6 +39,7 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -55,6 +56,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.table.AbstractTableModel;
@@ -153,6 +155,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private Combinable				combinable;
 	private boolean[]               enableKey;
 	private TableCellRenderer		renderer;
+	//private ArrayList<Integer>		selected = new ArrayList<Integer>();
+	private HashMap<Integer, Boolean>	selected = new HashMap<Integer, Boolean>();
 
 	private static Dimension		dimPanelC1			= new Dimension(20, 190);
 	private static Dimension		dimPanelC2			= new Dimension(270, 190);
@@ -195,49 +199,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
-		
-		renderer = new TableCellRenderer() {
-			
-			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-				Component comp = null;
-				
-				if (value instanceof Boolean) {
-					JCheckBox checkBox = new JCheckBox();
-					checkBox.setBackground(Color.black);
-					checkBox.setForeground(Color.green);
-					if ((Boolean) value) {
-						checkBox.setSelected(true);
-					} else {
-						checkBox.setSelected(false);
-					}
-					
-					comp = checkBox;
-				} else if (value instanceof String) {
-					if (value.equals("false") || value.equals("true")) {
-						JCheckBox checkBox = new JCheckBox();
-						checkBox.setBackground(Color.black);
-						checkBox.setForeground(Color.green);
-						if (value.equals("true")) {
-							checkBox.setSelected(true);
-						} else {
-							checkBox.setSelected(false);
-						}
-						
-						comp = checkBox;
-					} else {
-						JLabel label = new JLabel();
-						label.setText(value.toString());
-						label.setBackground(Color.black);
-						label.setForeground(Color.green);
-						label.setFocusable(false);
-						
-						comp = label;
-					}
-				}
-				
-				return comp;
-			}
-		};
 		
     	// Defining the cells that can be changed.
 		StringPointValues labels = combinable.getAnalysisModelDOFLabels();
@@ -329,8 +290,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
 		for (int i = 0; i < tabLines.length; i++) {
 			tabLines[i][1] = new Boolean(false);
+			selected.put(i, false);
 		}
-
+		
 		String[] columnName = new String[2];
 		columnName[0] = "Restraint";
 		columnName[1] = "Value";
@@ -341,6 +303,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		table = new JTable(tblModel);
 		table.setVisible(true);
 		table.setRowHeight(20);
+		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		table.setAutoCreateColumnsFromModel(true);
 		table.setShowGrid(true);
 		table.setColumnSelectionAllowed(true);
@@ -348,10 +311,61 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 		table.setBackground(Color.black);
 		table.setForeground(Color.green);
+		table.setSelectionBackground(Color.green);
+		table.setSelectionForeground(Color.black);
 		this.setDimensionComponent(table, dimTable);
 		
+		TableCellRenderer rendererRestraints = new TableCellRenderer() {
+			
+			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+				Component comp = null;
+				
+				if (column == 1) {
+					
+					if (value instanceof String) {
+						if (value.equals("false")) {
+							selected.put(row, false);
+						} else if (value.equals("true")) {
+							selected.put(row, true);
+						}
+					}
+					
+					if (isSelected && !selected.get(row)) {
+						selected.put(row, true);
+					} else if (isSelected && selected.get(row)) {
+						selected.put(row, false);
+					}
+					
+					JCheckBox checkBox = new JCheckBox();
+					checkBox.setBackground(Color.black);
+					checkBox.setForeground(Color.green);
+					
+					if (selected.get(row)) {
+						checkBox.setSelected(true);
+						checkBox.setText("     RESTRICTED");
+					} else {
+						checkBox.setSelected(false);
+						checkBox.setText("     FREE");
+					}
+					
+					comp = checkBox;
+				} else {
+					JLabel label = new JLabel();
+					label.setText(value.toString());
+					label.setBackground(Color.black);
+					label.setForeground(Color.green);
+					label.setFocusable(false);
+					
+					comp = label;
+				}
+				
+				
+				return comp;
+			}
+		};
+		
 		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
-			table.setDefaultRenderer(table.getColumnClass(1), renderer);
+			table.setDefaultRenderer(table.getColumnClass(1), rendererRestraints);
 			table.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
 			if (combinable.getAnalysisModelDOFLabels().getBooleanPointValue(i)) {
 				tblModel.setValueAt(new Boolean(true), i, 1);
@@ -407,6 +421,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		table = new JTable(tblModel);
 		table.setVisible(true);
 		table.setRowHeight(20);
+		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		table.setAutoCreateColumnsFromModel(true);
 		table.setShowGrid(true);
 		table.setColumnSelectionAllowed(true);
@@ -414,14 +429,13 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 		table.setBackground(Color.black);
 		table.setForeground(Color.green);
+		table.setSelectionBackground(Color.green);
+		table.setSelectionForeground(Color.black);
 		this.setDimensionComponent(table, dimTable);
 		
 		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
-			table.setDefaultRenderer(table.getColumnClass(1), renderer);
 			table.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
-			if (combinable.getAnalysisModelDOFLabels().getBooleanPointValue(i)) {
-				tblModel.setValueAt(new Boolean(true), i, 1);
-			}
+			table.setValueAt(combinable.getAnalysisModelDOFLabels().getDoublePointValue(i), i, 1);
 		}
 
 		JScrollPane scrollPanel = new JScrollPane(table);
@@ -474,6 +488,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		table = new JTable(tblModel);
 		table.setVisible(true);
 		table.setRowHeight(20);
+		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		table.setAutoCreateColumnsFromModel(true);
 		table.setShowGrid(true);
 		table.setColumnSelectionAllowed(true);
@@ -481,14 +496,13 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 		table.setBackground(Color.black);
 		table.setForeground(Color.green);
+		table.setSelectionBackground(Color.green);
+		table.setSelectionForeground(Color.black);
 		this.setDimensionComponent(table, dimTable);
 		
 		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
-			table.setDefaultRenderer(table.getColumnClass(1), renderer);
 			table.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
-			if (combinable.getAnalysisModelDOFLabels().getBooleanPointValue(i)) {
-				tblModel.setValueAt(new Boolean(true), i, 1);
-			}
+			table.setValueAt(combinable.getAnalysisModelDOFLabels().getDoublePointValue(i), i, 1);
 		}
 
 		JScrollPane scrollPanel = new JScrollPane(table);
