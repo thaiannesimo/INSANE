@@ -51,7 +51,18 @@ public abstract class Combinable implements Serializable {
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
 	private HashMap<String, HashMap<String, String>> degMatMap;
+
+	private HashMap<String, HashMap<String, Boolean>> 	restraintsMap		= new HashMap<String, HashMap<String, Boolean>>();
+	private HashMap<String, HashMap<String, Double>> 	springsMap			= new HashMap<String, HashMap<String, Double>>();
+	private HashMap<String, HashMap<String, Double>> 	preDisplacementsMap = new HashMap<String, HashMap<String, Double>>();
+	private HashMap<String, HashMap<String, Double>> 	massMap				= new HashMap<String, HashMap<String, Double>>();
+	private HashMap<String, HashMap<String, Double>> 	constraintsMap		= new HashMap<String, HashMap<String, Double>>();
+	private HashMap<String, HashMap<String, Double>> 	anglesMap			= new HashMap<String, HashMap<String, Double>>();
 	
+	/**
+	 * This method returns a String array list with the materials actually used names.
+	 */
+	private ArrayList<String> usedMaterialsList = new ArrayList<String>();
 	
 	/**
 	 * @return the label of this class.
@@ -135,7 +146,8 @@ public abstract class Combinable implements Serializable {
 		}
 		return mat.getMaterialValues();
 	}
-		
+	
+	
 	/**
 	 * Allows the material creation. 
 	 * @param label the material's label.
@@ -300,6 +312,141 @@ public abstract class Combinable implements Serializable {
 		s[3] = "INSANEEEE";
 		return s;
 	}
+	
+	/**
+	 * Return the restraintsMap.
+	 * @return the restraintsMap
+	 */
+	public HashMap<String, HashMap<String, Boolean>> getRestraintsMap() {
+		return restraintsMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param restraint the specific restraint
+	 * @param value the value of the restraint (true or false)
+	 */
+	public void setRestraintsMap(String nodeId, String restraint, Boolean value) {
+//		HashMap<String, Boolean> map = new HashMap<String, Boolean>();
+//		map.put(restraint, value);
+//		restraintsMap.put(nodeId, map);
+		try {
+			restraintsMap.get(nodeId).put(restraint, value);
+		} catch (NullPointerException e) {
+			restraintsMap.put(nodeId, new HashMap<String, Boolean>());
+			restraintsMap.get(nodeId).put(restraint, value);
+		}
+	}
+	
+	/**
+	 * Return the springsMap.
+	 * @return the springsMap
+	 */
+	public HashMap<String, HashMap<String, Double>> getSpringsMap() {
+		return springsMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param direction the specific spring direction
+	 * @param value the value of the spring
+	 */
+	public void setSpringsMap(String nodeId, String direction, Double value) {
+		try {
+			springsMap.get(nodeId).put(direction, value);
+		} catch (NullPointerException e) {
+			springsMap.put(nodeId, new HashMap<String, Double>());
+			springsMap.get(nodeId).put(direction, value);
+		}
+	}
+	
+	/**
+	 * Return the preDisplacementsMap.
+	 * @return the preDisplacementsMap
+	 */
+	public HashMap<String, HashMap<String, Double>> getPreDisplacementsMap() {
+		return preDisplacementsMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param direction the specific pre-displacement direction
+	 * @param value the value of the pre-displacement
+	 */
+	public void setPreDisplacementsMap(String nodeId, String direction, Double value) {
+		try {
+			preDisplacementsMap.get(nodeId).put(direction, value);
+		} catch (NullPointerException e) {
+			preDisplacementsMap.put(nodeId, new HashMap<String, Double>());
+			preDisplacementsMap.get(nodeId).put(direction, value);
+		}
+	}
+	
+	/**
+	 * Return the massMap.
+	 * @return the massMap
+	 */
+	public HashMap<String, HashMap<String, Double>> getMassMap() {
+		return massMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param direction the specific mass direction
+	 * @param value the value of the mass
+	 */
+	public void setMassMap(String nodeId, String direction, Double value) {
+		try {
+			massMap.get(nodeId).put(direction, value);
+		} catch (NullPointerException e) {
+			massMap.put(nodeId, new HashMap<String, Double>());
+			massMap.get(nodeId).put(direction, value);
+		}
+	}
+	
+	/**
+	 * Return the constraintsMap.
+	 * @return the constraintsMap
+	 */
+	public HashMap<String, HashMap<String, Double>> getConstraintsMap() {
+		return constraintsMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param direction the specific constraint direction
+	 * @param value the value of the constraint
+	 */
+	public void setConstraintsMap(String nodeId, String direction, Double value) {
+		try {
+			constraintsMap.get(nodeId).put(direction, value);
+		} catch (NullPointerException e) {
+			constraintsMap.put(nodeId, new HashMap<String, Double>());
+			constraintsMap.get(nodeId).put(direction, value);
+		}
+	}
+	
+	/**
+	 * Return the anglesMap.
+	 * @return the anglesMap
+	 */
+	public HashMap<String, HashMap<String, Double>> getAnglesMap() {
+		return anglesMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param type the angle type (x = x/X; y = y/Y; z = z/Z)
+	 * @param value the value of the angle
+	 */
+	public void setAnglesMap(String nodeId, String type, Double value) {
+		try {
+			anglesMap.get(nodeId).put(type, value);
+		} catch (NullPointerException e) {
+			anglesMap.put(nodeId, new HashMap<String, Double>());
+			anglesMap.get(nodeId).put(type, value);
+		}
+	}
 
 	/**
 	 * @return the materialsMap
@@ -342,9 +489,5 @@ public abstract class Combinable implements Serializable {
 	public void setDegMatMap(HashMap<String, HashMap<String, String>> degMatMap) {
 		this.degMatMap = degMatMap;
 	}
-
-	
-
-	
 			
 }

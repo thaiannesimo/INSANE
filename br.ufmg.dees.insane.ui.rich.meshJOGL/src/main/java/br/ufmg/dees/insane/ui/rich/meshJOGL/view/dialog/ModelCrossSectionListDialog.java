@@ -578,7 +578,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 				combinable.getExistingDegenerationsValues(mat).put(keys.get(i), value);
 			}
 		
-				
 			tableMat.setEnabled(false);
 			tableMat.setForeground(new Color(0, 255, 0));
 			tableMat.setBackground(new Color(0, 0, 0));
@@ -612,7 +611,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			panel1.repaint();
 			cmbMatMedia.repaint();
 			
-		}else {
+		} else {
 			this.setVisible(false);
 			this.dispose();
 		}
@@ -674,10 +673,11 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		 * {@inheritDoc}
 		 */
 		public boolean isCellEditable(int row, int col) {
-			if (col > 1) {
+			if (col > 0) {
 				return true;
+			} else {
+				return false;
 			}
-			return true;
 		}
 
 		/**

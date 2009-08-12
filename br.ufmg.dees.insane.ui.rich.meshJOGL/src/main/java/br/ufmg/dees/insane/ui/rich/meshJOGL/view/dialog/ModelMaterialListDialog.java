@@ -41,7 +41,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -64,8 +63,6 @@ import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
@@ -614,10 +611,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		 * {@inheritDoc}
 		 */
 		public boolean isCellEditable(int row, int col) {
-			if (col > 1) {
+			if (col > 0) {
 				return true;
+			} else {
+				return false;
 			}
-			return true;
 		}
 
 		/**
