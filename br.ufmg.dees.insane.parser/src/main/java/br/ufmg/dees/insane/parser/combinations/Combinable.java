@@ -42,23 +42,17 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * model, analysis model, materials and constitutive models.
  * @author Samuel Penna & Roque Pitangueira & Debora Cordeiro.
  * @since 14/07/2009
- * 
  */
 public abstract class Combinable implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	private AnalysisModel analysisModel;
 	private Element element;
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
+	private HashMap<String, HashMap<String, String>> degMatMap;
 	
-	/**
-	 * This method returns a String array list with the materials actually used names.
-	 */
-	private ArrayList<String> usedMaterialsList = new  ArrayList<String>();
+	
 	/**
 	 * @return the label of this class.
 	 */
@@ -141,8 +135,7 @@ public abstract class Combinable implements Serializable {
 		}
 		return mat.getMaterialValues();
 	}
-	
-	
+		
 	/**
 	 * Allows the material creation. 
 	 * @param label the material's label.
@@ -150,6 +143,13 @@ public abstract class Combinable implements Serializable {
 	 * @param map the material value's map.
 	 */
 	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
+	
+	/**
+	 * Returns the label of the materials that are being actually used.
+	 * @return the usedMaterialsList
+	 */
+	public abstract ArrayList<String> getUsedMaterialsList();
+	
 	
 	/**
 	 * This method returns a String array list with the existing degenerations names.
@@ -330,18 +330,21 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * @param usedMaterialsList the usedMaterialsList to set
+	 * @return the degMatMap
 	 */
-	public void setUsedMaterialsList(ArrayList<String> usedMaterialsList) {
-		this.usedMaterialsList = usedMaterialsList;
+	public HashMap<String, HashMap<String, String>> getDegMatMap() {
+		return degMatMap;
 	}
 
 	/**
-	 * @return the usedMaterialsList
+	 * @param degMatMap the degMatMap to set
 	 */
-	public ArrayList<String> getUsedMaterialsList() {
-		return usedMaterialsList;
+	public void setDegMatMap(HashMap<String, HashMap<String, String>> degMatMap) {
+		this.degMatMap = degMatMap;
 	}
+
 	
+
 	
+			
 }

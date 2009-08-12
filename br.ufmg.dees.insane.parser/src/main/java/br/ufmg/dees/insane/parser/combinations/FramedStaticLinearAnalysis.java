@@ -90,22 +90,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		materialList.add(new LinearElasticIsotropic());
 		return materialList;
 	}
-	
-	@Override
-	public ArrayList<String> getUsedMaterialsList() {
-		ArrayList<String> matList = new  ArrayList<String>();
-		ArrayList<String> degList = this.getExistingDegenerationsList();
-//		for (int i = 0; i < degList.size(); i++) {
-//			if (this.getDegenerationsMap().get(degList.get(i)) instanceof PrescribedDegeneration) {
-//				if (!matList.contains(this.getDegenerationsMap().get(degList.get(i)).getMaterial())) {
-//					matList.add
-//				}
-//			}
-//      }
 		
-		return null;
-	}
-	
 	/** {@inheritDoc} */
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
 
@@ -212,6 +197,26 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 			this.getDegenerationsMap().put(label, css);
 		}
 	
+	}
+
+	@Override
+	public ArrayList<String> getUsedMaterialsList() {
+		ArrayList<String> usedMaterialsList = new ArrayList<String>();
+		
+		for (int i = 0; i < this.getExistingDegenerationsList().size(); i++) {
+			
+			HashMap<String, String> a = this.getDegMatMap().get(this.getExistingDegenerationsList().get(i)); 
+			
+			for (int j = 1; j <= a.size(); j++) {
+				if (!usedMaterialsList.contains(a.get(j))) {
+					usedMaterialsList.add(a.get(j));
+				}
+			}
+						
+		}
+		
+		return usedMaterialsList;
+		
 	}
 
 	
