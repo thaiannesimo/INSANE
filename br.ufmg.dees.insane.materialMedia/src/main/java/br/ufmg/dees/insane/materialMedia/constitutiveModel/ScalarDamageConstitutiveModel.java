@@ -163,6 +163,7 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 			curTDamage = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage	
+			cv.put("IS_LOADING", new Boolean(true));
 			curSDAMAGE = ((DamageMaterials) mat).getDamageS(curEQVStrain);
 			curTDamage = ((DamageMaterials) mat).getDamageT(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
