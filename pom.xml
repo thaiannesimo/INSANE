@@ -409,7 +409,7 @@
       <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Professor</role>
-		<role>Developer</role>
+	<role>Developer</role>
       </roles>
     </developer>
     <developer>

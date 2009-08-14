@@ -120,14 +120,6 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	 * @param am analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
-	 * @param previous constitutive variables. 
-	 */
-	/**
-	 * The method computes the unload law.
-	 * @param eigenvalues strain eigenvalues.
-	 * @param am analysis model.
-	 * @param mat material.
-	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {

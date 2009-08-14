@@ -56,6 +56,18 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 
 	/** The strain eigenvalues matrix.*/
 	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
+	
+	/** The max strain in direction 1.*/
+	public static final String KAPPA_1 = "KAPPA_1";
+	
+	/** The max strain in direction 2.*/
+	public static final String KAPPA_2 = "KAPPA_2";
+	
+	/** The loading function 1.*/
+	public static final String LOADING_FUNCTION_1 = "LOADING_FUNCTION_1";
+	
+	/** The loading function 2.*/
+	public static final String LOADING_FUNCTION_2 = "LOADING_FUNCTION_2";
 
 	/** The strains matrix.*/
 	public static final String STRAINS = "STRAINS";
@@ -72,6 +84,9 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	public static final double ZERO = 0.000000001;
 
 	public static final String IS_CRACKED = "IS_CRACKED";
+	
+	private boolean first1 = true;
+	private boolean first2 = true;
 	
 	private ConstitutiveModelFilter filter; 
 
@@ -111,6 +126,257 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
+	/**
+	 * The method computes the unload law.
+	 * @param eigenvalues strain eigenvalues.
+	 * @param am analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @param previous constitutive variables. 
+	 */
+	protected void unLoadLaw1(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	    	
+		// Getting the KAPPA values;
+		double k1 = (Double) cv.get(SmearedCrackingConstitutiveModel.KAPPA_1);
+		double k2 = (Double) cv.get(SmearedCrackingConstitutiveModel.KAPPA_2);
+		double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+		double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
+		
+		double evCur = eigenvalues.getElement(0);
+		if (evCur >= 0.0) {
+			if (evCur > et) {
+				k1 = evCur;
+			} else {
+				k1 = et;
+			}
+			if (first1) {
+				previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, et);
+				first1 = false;
+			}
+		} else {
+			if (Math.abs(evCur) > Math.abs(ec)) {
+				k1 = evCur;
+			} else {
+				k1 = ec;
+			}
+			if (first1) {
+				previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, ec);
+				first1 = false;
+			}
+		}
+		cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, k1);
+
+		evCur = eigenvalues.getElement(1);
+		if (evCur >= 0.0) {
+			if (evCur > et) {
+				k2 = evCur;
+			} else {
+				k2 = et;
+			}
+			if (first2) {
+				previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, et);
+				first2 = false;
+			}
+		} else {
+			if (Math.abs(evCur) > Math.abs(ec)) {
+				k2 = evCur;
+			} else {
+				k2 = ec;
+			}
+			if (first2) {
+				previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
+				first2 = false;
+			}
+		}
+		cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, k2);
+
+		//The previous material's properties;
+		IMatrix previousMatPs = (IMatrix) previous.get(SmearedCrackingConstitutiveModel.MAT_CS);
+
+		IVector ev = new IVector(eigenvalues);
+		ev.setSize(3);
+		ev.setElement(2, 0.0);
+
+		//matrix containing the secant material's properties
+		IMatrix matPs = mat.getPs(this.diagonalize(ev));
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+
+		//matrix containing the tangent material's properties
+		IMatrix matPt = mat.getPt(this.diagonalize(ev));
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+
+		double aux1Secant = matPs.getElement(0, 0);
+		double aux2Secant = matPs.getElement(1, 1);
+
+		double aux1Tan = matPt.getElement(0, 0);
+		double aux2Tan = matPt.getElement(1, 1);
+		
+		double ev1Cur = Math.abs(eigenvalues.getElement(0));
+		double ev2Cur = Math.abs(eigenvalues.getElement(1));
+		
+		double aux = eigenvalues.getElement(0);
+		if (aux > 0.0) {
+			// Computing conditions in direction 1;
+			double k01 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+			double k1cur = (Double) cv.get(SmearedCrackingConstitutiveModel.KAPPA_1);
+			double k1prev = (Double) previous.get(SmearedCrackingConstitutiveModel.KAPPA_1);
+			double f1 = ev1Cur - k1cur;
+			double k1p = k1cur - k1prev;
+			double f1p = f1 - ((Double) previous.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1));
+			
+			if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
+				// Elastic behavior
+				//aux1Secant = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
+				//aux1Tan = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
+				aux1Secant = matPs.getElement(0, 0);
+				aux1Tan = matPt.getElement(0, 0);
+			} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
+				// Loading with damage
+				aux1Secant = matPs.getElement(0, 0);
+				aux1Tan = matPt.getElement(0, 0);
+			} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
+				// Unloading
+				aux1Secant = previousMatPs.getElement(0, 0);
+				aux1Tan = previousMatPs.getElement(0, 0);
+			} else if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
+				// Reloading
+				aux1Secant = previousMatPs.getElement(0, 0);
+				aux1Tan = previousMatPs.getElement(0, 0);
+			} else {
+				System.out.println("Tilt");
+				aux1Secant = matPs.getElement(0, 0);
+				aux1Tan = matPt.getElement(0, 0);
+			}
+			cv.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, f1);
+		} else {
+			// Computing conditions in direction 2;
+			double k01 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
+			double k1cur = Math.abs((Double) cv.get(SmearedCrackingConstitutiveModel.KAPPA_1));
+			double k1prev = Math.abs((Double) previous.get(SmearedCrackingConstitutiveModel.KAPPA_1));
+			double f1 = ev1Cur - k1cur;
+			double k1p = k1cur - k1prev;
+			double f1p = f1 - ((Double) previous.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1));
+
+			if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
+				// Elastic behavior
+				//aux1Secant = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
+				//aux1Tan = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
+				aux1Secant = matPs.getElement(0, 0);
+				aux1Tan = matPt.getElement(0, 0);
+			} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
+				// Loading with damage
+				aux1Secant = matPs.getElement(0, 0);
+				aux1Tan = matPt.getElement(0, 0);
+			} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
+				// Unloading
+				aux1Secant = previousMatPs.getElement(0, 0);
+				aux1Tan = previousMatPs.getElement(0, 0);
+			} else if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
+				// Reloading
+				aux1Secant = previousMatPs.getElement(0, 0);
+				aux1Tan = previousMatPs.getElement(0, 0);
+			} else {
+				System.out.println("Tilt");
+				aux1Secant = matPs.getElement(0, 0);
+				aux1Tan = matPt.getElement(0, 0);
+			}
+			cv.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, f1);
+		}
+
+		aux = eigenvalues.getElement(1);
+		if (aux > 0.0) {
+			// Computing conditions in direction 1;
+			double k02 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+			double k2cur = (Double) cv.get(SmearedCrackingConstitutiveModel.KAPPA_2);
+			double k2prev = (Double) previous.get(SmearedCrackingConstitutiveModel.KAPPA_2);
+			double f2 = ev2Cur - k2cur;
+			double k2p = k2cur - k2prev;
+			double f2p = f2 - ((Double) previous.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2));
+
+			if (f2 <= 0.0 && k2p == 0.0 && f2p >= 0.0 && k2cur == k02) {
+				// Elastic behavior
+				//aux2Secant = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
+				//aux2Tan = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
+				aux2Secant = matPs.getElement(1, 1);
+				aux2Tan = matPt.getElement(1, 1);
+			} else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
+				// Loading with damage
+				aux2Secant = matPs.getElement(1, 1);
+				aux2Tan = matPt.getElement(1, 1);
+			} else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
+				// Unloading
+				aux2Secant = previousMatPs.getElement(1, 1);
+				aux2Tan = previousMatPs.getElement(1, 1);
+			} else if (f2 <= 0.0 && k2p == 0.0 && f2p > 0.0 && k2cur != k02) {
+				// Reloading
+				aux2Secant = previousMatPs.getElement(1, 1);
+				aux2Tan = previousMatPs.getElement(1, 1);
+			} else {
+				System.out.println("Tilt");
+				aux2Secant = matPs.getElement(1, 1);
+				aux2Tan = matPt.getElement(1, 1);
+			}
+			cv.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, f2);
+		} else {
+			// Computing conditions in direction 2;
+			double k02 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
+			double k2cur = Math.abs((Double) cv.get(SmearedCrackingConstitutiveModel.KAPPA_2));
+			double k2prev = Math.abs((Double) previous.get(SmearedCrackingConstitutiveModel.KAPPA_2));
+			double f2 = ev2Cur - k2cur;
+			double k2p = k2cur - k2prev;
+			double f2p = f2 - ((Double) previous.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2));
+
+			if (f2 <= 0.0 && k2p == 0.0 && f2p >= 0.0 && k2cur == k02) {
+				// Elastic behavior
+				//aux2Secant = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
+				//aux2Tan = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
+				aux2Secant = matPs.getElement(1, 1);
+				aux2Tan = matPt.getElement(1, 1);
+			} else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
+				// Loading with damage
+				aux2Secant = matPs.getElement(1, 1);
+				aux2Tan = matPt.getElement(1, 1);
+			} else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
+				// Unloading
+				aux2Secant = previousMatPs.getElement(1, 1);
+				aux2Tan = previousMatPs.getElement(1, 1);
+			} else if (f2 <= 0.0 && k2p == 0.0 && f2p > 0.0 && k2cur != k02) {
+				// Reloading
+				aux2Secant = previousMatPs.getElement(1, 1);
+				aux2Tan = previousMatPs.getElement(1, 1);
+			} else {
+				System.out.println("Tilt");
+				aux2Secant = matPs.getElement(1, 1);
+				aux2Tan = matPt.getElement(1, 1);
+			}
+			cv.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, f2);
+		}
+
+		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double bth = mat.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
+		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON).doubleValue();
+		double g0 = e0 / (2.0 * (1.0 + v));
+
+		double e1s = aux1Secant;
+		double e2s = aux2Secant;
+		double g12s = (e0 * e1s * e2s) / (e0 * e1s + e0 * e2s + 2.0 * v * e1s * e2s);
+
+		if (g12s < bth * g0) {
+			g12s = bth * g0;
+		}
+
+		matPs.setElement(0, 0, aux1Secant);
+		matPs.setElement(1, 1, aux2Secant);
+		matPs.setElement(3, 3, g12s);
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CS, matPs);
+
+		matPt.setElement(0, 0, aux1Tan);
+		matPt.setElement(1, 1, aux2Tan);
+		matPt.setElement(3, 3, 0.0);
+		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
+		
+	}
+	
 	/**
 	 * The method computes the unload law.
 	 * @param eigenvalues strain eigenvalues.
