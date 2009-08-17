@@ -301,6 +301,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.setDimensionComponent(cmbMatMedia, dimComboBox);
 		
 		panel1.add(cmbMatMedia);
+			
 		
 		//btn add new material
 		Dimension dimButtons = new Dimension(100, 25);
@@ -399,7 +400,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * @param css the degeneration name
 	 */
 	private void updateCSSPropertiesPanel(String mat) {
-		HashMap<String, Double> matValues = combinable.getExistingDegenerationsValues(mat);
+		HashMap<String, Object> matValues = combinable.getExistingDegenerationsValues(mat);
 			
 		if (matValues != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -573,10 +574,18 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			Collections.sort(keys);
 
 			int cont = combinable.getExistingDegenerationsValues(mat).keySet().size();
+					
 			for (int i = 0; i < cont; i++) {
-				Double value = ((Double) tableMat.getModel().getValueAt(i, 1));
+				Object value = ((Object) tableMat.getModel().getValueAt(i, 1));
 				combinable.getExistingDegenerationsValues(mat).put(keys.get(i), value);
 			}
+			
+			String matLabel = (String) (cmbMatMedia.getSelectedItem());
+			combinable.getExistingDegenerationsValues(mat).put("MATERIAL", matLabel);
+			combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", (String) (cmbMatMedia.getSelectedItem()));
+			
+			
+			this.updateCSSPropertiesPanel(mat);
 		
 			tableMat.setEnabled(false);
 			tableMat.setForeground(new Color(0, 255, 0));
@@ -686,7 +695,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		public void setValueAt(Object value, int row, int col) {
 			if ((col == 1) && (value instanceof String)) {
 				try {
-					cell[row][col] = (Double.parseDouble((String) value));
+					//cell[row][col] = (Double.parseDouble((String) value));
+					cell[row][col] = value;
 				} catch (Exception ex) {
 					Toolkit.getDefaultToolkit().beep();
 					String msg = bundle.getString("dlgMaterial_msg11");
