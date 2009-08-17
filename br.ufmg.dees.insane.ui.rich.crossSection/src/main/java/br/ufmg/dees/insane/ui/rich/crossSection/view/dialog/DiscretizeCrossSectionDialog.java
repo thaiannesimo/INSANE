@@ -320,6 +320,10 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 						Loop loop = new Loop();
 						loop.setHalfEdgeList(halfEdgeList);
 						Face face = new Face("" + (aux2 + 1), loop);
+						face.setValue("point", p);
+						face.setValue("dx", dx);
+						face.setValue("dy", dy);
+						face.setValue("dz", dz);
 						
 						fList.add(face);
 										
@@ -348,7 +352,8 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				}				
 				
 				for (int i = 0; i < fList.size(); i++) {
-					fList.get(i).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+					//fList.get(i).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+					fList.get(i).setValue("materialLabel", crossSection.getDataStructure().getFacesList().get(g).getValue("materialLabel"));
 				}
 				
 				dataStructure.getFacesList().addAll(fList);

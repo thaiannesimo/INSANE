@@ -47,8 +47,8 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -88,8 +88,8 @@ public class ShowMaterialInformationDialog extends JDialog {
 				
 	private InternalInterfaceDiscreteCrossSection intFrame;
 	private DiscreteCrossSectionViewState state;
-	private ArrayList<MaterialPoint> materialPointList;
-	private ArrayList<Material>  instanciables;
+	private ArrayList<String>  instanciables;
+	private HalfEdgeDataStructure dataStructure;
 		
 	private String[] pointsLabelList;
 	private String[] materialsLabelList;
@@ -104,10 +104,9 @@ public class ShowMaterialInformationDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		this.materialPointList = intFrame.getModel().getDg().getMaterialPoints();
-		this.instanciables = intFrame.getModel().getMaterialsList();
+		this.instanciables = intFrame.getCombinable().getExistingMaterialsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
-									
+		this.dataStructure = intFrame.getModel().getDiscreteDataStructure();						
 		initComponents();
 	}
 
@@ -125,7 +124,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 						
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
 		
-		int size1 = materialPointList.size();
+		int size1 = dataStructure.getFacesList().size();
 		pointsLabelList = new String[size1];
 		for (int i = 0; i < size1; i++) {
 			pointsLabelList[i] = "" + (i + 1);
@@ -134,7 +133,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 		int size2 = instanciables.size();
 		materialsLabelList = new String[size2];
 		for (int j = 0; j < size2; j++) {
-			materialsLabelList[j] = instanciables.get(j).getLabel();			
+			materialsLabelList[j] = instanciables.get(j);			
 		}
 				
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -266,22 +265,22 @@ private void apply() {
 	
 	int index = materialsList.getSelectedIndex();
 
-	Material material = instanciables.get(index);
-	btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get(material.getLabel()));
-		
-	ArrayList<MaterialPoint> pts = new ArrayList<MaterialPoint>();
-	for (int i = 0; i < materialPointList.size(); i++) {
-		if (materialPointList.get(i).getMaterial() != null) {
-			if (materialPointList.get(i).getMaterial().getLabel().equals(material.getLabel())) {
-			pts.add(materialPointList.get(i));			
+	String material = instanciables.get(index);
+	btnColorBody.setBackground(state.getDiscretizationVisualizable().getColorBodyList().get(material));
+	
+	ArrayList<Face> faces = new ArrayList<Face>();
+	for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+		if (dataStructure.getFacesList().get(i).getValue("materialLabel") != null) {
+			if (dataStructure.getFacesList().get(i).getValue("materialLabel").equals(material)) {
+			faces.add(dataStructure.getFacesList().get(i));			
 			}
 		}
 		
 	}	
 	
-	String[] choices = new String[pts.size()];
-	for (int i = 0; i < pts.size(); i++) {
-		choices[i] = (String) pts.get(i).getLabel();
+	String[] choices = new String[faces.size()];
+	for (int i = 0; i < faces.size(); i++) {
+		choices[i] = (String) faces.get(i).getId();
 	}
 	
 	listModel = new InnerListModel();

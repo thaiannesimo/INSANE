@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+//import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
@@ -261,8 +261,8 @@ public class FacesComposerCS implements Composable {
 				fD.setSelected(true);
 				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 			} else {
-			if (f.getValue("material") != null) {
-				fD.setColor(faceVisualizable.getColorBodyList().get(((Material) f.getValue("material")).getLabel()));
+			if (f.getValue("materialLabel") != null) {
+				fD.setColor(faceVisualizable.getColorBodyList().get(f.getValue("materialLabel")));
 			
 			} else {
 				fD.setColor(faceVisualizable.getColor());

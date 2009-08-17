@@ -37,12 +37,15 @@ import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class to combine the numerical core classes resulting in a framed static
@@ -139,11 +142,14 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	 * @param key the degeneration's name  
 	 * @return the map with the degenerations values
 	 */
-	public HashMap<String, Double> getExistingDegenerationsValues(String key) {
-		HashMap<String, Double>  map = null;
+	public HashMap<String, Object> getExistingDegenerationsValues(String key) {
+		HashMap<String, Object>  map = new HashMap<String, Object>();
 		
-		map = (this.getDegenerationsMap().get(key)).getDegenerationValues();
-			
+		if (this.getDegenerationsMap().get(key) instanceof PrescribedDegeneration) {
+			map.putAll(this.getDegenerationsMap().get(key).getDegenerationValues());
+			map.put("MATERIAL", this.getMaterialKey(this.getMaterialsMap(), this.getDegenerationsMap().get(key).getMaterial()));
+		}
+				
 		return map;
 	}
 	
@@ -167,7 +173,12 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		if (deg instanceof CrossSection) {
 			values = deg.getMaterialPoints();
 		} else {
-			 values = deg.getDegenerationValues();
+			
+			HashMap<Object, Object> map = new HashMap<Object, Object>(); 
+					
+			map.putAll(deg.getDegenerationValues());
+			map.put("MATERIAL", null);
+			values = map;
 		}
 		
 				
@@ -181,11 +192,14 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	 * @param instance the type.
 	 * @param values the degeneration's value.
 	 */
+	@SuppressWarnings("unchecked")
 	@Override
 	public void addDegeneration(String label, String instance, Object values) {
 		if (instance.equals("PrescribedDegeneration")) {
 			PrescribedDegeneration deg = new PrescribedDegeneration();
 			deg.setOriginalLabel(label);
+			deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
+			((HashMap<String, Object>) values).remove("MATERIAL");	
 			deg.setDegenerationValues((HashMap<String, Double>) values);
 			this.getDegenerationsMap().put(label, deg);
 		} 
@@ -193,31 +207,39 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		if (instance.equals("CrossSection")) {
 			CrossSection css = new CrossSection();
 			css.setOriginalLabel(label);
-			css.setMaterialPoints((ArrayList<MaterialPoint>) values);
+			
+			ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
+			HalfEdgeDataStructure dataStructure = (HalfEdgeDataStructure) values;
+			for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+				Face f = dataStructure.getFacesList().get(i);
+				MaterialPoint matPoint = new MaterialPoint();
+				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("material")));
+				matPoint.setPoint((IPoint3d) f.getValue("point"));
+				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
+				matPoints.add(matPoint);
+				this.getUsedMaterialsList().add((String) f.getValue("material"));
+			}
+						
+			css.setMaterialPoints(matPoints);
 			this.getDegenerationsMap().put(label, css);
 		}
 	
 	}
 
+	/**
+	 * Sets a material at a prescribed degeneration. 
+	 * @param label the degeneration's label.
+	 * @param instance the type.
+	 * @param mat the degeneration's material.
+	 */
 	@Override
-	public ArrayList<String> getUsedMaterialsList() {
-		ArrayList<String> usedMaterialsList = new ArrayList<String>();
-		
-		for (int i = 0; i < this.getExistingDegenerationsList().size(); i++) {
-			
-			HashMap<String, String> a = this.getDegMatMap().get(this.getExistingDegenerationsList().get(i)); 
-			
-			for (int j = 1; j <= a.size(); j++) {
-				if (!usedMaterialsList.contains(a.get(j))) {
-					usedMaterialsList.add(a.get(j));
-				}
-			}
-						
+	public void setMaterialAtDegeneration(String label, String instance, String mat) {
+		if (instance.equals("PrescribedDegeneration")) {
+			((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));		
 		}
 		
-		return usedMaterialsList;
-		
 	}
+}
 
 	
-}
+

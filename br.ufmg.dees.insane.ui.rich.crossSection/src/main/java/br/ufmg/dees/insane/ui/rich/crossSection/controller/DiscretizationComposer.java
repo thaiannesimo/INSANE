@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
@@ -119,8 +118,6 @@ public class DiscretizationComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-							
-		ArrayList<MaterialPoint> matPointList = discreteCrossSection.getDg().getMaterialPoints();
 		
 		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 		 gl.glPolygonOffset(1f, 1f);
@@ -133,8 +130,8 @@ public class DiscretizationComposer implements Composable {
 				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 				fD.draw(gl);	
 			} else {
-				if (matPointList.get(l).getMaterial() != null) {
-					fD.setColor(discretizationVisualizable.getColorBodyList().get(matPointList.get(l).getMaterial().getLabel()));
+				if (face.getValue("materialLabel") != null) {
+					fD.setColor(discretizationVisualizable.getColorBodyList().get(face.getValue("materialLabel")));
 					fD.draw(gl);
 				} else {
 					fD.setColor(discretizationVisualizable.getColorBodyList().get("colorCrossSection"));

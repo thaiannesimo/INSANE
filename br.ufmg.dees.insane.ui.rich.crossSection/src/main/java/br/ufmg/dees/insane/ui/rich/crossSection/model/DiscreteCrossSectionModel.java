@@ -50,7 +50,6 @@ public class DiscreteCrossSectionModel implements Serializable {
 	private HashMap<String, Object> map = new HashMap<String, Object>();
 	private ArrayList<Material> materialsList = new ArrayList<Material>();	
 
-
 	/**
 	 * The Constructor method for this class.
 	 */

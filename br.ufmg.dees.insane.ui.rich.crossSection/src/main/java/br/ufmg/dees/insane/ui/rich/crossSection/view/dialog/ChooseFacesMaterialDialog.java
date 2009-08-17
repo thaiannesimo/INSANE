@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
@@ -99,7 +99,8 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionGeometricModel crossSection;
 	private ViewStateJOGL state;
-	private ArrayList<Material>  materialsAvailable;
+	private Combinable combinable;
+	private ArrayList<String>  materialsAvailable;
 	private ArrayList<Face> selectedFacesList;
 		
 	private String[] facesLabelList;
@@ -120,7 +121,9 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.selectedFacesList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
 		this.crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();				
-		this.materialsAvailable = crossSection.getMaterialsList();
+		this.combinable = intFrame.getCombinable();
+		this.materialsAvailable = combinable.getExistingMaterialsList();
+		
 		initComponents();
 	}
 
@@ -145,7 +148,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		int size2 = materialsAvailable.size();
 		materialsLabelList = new String[size2];
 		for (int j = 0; j < size2; j++) {
-			materialsLabelList[j] = materialsAvailable.get(j).getLabel();			
+			materialsLabelList[j] = materialsAvailable.get(j);			
 		}
 		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -279,11 +282,11 @@ public class ChooseFacesMaterialDialog extends JDialog {
 				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
 				mat.execute();
 							
-				materialsAvailable = crossSection.getMaterialsList();
+				materialsAvailable = combinable.getExistingMaterialsList();
 				int size2 = materialsAvailable.size();
 				materialsLabelList = new String[size2];
 				for (int j = 0; j < size2; j++) {
-					materialsLabelList[j] = materialsAvailable.get(j).getLabel();			
+					materialsLabelList[j] = materialsAvailable.get(j);			
 				}
 					
 				materialsList.setListData(materialsLabelList);
@@ -440,13 +443,13 @@ private void apply() {
 selectedFacesLabelList = ((InnerListModel) selectedFList.getModel()).getStrings();
 
 	int index = materialsList.getSelectedIndex();
-	Material material = materialsAvailable.get(index);
+	String materialLabel = materialsAvailable.get(index);
 	for (int i = 0; i < selectedFacesLabelList.length; i++) {
 		Face f = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(selectedFacesLabelList[i]);
-		f.setValue("material", material);
+		f.setValue("materialLabel", materialLabel );
 		
 	}
-	state.getFaceVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
+	state.getFaceVisualizable().getColorBodyList().put(materialLabel, btnColorBody.getBackground());
 	
 } // end of initComponents
 

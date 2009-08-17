@@ -52,8 +52,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -101,7 +101,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 	private InternalInterfaceDiscreteCrossSection intFrame;
 	private DiscreteCrossSectionViewState state;
 	private ArrayList<MaterialPoint> materialPointList;
-	private ArrayList<Material>  instanciables;
+	private Combinable combinable;
+	private ArrayList<String>  instanciables;
 	private ArrayList<Face> selectedFacesList;
 		
 	private String[] pointsLabelList;
@@ -120,7 +121,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		this.intFrame = parent;
 		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.materialPointList = intFrame.getModel().getDg().getMaterialPoints();
-		this.instanciables = intFrame.getModel().getMaterialsList();
+		this.combinable = intFrame.getCombinable();
+		this.instanciables = combinable.getExistingMaterialsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.selectedFacesList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
 							
@@ -150,7 +152,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		int size2 = instanciables.size();
 		materialsLabelList = new String[size2];
 		for (int j = 0; j < size2; j++) {
-			materialsLabelList[j] = instanciables.get(j).getLabel();			
+			materialsLabelList[j] = instanciables.get(j);			
 		}
 		
 		//materialsLabelList[size2] = "Delete";
@@ -287,11 +289,11 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
 				mat.execute();
 							
-				instanciables = intFrame.getModel().getMaterialsList();
+				instanciables = combinable.getExistingMaterialsList();
 				int size2 = instanciables.size();
 				materialsLabelList = new String[size2];
 				for (int j = 0; j < size2; j++) {
-					materialsLabelList[j] = instanciables.get(j).getLabel();			
+					materialsLabelList[j] = instanciables.get(j);			
 				}
 					
 				materialsList.setListData(materialsLabelList);
@@ -467,15 +469,15 @@ selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getSt
 //		}
 //		
 //	} else {
-		Material material = instanciables.get(index);
+		String materialLabel = instanciables.get(index);
 		
 		for (int i = 0; i < selectedPointsLabelList.length; i++) {
 			MaterialPoint p = materialPointList.get(Integer.parseInt(selectedPointsLabelList[i]) - 1);
-			p.setMaterial(material);
+			p.setMaterial(combinable.getMaterialsMap().get(materialLabel));
 			Face f = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getModel().getDiscreteDataStructure().getFace(selectedPointsLabelList[i]);
-			f.setValue("material", material);
+			f.setValue("materialLabel", materialLabel);
 		}
-		state.getDiscretizationVisualizable().getColorBodyList().put(material.getLabel(), btnColorBody.getBackground());
+		state.getDiscretizationVisualizable().getColorBodyList().put(materialLabel, btnColorBody.getBackground());
 		
 //	}
 	

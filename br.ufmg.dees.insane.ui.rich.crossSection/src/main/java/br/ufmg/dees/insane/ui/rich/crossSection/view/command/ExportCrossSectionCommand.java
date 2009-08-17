@@ -47,10 +47,10 @@ public class ExportCrossSectionCommand implements Command {
 	}
 
 	/**
-	 * Calls the constroler's fit method.
+	 * 
 	 */
 	public void execute() {
-		intFrame.getCombinable().addDegeneration(((IViewJOGL)intFrame.getView()).getViewStateJOGL().getName(), "CrossSection",intFrame.getModel().getDg().getMaterialPoints());
+		intFrame.getCombinable().addDegeneration(((IViewJOGL)intFrame.getView()).getViewStateJOGL().getName(), "CrossSection",intFrame.getModel().getDiscreteDataStructure());
 	
 		intFrame.setVisible(false);
 		
