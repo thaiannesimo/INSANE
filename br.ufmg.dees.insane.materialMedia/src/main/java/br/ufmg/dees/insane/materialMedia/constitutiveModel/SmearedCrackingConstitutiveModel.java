@@ -63,6 +63,12 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	/** The max strain in direction 2.*/
 	public static final String KAPPA_2 = "KAPPA_2";
 	
+	/** The sign of the current strain in direction 1.*/
+	public static final String SIGN_1 = "SIGN_1";
+	
+	/** The sign of the current strain in direction 2.*/
+	public static final String SIGN_2 = "SIGN_2";
+	
 	/** The loading function 1.*/
 	public static final String LOADING_FUNCTION_1 = "LOADING_FUNCTION_1";
 	
@@ -85,8 +91,8 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 
 	public static final String IS_CRACKED = "IS_CRACKED";
 	
-	private boolean first1 = true;
-	private boolean first2 = true;
+	private boolean isFirst1 = true;
+	private boolean isFirst2 = true;
 	
 	private ConstitutiveModelFilter filter; 
 
@@ -125,7 +131,7 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-
+	
 	/**
 	 * The method computes the unload law.
 	 * @param eigenvalues strain eigenvalues.
@@ -134,61 +140,123 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables. 
 	 */
-	protected void unLoadLaw1(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-	    	
+	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// Getting the KAPPA values;
-		double k1 = (Double) cv.get(SmearedCrackingConstitutiveModel.KAPPA_1);
-		double k2 = (Double) cv.get(SmearedCrackingConstitutiveModel.KAPPA_2);
 		double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
 		double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 		
-		double evCur = eigenvalues.getElement(0);
-		if (evCur >= 0.0) {
-			if (evCur > et) {
-				k1 = evCur;
-			} else {
-				k1 = et;
-			}
-			if (first1) {
+		if (isFirst1) {
+			if (eigenvalues.getElement(0) >= 0.0) {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, et);
 				previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, et);
-				first1 = false;
-			}
-		} else {
-			if (Math.abs(evCur) > Math.abs(ec)) {
-				k1 = evCur;
+				cv.put(SmearedCrackingConstitutiveModel.SIGN_1, 1.0);
+				previous.put(SmearedCrackingConstitutiveModel.SIGN_1, 1.0);
 			} else {
-				k1 = ec;
-			}
-			if (first1) {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, ec);
 				previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, ec);
-				first1 = false;
+				cv.put(SmearedCrackingConstitutiveModel.SIGN_1, -1.0);
+				previous.put(SmearedCrackingConstitutiveModel.SIGN_1, -1.0);
 			}
+			isFirst1 = false;
 		}
-		cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, k1);
-
-		evCur = eigenvalues.getElement(1);
-		if (evCur >= 0.0) {
-			if (evCur > et) {
-				k2 = evCur;
-			} else {
-				k2 = et;
-			}
-			if (first2) {
+		if (isFirst2) {
+			if (eigenvalues.getElement(1) >= 0.0) {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, et);
 				previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, et);
-				first2 = false;
-			}
-		} else {
-			if (Math.abs(evCur) > Math.abs(ec)) {
-				k2 = evCur;
+				cv.put(SmearedCrackingConstitutiveModel.SIGN_2, 1.0);
+				previous.put(SmearedCrackingConstitutiveModel.SIGN_2, 1.0);
 			} else {
-				k2 = ec;
-			}
-			if (first2) {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
 				previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
-				first2 = false;
+				cv.put(SmearedCrackingConstitutiveModel.SIGN_2, -1.0);
+				previous.put(SmearedCrackingConstitutiveModel.SIGN_2, -1.0);
+			}
+			isFirst2 = false;
+		}
+		
+		
+		
+		//******************************************************************************************************
+		// Computing the history variable in direction 1.
+		double preMaxStrain = (Double) previous.get(SmearedCrackingConstitutiveModel.KAPPA_1);
+		double curEQVS = eigenvalues.getElement(0);
+		if (curEQVS >= 0.0) {
+			if (preMaxStrain <= curEQVS) {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, curEQVS);
+			} else {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, preMaxStrain);
+
+			}
+
+		} else {
+			if (Math.abs(preMaxStrain) <= Math.abs(curEQVS)) {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, curEQVS);
+			} else {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, preMaxStrain);
+
 			}
 		}
-		cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, k2);
+		
+		// Computing the history variable in direction 2.
+		preMaxStrain = (Double) previous.get(SmearedCrackingConstitutiveModel.KAPPA_2);
+		curEQVS = eigenvalues.getElement(1);
+		if (curEQVS >= 0.0) {
+			if (preMaxStrain <= curEQVS) {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, curEQVS);
+			} else {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, preMaxStrain);
+
+			}
+
+		} else {
+			if (Math.abs(preMaxStrain) <= Math.abs(curEQVS)) {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, curEQVS);
+			} else {
+				cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, preMaxStrain);
+
+			}
+		}
+		//******************************************************************************************************
+		
+		
+		//******************************************************************************************************
+		// verificando se houve inversão de sinal durante o carregamaneto, descarregamento e recarregamento
+		// DIREÇÃO 1
+//		if (eigenvalues.getElement(0) > 0.0) {
+//			cv.put(SmearedCrackingConstitutiveModel.SIGN_1, 1.0);
+//		} else {
+//			cv.put(SmearedCrackingConstitutiveModel.SIGN_1, -1.0);
+//		}
+//		double curSign1 = (Double) cv.get(SmearedCrackingConstitutiveModel.SIGN_1);
+//		double prevSign1 = (Double) previous.get(SmearedCrackingConstitutiveModel.SIGN_1);
+//		if (prevSign1 > 0.0 && curSign1 < 0.0) {
+//			cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, ec);
+//			previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, 0.0);
+//			previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, 0.0);
+//		} else if (prevSign1 < 0.0 && curSign1 > 0.0) {
+//			cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, et);
+//			previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, 0.0);
+//			previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, 0.0);
+//		}
+//
+//		// DIREÇÃO 2
+//		if (eigenvalues.getElement(1) > 0.0) {
+//			cv.put(SmearedCrackingConstitutiveModel.SIGN_2, 1.0);
+//		} else {
+//			cv.put(SmearedCrackingConstitutiveModel.SIGN_2, -1.0);
+//		}
+//		double curSign2 = (Double) cv.get(SmearedCrackingConstitutiveModel.SIGN_2);
+//		double prevSign2 = (Double) previous.get(SmearedCrackingConstitutiveModel.SIGN_2);
+//		if (prevSign2 > 0.0 && curSign2 < 0.0) {
+//			cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
+//			previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, 0.0);
+//			previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, 0.0);
+//		} else if (prevSign2 < 0.0 && curSign2 > 0.0) {
+//			cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, et);
+//			previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, 0.0);
+//			previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, 0.0);
+//		}
+		//******************************************************************************************************
 
 		//The previous material's properties;
 		IMatrix previousMatPs = (IMatrix) previous.get(SmearedCrackingConstitutiveModel.MAT_CS);
@@ -206,10 +274,12 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 		cv.put(SmearedCrackingConstitutiveModel.MAT_CT, matPt);
 
 		double aux1Secant = matPs.getElement(0, 0);
-		double aux2Secant = matPs.getElement(1, 1);
+		//double aux2Secant = matPs.getElement(1, 1);
+		double aux2Secant = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 
 		double aux1Tan = matPt.getElement(0, 0);
-		double aux2Tan = matPt.getElement(1, 1);
+		//double aux2Tan = matPt.getElement(1, 1);
+		double aux2Tan = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		
 		double ev1Cur = Math.abs(eigenvalues.getElement(0));
 		double ev2Cur = Math.abs(eigenvalues.getElement(1));
@@ -385,7 +455,7 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables. 
 	 */
-	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	protected void unLoadLaw1(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector previouStrainEigenvalues = (IVector) previous.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES);
 		IMatrix previousMatPs = (IMatrix) previous.get(SmearedCrackingConstitutiveModel.MAT_CS);
 

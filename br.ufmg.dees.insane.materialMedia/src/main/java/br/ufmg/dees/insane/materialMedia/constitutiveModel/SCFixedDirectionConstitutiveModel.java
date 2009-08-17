@@ -177,6 +177,8 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
 		previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, 0.0);
 		previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, 0.0);
+		previous.put(SmearedCrackingConstitutiveModel.SIGN_1, 1.0);
+		previous.put(SmearedCrackingConstitutiveModel.SIGN_2, 1.0);
 		
 		cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
@@ -187,6 +189,8 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
 		cv.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, 0.0);
 		cv.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, 0.0);
+		cv.put(SmearedCrackingConstitutiveModel.SIGN_1, 1.0);
+		cv.put(SmearedCrackingConstitutiveModel.SIGN_2, 1.0);
 	}
 
 	/** {@inheritDoc} */
@@ -201,6 +205,8 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, cv.get(SmearedCrackingConstitutiveModel.KAPPA_2));
 		previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, cv.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1));
 		previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, cv.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2));
+		previous.put(SmearedCrackingConstitutiveModel.SIGN_1, cv.get(SmearedCrackingConstitutiveModel.SIGN_1));
+		previous.put(SmearedCrackingConstitutiveModel.SIGN_2, cv.get(SmearedCrackingConstitutiveModel.SIGN_2));
 	}
 
 }
