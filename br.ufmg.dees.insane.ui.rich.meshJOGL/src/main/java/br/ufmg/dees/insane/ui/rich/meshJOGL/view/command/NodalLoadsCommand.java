@@ -31,32 +31,29 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodalLoadsDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodalLoadsDialog2;
 
 /**
- * This command sets forces to selected nodes.
- * @author Ferreira, Reginaldo, & Pitangueira, Roque & Vilela, Carlos
- * @since 5 August 2009
+ * This command sets the loads to selected nodes.
+ * @author Vilela, Carlos & Ferreira, Reginaldo, & Pitangueira, Roque
+ * @since 17 August 2009
  */
 public class NodalLoadsCommand implements Command, Cloneable {
 
 	private InternalInterfaceAttributes	intFrame;
-	private InsaneInterface			frame;
-	private MeshJOGLPrepController	controller;
-	private ArrayList<Vertex>		selected;
-	private ResourceBundle			bundle;
+	private MeshJOGLPrepController		controller;
+	private ArrayList<Vertex>			selected;
+	private ResourceBundle				bundle;
 
 // *****************************************************************************
 
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceMesh
+	 * @param parent The InternalInterfaceAttributes
 	 */
 	public NodalLoadsCommand(InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
@@ -66,40 +63,25 @@ public class NodalLoadsCommand implements Command, Cloneable {
 
 	/** Execute method. */
 	public void execute() {
-		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.controller = (MeshJOGLPrepController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
 		this.selected = controller.getSelectedVerticesList();
 
 		if (!selected.isEmpty()) {
-			frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg1"));
-
-			NodalLoadsDialog dlg = new NodalLoadsDialog(intFrame, selected);
-
-			if (dlg.getOptionButton() == 0) {
-				//controller.composeOnlyLoads();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg4"));
-			}  else {
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-			}
+			new NodalLoadsDialog2(intFrame, selected);
 		} else {
 			String msg = bundle.getString("dlgSelectNode");
 			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			SelectClearCommand cmd = new SelectClearCommand(intFrame);
-			cmd.execute();
 		}
 	}
-
-// *****************************************************************************
+	
+// ****************************************************************************
 
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-// *****************************************************************************
+// ****************************************************************************
 
 	/** Impossible to redo - not implemented. */
 	public void redo() {

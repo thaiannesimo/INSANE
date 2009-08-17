@@ -27,7 +27,9 @@ package br.ufmg.dees.insane.parser.combinations;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -58,6 +60,8 @@ public abstract class Combinable implements Serializable {
 	private HashMap<String, HashMap<String, Double>> 	massMap				= new HashMap<String, HashMap<String, Double>>();
 	private HashMap<String, HashMap<String, Double>> 	constraintsMap		= new HashMap<String, HashMap<String, Double>>();
 	private HashMap<String, HashMap<String, Double>> 	anglesMap			= new HashMap<String, HashMap<String, Double>>();
+	
+	private HashMap<String, HashMap<String, HashMap<String, Double>>> loadsMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
 	
 	/**
 	 * This method returns a String array list with the materials actually used names.
@@ -227,6 +231,32 @@ public abstract class Combinable implements Serializable {
 	}
 	
 	/**
+	 * A method to get an array of the DOF labels of the analysis model, transformed to labels of forces.
+	 * @return an array of the DOF labels of the analysis model, transformed to labels of forces.
+	 */
+	public String[] getAnalysisModelDOFLabelsTransformed() {
+		String[] labels = new String[analysisModel.getDOFLabels().getSize()];
+
+		for (int i = 0; i < labels.length; i++) {
+			String s = analysisModel.getDOFLabels().getPointValue(i);
+			if (s.equals("Dx")) {
+				labels[i] = "Fx";
+			} else if (s.equals("Dy")) {
+				labels[i] = "Fy";
+			} else if (s.equals("Dz")) {
+				labels[i] = "Fz";
+			} else if (s.equals("Rx")) {
+				labels[i] = "Mx";
+			} else if (s.equals("Ry")) {
+				labels[i] = "My";
+			} else if (s.equals("Rz")) {
+				labels[i] = "Mz";
+			}
+		}
+		return labels;
+	}
+	
+	/**
 	 * @return the analysisModelLabel
 	 */
 	public String getAnalysisModelLabel() {
@@ -327,9 +357,6 @@ public abstract class Combinable implements Serializable {
 	 * @param value the value of the restraint (true or false)
 	 */
 	public void setRestraintsMap(String nodeId, String restraint, Boolean value) {
-//		HashMap<String, Boolean> map = new HashMap<String, Boolean>();
-//		map.put(restraint, value);
-//		restraintsMap.put(nodeId, map);
 		try {
 			restraintsMap.get(nodeId).put(restraint, value);
 		} catch (NullPointerException e) {
@@ -448,6 +475,73 @@ public abstract class Combinable implements Serializable {
 		}
 	}
 
+	/**
+	 * Return the loadsMap.
+	 * @return the loadsMap
+	 */
+	public HashMap<String, HashMap<String, HashMap<String, Double>>> getLoadsMap() {
+		return loadsMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param loadName the name of the load
+	 * @param direction the specific load direction
+	 * @param value the value of the load
+	 */
+	public void setLoadsMap(String nodeId, String loadName, String direction, Double value) {
+		try {
+			loadsMap.get(nodeId);
+			try {
+				loadsMap.get(nodeId).get(loadName).put(direction, value);
+			} catch (NullPointerException e) {
+				loadsMap.get(nodeId).put(loadName, new HashMap<String, Double>());
+				loadsMap.get(nodeId).get(loadName).put(direction, value);
+			}
+		} catch (NullPointerException e) {
+			loadsMap.put(nodeId, new HashMap<String, HashMap<String, Double>>());
+			loadsMap.get(nodeId).put(loadName, new HashMap<String, Double>());
+			loadsMap.get(nodeId).get(loadName).put(direction, value);
+		}
+	}
+	
+	/**
+	 * A method to get the existing loads of a node.
+	 * @param nodeId the node's ID
+	 * @return an array of the node's loads 
+	 */
+	public ArrayList<String> getLoadsOfNode(String nodeId) {
+		ArrayList<String> s = new ArrayList<String>();
+		
+		try {
+			Iterator<String> itr = loadsMap.get(nodeId).keySet().iterator();
+			while (itr.hasNext()) {
+				s.add(itr.next());
+			}
+			Collections.sort(s);
+		} catch (NullPointerException e) { }
+		
+		return s;
+	}
+	
+	/**
+	 * A method to add a new load to the node.
+	 * @param nodeId the node's ID
+	 * @param loadName the name of the new load
+	 */
+	public void addLoadToNode(String nodeId, String loadName) {
+		this.setLoadsMap(nodeId, loadName, null, null);
+	}
+	
+	/**
+	 * A method to remove a load of the node.
+	 * @param nodeId the node's ID
+	 * @param loadName the name of the load to remove
+	 */
+	public void removeLoadOfNode(String nodeId, String loadName) {
+		this.getLoadsMap().get(nodeId).remove(loadName);
+	}
+	
 	/**
 	 * @return the materialsMap
 	 */

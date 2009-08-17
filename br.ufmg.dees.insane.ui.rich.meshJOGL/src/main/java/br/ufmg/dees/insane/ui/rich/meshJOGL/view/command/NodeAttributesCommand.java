@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodeAttributesDialog;
 
 /**
- * This command sets the restraints to selected nodes.
+ * This command sets the attributes of the selected nodes.
  * @author Vilela, Carlos & Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 12/09/2007
  * @version 20/02/2009

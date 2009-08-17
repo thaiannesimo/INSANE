@@ -1346,7 +1346,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		menuNode.add(itemNodalLoads);
 		itemNodalLoads.setCommand(cmdNodeForces);
 		itemNodalLoads.addActionListener(this);
-		itemNodalLoads.setEnabled(false);
 
 		return menuNode;
 	}
@@ -1617,7 +1616,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnNodalLoads.removeListeners();
 		btnNodalLoads.setCommand(cmdNodeForces);
 		btnNodalLoads.addActionListener(this);
-		btnNodalLoads.setEnabled(false);
 		
 		loadsToolBar.add(btnElemPtLoads);
 		setDimensionButtons(btnElemPtLoads);
