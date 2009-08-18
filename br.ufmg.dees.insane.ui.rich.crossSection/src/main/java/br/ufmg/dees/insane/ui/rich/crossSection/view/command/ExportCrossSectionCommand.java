@@ -51,7 +51,7 @@ public class ExportCrossSectionCommand implements Command {
 	 */
 	public void execute() {
 		intFrame.getCombinable().addDegeneration(((IViewJOGL)intFrame.getView()).getViewStateJOGL().getName(), "CrossSection",intFrame.getModel().getDiscreteDataStructure());
-	
+				
 		intFrame.setVisible(false);
 		
 	}

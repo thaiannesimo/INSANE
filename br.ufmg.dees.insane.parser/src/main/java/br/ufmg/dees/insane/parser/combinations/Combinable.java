@@ -52,7 +52,6 @@ public abstract class Combinable implements Serializable {
 	private Element element;
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
-	private HashMap<String, HashMap<String, String>> degMatMap;
 
 	private HashMap<String, HashMap<String, Boolean>> 	restraintsMap		= new HashMap<String, HashMap<String, Boolean>>();
 	private HashMap<String, HashMap<String, Double>> 	springsMap			= new HashMap<String, HashMap<String, Double>>();
@@ -159,13 +158,16 @@ public abstract class Combinable implements Serializable {
 	 * @param map the material value's map.
 	 */
 	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
-	
+		
 	/**
-	 * Returns the label of the materials that are being actually used.
-	 * @return the usedMaterialsList
+	 * The method removes the material of the materials map.
+	 * @param s the label of the material
 	 */
-	public abstract ArrayList<String> getUsedMaterialsList();
-	
+	public void removeMaterial(String s) {
+		
+		materialsMap.remove(s);	
+		
+	}	
 	
 	/**
 	 * This method returns a String array list with the existing degenerations names.
@@ -205,7 +207,13 @@ public abstract class Combinable implements Serializable {
 	 * @param values the degeneration's values.
 	 */
 	public abstract void addDegeneration(String label, String instance, Object values);
-		
+	
+	/**
+	 * 
+	 */
+	public abstract void setMaterialAtDegeneration(String label, String instance, String mat);
+	
+	
 	/**
 	 * This method returns a hash map with the necessary values for a given
 	 * instance.
@@ -230,7 +238,7 @@ public abstract class Combinable implements Serializable {
 		return analysisModel.getDOFLabels();
 	}
 	
-	/**
+		/**
 	 * A method to get an array of the DOF labels of the analysis model, transformed to labels of forces.
 	 * @return an array of the DOF labels of the analysis model, transformed to labels of forces.
 	 */
@@ -569,19 +577,35 @@ public abstract class Combinable implements Serializable {
 	public void setDegenerationsMap(HashMap<String, Degeneration> degenerationsMap) {
 		this.degenerationsMap = degenerationsMap;
 	}
-
+	
 	/**
-	 * @return the degMatMap
+	 * Returns the label of the materials that are being actually used.
+	 * @return the usedMaterialslist
 	 */
-	public HashMap<String, HashMap<String, String>> getDegMatMap() {
-		return degMatMap;
+	public ArrayList<String> getUsedMaterialsList() {
+		return usedMaterialsList;
 	}
 
 	/**
-	 * @param degMatMap the degMatMap to set
+	 * @param usedMaterialsList the usedMaterialslist to set
 	 */
-	public void setDegMatMap(HashMap<String, HashMap<String, String>> degMatMap) {
-		this.degMatMap = degMatMap;
+	public void setUsedMaterialsList(ArrayList<String> usedMaterialsList) {
+		this.usedMaterialsList = usedMaterialsList;
 	}
-			
+	
+	
+	public String getMaterialKey(HashMap<String ,Material> map, Material obj){
+		ArrayList<String> aux = new ArrayList<String>();
+		aux.addAll(map.keySet());
+		String key = null;
+		for (int i = 0; i < aux.size(); i++) {
+			if (map.get(aux.get(i)).equals(obj)) {
+				key = aux.get(i);
+			}
+		}		
+		return key;
+		
+	}
+	
+	
 }

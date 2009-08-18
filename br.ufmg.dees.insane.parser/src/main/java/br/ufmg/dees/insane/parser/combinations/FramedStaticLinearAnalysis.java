@@ -202,6 +202,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 			((HashMap<String, Object>) values).remove("MATERIAL");	
 			deg.setDegenerationValues((HashMap<String, Double>) values);
 			this.getDegenerationsMap().put(label, deg);
+		
 		} 
 		
 		if (instance.equals("CrossSection")) {
@@ -236,7 +237,9 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	public void setMaterialAtDegeneration(String label, String instance, String mat) {
 		if (instance.equals("PrescribedDegeneration")) {
 			((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));		
+			this.getUsedMaterialsList().add(mat);
 		}
+		
 		
 	}
 }

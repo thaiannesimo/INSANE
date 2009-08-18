@@ -449,8 +449,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		
 				if (!sectionsList.isEmpty()) {
 					
-					for (int i = 0; i < sectionsList.size(); i++) {
-							if (sectionsList.get(i).equals(materialsList.get(matIndex))) {
+					for (int i = 0; i < combinable.getUsedMaterialsList().size(); i++) {
+							if (combinable.getUsedMaterialsList().get(i).equals(materialsList.get(matIndex))) {
 								total++;
 								i = sectionsList.size();
 							}
@@ -462,6 +462,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					} else {
 						materialsList.remove(matIndex);
+						combinable.removeMaterial(materialsList.get(matIndex));
 						listPanel.setListData(this.updatesMaterialNames());
 						listPanel.repaint();
 						listPanel.setSelectedIndex(0);

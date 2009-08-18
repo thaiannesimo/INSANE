@@ -429,8 +429,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			TableColumn column0 = tableMat.getColumnModel().getColumn(0);
 			TableColumn column1 = tableMat.getColumnModel().getColumn(1);
 
-			column0.setPreferredWidth(140);
-			column1.setPreferredWidth(30);
+			column0.setPreferredWidth(85);
+			column1.setPreferredWidth(85);
 			tableMat.repaint();
 		} else {
 			tableMat.setValueAt("Discretized Cross Section", 0, 0);
