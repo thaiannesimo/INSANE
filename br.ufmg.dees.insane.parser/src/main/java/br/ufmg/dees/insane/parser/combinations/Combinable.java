@@ -185,8 +185,13 @@ public abstract class Combinable implements Serializable {
 	 * @param key the material's name  
 	 * @return the map with the materials values
 	 */
-	public HashMap<String, Double> getExistingDegenerationsValues(String key) {
-		return degenerationsMap.get(key).getDegenerationValues();
+	public HashMap<String, Object> getExistingDegenerationsValues(String key) {
+		HashMap<String, Object> map = new HashMap<String, Object>();
+		
+		map.putAll(degenerationsMap.get(key).getDegenerationValues());
+		map.put("MATERIAL", this.getMaterialKey(materialsMap, degenerationsMap.get(key).getMaterial()));
+		
+		return map;
 	}
 
 	
