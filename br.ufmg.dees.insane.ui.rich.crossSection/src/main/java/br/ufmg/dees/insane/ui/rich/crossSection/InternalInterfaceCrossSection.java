@@ -57,7 +57,6 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
@@ -475,6 +474,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	}
 
 	/**
+	 * @return the internal interface label's.
+	 */
+	public String getLabel() {
+		return "InternalInterfaceCrossSection";
+	}
+	
+	/**
 	 * It's called by the constructor. <br>
 	 * Sets Panels, components and provides a window listener.
 	 * @throws Exception the exception
@@ -494,7 +500,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
-				
+
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
 		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
 	

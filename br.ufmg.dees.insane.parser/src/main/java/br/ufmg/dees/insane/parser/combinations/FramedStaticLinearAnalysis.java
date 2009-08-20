@@ -237,10 +237,26 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	public void setMaterialAtDegeneration(String label, String instance, String mat) {
 		if (instance.equals("PrescribedDegeneration")) {
 			((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));		
-			this.getUsedMaterialsList().add(mat);
-		}
+			
+		}		
+	}
+
+	@Override
+	public ArrayList<String> getUsedMaterialsList() {
+		ArrayList<String> usedMat = new ArrayList<String>();
+		for (int i = 0; i < this.getDegenerationsList().size(); i++) {
+			Degeneration deg = this.getDegenerationsMap().get(getDegenerationsList().get(i));
+			
+			if (deg instanceof CrossSection) {
+				for (int j = 0; j < deg.getMaterialPoints().size(); j++) {
+					usedMat.add(this.getMaterialKey(getMaterialsMap(), ((PrescribedDegeneration) deg).getMaterial()));
+				}
+			} else if (deg instanceof PrescribedDegeneration) {
+					usedMat.add(this.getMaterialKey(getMaterialsMap(), ((PrescribedDegeneration) deg).getMaterial()));
+				}
+		}		
 		
-		
+		return usedMat;
 	}
 }
 

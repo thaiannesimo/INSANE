@@ -59,8 +59,14 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 	private boolean keyboardState = false;
 	private boolean isGhost = false;
 	
-
 	private Combinable combinable; 
+	
+	/**
+	 * @return the internal interface label's.
+	 */
+	public String getLabel() {
+		return "InternalInterface";
+	}
 	
 	/**
 	 * @return the isGhost

@@ -52,6 +52,7 @@ public class InsaneDesktopPane extends JDesktopPane {
 	 * Constructor.
 	 */
 	public InsaneDesktopPane() {
+	
 	}
 	
 	/**

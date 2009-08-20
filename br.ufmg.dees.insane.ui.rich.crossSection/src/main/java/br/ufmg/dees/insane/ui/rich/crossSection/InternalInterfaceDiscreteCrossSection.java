@@ -205,6 +205,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	}
 
 	/**
+	 * @return the internal interface label's.
+	 */
+	public String getLabel() {
+		return "InternalInterfaceDiscreteCrossSection";
+	}
+	
+	/**
 	 * It's called by the constructor. <br>
 	 * Sets Panels, components and provides a window listener.
 	 * @throws Exception the exception

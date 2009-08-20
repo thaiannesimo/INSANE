@@ -98,6 +98,8 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 */
 	protected void setFonts() {
 		try {
+			
+			
 			UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
 			Font fontCurrent = UIManager.getFont("Courier");
 			String name = fontCurrent.getName();

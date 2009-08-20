@@ -431,11 +431,11 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 
 			column0.setPreferredWidth(85);
 			column1.setPreferredWidth(85);
+			
 			tableMat.repaint();
 		} else {
-			tableMat.setValueAt("Discretized Cross Section", 0, 0);
-			tableMat.setValueAt("# material points: ", 1, 0);
-			tableMat.setValueAt("# material points: ", 1, 0);
+			
+			
 		}
 	}
 	
@@ -474,6 +474,9 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
 			btnModify.setEnabled(false);
+			
+			cmbMatMedia.setEnabled(true);
+			btnAddMat.setEnabled(true);
 
 		}
 
@@ -544,6 +547,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
 			btnModify.setEnabled(false);
+			cmbMatMedia.setEnabled(true);
+			btnAddMat.setEnabled(true);
 		}
 
 	}
@@ -595,6 +600,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			btnAdd.setEnabled(true);
 			btnRemove.setEnabled(true);
 			btnModify.setEnabled(true);
+			cmbMatMedia.setEnabled(false);
+			btnAddMat.setEnabled(false);
 
 			this.setVisible(true);
 		} else if (e.getSource() == btnAdd) {

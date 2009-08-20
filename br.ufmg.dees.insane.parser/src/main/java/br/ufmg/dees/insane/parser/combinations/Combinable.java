@@ -63,11 +63,6 @@ public abstract class Combinable implements Serializable {
 	private HashMap<String, HashMap<String, HashMap<String, Double>>> loadsMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
 	
 	/**
-	 * This method returns a String array list with the materials actually used names.
-	 */
-	private ArrayList<String> usedMaterialsList = new ArrayList<String>();
-	
-	/**
 	 * @return the label of this class.
 	 */
 	public String getLabel() {
@@ -587,16 +582,8 @@ public abstract class Combinable implements Serializable {
 	 * Returns the label of the materials that are being actually used.
 	 * @return the usedMaterialslist
 	 */
-	public ArrayList<String> getUsedMaterialsList() {
-		return usedMaterialsList;
-	}
+	public abstract ArrayList<String> getUsedMaterialsList();
 
-	/**
-	 * @param usedMaterialsList the usedMaterialslist to set
-	 */
-	public void setUsedMaterialsList(ArrayList<String> usedMaterialsList) {
-		this.usedMaterialsList = usedMaterialsList;
-	}
 	
 	
 	public String getMaterialKey(HashMap<String ,Material> map, Material obj){

@@ -444,7 +444,15 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 			e.printStackTrace();
 		}
 	}
-
+	
+	
+	/**
+	 * @return the internal interface label's.
+	 */
+	public String getLabel() {
+		return "InternalInterfaceAttributes";
+	}
+	
 // ****************************************************************************
 
 	/**

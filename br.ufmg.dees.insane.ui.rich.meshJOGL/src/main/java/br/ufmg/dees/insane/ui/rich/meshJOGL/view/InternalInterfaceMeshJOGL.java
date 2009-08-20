@@ -396,7 +396,14 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 			e.printStackTrace();
 		}
 	}
-
+	
+	/**
+	 * @return the internal interface label's.
+	 */
+	public String getLabel() {
+		return "InternalInterfaceMeshJOGL";
+	}
+	
 // ****************************************************************************
 
 	/**
