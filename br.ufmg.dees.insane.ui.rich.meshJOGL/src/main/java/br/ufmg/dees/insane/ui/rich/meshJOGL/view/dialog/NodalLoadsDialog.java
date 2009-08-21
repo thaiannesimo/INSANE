@@ -31,227 +31,419 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
-import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 
 /**
- * This class represents a dialog to set node attributes.
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
- * @since 5 August 2009
+ * A class to set the loads of the selected node(s).
+ * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora
+ * @since 17 August 2009
  */
-public class NodalLoadsDialog extends JDialog implements ActionListener, ChangeListener {
+public class NodalLoadsDialog extends JDialog implements ActionListener {
 
-	private static final long		serialVersionUID	= 1L;
-	public static final int			OK_OPTION			= 0;
-	public static final int			CANCEL_OPTION		= 1;
-	private int						optionButton		= CANCEL_OPTION;
-	private JButton					btnCancel;
-	private JButton					btnOk;
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+	public static final int CANCEL_OPTION = 1;
+	private JButton btnClose;
+	private JButton btnAdd, btnRemove, btnModify, btnApply;
 
-	private JTable					tableLoads;
+	private JPanel propertiesPanel;
+	private JList listPanel;
+	private JTable tableLoad;
 	
-	private InternalInterfaceAttributes	intFrame;
-	private int						w;
-	private Container				container;
-	private JTabbedPane				tabbedPane;
-	private ResourceBundle			bundle;
-	private ArrayList<Vertex>		vertexList;
-	private Combinable				combinable;
+	private InternalInterface intFrame;
+	private InsaneInterface frame;
+	private Combinable combinable;
 	
-	private static Dimension		dimPanelC1			= new Dimension(20, 190);
-	private static Dimension		dimPanelC2			= new Dimension(270, 190);
-	private static Dimension		dimPanelImg			= new Dimension(160, 190);
-	private static Dimension		dimButtons			= new Dimension(100, 25);
-
-// ****************************************************************************
-
+	private int w;
+	private Container container;
+	private NumberFormat nf;
+	private ResourceBundle bundle;
+	private ArrayList<String> loadsList;
+	private int loadsIndex;
+	private String[] loadsNames;
+	private ArrayList<Vertex> vertexList;
+	private String[] columnName;
+	private Object[][] tabLines;
+	
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceMesh
-	 * @param vertexList ArrayList of Vertex
+	 * @param parent The InternalInterfaceCrossSection
 	 */
-	public NodalLoadsDialog(InternalInterfaceAttributes parent, ArrayList<Vertex> vertexList) {
+	public NodalLoadsDialog(InternalInterface parent, ArrayList<Vertex> vertexList) {
 		this.intFrame = parent;
-		this.vertexList = vertexList;
+		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
+		this.vertexList = vertexList;
+		this.loadsList = combinable.getLoadsOfNode(vertexList.get(0).getId());
+		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.w = 520;
+		this.w = 500;
 		init();
-		this.setDimensionComponent(this, new Dimension(w, 335));
-		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
+		this.setTitle(bundle.getString("dlgMaterial_msg0"));
+		this.setDimensionComponent(this, new Dimension(w, 405));
+		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
 		this.validate();
-		//this.setAlwaysOnTop(true);
 		this.setVisible(true);
 	}
 
-// ****************************************************************************
-
 	/** Initializes the components of the dialog. */
 	public void init() {
+		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-		
-		tabbedPane = new JTabbedPane();
-		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabLoads());
-		
+		this.setIconImage(ico);		
+		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		nf.setMaximumFractionDigits(3);
+		nf.setMinimumFractionDigits(3);
+
 		container = getContentPane();
-		container.add(BorderLayout.NORTH, tabbedPane);
-		container.add(BorderLayout.CENTER, getAnalysisPanel());
-		container.add(BorderLayout.SOUTH, this.getPanelButtons());
+		container.add(BorderLayout.NORTH, getLoadsPanel());
+		container.add(BorderLayout.SOUTH, getButtonsPanel());
 	}
-	
-//  ****************************************************************************
-    
-    /**
-     * Returns the analysis model panel.
-     * @return elemAnalysisPanel
-     */
-    private JPanel getAnalysisPanel() {
-        
-    	Dimension dimAnalysisPanel  = new Dimension(w, 45);
-    	Dimension dimTxtf           = new Dimension(w - 20, 20);
-    	
-    	JPanel elemAnalysisPanel = new JPanel();
-    	elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
-    	this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
-
-    	JLabel label = new JLabel(combinable.getAnalysisModelLabel());
-  		this.setDimensionComponent(label, dimTxtf);
-    
-		elemAnalysisPanel.add(label);
-        
-	    return elemAnalysisPanel;
-    } 	
-
-// ****************************************************************************
 
 	/** 
-	 * Return the tab Springs. 
-	 * @return panelSprings
+	 * @return loadsPanel
 	 */
-	private JPanel getTabLoads() {
-		JPanel panelLoads = new JPanel();
-		panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelLoads, new Dimension(w, 190));
+	private JPanel getLoadsPanel() {
+		JPanel loadsPanel = new JPanel();
+		this.setDimensionComponent(loadsPanel, new Dimension(w, 270));
+		loadsPanel.setLayout(new BoxLayout(loadsPanel, BoxLayout.X_AXIS));
+		loadsPanel.add(getLoadsListPanel());
+		loadsPanel.add(getPropertiesPanel());
 
-		JPanel panelC1 = new JPanel();
-		this.setDimensionComponent(panelC1, dimPanelC1);
+		return loadsPanel;
+	}
 
-		JPanel panelC2 = new JPanel();
-		this.setDimensionComponent(panelC2, dimPanelC2);
-		
-		Dimension dimScrollPanel = new Dimension(270, 200);
-		Dimension dimTable = new Dimension(260, 180);
+	/**
+	 * @return loadsPanel
+	 */
+	private JPanel getLoadsListPanel() {
+		Dimension dimLoadsPanel = new Dimension(200, 270);
+		Dimension dimPanelList = new Dimension(200, 270);
+		Dimension dimScrollPanel = new Dimension(180, 245);
 
-		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
-		for (int i = 0; i < tabLines.length; i++) {
-			try {
-				tabLines[i][1] = combinable.getLoadsMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabelsTransformed()[i]);
-			} catch (NullPointerException e) {
-				tabLines[i][1] = 0.000;
+		JPanel panel = new JPanel();
+		panel.setBorder(BorderFactory.createTitledBorder("Loads"));
+		panel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+		this.setDimensionComponent(panel, dimPanelList);
+
+		listPanel = new JList(updateLoadsNames());
+		listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		listPanel.setSelectedIndex(0);
+		listPanel.setVisibleRowCount(10);
+		listPanel.setFixedCellHeight(20);
+		listPanel.setAutoscrolls(true);
+		listPanel.addListSelectionListener(new ListSelectionListener() {
+			public void valueChanged(ListSelectionEvent e) {
+
+				if (listPanel.getSelectedValues().length != 0) {
+					btnApply.setEnabled(false);
+					if (listPanel.getSelectedIndex() == 0) {
+						btnAdd.setEnabled(true);
+						btnRemove.setEnabled(false);
+						btnModify.setEnabled(false);
+						updateLoadsPropertiesPanel("");
+					} else {
+						btnAdd.setEnabled(false);
+						btnRemove.setEnabled(true);
+						btnModify.setEnabled(true);
+						loadsIndex = listPanel.getSelectedIndex();
+						updateLoadsPropertiesPanel(loadsList.get(loadsIndex - 1));
+					}
+				} else {
+					btnApply.setEnabled(false);
+					btnAdd.setEnabled(true);
+					btnRemove.setEnabled(false);
+					btnModify.setEnabled(false);
+					updateLoadsPropertiesPanel("");
+				}
 			}
-		}
+		});
 
-		String[] columnName = new String[2];
+		JScrollPane scrollPanel = new JScrollPane(listPanel);
+		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+		listPanel.setForeground(Color.green);
+		listPanel.setBackground(Color.black);
+		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+
+		panel.add(scrollPanel);
+
+		JPanel loadsPanel = new JPanel();
+		loadsPanel.setLayout(new BoxLayout(loadsPanel, BoxLayout.Y_AXIS));
+		this.setDimensionComponent(loadsPanel, dimLoadsPanel);
+		loadsPanel.add(panel);
+
+		return loadsPanel;
+	}
+
+	/**
+	 * @return propertiesPanel
+	 */
+	private JPanel getPropertiesPanel() {
+		Dimension dimPanelC2 = new Dimension(290, 270);
+		Dimension dimScrollPanel = new Dimension(270, 240);
+		Dimension dimTable = new Dimension(260, 220);
+
+		propertiesPanel = new JPanel();
+		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
+		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
+		this.setDimensionComponent(propertiesPanel, dimPanelC2);
+
+		tabLines = new Object[11][2];
+		columnName = new String[2];
 		columnName[0] = "Load Direction";
 		columnName[1] = "Value";
-		
-		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
 
-		tableLoads = new JTable(tblModel);
-		this.configTable(tableLoads, dimTable);
-		
-		for (int i = 0; i < combinable.getAnalysisModelDOFLabelsTransformed().length; i++) {
-			tableLoads.setValueAt(combinable.getAnalysisModelDOFLabelsTransformed()[i], i, 0);
-		}
-		
-		tableLoads.setToolTipText("Change the right column to set the load values of the selected node(s).");
+		TableModel tblModel = new LoadsTableModel(tabLines, columnName);
 
-		JScrollPane scrollPanel = new JScrollPane(tableLoads);
+		tableLoad = new JTable(tblModel);
+		tableLoad.setVisible(true);
+		tableLoad.setRowHeight(20);
+		tableLoad.setAutoCreateColumnsFromModel(true);
+		tableLoad.setShowGrid(true);
+		tableLoad.setColumnSelectionAllowed(true);
+		tableLoad.setRowSelectionAllowed(true);
+		tableLoad.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+
+		this.setDimensionComponent(tableLoad, dimTable);
+
+		JScrollPane scrollPanel = new JScrollPane(tableLoad);
 		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
 		this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
-		panelC2.add(scrollPanel);
-		panelLoads.add(panelC1);
-		panelLoads.add(panelC2);
+		propertiesPanel.add(scrollPanel);
 
-		return panelLoads;
+		ArrayList<String> list = loadsList;
+		if (!list.isEmpty()) {
+			String load = list.get(0);
+			this.updateLoadsPropertiesPanel(load);
+		}
+
+		return propertiesPanel;
 	}
-
-// ****************************************************************************
-
-	/** 
-	 * Returns a panel with a image.
-	 * @param img The ImageIcon
-	 * @return panelImage
-	 */
-	private JPanel getImagePanel(ImageIcon img) {
-		JPanel panelImage = new JPanel();
-		this.setDimensionComponent(panelImage, dimPanelImg);
-		panelImage.setBorder(BorderFactory.createLoweredBevelBorder());
-		panelImage.setLayout(new GridLayout(1, 1, 2, 2));
-		panelImage.add(new JLabel(img));
-
-		return panelImage;
-	}
-
-// ****************************************************************************
 
 	/**
-	 * Returns the panel buttons.
 	 * @return panelButtons
 	 */
-	private JPanel getPanelButtons() {
-		btnOk = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btnOk, dimButtons);
-		btnOk.addActionListener(this);
-		getRootPane().setDefaultButton(btnOk);
-
-		btnCancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.addActionListener(this);
-
+	private JPanel getButtonsPanel() {
 		JPanel panelButtons = new JPanel();
-		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+		panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
+		this.setDimensionComponent(panelButtons, new Dimension(w, 100));
 
-		panelButtons.add(btnOk);
-		panelButtons.add(btnCancel);
+		// ----------------------------------------------------------------------
+		Dimension dimButtons = new Dimension(100, 25);
+
+		btnAdd = new JButton(bundle.getString("btnAdd"));
+		this.setDimensionComponent(btnAdd, dimButtons);
+		btnAdd.addActionListener(this);
+
+		btnRemove = new JButton(bundle.getString("btnRemove"));
+		this.setDimensionComponent(btnRemove, dimButtons);
+		btnRemove.addActionListener(this);
+
+		btnModify = new JButton(bundle.getString("btnModify"));
+		this.setDimensionComponent(btnModify, dimButtons);
+		btnModify.addActionListener(this);
+
+		JPanel panelButtons1 = new JPanel();
+		panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg4")));
+		panelButtons1.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
+		this.setDimensionComponent(panelButtons1, new Dimension(w, 60));
+
+		btnApply = new JButton(bundle.getString("btnApply"));
+		this.setDimensionComponent(btnApply, dimButtons);
+		btnApply.addActionListener(this);
+		getRootPane().setDefaultButton(btnApply);
+
+		panelButtons1.add(btnAdd);
+		panelButtons1.add(btnRemove);
+		panelButtons1.add(btnModify);
+		panelButtons1.add(btnApply);
+
+		btnApply.setEnabled(false);
+		btnAdd.setEnabled(true);
+		btnRemove.setEnabled(false);
+		btnModify.setEnabled(false);
+
+		btnClose = new JButton(bundle.getString("btnClose"));
+		this.setDimensionComponent(btnClose, dimButtons);
+		btnClose.addActionListener(this);
+		getRootPane().setDefaultButton(btnClose);
+				
+		JPanel panelButtons2 = new JPanel();
+		this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
+		panelButtons2.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 5));
+
+		panelButtons2.add(btnClose);
+		panelButtons.add(panelButtons1);
+		panelButtons.add(panelButtons2);
 
 		return panelButtons;
 	}
 
-// ****************************************************************************
+	/** Updates the loads names.
+	 * @return loadsNames
+	 */
+	private String[] updateLoadsNames() {
+		loadsList = combinable.getLoadsOfNode(vertexList.get(0).getId());
+
+		loadsNames = new String[loadsList.size() + 1];
+		loadsNames[0] = "< New Load >";
+		
+		for (int i = 1; i < loadsNames.length; i++) {
+			loadsNames[i] = loadsList.get(i - 1);
+		}
+		
+		return loadsNames;
+	}
+
+	/** 
+	 * @param load The Load
+	 */
+	private void updateLoadsPropertiesPanel(String load) {
+		if (load.equals("")) {
+			tabLines = new Object[11][2];
+			TableModel tblModel = new LoadsTableModel(tabLines, columnName);
+			tableLoad.setModel(tblModel);
+			tableLoad.setForeground(Color.black);
+			tableLoad.setBackground(Color.white);
+		} else {
+			HashMap<String, Double> loadValues = combinable.getLoadsMap().get(vertexList.get(0).getId()).get(load);
+
+			if (loadValues != null) {
+				tabLines = new Object[combinable.getAnalysisModelDOFLabelsTransformed().length][2];
+				for (int i = 0; i < tabLines.length; i++) {
+					tabLines[i][1] = new Double(0.0);
+				}
+				
+				TableModel tblModel = new LoadsTableModel(tabLines, columnName);
+				tableLoad.setModel(tblModel);
+
+				for (int i = 0; i < combinable.getAnalysisModelDOFLabelsTransformed().length; i++) {
+					tableLoad.setValueAt(combinable.getAnalysisModelDOFLabelsTransformed()[i], i, 0);
+					tableLoad.setValueAt(new Double(0.0), i, 1);
+					try {
+						tableLoad.setValueAt(combinable.getLoadsMap().get(vertexList.get(0).getId()).get(load).get(combinable.getAnalysisModelDOFLabelsTransformed()[i]), i, 1);
+					} catch (NullPointerException e) {
+						tableLoad.setValueAt(new Double(0.0), i, 1);
+					}
+				}
+
+				tableLoad.setForeground(Color.green);
+				tableLoad.setBackground(Color.black);
+			}
+			tableLoad.setEnabled(false);
+			tableLoad.repaint();
+		}
+	}
+	
+	/**
+	 * Adds a new load.
+	 */
+	private void addLoad() {
+		loadsIndex = listPanel.getSelectedIndex();
+		
+		LoadNameDialog dlg = new LoadNameDialog(frame, this, this.loadsNames);
+		
+		if (dlg.getOptionButton() == 0) {
+			String newName = dlg.getName();
+			for (int i = 0; i < vertexList.size(); i++) {
+				combinable.addLoadToNode(vertexList.get(i).getId(), newName);
+			}
+				
+			listPanel.setListData(this.updateLoadsNames());
+			listPanel.repaint();
+			listPanel.setSelectedValue(newName, true);
+			loadsIndex = listPanel.getSelectedIndex();
+
+			tableLoad.setEnabled(true);
+			tableLoad.setForeground(Color.black);
+			tableLoad.setBackground(Color.white);
+
+			btnApply.setEnabled(true);
+			btnAdd.setEnabled(false);
+			btnRemove.setEnabled(false);
+			btnModify.setEnabled(false);
+		}
+		
+	}	
+
+	/**
+	 * Removes a load from the list.
+	 */
+	private void removeLoad() {
+		loadsIndex = listPanel.getSelectedIndex();
+		if (listPanel.getSelectedValues().length != 0) {
+			String loadName = loadsList.get(loadsIndex - 1);
+
+			int value;
+			value = JOptionPane.showConfirmDialog(this, "Do you really want to remove the load '" + loadName, "'?", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+			if (value == JOptionPane.YES_OPTION) {
+				for (int i = 0; i < vertexList.size(); i++) {
+					this.combinable.removeLoadOfNode(vertexList.get(i).getId(), loadName);
+				}
+					
+				loadsList.remove(loadsIndex - 1);
+				listPanel.setListData(this.updateLoadsNames());
+				listPanel.repaint();
+				listPanel.setSelectedIndex(0);
+			}
+		} else if (listPanel.getSelectedValues().length == 0) {
+			tabLines = new Object[11][2];
+			TableModel tblModel = new LoadsTableModel(tabLines, columnName);
+			tableLoad.setModel(tblModel);
+			tableLoad.repaint();
+		}
+	}	
+
+	/** 
+	 * Modifies the selected load.
+	 */
+	private void modifyLoad() {
+		if (listPanel.getSelectedValues().length != 0) {
+			loadsIndex = listPanel.getSelectedIndex();
+
+			tableLoad.setEnabled(true);
+			tableLoad.setForeground(Color.black);
+			tableLoad.setBackground(Color.white);
+			
+			btnApply.setEnabled(true);
+			btnAdd.setEnabled(false);
+			btnRemove.setEnabled(false);
+			btnModify.setEnabled(false);
+		}
+	}
 
 	/** 
 	 * Sets the dimensions for the components. 
@@ -265,81 +457,63 @@ public class NodalLoadsDialog extends JDialog implements ActionListener, ChangeL
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
-
-	/** 
-	 * Returns the option_button. 
-	 * @return optionButton
-	 */
-	public int getOptionButton() {
-		return this.optionButton;
-	}
-
-// ****************************************************************************
-
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
-		if (e.getSource() == btnOk) {
+		loadsIndex = listPanel.getSelectedIndex();
+		if (e.getSource() == btnApply) {
+			String loadName = loadsList.get(this.loadsIndex - 1);
+			
 			for (int i = 0; i < vertexList.size(); i++) {
-				String nodeId = this.vertexList.get(i).getId();
-				for (int j = 0; j < this.combinable.getAnalysisModelDOFLabelsTransformed().length; j++) {
-					String direction = this.combinable.getAnalysisModelDOFLabelsTransformed()[j];
-					double valueS = Double.parseDouble(this.tableLoads.getValueAt(j, 1) + "");
-					//this.combinable.setLoadsMap(nodeId, direction, valueS);
+				try {
+					String nodeId = vertexList.get(i).getId();
+					for (int j = 0; j < this.combinable.getAnalysisModelDOFLabelsTransformed().length; j++) {
+						String direction = this.combinable.getAnalysisModelDOFLabelsTransformed()[j];
+						double value = Double.parseDouble(this.tableLoad.getValueAt(j, 1) + "");
+						this.combinable.setLoadsMap(nodeId, loadName, direction, value);
+						
+						tableLoad.setEnabled(false);
+						tableLoad.setForeground(Color.green);
+						tableLoad.setBackground(Color.black);
+
+						btnApply.setEnabled(false);
+						btnAdd.setEnabled(false);
+						btnRemove.setEnabled(true);
+						btnModify.setEnabled(true);
+
+						this.setVisible(true);
+					}
+				} catch (NumberFormatException nfe) {
+					JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Ooops...!", JOptionPane.ERROR_MESSAGE);
+					this.modifyLoad();
 				}
 			}
-			this.dispose();
-		} else if (e.getSource() == btnCancel) {
+		} else if (e.getSource() == btnAdd) {
+			this.addLoad();
+		} else if (e.getSource() == btnRemove) {
+			this.removeLoad();
+		} else if (e.getSource() == btnModify) {
+			this.modifyLoad();
+		} else {
+			this.setVisible(false);
 			this.dispose();
 		}
 	}
-	
-//  ****************************************************************************
-	
+		
 	/**
-	 * A method to configure the tables.
+	 * A class to represent the specific loads table model.
 	 */
-	public void configTable(JTable table, Dimension dimTable) {
-		table.setVisible(true);
-		table.setRowHeight(20);
-		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		table.setAutoCreateColumnsFromModel(true);
-		table.setShowGrid(true);
-		table.setColumnSelectionAllowed(true);
-		table.setRowSelectionAllowed(true);
-		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
-		table.setBackground(Color.black);
-		table.setForeground(Color.green);
-		table.setSelectionBackground(Color.green);
-		table.setSelectionForeground(Color.black);
-		this.setDimensionComponent(table, dimTable);
-	}
-	
-	/** {@inheritDoc} */
-	public void stateChanged(ChangeEvent event) { }	
-
-	/**
-	 * @return the tabbedPane
-	 */
-	public JTabbedPane getTabbedPane() {
-		return tabbedPane;
-	}
-
-// ****************************************************************************
-	
-	private class AttributesTableModel extends AbstractTableModel {
+	private class LoadsTableModel extends AbstractTableModel {
 
 		private static final long	serialVersionUID	= 1L;
 		private String[]			columnNames;
 		private Object[][]			cell;
 
 		/**
-		 * 
 		 * Default constructor.
 		 * @param cell The Object[][]
 		 * @param columnNames The String[]
 		 */
-		public AttributesTableModel(Object[][] cell, String[] columnNames) {
+		public LoadsTableModel(Object[][] cell, String[] columnNames) {
 			this.cell = cell;
 			this.columnNames = columnNames;
 		}
@@ -387,7 +561,17 @@ public class NodalLoadsDialog extends JDialog implements ActionListener, ChangeL
 		 * {@inheritDoc}
 		 */
 		public void setValueAt(Object value, int row, int col) {
-			cell[row][col] = value;
+			if ((col == 1) && (value instanceof String)) {
+				try {
+					cell[row][col] = (Double.parseDouble((String) value));
+				} catch (Exception ex) {
+					Toolkit.getDefaultToolkit().beep();
+					String msg = bundle.getString("dlgMaterial_msg11");
+					JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				}
+			} else {
+				cell[row][col] = value;
+			}
 			fireTableCellUpdated(row, col);
 		}
 

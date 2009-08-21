@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodalLoadsDialog2;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodalLoadsDialog;
 
 /**
  * This command sets the loads to selected nodes.
@@ -68,7 +68,7 @@ public class NodalLoadsCommand implements Command, Cloneable {
 		this.selected = controller.getSelectedVerticesList();
 
 		if (!selected.isEmpty()) {
-			new NodalLoadsDialog2(intFrame, selected);
+			new NodalLoadsDialog(intFrame, selected);
 		} else {
 			String msg = bundle.getString("dlgSelectNode");
 			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);

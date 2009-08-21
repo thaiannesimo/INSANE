@@ -95,7 +95,7 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// TextFields
-		int next = (loadsNames.length + 1);
+		int next = (loadsNames.length);
 		txtfName = new JTextField("New Load (" + next + ")");
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
