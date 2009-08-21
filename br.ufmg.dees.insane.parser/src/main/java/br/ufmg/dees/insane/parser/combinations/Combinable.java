@@ -209,7 +209,10 @@ public abstract class Combinable implements Serializable {
 	public abstract void addDegeneration(String label, String instance, Object values);
 	
 	/**
-	 * 
+	 * Sets the material at a prescribed degeneration.
+	 * @param label the degeneration label 
+	 * @param instance the kind of degeneration
+	 * @param mat the material to set
 	 */
 	public abstract void setMaterialAtDegeneration(String label, String instance, String mat);
 	
@@ -585,8 +588,13 @@ public abstract class Combinable implements Serializable {
 	public abstract ArrayList<String> getUsedMaterialsList();
 
 	
-	
-	public String getMaterialKey(HashMap<String ,Material> map, Material obj){
+	/**
+	 * Returns the label of the given material.
+	 * @param map the materials map
+	 * @param obj the object
+	 * @return the usedMaterialslist
+	 */
+	public String getMaterialKey(HashMap<String , Material> map, Material obj) {
 		ArrayList<String> aux = new ArrayList<String>();
 		aux.addAll(map.keySet());
 		String key = null;

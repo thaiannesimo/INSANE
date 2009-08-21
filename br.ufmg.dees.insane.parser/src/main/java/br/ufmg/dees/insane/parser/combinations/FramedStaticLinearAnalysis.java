@@ -241,11 +241,12 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		}		
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<String> getUsedMaterialsList() {
 		ArrayList<String> usedMat = new ArrayList<String>();
-		for (int i = 0; i < this.getDegenerationsList().size(); i++) {
-			Degeneration deg = this.getDegenerationsMap().get(getDegenerationsList().get(i));
+		for (int i = 0; i < this.getExistingDegenerationsList().size(); i++) {
+			Degeneration deg = this.getDegenerationsMap().get(getExistingDegenerationsList().get(i));
 			
 			if (deg instanceof CrossSection) {
 				for (int j = 0; j < deg.getMaterialPoints().size(); j++) {

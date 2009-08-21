@@ -351,7 +351,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialNames
 	 */
 	private String[] updatesMaterialNames() {
-		materialsList = combinable.getExistingMaterialsList();;
+		materialsList = combinable.getExistingMaterialsList();
 
 		int nMat = materialsList.size();
 		materialNames = new String[nMat];
@@ -439,6 +439,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 */
 	private void removeMaterial() {
 		if (listPanel.getSelectedValues().length != 0) {
+			sectionsList = combinable.getExistingDegenerationsList();
 			String matName = materialsList.get(matIndex);
 
 			int value;
@@ -461,14 +462,15 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 						frame.getStatusBar().addText(msg);
 						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					} else {
-						materialsList.remove(matIndex);
 						combinable.removeMaterial(materialsList.get(matIndex));
+						materialsList = combinable.getExistingMaterialsList();
 						listPanel.setListData(this.updatesMaterialNames());
 						listPanel.repaint();
 						listPanel.setSelectedIndex(0);
 					}
 				} else {
-					materialsList.remove(matIndex);
+					combinable.removeMaterial(materialsList.get(matIndex));
+					materialsList = combinable.getExistingMaterialsList();
 					listPanel.setListData(this.updatesMaterialNames());
 					listPanel.repaint();
 					listPanel.setSelectedIndex(0);
@@ -532,8 +534,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				Double value = ((Double) tableMat.getModel().getValueAt(i, 1));
 				combinable.getExistingMaterialsValues(mat).put(keys.get(i), value);
 			}
-		//	this.updateShearModulus(mat);
-
+		
 			tableMat.setEnabled(false);
 			tableMat.setForeground(new Color(0, 255, 0));
 			tableMat.setBackground(new Color(0, 0, 0));
@@ -555,9 +556,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			this.dispose();
 		}
 	}
-		
-	
-
 			
 	/**
 	 * @author Reginaldo

@@ -46,7 +46,8 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -123,26 +124,21 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 	private void initComponents() {
 
 	DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getModel(); 
-	Degeneration dg = model.getDg();
 	
-	ArrayList<IGeometricPoint> geoPoints = dg.getGeometricPoints();
+	HalfEdgeDataStructure data = model.getDiscreteDataStructure();	
+	
 	ArrayList<IGeometricPoint> newGeoPoints = new ArrayList<IGeometricPoint>();
 	
-		for (int i = 0; i < geoPoints.size(); i++) {
-			IGeometricPoint p = geoPoints.get(i);
-			double x = p.getX();
-			double y = p.getY();
-			double z = p.getZ();
-			double dx = p.getVolume().getDx();
-			double dy = p.getVolume().getDy();
-			double dz = p.getVolume().getDz();
+		for (int i = 0; i < data.getFacesList().size(); i++) {
+			Face face =  data.getFacesList().get(i);
+			IPoint3d p = (IPoint3d) face.getValue("point");
+			double dx = (Double) face.getValue("dx");
+			double dy = (Double) face.getValue("dy");
+			double dz = (Double) face.getValue("dz");
 			
-			IGeometricPoint newGeoP = new IGeometricPoint(new IPoint3d(-z, y, -x), new IVolume(dz, dy, dx)); 
+			IGeometricPoint newGeoP = new IGeometricPoint(new IPoint3d(-p.getZ(), p.getY(), -p.getX()), new IVolume(dz, dy, dx)); 
 			
 			newGeoPoints.add(newGeoP);
-					
-			//System.out.println("p: " + "x: " + x + "z: " + z);
-			//System.out.println("newp: " + "x: " + newGeoP.getX() + "z: " + newGeoP.getZ() + "\n");
 					
 		}
 	
@@ -155,13 +151,13 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 	double fy = domainDiscretizedGeoProp.getFormFactorY();
 	double fx = domainDiscretizedGeoProp.getFormFactorZ();
 	
-	double dA = geoPoints.get(0).getVolume().getDx() * geoPoints.get(0).getVolume().getDy();
+	double dA = (Double) data.getFacesList().get(0).getValue("dx") * (Double) data.getFacesList().get(0).getValue("dy");
 	double auxQy = 0.0;
 	double auxQx = 0.0;
 	
-	for (int i = 0; i < geoPoints.size(); i++) {
-		double x = geoPoints.get(i).getX();
-		double y = geoPoints.get(i).getY();
+	for (int i = 0; i < data.getFacesList().size(); i++) {
+		double x = ((IPoint3d) data.getFacesList().get(i).getValue("point")).getX();
+		double y = ((IPoint3d) data.getFacesList().get(i).getValue("point")).getY();
 		
 		auxQy += dA * x;
 		auxQx += dA * y;	

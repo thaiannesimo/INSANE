@@ -111,6 +111,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
@@ -486,6 +487,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	 * @throws Exception the exception
 	 */
 	private void init() throws Exception {
+		
+		if (this.getCombinable() == null) {
+			
+			this.setCombinable(new FramedStaticLinearAnalysis());
+		}
+		
 		setUpFormat();
 		this.setFonts();
 		this.setTitle("" + InsaneProperties.getVersion());
@@ -522,7 +529,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
-		
+						
 	}
 
 	/** {@inheritDoc} */

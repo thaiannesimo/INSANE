@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 
@@ -44,15 +45,18 @@ public class CrossSectionFile implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private CrossSectionGeometricModel model;
 	private CrossSectionViewState viewState;
+	private Combinable combinable;
 	
 	/**
 	 * The constructor.
 	 * @param model the model
 	 * @param viewState the view state
+	 * @param combinable the Combinable
 	 */
-	public CrossSectionFile(CrossSectionGeometricModel model, CrossSectionViewState viewState) {
+	public CrossSectionFile(CrossSectionGeometricModel model, CrossSectionViewState viewState, Combinable combinable) {
 		this.model = model;
 		this.viewState = viewState;
+		this.combinable = combinable;
 	}
 	/**
 	 * @return the model
@@ -78,7 +82,17 @@ public class CrossSectionFile implements Serializable {
 	public void setViewState(CrossSectionViewState viewState) {
 		this.viewState = viewState;
 	}
+	/**
+	 * @return the combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+	/**
+	 * @param combinable the combinable to set
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
+	}
 	
-	
-
 }

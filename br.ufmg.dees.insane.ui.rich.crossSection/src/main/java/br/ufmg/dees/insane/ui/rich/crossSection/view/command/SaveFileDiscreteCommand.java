@@ -31,12 +31,12 @@ import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 
 import javax.swing.JFileChooser;
-import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewSta
  */
 public class SaveFileDiscreteCommand implements Command {
 
-	private final JInternalFrame parent;
+	private final InternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
 	private boolean validFile;
@@ -61,7 +61,7 @@ public class SaveFileDiscreteCommand implements Command {
 	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public SaveFileDiscreteCommand(JInternalFrame parent) {
+	public SaveFileDiscreteCommand(InternalInterface parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
@@ -135,7 +135,7 @@ public class SaveFileDiscreteCommand implements Command {
 				
 				DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getModel();
 				DiscreteCrossSectionViewState viewState = ((DiscreteCrossSectionViewState) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getViewStateJOGL());
-				DiscreteCrossSectionFile file = new DiscreteCrossSectionFile(model, viewState);
+				DiscreteCrossSectionFile file = new DiscreteCrossSectionFile(model, viewState, parent.getCombinable());
 				
 				stream.writeObject(file);
 				serialStream.flush();

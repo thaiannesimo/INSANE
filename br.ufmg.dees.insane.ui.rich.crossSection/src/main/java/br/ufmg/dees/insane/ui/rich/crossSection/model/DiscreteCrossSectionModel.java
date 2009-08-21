@@ -30,8 +30,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -44,7 +42,7 @@ public class DiscreteCrossSectionModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private String label;
-	private Degeneration dg = new CrossSection();
+	//private Degeneration dg = new CrossSection();
 	private HalfEdgeDataStructure discreteDataStructure = new HalfEdgeDataStructure();
 	private IPoint3d centroid;
 	private HashMap<String, Object> map = new HashMap<String, Object>();
@@ -57,37 +55,38 @@ public class DiscreteCrossSectionModel implements Serializable {
 		
 	}
 			
+//	/**
+//	 * The Constructor method for this class.
+//	 * @param dg the degeneration.
+//	 * @param discreteDataStructure the {@link HalfEdgeDataStructure}.
+//	 */
+//	public DiscreteCrossSectionModel(Degeneration dg, HalfEdgeDataStructure discreteDataStructure) {
+//		this.dg = dg;
+//		this.discreteDataStructure = discreteDataStructure;
+//	}
+	
 	/**
 	 * The Constructor method for this class.
-	 * @param dg the degeneration.
 	 * @param discreteDataStructure the {@link HalfEdgeDataStructure}.
 	 */
-	public DiscreteCrossSectionModel(Degeneration dg, HalfEdgeDataStructure discreteDataStructure) {
-		this.dg = dg;
+	public DiscreteCrossSectionModel(HalfEdgeDataStructure discreteDataStructure) {
 		this.discreteDataStructure = discreteDataStructure;
 	}
 	
-		
-	/**
-	 * @param dg the degeneration
-	 */
-	public DiscreteCrossSectionModel(Degeneration dg) {
-		this.dg = dg;
-	}
-
-	/**
-	 * @return the dg
-	 */
-	public Degeneration getDg() {
-		return dg;
-	}
-
-	/**
-	 * @param dg the dg to set
-	 */
-	public void setDg(Degeneration dg) {
-		this.dg = dg;
-	}
+//
+//	/**
+//	 * @return the dg
+//	 */
+//	public Degeneration getDg() {
+//		return dg;
+//	}
+//
+//	/**
+//	 * @param dg the dg to set
+//	 */
+//	public void setDg(Degeneration dg) {
+//		this.dg = dg;
+//	}
 
 	/**
 	 * @return the discreteDataStructure

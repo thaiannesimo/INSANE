@@ -363,7 +363,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 										
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
-				dCS.getDg().setMaterialPoints(materialPointList);
+				//dCS.getDg().setMaterialPoints(materialPointList);
 				dCS.setDiscreteDataStructure(dataStructure);
 				dCS.getMap().put("Points", pointList);
 				//Setting the material list...

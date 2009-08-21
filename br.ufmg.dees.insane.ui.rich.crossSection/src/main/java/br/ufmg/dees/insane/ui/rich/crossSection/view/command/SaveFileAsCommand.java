@@ -138,7 +138,7 @@ public class SaveFileAsCommand implements Command {
 				
 				CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection();
 				CrossSectionViewState viewState = ((CrossSectionViewState) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getViewStateJOGL());
-				CrossSectionFile file = new CrossSectionFile(model, viewState);
+				CrossSectionFile file = new CrossSectionFile(model, viewState, parent.getCombinable());
 				
 				stream.writeObject(file);
 				serialStream.flush();

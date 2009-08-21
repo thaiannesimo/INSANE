@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.MaterialPointVisualizable;
-import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import com.sun.opengl.util.GLUT;
@@ -74,12 +73,11 @@ public class MaterialPointComposer implements Composable {
 	public void compose() {
 
 		pointDrawList = new ArrayList<PointDraw>();
-		
-		ArrayList<IGeometricPoint> geoPList = model.getDg().getGeometricPoints();
-		int size = geoPList.size();
+			
+		int size = model.getDiscreteDataStructure().getFacesList().size();
 		
 		for (int i = 0; i < size; i++) {
-			IPoint3d p = geoPList.get(i).getPoint();
+			IPoint3d p =  (IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point");
 			PointDraw pD = new PointDraw(p);
 			pD.setRepresents(p);
 			pointDrawList.add(pD);
@@ -119,8 +117,8 @@ public class MaterialPointComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-		double dx = model.getDg().getMaterialPoint(0).getVolume().getDx();
-		double dy = model.getDg().getMaterialPoint(0).getVolume().getDy();	
+		double dx = (Double) model.getDiscreteDataStructure().getFacesList().get(0).getValue("dx");
+		double dy = (Double) model.getDiscreteDataStructure().getFacesList().get(0).getValue("dy");
 		
 		for (int i = 0; i < pointDrawList.size(); i++) {
 				PointDraw pD = pointDrawList.get(i);
@@ -129,18 +127,21 @@ public class MaterialPointComposer implements Composable {
 				pD.draw(gl);		
 								
 				if (materialPointVisualizable.isLabelOn()) {
-					gl.glRasterPos3f((float) (model.getDg().getMaterialPoint(i).getPoint().getX() - dx / 3), (float) (model.getDg().getMaterialPoint(i).getPoint().getY() - dy / 3), (float) ((IPoint3d) pD.getRepresents()).getZ());
+					double x = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getX();
+					double y = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getY();
+					double z = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")).getZ();
+					gl.glRasterPos3d(x - dx / 3, y - dy / 3, z);
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (i + 1));
 				}
 		
 		}
 				
 		if (materialPointVisualizable.isCoordsOn()) {
-				for (int j = 0; j < model.getDg().getMaterialPoints().size(); j++) {
+				for (int j = 0; j < pointDrawList.size(); j++) {
 				
-					float x = (float) (model.getDg().getMaterialPoint(j).getPoint().getX());
-					float y = (float) (model.getDg().getMaterialPoint(j).getPoint().getY());
-					float z = (float) (model.getDg().getMaterialPoint(j).getPoint().getZ());
+					double x = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getX();
+					double y = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getY();
+					double z = ((IPoint3d) model.getDiscreteDataStructure().getFacesList().get(j).getValue("point")).getZ();
 										
 					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 					numberFormat.setMaximumFractionDigits(3);

@@ -139,13 +139,16 @@ public class DiscretizationComposer implements Composable {
 				}		
 			}	
 			
-				double dx = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDx();
-				double dy = discreteCrossSection.getDg().getMaterialPoint(l).getVolume().getDy();
-				
+				double dx = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("dx");
+				double dy = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("dy");
+				 
 				IPoint3d p = da.getWorldPoint();
 				if (fD.contains(p)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
-					gl.glRasterPos3d((discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getX() - dx / 3) , (discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getY() - dy / 3), discreteCrossSection.getDg().getMaterialPoint(l).getPoint().getZ());
+					double x = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point")).getX();
+					double y = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point")).getY();
+					double z = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point")).getZ();
+					gl.glRasterPos3d(x - dx / 3, y - dy / 3, z);
 					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));	
 				}
 			

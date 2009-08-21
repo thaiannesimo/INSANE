@@ -28,12 +28,13 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 
 
 
 /**
- * This class is used to store a model an the viewstate necessary for its visualization.
+ * This class is used to store a model, its combinable, an the viewstate necessary for its visualization.
  * @author Debora Cordeiro
  */
 public class DiscreteCrossSectionFile implements Serializable {
@@ -44,15 +45,18 @@ public class DiscreteCrossSectionFile implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private DiscreteCrossSectionModel model;
 	private DiscreteCrossSectionViewState viewState;
+	private Combinable combinable;
 	
 	/**
 	 * The constructor.
 	 * @param model the model
 	 * @param viewState the view state
+	 * @param combinable the combinable
 	 */
-	public DiscreteCrossSectionFile(DiscreteCrossSectionModel model, DiscreteCrossSectionViewState viewState) {
+	public DiscreteCrossSectionFile(DiscreteCrossSectionModel model, DiscreteCrossSectionViewState viewState, Combinable combinable) {
 		this.model = model;
 		this.viewState = viewState;
+		this.combinable = combinable;
 	}
 	/**
 	 * @return the model
@@ -78,6 +82,20 @@ public class DiscreteCrossSectionFile implements Serializable {
 	public void setViewState(DiscreteCrossSectionViewState viewState) {
 		this.viewState = viewState;
 	}
+	/**
+	 * @return the combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+	/**
+	 * @param combinable the combinable to set
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
+	}
+	
+	
 	
 	
 

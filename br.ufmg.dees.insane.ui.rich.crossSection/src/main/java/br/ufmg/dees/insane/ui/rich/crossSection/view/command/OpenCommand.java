@@ -117,6 +117,7 @@ public class OpenCommand implements Command {
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
+				intFrame.setCombinable(((CrossSectionFile) objAux).getCombinable());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
@@ -134,6 +135,7 @@ public class OpenCommand implements Command {
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
+				intFrame.setCombinable(((CrossSectionFile) objAux).getCombinable());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
@@ -153,14 +155,12 @@ public class OpenCommand implements Command {
 				
 				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
 				intFrame.setModel(model);
-				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).setModel(model);
-				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
+				intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
-			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
-				
+						
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
@@ -172,14 +172,13 @@ public class OpenCommand implements Command {
 				
 				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
 				intFrame.setModel(model);
-				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).setModel(model);
-				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
+				intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
 				
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
-			 //	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+			 
 			}
 
 		}

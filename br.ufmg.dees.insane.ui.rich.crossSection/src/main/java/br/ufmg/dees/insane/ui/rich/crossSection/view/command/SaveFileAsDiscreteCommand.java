@@ -139,7 +139,7 @@ public class SaveFileAsDiscreteCommand implements Command {
 				
 				DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getModel();
 				DiscreteCrossSectionViewState viewState = ((DiscreteCrossSectionViewState) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getViewStateJOGL());
-				DiscreteCrossSectionFile file = new DiscreteCrossSectionFile(model, viewState);
+				DiscreteCrossSectionFile file = new DiscreteCrossSectionFile(model, viewState, parent.getCombinable());
 				
 				stream.writeObject(file);
 				serialStream.flush();

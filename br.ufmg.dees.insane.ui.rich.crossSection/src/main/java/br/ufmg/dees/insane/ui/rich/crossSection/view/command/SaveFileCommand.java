@@ -31,12 +31,12 @@ import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 
 import javax.swing.JFileChooser;
-import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
  */
 public class SaveFileCommand implements Command {
 
-	private final JInternalFrame parent;
+	private final InternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
 	private boolean validFile;
@@ -60,7 +60,7 @@ public class SaveFileCommand implements Command {
 	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public SaveFileCommand(JInternalFrame parent) {
+	public SaveFileCommand(InternalInterface parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
@@ -134,7 +134,7 @@ public class SaveFileCommand implements Command {
 				
 				CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection();
 				CrossSectionViewState viewState = ((CrossSectionViewState) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getViewStateJOGL());
-				CrossSectionFile file = new CrossSectionFile(model, viewState);
+				CrossSectionFile file = new CrossSectionFile(model, viewState, parent.getCombinable());
 				
 				stream.writeObject(file);
 				serialStream.flush();

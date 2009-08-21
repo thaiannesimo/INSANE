@@ -399,8 +399,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * Updates the names CrossSections. 
 	 * @param css the degeneration name
 	 */
-	private void updateCSSPropertiesPanel(String mat) {
-		HashMap<String, Object> matValues = combinable.getExistingDegenerationsValues(mat);
+	private void updateCSSPropertiesPanel(String css) {
+		HashMap<String, Object> matValues = combinable.getExistingDegenerationsValues(css);
 			
 		if (matValues != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -433,10 +433,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			column1.setPreferredWidth(85);
 			
 			tableMat.repaint();
-		} else {
-			
-			
-		}
+		} 
 	}
 	
 	/**
@@ -610,7 +607,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			this.removeDegeneration();
 		} else if (e.getSource() == btnModify) {
 			this.modifyMaterial();
-		} else if (e.getSource() == btnAddMat){
+		} else if (e.getSource() == btnAddMat) {
 			CreateMaterialCommand mat = new CreateMaterialCommand(intFrame);
 			mat.execute();
 		
