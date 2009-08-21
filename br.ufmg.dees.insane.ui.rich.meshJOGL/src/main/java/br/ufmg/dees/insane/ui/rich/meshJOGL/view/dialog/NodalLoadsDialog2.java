@@ -38,9 +38,7 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -57,7 +55,6 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.AbstractTableModel;
-import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -107,6 +104,7 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
 		this.vertexList = vertexList;
+		this.loadsList = combinable.getLoadsOfNode(vertexList.get(0).getId());
 		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
@@ -157,8 +155,6 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 		Dimension dimPanelList = new Dimension(200, 270);
 		Dimension dimScrollPanel = new Dimension(180, 245);
 
-		// ---------------------------------------------------------------------
-
 		JPanel panel = new JPanel();
 		panel.setBorder(BorderFactory.createTitledBorder("Loads"));
 		panel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
@@ -179,17 +175,14 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 						btnAdd.setEnabled(true);
 						btnRemove.setEnabled(false);
 						btnModify.setEnabled(false);
+						updateLoadsPropertiesPanel("");
 					} else {
 						btnAdd.setEnabled(false);
 						btnRemove.setEnabled(true);
 						btnModify.setEnabled(true);
+						loadsIndex = listPanel.getSelectedIndex();
+						updateLoadsPropertiesPanel(loadsList.get(loadsIndex - 1));
 					}
-
-					loadsIndex = listPanel.getSelectedIndex();
-
-					ArrayList<String> list = loadsList;
-					String loads = list.get(loadsIndex - 1);
-					updateLoadsPropertiesPanel(loads);
 				}
 			}
 		});
@@ -201,8 +194,6 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 		this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
 		panel.add(scrollPanel);
-
-		// ----------------------------------------------------------------------
 
 		JPanel loadsPanel = new JPanel();
 		loadsPanel.setLayout(new BoxLayout(loadsPanel, BoxLayout.Y_AXIS));
@@ -218,7 +209,7 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 	private JPanel getPropertiesPanel() {
 		Dimension dimPanelC2 = new Dimension(290, 270);
 		Dimension dimScrollPanel = new Dimension(270, 240);
-		Dimension dimTable = new Dimension(260, 300);
+		Dimension dimTable = new Dimension(260, 220);
 
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
@@ -334,47 +325,38 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 	}
 
 	/** 
-	 * @param loads The Load
+	 * @param load The Load
 	 */
-	private void updateLoadsPropertiesPanel(String loads) {
-		HashMap<String, Double> loadValues = combinable.getLoadsMap().get(vertexList.get(0).getId()).get(loadsList.get(loadsIndex - 1));
-		 
-		if (loadValues != null) {
-			ArrayList<String> keys = new ArrayList<String>();
-
-			Iterator<String> itr = loadValues.keySet().iterator();
-			while (itr.hasNext()) {
-				String st = itr.next();
-				keys.add(st);
-			}
-			Collections.sort(keys);
-
-			tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
-			
-			String[] columnName = new String[2];
-			columnName[0] = "Load Direction";
-			columnName[1] = "Value";
-
+	private void updateLoadsPropertiesPanel(String load) {
+		if (load.equals("")) {
+			tabLines = new Object[11][2];
 			TableModel tblModel = new LoadsTableModel(tabLines, columnName);
 			tableLoad.setModel(tblModel);
+			tableLoad.setForeground(Color.black);
+			tableLoad.setBackground(Color.white);
+		} else {
+			HashMap<String, Double> loadValues = combinable.getLoadsMap().get(vertexList.get(0).getId()).get(load);
 
-			for (int i = 0; i < combinable.getAnalysisModelDOFLabelsTransformed().length; i++) {
-				tableLoad.setValueAt(combinable.getAnalysisModelDOFLabelsTransformed()[i], i, 0);
-				try {
-					tableLoad.setValueAt(combinable.getLoadsMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabelsTransformed()[i]), i, 1);
-				} catch (NullPointerException e) {
-					tableLoad.setValueAt(0.000, i, 1);
+			if (loadValues != null) {
+				tabLines = new Object[combinable.getAnalysisModelDOFLabelsTransformed().length][2];
+				
+				TableModel tblModel = new LoadsTableModel(tabLines, columnName);
+				tableLoad.setModel(tblModel);
+
+				for (int i = 0; i < combinable.getAnalysisModelDOFLabelsTransformed().length; i++) {
+					tableLoad.setValueAt(combinable.getAnalysisModelDOFLabelsTransformed()[i], i, 0);
+					tableLoad.setValueAt(0.0, i, 1);
+					try {
+						tableLoad.setValueAt(combinable.getLoadsMap().get(vertexList.get(0).getId()).get(load).get(combinable.getAnalysisModelDOFLabelsTransformed()[i]), i, 1);
+					} catch (NullPointerException e) { }
 				}
+
+				tableLoad.setForeground(Color.green);
+				tableLoad.setBackground(Color.black);
 			}
-
 			tableLoad.setEnabled(false);
-			tableLoad.setForeground(Color.green);
-			tableLoad.setBackground(Color.black);
-			TableColumn column0 = tableLoad.getColumnModel().getColumn(0);
-			TableColumn column1 = tableLoad.getColumnModel().getColumn(1);
-
-			column0.setPreferredWidth(85);
-			column1.setPreferredWidth(85);
+			tableLoad.getColumnModel().getColumn(0).setPreferredWidth(85);
+			tableLoad.getColumnModel().getColumn(1).setPreferredWidth(85);
 			tableLoad.repaint();
 		}
 	}
@@ -383,7 +365,7 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 	 * Adds a new load.
 	 */
 	private void addLoad() {
-		loadsIndex = listPanel.getSelectedIndex() + 1;
+		loadsIndex = listPanel.getSelectedIndex();
 		
 		LoadNameDialog dlg = new LoadNameDialog(frame, this, this.loadsNames);
 		
@@ -414,19 +396,19 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 	 * Removes a load from the list.
 	 */
 	private void removeLoad() {
-		loadsIndex = listPanel.getSelectedIndex() + 1;
+		loadsIndex = listPanel.getSelectedIndex();
 		if (listPanel.getSelectedValues().length != 0) {
-			String loadName = loadsList.get(loadsIndex);
+			String loadName = loadsList.get(loadsIndex - 1);
 
 			int value;
-			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgMaterial_msg7") + loadName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+			value = JOptionPane.showConfirmDialog(this, "Do you really want to remove the load '" + loadName, "'?", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
 			if (value == JOptionPane.YES_OPTION) {
 				for (int i = 0; i < vertexList.size(); i++) {
 					this.combinable.removeLoadOfNode(vertexList.get(i).getId(), loadName);
 				}
 					
-				loadsList.remove(loadsIndex);
+				loadsList.remove(loadsIndex - 1);
 				listPanel.setListData(this.updatesLoadsNames());
 				listPanel.repaint();
 				listPanel.setSelectedIndex(0);
@@ -444,11 +426,11 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 	 */
 	private void modifyLoad() {
 		if (listPanel.getSelectedValues().length != 0) {
-			loadsIndex = listPanel.getSelectedIndex() + 1;
+			loadsIndex = listPanel.getSelectedIndex();
 
 			tableLoad.setEnabled(true);
-			tableLoad.setForeground(Color.green);
-			tableLoad.setBackground(Color.black);
+			tableLoad.setForeground(Color.black);
+			tableLoad.setBackground(Color.white);
 			
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
@@ -473,13 +455,15 @@ public class NodalLoadsDialog2 extends JDialog implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		loadsIndex = listPanel.getSelectedIndex();
 		if (e.getSource() == btnApply) {
-			String loadName = loadsList.get(this.loadsIndex);
+			String loadName = loadsList.get(this.loadsIndex - 1);
 			
 			for (int i = 0; i < vertexList.size(); i++) {
 				String nodeId = vertexList.get(i).getId();
-				String direction = this.combinable.getAnalysisModelDOFLabelsTransformed()[i];
-				double value = Double.parseDouble(this.tableLoad.getValueAt(i, 1) + "");
-				this.combinable.setLoadsMap(nodeId, loadName, direction, value);
+				for (int j = 0; j < this.combinable.getAnalysisModelDOFLabelsTransformed().length; j++) {
+					String direction = this.combinable.getAnalysisModelDOFLabelsTransformed()[j];
+					double value = Double.parseDouble(this.tableLoad.getValueAt(j, 1) + "");
+					this.combinable.setLoadsMap(nodeId, loadName, direction, value);
+				}
 			}
 
 			tableLoad.setEnabled(false);
