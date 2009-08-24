@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class to represents a general combination between the classes of the fem
  * model, analysis model, materials and constitutive models.
- * @author Samuel Penna & Roque Pitangueira & Debora Cordeiro.
+ * @author Samuel Penna & Roque Pitangueira & Debora Cordeiro & Carlos Belem
  * @since 14/07/2009
  */
 public abstract class Combinable implements Serializable {
@@ -52,15 +52,23 @@ public abstract class Combinable implements Serializable {
 	private Element element;
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
-
+	
+	// nodes
 	private HashMap<String, HashMap<String, Boolean>> 	restraintsMap		= new HashMap<String, HashMap<String, Boolean>>();
 	private HashMap<String, HashMap<String, Double>> 	springsMap			= new HashMap<String, HashMap<String, Double>>();
 	private HashMap<String, HashMap<String, Double>> 	preDisplacementsMap = new HashMap<String, HashMap<String, Double>>();
 	private HashMap<String, HashMap<String, Double>> 	massMap				= new HashMap<String, HashMap<String, Double>>();
 	private HashMap<String, HashMap<String, Double>> 	constraintsMap		= new HashMap<String, HashMap<String, Double>>();
 	private HashMap<String, HashMap<String, Double>> 	anglesMap			= new HashMap<String, HashMap<String, Double>>();
-	
 	private HashMap<String, HashMap<String, HashMap<String, Double>>> loadsMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
+	
+	// elements
+	private HashMap<String, String> elementCrossSectionMap = new HashMap<String, String>();
+	private HashMap<String, String> elementMaterialMap = new HashMap<String, String>();
+	private HashMap<String, HashMap<String, Boolean>> releasesMap = new HashMap<String, HashMap<String, Boolean>>();
+	private HashMap<String, HashMap<String, Double>> preStrainsMap = new HashMap<String, HashMap<String, Double>>();
+	private HashMap<String, HashMap<String, HashMap<String, Double>>> tempChangeMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
+	private HashMap<String, HashMap<String, HashMap<String, Double>>> initialEquivalentNodalForcesMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
 	
 	/**
 	 * @return the label of this class.
@@ -551,6 +559,214 @@ public abstract class Combinable implements Serializable {
 	 */
 	public void removeLoadOfNode(String nodeId, String loadName) {
 		this.getLoadsMap().get(nodeId).remove(loadName);
+	}
+	
+	/**
+	 * @return the elementCrossSectionMap
+	 */
+	public HashMap<String, String> getElementCrossSectionMap() {
+		return elementCrossSectionMap;
+	}
+
+	/**
+	 * @param elementID the ID of the element to set
+	 * @param crossSectionName the name of the cross section to set
+	 */
+	public void setElementCrossSectionMap(String elementID, String crossSectionName) {
+		this.elementCrossSectionMap.put(elementID, crossSectionName);
+	}
+
+	/**
+	 * @return the elementMaterialMap
+	 */
+	public HashMap<String, String> getElementMaterialMap() {
+		return elementMaterialMap;
+	}
+
+	/**
+	 * @param elementID the ID of the element to set
+	 * @param materialName the name of the material to set
+	 */
+	public void setElementMaterialMap(String elementID, String materialName) {
+		this.elementMaterialMap.put(elementID, materialName);
+	}
+	
+	/**
+	 * Return the releasesMap.
+	 * @return the releasesMap
+	 */
+	public HashMap<String, HashMap<String, Boolean>> getReleasesMap() {
+		return releasesMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param direction the direction of the release
+	 * @param released the value of release (true or false)
+	 */
+	public void setReleasesMap(String nodeId, String direction, Boolean released) {
+		try {
+			restraintsMap.get(nodeId).put(direction, released);
+		} catch (NullPointerException e) {
+			restraintsMap.put(nodeId, new HashMap<String, Boolean>());
+			restraintsMap.get(nodeId).put(direction, released);
+		}
+	}
+	
+	/**
+	 * Return the preStrainsMap.
+	 * @return the preStrainsMap
+	 */
+	public HashMap<String, HashMap<String, Double>> getPreStrainsMap() {
+		return preStrainsMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param direction the specific pre-strain direction
+	 * @param value the value of the pre-strain
+	 */
+	public void setPreStrainsMap(String nodeId, String direction, Double value) {
+		try {
+			preStrainsMap.get(nodeId).put(direction, value);
+		} catch (NullPointerException e) {
+			preStrainsMap.put(nodeId, new HashMap<String, Double>());
+			preStrainsMap.get(nodeId).put(direction, value);
+		}
+	}
+
+	/**
+	 * Return the tempChangeMap.
+	 * @return the tempChangeMap
+	 */
+	public HashMap<String, HashMap<String, HashMap<String, Double>>> getTempChangeMap() {
+		return tempChangeMap;
+	}
+
+	/**
+	 * @param elementId the element's ID
+	 * @param tempChangeName the name of the load
+	 * @param position the specific temperature change position
+	 * @param value the temperature value
+	 */
+	public void setTempChangeMap(String elementId, String tempChangeName, String position, Double value) {
+		try {
+			tempChangeMap.get(elementId);
+			try {
+				tempChangeMap.get(elementId).get(tempChangeName).put(position, value);
+			} catch (NullPointerException e) {
+				tempChangeMap.get(elementId).put(tempChangeName, new HashMap<String, Double>());
+				tempChangeMap.get(elementId).get(tempChangeName).put(position, value);
+			}
+		} catch (NullPointerException e) {
+			tempChangeMap.put(elementId, new HashMap<String, HashMap<String, Double>>());
+			tempChangeMap.get(elementId).put(tempChangeName, new HashMap<String, Double>());
+			tempChangeMap.get(elementId).get(tempChangeName).put(position, value);
+		}
+	}
+	
+	/**
+	 * A method to get the existing temperature changes of an element.
+	 * @param elementId the element's ID
+	 * @return an array of the element's temperature changes
+	 */
+	public ArrayList<String> getTempChangesOfElement(String elementId) {
+		ArrayList<String> s = new ArrayList<String>();
+		
+		try {
+			Iterator<String> itr = tempChangeMap.get(elementId).keySet().iterator();
+			while (itr.hasNext()) {
+				s.add(itr.next());
+			}
+			Collections.sort(s);
+		} catch (NullPointerException e) { }
+		
+		return s;
+	}
+	
+	/**
+	 * A method to add a new temperature change to the element.
+	 * @param elementId the element's ID
+	 * @param tempChangeName the name of the new temperature change
+	 */
+	public void addTempChangeToElement(String elementId, String tempChangeName) {
+		this.setTempChangeMap(elementId, tempChangeName, null, null);
+	}
+	
+	/**
+	 * A method to remove a temperature change of the element.
+	 * @param elementId the element's ID
+	 * @param tempChangeName the name of the temperature change to remove
+	 */
+	public void removeTempChangeOfElement(String elementId, String tempChangeName) {
+		this.getTempChangeMap().get(elementId).remove(tempChangeName);
+	}
+
+	/**
+	 * Return the initialEquivalentNodalForcesMap.
+	 * @return the initialEquivalentNodalForcesMap
+	 */
+	public HashMap<String, HashMap<String, HashMap<String, Double>>> getInitialEquivalentNodalForcesMap() {
+		return initialEquivalentNodalForcesMap;
+	}
+
+	/**
+	 * @param nodeId the node's ID
+	 * @param initialEquivalentNodalForcesName the name of the initial equivalent nodal forces
+	 * @param direction the specific direction of the force
+	 * @param value the force value
+	 */
+	public void setInitialEquivalentNodalForcesMap(String nodeId, String initialEquivalentNodalForcesName, String direction, Double value) {
+		try {
+			initialEquivalentNodalForcesMap.get(nodeId);
+			try {
+				initialEquivalentNodalForcesMap.get(nodeId).get(initialEquivalentNodalForcesName).put(direction, value);
+			} catch (NullPointerException e) {
+				initialEquivalentNodalForcesMap.get(nodeId).put(initialEquivalentNodalForcesName, new HashMap<String, Double>());
+				initialEquivalentNodalForcesMap.get(nodeId).get(initialEquivalentNodalForcesName).put(direction, value);
+			}
+		} catch (NullPointerException e) {
+			initialEquivalentNodalForcesMap.put(nodeId, new HashMap<String, HashMap<String, Double>>());
+			initialEquivalentNodalForcesMap.get(nodeId).put(initialEquivalentNodalForcesName, new HashMap<String, Double>());
+			initialEquivalentNodalForcesMap.get(nodeId).get(initialEquivalentNodalForcesName).put(direction, value);
+		}
+	}
+	
+	/**
+	 * A method to get the existing initial equivalent nodal forces of an element.
+	 * @param nodeId the node's ID
+	 * @return an array of the node's initial equivalent nodal forces
+	 */
+	public ArrayList<String> getInitialEquivalentNodalForcesOfNode(String nodeId) {
+		ArrayList<String> s = new ArrayList<String>();
+		
+		try {
+			Iterator<String> itr = initialEquivalentNodalForcesMap.get(nodeId).keySet().iterator();
+			while (itr.hasNext()) {
+				s.add(itr.next());
+			}
+			Collections.sort(s);
+		} catch (NullPointerException e) { }
+		
+		return s;
+	}
+	
+	/**
+	 * A method to add a new initial equivalent nodal force to the node.
+	 * @param nodeId the node's ID
+	 * @param initialEquivalentNodalForcesName the name of the new initial equivalent nodal force
+	 */
+	public void addInitialEquivalentNodalForcesToNode(String nodeId, String initialEquivalentNodalForcesName) {
+		this.setInitialEquivalentNodalForcesMap(nodeId, initialEquivalentNodalForcesName, null, null);
+	}
+	
+	/**
+	 * A method to remove a initial equivalent nodal force of the node.
+	 * @param nodeId the node's ID
+	 * @param initialEquivalentNodalForcesName the name of the initial equivalent nodal force to remove
+	 */
+	public void removeInitialEquivalentNodalForcesOfElement(String nodeId, String initialEquivalentNodalForcesName) {
+		this.getInitialEquivalentNodalForcesMap().get(nodeId).remove(initialEquivalentNodalForcesName);
 	}
 	
 	/**

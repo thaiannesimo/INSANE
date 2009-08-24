@@ -102,7 +102,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceMesh
+	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
 	public NodeAttributesDialog(InternalInterfaceAttributes parent, ArrayList<Vertex> vertexList) {
@@ -402,7 +402,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 // ****************************************************************************
 
 	/** 
-	 * Return the tab Massa. 
+	 * Return the tab Mass. 
 	 * @return panelMass
 	 */
 	private JPanel getTabMass() {

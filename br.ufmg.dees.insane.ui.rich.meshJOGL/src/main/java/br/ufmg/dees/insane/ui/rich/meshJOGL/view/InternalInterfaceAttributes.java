@@ -100,6 +100,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ConfigureMeshElementsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenAttributesCommand;
@@ -179,8 +180,12 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	// Element Attribute Commands
 	private Command				cmdElPointLoads;		//= new FramedPointLoadsCommand(this);
 	private Command				cmdFrameElLineLoads;	//= new FramedLineLoadsCommand(this);
-	private Command				cmdElAttributes;		//= new ElementAttributesCommand(this);
-
+	private Command				cmdElAttributes			= new ElementAttributesCommand(this, 0);
+	private Command				cmdTempChanges			= new ElementAttributesCommand(this, 1);
+	private Command				cmdIniEqNodalForces		= new ElementAttributesCommand(this, 2);
+	private Command				cmdEndReleases			= new ElementAttributesCommand(this, 3);
+	private Command				cmdPreStrains			= new ElementAttributesCommand(this, 4);
+	
 	// Inquiry Commands
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
 	private Command				cmdInquiry				= new ObjectsInfoCommand(this);
@@ -202,11 +207,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdCheckData;			//= new CheckDataCommand(this);
 	private Command				cmdBuildFemModel;		//= new MakeFemModelCommand(this);
 	private Command             cmdExportFemModel;      //= new ExportXMLCommand(this);
-	
-	private Command				cmdTempChanges;			//= new FramedElemAttrCommand(this, 0);
-	private Command				cmdIniEqNodalForces;	//= new FramedElemAttrCommand(this, 1);
-	private Command				cmdEndReleases;			//= new FramedElemAttrCommand(this, 2);
-	private Command				cmdPreStrains;			//= new FramedElemAttrCommand(this, 3);
 	
 	private Command             showNodalLoadsCmd;      //= new ShowNodalLoadsCommand(this);
 	private Command             showElementLoadsCmd;    //= new ShowElementLoadsCommand(this);
@@ -1372,7 +1372,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemElemAttr.setCommand(cmdElAttributes);
 		itemElemAttr.addActionListener(this);
 		itemElemAttr.setMnemonic(KeyEvent.VK_A);
-		itemElemAttr.setEnabled(false);
 		
 		menuElement.add(itemElemPtLoads);
 		itemElemPtLoads.setCommand(cmdElPointLoads);
@@ -1543,7 +1542,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnElmAttributes.removeListeners();
 		btnElmAttributes.setCommand(cmdElAttributes);
 		btnElmAttributes.addActionListener(this);
-		btnElmAttributes.setEnabled(false);
 		
 		elmToolBar.add(btnTempChanges);
 		setDimensionButtons(btnTempChanges);
