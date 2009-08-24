@@ -33,6 +33,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.NumberFormat;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -120,18 +121,16 @@ public class CrossSectionPropertiesDialog extends JDialog {
 	private void initComponents() {
 
 		CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();
-		prescribedDegeneration = model.calculateProperties();
-		model.setDegeneration(prescribedDegeneration);
-		((DrawingAreaJOGL) ((CrossSectionView) intFrame.getView()).getDrawingAreaJOGL()).recompose();
-
-		double a = prescribedDegeneration.getArea();
-		Object ix = model.getMap().get("Ix");
-		Object iy = model.getMap().get("Iy");
-		Object iz = model.getMap().get("Iz");
-		double iCy = prescribedDegeneration.getIy();
-		double iCx = prescribedDegeneration.getIx();
-		double fy = prescribedDegeneration.getFormFactorY();
-		double fx = prescribedDegeneration.getFormFactorZ();
+		HashMap<String, Double> map = model.calculateProperties();
+	
+		double a = map.get("AREA");
+		Object ix = map.get("Ix");
+		Object iy = map.get("Iy");
+		Object iz = map.get("Iz");
+		double iCy = map.get("Icy");
+		double iCx = map.get("Icx");
+		double fy = map.get("FormFactorY");
+		double fx = 0.0;
 
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);

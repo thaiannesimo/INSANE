@@ -26,12 +26,10 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.io.Serializable;
-import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -52,7 +50,7 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 	 * The Constructor method for this class.
 	 */
 	public RectangularCrossSectionGeometricModel() {
-		this.setDegeneration(new PrescribedDegeneration());
+	
 	}
 	
 	/**
@@ -61,11 +59,11 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 	 * @param h the height
 	 */
 	public RectangularCrossSectionGeometricModel(double b, double h) {
-		this.setDegeneration(new PrescribedDegeneration());
+		
 		this.b = b;
 		this.h = h;
 		super.setDataStructure(new HalfEdgeDataStructure());
-		super.setMaterialsList(new ArrayList<Material>());
+		
 		computePoints();
 	}
 	
@@ -94,23 +92,27 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 	 * This method calculates the cross section properties.
 	 * @return ((PrescribedDegeneration) this.getDegeneration())
 	 */
-	public PrescribedDegeneration calculateProperties() {
-		
-		((PrescribedDegeneration) this.getDegeneration()).setArea(b * h);
-		
+	public HashMap<String, Double> calculateProperties() {
+			
 		double icx = (1.0 / 12.0) * b * Math.pow(h, 3);
 		double icy = (1.0 / 12.0) * Math.pow(b, 3) * h;
+				
+		HashMap<String, Double> map = new HashMap<String, Double>();
 		
-		((PrescribedDegeneration) this.getDegeneration()).setIx(icx);
-		((PrescribedDegeneration) this.getDegeneration()).setIy(icy);
-		((PrescribedDegeneration) this.getDegeneration()).setIz(icx + icy);
-		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(6.0 / 5.0);
+		map.put("AREA", Math.abs(b * h));
+		map.put("Icx", Math.abs(icx));
+		map.put("Icy", Math.abs(icy));
+		map.put("Icz", Math.abs(icx + icy));		
 		
-		this.getMap().put("Ix", (icx * 4));
-		this.getMap().put("Iy", (icy * 4));
-		this.getMap().put("Iz", ((icx + icy) * 4));
+		map.put("Ix", icx);
+		map.put("Iy", icy);
+		map.put("Iz", (icx + icy));
+		
+		map.put("FormFactorY", 6.0 / 5.0);
+		
 		this.setCentroid(new IPoint3d(b / 2, h / 2, 0.0));
-		return ((PrescribedDegeneration) this.getDegeneration());
+		
+		return map;
 	}
 
 	/**

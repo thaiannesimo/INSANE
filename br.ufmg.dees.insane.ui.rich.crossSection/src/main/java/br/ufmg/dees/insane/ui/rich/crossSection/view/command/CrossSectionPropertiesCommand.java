@@ -74,8 +74,7 @@ public class CrossSectionPropertiesCommand implements Command {
 		}		
 		
 		if (msg1.equals("")) {
-			CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog
-			(parent, false);
+			CrossSectionPropertiesDialog dlg = new CrossSectionPropertiesDialog(parent, false);
 			dlg.setVisible(true);	
 		} else {
 			JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"), JOptionPane.INFORMATION_MESSAGE);

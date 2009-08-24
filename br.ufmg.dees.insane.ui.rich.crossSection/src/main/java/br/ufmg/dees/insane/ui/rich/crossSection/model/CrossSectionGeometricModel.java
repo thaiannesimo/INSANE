@@ -37,9 +37,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -57,13 +54,10 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private String label;
-
-	private Degeneration degeneration;
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
 	private IPoint3d centroid;
 	private HashMap<String, Object> map = new HashMap<String, Object>();
-	private ArrayList<Material> materialsList = new ArrayList<Material>();
-
+	
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -340,22 +334,9 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	 * geometric model has it's own way of calculating it.
 	 * @return (PrescribedDegeneration) this.getDegeneration()
 	 */
-	public abstract PrescribedDegeneration calculateProperties();
+	public abstract HashMap<String, Double> calculateProperties();
 
-	/**
-	 * @return the degeneration
-	 */
-	public Degeneration getDegeneration() {
-		return degeneration;
-	}
-
-	/**
-	 * @param degeneration the degeneration to set
-	 */
-	public void setDegeneration(Degeneration degeneration) {
-		this.degeneration = degeneration;
-	}
-
+	
 	/**
 	 * @return the dataStructure
 	 */
@@ -398,20 +379,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 		this.map = map;
 	}
 
-	/**
-	 * @return the materialsList
-	 */
-	public ArrayList<Material> getMaterialsList() {
-		return materialsList;
-	}
-
-	/**
-	 * @param materialsList the materialsList to set
-	 */
-	public void setMaterialsList(ArrayList<Material> materialsList) {
-		this.materialsList = materialsList;
-	}
-
+	
 	/**
 	 * @return the label
 	 */

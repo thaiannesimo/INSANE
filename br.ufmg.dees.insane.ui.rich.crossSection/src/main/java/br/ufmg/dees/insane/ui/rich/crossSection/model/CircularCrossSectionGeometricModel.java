@@ -26,12 +26,12 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -49,7 +49,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	 * The Constructor method for this class.
 	 */
 	public CircularCrossSectionGeometricModel() {
-		this.setDegeneration(new PrescribedDegeneration());
+	
 	}
 	
 	/**
@@ -58,7 +58,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	 * @param r the ray
 	 */
 	public CircularCrossSectionGeometricModel(IPoint3d p, double r) {
-		this.setDegeneration(new PrescribedDegeneration());
+		
 		this.p = p;
 		this.r = r;
 		computePoints();
@@ -115,18 +115,29 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 	
 	/** {@inheritDoc} */
 	@Override
-	public PrescribedDegeneration calculateProperties() {
-		
-		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.PI * r * r);
-		
+	public HashMap<String, Double> calculateProperties() {
+				
 		double i = 1.0 / 4.0 * Math.PI * r * r;
 						
-		((PrescribedDegeneration) this.getDegeneration()).setIx(i);
-		((PrescribedDegeneration) this.getDegeneration()).setIy(i);
-		((PrescribedDegeneration) this.getDegeneration()).setIz(2.0 * i);
-		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(0.0);
+//		((PrescribedDegeneration) this.getDegeneration()).setIx(i);
+//		((PrescribedDegeneration) this.getDegeneration()).setIy(i);
+//		((PrescribedDegeneration) this.getDegeneration()).setIz(2.0 * i);
+//		((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(0.0);
+//		
+		HashMap<String, Double> map = new HashMap<String, Double>();
 		
-		return (PrescribedDegeneration) this.getDegeneration();	
+		map.put("AREA", Math.abs(Math.PI * r * r));
+		map.put("Icx", Math.abs(i));
+		map.put("Icy", Math.abs(i));
+		map.put("Icz", Math.abs(i * 2));		
+		
+		map.put("Ix", i);
+		map.put("Iy", i);
+		map.put("Iz", (i * 2));
+		
+		map.put("FormFactorY", 0.0);
+		
+		return map;	
 	
 		}
 

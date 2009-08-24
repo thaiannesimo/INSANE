@@ -250,7 +250,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 			
 			if (deg instanceof CrossSection) {
 				for (int j = 0; j < deg.getMaterialPoints().size(); j++) {
-					usedMat.add(this.getMaterialKey(getMaterialsMap(), ((PrescribedDegeneration) deg).getMaterial()));
+					//usedMat.add(this.getMaterialKey(getMaterialsMap(), ((PrescribedDegeneration) deg).getMaterial()));
 				}
 			} else if (deg instanceof PrescribedDegeneration) {
 					usedMat.add(this.getMaterialKey(getMaterialsMap(), ((PrescribedDegeneration) deg).getMaterial()));

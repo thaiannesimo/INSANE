@@ -33,8 +33,6 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -52,8 +50,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	 * The Constructor method for this class.
 	 */
 	public GenericPolygonCrossSectionGeometricModel() {
-		this.setDegeneration(new PrescribedDegeneration());
-		this.setMaterialsList(new ArrayList<Material>());
+		
 	}
 	
 	/**
@@ -61,7 +58,6 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	 * @param pointList the list of points.
 	 */
 	public GenericPolygonCrossSectionGeometricModel(ArrayList<IPoint3d> pointList) {
-		this.setDegeneration(new PrescribedDegeneration());
 		this.pointList = pointList;
 		this.computePoints();
 		
@@ -72,9 +68,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	 * @param verticesList the list of vertices.
 	 */
 	public GenericPolygonCrossSectionGeometricModel(LinkedList<Vertex> verticesList) {
-		this.setDegeneration(new PrescribedDegeneration());
 		this.getDataStructure().setVerticesList(verticesList);
-		
 	}
 	
 	
@@ -98,7 +92,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	 * This method calculates the cross section properties by using green's theorem.
 	 * @return ((PrescribedDegeneration) this.getDegeneration())
 	 */
-	public PrescribedDegeneration calculateProperties() {
+	public HashMap<String, Double> calculateProperties() {
 		
 		double totalArea = 0.0;
 		double totalIx = 0.0;
@@ -184,23 +178,29 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		
 		this.setCentroid(new IPoint3d(xC, yC, 0.0));
 		
-		System.out.println("centroid: " + "xC: " + xC + "yC: " + yC);
-					
 		//Moment of inertia (xC, yC)
 		//applying Parallel Axis Theorem... (iC = i - area * d * d)
 		double iCX = totalIx - totalArea * yC * yC;
 		double iCY = totalIy - totalArea * xC * xC;
 		
-		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.abs(totalArea));
-		((PrescribedDegeneration) this.getDegeneration()).setIx(Math.abs(iCX));
-		((PrescribedDegeneration) this.getDegeneration()).setIy(Math.abs(iCY));
-		((PrescribedDegeneration) this.getDegeneration()).setIz(Math.abs(iCX + iCY));
+//		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.abs(totalArea));
+//		((PrescribedDegeneration) this.getDegeneration()).setIx(Math.abs(iCX));
+//		((PrescribedDegeneration) this.getDegeneration()).setIy(Math.abs(iCY));
+//		((PrescribedDegeneration) this.getDegeneration()).setIz(Math.abs(iCX + iCY));
 		
-		this.getMap().put("Ix", totalIx);
-		this.getMap().put("Iy", totalIy);
-		this.getMap().put("Iz", (totalIx + totalIy));
+		HashMap<String, Double> map = new HashMap<String, Double>();
+		
+		map.put("AREA", Math.abs(totalArea));
+		map.put("Icx", Math.abs(iCX));
+		map.put("Icy", Math.abs(iCY));
+		map.put("Icz", Math.abs(iCX + iCY));	
+		map.put("FormFactorY", 0.0);
+		
+		map.put("Ix", totalIx);
+		map.put("Iy", totalIy);
+		map.put("Iz", (totalIx + totalIy));
 	
-		return ((PrescribedDegeneration) this.getDegeneration());
+		return map;
 	}
 
 	/**
