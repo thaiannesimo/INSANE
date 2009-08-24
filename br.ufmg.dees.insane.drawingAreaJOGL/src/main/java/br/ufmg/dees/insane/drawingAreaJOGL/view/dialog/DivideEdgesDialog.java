@@ -186,6 +186,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		noNewEdgesRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panel.add(noNewEdgesRadioButton);
 		noNewEdgesRadioButton.setBounds(15, 55, 170, 20);
+		noNewEdgesRadioButton.setVisible(false);
 		
 		// new edges radio button
 		newEdgesRadioButton = new JRadioButton();

@@ -93,7 +93,6 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private ResourceBundle			bundle;
 	private ArrayList<Edge>			edgeList;
 	private Combinable				combinable;
-	private HashMap<Integer, Boolean> selected = new HashMap<Integer, Boolean>();
 	
 	private static Dimension		dimPanelC1			= new Dimension(10, 20);
 	private static Dimension		dimPanelC2			= new Dimension(270, 190);
@@ -131,7 +130,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
 		tabbedPane.add("Cross Section & Material", getTabCSMat());
-		//tabbedPane.add("Temperature Changes", getTabSprings());
+		tabbedPane.add("Temperature Changes", getTabTempChanges());
 		//tabbedPane.add("Releases", getTabMass());
 		//tabbedPane.add("Pre-Strains", getTabConstraints());
 		//tabbedPane.add("Initial Equivalent Nodal Forces", getTabPreDisplacements());
@@ -240,16 +239,16 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 // ****************************************************************************
 
 	/** 
-	 * Return the tab Springs. 
-	 * @return panelSprings
+	 * Return the tab TempChanges. 
+	 * @return panelTempChanges
 	 */
-	private JPanel getTabSprings() {
-		JPanel panelSprings = new JPanel();
-		panelSprings.setLayout(new BoxLayout(panelSprings, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelSprings, new Dimension(w, 190));
+	private JPanel getTabTempChanges() {
+		JPanel panelTempChanges = new JPanel();
+		panelTempChanges.setLayout(new BoxLayout(panelTempChanges, BoxLayout.X_AXIS));
+		this.setDimensionComponent(panelTempChanges, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpring.gif"));
-		panelSprings.add(getImagePanel(img));
+//		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpring.gif"));
+//		panelTempChanges.add(getImagePanel(img));
 		
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
@@ -260,7 +259,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		Dimension dimScrollPanel = new Dimension(270, 200);
 		Dimension dimTable = new Dimension(260, 180);
 
-		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
+		Object[][] tabLines = new Object[3][2];
 		for (int i = 0; i < tabLines.length; i++) {
 			try {
 				//tabLines[i][1] = combinable.getSpringsMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabels().getPointValue(i));
@@ -289,10 +288,10 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
 		panelC2.add(scrollPanel);
-		panelSprings.add(panelC1);
-		panelSprings.add(panelC2);
+		panelTempChanges.add(panelC1);
+		panelTempChanges.add(panelC2);
 
-		return panelSprings;
+		return panelTempChanges;
 	}
 
 // ****************************************************************************
