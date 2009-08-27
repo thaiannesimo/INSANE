@@ -106,6 +106,7 @@ public class OpenAttributesCommand implements Command {
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				intFrame.setCombinable(file.getCombinable());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
@@ -120,6 +121,7 @@ public class OpenAttributesCommand implements Command {
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				intFrame.setCombinable(file.getCombinable());
 				intFrame.setTitle(dataStructure.getId());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();

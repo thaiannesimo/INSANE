@@ -50,6 +50,7 @@ public class MeshJOGLFile implements Serializable {
 	 * The constructor.
 	 * @param dataStructure the data structure
 	 * @param viewState the view state
+	 * @param combinable the combinable
 	 */
 	public MeshJOGLFile(HalfEdgeDataStructure dataStructure, MeshJOGLViewState viewState, Combinable combinable) {
 		this.dataStructure = dataStructure;

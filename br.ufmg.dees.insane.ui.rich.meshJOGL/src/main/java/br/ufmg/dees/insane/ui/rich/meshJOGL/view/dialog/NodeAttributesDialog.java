@@ -709,6 +709,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	
 	/**
 	 * A method to configure the tables.
+	 * @param table the table to configure
+	 * @param dimTable the dimensions of the table to configure
 	 */
 	public void configTable(JTable table, Dimension dimTable) {
 		table.setVisible(true);
@@ -738,6 +740,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 // ****************************************************************************
 	
+	/**
+	 * 
+	 */
 	private class AttributesTableModel extends AbstractTableModel {
 
 		private static final long	serialVersionUID	= 1L;

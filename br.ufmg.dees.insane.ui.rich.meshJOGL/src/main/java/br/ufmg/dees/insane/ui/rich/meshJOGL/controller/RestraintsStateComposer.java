@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.RestraintsDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
@@ -104,13 +103,13 @@ public class RestraintsStateComposer implements Composable {
 	 * The method compose the restraints on mesh state.
 	 */
 	private void restraintsOnMeshStateCompose() {
-		ViewStateJOGL viewState;
-		
-		try {
-			viewState = meshViewState;
-		} catch (NullPointerException e) {
-			viewState = attributesViewState;
-		}
+//		ViewStateJOGL viewState;
+//		
+//		try {
+//			viewState = meshViewState;
+//		} catch (NullPointerException e) {
+//			viewState = attributesViewState;
+//		}
 		
 		restraintsOnMeshStateDraw = new ArrayList<Draw>();
 		Vertex vertex = new Vertex();

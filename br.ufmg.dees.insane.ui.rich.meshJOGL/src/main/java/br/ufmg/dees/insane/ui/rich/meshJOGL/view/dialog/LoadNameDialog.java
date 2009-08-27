@@ -65,8 +65,7 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 	 * Default constructor.
 	 * @param frame The InsaneInterface
 	 * @param dlg  The JDialog
-	 * @param loadsNames The vector of String
-	 * @param newLoadName The String
+	 * @param loadNames The vector of load names
 	 */
 	public LoadNameDialog(InsaneInterface frame, JDialog dlg, String[] loadNames) {
 		super(dlg, null, true);

@@ -55,6 +55,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
+	 * @param pane the number of the pane to open
 	 */
 	public ElementAttributesCommand(InternalInterfaceAttributes parent, int pane) {
 		this.intFrame = parent;

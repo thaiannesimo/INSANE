@@ -638,6 +638,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	
 	/**
 	 * A method to configure the tables.
+	 * @param table the table to configure
+	 * @param dimTable the dimensions of the table to configure
 	 */
 	public void configTable(JTable table, Dimension dimTable) {
 		table.setVisible(true);
@@ -667,6 +669,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
 // ****************************************************************************
 	
+	/**
+	 * An inner class to set the specific table model.
+	 */
 	private class AttributesTableModel extends AbstractTableModel {
 
 		private static final long	serialVersionUID	= 1L;

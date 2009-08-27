@@ -432,8 +432,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		// Updates the DrawingArea
 		DrawingAreaJOGL da = ((MeshJOGLView) this.view).getDrawingAreaJOGL();
 
-		da.setBackground(((IViewJOGL)this.view).getViewState().getBgcolor());
-		da.setGridColor(((IViewJOGL)this.view).getViewState().getGridColor());
+		da.setBackground(((IViewJOGL) this.view).getViewState().getBgcolor());
+		da.setGridColor(((IViewJOGL) this.view).getViewState().getGridColor());
 		da.removeAllCommands();
 		da.setWheelCommand(cmdZoomWheel);
 		//da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
@@ -557,7 +557,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		itemDivideFramed.setEnabled(true);
 		itemBreak.setEnabled(true);
 
-		((IViewJOGL)this.view).getDrawingAreaJOGL().removeAllCommands();
+		((IViewJOGL) this.view).getDrawingAreaJOGL().removeAllCommands();
 		this.setMenuFile();
 		this.setStateButtons();
 
@@ -1845,36 +1845,43 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		this.view = view;
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameActivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameClosed(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameClosing(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameDeiconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
-
+	
+	/** {@inheritDoc}*/
 	public void internalFrameIconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameOpened(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		

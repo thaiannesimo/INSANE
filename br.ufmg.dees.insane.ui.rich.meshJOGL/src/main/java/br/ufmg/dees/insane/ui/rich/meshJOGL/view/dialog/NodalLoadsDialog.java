@@ -100,6 +100,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceCrossSection
+	 * @param vertexList the list of vertices to set the loads
 	 */
 	public NodalLoadsDialog(InternalInterface parent, ArrayList<Vertex> vertexList) {
 		this.intFrame = parent;

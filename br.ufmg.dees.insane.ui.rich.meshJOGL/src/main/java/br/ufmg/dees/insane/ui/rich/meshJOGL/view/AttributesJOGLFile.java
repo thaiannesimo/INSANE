@@ -50,6 +50,7 @@ public class AttributesJOGLFile implements Serializable {
 	 * The constructor.
 	 * @param dataStructure the data structure
 	 * @param viewState the view state
+	 * @param combinable the combinable
 	 */
 	public AttributesJOGLFile(HalfEdgeDataStructure dataStructure, AttributesViewState viewState, Combinable combinable) {
 		this.dataStructure = dataStructure;

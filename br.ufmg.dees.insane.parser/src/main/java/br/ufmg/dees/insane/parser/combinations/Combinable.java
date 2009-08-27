@@ -373,6 +373,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
+	 * @param dataStructure the data structure of the model
 	 * @param nodeId the node's ID
 	 * @param restraint the specific restraint
 	 * @param value the value of the restraint (true or false)
@@ -506,6 +507,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
+	 * @param dataStructure the data structure of the model
 	 * @param nodeId the node's ID
 	 * @param loadName the name of the load
 	 * @param direction the specific load direction
@@ -551,6 +553,7 @@ public abstract class Combinable implements Serializable {
 	
 	/**
 	 * A method to add a new load to the node.
+	 * @param dataStructure the data structure of the model
 	 * @param nodeId the node's ID
 	 * @param loadName the name of the new load
 	 */

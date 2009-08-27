@@ -165,8 +165,8 @@ public class ChooseCombinableDialog extends JDialog {
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 							// Getting the geoViewState and setting the mesh visualizables
-							IViewJOGL geoView = ((IViewJOGL)intFrame.getView());
-							IViewJOGL meshView = ((IViewJOGL)intFrame.getView());
+							IViewJOGL geoView = ((IViewJOGL) intFrame.getView());
+							IViewJOGL meshView = ((IViewJOGL) intFrame.getView());
 							ViewStateJOGL geoViewState = geoView.getViewStateJOGL();
 							ViewStateJOGL meshViewState = meshView.getViewStateJOGL();
 							
@@ -195,7 +195,7 @@ public class ChooseCombinableDialog extends JDialog {
 							//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
 							//meshModel.setPath(geoModel.getPath());
 							//meshModel.setFileParent(geoModel.getFileParent());
-							meshModel.setId(geoModel.getId().replace(".geo", "") + "@M" );
+							meshModel.setId(geoModel.getId().replace(".geo", "") + "@M");
 							
 							// Setting the mesh name and path to the frame
 							((InsaneInterface) intFrame.getOwner()).setMeshName(meshModel.getId());

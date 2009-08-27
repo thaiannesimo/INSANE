@@ -248,6 +248,7 @@ public class OpenCommand implements Command {
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				intFrame.setCombinable(file.getCombinable());
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -263,6 +264,7 @@ public class OpenCommand implements Command {
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				intFrame.setCombinable(file.getCombinable());
 				intFrame.setTitle(dataStructure.getId());
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
@@ -283,6 +285,7 @@ public class OpenCommand implements Command {
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				intFrame.setCombinable(file.getCombinable());
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -298,6 +301,7 @@ public class OpenCommand implements Command {
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				intFrame.setCombinable(file.getCombinable());
 				intFrame.setTitle(dataStructure.getId());
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);

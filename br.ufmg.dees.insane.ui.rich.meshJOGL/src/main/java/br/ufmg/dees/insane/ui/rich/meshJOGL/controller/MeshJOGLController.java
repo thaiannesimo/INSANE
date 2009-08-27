@@ -103,11 +103,11 @@ public class MeshJOGLController extends ControllerJOGL {
 		
 		restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure().getVerticesList());
 		restraintsComposer.getVisualizable().setIsOn(true);
-		this.addComposer(restraintsComposer);
+//		this.addComposer(restraintsComposer);
 		
 		restraintsStateComposer = new RestraintsStateComposer(this.view, this.getDataStructure().getVerticesList());
 		restraintsStateComposer.getVisualizable().setIsOn(true);
-		this.addComposer(restraintsStateComposer);
+//		this.addComposer(restraintsStateComposer);
 
 	}
 	
@@ -149,7 +149,7 @@ public class MeshJOGLController extends ControllerJOGL {
 
 	/** 
 	 * Sets the MeshModel and calculates its barycenter.
-	 * @param mdl The PrepModel
+	 * @param dataStructure the data structure of the model
 	 */
 	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
 		this.setDataStructure((HalfEdgeDataStructure) dataStructure);

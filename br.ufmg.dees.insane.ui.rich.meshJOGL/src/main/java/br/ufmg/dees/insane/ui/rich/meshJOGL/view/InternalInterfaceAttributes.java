@@ -214,7 +214,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command 			cmdShowNodesLabels	 	= new ShowVerticesLabelCommand(this);
 	private Command 			cmdShowNodesCoords 		= new ShowVerticesCoordsCommand(this);
 	private Command 			cmdShowElementsLabels 	= new ShowEdgesLabelCommand(this);
-	private Command 			cmdShowElementsSection;//	= new ShowElementsSectionsCommand(this);
+	private Command 			cmdShowElementsSection;	//= new ShowElementsSectionsCommand(this);
 
 
 	
@@ -481,8 +481,8 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		// Updates the DrawingArea
 		DrawingAreaJOGL da = ((IViewJOGL) this.view).getDrawingAreaJOGL();
 
-		da.setBackground(((IViewJOGL)this.view).getViewState().getBgcolor());
-		da.setGridColor(((IViewJOGL)this.view).getViewState().getGridColor());
+		da.setBackground(((IViewJOGL) this.view).getViewState().getBgcolor());
+		da.setGridColor(((IViewJOGL) this.view).getViewState().getGridColor());
 		da.removeAllCommands();
 		da.setWheelCommand(cmdZoomWheel);
 		//da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
@@ -644,7 +644,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 //			btnIniEqNForce.setEnabled(false);
 //		}
 		
-		((IViewJOGL)this.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IViewJOGL) this.getView()).getDrawingAreaJOGL().removeAllCommands();
 		this.setMenuFile();
 		this.setStateButtons();
 
@@ -2214,40 +2214,43 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 
 // ****************************************************************************
 
-	
-	
-	
-
+	/** {@inheritDoc}*/
 	public void internalFrameActivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameClosed(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameClosing(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameDeiconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameIconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void internalFrameOpened(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		

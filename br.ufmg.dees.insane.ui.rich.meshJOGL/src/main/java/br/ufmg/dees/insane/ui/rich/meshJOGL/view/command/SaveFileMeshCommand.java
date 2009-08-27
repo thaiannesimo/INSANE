@@ -130,7 +130,7 @@ public class SaveFileMeshCommand implements Command {
 				
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((InternalInterfaceMeshJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
 				MeshJOGLViewState viewState = (MeshJOGLViewState) ((IViewJOGL) ((InternalInterfaceMeshJOGL) this.parent).getView()).getViewStateJOGL();
-				Combinable combinable = this.parent.getCombinable();
+				Combinable combinable = ((InternalInterfaceMeshJOGL) this.parent).getCombinable();
 				
 				MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState, combinable);
 				

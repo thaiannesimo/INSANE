@@ -74,7 +74,7 @@ public class NodesComposer implements Composable {
 	/**
 	 * Default constructor.
 	 * @param view The view.
-	 * @param mdl The MeshPrepModel.
+	 * @param meshModel the data structure of the model
 	 */
 	public NodesComposer(IViewJOGL view, HalfEdgeDataStructure meshModel) {
 		this.view = view;
@@ -270,6 +270,7 @@ public class NodesComposer implements Composable {
 
 	}
 
+	/** {@inheritDoc}*/
 	public HalfEdgeDataStructure getDataStructure() {
 		return meshModel;
 	}
@@ -279,20 +280,24 @@ public class NodesComposer implements Composable {
 		return true;
 	}
 
+	/** {@inheritDoc}*/
 	public void removeAll() {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void setDataStructure(HalfEdgeDataStructure meshModel) {
 		this.meshModel = meshModel;
 	}
 
+	/** {@inheritDoc}*/
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc}*/
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
 		
