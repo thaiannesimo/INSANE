@@ -66,13 +66,12 @@ public class EulerOperatorME {
 //		}
 
 //		if (control) {
+			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();	
 			this.edge = new Edge(v1, v2);
-			int num = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
-			this.edge.setId((num + 1) + "");
+			this.edge.setId((max + 1) + "");
 			this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
 			this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
 			this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
-			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
 //		} else {
 //			message = "The edge with the vertices [(" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
@@ -102,11 +101,10 @@ public class EulerOperatorME {
 //
 //		if (control) {
 			this.edge = new Edge(v1, v2);
-			int num = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
-			this.edge.setId((num + 1) + "");
+			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+			this.edge.setId((max + 1) + "");
 			this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
 			this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
-			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
 //		} else {
 //			message = "The edge with the vertices [(" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","

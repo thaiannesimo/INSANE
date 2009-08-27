@@ -186,7 +186,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 		noNewEdgesRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panel.add(noNewEdgesRadioButton);
 		noNewEdgesRadioButton.setBounds(15, 55, 170, 20);
-		noNewEdgesRadioButton.setVisible(false);
+		noNewEdgesRadioButton.setEnabled(false);
 		
 		// new edges radio button
 		newEdgesRadioButton = new JRadioButton();
@@ -316,7 +316,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 							}
 							
 							IPoint3d p = new IPoint3d(x, y, z);
-							opMV.addVertex(p);	
+							opMV.addVertex(p);
 							vList.add(dataStructure.getVertex(p));
 						}
 					}
@@ -334,7 +334,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 						
 						// removing the original edge
 						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-						opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
+						opKE.removeEdge(dataStructure.getPlanarSubdivision(), idEdge);
 						
 						// creating the new edges
 						LinkedList<Edge> newEdges = new LinkedList<Edge>();

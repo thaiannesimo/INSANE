@@ -60,7 +60,7 @@ public class ElementsComposer implements Composable {
 	private HalfEdgeDataStructure 	meshModel;
 	private DrawingAreaJOGL 		da;
 	private IViewJOGL 	    		view;
-	private MeshJOGLPrepController	controller;
+	private MeshJOGLController	controller;
 	private EdgeVisualizable 		edgeVisualizable;
 	private ArrayList<LineDraw> 	edgesList;
 	private LinkedList<Edge> 		eList;
@@ -75,7 +75,7 @@ public class ElementsComposer implements Composable {
 		this.view = view;
 		this.edgeVisualizable = (view.getViewStateJOGL()).getEdgeVisualizable();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
-		this.controller = (MeshJOGLPrepController) ((IViewJOGL) this.view).getControllerJOGL();
+		this.controller = (MeshJOGLController) ((IViewJOGL) this.view).getControllerJOGL();
 		this.meshModel = meshModel;
 	}
 

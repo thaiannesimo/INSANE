@@ -147,10 +147,8 @@ public class ChooseCombinableDialog extends JDialog {
 					if (combinable == null) {
 						JOptionPane.showMessageDialog(intFrame, "Choose another combinable type, the chosen one is not valid!", "Invalid Combinable", JOptionPane.WARNING_MESSAGE);
 					} else {						
-																	
 						close();
 					}
-					
 			}
 		});
 	

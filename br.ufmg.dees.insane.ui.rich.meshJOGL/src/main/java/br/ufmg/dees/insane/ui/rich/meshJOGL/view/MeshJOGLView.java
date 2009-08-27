@@ -29,7 +29,7 @@ import javax.media.opengl.GLCapabilities;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 
 /**
  * This class makes the view for the preprocessor (adapted do JOGL).
@@ -56,7 +56,7 @@ public class MeshJOGLView extends IViewJOGL {
 		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
 
 		super.setDrawingAreaJOGL(canvas);
-		super.setControllerJOGL(new MeshJOGLPrepController(this));
+		super.setControllerJOGL(new MeshJOGLController(this));
 		
 		MeshJOGLViewState meshViewState = new MeshJOGLViewState();
 		//meshViewState.setDistort(false);

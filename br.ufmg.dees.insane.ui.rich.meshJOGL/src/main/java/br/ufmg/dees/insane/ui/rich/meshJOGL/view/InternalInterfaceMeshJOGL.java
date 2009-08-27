@@ -100,7 +100,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ChooseAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsMeshCommand;
@@ -440,7 +440,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		da.setCursor();
 		da.setClickedCommand(null);
 				
-		((MeshJOGLPrepController) ((IViewJOGL) this.view).getControllerJOGL()).init();
+		((MeshJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).init();
 		//Setting the initial limits to use at the zoom commands...
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 3.0);
 	
@@ -499,7 +499,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	 */
 	public HalfEdgeDataStructure getModel() {
 		HalfEdgeDataStructure dataStructure;
-		dataStructure = ((MeshJOGLPrepController) ((MeshJOGLView) this.getView()).getControllerJOGL()).getDataStructure();
+		dataStructure = ((MeshJOGLController) ((MeshJOGLView) this.getView()).getControllerJOGL()).getDataStructure();
 		return dataStructure;
 	}
 
@@ -509,8 +509,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	 * Returns the current controller.
 	 * @return The current controller.
 	 */
-	public MeshJOGLPrepController getController() {
-		return (MeshJOGLPrepController) ((MeshJOGLView) this.getView()).getControllerJOGL();
+	public MeshJOGLController getController() {
+		return (MeshJOGLController) ((MeshJOGLView) this.getView()).getControllerJOGL();
 	}
 
 // ****************************************************************************

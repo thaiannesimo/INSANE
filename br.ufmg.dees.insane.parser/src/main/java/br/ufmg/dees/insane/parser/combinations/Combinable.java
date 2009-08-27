@@ -32,6 +32,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -50,6 +51,7 @@ public abstract class Combinable implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private AnalysisModel analysisModel;
 	private Element element;
+	
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
 	
@@ -349,7 +351,7 @@ public abstract class Combinable implements Serializable {
 		}
 		return null;
 	}
-
+	
 	/**
 	 * @return an instance.
 	 */
@@ -375,13 +377,14 @@ public abstract class Combinable implements Serializable {
 	 * @param restraint the specific restraint
 	 * @param value the value of the restraint (true or false)
 	 */
-	public void setRestraintsMap(String nodeId, String restraint, Boolean value) {
+	public void setRestraintsMap(HalfEdgeDataStructure dataStructure, String nodeId, String restraint, Boolean value) {
 		try {
 			restraintsMap.get(nodeId).put(restraint, value);
 		} catch (NullPointerException e) {
 			restraintsMap.put(nodeId, new HashMap<String, Boolean>());
 			restraintsMap.get(nodeId).put(restraint, value);
 		}
+		dataStructure.getVertex(nodeId).setValue(("RESTRAINTS-" + restraint), value);
 	}
 	
 	/**
@@ -508,7 +511,7 @@ public abstract class Combinable implements Serializable {
 	 * @param direction the specific load direction
 	 * @param value the value of the load
 	 */
-	public void setLoadsMap(String nodeId, String loadName, String direction, Double value) {
+	public void setLoadsMap(HalfEdgeDataStructure dataStructure, String nodeId, String loadName, String direction, Double value) {
 		try {
 			loadsMap.get(nodeId);
 			try {
@@ -521,6 +524,9 @@ public abstract class Combinable implements Serializable {
 			loadsMap.put(nodeId, new HashMap<String, HashMap<String, Double>>());
 			loadsMap.get(nodeId).put(loadName, new HashMap<String, Double>());
 			loadsMap.get(nodeId).get(loadName).put(direction, value);
+		}
+		if (direction != null && value != null) {
+			dataStructure.getVertex(nodeId).setValue(direction, value);
 		}
 	}
 	
@@ -548,8 +554,8 @@ public abstract class Combinable implements Serializable {
 	 * @param nodeId the node's ID
 	 * @param loadName the name of the new load
 	 */
-	public void addLoadToNode(String nodeId, String loadName) {
-		this.setLoadsMap(nodeId, loadName, null, null);
+	public void addLoadToNode(HalfEdgeDataStructure dataStructure, String nodeId, String loadName) {
+		this.setLoadsMap(dataStructure, nodeId, loadName, null, null);
 	}
 	
 	/**
@@ -822,6 +828,5 @@ public abstract class Combinable implements Serializable {
 		return key;
 		
 	}
-	
 	
 }

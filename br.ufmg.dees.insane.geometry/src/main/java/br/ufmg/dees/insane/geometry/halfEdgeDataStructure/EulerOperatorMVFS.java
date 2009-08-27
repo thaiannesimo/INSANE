@@ -52,10 +52,9 @@ public class EulerOperatorMVFS {
 	 * @param p the vertex coords
 	 */
 	public void addVertex(IPoint3d p) {
-		int num = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
-		this.vertex = new Vertex((num + 1) + "", p);
-		this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
 		int max = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
+		this.vertex = new Vertex((max + 1) + "", p);
+		this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
 		this.dataStructure.getPlanarSubdivision().setMaxNumOfVertices(max + 1);
 		
 		this.face = new Face();

@@ -61,12 +61,14 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * @since 24 July 2009
  */
 
-public class MeshJOGLPrepController extends ControllerJOGL {
+public class MeshJOGLController extends ControllerJOGL {
 
 	private IViewJOGL					view;
 	private ElementsComposer			elementsComposer;
 	private NodesComposer				nodesComposer;
-	private AxisComposer				axisComposer;
+	//private AxisComposer				axisComposer;
+	private RestraintsComposer			restraintsComposer;
+	private RestraintsStateComposer		restraintsStateComposer;
 
 // ****************************************************************************
 
@@ -75,7 +77,7 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	 * @param vs a IView
 	 * @see XYPlotInterface
 	 */
-	public MeshJOGLPrepController(IViewJOGL vs) {
+	public MeshJOGLController(IViewJOGL vs) {
 		this.view = vs;
 		this.setSelections(new ArrayList<Object>());
 		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
@@ -87,17 +89,25 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 	public void init() {
 		this.clearComposers();
 		
-		elementsComposer = new ElementsComposer((IViewJOGL) this.view, this.getDataStructure());
+		elementsComposer = new ElementsComposer(this.view, this.getDataStructure());
 		elementsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(elementsComposer);
 
-		nodesComposer = new NodesComposer((IViewJOGL) this.view, this.getDataStructure());
+		nodesComposer = new NodesComposer(this.view, this.getDataStructure());
 		nodesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodesComposer);
 		
-		axisComposer = new AxisComposer((IViewJOGL) view);
-		axisComposer.getVisualizable().setIsOn(true);
-		this.addComposer(axisComposer);
+//		axisComposer = new AxisComposer(view);
+//		axisComposer.getVisualizable().setIsOn(true);
+//		this.addComposer(axisComposer);
+		
+		restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure().getVerticesList());
+		restraintsComposer.getVisualizable().setIsOn(true);
+		this.addComposer(restraintsComposer);
+		
+		restraintsStateComposer = new RestraintsStateComposer(this.view, this.getDataStructure().getVerticesList());
+		restraintsStateComposer.getVisualizable().setIsOn(true);
+		this.addComposer(restraintsStateComposer);
 
 	}
 	
@@ -641,8 +651,8 @@ public class MeshJOGLPrepController extends ControllerJOGL {
 		composer.selectAll();
 	}
 
-	/** Select only all vertex. */
-	public void selectAllParametricElements() {
+	/** Select only all elements. */
+	public void selectAllElements() {
 		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
 		composer.selectAll();
 	}

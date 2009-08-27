@@ -133,8 +133,6 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		initComponents();
 	}
 
-	// ****************************************************************************
-
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -560,6 +558,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				// removes the face (in order to create only the edges and vertices)
 				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
 				opKF.removeFace(dataStructure.getPlanarSubdivision(), dataStructure.getFacesList().getLast().getId());
+				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getMaxNumOfFaces() - 1);
 				
 				controller.setDataStructure(dataStructure);
 				da.recompose();

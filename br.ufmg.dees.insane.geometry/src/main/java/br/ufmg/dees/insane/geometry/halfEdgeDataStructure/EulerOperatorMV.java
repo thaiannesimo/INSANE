@@ -62,10 +62,9 @@ public class EulerOperatorMV {
 //		}
 
 //		if (control) {
-			int num = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
-			this.vertex = new Vertex((num + 1) + "", p);
-			this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
 			int max = dataStructure.getPlanarSubdivision().getMaxNumOfVertices();
+			this.vertex = new Vertex((max + 1) + "", p);
+			this.dataStructure.getPlanarSubdivision().getVertexList().add(vertex);
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfVertices(max + 1);
 //		} else {
 //			message = "The vertex (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") already exists!";

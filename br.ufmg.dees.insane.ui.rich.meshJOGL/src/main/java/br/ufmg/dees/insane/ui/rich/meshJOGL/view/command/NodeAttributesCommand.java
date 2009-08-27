@@ -33,7 +33,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodeAttributesDialog;
 
@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodeAttributesDialog;
 public class NodeAttributesCommand implements Command, Cloneable {
 
 	private InternalInterfaceAttributes	intFrame;
-	private MeshJOGLPrepController		controller;
+	private MeshJOGLController		controller;
 	private ArrayList<Vertex>			selected;
 	private ResourceBundle				bundle;
 
@@ -65,7 +65,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 	/** Execute method. */
 	public void execute() {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.controller = (MeshJOGLPrepController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
+		this.controller = (MeshJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
 		this.selected = controller.getSelectedVerticesList();
 
 		if (!selected.isEmpty()) {

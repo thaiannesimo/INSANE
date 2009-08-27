@@ -59,6 +59,8 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.StaticLinearAnalysis;
@@ -92,6 +94,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private ArrayList<Vertex>		vertexList;
 	private Combinable				combinable;
 	private HashMap<Integer, Boolean> selected = new HashMap<Integer, Boolean>();
+	private HalfEdgeDataStructure	dataStructure;
 	
 	private static Dimension		dimPanelC1			= new Dimension(20, 190);
 	private static Dimension		dimPanelC2			= new Dimension(270, 190);
@@ -109,6 +112,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();
+		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
+		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -657,7 +662,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 					String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
 
 					Boolean valueR = this.selected.get(j);
-					this.combinable.setRestraintsMap(nodeId, direction, valueR);
+					this.combinable.setRestraintsMap(dataStructure, nodeId, direction, valueR);
 					
 					double valueS = Double.parseDouble(this.tableSprings.getValueAt(j, 1) + "");
 					this.combinable.setSpringsMap(nodeId, direction, valueS);
@@ -686,10 +691,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 				
 			}
 			
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			this.dispose();
 			
 		} else if (e.getSource() == btnCancel) {
 			
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			this.dispose();
 			
 		}

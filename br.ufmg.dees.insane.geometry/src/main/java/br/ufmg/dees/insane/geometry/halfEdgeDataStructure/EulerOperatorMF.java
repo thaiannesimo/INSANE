@@ -64,12 +64,10 @@ public class EulerOperatorMF {
 		this.loop.setHalfEdgeList(heList);
 		
 //		if (control) {
-			int num = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
-			this.face = new Face((num + 1) + "", loop);
+			int  max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
+			this.face = new Face((max + 1) + "", loop);
 			this.loop.setFace(face);
-			
 			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
-			int max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
 			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);	
 //		} else {
 //			message = "This face already exists!";	
@@ -165,8 +163,7 @@ public class EulerOperatorMF {
 			System.out.println("heCircList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
 			System.out.println("edgesCircList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
 			
-			
-			// to set this elements is important for the getHalfEdges(Face face) method; 
+			// set this elements is important for the getHalfEdges(Face face) method; 
 			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
 			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
 			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heCircList);

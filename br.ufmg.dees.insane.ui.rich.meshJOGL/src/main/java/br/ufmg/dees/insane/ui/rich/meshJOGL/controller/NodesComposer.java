@@ -56,7 +56,7 @@ public class NodesComposer implements Composable {
 
 	private DrawingAreaJOGL			da;
 	private IViewJOGL				view;
-	private MeshJOGLPrepController	controller;
+	private MeshJOGLController	controller;
 	private HalfEdgeDataStructure	meshModel;
 	private ArrayList<PointDraw>	pointsDrawList;
 	private GLUT 					glut = new GLUT();
@@ -79,7 +79,7 @@ public class NodesComposer implements Composable {
 	public NodesComposer(IViewJOGL view, HalfEdgeDataStructure meshModel) {
 		this.view = view;
 		this.da = view.getDrawingAreaJOGL();
-		this.controller = (MeshJOGLPrepController) view.getControllerJOGL();
+		this.controller = (MeshJOGLController) view.getControllerJOGL();
 		this.meshModel = meshModel;
 		this.vertexVisualizable = (view.getViewStateJOGL()).getVertexVisualizable();
 	}

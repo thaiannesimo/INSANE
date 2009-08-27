@@ -67,7 +67,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 	}
-
+	
 	/**
 	 * @return the label of this class.
 	 */
