@@ -36,8 +36,8 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -74,9 +74,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 public class NodeAttributesDialog extends JDialog implements ActionListener, ChangeListener {
 
 	private static final long		serialVersionUID	= 1L;
-	public static final int			OK_OPTION			= 0;
-	public static final int			CANCEL_OPTION		= 1;
-	private int						optionButton		= CANCEL_OPTION;
+	
 	private JButton					btnCancel;
 	private JButton					btnOk;
 
@@ -91,10 +89,10 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private Container				container;
 	private JTabbedPane				tabbedPane;
 	private ResourceBundle			bundle;
-	private ArrayList<Vertex>		vertexList;
+	private HalfEdgeDataStructure	dataStructure;
+	private LinkedList<Vertex>		vertexList;
 	private Combinable				combinable;
 	private HashMap<Integer, Boolean> selected = new HashMap<Integer, Boolean>();
-	private HalfEdgeDataStructure	dataStructure;
 	
 	private static Dimension		dimPanelC1			= new Dimension(20, 190);
 	private static Dimension		dimPanelC2			= new Dimension(270, 190);
@@ -108,7 +106,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
-	public NodeAttributesDialog(InternalInterfaceAttributes parent, ArrayList<Vertex> vertexList) {
+	public NodeAttributesDialog(InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();
@@ -199,12 +197,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
 		for (int i = 0; i < tabLines.length; i++) {
-			try {
-				tabLines[i][1] = combinable.getRestraintsMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabels().getPointValue(i));
-				selected.put(i, combinable.getRestraintsMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabels().getPointValue(i)));
-			} catch (NullPointerException e) {
+			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINT-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
+			
+			if (value != null) {
+				tabLines[i][1] = value;
+				selected.put(i, (Boolean) value);
+			} else {
 				tabLines[i][1] = new Boolean(false);
-				selected.put(i, false);
+				selected.put(i, new Boolean(false));
 			}
 		}
 		
@@ -312,9 +312,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
 		for (int i = 0; i < tabLines.length; i++) {
-			try {
-				tabLines[i][1] = combinable.getSpringsMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			} catch (NullPointerException e) {
+			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
+			
+			if (value != null) {
+				tabLines[i][1] = value;
+			} else {
 				tabLines[i][1] = 0.000;
 			}
 		}
@@ -371,9 +373,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
 		for (int i = 0; i < tabLines.length; i++) {
-			try {
-				tabLines[i][1] = combinable.getPreDisplacementsMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			} catch (NullPointerException e) {
+			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
+			
+			if (value != null) {
+				tabLines[i][1] = value;
+			} else {
 				tabLines[i][1] = 0.000;
 			}
 		}
@@ -429,9 +433,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
 		for (int i = 0; i < tabLines.length; i++) {
-			try {
-				tabLines[i][1] = combinable.getMassMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			} catch (NullPointerException e) {
+			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
+			
+			if (value != null) {
+				tabLines[i][1] = value;
+			} else {
 				tabLines[i][1] = 0.000;
 			}
 		}
@@ -487,9 +493,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
 		for (int i = 0; i < tabLines.length; i++) {
-			try {
-				tabLines[i][1] = combinable.getConstraintsMap().get(vertexList.get(0).getId()).get(combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			} catch (NullPointerException e) {
+			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
+			
+			if (value != null) {
+				tabLines[i][1] = value;
+			} else {
 				tabLines[i][1] = 0.000;
 			}
 		}
@@ -547,16 +555,21 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		tabLines[0][0] = "x / X";
 		tabLines[1][0] = "y / Y";
 		tabLines[2][0] = "z / Z";
-			try {
-				tabLines[0][1] = combinable.getAnglesMap().get(vertexList.get(0).getId()).get("x");
-				tabLines[1][1] = combinable.getAnglesMap().get(vertexList.get(0).getId()).get("y");
-				tabLines[2][1] = combinable.getAnglesMap().get(vertexList.get(0).getId()).get("z");
-			} catch (NullPointerException e) {
-				tabLines[0][1] = 0.000;
-				tabLines[1][1] = 0.000;
-				tabLines[2][1] = 0.000;
-			}
-
+		
+		Object valueX = dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X");
+		Object valueY = dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y");
+		Object valueZ = dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Z");
+		
+		if ((valueX != null) && (valueY != null) && (valueZ != null)) {
+			tabLines[0][1] = valueX;
+			tabLines[1][1] = valueY;
+			tabLines[2][1] = valueZ;
+		} else {
+			tabLines[0][1] = 0.000;
+			tabLines[1][1] = 0.000;
+			tabLines[2][1] = 0.000;
+		}
+		
 		String[] columnName = new String[2];
 		columnName[0] = "Angle between";
 		columnName[1] = "Value";
@@ -638,16 +651,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 // ****************************************************************************
 
-	/** 
-	 * Returns the option_button. 
-	 * @return optionButton
-	 */
-	public int getOptionButton() {
-		return this.optionButton;
-	}
-
-// ****************************************************************************
-
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
@@ -660,34 +663,34 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 				for (int j = 0; j < this.combinable.getAnalysisModelDOFLabels().getSize(); j++) {
 
 					String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
-
+					
 					Boolean valueR = this.selected.get(j);
-					this.combinable.setRestraintsMap(dataStructure, nodeId, direction, valueR);
+					this.dataStructure.setNodeHashMap(nodeId, "RESTRAINT-" + direction, valueR);
 					
 					double valueS = Double.parseDouble(this.tableSprings.getValueAt(j, 1) + "");
-					this.combinable.setSpringsMap(nodeId, direction, valueS);
+					this.dataStructure.setNodeHashMap(nodeId, "SPRING-" + direction, valueS);
 					
 					double valueP = Double.parseDouble(this.tablePre.getValueAt(j, 1) + "");
-					this.combinable.setPreDisplacementsMap(nodeId, direction, valueP);
+					this.dataStructure.setNodeHashMap(nodeId, "PREDISPLACEMENT-" + direction, valueP);
 					
 					if (!(combinable instanceof StaticLinearAnalysis)) {
 						double valueM = Double.parseDouble(this.tableMass.getValueAt(j, 1) + "");
-						this.combinable.setMassMap(nodeId, direction, valueM);
+						this.dataStructure.setNodeHashMap(nodeId, "MASS-" + direction, valueM);
 						
 						double valueC = Double.parseDouble(this.tableConstraints.getValueAt(j, 1) + "");
-						this.combinable.setConstraintsMap(nodeId, direction, valueC);
+						this.dataStructure.setNodeHashMap(nodeId, "CONSTRAINT-" + direction, valueC);
 					}
 					
 				}
 				
 				double valueAX = Double.parseDouble(this.tableAngles.getValueAt(0, 1) + "");
-				this.combinable.setAnglesMap(nodeId, "x", valueAX);
+				this.dataStructure.setNodeHashMap(nodeId, "ANGLE-X", valueAX);
 				
 				double valueAY = Double.parseDouble(this.tableAngles.getValueAt(1, 1) + "");
-				this.combinable.setAnglesMap(nodeId, "y", valueAY);
+				this.dataStructure.setNodeHashMap(nodeId, "ANGLE-Y", valueAY);
 				
 				double valueAZ = Double.parseDouble(this.tableAngles.getValueAt(2, 1) + "");
-				this.combinable.setAnglesMap(nodeId, "z", valueAZ);
+				this.dataStructure.setNodeHashMap(nodeId, "ANGLE-Z", valueAZ);
 				
 			}
 			

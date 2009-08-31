@@ -36,7 +36,6 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.RestraintsDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -54,7 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class RestraintsComposer implements Composable {
 
 	private IViewJOGL view;
-	private ArrayList<Draw> restraintsDraw = new ArrayList<Draw>();
+	private ArrayList<RestraintsDraw> restraintsDraw = new ArrayList<RestraintsDraw>();
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
 	private LinkedList<Vertex> vertices;
 	private AttributesViewState attributesViewState;
@@ -99,7 +98,7 @@ public class RestraintsComposer implements Composable {
 	}
 
 	/**
-	 * The method compose the restraints.
+	 * The method compose the RESTRAINT.
 	 */
 	private void restraintsCompose() {
 //		ViewStateJOGL viewState;
@@ -110,7 +109,7 @@ public class RestraintsComposer implements Composable {
 //			viewState = attributesViewState;
 //		}
 		
-		restraintsDraw = new ArrayList<Draw>();
+		restraintsDraw = new ArrayList<RestraintsDraw>();
 		Vertex vertex = new Vertex();
 
 		Iterator<Vertex> itr = this.vertices.iterator();
@@ -125,65 +124,65 @@ public class RestraintsComposer implements Composable {
 				boolean rrz = false;
 
 				// adding supports and springs
-				if (vertex.getValues().containsKey("RESTRAINTS-Dx")) {
-					rdx = (Boolean) vertex.getValue("RESTRAINTS-Dx");
+				if (vertex.getValues().containsKey("RESTRAINT-Dx")) {
+					rdx = (Boolean) vertex.getValue("RESTRAINT-Dx");
 				}
-				if (vertex.getValues().containsKey("RESTRAINTS-Dy")) {
-					rdy = (Boolean) vertex.getValue("RESTRAINTS-Dy");
+				if (vertex.getValues().containsKey("RESTRAINT-Dy")) {
+					rdy = (Boolean) vertex.getValue("RESTRAINT-Dy");
 				}
-				if (vertex.getValues().containsKey("RESTRAINTS-Dz")) {
-					rdz = (Boolean) vertex.getValue("RESTRAINTS-Dz");
-				}
-
-				if (vertex.getValues().containsKey("RESTRAINTS-Rx")) {
-					rrx = (Boolean) vertex.getValue("RESTRAINTS-Rx");
+				if (vertex.getValues().containsKey("RESTRAINT-Dz")) {
+					rdz = (Boolean) vertex.getValue("RESTRAINT-Dz");
 				}
 
-				if (vertex.getValues().containsKey("RESTRAINTS-Ry")) {
-					rry = (Boolean) vertex.getValue("RESTRAINTS-Ry");
-				}
-				if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
-					rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
+				if (vertex.getValues().containsKey("RESTRAINT-Rx")) {
+					rrx = (Boolean) vertex.getValue("RESTRAINT-Rx");
 				}
 
-				// Restraints DX
+				if (vertex.getValues().containsKey("RESTRAINT-Ry")) {
+					rry = (Boolean) vertex.getValue("RESTRAINT-Ry");
+				}
+				if (vertex.getValues().containsKey("RESTRAINT-Rz")) {
+					rrz = (Boolean) vertex.getValue("RESTRAINT-Rz");
+				}
+
+				// RESTRAINT DX
 				if (rdx) {
-					Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
-				// Restraints DY
+				// RESTRAINT DY
 				if (rdy) {
-					Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
-				// Restraints DZ
+				// RESTRAINT DZ
 				if (rdz) {
-					Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
 				// Restraint RX
 				if (rrx) {
-					Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
 				// Restraint RY
 				if (rry) {
-					Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
 				// Restraint RZ
 				if (rrz) {
-					Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
@@ -193,10 +192,10 @@ public class RestraintsComposer implements Composable {
 	}
 
 	/**
-	 * The method compose the restraints.
+	 * The method compose the RESTRAINT.
 	 */
 	private void restraintsComposeSelection() {
-		restraintsDraw = new ArrayList<Draw>();
+		restraintsDraw = new ArrayList<RestraintsDraw>();
 		Vertex vertex = new Vertex();
 
 		Iterator<Vertex> itr = this.vertices.iterator();
@@ -211,65 +210,65 @@ public class RestraintsComposer implements Composable {
 				boolean rrz = false;
 
 				// adding supports and springs
-				if (vertex.getValues().containsKey("RESTRAINTS-Dx")) {
-					rdx = (Boolean) vertex.getValue("RESTRAINTS-Dx");
+				if (vertex.getValues().containsKey("RESTRAINT-Dx")) {
+					rdx = (Boolean) vertex.getValue("RESTRAINT-Dx");
 				}
-				if (vertex.getValues().containsKey("RESTRAINTS-Dy")) {
-					rdy = (Boolean) vertex.getValue("RESTRAINTS-Dy");
+				if (vertex.getValues().containsKey("RESTRAINT-Dy")) {
+					rdy = (Boolean) vertex.getValue("RESTRAINT-Dy");
 				}
-				if (vertex.getValues().containsKey("RESTRAINTS-Dz")) {
-					rdz = (Boolean) vertex.getValue("RESTRAINTS-Dz");
-				}
-
-				if (vertex.getValues().containsKey("RESTRAINTS-Rx")) {
-					rrx = (Boolean) vertex.getValue("RESTRAINTS-Rx");
+				if (vertex.getValues().containsKey("RESTRAINT-Dz")) {
+					rdz = (Boolean) vertex.getValue("RESTRAINT-Dz");
 				}
 
-				if (vertex.getValues().containsKey("RESTRAINTS-Ry")) {
-					rry = (Boolean) vertex.getValue("RESTRAINTS-Ry");
-				}
-				if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
-					rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
+				if (vertex.getValues().containsKey("RESTRAINT-Rx")) {
+					rrx = (Boolean) vertex.getValue("RESTRAINT-Rx");
 				}
 
-				// Restraints DX
+				if (vertex.getValues().containsKey("RESTRAINT-Ry")) {
+					rry = (Boolean) vertex.getValue("RESTRAINT-Ry");
+				}
+				if (vertex.getValues().containsKey("RESTRAINT-Rz")) {
+					rrz = (Boolean) vertex.getValue("RESTRAINT-Rz");
+				}
+
+				// RESTRAINT DX
 				if (rdx) {
-					Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
-				// Restraints DY
+				// RESTRAINT DY
 				if (rdy) {
-					Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
-				// Restraints DZ
+				// RESTRAINT DZ
 				if (rdz) {
-					Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
 				// Restraint RX
 				if (rrx) {
-					Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
 				// Restraint RY
 				if (rry) {
-					Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
 				// Restraint RZ
 				if (rrz) {
-					Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
+					RestraintsDraw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
@@ -281,18 +280,18 @@ public class RestraintsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-	//	gl.glEnable(GL.GL_BLEND); 
-	//	gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		if (this.restraintsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
+		gl.glEnable(GL.GL_BLEND);
+		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
+		//if (this.restraintsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
-			Draw draw;
-			ListIterator<Draw> sts = restraintsDraw.listIterator();
+			RestraintsDraw draw;
+			ListIterator<RestraintsDraw> sts = restraintsDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
 			}
-		}
-	//	gl.glDisable(GL.GL_BLEND); 
+		//}
+		gl.glDisable(GL.GL_BLEND);
 	}
 
 	/** {@inheritDoc} */

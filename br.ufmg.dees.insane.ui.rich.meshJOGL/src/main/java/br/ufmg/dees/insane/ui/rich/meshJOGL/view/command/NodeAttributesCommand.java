@@ -25,10 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
-import java.util.ArrayList;
-import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
+import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -46,11 +43,6 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodeAttributesDialog;
 public class NodeAttributesCommand implements Command, Cloneable {
 
 	private InternalInterfaceAttributes	intFrame;
-	private MeshJOGLController		controller;
-	private ArrayList<Vertex>			selected;
-	private ResourceBundle				bundle;
-
-// *****************************************************************************
 
 	/**
 	 * Default constructor.
@@ -60,35 +52,29 @@ public class NodeAttributesCommand implements Command, Cloneable {
 		this.intFrame = parent;
 	}
 
-// ****************************************************************************
-
 	/** Execute method. */
 	public void execute() {
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.controller = (MeshJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
-		this.selected = controller.getSelectedVerticesList();
+		MeshJOGLController controller = (MeshJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
+		LinkedList<Vertex> selected = new LinkedList<Vertex>();
+		
+		for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+			selected.add(controller.getSelectedVerticesList().get(i));
+		}
 
 		if (!selected.isEmpty()) {
 			new NodeAttributesDialog(intFrame, selected);
 		} else {
-			String msg = bundle.getString("dlgSelectNode");
-			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			new NodeAttributesDialog(intFrame, controller.getDataStructure().getVerticesList());
 		}
 	}
 	
-// ****************************************************************************
-
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-// ****************************************************************************
-
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-
-// *****************************************************************************
 
 	/** {@inheritDoc} */
 	public Object clone() {
@@ -100,5 +86,4 @@ public class NodeAttributesCommand implements Command, Cloneable {
 		}
 	}
 
-// *****************************************************************************
 }
