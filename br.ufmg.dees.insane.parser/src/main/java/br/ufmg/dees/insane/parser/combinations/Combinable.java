@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -51,6 +52,7 @@ public abstract class Combinable implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private AnalysisModel analysisModel;
 	private Element element;
+	private ProblemDriver problemDriver;
 	
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
