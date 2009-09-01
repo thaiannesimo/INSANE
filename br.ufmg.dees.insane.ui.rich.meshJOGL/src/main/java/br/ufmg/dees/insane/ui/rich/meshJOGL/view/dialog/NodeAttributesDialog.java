@@ -52,6 +52,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.table.AbstractTableModel;
@@ -279,6 +280,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		JScrollPane scrollPanel = new JScrollPane(table);
 		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
 		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+		scrollPanel.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+		scrollPanel.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
 		panelC2.add(scrollPanel);
 		panelRestraints.add(panelC1);
