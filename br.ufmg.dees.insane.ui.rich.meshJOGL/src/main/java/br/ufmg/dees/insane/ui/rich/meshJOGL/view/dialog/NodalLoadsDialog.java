@@ -107,7 +107,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
 		this.vertexList = vertexList;
-		this.loadsList = combinable.getLoadsOfNode(vertexList.get(0).getId());
+		//this.loadsList = combinable.getLoadsOfNode(vertexList.get(0).getId());
 		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
@@ -320,7 +320,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	 * @return loadsNames
 	 */
 	private String[] updateLoadsNames() {
-		loadsList = combinable.getLoadsOfNode(vertexList.get(0).getId());
+		//loadsList = combinable.getLoadsOfNode(vertexList.get(0).getId());
 
 		loadsNames = new String[loadsList.size() + 1];
 		loadsNames[0] = "< New Load >";
@@ -343,10 +343,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 			tableLoad.setForeground(Color.black);
 			tableLoad.setBackground(Color.white);
 		} else {
-			HashMap<String, Double> loadValues = combinable.getLoadsMap().get(vertexList.get(0).getId()).get(load);
+			HashMap<String, Double> loadValues = null;// = combinable.getLoadsMap().get(vertexList.get(0).getId()).get(load);
 
 			if (loadValues != null) {
-				tabLines = new Object[combinable.getAnalysisModelDOFLabelsTransformed().length][2];
+				tabLines = new Object[combinable.getDualVariableLabels().length][2];
 				for (int i = 0; i < tabLines.length; i++) {
 					tabLines[i][1] = new Double(0.0);
 				}
@@ -354,11 +354,11 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 				TableModel tblModel = new LoadsTableModel(tabLines, columnName);
 				tableLoad.setModel(tblModel);
 
-				for (int i = 0; i < combinable.getAnalysisModelDOFLabelsTransformed().length; i++) {
-					tableLoad.setValueAt(combinable.getAnalysisModelDOFLabelsTransformed()[i], i, 0);
+				for (int i = 0; i < combinable.getDualVariableLabels().length; i++) {
+					tableLoad.setValueAt(combinable.getDualVariableLabels()[i], i, 0);
 					tableLoad.setValueAt(new Double(0.0), i, 1);
 					try {
-						tableLoad.setValueAt(combinable.getLoadsMap().get(vertexList.get(0).getId()).get(load).get(combinable.getAnalysisModelDOFLabelsTransformed()[i]), i, 1);
+						//tableLoad.setValueAt(combinable.getLoadsMap().get(vertexList.get(0).getId()).get(load).get(combinable.getAnalysisModelDOFLabelsTransformed()[i]), i, 1);
 					} catch (NullPointerException e) {
 						tableLoad.setValueAt(new Double(0.0), i, 1);
 					}
@@ -383,7 +383,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		if (dlg.getOptionButton() == 0) {
 			String newName = dlg.getName();
 			for (int i = 0; i < vertexList.size(); i++) {
-				combinable.addLoadToNode(dataStructure, vertexList.get(i).getId(), newName);
+				//combinable.addLoadToNode(dataStructure, vertexList.get(i).getId(), newName);
 			}
 				
 			listPanel.setListData(this.updateLoadsNames());
@@ -416,7 +416,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 			if (value == JOptionPane.YES_OPTION) {
 				for (int i = 0; i < vertexList.size(); i++) {
-					this.combinable.removeLoadOfNode(vertexList.get(i).getId(), loadName);
+					//this.combinable.removeLoadOfNode(vertexList.get(i).getId(), loadName);
 				}
 					
 				loadsList.remove(loadsIndex - 1);
@@ -471,10 +471,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 			for (int i = 0; i < vertexList.size(); i++) {
 				try {
 					String nodeId = vertexList.get(i).getId();
-					for (int j = 0; j < this.combinable.getAnalysisModelDOFLabelsTransformed().length; j++) {
-						String direction = this.combinable.getAnalysisModelDOFLabelsTransformed()[j];
+					for (int j = 0; j < this.combinable.getDualVariableLabels().length; j++) {
+						String direction = this.combinable.getDualVariableLabels()[j];
 						double value = Double.parseDouble(this.tableLoad.getValueAt(j, 1) + "");
-						this.combinable.setLoadsMap(dataStructure, nodeId, loadName, direction, value);
+						//this.combinable.setLoadsMap(dataStructure, nodeId, loadName, direction, value);
 						
 						tableLoad.setEnabled(false);
 						tableLoad.setForeground(Color.green);

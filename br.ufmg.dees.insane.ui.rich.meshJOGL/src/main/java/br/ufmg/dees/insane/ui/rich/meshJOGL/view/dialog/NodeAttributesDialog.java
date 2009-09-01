@@ -64,7 +64,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.parser.combinations.StaticLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 
 /**
@@ -136,7 +136,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg1"), getTabRestraints());
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
-		if (!(combinable instanceof StaticLinearAnalysis)) {
+		if (!(combinable instanceof FramedStaticLinearAnalysis)) {
 			tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabMass());
 			tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
 		}
@@ -679,7 +679,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 					double valueP = Double.parseDouble(this.tablePre.getValueAt(j, 1) + "");
 					this.dataStructure.setNodeHashMap(nodeId, "PREDISPLACEMENT-" + direction, valueP);
 					
-					if (!(combinable instanceof StaticLinearAnalysis)) {
+					if (!(combinable instanceof FramedStaticLinearAnalysis)) {
 						double valueM = Double.parseDouble(this.tableMass.getValueAt(j, 1) + "");
 						this.dataStructure.setNodeHashMap(nodeId, "MASS-" + direction, valueM);
 						
