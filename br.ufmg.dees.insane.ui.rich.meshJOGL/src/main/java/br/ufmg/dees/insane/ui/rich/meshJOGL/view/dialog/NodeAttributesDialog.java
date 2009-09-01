@@ -281,7 +281,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
 		this.setDimensionComponent(scrollPanel, dimScrollPanel);
 		scrollPanel.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-		scrollPanel.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+		scrollPanel.setAutoscrolls(true);
+		
 
 		panelC2.add(scrollPanel);
 		panelRestraints.add(panelC1);
