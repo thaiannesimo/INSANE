@@ -98,7 +98,11 @@ public class ChooseCombinableDialog extends JDialog {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		
-		this.combinablesLabelList = Combinable.getInstanciables();
+		combinablesLabelList = new String[Combinable.getInstanciables().size()];
+		for (int i = 0; i < combinablesLabelList.length; i++) {
+			combinablesLabelList[i] = Combinable.getInstanciables().get(i);
+		}
+		
 		initComponents();
 	}
 

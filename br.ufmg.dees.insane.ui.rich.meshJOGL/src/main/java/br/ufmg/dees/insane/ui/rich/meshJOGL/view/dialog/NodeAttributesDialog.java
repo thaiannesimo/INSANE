@@ -36,6 +36,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
@@ -60,6 +61,7 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -173,13 +175,38 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	    return elemAnalysisPanel;
     } 	
 
+ // ****************************************************************************
+    
+    /** 
+	 * Return the tab Restraints. 
+	 * @return panelRestraints
+	 */
+	private JPanel getTabRestraints() {
+		JPanel panelRestraints = new JPanel();
+		panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
+		this.setDimensionComponent(panelRestraints, new Dimension(w, 190));
+
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
+		panelRestraints.add(getImagePanel(img));
+		
+		ArrayList<String> leftList = this.combinable.getAnalysisModelDOFLabels().getPointValue();
+		
+		TwoPanelsTable table = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
+		table.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		table.setHeader("Restraint Direction", "Value");
+		table.setColors(Color.BLACK, Color.GREEN);
+		table.enable();
+		
+		return panelRestraints;
+	}
+    
 // ****************************************************************************
 
 	/** 
 	 * Return the tab Restraints. 
 	 * @return panelRestraints
 	 */
-	private JPanel getTabRestraints() {
+	private JPanel getTabRestraints2() {
 		JPanel panelRestraints = new JPanel();
 		panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelRestraints, new Dimension(w, 190));

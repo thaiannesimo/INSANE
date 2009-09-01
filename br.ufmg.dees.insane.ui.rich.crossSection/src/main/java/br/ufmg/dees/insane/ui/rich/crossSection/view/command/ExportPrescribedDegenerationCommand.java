@@ -55,6 +55,7 @@ public class ExportPrescribedDegenerationCommand implements Command {
 	/**
 	 * 
 	 */
+	@SuppressWarnings("unchecked")
 	public void execute() {
 		
 		HashMap<String, Object> map = (HashMap<String, Object>) intFrame.getCombinable().getDegenerationValues("PrescribedDegeneration");

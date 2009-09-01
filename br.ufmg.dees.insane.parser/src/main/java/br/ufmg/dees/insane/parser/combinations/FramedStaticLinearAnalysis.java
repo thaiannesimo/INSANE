@@ -252,6 +252,30 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		return "";
 		
 	}
+
+	@Override
+	public Object getDegenerationValues(String s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected ArrayList<Degeneration> getDegenerations() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<String> getDegenerationsList() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected ArrayList<Material> getMaterials() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
 
 	

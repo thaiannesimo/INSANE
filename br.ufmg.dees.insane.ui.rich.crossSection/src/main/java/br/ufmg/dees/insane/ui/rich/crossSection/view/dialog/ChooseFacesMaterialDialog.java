@@ -446,7 +446,7 @@ selectedFacesLabelList = ((InnerListModel) selectedFList.getModel()).getStrings(
 	String materialLabel = materialsAvailable.get(index);
 	for (int i = 0; i < selectedFacesLabelList.length; i++) {
 		Face f = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(selectedFacesLabelList[i]);
-		f.setValue("materialLabel", materialLabel );
+		f.setValue("materialLabel", materialLabel);
 		
 	}
 	state.getFaceVisualizable().getColorBodyList().put(materialLabel, btnColorBody.getBackground());

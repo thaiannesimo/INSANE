@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -326,8 +325,9 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
 		if (control < dataStructure.getFacesList().size()) {
 			return false;
-		} else
+		} else {
 			return true;
+		}
 	}
 
 	/**

@@ -45,13 +45,10 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 /**This is the dialog box for the DiscretizeCrossSectionCommand. It fills the model's {@link PrescribedDegeneration}. 
@@ -97,9 +94,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
 	private JPanel panelInertia;
 	private JPanel panelFormFactors;
 
-	
 	private InternalInterfaceCrossSection intFrame;
-	private PrescribedDegeneration prescribedDegeneration;
 	private CrossSectionViewState state;
 
 	/**

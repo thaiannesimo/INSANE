@@ -102,7 +102,7 @@ public class LCrossSectionGeometricModel extends CrossSectionGeometricModel impl
 	
 	/**
 	 * This method calculates the cross section properties by using green's theorem.
-	 * @return HashMap<String, Double>
+	 * @return HashMap[String, Double]
 	 */
 	public HashMap<String, Double> calculateProperties() {
 		

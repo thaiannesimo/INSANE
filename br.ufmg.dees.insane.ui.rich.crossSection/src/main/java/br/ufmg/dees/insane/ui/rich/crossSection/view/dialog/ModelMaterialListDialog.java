@@ -351,7 +351,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialNames
 	 */
 	private String[] updatesMaterialNames() {
-		materialsList = this.getExistingMaterialsList();;
+		materialsList = this.getExistingMaterialsList();
 
 		int nMat = materialsList.size();
 		materialNames = new String[nMat];

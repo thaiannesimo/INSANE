@@ -27,21 +27,17 @@ package br.ufmg.dees.insane.parser.combinations;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
- * A class to represents a general combination between the classes of the fem
+ * A class to represent a general combination between the classes of the fem
  * model, analysis model, materials and constitutive models.
  * @author Samuel Penna & Roque Pitangueira & Debora Cordeiro & Carlos Belem
  * @since 14/07/2009
@@ -50,50 +46,263 @@ public abstract class Combinable implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private AnalysisModel analysisModel;
-	private Element element;
-	//private ProblemDriver problemDriver;
-	
+	private ProblemDriver problemDriver;
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
 	
-	// nodes
-	private HashMap<String, HashMap<String, HashMap<String, Double>>> loadsMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
-	
-	// elements	
-	private HashMap<String, HashMap<String, Boolean>> releasesMap = new HashMap<String, HashMap<String, Boolean>>();
-	private HashMap<String, HashMap<String, Double>> preStrainsMap = new HashMap<String, HashMap<String, Double>>();
-	private HashMap<String, HashMap<String, HashMap<String, Double>>> tempChangeMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
-	private HashMap<String, HashMap<String, HashMap<String, Double>>> initialEquivalentNodalForcesMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
-	
-	/**
-	 * @return the label of this class.
-	 */
-	public String getLabel() {
-		return "Combinable";
-	}
-
 	/**
 	 * @return the analysis type list.
 	 */
-	public abstract ArrayList<AnalysisModel> getAnalysisModelList();
+	protected abstract ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE();
+	
+	
+	/**
+	 * @return the array list of materials.
+	 */
+	protected abstract ArrayList<Material> getValidMaterialsFromINSANE();
+	
+	
+	/**
+	 * @return the array list of degenerations.
+	 */
+	protected abstract ArrayList<Degeneration> getValidDegenerationsFromINSANE();
+	
 
 	/**
-	 * @return the element list.
+	 * This method returns a String array list with the instanciable material classes.
+	 * @return m the string array list
 	 */
-	public ArrayList<Element> getElementList() {
-		return Element.getCombinables(this.analysisModel);
+	public ArrayList<String> getValidMaterialTypes() {
+		ArrayList<Material> materialList = this.getValidMaterialsFromINSANE();
+		ArrayList<String> m = new ArrayList<String>();
+		for (int i = 0; i < materialList.size(); i++) {
+			m.add(materialList.get(i).getLabel());
+		}
+		return m;
 	}
 
 	/**
-	 * @return the shape list.
+	 * This method returns a hash map with the necessary keys for a given
+	 * instance.
+	 * @param s the instance name
+	 * @return the material values
 	 */
-	public ArrayList<Shape> getShapeList() {
-		return Shape.getCombinables(this.element);
+	public HashMap<String, Double> getValidMaterialMap(String s) {
+		ArrayList<Material> materialList = this.getValidMaterialsFromINSANE();
+		Material mat = null;
+		for (int i = 0; i < materialList.size(); i++) {
+			if (materialList.get(i).getLabel().equals(s)) {
+				mat = materialList.get(i);
+				i = materialList.size();
+			}
+		}
+		return mat.getMaterialValues();
+	}
+	
+	/**
+	 * Returns the label of the materials that are being actually used.
+	 * @return the usedMaterialslist
+	 */
+	public abstract ArrayList<String> getUsedMaterialsList();
+	
+	/**
+	 * Allows the material creation. 
+	 * @param label the material's label.
+	 * @param instance the material's instance.
+	 * @param map the material value's map.
+	 */
+	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
+		
+	/**
+	 * The method removes the material of the materials map.
+	 * @param s the label of the material
+	 */
+	public void removeMaterial(String s) {
+		materialsMap.remove(s);	
+	}	
+	
+	/**
+	 * A method that gets the valid.
+	 * @return the array list of materials.
+	 */
+	public abstract ArrayList<String> getValidDegenerationTypes();
+		
+	/**
+	 * Allows the degeneration creation. 
+	 * @param label the degeneration's label.
+	 * @param instance the degeneration's instance.
+	 * @param values the degeneration's values.
+	 */
+	public abstract void addDegeneration(String label, String instance, Object values);
+	
+	/**
+	 * Sets the material at a prescribed degeneration.
+	 * @param label the degeneration label 
+	 * @param instance the kind of degeneration
+	 * @param mat the material to set
+	 */
+	public abstract void setMaterialAtDegeneration(String label, String instance, String mat);
+	
+	/**
+	 * This method returns a hash map with the necessary values for a given instance.
+	 * @param s the instance name
+	 * @return the material values
+	 */
+	public abstract Object getValidDegenerationMap(String s);
+
+	/**
+	 * A method to get an array of the DOF labels of the analysis model.
+	 * @return an array of the DOF labels of the analysis model
+	 */
+	public StringPointValues getAnalysisModelDOFLabels() {
+		return analysisModel.getDOFLabels();
+	}
+	
+	/**
+	 * A method to get an array of the DOF labels of the analysis model, transformed to labels of forces.
+	 * @return an array of the DOF labels of the analysis model, transformed to labels of forces.
+	 */
+	public String[] getDualVariableLabels() {
+		String[] labels = new String[analysisModel.getDOFLabels().getSize()];
+
+		for (int i = 0; i < labels.length; i++) {
+			String s = analysisModel.getDOFLabels().getPointValue(i);
+			labels[i] = "" + this.problemDriver.getDualVariableLabel() + "-" + s;
+		}
+		return labels;
+	}
+	
+	/**
+	 * A method to get the problem driver.
+	 * @return the ProblemDriver
+	 */
+	public ProblemDriver getProblemDriver() {
+			return problemDriver;
 	}
 
 	/**
-	 * This method returns a String array list with the existing materials
-	 * names.
+	 * A method to set the problem driver.
+	 * @param problemDriver the ProblemDriver to set
+	 */
+	public void setProblemDriver(ProblemDriver problemDriver) {
+			this.problemDriver = problemDriver;
+	}
+
+	/**
+	 * A method to get the analysis model label.
+	 * @return the analysis model label
+	 */
+	public String getAnalysisModelLabel() {
+		return analysisModel.getLabel();
+	}
+	
+	/**
+	 * A method to get the analysis model.
+	 * @return the AnalysisModel
+	 */
+	public AnalysisModel getAnalysisModel() {
+		return analysisModel;
+	}
+
+	/**
+	 * A method to set the analysis model.
+	 * @param s the AnalysisModel label
+	 */
+	public void setAnalysisModel(String s) {
+		this.analysisModel = this.getAnalysisModel(s);
+	}
+
+	/**
+	 * The method gets all the analysis model types available for the
+	 * Combinable.
+	 * @return a list of all ananylsis model types
+	 */
+	public String[] getAnalysisModelTypes() {
+		String[] types = new String[getValidAnalysisModelsFromINSANE().size()];
+		for (int i = 0; i < types.length; i++) {
+			types[i] = this.getValidAnalysisModelsFromINSANE().get(i).getLabel();
+		}
+		return types;
+	}
+
+	/**
+	 * The method gets the specified Analysis Model.
+	 * @param s the name of the Analysis Model to get
+	 * @return the AnalysisModel
+	 */
+	private AnalysisModel getAnalysisModel(String s) {
+		AnalysisModel an = null;
+		for (int i = 0; i < this.getAnalysisModelTypes().length; i++) {
+			if (this.getAnalysisModelTypes()[i].equals(s)) {
+				an = this.getValidAnalysisModelsFromINSANE().get(i);
+			}
+		}
+		return an;
+	}
+
+	/**
+	 * The method creates a instance of a specified class.
+	 * @param s the label of the "instanciable" class
+	 * @return a "combinable" object.
+	 */
+	public static Combinable getInstance(String s) {
+		if (s.equals("Framed Static Linear Analysis")) {
+			return new FramedStaticLinearAnalysis();
+		}
+		return null;
+	}
+	
+	/**
+	 * @return an instance.
+	 */
+	public static ArrayList<String> getInstanciables() {
+		ArrayList<String> s = new ArrayList<String>();
+		s.add("Framed Static Linear Analysis");
+		s.add("Not Implemented Analysis");
+		s.add("Albert Eisntein Analysis");
+		s.add("INSANE Analysis");
+		s.add("Combinable do \u03e7\u03e3\u039b\u03ed\u03e2\u03e6\u03ca Analysis");
+		return s;
+	}
+	
+	/**
+	 * @return the materialsMap
+	 */
+	public HashMap<String, Material> getMaterialsMap() {
+		return materialsMap;
+	}
+
+	/**
+	 * @param materialsMap the materialsMap to set
+	 */
+	public void setMaterialsMap(HashMap<String, Material> materialsMap) {
+		this.materialsMap = materialsMap;
+	}
+	
+	/**
+	 * @return the degenerationsMaps
+	 */
+	public HashMap<String, Degeneration> getDegenerationsMap() {
+		return degenerationsMap;
+	}
+
+	/**
+	 * @param degenerationsMap the degenerationsMap to set
+	 */
+	public void setDegenerationsMap(HashMap<String, Degeneration> degenerationsMap) {
+		this.degenerationsMap = degenerationsMap;
+	}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////    ////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////// || ////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////// || ///// OLD CODE /////////////////////////////////////////////////////////////////
+/////////////////////////////////////////// \/ ////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////    ////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	/**
+	 * This method returns a String array list with the existing materials names.
 	 * @return matList the list of existing materials labels.
 	 */
 	public ArrayList<String> getExistingMaterialsList() {
@@ -148,25 +357,6 @@ public abstract class Combinable implements Serializable {
 		return mat.getMaterialValues();
 	}
 	
-	
-	/**
-	 * Allows the material creation. 
-	 * @param label the material's label.
-	 * @param instance the material's instance.
-	 * @param map the material value's map.
-	 */
-	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
-		
-	/**
-	 * The method removes the material of the materials map.
-	 * @param s the label of the material
-	 */
-	public void removeMaterial(String s) {
-		
-		materialsMap.remove(s);	
-		
-	}	
-	
 	/**
 	 * This method returns a String array list with the existing degenerations names.
 	 * @return matList the list of existing materials labels.
@@ -192,7 +382,6 @@ public abstract class Combinable implements Serializable {
 		return map;
 	}
 
-	
 	/**
 	 * @return the arraylist of degenerations.
 	 */
@@ -203,23 +392,6 @@ public abstract class Combinable implements Serializable {
 	 */
 	public abstract ArrayList<String> getDegenerationsList();
 		
-	/**
-	 * Allows the degeneration creation. 
-	 * @param label the degeneration's label.
-	 * @param instance the degeneration's instance.
-	 * @param values the degeneration's values.
-	 */
-	public abstract void addDegeneration(String label, String instance, Object values);
-	
-	/**
-	 * Sets the material at a prescribed degeneration.
-	 * @param label the degeneration label 
-	 * @param instance the kind of degeneration
-	 * @param mat the material to set
-	 */
-	public abstract void setMaterialAtDegeneration(String label, String instance, String mat);
-	
-	
 	/**
 	 * This method returns a hash map with the necessary values for a given
 	 * instance.
@@ -236,412 +408,6 @@ public abstract class Combinable implements Serializable {
 		return material.getConstitutiveModels();
 	}
 
-	/**
-	 * A method to get an array of the DOF labels of the analysis model.
-	 * @return an array of the DOF labels of the analysis model
-	 */
-	public StringPointValues getAnalysisModelDOFLabels() {
-		return analysisModel.getDOFLabels();
-	}
-	
-		/**
-	 * A method to get an array of the DOF labels of the analysis model, transformed to labels of forces.
-	 * @return an array of the DOF labels of the analysis model, transformed to labels of forces.
-	 */
-	public String[] getAnalysisModelDOFLabelsTransformed() {
-		String[] labels = new String[analysisModel.getDOFLabels().getSize()];
-
-		for (int i = 0; i < labels.length; i++) {
-			String s = analysisModel.getDOFLabels().getPointValue(i);
-			if (s.equals("Dx")) {
-				labels[i] = "Fx";
-			} else if (s.equals("Dy")) {
-				labels[i] = "Fy";
-			} else if (s.equals("Dz")) {
-				labels[i] = "Fz";
-			} else if (s.equals("Rx")) {
-				labels[i] = "Mx";
-			} else if (s.equals("Ry")) {
-				labels[i] = "My";
-			} else if (s.equals("Rz")) {
-				labels[i] = "Mz";
-			}
-		}
-		return labels;
-	}
-	
-	/**
-	 * @return the analysisModelLabel
-	 */
-	public String getAnalysisModelLabel() {
-		return analysisModel.getLabel();
-	}
-	
-	/**
-	 * @return the analysisModel
-	 */
-	public AnalysisModel getAnalysisModel() {
-		return analysisModel;
-	}
-
-	/**
-	 * @param s the analysisModel name
-	 */
-	public void setAnalysisModel(String s) {
-		this.analysisModel = this.getAnalysisModel(s);
-	}
-
-	/**
-	 * @return the element
-	 */
-	public Element getElement() {
-		return element;
-	}
-
-	/**
-	 * @param element the element to set
-	 */
-	public void setElement(Element element) {
-		this.element = element;
-	}
-
-	/**
-	 * The method gets all the analysis model types available for the
-	 * Combinable.
-	 * @return a list of all ananylsis model types
-	 */
-	public String[] getAnalysisModelTypes() {
-		String[] types = new String[getAnalysisModelList().size()];
-		for (int i = 0; i < types.length; i++) {
-			types[i] = this.getAnalysisModelList().get(i).getLabel();
-		}
-		return types;
-	}
-
-	/**
-	 * The method gets the specified Analysis Model.
-	 * @param s the name of the Analysis Model to get
-	 * @return the AnalysisModel
-	 */
-	public AnalysisModel getAnalysisModel(String s) {
-		AnalysisModel an = null;
-		for (int i = 0; i < this.getAnalysisModelTypes().length; i++) {
-			if (this.getAnalysisModelTypes()[i].equals(s)) {
-				an = this.getAnalysisModelList().get(i);
-			}
-		}
-		return an;
-	}
-
-	/**
-	 * The method creates a instance of a specified class.
-	 * @param s the label of the "instanciable" class
-	 * @return a "combinable" object.
-	 */
-	public static Combinable getInstance(String s) {
-		if (s.equals("Framed Static Linear Analysis")) {
-			return new FramedStaticLinearAnalysis();
-		}
-		return null;
-	}
-	
-	/**
-	 * @return an instance.
-	 */
-	public static String[] getInstanciables() {
-		String[] s = new String[4];
-		s[0] = "Framed Static Linear Analysis";
-		s[1] = "Ulalá!!!";
-		s[2] = "Albert Eisntein@@@@@@";
-		s[3] = "INSANEEEE";
-		return s;
-	}
-	
-	/**
-	 * Return the loadsMap.
-	 * @return the loadsMap
-	 */
-	public HashMap<String, HashMap<String, HashMap<String, Double>>> getLoadsMap() {
-		return loadsMap;
-	}
-
-	/**
-	 * @param dataStructure the data structure of the model
-	 * @param nodeId the node's ID
-	 * @param loadName the name of the load
-	 * @param direction the specific load direction
-	 * @param value the value of the load
-	 */
-	public void setLoadsMap(HalfEdgeDataStructure dataStructure, String nodeId, String loadName, String direction, Double value) {
-		try {
-			loadsMap.get(nodeId);
-			try {
-				loadsMap.get(nodeId).get(loadName).put(direction, value);
-			} catch (NullPointerException e) {
-				loadsMap.get(nodeId).put(loadName, new HashMap<String, Double>());
-				loadsMap.get(nodeId).get(loadName).put(direction, value);
-			}
-		} catch (NullPointerException e) {
-			loadsMap.put(nodeId, new HashMap<String, HashMap<String, Double>>());
-			loadsMap.get(nodeId).put(loadName, new HashMap<String, Double>());
-			loadsMap.get(nodeId).get(loadName).put(direction, value);
-		}
-		if (direction != null && value != null) {
-			dataStructure.getVertex(nodeId).setValue(direction, value);
-		}
-	}
-	
-	/**
-	 * A method to get the existing loads of a node.
-	 * @param nodeId the node's ID
-	 * @return an array of the node's loads 
-	 */
-	public ArrayList<String> getLoadsOfNode(String nodeId) {
-		ArrayList<String> s = new ArrayList<String>();
-		
-		try {
-			Iterator<String> itr = loadsMap.get(nodeId).keySet().iterator();
-			while (itr.hasNext()) {
-				s.add(itr.next());
-			}
-			Collections.sort(s);
-		} catch (NullPointerException e) { }
-		
-		return s;
-	}
-	
-	/**
-	 * A method to add a new load to the node.
-	 * @param dataStructure the data structure of the model
-	 * @param nodeId the node's ID
-	 * @param loadName the name of the new load
-	 */
-	public void addLoadToNode(HalfEdgeDataStructure dataStructure, String nodeId, String loadName) {
-		this.setLoadsMap(dataStructure, nodeId, loadName, null, null);
-	}
-	
-	/**
-	 * A method to remove a load of the node.
-	 * @param nodeId the node's ID
-	 * @param loadName the name of the load to remove
-	 */
-	public void removeLoadOfNode(String nodeId, String loadName) {
-		this.getLoadsMap().get(nodeId).remove(loadName);
-	}
-		
-	/**
-	 * Return the releasesMap.
-	 * @return the releasesMap
-	 */
-	public HashMap<String, HashMap<String, Boolean>> getReleasesMap() {
-		return releasesMap;
-	}
-
-	/**
-	 * @param nodeId the node's ID
-	 * @param direction the direction of the release
-	 * @param released the value of release (true or false)
-	 */
-	public void setReleasesMap(String nodeId, String direction, Boolean released) {
-		try {
-			releasesMap.get(nodeId).put(direction, released);
-		} catch (NullPointerException e) {
-			releasesMap.put(nodeId, new HashMap<String, Boolean>());
-			releasesMap.get(nodeId).put(direction, released);
-		}
-	}
-	
-	/**
-	 * Return the preStrainsMap.
-	 * @return the preStrainsMap
-	 */
-	public HashMap<String, HashMap<String, Double>> getPreStrainsMap() {
-		return preStrainsMap;
-	}
-
-	/**
-	 * @param nodeId the node's ID
-	 * @param direction the specific pre-strain direction
-	 * @param value the value of the pre-strain
-	 */
-	public void setPreStrainsMap(String nodeId, String direction, Double value) {
-		try {
-			preStrainsMap.get(nodeId).put(direction, value);
-		} catch (NullPointerException e) {
-			preStrainsMap.put(nodeId, new HashMap<String, Double>());
-			preStrainsMap.get(nodeId).put(direction, value);
-		}
-	}
-
-	/**
-	 * Return the tempChangeMap.
-	 * @return the tempChangeMap
-	 */
-	public HashMap<String, HashMap<String, HashMap<String, Double>>> getTempChangeMap() {
-		return tempChangeMap;
-	}
-
-	/**
-	 * @param elementId the element's ID
-	 * @param tempChangeName the name of the load
-	 * @param position the specific temperature change position
-	 * @param value the temperature value
-	 */
-	public void setTempChangeMap(String elementId, String tempChangeName, String position, Double value) {
-		try {
-			tempChangeMap.get(elementId);
-			try {
-				tempChangeMap.get(elementId).get(tempChangeName).put(position, value);
-			} catch (NullPointerException e) {
-				tempChangeMap.get(elementId).put(tempChangeName, new HashMap<String, Double>());
-				tempChangeMap.get(elementId).get(tempChangeName).put(position, value);
-			}
-		} catch (NullPointerException e) {
-			tempChangeMap.put(elementId, new HashMap<String, HashMap<String, Double>>());
-			tempChangeMap.get(elementId).put(tempChangeName, new HashMap<String, Double>());
-			tempChangeMap.get(elementId).get(tempChangeName).put(position, value);
-		}
-	}
-	
-	/**
-	 * A method to get the existing temperature changes of an element.
-	 * @param elementId the element's ID
-	 * @return an array of the element's temperature changes
-	 */
-	public ArrayList<String> getTempChangesOfElement(String elementId) {
-		ArrayList<String> s = new ArrayList<String>();
-		
-		try {
-			Iterator<String> itr = tempChangeMap.get(elementId).keySet().iterator();
-			while (itr.hasNext()) {
-				s.add(itr.next());
-			}
-			Collections.sort(s);
-		} catch (NullPointerException e) { }
-		
-		return s;
-	}
-	
-	/**
-	 * A method to add a new temperature change to the element.
-	 * @param elementId the element's ID
-	 * @param tempChangeName the name of the new temperature change
-	 */
-	public void addTempChangeToElement(String elementId, String tempChangeName) {
-		this.setTempChangeMap(elementId, tempChangeName, null, null);
-	}
-	
-	/**
-	 * A method to remove a temperature change of the element.
-	 * @param elementId the element's ID
-	 * @param tempChangeName the name of the temperature change to remove
-	 */
-	public void removeTempChangeOfElement(String elementId, String tempChangeName) {
-		this.getTempChangeMap().get(elementId).remove(tempChangeName);
-	}
-
-	/**
-	 * Return the initialEquivalentNodalForcesMap.
-	 * @return the initialEquivalentNodalForcesMap
-	 */
-	public HashMap<String, HashMap<String, HashMap<String, Double>>> getInitialEquivalentNodalForcesMap() {
-		return initialEquivalentNodalForcesMap;
-	}
-
-	/**
-	 * @param nodeId the node's ID
-	 * @param initialEquivalentNodalForcesName the name of the initial equivalent nodal forces
-	 * @param direction the specific direction of the force
-	 * @param value the force value
-	 */
-	public void setInitialEquivalentNodalForcesMap(String nodeId, String initialEquivalentNodalForcesName, String direction, Double value) {
-		try {
-			initialEquivalentNodalForcesMap.get(nodeId);
-			try {
-				initialEquivalentNodalForcesMap.get(nodeId).get(initialEquivalentNodalForcesName).put(direction, value);
-			} catch (NullPointerException e) {
-				initialEquivalentNodalForcesMap.get(nodeId).put(initialEquivalentNodalForcesName, new HashMap<String, Double>());
-				initialEquivalentNodalForcesMap.get(nodeId).get(initialEquivalentNodalForcesName).put(direction, value);
-			}
-		} catch (NullPointerException e) {
-			initialEquivalentNodalForcesMap.put(nodeId, new HashMap<String, HashMap<String, Double>>());
-			initialEquivalentNodalForcesMap.get(nodeId).put(initialEquivalentNodalForcesName, new HashMap<String, Double>());
-			initialEquivalentNodalForcesMap.get(nodeId).get(initialEquivalentNodalForcesName).put(direction, value);
-		}
-	}
-	
-	/**
-	 * A method to get the existing initial equivalent nodal forces of an element.
-	 * @param nodeId the node's ID
-	 * @return an array of the node's initial equivalent nodal forces
-	 */
-	public ArrayList<String> getInitialEquivalentNodalForcesOfNode(String nodeId) {
-		ArrayList<String> s = new ArrayList<String>();
-		
-		try {
-			Iterator<String> itr = initialEquivalentNodalForcesMap.get(nodeId).keySet().iterator();
-			while (itr.hasNext()) {
-				s.add(itr.next());
-			}
-			Collections.sort(s);
-		} catch (NullPointerException e) { }
-		
-		return s;
-	}
-	
-	/**
-	 * A method to add a new initial equivalent nodal force to the node.
-	 * @param nodeId the node's ID
-	 * @param initialEquivalentNodalForcesName the name of the new initial equivalent nodal force
-	 */
-	public void addInitialEquivalentNodalForcesToNode(String nodeId, String initialEquivalentNodalForcesName) {
-		this.setInitialEquivalentNodalForcesMap(nodeId, initialEquivalentNodalForcesName, null, null);
-	}
-	
-	/**
-	 * A method to remove a initial equivalent nodal force of the node.
-	 * @param nodeId the node's ID
-	 * @param initialEquivalentNodalForcesName the name of the initial equivalent nodal force to remove
-	 */
-	public void removeInitialEquivalentNodalForcesOfElement(String nodeId, String initialEquivalentNodalForcesName) {
-		this.getInitialEquivalentNodalForcesMap().get(nodeId).remove(initialEquivalentNodalForcesName);
-	}
-	
-	/**
-	 * @return the materialsMap
-	 */
-	public HashMap<String, Material> getMaterialsMap() {
-		return materialsMap;
-	}
-
-	/**
-	 * @param materialsMap the materialsMap to set
-	 */
-	public void setMaterialsMap(HashMap<String, Material> materialsMap) {
-		this.materialsMap = materialsMap;
-	}
-	
-	/**
-	 * @return the degenerationsMaps
-	 */
-	public HashMap<String, Degeneration> getDegenerationsMap() {
-		return degenerationsMap;
-	}
-
-	/**
-	 * @param degenerationsMap the degenerationsMap to set
-	 */
-	public void setDegenerationsMap(HashMap<String, Degeneration> degenerationsMap) {
-		this.degenerationsMap = degenerationsMap;
-	}
-	
-	/**
-	 * Returns the label of the materials that are being actually used.
-	 * @return the usedMaterialslist
-	 */
-	public abstract ArrayList<String> getUsedMaterialsList();
-
-	
 	/**
 	 * Returns the label of the given material.
 	 * @param map the materials map
