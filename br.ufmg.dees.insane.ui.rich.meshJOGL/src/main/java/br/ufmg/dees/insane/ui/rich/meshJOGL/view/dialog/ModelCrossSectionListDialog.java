@@ -41,6 +41,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -64,6 +65,7 @@ import javax.swing.table.TableModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
@@ -110,8 +112,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
-		degenerationsList = combinable.getExistingDegenerationsList();
-								
+		this.degenerationsList = combinable.getExistingDegenerationsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
 		columnName = new String[2];
@@ -483,51 +484,53 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * Removes a material from the list, as long as it's not used.
 	 */
 	private void removeDegeneration() {
-//		if (listPanel.getSelectedValues().length != 0) {
-//			String matName = degenerationsList.get(matIndex);
-//
-//			int value;
-//			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgMaterial_msg7") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-//
-//			if (value == JOptionPane.YES_OPTION) {
-//				int total = 0;
-//		
-//				if (!facesList.isEmpty()) {
-//					
-//					for (int i = 0; i < facesList.size(); i++) {
-//						for (int j = 0; j < facesList.size(); j++) {
-//							if (facesList.get(j).getValue("material").equals(degenerationsList.get(matIndex))) {
-//								total++;
-//								i = facesList.size();
-//							}
-//						}
-//					}
-//					
-//					if (total != 0) {
-//						String msg = bundle.getString("dlgMaterial_msg14");
-//						frame.getStatusBar().addText(msg);
-//						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-//					} else {
-//						degenerationsList.remove(matIndex);
-//						listPanel.setListData(this.updatesMaterialNames());
-//						listPanel.repaint();
-//						listPanel.setSelectedIndex(0);
-//					}
-//				} else {
-//					degenerationsList.remove(matIndex);
-//					listPanel.setListData(this.updatesMaterialNames());
-//					listPanel.repaint();
-//					listPanel.setSelectedIndex(0);
-//				}
-//			
-//			}
-//		}
-//		if (listPanel.getSelectedValues().length == 0) {
-//			tabLines = new Object[11][2];
-//			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-//			tableMat.setModel(tblModel);
-//			tableMat.repaint();
-//		}
+		LinkedList<Edge>  edgesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure().getEdgesList();
+		if (listPanel.getSelectedValues().length != 0) {
+			String matName = degenerationsList.get(matIndex);
+
+			int value;
+			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgMaterial_msg7") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+			if (value == JOptionPane.YES_OPTION) {
+				int total = 0;
+		
+				if (!edgesList.isEmpty()) {
+					
+						for (int j = 0; j < edgesList.size(); j++) {
+							if (edgesList.get(j).getValues().containsKey("DEGENERATION")) {
+								if (edgesList.get(j).getValues().get("DEGENERATION").equals(degenerationsList.get(matIndex))) {
+									total++;
+									j = edgesList.size();
+								}
+							}								
+						}
+					
+					
+					if (total != 0) {
+						String msg = bundle.getString("dlgMaterial_msg14");
+						frame.getStatusBar().addText(msg);
+						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					} else {
+						degenerationsList.remove(matIndex);
+						listPanel.setListData(this.updatesDegenerationNames());
+						listPanel.repaint();
+						listPanel.setSelectedIndex(0);
+					}
+				} else {
+					degenerationsList.remove(matIndex);
+					listPanel.setListData(this.updatesDegenerationNames());
+					listPanel.repaint();
+					listPanel.setSelectedIndex(0);
+				}
+			
+			}
+		}
+		if (listPanel.getSelectedValues().length == 0) {
+			tabLines = new Object[11][2];
+			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
+			tableMat.setModel(tblModel);
+			tableMat.repaint();
+		}
 	}	
 
 	/** 
@@ -611,9 +614,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			CreateMaterialCommand mat = new CreateMaterialCommand(intFrame);
 			mat.execute();
 		
-			// ComboBox
-			
-			
+			// ComboBox			
 			ArrayList<String> idMaterialList = combinable.getExistingMaterialsList();
 			cmbMatMedia.removeAllItems();
 			

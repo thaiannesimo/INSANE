@@ -67,7 +67,7 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
  * This class allows the user to create new materials.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora
+ * @author Cordeiro, Debora & Pitangueira, Roque
  * @since 01/10/2007
  * @version 08/07/2009
  */

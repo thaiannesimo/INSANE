@@ -58,13 +58,15 @@ import javax.swing.table.AbstractTableModel;
 import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 
 /**
  * This class represents a dialog to set node attributes.
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Vilela, Carlos & Cordeiro, Debora & Pitangueira, Roque
  * @since 5 August 2009
  */
 public class ElementAttributesDialog extends JDialog implements ActionListener, ChangeListener {
@@ -82,7 +84,6 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private JTable					tableConstraints;
 	private JTable					tableAngles;
 	
-	private JComboBox				comboMat;
 	private JComboBox				comboCS;
 	
 	private InternalInterfaceAttributes	intFrame;
@@ -92,6 +93,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private ResourceBundle			bundle;
 	private ArrayList<Edge>			edgeList;
 	private Combinable				combinable;
+	private HalfEdgeDataStructure   dataStructure;
 	
 	private static Dimension		dimPanelC1			= new Dimension(10, 20);
 	private static Dimension		dimPanelC2			= new Dimension(270, 190);
@@ -109,6 +111,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.intFrame = parent;
 		this.edgeList = edgeList;
 		this.combinable = intFrame.getCombinable();
+		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -128,9 +131,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
-		tabbedPane.add("Cross Section & Material", getTabCSMat());
+		tabbedPane.add("Cross Section", getTabCSMat());
 		tabbedPane.add("Temperature Changes", getTabTempChanges());
-		//tabbedPane.add("Releases", getTabMass());
+		tabbedPane.add("Releases", getTabMass());
 		//tabbedPane.add("Pre-Strains", getTabConstraints());
 		//tabbedPane.add("Initial Equivalent Nodal Forces", getTabPreDisplacements());
 		
@@ -174,8 +177,6 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		JPanel panelCSMat = new JPanel();
 		panelCSMat.setLayout(new BoxLayout(panelCSMat, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(panelCSMat, new Dimension(w, 190));
-
-		ArrayList<String> idMaterialList = combinable.getExistingMaterialsList();
 		ArrayList<String> idDegenerationsList = combinable.getExistingDegenerationsList();
 		Dimension dimComboBox = new Dimension(250, 25);
 		
@@ -187,28 +188,10 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
-
-		JLabel label1 = new JLabel();
-		label1.setText("Choose the element's material:");
 		
 		JLabel label2 = new JLabel();
-		label2.setText("Choose the element's cross section:");
-
-		comboMat = new JComboBox();
-		comboMat.setAutoscrolls(true);
-		comboMat.setBackground(Color.white);
-		comboMat.setForeground(Color.black);
-		for (int i = 0; i < idMaterialList.size(); i++) {
-			comboMat.addItem(idMaterialList.get(i));
-		}
-		if (comboMat.getItemCount() == 0) {
-			comboMat.addItem("< No materials to select! >");
-			comboMat.setSelectedIndex(0);
-		} else {
-			comboMat.setSelectedItem(combinable.getElementMaterialMap().get(edgeList.get(0).getId()));
-		}
-		comboMat.setPreferredSize(dimComboBox);
-		
+		label2.setText("Choose the element's degeneration:");
+				
 		comboCS = new JComboBox();
 		comboCS.setAutoscrolls(true);
 		comboCS.setBackground(Color.white);
@@ -220,12 +203,16 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			comboCS.addItem("< No cross sections to select! >");
 			comboCS.setSelectedIndex(0);
 		} else {
-			comboCS.setSelectedItem(combinable.getElementCrossSectionMap().get(edgeList.get(0).getId()));
+			
+			if (edgeList.get(0).getValues().containsKey("DEGENERATION")) {
+				comboCS.setSelectedItem(edgeList.get(0).getValues().get("DEGENERATION"));
+			} else {
+				comboCS.setSelectedItem(0);
+			}
+			
 		}
 		comboCS.setPreferredSize(dimComboBox);
-		
-		panelC2.add(label1);
-		panelC2.add(comboMat);
+				
 		panelC2.add(label2);
 		panelC2.add(comboCS);
 		
@@ -606,22 +593,16 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			try {
 				for (int i = 0; i < edgeList.size(); i++) {
 					String elementID = this.edgeList.get(i).getId();
-					
-					String materialName = (String) this.comboMat.getSelectedItem();
-					if (materialName != "") {
-						this.combinable.setElementMaterialMap(elementID, materialName);
-					} else {
-						throw e1;
-					}
-					
 					String crossSectionName = (String) this.comboCS.getSelectedItem();
-					if (crossSectionName != "") {
-						this.combinable.setElementCrossSectionMap(elementID, crossSectionName);
+					if (!crossSectionName.equals("") && !crossSectionName.equals("< No cross sections to select! >")) {
+						this.dataStructure.getEdge(elementID).setValue("DEGENERATION", crossSectionName);
 					} else {
 						throw e2;
 					}
 				}
+				
 				this.dispose();
+				
 			} catch (NullPointerException exc) {
 				if (exc.equals(e1)) {
 					JOptionPane.showMessageDialog(intFrame, "Please select a material.", "Error Message", JOptionPane.ERROR_MESSAGE);

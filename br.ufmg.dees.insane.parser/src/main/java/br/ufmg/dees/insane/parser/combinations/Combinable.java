@@ -59,9 +59,7 @@ public abstract class Combinable implements Serializable {
 	// nodes
 	private HashMap<String, HashMap<String, HashMap<String, Double>>> loadsMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
 	
-	// elements
-	private HashMap<String, String> elementCrossSectionMap = new HashMap<String, String>();
-	private HashMap<String, String> elementMaterialMap = new HashMap<String, String>();
+	// elements	
 	private HashMap<String, HashMap<String, Boolean>> releasesMap = new HashMap<String, HashMap<String, Boolean>>();
 	private HashMap<String, HashMap<String, Double>> preStrainsMap = new HashMap<String, HashMap<String, Double>>();
 	private HashMap<String, HashMap<String, HashMap<String, Double>>> tempChangeMap = new HashMap<String, HashMap<String, HashMap<String, Double>>>();
@@ -430,37 +428,7 @@ public abstract class Combinable implements Serializable {
 	public void removeLoadOfNode(String nodeId, String loadName) {
 		this.getLoadsMap().get(nodeId).remove(loadName);
 	}
-	
-	/**
-	 * @return the elementCrossSectionMap
-	 */
-	public HashMap<String, String> getElementCrossSectionMap() {
-		return elementCrossSectionMap;
-	}
-
-	/**
-	 * @param elementID the ID of the element to set
-	 * @param crossSectionName the name of the cross section to set
-	 */
-	public void setElementCrossSectionMap(String elementID, String crossSectionName) {
-		this.elementCrossSectionMap.put(elementID, crossSectionName);
-	}
-
-	/**
-	 * @return the elementMaterialMap
-	 */
-	public HashMap<String, String> getElementMaterialMap() {
-		return elementMaterialMap;
-	}
-
-	/**
-	 * @param elementID the ID of the element to set
-	 * @param materialName the name of the material to set
-	 */
-	public void setElementMaterialMap(String elementID, String materialName) {
-		this.elementMaterialMap.put(elementID, materialName);
-	}
-	
+		
 	/**
 	 * Return the releasesMap.
 	 * @return the releasesMap

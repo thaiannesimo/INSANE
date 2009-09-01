@@ -1608,14 +1608,5 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	public void setNodeHashMap(String nodeId, String string, Object value) {
 		this.getVertex(nodeId).setValue(string, value);
 	}
-	
-	/**
-	 * A method to set values on the edge's HashMap.
-	 * @param edgeId the edge's ID
-	 * @param string the type of value and its direction
-	 * @param value the value of 'string'
-	 */
-	public void setEdgeHashMap(String edgeId, String string, Object value) {
-		this.getVertex(edgeId).setValue(string, value);
-	}
+		
 }

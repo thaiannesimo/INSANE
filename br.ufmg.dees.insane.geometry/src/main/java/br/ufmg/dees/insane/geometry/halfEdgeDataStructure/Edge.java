@@ -46,14 +46,13 @@ public class Edge implements Serializable {
 	private Vertex vStart;
 	private Vertex vEnd;
 	private Curve shapeCurve = null;
-	private HashMap<String, Object> values;
-
-	
+	private HashMap<String, Object> values;	
 
 	/**
 	 * The constructor default.
 	 */
 	public Edge() {
+		this.values = new HashMap<String, Object>();
 	}
 
 	/**
@@ -62,6 +61,7 @@ public class Edge implements Serializable {
 	 * @param heL The left halfedge.
 	 */
 	public Edge(HalfEdge heR, HalfEdge heL) {
+		this.values = new HashMap<String, Object>();
 		this.rightHalfEdge = heR;
 		this.leftHalfEdge = heL;
 		this.vStart = rightHalfEdge.getVertex();
@@ -74,6 +74,7 @@ public class Edge implements Serializable {
 	 * @param v2 The second vertex.
 	 */
 	public Edge(Vertex v1, Vertex v2) {
+		this.values = new HashMap<String, Object>();
 		this.vStart = v1;
 		this.vEnd = v2;
 		this.rightHalfEdge = new HalfEdge(v1, this);
@@ -87,6 +88,7 @@ public class Edge implements Serializable {
 	 * @param iD The vertex id.
 	 */
 	public Edge(String iD, Vertex v1, Vertex v2) {
+	
 		this.vStart = v1;
 		this.vEnd = v2;
 		this.rightHalfEdge = new HalfEdge(v1, this);
@@ -191,6 +193,15 @@ public class Edge implements Serializable {
 	 */
 	public void setValues(HashMap<String, Object> values) {
 		this.values = values;
+	}
+	
+	/**
+	 * The method set a value at a key of the edge values.
+	 * @param key The key of the value.
+	 * @param value The value.
+	 */
+	public void setValue(String key, Object value) {
+		this.values.put(key, value);
 	}
 	
 }
