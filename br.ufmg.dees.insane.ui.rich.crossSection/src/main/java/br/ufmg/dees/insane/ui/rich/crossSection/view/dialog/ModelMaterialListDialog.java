@@ -108,8 +108,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
-		materialsList = combinable.getExistingMaterialsList();
-		sectionsList = combinable.getExistingDegenerationsList();
+		materialsList = this.getExistingMaterialsList();
+		sectionsList = this.getExistingDegenerationsList();
 						
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
@@ -178,7 +178,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panel1, dimPanelCombo);
 
 		// ComboBox
-		ArrayList<String> idMaterialList = combinable.getMaterialList();
+		ArrayList<String> idMaterialList = combinable.getValidMaterialTypes();
 		
 		cmbMatMedia = new JComboBox();
 		for (int i = 0; i < idMaterialList.size(); i++) {
@@ -351,7 +351,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialNames
 	 */
 	private String[] updatesMaterialNames() {
-		materialsList = combinable.getExistingMaterialsList();;
+		materialsList = this.getExistingMaterialsList();;
 
 		int nMat = materialsList.size();
 		materialNames = new String[nMat];
@@ -369,7 +369,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @param mat The MeshMaterial
 	 */
 	private void updateMatPropertiesPanel(String mat) {
-		HashMap<String, Double> matValues = combinable.getExistingMaterialsValues(mat);
+		HashMap<String, Double> matValues = this.getExistingMaterialsValues(mat);
 		 
 		if (matValues != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -414,7 +414,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			
 			String newName = dlg.getName();
 		
-			combinable.addMaterial(newName, currentMatMedia, combinable.getMaterialValues(currentMatMedia));
+			combinable.addMaterial(newName, currentMatMedia, combinable.getValidMaterialMap(currentMatMedia));
 			
 			listPanel.setListData(this.updatesMaterialNames());
 			listPanel.repaint();
@@ -520,16 +520,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			String mat = materialsList.get(this.matIndex);
 
 			ArrayList<String> keys = new ArrayList<String>();
-			Iterator<String> itr = combinable.getExistingMaterialsValues(mat).keySet().iterator();
+			Iterator<String> itr = this.getExistingMaterialsValues(mat).keySet().iterator();
 			while (itr.hasNext()) {
 				keys.add(itr.next());
 			}
 			Collections.sort(keys);
 
-			int cont = combinable.getExistingMaterialsValues(mat).keySet().size();
+			int cont = this.getExistingMaterialsValues(mat).keySet().size();
 			for (int i = 0; i < cont; i++) {
 				Double value = ((Double) tableMat.getModel().getValueAt(i, 1));
-				combinable.getExistingMaterialsValues(mat).put(keys.get(i), value);
+				this.getExistingMaterialsValues(mat).put(keys.get(i), value);
 			}
 		//	this.updateShearModulus(mat);
 
@@ -637,5 +637,37 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		}
 
 	}
+	
+	/**
+	 * This method returns a String array list with the existing materials
+	 * names.
+	 * @return matList the list of existing materials labels.
+	 */
+	public ArrayList<String> getExistingMaterialsList() {
+		ArrayList<String> matList = new ArrayList<String>();
+		matList.addAll(this.combinable.getMaterialsMap().keySet());
 
+		return matList;
+	}
+
+	/**
+	 * This method returns a Hash Map with the existing materials values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public HashMap<String, Double> getExistingMaterialsValues(String key) {
+		return combinable.getMaterialsMap().get(key).getMaterialValues();
+	}
+	
+	/**
+	 * This method returns a String array list with the existing degenerations names.
+	 * @return matList the list of existing materials labels.
+	 */
+	public ArrayList<String> getExistingDegenerationsList() {
+		ArrayList<String> cssList = new ArrayList<String>();
+		cssList.addAll(combinable.getDegenerationsMap().keySet());
+
+		return cssList;
+	}
+	
 }

@@ -122,7 +122,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.facesList = intFrame.getModel().getDiscreteDataStructure().getFacesList();
 		this.combinable = intFrame.getCombinable();
-		this.instanciables = combinable.getExistingMaterialsList();
+		this.instanciables = this.getExistingMaterialsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.selectedFacesList = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
 							
@@ -289,7 +289,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
 				mat.execute();
 							
-				instanciables = combinable.getExistingMaterialsList();
+				instanciables = getExistingMaterialsList();
 				int size2 = instanciables.size();
 				materialsLabelList = new String[size2];
 				for (int j = 0; j < size2; j++) {
@@ -466,6 +466,17 @@ selectedPointsLabelList = ((InnerListModel) selectedPointsList.getModel()).getSt
 	
 }
 
+/**
+ * This method returns a String array list with the existing materials
+ * names.
+ * @return matList the list of existing materials labels.
+ */
+public ArrayList<String> getExistingMaterialsList() {
+	ArrayList<String> matList = new ArrayList<String>();
+	matList.addAll(this.combinable.getMaterialsMap().keySet());
+
+	return matList;
+}
 
 } // end of initComponents
 
@@ -580,6 +591,8 @@ class InnerListModel extends AbstractListModel {
 	public void setStrings(String[] strings) {
 		this.strings = strings;
 	}
+	
+	
 
 }
 

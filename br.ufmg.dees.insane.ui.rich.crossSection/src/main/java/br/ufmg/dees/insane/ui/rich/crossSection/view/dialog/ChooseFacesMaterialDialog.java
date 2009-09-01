@@ -122,7 +122,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		this.selectedFacesList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
 		this.crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();				
 		this.combinable = intFrame.getCombinable();
-		this.materialsAvailable = combinable.getExistingMaterialsList();
+		this.materialsAvailable = this.getExistingMaterialsList();
 		
 		initComponents();
 	}
@@ -282,7 +282,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
 				mat.execute();
 							
-				materialsAvailable = combinable.getExistingMaterialsList();
+				materialsAvailable = getExistingMaterialsList();
 				int size2 = materialsAvailable.size();
 				materialsLabelList = new String[size2];
 				for (int j = 0; j < size2; j++) {
@@ -349,7 +349,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 				
 			}
 		});
-				
+		
 	} //end of initComponents
 	
 	
@@ -453,6 +453,17 @@ selectedFacesLabelList = ((InnerListModel) selectedFList.getModel()).getStrings(
 	
 } // end of initComponents
 
+/**
+ * This method returns a String array list with the existing materials
+ * names.
+ * @return matList the list of existing materials labels.
+ */
+public ArrayList<String> getExistingMaterialsList() {
+	ArrayList<String> matList = new ArrayList<String>();
+	matList.addAll(this.combinable.getMaterialsMap().keySet());
+
+	return matList;
+}
 
 } 
 
