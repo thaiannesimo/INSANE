@@ -57,7 +57,7 @@ public abstract class SolidMech extends ProblemDriver implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public String getDualVariableLabel() {
-		return "Load";
+		return "Force";
 	}
 
 	/** {@inheritDoc} */
