@@ -509,6 +509,19 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
+		
+		double w = ((IViewJOGL) this.view).getViewStateJOGL().getWidth();
+		double h = ((IViewJOGL) this.view).getViewStateJOGL().getHeight();
+		double d;
+		if (w > h) {
+			d = w;
+		} else {
+			d = h;
+		}
+		
+		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 60.0);
+	
+	
 	}
 
 // ****************************************************************************

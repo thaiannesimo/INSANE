@@ -25,12 +25,15 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import java.util.HashMap;
+
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 
 /** 
  * @author Débora Cordeiro
@@ -38,14 +41,14 @@ import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSe
  */
 public class ExportPrescribedDegenerationCommand implements Command {
 	
-	private InternalInterfaceDiscreteCrossSection intFrame;
+	private InternalInterfaceCrossSection intFrame;
 	
 	
 	/**
 	 * The constructor.
 	 * @param intFrame the intFrame the InternalInterfaceDiscreteCrossSection
 	 */
-	public ExportPrescribedDegenerationCommand(InternalInterfaceDiscreteCrossSection intFrame) {
+	public ExportPrescribedDegenerationCommand(InternalInterfaceCrossSection intFrame) {
 		this.intFrame = intFrame;
 	}   
 
@@ -53,8 +56,22 @@ public class ExportPrescribedDegenerationCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		intFrame.getCombinable().addDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "CrossSection", intFrame.getModel().getDiscreteDataStructure());
 		
+		HashMap<String, Object> map = (HashMap<String, Object>) intFrame.getCombinable().getDegenerationValues("PrescribedDegeneration");
+					
+		HashMap<String, Double> degValues = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().calculateProperties();
+		
+		map.put("AREA", degValues.get("AREA"));
+		map.put("INERTIA_X", degValues.get("Icz"));
+		map.put("INERTIA_y", degValues.get("Icy"));
+		map.put("INERTIA_Z", degValues.get("Icx"));
+		map.put("HEIGHT", 0.0);
+		map.put("THICKNESS", 0.0);
+		map.put("FORM_FACTOR_Y", degValues.get("FormFactorY"));
+		map.put("FORM_FACTOR_Z", 0.0);		
+		map.put("MATERIAL", ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));		
+		intFrame.getCombinable().addDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "PrescribedDegeneration", map);
+		intFrame.getCombinable().setMaterialAtDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "PrescribedDegeneration", (String) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));
 		JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");
 		
 		auxFrame.toFront();

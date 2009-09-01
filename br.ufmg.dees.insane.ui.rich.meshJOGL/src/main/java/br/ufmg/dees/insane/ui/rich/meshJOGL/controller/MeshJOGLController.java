@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * The mesh/attributes controller for the model.
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 24 July 2009
  */
 
@@ -65,10 +65,9 @@ public class MeshJOGLController extends ControllerJOGL {
 
 	private IViewJOGL					view;
 	private ElementsComposer			elementsComposer;
+	//private AxisComposer                axisComposer;
 	private NodesComposer				nodesComposer;
-	//private AxisComposer				axisComposer;
 	private RestraintsComposer			restraintsComposer;
-	private RestraintsStateComposer		restraintsStateComposer;
 
 // ****************************************************************************
 
@@ -104,11 +103,6 @@ public class MeshJOGLController extends ControllerJOGL {
 		restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure().getVerticesList());
 		restraintsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(restraintsComposer);
-		
-		restraintsStateComposer = new RestraintsStateComposer(this.view, this.getDataStructure().getVerticesList());
-		restraintsStateComposer.getVisualizable().setIsOn(true);
-		this.addComposer(restraintsStateComposer);
-
 	}
 	
 // ****************************************************************************	

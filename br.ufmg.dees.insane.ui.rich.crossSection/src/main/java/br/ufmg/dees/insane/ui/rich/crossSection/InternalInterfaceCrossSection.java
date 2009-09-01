@@ -128,6 +128,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawPolygonCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ExportPrescribedDegenerationCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.IsCrossSectionValidCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.SaveFileAsCommand;
@@ -315,7 +316,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton createMaterialBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif"))); 
 	private static CmdButton chooseFacesMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 	private static CmdButton verifyCSBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
-	
+	private static CmdButton exportModelBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif"))); 
 	//settings tool bar
 	private static JToolBar settingsToolBar = new JToolBar();
 	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
@@ -392,6 +393,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdCM = new ChooseFacesMaterialCommand(this);
 	private Command createMaterialCmd = new CreateMaterialCommand(this); 
 	private Command verifyCSCmd = new IsCrossSectionValidCommand(this);
+	private Command exportModelCmd = new ExportPrescribedDegenerationCommand(this);
 		
 	// Command Zoom
 	private Command redrawCmd = new RedrawCommandJOGL(this);
@@ -1199,6 +1201,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		discretizeCrossSectionCommand.setCommand(addCmdD);
 		discretizeCrossSectionCommand.removeListeners();
 		discretizeCrossSectionCommand.addActionListener(this);
+		
+		northtoolBar.add(exportModelBtn);
+		setDimensionButtons(exportModelBtn);
+		exportModelBtn.setToolTipText(bundle.getString("textChooseCrossSectionMaterialsM"));
+		exportModelBtn.setCommand(exportModelCmd);
+		exportModelBtn.removeListeners();
+		exportModelBtn.addActionListener(this);
 					
 		tbs.add(fileToolBar);
 		tbs.add(settingsToolBar);

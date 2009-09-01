@@ -186,6 +186,9 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 	}
 	
 	
+	
+	
+	
 	/**
 	 * Allows the degeneration creation. 
 	 * @param label the degeneration's label.
@@ -250,7 +253,7 @@ public class FramedStaticLinearAnalysis extends StaticLinearAnalysis implements 
 			
 			if (deg instanceof CrossSection) {
 				for (int j = 0; j < deg.getMaterialPoints().size(); j++) {
-					//usedMat.add(this.getMaterialKey(getMaterialsMap(), ((PrescribedDegeneration) deg).getMaterial()));
+					usedMat.add(this.getMaterialKey(getMaterialsMap(), deg.getMaterialPoints().get(j).getMaterial()));
 				}
 			} else if (deg instanceof PrescribedDegeneration) {
 					usedMat.add(this.getMaterialKey(getMaterialsMap(), ((PrescribedDegeneration) deg).getMaterial()));
