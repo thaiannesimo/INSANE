@@ -687,7 +687,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		if (e.getSource() == btnOk) {
 			
-			((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getRestraintsVisualizable().setIsOn(true);
+			((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getSpringsVisualizable().setIsOn(true);
 			
 			for (int i = 0; i < vertexList.size(); i++) {
 				

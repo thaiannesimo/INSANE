@@ -448,12 +448,12 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		
 				if (!sectionsList.isEmpty()) {
 					
-//					for (int i = 0; i < combinable.getUsedMaterialsList().size(); i++) {
-//							if (combinable.getUsedMaterialsList().get(i).equals(materialsList.get(matIndex))) {
-//								total++;
-//								i = sectionsList.size();
-//							}
-//					}
+					for (int i = 0; i < combinable.getUsedMaterialsList().size(); i++) {
+							if (combinable.getUsedMaterialsList().get(i).equals(materialsList.get(matIndex))) {
+								total++;
+								i = sectionsList.size();
+							}
+					}
 					
 					if (total != 0) {
 						String msg = bundle.getString("dlgMaterial_msg14");

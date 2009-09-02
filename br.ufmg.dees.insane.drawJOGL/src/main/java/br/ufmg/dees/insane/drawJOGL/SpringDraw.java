@@ -29,6 +29,8 @@ import java.awt.Color;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
@@ -37,8 +39,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
- * @since April 2004
+ * @author Samuel Penna, Debora Cordeiro
+ * @since September 2009
  */
 public abstract class SpringDraw extends Draw {
 
@@ -66,27 +68,27 @@ public abstract class SpringDraw extends Draw {
 		public void draw(GL gl) {
 			// delta value;
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-
+		
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 1.5 * delta / 3.0, this.getVo().getZ());
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 2.0 * delta / 3.0, this.getVo().getZ());
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 2.5 * delta / 3.0, this.getVo().getZ());
-			IPoint3d p5 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 3.0 * delta / 3.0, this.getVo().getZ());
-			IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 3.5 * delta / 3.0, this.getVo().getZ());
-			IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 4.0 * delta / 3.0, this.getVo().getZ());
-			IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() - 1.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() - 2.0 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ());
+			IPoint3d p4 = new IPoint3d(this.getVo().getX() - 2.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p5 = new IPoint3d(this.getVo().getX() - 3.0 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ());
+			IPoint3d p6 = new IPoint3d(this.getVo().getX() - 3.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4.0 * delta / 3.0, this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p8 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY(), this.getVo().getZ());
 
-			IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ() + delta / 3.0);
-			IPoint3d p10 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ() + delta / 3.0);
-			IPoint3d p11 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ() - delta / 3.0);
-			IPoint3d p12 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 4.5 * delta / 3.0, this.getVo().getZ() - delta / 3.0);
+			IPoint3d p9 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() + delta / 3.0);
+			IPoint3d p10 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() + delta / 3.0);
+			IPoint3d p11 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - delta / 3.0);
+			IPoint3d p12 = new IPoint3d(this.getVo().getX() - 4.5 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - delta / 3.0);
 
-			IPoint3d p13 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 5.0 * delta / 3.0, this.getVo().getZ() + delta / 3.0);
-			IPoint3d p14 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 5.0 * delta / 3.0, this.getVo().getZ() + delta / 3.0);
-			IPoint3d p15 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 5.0 * delta / 3.0, this.getVo().getZ() - delta / 3.0);
-			IPoint3d p16 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 5.0 * delta / 3.0, this.getVo().getZ() - delta / 3.0);
+			IPoint3d p13 = new IPoint3d(this.getVo().getX() - 5.0 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() + delta / 3.0);
+			IPoint3d p14 = new IPoint3d(this.getVo().getX() - 5.0 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() + delta / 3.0);
+			IPoint3d p15 = new IPoint3d(this.getVo().getX() - 5.0 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - delta / 3.0);
+			IPoint3d p16 = new IPoint3d(this.getVo().getX() - 5.0 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - delta / 3.0);
 
 			Color color1 = new Color(0.0f, 0.0f, 1.0f);
 			float[] colors1 = new float[3];
@@ -101,7 +103,7 @@ public abstract class SpringDraw extends Draw {
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.5f, 0.5f);
-			
+							
 			gl.glBegin(GL.GL_LINE_STRIP);
 			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -229,7 +231,7 @@ public abstract class SpringDraw extends Draw {
 			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
 			gl.glEnd();
 			gl.glFlush();
-			
+						
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 
 		}
@@ -700,11 +702,18 @@ public abstract class SpringDraw extends Draw {
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ());
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ());
-
+	
+			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
+				plist.add(this.getVo());
+			for (double i = 10; i < 38; i += delta) {
+				double x = 0.00019 * Math.exp(0.18 * i) * Math.cos(i);
+				double y = 0.00019 * Math.exp(0.18 * i) * Math.sin(i);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY() + y, this.getVo().getZ());
+				plist.add(p);
+				
+				System.out.println("X:" + x + " Y: " + y);
+			}
+						
 			Color color = new Color(0.0f, 1.0f, 0.0f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
@@ -714,23 +723,13 @@ public abstract class SpringDraw extends Draw {
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.5f, 0.5f);
-			
-			// side 1
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glEnd();
-			gl.glFlush();
-
-			gl.glBegin(GL.GL_LINE_LOOP);
+						
+			gl.glBegin(GL.GL_LINE_STRIP);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			for (int i = 0; i < plist.size(); i++) {
+				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
+			}
+			
 			gl.glEnd();
 			gl.glFlush();
 			

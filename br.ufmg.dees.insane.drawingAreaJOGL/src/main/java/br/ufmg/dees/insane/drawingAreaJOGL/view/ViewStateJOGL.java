@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
@@ -71,6 +72,7 @@ public class ViewStateJOGL implements Serializable {
 	private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
 	private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
 	private RestraintsStateVisualizable restraintsStateVisualizable = new RestraintsStateVisualizable();
+	private SpringsVisualizable springsVisualizable = new SpringsVisualizable();
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 	private SelectionVisualizable selectionVisualizable = new SelectionVisualizable();
@@ -692,6 +694,20 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setRestraintsStateVisualizable(RestraintsStateVisualizable restraintsStateVisualizable) {
 		this.restraintsStateVisualizable = restraintsStateVisualizable;
+	}
+	
+	/**
+	 * @return the springsVisualizable
+	 */
+	public SpringsVisualizable getSpringsVisualizable() {
+		return springsVisualizable;
+	}
+
+	/**
+	 * @param springsVisualizable the springsVisualizable to set
+	 */
+	public void setSpringsVisualizable(SpringsVisualizable springsVisualizable) {
+		this.springsVisualizable = springsVisualizable;
 	}
 
 	/**

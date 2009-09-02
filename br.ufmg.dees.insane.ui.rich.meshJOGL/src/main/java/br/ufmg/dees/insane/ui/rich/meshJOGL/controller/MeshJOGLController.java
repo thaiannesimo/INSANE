@@ -68,6 +68,8 @@ public class MeshJOGLController extends ControllerJOGL {
 	//private AxisComposer                axisComposer;
 	private NodesComposer				nodesComposer;
 	private RestraintsComposer			restraintsComposer;
+	private SpringsComposer			    springsComposer;
+	
 
 // ****************************************************************************
 
@@ -100,9 +102,13 @@ public class MeshJOGLController extends ControllerJOGL {
 //		axisComposer.getVisualizable().setIsOn(true);
 //		this.addComposer(axisComposer);
 		
-		restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure().getVerticesList());
-		restraintsComposer.getVisualizable().setIsOn(true);
-		this.addComposer(restraintsComposer);
+//		restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure().getVerticesList());
+//		restraintsComposer.getVisualizable().setIsOn(true);
+//		this.addComposer(restraintsComposer);
+		
+		springsComposer = new SpringsComposer(this.view, this.getDataStructure().getVerticesList());
+		springsComposer.getVisualizable().setIsOn(true);
+		this.addComposer(springsComposer);
 	}
 	
 // ****************************************************************************	
