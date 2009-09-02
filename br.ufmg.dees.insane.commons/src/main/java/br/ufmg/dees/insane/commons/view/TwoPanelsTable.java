@@ -28,13 +28,13 @@ package br.ufmg.dees.insane.commons.view;
 import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
@@ -53,47 +53,25 @@ public class TwoPanelsTable extends Container {
 	public static final int COMPONENT_JCHECKBOX = 1;
 	public static final int COMPONENT_JTEXTFIELD = 2;
 	
-	// Variables declaration - do not modify
 	private JComponent parent;
 	
-    private JLabel jLabel2;
-    private JLabel jLabel3;
-    
-    private JPanel jPanelMain;
-    private JPanel jPanelHeader1;
-    private JPanel jPanelHeader2;
-    private JPanel jPanelHeader3;
     private JPanel jPanel1;
     private JPanel jPanel2;
     private JPanel jPanel3;
     
-    private JScrollPane jScrollPane1;
+    private JScrollPane jScrollPane;
     
-    private ArrayList<JComponent> list1;
-    private ArrayList<JComponent> list2;
+    private ArrayList<JComponent> listL;
+    private ArrayList<JComponent> listR;
     
     private ArrayList<String> list;
     private int compType;
     
     private String leftHeader;
     private String rightHeader;
-    // End of variables declaration
 	
     /**
      * The default constructor.
-     * @param parent the table container of the dialog
-     * @param leftCompList the list of components to the left panel
-     * @param rightCompList the list of components to the right panel
-     */
-    public TwoPanelsTable(JComponent parent, ArrayList<JComponent> leftCompList, ArrayList<JComponent> rightCompList) {
-    	this.parent = parent;
-    	this.list1 = leftCompList;
-    	this.list2 = rightCompList;
-    	this.init();
-    }
-    
-    /**
-     * A specific constructor (used for the attributes dialogs).
      * @param parent the table container of the dialog
      * @param leftList the list of labels of the left panel
      * @param compType the type of component to the right panel
@@ -102,77 +80,59 @@ public class TwoPanelsTable extends Container {
     	this.parent = parent;
 		this.list = leftList;
 		this.compType = compType;
-    	this.makeLists();
-    	this.init();
     }
     
     /**
      * A method to initialize the panels.
      */
     private void init() {
-        jScrollPane1 = new JScrollPane();
-        jPanelMain = new JPanel();
-        jPanelHeader1 = new JPanel();
-        jPanelHeader2 = new JPanel();
-        jPanelHeader3 = new JPanel();
+        jScrollPane = new JScrollPane();
         jPanel1 = new JPanel();
         jPanel2 = new JPanel();
         jPanel3 = new JPanel();
-        jLabel2 = new JLabel();
-        jLabel3 = new JLabel();
     }
     
     /**
      * A method to enable the table.
      */
     public void enable() {
-
-        // the header
-        jPanelHeader1.setLayout(new BoxLayout(jPanelHeader1, BoxLayout.X_AXIS));
-        
-        jLabel2.setHorizontalAlignment(SwingConstants.CENTER);
-        jLabel2.setText(rightHeader);
-        jPanelHeader2.add(jLabel2);
-        jPanelHeader1.add(jPanelHeader2);
-
-        jLabel3.setHorizontalAlignment(SwingConstants.CENTER);
-        jLabel3.setText(leftHeader);
-        jPanelHeader3.add(jLabel3);
-        jPanelHeader1.add(jPanelHeader3);
-
-        // the scroll pane
-        jScrollPane1.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-        jScrollPane1.setAutoscrolls(true);
+    	
+//    	GridBagLayout layout = new GridBagLayout();
+//    	GridBagConstraints c = new GridBagConstraints();
+//    	
+//    	c.fill = GridBagConstraints.BOTH;
+    	
+        jScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+        jScrollPane.setAutoscrolls(true);
 
         jPanel1.setLayout(new java.awt.GridLayout());
 
         jPanel2.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.Y_AXIS));
-
-        for (int i = 0; i < list1.size(); i++) {
-        	jPanel2.add(list1.get(i));
+        jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.PAGE_AXIS));
+        //jPanel2.setLayout(layout);
+        
+        jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+        jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
+        //jPanel3.setLayout(layout);
+        
+        for (int i = 0; i < listL.size(); i++) {
+        	//c.weighty = 1.0;
+        	//c.gridwidth = GridBagConstraints.REMAINDER;
+        	
+        	listL.get(i).setBorder(null);
+        	//layout.setConstraints(listL.get(i), c);
+        	jPanel2.add(listL.get(i));
+        	
+        	listR.get(i).setBorder(null);
+        	//layout.setConstraints(listR.get(i), c);
+        	jPanel3.add(listR.get(i));
 		}
         
         jPanel1.add(jPanel2);
-
-        jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.Y_AXIS));
-
-        for (int i = 0; i < list2.size(); i++) {
-        	jPanel3.add(list2.get(i));
-		}
-
         jPanel1.add(jPanel3);
-
-        jScrollPane1.setViewportView(jPanel1);
-
-        // adding to the main panel
-        jPanelMain.setLayout(new BoxLayout(jPanelMain, BoxLayout.Y_AXIS));
-        jPanelMain.add(jPanelHeader1);
-        jPanelMain.add(jScrollPane1);
+        jScrollPane.setViewportView(jPanel1);
         
-        // adding to the parent panel
-        parent.add(jPanelMain);
+        parent.add(jScrollPane);
     }
     
     /**
@@ -189,6 +149,34 @@ public class TwoPanelsTable extends Container {
     	this.setPreferredSize(dim);
     }
     
+//    /**
+//     * A method to set the component's height.
+//     * @param comp the component to set
+//     * @param height the height
+//     */
+//    private void setComponentHeight(JComponent comp, int height) {
+//    	Dimension dim = new Dimension(100, height);
+//    	
+//    	comp.setSize(dim);
+//    	comp.setMaximumSize(dim);
+//    	comp.setMinimumSize(dim);
+//    	comp.setPreferredSize(dim);
+//    }
+//    
+//    /**
+//     * A method to set the component's width.
+//     * @param comp the component to set
+//     * @param width the width
+//     */
+//    private void setComponentWidth(JComponent comp, int width) {
+//    	Dimension dim = new Dimension(width, 0);
+//    	
+//    	comp.setSize(dim);
+//    	comp.setMaximumSize(dim);
+//    	comp.setMinimumSize(dim);
+//    	comp.setPreferredSize(dim);
+//    }
+    
     /**
      * A method to set the table's header.
      * @param leftHeader the left table's header
@@ -197,22 +185,39 @@ public class TwoPanelsTable extends Container {
     public void setHeader(String leftHeader, String rightHeader) {
     	this.leftHeader = leftHeader;
     	this.rightHeader = rightHeader;
+    	this.makeLists();
     }
 
     /**
      * A method to make the lists of the table.
      */
-    public void makeLists() {
+    private void makeLists() {
+    	// the left side list
     	ArrayList<JComponent> leftComp = new ArrayList<JComponent>();
+    	
+    	JTextField headerL = new JTextField(leftHeader);
+    	headerL.setHorizontalAlignment(SwingConstants.CENTER);
+    	headerL.setBackground(Color.LIGHT_GRAY);
+    	headerL.setForeground(Color.BLACK);
+    	leftComp.add(headerL);
+    	
     	for (int i = 0; i < list.size(); i++) {
-			JLabel comp = new JLabel();
+			JTextField comp = new JTextField();
 			comp.setText(list.get(i));
-			comp.setSize(100, 25);
+			comp.setFont(new Font("Arial", Font.PLAIN, 13));
 			leftComp.add(comp);
 		}
-    	this.list1 = leftComp;
     	
+    	this.listL = leftComp;
+    	
+    	// the right side list
     	ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
+    	
+    	JTextField headerR = new JTextField(rightHeader);
+    	headerR.setHorizontalAlignment(SwingConstants.CENTER);
+    	headerR.setBackground(Color.LIGHT_GRAY);
+    	headerR.setForeground(Color.BLACK);
+    	rightComp.add(headerR);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
     		for (int i = 0; i < list.size(); i++) {
@@ -228,7 +233,9 @@ public class TwoPanelsTable extends Container {
 			}
     	}
     	
-    	this.list2 = rightComp;
+    	this.listR = rightComp;
+    	
+    	this.init();
     }
     
     /**
@@ -237,12 +244,18 @@ public class TwoPanelsTable extends Container {
      * @param foreground the foreground color
      */
     public void setColors(Color background, Color foreground) {
-    	for (int i = 0; i < list1.size(); i++) {
-			list1.get(i).setBackground(background);
-			list1.get(i).setForeground(foreground);
+    	listL.get(0).setBackground(Color.LIGHT_GRAY);
+    	listL.get(0).setForeground(Color.BLACK);
+    	
+    	listR.get(0).setBackground(Color.LIGHT_GRAY);
+    	listR.get(0).setForeground(Color.BLACK);
+    	
+    	for (int i = 1; i < listL.size(); i++) {
+			listL.get(i).setBackground(background);
+			listL.get(i).setForeground(foreground);
 			
-			list2.get(i).setBackground(background);
-			list2.get(i).setForeground(foreground);
+			listR.get(i).setBackground(background);
+			listR.get(i).setForeground(foreground);
 		}
     	
     	jPanel2.setBackground(background);
@@ -259,16 +272,16 @@ public class TwoPanelsTable extends Container {
      */
     public void setComponentValue(int row, Object value) {
     	if (compType == COMPONENT_JCHECKBOX) {
-    		((JCheckBox) list2.get(row - 1)).setSelected((Boolean) value);
+    		((JCheckBox) listR.get(row + 1)).setSelected((Boolean) value);
     		if ((Boolean) value) {
-    			((JCheckBox) list2.get(row - 1)).setText("     RESTRICTED");
-    			((JCheckBox) list2.get(row - 1)).setToolTipText("Uncheck it to free.");
+    			((JCheckBox) listR.get(row + 1)).setText("     RESTRICTED");
+    			((JCheckBox) listR.get(row + 1)).setToolTipText("Uncheck it to free.");
     		} else {
-    			((JCheckBox) list2.get(row - 1)).setText("     FREE");
-    			((JCheckBox) list2.get(row - 1)).setToolTipText("Check it to restrict.");
+    			((JCheckBox) listR.get(row + 1)).setText("     FREE");
+    			((JCheckBox) listR.get(row + 1)).setToolTipText("Check it to restrict.");
     		}
     	} else if (compType == COMPONENT_JTEXTFIELD) {
-    		((JTextField) list2.get(row - 1)).setText((String) value);
+    		((JTextField) listR.get(row + 1)).setText("" + value);
     	}
     }
     
@@ -281,9 +294,9 @@ public class TwoPanelsTable extends Container {
     	Object obj = null;
     	
     	if (compType == COMPONENT_JCHECKBOX) {
-    		obj = ((JCheckBox) list2.get(row - 1)).isSelected();
+    		obj = ((JCheckBox) listR.get(row + 1)).isSelected();
     	} else if (compType == COMPONENT_JTEXTFIELD) {
-    		obj = ((JTextField) list2.get(row - 1)).getText();
+    		obj = Double.parseDouble(((JTextField) listR.get(row + 1)).getText());
     	}
 		return obj;
     }

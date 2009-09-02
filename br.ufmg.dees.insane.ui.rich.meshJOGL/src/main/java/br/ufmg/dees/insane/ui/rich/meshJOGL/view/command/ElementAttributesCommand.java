@@ -25,32 +25,24 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
-import java.util.ArrayList;
-import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
+import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ElementAttributesDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ElementAttributesDialogX;
 
 /**
  * This command sets the attributes of the selected elements.
- * @author Vilela, Carlos & Ferreira, Reginaldo, & Pitangueira, Roque
+ * @author Belem, Carlos & Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 24 August 2009
  */
 public class ElementAttributesCommand implements Command, Cloneable {
 
 	private InternalInterfaceAttributes	intFrame;
-	private MeshJOGLController		controller;
-	private ArrayList<Edge>				selected;
-	private ResourceBundle				bundle;
 	private int							pane;
-
-// *****************************************************************************
 
 	/**
 	 * Default constructor.
@@ -62,37 +54,33 @@ public class ElementAttributesCommand implements Command, Cloneable {
 		this.pane = pane;
 	}
 
-// ****************************************************************************
-
 	/** Execute method. */
 	public void execute() {
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.controller = (MeshJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
-		this.selected = controller.getSelectedEdgesList();
+		MeshJOGLController controller = (MeshJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
+		LinkedList<Edge> selected = new LinkedList<Edge>();
+		
+		for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+			selected.add(controller.getSelectedEdgesList().get(i));
+		}
 
 		if (!selected.isEmpty()) {
-			ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selected);
+			ElementAttributesDialogX dlg = new ElementAttributesDialogX(intFrame, selected);
 			dlg.getTabbedPane().setSelectedIndex(pane);
 			dlg.setVisible(true);
 		} else {
-			String msg = "Select any element!";
-			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			ElementAttributesDialogX dlg = new ElementAttributesDialogX(intFrame, controller.getDataStructure().getEdgesList());
+			dlg.getTabbedPane().setSelectedIndex(pane);
+			dlg.setVisible(true);
 		}
 	}
 	
-// ****************************************************************************
-
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-// ****************************************************************************
-
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-
-// *****************************************************************************
 
 	/** {@inheritDoc} */
 	public Object clone() {
@@ -103,6 +91,5 @@ public class ElementAttributesCommand implements Command, Cloneable {
 			throw new Error("Clonning ERROR - This should never happen!");
 		}
 	}
-
-// *****************************************************************************
+	
 }
