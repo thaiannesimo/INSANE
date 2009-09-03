@@ -108,7 +108,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
-		materialsList = this.getExistingMaterialsList();
+		materialsList = combinable.getMaterialsKeys();
 						
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
@@ -350,7 +350,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialNames
 	 */
 	private String[] updatesMaterialNames() {
-		materialsList = this.getExistingMaterialsList();
+		materialsList = combinable.getMaterialsKeys();
 
 		int nMat = materialsList.size();
 		materialNames = new String[nMat];
@@ -368,7 +368,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @param mat The MeshMaterial
 	 */
 	private void updateMatPropertiesPanel(String mat) {
-		HashMap<String, Double> matValues = this.getExistingMaterialsValues(mat);
+		HashMap<String, Double> matValues = combinable.getMaterialValues(mat);
 		 
 		if (matValues != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -461,14 +461,14 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					} else {
 						combinable.removeMaterial(materialsList.get(matIndex));
-						materialsList = this.getExistingMaterialsList();
+						materialsList = combinable.getMaterialsKeys();
 						listPanel.setListData(this.updatesMaterialNames());
 						listPanel.repaint();
 						listPanel.setSelectedIndex(0);
 					}
 				} else {
 					combinable.removeMaterial(materialsList.get(matIndex));
-					materialsList = this.getExistingMaterialsList();
+					materialsList = combinable.getMaterialsKeys();
 					listPanel.setListData(this.updatesMaterialNames());
 					listPanel.repaint();
 					listPanel.setSelectedIndex(0);
@@ -521,16 +521,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			String mat = materialsList.get(this.matIndex);
 
 			ArrayList<String> keys = new ArrayList<String>();
-			Iterator<String> itr = this.getExistingMaterialsValues(mat).keySet().iterator();
+			Iterator<String> itr = combinable.getMaterialValues(mat).keySet().iterator();
 			while (itr.hasNext()) {
 				keys.add(itr.next());
 			}
 			Collections.sort(keys);
 
-			int cont = this.getExistingMaterialsValues(mat).keySet().size();
+			int cont = combinable.getMaterialValues(mat).keySet().size();
 			for (int i = 0; i < cont; i++) {
 				Double value = ((Double) tableMat.getModel().getValueAt(i, 1));
-				this.getExistingMaterialsValues(mat).put(keys.get(i), value);
+				combinable.getMaterialValues(mat).put(keys.get(i), value);
 			}
 		
 			tableMat.setEnabled(false);
@@ -633,27 +633,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			fireTableCellUpdated(row, col);
 		}
 
-	}
-
-	/**
-	 * This method returns a String array list with the existing materials
-	 * names.
-	 * @return matList the list of existing materials labels.
-	 */
-	public ArrayList<String> getExistingMaterialsList() {
-		ArrayList<String> matList = new ArrayList<String>();
-		matList.addAll(combinable.getMaterialsMap().keySet());
-
-		return matList;
-	}
-	
-	/**
-	 * This method returns a Hash Map with the existing materials values.
-	 * @param key the material's name  
-	 * @return the map with the materials values
-	 */
-	public HashMap<String, Double> getExistingMaterialsValues(String key) {
-		return combinable.getMaterialsMap().get(key).getMaterialValues();
 	}
 	
 	

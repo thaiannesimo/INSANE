@@ -280,6 +280,16 @@ public abstract class Combinable implements Serializable {
 	}
 	
 	/**
+	 * @return the materialsMap
+	 */
+	public ArrayList<String> getMaterialsKeys() {
+		ArrayList<String> list = new ArrayList<String>();
+		list.addAll(materialsMap.keySet());
+		
+		return list;
+	}
+	
+	/**
 	 * @return the degenerationsMaps
 	 */
 	public HashMap<String, Degeneration> getDegenerationsMap() {
@@ -292,122 +302,17 @@ public abstract class Combinable implements Serializable {
 	public void setDegenerationsMap(HashMap<String, Degeneration> degenerationsMap) {
 		this.degenerationsMap = degenerationsMap;
 	}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////    ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////// || ////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////// || ///// OLD CODE /////////////////////////////////////////////////////////////////
-/////////////////////////////////////////// \/ ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////    ////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-	/**
-	 * This method returns a String array list with the existing materials names.
-	 * @return matList the list of existing materials labels.
-	 */
-	public ArrayList<String> getExistingMaterialsList() {
-		ArrayList<String> matList = new ArrayList<String>();
-		matList.addAll(materialsMap.keySet());
-
-		return matList;
-	}
-
-	/**
-	 * This method returns a Hash Map with the existing materials values.
-	 * @param key the material's name  
-	 * @return the map with the materials values
-	 */
-	public HashMap<String, Double> getExistingMaterialsValues(String key) {
-		return materialsMap.get(key).getMaterialValues();
-	}
-
-	/**
-	 * @return the arraylist of materials.
-	 */
-	protected abstract ArrayList<Material> getMaterials();
-
-	/**
-	 * This method returns a String array list with the instanciable material classes.
-	 * @return m the string array list
-	 */
-	public ArrayList<String> getMaterialList() {
-		ArrayList<Material> materialList = this.getMaterials();
-		ArrayList<String> m = new ArrayList<String>();
-		for (int i = 0; i < materialList.size(); i++) {
-			m.add(materialList.get(i).getLabel());
-		}
-		return m;
-	}
-
-	/**
-	 * This method returns a hash map with the necessary keys for a given
-	 * instance.
-	 * @param s the instance name
-	 * @return the material values
-	 */
-	public HashMap<String, Double> getMaterialValues(String s) {
-		ArrayList<Material> materialList = this.getMaterials();
-		Material mat = null;
-		for (int i = 0; i < materialList.size(); i++) {
-			if (materialList.get(i).getLabel().equals(s)) {
-				mat = materialList.get(i);
-				i = materialList.size();
-			}
-		}
-		return mat.getMaterialValues();
-	}
 	
 	/**
-	 * This method returns a String array list with the existing degenerations names.
-	 * @return matList the list of existing materials labels.
+	 * @return the materialsMap
 	 */
-	public ArrayList<String> getExistingDegenerationsList() {
-		ArrayList<String> cssList = new ArrayList<String>();
-		cssList.addAll(degenerationsMap.keySet());
-
-		return cssList;
+	public ArrayList<String> getDegenerationsKeys() {
+		ArrayList<String> list = new ArrayList<String>();
+		list.addAll(materialsMap.keySet());
+		
+		return list;
 	}
 	
-	/**
-	 * This method returns a objetc with the existing degeneration values.
-	 * @param key the material's name  
-	 * @return the map with the materials values
-	 */
-	public HashMap<String, Object> getExistingDegenerationsValues(String key) {
-		HashMap<String, Object> map = new HashMap<String, Object>();
-		
-		map.putAll(degenerationsMap.get(key).getDegenerationValues());
-		map.put("MATERIAL", this.getMaterialKey(materialsMap, degenerationsMap.get(key).getMaterial()));
-		
-		return map;
-	}
-
-	/**
-	 * @return the arraylist of degenerations.
-	 */
-	protected abstract ArrayList<Degeneration> getDegenerations();
-
-	/**
-	 * @return the arraylist of materials.
-	 */
-	public abstract ArrayList<String> getDegenerationsList();
-		
-	/**
-	 * This method returns a hash map with the necessary values for a given
-	 * instance.
-	 * @param s the instance name
-	 * @return the material values
-	 */
-	public abstract Object getDegenerationValues(String s);
-			
-	/**
-	 * @param material the material.
-	 * @return the element list.
-	 */
-	public ArrayList<ConstitutiveModel> getConstitutiveModelList(Material material) {
-		return material.getConstitutiveModels();
-	}
-
 	/**
 	 * Returns the label of the given material.
 	 * @param map the materials map
@@ -425,6 +330,30 @@ public abstract class Combinable implements Serializable {
 		}		
 		return key;
 		
+	}
+
+
+	/**
+	 * This method returns a Hash Map with the existing materials values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public HashMap<String, Double> getMaterialValues(String key) {
+		return materialsMap.get(key).getMaterialValues();
+	}
+	
+	/**
+	 * This method returns a objetc with the existing degeneration values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public HashMap<String, Object> getDegenerationValues(String key) {
+		HashMap<String, Object> map = new HashMap<String, Object>();
+		
+		map.putAll(degenerationsMap.get(key).getDegenerationValues());
+		map.put("MATERIAL", this.getMaterialKey(materialsMap, degenerationsMap.get(key).getMaterial()));
+		
+		return map;
 	}
 
 }

@@ -112,7 +112,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
-		this.degenerationsList = combinable.getExistingDegenerationsList();
+		this.degenerationsList = combinable.getDegenerationsKeys();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
 		columnName = new String[2];
@@ -180,7 +180,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.setDimensionComponent(panel, dimPanelCombo);
 
 		// ComboBox
-		ArrayList<String> idDegenerationList = combinable.getDegenerationsList();
+		ArrayList<String> idDegenerationList = combinable.getDegenerationsKeys();
 		
 		cmbDegMedia = new JComboBox();
 		for (int i = 0; i < idDegenerationList.size(); i++) {
@@ -293,7 +293,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.setDimensionComponent(panel1, dimPanelCombo);
 
 		// ComboBox
-		ArrayList<String> idMaterialList = combinable.getExistingMaterialsList();
+		ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
 		
 		cmbMatMedia = new JComboBox();
 		for (int i = 0; i < idMaterialList.size(); i++) {
@@ -383,7 +383,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * @return degenerationNames
 	 */
 	private String[] updatesDegenerationNames() {
-		degenerationsList = combinable.getExistingDegenerationsList();
+		degenerationsList = combinable.getDegenerationsKeys();
 
 		int nCSS = degenerationsList.size();
 		degenerationNames = new String[nCSS];
@@ -401,7 +401,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * @param css the degeneration name
 	 */
 	private void updateCSSPropertiesPanel(String css) {
-		HashMap<String, Object> matValues = combinable.getExistingDegenerationsValues(css);
+		HashMap<String, Object> matValues = combinable.getDegenerationValues(css);
 			
 		if (matValues != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -572,21 +572,21 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			String mat = degenerationsList.get(this.matIndex);
 
 			ArrayList<String> keys = new ArrayList<String>();
-			Iterator<String> itr = combinable.getExistingDegenerationsValues(mat).keySet().iterator();
+			Iterator<String> itr = combinable.getDegenerationValues(mat).keySet().iterator();
 			while (itr.hasNext()) {
 				keys.add(itr.next());
 			}
 			Collections.sort(keys);
 
-			int cont = combinable.getExistingDegenerationsValues(mat).keySet().size();
+			int cont = combinable.getDegenerationValues(mat).keySet().size();
 					
 			for (int i = 0; i < cont; i++) {
 				Object value = ((Object) tableMat.getModel().getValueAt(i, 1));
-				combinable.getExistingDegenerationsValues(mat).put(keys.get(i), value);
+				combinable.getDegenerationValues(mat).put(keys.get(i), value);
 			}
 			
 			String matLabel = (String) (cmbMatMedia.getSelectedItem());
-			combinable.getExistingDegenerationsValues(mat).put("MATERIAL", matLabel);
+			combinable.getDegenerationValues(mat).put("MATERIAL", matLabel);
 			combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", (String) (cmbMatMedia.getSelectedItem()));
 			
 			
@@ -615,7 +615,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			mat.execute();
 		
 			// ComboBox			
-			ArrayList<String> idMaterialList = combinable.getExistingMaterialsList();
+			ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
 			cmbMatMedia.removeAllItems();
 			
 			for (int i = 0; i < idMaterialList.size(); i++) {
