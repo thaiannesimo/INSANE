@@ -36,29 +36,23 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
-import javax.swing.JTable;
-import javax.swing.ListSelectionModel;
-import javax.swing.ScrollPaneConstants;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import javax.swing.table.AbstractTableModel;
-import javax.swing.table.TableCellRenderer;
-import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
@@ -72,7 +66,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 /**
  * This class represents a dialog to set node attributes.
  * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
- * @since 5 August 2009
+ * @since 1 September 2009
  */
 public class NodeAttributesDialog extends JDialog implements ActionListener, ChangeListener {
 
@@ -81,11 +75,12 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private JButton					btnCancel;
 	private JButton					btnOk;
 
-	private JTable					tableSprings;
-	private JTable					tablePre;
-	private JTable					tableMass;
-	private JTable					tableConstraints;
-	private JTable					tableAngles;
+	private TwoPanelsTable			tableRestraints;
+	private TwoPanelsTable			tableSprings;
+	private TwoPanelsTable			tablePre;
+	private TwoPanelsTable			tableMass;
+	private TwoPanelsTable			tableConstraints;
+	private TwoPanelsTable			tableAngles;
 	
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
@@ -95,12 +90,13 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private HalfEdgeDataStructure	dataStructure;
 	private LinkedList<Vertex>		vertexList;
 	private Combinable				combinable;
-	private HashMap<Integer, Boolean> selected = new HashMap<Integer, Boolean>();
+	private ArrayList<String>		leftList;
 	
-	private static Dimension		dimPanelC1			= new Dimension(20, 190);
 	private static Dimension		dimPanelC2			= new Dimension(270, 190);
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
 	private static Dimension		dimButtons			= new Dimension(100, 25);
+	
+	private NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
 
 // ****************************************************************************
 
@@ -114,6 +110,10 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();
 		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
+		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+		
+		nf.setMaximumFractionDigits(3);
+		nf.setMinimumFractionDigits(3);
 		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
@@ -123,7 +123,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.setResizable(false);
 		this.setModal(true);
 		this.validate();
-		//this.setAlwaysOnTop(true);
 		this.setVisible(true);
 	}
 
@@ -189,135 +188,27 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelRestraints.add(getImagePanel(img));
 		
-		ArrayList<String> leftList = this.combinable.getAnalysisModelDOFLabels().getPointValue();
+		tableRestraints = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
+		tableRestraints.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		tableRestraints.setHeader("Restraint Direction", "Value");
+		tableRestraints.setColors(Color.BLACK, Color.GREEN);
+		tableRestraints.enable();
 		
-		TwoPanelsTable table = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		table.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		table.setHeader("Restraint Direction", "Value");
-		table.setColors(Color.BLACK, Color.GREEN);
-		table.enable();
+		for (int i = 0; i < leftList.size(); i++) {
+			try {
+				if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINT-" + leftList.get(i))) {
+					tableRestraints.setComponentValue(i, true);
+				} else {
+					tableRestraints.setComponentValue(i, false);
+				}
+			} catch (NullPointerException e) {
+				tableRestraints.setComponentValue(i, false);
+			}
+		}
 		
 		return panelRestraints;
 	}
     
-// ****************************************************************************
-
-	/** 
-	 * Return the tab Restraints. 
-	 * @return panelRestraints
-	 */
-	private JPanel getTabRestraints2() {
-		JPanel panelRestraints = new JPanel();
-		panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelRestraints, new Dimension(w, 190));
-
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
-		panelRestraints.add(getImagePanel(img));
-		
-		JPanel panelC1 = new JPanel();
-		this.setDimensionComponent(panelC1, dimPanelC1);
-		
-		JPanel panelC2 = new JPanel();
-		this.setDimensionComponent(panelC2, dimPanelC2);
-
-		Dimension dimScrollPanel = new Dimension(270, 200);
-		Dimension dimTable = new Dimension(260, 180);
-
-		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
-		for (int i = 0; i < tabLines.length; i++) {
-			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINT-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			
-			if (value != null) {
-				tabLines[i][1] = value;
-				selected.put(i, (Boolean) value);
-			} else {
-				tabLines[i][1] = new Boolean(false);
-				selected.put(i, new Boolean(false));
-			}
-		}
-		
-		String[] columnName = new String[2];
-		columnName[0] = "Restraint";
-		columnName[1] = "Value";
-		
-		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
-
-		JTable table = new JTable(tblModel);
-		this.configTable(table, dimTable);
-		
-		TableCellRenderer rendererRestraints = new TableCellRenderer() {
-			
-			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-				Component comp = null;
-				
-				if (column == 1) {
-					
-					if (value instanceof String) {
-						if (value.equals("false")) {
-							selected.put(row, false);
-						} else if (value.equals("true")) {
-							selected.put(row, true);
-						}
-					}
-					
-					if (isSelected && !selected.get(row)) {
-						value = "true";
-						selected.put(row, true);
-					} else if (isSelected && selected.get(row)) {
-						value = "false";
-						selected.put(row, false);
-					}
-					
-					JCheckBox checkBox = new JCheckBox();
-					checkBox.setBackground(Color.black);
-					checkBox.setForeground(Color.green);
-					
-					if (selected.get(row)) {
-						checkBox.setSelected(true);
-						checkBox.setText("     RESTRICTED");
-						checkBox.setToolTipText("Uncheck it to free.");
-					} else {
-						checkBox.setSelected(false);
-						checkBox.setText("     FREE");
-						checkBox.setToolTipText("Check it to restrict.");
-					}
-					
-					comp = checkBox;
-				} else {
-					JLabel label = new JLabel();
-					label.setText(value.toString());
-					label.setBackground(Color.black);
-					label.setForeground(Color.green);
-					label.setFocusable(false);
-					
-					comp = label;
-				}
-				
-				return comp;
-			}
-		};
-		
-		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
-			table.setDefaultRenderer(table.getColumnClass(1), rendererRestraints);
-			table.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
-		}
-		
-		table.setToolTipText("Check or uncheck the boxes to set the restraints of the selected node(s).");
-
-		JScrollPane scrollPanel = new JScrollPane(table);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-		scrollPanel.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-		scrollPanel.setAutoscrolls(true);
-		
-
-		panelC2.add(scrollPanel);
-		panelRestraints.add(panelC1);
-		panelRestraints.add(panelC2);
-
-		return panelRestraints;
-	}
-
 // ****************************************************************************
 
 	/** 
@@ -332,113 +223,54 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpring.gif"));
 		panelSprings.add(getImagePanel(img));
 		
-		JPanel panelC1 = new JPanel();
-		this.setDimensionComponent(panelC1, dimPanelC1);
-
-		JPanel panelC2 = new JPanel();
-		this.setDimensionComponent(panelC2, dimPanelC2);
+		tableSprings = new TwoPanelsTable(panelSprings, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tableSprings.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		tableSprings.setHeader("Spring Direction", "Value");
+		tableSprings.setColors(Color.BLACK, Color.GREEN);
+		tableSprings.enable();
 		
-		Dimension dimScrollPanel = new Dimension(270, 200);
-		Dimension dimTable = new Dimension(260, 180);
-
-		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
-		for (int i = 0; i < tabLines.length; i++) {
-			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			
-			if (value != null) {
-				tabLines[i][1] = value;
+		for (int i = 0; i < leftList.size(); i++) {
+			if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i)) + "").equals("null")) {
+				tableSprings.setComponentValue(i, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i))));
 			} else {
-				tabLines[i][1] = 0.000;
+				tableSprings.setComponentValue(i, "0.000");
 			}
 		}
-
-		String[] columnName = new String[2];
-		columnName[0] = "Spring Direction";
-		columnName[1] = "Value";
 		
-		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
-
-		tableSprings = new JTable(tblModel);
-		this.configTable(tableSprings, dimTable);
-		
-		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
-			tableSprings.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
-		}
-		
-		tableSprings.setToolTipText("Change the right column to set the spring values of the selected node(s).");
-
-		JScrollPane scrollPanel = new JScrollPane(tableSprings);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-		panelC2.add(scrollPanel);
-		panelSprings.add(panelC1);
-		panelSprings.add(panelC2);
-
 		return panelSprings;
 	}
-
+	
 // ****************************************************************************
 
 	/** 
-	 * Return the tab PreDesloc. 
-	 * @return panelPreDesloc
+	 * Return the tab PreDisp. 
+	 * @return panelPreDisp
 	 */
 	private JPanel getTabPreDisplacements() {
-
-		JPanel panelPreDisplacements = new JPanel();
-		panelPreDisplacements.setLayout(new BoxLayout(panelPreDisplacements, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelPreDisplacements, new Dimension(w, 195));
+		JPanel panelPreDisp = new JPanel();
+		panelPreDisp.setLayout(new BoxLayout(panelPreDisp, BoxLayout.X_AXIS));
+		this.setDimensionComponent(panelPreDisp, new Dimension(w, 190));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodePreDisplac.gif"));
-		panelPreDisplacements.add(getImagePanel(img));
+		panelPreDisp.add(getImagePanel(img));
 		
-		JPanel panelC1 = new JPanel();
-		this.setDimensionComponent(panelC1, dimPanelC1);
-
-		JPanel panelC2 = new JPanel();
-		this.setDimensionComponent(panelC2, dimPanelC2);
-
-		Dimension dimScrollPanel = new Dimension(270, 200);
-		Dimension dimTable = new Dimension(260, 180);
-
-		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
-		for (int i = 0; i < tabLines.length; i++) {
-			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			
-			if (value != null) {
-				tabLines[i][1] = value;
+		tablePre = new TwoPanelsTable(panelPreDisp, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tablePre.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		tablePre.setHeader("Pre-displacement Direction", "Value");
+		tablePre.setColors(Color.BLACK, Color.GREEN);
+		tablePre.enable();
+		
+		for (int i = 0; i < leftList.size(); i++) {
+			if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i)) + "").equals("null")) {
+				tablePre.setComponentValue(i, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i))));
 			} else {
-				tabLines[i][1] = 0.000;
+				tablePre.setComponentValue(i, "0.000");
 			}
 		}
-
-		String[] columnName = new String[2];
-		columnName[0] = "Pre-displacement Direction";
-		columnName[1] = "Value";
 		
-		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
-
-		tablePre = new JTable(tblModel);
-		this.configTable(tablePre, dimTable);
-		
-		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
-			tablePre.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
-		}
-		
-		tablePre.setToolTipText("Change the right column to set the pre-displacement values of the selected node(s).");
-
-		JScrollPane scrollPanel = new JScrollPane(tablePre);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-		panelC2.add(scrollPanel);
-		panelPreDisplacements.add(panelC1);
-		panelPreDisplacements.add(panelC2);
-
-		return panelPreDisplacements;
+		return panelPreDisp;
 	}
-
+	
 // ****************************************************************************
 
 	/** 
@@ -448,59 +280,30 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private JPanel getTabMass() {
 		JPanel panelMass = new JPanel();
 		panelMass.setLayout(new BoxLayout(panelMass, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelMass, new Dimension(w, 195));
+		this.setDimensionComponent(panelMass, new Dimension(w, 190));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelMass.add(getImagePanel(img));
 		
-		JPanel panelC1 = new JPanel();
-		this.setDimensionComponent(panelC1, dimPanelC1);
-
-		JPanel panelC2 = new JPanel();
-		this.setDimensionComponent(panelC2, dimPanelC2);
-
-		Dimension dimScrollPanel = new Dimension(270, 200);
-		Dimension dimTable = new Dimension(260, 180);
-
-		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
-		for (int i = 0; i < tabLines.length; i++) {
-			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			
-			if (value != null) {
-				tabLines[i][1] = value;
+		tableMass = new TwoPanelsTable(panelMass, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tableMass.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		tableMass.setHeader("Mass Direction", "Value");
+		tableMass.setColors(Color.BLACK, Color.GREEN);
+		tableMass.enable();
+		
+		for (int i = 0; i < leftList.size(); i++) {
+			if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i)) + "").equals("null")) {
+				tableMass.setComponentValue(i, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i))));
 			} else {
-				tabLines[i][1] = 0.000;
+				tableMass.setComponentValue(i, "0.000");
 			}
 		}
-
-		String[] columnName = new String[2];
-		columnName[0] = "Mass Direction";
-		columnName[1] = "Value";
 		
-		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
-
-		tableMass = new JTable(tblModel);
-		this.configTable(tableMass, dimTable);
-		
-		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
-			tableMass.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
-		}
-
-		tableMass.setToolTipText("Change the right column to set the mass values of the selected node(s).");
-		
-		JScrollPane scrollPanel = new JScrollPane(tableMass);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-		panelC2.add(scrollPanel);
-		panelMass.add(panelC1);
-		panelMass.add(panelC2);
-
 		return panelMass;
 	}
-
+	
 // ****************************************************************************
-
+	
 	/** 
 	 * Return the tab Constraints. 
 	 * @return panelConstraints
@@ -508,57 +311,28 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private JPanel getTabConstraints() {
 		JPanel panelConstraints = new JPanel();
 		panelConstraints.setLayout(new BoxLayout(panelConstraints, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelConstraints, new Dimension(w, 195));
+		this.setDimensionComponent(panelConstraints, new Dimension(w, 190));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelConstraints.add(getImagePanel(img));
 		
-		JPanel panelC1 = new JPanel();
-		this.setDimensionComponent(panelC1, dimPanelC1);
-
-		JPanel panelC2 = new JPanel();
-		this.setDimensionComponent(panelC2, dimPanelC2);
-
-		Dimension dimScrollPanel = new Dimension(270, 200);
-		Dimension dimTable = new Dimension(260, 180);
-
-		Object[][] tabLines = new Object[combinable.getAnalysisModelDOFLabels().getSize()][2];
-		for (int i = 0; i < tabLines.length; i++) {
-			Object value = dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + combinable.getAnalysisModelDOFLabels().getPointValue(i));
-			
-			if (value != null) {
-				tabLines[i][1] = value;
+		tableConstraints = new TwoPanelsTable(panelConstraints, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tableConstraints.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		tableConstraints.setHeader("Constraint Direction", "Value");
+		tableConstraints.setColors(Color.BLACK, Color.GREEN);
+		tableConstraints.enable();
+		
+		for (int i = 0; i < leftList.size(); i++) {
+			if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + leftList.get(i)) + "").equals("null")) {
+				tableConstraints.setComponentValue(i, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + leftList.get(i))));
 			} else {
-				tabLines[i][1] = 0.000;
+				tableConstraints.setComponentValue(i, "0.000");
 			}
 		}
-
-		String[] columnName = new String[2];
-		columnName[0] = "Constraint Direction";
-		columnName[1] = "Value";
 		
-		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
-
-		tableConstraints = new JTable(tblModel);
-		this.configTable(tableConstraints, dimTable);
-		
-		for (int i = 0; i < combinable.getAnalysisModelDOFLabels().getSize(); i++) {
-			tableConstraints.setValueAt(combinable.getAnalysisModelDOFLabels().getPointValue(i), i, 0);
-		}
-
-		tableConstraints.setToolTipText("Change the right column to set the constraints values of the selected node(s).");
-		
-		JScrollPane scrollPanel = new JScrollPane(tableConstraints);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-		panelC2.add(scrollPanel);
-		panelConstraints.add(panelC1);
-		panelConstraints.add(panelC2);
-
 		return panelConstraints;
 	}
-
+	
 // ****************************************************************************
 
 	/** 
@@ -568,61 +342,43 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private JPanel getTabAngle() {
 		JPanel panelAngle = new JPanel();
 		panelAngle.setLayout(new BoxLayout(panelAngle, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelAngle, new Dimension(w, 195));
+		this.setDimensionComponent(panelAngle, new Dimension(w, 190));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAngle64.gif"));
 		panelAngle.add(getImagePanel(img));
 		
-		JPanel panelC1 = new JPanel();
-		this.setDimensionComponent(panelC1, dimPanelC1);
-
-		JPanel panelC2 = new JPanel();
-		this.setDimensionComponent(panelC2, dimPanelC2);
+		ArrayList<String> list = new ArrayList<String>();
+		list.add("x / X");
+		list.add("y / Y");
+		list.add("z / Z");
 		
-		Dimension dimScrollPanel = new Dimension(270, 200);
-		Dimension dimTable = new Dimension(260, 180);
-
-		Object[][] tabLines = new Object[3][2];
-		tabLines[0][0] = "x / X";
-		tabLines[1][0] = "y / Y";
-		tabLines[2][0] = "z / Z";
+		tableAngles = new TwoPanelsTable(panelAngle, list, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tableAngles.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		tableAngles.setHeader("Angle Direction", "Value");
+		tableAngles.setColors(Color.BLACK, Color.GREEN);
+		tableAngles.enable();
 		
-		Object valueX = dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X");
-		Object valueY = dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y");
-		Object valueZ = dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Z");
-		
-		if ((valueX != null) && (valueY != null) && (valueZ != null)) {
-			tabLines[0][1] = valueX;
-			tabLines[1][1] = valueY;
-			tabLines[2][1] = valueZ;
+		if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X") + "").equals("null")) {
+			tableAngles.setComponentValue(0, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X")));
 		} else {
-			tabLines[0][1] = 0.000;
-			tabLines[1][1] = 0.000;
-			tabLines[2][1] = 0.000;
+			tableAngles.setComponentValue(0, "0.000");
 		}
 		
-		String[] columnName = new String[2];
-		columnName[0] = "Angle between";
-		columnName[1] = "Value";
+		if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "").equals("null")) {
+			tableAngles.setComponentValue(1, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
+		} else {
+			tableAngles.setComponentValue(1, "0.000");
+		}
 		
-		TableModel tblModel = new AttributesTableModel(tabLines, columnName);
-
-		tableAngles = new JTable(tblModel);
-		this.configTable(tableAngles, dimTable);
+		if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "").equals("null")) {
+			tableAngles.setComponentValue(2, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
+		} else {
+			tableAngles.setComponentValue(2, "0.000");
+		}
 		
-		tableAngles.setToolTipText("Change the right column to set the angle between the 'local' axis and the 'GLOBAL' axis of the selected node(s).");
-		
-		JScrollPane scrollPanel = new JScrollPane(tableAngles);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-		panelC2.add(scrollPanel);
-		panelAngle.add(panelC1);
-		panelAngle.add(panelC2);
-
 		return panelAngle;
 	}
-
+	
 // ****************************************************************************
 
 	/** 
@@ -687,49 +443,59 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		if (e.getSource() == btnOk) {
 			
+<<<<<<< .mine
+			try {
+=======
 			((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getSpringsVisualizable().setIsOn(true);
 			
 			for (int i = 0; i < vertexList.size(); i++) {
+>>>>>>> .r1631
 				
-				String nodeId = this.vertexList.get(i).getId();
+				((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getRestraintsVisualizable().setIsOn(true);
 				
-				for (int j = 0; j < this.combinable.getAnalysisModelDOFLabels().getSize(); j++) {
+				for (int i = 0; i < vertexList.size(); i++) {
+					
+					for (int j = 0; j < this.combinable.getAnalysisModelDOFLabels().getSize(); j++) {
 
-					String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
-					
-					Boolean valueR = this.selected.get(j);
-					this.dataStructure.setNodeHashMap(nodeId, "RESTRAINT-" + direction, valueR);
-					
-					double valueS = Double.parseDouble(this.tableSprings.getValueAt(j, 1) + "");
-					this.dataStructure.setNodeHashMap(nodeId, "SPRING-" + direction, valueS);
-					
-					double valueP = Double.parseDouble(this.tablePre.getValueAt(j, 1) + "");
-					this.dataStructure.setNodeHashMap(nodeId, "PREDISPLACEMENT-" + direction, valueP);
-					
-					if (!(combinable instanceof FramedStaticLinearAnalysis)) {
-						double valueM = Double.parseDouble(this.tableMass.getValueAt(j, 1) + "");
-						this.dataStructure.setNodeHashMap(nodeId, "MASS-" + direction, valueM);
+						String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
 						
-						double valueC = Double.parseDouble(this.tableConstraints.getValueAt(j, 1) + "");
-						this.dataStructure.setNodeHashMap(nodeId, "CONSTRAINT-" + direction, valueC);
+						Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
+						this.vertexList.get(i).setValue("RESTRAINT-" + direction, valueR);
+						
+						Double valueS = (Double) tableSprings.getComponentValue(j);
+						this.vertexList.get(i).setValue("SPRING-" + direction, valueS);
+						
+						Double valueP = (Double) tablePre.getComponentValue(j);
+						this.vertexList.get(i).setValue("PREDISPLACEMENT-" + direction, valueP);
+						
+						if (!(combinable instanceof FramedStaticLinearAnalysis)) {
+							Double valueM = (Double) tableMass.getComponentValue(j);
+							this.vertexList.get(i).setValue("MASS-" + direction, valueM);
+							
+							Double valueC = (Double) tableConstraints.getComponentValue(j);
+							this.vertexList.get(i).setValue("CONSTRAINT-" + direction, valueC);
+						}
+						
 					}
+					
+					Double valueAX = (Double) tableAngles.getComponentValue(0);
+					this.vertexList.get(i).setValue("ANGLE-X", valueAX);
+					
+					Double valueAY = (Double) tableAngles.getComponentValue(1);
+					this.vertexList.get(i).setValue("ANGLE-Y", valueAY);
+					
+					Double valueAZ = (Double) tableAngles.getComponentValue(2);
+					this.vertexList.get(i).setValue("ANGLE-Z", valueAZ);
 					
 				}
 				
-				double valueAX = Double.parseDouble(this.tableAngles.getValueAt(0, 1) + "");
-				this.dataStructure.setNodeHashMap(nodeId, "ANGLE-X", valueAX);
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				this.dispose();
 				
-				double valueAY = Double.parseDouble(this.tableAngles.getValueAt(1, 1) + "");
-				this.dataStructure.setNodeHashMap(nodeId, "ANGLE-Y", valueAY);
-				
-				double valueAZ = Double.parseDouble(this.tableAngles.getValueAt(2, 1) + "");
-				this.dataStructure.setNodeHashMap(nodeId, "ANGLE-Z", valueAZ);
-				
+			} catch (NumberFormatException exc) {
+				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-			
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-			this.dispose();
 			
 		} else if (e.getSource() == btnCancel) {
 			
@@ -740,109 +506,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		}
 		
 	}
-	
-//  ****************************************************************************
-	
-	/**
-	 * A method to configure the tables.
-	 * @param table the table to configure
-	 * @param dimTable the dimensions of the table to configure
-	 */
-	public void configTable(JTable table, Dimension dimTable) {
-		table.setVisible(true);
-		table.setRowHeight(20);
-		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		table.setAutoCreateColumnsFromModel(true);
-		table.setShowGrid(true);
-		table.setColumnSelectionAllowed(true);
-		table.setRowSelectionAllowed(true);
-		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
-		table.setBackground(Color.black);
-		table.setForeground(Color.green);
-		table.setSelectionBackground(Color.green);
-		table.setSelectionForeground(Color.black);
-		this.setDimensionComponent(table, dimTable);
-	}
-	
+
 	/** {@inheritDoc} */
-	public void stateChanged(ChangeEvent event) { }	
-
-	/**
-	 * @return the tabbedPane
-	 */
-	public JTabbedPane getTabbedPane() {
-		return tabbedPane;
-	}
-
-// ****************************************************************************
+	public void stateChanged(ChangeEvent e) { }
 	
-	/**
-	 * 
-	 */
-	private class AttributesTableModel extends AbstractTableModel {
-
-		private static final long	serialVersionUID	= 1L;
-		private String[]			columnNames;
-		private Object[][]			cell;
-
-		/**
-		 * 
-		 * Default constructor.
-		 * @param cell The Object[][]
-		 * @param columnNames The String[]
-		 */
-		public AttributesTableModel(Object[][] cell, String[] columnNames) {
-			this.cell = cell;
-			this.columnNames = columnNames;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public int getColumnCount() {
-			return columnNames.length;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public int getRowCount() {
-			return cell.length;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public Object getValueAt(int row, int col) {
-			return cell[row][col];
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public String getColumnName(int col) {
-			return columnNames[col];
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public boolean isCellEditable(int row, int col) {
-			if (col > 0) {
-				return true;
-			} else {
-				return false;
-			}
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public void setValueAt(Object value, int row, int col) {
-			cell[row][col] = value;
-			fireTableCellUpdated(row, col);
-		}
-
-	}
-
 }
