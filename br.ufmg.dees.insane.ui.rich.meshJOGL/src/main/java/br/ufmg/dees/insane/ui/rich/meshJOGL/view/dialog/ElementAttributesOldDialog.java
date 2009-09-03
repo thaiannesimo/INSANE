@@ -70,7 +70,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
  * @author Vilela, Carlos & Cordeiro, Debora & Pitangueira, Roque
  * @since 5 August 2009
  */
-public class ElementAttributesDialog2 extends JDialog implements ActionListener, ChangeListener {
+public class ElementAttributesOldDialog extends JDialog implements ActionListener, ChangeListener {
 
 	private static final long		serialVersionUID	= 1L;
 	public static final int			OK_OPTION			= 0;
@@ -108,7 +108,7 @@ public class ElementAttributesDialog2 extends JDialog implements ActionListener,
 	 * @param parent The InternalInterfaceAttributes
 	 * @param edgeList ArrayList of Edges
 	 */
-	public ElementAttributesDialog2(InternalInterfaceAttributes parent, LinkedList<Edge> edgeList) {
+	public ElementAttributesOldDialog(InternalInterfaceAttributes parent, LinkedList<Edge> edgeList) {
 		this.intFrame = parent;
 		this.edgeList = edgeList;
 		this.combinable = intFrame.getCombinable();

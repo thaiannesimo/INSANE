@@ -75,7 +75,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
  * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
  * @since 5 August 2009
  */
-public class NodeAttributesDialog2 extends JDialog implements ActionListener, ChangeListener {
+public class NodeAttributesOldDialog extends JDialog implements ActionListener, ChangeListener {
 
 	private static final long		serialVersionUID	= 1L;
 	
@@ -113,7 +113,7 @@ public class NodeAttributesDialog2 extends JDialog implements ActionListener, Ch
 	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
-	public NodeAttributesDialog2(InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
+	public NodeAttributesOldDialog(InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();

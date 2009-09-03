@@ -443,16 +443,10 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		if (e.getSource() == btnOk) {
 			
-<<<<<<< .mine
 			try {
-=======
-			((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getSpringsVisualizable().setIsOn(true);
+				
+				((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getSpringsVisualizable().setIsOn(true);
 			
-			for (int i = 0; i < vertexList.size(); i++) {
->>>>>>> .r1631
-				
-				((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getRestraintsVisualizable().setIsOn(true);
-				
 				for (int i = 0; i < vertexList.size(); i++) {
 					
 					for (int j = 0; j < this.combinable.getAnalysisModelDOFLabels().getSize(); j++) {
