@@ -27,12 +27,14 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import java.util.LinkedList;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ElementAttributesDialogX;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ElementAttributesDialog;
 
 /**
  * This command sets the attributes of the selected elements.
@@ -61,17 +63,23 @@ public class ElementAttributesCommand implements Command, Cloneable {
 		
 		for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
 			selected.add(controller.getSelectedEdgesList().get(i));
+		}		
+		
+		if (selected.isEmpty()) {
+			controller.getSelectedEdgesList().addAll(controller.getDataStructure().getEdgesList());
+			for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+				selected.add(controller.getSelectedEdgesList().get(i));
+			}
 		}
-
+		
 		if (!selected.isEmpty()) {
-			ElementAttributesDialogX dlg = new ElementAttributesDialogX(intFrame, selected);
+			ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selected);
 			dlg.getTabbedPane().setSelectedIndex(pane);
 			dlg.setVisible(true);
 		} else {
-			ElementAttributesDialogX dlg = new ElementAttributesDialogX(intFrame, controller.getDataStructure().getEdgesList());
-			dlg.getTabbedPane().setSelectedIndex(pane);
-			dlg.setVisible(true);
+			JOptionPane.showMessageDialog(intFrame, "There are no edges to select!", "Warning", JOptionPane.WARNING_MESSAGE);
 		}
+		
 	}
 	
 	/** Impossible to undo - not implemented. */

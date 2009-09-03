@@ -36,10 +36,8 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -92,12 +90,10 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
 	
-	private static Dimension		dimPanelC2			= new Dimension(270, 190);
+//	private static Dimension		dimPanelC2			= new Dimension(270, 190);
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
 	private static Dimension		dimButtons			= new Dimension(100, 25);
 	
-	private NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
-
 // ****************************************************************************
 
 	/**
@@ -111,9 +107,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.combinable = intFrame.getCombinable();
 		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
-		
-		nf.setMaximumFractionDigits(3);
-		nf.setMinimumFractionDigits(3);
 		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
@@ -189,7 +182,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelRestraints.add(getImagePanel(img));
 		
 		tableRestraints = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		tableRestraints.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		//tableRestraints.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tableRestraints.setHeader("Restraint Direction", "Value");
 		tableRestraints.setColors(Color.BLACK, Color.GREEN);
 		tableRestraints.enable();
@@ -224,16 +217,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelSprings.add(getImagePanel(img));
 		
 		tableSprings = new TwoPanelsTable(panelSprings, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		tableSprings.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		//tableSprings.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tableSprings.setHeader("Spring Direction", "Value");
 		tableSprings.setColors(Color.BLACK, Color.GREEN);
 		tableSprings.enable();
 		
 		for (int i = 0; i < leftList.size(); i++) {
-			if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i)) + "").equals("null")) {
-				tableSprings.setComponentValue(i, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i))));
+			if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i)) + "").equals("null")) {
+				tableSprings.setComponentValue(i, "0.0");
 			} else {
-				tableSprings.setComponentValue(i, "0.000");
+				tableSprings.setComponentValue(i, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("SPRING-" + leftList.get(i))));
 			}
 		}
 		
@@ -255,16 +248,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelPreDisp.add(getImagePanel(img));
 		
 		tablePre = new TwoPanelsTable(panelPreDisp, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		tablePre.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		//tablePre.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tablePre.setHeader("Pre-displacement Direction", "Value");
 		tablePre.setColors(Color.BLACK, Color.GREEN);
 		tablePre.enable();
 		
 		for (int i = 0; i < leftList.size(); i++) {
-			if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i)) + "").equals("null")) {
-				tablePre.setComponentValue(i, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i))));
+			if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i)) + "").equals("null")) {
+				tablePre.setComponentValue(i, "0.0");
 			} else {
-				tablePre.setComponentValue(i, "0.000");
+				tablePre.setComponentValue(i, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("PREDISPLACEMENT-" + leftList.get(i))));
 			}
 		}
 		
@@ -286,16 +279,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelMass.add(getImagePanel(img));
 		
 		tableMass = new TwoPanelsTable(panelMass, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		tableMass.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		//tableMass.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tableMass.setHeader("Mass Direction", "Value");
 		tableMass.setColors(Color.BLACK, Color.GREEN);
 		tableMass.enable();
 		
 		for (int i = 0; i < leftList.size(); i++) {
-			if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i)) + "").equals("null")) {
-				tableMass.setComponentValue(i, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i))));
+			if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i)) + "").equals("null")) {
+				tableMass.setComponentValue(i, "0.0");
 			} else {
-				tableMass.setComponentValue(i, "0.000");
+				tableMass.setComponentValue(i, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("MASS-" + leftList.get(i))));
 			}
 		}
 		
@@ -317,16 +310,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelConstraints.add(getImagePanel(img));
 		
 		tableConstraints = new TwoPanelsTable(panelConstraints, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		tableConstraints.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		//tableConstraints.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tableConstraints.setHeader("Constraint Direction", "Value");
 		tableConstraints.setColors(Color.BLACK, Color.GREEN);
 		tableConstraints.enable();
 		
 		for (int i = 0; i < leftList.size(); i++) {
-			if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + leftList.get(i)) + "").equals("null")) {
-				tableConstraints.setComponentValue(i, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + leftList.get(i))));
+			if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + leftList.get(i)) + "").equals("null")) {
+				tableConstraints.setComponentValue(i, "0.0");
 			} else {
-				tableConstraints.setComponentValue(i, "0.000");
+				tableConstraints.setComponentValue(i, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("CONSTRAINT-" + leftList.get(i))));
 			}
 		}
 		
@@ -353,27 +346,27 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		list.add("z / Z");
 		
 		tableAngles = new TwoPanelsTable(panelAngle, list, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		tableAngles.setDimensions(dimPanelC2.width, dimPanelC2.height);
+		//tableAngles.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tableAngles.setHeader("Angle Direction", "Value");
 		tableAngles.setColors(Color.BLACK, Color.GREEN);
 		tableAngles.enable();
 		
-		if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X") + "").equals("null")) {
-			tableAngles.setComponentValue(0, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X")));
+		if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X") + "").equals("null")) {
+			tableAngles.setComponentValue(0, "0.0");
 		} else {
-			tableAngles.setComponentValue(0, "0.000");
+			tableAngles.setComponentValue(0, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-X")));
 		}
 		
-		if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "").equals("null")) {
-			tableAngles.setComponentValue(1, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
+		if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "").equals("null")) {
+			tableAngles.setComponentValue(1, "0.0");
 		} else {
-			tableAngles.setComponentValue(1, "0.000");
+			tableAngles.setComponentValue(1, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
 		}
 		
-		if (!(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "").equals("null")) {
-			tableAngles.setComponentValue(2, nf.format(dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
+		if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "").equals("null")) {
+			tableAngles.setComponentValue(2, "0.0");
 		} else {
-			tableAngles.setComponentValue(2, "0.000");
+			tableAngles.setComponentValue(2, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
 		}
 		
 		return panelAngle;

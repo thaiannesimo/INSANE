@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import java.util.LinkedList;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -61,11 +63,19 @@ public class NodeAttributesCommand implements Command, Cloneable {
 			selected.add(controller.getSelectedVerticesList().get(i));
 		}
 
+		if (selected.isEmpty()) {
+			controller.getSelectedVerticesList().addAll(controller.getDataStructure().getVerticesList());
+			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+				selected.add(controller.getSelectedVerticesList().get(i));
+			}
+		}
+
 		if (!selected.isEmpty()) {
 			new NodeAttributesDialog(intFrame, selected);
 		} else {
-			new NodeAttributesDialog(intFrame, controller.getDataStructure().getVerticesList());
+			JOptionPane.showMessageDialog(intFrame, "There are no vertices to select!", "Warning", JOptionPane.WARNING_MESSAGE);
 		}
+		
 	}
 	
 	/** Impossible to undo - not implemented. */

@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Color;
 import java.awt.Container;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.util.ArrayList;
 
@@ -40,6 +39,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
+import javax.swing.border.Border;
 
 /**
  * A class that represents a table composed by two panels.
@@ -97,10 +97,10 @@ public class TwoPanelsTable extends Container {
      */
     public void enable() {
     	
-//    	GridBagLayout layout = new GridBagLayout();
-//    	GridBagConstraints c = new GridBagConstraints();
-//    	
-//    	c.fill = GridBagConstraints.BOTH;
+    	//GRID BAG LAYOUT//GridBagLayout layout = new GridBagLayout();
+    	//GRID BAG LAYOUT//GridBagConstraints c = new GridBagConstraints();
+    	
+    	//GRID BAG LAYOUT//c.fill = GridBagConstraints.BOTH;
     	
         jScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
         jScrollPane.setAutoscrolls(true);
@@ -109,22 +109,28 @@ public class TwoPanelsTable extends Container {
 
         jPanel2.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.PAGE_AXIS));
-        //jPanel2.setLayout(layout);
+        //GRID BAG LAYOUT//jPanel2.setLayout(layout);
         
         jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
-        //jPanel3.setLayout(layout);
+        //GRID BAG LAYOUT//jPanel3.setLayout(layout);
+
+        jPanel2.add(listL.get(0));
+        jPanel3.add(listR.get(0));
         
-        for (int i = 0; i < listL.size(); i++) {
-        	//c.weighty = 1.0;
-        	//c.gridwidth = GridBagConstraints.REMAINDER;
+        for (int i = 1; i < listL.size(); i++) {
+        	//GRID BAG LAYOUT//c.weighty = 1.0;
+        	//GRID BAG LAYOUT//c.gridwidth = GridBagConstraints.REMAINDER;
         	
+        	//listL.get(i).setBorder(this.getBorder());
         	listL.get(i).setBorder(null);
-        	//layout.setConstraints(listL.get(i), c);
+        	//GRID BAG LAYOUT//layout.setConstraints(listL.get(i), c);
         	jPanel2.add(listL.get(i));
         	
+        	//listR.get(i).setBorder(this.getBorder());
         	listR.get(i).setBorder(null);
-        	//layout.setConstraints(listR.get(i), c);
+        	//listR.get(i).setBorder(null);
+        	//GRID BAG LAYOUT//layout.setConstraints(listR.get(i), c);
         	jPanel3.add(listR.get(i));
 		}
         
@@ -133,20 +139,6 @@ public class TwoPanelsTable extends Container {
         jScrollPane.setViewportView(jPanel1);
         
         parent.add(jScrollPane);
-    }
-    
-    /**
-     * A method to set the table's dimensions.
-     * @param width the width of the table
-     * @param height the height of the table
-     */
-    public void setDimensions(int width, int height) {
-    	Dimension dim = new Dimension(width, height);
-    	
-    	this.setSize(dim);
-    	this.setMaximumSize(dim);
-    	this.setMinimumSize(dim);
-    	this.setPreferredSize(dim);
     }
     
 //    /**
@@ -299,6 +291,16 @@ public class TwoPanelsTable extends Container {
     		obj = Double.parseDouble(((JTextField) listR.get(row + 1)).getText());
     	}
 		return obj;
+    }
+    
+    /**
+     * A method to return a bottom border.
+     * @return border
+     */
+    public Border getBorder() {
+    	Border border = null;
+    	
+    	return border;
     }
     
 }

@@ -37,6 +37,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -48,14 +49,9 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
-import javax.swing.JTable;
-import javax.swing.ListSelectionModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import javax.swing.table.AbstractTableModel;
-import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
@@ -76,9 +72,15 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	public static final int			OK_OPTION			= 0;
 	public static final int			CANCEL_OPTION		= 1;
 	private int						optionButton		= CANCEL_OPTION;
+	
 	private JButton					btnCancel;
 	private JButton					btnOk;
 
+	private TwoPanelsTable			tableReleasesI;
+	private TwoPanelsTable			tableReleasesF;
+	private TwoPanelsTable			tablePreStrainsI;
+	private TwoPanelsTable			tablePreStrainsF;
+	
 	private JComboBox				comboCS;
 	
 	private InternalInterfaceAttributes	intFrame;
@@ -86,9 +88,10 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private Container				container;
 	private JTabbedPane				tabbedPane;
 	private ResourceBundle			bundle;
-	private ArrayList<Edge>			edgeList;
+	private LinkedList<Edge>		edgeList;
 	private Combinable				combinable;
 	private HalfEdgeDataStructure   dataStructure;
+	private ArrayList<String>		leftList;
 	
 	private static Dimension		dimPanelC1			= new Dimension(10, 20);
 	private static Dimension		dimPanelC2			= new Dimension(270, 190);
@@ -102,13 +105,15 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 * @param parent The InternalInterfaceAttributes
 	 * @param edgeList ArrayList of Edges
 	 */
-	public ElementAttributesDialog(InternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
+	public ElementAttributesDialog(InternalInterfaceAttributes parent, LinkedList<Edge> edgeList) {
 		this.intFrame = parent;
 		this.edgeList = edgeList;
 		this.combinable = intFrame.getCombinable();
 		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.w = 520;
+		this.w = 740;
+		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+		
 		init();
 		this.setDimensionComponent(this, new Dimension(w, 335));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
@@ -130,7 +135,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		tabbedPane.add("Temperature Changes", getTabTempChanges());
 		tabbedPane.add("Releases", getTabReleases());
 		tabbedPane.add("Pre-Strains", getTabPreStrains());
-		//tabbedPane.add("Initial Equivalent Nodal Forces", getTabPreDisplacements());
+		tabbedPane.add("Initial Equivalent Nodal Forces", getTabIniEq());
 		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, tabbedPane);
@@ -170,13 +175,13 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 */
 	private JPanel getTabCSMat() {
 		JPanel panelCSMat = new JPanel();
-		panelCSMat.setLayout(new BoxLayout(panelCSMat, BoxLayout.Y_AXIS));
+		panelCSMat.setLayout(new BoxLayout(panelCSMat, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelCSMat, new Dimension(w, 190));
 		ArrayList<String> idDegenerationsList = combinable.getExistingDegenerationsList();
 		Dimension dimComboBox = new Dimension(250, 25);
 		
-//		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
-//		panelCSMat.add(getImagePanel(img));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionI.gif"));
+		panelCSMat.add(getImagePanel(img));
 		
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
@@ -225,12 +230,17 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 */
 	private JPanel getTabTempChanges() {
 		JPanel panelTempChanges = new JPanel();
+		panelTempChanges.setLayout(new BoxLayout(panelTempChanges, BoxLayout.X_AXIS));
+		this.setDimensionComponent(panelTempChanges, new Dimension(w, 220));
 
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		panelTempChanges.add(getImagePanel(img));
+		
 		return panelTempChanges;
 	}
 
 // ****************************************************************************
-
+	
 	/** 
 	 * Return the tab Releases. 
 	 * @return panelReleases
@@ -243,19 +253,39 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelReleases.add(getImagePanel(img));
 		
-		ArrayList<String> leftList = this.combinable.getAnalysisModelDOFLabels().getPointValue();
+		tableReleasesI = new TwoPanelsTable(panelReleases, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
+		tableReleasesI.setHeader("Release Direction", "Value (Initial Node)");
+		tableReleasesI.setColors(Color.BLACK, Color.GREEN);
+		tableReleasesI.enable();
 		
-		TwoPanelsTable table = new TwoPanelsTable(panelReleases, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		table.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		table.setHeader("Value", "Inicial Node - Release");
-		table.setColors(Color.BLACK, Color.GREEN);
-		table.enable();
+		for (int i = 0; i < leftList.size(); i++) {
+			try {
+				if ((Boolean) dataStructure.getVertex(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-I")) {
+					tableReleasesI.setComponentValue(i, true);
+				} else {
+					tableReleasesI.setComponentValue(i, false);
+				}
+			} catch (NullPointerException e) {
+				tableReleasesI.setComponentValue(i, false);
+			}
+		}
 		
-		TwoPanelsTable table2 = new TwoPanelsTable(panelReleases, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		table2.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		table2.setHeader("Value", "Final Node - Release");
-		table2.setColors(Color.BLACK, Color.GREEN);
-		table2.enable();
+		tableReleasesF = new TwoPanelsTable(panelReleases, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
+		tableReleasesF.setHeader("Release Direction", "Value (Final Node)");
+		tableReleasesF.setColors(Color.BLACK, Color.GREEN);
+		tableReleasesF.enable();
+		
+		for (int i = 0; i < leftList.size(); i++) {
+			try {
+				if ((Boolean) dataStructure.getVertex(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-F")) {
+					tableReleasesF.setComponentValue(i, true);
+				} else {
+					tableReleasesF.setComponentValue(i, false);
+				}
+			} catch (NullPointerException e) {
+				tableReleasesF.setComponentValue(i, false);
+			}
+		}
 		
 		return panelReleases;
 	}
@@ -274,25 +304,53 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelPreStrains.add(getImagePanel(img));
 		
-		ArrayList<String> leftList = this.combinable.getAnalysisModelDOFLabels().getPointValue();
+		tablePreStrainsI = new TwoPanelsTable(panelPreStrains, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tablePreStrainsI.setHeader("Pre Strain Direction", "Value (Initial Node)");
+		tablePreStrainsI.setColors(Color.BLACK, Color.GREEN);
+		tablePreStrainsI.enable();
 		
-		TwoPanelsTable table = new TwoPanelsTable(panelPreStrains, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		table.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		table.setHeader("Value", "Inicial Node - Pre Strain");
-		table.setColors(Color.BLACK, Color.GREEN);
-		table.enable();
+		for (int i = 0; i < leftList.size(); i++) {
+			if (!(dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I") + "").equals("null")) {
+				tablePreStrainsI.setComponentValue(i, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I")));
+			} else {
+				tablePreStrainsI.setComponentValue(i, "0.0");
+			}
+		}
 		
-		TwoPanelsTable table2 = new TwoPanelsTable(panelPreStrains, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		table2.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		table2.setHeader("Value", "Final Node - Pre Strain");
-		table2.setColors(Color.BLACK, Color.GREEN);
-		table2.enable();
+		tablePreStrainsF = new TwoPanelsTable(panelPreStrains, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tablePreStrainsF.setHeader("Pre Strain Direction", "Value (Final Node)");
+		tablePreStrainsF.setColors(Color.BLACK, Color.GREEN);
+		tablePreStrainsF.enable();
+		
+		for (int i = 0; i < leftList.size(); i++) {
+			if (!(dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F") + "").equals("null")) {
+				tablePreStrainsF.setComponentValue(i, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F")));
+			} else {
+				tablePreStrainsF.setComponentValue(i, "0.0");
+			}
+		}
 		
 		return panelPreStrains;
 	}
 
 // ****************************************************************************
 
+	/** 
+	 * Return the tab IniEquivalentForces. 
+	 * @return panelIniEq
+	 */
+	private JPanel getTabIniEq() {
+		JPanel panelIniEq = new JPanel();
+		panelIniEq.setLayout(new BoxLayout(panelIniEq, BoxLayout.X_AXIS));
+		this.setDimensionComponent(panelIniEq, new Dimension(w, 220));
+
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		panelIniEq.add(getImagePanel(img));
+
+		return panelIniEq;
+	}
+	
+// ****************************************************************************
 	
 	/** 
 	 * Returns a panel with a image.
@@ -308,7 +366,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
 		return panelImage;
 	}
-
+	
 // ****************************************************************************
 
 	/**
@@ -364,57 +422,47 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		NullPointerException e1 = new NullPointerException();
-		NullPointerException e2 = new NullPointerException();
-		
 		if (e.getSource() == btnOk) {
 			try {
 				for (int i = 0; i < edgeList.size(); i++) {
-					String elementID = this.edgeList.get(i).getId();
 					String crossSectionName = (String) this.comboCS.getSelectedItem();
 					if (!crossSectionName.equals("") && !crossSectionName.equals("< No cross sections to select! >")) {
-						this.dataStructure.getEdge(elementID).setValue("DEGENERATION", crossSectionName);
+						this.edgeList.get(i).setValue("DEGENERATION", crossSectionName);
 					} else {
-						throw e2;
+						throw new NullPointerException();
 					}
+					
+					for (int j = 0; j < leftList.size(); j++) {
+						Boolean valueRI = (Boolean) tableReleasesI.getComponentValue(j);
+						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-I", valueRI);
+						
+						Boolean valueRF = (Boolean) tableReleasesF.getComponentValue(j);
+						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-F", valueRF);
+						
+						Double valuePI = (Double) tablePreStrainsI.getComponentValue(j);
+						this.edgeList.get(i).setValue("PRESTRAIN-" + leftList.get(j) + "-I", valuePI);
+						
+						Double valuePF = (Double) tablePreStrainsF.getComponentValue(j);
+						this.edgeList.get(i).setValue("PRESTRAIN-" + leftList.get(j) + "-F", valuePF);
+					}
+					
 				}
 				
 				this.dispose();
 				
 			} catch (NullPointerException exc) {
-				if (exc.equals(e1)) {
-					JOptionPane.showMessageDialog(intFrame, "Please select a material.", "Error Message", JOptionPane.ERROR_MESSAGE);
-				} else if (exc.equals(e2)) {
-					JOptionPane.showMessageDialog(intFrame, "Please select a cross section.", "Error Message", JOptionPane.ERROR_MESSAGE);
-				}
+				JOptionPane.showMessageDialog(this, "The cross section wasn't selected.", "Error Message", JOptionPane.ERROR_MESSAGE);
+			} catch (NumberFormatException exc2) {
+				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
+			
 		} else if (e.getSource() == btnCancel) {
 			this.dispose();
 		}
+		
 	}
 	
 //  ****************************************************************************
-	
-	/**
-	 * A method to configure the tables.
-	 * @param table the table to configure
-	 * @param dimTable the dimensions of the table to configure
-	 */
-	public void configTable(JTable table, Dimension dimTable) {
-		table.setVisible(true);
-		table.setRowHeight(20);
-		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-		table.setAutoCreateColumnsFromModel(true);
-		table.setShowGrid(true);
-		table.setColumnSelectionAllowed(true);
-		table.setRowSelectionAllowed(true);
-		table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
-		table.setBackground(Color.black);
-		table.setForeground(Color.green);
-		table.setSelectionBackground(Color.green);
-		table.setSelectionForeground(Color.black);
-		this.setDimensionComponent(table, dimTable);
-	}
 	
 	/** {@inheritDoc} */
 	public void stateChanged(ChangeEvent event) { }	
@@ -424,77 +472,6 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 */
 	public JTabbedPane getTabbedPane() {
 		return tabbedPane;
-	}
-
-// ****************************************************************************
-	
-	/**
-	 * An inner class to set the specific table model.
-	 */
-	private class AttributesTableModel extends AbstractTableModel {
-
-		private static final long	serialVersionUID	= 1L;
-		private String[]			columnNames;
-		private Object[][]			cell;
-
-		/**
-		 * 
-		 * Default constructor.
-		 * @param cell The Object[][]
-		 * @param columnNames The String[]
-		 */
-		public AttributesTableModel(Object[][] cell, String[] columnNames) {
-			this.cell = cell;
-			this.columnNames = columnNames;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public int getColumnCount() {
-			return columnNames.length;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public int getRowCount() {
-			return cell.length;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public Object getValueAt(int row, int col) {
-			return cell[row][col];
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public String getColumnName(int col) {
-			return columnNames[col];
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public boolean isCellEditable(int row, int col) {
-			if (col > 0) {
-				return true;
-			} else {
-				return false;
-			}
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public void setValueAt(Object value, int row, int col) {
-			cell[row][col] = value;
-			fireTableCellUpdated(row, col);
-		}
-
 	}
 
 }

@@ -182,9 +182,9 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdFrameElLineLoads;	//= new FramedLineLoadsCommand(this);
 	private Command				cmdElAttributes			= new ElementAttributesCommand(this, 0);
 	private Command				cmdTempChanges			= new ElementAttributesCommand(this, 1);
-	private Command				cmdIniEqNodalForces		= new ElementAttributesCommand(this, 2);
-	private Command				cmdEndReleases			= new ElementAttributesCommand(this, 3);
-	private Command				cmdPreStrains			= new ElementAttributesCommand(this, 4);
+	private Command				cmdEndReleases			= new ElementAttributesCommand(this, 2);
+	private Command				cmdPreStrains			= new ElementAttributesCommand(this, 3);
+	private Command				cmdIniEqNodalForces		= new ElementAttributesCommand(this, 4);
 	
 	// Inquiry Commands
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
@@ -1407,12 +1407,10 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		menuElement.add(itemElemEndReleases);
 		itemElemEndReleases.setCommand(cmdEndReleases);
 		itemElemEndReleases.addActionListener(this);
-		itemElemEndReleases.setEnabled(false);
 
 		menuElement.add(itemElemPreStrains);
 		itemElemPreStrains.setCommand(cmdPreStrains);
 		itemElemPreStrains.addActionListener(this);
-		itemElemPreStrains.setEnabled(false);
 
 		menuElement.add(itemElemIniEqNForce);
 		itemElemIniEqNForce.setCommand(cmdIniEqNodalForces);
@@ -1569,14 +1567,12 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnEndReleases.removeListeners();
 		btnEndReleases.setCommand(cmdEndReleases);
 		btnEndReleases.addActionListener(this);
-		btnEndReleases.setEnabled(false);
 
 		elmToolBar.add(btnPreStrains);
 		setDimensionButtons(btnPreStrains);
 		btnPreStrains.removeListeners();
 		btnPreStrains.setCommand(cmdPreStrains);
 		btnPreStrains.addActionListener(this);
-		btnPreStrains.setEnabled(false);
 
 		elmToolBar.add(btnIniEqNForce);
 		setDimensionButtons(btnIniEqNForce);
