@@ -75,7 +75,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	private ContoursElementResultsComposer contoursElementResultsComposer;
 	private DiagramsComposer diagramsComposer;
-	// private NodalLoadsComposer nodalLoadsComposer;
+	private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
 	private VerticesComposer verticesComposer;
@@ -151,9 +151,9 @@ public class PostpJOGLController extends ControllerJOGL {
 		degenerationComposer = new DegenerationComposer(this.view, this.gaussVertex);
 		this.addComposer(degenerationComposer);
 
-		// nodalLoadsComposer = new NodalLoadsComposer(this.view,
-		// this.vertices);
-		// this.addComposer(nodalLoadsComposer);
+		 nodalLoadsComposer = new NodalLoadsComposer(this.view,
+		 this.vertices);
+		 this.addComposer(nodalLoadsComposer);
 
 		// elementValuesComposer = new ElementValuesComposer(this.view,
 		// this.modelFemMesh);
@@ -228,7 +228,7 @@ public class PostpJOGLController extends ControllerJOGL {
 			}
 		}
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {

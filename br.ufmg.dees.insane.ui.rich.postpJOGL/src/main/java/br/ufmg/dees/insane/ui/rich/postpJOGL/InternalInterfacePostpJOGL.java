@@ -551,7 +551,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getRestraintsVisualizable().setIsOn(true);
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getRestraintsStateVisualizable().setIsOn(false);
 
-		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(false);
+		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(true);
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalLoadVisualizable().setStateOn(false);
 
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getElementLoadVisualizable().setIsOn(false);

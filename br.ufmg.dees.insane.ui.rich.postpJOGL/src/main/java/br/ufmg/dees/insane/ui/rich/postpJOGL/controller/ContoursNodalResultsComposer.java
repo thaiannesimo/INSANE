@@ -407,6 +407,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
 				contoursList = this.contours.get(k);
 				float inc = 1.0f;
+				
 				// This "for" is in regressive way
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
@@ -420,6 +421,14 @@ public class ContoursNodalResultsComposer implements Composable {
 					float[] colorsB = new float[3];
 					color.getRGBColorComponents(colorsB);
 					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+					
+//					IPoint3d v1 = contour.getContoursVertices().get(0);
+//					IPoint3d v2 = contour.getContoursVertices().get(1);
+//					IPoint3d v3 = contour.getContoursVertices().get(contour.getContoursVertices().size() - 1);
+//					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(new Vertex("",v1), new Vertex("",v2), new Vertex("",v3));
+//					gl.glNormal3d(normal[0], normal[1], normal[2]);
+//					
+					
 					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 						IPoint3d p = contour.getContoursVertices().get(i);
 						gl.glVertex3d(p.getX(), p.getY(), p.getZ());

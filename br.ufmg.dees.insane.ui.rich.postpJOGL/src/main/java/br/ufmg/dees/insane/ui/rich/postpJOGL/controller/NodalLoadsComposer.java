@@ -25,35 +25,39 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
-import java.awt.Graphics2D;
 import java.awt.Point;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.ListIterator;
 
-import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.view.IView;
+import javax.media.opengl.GL;
+import javax.media.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.drawJOGL.Draw;
+import br.ufmg.dees.insane.drawJOGL.NodalLoadDraw;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * The class compose the nodal loads.
+ * The class compose the edges.
  * @author Samuel Silva Penna
- * @since October 2007
+ * @since September 2007
  */
 public class NodalLoadsComposer implements Composable {
 
-//	private IView view;
-//	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
-//	private ArrayList<Draw> nodalLoadsOnMeshStateDraw = new ArrayList<Draw>();
+	private IViewJOGL view;
+	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
 	public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
-//	private LinkedList<Vertex> vertices;
-
-	private PostpViewState postpViewState;
-	private NodalLoadVisualizable nodalLoadVisualizable;
-	private MeshVisualizable meshVisualizable;
+	private LinkedList<Vertex> vertices;
+	private PostpViewStateJOGL postpViewState;
+	private NodalLoadVisualizable nodalLoadsVisualizable;
 
 	/**
 	 * The Constructor method for this class.
@@ -64,356 +68,285 @@ public class NodalLoadsComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
-	 * @param view The view.
-	 * @param vertices The vertices
+	 * @param view The view
+	 * @param vertices the vertices
 	 */
-	public NodalLoadsComposer(IView view, LinkedList<Vertex> vertices) {
-		//this.view = view;
-		this.postpViewState = ((PostpViewState) view.getViewState());
-		this.nodalLoadVisualizable = ((PostpViewState) view.getViewState()).getNodalLoadVisualizable();
-		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
-		//this.vertices = vertices;
+	public NodalLoadsComposer(IViewJOGL view, LinkedList<Vertex> vertices) {
+		this.view = view;
+		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
+		this.nodalLoadsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getNodalLoadVisualizable();
+		this.vertices = vertices;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void compose() {
-		if (this.nodalLoadVisualizable.isOn() && this.meshVisualizable.isMeshOnOff() && !this.postpViewState.isInAction()) {
-			//nodalLoadsCompose();
+		if (this.nodalLoadsVisualizable.isOn() && !this.postpViewState.isInAction()) {
+			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+				nodalLoadsCompose();
+			} else {
+				nodalLoadsComposeSelection();
+			}
 		}
-
-		if (this.nodalLoadVisualizable.isStateOn() && this.meshVisualizable.isMeshStateOnOff() && !this.postpViewState.isInAction()) {
-			//nodalLoadsOnMeshState();
-		}
-
 	}
 
-//	/**
-//	 * The method compose the nodal loads.
-//	 */
-//	private void nodalLoadsCompose() {
-//		nodalLoadsDraw = new ArrayList<Draw>();
-//
-//		Vertex vertex = new Vertex();
-//
-//		Iterator<Vertex> itr = this.vertices.iterator();
-//		while (itr.hasNext()) {
-//			vertex = itr.next();
-//			boolean nLFx = false;
-//			boolean nLFy = false;
-//			boolean nLFz = false;
-//			boolean nLMx = false;
-//			boolean nLMy = false;
-//			boolean nLMz = false;
-//
-//			if (vertex.getValues().containsKey("Load-Dx")) {
-//				if (((Double) vertex.getValue("Load-Dx")) != 0.0) {
-//					nLFx = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Dy")) {
-//				if (((Double) vertex.getValue("Load-Dy")) != 0.0) {
-//					nLFy = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Dz")) {
-//				if (((Double) vertex.getValue("Load-Dz")) != 0.0) {
-//					nLFz = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Rx")) {
-//				if (((Double) vertex.getValue("Load-Rx")) != 0.0) {
-//					nLMx = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Ry")) {
-//				if (((Double) vertex.getValue("Load-Ry")) != 0.0) {
-//					nLMy = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Rz")) {
-//				if (((Double) vertex.getValue("Load-Rz")) != 0.0) {
-//					nLMz = true;
-//				}
-//			}
-//
-//			if (nLFx) {
-//				Draw draw = new NodalLoadDraw.FX(vertex.getCoords(), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Dx")) > 0) {
-//					draw.setAngle(0);
-//					draw.setLabelOn(false);
-//					draw.setLabel("" + (vertex.getValue("Load-Dx")));
-//
-//				} else if (((Double) vertex.getValue("Load-Dx")) < 0) {
-//					draw.setAngle(Math.PI);
-//					draw.setLabelOn(false);
-//					draw.setLabel("" + (vertex.getValue("Load-Dx")));
-//				}
-//				nodalLoadsDraw.add(draw);
-//			}
-//
-//			if (nLFy) {
-//				Draw draw = new NodalLoadDraw.FY(vertex.getCoords(), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Dy")) > 0) {
-//					draw.setAngle(0);
-//					draw.setLabelOn(false);
-//					draw.setLabel("" + (vertex.getValue("Load-Dy")));
-//				} else if (((Double) vertex.getValue("Load-Dy")) < 0) {
-//					draw.setAngle(Math.PI);
-//					draw.setLabelOn(false);
-//					draw.setLabel("" + (vertex.getValue("Load-Dy")));
-//				}
-//				nodalLoadsDraw.add(draw);
-//			}
-//
-//			if (nLFz) {
-//				Draw draw = new NodalLoadDraw.FZ(vertex.getCoords(), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Dz")) > 0) {
-//					draw.setAngle(0);
-//					draw.setLabelOn(false);
-//					draw.setLabel("" + (vertex.getValue("Load-Dz")));
-//				} else if (((Double) vertex.getValue("Load-Dz")) < 0) {
-//					draw.setAngle(Math.PI);
-//					draw.setLabelOn(false);
-//					draw.setLabel("" + (vertex.getValue("Load-Dz")));
-//				}
-//				nodalLoadsDraw.add(draw);
-//			}
-//
-//			if (nLMx) {
-//				Draw draw = new NodalLoadDraw.MX(vertex.getCoords(), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Rx")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Rx")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsDraw.add(draw);
-//			}
-//
-//			if (nLMy) {
-//				Draw draw = new NodalLoadDraw.MY(vertex.getCoords(), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Ry")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Ry")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsDraw.add(draw);
-//			}
-//
-//			if (nLMz) {
-//				Draw draw = new NodalLoadDraw.MZ(vertex.getCoords(), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Rz")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Rz")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsDraw.add(draw);
-//			}
-//		} // end loop vertices
-//	}
-//
-//	
-//	/**
-//	 * The method compose the nodal loads on mesh state. 
-//	 */
-//	private void nodalLoadsOnMeshState() {
-//		nodalLoadsOnMeshStateDraw = new ArrayList<Draw>();
-//
-//		Vertex vertex = new Vertex();
-//
-//		Iterator<Vertex> itr = this.vertices.iterator();
-//		while (itr.hasNext()) {
-//			vertex = itr.next();
-//			boolean nLFx = false;
-//			boolean nLFy = false;
-//			boolean nLFz = false;
-//			boolean nLMx = false;
-//			boolean nLMy = false;
-//			boolean nLMz = false;
-//
-//			if (vertex.getValues().containsKey("Load-Dx")) {
-//				if (((Double) vertex.getValue("Load-Dx")) != 0.0) {
-//					nLFx = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Dy")) {
-//				if (((Double) vertex.getValue("Load-Dy")) != 0.0) {
-//					nLFy = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Dz")) {
-//				if (((Double) vertex.getValue("Load-Dz")) != 0.0) {
-//					nLFz = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Rx")) {
-//				if (((Double) vertex.getValue("Load-Rx")) != 0.0) {
-//					nLMx = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Ry")) {
-//				if (((Double) vertex.getValue("Load-Ry")) != 0.0) {
-//					nLMy = true;
-//				}
-//			}
-//			if (vertex.getValues().containsKey("Load-Rz")) {
-//				if (((Double) vertex.getValue("Load-Rz")) != 0.0) {
-//					nLMz = true;
-//				}
-//			}
-//
-//			double xv = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
-//			double yv = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
-//			double zv = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
-//
-//			if (nLFx) {
-//				Draw draw = new NodalLoadDraw.FX(new IPoint3d(xv, yv, zv), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Dx")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Dx")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsOnMeshStateDraw.add(draw);
-//			}
-//
-//			if (nLFy) {
-//				Draw draw = new NodalLoadDraw.FY(new IPoint3d(xv, yv, zv), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Dy")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Dy")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsOnMeshStateDraw.add(draw);
-//			}
-//
-//			if (nLFz) {
-//				Draw draw = new NodalLoadDraw.FZ(new IPoint3d(xv, yv, zv), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Dz")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Dz")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsOnMeshStateDraw.add(draw);
-//			}
-//
-//			if (nLMx) {
-//				Draw draw = new NodalLoadDraw.MX(new IPoint3d(xv, yv, zv), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Rx")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Rx")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsOnMeshStateDraw.add(draw);
-//			}
-//
-//			if (nLMy) {
-//				Draw draw = new NodalLoadDraw.MY(new IPoint3d(xv, yv, zv), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Ry")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Ry")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsOnMeshStateDraw.add(draw);
-//			}
-//
-//			if (nLMz) {
-//				Draw draw = new NodalLoadDraw.MZ(new IPoint3d(xv, yv, zv), this.view, vertex);
-//				draw.setRepresents(vertex);
-//				if (((Double) vertex.getValue("Load-Rz")) > 0) {
-//					draw.setAngle(0);
-//				} else if (((Double) vertex.getValue("Load-Rz")) < 0) {
-//					draw.setAngle(Math.PI);
-//				}
-//				nodalLoadsOnMeshStateDraw.add(draw);
-//			}
-//		} // end loop vertices
-//
-//	}
+	/**
+	 * The method compose the restraints.
+	 */
+	private void nodalLoadsCompose() {
+		nodalLoadsDraw = new ArrayList<Draw>();
+		Vertex vertex = new Vertex();
 
-	/** {@inheritDoc} */
-	
-	public void draw(Graphics2D g) {
-//		if (this.nodalLoadVisualizable.isOn() && !this.postpViewState.isInAction()) {
-//			// Draws loads
-//			Draw draw;
-//			g.setColor(Color.BLUE);
-//			g.setStroke(new BasicStroke((float) 1.5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-//			ListIterator<Draw> sts = nodalLoadsDraw.listIterator();
-//			while (sts.hasNext()) {
-//				draw = sts.next();
-//				draw.setScale(1);
-//				draw.draw(g);
-//			}
-//		}
-//
-//		if (this.nodalLoadVisualizable.isStateOn() && !this.postpViewState.isInAction()) {
-//			// Draws loads
-//			Draw draw;
-//			g.setColor(Color.GREEN);
-//			g.setStroke(new BasicStroke((float) 2.5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-//			ListIterator<Draw> sts = nodalLoadsOnMeshStateDraw.listIterator();
-//			while (sts.hasNext()) {
-//				draw = sts.next();
-//				draw.setScale(1);
-//				draw.draw(g);
-//			}
-//		}
+		Iterator<Vertex> itr = this.vertices.iterator();
+		while (itr.hasNext()) {
+			vertex = itr.next();
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
+				boolean rdx = false;
+				boolean rdy = false;
+				boolean rdz = false;
+				boolean rrx = false;
+				boolean rry = false;
+				boolean rrz = false;
+
+				// adding supports and springs
+				if (vertex.getValues().containsKey("Force-Dx")) {
+					rdx = true;
+				}
+				if (vertex.getValues().containsKey("Force-Dy")) {
+					rdy = true;
+				}
+				if (vertex.getValues().containsKey("Force-Dz")) {
+					rdz = true;
+				}
+
+				if (vertex.getValues().containsKey("Force-Rx")) {
+					rrx = true;
+				}
+
+				if (vertex.getValues().containsKey("Force-Ry")) {
+					rry = true;
+				}
+				if (vertex.getValues().containsKey("Force-Rz")) {
+					rrz = true;
+				}
+
+				// Nodal Load  DX
+				if (rdx) {
+					Draw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  DY
+				if (rdy) {
+					Draw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  DZ
+				if (rdz) {
+					Draw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  RX
+				if (rrx) {
+					Draw draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  RY
+				if (rry) {
+					Draw draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  RZ
+				if (rrz) {
+					Draw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+			}
+
+		} // end loop of vertices
+	}
+
+	/**
+	 * The method compose the restraints.
+	 */
+	private void nodalLoadsComposeSelection() {
+		nodalLoadsDraw = new ArrayList<Draw>();
+		Vertex vertex = new Vertex();
+
+		Iterator<Vertex> itr = this.vertices.iterator();
+		while (itr.hasNext()) {
+			vertex = itr.next();
+			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(vertex)) {
+				boolean rdx = false;
+				boolean rdy = false;
+				boolean rdz = false;
+				boolean rrx = false;
+				boolean rry = false;
+				boolean rrz = false;
+
+				// adding supports and springs
+				if (vertex.getValues().containsKey("Force-Dx")) {
+					rdx = (Boolean) vertex.getValue("Force-Dx");
+				}
+				if (vertex.getValues().containsKey("Force-Dy")) {
+					rdy = (Boolean) vertex.getValue("Force-Dy");
+				}
+				if (vertex.getValues().containsKey("Force-Dz")) {
+					rdz = (Boolean) vertex.getValue("Force-Dz");
+				}
+
+				if (vertex.getValues().containsKey("Force-Rx")) {
+					rrx = (Boolean) vertex.getValue("Force-Rx");
+				}
+
+				if (vertex.getValues().containsKey("Force-Ry")) {
+					rry = (Boolean) vertex.getValue("Force-Ry");
+				}
+				if (vertex.getValues().containsKey("Force-Rz")) {
+					rrz = (Boolean) vertex.getValue("Force-Rz");
+				}
+
+				// Nodal Load DX
+				if (rdx) {
+					Draw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  DY
+				if (rdy) {
+					Draw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  DZ
+				if (rdz) {
+					Draw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  RX
+				if (rrx) {
+					Draw draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  RY
+				if (rry) {
+					Draw draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+
+				// Nodal Load  RZ
+				if (rrz) {
+					Draw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					nodalLoadsDraw.add(draw);
+				}
+			}
+
+		} // end loop of vertices
 	}
 
 	/** {@inheritDoc} */
-	
+	public void display(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+		if (this.nodalLoadsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
+			// Draws supports
+			Draw draw;
+			ListIterator<Draw> sts = nodalLoadsDraw.listIterator();
+			while (sts.hasNext()) {
+				draw = sts.next();
+				draw.draw(gl);
+			}
+		}
+	}
+
+	/** {@inheritDoc} */
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
 	public void selectAll() {
-		// TODO Auto-generated method stub
+
 	}
 
 	/** {@inheritDoc} */
-	
 	public String getLabel() {
 		return NodalLoadsComposer.NODAL_LOADS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	
 	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
-		return nodalLoadVisualizable;
+		return nodalLoadsVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setVisualizable(Visualizable visualizable) {
-		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
+		this.nodalLoadsVisualizable = (NodalLoadVisualizable) visualizable;
+	}
+
+	/** {@inheritDoc} */
+	public boolean isOn() {
+		return this.nodalLoadsVisualizable.isOn();
+	}
+
+	/** {@inheritDoc} */
+	public void setIsOn(boolean isOn) {
+		this.nodalLoadsVisualizable.setIsOn(isOn);
+	}
+
+	/** {@inheritDoc} */
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	/** {@inheritDoc} */
+	public void removeAll() {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		// TODO Auto-generated method stub
 	}
 
 }
-
