@@ -236,46 +236,20 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			
 			if (deg instanceof CrossSection) {
 				for (int j = 0; j < deg.getMaterialPoints().size(); j++) {
-					usedMat.add(this.getMaterialKey(getMaterialsMap(), deg.getMaterialPoints().get(j).getMaterial()));
+					usedMat.add(this.getMaterialKey(deg.getMaterialPoints().get(j).getMaterial()));
 				}
 			} else if (deg instanceof PrescribedDegeneration) {
 				    
-					usedMat.add(this.getMaterialLabel(deg.getMaterial()));
+					usedMat.add(this.getMaterialKey(deg.getMaterial()));
 				}
 		}		
 		
 		return usedMat;
 	}
 	
-	private String getMaterialLabel(Material m){
-		
-		return "";
-		
-	}
+	
 
-	@Override
-	public Object getDegenerationValues(String s) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 
-	@Override
-	protected ArrayList<Degeneration> getDegenerations() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<String> getDegenerationsList() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	protected ArrayList<Material> getMaterials() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 }
 
 	

@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -315,16 +314,15 @@ public abstract class Combinable implements Serializable {
 	
 	/**
 	 * Returns the label of the given material.
-	 * @param map the materials map
 	 * @param obj the object
 	 * @return the usedMaterialslist
 	 */
-	public String getMaterialKey(HashMap<String , Material> map, Material obj) {
+	public String getMaterialKey(Material obj) {
 		ArrayList<String> aux = new ArrayList<String>();
-		aux.addAll(map.keySet());
+		aux.addAll(this.getMaterialsMap().keySet());
 		String key = null;
 		for (int i = 0; i < aux.size(); i++) {
-			if (map.get(aux.get(i)).equals(obj)) {
+			if (this.getMaterialsMap().get(aux.get(i)).equals(obj)) {
 				key = aux.get(i);
 			}
 		}		
@@ -351,7 +349,7 @@ public abstract class Combinable implements Serializable {
 		HashMap<String, Object> map = new HashMap<String, Object>();
 		
 		map.putAll(degenerationsMap.get(key).getDegenerationValues());
-		map.put("MATERIAL", this.getMaterialKey(materialsMap, degenerationsMap.get(key).getMaterial()));
+		map.put("MATERIAL", this.getMaterialKey(degenerationsMap.get(key).getMaterial()));
 		
 		return map;
 	}

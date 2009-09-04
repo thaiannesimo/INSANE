@@ -177,7 +177,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		JPanel panelCSMat = new JPanel();
 		panelCSMat.setLayout(new BoxLayout(panelCSMat, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelCSMat, new Dimension(w, 190));
-		ArrayList<String> idDegenerationsList = combinable.getExistingDegenerationsList();
+		ArrayList<String> idDegenerationsList = combinable.getDegenerationsKeys();
 		Dimension dimComboBox = new Dimension(250, 25);
 		
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionI.gif"));

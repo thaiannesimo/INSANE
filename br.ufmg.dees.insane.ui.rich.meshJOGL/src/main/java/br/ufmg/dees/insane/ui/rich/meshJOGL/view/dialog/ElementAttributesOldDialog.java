@@ -178,7 +178,7 @@ public class ElementAttributesOldDialog extends JDialog implements ActionListene
 		JPanel panelCSMat = new JPanel();
 		panelCSMat.setLayout(new BoxLayout(panelCSMat, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(panelCSMat, new Dimension(w, 190));
-		ArrayList<String> idDegenerationsList = combinable.getExistingDegenerationsList();
+		ArrayList<String> idDegenerationsList = combinable.getDegenerationsKeys();
 		Dimension dimComboBox = new Dimension(250, 25);
 		
 //		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));

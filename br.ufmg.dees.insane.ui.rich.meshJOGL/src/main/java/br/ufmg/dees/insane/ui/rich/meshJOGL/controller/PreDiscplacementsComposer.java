@@ -36,7 +36,7 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.SpringDraw;
+import br.ufmg.dees.insane.drawJOGL.PreDisplacementDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -46,19 +46,19 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * The class compose the springs.
+ * The class compose the preDisplacements.
  * @author Samuel Silva Penna, Debora cordeiro
  * @since September 2009
  */
 public class PreDiscplacementsComposer implements Composable {
 
 	private IViewJOGL view;
-	private ArrayList<SpringDraw> springsDraw = new ArrayList<SpringDraw>();
-	public static final String SPRINGS_COMPOSER = "SPRINGS_COMPOSER";
+	private ArrayList<PreDisplacementDraw> preDisplacementsDraw = new ArrayList<PreDisplacementDraw>();
+	public static final String PREDISPLACEMENTS_COMPOSER = "PREDISPLACEMENTS_COMPOSER";
 	private LinkedList<Vertex> vertices;
 	private AttributesViewState attributesViewState;
 	private MeshJOGLViewState meshViewState;
-	private SpringsVisualizable springsVisualizable;
+	private SpringsVisualizable preDisplacementsVisualizable;
 
 	/**
 	 * The Constructor method for this class.
@@ -76,10 +76,10 @@ public class PreDiscplacementsComposer implements Composable {
 		this.view = view;
 		try {
 			this.meshViewState = ((MeshJOGLViewState) view.getViewStateJOGL());
-			this.springsVisualizable = meshViewState.getSpringsVisualizable();
+			this.preDisplacementsVisualizable = meshViewState.getSpringsVisualizable();
 		} catch (ClassCastException e) {
 			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-			this.springsVisualizable = attributesViewState.getSpringsVisualizable();
+			this.preDisplacementsVisualizable = attributesViewState.getSpringsVisualizable();
 		}
 		this.vertices = vertices;
 	}
@@ -87,29 +87,28 @@ public class PreDiscplacementsComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void compose() {
-		//if (this.springsVisualizable.isOn() && !this.viewState.isInAction()) {
+		//if (this.preDisplacementsVisualizable.isOn() && !this.viewState.isInAction()) {
 		//	if (((MeshJOGLPrepController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
 		//		restraintsCompose();
 		//	} else {
 		//		restraintsComposeSelection();
 		//	}
 		//}
-		springsCompose();
+		preDisplacementsCompose();
 	}
 
 	/**
 	 * The method compose the String.
 	 */
-	private void springsCompose() {
+	private void preDisplacementsCompose() {
 //		ViewStateJOGL viewState;
 //		
 //		try {
 //			viewState = meshViewState;
 //		} catch (NullPointerException e) {
 //			viewState = attributesViewState;
-//		}
-		
-		springsDraw = new ArrayList<SpringDraw>();
+//		}		
+		preDisplacementsDraw = new ArrayList<PreDisplacementDraw>();
 		Vertex vertex = new Vertex();
 
 		Iterator<Vertex> itr = this.vertices.iterator();
@@ -123,68 +122,68 @@ public class PreDiscplacementsComposer implements Composable {
 				double rry = 0.0;
 				double rrz = 0.0;
 
-				// adding supports and springs
-				if (vertex.getValues().containsKey("SPRING-Dx")) {
-					rdx = (Double) vertex.getValue("SPRING-Dx");
+				// adding supports and preDisplacements
+				if (vertex.getValues().containsKey("PREDISPLACEMENT-Dx")) {
+					rdx = (Double) vertex.getValue("PREDISPLACEMENT-Dx");
 				}
-				if (vertex.getValues().containsKey("SPRING-Dy")) {
-					rdy = (Double) vertex.getValue("SPRING-Dy");
+				if (vertex.getValues().containsKey("PREDISPLACEMENT-Dy")) {
+					rdy = (Double) vertex.getValue("PREDISPLACEMENT-Dy");
 				}
-				if (vertex.getValues().containsKey("SPRING-Dz")) {
-					rdz = (Double) vertex.getValue("SPRING-Dz");
-				}
-
-				if (vertex.getValues().containsKey("SPRING-Rx")) {
-					rrx = (Double) vertex.getValue("SPRING-Rx");
+				if (vertex.getValues().containsKey("PREDISPLACEMENT-Dz")) {
+					rdz = (Double) vertex.getValue("PREDISPLACEMENT-Dz");
 				}
 
-				if (vertex.getValues().containsKey("SPRING-Ry")) {
-					rry = (Double) vertex.getValue("SPRING-Ry");
-				}
-				if (vertex.getValues().containsKey("SPRING-Rz")) {
-					rrz = (Double) vertex.getValue("SPRING-Rz");
+				if (vertex.getValues().containsKey("PREDISPLACEMENT-Rx")) {
+					rrx = (Double) vertex.getValue("PREDISPLACEMENT-Rx");
 				}
 
-				// SPRING DX
-				if (rdx != 0.0) {
-					SpringDraw draw = new SpringDraw.DX(vertex.getCoords(), this.view, vertex);
+				if (vertex.getValues().containsKey("PREDISPLACEMENT-Ry")) {
+					rry = (Double) vertex.getValue("PREDISPLACEMENT-Ry");
+				}
+				if (vertex.getValues().containsKey("PREDISPLACEMENT-Rz")) {
+					rrz = (Double) vertex.getValue("PREDISPLACEMENT-Rz");
+				}
+
+				// PREDISPLACEMENT DX
+				if (rdx > 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.DX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
-					springsDraw.add(draw);
+					preDisplacementsDraw.add(draw);
 				}
 
-				// SPRING DY
+				// PREDISPLACEMENT DY
 				if (rdy != 0.0) {
-					SpringDraw draw = new SpringDraw.DY(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw = new PreDisplacementDraw.DY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
-					springsDraw.add(draw);
+					preDisplacementsDraw.add(draw);
 				}
 
-				// SPRING DZ
+				// PREDISPLACEMENT DZ
 				if (rdz != 0.0) {
-					SpringDraw draw = new SpringDraw.DZ(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw = new PreDisplacementDraw.DZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
-					springsDraw.add(draw);
+					preDisplacementsDraw.add(draw);
 				}
 
-				// SPRING RX
+				// PREDISPLACEMENT RX
 				if (rrx != 0.0) {
-					SpringDraw draw = new SpringDraw.RX(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw = new PreDisplacementDraw.RX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
-					springsDraw.add(draw);
+					preDisplacementsDraw.add(draw);
 				}
 
-				// SPRING RY
+				// PREDISPLACEMENT RY
 				if (rry != 0.0) {
-					SpringDraw draw = new SpringDraw.RY(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw = new PreDisplacementDraw.RY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
-					springsDraw.add(draw);
+					preDisplacementsDraw.add(draw);
 				}
 
-				// SPRING RZ
+				// PREDISPLACEMENT RZ
 				if (rrz != 0.0) {
-					SpringDraw draw = new SpringDraw.RZ(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw = new PreDisplacementDraw.RZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
-					springsDraw.add(draw);
+					preDisplacementsDraw.add(draw);
 				}
 			//}
 
@@ -198,10 +197,10 @@ public class PreDiscplacementsComposer implements Composable {
 		GL gl = dr.getGL();
 		gl.glEnable(GL.GL_BLEND);
 		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		//if (this.springsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
+		//if (this.preDisplacementsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
-			SpringDraw draw;
-			ListIterator<SpringDraw> sts = springsDraw.listIterator();
+			PreDisplacementDraw draw;
+			ListIterator<PreDisplacementDraw> sts = preDisplacementsDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
@@ -222,7 +221,7 @@ public class PreDiscplacementsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return PreDiscplacementsComposer.SPRINGS_COMPOSER;
+		return PreDiscplacementsComposer.PREDISPLACEMENTS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
@@ -238,22 +237,22 @@ public class PreDiscplacementsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return springsVisualizable;
+		return preDisplacementsVisualizable;
 	}
 
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
-		this.springsVisualizable = (SpringsVisualizable) visualizable;
+		this.preDisplacementsVisualizable = (SpringsVisualizable) visualizable;
 	}
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return this.springsVisualizable.isOn();
+		return this.preDisplacementsVisualizable.isOn();
 	}
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		this.springsVisualizable.setIsOn(isOn);
+		this.preDisplacementsVisualizable.setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */
