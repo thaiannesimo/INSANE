@@ -69,6 +69,8 @@ public class TwoPanelsTable extends Container {
     
     private String leftHeader;
     private String rightHeader;
+    
+    private static Color headerColor = new Color(200, 200, 200);
 	
     /**
      * The default constructor.
@@ -115,20 +117,22 @@ public class TwoPanelsTable extends Container {
         jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
         //GRID BAG LAYOUT//jPanel3.setLayout(layout);
 
+        listL.get(0).setBorder(null);
         jPanel2.add(listL.get(0));
+        listR.get(0).setBorder(null);
         jPanel3.add(listR.get(0));
         
         for (int i = 1; i < listL.size(); i++) {
         	//GRID BAG LAYOUT//c.weighty = 1.0;
         	//GRID BAG LAYOUT//c.gridwidth = GridBagConstraints.REMAINDER;
         	
-        	//listL.get(i).setBorder(this.getBorder());
-        	listL.get(i).setBorder(null);
+        	listL.get(i).setBorder(this.getBorder());
+        	//listL.get(i).setBorder(null);
         	//GRID BAG LAYOUT//layout.setConstraints(listL.get(i), c);
         	jPanel2.add(listL.get(i));
         	
-        	//listR.get(i).setBorder(this.getBorder());
-        	listR.get(i).setBorder(null);
+        	listR.get(i).setBorder(this.getBorder());
+        	//listR.get(i).setBorder(null);
         	//listR.get(i).setBorder(null);
         	//GRID BAG LAYOUT//layout.setConstraints(listR.get(i), c);
         	jPanel3.add(listR.get(i));
@@ -189,7 +193,7 @@ public class TwoPanelsTable extends Container {
     	
     	JTextField headerL = new JTextField(leftHeader);
     	headerL.setHorizontalAlignment(SwingConstants.CENTER);
-    	headerL.setBackground(Color.LIGHT_GRAY);
+    	headerL.setBackground(headerColor);
     	headerL.setForeground(Color.BLACK);
     	leftComp.add(headerL);
     	
@@ -207,7 +211,7 @@ public class TwoPanelsTable extends Container {
     	
     	JTextField headerR = new JTextField(rightHeader);
     	headerR.setHorizontalAlignment(SwingConstants.CENTER);
-    	headerR.setBackground(Color.LIGHT_GRAY);
+    	headerR.setBackground(headerColor);
     	headerR.setForeground(Color.BLACK);
     	rightComp.add(headerR);
    		
@@ -236,10 +240,10 @@ public class TwoPanelsTable extends Container {
      * @param foreground the foreground color
      */
     public void setColors(Color background, Color foreground) {
-    	listL.get(0).setBackground(Color.LIGHT_GRAY);
+    	listL.get(0).setBackground(headerColor);
     	listL.get(0).setForeground(Color.BLACK);
     	
-    	listR.get(0).setBackground(Color.LIGHT_GRAY);
+    	listR.get(0).setBackground(headerColor);
     	listR.get(0).setForeground(Color.BLACK);
     	
     	for (int i = 1; i < listL.size(); i++) {
@@ -298,9 +302,7 @@ public class TwoPanelsTable extends Container {
      * @return border
      */
     public Border getBorder() {
-    	Border border = null;
-    	
-    	return border;
+    	return BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GREEN);
     }
     
 }
