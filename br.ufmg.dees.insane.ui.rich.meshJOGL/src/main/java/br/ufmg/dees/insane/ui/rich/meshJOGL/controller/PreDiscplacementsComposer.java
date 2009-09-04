@@ -146,42 +146,81 @@ public class PreDiscplacementsComposer implements Composable {
 
 				// PREDISPLACEMENT DX
 				if (rdx > 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.DX(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw = new PreDisplacementDraw.DXP(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
+				
+				if (rdx < 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.DXN(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					preDisplacementsDraw.add(draw);
+				}
+				
 
 				// PREDISPLACEMENT DY
-				if (rdy != 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.DY(vertex.getCoords(), this.view, vertex);
+				if (rdy > 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.DYP(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					preDisplacementsDraw.add(draw);
+				}
+				
+				if (rdy < 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.DYN(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
 
 				// PREDISPLACEMENT DZ
-				if (rdz != 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.DZ(vertex.getCoords(), this.view, vertex);
+				if (rdz > 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.DZP(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					preDisplacementsDraw.add(draw);
+				}
+				
+				if (rdz < 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.DZN(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
 
 				// PREDISPLACEMENT RX
-				if (rrx != 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.RX(vertex.getCoords(), this.view, vertex);
+				if (rrx > 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.RXP(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					preDisplacementsDraw.add(draw);
+				}
+				
+				if (rrx < 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.RXN(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
 
 				// PREDISPLACEMENT RY
-				if (rry != 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.RY(vertex.getCoords(), this.view, vertex);
+					
+				if (rry > 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.RYP(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
+				
+				if (rry < 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.RYN(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					preDisplacementsDraw.add(draw);
+				}
+			
 
 				// PREDISPLACEMENT RZ
-				if (rrz != 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.RZ(vertex.getCoords(), this.view, vertex);
+				if (rrz > 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.RZP(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					preDisplacementsDraw.add(draw);
+				}
+				
+				if (rrz < 0.0) {
+					PreDisplacementDraw draw = new PreDisplacementDraw.RZN(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}

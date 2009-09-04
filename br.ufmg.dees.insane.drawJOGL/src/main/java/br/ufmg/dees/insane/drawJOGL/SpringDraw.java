@@ -569,45 +569,7 @@ public abstract class SpringDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-
-			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() + (delta / 2.0));
-			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() + (delta / 2.0));
-			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
-			IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
-
-			Color color = new Color(0.0f, 0.0f, 1.0f);
-			float[] colors = new float[3];
-			color.getRGBColorComponents(colors);
-
-			gl.glLineWidth(0.5f);
 			
-			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(0.5f, 0.5f);
-			
-			// side 1
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glEnd();
-			gl.glFlush();
-
-			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glEnd();
-			gl.glFlush();
-			
-			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 
 	}
@@ -632,45 +594,7 @@ public abstract class SpringDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-
-			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() + (delta / 2.0));
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() + (delta / 2.0));
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
-
-			Color color = new Color(1.0f, 0.0f, 0.0f);
-			float[] colors = new float[3];
-			color.getRGBColorComponents(colors);
-
-			gl.glLineWidth(0.5f);
-			
-			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(0.5f, 0.5f);
-			
-			// side 1
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glEnd();
-			gl.glFlush();
-
-			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glEnd();
-			gl.glFlush();
-			
-			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+		
 		}
 
 	}
