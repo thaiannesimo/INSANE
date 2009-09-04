@@ -55,6 +55,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	private double angle = 0;
 	private boolean selectable = true;
 	private boolean selected = false;
+	private int orientation;
 
 	/**
 	 * Constructor.
@@ -327,4 +328,14 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 		this.angle = angle;
 	}
 
+	/** {@inheritDoc} */
+	public int getOrientation() {
+		return orientation;
+	}
+	
+	/** {@inheritDoc} */
+	public void setOrientation(int orient) {
+		this.orientation = orient;
+	}
+	
 }

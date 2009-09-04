@@ -101,78 +101,121 @@ public class NodalLoadsComposer implements Composable {
 		while (itr.hasNext()) {
 			vertex = itr.next();
 			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
-				boolean rdx = false;
-				boolean rdy = false;
-				boolean rdz = false;
-				boolean rrx = false;
-				boolean rry = false;
-				boolean rrz = false;
+				boolean nLFx = false;
+				boolean nLFy = false;
+				boolean nLFz = false;
+				boolean nLMx = false;
+				boolean nLMy = false;
+				boolean nLMz = false;
 
-				// adding supports and springs
 				if (vertex.getValues().containsKey("Force-Dx")) {
-					rdx = true;
+					if (((Double) vertex.getValue("Force-Dx")) != 0.0) {
+						nLFx = true;
+					}
 				}
 				if (vertex.getValues().containsKey("Force-Dy")) {
-					rdy = true;
+					if (((Double) vertex.getValue("Force-Dy")) != 0.0) {
+						nLFy = true;
+					}
 				}
 				if (vertex.getValues().containsKey("Force-Dz")) {
-					rdz = true;
+					if (((Double) vertex.getValue("Force-Dz")) != 0.0) {
+						nLFz = true;
+					}
 				}
-
 				if (vertex.getValues().containsKey("Force-Rx")) {
-					rrx = true;
+					if (((Double) vertex.getValue("Force-Rx")) != 0.0) {
+						nLMx = true;
+					}
 				}
-
 				if (vertex.getValues().containsKey("Force-Ry")) {
-					rry = true;
+					if (((Double) vertex.getValue("Force-Ry")) != 0.0) {
+						nLMy = true;
+					}
 				}
 				if (vertex.getValues().containsKey("Force-Rz")) {
-					rrz = true;
+					if (((Double) vertex.getValue("Force-Rz")) != 0.0) {
+						nLMz = true;
+					}
 				}
 
-				// Nodal Load  DX
-				if (rdx) {
+				// Nodal Load DX
+				if (nLFx) {
 					Draw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Dx")) > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dx")));
+
+					} else if (((Double) vertex.getValue("Force-Dx")) < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dx")));
+					}
 					nodalLoadsDraw.add(draw);
 				}
 
-				// Nodal Load  DY
-				if (rdy) {
+				// Nodal Load DY
+				if (nLFy) {
 					Draw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Dy")) > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dy")));
+					} else if (((Double) vertex.getValue("Force-Dy")) < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dy")));
+					}
 					nodalLoadsDraw.add(draw);
 				}
-
-				// Nodal Load  DZ
-				if (rdz) {
+				if (nLFz) {
 					Draw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Dz")) > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dz")));
+					} else if (((Double) vertex.getValue("Force-Dz")) < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dz")));
+					}
 					nodalLoadsDraw.add(draw);
 				}
-
-				// Nodal Load  RX
-				if (rrx) {
+				if (nLMx) {
 					Draw draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Rx")) > 0) {
+						draw.setOrientation(1);
+					} else if (((Double) vertex.getValue("Force-Rx")) < 0) {
+						draw.setOrientation(-1);
+					}
 					nodalLoadsDraw.add(draw);
 				}
-
-				// Nodal Load  RY
-				if (rry) {
+				if (nLMy) {
 					Draw draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Ry")) > 0) {
+						draw.setOrientation(1);
+					} else if (((Double) vertex.getValue("Force-Ry")) < 0) {
+						draw.setOrientation(-1);
+					}
 					nodalLoadsDraw.add(draw);
 				}
-
-				// Nodal Load  RZ
-				if (rrz) {
+				if (nLMz) {
 					Draw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Rz")) > 0) {
+						draw.setOrientation(1);
+					} else if (((Double) vertex.getValue("Force-Rz")) < 0) {
+						draw.setOrientation(-1);
+					}
 					nodalLoadsDraw.add(draw);
 				}
 			}
-
 		} // end loop of vertices
 	}
 
@@ -187,78 +230,121 @@ public class NodalLoadsComposer implements Composable {
 		while (itr.hasNext()) {
 			vertex = itr.next();
 			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(vertex)) {
-				boolean rdx = false;
-				boolean rdy = false;
-				boolean rdz = false;
-				boolean rrx = false;
-				boolean rry = false;
-				boolean rrz = false;
+				boolean nLFx = false;
+				boolean nLFy = false;
+				boolean nLFz = false;
+				boolean nLMx = false;
+				boolean nLMy = false;
+				boolean nLMz = false;
 
-				// adding supports and springs
 				if (vertex.getValues().containsKey("Force-Dx")) {
-					rdx = (Boolean) vertex.getValue("Force-Dx");
+					if (((Double) vertex.getValue("Force-Dx")) != 0.0) {
+						nLFx = true;
+					}
 				}
 				if (vertex.getValues().containsKey("Force-Dy")) {
-					rdy = (Boolean) vertex.getValue("Force-Dy");
+					if (((Double) vertex.getValue("Force-Dy")) != 0.0) {
+						nLFy = true;
+					}
 				}
 				if (vertex.getValues().containsKey("Force-Dz")) {
-					rdz = (Boolean) vertex.getValue("Force-Dz");
+					if (((Double) vertex.getValue("Force-Dz")) != 0.0) {
+						nLFz = true;
+					}
 				}
-
 				if (vertex.getValues().containsKey("Force-Rx")) {
-					rrx = (Boolean) vertex.getValue("Force-Rx");
+					if (((Double) vertex.getValue("Force-Rx")) != 0.0) {
+						nLMx = true;
+					}
 				}
-
 				if (vertex.getValues().containsKey("Force-Ry")) {
-					rry = (Boolean) vertex.getValue("Force-Ry");
+					if (((Double) vertex.getValue("Force-Ry")) != 0.0) {
+						nLMy = true;
+					}
 				}
 				if (vertex.getValues().containsKey("Force-Rz")) {
-					rrz = (Boolean) vertex.getValue("Force-Rz");
+					if (((Double) vertex.getValue("Force-Rz")) != 0.0) {
+						nLMz = true;
+					}
 				}
 
 				// Nodal Load DX
-				if (rdx) {
+				if (nLFx) {
 					Draw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Dx")) > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dx")));
+
+					} else if (((Double) vertex.getValue("Force-Dx")) < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dx")));
+					}
 					nodalLoadsDraw.add(draw);
 				}
 
-				// Nodal Load  DY
-				if (rdy) {
+				// Nodal Load DY
+				if (nLFy) {
 					Draw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Dy")) > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dy")));
+					} else if (((Double) vertex.getValue("Force-Dy")) < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dy")));
+					}
 					nodalLoadsDraw.add(draw);
 				}
-
-				// Nodal Load  DZ
-				if (rdz) {
+				if (nLFz) {
 					Draw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Dz")) > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dz")));
+					} else if (((Double) vertex.getValue("Force-Dz")) < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						draw.setLabel("" + (vertex.getValue("Force-Dz")));
+					}
 					nodalLoadsDraw.add(draw);
 				}
-
-				// Nodal Load  RX
-				if (rrx) {
+				if (nLMx) {
 					Draw draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Rx")) > 0) {
+						draw.setOrientation(1);
+					} else if (((Double) vertex.getValue("Force-Rx")) < 0) {
+						draw.setOrientation(-1);
+					}
 					nodalLoadsDraw.add(draw);
 				}
-
-				// Nodal Load  RY
-				if (rry) {
+				if (nLMy) {
 					Draw draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Ry")) > 0) {
+						draw.setOrientation(1);
+					} else if (((Double) vertex.getValue("Force-Ry")) < 0) {
+						draw.setOrientation(-1);
+					}
 					nodalLoadsDraw.add(draw);
 				}
-
-				// Nodal Load  RZ
-				if (rrz) {
+				if (nLMz) {
 					Draw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
+					if (((Double) vertex.getValue("Force-Rz")) > 0) {
+						draw.setOrientation(1);
+					} else if (((Double) vertex.getValue("Force-Rz")) < 0) {
+						draw.setOrientation(-1);
+					}
 					nodalLoadsDraw.add(draw);
 				}
 			}
-
 		} // end loop of vertices
 	}
 
