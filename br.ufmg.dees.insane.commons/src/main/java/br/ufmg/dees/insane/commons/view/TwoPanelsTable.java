@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Color;
 import java.awt.Container;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.util.ArrayList;
 
@@ -71,6 +72,8 @@ public class TwoPanelsTable extends Container {
     private String rightHeader;
     
     private static Color headerColor = new Color(200, 200, 200);
+    private static Dimension dimComp = new Dimension(160, 25);
+    private static Dimension dimHeader = new Dimension(160, 30);
 	
     /**
      * The default constructor.
@@ -99,11 +102,6 @@ public class TwoPanelsTable extends Container {
      */
     public void enable() {
     	
-    	//GRID BAG LAYOUT//GridBagLayout layout = new GridBagLayout();
-    	//GRID BAG LAYOUT//GridBagConstraints c = new GridBagConstraints();
-    	
-    	//GRID BAG LAYOUT//c.fill = GridBagConstraints.BOTH;
-    	
         jScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
         jScrollPane.setAutoscrolls(true);
 
@@ -111,30 +109,20 @@ public class TwoPanelsTable extends Container {
 
         jPanel2.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.PAGE_AXIS));
-        //GRID BAG LAYOUT//jPanel2.setLayout(layout);
         
         jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
-        //GRID BAG LAYOUT//jPanel3.setLayout(layout);
 
-        listL.get(0).setBorder(null);
+        listL.get(0).setBorder(this.getBorder(Color.GRAY));
         jPanel2.add(listL.get(0));
-        listR.get(0).setBorder(null);
+        listR.get(0).setBorder(this.getBorder(Color.GRAY));
         jPanel3.add(listR.get(0));
         
         for (int i = 1; i < listL.size(); i++) {
-        	//GRID BAG LAYOUT//c.weighty = 1.0;
-        	//GRID BAG LAYOUT//c.gridwidth = GridBagConstraints.REMAINDER;
-        	
-        	listL.get(i).setBorder(this.getBorder());
-        	//listL.get(i).setBorder(null);
-        	//GRID BAG LAYOUT//layout.setConstraints(listL.get(i), c);
+        	listL.get(i).setBorder(this.getBorder(Color.GREEN));
         	jPanel2.add(listL.get(i));
         	
-        	listR.get(i).setBorder(this.getBorder());
-        	//listR.get(i).setBorder(null);
-        	//listR.get(i).setBorder(null);
-        	//GRID BAG LAYOUT//layout.setConstraints(listR.get(i), c);
+        	listR.get(i).setBorder(this.getBorder(Color.GREEN));
         	jPanel3.add(listR.get(i));
 		}
         
@@ -144,34 +132,6 @@ public class TwoPanelsTable extends Container {
         
         parent.add(jScrollPane);
     }
-    
-//    /**
-//     * A method to set the component's height.
-//     * @param comp the component to set
-//     * @param height the height
-//     */
-//    private void setComponentHeight(JComponent comp, int height) {
-//    	Dimension dim = new Dimension(100, height);
-//    	
-//    	comp.setSize(dim);
-//    	comp.setMaximumSize(dim);
-//    	comp.setMinimumSize(dim);
-//    	comp.setPreferredSize(dim);
-//    }
-//    
-//    /**
-//     * A method to set the component's width.
-//     * @param comp the component to set
-//     * @param width the width
-//     */
-//    private void setComponentWidth(JComponent comp, int width) {
-//    	Dimension dim = new Dimension(width, 0);
-//    	
-//    	comp.setSize(dim);
-//    	comp.setMaximumSize(dim);
-//    	comp.setMinimumSize(dim);
-//    	comp.setPreferredSize(dim);
-//    }
     
     /**
      * A method to set the table's header.
@@ -195,12 +155,18 @@ public class TwoPanelsTable extends Container {
     	headerL.setHorizontalAlignment(SwingConstants.CENTER);
     	headerL.setBackground(headerColor);
     	headerL.setForeground(Color.BLACK);
+    	headerL.setSize(dimHeader);
+    	headerL.setMinimumSize(dimHeader);
+    	headerL.setMaximumSize(dimHeader);
     	leftComp.add(headerL);
     	
     	for (int i = 0; i < list.size(); i++) {
 			JTextField comp = new JTextField();
 			comp.setText(list.get(i));
 			comp.setFont(new Font("Arial", Font.PLAIN, 13));
+			comp.setSize(dimComp);
+			comp.setMinimumSize(dimComp);
+			comp.setMaximumSize(dimComp);
 			leftComp.add(comp);
 		}
     	
@@ -213,6 +179,9 @@ public class TwoPanelsTable extends Container {
     	headerR.setHorizontalAlignment(SwingConstants.CENTER);
     	headerR.setBackground(headerColor);
     	headerR.setForeground(Color.BLACK);
+    	headerR.setSize(dimHeader);
+    	headerR.setMinimumSize(dimHeader);
+    	headerR.setMaximumSize(dimHeader);
     	rightComp.add(headerR);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
@@ -220,11 +189,17 @@ public class TwoPanelsTable extends Container {
 				JCheckBox comp = new JCheckBox();
 				comp.setText("     FREE");
 				comp.setToolTipText("Check it to restrict.");
+				comp.setSize(dimComp);
+				comp.setMinimumSize(dimComp);
+				comp.setMaximumSize(dimComp);
 				rightComp.add(comp);
 			}
     	} else if (compType == COMPONENT_JTEXTFIELD) {
     		for (int i = 0; i < list.size(); i++) {
 				JTextField comp = new JTextField();
+				comp.setSize(dimComp);
+				comp.setMinimumSize(dimComp);
+				comp.setMaximumSize(dimComp);
 				rightComp.add(comp);
 			}
     	}
@@ -299,10 +274,11 @@ public class TwoPanelsTable extends Container {
     
     /**
      * A method to return a bottom border.
+     * @param color the bottom border color
      * @return border
      */
-    public Border getBorder() {
-    	return BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GREEN);
+    public Border getBorder(Color color) {
+    	return BorderFactory.createMatteBorder(0, 0, 1, 0, color);
     }
     
 }

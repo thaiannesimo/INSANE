@@ -90,7 +90,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
 	
-//	private static Dimension		dimPanelC2			= new Dimension(270, 190);
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
 	private static Dimension		dimButtons			= new Dimension(100, 25);
 	
