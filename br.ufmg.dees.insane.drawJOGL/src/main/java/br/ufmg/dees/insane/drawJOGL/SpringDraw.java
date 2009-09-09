@@ -92,10 +92,6 @@ public abstract class SpringDraw extends Draw {
 			Color color1 = new Color(0.0f, 0.0f, 1.0f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
-			
-//			Color color2 = new Color(0.0f, 0.0f, 0.5f);
-//			float[] colors2 = new float[3];
-//			color2.getRGBColorComponents(colors2);
 
 			gl.glLineWidth(1.0f);
 			
@@ -115,8 +111,7 @@ public abstract class SpringDraw extends Draw {
 			gl.glVertex3d(p7.getX(), p7.getY(), p7.getZ());
 			gl.glVertex3d(p8.getX(), p8.getY(), p8.getZ());
 			gl.glEnd();
-			gl.glFlush();
-			
+			gl.glFlush();			
 			
 			// bottom
 			gl.glBegin(GL.GL_POLYGON);
@@ -448,102 +443,167 @@ public abstract class SpringDraw extends Draw {
 		public void draw(GL gl) {
 			// delta value;
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-
+		
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - delta);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - delta);
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - delta);
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - delta);
+			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - delta / 3.0);
+			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 1.5 * delta / 3.0);
+			IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 2.0 * delta / 3.0);
+			IPoint3d p4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 2.5 * delta / 3.0);
+			IPoint3d p5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 3.0 * delta / 3.0);
+			IPoint3d p6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 3.5 * delta / 3.0);
+			IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 4.0 * delta / 3.0);
+			IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 4.5 * delta / 3.0);
 
-			Color color = new Color(0.0f, 1.0f, 0.0f);
-			float[] colors = new float[3];
-			color.getRGBColorComponents(colors);
+			IPoint3d p9 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 4.5 * delta / 3.0);
+			IPoint3d p10 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 4.5 * delta / 3.0);
+			IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 4.5 * delta / 3.0);
+			IPoint3d p12 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 4.5 * delta / 3.0);
 
-			gl.glLineWidth(0.5f);
+			IPoint3d p13 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 5.0 * delta / 3.0);
+			IPoint3d p14 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 5.0 * delta / 3.0);
+			IPoint3d p15 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 5.0 * delta / 3.0);
+			IPoint3d p16 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 5.0 * delta / 3.0);
+
+			Color color1 = new Color(0.0f, 1.0f, 0.0f);
+			float[] colors1 = new float[3];
+			color1.getRGBColorComponents(colors1);
+
+			gl.glLineWidth(1.0f);
 			
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.5f, 0.5f);
+							
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
+			gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
+			gl.glVertex3d(p7.getX(), p7.getY(), p7.getZ());
+			gl.glVertex3d(p8.getX(), p8.getY(), p8.getZ());
+			gl.glEnd();
+			gl.glFlush();			
+			
+			// bottom
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// bottom
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors1[0], colors1[1], colors1[2], 1.0f);
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
 			
 			// side 1
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glEnd();
 			gl.glFlush();
-
+			
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glEnd();
 			gl.glFlush();
-
+			
 			// side 2
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
 			gl.glEnd();
 			gl.glFlush();
-
+			
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
 			gl.glEnd();
 			gl.glFlush();
-
-			// side 3
+			
+			// side3
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
 			gl.glEnd();
 			gl.glFlush();
-
+			
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
 			gl.glEnd();
 			gl.glFlush();
-
+			
 			// side 4
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glColor4f(colors1[0] + 0.25f, colors1[1] + 0.25f, colors1[2], 1.0f);
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
 			gl.glEnd();
 			gl.glFlush();
-
+			
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
 			gl.glEnd();
 			gl.glFlush();
-
-			// botton
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			gl.glEnd();
-			gl.glFlush();
-
+			
+						
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 
@@ -569,7 +629,170 @@ public abstract class SpringDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			// delta value;
+			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			
+			// computing the points of this draw
+	
+			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
+				plist.add(this.getVo());
+			for (double i = 10; i < 37.60; i += delta) {
+				double z = 0.00019 * Math.exp(0.18 * i) * Math.cos(i);
+				double y = 0.00019 * Math.exp(0.18 * i) * Math.sin(i);
+				IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() - y, this.getVo().getZ() + z);
+				plist.add(p);
+
+			}
+
+			IPoint3d pLast = plist.get(plist.size() - 1);
+
+			IPoint3d pf = new IPoint3d(pLast.getX(), pLast.getY(), pLast.getZ() + delta / 6.0);
+			plist.add(pf);
+
+			IPoint3d p9 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
+			IPoint3d p10 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
+			IPoint3d p11 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() + delta / 3.0, pf.getZ());
+			IPoint3d p12 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() - delta / 3.0, pf.getZ());
+
+			IPoint3d p13 = new IPoint3d(pf.getX() + delta / 3.0, pf.getY() - delta / 3.0, pf.getZ() + 0.5 * delta / 3.0);
+			IPoint3d p14 = new IPoint3d(pf.getX() + delta / 3., pf.getY() + delta / 3.0, pf.getZ() + 0.5 * delta / 3.00);
+			IPoint3d p15 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() + delta / 3.0, pf.getZ() + 0.5 * delta / 3.0);
+			IPoint3d p16 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() - delta / 3.0, pf.getZ() + 0.5 * delta / 3.0);
+
+			Color color = new Color(0.0f, 1.0f, 0.0f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+
+			gl.glLineWidth(0.5f);
+			
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.5f, 0.5f);
+						
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < plist.size(); i++) {
+				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
+			}
+						
+			gl.glEnd();
+			gl.glFlush();
+			
+			// bottom
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// bottom
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// side 1
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// side 2
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// side3
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// side 4
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 
 	}
@@ -594,7 +817,170 @@ public abstract class SpringDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-		
+			// delta value;
+			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			
+			// computing the points of this draw
+	
+			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
+				plist.add(this.getVo());
+			for (double i = 10; i < 37.60; i += delta) {
+				double x = 0.00019 * Math.exp(0.18 * i) * Math.cos(i);
+				double z = 0.00019 * Math.exp(0.18 * i) * Math.sin(i);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY(), this.getVo().getZ() - z);
+				plist.add(p);
+
+			}
+			
+			IPoint3d pLast = plist.get(plist.size() - 1);
+			
+			IPoint3d pf = new IPoint3d(pLast.getX() + delta / 6.0, pLast.getY(), pLast.getZ()); 
+			plist.add(pf);
+			
+			IPoint3d p9 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() - delta / 3.0);
+			IPoint3d p10 = new IPoint3d(pf.getX(), pf.getY() + delta / 3.0, pf.getZ() + delta / 3.0);
+			IPoint3d p11 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
+			IPoint3d p12 = new IPoint3d(pf.getX(), pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
+
+			IPoint3d p13 = new IPoint3d(pf.getX() + 0.5 * delta / 3.0, pf.getY() + delta / 3.0, pf.getZ() - delta / 3.0);
+			IPoint3d p14 = new IPoint3d(pf.getX() + 0.5 * delta / 3.0, pf.getY() + delta / 3.0, pf.getZ() + delta / 3.0);
+			IPoint3d p15 = new IPoint3d(pf.getX() + 0.5 * delta / 3.0, pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
+			IPoint3d p16 = new IPoint3d(pf.getX() + 0.5 * delta / 3.0, pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
+
+			Color color = new Color(1.0f, 0.0f, 0.0f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+
+			gl.glLineWidth(0.5f);
+			
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.5f, 0.5f);
+						
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < plist.size(); i++) {
+				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
+			}
+						
+			gl.glEnd();
+			gl.glFlush();
+			
+			// bottom
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// bottom
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// side 1
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// side 2
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p10.getX(), p10.getY(), p10.getZ());
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// side3
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glVertex3d(p15.getX(), p15.getY(), p15.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			// side 4
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor4f(colors[0] + 0.25f, colors[1] + 0.25f, colors[2], 1.0f);
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
+			gl.glVertex3d(p9.getX(), p9.getY(), p9.getZ());
+			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
+			gl.glVertex3d(p16.getX(), p16.getY(), p16.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 
 	}
@@ -631,12 +1017,7 @@ public abstract class SpringDraw extends Draw {
 				double y = 0.00019 * Math.exp(0.18 * i) * Math.sin(i);
 				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY() - y, this.getVo().getZ());
 				plist.add(p);
-//				
-//				if ((p.getY() <= this.getVo().getY() + 0.001) && (p.getY() >= this.getVo().getY() - 0.001)) {
-//					System.out.println("p ###" + (i) + "X:" + x + " Y: " + y);
-//				}
-				
-			//	System.out.println("X:" + x + " Y: " + y);
+
 			}
 			
 			IPoint3d pLast = plist.get(plist.size() - 1);
