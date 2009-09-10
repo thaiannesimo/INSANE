@@ -40,7 +40,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
-import javax.swing.border.Border;
 
 /**
  * A class that represents a table composed by two panels.
@@ -67,6 +66,7 @@ public class TwoPanelsTable extends Container {
     
     private ArrayList<String> list;
     private int compType;
+    private Color foreground;
     
     private String leftHeader;
     private String rightHeader;
@@ -85,6 +85,7 @@ public class TwoPanelsTable extends Container {
     	this.parent = parent;
 		this.list = leftList;
 		this.compType = compType;
+		this.foreground = Color.GREEN;
     }
     
     /**
@@ -101,7 +102,6 @@ public class TwoPanelsTable extends Container {
      * A method to enable the table.
      */
     public void enable() {
-    	
         jScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
         jScrollPane.setAutoscrolls(true);
 
@@ -113,16 +113,8 @@ public class TwoPanelsTable extends Container {
         jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
 
-        listL.get(0).setBorder(this.getBorder(Color.GRAY));
-        jPanel2.add(listL.get(0));
-        listR.get(0).setBorder(this.getBorder(Color.GRAY));
-        jPanel3.add(listR.get(0));
-        
-        for (int i = 1; i < listL.size(); i++) {
-        	listL.get(i).setBorder(this.getBorder(Color.GREEN));
+        for (int i = 0; i < listL.size(); i++) {
         	jPanel2.add(listL.get(i));
-        	
-        	listR.get(i).setBorder(this.getBorder(Color.GREEN));
         	jPanel3.add(listR.get(i));
 		}
         
@@ -158,6 +150,9 @@ public class TwoPanelsTable extends Container {
     	headerL.setSize(dimHeader);
     	headerL.setMinimumSize(dimHeader);
     	headerL.setMaximumSize(dimHeader);
+    	headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerL.setBackground(headerColor);
+    	headerL.setForeground(Color.BLACK);
     	leftComp.add(headerL);
     	
     	for (int i = 0; i < list.size(); i++) {
@@ -167,6 +162,7 @@ public class TwoPanelsTable extends Container {
 			comp.setSize(dimComp);
 			comp.setMinimumSize(dimComp);
 			comp.setMaximumSize(dimComp);
+			comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
 			leftComp.add(comp);
 		}
     	
@@ -182,16 +178,21 @@ public class TwoPanelsTable extends Container {
     	headerR.setSize(dimHeader);
     	headerR.setMinimumSize(dimHeader);
     	headerR.setMaximumSize(dimHeader);
+    	headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerR.setBackground(headerColor);
+    	headerR.setForeground(Color.BLACK);
     	rightComp.add(headerR);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
     		for (int i = 0; i < list.size(); i++) {
 				JCheckBox comp = new JCheckBox();
-				comp.setText("     FREE");
-				comp.setToolTipText("Check it to restrict.");
+				//comp.setText("     FREE");
+				//comp.setToolTipText("Check it to restrict.");
 				comp.setSize(dimComp);
 				comp.setMinimumSize(dimComp);
 				comp.setMaximumSize(dimComp);
+				comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+				((JCheckBox) comp).setBorderPainted(true);
 				rightComp.add(comp);
 			}
     	} else if (compType == COMPONENT_JTEXTFIELD) {
@@ -200,6 +201,7 @@ public class TwoPanelsTable extends Container {
 				comp.setSize(dimComp);
 				comp.setMinimumSize(dimComp);
 				comp.setMaximumSize(dimComp);
+				comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
 				rightComp.add(comp);
 			}
     	}
@@ -215,25 +217,21 @@ public class TwoPanelsTable extends Container {
      * @param foreground the foreground color
      */
     public void setColors(Color background, Color foreground) {
-    	listL.get(0).setBackground(headerColor);
-    	listL.get(0).setForeground(Color.BLACK);
-    	
-    	listR.get(0).setBackground(headerColor);
-    	listR.get(0).setForeground(Color.BLACK);
+    	this.foreground = foreground;
     	
     	for (int i = 1; i < listL.size(); i++) {
 			listL.get(i).setBackground(background);
-			listL.get(i).setForeground(foreground);
+			listL.get(i).setForeground(this.foreground);
 			
 			listR.get(i).setBackground(background);
-			listR.get(i).setForeground(foreground);
+			listR.get(i).setForeground(this.foreground);
 		}
     	
     	jPanel2.setBackground(background);
-		jPanel2.setForeground(foreground);
+		jPanel2.setForeground(this.foreground);
 		
 		jPanel3.setBackground(background);
-		jPanel3.setForeground(foreground);
+		jPanel3.setForeground(this.foreground);
     }
     
     /**
@@ -244,13 +242,13 @@ public class TwoPanelsTable extends Container {
     public void setComponentValue(int row, Object value) {
     	if (compType == COMPONENT_JCHECKBOX) {
     		((JCheckBox) listR.get(row + 1)).setSelected((Boolean) value);
-    		if ((Boolean) value) {
-    			((JCheckBox) listR.get(row + 1)).setText("     RESTRICTED");
-    			((JCheckBox) listR.get(row + 1)).setToolTipText("Uncheck it to free.");
-    		} else {
-    			((JCheckBox) listR.get(row + 1)).setText("     FREE");
-    			((JCheckBox) listR.get(row + 1)).setToolTipText("Check it to restrict.");
-    		}
+    		//if ((Boolean) value) {
+    			//((JCheckBox) listR.get(row + 1)).setText("     RESTRICTED");
+    			//((JCheckBox) listR.get(row + 1)).setToolTipText("Uncheck it to free.");
+    		//} else {
+    			//((JCheckBox) listR.get(row + 1)).setText("     FREE");
+    			//((JCheckBox) listR.get(row + 1)).setToolTipText("Check it to restrict.");
+    		//}
     	} else if (compType == COMPONENT_JTEXTFIELD) {
     		((JTextField) listR.get(row + 1)).setText("" + value);
     	}
@@ -270,15 +268,6 @@ public class TwoPanelsTable extends Container {
     		obj = Double.parseDouble(((JTextField) listR.get(row + 1)).getText());
     	}
 		return obj;
-    }
-    
-    /**
-     * A method to return a bottom border.
-     * @param color the bottom border color
-     * @return border
-     */
-    public Border getBorder(Color color) {
-    	return BorderFactory.createMatteBorder(0, 0, 1, 0, color);
     }
     
 }

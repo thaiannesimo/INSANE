@@ -906,16 +906,16 @@ public abstract class PreDisplacementDraw extends Draw {
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
 				double x = 1.0 * delta * Math.cos(i);
 				double z = 1.0 * delta * Math.sin(i);
-				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY(), this.getVo().getZ()-z);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY(), this.getVo().getZ() - z);
 				plist.add(p);
 			}
 						
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 1.5 * delta, this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() + 1.5 * delta * Math.cos(Math.PI / 4.0), this.getVo().getY() , this.getVo().getZ()- 1.5 * delta * Math.sin(Math.PI / 4.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() + 1.5 * delta * Math.cos(Math.PI / 4.0), this.getVo().getY() , this.getVo().getZ() - 1.5 * delta * Math.sin(Math.PI / 4.0));
 
 			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = new IPoint3d(p3.getX() + delta / 10.0, p3.getY() ,p3.getZ()+ delta / 5.0);
+			IPoint3d p4 = new IPoint3d(p3.getX() + delta / 10.0, p3.getY() , p3.getZ() + delta / 5.0);
 			IPoint3d p5 = new IPoint3d(p3.getX() + delta / 5.0, p3.getY(), p3.getZ() + delta / 10.0);
 						
 			Color color = new Color(0.0f, 1.0f, 0.0f);
