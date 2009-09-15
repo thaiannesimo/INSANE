@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view;
 
+import java.awt.Color;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
@@ -60,6 +61,7 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 		super.setAxisXPosition(0.0);
 		super.setAxisYPosition(0.0);
 		super.setAxisZPosition(0.0);
+		super.setBgcolor(Color.WHITE);
     }
 
 	/**
