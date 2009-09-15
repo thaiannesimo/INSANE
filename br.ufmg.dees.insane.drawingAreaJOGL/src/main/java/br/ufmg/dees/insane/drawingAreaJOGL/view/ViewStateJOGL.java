@@ -136,7 +136,7 @@ public class ViewStateJOGL implements Serializable {
 	private double angleStep = 5;
 
 	// The view background color
-	private Color bgcolor = Color.BLACK;
+	private Color bgcolor = Color.WHITE;
 
 	// The grid and boundary color
 	private Color gridColor = Color.darkGray;
