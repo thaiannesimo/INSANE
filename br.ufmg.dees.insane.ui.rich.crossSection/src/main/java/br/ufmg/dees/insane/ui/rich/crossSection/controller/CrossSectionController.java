@@ -191,10 +191,10 @@ public class CrossSectionController extends ControllerJOGL {
 		//computeBarycenter();
 		
 		/* clear all pixels  */
-		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
-		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
-		gl.glDepthFunc(GL.GL_LEQUAL);
-		gl.glEnable(GL.GL_DEPTH_TEST);
+//		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
+//		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
+//		gl.glDepthFunc(GL.GL_LEQUAL);
+//		gl.glEnable(GL.GL_DEPTH_TEST);
 		
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
@@ -214,14 +214,14 @@ public class CrossSectionController extends ControllerJOGL {
 				
 			gl.glBegin(GL.GL_LINES);
 			gl.glLineStipple(3, (short) 0xAAAA);
-			gl.glColor3f(1.0f, 1.0f, 1.0f);
+			gl.glColor3f(0.0f, 0.0f, 0.0f);
 			gl.glVertex3d(0.0, -dim / 2.0 , 0.0);
 			gl.glVertex3d(0.0, dim / 2.0 , 0.0);
 			gl.glEnd();
 			gl.glFlush();
 			
 			gl.glBegin(GL.GL_LINES);
-			gl.glColor3f(1.0f, 1.0f, 1.0f);
+			gl.glColor3f(0.0f, 0.0f, 0.0f);
 			gl.glVertex3d(-dim / 2.0, 0.0, 0.0);
 			gl.glVertex3d(dim / 2.0, 0.0, 0.0);
 			gl.glEnd();

@@ -1457,7 +1457,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			btnNewMdl.removeListeners();
 			btnNewMdl.setCommand(cmdNewModel);
 			btnNewMdl.addActionListener(this);
-			btnNewMdl.setEnabled(false);
+			btnNewMdl.setEnabled(true);
 
 			fileToolBar.add(btnOpen);
 			setDimensionButtons(btnOpen);
@@ -1484,14 +1484,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			btnUndo.removeListeners();
 			btnUndo.setCommand(((InsaneInterface) this.getOwner()).getUndoCmd());
 			btnUndo.addActionListener(this);
-			btnUndo.setEnabled(false);
+			btnUndo.setEnabled(true);
 
 			fileToolBar.add(btnRedo);
 			setDimensionButtons(btnRedo);
 			btnRedo.removeListeners();
 			btnRedo.setCommand(((InsaneInterface) this.getOwner()).getRedoCmd());
 			btnRedo.addActionListener(this);
-			btnRedo.setEnabled(false);
+			btnRedo.setEnabled(true);
 
 			fileToolBar.addSeparator();
 
@@ -1500,14 +1500,14 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			btnMdlViews.removeListeners();
 			btnMdlViews.setCommand(cmdModelView);
 			btnMdlViews.addActionListener(this);
-			btnMdlViews.setEnabled(false);
+			btnMdlViews.setEnabled(true);
 
 			fileToolBar.add(btnAddView);
 			setDimensionButtons(btnAddView);
 			btnAddView.removeListeners();
 			btnAddView.setCommand(cmdAddView);
 			btnAddView.addActionListener(this);
-			btnAddView.setEnabled(false);
+			btnAddView.setEnabled(true);
 
 			return fileToolBar;
 		}
@@ -1525,7 +1525,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			btnAxis.removeListeners();
 			btnAxis.setCommand(cmdAxisSettings);
 			btnAxis.addActionListener(this);
-			btnAxis.setEnabled(false);
+			btnAxis.setEnabled(true);
 
 			settingsToolBar.add(btnVEF);
 			setDimensionButtons(btnVEF);
@@ -1608,21 +1608,21 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 			btnPan.removeListeners();
 			btnPan.setCommand(cmdPan);
 			btnPan.addActionListener(this);
-			btnPan.setEnabled(false);
+			btnPan.setEnabled(true);
 			
 			mouseToolBar.add(btnScaleView);
 			setDimensionButtons(btnScaleView);
 			btnScaleView.removeListeners();
 			btnScaleView.setCommand(setScaleMouseCmd);
 			btnScaleView.addActionListener(this);
-			btnScaleView.setEnabled(false);
+			btnScaleView.setEnabled(true);
 
 			mouseToolBar.add(btnSpin);
 			setDimensionButtons(btnSpin);
 			btnSpin.removeListeners();
 			btnSpin.setCommand(setSpinMouseCmd);
 			btnSpin.addActionListener(this);
-			btnSpin.setEnabled(false);
+			btnSpin.setEnabled(true);
 
 			mouseToolBar.add(btnRotation);
 			setDimensionButtons(btnRotation);

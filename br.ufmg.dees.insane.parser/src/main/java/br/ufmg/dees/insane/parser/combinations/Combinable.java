@@ -257,10 +257,11 @@ public abstract class Combinable implements Serializable {
 	public static ArrayList<String> getInstanciables() {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Framed Static Linear Analysis");
-		s.add("Not Implemented Analysis");
-		s.add("Albert Eisntein Analysis");
-		s.add("INSANE Analysis");
-		s.add("Combinable do \u03e7\u03e3\u039b\u03ed\u03e2\u03e6\u03ca Analysis");
+		s.add("Framed Static Non-Linear Analysis");
+		s.add("Framed Dinamic Linear Analysis");
+		s.add("Framed Dinamic Non-Linear Analysis");
+		s.add("Plane Linear Analysis");
+		s.add("Plane Non-Linear Analysis");
 		return s;
 	}
 	

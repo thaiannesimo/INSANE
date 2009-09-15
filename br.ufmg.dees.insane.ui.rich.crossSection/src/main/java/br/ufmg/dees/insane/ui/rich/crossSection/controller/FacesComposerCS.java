@@ -237,7 +237,6 @@ public class FacesComposerCS implements Composable {
 		
 		glu = new GLU();
 		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
-		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(facesList.size());
 		GLUtessellator tobj = glu.gluNewTess();
 		Face f;
