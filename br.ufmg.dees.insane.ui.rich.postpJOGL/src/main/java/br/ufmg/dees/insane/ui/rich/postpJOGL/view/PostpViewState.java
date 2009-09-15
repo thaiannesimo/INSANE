@@ -47,7 +47,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
 	private DiagramVisualizable diagramViewState;
 	private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
-	private ScaleColorsVisualizable scaleColorsViewState;
+	private ScaleColorsVisualizable scaleColorsVisualizable;
 	private MeshVisualizable meshVisualizable;
 	private MeshTriangleVisualizable meshTriangleVisualizable;
 	private boolean isElementsSelected = false;
@@ -83,7 +83,7 @@ public class PostpViewState extends ViewState implements Serializable {
 		elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
 		diagramViewState = new DiagramVisualizable();
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
-		scaleColorsViewState = new ScaleColorsVisualizable();
+		scaleColorsVisualizable = new ScaleColorsVisualizable();
 		meshVisualizable = new MeshVisualizable();
 		meshTriangleVisualizable = new MeshTriangleVisualizable();
 	}
@@ -155,7 +155,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	 * @return the scaleColorsViewState
 	 */
 	public ScaleColorsVisualizable getScaleColorsViewState() {
-		return scaleColorsViewState;
+		return scaleColorsVisualizable;
 	}
 
 	/**
@@ -163,7 +163,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	 * @param scaleColorsViewState the scaleColorsViewState to set
 	 */
 	public void setScaleColorsViewState(ScaleColorsVisualizable scaleColorsViewState) {
-		this.scaleColorsViewState = scaleColorsViewState;
+		this.scaleColorsVisualizable = scaleColorsViewState;
 	}
 
 	/**

@@ -486,6 +486,7 @@ public class VectorResultsElementsDialog extends JDialog {
 
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		}
+		this.state.getScaleColorsViewState().setIsOn(true);
 	}
 
 	/**

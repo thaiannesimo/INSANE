@@ -556,6 +556,7 @@ public class TensorResultsNodalsDialog extends JDialog {
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		}
+		this.state.getScaleColorsViewState().setIsOn(true);
 	}
 
 	/**

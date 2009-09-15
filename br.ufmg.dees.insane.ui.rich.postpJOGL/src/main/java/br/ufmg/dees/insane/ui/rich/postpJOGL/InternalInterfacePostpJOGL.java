@@ -566,6 +566,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setIsOn(false);
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 
+		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getScaleColorsViewState().setIsOn(false);
 	}
 
 	/**

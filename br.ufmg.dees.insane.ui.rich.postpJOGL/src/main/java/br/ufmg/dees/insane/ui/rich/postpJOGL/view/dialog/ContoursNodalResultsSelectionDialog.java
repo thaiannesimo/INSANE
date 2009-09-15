@@ -326,6 +326,8 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			this.state.getFaceStateVisualizable().setIsOn(false);
 			((IViewJOGL) ((IViewJOGL) this.intFrame.getView())).getDrawingAreaJOGL().recompose();
 		}
+		this.state.getScaleColorsViewState().setIsOn(true);
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/**

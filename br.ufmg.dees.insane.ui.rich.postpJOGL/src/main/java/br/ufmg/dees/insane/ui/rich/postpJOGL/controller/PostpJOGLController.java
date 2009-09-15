@@ -84,6 +84,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	// private ModalAnalysisComposer modalAnalysisComposer;
 	// private ElementValuesComposer elementValuesComposer;
 	// private MeshTriangleComposer meshTriangleComposer;
+	private ScaleColorsComposer scaleColorsComposer;
 
 	private ArrayList<Vertex> visibleVerticesList = new ArrayList<Vertex>();
 	private ArrayList<Face> visibleFacesList = new ArrayList<Face>();
@@ -174,7 +175,9 @@ public class PostpJOGLController extends ControllerJOGL {
 		// this.modelDegenerationMesh);
 		// meshTriangleComposer.getVisualizable().setIsOn(false);
 		// this.addComposer(meshTriangleComposer);
-
+		
+		scaleColorsComposer = new ScaleColorsComposer(this.view, this.modelFemMesh);
+		this.addComposer(scaleColorsComposer);
 	}
 
 	/** {@inheritDoc} */
