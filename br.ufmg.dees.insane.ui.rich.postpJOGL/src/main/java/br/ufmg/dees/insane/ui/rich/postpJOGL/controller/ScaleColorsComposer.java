@@ -55,6 +55,11 @@ public class ScaleColorsComposer implements Composable {
 
 	private PostpJOGLView view;
 	private ScaleColorsVisualizable scaleColorsVisualizable;
+	private double deltaY;
+	private double deltaX;
+	private double width;
+	private double heigth;
+	
 	private GLUT glut = new GLUT();
 
 	public static final String SCALE_COLORS_COMPOSER = "SCALE_COLORS_COMPOSER";
@@ -88,6 +93,113 @@ public class ScaleColorsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
+		// getting delta value
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+		deltaY = 35.0 * aux2.distance(aux);
+		deltaX = 1.2 * deltaY / 35.0;
+
+		// getting delta value
+		aux = new IPoint3d(this.view.getDrawingAreaJOGL().getWidth(), 0.0, 0.0);
+		auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+		auxView2 = new Point(0, 0);
+		aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+		width = aux2.getX();
+
+		// getting delta value
+		aux = new IPoint3d(0.0, this.view.getDrawingAreaJOGL().getHeight(), 0.0);
+		auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+		auxView2 = new Point(0, 0);
+		aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+		heigth = aux2.getY();
+		
+		drawScaleBotton(dr);
+		drawScaleLeft(dr);
+		drawDescription(dr);
+	}
+	
+	/**
+	 * @param dr GLAutoDrawable
+	 */
+	public void drawDescription(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+		LinkedList<Double> resLimits = ((PostpJOGLController) this.view.getControllerJOGL()).getResLimits();
+		
+		NumberFormat f;
+		f = NumberFormat.getNumberInstance(Locale.UK);
+		f.setMaximumFractionDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
+		
+		double positionX = 0.99 * width;
+		double positionY = -0.5 * heigth;
+		double positionZ = this.view.getDrawingAreaJOGL().getLimits()[4];
+		
+		if (this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
+			gl.glColor3f(1.0f, 1.0f, 1.0f);
+		} else {
+			gl.glColor3f(0.0f, 0.0f, 0.0f);
+		}
+		
+		String max = "";
+		String min = "";
+		if (resLimits.get(resLimits.size() - 1) > 0) {
+			max = "+" + f.format(resLimits.get(resLimits.size() - 1));
+		} else {
+			max = f.format(resLimits.get(resLimits.size() - 1));
+		}
+		
+		if (resLimits.get(0) > 0) {
+			min = "+" + f.format(resLimits.get(0));
+		} else {
+			min = f.format(resLimits.get(0));
+		}
+		
+		gl.glDisable(GL.GL_DEPTH_TEST);
+		gl.glPushMatrix();
+		gl.glLoadIdentity();
+		if (this.scaleColorsVisualizable.getInfoPosition().equals("TL1")) {
+			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.085 * deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + "");
+			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.055 * deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min);
+			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max);
+		}
+		if (this.scaleColorsVisualizable.getInfoPosition().equals("BL2")) {
+			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.030 * deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + "");
+			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.060 * deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min);
+			gl.glRasterPos3d(positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max);
+		}
+		if (this.scaleColorsVisualizable.getInfoPosition().equals("TR3")) {
+			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.085 * deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + "");
+			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.055 * deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min);
+			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max);
+		}
+		if (this.scaleColorsVisualizable.getInfoPosition().equals("BR4")) {
+			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.030 * deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + "");
+			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.060 * deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min);
+			gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY, positionZ);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max);
+		}
+		
+		gl.glPopMatrix();
+		gl.glEnable(GL.GL_DEPTH_TEST);
+	}
+
+	
+	/** 
+	 * @param dr GLAutoDrawable.
+	 */
+	private void drawScaleLeft(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 		gl.glDisable(GL.GL_DEPTH_TEST);
 		
@@ -95,28 +207,6 @@ public class ScaleColorsComposer implements Composable {
 		NumberFormat f;
 		f = NumberFormat.getNumberInstance(Locale.UK);
 		f.setMaximumFractionDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-		
-		// getting delta value
-		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double deltaY = 35.0 * aux2.distance(aux);
-		double deltaX = 1.5 * deltaY / 35.0;
-
-		// getting delta value
-		aux = new IPoint3d(this.view.getDrawingAreaJOGL().getWidth(), 0.0, 0.0);
-		auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-		auxView2 = new Point(0, 0);
-		aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double width = aux2.getX();
-
-		// getting delta value
-		aux = new IPoint3d(0.0, this.view.getDrawingAreaJOGL().getHeight(), 0.0);
-		auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-		auxView2 = new Point(0, 0);
-		aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double heigth = aux2.getY();
 
 		double positionX = 0.99 * width;
 		double positionY = -0.5 * heigth;
@@ -156,30 +246,29 @@ public class ScaleColorsComposer implements Composable {
 			gl.glVertex3d(t3x, t3y, positionZ);
 			gl.glVertex3d(t4x, t4y, positionZ);
 			gl.glEnd();
-			
-						
-			if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
-				gl.glColor3f(0.0f, 0.0f, 0.0f);
-			} else {
-				gl.glColor3f(1.0f, 1.0f, 1.0f);
+
+			if (i % 8 == 0 || i == (palette.size() - 1)) {
+				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
+					gl.glColor3f(0.0f, 0.0f, 0.0f);
+				} else {
+					gl.glColor3f(1.0f, 1.0f, 1.0f);
+				}
+
+				gl.glBegin(GL.GL_LINES);
+				gl.glVertex3d(t3x, t1y, positionZ);
+				gl.glVertex3d(t3x + 0.25 * lx, t1y, positionZ);
+				gl.glEnd();
+
+				gl.glRasterPos3d(t3x + 0.4 * lx, t1y, positionZ);
+
+				String value = "";
+				if (resLimits.get(i) > 0) {
+					value = "+" + f.format(resLimits.get(i));
+				} else {
+					value = f.format(resLimits.get(i));
+				}
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
 			}
-			
-			gl.glBegin(GL.GL_LINES);
-			gl.glVertex3d(t1x, t1y, positionZ);
-			gl.glVertex3d(t3x + 0.25 * lx, t1y, positionZ);
-			gl.glEnd();
-			
-			gl.glRasterPos3d(t3x + 0.4 * lx, t1y, positionZ);
-			
-			String value = "";
-			if (resLimits.get(i) > 0) {
-				value = "+" + f.format(resLimits.get(i));
-			} else {
-				value = f.format(resLimits.get(i));
-			}
-			
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);	
-			
 		}
 		
 		if (this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
@@ -188,16 +277,107 @@ public class ScaleColorsComposer implements Composable {
 			gl.glColor3f(0.0f, 0.0f, 0.0f);
 		}
 		gl.glBegin(GL.GL_LINE_LOOP);
-		gl.glVertex3d(positionX				 , positionY				, positionZ);
-		gl.glVertex3d(positionX				 , positionY + deltaY , positionZ);
-		gl.glVertex3d(positionX + deltaX, positionY + deltaY , positionZ);
-		gl.glVertex3d(positionX + deltaX, positionY				, positionZ);
+		gl.glVertex3d(positionX, positionY, positionZ);
+		gl.glVertex3d(positionX, positionY + deltaY, positionZ);
+		gl.glVertex3d(positionX + deltaX, positionY + deltaY, positionZ);
+		gl.glVertex3d(positionX + deltaX, positionY, positionZ);
 		gl.glEnd();
 		
 		gl.glPopMatrix();
 		gl.glEnable(GL.GL_DEPTH_TEST);
 	}
+	
+	/** {@inheritDoc} */
+	public void drawScaleBotton(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+		gl.glDisable(GL.GL_DEPTH_TEST);
+		
+		// drawing the values of contour range scale
+		NumberFormat f;
+		f = NumberFormat.getNumberInstance(Locale.UK);
+		f.setMaximumFractionDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 
+		double positionX = 0.44 * width;
+		double positionY = -0.99 * heigth;
+		double positionZ = this.view.getDrawingAreaJOGL().getLimits()[4];
+
+		LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
+		LinkedList<Double> resLimits = ((PostpJOGLController) this.view.getControllerJOGL()).getResLimits();
+
+		gl.glPushMatrix();
+		gl.glLoadIdentity();
+				
+		for (int i = 0; i < palette.size(); i++) {
+			Color color = palette.get(i);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+
+			double lx = deltaX;
+			double ly = (double) (deltaY / ((double) palette.size()));
+			double oy = (ly * (double) i);
+
+			double t1x = positionX + oy;
+			double t1y = positionY;
+
+			double t2x = positionX + oy + ly;
+			double t2y = positionY;
+
+			double t3x = positionX + oy + ly;
+			double t3y = positionY + lx;
+
+			double t4x = positionX + oy;
+			double t4y = positionY + lx;
+
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glVertex3d(t1x, t1y, positionZ);
+			gl.glVertex3d(t2x, t2y, positionZ);
+			gl.glVertex3d(t3x, t3y, positionZ);
+			gl.glVertex3d(t4x, t4y, positionZ);
+			gl.glEnd();
+
+			if (i % 8 == 0 || i == (palette.size() - 1)) {
+				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
+					gl.glColor3f(0.0f, 0.0f, 0.0f);
+				} else {
+					gl.glColor3f(1.0f, 1.0f, 1.0f);
+				}
+
+				gl.glBegin(GL.GL_LINES);
+				gl.glVertex3d(t1x, t3y, positionZ);
+				gl.glVertex3d(t1x, t3y + 0.25 * lx, positionZ);
+				gl.glEnd();
+							
+				gl.glRasterPos3d(t1x, t3y + 0.4 * lx, positionZ);
+
+				String value = "";
+				if (resLimits.get(i) > 0) {
+					value = "+" + f.format(resLimits.get(i));
+				} else {
+					value = f.format(resLimits.get(i));
+				}
+				
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+			
+			}
+		}
+			
+		if (this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
+			gl.glColor3f(1.0f, 1.0f, 1.0f);
+		} else {
+			gl.glColor3f(0.0f, 0.0f, 0.0f);
+		}
+		gl.glBegin(GL.GL_LINE_LOOP);
+		gl.glVertex3d(positionX, positionY, positionZ);
+		gl.glVertex3d(positionX + deltaY, positionY, positionZ);
+		gl.glVertex3d(positionX + deltaY, positionY + deltaX, positionZ);
+		gl.glVertex3d(positionX , positionY + deltaX, positionZ);
+		gl.glEnd();
+		
+		gl.glPopMatrix();
+		gl.glEnable(GL.GL_DEPTH_TEST);
+	}
+	
 	/** {@inheritDoc} */
 	public void select(Point p) {
 
