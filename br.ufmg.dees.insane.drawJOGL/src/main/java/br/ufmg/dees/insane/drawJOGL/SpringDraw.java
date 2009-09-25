@@ -1011,13 +1011,13 @@ public abstract class SpringDraw extends Draw {
 			// computing the points of this draw
 	
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
-				plist.add(this.getVo());
+			plist.add(this.getVo());
+
 			for (double i = 10; i < 37.60; i += delta) {
 				double x = 0.00019 * Math.exp(0.18 * i) * Math.cos(i);
 				double y = 0.00019 * Math.exp(0.18 * i) * Math.sin(i);
 				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY() - y, this.getVo().getZ());
 				plist.add(p);
-
 			}
 			
 			IPoint3d pLast = plist.get(plist.size() - 1);

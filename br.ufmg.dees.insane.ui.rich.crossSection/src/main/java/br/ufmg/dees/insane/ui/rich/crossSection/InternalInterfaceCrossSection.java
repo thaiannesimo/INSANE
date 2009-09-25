@@ -316,7 +316,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdButton createMaterialBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif"))); 
 	private static CmdButton chooseFacesMaterialCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
 	private static CmdButton verifyCSBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
-	private static CmdButton exportModelBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif"))); 
+	private static CmdButton exportModelBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif"))); 
 	//settings tool bar
 	private static JToolBar settingsToolBar = new JToolBar();
 	private static CmdButton changeColor = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));

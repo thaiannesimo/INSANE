@@ -187,6 +187,15 @@ public class Edge implements Serializable {
 	public HashMap<String, Object> getValues() {
 		return values;
 	}
+	
+	/** 
+	 * Returns a value.
+	 * @param key The key of the value.
+	 * @return The vertex value.
+	 */
+	public Object getValue(String key) {
+		return this.values.get(key);
+	}
 
 	/**
 	 * @param values the values to set

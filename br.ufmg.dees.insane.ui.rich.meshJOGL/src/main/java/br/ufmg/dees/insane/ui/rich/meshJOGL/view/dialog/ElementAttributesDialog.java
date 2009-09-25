@@ -423,13 +423,13 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {
-			try {
+			//try {
 				for (int i = 0; i < edgeList.size(); i++) {
 					String crossSectionName = (String) this.comboCS.getSelectedItem();
 					if (!crossSectionName.equals("") && !crossSectionName.equals("< No cross sections to select! >")) {
 						this.edgeList.get(i).setValue("DEGENERATION", crossSectionName);
 					} else {
-						throw new NullPointerException();
+				//		throw new NullPointerException();
 					}
 					
 					for (int j = 0; j < leftList.size(); j++) {
@@ -447,14 +447,16 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 					}
 					
 				}
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 				
 				this.dispose();
 				
-			} catch (NullPointerException exc) {
-				JOptionPane.showMessageDialog(this, "The cross section wasn't selected.", "Error Message", JOptionPane.ERROR_MESSAGE);
-			} catch (NumberFormatException exc2) {
-				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
-			}
+		//	} catch (NullPointerException exc) {
+			//	JOptionPane.showMessageDialog(this, "The cross section wasn't selected.", "Error Message", JOptionPane.ERROR_MESSAGE);
+		//	} catch (NumberFormatException exc2) {
+			//	JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
+		//	}
 			
 		} else if (e.getSource() == btnCancel) {
 			this.dispose();
