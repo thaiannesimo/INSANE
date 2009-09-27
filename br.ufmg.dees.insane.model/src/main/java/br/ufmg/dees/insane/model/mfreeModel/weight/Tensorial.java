@@ -24,62 +24,195 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mfreeModel.weight;
+package br.ufmg.dees.insane.model.mfreeModel.influenceDomain;
 
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
+
 /**
- * A class representing a tensorial weight.
+ * A class representing an Influence Domain's tensorial-type geometry.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2009
- *
+ * @since September 2009, last modified September 2009
  */
 
-public class Tensorial extends MfreeWeight {
+public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
-	private static final double ZERO = 1.0e-16;
+	private static final double ZERO = 1.0e-15;
+	
+	/**
+	 * The tensorial-type influence domain's half length sides.
+	 */	
+	private IVector side;
+	
+	/**
+	 * Default tensorial-type constructor.
+	 */
+	public Tensorial() {
+//		System.out.println("Tensorial constructor");
+		side = new IVector(3);
+		setDomain(3);
+	}
+	
+//	/**
+//	 * Gets the influence domain sides.
+//	 * @param i the index.
+//	 * @return the half length of the i-th side of the geometry of this influence domain.
+//	 */
+//	public abstract double getSide(int i);
+//	
+//	/**
+//	 * Sets the i-th side's half length of this influence domain.
+//	 * @param i The index.
+//	 * @param length The half length of the i-th side of this influence domain.
+//	 */
+//	public abstract void setSide(int i, double length);
+//	
+//	/**
+//	 * Gets the influence domain side along x-axis.
+//	 * @return the half length of the side X of the geometry of this influence domain.
+//	 */
+//	public abstract double getSideX();
+//
+//	/**
+//	 * Sets the half length of the x-axis of this influence domain.
+//	 * @param sideX The half length of side X of this influence domain.
+//	 */
+//	public abstract void setSideX(double sideX);
+//
+//	/**
+//	 * Gets the influence domain side along y-axis.
+//	 * @return the half length of the side Y of the geometry of this influence domain.
+//	 */
+//	public abstract double getSideY();
+//
+//	/**
+//	 * Sets the length of the y-axis of this influence domain.
+//	 * @param sideY The half length of side y of this influence domain.
+//	 */
+//	public abstract void setSideY(double sideY);
+//
+//	/**
+//	 * Gets the influence domain side along Z-axis.
+//	 * @return the half length of the side Z of the geometry of this influence domain.
+//	 */
+//	public abstract double getSideZ();
+//
+//	/**
+//	 * Sets the length of the z-axis of this influence domain.
+//	 * @param sideZ The half length of side z of this influence domain.
+//	 */
+//	public abstract void setSideZ(double sideZ);
+
+	/**
+	 * Gets the influence domain sides.
+	 * @param i the index.
+	 * @return the half length of the i-th side of the geometry of this influence domain.
+	 */
+	public double getSide(int i) {
+		return this.side.getElement(i);
+	}
+
+	/**
+	 * Sets the i-th side's half length of this influence domain.
+	 * @param i The index.
+	 * @param length The half length of the i-th side of this influence domain.
+	 */
+	public void setSide(int i, double length) {
+		this.side.setElement(i, length);
+	}
+
+	/**
+	 * Gets the influence domain side along x-axis.
+	 * @return the half length of the side X of the geometry of this influence domain.
+	 */
+	public double getSideX() {
+		return this.side.getElement(0);
+	}
+
+	/**
+	 * Sets the half length of the x-axis of this influence domain.
+	 * @param sideX The half length of side X of this influence domain.
+	 */
+	public void setSideX(double sideX) {
+		side.setElement(0, sideX);
+	}
+
+	/**
+	 * Gets the influence domain side along y-axis.
+	 * @return the half length of the side Y of the geometry of this influence domain.
+	 */
+	public double getSideY() {
+		return this.side.getElement(1);
+	}
+
+	/**
+	 * Sets the length of the y-axis of this influence domain.
+	 * @param sideY The half length of side y of this influence domain.
+	 */
+	public void setSideY(double sideY) {
+		side.setElement(1, sideY);
+	}
+
+	/**
+	 * Gets the influence domain side along Z-axis.
+	 * @return the half length of the side Z of the geometry of this influence domain.
+	 */
+	public abstract double getSideZ();
+
+	/**
+	 * Sets the length of the z-axis of this influence domain.
+	 * @param sideZ The half length of side z of this influence domain.
+	 */
+	public abstract void setSideZ(double sideZ);
+
+	/** {@inheritDoc} */
+	public boolean isInside(IPoint3d x, IPoint3d center) {
+		double [] c = center.getCoords();
+		double [] b = x.getCoords();
+		boolean inside = true;
+		
+		// loops over each side
+		for (int i = 0; i < getDomain(); i++) {
+			inside = (inside && (Math.abs(b[i] - c[i]) <= getSide(i)));
+		}
+		return inside;
+	}
 	
 	/** {@inheritDoc} */
-	@Override
-	public double getPointWeight(IPoint3d x, MfreeNode xI) {
+	public double getPointWeight(IPoint3d x, MfreeNode center) {
 		double r;
 		double w = 1.0;
-		WeightFunction wf = xI.getWeight().getWeightFunction();
-		IVector id = xI.getWeight().getInfluenceDomain();
-		int n = xI.getWeight().getInfluenceDomain().getSize();
-		double[] xCoord  = x.getCoords();
-		double[] xICoord = xI.getCoords();
+		WeightFunction wf = center.getWeightFunction();
+		double[] b = x.getCoords();
+		double[] c = center.getCoords();
 		
-		for (int i = 0; i < n; i++) {
-			r = Math.abs(xCoord[i] - xICoord[i]) / id.getElement(i);
+		for (int i = 0; i < getDomain(); i++) {
+			r = Math.abs(b[i] - c[i]) / getSide(i);
 			w *= wf.getValue(r); 
 		}
 		return (w);
 	}
 	
-
 	/** {@inheritDoc} */
-	@Override
-	public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode xI) {
+	public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center) {
 		double d;
 		double ad;
 		double jac;
 		double r;
-		WeightFunction wf = xI.getWeight().getWeightFunction();
-		IVector id = xI.getWeight().getInfluenceDomain();
-		int n = id.getSize();
+		WeightFunction wf = center.getWeightFunction();
+		int n = getDomain();
 		IVector w = new IVector(n);
 		IVector tw = new IVector(n);
 		IVector dw = new IVector(n);
-		double[] xCoord  = x.getCoords();
-		double[] xICoord = xI.getCoords();
+		double[] b = x.getCoords();
+		double[] c = center.getCoords();
 
 		for (int i = 0; i < n; i++) {
-			r = Math.abs(xCoord[i] - xICoord[i]) / id.getElement(i);
+			r = Math.abs(b[i] - c[i]) / getSide(i);
 			w.setElement(i, wf.getValue(r));
 			tw.setElement(i, 1.0);
 		}
@@ -93,17 +226,16 @@ public class Tensorial extends MfreeWeight {
 		}
 		
 		for (int i = 0; i < n; i++) {
-			d = xCoord[i] - xICoord[i];
+			d = b[i] - c[i];
 			ad = Math.abs(d);
 			if (ad <= ZERO) {
 				jac = 0.0;
 			} else {
-				jac = (d / ad) / id.getElement(i);
+				jac = (d / ad) / getSide(i);
 			}
-			r = ad / id.getElement(i);
+			r = ad / getSide(i);
 			dw.setElement(i, tw.getElement(i) * wf.getFirstDerivativeValue(r) * jac);
 		}
 		return (dw);
 	}
-
 }

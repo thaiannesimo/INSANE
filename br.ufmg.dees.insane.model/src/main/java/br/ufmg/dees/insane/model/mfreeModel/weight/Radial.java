@@ -24,63 +24,76 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mfreeModel.weight;
+package br.ufmg.dees.insane.model.mfreeModel.influenceDomain;
 
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
+
 /**
- * A class representing a weight function defined on a radial support domain.
+ * A class representing an Influence Domain geometry.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2009
+ * @since September 2009, last modified September 2009
  *
  */
 
-public class Radial extends MfreeWeight {
-
+public abstract class Radial extends Geometry implements InfluenceDomain {
+	
 	private static final double ZERO = 1.0e-16;
 	
-	/** {@inheritDoc} */
-	@Override
-	public double getPointWeight(IPoint3d x, MfreeNode xI) {
-		IVector sd = xI.getWeight().getInfluenceDomain();
-		int n = sd.getSize();
-		double r = 0.0;
-		WeightFunction wf = xI.getWeight().getWeightFunction();
-		
-		double[] xCoord = x.getCoords();
-		double[] xICoord = xI.getCoords();
-
-
-		for (int i = 0; i < n; i++) {
-			r += (xCoord[i] - xICoord[i]) * (xCoord[i] - xICoord[i]);
-		}
-		
-		return wf.getValue(Math.sqrt(r) / sd.getElement(0));
+	/**
+	 * The radial influence domain's sides length.
+	 */	
+	private double radius;
+	
+	/**
+	 * Gets the influence domain radius.
+	 * @return the radius of this influence domain.
+	 */
+	public double getRadius() {
+		return radius;
+	}
+	
+	/**
+	 * Sets the radius of this influence domain.
+	 * @param r The radius of this influence domain.
+	 */
+	public void setRadius(double r) {
+		this.radius = r;
 	}
 	
 	/** {@inheritDoc} */
-	@Override
-	public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode xI) {
-		IVector sd = xI.getWeight().getInfluenceDomain();
-		int n = sd.getSize();
+	public double getPointWeight(IPoint3d x, MfreeNode center) {
+		double radius = getRadius();
+		double[] b = x.getCoords();
+		double[] c = center.getCoords();
+		double r = 0.0;
+
+		for (int i = 0; i < getDomain(); i++) {
+			r += (b[i] - c[i]) * (b[i] - c[i]);
+		}
+		
+		return center.getWeightFunction().getValue(Math.sqrt(r) / radius);
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center) {
+		double[] b = x.getCoords();
+		double[] c = center.getCoords();
+		int n = getDomain();
 		double d;
 		double ad;
 		double jac;
 		double r = 0.0;
-		//double w = getPointWeight(x, xI);
-		WeightFunction wf = xI.getWeight().getWeightFunction();
+		WeightFunction wf = center.getWeightFunction();
 		IVector tw = new IVector(n);
 		IVector dw = new IVector(n);
 		
-		double[] xCoord  = x.getCoords();
-		double[] xICoord = xI.getCoords();
-
 		for (int i = 0; i < n; i++) {
-			r = Math.abs(xCoord[i] - xICoord[i]) / sd.getElement(i);
+			r = Math.abs(b[i] - c[i]) / getRadius();
 			//w.setElement(i, wf.getValue(r));
 			tw.setElement(i, 1.0);
 		}
@@ -94,17 +107,17 @@ public class Radial extends MfreeWeight {
 		}
 		
 		for (int i = 0; i < n; i++) {
-			d = xCoord[i] - xICoord[i];
+			d = b[i] - c[i];
 			ad = Math.abs(d);
 			if (ad <= ZERO) {
 				jac = 0.0;
 			} else {
-				jac = (d / ad) / sd.getElement(i);
+				jac = (d / ad) / getRadius();
 			}
-			r = ad / sd.getElement(i);
+			r = ad / getRadius();
 			dw.setElement(i, tw.getElement(i) * wf.getFirstDerivativeValue(r) * jac);
 		}
 		return (dw);
 	}
-
+	
 }
