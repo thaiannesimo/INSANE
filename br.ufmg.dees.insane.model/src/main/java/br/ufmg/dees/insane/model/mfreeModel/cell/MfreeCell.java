@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
  * A class representing a Mesh Free cell.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since May 2009, last modified May 2009
+ * @since May 2009, last modified September 2009
  **/
 public abstract class MfreeCell extends Element {
 
@@ -94,7 +94,8 @@ public abstract class MfreeCell extends Element {
 	}
 
 	/**
-	 * Cell's support domain.
+	 * Cell's support domain, which is a list of all field nodes whose
+	 * influence domains touch the cell's interior or boundaries.
 	 */
 	private ArrayList<MfreeNode> sd;
 	
@@ -108,8 +109,8 @@ public abstract class MfreeCell extends Element {
 	}
 	
 	/**
-	 * Sets cell's support domain.
-	 * @return This cell's support domain
+	 * Gets cell's support domain.
+	 * @return This cell's support domain.
 	 */
 	public  ArrayList<MfreeNode> getSupportDomain() {
 		return this.sd;

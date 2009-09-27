@@ -32,13 +32,13 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.mfreeModel.cell.MfreeCell;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
-import br.ufmg.dees.insane.model.mfreeModel.weight.MfreeWeight;
+
 
 /**
  * A class representing a Mesh Free model.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2009
+ * @since April 2008, last modified September 2009
  * @see MfreeNode
  * @see Element
 // * @see AnalysisModel
@@ -62,8 +62,8 @@ public class MfreeModel extends FemModel {
 	/** This MfreeModel's shape. */
 	private MfreeShape shape;
 
-	/** This MfreeModel's weight. */
-	private MfreeWeight weight;
+//	/** This MfreeModel's weight. */
+//	private MfreeWeight weight;
 
 	/**
 	 * Returns the MfreeModel's field nodes (or mesh free nodes).
@@ -113,20 +113,20 @@ public class MfreeModel extends FemModel {
 		this.shape = shp;
 	}
 
-	/**
-	 * Returns the mesh free model's weight.
-	 * @return The weight
-	 */
-	public MfreeWeight getWeight() {
-		return this.weight;
-	}
-	
-	/**
-	 * Sets the mesh free model's weight.
-	 * @param w The weight to set.
-	 */
-	public void setWeight(MfreeWeight w) {
-		this.weight = w;
-	}
+//	/**
+//	 * Returns the mesh free model's weight.
+//	 * @return The weight
+//	 */
+//	public MfreeWeight getWeight() {
+//		return this.weight;
+//	}
+//	
+//	/**
+//	 * Sets the mesh free model's weight.
+//	 * @param w The weight to set.
+//	 */
+//	public void setWeight(MfreeWeight w) {
+//		this.weight = w;
+//	}
 	
 }

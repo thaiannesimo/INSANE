@@ -39,9 +39,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * A class representing a Moving Least Square shape function in 2D space.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2009
- *
- */
+ * @since April 2008, last modified September 2009
+  */
 
 public class MlsShape2D extends MfreeShape {
 
@@ -80,7 +79,6 @@ public class MlsShape2D extends MfreeShape {
 		IVector paux = new IVector(m);
 		double w;
 		IVector dw = new IVector(2);
-				
 		MfreeNode node;
 				
 		for (int i = 0; i < nNodes; i++) {

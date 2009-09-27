@@ -27,24 +27,21 @@
 package br.ufmg.dees.insane.model.mfreeModel.node;
 
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.mfreeModel.weight.MfreeWeight;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /**
  * A class representing a Mesh Free node (or field node).
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2009
- *
+ * @since April 2008, last modified September 2009
  */
 
 public class MfreeNode extends Node implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
-	/** Nodal weight function. */
-	private MfreeWeight nodeWeight;
 	
 	/**
 	 * Constructs a free node.
@@ -52,45 +49,82 @@ public class MfreeNode extends Node implements java.io.Serializable {
 	public MfreeNode() {
 		super.clone();
 	}
+	/**
+	 * The weight function.
+	 */	
+	private WeightFunction wf;
+
+//	/**
+//	 * The geometry of this Influence Domain.
+//	 */	
+//	private Geometry geom;
+//	
+//	/**
+//	 * Returns the geometry of this Influence Domain.
+//	 * @return the geometry of this Influence Domain.
+//	 */
+//	public Geometry getGeometry() {
+//		return this.geom;
+//	}
+//	
+//	/**
+//	 * Sets the geometry of this Influence Domain.
+//	 * @param idGeom the geometry of this Influence Domain to set.
+//	 */
+//	public void setGeometry(Geometry idGeom) {
+//		this.geom = idGeom;
+//	}
 	
 	/**
-	 * Copy constructor for a free node.
-	 * @param n the node to be copied.
+	 * @param weightFunction the weight function to set.
 	 */
-	public MfreeNode(MfreeNode n) {
-		this.nodeWeight = n.getWeight();
-	}
+	public void setWeightFunction(WeightFunction weightFunction) {
+		this.wf = weightFunction;
+	}	
 
 	/**
-	 * Returns the node's weight.
-	 * @return The node's weight.
+	 * @return The weight function.
 	 */
-	public MfreeWeight getWeight() {
-		return this.nodeWeight;
-	}
-
-	/**
-	 * Sets the node's weight.
-	 * @param w the node to be copied.
-	 */
-	public void setWeight(MfreeWeight w) {
-		this.nodeWeight = w;
-	}
+	public WeightFunction getWeightFunction() {
+		return this.wf;
+	}	
 	
 //	/**
-//	 * @param nodeWeight the nodeWeight to set
+//	 * Copy constructor for a free node.
+//	 * @param n the node to be copied.
 //	 */
-//	public void setNodeWeight(MfreeWeight nodeWeight) {
-//		this.nodeWeight = nodeWeight;
+//	public MfreeNode(MfreeNode n) {
+//		this.nodeWeight = n.getWeight();
 //	}
+//
 
+	/** Node's influence domain. */
+	private InfluenceDomain id;
+		
+	/**
+	 * Gets the node's influence domain.
+	 * @return The influence domain for this node.
+	 */
+	public InfluenceDomain getInfluenceDomain() {
+		return this.id;
+	}
+
+	/**
+	 * Sets this node's influence domain. If the influence domain is tensorial,
+	 * each component determines half the size in positive axis direction. Otherwise,
+	 * the influence domain is radial, and the first component determines its radius.
+	 * @param id The IVector containing the influence domain to set.
+	 */
+	public void setInfluenceDomain(InfluenceDomain id) {
+		this.id = id;
+	}
 	
 	/**
 	 * @param x The point x.
 	 * @return The weight function value for this node.
 	 */
 	public double getNodeWeight(IPoint3d x) {
-		return this.nodeWeight.getPointWeight(x, this);
+		return this.id.getPointWeight(x, this);
 	}
 
 	/**
@@ -98,7 +132,16 @@ public class MfreeNode extends Node implements java.io.Serializable {
 	 * @return the nodeWeight first derivative w.r.t. (x,y,z)
 	 */
 	public IVector getNodeWeightFirstDerivative(IPoint3d x) {
-		return this.nodeWeight.getPointWeightFirstDerivative(x, this);
+		return this.id.getPointWeightFirstDerivative(x, this);
 	}
 	
+	/**
+	 * Asks whether point x is inside the influence domain of
+	 * the current free node.
+	 * @param x A point.
+	 * @return true or false.
+	 */	
+	public boolean isInside(IPoint3d x) {
+		return this.id.isInside(x, this);
+	}
 }

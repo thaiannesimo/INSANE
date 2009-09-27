@@ -30,9 +30,9 @@ import java.util.ArrayList;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Rectangle;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.model.mfreeModel.weight.MfreeWeight;
-import br.ufmg.dees.insane.model.mfreeModel.weight.Tensorial;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 /** 
  * Unit test for class MlsShape2D.
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2009
+ * @since April 2008, last modified September 2009
  **/
 
 public class MlsShape2DTest extends TestCase {
@@ -59,7 +59,6 @@ public class MlsShape2DTest extends TestCase {
     /** {@inheritDoc} */    
     @Override
 	protected void setUp() throws Exception {
-		//shape = new MlsShape2D(1);
 		super.setUp();
 	}
 
@@ -91,22 +90,23 @@ public class MlsShape2DTest extends TestCase {
 	 * Unit test for class GetShapeFunction using Cubic Spline weight function.
 	 **/	
 	public final void testGetShapeFunction() {
-		int nNodes = 0; 					// number of field nodes
-		double x;							// node x Cartesian coordinate
-		double y;							// node y Cartesian coordinate
-		double xLength = 2.0;				// length in x direction
-		double yLength = 2.0;				// length in y direction
-		int nDivX = 4;						// number of divisions in x direction
-		int nDivY = 4;						// number of divisions in y direction
-		double xStep = xLength / nDivX;		// increment in x direction
-		double yStep = yLength / nDivY;		// increment in y direction
+		int nNodes = 0; 						// number of field nodes
+		double x;								// node x Cartesian coordinate
+		double y;								// node y Cartesian coordinate
+		double xLength = 2.0;					// length in x direction
+		double yLength = 2.0;					// length in y direction
+		int nDivX = 4;							// number of divisions in x direction
+		int nDivY = 4;							// number of divisions in y direction
+		double xStep = xLength / nDivX;			// increment in x direction
+		double yStep = yLength / nDivY;			// increment in y direction
 		
-		nodes = new ArrayList<MfreeNode>();	// list of nodes
-		MfreeNode node;						// a node
-		IPoint3d coord;						// node Cartesian coordinates
-		IVector sd;
-		MfreeWeight weight;
-		WeightFunction wf;
+		nodes = new ArrayList<MfreeNode>();		// list of nodes
+		MfreeNode node;							// a node
+		IPoint3d coord;							// node Cartesian coordinates
+		InfluenceDomain id;						// influence domain
+		WeightFunction wf = new CubicSpline();	// weight function
+		double dx;								// aux to length of inf. dom. x-axis
+		double dy;								// aux to length of inf. dom. y-axis
 		
 		System.out.println("Test Shape Function Cubic Spline");
 		
@@ -118,32 +118,30 @@ public class MlsShape2DTest extends TestCase {
 				node = new MfreeNode();
 				node.setLabel(Integer.toString(nNodes));
 				nNodes++;
+				
 				// set this node coordinates
 				coord = new IPoint3d();
 				coord.setX(x);
 				coord.setY(y);
 				node.setPoint(coord);
 				
-				// set this node support domain
-				sd = new IVector(2);
+				// set the support domain's geometry
 				if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-					sd.setElement(0, Math.abs(x + 1.0));
+					dx = Math.abs(x + 1.0);
 				} else {
-					sd.setElement(0, Math.abs(x - 1.0));
+					dx = Math.abs(x - 1.0);
 				}
 				if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-					sd.setElement(1, Math.abs(y + 1.0));
+					dy = Math.abs(y + 1.0);
 				} else {
-					sd.setElement(1, Math.abs(y - 1.0));
+					dy = Math.abs(y - 1.0);
 				}
-				
-				// set the this node's weight
-				wf = new CubicSpline();
-				weight = new Tensorial();
-				weight.setInfluenceDomain(sd);
-				weight.setWeightFunction(wf);
-				node.setWeight(weight);
 
+				// set the this node's influence domain
+				id = new Rectangle(dx, dy);
+				node.setInfluenceDomain(id);
+				node.setWeightFunction(wf);
+				
 				// add this node to the list
 				nodes.add(node);
 			} // end j
@@ -159,25 +157,24 @@ public class MlsShape2DTest extends TestCase {
 		coord.setX(x);
 		coord.setY(y);
 		node.setPoint(coord);
-		// set this node support domain
-		sd = new IVector(2);
+		
+		// set the support domain's geometry
 		if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-			sd.setElement(0, Math.abs(x + 1.0));
+			dx = Math.abs(x + 1.0);
 		} else {
-			sd.setElement(0, Math.abs(x - 1.0));
+			dx = Math.abs(x - 1.0);
 		}
 		if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-			sd.setElement(1, Math.abs(y + 1.0));
+			dy = Math.abs(y + 1.0);
 		} else {
-			sd.setElement(1, Math.abs(y - 1.0));
+			dy = Math.abs(y - 1.0);
 		}
-		// set the this node's weight
-		wf = new CubicSpline();
-		weight = new Tensorial();
-		weight.setInfluenceDomain(sd);
-		weight.setWeightFunction(wf);
-		node.setWeight(weight);
-
+		
+		// set the this node's influence domain
+		id = new Rectangle(dx, dy);
+		node.setInfluenceDomain(id);
+		node.setWeightFunction(wf);
+		
 		// compute weight 
 		assertEquals("*** Error: weight at (0,0)", 4.0 / 9.0, node.getNodeWeight(coord));
 
@@ -218,22 +215,23 @@ public class MlsShape2DTest extends TestCase {
 	 * Unit test for class GetShapeFunction using Quartic Spline weight function.
 	 **/	
 	public final void testGetShapeFunctionQuarticSpline() {
-		int nNodes = 0; 					// number of field nodes
-		double x;							// node x Cartesian coordinate
-		double y;							// node y Cartesian coordinate
-		double xLength = 2.0;				// length in x direction
-		double yLength = 2.0;				// length in y direction
-		int nDivX = 4;						// number of divisions in x direction
-		int nDivY = 4;						// number of divisions in y direction
-		double xStep = xLength / nDivX;		// increment in x direction
-		double yStep = yLength / nDivY;		// increment in y direction
+		int nNodes = 0; 							// number of field nodes
+		double x;									// node x Cartesian coordinate
+		double y;									// node y Cartesian coordinate
+		double xLength = 2.0;						// length in x direction
+		double yLength = 2.0;						// length in y direction
+		int nDivX = 4;								// number of divisions in x direction
+		int nDivY = 4;								// number of divisions in y direction
+		double xStep = xLength / nDivX;				// increment in x direction
+		double yStep = yLength / nDivY;				// increment in y direction
 		
-		nodes = new ArrayList<MfreeNode>();	// list of nodes
-		MfreeNode node;						// a node
-		IPoint3d coord;						// node Cartesian coordinates
-		IVector sd;
-		MfreeWeight weight;
-		WeightFunction wf;
+		nodes = new ArrayList<MfreeNode>();			// list of nodes
+		MfreeNode node;								// a node
+		IPoint3d coord;								// node Cartesian coordinates
+		InfluenceDomain id;							// influence domain
+		WeightFunction wf = new QuarticSpline();	// weight function
+		double dx;									// aux to length of inf. dom. x-axis
+		double dy;									// aux to length of inf. dom. y-axis
 		
 		System.out.println("Test Shape Function Quartic Spline");
 		
@@ -245,30 +243,29 @@ public class MlsShape2DTest extends TestCase {
 				node = new MfreeNode();
 				node.setLabel(Integer.toString(nNodes));
 				nNodes++;
+				
 				// set this node coordinates
 				coord = new IPoint3d();
 				coord.setX(x);
 				coord.setY(y);
 				node.setPoint(coord);
-				// set this node support domain
-				sd = new IVector(2);
+				
+				// set the support domain's geometry
 				if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-					sd.setElement(0, Math.abs(x + 1.0));
+					dx = Math.abs(x + 1.0);
 				} else {
-					sd.setElement(0, Math.abs(x - 1.0));
+					dx = Math.abs(x - 1.0);
 				}
 				if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-					sd.setElement(1, Math.abs(y + 1.0));
+					dy = Math.abs(y + 1.0);
 				} else {
-					sd.setElement(1, Math.abs(y - 1.0));
+					dy = Math.abs(y - 1.0);
 				}
-				
-				// set the this node's weight				
-				weight = new Tensorial();
-				wf = new QuarticSpline();
-				weight.setInfluenceDomain(sd);
-				weight.setWeightFunction(wf);
-				node.setWeight(weight);
+
+				// set the this node's influence domain
+				id = new Rectangle(dx, dy);
+				node.setInfluenceDomain(id);
+				node.setWeightFunction(wf);
 				
 				// add this node to the list
 				nodes.add(node);
@@ -285,24 +282,24 @@ public class MlsShape2DTest extends TestCase {
 		coord.setX(x);
 		coord.setY(y);
 		node.setPoint(coord);
-		// set this node support domain
-		sd = new IVector(2);
+
+		// set the support domain's geometry
 		if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-			sd.setElement(0, Math.abs(x + 1.0));
+			dx = Math.abs(x + 1.0);
 		} else {
-			sd.setElement(0, Math.abs(x - 1.0));
+			dx = Math.abs(x - 1.0);
 		}
 		if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-			sd.setElement(1, Math.abs(y + 1.0));
+			dy = Math.abs(y + 1.0);
 		} else {
-			sd.setElement(1, Math.abs(y - 1.0));
+			dy = Math.abs(y - 1.0);
 		}
-		wf = new QuarticSpline();
-		weight = new Tensorial();
-		weight.setInfluenceDomain(sd);
-		weight.setWeightFunction(wf);
-		node.setWeight(weight);
 
+		// set the this node's influence domain
+		id = new Rectangle(dx, dy);
+		node.setInfluenceDomain(id);
+		node.setWeightFunction(wf);
+		
 		// compute weight 
 		assertEquals("*** Error: Quartic Spline weight at node (0,0) for x(0,0)", 1.0, node.getNodeWeight(coord));
 

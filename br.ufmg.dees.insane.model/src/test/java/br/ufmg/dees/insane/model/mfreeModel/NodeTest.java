@@ -27,19 +27,19 @@
 package br.ufmg.dees.insane.model.mfreeModel;
 
 import java.util.ArrayList;
+
 import junit.framework.TestCase;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Rectangle;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.model.mfreeModel.weight.MfreeWeight;
-import br.ufmg.dees.insane.model.mfreeModel.weight.Tensorial;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /** 
  * Unit test for class MfreeNode.
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2009
+ * @since April 2008, last modified September 2009
  **/
 
 public class NodeTest extends TestCase {
@@ -68,9 +68,10 @@ public class NodeTest extends TestCase {
 		nodes = new ArrayList<MfreeNode>();	// list of nodes
 		MfreeNode node;						// a node
 		IPoint3d coord;						// node Cartesian coordinates
-		IVector sd;
-		MfreeWeight weight;
-		WeightFunction wf;
+		InfluenceDomain id; 
+		WeightFunction wf = new CubicSpline();
+		double dx;							// aux to length of inf. dom. x-axis
+		double dy;							// aux to length of inf. dom. y-axis
 		
 		System.out.println("Test node with cubic spline weight function.");
 		
@@ -88,26 +89,23 @@ public class NodeTest extends TestCase {
 				coord.setY(y);
 				node.setPoint(coord);
 				
-				// set this node support domain
-				sd = new IVector(2);
+				// compute the support domain's geometry
 				if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-					sd.setElement(0, Math.abs(x + 1.0));
+					dx = Math.abs(x + 1.0);
 				} else {
-					sd.setElement(0, Math.abs(x - 1.0));
+					dx = Math.abs(x - 1.0);
 				}
 				if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-					sd.setElement(1, Math.abs(y + 1.0));
+					dy = Math.abs(y + 1.0);
 				} else {
-					sd.setElement(1, Math.abs(y - 1.0));
+					dy = Math.abs(y - 1.0);
 				}
-				
-				// set the this node's weight
-				wf = new CubicSpline();
-				weight = new Tensorial();
-				weight.setInfluenceDomain(sd);
-				weight.setWeightFunction(wf);
-				node.setWeight(weight);
+				id = new Rectangle(dx, dy);
 
+				// set the this node's influence domain
+				node.setInfluenceDomain(id);
+				node.setWeightFunction(wf);
+		
 				// add this node to the list
 				nodes.add(node);
 			} // end j
