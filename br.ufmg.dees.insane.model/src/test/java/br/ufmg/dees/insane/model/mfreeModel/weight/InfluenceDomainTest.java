@@ -27,11 +27,6 @@
 package br.ufmg.dees.insane.model.mfreeModel.weight;
 
 import junit.framework.TestCase;
-import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Brick;
-import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Circle;
-import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
-import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Rectangle;
-import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Sphere;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
