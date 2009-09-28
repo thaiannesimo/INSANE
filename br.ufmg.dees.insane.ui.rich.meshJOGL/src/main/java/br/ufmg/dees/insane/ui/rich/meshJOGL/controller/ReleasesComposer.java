@@ -178,16 +178,16 @@ public class ReleasesComposer implements Composable {
 
 				// RELEASE RX
 				if (rrxi) {
-					ReleaseDraw draw = new ReleaseDraw.RX(edge, this.view, edge);
+					ReleaseDraw draw = new ReleaseDraw.RXI(edge, this.view, edge);
 					draw.setRepresents(edge);
 					releasesDraw.add(draw);
 				}
 
 				// RELEASE RY
 				if (rryi) {
-					//ReleaseDraw draw = new ReleaseDraw.RY(edge, this.view, edge);
-				//	draw.setRepresents(edge);
-					//releasesDraw.add(draw);
+					ReleaseDraw draw = new ReleaseDraw.RYI(edge, this.view);
+					draw.setRepresents(edge);
+					releasesDraw.add(draw);
 				}
 
 				// RELEASE RZ
@@ -199,27 +199,27 @@ public class ReleasesComposer implements Composable {
 				
 				// adding releases
 				if (edge.getValues().containsKey("RELEASE-Dx-F")) {
-					rdxi = (Boolean) edge.getValue("RELEASE-Dx-I");
+					rdxf = (Boolean) edge.getValue("RELEASE-Dx-F");
 				}
 				
 				if (edge.getValues().containsKey("RELEASE-Dy-F")) {
-					rdyi = (Boolean) edge.getValue("RELEASE-Dy-F");
+					rdyf = (Boolean) edge.getValue("RELEASE-Dy-F");
 				}
 				
 				if (edge.getValues().containsKey("RELEASE-Dz-F")) {
-					rdzi = (Boolean) edge.getValue("RELEASE-Dz-F");
+					rdzf = (Boolean) edge.getValue("RELEASE-Dz-F");
 				}
 
 				if (edge.getValues().containsKey("RELEASE-Rx-F")) {
-					rrxi = (Boolean) edge.getValue("RELEASE-Rx-F");
+					rrxf = (Boolean) edge.getValue("RELEASE-Rx-F");
 				}
 
 				if (edge.getValues().containsKey("RELEASE-Ry-F")) {
-					rryi = (Boolean) edge.getValue("RELEASE-Ry-F");
+					rryf = (Boolean) edge.getValue("RELEASE-Ry-F");
 				}
 				
 				if (edge.getValues().containsKey("RELEASE-Rz-F")) {
-					rrzi = (Boolean) edge.getValue("RELEASE-Rz-F");
+					rrzf = (Boolean) edge.getValue("RELEASE-Rz-F");
 				}
 
 				// RELEASE DX
@@ -245,23 +245,23 @@ public class ReleasesComposer implements Composable {
 
 				// RELEASE RX
 				if (rrxf) {
-					ReleaseDraw draw = new ReleaseDraw.RX(edge, this.view, edge);
+					ReleaseDraw draw = new ReleaseDraw.RXF(edge, this.view, edge);
 					draw.setRepresents(edge);
 					releasesDraw.add(draw);
 				}
 
 				// RELEASE RY
 				if (rryf) {
-				//	ReleaseDraw draw = new ReleaseDraw.RY(edge, this.view, edge);
-				//	draw.setRepresents(edge);
-				//	releasesDraw.add(draw);
+					ReleaseDraw draw = new ReleaseDraw.RYF(edge, this.view);
+					draw.setRepresents(edge);
+					releasesDraw.add(draw);
 				}
 
 				// RELEASE RZ
 				if (rrzf) {
-				//	ReleaseDraw draw = new ReleaseDraw.RZF(edge, this.view, edge);
-				//	draw.setRepresents(edge);
-				//	releasesDraw.add(draw);
+					ReleaseDraw draw = new ReleaseDraw.RZF(edge, this.view, edge);
+					draw.setRepresents(edge);
+					releasesDraw.add(draw);
 				}
 			//}
 
