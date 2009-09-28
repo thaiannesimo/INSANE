@@ -198,7 +198,6 @@ public class PreDiscplacementsComposer implements Composable {
 				}
 
 				// PREDISPLACEMENT RY
-					
 				if (rry > 0.0) {
 					PreDisplacementDraw draw = new PreDisplacementDraw.RYP(vertex.getCoords(), this.view, vertex);
 					draw.setRepresents(vertex);
@@ -210,7 +209,6 @@ public class PreDiscplacementsComposer implements Composable {
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
-			
 
 				// PREDISPLACEMENT RZ
 				if (rrz > 0.0) {
@@ -234,8 +232,8 @@ public class PreDiscplacementsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		gl.glEnable(GL.GL_BLEND);
-		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
+		//gl.glEnable(GL.GL_BLEND);
+		//gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
 		//if (this.preDisplacementsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
 			PreDisplacementDraw draw;
@@ -245,7 +243,7 @@ public class PreDiscplacementsComposer implements Composable {
 				draw.draw(gl);
 			}
 		//}
-		gl.glDisable(GL.GL_BLEND);
+		//gl.glDisable(GL.GL_BLEND);
 	}
 
 	/** {@inheritDoc} */

@@ -597,7 +597,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		frame.getItemSaveAs().setCommand(cmdSaveFileAs);
 		frame.getItemClose().setCommand(cmdClose);
 		frame.getItemExit().setCommand(cmdExit);
-		frame.getItemOpenGeometry().setCommand(cmdOpen);	
+		frame.getItemOpenGeometry().setCommand(cmdOpen);
 	}
 
 	/** {@inheritDoc} */
