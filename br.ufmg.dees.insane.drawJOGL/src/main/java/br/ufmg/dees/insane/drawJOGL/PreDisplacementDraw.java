@@ -85,7 +85,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p10 = new IPoint3d(this.getVo().getX() + delta - delta / 8.0, this.getVo().getY() - delta / 3.0 + delta / 10.0, this.getVo().getZ());
 			IPoint3d p11 = new IPoint3d(this.getVo().getX() + delta - delta / 8.0, this.getVo().getY() - delta / 3.0 - delta / 10.0, this.getVo().getZ());
 
-			Color color1 = new Color(0.0f, 0.0f, 1.0f);
+			Color color1 = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -185,7 +185,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p10 = new IPoint3d(this.getVo().getX() - delta + delta / 8.0, this.getVo().getY() - delta / 3.0 + delta / 10.0, this.getVo().getZ());
 			IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta + delta / 8.0, this.getVo().getY() - delta / 3.0 - delta / 10.0, this.getVo().getZ());
 
-			Color color1 = new Color(0.0f, 0.2f, 1.0f);
+			Color color1 = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -285,7 +285,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p10 = new IPoint3d(this.getVo().getX() - delta / 3.0 + delta / 10.0, this.getVo().getY() + delta - delta / 8.0, this.getVo().getZ());
 			IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta / 3.0 - delta / 10.0, this.getVo().getY() + delta - delta / 8.0, this.getVo().getZ());
 
-			Color color1 = new Color(1.0f, 0.0f, 0.0f);
+			Color color1 = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -385,7 +385,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p10 = new IPoint3d(this.getVo().getX() - delta / 3.0 + delta / 10.0, this.getVo().getY() - delta + delta / 8.0, this.getVo().getZ());
 			IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta / 3.0 - delta / 10.0, this.getVo().getY() - delta + delta / 8.0, this.getVo().getZ());
 
-			Color color1 = new Color(1.0f, 0.0f, 0.0f);
+			Color color1 = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -485,7 +485,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p10 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0 + delta / 10.0, this.getVo().getZ() + delta - delta / 8.0);
 			IPoint3d p11 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0 - delta / 10.0, this.getVo().getZ() + delta - delta / 8.0);
 
-			Color color1 = new Color(0.0f, 1.0f, 0.0f);
+			Color color1 = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -585,7 +585,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p10 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0 + delta / 10.0, this.getVo().getZ() - delta + delta / 8.0);
 			IPoint3d p11 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0 - delta / 10.0, this.getVo().getZ() - delta + delta / 8.0);
 
-			Color color1 = new Color(0.0f, 0.2f, 1.0f);
+			Color color1 = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -683,7 +683,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p4 = new IPoint3d(p3.getX(), p3.getY() - delta / 5.0, p3.getZ()  - delta / 10.0);
 			IPoint3d p5 = new IPoint3d(p3.getX(), p3.getY() - delta / 10.0, p3.getZ() - delta / 5.0);
 
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 			
@@ -762,7 +762,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p4 = new IPoint3d(p3.getX(), p3.getY() - delta / 5.0, p3.getZ() + delta / 10.0);
 			IPoint3d p5 = new IPoint3d(p3.getX(), p3.getY() - delta / 10.0, p3.getZ() + delta / 5.0);
 
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -840,7 +840,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p4 = new IPoint3d(p3.getX() - delta / 10.0, p3.getY(), p3.getZ() + delta / 5.0);
 			IPoint3d p5 = new IPoint3d(p3.getX() - delta / 5.0, p3.getY(), p3.getZ() + delta / 10.0);
 
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -918,7 +918,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p4 = new IPoint3d(p3.getX() + delta / 10.0, p3.getY() , p3.getZ() + delta / 5.0);
 			IPoint3d p5 = new IPoint3d(p3.getX() + delta / 5.0, p3.getY(), p3.getZ() + delta / 10.0);
 						
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 			
@@ -997,7 +997,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p4 = new IPoint3d(p3.getX() + delta / 10.0, p3.getY() - delta / 5.0, this.getVo().getZ());
 			IPoint3d p5 = new IPoint3d(p3.getX() + delta / 5.0, p3.getY() - delta / 10.0, this.getVo().getZ());
 						
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 			
@@ -1076,7 +1076,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p4 = new IPoint3d(p3.getX() - delta / 10.0, p3.getY() - delta / 5.0, this.getVo().getZ());
 			IPoint3d p5 = new IPoint3d(p3.getX() - delta / 5.0, p3.getY() - delta / 10.0, this.getVo().getZ());
 						
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 			

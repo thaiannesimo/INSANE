@@ -74,7 +74,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() + ((delta / 2.0)), this.getVo().getZ() - (delta / 2.0));
 			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ() - (delta / 2.0));
 
-			Color color1 = new Color(0.0f, 0.0f, 1.0f);
+			Color color1 = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 			
@@ -203,7 +203,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() - (delta / 2.0));
 			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() - (delta / 2.0));
 
-			Color color = new Color(1.0f, 0.0f, 0.0f);
+			Color color = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -326,7 +326,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - delta);
 			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - delta);
 
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -448,7 +448,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
 			IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
 
-			Color color = new Color(0.0f, 0.0f, 1.0f);
+			Color color = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -511,7 +511,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
 
-			Color color = new Color(1.0f, 0.0f, 0.0f);
+			Color color = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -574,7 +574,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ());
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ());
 
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 

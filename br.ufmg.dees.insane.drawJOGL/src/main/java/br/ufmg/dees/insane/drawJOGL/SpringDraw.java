@@ -89,7 +89,7 @@ public abstract class SpringDraw extends Draw {
 			IPoint3d p15 = new IPoint3d(this.getVo().getX() - 5.0 * delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - delta / 3.0);
 			IPoint3d p16 = new IPoint3d(this.getVo().getX() - 5.0 * delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - delta / 3.0);
 
-			Color color1 = new Color(0.0f, 0.0f, 1.0f);
+			Color color1 = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -278,7 +278,7 @@ public abstract class SpringDraw extends Draw {
 			IPoint3d p15 = new IPoint3d(this.getVo().getX() + delta / 3.0, this.getVo().getY() - 5.0 * delta / 3.0, this.getVo().getZ() - delta / 3.0);
 			IPoint3d p16 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - 5.0 * delta / 3.0, this.getVo().getZ() - delta / 3.0);
 
-			Color color1 = new Color(1.0f, 0.0f, 0.0f);
+			Color color1 = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -465,7 +465,7 @@ public abstract class SpringDraw extends Draw {
 			IPoint3d p15 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() + delta / 3.0, this.getVo().getZ() - 5.0 * delta / 3.0);
 			IPoint3d p16 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - delta / 3.0, this.getVo().getZ() - 5.0 * delta / 3.0);
 
-			Color color1 = new Color(0.0f, 1.0f, 0.0f);
+			Color color1 = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -659,7 +659,7 @@ public abstract class SpringDraw extends Draw {
 			IPoint3d p15 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() + delta / 3.0, pf.getZ() + 0.5 * delta / 3.0);
 			IPoint3d p16 = new IPoint3d(pf.getX() - delta / 3.0, pf.getY() - delta / 3.0, pf.getZ() + 0.5 * delta / 3.0);
 
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -847,7 +847,7 @@ public abstract class SpringDraw extends Draw {
 			IPoint3d p15 = new IPoint3d(pf.getX() + 0.5 * delta / 3.0, pf.getY() - delta / 3.0, pf.getZ() + delta / 3.0);
 			IPoint3d p16 = new IPoint3d(pf.getX() + 0.5 * delta / 3.0, pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
 
-			Color color = new Color(1.0f, 0.0f, 0.0f);
+			Color color = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -1036,7 +1036,7 @@ public abstract class SpringDraw extends Draw {
 			IPoint3d p16 = new IPoint3d(pf.getX() + 0.5 * delta / 3.0, pf.getY() - delta / 3.0, pf.getZ() - delta / 3.0);
 			
 			
-			Color color = new Color(0.0f, 1.0f, 0.0f);
+			Color color = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 

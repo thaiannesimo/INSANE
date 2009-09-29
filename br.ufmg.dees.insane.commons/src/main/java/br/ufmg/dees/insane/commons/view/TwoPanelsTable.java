@@ -111,7 +111,7 @@ public class TwoPanelsTable extends Container {
         jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.PAGE_AXIS));
         
         jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
+        jPanel3.setLayout(null);
 
         for (int i = 0; i < listL.size(); i++) {
         	jPanel2.add(listL.get(i));
@@ -151,8 +151,6 @@ public class TwoPanelsTable extends Container {
     	headerL.setMinimumSize(dimHeader);
     	headerL.setMaximumSize(dimHeader);
     	headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-    	headerL.setBackground(headerColor);
-    	headerL.setForeground(Color.BLACK);
     	leftComp.add(headerL);
     	
     	for (int i = 0; i < list.size(); i++) {
@@ -163,6 +161,7 @@ public class TwoPanelsTable extends Container {
 			comp.setMinimumSize(dimComp);
 			comp.setMaximumSize(dimComp);
 			comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+			comp.setHorizontalAlignment(SwingConstants.CENTER);
 			leftComp.add(comp);
 		}
     	
@@ -179,8 +178,7 @@ public class TwoPanelsTable extends Container {
     	headerR.setMinimumSize(dimHeader);
     	headerR.setMaximumSize(dimHeader);
     	headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-    	headerR.setBackground(headerColor);
-    	headerR.setForeground(Color.BLACK);
+    	headerR.setBounds(0, 1, dimHeader.width, dimHeader.height);
     	rightComp.add(headerR);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
@@ -193,6 +191,7 @@ public class TwoPanelsTable extends Container {
 				comp.setMaximumSize(dimComp);
 				comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
 				((JCheckBox) comp).setBorderPainted(true);
+				comp.setBounds(0, 31 + i * 25, dimComp.width, dimComp.height);
 				rightComp.add(comp);
 			}
     	} else if (compType == COMPONENT_JTEXTFIELD) {
@@ -202,6 +201,7 @@ public class TwoPanelsTable extends Container {
 				comp.setMinimumSize(dimComp);
 				comp.setMaximumSize(dimComp);
 				comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+				comp.setBounds(0, 31 + i * 25, dimComp.width, dimComp.height);
 				rightComp.add(comp);
 			}
     	}

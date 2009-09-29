@@ -131,7 +131,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
-		tabbedPane.add("Cross Section", getTabCSMat());
+		tabbedPane.add("Cross Section", getTabCS());
 		tabbedPane.add("Temperature Changes", getTabTempChanges());
 		tabbedPane.add("Releases", getTabReleases());
 		tabbedPane.add("Pre-Strains", getTabPreStrains());
@@ -170,18 +170,18 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 // ****************************************************************************
 
 	/** 
-	 * Return the tab Cross Section & Material. 
+	 * Return the tab Cross Section. 
 	 * @return panelCSMat
 	 */
-	private JPanel getTabCSMat() {
-		JPanel panelCSMat = new JPanel();
-		panelCSMat.setLayout(new BoxLayout(panelCSMat, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelCSMat, new Dimension(w, 190));
+	private JPanel getTabCS() {
+		JPanel panelCS = new JPanel();
+		panelCS.setLayout(new BoxLayout(panelCS, BoxLayout.X_AXIS));
+		this.setDimensionComponent(panelCS, new Dimension(w, 190));
 		ArrayList<String> idDegenerationsList = combinable.getDegenerationsKeys();
 		Dimension dimComboBox = new Dimension(250, 25);
 		
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionI.gif"));
-		panelCSMat.add(getImagePanel(img));
+		panelCS.add(getImagePanel(img));
 		
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
@@ -216,10 +216,10 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		panelC2.add(label2);
 		panelC2.add(comboCS);
 		
-		panelCSMat.add(panelC1);
-		panelCSMat.add(panelC2);
+		panelCS.add(panelC1);
+		panelCS.add(panelC2);
 
-		return panelCSMat;
+		return panelCS;
 	}
 
 // ****************************************************************************
@@ -423,7 +423,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {
-			//try {
+			try {
 				for (int i = 0; i < edgeList.size(); i++) {
 					String crossSectionName = (String) this.comboCS.getSelectedItem();
 					if (!crossSectionName.equals("") && !crossSectionName.equals("< No cross sections to select! >")) {
@@ -454,9 +454,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 				
 		//	} catch (NullPointerException exc) {
 			//	JOptionPane.showMessageDialog(this, "The cross section wasn't selected.", "Error Message", JOptionPane.ERROR_MESSAGE);
-		//	} catch (NumberFormatException exc2) {
-			//	JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
-		//	}
+			} catch (NumberFormatException exc2) {
+				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
+			}
 			
 		} else if (e.getSource() == btnCancel) {
 			this.dispose();
