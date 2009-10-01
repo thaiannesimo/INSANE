@@ -62,6 +62,22 @@ public class IMatrix implements Serializable, Cloneable {
 	 * Constructs a new IMatrix initialized to the values in the matrix array.
 	 * @param matrix a 2D array that specifies a matrix
 	 */
+	public IMatrix(double[][] matrix, double m) {
+		numRow = matrix.length;
+		numCol = matrix[0].length;
+		// Only square matrix
+		this.matrix = new double[numRow][numCol];
+		for (int i = 0; i < numRow; i++) {
+			for (int j = 0; j < numCol; j++) {
+				this.matrix[i][j] = matrix[i][j];
+			}
+		}
+	}
+	
+	/**
+	 * Constructs a new IMatrix initialized to the values in the matrix array.
+	 * @param matrix a 2D array that specifies a matrix
+	 */
 	public IMatrix(double[][] matrix) {
 		numRow = matrix.length;
 		numCol = matrix.length;

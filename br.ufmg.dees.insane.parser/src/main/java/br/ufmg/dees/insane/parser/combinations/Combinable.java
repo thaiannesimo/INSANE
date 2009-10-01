@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -354,5 +355,8 @@ public abstract class Combinable implements Serializable {
 		
 		return map;
 	}
-
+	
+	public IMatrix getRotationMatrix(IMatrix cN){
+			return this.getAnalysisModel().getRotationMatrix(null, cN);
+	}
 }
