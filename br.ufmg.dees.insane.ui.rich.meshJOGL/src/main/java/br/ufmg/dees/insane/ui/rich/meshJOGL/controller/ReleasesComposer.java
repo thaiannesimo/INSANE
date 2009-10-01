@@ -41,9 +41,13 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * This class composes the elements releases.
@@ -59,7 +63,8 @@ public class ReleasesComposer implements Composable {
 	private AttributesViewState attributesViewState;
 	private MeshJOGLViewState meshViewState;
 	private SpringsVisualizable springsVisualizable;
-
+	private Combinable combinable;
+	
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -77,9 +82,11 @@ public class ReleasesComposer implements Composable {
 		try {
 			this.meshViewState = ((MeshJOGLViewState) view.getViewStateJOGL());
 			this.springsVisualizable = meshViewState.getSpringsVisualizable();
+			this.combinable = ((MeshJOGLView) view).getParent().getCombinable();
 		} catch (ClassCastException e) {
 			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
 			this.springsVisualizable = attributesViewState.getSpringsVisualizable();
+			this.combinable = ((AttributesView) view).getParent().getCombinable();
 		}
 		this.edges = edges;
 	}
@@ -115,6 +122,10 @@ public class ReleasesComposer implements Composable {
 		Iterator<Edge> itr = this.edges.iterator();
 		while (itr.hasNext()) {
 			edge = itr.next();
+			double[][] m = {{edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ()},
+			{edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ()}};
+			IMatrix matrix = new IMatrix(m, 0);
+			
 			//if (!viewState.getedgeVisualizable().getInvisibleList().contains(edge)) {
 				boolean rdxi = false;
 				boolean rdyi = false;
@@ -159,6 +170,7 @@ public class ReleasesComposer implements Composable {
 				if (rdxi) {
 					ReleaseDraw draw = new ReleaseDraw.DX(edge, this.view, edge);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -166,6 +178,7 @@ public class ReleasesComposer implements Composable {
 				if (rdyi) {
 				///	ReleaseDraw draw = new ReleaseDraw.DY(edge, this.view, edge);
 				//	draw.setRepresents(edge);
+				//	draw.setM(combinable.getRotationMatrix(matrix));
 				//	releasesDraw.add(draw);
 				}
 
@@ -173,6 +186,7 @@ public class ReleasesComposer implements Composable {
 				if (rdzi) {
 					ReleaseDraw draw = new ReleaseDraw.DZ(edge, this.view, edge);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -180,6 +194,7 @@ public class ReleasesComposer implements Composable {
 				if (rrxi) {
 					ReleaseDraw draw = new ReleaseDraw.RXI(edge, this.view, edge);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -187,6 +202,7 @@ public class ReleasesComposer implements Composable {
 				if (rryi) {
 					ReleaseDraw draw = new ReleaseDraw.RYI(edge, this.view);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -194,6 +210,7 @@ public class ReleasesComposer implements Composable {
 				if (rrzi) {
 					ReleaseDraw draw = new ReleaseDraw.RZI(edge, this.view, edge);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 				
@@ -226,6 +243,7 @@ public class ReleasesComposer implements Composable {
 				if (rdxf) {
 					ReleaseDraw draw = new ReleaseDraw.DX(edge, this.view, edge);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -233,6 +251,7 @@ public class ReleasesComposer implements Composable {
 				if (rdyf) {
 					//ReleaseDraw draw = new ReleaseDraw.DY(edge, this.view, edge);
 				//	draw.setRepresents(edge);
+				//	draw.setM(combinable.getRotationMatrix(matrix));
 				//	releasesDraw.add(draw);
 				}
 
@@ -240,6 +259,7 @@ public class ReleasesComposer implements Composable {
 				if (rdzf) {
 					ReleaseDraw draw = new ReleaseDraw.DZ(edge, this.view, edge);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -247,6 +267,7 @@ public class ReleasesComposer implements Composable {
 				if (rrxf) {
 					ReleaseDraw draw = new ReleaseDraw.RXF(edge, this.view, edge);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -254,6 +275,7 @@ public class ReleasesComposer implements Composable {
 				if (rryf) {
 					ReleaseDraw draw = new ReleaseDraw.RYF(edge, this.view);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -261,6 +283,7 @@ public class ReleasesComposer implements Composable {
 				if (rrzf) {
 					ReleaseDraw draw = new ReleaseDraw.RZF(edge, this.view, edge);
 					draw.setRepresents(edge);
+					draw.setM(combinable.getRotationMatrix(matrix));
 					releasesDraw.add(draw);
 				}
 			//}
