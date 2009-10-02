@@ -212,13 +212,17 @@ public abstract class ReleaseDraw extends Draw {
 			IPoint3d aux = new IPoint3d(this.getE().getVStart().getCoords().getX(), this.getE().getVStart().getCoords().getY(), this.getE().getVStart().getCoords().getZ());
 			IPoint3d aux2 = this.toGlobalI(new IPoint3d(this.getE().getVStart().getCoords().getX() - 2 * delta / 3.0, this.getE().getVStart().getCoords().getY(), this.getE().getVStart().getCoords().getZ()));
 			gl.glTranslated(aux.getX(), aux.getY(), aux.getZ());
-			if ((vo.getX() >= this.getE().getVEnd().getCoords().getX())) {
-				gl.glTranslated(aux2.getX() - aux.getX(), aux2.getY() - aux.getY(), aux2.getZ() - aux.getZ());
-			} else {
-				gl.glTranslated(aux.getX() - aux2.getX(), aux.getY() - aux2.getY(), aux.getZ() - aux2.getZ());
+
+			if (this.getAngles()[2] != 0.0) {
+				if ((vo.getX() >= this.getE().getVEnd().getCoords().getX())) {
+					gl.glTranslated(aux2.getX() - aux.getX(), aux2.getY() - aux.getY(), aux2.getZ() - aux.getZ());
+				} else {
+					gl.glTranslated(aux.getX() - aux2.getX(), aux.getY() - aux2.getY(), aux.getZ() - aux2.getZ());
+				}
 			}
-			
+		
 			gl.glRotated(270.0, 0.0, 1.0, 0.0);
+			
 			gl.glRotated(this.getAngles()[2] * 180 / Math.PI, 1.0, 0.0, 0.0);
 
 			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 3.0, 12, 3);
@@ -255,7 +259,7 @@ public abstract class ReleaseDraw extends Draw {
 			// computing the points of this draw
 
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
-			
+			ArrayList<IPoint3d> plist2 = new ArrayList<IPoint3d>();
 			double d;
 			if (vo.getX() < this.getE().getVStart().getCoords().getX()) {
 				d = delta / 3.0;
@@ -269,10 +273,10 @@ public abstract class ReleaseDraw extends Draw {
 				IPoint3d p;
 				p = new IPoint3d(vo.getX() , y, z);
 				plist.add(this.toGlobalF(p));
-
+				plist2.add(this.toGlobalI(new IPoint3d(vo.getX() + 2 * d, y, z)));
 			}
 						
-			Color color = new Color(1.0f, 0.0f, 0.0f);
+			Color color = new Color(0.0f, 0.0f, 1.0f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -299,7 +303,7 @@ public abstract class ReleaseDraw extends Draw {
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
 			for (int i = 0; i < plist.size(); i++) {
-				gl.glVertex3d(plist.get(i).getX() + d * 2, plist.get(i).getY(), plist.get(i).getZ());
+				gl.glVertex3d(plist2.get(i).getX(), plist2.get(i).getY(), plist2.get(i).getZ());
 			}
 
 			gl.glEnd();
@@ -307,24 +311,21 @@ public abstract class ReleaseDraw extends Draw {
 			
 			//Cylinder
 			gl.glPushMatrix();
-				
 			IPoint3d aux = new IPoint3d(this.getE().getVEnd().getCoords().getX(), this.getE().getVEnd().getCoords().getY(), this.getE().getVEnd().getCoords().getZ());
-			IPoint3d aux2 = this.toGlobalI(new IPoint3d(this.getE().getVEnd().getCoords().getX() - 2 * delta / 3.0, this.getE().getVEnd().getCoords().getY(), this.getE().getVEnd().getCoords().getZ()));
 			gl.glTranslated(aux.getX(), aux.getY(), aux.getZ());
-			if ((vo.getX() < this.getE().getVEnd().getCoords().getX())) {
-				gl.glTranslated(aux2.getX() - aux.getX(), aux2.getY() - aux.getY(), aux2.getZ() - aux.getZ());
-			} else {
-				gl.glTranslated(aux.getX() - aux2.getX(), aux.getY() - aux2.getY(), aux.getZ() - aux2.getZ());
-			}
 			
-			if (d < 0) {
-				gl.glRotated(270.0, 0.0, 1.0, 0.0);
+			if (this.getAngles()[2] == 0.0) {
+				if (d > 0.0) {
+					gl.glRotated(90.0, 0.0, 1.0, 0.0);
+				} else {
+					gl.glRotated(270.0, 0.0, 1.0, 0.0);
+				}
+				
 			} else {
-				gl.glRotated(90.0, 0.0, 1.0, 0.0);
-			}		
+				gl.glRotated(270.0, 0.0, 1.0, 0.0);
+			}
 		
 			gl.glRotated(this.getAngles()[2] * 180 / Math.PI, 1.0, 0.0, 0.0);
-							
 			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 3.0, 12, 3);
 			gl.glPopMatrix();
 			

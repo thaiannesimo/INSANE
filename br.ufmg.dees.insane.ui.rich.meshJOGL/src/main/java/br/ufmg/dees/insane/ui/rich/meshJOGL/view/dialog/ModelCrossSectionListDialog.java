@@ -180,14 +180,17 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.setDimensionComponent(panel, dimPanelCombo);
 
 		// ComboBox
-		ArrayList<String> idDegenerationList = combinable.getDegenerationsKeys();
+		ArrayList<String> idDegenerationList = combinable.getValidDegenerationTypes();
 		
 		cmbDegMedia = new JComboBox();
 		for (int i = 0; i < idDegenerationList.size(); i++) {
 			cmbDegMedia.addItem(idDegenerationList.get(i));
 		}
 		cmbDegMedia.setPreferredSize(dimComboBox);
-		cmbDegMedia.setSelectedIndex(0);
+		if (idDegenerationList.size() != 0) {
+			cmbDegMedia.setSelectedIndex(0);
+		}
+		
 		
 		panel.add(cmbDegMedia);
 
@@ -241,8 +244,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 
 		return materialPanel;
 	}
-
-
 
 	/**
 	 * @return propertiesPanel
@@ -456,7 +457,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 				dispose();
 							
 			} else {
-				combinable.addDegeneration(newName, currentCSSMedia, combinable.getDegenerationValues(currentCSSMedia));
+				combinable.addDegeneration(newName, currentCSSMedia, combinable.getValidDegenerationMap(currentCSSMedia));
 			}
 					
 			listPanel.setListData(this.updatesDegenerationNames());

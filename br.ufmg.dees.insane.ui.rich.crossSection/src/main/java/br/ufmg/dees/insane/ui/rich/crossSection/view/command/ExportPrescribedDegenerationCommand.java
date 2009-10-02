@@ -58,7 +58,7 @@ public class ExportPrescribedDegenerationCommand implements Command {
 	@SuppressWarnings("unchecked")
 	public void execute() {
 		
-		HashMap<String, Object> map = (HashMap<String, Object>) intFrame.getCombinable().getDegenerationValues("PrescribedDegeneration");
+		HashMap<String, Object> map = (HashMap<String, Object>) intFrame.getCombinable().getValidDegenerationMap("PrescribedDegeneration");
 					
 		HashMap<String, Double> degValues = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().calculateProperties();
 		

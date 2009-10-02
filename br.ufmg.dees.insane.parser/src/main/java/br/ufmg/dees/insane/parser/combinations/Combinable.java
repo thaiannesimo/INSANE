@@ -309,7 +309,7 @@ public abstract class Combinable implements Serializable {
 	 */
 	public ArrayList<String> getDegenerationsKeys() {
 		ArrayList<String> list = new ArrayList<String>();
-		list.addAll(materialsMap.keySet());
+		list.addAll(degenerationsMap.keySet());
 		
 		return list;
 	}
@@ -349,11 +349,14 @@ public abstract class Combinable implements Serializable {
 	 */
 	public HashMap<String, Object> getDegenerationValues(String key) {
 		HashMap<String, Object> map = new HashMap<String, Object>();
-		
-		map.putAll(degenerationsMap.get(key).getDegenerationValues());
-		map.put("MATERIAL", this.getMaterialKey(degenerationsMap.get(key).getMaterial()));
-		
+		if (degenerationsMap.keySet().contains(key)) {
+			map.putAll(degenerationsMap.get(key).getDegenerationValues());
+			map.put("MATERIAL", this.getMaterialKey(degenerationsMap.get(key).getMaterial()));
 		return map;
+		} else {
+		return null;
+		}
+		
 	}
 	
 	public IMatrix getRotationMatrix(IMatrix cN){
