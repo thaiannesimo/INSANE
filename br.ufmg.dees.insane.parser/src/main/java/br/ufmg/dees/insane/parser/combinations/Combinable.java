@@ -359,4 +359,9 @@ public abstract class Combinable implements Serializable {
 	public IMatrix getRotationMatrix(IMatrix cN){
 			return this.getAnalysisModel().getRotationMatrix(null, cN);
 	}
+	
+	public double[] getRotationAngles(IMatrix cN){
+		return this.getAnalysisModel().getSpaceAngles(null, cN);
+}
+	
 }

@@ -195,6 +195,7 @@ public class ReleasesComposer implements Composable {
 					ReleaseDraw draw = new ReleaseDraw.RXI(edge, this.view, edge);
 					draw.setRepresents(edge);
 					draw.setM(combinable.getRotationMatrix(matrix));
+					draw.setAngles(combinable.getRotationAngles(matrix));
 					releasesDraw.add(draw);
 				}
 
@@ -268,6 +269,7 @@ public class ReleasesComposer implements Composable {
 					ReleaseDraw draw = new ReleaseDraw.RXF(edge, this.view, edge);
 					draw.setRepresents(edge);
 					draw.setM(combinable.getRotationMatrix(matrix));
+					draw.setAngles(combinable.getRotationAngles(matrix));
 					releasesDraw.add(draw);
 				}
 
