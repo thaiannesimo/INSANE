@@ -283,9 +283,10 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
+				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -299,9 +300,11 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
+				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
+				
 				intFrame.setTitle(dataStructure.getId());
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);

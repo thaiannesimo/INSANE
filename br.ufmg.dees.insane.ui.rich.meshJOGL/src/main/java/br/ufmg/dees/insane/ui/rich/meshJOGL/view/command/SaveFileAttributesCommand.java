@@ -43,11 +43,10 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Samuel Penna, Roque Pitangueira, Carlos Belem
+ * @author Samuel Penna, Roque Pitangueira, Carlos Belem, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Command
  */
 public class SaveFileAttributesCommand implements Command {
@@ -131,7 +130,7 @@ public class SaveFileAttributesCommand implements Command {
 				
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure();
 				AttributesViewState viewState = (AttributesViewState) ((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL();
-				Combinable combinable = ((InternalInterfaceMeshJOGL) this.parent).getCombinable();
+				Combinable combinable = ((InternalInterfaceAttributes) this.parent).getCombinable();
 				
 				AttributesJOGLFile file = new AttributesJOGLFile(dataStructure, viewState, combinable);
 								

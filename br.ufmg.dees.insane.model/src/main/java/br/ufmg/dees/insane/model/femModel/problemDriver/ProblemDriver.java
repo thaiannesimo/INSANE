@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -39,8 +40,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
  * @since May 2005
  */
-public abstract class ProblemDriver {
+public abstract class ProblemDriver implements Serializable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
 	/** The label of this ProblemDriver. */
 	private String label;
 	

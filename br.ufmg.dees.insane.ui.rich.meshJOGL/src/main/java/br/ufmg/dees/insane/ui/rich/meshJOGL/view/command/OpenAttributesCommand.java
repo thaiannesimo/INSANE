@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 
@@ -104,12 +106,13 @@ public class OpenAttributesCommand implements Command {
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
+				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				//((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -119,9 +122,10 @@ public class OpenAttributesCommand implements Command {
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
+				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(dataStructure.getId());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
