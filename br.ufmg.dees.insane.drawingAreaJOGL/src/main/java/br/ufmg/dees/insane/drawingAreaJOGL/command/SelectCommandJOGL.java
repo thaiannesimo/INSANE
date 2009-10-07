@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import java.awt.Cursor;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -50,7 +52,7 @@ public class SelectCommandJOGL implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-	
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		IPoint3d p = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
 		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
 		

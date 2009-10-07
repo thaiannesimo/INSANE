@@ -38,15 +38,13 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
  * "execute" opens a stored model calling a file chooser to get the file.
- * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Carlos Belem
+ * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Carlos Belem, Debora Cordeiro
  * @since 5 August 2009
  */
 public class OpenAttributesCommand implements Command {

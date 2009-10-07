@@ -2578,14 +2578,19 @@ public abstract class ReleaseDraw extends Draw {
 			IPoint3d aux2 = this.toGlobalI(new IPoint3d(this.getE().getVStart().getCoords().getX() - 2 * delta / 3.0, this.getE().getVStart().getCoords().getY(), this.getE().getVStart().getCoords().getZ()), true);
 			gl.glTranslated(aux.getX(), aux.getY(), aux.getZ());
 
+	
 			if ((vo.getX() >= this.getE().getVEnd().getCoords().getX())) {
 				gl.glTranslated(aux2.getX() - aux.getX(), aux2.getY() - aux.getY(), aux2.getZ() - aux.getZ());
 			} else {
 				gl.glTranslated(aux.getX() - aux2.getX(), aux.getY() - aux2.getY(), aux.getZ() - aux2.getZ());
 			}
-					
-			gl.glRotated(270.0, 0.0, 1.0, 0.0);
-			
+
+			if ((this.getAngles()[2] == 0.0) && ((vo.getX() > this.getE().getVEnd().getCoords().getX()))) {
+				gl.glRotated(90.0, 0.0, 1.0, 0.0);
+			} else {
+				gl.glRotated(270.0, 0.0, 1.0, 0.0);
+			}
+
 			gl.glRotated(this.getAngles()[2] * 180 / Math.PI, 1.0, 0.0, 0.0);
 
 			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 3.0, 12, 3);
