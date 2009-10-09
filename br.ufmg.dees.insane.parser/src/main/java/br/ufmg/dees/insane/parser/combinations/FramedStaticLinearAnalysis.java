@@ -213,6 +213,27 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		}
 	
 	}
+	
+	/**
+	 * This method returns an objetc with the existing degeneration values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public HashMap<String, Object> getDegenerationValues(String key) {
+		HashMap<String, Object> map = new HashMap<String, Object>();
+		
+		if (this.getDegenerationsMap().keySet().contains(key)) {
+			if (this.getDegenerationsMap().get(key) instanceof PrescribedDegeneration) {
+				map.putAll(this.getDegenerationsMap().get(key).getDegenerationValues());
+				map.put("MATERIAL", this.getMaterialKey(this.getDegenerationsMap().get(key).getMaterial()));
+			} else {
+				map.put("# MATERIAL POINTS", this.getDegenerationsMap().get(key).getMaterialPoints().size());
+			}
+		}
+		
+		return map;
+		
+	}
 
 	/**
 	 * Sets a material at a prescribed degeneration. 

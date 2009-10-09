@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * @author Debora Cordeiro
+ * @author Debora Cordeiro, Carlos Belem
  * @since September 2009
  */
 public abstract class ReleaseDraw extends Draw {
@@ -131,9 +131,9 @@ public abstract class ReleaseDraw extends Draw {
 			color1.getRGBColorComponents(colors1);
 			
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
@@ -533,10 +533,9 @@ public abstract class ReleaseDraw extends Draw {
 			color1.getRGBColorComponents(colors1);
 			
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
 
@@ -934,9 +933,9 @@ public abstract class ReleaseDraw extends Draw {
 			color1.getRGBColorComponents(colors1);
 			
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
@@ -1344,10 +1343,9 @@ public abstract class ReleaseDraw extends Draw {
 
 			gl.glLineWidth(1.0f);
 			
-			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(0.5f, 0.5f);
-			
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 			// BOTTOM PLANE
 			// base 1
 			gl.glBegin(GL.GL_POLYGON);
@@ -1737,9 +1735,9 @@ public abstract class ReleaseDraw extends Draw {
 			color1.getRGBColorComponents(colors1);
 			
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
@@ -2154,9 +2152,9 @@ public abstract class ReleaseDraw extends Draw {
 			color1.getRGBColorComponents(colors1);
 			
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
@@ -2543,9 +2541,9 @@ public abstract class ReleaseDraw extends Draw {
 			color.getRGBColorComponents(colors);
 
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
@@ -2649,9 +2647,9 @@ public abstract class ReleaseDraw extends Draw {
 			color.getRGBColorComponents(colors);
 
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
@@ -2749,9 +2747,9 @@ public abstract class ReleaseDraw extends Draw {
 			color.getRGBColorComponents(colors);
 
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
@@ -2842,10 +2840,9 @@ public abstract class ReleaseDraw extends Draw {
 			color.getRGBColorComponents(colors);
 
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
 						
@@ -2936,9 +2933,9 @@ public abstract class ReleaseDraw extends Draw {
 			color.getRGBColorComponents(colors);
 			
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);
@@ -3023,9 +3020,9 @@ public abstract class ReleaseDraw extends Draw {
 			color.getRGBColorComponents(colors);
 			
 			GLU glu = new GLU();
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+//			gl.glEnable(GL.GL_LIGHT0);
+//			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			GLUquadric quadric = glu.gluNewQuadric();
 			glu.gluQuadricTexture(quadric, true);

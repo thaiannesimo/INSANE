@@ -514,7 +514,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		this.setInitialInterface();
 		
 		((IViewJOGL) this.view).getControllerJOGL().init();
-		((GeoJOGLView) this.view).getViewStateJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 3);
+		((GeoJOGLView) this.view).getViewStateJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 9);
 		
 		double[] initialLimits = new double[6];
 		

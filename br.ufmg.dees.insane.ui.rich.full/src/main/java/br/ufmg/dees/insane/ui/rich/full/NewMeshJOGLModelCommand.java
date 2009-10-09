@@ -66,6 +66,7 @@ public class NewMeshJOGLModelCommand implements Command {
 			this.makeMeshModel();
 		} else if (intFrame instanceof InternalInterfaceMeshJOGL) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+			
 		}
 	}
 	

@@ -531,7 +531,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
-				controller.fit();
+				//controller.fit();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}

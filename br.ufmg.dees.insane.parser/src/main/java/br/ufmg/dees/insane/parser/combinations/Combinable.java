@@ -343,21 +343,12 @@ public abstract class Combinable implements Serializable {
 	}
 	
 	/**
-	 * This method returns a objetc with the existing degeneration values.
-	 * @param key the material's name  
-	 * @return the map with the materials values
+	 * This method returns an objetc with the existing degeneration values.
+	 * @param key the degeneration name  
+	 * @return the map with the degeneration values
 	 */
-	public HashMap<String, Object> getDegenerationValues(String key) {
-		HashMap<String, Object> map = new HashMap<String, Object>();
-		if (degenerationsMap.keySet().contains(key)) {
-			map.putAll(degenerationsMap.get(key).getDegenerationValues());
-			map.put("MATERIAL", this.getMaterialKey(degenerationsMap.get(key).getMaterial()));
-		return map;
-		} else {
-		return null;
-		}
+	public abstract HashMap<String, Object> getDegenerationValues(String key);
 		
-	}
 	
 	public IMatrix getRotationMatrix(IMatrix cN){
 			return this.getAnalysisModel().getRotationMatrix(null, cN);
