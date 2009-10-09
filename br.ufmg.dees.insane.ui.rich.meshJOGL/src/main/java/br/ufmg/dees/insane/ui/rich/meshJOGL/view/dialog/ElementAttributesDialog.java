@@ -260,7 +260,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		for (int i = 0; i < leftList.size(); i++) {
 			try {
-				if ((Boolean) dataStructure.getVertex(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-I")) {
+				if ((Boolean) dataStructure.getEdge(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-I")) {
 					tableReleasesI.setComponentValue(i, true);
 				} else {
 					tableReleasesI.setComponentValue(i, false);
@@ -277,7 +277,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		for (int i = 0; i < leftList.size(); i++) {
 			try {
-				if ((Boolean) dataStructure.getVertex(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-F")) {
+				if ((Boolean) dataStructure.getEdge(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-F")) {
 					tableReleasesF.setComponentValue(i, true);
 				} else {
 					tableReleasesF.setComponentValue(i, false);
@@ -310,7 +310,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		tablePreStrainsI.enable();
 		
 		for (int i = 0; i < leftList.size(); i++) {
-			if (!(dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I") + "").equals("null")) {
+			if (!(dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I") + "").equals("null")) {
 				tablePreStrainsI.setComponentValue(i, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I")));
 			} else {
 				tablePreStrainsI.setComponentValue(i, "0.0");
@@ -323,7 +323,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		tablePreStrainsF.enable();
 		
 		for (int i = 0; i < leftList.size(); i++) {
-			if (!(dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F") + "").equals("null")) {
+			if (!(dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F") + "").equals("null")) {
 				tablePreStrainsF.setComponentValue(i, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F")));
 			} else {
 				tablePreStrainsF.setComponentValue(i, "0.0");
@@ -439,11 +439,11 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 						Boolean valueRF = (Boolean) tableReleasesF.getComponentValue(j);
 						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-F", valueRF);
 						
-						Double valuePI = (Double) tablePreStrainsI.getComponentValue(j);
-						this.edgeList.get(i).setValue("PRESTRAIN-" + leftList.get(j) + "-I", valuePI);
-						
-						Double valuePF = (Double) tablePreStrainsF.getComponentValue(j);
-						this.edgeList.get(i).setValue("PRESTRAIN-" + leftList.get(j) + "-F", valuePF);
+//						Double valuePI = (Double) tablePreStrainsI.getComponentValue(j);
+//						this.edgeList.get(i).setValue("PRESTRAIN-" + leftList.get(j) + "-I", valuePI);
+//						
+//						Double valuePF = (Double) tablePreStrainsF.getComponentValue(j);
+//						this.edgeList.get(i).setValue("PRESTRAIN-" + leftList.get(j) + "-F", valuePF);
 					}
 					
 				}
