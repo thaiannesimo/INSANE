@@ -102,12 +102,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	
 	public IVector getXP() {
 		dxp = sel.solverX(this.cuu, p);
+		//dxp = sel.solverPCCG(this.cuu, p);
 		return dxp;
 	}
 	
 	/** {@inheritDoc} */
 	public IVector getXQ() throws Exception {
 		dxq = sel.solverX(this.cuu, q);
+		//dxq = sel.solverPCCG(this.cuu, q);
 		return dxq;
 	}
 

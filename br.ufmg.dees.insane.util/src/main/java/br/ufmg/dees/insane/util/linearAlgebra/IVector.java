@@ -29,9 +29,10 @@ import java.io.Serializable;
 import java.text.DecimalFormat;
 
 /**
- * A double precision, general, dynamically-resizable, one-dimensional vector class.
- * Index numbering begins with zero
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix, Alexandre Lopes
+ * A double precision, general, dynamically-resizable, one-dimensional vector
+ * class. Index numbering begins with zero
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix,
+ *         Alexandre Lopes
  * @since May 2004, last modified November 2008
  */
 public class IVector implements Serializable, Cloneable {
@@ -53,7 +54,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Constructs a new IVector of the specified length and initializes it by copying the specified number of elements from the specified array.
+	 * Constructs a new IVector of the specified length and initializes it by
+	 * copying the specified number of elements from the specified array.
 	 * @param vector The array from which the values will be copied.
 	 * @param length The number of values copied from the array.
 	 */
@@ -78,7 +80,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Constructs a new IVector of the specified length with all vector elements initialized to 0.
+	 * Constructs a new IVector of the specified length with all vector elements
+	 * initialized to 0.
 	 * @param length the number of elements in this IVector.
 	 */
 	public IVector(int length) {
@@ -102,7 +105,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this vector to the vector sum of vectors vector1 and vector2.
+	 * Sets the value of this vector to the vector sum of vectors vector1 and
+	 * vector2.
 	 * @param vector1 the first vector
 	 * @param vector2 the second vector
 	 */
@@ -194,11 +198,15 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * LU Decomposition Back Solve; this method takes the LU matrix and the permutation vector produced by the IMatrix method LUD and solves the
-	 * equation (LU)*x = b by placing the solution vector x into this vector. This vector should be the same length or longer than b.
-	 * @param lu The matrix into which the lower and upper decompostions have been placed
+	 * LU Decomposition Back Solve; this method takes the LU matrix and the
+	 * permutation vector produced by the IMatrix method LUD and solves the
+	 * equation (LU)*x = b by placing the solution vector x into this vector.
+	 * This vector should be the same length or longer than b.
+	 * @param lu The matrix into which the lower and upper decompostions have
+	 *        been placed
 	 * @param b The b vector in the equation (LU)*x = b
-	 * @param permutation The row permuations that were necessary to produce the LU matrix parameter
+	 * @param permutation The row permuations that were necessary to produce the
+	 *        LU matrix parameter
 	 */
 	public final void ludBackSolve(IMatrix lu, IVector b, IVector permutation) {
 
@@ -237,11 +245,12 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Cholesky Decomposition Back Solve;
-	 * This method takes the L matrix produced by the IMatrix method CholeskyD
-	 * and solves the equation (L*L.transpose())*x = b by placing the solution vector x into this vector.
-	 * This vector should be the same length or longer than b.
-	 * @param l The matrix into which the lower and upper decompostions have been placed
+	 * Cholesky Decomposition Back Solve; This method takes the L matrix
+	 * produced by the IMatrix method CholeskyD and solves the equation
+	 * (L*L.transpose())*x = b by placing the solution vector x into this
+	 * vector. This vector should be the same length or longer than b.
+	 * @param l The matrix into which the lower and upper decompostions have
+	 *        been placed
 	 * @param b The b vector in the equation (LU)*x = b
 	 */
 	public final void choleskyDBackSolve(IMatrix l, IVector b) {
@@ -280,7 +289,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Multiplies matrix m1 times Vector v1 and places the result into this vector (this = m1*v1).
+	 * Multiplies matrix m1 times Vector v1 and places the result into this
+	 * vector (this = m1*v1).
 	 * @param m1 The matrix in the multiplication
 	 * @param v1 The vector that is multiplied
 	 */
@@ -304,7 +314,9 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with respect to the multiplication) times matrix m1 and places the result into this vector (this = transpose(v1)*m1).
+	 * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with
+	 * respect to the multiplication) times matrix m1 and places the result into
+	 * this vector (this = transpose(v1)*m1).
 	 * @param m1 The matrix in the multiplication
 	 * @param v1 The vector that is temporarily transposed
 	 */
@@ -336,7 +348,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns the square root of the sum of the squares of this vector (its length in n-dimensional space).
+	 * Returns the square root of the sum of the squares of this vector (its
+	 * length in n-dimensional space).
 	 * @return length of this vector
 	 */
 	public final double norm() {
@@ -389,7 +402,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns the sum of the squares of this vector (its length squared in n-dimensional space).
+	 * Returns the sum of the squares of this vector (its length squared in
+	 * n-dimensional space).
 	 * @return length squared of this vector
 	 */
 	public final double normSquared() {
@@ -412,7 +426,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this vector to the scalar multiplication of the scale factor with the vector v1.
+	 * Sets the value of this vector to the scalar multiplication of the scale
+	 * factor with the vector v1.
 	 * @param s the scalar value
 	 * @param v1 the source vector
 	 */
@@ -428,12 +443,14 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns the vector as the scalar multiplication of the scale factor with this vector.
+	 * Returns the vector as the scalar multiplication of the scale factor with
+	 * this vector.
 	 * @param s the scalar value
-	 * @return The vector as the scalar multiplication of the scale factor with this vector.
+	 * @return The vector as the scalar multiplication of the scale factor with
+	 *         this vector.
 	 */
 	public final IVector scaleVector(double s) {
-		IVector aux = new IVector(this.size);	
+		IVector aux = new IVector(this.size);
 
 		for (int i = 0; i < this.size; i++) {
 			aux.setElement(i, this.vector[i] * s);
@@ -442,9 +459,10 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method multiplies the current vector by another vector, term by term.
-	 * @param v vector to be multiplied	
-	 * @return the result 
+	 * This method multiplies the current vector by another vector, term by
+	 * term.
+	 * @param v vector to be multiplied
+	 * @return the result
 	 */
 	public IVector vecDotVec(IVector v) {
 		IVector temp = new IVector(this.getSize());
@@ -453,7 +471,6 @@ public class IVector implements Serializable, Cloneable {
 		}
 		return temp;
 	}
-
 
 	/**
 	 * This method multiplies the current vector by another vector, term by
@@ -470,7 +487,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this vector to the scalar multiplication by s of vector v1 plus vector v2 (this = s*v1 + v2).
+	 * Sets the value of this vector to the scalar multiplication by s of vector
+	 * v1 plus vector v2 (this = s*v1 + v2).
 	 * @param s the scalar value
 	 * @param v1 the vector to be multiplied
 	 * @param v2 the vector to be added
@@ -526,7 +544,8 @@ public class IVector implements Serializable, Cloneable {
 	/**
 	 * Changes the size of this vector dynamically.<br>
 	 * If the size is increased no data values will be lost.<br>
-	 * If the size is decreased, only those data values whose vector positions were eliminated will be lost.<br>
+	 * If the size is decreased, only those data values whose vector positions
+	 * were eliminated will be lost.<br>
 	 * @param length number of desired elements in this vector
 	 */
 	public final void setSize(int length) {
@@ -546,7 +565,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this vector to the vector difference of itself and vector (this = this - vector).
+	 * Sets the value of this vector to the vector difference of itself and
+	 * vector (this = this - vector).
 	 * @param vector the other vector
 	 */
 	public final void sub(IVector vector) {
@@ -561,7 +581,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Sets the value of this vector to the vector difference of vectors vector1 and vector2 (this = vector1 - vector2).
+	 * Sets the value of this vector to the vector difference of vectors vector1
+	 * and vector2 (this = vector1 - vector2).
 	 * @param vector1 the first vector
 	 * @param vector2 the second vector
 	 */
@@ -611,7 +632,8 @@ public class IVector implements Serializable, Cloneable {
 
 	/**
 	 * Places the vector values into a array of doubles.
-	 * @return The array of doubles containing the vector values (but not modified)
+	 * @return The array of doubles containing the vector values (but not
+	 *         modified)
 	 */
 	public final double[] toDoubleArray() {
 		double[] d = new double[this.size];
@@ -623,8 +645,7 @@ public class IVector implements Serializable, Cloneable {
 
 	/**
 	 * Attaches the provided vector (follower) at lower side of this vector.
-	 * @param follower The provided vector to append at bottom
-	 * of this vector.
+	 * @param follower The provided vector to append at bottom of this vector.
 	 */
 	public void followedByBottom(IVector follower) {
 		IVector answer = null;
@@ -675,9 +696,10 @@ public class IVector implements Serializable, Cloneable {
 
 		return aux;
 	}
-	
+
 	/**
-	 * This method verifies if the terms of the vector are smaller than the given precision.
+	 * This method verifies if the terms of the vector are smaller than the
+	 * given precision.
 	 * @param precision The precision needed
 	 * @return Boolean
 	 */
@@ -721,9 +743,11 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns the polynomial which adjusts to the equally spaced -1 to 1 distribution.<br>
+	 * Returns the polynomial which adjusts to the equally spaced -1 to 1
+	 * distribution.<br>
 	 * This is the vector with the coordinates to be adjusted.
-	 * @return the polynomial which adjusts to the equally spaced -1 to 1 distribution
+	 * @return the polynomial which adjusts to the equally spaced -1 to 1
+	 *         distribution
 	 */
 	public IVector polynomialCoeficients() {
 		int a = this.getSize();

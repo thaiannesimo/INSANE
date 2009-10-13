@@ -30,7 +30,8 @@ import java.io.Serializable;
 /**
  * A class representing a linear equation system.
  * 
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina,  Felipe Felix, Alexandre Lopes
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix,
+ *         Alexandre Lopes
  * @since September 2003, last modified September 2007
  */
 public class LinearEquationSystems implements Serializable {
@@ -58,8 +59,7 @@ public class LinearEquationSystems implements Serializable {
 	/**
 	 * Sets the A IMatrix of this Solution.
 	 * 
-	 * @param aux
-	 *            The A IMatrix of this Solution.
+	 * @param aux The A IMatrix of this Solution.
 	 */
 	public void setAMatrix(IMatrix aux) {
 		a = aux;
@@ -77,8 +77,7 @@ public class LinearEquationSystems implements Serializable {
 	/**
 	 * Sets the B IVector of this Solution.
 	 * 
-	 * @param aux
-	 *            The B IVector of this Solution.
+	 * @param aux The B IVector of this Solution.
 	 */
 	public void setBVector(IVector aux) {
 		b = aux;
@@ -88,8 +87,7 @@ public class LinearEquationSystems implements Serializable {
 	 * Adds the given IVector to the B IVector of this Solution.<br>
 	 * B = B + a
 	 * 
-	 * @param a
-	 *            The IVector to be added to the B IVector of this Solution.
+	 * @param a The IVector to be added to the B IVector of this Solution.
 	 */
 	public void addToBVector(IVector a) {
 		b.add(a);
@@ -99,9 +97,8 @@ public class LinearEquationSystems implements Serializable {
 	 * Subtracts the given IVector from the B IVector of this Solution.<br>
 	 * B = B - a
 	 * 
-	 * @param a
-	 *            The IVector to be subtracted from the B IVector of this
-	 *            Solution.
+	 * @param a The IVector to be subtracted from the B IVector of this
+	 *        Solution.
 	 */
 	public void subFromBVector(IVector a) {
 		b.sub(a);
@@ -119,8 +116,7 @@ public class LinearEquationSystems implements Serializable {
 	/**
 	 * Sets the X IVector of this Solution.
 	 * 
-	 * @param aux
-	 *            The X IVector of this Solution.
+	 * @param aux The X IVector of this Solution.
 	 */
 	public void setXVector(IVector aux) {
 		x = aux;
@@ -153,10 +149,8 @@ public class LinearEquationSystems implements Serializable {
 	 * Solves the system for the variable X.<br>
 	 * Solves the linear equations system <i>M*X=V</i>
 	 * 
-	 * @param m
-	 *            matrix
-	 * @param v
-	 *            vector
+	 * @param m matrix
+	 * @param v vector
 	 * @return unknown vector
 	 */
 	public IVector solverX(IMatrix m, IVector v) {
@@ -172,10 +166,8 @@ public class LinearEquationSystems implements Serializable {
 	 * * This method solves a linear system by the Pre-Conditioned Conjugate
 	 * Gradients. Ax = b The A matrix must be symmetric
 	 * 
-	 * @param a
-	 *            Matrix a
-	 * @param b
-	 *            Matrix b
+	 * @param a Matrix a
+	 * @param b Matrix b
 	 * @return Vector x, the result
 	 */
 	public IVector solverPCCG(IMatrix a, IVector b) {
@@ -229,7 +221,7 @@ public class LinearEquationSystems implements Serializable {
 			p1 = (IVector) p.clone();
 			z2 = (IVector) z1.clone();
 		}
-		System.out.println("Iterações no Gradientes: " + k);
+		//System.out.println("Iterações no Gradientes: " + k);
 
 		this.x = (IVector) x.clone();
 		return this.x;
@@ -238,14 +230,12 @@ public class LinearEquationSystems implements Serializable {
 	/**
 	 * This method solves a linear system by the Babuska procedure KU = F.
 	 * 
-	 * @param k
-	 *            Matrix K
-	 * @param f
-	 *            Vector F
+	 * @param k Matrix K
+	 * @param f Vector F
 	 * @return Vector U, the result
 	 */
 	public IVector solverBabuska(IMatrix k, IVector f) {
-		System.out.println("-----------Começou BABUSKA-----------");
+		//System.out.println("-----------Começou BABUSKA-----------");
 		IMatrix t = IMatrix.identity(k.getNumRow());
 
 		IMatrix ktemp1 = new IMatrix(k);
@@ -310,22 +300,19 @@ public class LinearEquationSystems implements Serializable {
 			// System.out.println("Divis�o do WHILE DEPOIS: "+(K1.mul(ei).dot(ei)/K1.mul(ui).dot(ui)));
 
 		}
-		System.out.println("Iterations: " + (i - 1));
+		//System.out.println("Iterations: " + (i - 1));
 		x = (IVector) t.mul(ui).clone();
-		System.out.println("-----------Terminou BABUSKA-----------");
+	//	System.out.println("-----------Terminou BABUSKA-----------");
 		return x;
 	}
 
 	/**
-	 * @param a
-	 *            The degree second term coefficient of the degree third
-	 *            equation to be resolved.
-	 * @param b
-	 *            The degree first term coefficient of the degree third equation
-	 *            to be resolved.
-	 * @param c
-	 *            The degree zero term coefficient of the degree third equation
-	 *            to be resolved.
+	 * @param a The degree second term coefficient of the degree third equation
+	 *        to be resolved.
+	 * @param b The degree first term coefficient of the degree third equation
+	 *        to be resolved.
+	 * @param c The degree zero term coefficient of the degree third equation to
+	 *        be resolved.
 	 * @return The roots of the degree third equation.
 	 */
 	public IVector cardanMethod(double a, double b, double c) {
@@ -334,10 +321,8 @@ public class LinearEquationSystems implements Serializable {
 		double q = (9.0 * a * b - 2.0 * Math.pow(a, 3) - 27.0 * c) / 54.0;
 		double theta = Math.acos(q / Math.pow(p, 3.0 / 2.0));
 		double y1 = 2.0 * Math.sqrt(p) * Math.cos(theta / 3.0);
-		double y2 = 2.0 * Math.sqrt(p)
-				* Math.cos((theta + 4.0 * Math.PI) / 3.0);
-		double y3 = 2.0 * Math.sqrt(p)
-				* Math.cos((theta + 2.0 * Math.PI) / 3.0);
+		double y2 = 2.0 * Math.sqrt(p) * Math.cos((theta + 4.0 * Math.PI) / 3.0);
+		double y3 = 2.0 * Math.sqrt(p) * Math.cos((theta + 2.0 * Math.PI) / 3.0);
 		roots.setElement(0, y1 - a / 3.0);
 		roots.setElement(1, y2 - a / 3.0);
 		roots.setElement(2, y3 - a / 3.0);

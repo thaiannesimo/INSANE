@@ -60,9 +60,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
-/** 
+/**
  * A class representing a Linear Solver.
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca,  Felipe Felix, Alexandre Lopes
+ * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
+ *         Alexandre Lopes
  * @since July 2005, last modified October 2007
  */
 public class SteadyState extends Solution implements Observer, Serializable {
@@ -87,7 +88,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
 		this.setChanged();
@@ -99,7 +100,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	public void execute() throws Exception {
 		if (assembler.getSizeOfXu() != 0) {
 			IMatrix cuu = assembler.getCuu();
-		//	System.out.println("Solving for Load Combination " + loadCombination.getLabel());
+			// System.out.println("Solving for Load Combination " +
+			// loadCombination.getLabel());
 			sel.setAMatrix(cuu);
 			sel.setBVector(new IVector(assembler.getSizeOfXu()));
 			assembler.addLoading(loadCombination);
@@ -107,22 +109,24 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			sel.addToBVector(v);
 			sel.addToBVector(assembler.getEp());
 			sel.addToBVector(this.getCupXp());
-			
-		//	double start = 0;
-		//	double end = 0;
-			
-		//	System.out.println("Ordem da matriz:" + sel.getAMatrix().getNumCol());
-			
-		//	start = System.currentTimeMillis();
+
+			// double start = 0;
+			// double end = 0;
+
+			// System.out.println("Ordem da matriz:" +
+			// sel.getAMatrix().getNumCol());
+
+			// start = System.currentTimeMillis();
 			sel.solverX();
-		//	end = System.currentTimeMillis();
-		//	System.out.println("solverX Time: " + (end - start) + "ms.\n");
-			
-//			start = System.currentTimeMillis();
-//			sel.solverPCCG(cuu, sel.getBVector());
-//			end = System.currentTimeMillis();
-//			System.out.println("GRADIENTES Time: " + (end - start) + "ms.\n");
-			
+			// end = System.currentTimeMillis();
+			// System.out.println("solverX Time: " + (end - start) + "ms.\n");
+
+			// start = System.currentTimeMillis();
+			// sel.solverPCCG(cuu, sel.getBVector());
+			// end = System.currentTimeMillis();
+			// System.out.println("GRADIENTES Time: " + (end - start) +
+			// "ms.\n");
+
 			assembler.setXu(sel.getXVector());
 
 			sel.setAMatrix(assembler.getCpu());
@@ -147,7 +151,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				sel.solverB();
 				sel.subFromBVector(assembler.getEu());
 				sel.addToBVector(this.getCppXp());
-				// 	Subtracting possibles dual variables previously set. 
+				// Subtracting possibles dual variables previously set.
 				sel.subFromBVector(assembler.getNu());
 				assembler.setNu(sel.getBVector());
 
@@ -158,13 +162,15 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 	}
 
-	/** 
-	 * Returns the Cup*Xp of this Assembler FemModel.<p>
+	/**
+	 * Returns the Cup*Xp of this Assembler FemModel.
+	 * <p>
 	 * The data is stored in the same order of equations.<br>
 	 * Ex.: CupXp[0] is related to equation -1.
 	 * @return The Cup*Xp of this Assembler FemModel.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	private IVector getCupXp() throws Exception {
 		IMatrix cup = assembler.getCup();
@@ -174,15 +180,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		return (fed);
 	}
 
-	/** 
-	 * Returns the Cpp*Xp of this Assembler FemModel.<p>
+	/**
+	 * Returns the Cpp*Xp of this Assembler FemModel.
+	 * <p>
 	 * The data is stored in the same order of equations.<br>
 	 * Ex.: CppXp[0] is related to equation -1.
 	 * @return The Cpp*Xp of this Assembler FemModel.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
-	private IVector getCppXp() throws Exception	{
+	private IVector getCppXp() throws Exception {
 		IMatrix cpp = assembler.getCpp();
 		IVector fed = new IVector(cpp.getNumRow());
 		fed.mul(cpp, assembler.getXp());
@@ -210,29 +218,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof Axisymmetric
-				|| am instanceof Beam
-				|| am instanceof BFSKirchhoffPlate
-				|| am instanceof CKZKirchhoffPlate
-				|| am instanceof CowperKirchhoffPlate
-				|| am instanceof EulerSpaceFrame
-				|| am instanceof Grid
-				|| am instanceof Heterosis
-				|| am instanceof Line_1D
-				|| am instanceof Line_2D
-				|| am instanceof Line_3D
-				|| am instanceof MZCKirchhoffPlate
-				|| am instanceof PlaneFrame
-				|| am instanceof PlaneStrain
-				|| am instanceof PlaneStress
-				|| am instanceof PlaneTruss
-				|| am instanceof PolarPlaneStrain
-				|| am instanceof PolarPlaneStress
-				|| am instanceof ReissnerMindlinPlate
-				|| am instanceof Solid
-				|| am instanceof SpaceFrame
-				|| am instanceof SpaceTruss
-				|| am instanceof TimoSpaceFrame) {
+		if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame
+				|| am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoSpaceFrame) {
 			return true;
 		}
 		return false;
