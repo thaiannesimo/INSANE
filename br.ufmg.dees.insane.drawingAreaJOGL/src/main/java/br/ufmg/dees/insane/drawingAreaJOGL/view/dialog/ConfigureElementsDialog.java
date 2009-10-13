@@ -136,7 +136,7 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
 		this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
-		//this.faceVisualizable = (FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable();
+		this.faceVisualizable = (FaceVisualizable) controller.getComposer("FACES_COMPOSER").getVisualizable();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		getInitialStatus();
 		initComponents();

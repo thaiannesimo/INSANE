@@ -107,6 +107,7 @@ public class PointDraw extends Draw {
 	/** {@inheritDoc} */
 	
 	public boolean contains(IPoint3d p) {
+		boolean control = false;
 		
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
@@ -121,8 +122,15 @@ public class PointDraw extends Draw {
 		gp.lineTo(point.getX() - delta, point.getY() - delta);
 		gp.lineTo(point.getX() - delta, point.getY() + delta);
 		gp.closePath();
+		if (gp.contains(p.getX(), p.getY())) {
+			if ((point.getZ() - delta <= p.getZ()) && (point.getZ() + delta >= p.getZ())) {
+				control = true;
+			}		
+		}
 		
-		return gp.contains(p.getX(), p.getY());
+		
+		
+		return control;
 	}
 	
 	/** {@inheritDoc} */
