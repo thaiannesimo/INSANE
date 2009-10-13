@@ -31,7 +31,7 @@ import java.text.DecimalFormat;
 /**
  * A double precision, general, dynamically-resizable, one-dimensional vector class.
  * Index numbering begins with zero
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix, Alexandre Lopes
  * @since May 2004, last modified November 2008
  */
 public class IVector implements Serializable, Cloneable {
@@ -175,7 +175,7 @@ public class IVector implements Serializable, Cloneable {
 		hash = 23 * hash + (int) this.vector[this.getSize() - 1];
 		return hash;
 	}
-	
+
 	/**
 	 * Retrieves the value at the specified index value of this vector.
 	 * @param index the index of the element to retrieve (zero indexed)
@@ -426,7 +426,7 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = v1.getElement(i) * s;
 		}
 	}
-	
+
 	/**
 	 * Returns the vector as the scalar multiplication of the scale factor with this vector.
 	 * @param s the scalar value
@@ -439,6 +439,34 @@ public class IVector implements Serializable, Cloneable {
 			aux.setElement(i, this.vector[i] * s);
 		}
 		return aux;
+	}
+
+	/**
+	 * This method multiplies the current vector by another vector, term by term.
+	 * @param v vector to be multiplied	
+	 * @return the result 
+	 */
+	public IVector vecDotVec(IVector v) {
+		IVector temp = new IVector(this.getSize());
+		for (int i = 0; i < this.getSize(); i++) {
+			temp.setElement(i, this.getElement(i) * v.getElement(i));
+		}
+		return temp;
+	}
+
+
+	/**
+	 * This method multiplies the current vector by another vector, term by
+	 * term.
+	 * 
+	 * @param v vector to be multiplied
+	 * @param v1 vector to be multiplied
+	 * 
+	 */
+	public void vecDotVec(IVector v, IVector v1) {
+		for (int i = 0; i < this.getSize(); i++) {
+			this.setElement(i, v.getElement(i) * v1.getElement(i));
+		}
 	}
 
 	/**
@@ -548,7 +576,7 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = vector1.getElement(i) - vector2.getElement(i);
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public String toString() {
@@ -647,6 +675,24 @@ public class IVector implements Serializable, Cloneable {
 
 		return aux;
 	}
+	
+	/**
+	 * This method verifies if the terms of the vector are smaller than the given precision.
+	 * @param precision The precision needed
+	 * @return Boolean
+	 */
+	public boolean isZero(double precision) {
+		boolean bool = false;
+		for (int i = 0; i < this.getSize(); i++) {
+			if (Math.abs(this.getElement(i)) <= precision) {
+				bool = true;
+			} else {
+				bool = false;
+				break;
+			}
+		}
+		return bool;
+	}
 
 	/**
 	 * Returns the polynomial which adjusts to the data.<br>
@@ -697,5 +743,5 @@ public class IVector implements Serializable, Cloneable {
 		coeficients.ludBackSolve(lu, this, p);
 		return (coeficients);
 	}
-	
+
 }

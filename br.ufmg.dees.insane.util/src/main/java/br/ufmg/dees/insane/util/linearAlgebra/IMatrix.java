@@ -33,7 +33,7 @@ import java.util.ArrayList;
  * A double precision, general, dynamically-resizable, two-dimensional matrix class.
  * Row and column numbering begins with zero. The representation is row major.
  * 
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina,  Felipe Felix, Alexandre Lopes
  * @since May 2004
  */
 public class IMatrix implements Serializable, Cloneable {
@@ -157,6 +157,73 @@ public class IMatrix implements Serializable, Cloneable {
 				this.matrix[i][j] = m1.getElement(i, j) + m2.getElement(i, j);
 			}
 		}
+	}
+	
+	/**
+	 * This method defines the square root for matrixes ATENTION: if the matrix
+	 * contains any negative value, this method will transform this value into
+	 * zero.
+	 */
+	public void sqrt() {
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+				if (this.getMatrix()[i][j] >= 0) {
+					this.getMatrix()[i][j] = Math.sqrt(this.getMatrix()[i][j]);
+				} else {
+					this.getMatrix()[i][j] = 0;
+				}
+			}
+		}
+	}
+
+	/**
+	 * This method divides the current matrix by the matrix given as parameter,
+	 * term by term.
+	 * 
+	 * @param m a matrix.
+	 */
+	public void divideBy(IMatrix m) {
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+				if (m.getMatrix()[i][j] != 0) {
+					this.getMatrix()[i][j] = this.getMatrix()[i][j]	/ m.getMatrix()[i][j];
+				} else {
+					this.getMatrix()[i][j] = 0;
+				}
+			}
+		}
+	}
+
+	/**
+	 * This method divides the matrix m1 by the matrix m2, both given as
+	 * parameters.
+	 * 
+	 * @param m1 the first matrix.
+	 * @param m2 the second matrix.
+	 */
+	public void divideBy(IMatrix m1, IMatrix m2) {
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+				if (m2.getMatrix()[i][j] != 0) {
+					this.getMatrix()[i][j] = m1.getMatrix()[i][j]
+							/ m2.getMatrix()[i][j];
+				}
+			}
+		}
+	}
+
+	/**
+	 * This method constructs an identity matrix.
+	 * 
+	 * @param n size of the matrix
+	 * @return the identity matrix of size n
+	 */
+	public static IMatrix identity(int n) {
+		IMatrix ident = new IMatrix(n, n);
+		for (int i = 0; i < n; i++) {
+			ident.getMatrix()[i][i] = 1;
+		}
+		return ident;
 	}
 
 	/** {@inheritDoc} */
@@ -651,6 +718,34 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 
+	}
+	
+	/**
+	 * This method multiplies a matrix by a matrix.
+	 * @param m matrix to be multiplied
+	 * @return the result of the multiplication
+	 */
+	public IMatrix multMatrixByMatrix(IMatrix m) {
+		IMatrix result = new IMatrix(this.getNumRow(), m.getNumCol());
+		double acm = 0;
+
+		if (this.getNumCol() != m.getNumRow()) {
+			System.out.println("The matrices can not be multiplied.");
+			return null;
+		} else {
+			for (int lin = 0; lin < this.getNumRow(); lin++) {
+				for (int col = 0; col < m.getNumCol(); col++) {
+					acm = 0;
+					for (int i = 0; i < this.getNumCol(); i++) {
+						acm += this.getMatrix()[lin][i] * m.getMatrix()[i][col];
+						// result.getMatrix()[lin][col] +=
+						// this.getMatrix()[lin][i]*m.getMatrix()[i][col];
+					}
+					result.getMatrix()[lin][col] = acm;
+				}
+			}
+			return result;
+		}
 	}
 
 	/**
