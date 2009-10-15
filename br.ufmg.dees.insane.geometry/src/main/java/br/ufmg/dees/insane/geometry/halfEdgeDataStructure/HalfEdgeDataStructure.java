@@ -1362,6 +1362,10 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	public HalfEdgeDataStructure clone() {
 		newDataStructure = new HalfEdgeDataStructure();
 		
+		newVerticesList.clear();
+		newEdgesList.clear();
+		newFacesList.clear();
+		
 		for (int i = 0; i < this.getVerticesList().size(); i++) {
 			Vertex v = new Vertex();
 			v.setId(this.getVerticesList().get(i).getId());

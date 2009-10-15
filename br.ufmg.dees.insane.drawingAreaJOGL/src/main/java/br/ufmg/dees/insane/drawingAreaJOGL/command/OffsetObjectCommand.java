@@ -57,7 +57,7 @@ public class OffsetObjectCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	/**
@@ -71,7 +71,7 @@ public class OffsetObjectCommand implements Command {
 		da.removeAllCommands();
 
 		if (v && e && f) {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSelect"), "Info", 1);
+			//JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSelect"), "Info", 1);
 		} else {
 			OffsetObjectDialog dlg = new OffsetObjectDialog(intFrame, false);
 			dlg.setVisible(true);

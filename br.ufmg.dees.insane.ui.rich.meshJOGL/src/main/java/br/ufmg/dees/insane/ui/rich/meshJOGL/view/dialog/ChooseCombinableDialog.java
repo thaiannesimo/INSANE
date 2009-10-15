@@ -170,7 +170,8 @@ public class ChooseCombinableDialog extends JDialog {
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 							// Getting the geoViewState and setting the mesh visualizables
 							IViewJOGL geoView = ((IViewJOGL) intFrame.getView());
-							IViewJOGL meshView = ((IViewJOGL) intFrame.getView());
+							//IViewJOGL meshView = ((IViewJOGL) intFrame.getView());
+							IViewJOGL meshView = ((IViewJOGL) newIntFrame.getView());
 							ViewStateJOGL geoViewState = geoView.getViewStateJOGL();
 							ViewStateJOGL meshViewState = meshView.getViewStateJOGL();
 							
