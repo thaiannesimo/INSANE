@@ -25,12 +25,17 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.OffsetObjectDialog;
 
 /**
  * A command to offset objects.
@@ -42,6 +47,7 @@ public class OffsetObjectCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
+	private ResourceBundle		bundle;
 
 	/**
 	 * Default constructor.
@@ -51,6 +57,7 @@ public class OffsetObjectCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 
 	/**
@@ -64,9 +71,10 @@ public class OffsetObjectCommand implements Command {
 		da.removeAllCommands();
 
 		if (v && e && f) {
-			new OffsetObjectNoneSelectedCommand(intFrame).execute();
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSelect"), "Info", 1);
 		} else {
-			new OffsetObjectSelectedCommand(intFrame).execute();
+			OffsetObjectDialog dlg = new OffsetObjectDialog(intFrame, false);
+			dlg.setVisible(true);
 		}
 
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));

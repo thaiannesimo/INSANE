@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.MoveObjectsDialog;
 
 /**
  * A command to move objects.
@@ -58,7 +59,8 @@ public class MoveObjectsCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (v && e && f) {
-			new MoveObjectsNoneSelectedCommand(intFrame).execute();
+			MoveObjectsDialog dlg = new MoveObjectsDialog(intFrame, false);
+			dlg.setVisible(true);
 		} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MoveObjectsSelectedCommand(intFrame));
 		}
