@@ -342,14 +342,16 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		double minX = calculeMinX(pointsList);
 		double maxY = calculeMaxY(pointsList);
 		double minY = calculeMinY(pointsList);
+		double maxZ = calculeMaxZ(pointsList);
+		double minZ = calculeMinZ(pointsList);
 		
 		//sets the appropriate scale
 		double limX = 1.05 * Math.abs(maxX - minX);
 		double limY = 1.05 * Math.abs(maxY - minY);
-		double limZ = 50;
+		double limZ = 1.05 * Math.abs(maxZ - minZ);
 		double oX = 1.05 * maxX - limX / 2;
-		double oY = 1.05 * maxX - limY / 2;
-		double oZ = 0.0;
+		double oY = 1.05 * maxY - limY / 2;
+		double oZ = 1.05 * maxZ - limZ / 2;
 
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
@@ -408,6 +410,26 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	} // end of cauculeMaxY
 	
 	/**
+	 * Calculates the maxZ. 
+	 * @param pointList the points list.
+	 * @return maxZ the maximum z.
+	 */
+	public double calculeMaxZ(ArrayList<IPoint3d> pointList) {
+		double maxZ = pointList.get(0).getZ();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() >= maxZ) {
+
+				maxZ = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		return maxZ;
+	} // end of cauculeMaxZ
+	
+	
+	
+	/**
 	 * Calculates the minX. 
 	 * @param pointList the points list.
 	 * @return minX the minimum x.
@@ -444,6 +466,25 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		
 		return minY;
 	} // end of cauculeMinY
+	
+	/**
+	 * Calculates the minZ. 
+	 * @param pointList the points list.
+	 * @return minZ the minimum z.
+	 */
+	public double calculeMinZ(ArrayList<IPoint3d> pointList) {
+		double minZ = pointList.get(0).getZ();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getZ() <= minZ) {
+
+				minZ = pointList.get(i).getZ();
+
+			} //end of if
+		} // end of for
+		
+		return minZ;
+	} // end of cauculeMinZ
 
 	/**
 	 * This method gets the vertices of each loop of a particular face.

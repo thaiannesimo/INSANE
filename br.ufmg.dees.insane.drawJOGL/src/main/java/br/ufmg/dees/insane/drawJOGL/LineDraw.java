@@ -222,11 +222,11 @@ public class LineDraw extends Draw {
 			gp.lineTo(pp.getX() - delta, pp.getY() - delta);
 			gp.lineTo(pp.getX() - delta, pp.getY() + delta);
 			gp.closePath();
-					
+
 			if (gp.contains(p.getX(), p.getY())) {
-				if ((pp.getZ() - delta <= p.getZ()) && (pp.getZ() + delta >= p.getZ())) {
+				if ((pp.getZ() - 2 * delta <= p.getZ()) && (pp.getZ() + 2 * delta >= p.getZ())) {
 					control = true;
-				}		
+				}
 			}
 		}
 			
