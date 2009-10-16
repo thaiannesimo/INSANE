@@ -851,7 +851,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		barycenter = this.view.getControllerJOGL().getBarycenter();
 		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
 		if (view.getViewStateJOGL().getBasePoint() == null) {
-			auxBary = new Vertex("", new IPoint3d(0, 0, 0));
+			this.view.getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(0, 0, 0)));
+			auxBary = this.view.getViewStateJOGL().getBasePoint();
 		}
 
 		// setting limits

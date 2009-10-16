@@ -81,6 +81,7 @@ public class MeshJOGLController extends ControllerJOGL {
 	 */
 	public MeshJOGLController(IViewJOGL vs) {
 		this.view = vs;
+		super.setView(vs);
 		this.setSelections(new ArrayList<Object>());
 		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
 	}
@@ -421,28 +422,7 @@ public class MeshJOGLController extends ControllerJOGL {
 
 // ****************************************************************************
 
-	/** {@inheritDoc} */
-	public void fit() {
-
-		ArrayList<IPoint3d> pointsList = this.getAllPointsList();
-		
-		double maxX = calculeMaxX(pointsList);
-		double minX = calculeMinX(pointsList);
-		double maxY = calculeMaxY(pointsList);
-		double minY = calculeMinY(pointsList);
-		
-		//sets the appropriate scale
-		double limX = 1.05 * Math.abs(maxX - minX);
-		double limY = 1.05 * Math.abs(maxY - minY);
-		double limZ = 50;
-		double oX = 1.05 * maxX - limX / 2;
-		double oY = 1.05 * maxX - limY / 2;
-		double oZ = 0.0;
-
-		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		this.view.getViewStateJOGL().setLimitsHasChanged(true);
-		
-	}
+	
 
 	/**
 	 * This method gets the cross section points of the first loop of each face.
@@ -458,80 +438,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		}
 		return pointsList;
 	}
-	
-	/**
-	 * Calculates the maxX. 
-	 * @param pointList the points list.
-	 * @return maxX the maximum x.
-	 */
-	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
-		double maxX = pointList.get(0).getX();
-		for (int i = 0; i < pointList.size(); i++) {
 
-			if (pointList.get(i).getX() >= maxX) {
-
-				maxX = pointList.get(i).getX();
-
-			} //end of if
-		} // end of for
-		return maxX;
-	} // end of cauculeMaxX
-	
-	/**
-	 * Calculates the maxY. 
-	 * @param pointList the points list.
-	 * @return maxY the maximum y.
-	 */
-	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
-		double maxY = pointList.get(0).getY();
-		for (int i = 0; i < pointList.size(); i++) {
-
-			if (pointList.get(i).getY() >= maxY) {
-
-				maxY = pointList.get(i).getY();
-
-			} //end of if
-		} // end of for
-		return maxY;
-	} // end of cauculeMaxY
-	
-	/**
-	 * Calculates the minX. 
-	 * @param pointList the points list.
-	 * @return minX the minimum x.
-	 */
-	public double calculeMinX(ArrayList<IPoint3d> pointList) {
-		double minX = pointList.get(0).getX();
-		for (int i = 0; i < pointList.size(); i++) {
-
-			if (pointList.get(i).getX() <= minX) {
-
-				minX = pointList.get(i).getX();
-
-			} //end of if
-		} // end of for
-		
-		return minX;
-	} // end of cauculeMinX
-	
-	/**
-	 * Calculates the minY. 
-	 * @param pointList the points list.
-	 * @return minY the minimum y.
-	 */
-	public double calculeMinY(ArrayList<IPoint3d> pointList) {
-		double minY = pointList.get(0).getY();
-		for (int i = 0; i < pointList.size(); i++) {
-
-			if (pointList.get(i).getY() <= minY) {
-
-				minY = pointList.get(i).getY();
-
-			} //end of if
-		} // end of for
-		
-		return minY;
-	} // end of cauculeMinY
 	
 	/**
 	 * This method gets the vertices of each loop of a particular face.

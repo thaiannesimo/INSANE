@@ -33,6 +33,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is a implementation of the interface Command. This command set the first limits initialized as the current one.
@@ -50,7 +52,7 @@ public class ZoomAllCommand implements Command {
 		this.parent = (InternalInterface) parent;
 	}
 
-	/** Creates new ZoomAllCommand. */
+	/** Creates new ZoomAllCommand. */ 
 	public ZoomAllCommand() {
 	}
 
@@ -61,7 +63,7 @@ public class ZoomAllCommand implements Command {
 		
 		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[3], ((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[4], ((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[5]);
 		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setBasePoint(null);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[0], ((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[1], ((IViewJOGL) parent.getView()).getViewStateJOGL().getFirstLimits()[2])));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}

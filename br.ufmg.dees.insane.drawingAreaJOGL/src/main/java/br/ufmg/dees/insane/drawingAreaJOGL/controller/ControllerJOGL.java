@@ -41,7 +41,11 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A interface defining a model controller.
@@ -191,13 +195,35 @@ public abstract class ControllerJOGL {
 	 * Fits the space to the drawing boundaries.
 	 */
 	public void fit() {
-		Rectangle2D.Double limits = findMinMax();
-		limits.x = limits.x - 0.15 * limits.getWidth();
-		limits.y = limits.y - 0.15 * limits.getHeight();
-		limits.width = 1.15 * limits.width;
-		limits.height = 1.15 * limits.height;
-		this.view.getViewState().setLimits(limits);
-		this.view.getDrawingArea().setZoom(limits);
+//		Rectangle2D.Double limits = findMinMax();
+//		limits.x = limits.x - 0.15 * limits.getWidth();
+//		limits.y = limits.y - 0.15 * limits.getHeight();
+//		limits.width = 1.15 * limits.width;
+//		limits.height = 1.15 * limits.height;
+//		this.view.getViewState().setLimits(limits);
+//		this.view.getDrawingArea().setZoom(limits);
+		
+		
+		ArrayList<IPoint3d> pointsList = this.getAllPointsList();
+		
+		double maxX = calculeMaxX(pointsList);
+		double minX = calculeMinX(pointsList);
+		double maxY = calculeMaxY(pointsList);
+		double minY = calculeMinY(pointsList);
+		double maxZ = calculeMaxZ(pointsList);
+		double minZ = calculeMinZ(pointsList);
+		
+		//sets the appropriate scale
+		double limX = 1 + 1.05 * Math.abs(maxX - minX);
+		double limY = 1 + 1.05 * Math.abs(maxY - minY);
+		double limZ = 50 + 1.05 * Math.abs(maxZ - minZ);
+		double oX = 1.05 * maxX - limX / 2.0;
+		double oY = 1.05 * maxY - limY / 2.0;
+		double oZ = 1.05 * maxZ - limZ / 2.0;
+
+		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+		
 	}
 
 	/**
@@ -398,5 +424,179 @@ public abstract class ControllerJOGL {
 	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
 		this.selectedFacesList = selectedFacesList;
 	}
+	
+	/**
+	 * This method gets all the points.
+	 * @return pointsList the list
+	 */
+	public ArrayList<IPoint3d> getAllPointsList() {
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+
+		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
+			Edge edge = this.getDataStructure().getEdgesList().get(i);
+
+			if (edge.getShapeCurve() != null) {
+				if (edge.getShapeCurve() instanceof Circle) {
+
+					IPoint3d pCenter = ((Circle) edge.getShapeCurve()).getCenter();
+					double r = ((Circle) edge.getShapeCurve()).getRadius();
+
+					pointsList.add(pCenter);
+					pointsList.add(new IPoint3d(pCenter.getX() - r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() + r, pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX() + r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() - r, pCenter.getZ()));
+
+				} else {
+
+					if (edge.getShapeCurve() instanceof Arc) {
+						pointsList.add(((Arc) edge.getShapeCurve()).getStart());
+						pointsList.add(((Arc) edge.getShapeCurve()).getEnd());
+						pointsList.add(((Arc) edge.getShapeCurve()).getCenter());
+						pointsList.add(((Arc) edge.getShapeCurve()).getAuxiliarPoints()[((Arc) edge.getShapeCurve()).getAuxiliarPoints().length / 2]);
+					}
+
+					if (edge.getShapeCurve() instanceof QuadraticCurve) {
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getControlPoint());
+
+					}
+
+					if (edge.getShapeCurve() instanceof CubicCurve) {
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint1());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint2());
+
+					}
+				}
+			}
+					
+			}
+		
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			if (!pointsList.contains(this.getDataStructure().getVerticesList().get(i).getCoords())) {
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());	
+			}
+		}
+					
+		return pointsList;
+	}
+	
+	
+	/**
+	 * Calculates the maxX. 
+	 * @param pointList the points list.
+	 * @return maxX the maximum x.
+	 */
+	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
+		double maxX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() >= maxX) {
+
+				maxX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		return maxX;
+	} // end of cauculeMaxX
+	
+	/**
+	 * Calculates the maxY. 
+	 * @param pointList the points list.
+	 * @return maxY the maximum y.
+	 */
+	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
+		double maxY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() >= maxY) {
+
+				maxY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		return maxY;
+	} // end of cauculeMaxY
+	
+	/**
+	 * Calculates the maxZ. 
+	 * @param pointList the points list.
+	 * @return maxZ the maximum z.
+	 */
+	public double calculeMaxZ(ArrayList<IPoint3d> pointList) {
+		double maxZ = pointList.get(0).getZ();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getZ() >= maxZ) {
+
+				maxZ = pointList.get(i).getZ();
+
+			} //end of if
+		} // end of for
+		return maxZ;
+	} // end of cauculeMaxZ
+	
+	
+	
+	/**
+	 * Calculates the minX. 
+	 * @param pointList the points list.
+	 * @return minX the minimum x.
+	 */
+	public double calculeMinX(ArrayList<IPoint3d> pointList) {
+		double minX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() <= minX) {
+
+				minX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		
+		return minX;
+	} // end of cauculeMinX
+	
+	/**
+	 * Calculates the minY. 
+	 * @param pointList the points list.
+	 * @return minY the minimum y.
+	 */
+	public double calculeMinY(ArrayList<IPoint3d> pointList) {
+		double minY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() <= minY) {
+
+				minY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		
+		return minY;
+	} // end of cauculeMinY
+	
+	/**
+	 * Calculates the minZ. 
+	 * @param pointList the points list.
+	 * @return minZ the minimum z.
+	 */
+	public double calculeMinZ(ArrayList<IPoint3d> pointList) {
+		double minZ = pointList.get(0).getZ();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getZ() <= minZ) {
+
+				minZ = pointList.get(i).getZ();
+
+			} //end of if
+		} // end of for
+		
+		return minZ;
+	} // end of cauculeMinZ
+
 
 }

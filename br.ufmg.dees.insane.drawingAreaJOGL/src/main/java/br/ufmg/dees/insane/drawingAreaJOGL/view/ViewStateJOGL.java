@@ -221,7 +221,6 @@ public class ViewStateJOGL implements Serializable {
 		limits[3] = width;
 		limits[4] = height;
 		limits[5] = depth;
-		System.out.println(" oX: " + oX + " oY: " + oY);
 	}
 
 	/**

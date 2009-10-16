@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
-/**This is the dialog box for the DiscretizeCrossSectionCommand. 
+/**This is the dialog box to set limits. 
  * @author Debora Cordeiro, Carlos Belem
  * @since 22 abr 2009
  */
