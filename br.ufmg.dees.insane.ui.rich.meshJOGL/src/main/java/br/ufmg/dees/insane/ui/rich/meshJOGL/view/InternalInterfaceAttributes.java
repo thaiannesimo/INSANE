@@ -55,9 +55,9 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawingAreaSetttingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ListElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
@@ -192,7 +192,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 
 	// Settings Commands
 	private Command				cmdSettings				= new ConfigureMeshElementsCommand(this);
-	private Command 			cmdLimitsSettings 		= new LimitsSettingsCommand(this);
+	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
 	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
@@ -1027,7 +1027,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 
 		menuSettings.add(itemLimits);
 		itemLimits.removeListeners();
-		itemLimits.setCommand(cmdLimitsSettings);
+		itemLimits.setCommand(cmdDrawingAreaSettings);
 		itemLimits.addActionListener(this);
 
 		menuSettings.add(itemGrid);

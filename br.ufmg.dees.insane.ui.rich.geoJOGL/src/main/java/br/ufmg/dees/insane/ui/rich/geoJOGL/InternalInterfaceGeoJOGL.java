@@ -78,10 +78,10 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawQuadCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawingAreaSetttingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.JoinEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ListElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
@@ -228,7 +228,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 
 	// Settings Commands
 	private Command				cmdSettings				= new ConfigureElementsCommand(this);
-	private Command				cmdLimitsSettings		= new LimitsSettingsCommand(this);
+	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
 	private Command				cmdGridSettings;		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
@@ -1089,7 +1089,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 
 			menuSettings.add(itemLimits);
 			itemLimits.removeListeners();
-			itemLimits.setCommand(cmdLimitsSettings);
+			itemLimits.setCommand(cmdDrawingAreaSettings);
 			itemLimits.addActionListener(this);
 
 			menuSettings.add(itemGrid);

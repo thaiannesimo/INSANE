@@ -34,7 +34,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -64,7 +63,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 22/06/2007
  * @version 16/10/2009
  */
-public class LimitsSettings2Dialog extends JDialog implements ActionListener {
+public class DrawingAreaSetttings extends JDialog implements ActionListener {
 
 	// -----------------------------------------------------------------------------
 	// Fields
@@ -95,7 +94,7 @@ public class LimitsSettings2Dialog extends JDialog implements ActionListener {
 	 * Default constructor.
 	 * @param parent A JInternalFrame.
 	 */
-	public LimitsSettings2Dialog(JInternalFrame parent) {
+	public DrawingAreaSetttings(JInternalFrame parent) {
 		this.intFrame = (InternalInterface) parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
@@ -464,57 +463,29 @@ public class LimitsSettings2Dialog extends JDialog implements ActionListener {
 			for (int i = 0; i < nViewsDtk; i++) {
 				intF = (InternalInterface) desktopViews[i];
 
-				(intF.getView().getViewState()).setGridColor(txtfGridColor.getBackground());
-				intF.getView().getDrawingArea().setGridColor(txtfGridColor.getBackground());
+				state.setGridColor(txtfGridColor.getBackground());
 
-				(intF.getView().getViewState()).setBgcolor(txtfBackground.getBackground());
-				//intF.getView().getDrawingArea().setBackground(txtfBackground.getBackground());
+				state.setBgcolor(txtfBackground.getBackground());
 
-				intF.getView().getDrawingArea().repaint();
+				((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
 			}
 
 		} else {
 			InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
 
-			(intF.getView().getViewState()).setGridColor(txtfGridColor.getBackground());
-			intF.getView().getDrawingArea().setGridColor(txtfGridColor.getBackground());
+			state.setGridColor(txtfGridColor.getBackground());
+			state.setBgcolor(txtfBackground.getBackground());
 
-			(intF.getView().getViewState()).setBgcolor(txtfBackground.getBackground());
-			intF.getView().getDrawingArea().setBackground(txtfBackground.getBackground());
-
-			intF.getView().getDrawingArea().repaint();
+			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
 		}
 
 	}
 
 	/** Apply the limits. */
 	private void captureLimits() {
-//		if (chkBoxAllWindows.isSelected()) {
-//			try {
-//				JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
-//				int nViewsDtk = desktopViews.length;
-//				InternalInterface intF;
-//
-//				for (int i = 0; i < nViewsDtk; i++) {
-//					intF = (InternalInterface) desktopViews[i];
-//
-//					Rectangle2D.Double limits = ((InternalInterface) frame.getDesktop().getSelectedFrame()).getView().getViewState().getLimits();
-//					intF.getView().getViewState().setInitialLimits(limits);
-//					this.txtfX0.setText(numberFormat.format(limits.x));
-//					this.txtfY0.setText(numberFormat.format(limits.y));
-//					this.txtfW.setText(numberFormat.format(limits.width));
-//					this.txtfH.setText(numberFormat.format(limits.height));
-//
-//					intF.getView().getDrawingArea().setZoom(limits);
-//					intF.getView().getDrawingArea().repaint();
-//				}
-//			} catch (Exception exc) {
-//				String msg = bundle.getString("dlgAlertMsg2");
-//				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-//				txtfX0.requestFocus();
-//			}
-//
-//		} else {
+
 			
 				double[] newLimits = new double[6];
 				newLimits[0] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getBasePoint().getCoords().getX();
@@ -530,9 +501,7 @@ public class LimitsSettings2Dialog extends JDialog implements ActionListener {
 				this.txtfW.setText(numberFormat.format(newLimits[3]));
 				this.txtfH.setText(numberFormat.format(newLimits[4]));
 				this.txtfD.setText(numberFormat.format(newLimits[5]));
-				
-			
-	//		}
+	
 
 	}
 
