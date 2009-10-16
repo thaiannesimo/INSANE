@@ -163,7 +163,6 @@ public class ColorSettingsDialog extends JDialog {
 		labelColorDrawingArea.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorDrawingArea);
 		labelColorDrawingArea.setBounds(10, 170, 120, 25);
-		labelColorDrawingArea.setEnabled(false);
 		
 		// grid
 		labelColorGrid = new JLabel();
@@ -171,7 +170,6 @@ public class ColorSettingsDialog extends JDialog {
 		labelColorGrid.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorGrid);
 		labelColorGrid.setBounds(10, 200, 120, 25);
-		labelColorGrid.setEnabled(false);
 		
 		// selections (vertices)
 		labelColorSelectionsV = new JLabel();
@@ -246,7 +244,6 @@ public class ColorSettingsDialog extends JDialog {
 				btnColorFaces.setBackground(JColorChooser.showDialog(intFrame, "", btnColorFaces.getBackground()));
 				state.getFaceVisualizable().setColor(btnColorFaces.getBackground());
 				state.getFaceVisualizable().getColorBodyList().put("colorCrossSection", btnColorFaces.getBackground());
-				//((FaceVisualizable) ((IViewJOGL) parent.getView()).getControllerJOGL().getComposer("FACES_COMPOSER").getVisualizable()).getColorBodyList().put("colorCrossSection", ((FaceVisualizable) ((IViewJOGL) parent.getView()).getControllerJOGL().getComposer("FACES_COMPOSER").getVisualizable()).getColor());
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
@@ -275,13 +272,12 @@ public class ColorSettingsDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorDrawingArea.setBackground(JColorChooser.showDialog(intFrame, "", btnColorDrawingArea.getBackground()));
 				state.setBgcolor(btnColorDrawingArea.getBackground());
-				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBgcolor(btnColorDrawingArea.getBackground());
+				state.setLimitsHasChanged(true);
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorDrawingArea);
-		btnColorDrawingArea.setEnabled(false);
 		
 		// grid
 		btnColorGrid = new JButton();
@@ -291,12 +287,12 @@ public class ColorSettingsDialog extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				btnColorGrid.setBackground(JColorChooser.showDialog(intFrame, "", btnColorGrid.getBackground()));
 				state.setGridColor(btnColorGrid.getBackground());
+				state.setLimitsHasChanged(true);
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorGrid);
-		btnColorGrid.setEnabled(false);
 		
 		// selections (vertices)
 		btnColorSelectionsV = new JButton();

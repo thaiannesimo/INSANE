@@ -195,7 +195,7 @@ public class ChooseCombinableDialog extends JDialog {
 							// Setting another attributes
 							//meshModel.setIsModified(false);
 							//meshModel.setHasAttributes(false);
-						//	int nMdl = ModelList.getMeshModelList().size() + 1; //
+							//int nMdl = ModelList.getMeshModelList().size() + 1; //
 							
 							//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
 							//meshModel.setPath(geoModel.getPath());

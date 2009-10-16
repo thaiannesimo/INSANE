@@ -66,8 +66,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	/** {@inheritDoc} */
 	
 	public void setDefault() {
-		//color = Color.WHITE;
-		color = Color.BLACK;
+		color = Color.WHITE;
 		label = "";
 		labelColor = Color.WHITE;
 		labelFontType = "Arial";
