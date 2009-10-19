@@ -28,12 +28,18 @@ package br.ufmg.dees.insane.parser.combinations;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -47,8 +53,14 @@ public abstract class Combinable implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private AnalysisModel analysisModel;
 	private ProblemDriver problemDriver;
+		
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
+	
+	private ArrayList<Loading> loadings; 
+	private ArrayList<LoadCase> loadCases;
+	private ArrayList<LoadCombination> loadCombinations;
+	
 	
 	/**
 	 * @return the analysis type list.
@@ -348,8 +360,108 @@ public abstract class Combinable implements Serializable {
 	 * @return the map with the degeneration values
 	 */
 	public abstract HashMap<String, Object> getDegenerationValues(String key);
-		
 	
+	public void addNodalLoad(String loadingID, String nodeID, DoublePointValues pointValues){
+		Loading loading = this.getLoading(loadingID);		
+		loading.getNodalLoads().put(nodeID, pointValues);
+	}
+	
+	public void addElementLoad(String loadingID, String elementID, ArrayList<DomainLoad> domainLoads){
+		Loading loading = this.getLoading(loadingID);		
+		loading.getElementLoads().put(elementID, domainLoads);
+	}
+	
+	public void addLoadCombination(String combinationID, String[] loadCaseIds){
+		
+		LoadCombination loadCombination = new LoadCombination();
+		loadCombination.setLabel(combinationID);
+		
+		for (int i = 0; i < loadCaseIds.length; i++) {
+			loadCombination.add(this.getLoadCase(loadCaseIds[i]));
+		}
+		
+		this.getLoadCombinations().add(loadCombination);
+	}		
+	
+	/**
+	 * @return the loadings
+	 */
+	public ArrayList<Loading> getLoadings() {
+		return loadings;
+	} 
+	
+	/**
+	 * @param id the id to search
+	 * @return the loading
+	 */
+	public Loading getLoading(String id) {
+		Loading load = null;
+		for (int i = 0; i < this.loadings.size(); i++) {
+			String label = this.loadings.get(i).getId();
+			if (label.equals(id)) {
+				load = this.loadings.get(i);
+			} 
+		}
+		
+		return load;
+	}
+	
+	/**
+	 * @param id the id to search
+	 * @return the load case
+	 */
+	public LoadCase getLoadCase(String id) {
+		LoadCase lc;
+		ListIterator<LoadCase> lcs = loadCases.listIterator();
+		while (lcs.hasNext()) {
+			lc = lcs.next();
+			if (lc.getLabel().equals(id)) {
+				return (lc);
+			}
+		}
+		return null;
+			
+	}
+
+
+	/**
+	 * @param loadings the loadings to set
+	 */
+	public void setLoadings(ArrayList<Loading> loadings) {
+		this.loadings = loadings;
+	}
+
+	/**
+	 * @return the loadCases
+	 */
+	public ArrayList<LoadCase> getLoadCases() {
+		return loadCases;
+	}
+
+	/**
+	 * @param loadCases the loadCases to set
+	 */
+	public void setLoadCases(ArrayList<LoadCase> loadCases) {
+		this.loadCases = loadCases;
+	}
+
+
+	/**
+	 * @return the loadCombinations
+	 */
+	public ArrayList<LoadCombination> getLoadCombinations() {
+		return loadCombinations;
+	}
+
+
+	/**
+	 * @param loadCombinations the loadCombinations to set
+	 */
+	public void setLoadCombinations(ArrayList<LoadCombination> loadCombinations) {
+		this.loadCombinations = loadCombinations;
+	}
+
+
 	public IMatrix getRotationMatrix(IMatrix cN){
 			return this.getAnalysisModel().getRotationMatrix(null, cN);
 	}
@@ -357,5 +469,7 @@ public abstract class Combinable implements Serializable {
 	public double[] getRotationAngles(IMatrix cN){
 		return this.getAnalysisModel().getSpaceAngles(null, cN);
 }
+	
+	
 	
 }
