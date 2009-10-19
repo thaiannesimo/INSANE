@@ -365,6 +365,7 @@ public class DrawingAreaSetttings extends JDialog implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == btnOk) {
 			this.applySettings();
+			this.applyColors();
 			this.optionButton = OK_OPTION;
 			this.setVisible(false);
 		} else if (e.getSource() == btnBackground) {
@@ -463,9 +464,9 @@ public class DrawingAreaSetttings extends JDialog implements ActionListener {
 			for (int i = 0; i < nViewsDtk; i++) {
 				intF = (InternalInterface) desktopViews[i];
 
-				state.setGridColor(txtfGridColor.getBackground());
+				((IViewJOGL) intF.getView()).getViewStateJOGL().setGridColor(txtfGridColor.getBackground());
 
-				state.setBgcolor(txtfBackground.getBackground());
+				((IViewJOGL) intF.getView()).getViewStateJOGL().setBgcolor(txtfBackground.getBackground());
 
 				((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
 				((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();

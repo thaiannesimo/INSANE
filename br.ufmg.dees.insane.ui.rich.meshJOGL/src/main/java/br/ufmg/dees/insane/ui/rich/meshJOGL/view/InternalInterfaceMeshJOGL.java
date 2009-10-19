@@ -58,9 +58,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.BreakEdgeRelativeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawingAreaSetttingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ListElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
@@ -189,7 +189,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 
 	// Settings Commands
 	private Command				cmdSettings				= new ConfigureElementsCommand(this);
-	private Command 			cmdLimitsSettings 		= new LimitsSettingsCommand(this);
+	private Command 			cmdDrawingAreaSettings  = new DrawingAreaSetttingsCommand(this);
 	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
@@ -894,7 +894,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 
 		menuSettings.add(itemLimits);
 		itemLimits.removeListeners();
-		itemLimits.setCommand(cmdLimitsSettings);
+		itemLimits.setCommand(cmdDrawingAreaSettings);
 		itemLimits.addActionListener(this);
 
 		menuSettings.add(itemGrid);
