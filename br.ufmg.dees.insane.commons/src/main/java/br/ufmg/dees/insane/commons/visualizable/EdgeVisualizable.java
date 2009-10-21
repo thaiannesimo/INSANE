@@ -30,6 +30,8 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import com.sun.opengl.util.GLUT;
+
 /**
  * A class representing the visualization properties.
  * 
@@ -55,6 +57,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	private byte labelPlace;
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
+	private int fontOpenGL;
 
 	/**
 	 * The Constructor method for this class.
@@ -74,10 +77,12 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		labelStyle = Font.PLAIN;
 		isLabelOn = false;
 		isOn = true;
-		width = 0.75f;
+		//width = 0.75f;
+		width = 1f;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
 		labelPlace = (byte) 1;
+		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
 	}
 
 	/** {@inheritDoc} */
@@ -246,6 +251,21 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	 */
 	public void setLabelPlace(byte labelPlace) {
 		this.labelPlace = labelPlace;
+	}
+	
+	/**
+	 * Return the fontOpenGL.
+	 * @return the fontOpenGL
+	 */
+	public int getFontOpenGL() {
+		return fontOpenGL;
+	}
+
+	/**
+	 * @param fontOpenGL the fontOpenGL to set
+	 */
+	public void setFontOpenGL(int fontOpenGL) {
+		this.fontOpenGL = fontOpenGL;
 	}
 
 }

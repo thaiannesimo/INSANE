@@ -31,6 +31,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import com.sun.opengl.util.GLUT;
+
 /**
  * A class representing the visualization properties.
  * 
@@ -57,6 +59,8 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private boolean isBoundarySelectable;
 	private ArrayList<Object> invisibleList;
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
+	private int fontOpenGL;
+	private boolean opaqueColors;
 
 	/**
 	 * @return the colorBodyList
@@ -97,6 +101,8 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		intensity = 0.5f;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
+		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
+		opaqueColors = true;
 	}
 
 	/**The method return the getColor.
@@ -307,6 +313,36 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	 */
 	public void setBoundarySelectable(boolean isBoundarySelectable) {
 		this.isBoundarySelectable = isBoundarySelectable;
+	}
+	
+	/**
+	 * Return the fontOpenGL.
+	 * @return the fontOpenGL
+	 */
+	public int getFontOpenGL() {
+		return fontOpenGL;
+	}
+
+	/**
+	 * @param fontOpenGL the fontOpenGL to set
+	 */
+	public void setFontOpenGL(int fontOpenGL) {
+		this.fontOpenGL = fontOpenGL;
+	}
+
+	/**
+	 * Return the opaqueColors.
+	 * @return the opaqueColors
+	 */
+	public boolean isOpaqueColors() {
+		return opaqueColors;
+	}
+
+	/**
+	 * @param opaqueColors the opaqueColors to set
+	 */
+	public void setOpaqueColors(boolean opaqueColors) {
+		this.opaqueColors = opaqueColors;
 	}
 
 } // End Of This Class

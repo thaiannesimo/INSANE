@@ -81,6 +81,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDistanceBetweenVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
@@ -97,7 +98,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ConfigureMeshElementsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementAttributesCommand;
@@ -191,7 +191,8 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdInquiry				= new ObjectsInfoCommand(this);
 
 	// Settings Commands
-	private Command				cmdSettings				= new ConfigureMeshElementsCommand(this);
+	//private Command				cmdSettings				= new ConfigureMeshElementsCommand(this);
+	private Command				cmdSettings				= new SettingsCommand(this, false);
 	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
 	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);

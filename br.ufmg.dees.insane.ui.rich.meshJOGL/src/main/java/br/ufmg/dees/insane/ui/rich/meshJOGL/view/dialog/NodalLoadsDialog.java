@@ -59,8 +59,6 @@ import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
@@ -95,7 +93,6 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	private ArrayList<Vertex> vertexList;
 	private String[] columnName;
 	private Object[][] tabLines;
-	private HalfEdgeDataStructure dataStructure;
 	
 	/**
 	 * Default constructor.
@@ -108,7 +105,6 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		this.combinable = intFrame.getCombinable();
 		this.vertexList = vertexList;
 		//this.loadsList = combinable.getLoadsOfNode(vertexList.get(0).getId());
-		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;

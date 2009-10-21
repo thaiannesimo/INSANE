@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -68,7 +66,9 @@ public class DivideEdgesCommand implements Command {
 		da.removeAllCommands();
 
 		if (v && e && f) {
-			JOptionPane.showMessageDialog(intFrame, "Select at least one edge", "Ooops...", 1);
+			controller.getSelectedEdgesList().addAll(controller.getDataStructure().getEdgesList());
+			DivideEdgesDialog dlg = new DivideEdgesDialog(intFrame, false);
+			dlg.setVisible(true);
 		} else {
 			DivideEdgesDialog dlg = new DivideEdgesDialog(intFrame, false);
 			dlg.setVisible(true);

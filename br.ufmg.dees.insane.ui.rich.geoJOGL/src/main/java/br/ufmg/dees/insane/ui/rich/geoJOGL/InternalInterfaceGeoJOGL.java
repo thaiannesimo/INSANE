@@ -64,7 +64,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.BreakEdgeRelativeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.BreakEdgeUsingVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ConfigureElementsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawArcCommand;
@@ -127,6 +126,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -227,7 +227,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private Command				cmdDrawArc				= new DrawArcCommand(this);
 
 	// Settings Commands
-	private Command				cmdSettings				= new ConfigureElementsCommand(this);
+	private Command				cmdSettings				= new SettingsCommand(this, true);
 	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
 	private Command				cmdGridSettings;		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);

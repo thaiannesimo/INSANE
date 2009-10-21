@@ -87,13 +87,13 @@ public class RestraintsComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void compose() {
-		//if (this.restraintsVisualizable.isOn() && !this.viewState.isInAction()) {
-		//	if (((MeshJOGLPrepController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-		//		restraintsCompose();
-		//	} else {
-		//		restraintsComposeSelection();
-		//	}
-		//}
+//		if (this.restraintsVisualizable.isOn() && !this.viewState.isInAction()) {
+//			if (((MeshJOGLPrepController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+//				restraintsCompose();
+//			} else {
+//				restraintsComposeSelection();
+//			}
+//		}
 		restraintsCompose();
 	}
 

@@ -200,7 +200,7 @@ public class NodesComposer implements Composable {
 				gl.glRasterPos3f((float) (pointsDrawList.get(i).getPoint().getX() - delta),
 						(float) (pointsDrawList.get(i).getPoint().getY() - delta),
 						(float) (pointsDrawList.get(i).getPoint().getZ()));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) pointsDrawList.get(i).getRepresents()).getId());	
+				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) pointsDrawList.get(i).getRepresents()).getId());	
 			}
 			
 			if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
@@ -212,7 +212,7 @@ public class NodesComposer implements Composable {
 				numberFormat.setMaximumFractionDigits(3);
 				
 				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 							
 			}
 			

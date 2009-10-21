@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
-import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -37,6 +36,7 @@ import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUtessellator;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
@@ -166,6 +166,8 @@ public class FacesComposer implements Composable {
 	 * @param dr the jogl drawable.
 	 */
 	public void facesDrawT(GLAutoDrawable dr) {
+		SelectionVisualizable selectionVisualizable = view.getViewStateJOGL().getSelectionVisualizable();
+		
 		GL gl = dr.getGL();
 		float[] colorsB = new float[3];
 
@@ -182,7 +184,7 @@ public class FacesComposer implements Composable {
 
 			if (this.getSelectedFaces().contains(f)) {
 				fD.setSelected(true);
-				fD.setColor(Color.GREEN);
+				fD.setColor(selectionVisualizable.getFaceSelectedColor());
 			} else {
 				fD.setColor(faceVisualizable.getColor());
 			}
@@ -225,10 +227,46 @@ public class FacesComposer implements Composable {
 			gl.glEndList();
 			glu.gluDeleteTess(tobj);
 
-			fD.getColor().getRGBColorComponents(colorsB);
-
-			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-			gl.glCallList(startList + i);
+//			fD.getColor().getRGBColorComponents(colorsB);
+//
+//			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+//			gl.glCallList(startList + i);
+			
+			gl.glRenderMode(GL.GL_RENDER);
+			
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+			
+			if (!faceVisualizable.isOpaqueColors()) {
+				
+				gl.glEnable(GL.GL_BLEND);
+				gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+				
+				gl.glNormal3d(0, 0, 1);
+				fD.getColor().getRGBColorComponents(colorsB);
+				
+				gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], faceVisualizable.getIntensity());
+				gl.glCallList(startList + i);
+				
+				gl.glDisable(GL.GL_BLEND);
+				
+			} else {
+				
+				gl.glNormal3d(0, 0, 1);
+				fD.getColor().getRGBColorComponents(colorsB);
+				
+				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+				gl.glCallList(startList + i);
+				
+			}
+			
+			gl.glDisable(GL.GL_LIGHT0);      	// Disable Default Light
+	        gl.glDisable(GL.GL_LIGHTING);		// Disable Lighting
+	        gl.glDisable(GL.GL_COLOR_MATERIAL);
+			
+	        gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+			
 			gl.glFlush();
 
 		}
@@ -266,7 +304,7 @@ public class FacesComposer implements Composable {
 					Face face = faces.get(k);
 					double[] center = center(face);
 					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, face.getId());
+					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), face.getId());
 				}
 			}
 		}

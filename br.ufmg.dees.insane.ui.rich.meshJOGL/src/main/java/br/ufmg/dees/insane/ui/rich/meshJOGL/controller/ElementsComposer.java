@@ -229,8 +229,10 @@ public class ElementsComposer implements Composable {
 			if (controller.getSelectedEdgesList().contains(edge)) {
 				lD.setSelected(true);
 				lD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getEdgeSelectedColor());
+				lD.setWidth(edgeVisualizable.getWidth());
 			} else {
 				lD.setColor(edgeVisualizable.getColor());
+				lD.setWidth(edgeVisualizable.getWidth());
 			}
 			
 			lD.draw(gl);
@@ -242,38 +244,38 @@ public class ElementsComposer implements Composable {
 					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
 							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
 							(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.5));
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Edge) edgesList.get(i).getRepresents()).getId());	
+					glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
 				} else if (curve instanceof Circle) {
 					int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
 					gl.glRasterPos3f((float) (((Circle) curve).getAuxiliarPoints()[pos]).getX(),
 							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY(),
 							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+					glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), edge.getId());
 				} else if (curve instanceof Arc) {
 					int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
 					gl.glRasterPos3f((float) (((Arc) curve).getAuxiliarPoints()[pos]).getX(),
 							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY(),
 							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+					glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), edge.getId());
 				} else if (curve instanceof QuadraticCurve) {
 					curve.setNParts(100);
 					int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
 					gl.glRasterPos3f((float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX(),
 							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY(),
 							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+					glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), edge.getId());
 				} else if (curve instanceof CubicCurve) {
 					curve.setNParts(100);
 					int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
 					gl.glRasterPos3f((float) (((CubicCurve) curve).getDiscrete()[pos]).getX(),
 							(float) (((CubicCurve) curve).getDiscrete()[pos]).getY(),
 							(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+					glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), edge.getId());
 				} else {
 					gl.glRasterPos3f((float) (((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + 0.5),
 							(float) (((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + 0.5),
 							(float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2) + 0.5));
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, edge.getId());
+					glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), edge.getId());
 				}	
 			}
 			
