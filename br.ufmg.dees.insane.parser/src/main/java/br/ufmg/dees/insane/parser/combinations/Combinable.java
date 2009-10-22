@@ -391,6 +391,18 @@ public abstract class Combinable implements Serializable {
 	} 
 	
 	/**
+	 * @return the loadings
+	 */
+	public ArrayList<String> getLoadingsLabels() {
+		ArrayList<String> loadingsLabel = new ArrayList<String>();
+		for (int i = 0; i < this.getLoadings().size(); i++) {
+			loadingsLabel.add(this.getLoadings().get(i).getId());
+		}
+		
+		return loadingsLabel;
+	} 
+	
+	/**
 	 * @param id the id to search
 	 * @return the loading
 	 */

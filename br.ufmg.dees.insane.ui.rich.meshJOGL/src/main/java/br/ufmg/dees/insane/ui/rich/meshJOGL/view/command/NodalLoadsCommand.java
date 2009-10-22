@@ -28,14 +28,12 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodalLoadsDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingNodesDialog;
 
 /**
  * This command sets the loads to selected nodes.
@@ -63,15 +61,18 @@ public class NodalLoadsCommand implements Command, Cloneable {
 
 	/** Execute method. */
 	public void execute() {
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		
 		this.controller = (MeshJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
 		this.selected = controller.getSelectedVerticesList();
-
+	
+		ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
+		verticesList.addAll(controller.getDataStructure().getVerticesList());
+	
 		if (!selected.isEmpty()) {
-			new NodalLoadsDialog(intFrame, selected);
+			new LoadingNodesDialog(intFrame, selected);
 		} else {
-			String msg = bundle.getString("dlgSelectNode");
-			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			new LoadingNodesDialog(intFrame, verticesList);
+			
 		}
 	}
 	

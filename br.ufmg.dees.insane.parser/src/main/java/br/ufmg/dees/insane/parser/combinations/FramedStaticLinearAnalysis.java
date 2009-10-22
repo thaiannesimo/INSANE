@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.Loading;
 
 /**
  * A class to combine the numerical core classes resulting in a framed static
@@ -68,6 +69,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		super.setProblemDriver(new Frame());
+		super.setLoadings(new ArrayList<Loading>());
 	}
 	
 	/**
