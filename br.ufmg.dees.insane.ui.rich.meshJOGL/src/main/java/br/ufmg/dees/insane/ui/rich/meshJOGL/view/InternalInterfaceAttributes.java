@@ -109,7 +109,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAttributesComma
 
 /**
  * This class makes an Intenalframe for a Desktop.
- * @author Pitangueira, Roque & Vilela, Carlos & Cordeiro, Debora
+ * @author Pitangueira, Roque & Vilela, Carlos & Cordeiro,   Debora 
  * @since 31 July 2009
  */
 public class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
