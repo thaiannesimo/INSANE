@@ -41,7 +41,6 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -52,6 +51,7 @@ import javax.swing.JPanel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -59,6 +59,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * This class represents a dialog to set nodal load.
@@ -86,7 +89,7 @@ private static final long		serialVersionUID	= 1L;
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
 	private ArrayList<String>		loadingsID;
-	Image ico;
+	private Image                   ico;
 	
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
 	private static Dimension		dimButtons			= new Dimension(100, 25);
@@ -110,15 +113,13 @@ private static final long		serialVersionUID	= 1L;
 		this.w = 520;
 		init();
 		this.setTitle("Nodal Loads");
-		this.setDimensionComponent(this, new Dimension(w, 350));
+		this.setDimensionComponent(this, new Dimension(w, 360));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
-		this.setModal(true);
+		this.setModal(false);
 		this.validate();
 		this.setVisible(true);
 	}
-
-// ****************************************************************************
 
 	/** Initializes the components of the dialog. */
 	public void init() {
@@ -132,8 +133,6 @@ private static final long		serialVersionUID	= 1L;
 		container.add(getAnalysisPanel());
 		container.add(getPanelButtons());
 	}
-	
-//  ****************************************************************************
     
 	/**
      * Returns the loading panel.
@@ -145,17 +144,19 @@ private static final long		serialVersionUID	= 1L;
     	
     	
     	JPanel loadingPanel = new JPanel();
-    	loadingPanel.setLayout(new BoxLayout(loadingPanel, BoxLayout.X_AXIS));
+    	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
     	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current Loading"));
     	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
     	  		
   		Dimension dimComboBox = new Dimension(180, 25);
   		loadings = new JComboBox();
+		this.setDimensionComponent(loadings, dimComboBox);
+
 		for (int i = 0; i < loadingsID.size(); i++) {
 			loadings.addItem(loadingsID.get(i));
 		}
-		loadings.addItem("<<Create New Loading>>");
-		loadings.setPreferredSize(dimComboBox);
+		
+
 		if (loadingsID.size() != 0) {
 			loadings.setSelectedIndex(0);
 		}		
@@ -194,8 +195,6 @@ private static final long		serialVersionUID	= 1L;
 	    return elemAnalysisPanel;
     } 	
 
- // ****************************************************************************
-    
     /** 
 	 * Return the tab Restraints. 
 	 * @return panelLoads
@@ -213,18 +212,27 @@ private static final long		serialVersionUID	= 1L;
 		tableLoads.setHeader("Load Direction", "Value");
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		
-		for (int i = 0; i < leftList.size(); i++) {
-			try {
-				if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINT-" + leftList.get(i))) {
-					tableLoads.setComponentValue(i, true);
-				} else {
-					tableLoads.setComponentValue(i, false);
+		if (l != null) {
+			DoublePointValues values = l.getNodalLoads().get(vertexList.get(0).getId());
+			
+			for (int i = 0; i < leftList.size(); i++) {
+				try {
+					tableLoads.setComponentValue(i, values.getDoublePointValue(i));
+					
+				} catch (NullPointerException e) {
+					tableLoads.setComponentValue(i, 0.0);
 				}
-			} catch (NullPointerException e) {
-				tableLoads.setComponentValue(i, false);
+			}
+		} else {
+			for (int i = 0; i < leftList.size(); i++) {
+				
+					tableLoads.setComponentValue(i, 0.0);
+			
 			}
 		}
+		
 		
 		return panelLoads;
 	}
@@ -243,8 +251,6 @@ private static final long		serialVersionUID	= 1L;
 
 		return panelImage;
 	}
-
-// ****************************************************************************
 
 	/**
 	 * Returns the panel buttons.
@@ -297,18 +303,15 @@ private static final long		serialVersionUID	= 1L;
 			
 				for (int i = 0; i < vertexList.size(); i++) {
 					
-					for (int j = 0; j < this.combinable.getAnalysisModelDOFLabels().getSize(); j++) {
-
-						String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
 						
-						Boolean valueR = (Boolean) tableLoads.getComponentValue(j);
-						this.vertexList.get(i).setValue("RESTRAINT-" + direction, valueR);
-						
+						DoublePointValues values = new DoublePointValues();
+						for (int k = 0; k < leftList.size(); k++) {
+							values.addPointValue((Double)tableLoads.getComponentValue(k));
+						}
 						
 						
-					}
+						this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);
 										
-					
 				}
 				
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
@@ -326,7 +329,11 @@ private static final long		serialVersionUID	= 1L;
 			this.dispose();
 			
 		} else if (e.getSource() == btnNewLoading) {
-			new CreateNewLoadingDialog(intFrame);
+			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
+			cmd.execute();
+			panel.repaint();
+			
+						
 		}
 		
 	}

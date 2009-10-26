@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -64,20 +65,23 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	private Container			container;
 	private ResourceBundle		bundle;
 	private ArrayList<String>	loadingNames;
-	private String				currentMatMedia;
 	private Combinable          combinable;
+	private JComboBox           loadings;
 
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
 	 */
-	public CreateNewLoadingDialog(InternalInterface intFrame) {
+	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox loadings) {
+		
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Loading");
 		initialize();
+		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
+		this.validate();
 		this.setVisible(true);
 	}
 
@@ -101,7 +105,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadingNames.size() + 1);
-		txtfName = new JTextField("M" + next + "-" + currentMatMedia);
+		txtfName = new JTextField("Loadind" + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------
@@ -113,6 +117,13 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
 					combinable.getLoadings().add(new Loading(txtfName.getText()));
+					if (loadings != null) {
+						loadings.removeAllItems();
+						for (int i = 0; i < combinable.getLoadingsLabels().size(); i++) {
+							loadings.addItem(combinable.getLoadingsLabels().get(i));
+						}
+						loadings.repaint();
+					}
 					dispose();
 				} 
 			}
