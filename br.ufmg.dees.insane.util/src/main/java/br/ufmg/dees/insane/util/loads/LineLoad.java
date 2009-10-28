@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.loads;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 
 /**
@@ -41,5 +42,22 @@ public class LineLoad extends DomainLoad implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * 
+	 */
+	public LineLoad() {
+		super.setList(new ArrayList<PointLoad>());		
+	}
+	
+
+	/**
+	 * @param id the label
+	 */
+	public LineLoad(String id) {
+		super.setList(new ArrayList<PointLoad>());	
+		super.setId(id);
+	}
+
+	
 	
 }

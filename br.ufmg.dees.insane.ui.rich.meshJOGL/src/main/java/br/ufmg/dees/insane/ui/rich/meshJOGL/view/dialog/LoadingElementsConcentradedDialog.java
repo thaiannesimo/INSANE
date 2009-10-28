@@ -53,14 +53,15 @@ import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.PanelsTable;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -85,8 +86,7 @@ private static final long		serialVersionUID	= 1L;
 	private JPanel	        		panel;
 	private JComboBox               loadings; 
 	private ResourceBundle			bundle;
-	private HalfEdgeDataStructure	dataStructure;
-	private ArrayList<Edge>		edgeList;
+	private ArrayList<Edge>			edgeList;
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
 	private ArrayList<String>		loadingsID;
@@ -100,20 +100,18 @@ private static final long		serialVersionUID	= 1L;
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
-	 * @param vertexList ArrayList of Vertex
+	 * @param edgeList ArrayList of edges
 	 */
 	public LoadingElementsConcentradedDialog(InternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
 		this.intFrame = parent;
 		this.edgeList = edgeList;
 		this.combinable = intFrame.getCombinable();
 		this.loadingsID = combinable.getLoadingsLabels();
-		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
-		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
-		this.setTitle("Nodal Loads");
+		this.setTitle("Elements Concentraded Loads");
 		this.setDimensionComponent(this, new Dimension(w, 360));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
@@ -208,7 +206,7 @@ private static final long		serialVersionUID	= 1L;
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelLoads.add(getImagePanel(img));
 		
-		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tableLoads = new TwoPanelsTable(panelLoads, leftList, PanelsTable.COMPONENT_JTEXTFIELD);
 		//tableLoads.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tableLoads.setHeader("Load Direction", "Value");
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
@@ -216,21 +214,21 @@ private static final long		serialVersionUID	= 1L;
 		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		
 		if (l != null) {
-			DoublePointValues values = l.getNodalLoads().get(edgeList.get(0).getId());
-			
+			DoublePointValues valuesA = l.getElementLoads().get(edgeList.get(0)).get(0).getList().get(0).getLoads();
+					
 			for (int i = 0; i < leftList.size(); i++) {
 				try {
-					tableLoads.setComponentValue(i, values.getDoublePointValue(i));
+					tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));
 					
 				} catch (NullPointerException e) {
 					tableLoads.setComponentValue(i, 0.0);
+				
 				}
 			}
 		} else {
 			for (int i = 0; i < leftList.size(); i++) {
-				
-					tableLoads.setComponentValue(i, 0.0);
-			
+				tableLoads.setComponentValue(i, 0.0);
+					
 			}
 		}
 		
@@ -299,19 +297,21 @@ private static final long		serialVersionUID	= 1L;
 		if (e.getSource() == btnOk) {
 			
 			try {
-				
-				((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getSpringsVisualizable().setIsOn(true);
-			
+											
 				for (int i = 0; i < edgeList.size(); i++) {
-					
+						ArrayList<DomainLoad> domainLoads = new ArrayList<DomainLoad>();
 						
-						DoublePointValues values = new DoublePointValues();
+						DoublePointValues valuesA = new DoublePointValues();
+						
 						for (int k = 0; k < leftList.size(); k++) {
-							values.addPointValue((Double)tableLoads.getComponentValue(k));
+							valuesA.addPointValue((Double) tableLoads.getComponentValue(k));
+						
 						}
 						
+						domainLoads.add(new LineLoad());
 						
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(edgeList.get(i).getId(), values);
+						
+						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), null);
 										
 				}
 				

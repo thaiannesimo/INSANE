@@ -213,4 +213,15 @@ public class Edge implements Serializable {
 		this.values.put(key, value);
 	}
 	
+	/**
+	 * The method to get the edge length.
+	 * @return the length
+	 */
+	public double getLength() {
+		double dx = this.getVStart().getCoords().getX() - this.getVEnd().getCoords().getX();
+		double dy = this.getVStart().getCoords().getY() - this.getVEnd().getCoords().getY();
+		double dz = this.getVStart().getCoords().getZ() - this.getVEnd().getCoords().getZ();
+		return Math.sqrt(dx * dx + dy * dy + dz * dz);
+	}
+
 }

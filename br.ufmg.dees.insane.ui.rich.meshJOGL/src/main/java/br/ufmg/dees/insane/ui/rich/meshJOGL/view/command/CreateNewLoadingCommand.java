@@ -46,6 +46,7 @@ public class CreateNewLoadingCommand implements Command {
 	 */
 	public CreateNewLoadingCommand(InternalInterface parent, JComboBox loading) {
 		this.intFrame = parent;
+		this.loading = loading;
 
 	}
 

@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.loads.Loading;
 
 /**
  * A dialog to create a new loading. <br>
- * @author Cordeiro, Debora
+ * @author Cordeiro, Debora 
  */
 public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
@@ -71,11 +71,13 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
+	 * @param loadings the JCombobox
 	 */
 	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox loadings) {
 		
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
+		this.loadings = loadings;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Loading");
 		initialize();
@@ -122,6 +124,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 						for (int i = 0; i < combinable.getLoadingsLabels().size(); i++) {
 							loadings.addItem(combinable.getLoadingsLabels().get(i));
 						}
+						loadings.setSelectedItem(txtfName.getText());
 						loadings.repaint();
 					}
 					dispose();
@@ -219,7 +222,10 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		return this.existName;
 
 	}
-
+	/** 
+	 * 
+	 * @param e the event
+	 */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
 		

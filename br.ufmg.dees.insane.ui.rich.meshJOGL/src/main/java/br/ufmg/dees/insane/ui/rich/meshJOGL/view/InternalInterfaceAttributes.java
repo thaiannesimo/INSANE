@@ -101,6 +101,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementAttributesCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementsConcentradedLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementsDistributedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenAttributesCommand;
@@ -178,8 +180,8 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdNodalLoads			= new NodalLoadsCommand(this);
 
 	// Element Attribute Commands
-	private Command				cmdElPointLoads;		//= new FramedPointLoadsCommand(this);
-	private Command				cmdFrameElLineLoads;	//= new FramedLineLoadsCommand(this);
+	private Command				cmdElementConcLoad		= new ElementsConcentradedLoadsCommand(this);
+	private Command				cmdElementLineLoads		= new ElementsDistributedLoadsCommand(this);
 	private Command				cmdElAttributes			= new ElementAttributesCommand(this, 0);
 	private Command				cmdTempChanges			= new ElementAttributesCommand(this, 1);
 	private Command				cmdEndReleases			= new ElementAttributesCommand(this, 2);
@@ -1388,12 +1390,12 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemElemAttr.setMnemonic(KeyEvent.VK_A);
 		
 		menuElement.add(itemElemPtLoads);
-		itemElemPtLoads.setCommand(cmdElPointLoads);
+		itemElemPtLoads.setCommand(cmdElementConcLoad);
 		itemElemPtLoads.addActionListener(this);
 		itemElemPtLoads.setEnabled(true);
 
 		menuElement.add(itemElemLineLoads);
-		itemElemLineLoads.setCommand(cmdFrameElLineLoads);
+		itemElemLineLoads.setCommand(cmdElementLineLoads);
 		itemElemLineLoads.addActionListener(this);
 		itemElemLineLoads.setEnabled(true);
 		
@@ -1637,14 +1639,14 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		loadsToolBar.add(btnElemPtLoads);
 		setDimensionButtons(btnElemPtLoads);
 		btnElemPtLoads.removeListeners();
-		btnElemPtLoads.setCommand(cmdElPointLoads);
+		btnElemPtLoads.setCommand(cmdElementConcLoad);
 		btnElemPtLoads.addActionListener(this);
 		btnElemPtLoads.setEnabled(true);
 		
 		loadsToolBar.add(btnElemLineLoads);
 		setDimensionButtons(btnElemLineLoads);
 		btnElemLineLoads.removeListeners();
-		btnElemLineLoads.setCommand(cmdFrameElLineLoads);
+		btnElemLineLoads.setCommand(cmdElementLineLoads);
 		btnElemLineLoads.addActionListener(this);
 		btnElemLineLoads.setEnabled(true);
 		

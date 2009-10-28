@@ -116,10 +116,10 @@ public class PanelsTable extends Container {
         jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.PAGE_AXIS));
         
         jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel3.setLayout(null);
+        jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
         
         jPanel4.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel4.setLayout(null);
+        jPanel4.setLayout(new BoxLayout(jPanel4, BoxLayout.PAGE_AXIS));
 
         for (int i = 0; i < listL.size(); i++) {
         	jPanel2.add(listL.get(i));
@@ -190,7 +190,7 @@ public class PanelsTable extends Container {
     	headerR1.setMinimumSize(dimHeader);
     	headerR1.setMaximumSize(dimHeader);
     	headerR1.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-    	headerR1.setBounds(0, 1, dimHeader.width, dimHeader.height);
+    	headerR1.setBounds(0, 0, dimHeader.width, dimHeader.height);
     	rightComp1.add(headerR1);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
@@ -223,7 +223,7 @@ public class PanelsTable extends Container {
     	// the right side list (2)
     	ArrayList<JComponent> rightComp2 = new ArrayList<JComponent>();
     	
-    	JTextField headerR2 = new JTextField(rightHeader1);
+    	JTextField headerR2 = new JTextField(rightHeader2);
     	headerR2.setHorizontalAlignment(SwingConstants.CENTER);
     	headerR2.setBackground(headerColor);
     	headerR2.setForeground(Color.BLACK);
@@ -231,7 +231,7 @@ public class PanelsTable extends Container {
     	headerR2.setMinimumSize(dimHeader);
     	headerR2.setMaximumSize(dimHeader);
     	headerR2.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-    	headerR2.setBounds(0, 1, dimHeader.width, dimHeader.height);
+    	headerR2.setBounds(0, 0, dimHeader.width, dimHeader.height);
     	rightComp2.add(headerR2);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
@@ -278,6 +278,9 @@ public class PanelsTable extends Container {
 			
 			listR1.get(i).setBackground(background);
 			listR1.get(i).setForeground(this.foreground);
+			
+			listR2.get(i).setBackground(background);
+			listR2.get(i).setForeground(this.foreground);
 		}
     	
     	jPanel2.setBackground(background);
@@ -285,6 +288,9 @@ public class PanelsTable extends Container {
 		
 		jPanel3.setBackground(background);
 		jPanel3.setForeground(this.foreground);
+		
+		jPanel4.setBackground(background);
+		jPanel4.setForeground(this.foreground);
     }
     
     /**
@@ -292,9 +298,14 @@ public class PanelsTable extends Container {
      * @param row the row number
      * @param value the value to set
      */
-    public void setComponentValue(int row, Object value) {
+    public void setComponentValue(int row, int col, Object value) {
     	if (compType == COMPONENT_JCHECKBOX) {
-    		((JCheckBox) listR1.get(row + 1)).setSelected((Boolean) value);
+    		if (col == 1) {
+				((JCheckBox) listR1.get(row + 1)).setSelected((Boolean) value);
+			} else if (col == 2) {
+				((JCheckBox) listR2.get(row + 1)).setSelected((Boolean) value);			
+			}
+    		
     		//if ((Boolean) value) {
     			//((JCheckBox) listR.get(row + 1)).setText("     RESTRICTED");
     			//((JCheckBox) listR.get(row + 1)).setToolTipText("Uncheck it to free.");
@@ -303,7 +314,13 @@ public class PanelsTable extends Container {
     			//((JCheckBox) listR.get(row + 1)).setToolTipText("Check it to restrict.");
     		//}
     	} else if (compType == COMPONENT_JTEXTFIELD) {
-    		((JTextField) listR1.get(row + 1)).setText("" + value);
+    		if (col == 1) {
+				((JTextField) listR1.get(row + 1)).setText("" + value);
+			} else if (col == 2) {
+				((JTextField) listR2.get(row + 1)).setText("" + value);	
+			}
+    		
+    		
     	}
     }
     
@@ -312,13 +329,27 @@ public class PanelsTable extends Container {
      * @param row the row number
      * @return the value of the component
      */
-    public Object getComponentValue(int row) {
+    public Object getComponentValue(int row, int col){
     	Object obj = null;
     	
     	if (compType == COMPONENT_JCHECKBOX) {
-    		obj = ((JCheckBox) listR1.get(row + 1)).isSelected();
+    		if (col == 1) {
+				obj = ((JCheckBox) listR1.get(row + 1)).isSelected();
+			} else if (col == 2) {
+				obj = ((JCheckBox) listR2.get(row + 1)).isSelected();	
+			}    		
+    		
     	} else if (compType == COMPONENT_JTEXTFIELD) {
-    		obj = Double.parseDouble(((JTextField) listR1.get(row + 1)).getText());
+    		if (col == 1) {
+
+        		obj = Double.parseDouble(((JTextField) listR1.get(row + 1)).getText());
+			} else if (col == 2) {
+
+	    		obj = Double.parseDouble(((JTextField) listR2.get(row + 1)).getText());
+			}    		
+    		
+    		
+    		
     	}
 		return obj;
     }

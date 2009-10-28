@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
@@ -81,10 +80,8 @@ private static final long		serialVersionUID	= 1L;
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
-	private JPanel	        		panel;
 	private JComboBox               loadings; 
 	private ResourceBundle			bundle;
-	private HalfEdgeDataStructure	dataStructure;
 	private ArrayList<Vertex>		vertexList;
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
@@ -106,9 +103,7 @@ private static final long		serialVersionUID	= 1L;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();
 		this.loadingsID = combinable.getLoadingsLabels();
-		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
-		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -212,28 +207,9 @@ private static final long		serialVersionUID	= 1L;
 		tableLoads.setHeader("Load Direction", "Value");
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();
-		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		
-		if (l != null) {
-			DoublePointValues values = l.getNodalLoads().get(vertexList.get(0).getId());
-			
-			for (int i = 0; i < leftList.size(); i++) {
-				try {
-					tableLoads.setComponentValue(i, values.getDoublePointValue(i));
-					
-				} catch (NullPointerException e) {
-					tableLoads.setComponentValue(i, 0.0);
-				}
-			}
-		} else {
-			for (int i = 0; i < leftList.size(); i++) {
+		updateValues();
 				
-					tableLoads.setComponentValue(i, 0.0);
-			
-			}
-		}
-		
-		
 		return panelLoads;
 	}
     	
@@ -292,6 +268,31 @@ private static final long		serialVersionUID	= 1L;
 
 // ****************************************************************************
 
+	public void updateValues(){
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		
+		if (l != null) {
+			DoublePointValues values = l.getNodalLoads().get(vertexList.get(0).getId());
+			
+			for (int i = 0; i < leftList.size(); i++) {
+				try {
+					tableLoads.setComponentValue(i, values.getDoublePointValue(i));
+					
+				} catch (NullPointerException e) {
+					tableLoads.setComponentValue(i, 0.0);
+				}
+			}
+		} else {
+			for (int i = 0; i < leftList.size(); i++) {
+				
+					tableLoads.setComponentValue(i, 0.0);
+			
+			}
+		}
+	}
+	
+	
+	
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
@@ -306,7 +307,7 @@ private static final long		serialVersionUID	= 1L;
 						
 						DoublePointValues values = new DoublePointValues();
 						for (int k = 0; k < leftList.size(); k++) {
-							values.addPointValue((Double)tableLoads.getComponentValue(k));
+							values.addPointValue((Double) tableLoads.getComponentValue(k));
 						}
 						
 						
@@ -331,9 +332,9 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == btnNewLoading) {
 			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
 			cmd.execute();
-			panel.repaint();
-			
-						
+					
+		} else if (e.getSource() == loadings) {
+			updateValues();
 		}
 		
 	}
