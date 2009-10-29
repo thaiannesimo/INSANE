@@ -30,10 +30,8 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsConcentradedDialog;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsDistributedDialog;
 
 /**

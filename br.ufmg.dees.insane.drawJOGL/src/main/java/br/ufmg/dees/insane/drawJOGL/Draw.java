@@ -32,7 +32,13 @@ import java.awt.Rectangle;
 
 import javax.media.opengl.GL;
 
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class representing a generic draw.
@@ -136,6 +142,32 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 		}
 	}
 
+	/* Rotates.
+	 * 
+	 * @param p3d p3d
+	 * @return rotated point
+	 */
+	protected IPoint3d rotate(double[] angles, IPoint3d p3d) {
+		GeometricTransformation trans = new GeometricTransformation();
+		trans.addTransformation(new RotationInX(angles[0] * 180 / Math.PI));
+		trans.addTransformation(new RotationInY(angles[1] * 180 / Math.PI));
+		trans.addTransformation(new RotationInZ(angles[2] * 180 / Math.PI));
+
+		IMatrix m = trans.getMatrix();
+		IMatrix pt = new IMatrix(1, 4);
+		pt.setElement(0, 0, p3d.getX());
+		pt.setElement(0, 1, p3d.getY());
+		pt.setElement(0, 2, p3d.getZ());
+		pt.setElement(0, 3, 1);
+		pt.mul(m);
+		double x = pt.getElement(0, 0);
+		double y = pt.getElement(0, 1);
+		double z = pt.getElement(0, 2);
+		IPoint3d p = new IPoint3d(x, y, z);
+
+		return p;
+	}
+	
 	/**
 	 * Return the IView.
 	 * @return the view the IView.

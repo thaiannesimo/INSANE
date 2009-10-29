@@ -35,10 +35,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 
-import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
-import javax.media.opengl.glu.GLU;
-import javax.media.opengl.glu.GLUquadric;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
@@ -225,7 +222,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void display(GLAutoDrawable drawable) {
-		axisDrawGlobal(drawable);
+		//axisDrawGlobal(drawable);
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -637,110 +634,110 @@ public class PostpJOGLController extends ControllerJOGL {
 		return null;
 	}
 
-	/**
-	 * @param dr GLAutoDrawable.
-	 */
-	private void axisDrawGlobal(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
-
-		// getting delta value
-		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double deltaY = 35.0 * aux2.distance(aux);
-		double deltaX = 1.2 * deltaY / 35.0;
-
-		// getting delta value
-		aux = new IPoint3d(this.view.getDrawingAreaJOGL().getWidth(), 0.0, 0.0);
-		auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-		auxView2 = new Point(0, 0);
-		aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double width = aux2.getX();
-
-		// getting delta value
-		aux = new IPoint3d(0.0, this.view.getDrawingAreaJOGL().getHeight(), 0.0);
-		auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-		auxView2 = new Point(0, 0);
-		aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double heigth = aux2.getY();
-
-		double delta = 2 * deltaX;
-
-		double positionX = 0.97 * width;
-		double positionY = -0.94 * heigth;
-		double positionZ = this.view.getDrawingAreaJOGL().getLimits()[4];
-
-		GLU glu = new GLU();
-		gl.glEnable(GL.GL_LIGHT0);
-		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-		gl.glEnable(GL.GL_COLOR_MATERIAL);
-
-		GLUquadric quadric = glu.gluNewQuadric();
-		glu.gluQuadricTexture(quadric, true);
-
-		gl.glPushMatrix();
-		gl.glLoadIdentity();
-
-		// X AXIS
-		// draw Cone
-		gl.glColor3d(0.0, 0.0, 1.0);
-
-		gl.glPushMatrix();
-		gl.glTranslated(positionX + deltaX, positionY, positionZ);
-		gl.glRotated(90.0, 0.0, 1.0, 0.0);
-		glu.gluCylinder(quadric, 0.1 * delta, 0.0, 0.5 * delta, 12, 3);
-		gl.glPopMatrix();
-
-		// draw Cylinder
-		gl.glPushMatrix();
-		gl.glTranslated(positionX, positionY, positionZ);
-		gl.glRotated(90.0, 0.0, 1.0, 0.0);
-		glu.gluCylinder(quadric, 0.05 * delta, 0.05 * delta, 0.5 * delta, 12, 3);
-		gl.glPopMatrix();
-
-		// Y AXIS
-		// draw Cone
-		gl.glColor3d(1.0, 0.0, 0.0);
-
-		gl.glPushMatrix();
-		gl.glTranslated(positionX, positionY + deltaX, positionZ);
-		gl.glRotated(-90.0, 1.0, 0.0, 0.0);
-		glu.gluCylinder(quadric, 0.1 * delta, 0.0, 0.5 * delta, 12, 3);
-		gl.glPopMatrix();
-
-		// draw Cylinder
-		gl.glPushMatrix();
-		gl.glTranslated(positionX, positionY, positionZ);
-		gl.glRotated(-90.0, 1.0, 0.0, 0.0);
-		glu.gluCylinder(quadric, 0.05 * delta, 0.05 * delta, 0.5 * delta, 12, 3);
-		gl.glPopMatrix();
-
-		// Z AXIS
-		// draw Cone
-		gl.glColor3d(0.0, 1.0, 0.0);
-
-		gl.glPushMatrix();
-		gl.glTranslated(positionX - 0.375 * deltaX, positionY - 0.55 * deltaX, positionZ);
-		gl.glRotated(-45.0, 0.0, 1.0, 0.0);
-		gl.glRotated(45.0, 1.0, 0.0, 0.0);
-		glu.gluCylinder(quadric, 0.1 * delta, 0.0, 0.5 * delta, 12, 3);
-		gl.glPopMatrix();
-
-		// draw Cylinder
-		gl.glPushMatrix();
-		gl.glTranslated(positionX, positionY, positionZ - 1.5 * deltaX);
-		gl.glRotated(-45.0, 0.0, 1.0, 0.0);
-		gl.glRotated(45.0, 1.0, 0.0, 0.0);
-		glu.gluCylinder(quadric, 0.05 * delta, 0.05 * delta, 0.5 * delta, 12, 3);
-		gl.glPopMatrix();
-
-		gl.glPopMatrix();
-		gl.glEnable(GL.GL_DEPTH_TEST);
-
-		gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
-		gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
-
-	}
+//	/**
+//	 * @param dr GLAutoDrawable.
+//	 */
+//	private void axisDrawGlobal(GLAutoDrawable dr) {
+//		GL gl = dr.getGL();
+//
+//		// getting delta value
+//		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+//		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+//		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+//		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+//		double deltaY = 35.0 * aux2.distance(aux);
+//		double deltaX = 1.2 * deltaY / 35.0;
+//
+//		// getting delta value
+//		aux = new IPoint3d(this.view.getDrawingAreaJOGL().getWidth(), 0.0, 0.0);
+//		auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+//		auxView2 = new Point(0, 0);
+//		aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+//		double width = aux2.getX();
+//
+//		// getting delta value
+//		aux = new IPoint3d(0.0, this.view.getDrawingAreaJOGL().getHeight(), 0.0);
+//		auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+//		auxView2 = new Point(0, 0);
+//		aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+//		double heigth = aux2.getY();
+//
+//		double delta = 2 * deltaX;
+//
+//		double positionX = 0.97 * width;
+//		double positionY = -0.94 * heigth;
+//		double positionZ = this.view.getDrawingAreaJOGL().getLimits()[4];
+//
+//		GLU glu = new GLU();
+//		gl.glEnable(GL.GL_LIGHT0);
+//		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+//		gl.glEnable(GL.GL_COLOR_MATERIAL);
+//
+//		GLUquadric quadric = glu.gluNewQuadric();
+//		glu.gluQuadricTexture(quadric, true);
+//
+//		gl.glPushMatrix();
+//		gl.glLoadIdentity();
+//
+//		// X AXIS
+//		// draw Cone
+//		gl.glColor3d(0.0, 0.0, 1.0);
+//
+//		gl.glPushMatrix();
+//		gl.glTranslated(positionX + deltaX, positionY, positionZ);
+//		gl.glRotated(90.0, 0.0, 1.0, 0.0);
+//		glu.gluCylinder(quadric, 0.1 * delta, 0.0, 0.5 * delta, 12, 3);
+//		gl.glPopMatrix();
+//
+//		// draw Cylinder
+//		gl.glPushMatrix();
+//		gl.glTranslated(positionX, positionY, positionZ);
+//		gl.glRotated(90.0, 0.0, 1.0, 0.0);
+//		glu.gluCylinder(quadric, 0.05 * delta, 0.05 * delta, 0.5 * delta, 12, 3);
+//		gl.glPopMatrix();
+//
+//		// Y AXIS
+//		// draw Cone
+//		gl.glColor3d(1.0, 0.0, 0.0);
+//
+//		gl.glPushMatrix();
+//		gl.glTranslated(positionX, positionY + deltaX, positionZ);
+//		gl.glRotated(-90.0, 1.0, 0.0, 0.0);
+//		glu.gluCylinder(quadric, 0.1 * delta, 0.0, 0.5 * delta, 12, 3);
+//		gl.glPopMatrix();
+//
+//		// draw Cylinder
+//		gl.glPushMatrix();
+//		gl.glTranslated(positionX, positionY, positionZ);
+//		gl.glRotated(-90.0, 1.0, 0.0, 0.0);
+//		glu.gluCylinder(quadric, 0.05 * delta, 0.05 * delta, 0.5 * delta, 12, 3);
+//		gl.glPopMatrix();
+//
+//		// Z AXIS
+//		// draw Cone
+//		gl.glColor3d(0.0, 1.0, 0.0);
+//
+//		gl.glPushMatrix();
+//		gl.glTranslated(positionX - 0.375 * deltaX, positionY - 0.55 * deltaX, positionZ);
+//		gl.glRotated(-45.0, 0.0, 1.0, 0.0);
+//		gl.glRotated(45.0, 1.0, 0.0, 0.0);
+//		glu.gluCylinder(quadric, 0.1 * delta, 0.0, 0.5 * delta, 12, 3);
+//		gl.glPopMatrix();
+//
+//		// draw Cylinder
+//		gl.glPushMatrix();
+//		gl.glTranslated(positionX, positionY, positionZ - 1.5 * deltaX);
+//		gl.glRotated(-45.0, 0.0, 1.0, 0.0);
+//		gl.glRotated(45.0, 1.0, 0.0, 0.0);
+//		glu.gluCylinder(quadric, 0.05 * delta, 0.05 * delta, 0.5 * delta, 12, 3);
+//		gl.glPopMatrix();
+//
+//		gl.glPopMatrix();
+//		gl.glEnable(GL.GL_DEPTH_TEST);
+//
+//		gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+//		gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+//
+//	}
 
 }

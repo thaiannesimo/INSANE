@@ -25,10 +25,6 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
-import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -47,7 +43,7 @@ public class OffsetObjectCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
-	private ResourceBundle		bundle;
+	//private ResourceBundle		bundle;
 
 	/**
 	 * Default constructor.

@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public class FluidFlow extends ProblemDriver {
 
+	private static final long serialVersionUID = 1L;
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {

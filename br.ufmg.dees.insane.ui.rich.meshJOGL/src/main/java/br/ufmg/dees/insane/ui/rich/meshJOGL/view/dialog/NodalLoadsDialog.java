@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;

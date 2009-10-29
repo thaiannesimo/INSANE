@@ -113,33 +113,33 @@ public class NodalLoadsComposer implements Composable {
 			boolean nLMy = false;
 			boolean nLMz = false;
 
-			if (vertex.getValues().containsKey("Load-Dx")) {
-				if (((Double) vertex.getValue("Load-Dx")) != 0.0) {
+			if (vertex.getValues().containsKey("Force-Dx")) {
+				if (((Double) vertex.getValue("Force-Dx")) != 0.0) {
 					nLFx = true;
 				}
 			}
-			if (vertex.getValues().containsKey("Load-Dy")) {
-				if (((Double) vertex.getValue("Load-Dy")) != 0.0) {
+			if (vertex.getValues().containsKey("Force-Dy")) {
+				if (((Double) vertex.getValue("Force-Dy")) != 0.0) {
 					nLFy = true;
 				}
 			}
-			if (vertex.getValues().containsKey("Load-Dz")) {
-				if (((Double) vertex.getValue("Load-Dz")) != 0.0) {
+			if (vertex.getValues().containsKey("Force-Dz")) {
+				if (((Double) vertex.getValue("Force-Dz")) != 0.0) {
 					nLFz = true;
 				}
 			}
-			if (vertex.getValues().containsKey("Load-Rx")) {
-				if (((Double) vertex.getValue("Load-Rx")) != 0.0) {
+			if (vertex.getValues().containsKey("Force-Rx")) {
+				if (((Double) vertex.getValue("Force-Rx")) != 0.0) {
 					nLMx = true;
 				}
 			}
-			if (vertex.getValues().containsKey("Load-Ry")) {
-				if (((Double) vertex.getValue("Load-Ry")) != 0.0) {
+			if (vertex.getValues().containsKey("Force-Ry")) {
+				if (((Double) vertex.getValue("Force-Ry")) != 0.0) {
 					nLMy = true;
 				}
 			}
-			if (vertex.getValues().containsKey("Load-Rz")) {
-				if (((Double) vertex.getValue("Load-Rz")) != 0.0) {
+			if (vertex.getValues().containsKey("Force-Rz")) {
+				if (((Double) vertex.getValue("Force-Rz")) != 0.0) {
 					nLMz = true;
 				}
 			}
@@ -147,15 +147,15 @@ public class NodalLoadsComposer implements Composable {
 			if (nLFx) {
 				Draw draw = new NodalLoadDraw.FX(vertex.getCoords(), this.view, vertex);
 				draw.setRepresents(vertex);
-				if (((Double) vertex.getValue("Load-Dx")) > 0) {
+				if (((Double) vertex.getValue("Force-Dx")) > 0) {
 					draw.setAngle(0);
 					draw.setLabelOn(false);
-					draw.setLabel("" + (vertex.getValue("Load-Dx")));
+					draw.setLabel("" + (vertex.getValue("Force-Dx")));
 
-				} else if (((Double) vertex.getValue("Load-Dx")) < 0) {
+				} else if (((Double) vertex.getValue("Force-Dx")) < 0) {
 					draw.setAngle(Math.PI);
 					draw.setLabelOn(false);
-					draw.setLabel("" + (vertex.getValue("Load-Dx")));
+					draw.setLabel("" + (vertex.getValue("Force-Dx")));
 				}
 				nodalLoadsDraw.add(draw);
 			}
@@ -163,14 +163,14 @@ public class NodalLoadsComposer implements Composable {
 			if (nLFy) {
 				Draw draw = new NodalLoadDraw.FY(vertex.getCoords(), this.view, vertex);
 				draw.setRepresents(vertex);
-				if (((Double) vertex.getValue("Load-Dy")) > 0) {
+				if (((Double) vertex.getValue("Force-Dy")) > 0) {
 					draw.setAngle(0);
 					draw.setLabelOn(false);
-					draw.setLabel("" + (vertex.getValue("Load-Dy")));
-				} else if (((Double) vertex.getValue("Load-Dy")) < 0) {
+					draw.setLabel("" + (vertex.getValue("Force-Dy")));
+				} else if (((Double) vertex.getValue("Force-Dy")) < 0) {
 					draw.setAngle(Math.PI);
 					draw.setLabelOn(false);
-					draw.setLabel("" + (vertex.getValue("Load-Dy")));
+					draw.setLabel("" + (vertex.getValue("Force-Dy")));
 				}
 				nodalLoadsDraw.add(draw);
 			}
@@ -178,14 +178,14 @@ public class NodalLoadsComposer implements Composable {
 			if (nLFz) {
 				Draw draw = new NodalLoadDraw.FZ(vertex.getCoords(), this.view, vertex);
 				draw.setRepresents(vertex);
-				if (((Double) vertex.getValue("Load-Dz")) > 0) {
+				if (((Double) vertex.getValue("Force-Dz")) > 0) {
 					draw.setAngle(0);
 					draw.setLabelOn(false);
-					draw.setLabel("" + (vertex.getValue("Load-Dz")));
-				} else if (((Double) vertex.getValue("Load-Dz")) < 0) {
+					draw.setLabel("" + (vertex.getValue("Force-Dz")));
+				} else if (((Double) vertex.getValue("Force-Dz")) < 0) {
 					draw.setAngle(Math.PI);
 					draw.setLabelOn(false);
-					draw.setLabel("" + (vertex.getValue("Load-Dz")));
+					draw.setLabel("" + (vertex.getValue("Force-Dz")));
 				}
 				nodalLoadsDraw.add(draw);
 			}
@@ -193,9 +193,9 @@ public class NodalLoadsComposer implements Composable {
 			if (nLMx) {
 				Draw draw = new NodalLoadDraw.MX(vertex.getCoords(), this.view, vertex);
 				draw.setRepresents(vertex);
-				if (((Double) vertex.getValue("Load-Rx")) > 0) {
+				if (((Double) vertex.getValue("Force-Rx")) > 0) {
 					draw.setAngle(0);
-				} else if (((Double) vertex.getValue("Load-Rx")) < 0) {
+				} else if (((Double) vertex.getValue("Force-Rx")) < 0) {
 					draw.setAngle(Math.PI);
 				}
 				nodalLoadsDraw.add(draw);
@@ -204,9 +204,9 @@ public class NodalLoadsComposer implements Composable {
 			if (nLMy) {
 				Draw draw = new NodalLoadDraw.MY(vertex.getCoords(), this.view, vertex);
 				draw.setRepresents(vertex);
-				if (((Double) vertex.getValue("Load-Ry")) > 0) {
+				if (((Double) vertex.getValue("Force-Ry")) > 0) {
 					draw.setAngle(0);
-				} else if (((Double) vertex.getValue("Load-Ry")) < 0) {
+				} else if (((Double) vertex.getValue("Force-Ry")) < 0) {
 					draw.setAngle(Math.PI);
 				}
 				nodalLoadsDraw.add(draw);
@@ -215,9 +215,9 @@ public class NodalLoadsComposer implements Composable {
 			if (nLMz) {
 				Draw draw = new NodalLoadDraw.MZ(vertex.getCoords(), this.view, vertex);
 				draw.setRepresents(vertex);
-				if (((Double) vertex.getValue("Load-Rz")) > 0) {
+				if (((Double) vertex.getValue("Force-Rz")) > 0) {
 					draw.setAngle(0);
-				} else if (((Double) vertex.getValue("Load-Rz")) < 0) {
+				} else if (((Double) vertex.getValue("Force-Rz")) < 0) {
 					draw.setAngle(Math.PI);
 				}
 				nodalLoadsDraw.add(draw);
@@ -361,13 +361,13 @@ public class NodalLoadsComposer implements Composable {
 				draw = sts.next();
 				draw.setScale(1);
 				
-				Color bgColor = this.view.getViewState().getBgcolor();
-				if (bgColor.getRed() == 0 && bgColor.getGreen() == 0 && bgColor.getBlue() == 0) {
+				//Color bgColor = this.view.getViewState().getBgcolor();
+				//if (bgColor.getRed() == 0 && bgColor.getGreen() == 0 && bgColor.getBlue() == 0) {
 					((NodalLoadDraw) draw).setLoadColor(Color.GREEN);
-				} else {
-					((NodalLoadDraw) draw).setLoadColor(new Color(0, 0, 150));
-					((NodalLoadDraw) draw).setLoadColor(new Color(0, 0, 0));
-				}
+				//} else {
+				//	((NodalLoadDraw) draw).setLoadColor(new Color(0, 0, 150));
+				//	((NodalLoadDraw) draw).setLoadColor(new Color(0, 0, 0));
+				//}
 				
 				draw.draw(g);
 			}
