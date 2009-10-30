@@ -169,7 +169,7 @@ private static final long		serialVersionUID	= 1L;
 		if (loadingsID.size() != 0) {
 			loadings.setSelectedIndex(0);
 		}		
-		
+		loadings.addActionListener(this);
 		btnNewLoading = new JButton("New");
 		this.setDimensionComponent(btnNewLoading, dimButtons);
 		btnNewLoading.addActionListener(this);
@@ -198,8 +198,9 @@ private static final long		serialVersionUID	= 1L;
   		lineLoads = new JComboBox();
 		this.setDimensionComponent(lineLoads, dimComboBox);
 		
-		
 		this.updateLineLoads();
+		
+		lineLoads.addActionListener(this);
 		
 		btnNewLineLoad = new JButton("New");
 		this.setDimensionComponent(btnNewLineLoad, dimButtons);
@@ -391,12 +392,17 @@ private static final long		serialVersionUID	= 1L;
 
 	private void updateLineLoads(){
 					
+		if (loadings.getSelectedItem() != null) {
+			if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
+				lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+			}
+		}
+		
 		for (int i = 0; i < lineLoadsList.size(); i++) {
 			if (lineLoadsList.get(i) instanceof LineLoad) {
 				lineLoads.addItem(lineLoadsList.get(i));
 			}
-		}
-				
+		}				
 
 		if (lineLoadsList.size() != 0) {
 			lineLoads.setSelectedIndex(0);
@@ -454,6 +460,9 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == btnNewLineLoad) {
 			Command cmd = new CreateNewLineLoadCommand(intFrame, lineLoads);
 			cmd.execute();
+			
+		} else if (e.getSource() == lineLoads) {
+			
 		}
 		
 	}

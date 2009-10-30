@@ -79,7 +79,7 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		this.loadingNames = combinable.getLoadingsLabels();
 		this.lineLoads = lineLoads;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.setTitle("Loading");
+		this.setTitle("Line Load");
 		initialize();
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
@@ -107,7 +107,7 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadingNames.size() + 1);
-		txtfName = new JTextField("Loadind" + next);
+		txtfName = new JTextField("LineLoad" + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------

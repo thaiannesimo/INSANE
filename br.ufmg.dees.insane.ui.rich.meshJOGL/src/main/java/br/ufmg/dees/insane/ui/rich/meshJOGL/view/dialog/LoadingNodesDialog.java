@@ -155,6 +155,7 @@ private static final long		serialVersionUID	= 1L;
 		if (loadingsID.size() != 0) {
 			loadings.setSelectedIndex(0);
 		}		
+		loadings.addActionListener(this);
 		
 		btnNewLoading = new JButton("New");
 		this.setDimensionComponent(btnNewLoading, dimButtons);
@@ -335,6 +336,7 @@ private static final long		serialVersionUID	= 1L;
 					
 		} else if (e.getSource() == loadings) {
 			updateValues();
+			loadings.repaint();
 		}
 		
 	}

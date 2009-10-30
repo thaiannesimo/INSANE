@@ -36,7 +36,10 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -48,6 +51,7 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
@@ -59,11 +63,10 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewConcLoadCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
-import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.loads.PontualLoad;
 
 /**
  * This class represents a dialog to set nodal load.
@@ -77,19 +80,25 @@ private static final long		serialVersionUID	= 1L;
 	private JButton					btnCancel;
 	private JButton					btnOk;
 	private JButton					btnNewLoading;
+	private JButton					btnNewConcLoad;
+	private JTextField				fieldLenght;
+	private JTextField				fieldDistA;
+	
+	
 
 	private TwoPanelsTable			tableLoads;
 	
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
-	private JPanel	        		panel;
 	private JComboBox               loadings; 
+	private JComboBox               concLoads; 
 	private ResourceBundle			bundle;
 	private ArrayList<Edge>			edgeList;
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
 	private ArrayList<String>		loadingsID;
+	private HashMap<String, ArrayList<PontualLoad>> concLoadMap;    
 	private Image                   ico;
 	
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
@@ -108,11 +117,12 @@ private static final long		serialVersionUID	= 1L;
 		this.combinable = intFrame.getCombinable();
 		this.loadingsID = combinable.getLoadingsLabels();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+		this.concLoadMap = new HashMap<String, ArrayList<PontualLoad>>();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
 		this.setTitle("Elements Concentraded Loads");
-		this.setDimensionComponent(this, new Dimension(w, 360));
+		this.setDimensionComponent(this, new Dimension(w, 485));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
 		this.setModal(false);
@@ -128,6 +138,8 @@ private static final long		serialVersionUID	= 1L;
 		container = getContentPane();
 		container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
 		container.add(BorderLayout.NORTH, getLoadingPanel());
+		container.add(getConcLoadPanel());
+		container.add(getDistancePanel());
 		container.add(getTabLoads());
 		container.add(getAnalysisPanel());
 		container.add(getPanelButtons());
@@ -140,8 +152,7 @@ private static final long		serialVersionUID	= 1L;
     private JPanel getLoadingPanel() {
         
     	Dimension dimLoadingPanel  = new Dimension(w, 60);
-    	
-    	
+    	    	
     	JPanel loadingPanel = new JPanel();
     	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
     	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current Loading"));
@@ -149,13 +160,13 @@ private static final long		serialVersionUID	= 1L;
     	  		
   		Dimension dimComboBox = new Dimension(180, 25);
   		loadings = new JComboBox();
+  		loadings.addActionListener(this);
 		this.setDimensionComponent(loadings, dimComboBox);
 
 		for (int i = 0; i < loadingsID.size(); i++) {
 			loadings.addItem(loadingsID.get(i));
 		}
 		
-
 		if (loadingsID.size() != 0) {
 			loadings.setSelectedIndex(0);
 		}		
@@ -171,6 +182,83 @@ private static final long		serialVersionUID	= 1L;
 	    return loadingPanel;
     } 	
 	
+    /**
+     * Returns the conc load panel.
+     * @return elemAnalysisPanel
+     */
+    private JPanel getConcLoadPanel() {
+        
+    	Dimension dimLoadingPanel  = new Dimension(w, 60);
+    	    	
+    	JPanel loadingPanel = new JPanel();
+    	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current concentrated load"));
+    	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
+    	  		
+  		Dimension dimComboBox = new Dimension(180, 25);
+  		concLoads = new JComboBox();
+		this.setDimensionComponent(concLoads, dimComboBox);
+		//this.updateConcLoads();
+		
+		concLoads.addActionListener(this);
+		
+		btnNewConcLoad = new JButton("New");
+		this.setDimensionComponent(btnNewConcLoad, dimButtons);
+		btnNewConcLoad.addActionListener(this);
+				
+		loadingPanel.add(concLoads);
+		loadingPanel.add(btnNewConcLoad);
+		
+	    return loadingPanel;
+    } 	
+    
+    /**
+     * Returns the distance panel.
+     * @return distancePanel
+     */
+    private JPanel getDistancePanel() {
+        
+    	Dimension dimDistancePanel  = new Dimension(w, 60);
+    	    	
+    	JPanel distancePanel = new JPanel();
+    	distancePanel.setLayout(new BoxLayout(distancePanel, BoxLayout.X_AXIS));
+    	this.setDimensionComponent(distancePanel, dimDistancePanel);
+    	
+    	NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
+    	
+		String length = numberFormat.format(edgeList.get(0).getLength()); 
+        	
+		JPanel panelLength = new JPanel();
+		panelLength.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+		panelLength.setBorder(BorderFactory.createTitledBorder("Lenght:"));
+		fieldLenght = new JTextField();
+		fieldLenght.setText("" + length);
+		fieldLenght.setEditable(false);
+		this.setDimensionComponent(fieldLenght, dimButtons);
+		panelLength.add(fieldLenght);
+		
+		JPanel panelDistA = new JPanel();
+		panelDistA.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+		panelDistA.setBorder(BorderFactory.createTitledBorder("Dist:"));
+		fieldDistA = new JTextField();
+		fieldDistA.setText("0.0");
+		fieldDistA.setEditable(true);
+		this.setDimensionComponent(fieldDistA, dimButtons);
+		panelDistA.add(fieldDistA);
+				
+		if (edgeList.size() != 1) {
+			fieldLenght.setText("");
+			fieldDistA.setText("");
+			fieldDistA.setEditable(false);						
+		}
+				
+		distancePanel.add(panelLength);
+		distancePanel.add(panelDistA);
+		
+	    return distancePanel;
+    } 	
+    
 	
     /**
      * Returns the analysis model panel.
@@ -213,24 +301,24 @@ private static final long		serialVersionUID	= 1L;
 		tableLoads.enable();
 		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		
-		if (l != null) {
-			DoublePointValues valuesA = l.getElementLoads().get(edgeList.get(0)).get(0).getList().get(0).getLoads();
+	//	if (l != null) {
+		//	DoublePointValues valuesA = l.getElementConcLoads().get(edgeList.get(0)).get(0).getList().get(0).getLoads();
 					
-			for (int i = 0; i < leftList.size(); i++) {
-				try {
-					tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));
+		//	for (int i = 0; i < leftList.size(); i++) {
+				//try {
+				//	tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));
 					
-				} catch (NullPointerException e) {
-					tableLoads.setComponentValue(i, 0.0);
+				//} catch (NullPointerException e) {
+				//	tableLoads.setComponentValue(i, 0.0);
 				
-				}
-			}
-		} else {
+				//}
+			//}
+	//	} else {
 			for (int i = 0; i < leftList.size(); i++) {
 				tableLoads.setComponentValue(i, 0.0);
 					
 			}
-		}
+		//}
 		
 		
 		return panelLoads;
@@ -299,20 +387,7 @@ private static final long		serialVersionUID	= 1L;
 			try {
 											
 				for (int i = 0; i < edgeList.size(); i++) {
-						ArrayList<DomainLoad> domainLoads = new ArrayList<DomainLoad>();
-						
-						DoublePointValues valuesA = new DoublePointValues();
-						
-						for (int k = 0; k < leftList.size(); k++) {
-							valuesA.addPointValue((Double) tableLoads.getComponentValue(k));
-						
-						}
-						
-						domainLoads.add(new LineLoad());
-						
-						
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), null);
-										
+					
 				}
 				
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
@@ -332,11 +407,61 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == btnNewLoading) {
 			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
 			cmd.execute();
-			panel.repaint();
+								
+		} else if (e.getSource() == btnNewConcLoad) {
+			Command cmd = new CreateNewConcLoadCommand(intFrame, this);
+			cmd.execute();
+
+		} else if (e.getSource() == loadings) {
 			
-						
-		}
+			concLoadMap.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
 		
+		} else if (e.getSource() == concLoads) {
+			
+		} 
+		
+	}
+	
+	/**
+	 * @return the loadings
+	 */
+	public JComboBox getLoadings() {
+		return loadings;
+	}
+
+	/**
+	 * @param loadings the loadings to set
+	 */
+	public void setLoadings(JComboBox loadings) {
+		this.loadings = loadings;
+	}
+
+	/**
+	 * @return the concLoads
+	 */
+	public JComboBox getConcLoads() {
+		return concLoads;
+	}
+
+	/**
+	 * @param concLoads the concLoads to set
+	 */
+	public void setConcLoads(JComboBox concLoads) {
+		this.concLoads = concLoads;
+	}
+
+	/**
+	 * @return the concLoadMap
+	 */
+	public HashMap<String, ArrayList<PontualLoad>> getConcLoadMap() {
+		return concLoadMap;
+	}
+
+	/**
+	 * @param concLoadMap the concLoadMap to set
+	 */
+	public void setConcLoadMap(HashMap<String, ArrayList<PontualLoad>> concLoadMap) {
+		this.concLoadMap = concLoadMap;
 	}
 
 	/** {@inheritDoc} */

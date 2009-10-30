@@ -42,7 +42,7 @@ public class Loading {
 	
 	private HashMap<String, DoublePointValues> nodalLoads;
 	private HashMap<String, ArrayList<DomainLoad>> elementLoads;
-	
+		
 	/** The constructor.
 	 * @param id the loading name
 	 */
@@ -109,9 +109,5 @@ public class Loading {
 	public void setId(String id) {
 		this.id = id;
 	}
-
-	
-	
-	
 
 }
