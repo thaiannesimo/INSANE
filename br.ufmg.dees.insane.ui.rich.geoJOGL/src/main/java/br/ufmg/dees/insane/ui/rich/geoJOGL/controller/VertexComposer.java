@@ -187,7 +187,7 @@ public class VertexComposer implements Composable {
 			} else if (vertexVisualizable.isCtrlPtsOn()) {
 				if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
 					pD.setSize(1);
-					pD.setColor(vertexVisualizable.getCtrlPtsColor());	
+					pD.setColor(vertexVisualizable.getCtrlPtsColor());
 				} else {
 					pD.setColor(vertexVisualizable.getColor());
 				}

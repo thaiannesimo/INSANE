@@ -492,8 +492,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					double y = Double.parseDouble(fieldVCenterCoordY.getText());
 					double z = Double.parseDouble(fieldVCenterCoordZ.getText());
 
+					//Vertex v = new Vertex();
+					
 					vCenterCoords = new IPoint3d(x, y, z);
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						//v = new Vertex("", vCenterCoords);
+						//v.setCtrlVertex(true);
+						//v.setNotMovable(true);
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vCenterCoords);
 						dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
@@ -510,12 +515,16 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 							opMV.addVertex(vCenterCoords);
 							dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
 							dataStructure.getVertex(vCenterCoords).setNotMovable(true);
+							//v = new Vertex("", vCenterCoords);
+							//v.setCtrlVertex(true);
+							//v.setNotMovable(true);
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
 					}
 					dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
 					vCenter = dataStructure.getVertex(vCenterCoords);
+					//vCenter = v;
 				}
 
 				verify();

@@ -40,6 +40,7 @@ public class PlanarSubdivision implements Serializable {
 	private LinkedList<Face> faceList = new LinkedList<Face>();
 	private LinkedList<Edge> edgeList = new LinkedList<Edge>();
 	private LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
+	private LinkedList<Vertex> ctrlPtsList = new LinkedList<Vertex>();
 	private String id;
 	private int maxNumOfVertices;
 	private int maxNumOfEdges;
@@ -102,6 +103,21 @@ public class PlanarSubdivision implements Serializable {
 	 */
 	public void setVertexList(LinkedList<Vertex> vertexList) {
 		this.vertexList = vertexList;
+	}
+	
+	/**
+	 * Return the ctrlPtsList.
+	 * @return the ctrlPtsList
+	 */
+	public LinkedList<Vertex> getCtrlPtsList() {
+		return ctrlPtsList;
+	}
+
+	/**
+	 * @param ctrlPtsList the ctrlPtsList to set
+	 */
+	public void setCtrlPtsList(LinkedList<Vertex> ctrlPtsList) {
+		this.ctrlPtsList = ctrlPtsList;
 	}
 
 	/**

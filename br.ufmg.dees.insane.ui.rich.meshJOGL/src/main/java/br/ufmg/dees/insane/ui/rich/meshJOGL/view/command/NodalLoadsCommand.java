@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import java.util.ArrayList;
-import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -43,9 +42,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingNodesDialog;
 public class NodalLoadsCommand implements Command, Cloneable {
 
 	private InternalInterfaceAttributes	intFrame;
-	private MeshJOGLController		controller;
+	private MeshJOGLController			controller;
 	private ArrayList<Vertex>			selected;
-	private ResourceBundle				bundle;
 
 // *****************************************************************************
 

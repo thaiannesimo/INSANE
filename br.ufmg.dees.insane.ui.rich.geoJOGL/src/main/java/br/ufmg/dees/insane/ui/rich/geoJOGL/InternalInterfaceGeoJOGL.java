@@ -767,12 +767,12 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		itemSelect.setText(bundle.getString("uiSelect"));
 		itemSelectByLine.setText(bundle.getString("uiSelectByLine"));
 		itemSelectByWindow.setText(bundle.getString("uiSelectByWindow"));
+		itemSelectByName.setText(bundle.getString("uiSelectByName"));
 		itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
 		itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
 		itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
 		itemSelectAll.setText(bundle.getString("uiSelectAll"));
 		itemDeSelectAll.setText(bundle.getString("uiUnselectAll"));
-		itemSelectByName.setText(bundle.getString("uiSelectByName"));
 
 		selectToolBar.setName(bundle.getString("uiSelectToolBar"));
 		btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
