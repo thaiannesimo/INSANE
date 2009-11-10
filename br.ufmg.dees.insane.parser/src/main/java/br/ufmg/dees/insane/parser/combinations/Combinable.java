@@ -368,7 +368,12 @@ public abstract class Combinable implements Serializable {
 	
 	public void addElementLoad(String loadingID, String elementID, ArrayList<DomainLoad> domainLoads){
 		Loading loading = this.getLoading(loadingID);		
-		loading.getElementLoads().put(elementID, domainLoads);
+		if (loading.getElementLoads().get(elementID) == null) {
+			loading.getElementLoads().put(elementID, domainLoads);
+		} else {
+			loading.getElementLoads().get(elementID).addAll(domainLoads);
+		}
+		
 	}
 	
 	public void addLoadCombination(String combinationID, String[] loadCaseIds){

@@ -81,9 +81,9 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		this.concLoads = dlg.getConcLoads();
 		this.map = dlg.getConcLoadMap();
 		this.loadNames = new ArrayList<String>();
-		
+		this.loadings = dlg.getLoadings();
 		for (int i = 0; i < map.get(loadings.getSelectedItem()).size(); i++) {
-			loadNames.add(map.get(loadings.getSelectedItem()).get(i).getId());
+			loadNames.add(map.get(concLoads.getSelectedItem()).get(i).getId());
 		}
 		
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
@@ -128,10 +128,10 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					
 					if (concLoads != null) {
-						map.get((String) dlg.getLoadings().getSelectedItem()).add(new PontualLoad((String) concLoads.getSelectedItem()));
+						map.get((String) loadings.getSelectedItem()).add(new PontualLoad((String) concLoads.getSelectedItem()));
 						
 						for (int i = 0; i < map.get(loadings.getSelectedItem()).size(); i++) {
-							loadNames.add(map.get(loadings.getSelectedItem()).get(i).getId());
+							 loadNames.add(map.get(loadings.getSelectedItem()).get(i).getId());
 						}
 						
 						concLoads.removeAllItems();
@@ -143,8 +143,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 						concLoads.setSelectedItem(txtfName.getText());
 						concLoads.repaint();
 					}
-					
-					
+									
 					
 					dispose();
 				} 

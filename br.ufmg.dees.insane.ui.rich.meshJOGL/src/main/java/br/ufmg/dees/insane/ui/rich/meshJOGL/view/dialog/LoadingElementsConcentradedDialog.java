@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewConcLoadCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PontualLoad;
 
@@ -83,11 +84,7 @@ private static final long		serialVersionUID	= 1L;
 	private JButton					btnNewConcLoad;
 	private JTextField				fieldLenght;
 	private JTextField				fieldDistA;
-	
-	
-
 	private TwoPanelsTable			tableLoads;
-	
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
@@ -385,9 +382,14 @@ private static final long		serialVersionUID	= 1L;
 		if (e.getSource() == btnOk) {
 			
 			try {
-											
+				
+				ArrayList<DomainLoad> l = new ArrayList<DomainLoad>();
+				for (int i = 0; i < concLoadMap.get(loadings.getSelectedItem()).size(); i++) {
+					l.add(concLoadMap.get(loadings.getSelectedItem()).get(i));
+				}							
+			
 				for (int i = 0; i < edgeList.size(); i++) {
-					
+					combinable.addElementLoad((String) loadings.getSelectedItem(), edgeList.get(i).getId(), l);
 				}
 				
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
@@ -415,7 +417,7 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == loadings) {
 			
 			concLoadMap.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
-		
+					
 		} else if (e.getSource() == concLoads) {
 			
 		} 
