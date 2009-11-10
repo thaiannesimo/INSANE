@@ -109,6 +109,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAttributesCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SetCombinationsCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.
@@ -204,7 +205,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	// Mesh Commands
 	private Command				cmdCrossSectionList 	= new CreateCrossSectionCommand(this);
 	private Command				cmdMaterialList		    = new CreateMaterialCommand(this);
-	private Command				cmdLoadingList;			//= new ModelLoadinglListCommand(this);
+	private Command				cmdLoadingList			= new SetCombinationsCommand(this);
 
 	private Command				cmdListElements			= new ListElementsCommand(this);
 	

@@ -1,0 +1,407 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
+
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+
+/**
+ * An abstract class extending JDialog representing a dialog on screen.
+ * @author Vilela, Carlos Henrique Belem
+ * @since 10 November 2009
+ */
+public class SetCombinationsDialog extends JDialog implements ActionListener { 
+
+	private static final long			serialVersionUID = 1L;
+	public static final int				OK_OPTION = 0;
+    public static final int 			CANCEL_OPTION = 1;
+    private JButton 					btnOk, btnCancel;
+    private Container 					container;
+	private InternalInterfaceAttributes	intFrame;
+	private InsaneInterface				frame;
+	private String						gAnModelChoosed;
+	private ResourceBundle				bundle;
+	private final int 					w;
+	private JList 						combinationsList;
+	private JList 						usedLoadCasesList;
+	private JList 						notUsedLoadCasesList;
+	private Combinable					combinable;
+	private LoadCombination				loadCombination;
+
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
+	public SetCombinationsDialog(InternalInterfaceAttributes parent) {
+		this.intFrame = parent;
+		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.combinable = intFrame.getCombinable();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this.w = 540;
+    	this.init();
+    	this.setDimensionComponent(this, new Dimension(w, 300));
+    	this.setLocationRelativeTo(frame); 
+    	this.setResizable(false);
+        this.setModal(true);
+        this.validate();
+	}
+	
+    /** Initializes the components of the dialog. */
+    public void init() {    	
+    	this.setTitle("Set Combinations");
+    	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);		
+    	container = getContentPane();
+        container.add(BorderLayout.CENTER, getMainPanel());
+        container.add(BorderLayout.SOUTH, getPanelButtons());
+    }
+    
+    /** 
+     * Returns the loading column 1 panel.
+     * @return loadingColumn1Panel
+     */
+    private JPanel getMainPanel() {
+    	Dimension dimMainPanel  	= new Dimension(w, 130);
+    	Dimension dimScrollPanel    = new Dimension(160, 170);
+    	Dimension dimSmallPanel    	= new Dimension(170, 230);
+    	
+    	JPanel mainPanel = new JPanel();
+    	mainPanel.setLayout(null);
+    	mainPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY));
+  		this.setDimensionComponent(mainPanel, dimMainPanel);
+  		
+  		JPanel smallPanel1 = new JPanel();
+  		smallPanel1.setLayout(null);
+  		smallPanel1.setBorder(BorderFactory.createTitledBorder("Combinations"));
+  		this.setDimensionComponent(smallPanel1, dimSmallPanel);
+  		smallPanel1.setLocation(5, 0);
+  		
+  		JPanel smallPanel2 = new JPanel();
+  		smallPanel2.setLayout(null);
+  		smallPanel2.setBorder(BorderFactory.createTitledBorder("Load Cases in use"));
+  		this.setDimensionComponent(smallPanel2, dimSmallPanel);
+  		smallPanel2.setLocation(180, 0);
+  		
+  		JPanel smallPanel3 = new JPanel();
+  		smallPanel3.setLayout(null);
+  		smallPanel3.setBorder(BorderFactory.createTitledBorder("Load Cases not in use"));
+  		this.setDimensionComponent(smallPanel3, dimSmallPanel);
+  		smallPanel3.setLocation(355, 0);
+  		
+  		combinationsList = new JList();
+  		String[] combinationLabels = null;
+  		try {
+  			combinationLabels = new String[combinable.getLoadCombinations().size() + 1];
+  			for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+  				combinationLabels[i] = combinable.getLoadCombinations().get(i).getLabel();
+  			}
+  			combinationLabels[combinable.getLoadCombinations().size()] = "< New Combination >";
+  		} catch (NullPointerException e) {
+  			combinationLabels = new String[1];
+  			combinationLabels[0] = "< New Combination >";
+  		}
+  		combinationsList.setListData(combinationLabels);
+  		combinationsList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+  		combinationsList.setSelectedIndex(0);
+  		combinationsList.setAutoscrolls(true);
+  		combinationsList.setForeground(Color.green);
+  		combinationsList.setBackground(Color.black);
+
+  		try {
+  			for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+  				if (combinationsList.getSelectedValue().equals("< New Combination >")) {
+  					loadCombination = new LoadCombination();
+  				} else if (combinable.getLoadCombinations().get(i).getLabel().equals((String) combinationsList.getSelectedValue())) {
+  					loadCombination = combinable.getLoadCombinations().get(i);
+  				}
+  			}
+  		} catch (NullPointerException e) {
+  			loadCombination = new LoadCombination();
+  		}
+  		
+  		JScrollPane scrollPane1 = new JScrollPane(combinationsList);
+  		scrollPane1.setBorder(BorderFactory.createLoweredBevelBorder());
+  		scrollPane1.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+  		this.setDimensionComponent(scrollPane1, dimScrollPanel);
+  		scrollPane1.setLocation(5, 20);
+  		
+  		smallPanel1.add(scrollPane1);
+  		
+  		usedLoadCasesList = new JList();
+  		String[] usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
+  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
+			usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
+		}
+  		usedLoadCasesList.setListData(usedLoadCasesLabels);
+  		usedLoadCasesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+  		usedLoadCasesList.setSelectedIndex(0);
+  		usedLoadCasesList.setAutoscrolls(true);
+  		usedLoadCasesList.setForeground(Color.green);
+  		usedLoadCasesList.setBackground(Color.black);
+  		
+  		final JScrollPane scrollPane2 = new JScrollPane(usedLoadCasesList);
+  		scrollPane2.setBorder(BorderFactory.createLoweredBevelBorder());
+  		scrollPane2.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+  		this.setDimensionComponent(scrollPane2, dimScrollPanel);
+  		scrollPane2.setLocation(5, 20);
+  		
+  		smallPanel2.add(scrollPane2);
+  		
+  		notUsedLoadCasesList = new JList();
+  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+  		try {
+  			for (int i = 0; i < combinable.getLoadCases().size(); i++) {
+  	  			try {
+  	  				loadCombination.getLoadCase(combinable.getLoadCases().get(i).getLabel());
+  	  			} catch (NullPointerException e) {
+  	  				notUsedLoadCases.add(combinable.getLoadCases().get(i));
+  	  			}
+  			}
+  		} catch (NullPointerException e) {
+  			notUsedLoadCases.add(new LoadCase());
+  		}
+  		String[] notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+		}
+  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
+  		notUsedLoadCasesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+  		notUsedLoadCasesList.setSelectedIndex(0);
+  		notUsedLoadCasesList.setAutoscrolls(true);
+  		notUsedLoadCasesList.setForeground(Color.green);
+  		notUsedLoadCasesList.setBackground(Color.black);
+
+  		final JScrollPane scrollPane3 = new JScrollPane(notUsedLoadCasesList);
+  		scrollPane3.setBorder(BorderFactory.createLoweredBevelBorder());
+  		scrollPane3.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+  		this.setDimensionComponent(scrollPane3, dimScrollPanel);
+  		scrollPane3.setLocation(5, 20);
+  		
+  		smallPanel3.add(scrollPane3);
+  		
+  		JButton buttonSelect = new JButton();
+  		buttonSelect.setText("Select");
+  		buttonSelect.setFont(new Font("Arial", Font.PLAIN, 11));
+  		buttonSelect.setBounds(35, 195, 100, 25);
+  		buttonSelect.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+					if (combinationsList.getSelectedValue().equals("< New Combination >")) {
+						loadCombination = new LoadCombination();
+						System.out.println("Create new combination!");
+					} else if (combinable.getLoadCombinations().get(i).getLabel().equals((String) combinationsList.getSelectedValue())) {
+						loadCombination = combinable.getLoadCombinations().get(i);
+					}
+				}
+				
+				String[] usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
+		  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
+					usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
+				}
+		  		usedLoadCasesList.setListData(usedLoadCasesLabels);
+		  		
+		  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+		  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
+		  			try {
+		  				loadCombination.getLoadCase(combinable.getLoadCases().get(i).getLabel());
+		  			} catch (NullPointerException e) {
+		  				notUsedLoadCases.add(combinable.getLoadCases().get(i));
+		  			}
+				}
+		  		String[] notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+		  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+		  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+				}
+		  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
+		  		
+		  		scrollPane2.repaint();
+		  		scrollPane3.repaint();
+			}
+		});
+  		
+  		smallPanel1.add(buttonSelect);
+  		
+  		JButton buttonToRight = new JButton();
+  		buttonToRight.setText("Remove");
+  		buttonToRight.setFont(new Font("Arial", Font.PLAIN, 11));
+  		buttonToRight.setBounds(35, 195, 100, 25);
+  		buttonToRight.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				loadCombination.remove(combinable.getLoadCase((String) usedLoadCasesList.getSelectedValue()));
+				
+				String[] usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
+		  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
+					usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
+				}
+		  		usedLoadCasesList.setListData(usedLoadCasesLabels);
+		  		
+		  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+		  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
+		  			try {
+		  				loadCombination.getLoadCase(combinable.getLoadCases().get(i).getLabel());
+		  			} catch (NullPointerException e) {
+		  				notUsedLoadCases.add(combinable.getLoadCases().get(i));
+		  			}
+				}
+		  		String[] notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+		  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+		  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+				}
+		  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
+		  		
+		  		scrollPane2.repaint();
+		  		scrollPane3.repaint();
+			}
+		});
+  		
+  		smallPanel2.add(buttonToRight);
+  		
+  		JButton buttonToLeft = new JButton();
+  		buttonToLeft.setText("Add");
+  		buttonToLeft.setFont(new Font("Arial", Font.PLAIN, 11));
+  		buttonToLeft.setBounds(35, 195, 100, 25);
+  		buttonToLeft.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				loadCombination.add(combinable.getLoadCase((String) notUsedLoadCasesList.getSelectedValue()));
+				
+				String[] usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
+		  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
+					usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
+				}
+		  		usedLoadCasesList.setListData(usedLoadCasesLabels);
+		  		
+		  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+		  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
+		  			try {
+		  				loadCombination.getLoadCase(combinable.getLoadCases().get(i).getLabel());
+		  			} catch (NullPointerException e) {
+		  				notUsedLoadCases.add(combinable.getLoadCases().get(i));
+		  			}
+				}
+		  		String[] notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+		  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+		  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+				}
+		  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
+		  		
+		  		scrollPane2.repaint();
+		  		scrollPane3.repaint();
+			}
+		});
+  		
+  		smallPanel3.add(buttonToLeft);
+  		
+  		mainPanel.add(smallPanel1);
+  		mainPanel.add(smallPanel2);
+  		mainPanel.add(smallPanel3);
+  		
+  		return mainPanel;
+    }  	
+    
+    /**
+     * @return panelButtons
+     */
+    private JPanel getPanelButtons() {
+    	Dimension dimButtons = new Dimension(100, 25);
+    	
+        JPanel panelButtons = new JPanel();
+	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
+        
+        btnOk = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btnOk, dimButtons);
+        btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnOk.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				dispose();
+			}
+		});
+	
+        btnCancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnCancel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("Cancel");
+				dispose();
+			}
+		});
+
+        panelButtons.add(btnOk);
+        panelButtons.add(btnCancel);
+        
+    	return panelButtons;
+    }   
+ 	
+    /** {@inheritDoc} */
+    public void actionPerformed(ActionEvent e) { }
+    
+    /** 
+     * Sets the dimensions for the components.
+     * @param comp the component that will be dimensioned.
+     * @param dim the value of dimension.
+     */
+    private void setDimensionComponent(Component comp, Dimension dim) {
+    	comp.setSize(dim);
+    	comp.setPreferredSize(dim);
+    	comp.setMinimumSize(dim);
+    	comp.setMaximumSize(dim);
+    }
+
+	/**
+	 * Returns a string to identifies the analysis type.
+	 * @return the globalAnModelType
+	 */
+	public String getAnalysisTypeId() {
+		return gAnModelChoosed;
+	}  
+
+}
