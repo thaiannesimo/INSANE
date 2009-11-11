@@ -43,6 +43,7 @@ public class CreateNewLoadingCommand implements Command {
 
 	/**
 	 * @param parent The parent InternalInterface
+	 * @param loading The loading JComboBox
 	 */
 	public CreateNewLoadingCommand(InternalInterface parent, JComboBox loading) {
 		this.intFrame = parent;
@@ -53,6 +54,7 @@ public class CreateNewLoadingCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		CreateNewLoadingDialog dlg = new CreateNewLoadingDialog(intFrame, loading);
+		dlg.setVisible(true);
 	}
 
 	/** Impossible to redo - Not implemented. */

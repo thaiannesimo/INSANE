@@ -47,9 +47,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadCombinationCommand;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -90,7 +92,7 @@ public class SetCombinationsDialog extends JDialog implements ActionListener {
     	this.setDimensionComponent(this, new Dimension(w, 300));
     	this.setLocationRelativeTo(frame); 
     	this.setResizable(false);
-        this.setModal(true);
+        this.setModal(false);
         this.validate();
 	}
 	
@@ -176,13 +178,20 @@ public class SetCombinationsDialog extends JDialog implements ActionListener {
   		smallPanel1.add(scrollPane1);
   		
   		usedLoadCasesList = new JList();
-  		String[] usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
-  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
-			usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
+  		
+  		String[] usedLoadCasesLabels = new String[0];
+		if (combinable.getLoadCases() != null) {
+			usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
+	  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
+				usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
+			}
+		} else {
+			usedLoadCasesLabels = new String[1];
+			usedLoadCasesLabels[0] = "No load cases to show!";
 		}
+		
   		usedLoadCasesList.setListData(usedLoadCasesLabels);
   		usedLoadCasesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-  		usedLoadCasesList.setSelectedIndex(0);
   		usedLoadCasesList.setAutoscrolls(true);
   		usedLoadCasesList.setForeground(Color.green);
   		usedLoadCasesList.setBackground(Color.black);
@@ -196,8 +205,11 @@ public class SetCombinationsDialog extends JDialog implements ActionListener {
   		smallPanel2.add(scrollPane2);
   		
   		notUsedLoadCasesList = new JList();
+  		
   		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
-  		try {
+  		String[] notUsedLoadCasesLabels = new String[0];
+  		
+  		if (combinable.getLoadCases() != null) {
   			for (int i = 0; i < combinable.getLoadCases().size(); i++) {
   	  			try {
   	  				loadCombination.getLoadCase(combinable.getLoadCases().get(i).getLabel());
@@ -205,16 +217,18 @@ public class SetCombinationsDialog extends JDialog implements ActionListener {
   	  				notUsedLoadCases.add(combinable.getLoadCases().get(i));
   	  			}
   			}
-  		} catch (NullPointerException e) {
-  			notUsedLoadCases.add(new LoadCase());
+  			
+  			notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+  	  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+  	  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+  			}
+  		} else {
+  			notUsedLoadCasesLabels = new String[1];
+	  		notUsedLoadCasesLabels[0] = "No load cases to show!";
   		}
-  		String[] notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
-  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
-  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
-		}
+
   		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
   		notUsedLoadCasesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-  		notUsedLoadCasesList.setSelectedIndex(0);
   		notUsedLoadCasesList.setAutoscrolls(true);
   		notUsedLoadCasesList.setForeground(Color.green);
   		notUsedLoadCasesList.setBackground(Color.black);
@@ -233,35 +247,52 @@ public class SetCombinationsDialog extends JDialog implements ActionListener {
   		buttonSelect.setBounds(35, 195, 100, 25);
   		buttonSelect.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
-					if (combinationsList.getSelectedValue().equals("< New Combination >")) {
-						loadCombination = new LoadCombination();
-						System.out.println("Create new combination!");
-					} else if (combinable.getLoadCombinations().get(i).getLabel().equals((String) combinationsList.getSelectedValue())) {
-						loadCombination = combinable.getLoadCombinations().get(i);
+				if (combinationsList.getSelectedValue().equals("< New Combination >")) {
+					Command cmd = new CreateNewLoadCombinationCommand(intFrame, loadCombination, combinationsList, usedLoadCasesList, notUsedLoadCasesList);
+					cmd.execute();
+				} else {
+					for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+						if (combinable.getLoadCombinations().get(i).getLabel().equals((String) combinationsList.getSelectedValue())) {
+							loadCombination = combinable.getLoadCombinations().get(i);
+						}
 					}
+
+					String[] usedLoadCasesLabels = new String[0];
+					if (combinable.getLoadCases() != null) {
+						usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
+				  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
+							usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
+						}
+					} else {
+						usedLoadCasesLabels = new String[1];
+						usedLoadCasesLabels[0] = "No load cases to show!";
+					}
+					
+			  		usedLoadCasesList.setListData(usedLoadCasesLabels);
+			  		
+			  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+			  		String[] notUsedLoadCasesLabels = new String[0];
+			  		if (combinable.getLoadCases() != null) {
+			  			for (int i = 0; i < combinable.getLoadCases().size(); i++) {
+				  			try {
+				  				loadCombination.getLoadCase(combinable.getLoadCases().get(i).getLabel());
+				  			} catch (NullPointerException e) {
+				  				notUsedLoadCases.add(combinable.getLoadCases().get(i));
+				  			}
+						}
+			  			
+			  			notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+				  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+				  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+						}
+			  		} else {
+			  			notUsedLoadCasesLabels = new String[1];
+			  			notUsedLoadCasesLabels[0] = "No load cases to show!";
+			  		}
+			  		
+			  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
 				}
 				
-				String[] usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
-		  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
-					usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
-				}
-		  		usedLoadCasesList.setListData(usedLoadCasesLabels);
-		  		
-		  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
-		  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
-		  			try {
-		  				loadCombination.getLoadCase(combinable.getLoadCases().get(i).getLabel());
-		  			} catch (NullPointerException e) {
-		  				notUsedLoadCases.add(combinable.getLoadCases().get(i));
-		  			}
-				}
-		  		String[] notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
-		  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
-		  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
-				}
-		  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
-		  		
 		  		scrollPane2.repaint();
 		  		scrollPane3.repaint();
 			}

@@ -42,16 +42,17 @@ public class CreateNewConcLoadCommand implements Command {
 	
 	/**   
 	 * @param parent The parent InternalInterface
+	 * @param auxDlg The dialog LoadingElementsConcentratedDialog
 	 */
 	public CreateNewConcLoadCommand(InternalInterface parent, LoadingElementsConcentradedDialog auxDlg) {
 		this.intFrame = parent;
 		this.auxDlg = auxDlg;
-		
 	}  
 
 	/** {@inheritDoc} */
 	public void execute() {
 		CreateNewConcLoadDialog dlg = new CreateNewConcLoadDialog(intFrame, auxDlg);
+		dlg.setVisible(true);
 	}
 
 	/** Impossible to redo - Not implemented. */

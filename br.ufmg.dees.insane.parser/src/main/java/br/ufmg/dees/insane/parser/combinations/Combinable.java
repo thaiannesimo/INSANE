@@ -403,9 +403,19 @@ public abstract class Combinable implements Serializable {
 		for (int i = 0; i < this.getLoadings().size(); i++) {
 			loadingsLabel.add(this.getLoadings().get(i).getId());
 		}
-		
 		return loadingsLabel;
-	} 
+	}
+	
+	/**
+	 * @return the combinations
+	 */
+	public ArrayList<String> getLoadCombinationsLabels() {
+		ArrayList<String> combinationsLabel = new ArrayList<String>();
+		for (int i = 0; i < this.getLoadCombinations().size(); i++) {
+			combinationsLabel.add(this.getLoadCombinations().get(i).getLabel());
+		}
+		return combinationsLabel;
+	}
 	
 	/**
 	 * @param id the id to search
@@ -419,7 +429,6 @@ public abstract class Combinable implements Serializable {
 				load = this.loadings.get(i);
 			} 
 		}
-		
 		return load;
 	}
 	
@@ -437,9 +446,7 @@ public abstract class Combinable implements Serializable {
 			}
 		}
 		return null;
-			
 	}
-
 
 	/**
 	 * @param loadings the loadings to set
@@ -462,14 +469,12 @@ public abstract class Combinable implements Serializable {
 		this.loadCases = loadCases;
 	}
 
-
 	/**
 	 * @return the loadCombinations
 	 */
 	public ArrayList<LoadCombination> getLoadCombinations() {
 		return loadCombinations;
 	}
-
 
 	/**
 	 * @param loadCombinations the loadCombinations to set
@@ -478,15 +483,12 @@ public abstract class Combinable implements Serializable {
 		this.loadCombinations = loadCombinations;
 	}
 
-
 	public IMatrix getRotationMatrix(IMatrix cN){
 			return this.getAnalysisModel().getRotationMatrix(null, cN);
 	}
 	
 	public double[] getRotationAngles(IMatrix cN){
 		return this.getAnalysisModel().getSpaceAngles(null, cN);
-}
-	
-	
+	}
 	
 }
