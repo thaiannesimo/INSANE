@@ -195,7 +195,7 @@ private static final long		serialVersionUID	= 1L;
   		Dimension dimComboBox = new Dimension(180, 25);
   		concLoads = new JComboBox();
 		this.setDimensionComponent(concLoads, dimComboBox);
-		//this.updateConcLoads();
+		this.updateValues();
 		
 		concLoads.addActionListener(this);
 		
@@ -378,23 +378,30 @@ private static final long		serialVersionUID	= 1L;
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
-
+		
+		
+		
 		if (e.getSource() == btnOk) {
 			
 			try {
+				String[] keys = (String[]) concLoadMap.keySet().toArray();
 				
-				ArrayList<DomainLoad> l = new ArrayList<DomainLoad>();
-				for (int i = 0; i < concLoadMap.get(loadings.getSelectedItem()).size(); i++) {
-					l.add(concLoadMap.get(loadings.getSelectedItem()).get(i));
-				}							
+				for (int j = 0; j < keys.length; j++) {
+					ArrayList<DomainLoad> l = new ArrayList<DomainLoad>();
+					for (int i = 0; i < concLoadMap.get(keys[j]).size(); i++) {
+						l.add(concLoadMap.get(concLoadMap.get(keys[j])).get(i));
+					}							
 			
-				for (int i = 0; i < edgeList.size(); i++) {
-					combinable.addElementLoad((String) loadings.getSelectedItem(), edgeList.get(i).getId(), l);
+					for (int i = 0; i < edgeList.size(); i++) {
+						combinable.addElementLoad(keys[j], edgeList.get(i).getId(), l);
+					}
+				
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+					
+					this.dispose();
 				}
 				
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-				this.dispose();
 				
 			} catch (NumberFormatException exc) {
 				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -409,19 +416,49 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == btnNewLoading) {
 			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
 			cmd.execute();
+			concLoadMap.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
 								
 		} else if (e.getSource() == btnNewConcLoad) {
+			concLoadMap.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
 			Command cmd = new CreateNewConcLoadCommand(intFrame, this);
 			cmd.execute();
 
 		} else if (e.getSource() == loadings) {
-			
-			concLoadMap.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
-					
+			if (concLoadMap.get(loadings.getSelectedItem()) != null) {
+				concLoads.removeAll();
+				for (int i = 0; i < concLoadMap.get(loadings.getSelectedItem()).size(); i++) {
+					concLoads.addItem(concLoadMap.get(loadings.getSelectedItem()).get(i).getId());
+				}
+				concLoads.repaint();
+			}			
 		} else if (e.getSource() == concLoads) {
-			
-		} 
+			updateValues();
+		}
 		
+	}
+	
+	public void updateValues(){
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		
+		if (l != null) {
+			ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
+			if (values != null) {
+				for (int i = 0; i < values.size(); i++) {
+				if (values.get(i) instanceof PontualLoad) {
+					if (values.get(i).getId().equals(concLoads.getSelectedItem())) {
+						for (int j = 0; j < leftList.size(); j++) {
+							tableLoads.setComponentValue(i, values.get(i).getList().get(0).getLoad(j));
+							
+						}
+									
+						i = values.size();
+					}
+				}
+			}
+			}
+			
+			
+		}
 	}
 	
 	/**

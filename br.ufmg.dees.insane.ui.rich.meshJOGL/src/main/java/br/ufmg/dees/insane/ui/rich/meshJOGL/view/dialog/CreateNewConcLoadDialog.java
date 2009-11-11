@@ -82,9 +82,12 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		this.map = dlg.getConcLoadMap();
 		this.loadNames = new ArrayList<String>();
 		this.loadings = dlg.getLoadings();
-		for (int i = 0; i < map.get(loadings.getSelectedItem()).size(); i++) {
+		if (map.get(loadings.getSelectedItem()) != null) {
+			for (int i = 0; i < map.get(loadings.getSelectedItem()).size(); i++) {
 			loadNames.add(map.get(concLoads.getSelectedItem()).get(i).getId());
+			}
 		}
+		
 		
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Concentrated Load");
@@ -128,7 +131,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					
 					if (concLoads != null) {
-						map.get((String) loadings.getSelectedItem()).add(new PontualLoad((String) concLoads.getSelectedItem()));
+						map.get((String) loadings.getSelectedItem()).add(new PontualLoad(txtfName.getText()));
 						
 						for (int i = 0; i < map.get(loadings.getSelectedItem()).size(); i++) {
 							 loadNames.add(map.get(loadings.getSelectedItem()).get(i).getId());
