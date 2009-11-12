@@ -104,12 +104,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementsConcentradedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementsDistributedLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.LoadCaseCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.LoadCombinationsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAttributesCommand;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SetCombinationsCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.
@@ -205,7 +206,8 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	// Mesh Commands
 	private Command				cmdCrossSectionList 	= new CreateCrossSectionCommand(this);
 	private Command				cmdMaterialList		    = new CreateMaterialCommand(this);
-	private Command				cmdLoadingList			= new SetCombinationsCommand(this);
+	private Command				cmdLoadCombinations		= new LoadCombinationsCommand(this);
+	private Command				cmdLoadCases			= new LoadCaseCommand(this);
 
 	private Command				cmdListElements			= new ListElementsCommand(this);
 	
@@ -330,7 +332,8 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 
 	// Menu Loads
 	private static JMenu		menuLoads				= new JMenu();
-	private static CmdMenu		itemLoadings			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
+	private static CmdMenu		itemLoadCombinations	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
+	private static CmdMenu		itemLoadCases			= new CmdMenu();
 	private static CmdMenu		itemNodalLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdMenu		itemElemPtLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu		itemElemLineLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
@@ -408,7 +411,8 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private static CmdButton	btnIniEqNForce			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce16.gif")));
 
 	private static JToolBar		loadsToolBar			= new JToolBar();
-	private static CmdButton	btnLoadings				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
+	private static CmdButton	btnLoadCombinations		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
+	private static CmdButton	btnLoadCases			= new CmdButton();
 	private static CmdButton	btnNodalLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdButton	btnElemPtLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdButton	btnElemLineLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
@@ -623,46 +627,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		menus.add(getMenuElement());
 		menus.add(getMenuWindow());
 		
-//		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
-//		String anModelTxt = this.getController().getMeshModel().getGlobalAnTypeId();
-//		if ((anModelTxt.equals(bundle.getString("dlgAnalysis_msg18")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg19")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg20")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg21")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg22")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg23")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg24")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg25")))) {
-//			this.enableLoadButtons(false);					
-//		} else {
-//			this.enableLoadButtons(true);
-//		}
-//		
-//		if ((anModelTxt.equals(bundle.getString("dlgAnalysis_msg1")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg2")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg3")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg4")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg5")))
-//		 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg6")))) {
-//			itemElemTempChanges.setEnabled(true);
-//			itemElemEndReleases.setEnabled(true);
-//			itemElemPreStrains.setEnabled(true);
-//			itemElemIniEqNForce.setEnabled(true);
-//			btnTempChanges.setEnabled(true);
-//			btnEndReleases.setEnabled(true);
-//			btnPreStrains.setEnabled(true);
-//			btnIniEqNForce.setEnabled(true);
-//		} else {
-//			itemElemTempChanges.setEnabled(true);
-//			itemElemEndReleases.setEnabled(true);
-//			itemElemPreStrains.setEnabled(true);
-//			itemElemIniEqNForce.setEnabled(true);
-//			btnTempChanges.setEnabled(true);
-//			btnEndReleases.setEnabled(true);
-//			btnPreStrains.setEnabled(true);
-//			btnIniEqNForce.setEnabled(true);
-//		}
-		
 		((IViewJOGL) this.getView()).getDrawingAreaJOGL().removeAllCommands();
 		this.setMenuFile();
 		this.setStateButtons();
@@ -826,13 +790,19 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 
 		// Menu Loads
 		menuLoads.setText(bundle.getString("uiFem_Load"));
-		itemLoadings.setText(bundle.getString("uiFem_Combin"));
+		itemLoadCombinations.setText(bundle.getString("uiFem_Combin"));
+		/**************************************************************/
+		itemLoadCases.setText("Set load cases");
+		/**************************************************************/
 		itemNodalLoads.setText(bundle.getString("uiFem_NForces"));
 		itemElemPtLoads.setText(bundle.getString("uiFem_ECForces"));
 		itemElemLineLoads.setText(bundle.getString("uiFem_EDForces"));
 
 		loadsToolBar.setName(bundle.getString("uiFem_Load"));
-		btnLoadings.setToolTipText(bundle.getString("uiFem_Combin"));
+		btnLoadCombinations.setToolTipText(bundle.getString("uiFem_Combin"));
+		/**************************************************************/
+		btnLoadCases.setToolTipText("Set load cases");
+		/**************************************************************/
 		btnNodalLoads.setToolTipText(bundle.getString("uiFem_NForces"));
 		btnElemPtLoads.setToolTipText(bundle.getString("uiFem_ECForces"));
 		btnElemLineLoads.setToolTipText(bundle.getString("uiFem_EDForces"));
@@ -1322,15 +1292,18 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		menuModel.add(itemModelSecList);
 		itemModelSecList.setCommand(cmdCrossSectionList);
 		itemModelSecList.addActionListener(this);
-		itemModelSecList.setEnabled(true);
 
 		menuModel.addSeparator();
 		   
-		menuModel.add(itemLoadings);
-		itemListData.removeListeners();
-		itemLoadings.setCommand(cmdLoadingList);
-		itemLoadings.addActionListener(this);
-		itemLoadings.setEnabled(true);
+		menuModel.add(itemLoadCombinations);
+		itemLoadCombinations.removeListeners();
+		itemLoadCombinations.setCommand(cmdLoadCombinations);
+		itemLoadCombinations.addActionListener(this);
+		
+		menuModel.add(itemLoadCases);
+		itemLoadCases.removeListeners();
+		itemLoadCases.setCommand(cmdLoadCases);
+		itemLoadCases.addActionListener(this);
 		
 		menuModel.addSeparator();
 		
@@ -1633,12 +1606,19 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		loadsToolBar.removeAll();
 		loadsToolBar.setFloatable(true);
 
-		loadsToolBar.add(btnLoadings);
-		setDimensionButtons(btnLoadings);
-		btnLoadings.removeListeners();
-		btnLoadings.setCommand(cmdLoadingList);
-		btnLoadings.addActionListener(this);
-		btnLoadings.setEnabled(true);
+		loadsToolBar.add(btnLoadCombinations);
+		setDimensionButtons(btnLoadCombinations);
+		btnLoadCombinations.removeListeners();
+		btnLoadCombinations.setCommand(cmdLoadCombinations);
+		btnLoadCombinations.addActionListener(this);
+		btnLoadCombinations.setEnabled(true);
+		
+		loadsToolBar.add(btnLoadCases);
+		setDimensionButtons(btnLoadCases);
+		btnLoadCases.removeListeners();
+		btnLoadCases.setCommand(cmdLoadCases);
+		btnLoadCases.addActionListener(this);
+		btnLoadCases.setEnabled(true);
 
 		loadsToolBar.add(btnNodalLoads);
 		setDimensionButtons(btnNodalLoads);

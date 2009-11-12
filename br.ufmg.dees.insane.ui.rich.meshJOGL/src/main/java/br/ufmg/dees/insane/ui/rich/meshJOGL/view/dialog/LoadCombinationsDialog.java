@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
  * @author Vilela, Carlos Henrique Belem
  * @since 10 November 2009
  */
-public class SetCombinationsDialog extends JDialog implements ActionListener { 
+public class LoadCombinationsDialog extends JDialog implements ActionListener { 
 
 	private static final long			serialVersionUID = 1L;
 	public static final int				OK_OPTION = 0;
@@ -82,7 +82,7 @@ public class SetCombinationsDialog extends JDialog implements ActionListener {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceMesh
 	 */
-	public SetCombinationsDialog(InternalInterfaceAttributes parent) {
+	public LoadCombinationsDialog(InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
@@ -98,7 +98,7 @@ public class SetCombinationsDialog extends JDialog implements ActionListener {
 	
     /** Initializes the components of the dialog. */
     public void init() {    	
-    	this.setTitle("Set Combinations");
+    	this.setTitle("Load Combinations");
     	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);		
     	container = getContentPane();

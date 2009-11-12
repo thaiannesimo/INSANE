@@ -27,14 +27,14 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.SetCombinationsDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadCombinationsDialog;
 
 /**
- * A command to open the "Choose Analysis Model" dialog.
+ * A command to open the "Load Combinations" dialog.
  * @author Carlos Henrique Belem Vilela
  * @since 28 July 2009
  */
-public class SetCombinationsCommand implements Command {
+public class LoadCombinationsCommand implements Command {
 	
 	private InternalInterfaceAttributes	intFrame;
 
@@ -42,14 +42,14 @@ public class SetCombinationsCommand implements Command {
     /**
      *  @param parent The parent InternalInterface
      */
-    public SetCombinationsCommand(InternalInterfaceAttributes parent) {
+    public LoadCombinationsCommand(InternalInterfaceAttributes parent) {
     	this.intFrame = parent;
 	
     }
     
     /** {@inheritDoc} */
     public void execute() {
-    	SetCombinationsDialog dlg = new SetCombinationsDialog(intFrame);
+    	LoadCombinationsDialog dlg = new LoadCombinationsDialog(intFrame);
 		dlg.setVisible(true);
 	}
 	

@@ -396,7 +396,7 @@ public abstract class Combinable implements Serializable {
 	} 
 	
 	/**
-	 * @return the loadings
+	 * @return the loadings labels
 	 */
 	public ArrayList<String> getLoadingsLabels() {
 		ArrayList<String> loadingsLabel = new ArrayList<String>();
@@ -407,7 +407,7 @@ public abstract class Combinable implements Serializable {
 	}
 	
 	/**
-	 * @return the combinations
+	 * @return the combinations labels
 	 */
 	public ArrayList<String> getLoadCombinationsLabels() {
 		ArrayList<String> combinationsLabel = new ArrayList<String>();
@@ -415,6 +415,17 @@ public abstract class Combinable implements Serializable {
 			combinationsLabel.add(this.getLoadCombinations().get(i).getLabel());
 		}
 		return combinationsLabel;
+	}
+	
+	/**
+	 * @return the load cases labels
+	 */
+	public ArrayList<String> getLoadCasesLabels() {
+		ArrayList<String> loadCasesLabel = new ArrayList<String>();
+		for (int i = 0; i < this.getLoadCases().size(); i++) {
+			loadCasesLabel.add(this.getLoadCases().get(i).getLabel());
+		}
+		return loadCasesLabel;
 	}
 	
 	/**

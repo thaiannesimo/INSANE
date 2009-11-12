@@ -67,10 +67,10 @@ public class OpenCommand implements Command {
 
 	private InsaneInterface parent;
 	private JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
-	private final ExtensionFileFilter filter2 = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
-	private final ExtensionFileFilter filter3 = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
-	private final ExtensionFileFilter filter4 = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
+	private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
+	private final ExtensionFileFilter filter2 = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
+	private final ExtensionFileFilter filter3 = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
+	private final ExtensionFileFilter filter4 = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
 	private final ExtensionFileFilter filter5 = new ExtensionFileFilter("iatt", "INSANE-ATTRIBUTES Files");
 	private boolean validFile;
 

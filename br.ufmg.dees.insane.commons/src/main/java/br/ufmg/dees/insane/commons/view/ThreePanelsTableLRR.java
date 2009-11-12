@@ -42,11 +42,11 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 
 /**
- * A class that represents a table composed by n panels.
- * @author Samuel Silva Penna & Carlos Henrique Belem Vilela
+ * A class that represents a table composed by 3 panels  (Left + Right + Right).
+ * @author Samuel Silva Penna & Carlos Henrique Belem Vilela & Debora Coelho Cordeiro
  * @since 1 September 2009
  */
-public class PanelsTable extends Container {
+public class ThreePanelsTableLRR extends Container {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -84,7 +84,7 @@ public class PanelsTable extends Container {
      * @param leftList the list of labels of the left panel
      * @param compType the type of component to the right panel
      */
-    public PanelsTable(JComponent parent, ArrayList<String> leftList, int compType) {
+    public ThreePanelsTableLRR(JComponent parent, ArrayList<String> leftList, int compType) {
     	this.parent = parent;
 		this.list = leftList;
 		this.compType = compType;
@@ -100,7 +100,6 @@ public class PanelsTable extends Container {
         jPanel2 = new JPanel();
         jPanel3 = new JPanel();
         jPanel4 = new JPanel();
-        
     }
     
     /**
@@ -138,7 +137,8 @@ public class PanelsTable extends Container {
     /**
      * A method to set the table's header.
      * @param leftHeader the left table's header
-     * @param rightHeader the right table's header
+     * @param rightHeader1 the right table 1 header
+     * @param rightHeader2 the right table 2 header
      */
     public void setHeader(String leftHeader, String rightHeader1, String rightHeader2) {
     	this.leftHeader = leftHeader;
@@ -179,7 +179,7 @@ public class PanelsTable extends Container {
     	
     	this.listL = leftComp;
     	
-    	// the right side list
+    	// the right side list (1)
     	ArrayList<JComponent> rightComp1 = new ArrayList<JComponent>();
     	
     	JTextField headerR1 = new JTextField(rightHeader1);
@@ -237,8 +237,6 @@ public class PanelsTable extends Container {
     	if (compType == COMPONENT_JCHECKBOX) {
     		for (int i = 0; i < list.size(); i++) {
 				JCheckBox comp = new JCheckBox();
-				//comp.setText("     FREE");
-				//comp.setToolTipText("Check it to restrict.");
 				comp.setSize(dimComp);
 				comp.setMinimumSize(dimComp);
 				comp.setMaximumSize(dimComp);
@@ -296,6 +294,7 @@ public class PanelsTable extends Container {
     /**
      * A method to set a specific component state from the right panel.
      * @param row the row number
+     * @param col the column number
      * @param value the value to set
      */
     public void setComponentValue(int row, int col, Object value) {
@@ -305,31 +304,22 @@ public class PanelsTable extends Container {
 			} else if (col == 2) {
 				((JCheckBox) listR2.get(row + 1)).setSelected((Boolean) value);			
 			}
-    		
-    		//if ((Boolean) value) {
-    			//((JCheckBox) listR.get(row + 1)).setText("     RESTRICTED");
-    			//((JCheckBox) listR.get(row + 1)).setToolTipText("Uncheck it to free.");
-    		//} else {
-    			//((JCheckBox) listR.get(row + 1)).setText("     FREE");
-    			//((JCheckBox) listR.get(row + 1)).setToolTipText("Check it to restrict.");
-    		//}
     	} else if (compType == COMPONENT_JTEXTFIELD) {
     		if (col == 1) {
 				((JTextField) listR1.get(row + 1)).setText("" + value);
 			} else if (col == 2) {
 				((JTextField) listR2.get(row + 1)).setText("" + value);	
 			}
-    		
-    		
     	}
     }
     
     /**
      * A method to get a specific component value from the right panel.
      * @param row the row number
+     * @param col the column number
      * @return the value of the component
      */
-    public Object getComponentValue(int row, int col){
+    public Object getComponentValue(int row, int col) {
     	Object obj = null;
     	
     	if (compType == COMPONENT_JCHECKBOX) {
@@ -347,8 +337,6 @@ public class PanelsTable extends Container {
 
 	    		obj = Double.parseDouble(((JTextField) listR2.get(row + 1)).getText());
 			}    		
-    		
-    		
     		
     	}
 		return obj;
