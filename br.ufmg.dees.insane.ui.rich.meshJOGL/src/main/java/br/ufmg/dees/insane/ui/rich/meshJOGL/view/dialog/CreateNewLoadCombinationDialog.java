@@ -86,7 +86,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 		this.loadCombination = loadCombination;
 		this.combinationsList = combinationsList;
 		this.usedLoadCasesList = usedLoadCasesList;
-		this.notUsedLoadCasesList = notUsedLoadCasesList;
+		this.notUsedLoadCasesList = notUsedLoadCasesList; 
 		
 		try {
 			this.combinationsNames = combinable.getLoadCombinationsLabels();
@@ -95,7 +95,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 		}
 		
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.setTitle("New Load Combination");
+		this.setTitle("New Combination");
 		initialize();
 		
 		this.setLocationRelativeTo(intFrame);
@@ -228,6 +228,8 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 		container.add(BorderLayout.CENTER, panel1);
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
+
+// ****************************************************************************
 
 	/** 
 	 * Sets the dimensions for the components.

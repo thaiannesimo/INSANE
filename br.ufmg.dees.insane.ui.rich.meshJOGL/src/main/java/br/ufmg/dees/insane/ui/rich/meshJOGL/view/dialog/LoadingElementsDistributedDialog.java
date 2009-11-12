@@ -56,7 +56,7 @@ import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
+import br.ufmg.dees.insane.commons.view.PanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
@@ -84,7 +84,7 @@ private static final long		serialVersionUID	= 1L;
 	private JTextField				fieldLenght;
 	private JTextField				fieldDistA;
 	private JTextField				fieldDistB;
-	private ThreePanelsTableLRR			    tableLoads;
+	private PanelsTable			    tableLoads;
 	
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
@@ -97,6 +97,7 @@ private static final long		serialVersionUID	= 1L;
 	private ArrayList<String>		leftList;
 	private ArrayList<String>		loadingsID;
 	private ArrayList<DomainLoad>   lineLoadsList;
+	private ArrayList<String>		lineLoadsID;
 	private Image                   ico;
 	
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
@@ -116,6 +117,7 @@ private static final long		serialVersionUID	= 1L;
 		this.loadingsID = combinable.getLoadingsLabels();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 		this.lineLoadsList = new ArrayList<DomainLoad>();
+		this.lineLoadsID = new ArrayList<String>();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -305,7 +307,7 @@ private static final long		serialVersionUID	= 1L;
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelLoads.add(getImagePanel(img));
 		
-		tableLoads = new ThreePanelsTableLRR(panelLoads, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+		tableLoads = new PanelsTable(panelLoads, leftList, PanelsTable.COMPONENT_JTEXTFIELD);
 		tableLoads.setHeader("Load Direction", "Values (A)", "Values (B)");
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();
@@ -388,10 +390,7 @@ private static final long		serialVersionUID	= 1L;
 		comp.setMaximumSize(dim);
 	}
 
-	/**
-	 * A method to update the line loads.
-	 */
-	private void updateLineLoads() {
+	private void updateLineLoads(){
 					
 		if (loadings.getSelectedItem() != null) {
 			if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
@@ -449,8 +448,8 @@ private static final long		serialVersionUID	= 1L;
 			this.dispose();
 			
 		} else if (e.getSource() == btnNewLoading) {
-			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
-			cmd.execute();
+		//	Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
+	//		cmd.execute();
 						
 		} else if (e.getSource() == loadings) {
 			
@@ -468,9 +467,10 @@ private static final long		serialVersionUID	= 1L;
 		
 	}
 
-	/**
-	 * @param e the ChangeEvent
-	 */
-	public void stateChanged(ChangeEvent e) { }
+	public void stateChanged(ChangeEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
 
-}
+	}
+
