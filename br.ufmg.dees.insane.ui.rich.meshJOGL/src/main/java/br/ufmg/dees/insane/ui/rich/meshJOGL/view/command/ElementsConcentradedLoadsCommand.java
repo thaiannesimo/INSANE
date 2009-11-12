@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsConcentradedDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsConcentratedDialog;
 
 /**
  * This command sets the loads to selected nodes.
@@ -67,9 +67,9 @@ public class ElementsConcentradedLoadsCommand implements Command, Cloneable {
 		edgesList.addAll(controller.getDataStructure().getEdgesList());
 	
 		if (!selected.isEmpty()) {
-			new LoadingElementsConcentradedDialog(intFrame, selected);
+			new LoadingElementsConcentratedDialog(intFrame, selected);
 		} else {
-			new LoadingElementsConcentradedDialog(intFrame, edgesList);
+			new LoadingElementsConcentratedDialog(intFrame, edgesList);
 		}
 	}
 	

@@ -25,11 +25,16 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import javax.swing.JComboBox;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLoadingDialog;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.loads.PontualLoad;
 
 /**
  * A command to open the CreateNewLoadingDialog.
@@ -40,20 +45,22 @@ public class CreateNewLoadingCommand implements Command {
 	
 	private InternalInterface intFrame;
 	private JComboBox loading;
+	private HashMap<String, ArrayList<PontualLoad>> map;
 
 	/**
 	 * @param parent The parent InternalInterface
 	 * @param loading The loading JComboBox
 	 */
-	public CreateNewLoadingCommand(InternalInterface parent, JComboBox loading) {
+	public CreateNewLoadingCommand(InternalInterface parent, JComboBox loading, HashMap<String, ArrayList<PontualLoad>> map) {
 		this.intFrame = parent;
 		this.loading = loading;
+		this.map = map;
 
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		CreateNewLoadingDialog dlg = new CreateNewLoadingDialog(intFrame, loading);
+		CreateNewLoadingDialog dlg = new CreateNewLoadingDialog(intFrame, loading, map);
 		dlg.setVisible(true);
 	}
 

@@ -35,6 +35,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -48,6 +49,7 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PontualLoad;
 
 /**
  * A dialog to create a new loading. <br>
@@ -67,17 +69,19 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	private ArrayList<String>	loadingNames;
 	private Combinable          combinable;
 	private JComboBox           loadings;
+	private HashMap<String, ArrayList<PontualLoad>> map;
 
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
 	 * @param loadings the JCombobox
 	 */
-	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox loadings) {
+	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox loadings, HashMap<String, ArrayList<PontualLoad>> map) {
 		
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
 		this.loadings = loadings;
+		this.map = map;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Loading");
 		initialize();
@@ -126,6 +130,9 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 						}
 						loadings.setSelectedItem(txtfName.getText());
 						loadings.repaint();
+						if (map != null) {
+							map.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
+						}						
 					}
 					dispose();
 				} 

@@ -64,7 +64,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
-	private LoadingElementsConcentradedDialog	dlg;
+	private LoadingElementsConcentratedDialog	dlg;
 	private ArrayList<String>	loadNames;
 	private JComboBox           concLoads;
 	private JComboBox           loadings;
@@ -76,7 +76,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 	 * @param intFrame The InsaneInterface
 	 * @param dlg the dialog
 	 */
-	public CreateNewConcLoadDialog(InternalInterface intFrame, LoadingElementsConcentradedDialog dlg) {
+	public CreateNewConcLoadDialog(InternalInterface intFrame, LoadingElementsConcentratedDialog dlg) {
 		this.dlg = dlg;
 		this.concLoads = dlg.getConcLoads();
 		this.map = dlg.getConcLoadMap();
@@ -84,7 +84,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		this.loadings = dlg.getLoadings();
 		if (map.get(loadings.getSelectedItem()) != null) {
 			for (int i = 0; i < map.get(loadings.getSelectedItem()).size(); i++) {
-			loadNames.add(map.get(concLoads.getSelectedItem()).get(i).getId());
+			loadNames.add(map.get(loadings.getSelectedItem()).get(i).getId());
 			}
 		}
 		

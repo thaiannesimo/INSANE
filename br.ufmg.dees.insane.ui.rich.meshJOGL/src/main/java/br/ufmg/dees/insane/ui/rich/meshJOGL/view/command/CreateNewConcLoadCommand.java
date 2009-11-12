@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewConcLoadDialog;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsConcentradedDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsConcentratedDialog;
 
 /**
  * A command to open the CreateNewConcLoadDialog.
@@ -38,13 +38,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsConcentra
 public class CreateNewConcLoadCommand implements Command {
 	
 	private InternalInterface intFrame;
-	private LoadingElementsConcentradedDialog auxDlg;
+	private LoadingElementsConcentratedDialog auxDlg;
 	
 	/**   
 	 * @param parent The parent InternalInterface
 	 * @param auxDlg The dialog LoadingElementsConcentratedDialog
 	 */
-	public CreateNewConcLoadCommand(InternalInterface parent, LoadingElementsConcentradedDialog auxDlg) {
+	public CreateNewConcLoadCommand(InternalInterface parent, LoadingElementsConcentratedDialog auxDlg) {
 		this.intFrame = parent;
 		this.auxDlg = auxDlg;
 	}  

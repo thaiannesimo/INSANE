@@ -331,7 +331,7 @@ private static final long		serialVersionUID	= 1L;
 			this.dispose();
 			
 		} else if (e.getSource() == btnNewLoading) {
-			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
+			Command cmd = new CreateNewLoadingCommand(intFrame, loadings, null);
 			cmd.execute();
 					
 		} else if (e.getSource() == loadings) {
