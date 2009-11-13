@@ -57,7 +57,6 @@ import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.PanelsTable;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -293,7 +292,7 @@ private static final long		serialVersionUID	= 1L;
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelLoads.add(getImagePanel(img));
 		
-		tableLoads = new TwoPanelsTable(panelLoads, leftList, PanelsTable.COMPONENT_JTEXTFIELD);
+		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
 		//tableLoads.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tableLoads.setHeader("Load Direction", "Value");
 		tableLoads.setColors(Color.BLACK, Color.GREEN);

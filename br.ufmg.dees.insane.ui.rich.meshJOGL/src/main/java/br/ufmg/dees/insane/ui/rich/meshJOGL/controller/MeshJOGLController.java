@@ -70,6 +70,7 @@ public class MeshJOGLController extends ControllerJOGL {
 	private RestraintsComposer			restraintsComposer;
 	private SpringsComposer			    springsComposer;
 	private ReleasesComposer			releasesComposer;
+	private NodalLoadsComposer			nodalLoadsComposer;
 	private PreDiscplacementsComposer   preDiscplacementsComposer;
 
 // ****************************************************************************
@@ -119,6 +120,10 @@ public class MeshJOGLController extends ControllerJOGL {
 		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdgesList());
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
+		
+		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.getDataStructure().getVerticesList());
+		nodalLoadsComposer.getVisualizable().setIsOn(true);
+		this.addComposer(nodalLoadsComposer);
 	}
 	
 // ****************************************************************************	

@@ -56,13 +56,12 @@ import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.PanelsTable;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLineLoadCommand;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
@@ -84,7 +83,7 @@ private static final long		serialVersionUID	= 1L;
 	private JTextField				fieldLenght;
 	private JTextField				fieldDistA;
 	private JTextField				fieldDistB;
-	private PanelsTable			    tableLoads;
+	private ThreePanelsTableLRR		tableLoads;
 	
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
@@ -307,7 +306,7 @@ private static final long		serialVersionUID	= 1L;
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelLoads.add(getImagePanel(img));
 		
-		tableLoads = new PanelsTable(panelLoads, leftList, PanelsTable.COMPONENT_JTEXTFIELD);
+		tableLoads = new ThreePanelsTableLRR(panelLoads, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
 		tableLoads.setHeader("Load Direction", "Values (A)", "Values (B)");
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();
@@ -467,6 +466,9 @@ private static final long		serialVersionUID	= 1L;
 		
 	}
 
+	/**
+	 * @param e the ChangeEvent.
+	 */
 	public void stateChanged(ChangeEvent e) {
 		// TODO Auto-generated method stub
 		

@@ -82,7 +82,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 540;
     	this.init();
-    	this.setDimensionComponent(this, new Dimension(w, 300));
+    	this.setDimensionComponent(this, new Dimension(w, 330));
     	this.setLocationRelativeTo(frame); 
     	this.setResizable(false);
         this.setModal(false);
@@ -96,6 +96,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 		this.setIconImage(ico);		
     	container = getContentPane();
     	container.setLayout(new BorderLayout());
+    	container.add(BorderLayout.NORTH, getPanelAddRemove());
         container.add(BorderLayout.CENTER, getTabLoadCases());
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
@@ -118,15 +119,15 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			loadings.add("No loadings to show!");
 		}
 		
-		tableLoadCases = new ThreePanelsTableLLR(panelLoadCases, loadCases, loadings, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
-		tableLoadCases.setHeader("Load Case", "Loading", "Scale Factor");
+		tableLoadCases = new ThreePanelsTableLLR(panelLoadCases, loadings, loadCases, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+		tableLoadCases.setHeader("Loading", "Load Case", "Scale Factor");
 		tableLoadCases.setColors(Color.BLACK, Color.GREEN);
 		tableLoadCases.enable();
 
 		if (loadCases != null) {
 			for (int i = 0; i < loadCases.size(); i++) {
 				try {
-					//tableLoadCases.setComponentValue(i, combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getValue(0));
+					tableLoadCases.setComponentValue(i, combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getAmplitude());
 				} catch (NullPointerException e) {
 					tableLoadCases.setComponentValue(i, 0.0);
 				}
@@ -153,7 +154,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				ArrayList<LoadCase> loadCases = combinable.getLoadCases();
 				for (int i = 0; i < loadCases.size(); i++) {
-					//loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i))); 
+					loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i))); 
 				}
 				dispose();
 			}
@@ -166,6 +167,40 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("Cancel");
 				dispose();
+			}
+		});
+
+        panelButtons.add(btnOk);
+        panelButtons.add(btnCancel);
+        
+    	return panelButtons;
+    }
+    
+    /**
+     * @return panelButtons
+     */
+    private JPanel getPanelAddRemove() {
+    	Dimension dimButtons = new Dimension(100, 25);
+    	
+        JPanel panelButtons = new JPanel();
+	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
+        
+        btnOk = new JButton("Add Loading");
+        this.setDimensionComponent(btnOk, dimButtons);
+        btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnOk.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				
+			}
+		});
+	
+        btnCancel = new JButton("Remove Loading");
+        this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnCancel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				
 			}
 		});
 

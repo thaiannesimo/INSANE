@@ -123,7 +123,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (combinationsNames.size() + 1);
-		txtfName = new JTextField("Combination" + next);
+		txtfName = new JTextField("Load Combination " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------
