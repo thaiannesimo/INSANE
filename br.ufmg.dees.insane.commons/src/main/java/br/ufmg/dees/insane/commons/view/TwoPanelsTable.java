@@ -151,6 +151,7 @@ public class TwoPanelsTable extends Container {
     	headerL.setMinimumSize(dimHeader);
     	headerL.setMaximumSize(dimHeader);
     	headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerL.setEditable(false);
     	leftComp.add(headerL);
     	
     	for (int i = 0; i < list.size(); i++) {
@@ -179,6 +180,7 @@ public class TwoPanelsTable extends Container {
     	headerR.setMaximumSize(dimHeader);
     	headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     	headerR.setBounds(0, 1, dimHeader.width, dimHeader.height);
+    	headerR.setEditable(false);
     	rightComp.add(headerR);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
@@ -268,6 +270,30 @@ public class TwoPanelsTable extends Container {
     		obj = Double.parseDouble(((JTextField) listR.get(row + 1)).getText());
     	}
 		return obj;
+    }
+    
+    /**
+     * A method to set all components enabled/disabled.
+     * @param enabled a boolean (true if enabled, false if disabled)
+     */
+    public void setEnabled(boolean enabled) {
+    	for (int i = 1; i < listL.size(); i++) {
+			listL.get(i).setEnabled(enabled);
+			listR.get(i).setEnabled(enabled);
+			
+			if (!enabled) {
+				listL.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+	    		listR.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+	    	} else {
+	    		listL.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+	    		listR.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+	    	}
+		}
+    	
+    	jPanel1.repaint();
+    	jPanel2.repaint();
+    	jPanel3.repaint();
+    	
     }
     
 }

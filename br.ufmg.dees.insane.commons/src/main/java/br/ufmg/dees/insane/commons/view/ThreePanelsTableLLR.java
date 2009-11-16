@@ -166,6 +166,7 @@ public class ThreePanelsTableLLR extends Container {
     	headerL1.setMinimumSize(dimHeader);
     	headerL1.setMaximumSize(dimHeader);
     	headerL1.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerL1.setEditable(false);
     	leftComp1.add(headerL1);
     	
     	for (int i = 0; i < list1.size(); i++) {
@@ -193,6 +194,7 @@ public class ThreePanelsTableLLR extends Container {
     	headerL2.setMinimumSize(dimHeader);
     	headerL2.setMaximumSize(dimHeader);
     	headerL2.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerL2.setEditable(false);
     	leftComp2.add(headerL2);
     	
     	for (int i = 0; i < list2.size(); i++) {
@@ -221,6 +223,7 @@ public class ThreePanelsTableLLR extends Container {
     	headerR.setMaximumSize(dimHeader);
     	headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     	headerR.setBounds(0, 0, dimHeader.width, dimHeader.height);
+    	headerR.setEditable(false);
     	rightComp.add(headerR);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
@@ -306,6 +309,33 @@ public class ThreePanelsTableLLR extends Container {
        		obj = Double.parseDouble(((JTextField) listR.get(row + 1)).getText());
     	}
 		return obj;
+    }
+    
+    /**
+     * A method to set all components enabled/disabled.
+     * @param enabled a boolean (true if enabled, false if disabled)
+     */
+    public void setEnabled(boolean enabled) {
+    	for (int i = 1; i < listL1.size(); i++) {
+			listL1.get(i).setEnabled(enabled);
+			listL2.get(i).setEnabled(enabled);
+			listR.get(i).setEnabled(enabled);
+			
+			if (!enabled) {
+				listL1.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+	    		listL2.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+	    		listR.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+	    	} else {
+	    		listL1.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+	    		listL2.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+	    		listR.get(i).setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+	    	}
+		}
+    	
+    	jPanel1.repaint();
+    	jPanel2.repaint();
+    	jPanel3.repaint();
+    	
     }
     
 }
