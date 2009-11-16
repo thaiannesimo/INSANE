@@ -125,11 +125,14 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					combinable.getLoadings().add(new Loading(txtfName.getText()));
 					if (loadings != null) {
 						loadings.removeAllItems();
+						
 						for (int i = 0; i < combinable.getLoadingsLabels().size(); i++) {
 							loadings.addItem(combinable.getLoadingsLabels().get(i));
 						}
+						
 						loadings.setSelectedItem(txtfName.getText());
-						loadings.repaint();
+						loadings.updateUI();
+						
 						if (map != null) {
 							map.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
 						}						
