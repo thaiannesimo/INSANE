@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
 import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingAndLoadCaseCommand;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 
 /**
@@ -70,6 +71,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 	private final int 					w;
 	private Combinable					combinable;
 	private ThreePanelsTableLLR			tableLoadCases;
+	private JPanel						panelLoadCases;
 
 	/**
 	 * Default constructor.
@@ -101,35 +103,72 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
     
+    /**
+     * @return panelAddRemove
+     */
+    private JPanel getPanelAddRemove() {
+    	Dimension dimButtons = new Dimension(100, 25);
+    	
+        JPanel panelAddRemove = new JPanel();
+	    this.setDimensionComponent(panelAddRemove, new Dimension(w, 35));
+        panelAddRemove.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
+        
+        btnOk = new JButton("Add Loading");
+        this.setDimensionComponent(btnOk, dimButtons);
+        btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnOk.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				CreateNewLoadingAndLoadCaseCommand cmd = new CreateNewLoadingAndLoadCaseCommand(intFrame, getThis());
+				cmd.execute();
+			}
+		});
+	
+        btnCancel = new JButton("Remove Loading");
+        this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnCancel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				
+			}
+		});
+
+        panelAddRemove.add(btnOk);
+        panelAddRemove.add(btnCancel);
+        
+    	return panelAddRemove;
+    }  
+    
     /** 
 	 * Return the tab Restraints. 
 	 * @return panelLoads
 	 */
 	private JPanel getTabLoadCases() {
-		JPanel panelLoadCases = new JPanel();
+		panelLoadCases = new JPanel();
 		panelLoadCases.setLayout(new BoxLayout(panelLoadCases, BoxLayout.X_AXIS));
 
-		ArrayList<String> loadCases = new ArrayList<String>();
-		ArrayList<String> loadings = new ArrayList<String>();
-		try {
-			loadCases = combinable.getLoadCasesLabels();
-			loadings = combinable.getLoadingsLabels();
-		} catch (NullPointerException e) {
-			loadCases.add("No load cases to show!");
-			loadings.add("No loadings to show!");
-		}
-		
-		tableLoadCases = new ThreePanelsTableLLR(panelLoadCases, loadings, loadCases, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
-		tableLoadCases.setHeader("Loading", "Load Case", "Scale Factor");
-		tableLoadCases.setColors(Color.BLACK, Color.GREEN);
-		tableLoadCases.enable();
+		if (tableLoadCases == null) {
+			ArrayList<String> loadCases = new ArrayList<String>();
+			ArrayList<String> loadings = new ArrayList<String>();
+			try {
+				loadCases = combinable.getLoadCasesLabels();
+				loadings = combinable.getLoadingsLabels();
+			} catch (NullPointerException e) {
+				loadCases.add("No load cases to show!");
+				loadings.add("No loadings to show!");
+			}
+			
+			tableLoadCases = new ThreePanelsTableLLR(panelLoadCases, loadings, loadCases, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+			tableLoadCases.setHeader("Loading", "Load Case", "Scale Factor");
+			tableLoadCases.setColors(Color.BLACK, Color.GREEN);
+			tableLoadCases.enable();
 
-		if (loadCases != null) {
-			for (int i = 0; i < loadCases.size(); i++) {
-				try {
-					tableLoadCases.setComponentValue(i, combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getAmplitude());
-				} catch (NullPointerException e) {
-					tableLoadCases.setComponentValue(i, 0.0);
+			if (loadCases != null) {
+				for (int i = 0; i < loadCases.size(); i++) {
+					try {
+						tableLoadCases.setComponentValue(i, combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getAmplitude());
+					} catch (NullPointerException e) {
+						tableLoadCases.setComponentValue(i, 0.0);
+					}
 				}
 			}
 		}
@@ -154,7 +193,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				ArrayList<LoadCase> loadCases = combinable.getLoadCases();
 				for (int i = 0; i < loadCases.size(); i++) {
-					loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i))); 
+					//loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i)));
 				}
 				dispose();
 			}
@@ -175,40 +214,6 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
         
     	return panelButtons;
     }
-    
-    /**
-     * @return panelButtons
-     */
-    private JPanel getPanelAddRemove() {
-    	Dimension dimButtons = new Dimension(100, 25);
-    	
-        JPanel panelButtons = new JPanel();
-	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
-        
-        btnOk = new JButton("Add Loading");
-        this.setDimensionComponent(btnOk, dimButtons);
-        btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
-		btnOk.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				
-			}
-		});
-	
-        btnCancel = new JButton("Remove Loading");
-        this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
-		btnCancel.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				
-			}
-		});
-
-        panelButtons.add(btnOk);
-        panelButtons.add(btnCancel);
-        
-    	return panelButtons;
-    }   
  	
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) { }
@@ -232,5 +237,21 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 	public String getAnalysisTypeId() {
 		return gAnModelChoosed;
 	}  
-
+	
+	/**
+	 * A method to return this dialog.
+	 * @return this dialog
+	 */
+	public LoadCaseDialog getThis() {
+		return this;
+	}
+	
+	/**
+	 * A method to return the PanelLoadCases.
+	 * @return the PanelLoadCases
+	 */
+	public JPanel getPanelLoadCases() {
+		return panelLoadCases;
+	}
+	
 }

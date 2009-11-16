@@ -174,11 +174,9 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 			  		
 			  		if (combinable.getLoadCases() != null) {
 			  			for (int i = 0; i < combinable.getLoadCases().size(); i++) {
-				  			try {
-				  				loadCombination.getLoadCase(combinable.getLoadCases().get(i).getLabel());
-				  			} catch (NullPointerException e) {
-				  				notUsedLoadCases.add(combinable.getLoadCases().get(i));
-				  			}
+			  				if (!loadCombination.getLoadCasesList().contains((String) combinable.getLoadCases().get(i).getLabel())) {
+			  					notUsedLoadCases.add(combinable.getLoadCases().get(i));
+			  				}
 						}
 			  			
 			  			notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];

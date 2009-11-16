@@ -25,9 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
 
-import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
-import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Image;
@@ -35,11 +34,9 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -47,13 +44,16 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
 
 /**
- * A dialog to create a new loading. <br>
- * @author Cordeiro, Debora 
+ * A dialog to create a new loading and a new load case.
+ * @author Carlos Belem
+ * @since 16 November 2009
  */
 public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements ActionListener {
 
@@ -65,26 +65,41 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 	private int					optionButton		= CANCEL_OPTION;
 	private JTextField			txtfLoading;
 	private JTextField			txtfLoadCase;
-	private Container			container;
 	private ResourceBundle		bundle;
 	private ArrayList<String>	loadingNames;
+	private ArrayList<String>	loadCasesNames;
 	private Combinable          combinable;
-	private JComboBox           loadings;
-	private HashMap<String, ArrayList<PontualLoad>> map;
+	private LoadCaseDialog		dialog;
+	private ThreePanelsTableLLR	table;
+	private InternalInterface	intFrame;
 
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
+	 * @param dialog The LoadCaseDialog that invokes this dialog
 	 */
-	public CreateNewLoadingAndLoadCaseDialog(InternalInterface intFrame) {
-		
+	public CreateNewLoadingAndLoadCaseDialog(InternalInterface intFrame, LoadCaseDialog dialog) {
+
+		this.intFrame = intFrame;
 		this.combinable = intFrame.getCombinable();
-		this.loadingNames = combinable.getLoadingsLabels();
-		this.loadings = loadings;
-		this.map = map;
+		this.dialog = dialog;
+		
+		try {
+			this.loadingNames = combinable.getLoadingsLabels();
+		} catch (NullPointerException e) {
+			this.loadingNames = new ArrayList<String>();
+		}
+
+		try {
+			this.loadCasesNames = combinable.getLoadCasesLabels();
+		} catch (NullPointerException e) {
+			this.loadCasesNames = new ArrayList<String>();
+		}
+		
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.setTitle("Loading");
+		this.setTitle("New Loading & Load Case");
 		initialize();
+		
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
 		this.validate();
@@ -95,24 +110,31 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
-		Dimension dimPanel = new Dimension(290, 35);
+		Dimension dimPanel = new Dimension(290, 60);
 		Dimension dimButtons = new Dimension(85, 25);
-		Dimension dimTxtFields = new Dimension(200, 20);
-		Dimension dimLabels = new Dimension(50, 20);
+		Dimension dimTxtFields = new Dimension(155, 20);
+		Dimension dimLabels = new Dimension(100, 20);
 		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		// ----------------------------------------------------------------------
 		// Labels
-		JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
+		JLabel lblName = new JLabel("New Loading:");
 		this.setDimensionComponent(lblName, dimLabels);
+		
+		JLabel lblName2 = new JLabel("New Load Case:");
+		this.setDimensionComponent(lblName2, dimLabels);
 
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadingNames.size() + 1);
 		txtfLoading = new JTextField("Loadind " + next);
 		this.setDimensionComponent(txtfLoading, dimTxtFields);
+		
+		int next2 = (loadCasesNames.size() + 1);
+		txtfLoadCase = new JTextField("Load Case " + next2);
+		this.setDimensionComponent(txtfLoadCase, dimTxtFields);
 
 		// ----------------------------------------------------------------------
 		// Buttons
@@ -122,18 +144,53 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
-					combinable.getLoadings().add(new Loading(txtfLoading.getText()));
-					if (loadings != null) {
-						loadings.removeAllItems();
-						for (int i = 0; i < combinable.getLoadingsLabels().size(); i++) {
-							loadings.addItem(combinable.getLoadingsLabels().get(i));
-						}
-						loadings.setSelectedItem(txtfLoading.getText());
-						loadings.repaint();
-						if (map != null) {
-							map.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
-						}						
+					
+					try {
+						combinable.getLoadings().add(new Loading(txtfLoading.getText()));
+					} catch (NullPointerException e) {
+						combinable.setLoadings(new ArrayList<Loading>());
+						combinable.getLoadings().add(new Loading(txtfLoading.getText()));
 					}
+					
+					LoadCase l = new LoadCase();
+					l.setLabel(txtfLoadCase.getText());
+					try {
+						combinable.getLoadCases().add(l);
+					} catch (NullPointerException e) {
+						combinable.setLoadCases(new ArrayList<LoadCase>());
+						combinable.getLoadCases().add(l);
+					}
+					
+					ArrayList<String> loadCases = new ArrayList<String>();
+					ArrayList<String> loadings = new ArrayList<String>();
+					try {
+						loadCases = combinable.getLoadCasesLabels();
+						loadings = combinable.getLoadingsLabels();
+					} catch (NullPointerException e) {
+						loadCases.add("No load cases to show!");
+						loadings.add("No loadings to show!");
+					}
+					
+					table = new ThreePanelsTableLLR(dialog.getPanelLoadCases(), loadings, loadCases, ThreePanelsTableLLR.COMPONENT_JTEXTFIELD);
+					table.setHeader("Loading", "Load Case", "Scale Factor");
+					table.setColors(Color.BLACK, Color.GREEN);
+					table.enable();
+
+					if (loadCases != null) {
+						for (int i = 0; i < loadCases.size(); i++) {
+							try {
+								table.setComponentValue(i, combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getAmplitude());
+							} catch (NullPointerException e) {
+								table.setComponentValue(i, 0.0);
+							}
+						}
+					}
+					
+					dialog.dispose();
+
+					LoadCaseDialog dlg = new LoadCaseDialog((InternalInterfaceAttributes) intFrame);
+					dlg.setVisible(true);
+					
 					dispose();
 				} 
 			}
@@ -152,23 +209,35 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 		// ----------------------------------------------------------------------
 		// Panels
 		JPanel panel1 = new JPanel();
-		panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+		panel1.setLayout(null);
 		this.setDimensionComponent(panel1, dimPanel);
+		panel1.setLocation(5, 5);
+		
+		lblName.setLocation(5, 5);
 		panel1.add(lblName);
+		
+		txtfLoading.setLocation(110, 5);
 		panel1.add(txtfLoading);
+		
+		lblName2.setLocation(5, 30);
+		panel1.add(lblName2);
+		
+		txtfLoadCase.setLocation(110, 30);
+		panel1.add(txtfLoadCase);
 
 		JPanel panelButtons = new JPanel();
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
 		this.setDimensionComponent(panelButtons, dimPanel);
 		panelButtons.add(btnOk);
 		panelButtons.add(btnCancel);
+		panelButtons.setLocation(0, 70);
 
 		// ----------------------------------------------------------------------
 		// The Container
-		container = getContentPane();
-		container.setLayout(new BorderLayout());
-		container.add(BorderLayout.CENTER, panel1);
-		container.add(BorderLayout.SOUTH, panelButtons);
+		getContentPane().setLayout(null);
+		this.setDimensionComponent(getContentPane(), new Dimension(200, 100));
+		getContentPane().add(panel1);
+		getContentPane().add(panelButtons);
 	}
 
 // ****************************************************************************
@@ -204,9 +273,6 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
 // ****************************************************************************
 
-	
-	
-
 	/** 
 	 * Verify if the name of the model already exist.
 	 * @return existName
@@ -217,10 +283,10 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 		if (loadingNames.size() != 0) {
 			for (int i = 0; i < loadingNames.size(); i++) {
 				String name = loadingNames.get(i);
+				String name2 = loadCasesNames.get(i);
 
-				if (name.equalsIgnoreCase(txtfLoading.getText())) {
-
-					String message = "There is already another loading with this name.";
+				if (name.equalsIgnoreCase(txtfLoading.getText()) || name2.equalsIgnoreCase(txtfLoadCase.getText())) {
+					String message = "There is already another loading/load case with this name.";
 					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
@@ -230,12 +296,15 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
 	}
 	/** 
-	 * 
 	 * @param e the event
 	 */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-		
+	public void actionPerformed(ActionEvent e) { }
+	
+	/**
+	 * @return the ThreePanelsTableLLR
+	 */
+	public ThreePanelsTableLLR getTable() {
+		return table;
 	}
 
 } // end
