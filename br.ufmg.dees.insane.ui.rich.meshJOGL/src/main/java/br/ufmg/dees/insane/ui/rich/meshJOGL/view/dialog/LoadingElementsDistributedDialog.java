@@ -83,7 +83,7 @@ private static final long		serialVersionUID	= 1L;
 	private JTextField				fieldLenght;
 	private JTextField				fieldDistA;
 	private JTextField				fieldDistB;
-	private ThreePanelsTableLRR		tableLoads;
+	private ThreePanelsTableLRR			    tableLoads;
 	
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
@@ -466,9 +466,6 @@ private static final long		serialVersionUID	= 1L;
 		
 	}
 
-	/**
-	 * @param e the ChangeEvent.
-	 */
 	public void stateChanged(ChangeEvent e) {
 		// TODO Auto-generated method stub
 		

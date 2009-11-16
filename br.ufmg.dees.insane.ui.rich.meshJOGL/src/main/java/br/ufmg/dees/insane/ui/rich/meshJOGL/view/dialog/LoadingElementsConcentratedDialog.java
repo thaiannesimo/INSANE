@@ -115,7 +115,7 @@ private static final long		serialVersionUID	= 1L;
 		this.combinable = intFrame.getCombinable();
 		this.loadingsID = combinable.getLoadingsLabels();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
-		this.concLoadMap = new HashMap<String, ArrayList<PontualLoad>>();
+		this.concLoadMap = combinable.getConcLoadMap();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -196,8 +196,15 @@ private static final long		serialVersionUID	= 1L;
   		Dimension dimComboBox = new Dimension(180, 25);
   		concLoads = new JComboBox();
 		this.setDimensionComponent(concLoads, dimComboBox);
-		this.updateValues();
+		try{
+			for (int i = 0; i < concLoadMap.get(loadings.getSelectedItem()).size(); i++) {
+				concLoads.addItem(concLoadMap.get(loadings.getSelectedItem()).get(i).getId());
+			}
+		} catch (NullPointerException e) {
+			
+		}
 		
+				
 		concLoads.addActionListener(this);
 		
 		btnNewConcLoad = new JButton("New");
@@ -253,7 +260,7 @@ private static final long		serialVersionUID	= 1L;
 				
 		distancePanel.add(panelLength);
 		distancePanel.add(panelDistA);
-		
+				
 	    return distancePanel;
     } 	
     
@@ -300,22 +307,7 @@ private static final long		serialVersionUID	= 1L;
 		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		
 	if (l != null) {
-		updateValues();
-//		ArrayList<PontualLoad> pl = concLoadMap.get((String) loadings.getSelectedItem());
-//	for (int i = 0; i < pl.size(); i++) {
-//		if (pl.get(i).getId().equals(concLoads.getSelectedItem())) {
-//			DoublePointValues valuesA = pl.get(i).getList().get(0).getLoads();
-//			for (int j = 0; j < leftList.size(); j++) {
-//				try {
-//					tableLoads.setComponentValue(i, valuesA.getDoublePointValue(j));
-//						
-//					} catch (NullPointerException e) {
-//						tableLoads.setComponentValue(j, 0.0);
-//					
-//					}
-//				}
-//		}
-	//}
+		updateValues2();
 	} else {
 			for (int i = 0; i < leftList.size(); i++) {
 				tableLoads.setComponentValue(i, 0.0);
@@ -413,7 +405,7 @@ private static final long		serialVersionUID	= 1L;
 				for (int j = 0; j < aux.size(); j++) {
 					ArrayList<DomainLoad> l = new ArrayList<DomainLoad>();
 					for (int i = 0; i < concLoadMap.get(aux.get(j)).size(); i++) {
-						l.add(concLoadMap.get(concLoadMap.get(aux.get(j))).get(i));
+						l.add(concLoadMap.get(aux.get(j)).get(i));
 					}							
 			
 					for (int i = 0; i < edgeList.size(); i++) {
@@ -444,7 +436,8 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == btnNewConcLoad) {
 			
 			try {
-					PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
+				
+				PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
 				ArrayList<PointLoad> list = new ArrayList<PointLoad>();
 				PointLoad pointLoad = new PointLoad();
 				pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
@@ -466,15 +459,20 @@ private static final long		serialVersionUID	= 1L;
 			cmd.execute();
 
 		} else if (e.getSource() == loadings) {
-			if (concLoadMap.get(loadings.getSelectedItem()) != null) {
+			try {
+				if (concLoadMap.get(loadings.getSelectedItem()) != null) {
 				concLoads.removeAll();
 				for (int i = 0; i < concLoadMap.get(loadings.getSelectedItem()).size(); i++) {
 					concLoads.addItem(concLoadMap.get(loadings.getSelectedItem()).get(i).getId());
 				}
 				concLoads.repaint();
 			}			
+			} catch (NullPointerException j) {
+			
+			}
+			
 		} else if (e.getSource() == concLoads) {
-			updateValues();
+			updateValues2();
 		}
 		
 	}
@@ -497,11 +495,38 @@ private static final long		serialVersionUID	= 1L;
 					}
 				}
 			}
-			}
-			
-			
+			}			
 		}
 	}
+	
+	public void updateValues2(){
+			try {
+				
+				ArrayList<PontualLoad> values = concLoadMap.get(loadings.getSelectedItem());
+			if (values != null) {
+				for (int i = 0; i < values.size(); i++) {
+				if (values.get(i) instanceof PontualLoad) {
+					if (values.get(i).getId().equals(concLoads.getSelectedItem())) {
+						for (int j = 0; j < leftList.size(); j++) {
+							tableLoads.setComponentValue(j, values.get(i).getList().get(0).getLoad(j));
+							
+						}
+									
+						i = values.size();
+					}
+				}
+			}
+			}
+			} catch (Exception e) {
+				for (int j = 0; j < leftList.size(); j++) {
+					tableLoads.setComponentValue(j, 0.0);
+					
+				}
+			}
+			
+	}
+	
+	
 	
 	/**
 	 * @return the loadings
