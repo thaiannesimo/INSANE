@@ -62,8 +62,6 @@ public abstract class Combinable implements Serializable {
 	private ArrayList<LoadCase> loadCases;
 	private ArrayList<LoadCombination> loadCombinations;
 	
-	private HashMap<String, ArrayList<PontualLoad>> concLoadMap = new HashMap<String, ArrayList<PontualLoad>>();  
-		
 	/**
 	 * @return the analysis type list.
 	 */
@@ -502,20 +500,6 @@ public abstract class Combinable implements Serializable {
 	
 	public double[] getRotationAngles(IMatrix cN){
 		return this.getAnalysisModel().getSpaceAngles(null, cN);
-	}
+	}	
 	
-	/**
-	 * @return the concLoadMap
-	 */
-	public HashMap<String, ArrayList<PontualLoad>> getConcLoadMap() {
-		return concLoadMap;
-	}
-
-
-	/**
-	 * @param concLoadMap the concLoadMap to set
-	 */
-	public void setConcLoadMap(HashMap<String, ArrayList<PontualLoad>> concLoadMap) {
-		this.concLoadMap = concLoadMap;
-	}
 }

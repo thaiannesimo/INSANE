@@ -47,9 +47,12 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PontualLoad;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * A dialog to create a new loading. <br>
@@ -69,19 +72,17 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	private ArrayList<String>	loadingNames;
 	private Combinable          combinable;
 	private JComboBox           loadings;
-	private HashMap<String, ArrayList<PontualLoad>> map;
-
+	private InternalInterface   intFrame;
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
 	 * @param loadings the JCombobox
 	 */
-	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox loadings, HashMap<String, ArrayList<PontualLoad>> map) {
-		
+	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox loadings) {
+		this.intFrame = intFrame;
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
 		this.loadings = loadings;
-		this.map = map;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Loading");
 		initialize();
@@ -133,9 +134,6 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 						loadings.setSelectedItem(txtfName.getText());
 						loadings.updateUI();
 						
-						if (map != null) {
-							map.put((String) loadings.getSelectedItem(), new ArrayList<PontualLoad>());
-						}						
 					}
 					dispose();
 				} 

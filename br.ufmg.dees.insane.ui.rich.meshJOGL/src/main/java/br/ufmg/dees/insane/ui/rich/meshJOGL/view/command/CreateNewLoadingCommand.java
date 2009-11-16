@@ -45,22 +45,19 @@ public class CreateNewLoadingCommand implements Command {
 	
 	private InternalInterface intFrame;
 	private JComboBox loading;
-	private HashMap<String, ArrayList<PontualLoad>> map;
 
 	/**
 	 * @param parent The parent InternalInterface
 	 * @param loading The loading JComboBox
 	 */
-	public CreateNewLoadingCommand(InternalInterface parent, JComboBox loading, HashMap<String, ArrayList<PontualLoad>> map) {
+	public CreateNewLoadingCommand(InternalInterface parent, JComboBox loading) {
 		this.intFrame = parent;
 		this.loading = loading;
-		this.map = map;
-
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		CreateNewLoadingDialog dlg = new CreateNewLoadingDialog(intFrame, loading, map);
+		CreateNewLoadingDialog dlg = new CreateNewLoadingDialog(intFrame, loading);
 		dlg.setVisible(true);
 	}
 

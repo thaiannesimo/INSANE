@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -59,7 +58,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
-import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -70,10 +68,11 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 public class LoadingNodesDialog extends JDialog implements ActionListener, ChangeListener {
 
 private static final long		serialVersionUID	= 1L;
-	
-	private JButton					btnCancel;
-	private JButton					btnOk;
+		
+	private JButton					btnClose;
 	private JButton					btnNewLoading;
+	private JButton					btnModify;
+	private JButton					btnAccept;	
 
 	private TwoPanelsTable			tableLoads;
 	
@@ -108,7 +107,7 @@ private static final long		serialVersionUID	= 1L;
 		this.w = 520;
 		init();
 		this.setTitle("Nodal Loads");
-		this.setDimensionComponent(this, new Dimension(w, 360));
+		this.setDimensionComponent(this, new Dimension(w, 420));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
 		this.setModal(false);
@@ -123,8 +122,9 @@ private static final long		serialVersionUID	= 1L;
 					
 		container = getContentPane();
 		container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
-		container.add(BorderLayout.NORTH, getLoadingPanel());
+		container.add(getLoadingPanel());
 		container.add(getTabLoads());
+		container.add(getPanelModify());
 		container.add(getAnalysisPanel());
 		container.add(getPanelButtons());
 	}
@@ -208,12 +208,13 @@ private static final long		serialVersionUID	= 1L;
 		tableLoads.setHeader("Load Direction", "Value");
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();
+		tableLoads.setEnabled(false);
 		
 		updateValues();
 				
 		return panelLoads;
 	}
-    	
+    		
 	/** 
 	 * Returns a panel with a image.
 	 * @param img The ImageIcon
@@ -228,28 +229,47 @@ private static final long		serialVersionUID	= 1L;
 
 		return panelImage;
 	}
-
+	
 	/**
 	 * Returns the panel buttons.
 	 * @return panelButtons
 	 */
-	private JPanel getPanelButtons() {
-		btnOk = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btnOk, dimButtons);
-		btnOk.addActionListener(this);
-		getRootPane().setDefaultButton(btnOk);
-
-		btnCancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.addActionListener(this);
+	private JPanel getPanelModify() {
+		btnAccept = new JButton("Accept");
+		this.setDimensionComponent(btnAccept, dimButtons);
+		btnAccept.addActionListener(this);
+		btnAccept.setEnabled(false);
+		
+		btnModify = new JButton("Modify");
+		this.setDimensionComponent(btnModify, dimButtons);
+		btnModify.addActionListener(this);
 
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
-		panelButtons.add(btnOk);
-		panelButtons.add(btnCancel);
+		panelButtons.add(btnAccept);
+		panelButtons.add(btnModify);
 
+		return panelButtons;
+	}
+	
+	/**
+	 * Returns the panel buttons.
+	 * @return panelButtons
+	 */
+	private JPanel getPanelButtons() {
+		btnClose = new JButton(bundle.getString("btnClose"));
+		this.setDimensionComponent(btnClose, dimButtons);
+		btnClose.addActionListener(this);
+		getRootPane().setDefaultButton(btnClose);
+
+		JPanel panelButtons = new JPanel();
+		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+
+		panelButtons.add(btnClose);
+	
 		return panelButtons;
 	}
 
@@ -270,25 +290,20 @@ private static final long		serialVersionUID	= 1L;
 // ****************************************************************************
 
 	public void updateValues(){
-		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
-		
-		if (l != null) {
-			DoublePointValues values = l.getNodalLoads().get(vertexList.get(0).getId());
-			
-			for (int i = 0; i < leftList.size(); i++) {
-				try {
-					tableLoads.setComponentValue(i, values.getDoublePointValue(i));
-					
-				} catch (NullPointerException e) {
-					tableLoads.setComponentValue(i, 0.0);
-				}
-			}
-		} else {
-			for (int i = 0; i < leftList.size(); i++) {
 				
-					tableLoads.setComponentValue(i, 0.0);
+		try {
+			DoublePointValues values = combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().get(vertexList.get(0).getId());
 			
+			for (int i = 0; i < leftList.size(); i++) {
+				tableLoads.setComponentValue(i, values.getDoublePointValue(i));
 			}
+			
+		} catch (NullPointerException e) {
+			
+			for (int i = 0; i < leftList.size(); i++) {
+				tableLoads.setComponentValue(i, 0.0);
+			}
+					
 		}
 	}
 	
@@ -297,46 +312,52 @@ private static final long		serialVersionUID	= 1L;
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnOk) {
+		if (e.getSource() == btnClose) {
 			
 			try {
-				
-				((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getSpringsVisualizable().setIsOn(true);
-			
-				for (int i = 0; i < vertexList.size(); i++) {
-					
-						
-						DoublePointValues values = new DoublePointValues();
-						for (int k = 0; k < leftList.size(); k++) {
-							values.addPointValue((Double) tableLoads.getComponentValue(k));
-						}
-						
-						
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);
-										
-				}
-				
+
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				
 				this.dispose();
 				
 			} catch (NumberFormatException exc) {
 				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-			
-		} else if (e.getSource() == btnCancel) {
-			
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-			this.dispose();
-			
+		
 		} else if (e.getSource() == btnNewLoading) {
-			Command cmd = new CreateNewLoadingCommand(intFrame, loadings, null);
+			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
 			cmd.execute();
 					
+		} else if (e.getSource() == btnModify) {
+			tableLoads.setEnabled(true);
+			loadings.setEnabled(false);
+			btnModify.setEnabled(false);
+			btnClose.setEnabled(false);
+			btnAccept.setEnabled(true);
+			btnNewLoading.setEnabled(false);
+						
+		} else if (e.getSource() == btnAccept) {
+			
+			tableLoads.setEnabled(false);
+			loadings.setEnabled(true);
+			btnModify.setEnabled(true);
+			btnClose.setEnabled(true);
+			btnAccept.setEnabled(false);
+			btnNewLoading.setEnabled(true);
+						
+			for (int i = 0; i < vertexList.size(); i++) {
+			
+				DoublePointValues values = new DoublePointValues();
+				for (int k = 0; k < leftList.size(); k++) {
+					values.addPointValue((Double) tableLoads.getComponentValue(k));
+				}
+			
+				this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);
+			}
+			
 		} else if (e.getSource() == loadings) {
-			updateValues();
-			loadings.repaint();
+			updateValues();			
 		}
 		
 	}

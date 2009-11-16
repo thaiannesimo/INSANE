@@ -47,6 +47,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.util.loads.PontualLoad;
 
 /**
@@ -68,8 +69,8 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 	private ArrayList<String>	loadNames;
 	private JComboBox           concLoads;
 	private JComboBox           loadings;
-	
-	private HashMap<String, ArrayList<PontualLoad>> map;
+	private Combinable  		combinable;
+
 
 	/**
 	 * Default constructor.
@@ -79,15 +80,9 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 	public CreateNewConcLoadDialog(InternalInterface intFrame, LoadingElementsConcentratedDialog dlg) {
 		this.dlg = dlg;
 		this.concLoads = dlg.getConcLoads();
-		this.map = dlg.getConcLoadMap();
-		this.loadNames = new ArrayList<String>();
+		this.loadNames = dlg.getConcLoadsID();
 		this.loadings = dlg.getLoadings();
-		if (map.get(loadings.getSelectedItem()) != null) {
-			for (int i = 0; i < map.get(loadings.getSelectedItem()).size(); i++) {
-			loadNames.add(map.get(loadings.getSelectedItem()).get(i).getId());
-			}
-		}
-				
+		this.combinable = intFrame.getCombinable();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Concentrated Load");
 		initialize();
@@ -130,26 +125,17 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					
 					if (concLoads != null) {
-						loadNames.clear();
-						
-						map.get((String) loadings.getSelectedItem()).add(new PontualLoad(txtfName.getText()));
-						
-						for (int i = 0; i < map.get(loadings.getSelectedItem()).size(); i++) {
-							 loadNames.add(map.get(loadings.getSelectedItem()).get(i).getId());
-						}
-						
 					
 						concLoads.removeAllItems();
-					
+						
 						for (int i = 0; i < loadNames.size(); i++) {
 							concLoads.addItem(loadNames.get(i));
-						}
+						}					
 						
 						concLoads.setSelectedItem(txtfName.getText());
-						concLoads.repaint();
+						concLoads.updateUI();
 					}
-									
-					
+													
 					dispose();
 				} 
 			}
@@ -220,9 +206,6 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	
-	
-
 	/** 
 	 * Verify if the name of the model already exist.
 	 * @return existName
@@ -245,6 +228,8 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		return this.existName;
 
 	}
+	
+	
 	/** 
 	 * 
 	 * @param e the event
