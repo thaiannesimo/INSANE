@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -62,7 +61,9 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewConcLoadCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.loads.PontualLoad;
@@ -97,11 +98,12 @@ private static final long		serialVersionUID	= 1L;
 	private ArrayList<String>		leftList;
 	private ArrayList<String>		loadingsID;
 	private ArrayList<String>		concLoadID;
+	private ArrayList<DomainLoad>   concLoadsList;
 	private Image                   ico;
 	
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
 	private static Dimension		dimButtons			= new Dimension(100, 25);
-	
+	private NumberFormat numberFormat; 
 // ****************************************************************************
 
 	/**
@@ -116,7 +118,8 @@ private static final long		serialVersionUID	= 1L;
 		this.loadingsID = combinable.getLoadingsLabels();
 		this.concLoadID = new ArrayList<String>();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
-	
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -199,7 +202,7 @@ private static final long		serialVersionUID	= 1L;
   		concLoads = new JComboBox();
 		concLoads.addActionListener(this);
 		this.setDimensionComponent(concLoads, dimComboBox);
-		
+		updateConcLoads();
 		btnNewConcLoad = new JButton("New");
 		this.setDimensionComponent(btnNewConcLoad, dimButtons);
 		btnNewConcLoad.addActionListener(this);
@@ -207,6 +210,7 @@ private static final long		serialVersionUID	= 1L;
 		if (loadings.getSelectedItem() != null) {
 			btnNewConcLoad.setEnabled(true);
 		}
+		
 		loadingPanel2.add(concLoads);
 		loadingPanel2.add(btnNewConcLoad);
 				
@@ -225,8 +229,7 @@ private static final long		serialVersionUID	= 1L;
     	distancePanel.setLayout(new BoxLayout(distancePanel, BoxLayout.X_AXIS));
     	this.setDimensionComponent(distancePanel, dimDistancePanel);
     	
-    	NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-		numberFormat.setMaximumFractionDigits(3);
+    
     	
 		String length = numberFormat.format(edgeList.get(0).getLength()); 
         	
@@ -406,18 +409,7 @@ private static final long		serialVersionUID	= 1L;
 		
 		} else if (e.getSource() == loadings) {
 
-				try {
-					concLoads.removeAll();
-					for (int i = 0; i < this.getConcLoadsID().size(); i++) {
-						concLoads.addItem(this.getConcLoadsID().get(i));
-					}				
-					concLoads.repaint();
-				} catch (NullPointerException p) {
-					// TODO: handle exception
-				}
-				
-					
-			
+			updateConcLoads();
 			
 		} else if (e.getSource() == concLoads) {
 			updateValues();
@@ -478,13 +470,16 @@ private static final long		serialVersionUID	= 1L;
 			
 			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 			ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
+			
 			boolean aux = false;	
 				for (int i = 0; i < values.size(); i++) {
 					if (values.get(i) instanceof PontualLoad) {
 						if (values.get(i).getId().equals(concLoads.getSelectedItem())) {
 							for (int j = 0; j < leftList.size(); j++) {
 								tableLoads.setComponentValue(j, values.get(i).getList().get(0).getLoad(j));
-							}	
+							}
+						
+							fieldDistA.setText("" + numberFormat.format(values.get(i).getList().get(0).getCoord().getX()));
 							aux = true; 
 							i = values.size();			
 						}						
@@ -523,6 +518,29 @@ private static final long		serialVersionUID	= 1L;
 			// TODO: handle exception
 		}
 		return concLoadID;
+	}
+	
+	private void updateConcLoads(){
+		try {
+			if (loadings.getSelectedItem() != null) {
+				if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
+					concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+				}
+			}
+			concLoads.removeAll();
+			for (int i = 0; i < concLoadsList.size(); i++) {
+				if (concLoadsList.get(i) instanceof PontualLoad) {
+					concLoads.addItem(concLoadsList.get(i).getId());
+				}
+			}				
+
+			if (concLoads.getItemCount() != 0) {
+				concLoads.setSelectedIndex(0);
+			}		
+		} catch (NullPointerException e) {
+			
+		}
+		
 	}
 		
 	

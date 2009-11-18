@@ -123,7 +123,10 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					
 					if (concLoads != null) {
+						loadNames.clear();
+						loadNames = dlg.getConcLoadsID();
 						loadNames.add(txtfName.getText());
+						
 						concLoads.removeAllItems();
 						
 						for (int i = 0; i < loadNames.size(); i++) {

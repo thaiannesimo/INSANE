@@ -64,7 +64,6 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
-	private ArrayList<String>	loadingNames;
 	private Combinable          combinable;
 	private JComboBox           lineLoads;
 
@@ -76,7 +75,6 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 	public CreateNewLineLoadDialog(InternalInterface intFrame, JComboBox lineLoads) {
 		
 		this.combinable = intFrame.getCombinable();
-		this.loadingNames = combinable.getLoadingsLabels();
 		this.lineLoads = lineLoads;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Line Load");
@@ -106,7 +104,7 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// TextFields
-		int next = (loadingNames.size() + 1);
+		int next = (lineLoads.getItemCount() + 1);
 		txtfName = new JTextField("LineLoad" + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
@@ -118,15 +116,12 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
-					combinable.getLoadings().add(new Loading(txtfName.getText()));
-				//	if (lineLoads != null) {
-				//		lineLoads.removeAllItems();
-					//	for (int i = 0; i < combinable.getLoadingsLabels().size(); i++) {
-					//		loadings.addItem(combinable.getLoadingsLabels().get(i));
-					//	}
-					//	loadings.setSelectedItem(txtfName.getText());
-					//	loadings.repaint();
-				//	}
+				
+					if (lineLoads != null) {
+						lineLoads.addItem(txtfName.getText());			
+						lineLoads.setSelectedItem(txtfName.getText());
+						lineLoads.repaint();
+					}
 					dispose();
 				} 
 			}
@@ -206,19 +201,19 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 	 */
 	private boolean nameExist() {
 		this.existName = false;
-
-		if (loadingNames.size() != 0) {
-			for (int i = 0; i < loadingNames.size(); i++) {
-				String name = loadingNames.get(i);
-
-				if (name.equalsIgnoreCase(txtfName.getText())) {
+		if (lineLoads.getItemCount() != 0.0) {
+			for (int i = 0; i < lineLoads.getItemCount(); i++) {
+				if (lineLoads.getItemAt(i).equals(txtfName.getText())) {
 
 					String message = "There is already another line load with this name.";
 					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+					i = lineLoads.getItemCount();
 					existName = true;
 				}
-			} // end for
+			} 
 		}
+			
+		
 		return this.existName;
 
 	}

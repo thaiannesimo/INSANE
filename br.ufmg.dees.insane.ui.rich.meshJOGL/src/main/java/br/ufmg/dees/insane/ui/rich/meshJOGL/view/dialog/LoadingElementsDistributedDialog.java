@@ -62,9 +62,12 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLineLoadCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.loads.PontualLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -76,10 +79,12 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 
 private static final long		serialVersionUID	= 1L;
 	
-	private JButton					btnCancel;
-	private JButton					btnOk;
+	private JButton					btnClose;
 	private JButton					btnNewLoading;
 	private JButton					btnNewLineLoad;
+	private JButton					btnModify;
+	private JButton					btnAccept;
+	
 	private JTextField				fieldLenght;
 	private JTextField				fieldDistA;
 	private JTextField				fieldDistB;
@@ -98,7 +103,7 @@ private static final long		serialVersionUID	= 1L;
 	private ArrayList<DomainLoad>   lineLoadsList;
 	private ArrayList<String>		lineLoadsID;
 	private Image                   ico;
-	
+	private NumberFormat numberFormat;
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
 	private static Dimension		dimButtons			= new Dimension(100, 25);
 	
@@ -117,11 +122,13 @@ private static final long		serialVersionUID	= 1L;
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 		this.lineLoadsList = new ArrayList<DomainLoad>();
 		this.lineLoadsID = new ArrayList<String>();
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
 		this.setTitle("Elements Distributed Loads");
-		this.setDimensionComponent(this, new Dimension(w, 490));
+		this.setDimensionComponent(this, new Dimension(w, 510));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
 		this.setModal(false);
@@ -136,10 +143,11 @@ private static final long		serialVersionUID	= 1L;
 					
 		container = getContentPane();
 		container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
-		container.add(BorderLayout.NORTH, getLoadingPanel());
+		container.add(getLoadingPanel());
 		container.add(getLineLoadPanel());
 		container.add(getDistancePanel());
 		container.add(getTabLoads());
+		container.add(getPanelModify());
 		container.add(getAnalysisPanel());
 		container.add(getPanelButtons());
 	}
@@ -245,6 +253,7 @@ private static final long		serialVersionUID	= 1L;
 		fieldDistA.setEditable(true);
 		this.setDimensionComponent(fieldDistA, dimButtons);
 		panelDistA.add(fieldDistA);
+		fieldDistA.setEnabled(false);
 		
 		JPanel panelDistB = new JPanel();
 		panelDistB.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -254,13 +263,14 @@ private static final long		serialVersionUID	= 1L;
 		fieldDistB.setEditable(true);
 		this.setDimensionComponent(fieldDistB, dimButtons);
 		panelDistB.add(fieldDistB);
+		fieldDistB.setEnabled(false);
 		
 		if (edgeList.size() != 1) {
 			fieldLenght.setText("");
 			fieldDistA.setText("");
-			fieldDistA.setEditable(false);
+			fieldDistA.setEditable(true);
 			fieldDistB.setText("");
-			fieldDistB.setEditable(false);
+			fieldDistB.setEditable(true);
 			
 		}
 				
@@ -310,32 +320,37 @@ private static final long		serialVersionUID	= 1L;
 		tableLoads.setHeader("Load Direction", "Values (A)", "Values (B)");
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();
-		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
-		
-		if (l != null) {
-			DoublePointValues valuesA = l.getElementLoads().get(edgeList.get(0)).get(0).getList().get(0).getLoads();
-			DoublePointValues valuesB = l.getElementLoads().get(edgeList.get(0)).get(0).getList().get(1).getLoads();
-			
-			for (int i = 0; i < leftList.size(); i++) {
-				try {
-					tableLoads.setComponentValue(i, 1, valuesA.getDoublePointValue(i));
-					tableLoads.setComponentValue(i, 2, valuesB.getDoublePointValue(i));
-				} catch (NullPointerException e) {
-					tableLoads.setComponentValue(i, 1, 0.0);
-					tableLoads.setComponentValue(i, 2, 0.0);
-				}
-			}
-		} else {
-			for (int i = 0; i < leftList.size(); i++) {
-				tableLoads.setComponentValue(i, 1, 0.0);
-				tableLoads.setComponentValue(i, 2, 0.0);			
-			}
-		}
-		
+		tableLoads.setEnabled(false);
+		updateValues();		
 		
 		return panelLoads;
 	}
-    	
+    
+	/**
+	 * Returns the panel buttons.
+	 * @return panelButtons
+	 */
+	private JPanel getPanelModify() {
+		btnAccept = new JButton("Accept");
+		this.setDimensionComponent(btnAccept, dimButtons);
+		btnAccept.addActionListener(this);
+		btnAccept.setEnabled(false);
+		
+		btnModify = new JButton("Modify");
+		this.setDimensionComponent(btnModify, dimButtons);
+		btnAccept.setEnabled(false);
+		btnModify.addActionListener(this);
+
+		JPanel panelButtons = new JPanel();
+		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+
+		panelButtons.add(btnAccept);
+		panelButtons.add(btnModify);
+
+		return panelButtons;
+	}
+	
 	/** 
 	 * Returns a panel with a image.
 	 * @param img The ImageIcon
@@ -356,21 +371,17 @@ private static final long		serialVersionUID	= 1L;
 	 * @return panelButtons
 	 */
 	private JPanel getPanelButtons() {
-		btnOk = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btnOk, dimButtons);
-		btnOk.addActionListener(this);
-		getRootPane().setDefaultButton(btnOk);
+	
 
-		btnCancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.addActionListener(this);
+		btnClose = new JButton("Close");
+		this.setDimensionComponent(btnClose, dimButtons);
+		btnClose.addActionListener(this);
 
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
-		panelButtons.add(btnOk);
-		panelButtons.add(btnCancel);
+		panelButtons.add(btnClose);
 
 		return panelButtons;
 	}
@@ -390,33 +401,118 @@ private static final long		serialVersionUID	= 1L;
 	}
 
 	private void updateLineLoads(){
-					
-		if (loadings.getSelectedItem() != null) {
-			if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
-				lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+		try {
+			lineLoadsList = combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId()); 
+			if (loadings.getSelectedItem() != null) {
+				if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
+					lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+				}
 			}
+			lineLoads.removeAll();
+			for (int i = 0; i < lineLoadsList.size(); i++) {
+				if (lineLoadsList.get(i) instanceof LineLoad) {
+					lineLoads.addItem(lineLoadsList.get(i).getId());
+				}
+			}				
+
+			if (lineLoads.getItemCount() != 0) {
+				lineLoads.setSelectedIndex(0);
+			}		
+		} catch (NullPointerException e) {
+			
 		}
 		
-		for (int i = 0; i < lineLoadsList.size(); i++) {
-			if (lineLoadsList.get(i) instanceof LineLoad) {
-				lineLoads.addItem(lineLoadsList.get(i));
+	}
+	
+	private void updateValues(){
+		try {
+			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+			DoublePointValues valuesA = new DoublePointValues();
+			DoublePointValues valuesB = new DoublePointValues(); 
+			
+			for (int i = 0; i < l.getElementLoads().get(edgeList.get(0).getId()).size(); i++) {
+				if (l.getElementLoads().get(edgeList.get(0).getId()).get(i).getId().equals((String) lineLoads.getSelectedItem())) {
+					valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getLoads();
+					valuesB = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getLoads();
+					i = l.getElementLoads().get(edgeList.get(0).getId()).size();
+					fieldDistA.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX()));
+					fieldDistB.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX()));
+				
+				
+				}
+			} 	
+			
+			
+			for (int i = 0; i < leftList.size(); i++) {
+				try {
+					tableLoads.setComponentValue(i, 1, valuesA.getDoublePointValue(i));
+					tableLoads.setComponentValue(i, 2, valuesB.getDoublePointValue(i));
+				} catch (NullPointerException e) {
+					tableLoads.setComponentValue(i, 1, 0.0);
+					tableLoads.setComponentValue(i, 2, 0.0);
+				}
 			}
-		}				
-
-		if (lineLoadsList.size() != 0) {
-			lineLoads.setSelectedIndex(0);
-		}		
+		} catch (Exception e) {
+	
+			for (int i = 0; i < leftList.size(); i++) {
+				tableLoads.setComponentValue(i, 1, 0.0);
+				tableLoads.setComponentValue(i, 2, 0.0);			
+			}
+		}
 	}
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnOk) {
+		if (e.getSource() == btnNewLoading) {
+			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
+			cmd.execute();
+		
+		} else if (e.getSource() == btnClose) {
+			dispose();
 			
-			try {
-											
-				for (int i = 0; i < edgeList.size(); i++) {
-						ArrayList<DomainLoad> domainLoads = new ArrayList<DomainLoad>();
+		} else if (e.getSource() == loadings) {
+						
+			this.updateLineLoads();
+			
+		} else if (e.getSource() == btnNewLineLoad) {
+			Command cmd = new CreateNewLineLoadCommand(intFrame, lineLoads);
+			cmd.execute();
+			
+			lineLoads.setEnabled(false);	
+			loadings.setEnabled(false);
+			
+		} else if (e.getSource() == lineLoads) {
+			this.updateValues();
+		} else if (e.getSource() == btnModify) {
+		
+			tableLoads.setEnabled(true);
+			loadings.setEnabled(false);
+			lineLoads.setEnabled(false);
+			btnModify.setEnabled(false);
+			btnClose.setEnabled(false);
+			btnAccept.setEnabled(true);
+			btnNewLoading.setEnabled(false);
+			btnNewLineLoad.setEnabled(false);
+			fieldDistA.setEnabled(true);
+			fieldDistB.setEnabled(true);
+						
+		} else if (e.getSource() == btnAccept) {
+			
+			tableLoads.setEnabled(false);
+			loadings.setEnabled(true);
+			lineLoads.setEnabled(true);
+			btnModify.setEnabled(true);
+			btnClose.setEnabled(true);
+			btnAccept.setEnabled(false);
+			btnNewLoading.setEnabled(true);
+			btnNewLineLoad.setEnabled(true);
+			fieldDistA.setEnabled(false);
+			fieldDistB.setEnabled(false);
+						
+			try {							
+									
+						ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
 						
 						DoublePointValues valuesA = new DoublePointValues();
 						DoublePointValues valuesB = new DoublePointValues();
@@ -425,50 +521,66 @@ private static final long		serialVersionUID	= 1L;
 							valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
 						}
 						
-						domainLoads.add(new LineLoad());
+						//Point Load A
+						PointLoad plA = new PointLoad();
+						plA.setLoad(valuesA);
+						plA.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
+						pl.add(plA);
+						
+						//Point Load B
+						PointLoad plB = new PointLoad();
+						plB.setLoad(valuesB);
+						plB.setCoord(Double.parseDouble(fieldDistB.getText()), 0.0, 0.0);
+						pl.add(plB);
+						
+						//Creating the line load
+						LineLoad load = new LineLoad((String) lineLoads.getSelectedItem());
+						load.setList(pl); 
+						load.setId((String) lineLoads.getSelectedItem());
+						
+						try {
+							for (int i = 0; i < edgeList.size(); i++) {
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+							}
+							
+						} catch (NullPointerException n) {
+							ArrayList<DomainLoad> dm = new ArrayList<DomainLoad>();
+							dm.add(load);
+							for (int i = 0; i < edgeList.size(); i++) {
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), null);
+							}
+							
+						}
 						
 						
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), null);
-										
-				}
+						for (int i = 0; i < edgeList.size(); i++) {
+							try {
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+							} catch (NullPointerException n) {
+								ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+								loads.add(load);
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+							}
+							
+						}
+					
 				
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-				this.dispose();
+			
 				
 			} catch (NumberFormatException exc) {
 				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
-			}
+			}	
 			
-		} else if (e.getSource() == btnCancel) {
-			
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-			this.dispose();
-			
-		} else if (e.getSource() == btnNewLoading) {
-		//	Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
-	//		cmd.execute();
-						
-		} else if (e.getSource() == loadings) {
-			
-			lineLoadsList = combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0)); 
-			
-			this.updateLineLoads();
-			
-		} else if (e.getSource() == btnNewLineLoad) {
-			Command cmd = new CreateNewLineLoadCommand(intFrame, lineLoads);
-			cmd.execute();
-			
-		} else if (e.getSource() == lineLoads) {
 			
 		}
+		}	
 		
-	}
+
 
 	public void stateChanged(ChangeEvent e) {
-		// TODO Auto-generated method stub
-		
+		// TODO Auto-generated method stub		
 	}
 
 	}
