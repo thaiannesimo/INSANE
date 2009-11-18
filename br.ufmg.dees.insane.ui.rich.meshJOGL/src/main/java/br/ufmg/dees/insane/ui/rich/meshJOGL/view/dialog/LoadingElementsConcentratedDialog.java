@@ -136,7 +136,7 @@ private static final long		serialVersionUID	= 1L;
 					
 		container = getContentPane();
 		container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
-		container.add(BorderLayout.NORTH, getLoadingPanel());
+		container.add(getLoadingPanel());
 		container.add(getConcLoadPanel());
 		container.add(getDistancePanel());
 		container.add(getTabLoads());
@@ -190,10 +190,10 @@ private static final long		serialVersionUID	= 1L;
         
     	Dimension dimLoadingPanel  = new Dimension(w, 60);
     	    	
-    	JPanel loadingPanel = new JPanel();
-    	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current concentrated load"));
-    	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
+    	JPanel loadingPanel2 = new JPanel();
+    	loadingPanel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	loadingPanel2.setBorder(BorderFactory.createTitledBorder("Choose the current concentrated load"));
+    	this.setDimensionComponent(loadingPanel2, dimLoadingPanel);
     	  		
   		Dimension dimComboBox = new Dimension(180, 25);
   		concLoads = new JComboBox();
@@ -207,10 +207,10 @@ private static final long		serialVersionUID	= 1L;
 		if (loadings.getSelectedItem() != null) {
 			btnNewConcLoad.setEnabled(true);
 		}
-		loadingPanel.add(concLoads);
-		loadingPanel.add(btnNewConcLoad);
-		
-	    return loadingPanel;
+		loadingPanel2.add(concLoads);
+		loadingPanel2.add(btnNewConcLoad);
+				
+	    return loadingPanel2;
     } 	
     
     /**
@@ -319,6 +319,7 @@ private static final long		serialVersionUID	= 1L;
 		
 		btnModify = new JButton("Modify");
 		this.setDimensionComponent(btnModify, dimButtons);
+		btnAccept.setEnabled(false);
 		btnModify.addActionListener(this);
 
 		JPanel panelButtons = new JPanel();
@@ -383,8 +384,7 @@ private static final long		serialVersionUID	= 1L;
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
-				
-	
+			
 		 if (e.getSource() == btnClose) {
 			
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
@@ -401,25 +401,23 @@ private static final long		serialVersionUID	= 1L;
 			Command cmd = new CreateNewConcLoadCommand(intFrame, this);
 			cmd.execute();
 			
-			updateValues();
+			concLoads.setEnabled(false);	
+			loadings.setEnabled(false);
+		
 		} else if (e.getSource() == loadings) {
 
-						
-			try {
-				ArrayList<DomainLoad> list = combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+				try {
+					concLoads.removeAll();
+					for (int i = 0; i < this.getConcLoadsID().size(); i++) {
+						concLoads.addItem(this.getConcLoadsID().get(i));
+					}				
+					concLoads.repaint();
+				} catch (NullPointerException p) {
+					// TODO: handle exception
+				}
 				
-				concLoads.removeAll();
-				for (int i = 0; i < list.size(); i++) {
-					if (list.get(i) instanceof PontualLoad) {
-						concLoads.addItem(list.get(i).getId());
-					}
-				}	
-				
-				concLoads.repaint();
 					
-			} catch (NullPointerException j) {
-
-			}
+			
 			
 		} else if (e.getSource() == concLoads) {
 			updateValues();
@@ -427,6 +425,7 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == btnModify) {
 			tableLoads.setEnabled(true);
 			loadings.setEnabled(false);
+			concLoads.setEnabled(false);
 			btnModify.setEnabled(false);
 			btnClose.setEnabled(false);
 			btnAccept.setEnabled(true);
@@ -438,6 +437,7 @@ private static final long		serialVersionUID	= 1L;
 			
 			tableLoads.setEnabled(false);
 			loadings.setEnabled(true);
+			concLoads.setEnabled(true);
 			btnModify.setEnabled(true);
 			btnClose.setEnabled(true);
 			btnAccept.setEnabled(false);
@@ -475,22 +475,27 @@ private static final long		serialVersionUID	= 1L;
 	
 	public void updateValues(){
 		try {
-			concLoads.removeAll();
+			
 			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 			ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
-				
+			boolean aux = false;	
 				for (int i = 0; i < values.size(); i++) {
 					if (values.get(i) instanceof PontualLoad) {
-						concLoads.addItem(values.get(i).getId());
 						if (values.get(i).getId().equals(concLoads.getSelectedItem())) {
 							for (int j = 0; j < leftList.size(); j++) {
 								tableLoads.setComponentValue(j, values.get(i).getList().get(0).getLoad(j));
-							}
-													
-						}
+							}	
+							aux = true; 
+							i = values.size();			
+						}						
+					}					
+				}
+				
+				if (!aux) {
+					for (int i = 0; i < leftList.size(); i++) {
+						tableLoads.setComponentValue(i, 0.0);
 					}
-											
-			}
+				}
 			
 		} catch (NullPointerException e) {
 			
@@ -504,6 +509,7 @@ private static final long		serialVersionUID	= 1L;
 	
 	public ArrayList<String> getConcLoadsID() {
 		try {
+		concLoadID = new ArrayList<String>();
 		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
 			

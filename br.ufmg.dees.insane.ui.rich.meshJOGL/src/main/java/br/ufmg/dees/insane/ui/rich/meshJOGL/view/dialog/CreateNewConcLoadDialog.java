@@ -35,7 +35,6 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -48,7 +47,6 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
 
 /**
  * A dialog to create a new concentrated load on the element. <br>
@@ -125,7 +123,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					
 					if (concLoads != null) {
-					
+						loadNames.add(txtfName.getText());
 						concLoads.removeAllItems();
 						
 						for (int i = 0; i < loadNames.size(); i++) {
@@ -133,7 +131,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 						}					
 						
 						concLoads.setSelectedItem(txtfName.getText());
-						concLoads.updateUI();
+						concLoads.repaint();
 					}
 													
 					dispose();

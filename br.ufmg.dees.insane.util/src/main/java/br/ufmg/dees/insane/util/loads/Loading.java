@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.util.loads;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -36,8 +37,14 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * @author Debora Cordeiro, Roque Pitangueira
  * @since 19/10/2009
  */
-public class Loading {
+public class Loading implements Serializable {
 	
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	private String id;
 	
 	private HashMap<String, DoublePointValues> nodalLoads;
