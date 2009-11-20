@@ -467,37 +467,35 @@ private static final long		serialVersionUID	= 1L;
 	
 	public void updateValues(){
 		try {
-			
 			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
-			ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
+			DoublePointValues valuesA = new DoublePointValues();
 			
-			boolean aux = false;	
-				for (int i = 0; i < values.size(); i++) {
-					if (values.get(i) instanceof PontualLoad) {
-						if (values.get(i).getId().equals(concLoads.getSelectedItem())) {
-							for (int j = 0; j < leftList.size(); j++) {
-								tableLoads.setComponentValue(j, values.get(i).getList().get(0).getLoad(j));
-							}
-						
-							fieldDistA.setText("" + numberFormat.format(values.get(i).getList().get(0).getCoord().getX()));
-							aux = true; 
-							i = values.size();			
-						}						
-					}					
-				}
-				
-				if (!aux) {
-					for (int i = 0; i < leftList.size(); i++) {
-						tableLoads.setComponentValue(i, 0.0);
-					}
-				}
 			
-		} catch (NullPointerException e) {
+			for (int i = 0; i < l.getElementLoads().get(edgeList.get(0).getId()).size(); i++) {
+				if (l.getElementLoads().get(edgeList.get(0).getId()).get(i).getId().equals((String) concLoads.getSelectedItem())) {
+					valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getLoads();
+					i = l.getElementLoads().get(edgeList.get(0).getId()).size();
+					fieldDistA.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX()));
+					i = l.getElementLoads().get(edgeList.get(0).getId()).size();	
+				}
+			} 	
+			
 			
 			for (int i = 0; i < leftList.size(); i++) {
-				tableLoads.setComponentValue(i, 0.0);
-			}
+				try {
+					tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));
+				
+				} catch (NullPointerException e) {
+					tableLoads.setComponentValue(i, 0.0);
 					
+			}
+			}
+		} catch (Exception e) {
+	
+			for (int i = 0; i < leftList.size(); i++) {
+				tableLoads.setComponentValue(i, 0.0);
+						
+			}
 		}
 		
 	}

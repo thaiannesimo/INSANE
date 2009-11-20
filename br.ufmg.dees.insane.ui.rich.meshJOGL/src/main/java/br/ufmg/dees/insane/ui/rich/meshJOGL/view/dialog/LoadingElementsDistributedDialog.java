@@ -267,9 +267,9 @@ private static final long		serialVersionUID	= 1L;
 		
 		if (edgeList.size() != 1) {
 			fieldLenght.setText("");
-			fieldDistA.setText("");
+			fieldDistA.setText("0.0");
 			fieldDistA.setEditable(true);
-			fieldDistB.setText("");
+			fieldDistB.setText("0.0");
 			fieldDistB.setEditable(true);
 			
 		}
@@ -419,7 +419,9 @@ private static final long		serialVersionUID	= 1L;
 				lineLoads.setSelectedIndex(0);
 			}		
 		} catch (NullPointerException e) {
-			
+		if (lineLoads!=null) {
+			lineLoads.removeAll();
+		}
 		}
 		
 	}
@@ -472,7 +474,6 @@ private static final long		serialVersionUID	= 1L;
 			dispose();
 			
 		} else if (e.getSource() == loadings) {
-						
 			this.updateLineLoads();
 			
 		} else if (e.getSource() == btnNewLineLoad) {

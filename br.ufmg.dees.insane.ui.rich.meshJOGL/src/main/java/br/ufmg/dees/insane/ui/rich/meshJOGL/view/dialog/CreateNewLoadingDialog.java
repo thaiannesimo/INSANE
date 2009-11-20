@@ -56,11 +56,9 @@ import br.ufmg.dees.insane.util.loads.Loading;
 public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
 	private static final long	serialVersionUID	= 1L;
-	public static final int		OK_OPTION			= 0;
-	public static final int		CANCEL_OPTION		= 1;
+	
 	private JButton				btnOk, btnCancel;
 	private boolean				existName;
-	private int					optionButton		= CANCEL_OPTION;
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
@@ -190,18 +188,6 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** 
-	 * Returns the option_button.
-	 * @return optionButton
-	 */
-	public int getOptionButton() {
-		return this.optionButton;
-	}
-
-// ****************************************************************************
-
-	
-	
 
 	/** 
 	 * Verify if the name of the model already exist.
