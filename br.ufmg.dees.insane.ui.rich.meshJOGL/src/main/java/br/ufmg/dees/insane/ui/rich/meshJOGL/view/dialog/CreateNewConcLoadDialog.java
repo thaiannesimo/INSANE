@@ -78,7 +78,8 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 	public CreateNewConcLoadDialog(InternalInterface intFrame, LoadingElementsConcentratedDialog dlg) {
 		this.dlg = dlg;
 		this.concLoads = dlg.getConcLoads();
-		this.loadNames = dlg.getConcLoadsID();
+		dlg.updateConcLoadsID();
+		this.loadNames = dlg.getConcLoadID();
 		this.loadings = dlg.getLoadings();
 		this.combinable = intFrame.getCombinable();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
@@ -121,10 +122,10 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
-					
+					dlg.updateConcLoadsID();
 					if (concLoads != null) {
 						loadNames.clear();
-						loadNames = dlg.getConcLoadsID();
+						loadNames = dlg.getConcLoadID();
 						loadNames.add(txtfName.getText());
 						
 						concLoads.removeAllItems();

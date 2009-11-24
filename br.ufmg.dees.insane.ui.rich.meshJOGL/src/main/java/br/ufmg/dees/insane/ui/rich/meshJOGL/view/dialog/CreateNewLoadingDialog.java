@@ -47,6 +47,7 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.Loading;
 
 /**
@@ -117,8 +118,9 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
 					combinable.getLoadings().add(new Loading(txtfName.getText()));
+					combinable.getLoadCases().add(new LoadCase(txtfName.getText()));
 					if (loadings != null) {
-						loadings.removeAllItems();
+						loadings.removeAll();
 						
 						for (int i = 0; i < combinable.getLoadingsLabels().size(); i++) {
 							loadings.addItem(combinable.getLoadingsLabels().get(i));

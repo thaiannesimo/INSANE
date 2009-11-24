@@ -47,6 +47,8 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 
 /**
@@ -70,6 +72,9 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		super.setProblemDriver(new Frame());
 		super.setLoadings(new ArrayList<Loading>());
+		super.setLoadCombinations(new ArrayList<LoadCombination>());
+		super.setLoadCases(new ArrayList<LoadCase>());
+		
 	}
 	
 	/**

@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -67,7 +66,6 @@ import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -88,7 +86,7 @@ private static final long		serialVersionUID	= 1L;
 	private JTextField				fieldLenght;
 	private JTextField				fieldDistA;
 	private JTextField				fieldDistB;
-	private ThreePanelsTableLRR			    tableLoads;
+	private ThreePanelsTableLRR	     tableLoads;
 	
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
@@ -408,7 +406,8 @@ private static final long		serialVersionUID	= 1L;
 					lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
 				}
 			}
-			lineLoads.removeAll();
+			lineLoads.removeAllItems();
+			lineLoads.repaint();
 			for (int i = 0; i < lineLoadsList.size(); i++) {
 				if (lineLoadsList.get(i) instanceof LineLoad) {
 					lineLoads.addItem(lineLoadsList.get(i).getId());
@@ -419,8 +418,9 @@ private static final long		serialVersionUID	= 1L;
 				lineLoads.setSelectedIndex(0);
 			}		
 		} catch (NullPointerException e) {
-		if (lineLoads!=null) {
-			lineLoads.removeAll();
+		if (lineLoads !=null) {
+			lineLoads.removeAllItems();
+			lineLoads.repaint();
 		}
 		}
 		

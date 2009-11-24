@@ -39,9 +39,18 @@ public class LoadCase implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private String label;
+	private Loading loadings;
 	private boolean isIncremental;
 	private ScalarFunction function;
-
+	
+	public LoadCase (String label){
+		this.label = label;		
+	 
+	}
+	
+	public LoadCase (){
+			 
+	}
 	/**
 	 * @return Returns the factor.
 	 */
@@ -92,5 +101,19 @@ public class LoadCase implements Serializable {
 	public double getValue(double time) {
 		return function.getValue(time);
 	}
+	/**
+	 * @return the loadings
+	 */
+	public Loading getLoadings() {
+		return loadings;
+	}
+	/**
+	 * @param loadings the loadings to set
+	 */
+	public void setLoadings(Loading loadings) {
+		this.loadings = loadings;
+	}
+	
+	
 	
 }
