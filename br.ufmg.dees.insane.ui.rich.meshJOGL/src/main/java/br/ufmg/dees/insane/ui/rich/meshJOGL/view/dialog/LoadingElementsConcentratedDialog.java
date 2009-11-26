@@ -414,9 +414,9 @@ private static final long		serialVersionUID	= 1L;
 			loadings.setEnabled(false);
 		
 		} else if (e.getSource() == loadings) {
-			if (concLoads != null) {
-				updateConcLoads();
-			}		
+			
+			updateConcLoads();
+			
 			
 		} else if (e.getSource() == concLoads) {
 			updateValues();
@@ -528,41 +528,39 @@ private static final long		serialVersionUID	= 1L;
 	public void updateConcLoads(){
 		try {
 			
-			this.updateConcLoadsID();
-			if (concLoads != null) {
-				loadNames.clear();
-				loadNames = this.getConcLoadID();
-				loadNames.add((String) concLoads.getSelectedItem());
-				
-				concLoads.removeAllItems();
-				
-				for (int i = 0; i < loadNames.size(); i++) {
-					concLoads.addItem(loadNames.get(i));
-				}					
-				
-				
-				concLoads.repaint();
-			}			
+//			this.updateConcLoadsID();
+//			if (concLoads != null) {
+//				loadNames.clear();
+//				loadNames = this.getConcLoadID();
+//				loadNames.add((String) concLoads.getSelectedItem());
+//				
+//				concLoads.removeAllItems();
+//				loadings.repaint();
+//				for (int i = 0; i < loadNames.size(); i++) {
+//					concLoads.addItem(loadNames.get(i));
+//				}					
+//				
+//			}			
 			
-//			if (loadings.getSelectedItem() != null) {
-//				//if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
-//					concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
-//			   //}
-//			}
-//			
-//			concLoads.removeAllItems();
-//			concLoads.repaint();
-//			
-//			
-//			for (int i = 0; i < concLoadsList.size(); i++) {
-//				if (concLoadsList.get(i) instanceof PontualLoad) {
-//					concLoads.addItem(concLoadsList.get(i).getId());
-//				}
-//			}				
-//
-//			if (concLoads.getItemCount() != 0) {
-//				concLoads.setSelectedIndex(0);
-//			}		
+			if (loadings.getSelectedItem() != null) {
+				//if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
+					concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+			   //}
+			}
+			
+			concLoads.removeAllItems();
+			concLoads.repaint();
+			
+			
+			for (int i = 0; i < concLoadsList.size(); i++) {
+				if (concLoadsList.get(i) instanceof PontualLoad) {
+					concLoads.addItem(concLoadsList.get(i).getId());
+				}
+			}				
+
+			if (concLoads.getItemCount() != 0) {
+				concLoads.setSelectedIndex(0);
+			}		
 			
 			
 		} catch (NullPointerException e) {
