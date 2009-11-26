@@ -120,14 +120,14 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					combinable.getLoadings().add(new Loading(txtfName.getText()));
 					combinable.getLoadCases().add(new LoadCase(txtfName.getText()));
 					if (loadings != null) {
-						loadings.removeAll();
-						
+						loadings.removeAllItems();
+						loadings.repaint();
 						for (int i = 0; i < combinable.getLoadingsLabels().size(); i++) {
 							loadings.addItem(combinable.getLoadingsLabels().get(i));
 						}
 						
 						loadings.setSelectedItem(txtfName.getText());
-						loadings.updateUI();
+						
 						
 					}
 					dispose();

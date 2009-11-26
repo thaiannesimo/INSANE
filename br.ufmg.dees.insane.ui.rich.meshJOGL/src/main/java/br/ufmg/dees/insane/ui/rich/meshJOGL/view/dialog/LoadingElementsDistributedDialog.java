@@ -132,10 +132,21 @@ private static final long		serialVersionUID	= 1L;
 		this.setModal(false);
 		this.validate();
 		this.setVisible(true);
+		
+		
 	}
 
 	/** Initializes the components of the dialog. */
 	public void init() {
+		fieldDistA = new JTextField();
+		fieldDistA.setText("0.0");
+		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
+    	
+		String length = numberFormat.format(edgeList.get(0).getLength()); 
+		fieldDistB = new JTextField();
+		fieldDistB.setText("" + length);
+		
 		ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 					
@@ -246,8 +257,7 @@ private static final long		serialVersionUID	= 1L;
 		JPanel panelDistA = new JPanel();
 		panelDistA.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
 		panelDistA.setBorder(BorderFactory.createTitledBorder("Dist (A):"));
-		fieldDistA = new JTextField();
-		fieldDistA.setText("0.0");
+		
 		fieldDistA.setEditable(true);
 		this.setDimensionComponent(fieldDistA, dimButtons);
 		panelDistA.add(fieldDistA);
@@ -256,8 +266,6 @@ private static final long		serialVersionUID	= 1L;
 		JPanel panelDistB = new JPanel();
 		panelDistB.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
 		panelDistB.setBorder(BorderFactory.createTitledBorder("Dist (B):"));
-		fieldDistB = new JTextField();
-		fieldDistB.setText("" + length);
 		fieldDistB.setEditable(true);
 		this.setDimensionComponent(fieldDistB, dimButtons);
 		panelDistB.add(fieldDistB);
@@ -414,14 +422,12 @@ private static final long		serialVersionUID	= 1L;
 				}
 			}				
 
-			if (lineLoads.getItemCount() != 0) {
-				lineLoads.setSelectedIndex(0);
-			}		
+			
 		} catch (NullPointerException e) {
-		if (lineLoads !=null) {
+	
 			lineLoads.removeAllItems();
 			lineLoads.repaint();
-		}
+		
 		}
 		
 	}
@@ -437,8 +443,8 @@ private static final long		serialVersionUID	= 1L;
 					valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getLoads();
 					valuesB = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getLoads();
 					i = l.getElementLoads().get(edgeList.get(0).getId()).size();
-					fieldDistA.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX()));
-					fieldDistB.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX()));
+//					fieldDistA.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX()));
+//					fieldDistB.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX()));
 				
 				
 				}
@@ -446,13 +452,10 @@ private static final long		serialVersionUID	= 1L;
 			
 			
 			for (int i = 0; i < leftList.size(); i++) {
-				try {
+			
 					tableLoads.setComponentValue(i, 1, valuesA.getDoublePointValue(i));
 					tableLoads.setComponentValue(i, 2, valuesB.getDoublePointValue(i));
-				} catch (NullPointerException e) {
-					tableLoads.setComponentValue(i, 1, 0.0);
-					tableLoads.setComponentValue(i, 2, 0.0);
-				}
+			
 			}
 		} catch (Exception e) {
 	
@@ -467,6 +470,7 @@ private static final long		serialVersionUID	= 1L;
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnNewLoading) {
+			btnNewLineLoad.setEnabled(true);
 			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
 			cmd.execute();
 		
@@ -474,8 +478,10 @@ private static final long		serialVersionUID	= 1L;
 			dispose();
 			
 		} else if (e.getSource() == loadings) {
-			this.updateLineLoads();
-			
+			if (lineLoads != null) {
+				this.updateLineLoads();
+			}
+						
 		} else if (e.getSource() == btnNewLineLoad) {
 			Command cmd = new CreateNewLineLoadCommand(intFrame, lineLoads);
 			cmd.execute();

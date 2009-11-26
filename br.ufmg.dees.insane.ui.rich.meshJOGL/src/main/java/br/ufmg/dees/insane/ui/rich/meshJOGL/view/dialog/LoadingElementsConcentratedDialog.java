@@ -97,6 +97,7 @@ private static final long		serialVersionUID	= 1L;
 	private ArrayList<String>		loadingsID;
 	private ArrayList<String>		concLoadID;
 	private ArrayList<DomainLoad>   concLoadsList;
+	private ArrayList<String>		loadNames = new ArrayList<String>();
 	private Image                   ico;
 	
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
@@ -132,6 +133,10 @@ private static final long		serialVersionUID	= 1L;
 
 	/** Initializes the components of the dialog. */
 	public void init() {
+		
+		fieldDistA = new JTextField();
+		fieldDistA.setText("0.0");
+		
 		ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 					
@@ -161,7 +166,7 @@ private static final long		serialVersionUID	= 1L;
     	  		
   		Dimension dimComboBox = new Dimension(180, 25);
   		loadings = new JComboBox();
-  		loadings.addActionListener(this);
+  		
 		this.setDimensionComponent(loadings, dimComboBox);
 
 		for (int i = 0; i < loadingsID.size(); i++) {
@@ -171,6 +176,8 @@ private static final long		serialVersionUID	= 1L;
 		if (loadingsID.size() != 0) {
 			loadings.setSelectedIndex(0);
 		}		
+		
+		loadings.addActionListener(this);
 		
 		btnNewLoading = new JButton("New");
 		this.setDimensionComponent(btnNewLoading, dimButtons);
@@ -198,9 +205,11 @@ private static final long		serialVersionUID	= 1L;
     	  		
   		Dimension dimComboBox = new Dimension(180, 25);
   		concLoads = new JComboBox();
-		concLoads.addActionListener(this);
 		this.setDimensionComponent(concLoads, dimComboBox);
+		loadingPanel2.add(concLoads);
 		updateConcLoads();
+		concLoads.addActionListener(this);
+		
 		btnNewConcLoad = new JButton("New");
 		this.setDimensionComponent(btnNewConcLoad, dimButtons);
 		btnNewConcLoad.addActionListener(this);
@@ -209,7 +218,7 @@ private static final long		serialVersionUID	= 1L;
 			btnNewConcLoad.setEnabled(true);
 		}
 		
-		loadingPanel2.add(concLoads);
+		
 		loadingPanel2.add(btnNewConcLoad);
 	
 				
@@ -243,8 +252,7 @@ private static final long		serialVersionUID	= 1L;
 		JPanel panelDistA = new JPanel();
 		panelDistA.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
 		panelDistA.setBorder(BorderFactory.createTitledBorder("Dist:"));
-		fieldDistA = new JTextField();
-		fieldDistA.setText("0.0");
+	
 		fieldDistA.setEditable(true);
 		this.setDimensionComponent(fieldDistA, dimButtons);
 		panelDistA.add(fieldDistA);
@@ -519,36 +527,52 @@ private static final long		serialVersionUID	= 1L;
 	
 	public void updateConcLoads(){
 		try {
-			if (loadings.getSelectedItem() != null) {
-				//if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
-					concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
-			   //}
-			}
 			
-			concLoads.removeAllItems();
-			concLoads.repaint();
+			this.updateConcLoadsID();
+			if (concLoads != null) {
+				loadNames.clear();
+				loadNames = this.getConcLoadID();
+				loadNames.add((String) concLoads.getSelectedItem());
+				
+				concLoads.removeAllItems();
+				
+				for (int i = 0; i < loadNames.size(); i++) {
+					concLoads.addItem(loadNames.get(i));
+				}					
+				
+				
+				concLoads.repaint();
+			}			
 			
-			for (int i = 0; i < concLoadsList.size(); i++) {
-				if (concLoadsList.get(i) instanceof PontualLoad) {
-					concLoads.addItem(concLoadsList.get(i).getId());
-				}
-			}				
-
-			if (concLoads.getItemCount() != 0) {
-				concLoads.setSelectedIndex(0);
-			}		
+//			if (loadings.getSelectedItem() != null) {
+//				//if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
+//					concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+//			   //}
+//			}
+//			
+//			concLoads.removeAllItems();
+//			concLoads.repaint();
+//			
+//			
+//			for (int i = 0; i < concLoadsList.size(); i++) {
+//				if (concLoadsList.get(i) instanceof PontualLoad) {
+//					concLoads.addItem(concLoadsList.get(i).getId());
+//				}
+//			}				
+//
+//			if (concLoads.getItemCount() != 0) {
+//				concLoads.setSelectedIndex(0);
+//			}		
 			
 			
 		} catch (NullPointerException e) {
 			
 				concLoads.removeAllItems();
 				concLoads.repaint();
-				System.out.println("bléeee22");
-		
+					
 		}
 		
-	}
-		
+	}		
 	
 	/**
 	 * @return the loadings
