@@ -220,7 +220,7 @@ private static final long		serialVersionUID	= 1L;
 		
 		
 		loadingPanel2.add(btnNewConcLoad);
-	
+		
 				
 	    return loadingPanel2;
     } 	
@@ -481,12 +481,13 @@ private static final long		serialVersionUID	= 1L;
 			for (int i = 0; i < l.getElementLoads().get(edgeList.get(0).getId()).size(); i++) {
 				if (l.getElementLoads().get(edgeList.get(0).getId()).get(i).getId().equals((String) concLoads.getSelectedItem())) {
 					valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getLoads();
-					i = l.getElementLoads().get(edgeList.get(0).getId()).size();
-//					if (fieldDistA != null) {
-//						fieldDistA.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX()));
-//					}
 					
-				
+					if (fieldDistA != null) {
+						fieldDistA.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX());
+					}
+					
+					i = l.getElementLoads().get(edgeList.get(0).getId()).size();
+								
 				}
 			} 	  
 			
@@ -527,25 +528,9 @@ private static final long		serialVersionUID	= 1L;
 	
 	public void updateConcLoads(){
 		try {
-			
-//			this.updateConcLoadsID();
-//			if (concLoads != null) {
-//				loadNames.clear();
-//				loadNames = this.getConcLoadID();
-//				loadNames.add((String) concLoads.getSelectedItem());
-//				
-//				concLoads.removeAllItems();
-//				loadings.repaint();
-//				for (int i = 0; i < loadNames.size(); i++) {
-//					concLoads.addItem(loadNames.get(i));
-//				}					
-//				
-//			}			
-			
+
 			if (loadings.getSelectedItem() != null) {
-				//if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
-					concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
-			   //}
+				concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
 			}
 			
 			concLoads.removeAllItems();
