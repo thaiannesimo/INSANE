@@ -157,17 +157,21 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		combinationsList.setForeground(Color.green);
   		combinationsList.setBackground(Color.black);
 
+  		int size = 0;
+  		
   		try {
-  			for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
-  				if (combinationsList.getSelectedValue().equals("< New Combination >")) {
-  					loadCombination = new LoadCombination();
-  				} else if (combinable.getLoadCombinations().get(i).getLabel().equals((String) combinationsList.getSelectedValue())) {
-  					loadCombination = combinable.getLoadCombinations().get(i);
-  				}
-  			}
+  			size = combinable.getLoadCombinations().size();
   		} catch (NullPointerException e) {
   			loadCombination = new LoadCombination();
   		}
+  		
+  		for (int i = 0; i < size; i++) {
+			if (combinationsList.getSelectedValue().equals("< New Combination >")) {
+				loadCombination = new LoadCombination();
+			} else if (combinable.getLoadCombinations().get(i).getLabel().equals((String) combinationsList.getSelectedValue())) {
+				loadCombination = combinable.getLoadCombinations().get(i);
+			}
+		}
   		
   		final JScrollPane scrollPane1 = new JScrollPane(combinationsList);
   		scrollPane1.setBorder(BorderFactory.createLoweredBevelBorder());
@@ -256,7 +260,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 					notUsedLoadCasesList.setEnabled(true);
 					
 					if (combinationsList.getSelectedValue().equals("< New Combination >")) {
-						Command cmd = new CreateNewLoadCombinationCommand(intFrame, loadCombination, combinationsList, usedLoadCasesList, notUsedLoadCasesList);
+						Command cmd = new CreateNewLoadCombinationCommand(intFrame, combinationsList, usedLoadCasesList, notUsedLoadCasesList);
 						cmd.execute();
 					} else {
 						for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {

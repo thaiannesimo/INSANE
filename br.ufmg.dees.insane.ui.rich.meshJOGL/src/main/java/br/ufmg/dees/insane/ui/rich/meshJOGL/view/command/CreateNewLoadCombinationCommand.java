@@ -28,9 +28,8 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 import javax.swing.JList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLoadCombinationDialog;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * A command to open the CreateNewLoadingDialog.
@@ -39,23 +38,19 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
  */
 public class CreateNewLoadCombinationCommand implements Command {
 	
-	private InternalInterface	intFrame;
-	private LoadCombination		loadCombination;
-	private JList				combinationsList;
-	private JList				usedLoadCasesList;
-	private JList				notUsedLoadCasesList;
+	private InternalInterfaceAttributes	intFrame;
+	private JList						combinationsList;
+	private JList						usedLoadCasesList;
+	private JList						notUsedLoadCasesList;
 
 	/**
-	 * @param parent The parent InternalInterface
-	 * @param loadCombination The current LoadCombination of the "Set Combinations" dialog
+	 * @param parent The parent InternalInterfaceAttributes
 	 * @param combinationsList The list of LoadCombinations of the "Set Combinations" dialog
 	 * @param usedLoadCasesList The list of used LoadCases of the "Set Combinations" dialog
 	 * @param notUsedLoadCasesList The list of not used LoadCases of the "Set Combinations" dialog
 	 */
-	public CreateNewLoadCombinationCommand(InternalInterface parent, LoadCombination loadCombination, JList combinationsList,
-			JList usedLoadCasesList, JList notUsedLoadCasesList) {
+	public CreateNewLoadCombinationCommand(InternalInterfaceAttributes parent, JList combinationsList, JList usedLoadCasesList, JList notUsedLoadCasesList) {
 		this.intFrame = parent;
-		this.loadCombination = loadCombination;
 		this.combinationsList = combinationsList;
 		this.usedLoadCasesList = usedLoadCasesList;
 		this.notUsedLoadCasesList = notUsedLoadCasesList;
@@ -63,8 +58,7 @@ public class CreateNewLoadCombinationCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		CreateNewLoadCombinationDialog dlg = new CreateNewLoadCombinationDialog(intFrame, loadCombination,
-				combinationsList, usedLoadCasesList, notUsedLoadCasesList);
+		CreateNewLoadCombinationDialog dlg = new CreateNewLoadCombinationDialog(intFrame, combinationsList, usedLoadCasesList, notUsedLoadCasesList);
 		dlg.setVisible(true);
 	}
 

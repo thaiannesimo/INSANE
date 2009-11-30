@@ -45,8 +45,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -67,23 +67,20 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 	private ResourceBundle		bundle;
 	private ArrayList<String>	combinationsNames;
 	private Combinable          combinable;
-	private LoadCombination		loadCombination;
 	private JList				combinationsList;
 	private JList				usedLoadCasesList;
 	private JList				notUsedLoadCasesList;
 
 	/**
 	 * Default constructor.
-	 * @param intFrame The InsaneInterface
-	 * @param loadCombination The current LoadCombination of the "Set Combinations" dialog
+	 * @param intFrame The InsaneInterfaceAttributes
 	 * @param combinationsList The list of LoadCombinations of the "Set Combinations" dialog
 	 * @param usedLoadCasesList The list of used LoadCases of the "Set Combinations" dialog
 	 * @param notUsedLoadCasesList The list of not used LoadCases of the "Set Combinations" dialog
 	 */
-	public CreateNewLoadCombinationDialog(InternalInterface intFrame, LoadCombination loadCombination, JList combinationsList,
+	public CreateNewLoadCombinationDialog(InternalInterfaceAttributes intFrame, JList combinationsList,
 			JList usedLoadCasesList, JList notUsedLoadCasesList) {
 		this.combinable = intFrame.getCombinable();
-		this.loadCombination = loadCombination;
 		this.combinationsList = combinationsList;
 		this.usedLoadCasesList = usedLoadCasesList;
 		this.notUsedLoadCasesList = notUsedLoadCasesList; 
@@ -95,7 +92,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 		}
 		
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.setTitle("New Combination");
+		this.setTitle("New Load Combination");
 		initialize();
 		
 		this.setLocationRelativeTo(intFrame);
@@ -134,18 +131,13 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
-					LoadCombination lC = new LoadCombination();
-					lC.setLabel(txtfName.getText());
-
 					try {
-						combinable.getLoadCombinations().add(lC);
+						combinable.getLoadCombinations().add(new LoadCombination(txtfName.getText()));
 					} catch (NullPointerException e) {
 						combinable.setLoadCombinations(new ArrayList<LoadCombination>());
-						combinable.getLoadCombinations().add(lC);
+						combinable.getLoadCombinations().add(new LoadCombination(txtfName.getText()));
 					}
 
-					loadCombination = lC;
-					
 					String[] combinationLabels = null;
 		  			combinationLabels = new String[combinable.getLoadCombinations().size() + 1];
 		  			for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
@@ -154,13 +146,13 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 		  			combinationLabels[combinable.getLoadCombinations().size()] = "< New Combination >";
 
 		  			combinationsList.setListData(combinationLabels);
-					combinationsList.setSelectedValue((String) loadCombination.getLabel(), true);
+					combinationsList.setSelectedValue((String) combinable.getLoadCombinations().get(combinable.getLoadCombinations().size() - 1).getLabel(), true);
 					
 					String[] usedLoadCasesLabels = new String[0];
 					if (combinable.getLoadCases() != null) {
-						usedLoadCasesLabels = new String[loadCombination.getLoadCasesList().size()];
-				  		for (int i = 0; i < loadCombination.getLoadCasesList().size(); i++) {
-							usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
+						usedLoadCasesLabels = new String[combinable.getLoadCombinations().get(combinable.getLoadCombinations().size() - 1).getLoadCasesList().size()];
+				  		for (int i = 0; i < combinable.getLoadCombinations().get(combinable.getLoadCombinations().size() - 1).getLoadCasesList().size(); i++) {
+							usedLoadCasesLabels[i] = combinable.getLoadCombinations().get(combinable.getLoadCombinations().size() - 1).getLoadCasesList().get(i).getLabel();
 						}
 					} else {
 						usedLoadCasesLabels = new String[1];
@@ -174,7 +166,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 			  		
 			  		if (combinable.getLoadCases() != null) {
 			  			for (int i = 0; i < combinable.getLoadCases().size(); i++) {
-			  				if (!loadCombination.getLoadCasesList().contains((String) combinable.getLoadCases().get(i).getLabel())) {
+			  				if (!combinable.getLoadCombinations().get(combinable.getLoadCombinations().size() - 1).getLoadCasesList().contains((String) combinable.getLoadCases().get(i).getLabel())) {
 			  					notUsedLoadCases.add(combinable.getLoadCases().get(i));
 			  				}
 						}
@@ -261,16 +253,22 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 	private boolean nameExist() {
 		this.existName = false;
 
+		try {
+			this.combinationsNames = combinable.getLoadCombinationsLabels();
+		} catch (NullPointerException e) {
+			this.combinationsNames = new ArrayList<String>();
+		}
+		
 		if (combinationsNames.size() != 0) {
 			for (int i = 0; i < combinationsNames.size(); i++) {
 				String name = combinationsNames.get(i);
-
+				
 				if (name.equalsIgnoreCase(txtfName.getText())) {
-
 					String message = "There is already another combination with this name.";
 					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
+				
 			} // end for
 		}
 		return this.existName;

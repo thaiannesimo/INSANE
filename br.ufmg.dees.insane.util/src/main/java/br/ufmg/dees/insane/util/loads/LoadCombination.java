@@ -42,6 +42,21 @@ public class LoadCombination implements Serializable {
 	private final ArrayList<LoadCase> loadCases = new ArrayList<LoadCase>();
 
 	/**
+	 * This default constructor.
+	 */
+	public LoadCombination() {
+
+	}
+	
+	/**
+	 * This constructor.
+	 * @param label the load combination label
+	 */
+	public LoadCombination(String label) {
+		this.label = label;
+	}
+	
+	/**
 	 * @return Returns the label.
 	 */
 	public String getLabel() {
