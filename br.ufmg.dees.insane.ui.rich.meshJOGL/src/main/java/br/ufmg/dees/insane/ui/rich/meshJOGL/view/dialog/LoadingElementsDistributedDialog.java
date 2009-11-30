@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.loads.PontualLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -186,6 +187,7 @@ private static final long		serialVersionUID	= 1L;
 			loadings.setSelectedIndex(0);
 		}		
 		loadings.addActionListener(this);
+	
 		btnNewLoading = new JButton("New");
 		this.setDimensionComponent(btnNewLoading, dimButtons);
 		btnNewLoading.addActionListener(this);
@@ -215,7 +217,6 @@ private static final long		serialVersionUID	= 1L;
 		this.setDimensionComponent(lineLoads, dimComboBox);
 		
 		this.updateLineLoads();
-		
 		lineLoads.addActionListener(this);
 		
 		btnNewLineLoad = new JButton("New");
@@ -261,8 +262,7 @@ private static final long		serialVersionUID	= 1L;
 		fieldDistA.setEditable(true);
 		this.setDimensionComponent(fieldDistA, dimButtons);
 		panelDistA.add(fieldDistA);
-		fieldDistA.setEnabled(false);
-		
+				
 		JPanel panelDistB = new JPanel();
 		panelDistB.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
 		panelDistB.setBorder(BorderFactory.createTitledBorder("Dist (B):"));
@@ -279,7 +279,10 @@ private static final long		serialVersionUID	= 1L;
 			fieldDistB.setEditable(true);
 			
 		}
-				
+		
+		fieldDistA.setEnabled(false);
+		fieldDistB.setEnabled(false);
+		
 		distancePanel.add(panelLength);
 		distancePanel.add(panelDistA);
 		distancePanel.add(panelDistB);
@@ -407,29 +410,35 @@ private static final long		serialVersionUID	= 1L;
 	}
 
 	private void updateLineLoads(){
-		try {
-			lineLoadsList = combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId()); 
-			if (loadings.getSelectedItem() != null) {
-				if (this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().keySet().contains(edgeList.get(0).getId())) {
+		
+			try {
+
+				if (loadings.getSelectedItem() != null) {
 					lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
 				}
-			}
-			lineLoads.removeAllItems();
-			lineLoads.repaint();
-			for (int i = 0; i < lineLoadsList.size(); i++) {
-				if (lineLoadsList.get(i) instanceof LineLoad) {
-					lineLoads.addItem(lineLoadsList.get(i).getId());
-				}
-			}				
+				
+				lineLoads.removeAllItems();
+				lineLoads.repaint();
+				
+				
+				for (int i = 0; i < lineLoadsList.size(); i++) {
+					if (lineLoadsList.get(i) instanceof LineLoad) {
+						lineLoads.addItem(lineLoadsList.get(i).getId());
+					}
+				}						
 
-			
-		} catch (NullPointerException e) {
-	
-			lineLoads.removeAllItems();
-			lineLoads.repaint();
-		
-		}
-		
+				if (lineLoads.getItemCount() != 0) {
+					lineLoads.setSelectedIndex(0);
+				}		
+				
+				
+			} catch (NullPointerException e) {
+				
+					lineLoads.removeAllItems();
+					lineLoads.repaint();
+						
+			}
+					
 	}
 	
 	private void updateValues(){
@@ -442,10 +451,13 @@ private static final long		serialVersionUID	= 1L;
 				if (l.getElementLoads().get(edgeList.get(0).getId()).get(i).getId().equals((String) lineLoads.getSelectedItem())) {
 					valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getLoads();
 					valuesB = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getLoads();
+					
+					if (fieldDistA != null) {
+						fieldDistA.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX());
+						fieldDistB.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX());
+					}
+					
 					i = l.getElementLoads().get(edgeList.get(0).getId()).size();
-//					fieldDistA.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX()));
-//					fieldDistB.setText("" + numberFormat.format(l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX()));
-				
 				
 				}
 			} 	
@@ -478,9 +490,8 @@ private static final long		serialVersionUID	= 1L;
 			dispose();
 			
 		} else if (e.getSource() == loadings) {
-			if (lineLoads != null) {
-				this.updateLineLoads();
-			}
+		
+			this.updateLineLoads();		
 						
 		} else if (e.getSource() == btnNewLineLoad) {
 			Command cmd = new CreateNewLineLoadCommand(intFrame, lineLoads);

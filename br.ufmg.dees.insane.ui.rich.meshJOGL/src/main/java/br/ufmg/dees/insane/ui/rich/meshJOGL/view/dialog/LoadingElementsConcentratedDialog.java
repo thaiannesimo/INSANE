@@ -206,7 +206,7 @@ private static final long		serialVersionUID	= 1L;
   		Dimension dimComboBox = new Dimension(180, 25);
   		concLoads = new JComboBox();
 		this.setDimensionComponent(concLoads, dimComboBox);
-		loadingPanel2.add(concLoads);
+		
 		updateConcLoads();
 		concLoads.addActionListener(this);
 		
@@ -217,8 +217,8 @@ private static final long		serialVersionUID	= 1L;
 		if (loadings.getSelectedItem() != null) {
 			btnNewConcLoad.setEnabled(true);
 		}
-		
-		
+				
+		loadingPanel2.add(concLoads);
 		loadingPanel2.add(btnNewConcLoad);
 		
 				
@@ -262,6 +262,7 @@ private static final long		serialVersionUID	= 1L;
 			fieldDistA.setText("0.0");
 							
 		}
+		
 		fieldDistA.setEnabled(false);
 				
 		distancePanel.add(panelLength);
