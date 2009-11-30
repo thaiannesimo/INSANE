@@ -151,24 +151,26 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 						combinable.setLoadings(new ArrayList<Loading>());
 						combinable.getLoadings().add(new Loading(txtfLoading.getText()));
 					}
-					
-					LoadCase l = new LoadCase();
-					l.setLabel(txtfLoadCase.getText());
+
+					ArrayList<String> loadings = new ArrayList<String>();
 					try {
-						combinable.getLoadCases().add(l);
+						loadings = combinable.getLoadingsLabels();
+					} catch (NullPointerException e) {
+						loadings.add("No loadings to show!");
+					}
+					
+					try {
+						combinable.getLoadCases().add(new LoadCase(txtfLoadCase.getText()));
 					} catch (NullPointerException e) {
 						combinable.setLoadCases(new ArrayList<LoadCase>());
-						combinable.getLoadCases().add(l);
+						combinable.getLoadCases().add(new LoadCase(txtfLoadCase.getText()));
 					}
 					
 					ArrayList<String> loadCases = new ArrayList<String>();
-					ArrayList<String> loadings = new ArrayList<String>();
 					try {
 						loadCases = combinable.getLoadCasesLabels();
-						loadings = combinable.getLoadingsLabels();
 					} catch (NullPointerException e) {
 						loadCases.add("No load cases to show!");
-						loadings.add("No loadings to show!");
 					}
 					
 					table = new ThreePanelsTableLLR(dialog.getPanelLoadCases(), loadings, loadCases, ThreePanelsTableLLR.COMPONENT_JTEXTFIELD);

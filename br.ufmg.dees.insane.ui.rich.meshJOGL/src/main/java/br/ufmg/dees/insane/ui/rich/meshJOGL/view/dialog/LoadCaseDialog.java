@@ -148,12 +148,16 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 
 		if (tableLoadCases == null) {
 			ArrayList<String> loadCases = new ArrayList<String>();
-			ArrayList<String> loadings = new ArrayList<String>();
 			try {
 				loadCases = combinable.getLoadCasesLabels();
-				loadings = combinable.getLoadingsLabels();
 			} catch (NullPointerException e) {
 				loadCases.add("No load cases to show!");
+			}
+
+			ArrayList<String> loadings = new ArrayList<String>();
+			try {
+				loadings = combinable.getLoadingsLabels();
+			} catch (NullPointerException e) {
 				loadings.add("No loadings to show!");
 			}
 			
