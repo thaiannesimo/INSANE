@@ -118,6 +118,8 @@ public class NodalLoadsComposer implements Composable {
 			if (combinable.getLoadings().size() > 0) {
 				loading = combinable.getLoadings().get(0);
 			}
+			
+		ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
 		
 		HashMap<String, DoublePointValues> map = loading.getNodalLoads();
 		view.getControllerJOGL().getDataStructure().getVerticesList();
@@ -133,6 +135,11 @@ public class NodalLoadsComposer implements Composable {
 		while (itr.hasNext()) {
 			vertex = itr.next();
 			DoublePointValues values = map.get(vertex.getId());
+			HashMap<String, Double> vdMap = new HashMap<String, Double>();
+			for (int i = 0; i < directions.size(); i++) {
+				vdMap.put(directions.get(i), values.getPointValue(i));
+			}
+			
 			
 			//if (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
 				double rdx = 0.0;
@@ -141,16 +148,31 @@ public class NodalLoadsComposer implements Composable {
 				double rrx = 0.0;
 				double rry = 0.0;
 				double rrz = 0.0;
-				if (condition) {
-					
+				
+				if (vdMap.containsKey("Dx")) {
+					rdx = vdMap.get("Dx");
 				}
-				 rdx = values.getDoublePointValue().get(0);
-				 rdy = values.getDoublePointValue().get(1);
-				 rdz = values.getDoublePointValue().get(2);
-				 rrx = values.getDoublePointValue().get(3);
-				 rry = values.getDoublePointValue().get(4);
-				 rrz = values.getDoublePointValue().get(5);				
-
+				
+				if (vdMap.containsKey("Dy")) {
+					rdy = vdMap.get("Dy");
+				}
+				
+				if (vdMap.containsKey("Dz")) {
+					rdz = vdMap.get("Dz");
+				}
+				
+				if (vdMap.containsKey("Rx")) {
+					rrx = vdMap.get("Rx");
+				}
+				
+				if (vdMap.containsKey("Ry")) {
+					rry = vdMap.get("Ry");
+				}				
+				
+				if (vdMap.containsKey("Rz")) {
+					rrz = vdMap.get("Rz");
+				}
+				
 				// RESTRAINT DX
 				if (rdx != 0.0) {
 					NodalLoadDraw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
