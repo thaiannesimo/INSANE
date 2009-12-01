@@ -25,16 +25,11 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import javax.swing.JComboBox;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLoadingDialog;
-import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
 
 /**
  * A command to open the CreateNewLoadingDialog.

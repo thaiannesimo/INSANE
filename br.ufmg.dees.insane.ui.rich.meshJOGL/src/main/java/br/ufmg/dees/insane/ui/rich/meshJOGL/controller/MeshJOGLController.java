@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -120,10 +121,14 @@ public class MeshJOGLController extends ControllerJOGL {
 		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdgesList());
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
+		if (view instanceof AttributesView) {
+			nodalLoadsComposer = new NodalLoadsComposer(this.view);
+			nodalLoadsComposer.getVisualizable().setIsOn(true);
+			this.addComposer(nodalLoadsComposer);
+		}
 		
-		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.getDataStructure().getVerticesList());
-		nodalLoadsComposer.getVisualizable().setIsOn(true);
-		this.addComposer(nodalLoadsComposer);
+		
+		
 	}
 	
 // ****************************************************************************	

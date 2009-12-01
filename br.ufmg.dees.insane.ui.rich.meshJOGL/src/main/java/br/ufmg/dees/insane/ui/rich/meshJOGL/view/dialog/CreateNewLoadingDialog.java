@@ -67,6 +67,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	private Combinable          combinable;
 	private JComboBox           loadings;
 	private InternalInterface   intFrame;
+	
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
@@ -118,7 +119,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
 					combinable.getLoadings().add(new Loading(txtfName.getText()));
-					combinable.getLoadCases().add(new LoadCase(txtfName.getText()));
+					combinable.getLoadCases().add(new LoadCase("LoadCase" + loadingNames.size() + 1));
 					if (loadings != null) {
 						loadings.removeAllItems();
 						loadings.repaint();

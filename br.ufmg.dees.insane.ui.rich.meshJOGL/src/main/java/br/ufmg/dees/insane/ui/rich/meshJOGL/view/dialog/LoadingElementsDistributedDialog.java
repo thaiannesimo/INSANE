@@ -66,7 +66,6 @@ import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -94,6 +93,7 @@ private static final long		serialVersionUID	= 1L;
 	private Container				container;
 	private JComboBox               loadings; 
 	private JComboBox               lineLoads; 
+	
 	private ResourceBundle			bundle;
 	private ArrayList<Edge>		    edgeList;
 	private Combinable				combinable;
@@ -136,6 +136,8 @@ private static final long		serialVersionUID	= 1L;
 		
 		
 	}
+
+	
 
 	/** Initializes the components of the dialog. */
 	public void init() {
@@ -408,8 +410,11 @@ private static final long		serialVersionUID	= 1L;
 		comp.setMinimumSize(dim);
 		comp.setMaximumSize(dim);
 	}
-
-	private void updateLineLoads(){
+	
+	/** 
+	 * Updates the line loads. 
+	 */
+	private void updateLineLoads() {
 		
 			try {
 
@@ -441,7 +446,30 @@ private static final long		serialVersionUID	= 1L;
 					
 	}
 	
-	private void updateValues(){
+	/** 
+	 * Updates the line loads ids. 
+	 */
+	public void updateLineLoadsID() {
+		try {
+		lineLoadsID = new ArrayList<String>();
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
+			
+			for (int i = 0; i < values.size(); i++) {
+				if (values.get(i) instanceof LineLoad) {
+					lineLoadsID.add(values.get(i).getId());
+				}										
+		}
+		} catch (NullPointerException e) {
+			// TODO: handle exception
+		}
+		
+	}
+	
+	/** 
+	 * Updates the table's values. 
+	 */
+	private void updateValues() {
 		try {
 			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 			DoublePointValues valuesA = new DoublePointValues();
@@ -494,7 +522,7 @@ private static final long		serialVersionUID	= 1L;
 			this.updateLineLoads();		
 						
 		} else if (e.getSource() == btnNewLineLoad) {
-			Command cmd = new CreateNewLineLoadCommand(intFrame, lineLoads);
+			Command cmd = new CreateNewLineLoadCommand(intFrame, this);
 			cmd.execute();
 			
 			lineLoads.setEnabled(false);	
@@ -594,12 +622,42 @@ private static final long		serialVersionUID	= 1L;
 			
 		}
 		}	
-		
-
-
-	public void stateChanged(ChangeEvent e) {
-		// TODO Auto-generated method stub		
+	
+	/**
+	 * @return the lineLoads
+	 */
+	public JComboBox getLineLoads() {
+		return lineLoads;
 	}
 
+	/**
+	 * @param lineLoads the lineLoads to set
+	 */
+	public void setLineLoads(JComboBox lineLoads) {
+		this.lineLoads = lineLoads;
+	}
+	
+	/**
+	 * @return the lineLoadsID
+	 */
+	public ArrayList<String> getLineLoadsID() {
+		return lineLoadsID;
+	}
+
+	/**
+	 * @param lineLoadsID the lineLoadsID to set
+	 */
+	public void setLineLoadsID(ArrayList<String> lineLoadsID) {
+		this.lineLoadsID = lineLoadsID;
+	}
+
+
+	/** 
+	 * @param e the event
+	 */
+	public void stateChanged(ChangeEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
 	}
 

@@ -25,11 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
-import javax.swing.JComboBox;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLineLoadDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsDistributedDialog;
 
 /**
  * A command to open the CreateNewLineLoadDialog.
@@ -39,29 +38,30 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLineLoadDialog;
 public class CreateNewLineLoadCommand implements Command {
 	
 	private InternalInterface intFrame;
-	private JComboBox lineLoads;
+	private LoadingElementsDistributedDialog dlg;
 
 	/**
 	 * @param parent The parent InternalInterface
-	 * @param lineLoads the JCombobox to update
+	 * @param dlg the dialog
 	 */
-	public CreateNewLineLoadCommand(InternalInterface parent, JComboBox lineLoads) {
+	public CreateNewLineLoadCommand(InternalInterface parent, LoadingElementsDistributedDialog dlg) {
 		this.intFrame = parent;
-		this.lineLoads = lineLoads;
-
+		this.dlg = dlg;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		CreateNewLineLoadDialog dlg = new CreateNewLineLoadDialog(intFrame, lineLoads);
-		dlg.setVisible(true);
+		CreateNewLineLoadDialog dlg1 = new CreateNewLineLoadDialog(intFrame, dlg);
+		dlg1.setVisible(true);
 	}
 
 	/** Impossible to redo - Not implemented. */
     public void redo() {
+    	
     }
     
 	/** Impossible to undo - Not implemented. */
     public void undo() {
+    	
     }
 }

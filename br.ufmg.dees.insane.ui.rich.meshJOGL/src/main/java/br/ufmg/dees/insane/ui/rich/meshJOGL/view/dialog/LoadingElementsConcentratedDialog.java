@@ -491,8 +491,7 @@ private static final long		serialVersionUID	= 1L;
 								
 				}
 			} 	  
-			
-			
+						
 			for (int i = 0; i < leftList.size(); i++) {
 				
 					tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));

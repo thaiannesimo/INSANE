@@ -46,8 +46,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.util.loads.Loading;
 
 /**
  * A dialog to create a new loading. <br>
@@ -64,18 +62,20 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
-	private Combinable          combinable;
 	private JComboBox           lineLoads;
+	private ArrayList<String>	loadNames;
+	private LoadingElementsDistributedDialog dlg;
 
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
-	 * @param lineLoads the JCombobox
+	 * @param dlg the dialog
 	 */
-	public CreateNewLineLoadDialog(InternalInterface intFrame, JComboBox lineLoads) {
-		
-		this.combinable = intFrame.getCombinable();
-		this.lineLoads = lineLoads;
+	public CreateNewLineLoadDialog(InternalInterface intFrame, LoadingElementsDistributedDialog dlg) {
+		this.dlg = dlg;
+		this.lineLoads = dlg.getLineLoads();
+		dlg.updateLineLoadsID();
+		this.loadNames = dlg.getLineLoadsID();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Line Load");
 		initialize();
@@ -116,12 +116,22 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
-				
+					dlg.updateLineLoadsID();
 					if (lineLoads != null) {
-						lineLoads.addItem(txtfName.getText());			
+						loadNames.clear();
+						loadNames = dlg.getLineLoadsID();
+						loadNames.add(txtfName.getText());
+						
+						lineLoads.removeAllItems();
+						
+						for (int i = 0; i < loadNames.size(); i++) {
+							lineLoads.addItem(loadNames.get(i));
+						}					
+						
 						lineLoads.setSelectedItem(txtfName.getText());
 						lineLoads.repaint();
 					}
+													
 					dispose();
 				} 
 			}
