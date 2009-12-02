@@ -287,9 +287,11 @@ private static final long		serialVersionUID	= 1L;
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
 
-	public void updateValues(){
+	/** 
+	 * Updates the values. 
+	 */
+	public void updateValues() {
 				
 		try {
 			DoublePointValues values = combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().get(vertexList.get(0).getId());

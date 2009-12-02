@@ -46,7 +46,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
  * A dialog to create a new concentrated load on the element. <br>
@@ -55,19 +54,14 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 
 	private static final long	serialVersionUID	= 1L;
-	public static final int		OK_OPTION			= 0;
-	public static final int		CANCEL_OPTION		= 1;
 	private JButton				btnOk, btnCancel;
 	private boolean				existName;
-	private int					optionButton		= CANCEL_OPTION;
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
 	private LoadingElementsConcentratedDialog	dlg;
 	private ArrayList<String>	loadNames;
 	private JComboBox           concLoads;
-	private JComboBox           loadings;
-	private Combinable  		combinable;
 
 
 	/**
@@ -80,8 +74,6 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		this.concLoads = dlg.getConcLoads();
 		dlg.updateConcLoadsID();
 		this.loadNames = dlg.getConcLoadID();
-		this.loadings = dlg.getLoadings();
-		this.combinable = intFrame.getCombinable();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.setTitle("Concentrated Load");
 		initialize();
@@ -198,15 +190,6 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** 
-	 * Returns the option_button.
-	 * @return optionButton
-	 */
-	public int getOptionButton() {
-		return this.optionButton;
-	}
-
-// ****************************************************************************
 
 	/** 
 	 * Verify if the name of the model already exist.

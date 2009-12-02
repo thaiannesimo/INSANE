@@ -97,7 +97,6 @@ private static final long		serialVersionUID	= 1L;
 	private ArrayList<String>		loadingsID;
 	private ArrayList<String>		concLoadID;
 	private ArrayList<DomainLoad>   concLoadsList;
-	private ArrayList<String>		loadNames = new ArrayList<String>();
 	private Image                   ico;
 	
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
@@ -473,7 +472,10 @@ private static final long		serialVersionUID	= 1L;
 		
 	}
 	
-	public void updateValues(){
+	/** 
+	 * Updates the table's values. 
+	 */
+	public void updateValues() {
 		try {
 			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 			DoublePointValues valuesA = new DoublePointValues();
@@ -509,6 +511,9 @@ private static final long		serialVersionUID	= 1L;
 		
 	}
 	
+	/** 
+	 * Updates the concentrated loads ids. 
+	 */
 	public void updateConcLoadsID() {
 		try {
 		concLoadID = new ArrayList<String>();
@@ -526,7 +531,11 @@ private static final long		serialVersionUID	= 1L;
 		
 	}
 	
-	public void updateConcLoads(){
+	
+	/** 
+	 * Updates the concentrated loads. 
+	 */
+	public void updateConcLoads() {
 		try {
 
 			if (loadings.getSelectedItem() != null) {

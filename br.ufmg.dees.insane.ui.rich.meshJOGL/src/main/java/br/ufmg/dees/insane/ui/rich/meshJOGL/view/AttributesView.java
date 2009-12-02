@@ -40,7 +40,10 @@ public class AttributesView extends IViewJOGL {
 	
 	private InternalInterfaceAttributes parent;
 	
-	
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceAttributes
+	 */
 	public AttributesView(InternalInterfaceAttributes parent) {
 		this.parent = parent;
 		super.setViewStateJOGL(new AttributesViewState());

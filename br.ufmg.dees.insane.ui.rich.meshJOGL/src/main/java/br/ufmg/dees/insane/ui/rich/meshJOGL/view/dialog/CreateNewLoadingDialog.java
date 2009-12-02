@@ -66,7 +66,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	private ArrayList<String>	loadingNames;
 	private Combinable          combinable;
 	private JComboBox           loadings;
-	private InternalInterface   intFrame;
+	
 	
 	/**
 	 * Default constructor.
@@ -74,7 +74,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	 * @param loadings the JCombobox
 	 */
 	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox loadings) {
-		this.intFrame = intFrame;
+		
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
 		this.loadings = loadings;
