@@ -47,6 +47,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.event.ChangeEvent;
@@ -444,30 +445,34 @@ private static final long		serialVersionUID	= 1L;
 			btnNewConcLoad.setEnabled(true);
 			fieldDistA.setEnabled(false);
 			
-			
-			PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
-			ArrayList<PointLoad> list = new ArrayList<PointLoad>();
-			PointLoad pointLoad = new PointLoad();
-			pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
-			DoublePointValues values = new DoublePointValues();
-			for (int i = 0; i < leftList.size(); i++) {
-				values.addPointValue((Double) tableLoads.getComponentValue(i));
-			}
-			pointLoad.setLoad(values);
-			list.add(pointLoad);
-			pl.setList(list);			
-			
-			for (int i = 0; i < edgeList.size(); i++) {
-				try {
-					this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(pl);
-				} catch (NullPointerException n) {
-					ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
-					loads.add(pl);
-					this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+			if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText())) {
+				PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
+				ArrayList<PointLoad> list = new ArrayList<PointLoad>();
+				PointLoad pointLoad = new PointLoad();
+				pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
+				DoublePointValues values = new DoublePointValues();
+				for (int i = 0; i < leftList.size(); i++) {
+					values.addPointValue((Double) tableLoads.getComponentValue(i));
 				}
+				pointLoad.setLoad(values);
+				list.add(pointLoad);
+				pl.setList(list);			
+			
+				for (int i = 0; i < edgeList.size(); i++) {
+					try {
+						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(pl);
+					} catch (NullPointerException n) {
+						ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+						loads.add(pl);
+						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+					}
 				
-			}
-		}	
+				}
+		} else {
+			fieldDistA.setText("0.0");
+			JOptionPane.showMessageDialog(this, "The distances entered are invalid.", "Error Message", JOptionPane.ERROR_MESSAGE);
+		}
+		}
 		
 		
 	}
