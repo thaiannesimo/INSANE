@@ -363,6 +363,12 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		buttonToRight.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				if (!combinationsList.getSelectedValue().equals("< New Combination >")) {
+
+					for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+						if (combinable.getLoadCombinations().get(i).getLabel().equals(combinationsList.getSelectedValue() + "")) {
+							aux = i;
+						}
+					}
 					
 					for (int i = 0; i < usedLoadCasesList.getSelectedValues().length; i++) {
 						if (combinable.getLoadCombinations().get(aux).getLoadCasesList().contains(combinable.getLoadCase(usedLoadCasesList.getSelectedValues()[i] + ""))) {
@@ -389,7 +395,8 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 			  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
 					
 			  		scrollPane2.repaint();
-			  		scrollPane3.repaint();					
+			  		scrollPane3.repaint();
+			  		
 				}
 			}
 		});
@@ -404,6 +411,12 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		buttonToLeft.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				if (!combinationsList.getSelectedValue().equals("< New Combination >")) {
+					
+					for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+						if (combinable.getLoadCombinations().get(i).getLabel().equals(combinationsList.getSelectedValue() + "")) {
+							aux = i;
+						}
+					}
 					
 					for (int i = 0; i < notUsedLoadCasesList.getSelectedValues().length; i++) {
 						if (!combinable.getLoadCombinations().get(aux).getLoadCasesList().contains(combinable.getLoadCase(notUsedLoadCasesList.getSelectedValues()[i] + ""))) {
@@ -431,6 +444,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 			  		
 			  		scrollPane2.repaint();
 			  		scrollPane3.repaint();
+			 
 				}
 			}
 		});
