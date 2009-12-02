@@ -224,7 +224,10 @@ private static final long		serialVersionUID	= 1L;
 		btnNewLineLoad = new JButton("New");
 		this.setDimensionComponent(btnNewLineLoad, dimButtons);
 		btnNewLineLoad.addActionListener(this);
-				
+		if (loadings.getSelectedItem() != null) {
+			btnNewLineLoad.setEnabled(true);
+		}
+		
 		loadingPanel.add(lineLoads);
 		loadingPanel.add(btnNewLineLoad);
 		
@@ -501,7 +504,9 @@ private static final long		serialVersionUID	= 1L;
 	
 			for (int i = 0; i < leftList.size(); i++) {
 				tableLoads.setComponentValue(i, 1, 0.0);
-				tableLoads.setComponentValue(i, 2, 0.0);			
+				tableLoads.setComponentValue(i, 2, 0.0);	
+				fieldDistA.setText("0.0");
+				fieldDistB.setText("0.0");
 			}
 		}
 	}

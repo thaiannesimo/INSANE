@@ -200,7 +200,7 @@ private static final long		serialVersionUID	= 1L;
 		panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelLoads, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalLoads.png"));
 		panelLoads.add(getImagePanel(img));
 		
 		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);

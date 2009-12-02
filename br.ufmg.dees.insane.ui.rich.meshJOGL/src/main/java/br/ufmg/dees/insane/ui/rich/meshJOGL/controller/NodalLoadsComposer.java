@@ -151,6 +151,7 @@ public class NodalLoadsComposer implements Composable {
 				
 				if (vdMap.containsKey("Dx")) {
 					rdx = vdMap.get("Dx");
+					
 				}
 				
 				if (vdMap.containsKey("Dy")) {
@@ -176,37 +177,93 @@ public class NodalLoadsComposer implements Composable {
 				// RESTRAINT DX
 				if (rdx != 0.0) {
 					NodalLoadDraw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
-					draw.setRepresents(vertex);
+					if (rdx > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						
+					} else if (rdx < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						
+					}
 					nodalLoadDraw.add(draw);
 				}
 
 				// RESTRAINT DY
 				if (rdy != 0.0) {
 					NodalLoadDraw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
+					if (rdy > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						
+					} else if (rdy < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						
+					}
+					
+					
 					nodalLoadDraw.add(draw);
 				}
 
 				// RESTRAINT DZ
 				if (rdz != 0.0) {
 					NodalLoadDraw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
+					if (rdz > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						
+					} else if (rdz < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						
+					}					
 					nodalLoadDraw.add(draw);
 				}
 
 				// Restraint RX
 				if (rrx != 0.0) {
 					NodalLoadDraw draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
+					if (rrx > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						
+					} else if (rrx < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						
+					}
+					
 					nodalLoadDraw.add(draw);
 				}
 
 				// Restraint RY
 				if (rry != 0.0) {
 					NodalLoadDraw draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
+					if (rry > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						
+					} else if (rry < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						
+					}
 					nodalLoadDraw.add(draw);
 				}
 
 				// Restraint RZ
 				if (rrz != 0.0) {
 					NodalLoadDraw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
+					if (rrz > 0) {
+						draw.setOrientation(1);
+						draw.setLabelOn(false);
+						
+					} else if (rrz < 0) {
+						draw.setOrientation(-1);
+						draw.setLabelOn(false);
+						
+					}
 					nodalLoadDraw.add(draw);
 				}
 			//}

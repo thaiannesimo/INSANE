@@ -119,7 +119,8 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
 					combinable.getLoadings().add(new Loading(txtfName.getText()));
-					combinable.getLoadCases().add(new LoadCase("LoadCase" + loadingNames.size() + 1));
+					int x = loadingNames.size() + 1;
+					combinable.getLoadCases().add(new LoadCase("LoadCase" + x));
 					if (loadings != null) {
 						loadings.removeAllItems();
 						loadings.repaint();
@@ -128,8 +129,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 						}
 						
 						loadings.setSelectedItem(txtfName.getText());
-						
-						
+												
 					}
 					dispose();
 				} 

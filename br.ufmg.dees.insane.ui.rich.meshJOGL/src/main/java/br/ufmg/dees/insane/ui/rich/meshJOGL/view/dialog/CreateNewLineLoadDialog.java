@@ -211,18 +211,18 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 	 */
 	private boolean nameExist() {
 		this.existName = false;
-		if (lineLoads.getItemCount() != 0.0) {
-			for (int i = 0; i < lineLoads.getItemCount(); i++) {
-				if (lineLoads.getItemAt(i).equals(txtfName.getText())) {
+		if (loadNames.size() != 0) {
+			for (int i = 0; i < loadNames.size(); i++) {
+				String name = loadNames.get(i);
 
-					String message = "There is already another line load with this name.";
+				if (name.equalsIgnoreCase(txtfName.getText())) {
+
+					String message = "There is already another concentraded load with this name.";
 					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-					i = lineLoads.getItemCount();
 					existName = true;
 				}
-			} 
+			} // end for
 		}
-			
 		
 		return this.existName;
 
