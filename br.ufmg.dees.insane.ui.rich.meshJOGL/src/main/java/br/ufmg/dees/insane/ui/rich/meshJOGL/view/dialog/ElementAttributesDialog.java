@@ -37,6 +37,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
@@ -53,13 +54,15 @@ import javax.swing.JTabbedPane;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
+import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 
 /**
  * This class represents a dialog to set node attributes.
@@ -75,13 +78,18 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	
 	private JButton					btnCancel;
 	private JButton					btnOk;
-
-	private TwoPanelsTable			tableReleasesI;
-	private TwoPanelsTable			tableReleasesF;
-	private TwoPanelsTable			tablePreStrainsI;
-	private TwoPanelsTable			tablePreStrainsF;
+	private JButton					btnNewLoadingTemp;
+	private JButton					btnNewLoadingPS;
+	private JButton					btnNewLoadingEN;
 	
+	private ThreePanelsTableLRR		tableReleases;
+	private ThreePanelsTableLRR		tablePreStrains;
+		
 	private JComboBox				comboCS;
+	private JComboBox               loadingsTemp;
+	private JComboBox               loadingsPS;
+	private JComboBox               loadingsEN;
+	private JComboBox[]             loadingsArray;
 	
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
@@ -92,6 +100,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private Combinable				combinable;
 	private HalfEdgeDataStructure   dataStructure;
 	private ArrayList<String>		leftList;
+	private ArrayList<String>		loadingsID;
 	
 	private static Dimension		dimPanelC1			= new Dimension(10, 20);
 	private static Dimension		dimPanelC2			= new Dimension(270, 190);
@@ -111,14 +120,15 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.combinable = intFrame.getCombinable();
 		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.w = 740;
+		this.loadingsID = combinable.getLoadingsLabels();
+		this.w = 600;
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
-		
+		this.loadingsArray = new JComboBox[3];
 		init();
-		this.setDimensionComponent(this, new Dimension(w, 335));
+		this.setDimensionComponent(this, new Dimension(w, 400));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
-		this.setModal(true);
+		this.setModal(false);
 		this.validate();
 	}
 
@@ -130,7 +140,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.setIconImage(ico);
 		
 		tabbedPane = new JTabbedPane();
-		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
+		this.setDimensionComponent(tabbedPane, new Dimension(480, 280));
 		tabbedPane.add("Cross Section", getTabCS());
 		tabbedPane.add("Temperature Changes", getTabTempChanges());
 		tabbedPane.add("Releases", getTabReleases());
@@ -144,7 +154,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	}
 	
 //  ****************************************************************************
-    
+	
     /**
      * Returns the analysis model panel.
      * @return elemAnalysisPanel
@@ -229,6 +239,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 * @return panelTempChanges
 	 */
 	private JPanel getTabTempChanges() {
+		JPanel panel = new JPanel();
+		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+		
 		JPanel panelTempChanges = new JPanel();
 		panelTempChanges.setLayout(new BoxLayout(panelTempChanges, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelTempChanges, new Dimension(w, 220));
@@ -236,7 +249,10 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelTempChanges.add(getImagePanel(img));
 		
-		return panelTempChanges;
+		panel.add(getLoadingTempPanel());
+		panel.add(panelTempChanges);
+		
+		return panel;
 	}
 
 // ****************************************************************************
@@ -253,37 +269,32 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelReleases.add(getImagePanel(img));
 		
-		tableReleasesI = new TwoPanelsTable(panelReleases, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		tableReleasesI.setHeader("Release Direction", "Value (Initial Node)");
-		tableReleasesI.setColors(Color.BLACK, Color.GREEN);
-		tableReleasesI.enable();
+		tableReleases = new ThreePanelsTableLRR(panelReleases, leftList, ThreePanelsTableLRR.COMPONENT_JCHECKBOX);
+		tableReleases.setHeader("Release Direction", "Value (Initial)", "Value (Final)");
+		tableReleases.setColors(Color.BLACK, Color.GREEN);
+		tableReleases.enable();
 		
 		for (int i = 0; i < leftList.size(); i++) {
 			try {
 				if ((Boolean) dataStructure.getEdge(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-I")) {
-					tableReleasesI.setComponentValue(i, true);
+					tableReleases.setComponentValue(i, 1, true);
 				} else {
-					tableReleasesI.setComponentValue(i, false);
+					tableReleases.setComponentValue(i, 1, false);
 				}
 			} catch (NullPointerException e) {
-				tableReleasesI.setComponentValue(i, false);
+				tableReleases.setComponentValue(i, 1, false);
 			}
 		}
-		
-		tableReleasesF = new TwoPanelsTable(panelReleases, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		tableReleasesF.setHeader("Release Direction", "Value (Final Node)");
-		tableReleasesF.setColors(Color.BLACK, Color.GREEN);
-		tableReleasesF.enable();
-		
+
 		for (int i = 0; i < leftList.size(); i++) {
 			try {
 				if ((Boolean) dataStructure.getEdge(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-F")) {
-					tableReleasesF.setComponentValue(i, true);
+					tableReleases.setComponentValue(i, 2, true);
 				} else {
-					tableReleasesF.setComponentValue(i, false);
+					tableReleases.setComponentValue(i, 2, false);
 				}
 			} catch (NullPointerException e) {
-				tableReleasesF.setComponentValue(i, false);
+				tableReleases.setComponentValue(i, 2, false);
 			}
 		}
 		
@@ -297,6 +308,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 * @return panelPreStrains
 	 */
 	private JPanel getTabPreStrains() {
+		JPanel panel = new JPanel();
+		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+		
 		JPanel panelPreStrains = new JPanel();
 		panelPreStrains.setLayout(new BoxLayout(panelPreStrains, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelPreStrains, new Dimension(w, 220));
@@ -304,33 +318,29 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelPreStrains.add(getImagePanel(img));
 		
-		tablePreStrainsI = new TwoPanelsTable(panelPreStrains, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		tablePreStrainsI.setHeader("Pre Strain Direction", "Value (Initial Node)");
-		tablePreStrainsI.setColors(Color.BLACK, Color.GREEN);
-		tablePreStrainsI.enable();
-		
+		tablePreStrains = new ThreePanelsTableLRR(panelPreStrains, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+		tablePreStrains.setHeader("Pre Strain Direction", "Value (Initial)", "Value (Final)");
+		tablePreStrains.setColors(Color.BLACK, Color.GREEN);
+		tablePreStrains.enable();
+
 		for (int i = 0; i < leftList.size(); i++) {
 			if (!(dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I") + "").equals("null")) {
-				tablePreStrainsI.setComponentValue(i, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I")));
+				tablePreStrains.setComponentValue(i, 1, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I")));
 			} else {
-				tablePreStrainsI.setComponentValue(i, "0.0");
+				tablePreStrains.setComponentValue(i, 1, "0.0");
 			}
 		}
-		
-		tablePreStrainsF = new TwoPanelsTable(panelPreStrains, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		tablePreStrainsF.setHeader("Pre Strain Direction", "Value (Final Node)");
-		tablePreStrainsF.setColors(Color.BLACK, Color.GREEN);
-		tablePreStrainsF.enable();
-		
+
 		for (int i = 0; i < leftList.size(); i++) {
 			if (!(dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F") + "").equals("null")) {
-				tablePreStrainsF.setComponentValue(i, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F")));
+				tablePreStrains.setComponentValue(i, 2, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F")));
 			} else {
-				tablePreStrainsF.setComponentValue(i, "0.0");
+				tablePreStrains.setComponentValue(i, 2, "0.0");
 			}
 		}
-		
-		return panelPreStrains;
+		panel.add(getLoadingPSPanel());
+		panel.add(panelPreStrains);
+		return panel;
 	}
 
 // ****************************************************************************
@@ -340,14 +350,42 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 * @return panelIniEq
 	 */
 	private JPanel getTabIniEq() {
+		JPanel panel = new JPanel();
+		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));		
+		
 		JPanel panelIniEq = new JPanel();
 		panelIniEq.setLayout(new BoxLayout(panelIniEq, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelIniEq, new Dimension(w, 220));
-
+		
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelIniEq.add(getImagePanel(img));
+		
+		tablePreStrains = new ThreePanelsTableLRR(panelIniEq, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+		tablePreStrains.setHeader("Initial Equivalent Loads", "Value (Initial)", "Value (Final)");
+		tablePreStrains.setColors(Color.BLACK, Color.GREEN);
+		tablePreStrains.enable();
 
-		return panelIniEq;
+		for (int i = 0; i < leftList.size(); i++) {
+//			if (!(dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I") + "").equals("null")) {
+//				tablePreStrains.setComponentValue(i, 1, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-I")));
+//			} else {
+				tablePreStrains.setComponentValue(i, 1, "0.0");
+//			}
+		}
+
+		for (int i = 0; i < leftList.size(); i++) {
+//			if (!(dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F") + "").equals("null")) {
+//				tablePreStrains.setComponentValue(i, 2, (dataStructure.getVertex(edgeList.get(0).getId()).getValue("PRESTRAIN-" + leftList.get(i) + "-F")));
+//			} else {
+				tablePreStrains.setComponentValue(i, 2, "0.0");
+//			}
+		}
+		
+		
+		panel.add(getLoadingENPanel());
+		panel.add(panelIniEq);
+
+		return panel;
 	}
 	
 // ****************************************************************************
@@ -392,7 +430,140 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
 		return panelButtons;
 	}
+	
+	/**
+     * Returns the loading panel.
+     * @return elemAnalysisPanel
+     */
+    private JPanel getLoadingTempPanel() {
+        
+    	Dimension dimLoadingPanel  = new Dimension(w, 60);
+    	    	
+    	JPanel loadingPanel = new JPanel();
+    	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current Loading"));
+    	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
+    	  		
+  		Dimension dimComboBox = new Dimension(180, 25);
+  		loadingsTemp = new JComboBox();
+		this.setDimensionComponent(loadingsTemp, dimComboBox);
 
+		for (int i = 0; i < loadingsID.size(); i++) {
+			loadingsTemp.addItem(loadingsID.get(i));
+		}
+		
+		if (loadingsID.size() != 0) {
+			loadingsTemp.setSelectedIndex(0);
+		}		
+		loadingsArray[0] = loadingsTemp;
+		
+		loadingsTemp.addActionListener(this);
+
+	
+		btnNewLoadingTemp = new JButton("New");
+		this.setDimensionComponent(btnNewLoadingTemp, dimButtons);
+		btnNewLoadingTemp.addActionListener(new ActionListener() {
+			
+			public void actionPerformed(ActionEvent e) {
+				Command cmd = new CreateNewLoadingCommand(intFrame, loadingsArray);
+				cmd.execute();				
+			}
+		});
+		
+		
+		loadingPanel.add(loadingsTemp);
+		loadingPanel.add(btnNewLoadingTemp);
+		
+	    return loadingPanel;
+    } 	
+    
+	/**
+     * Returns the loading panel.
+     * @return elemAnalysisPanel
+     */
+    private JPanel getLoadingPSPanel() {
+        
+    	Dimension dimLoadingPanel  = new Dimension(w, 60);
+    	    	
+    	JPanel loadingPanel = new JPanel();
+    	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current Loading"));
+    	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
+    	  		
+  		Dimension dimComboBox = new Dimension(180, 25);
+  		loadingsPS = new JComboBox();
+		this.setDimensionComponent(loadingsPS, dimComboBox);
+
+		for (int i = 0; i < loadingsID.size(); i++) {
+			loadingsPS.addItem(loadingsID.get(i));
+		}
+		
+		if (loadingsID.size() != 0) {
+			loadingsPS.setSelectedIndex(0);
+		}		
+		loadingsArray[1] = loadingsPS;
+		loadingsPS.addActionListener(this);
+	
+		btnNewLoadingPS = new JButton("New");
+		this.setDimensionComponent(btnNewLoadingTemp, dimButtons);
+		btnNewLoadingPS.addActionListener(new ActionListener() {
+			
+			public void actionPerformed(ActionEvent e) {
+				Command cmd = new CreateNewLoadingCommand(intFrame, loadingsArray);
+				cmd.execute();				
+			}
+		});		
+		
+		loadingPanel.add(loadingsPS);
+		loadingPanel.add(btnNewLoadingPS);
+		
+	    return loadingPanel;
+    } 	
+    
+	/**
+     * Returns the loading panel.
+     * @return elemAnalysisPanel
+     */
+    private JPanel getLoadingENPanel() {
+        
+    	Dimension dimLoadingPanel  = new Dimension(w, 60);
+    
+    	JPanel loadingPanel = new JPanel();
+    	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current Loading"));
+    	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
+    	  		
+  		Dimension dimComboBox = new Dimension(180, 25);
+  		loadingsEN = new JComboBox();
+		this.setDimensionComponent(loadingsEN, dimComboBox);
+
+		for (int i = 0; i < loadingsID.size(); i++) {
+			loadingsEN.addItem(loadingsID.get(i));
+		}
+		
+		if (loadingsID.size() != 0) {
+			loadingsEN.setSelectedIndex(0);
+		}	
+		loadingsArray[2] = loadingsEN;
+		loadingsEN.addActionListener(this);
+		
+	
+		btnNewLoadingEN = new JButton("New");
+		this.setDimensionComponent(btnNewLoadingEN, dimButtons);
+		btnNewLoadingEN.addActionListener(new ActionListener() {
+			
+			public void actionPerformed(ActionEvent e) {
+				Command cmd = new CreateNewLoadingCommand(intFrame, loadingsArray);
+				cmd.execute();				
+			}
+		});		
+		
+		loadingPanel.add(loadingsEN);
+		loadingPanel.add(btnNewLoadingEN);
+		
+	    return loadingPanel;
+    } 	
+    	
 // ****************************************************************************
 
 	/** 
@@ -431,12 +602,12 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 					} else {
 				//		throw new NullPointerException();
 					}
-					
+
 					for (int j = 0; j < leftList.size(); j++) {
-						Boolean valueRI = (Boolean) tableReleasesI.getComponentValue(j);
+						Boolean valueRI = (Boolean) tableReleases.getComponentValue(j, 1);
 						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-I", valueRI);
-						
-						Boolean valueRF = (Boolean) tableReleasesF.getComponentValue(j);
+					//	this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-I", new HashMap<String, String>());
+						Boolean valueRF = (Boolean) tableReleases.getComponentValue(j, 2);
 						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-F", valueRF);
 						
 //						Double valuePI = (Double) tablePreStrainsI.getComponentValue(j);
@@ -460,7 +631,16 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			
 		} else if (e.getSource() == btnCancel) {
 			this.dispose();
+		} else if ((e.getSource() == loadingsEN)) {
+			
+						
+		} else if ((e.getSource() == loadingsPS)) {
+			
+			
+		} else if ((e.getSource() == loadingsTemp)) {
+				
 		}
+		
 		
 	}
 	

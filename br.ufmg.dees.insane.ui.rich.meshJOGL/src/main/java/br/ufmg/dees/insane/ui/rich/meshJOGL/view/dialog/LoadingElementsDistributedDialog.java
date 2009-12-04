@@ -516,7 +516,9 @@ private static final long		serialVersionUID	= 1L;
 		
 		if (e.getSource() == btnNewLoading) {
 			btnNewLineLoad.setEnabled(true);
-			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
+			JComboBox[] a = new JComboBox[1];
+			a[0] = loadings;
+			Command cmd = new CreateNewLoadingCommand(intFrame, a);
 			cmd.execute();
 		
 		} else if (e.getSource() == btnClose) {

@@ -403,8 +403,10 @@ private static final long		serialVersionUID	= 1L;
 			
 		} else if (e.getSource() == btnNewLoading) {
 			btnNewConcLoad.setEnabled(true);
-			Command cmd = new CreateNewLoadingCommand(intFrame, loadings);
-			cmd.execute();			
+			JComboBox[] a = new JComboBox[1];
+			a[0] = loadings;
+			Command cmd = new CreateNewLoadingCommand(intFrame, a);
+			cmd.execute();		
 								
 		} else if (e.getSource() == btnNewConcLoad) {
 							

@@ -65,7 +65,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	private ResourceBundle		bundle;
 	private ArrayList<String>	loadingNames;
 	private Combinable          combinable;
-	private JComboBox           loadings;
+	private JComboBox[]           loadings;
 	
 	
 	/**
@@ -73,7 +73,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	 * @param intFrame The InsaneInterface
 	 * @param loadings the JCombobox
 	 */
-	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox loadings) {
+	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox[] loadings) {
 		
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
@@ -121,16 +121,20 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					combinable.getLoadings().add(new Loading(txtfName.getText()));
 					int x = loadingNames.size() + 1;
 					combinable.getLoadCases().add(new LoadCase("LoadCase" + x));
-					if (loadings != null) {
-						loadings.removeAllItems();
-						loadings.repaint();
-						for (int i = 0; i < combinable.getLoadingsLabels().size(); i++) {
-							loadings.addItem(combinable.getLoadingsLabels().get(i));
+					
+					for (int i = 0; i < loadings.length; i++) {
+					
+						loadings[i].removeAllItems();
+						loadings[i].repaint();
+						
+						for (int j = 0; j < combinable.getLoadingsLabels().size(); j++) {
+							loadings[i].addItem(combinable.getLoadingsLabels().get(j));
 						}
 						
-						loadings.setSelectedItem(txtfName.getText());
-												
+						loadings[i].setSelectedItem(txtfName.getText());
+										
 					}
+					
 					dispose();
 				} 
 			}

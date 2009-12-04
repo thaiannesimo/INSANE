@@ -39,13 +39,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLoadingDialog;
 public class CreateNewLoadingCommand implements Command {
 	
 	private InternalInterface intFrame;
-	private JComboBox loading;
+	private JComboBox[] loading;
 
 	/**
 	 * @param parent The parent InternalInterface
 	 * @param loading The loading JComboBox
 	 */
-	public CreateNewLoadingCommand(InternalInterface parent, JComboBox loading) {
+	public CreateNewLoadingCommand(InternalInterface parent, JComboBox[] loading) {
 		this.intFrame = parent;
 		this.loading = loading;
 	}
