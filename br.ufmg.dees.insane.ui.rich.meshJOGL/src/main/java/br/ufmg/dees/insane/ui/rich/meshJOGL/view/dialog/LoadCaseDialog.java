@@ -62,7 +62,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 	private static final long			serialVersionUID = 1L;
 	public static final int				OK_OPTION = 0;
     public static final int 			CANCEL_OPTION = 1;
-    private JButton 					btnOk, btnCancel;
+    private JButton 					btnAdd, btnRemove, btnOk, btnCancel;
     private Container 					container;
 	private InternalInterfaceAttributes	intFrame;
 	private InsaneInterface				frame;
@@ -113,27 +113,28 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 	    this.setDimensionComponent(panelAddRemove, new Dimension(w, 35));
         panelAddRemove.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
         
-        btnOk = new JButton("Add Loading");
-        this.setDimensionComponent(btnOk, dimButtons);
-        btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
-		btnOk.addActionListener(new ActionListener() {
+        btnAdd = new JButton("Add Loading");
+        this.setDimensionComponent(btnAdd, dimButtons);
+        btnAdd.setFont(new Font("Arial", Font.PLAIN, 11));
+        btnAdd.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				CreateNewLoadingAndLoadCaseCommand cmd = new CreateNewLoadingAndLoadCaseCommand(intFrame, getThis());
 				cmd.execute();
 			}
 		});
 	
-        btnCancel = new JButton("Remove Loading");
-        this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
-		btnCancel.addActionListener(new ActionListener() {
+        btnRemove = new JButton("Remove Loading");
+        this.setDimensionComponent(btnRemove, dimButtons);
+        btnRemove.setFont(new Font("Arial", Font.PLAIN, 11));
+        btnRemove.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				
 			}
 		});
+        btnRemove.setEnabled(false);
 
-        panelAddRemove.add(btnOk);
-        panelAddRemove.add(btnCancel);
+        panelAddRemove.add(btnAdd);
+        panelAddRemove.add(btnRemove);
         
     	return panelAddRemove;
     }  

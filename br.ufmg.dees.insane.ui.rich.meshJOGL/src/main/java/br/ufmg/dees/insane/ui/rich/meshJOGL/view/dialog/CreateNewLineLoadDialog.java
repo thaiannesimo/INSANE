@@ -105,7 +105,7 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (lineLoads.getItemCount() + 1);
-		txtfName = new JTextField("LineLoad" + next);
+		txtfName = new JTextField("Line Load " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------

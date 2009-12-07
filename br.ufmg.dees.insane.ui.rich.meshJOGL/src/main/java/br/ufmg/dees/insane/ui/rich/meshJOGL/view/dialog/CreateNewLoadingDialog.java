@@ -107,7 +107,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadingNames.size() + 1);
-		txtfName = new JTextField("Loading" + next);
+		txtfName = new JTextField("Loading " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------
@@ -120,7 +120,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					combinable.getLoadings().add(new Loading(txtfName.getText()));
 					int x = loadingNames.size() + 1;
-					combinable.getLoadCases().add(new LoadCase("LoadCase" + x));
+					combinable.getLoadCases().add(new LoadCase("Load Case " + x));
 					
 					for (int i = 0; i < loadings.length; i++) {
 					

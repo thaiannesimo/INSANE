@@ -103,7 +103,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadNames.size() + 1);
-		txtfName = new JTextField("ConcLoad" + next);
+		txtfName = new JTextField("Concentrated Load " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------

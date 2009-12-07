@@ -345,7 +345,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		list.add("z / Z");
 		
 		tableAngles = new TwoPanelsTable(panelAngle, list, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		//tableAngles.setDimensions(dimPanelC2.width, dimPanelC2.height);
 		tableAngles.setHeader("Angle Direction", "Value");
 		tableAngles.setColors(Color.BLACK, Color.GREEN);
 		tableAngles.enable();
