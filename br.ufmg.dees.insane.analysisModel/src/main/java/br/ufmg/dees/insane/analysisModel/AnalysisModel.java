@@ -51,7 +51,16 @@ public abstract class AnalysisModel implements Serializable {
 	public IVector getDeviatoricDualInternalVariable(IVector s) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
+//	/** 
+//	 * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
+//	 * Used for Mesh Free methods.
+//	 * @param dphi The matrix containing global shape functions and their first derivatives.
+//	 * @param c The matrix containing nodal coordinates in Cartesian system.
+//	 * @return The matrix representing the transformation between internal variable and state variable (B) 
+//	 */
+//	public abstract IMatrix getInternalVariablesOperator(IMatrix dphi, IMatrix c);
+
 	/** 
 	 * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
 	 * @param d The matrix containing local derivates of shape functions.

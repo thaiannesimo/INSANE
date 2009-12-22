@@ -35,6 +35,16 @@ package br.ufmg.dees.insane.model.mfreeModel.influenceDomain;
  */
 
 public class Rectangle extends Tensorial {
+
+	/**
+	 * Default constructor for a unit square also setting its domain dimension.
+	 */
+	public Rectangle() {
+//		System.out.println("Rectangle default constructor");
+		setSideX(1.0);
+		setSideY(1.0);
+		setDomain(2);
+	}
 	
 	/**
 	 * Constructs a rectangle also setting its domain dimension.

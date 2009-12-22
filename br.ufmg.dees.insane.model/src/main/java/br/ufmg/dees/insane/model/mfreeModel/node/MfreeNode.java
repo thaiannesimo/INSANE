@@ -26,10 +26,17 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.node;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.ListIterator;
+import java.util.TreeSet;
+
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /**
@@ -39,20 +46,74 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
  * @since April 2008, last modified September 2009
  */
 
-public class MfreeNode extends Node implements java.io.Serializable {
+public class MfreeNode extends Node implements java.io.Serializable, Comparable<MfreeNode> {
 
 	private static final long serialVersionUID = 1L;
 	
+	/** The DOF Labels. */
+	private StringPointValues dofLables;
+
+	/** The DOF indexes of this node according with global analysis model. */
+	private IntPointValues globalDOFIndexes;
+
 	/**
 	 * Constructs a free node.
 	 */
 	public MfreeNode() {
-		super.clone();
+		super(); // .clone();
+//		this.elementNodeValues = new HashMap<String, Object>(3);
 	}
+	
+//	/**
+//	 * Constructs a free node given a 3D point.
+//	 */
+//	public MfreeNode(IPoint3d n) {
+//		this.setPoint(n);
+//		this.setNodeValues(new HashMap<String, Object>(3));
+//	}
+
+	/**
+	 * Constructs a free node given a Node.
+	 */
+	public MfreeNode(Node n) {
+		super(n);
+//		this.setPoint(n);
+		this.setNodeValues(n.getNodeValues());
+		this.setLabel(n.getLabel());
+	}
+	
 	/**
 	 * The weight function.
 	 */	
 	private WeightFunction wf;
+
+	 /**
+	  * @return the dofLables
+	  */
+	 public StringPointValues getDofLables() {
+		 return dofLables;
+	 }
+
+	 /**
+	  * @param dofLables the dofLables to set
+	  */
+	 public void setDofLables(StringPointValues dofLables) {
+		 this.dofLables = dofLables;
+	 }
+
+	/**
+	 * @return the globalDOFIndexes
+	 */
+	public IntPointValues getGlobalDOFIndexes() {
+		return globalDOFIndexes;
+	}
+
+	/**
+	 * @param globalDOFIndexes the globalDOFIndexes to set
+	 */
+	public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
+		this.globalDOFIndexes = globalDOFIndexes;
+	}
 
 //	/**
 //	 * The geometry of this Influence Domain.
@@ -97,6 +158,54 @@ public class MfreeNode extends Node implements java.io.Serializable {
 //		this.nodeWeight = n.getWeight();
 //	}
 //
+
+	/** Node's support domain. */
+	private ArrayList<MfreeNode> sd;
+		
+	/**
+	 * Gets the node's support domain.
+	 * @return The support domain for this node.
+	 */
+	public ArrayList<MfreeNode> getSupportDomain() {
+		return this.sd;
+	}
+
+	/**
+	 * Sets the node's support domain.
+	 * @param nsd This node support domain.
+	 */
+	public void setSupportDomain(ArrayList<MfreeNode> nsd) {
+		this.sd = nsd;
+	}
+
+	/**
+	 * Finds this node's support domain given an ArrayList of mesh free nodes. 
+	 * @param domainNodes The ArrayList of all domain mesh free nodes.
+	 * @return An ArrayList of mesh free nodes forming this node's support domain.
+	 */
+	public ArrayList<MfreeNode> findNodeSupportDomain(ArrayList<MfreeNode> domainNodes) {
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
+		
+		// Asks whether point x is inside the influence domain of each node given in domainNodes
+		while (nodes.hasNext()) {
+			MfreeNode node = nodes.next();
+			if (node.isInside(this)) {
+				sn.add(node);
+			}
+		}
+		
+		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// expect such an object
+		// TODO Think about changing this decision by replacing these methods' signatures
+		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+		Iterator<MfreeNode> nodeIterator = sn.iterator(); 
+		while (nodeIterator.hasNext()) {
+			MfreeNode node = nodeIterator.next();
+			dn.add(node);
+		}
+		return dn;
+	}
 
 	/** Node's influence domain. */
 	private InfluenceDomain id;
@@ -143,5 +252,16 @@ public class MfreeNode extends Node implements java.io.Serializable {
 	 */	
 	public boolean isInside(IPoint3d x) {
 		return this.id.isInside(x, this);
+	}
+	
+	/** {@inheritDoc} */
+	public int compareTo(MfreeNode x) throws ClassCastException {
+		//		public int compareTo(Object x) throws ClassCastException {
+		//		return this.getLabel().compareTo(((MfreeNode) x).getLabel());
+		// TODO Should explore better ways to compare two nodes
+		if (!(x instanceof MfreeNode))
+			throw new ClassCastException("A Mesh Free Node object expected.");
+		return this.getLabel().compareToIgnoreCase(x.getLabel());
+//		return this.hashCode() - x.hashCode();
 	}
 }

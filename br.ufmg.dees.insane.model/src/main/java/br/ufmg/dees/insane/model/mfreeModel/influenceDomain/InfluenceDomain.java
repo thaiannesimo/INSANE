@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.mfreeModel.influenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /**
  * An interface representing a mesh free's influence domain.
@@ -99,6 +100,27 @@ public interface InfluenceDomain {
 //	public WeightFunction getWeightFunction() {
 //		return this.wf;
 //	}	
+
+	/** Sets The influence domain's label.
+	 * @param label The influence domain's label.
+	 */
+	public abstract void setLabel(String label);
+
+	/** Gets The influence domain's label.
+	 */
+	public abstract String getLabel();
+
+	/**
+	 * Sets the weight function.
+	 * @param weightFunction the weight function to set.
+	 */
+	public abstract void setWeightFunction(WeightFunction wf);
+
+	/**
+	 * Gets the weight function.
+	 * @return The weight function.
+	 */
+	public abstract WeightFunction getWeightFunction();
 
 	/** Returns the weight function value for node center at point x.
 	 * @param x The Cartesian coordinates of point x.

@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
  * A class representing an Influence Domain's tensorial-type geometry.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since September 2009, last modified September 2009
+ * @since September 2009, last modified October 2009
  */
 
 public abstract class Tensorial extends Geometry implements InfluenceDomain {
@@ -49,12 +49,28 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 	private IVector side;
 	
 	/**
+	 * The tensorial-type label.
+	 */
+	private String label;
+	
+	
+	/**
 	 * Default tensorial-type constructor.
 	 */
 	public Tensorial() {
 //		System.out.println("Tensorial constructor");
 		side = new IVector(3);
 		setDomain(3);
+	}
+	
+	/** {@inheritDoc} */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+	
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return this.label;
 	}
 	
 //	/**
@@ -186,7 +202,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 	public double getPointWeight(IPoint3d x, MfreeNode center) {
 		double r;
 		double w = 1.0;
-		WeightFunction wf = center.getWeightFunction();
+		WeightFunction wf = center.getInfluenceDomain().getWeightFunction();
 		double[] b = x.getCoords();
 		double[] c = center.getCoords();
 		
@@ -203,7 +219,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		double ad;
 		double jac;
 		double r;
-		WeightFunction wf = center.getWeightFunction();
+		WeightFunction wf = center.getInfluenceDomain().getWeightFunction();
 		int n = getDomain();
 		IVector w = new IVector(n);
 		IVector tw = new IVector(n);

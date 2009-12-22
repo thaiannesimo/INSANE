@@ -40,6 +40,14 @@ public class Sphere extends Radial {
 	private static final double ZERO = 1.0e-15;
 
 	/**
+	 * Default constructor for a unit sphere also setting its domain dimension.
+	 */
+	public Sphere() {
+		setRadius(1.0);
+		setDomain(3);
+	}
+	
+	/**
 	 * Constructs a circle also setting its domain dimension.
 	 * @param r radius.
 	 */

@@ -36,13 +36,18 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
  * A class representing an Influence Domain geometry.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since September 2009, last modified September 2009
+ * @since September 2009, last modified October 2009
  *
  */
 
 public abstract class Radial extends Geometry implements InfluenceDomain {
 	
 	private static final double ZERO = 1.0e-16;
+
+	/**
+	 * The radial-type label.
+	 */
+	private String label;
 	
 	/**
 	 * The radial influence domain's sides length.
@@ -64,6 +69,16 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
 	public void setRadius(double r) {
 		this.radius = r;
 	}
+
+	/** {@inheritDoc} */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+	
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return this.label;
+	}
 	
 	/** {@inheritDoc} */
 	public double getPointWeight(IPoint3d x, MfreeNode center) {
@@ -76,7 +91,7 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
 			r += (b[i] - c[i]) * (b[i] - c[i]);
 		}
 		
-		return center.getWeightFunction().getValue(Math.sqrt(r) / radius);
+		return center.getInfluenceDomain().getWeightFunction().getValue(Math.sqrt(r) / radius);
 	}
 	
 	/** {@inheritDoc} */
@@ -88,7 +103,7 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
 		double ad;
 		double jac;
 		double r = 0.0;
-		WeightFunction wf = center.getWeightFunction();
+		WeightFunction wf = center.getInfluenceDomain().getWeightFunction();
 		IVector tw = new IVector(n);
 		IVector dw = new IVector(n);
 		

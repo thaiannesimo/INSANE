@@ -37,7 +37,17 @@ package br.ufmg.dees.insane.model.mfreeModel.influenceDomain;
 public class Brick extends Tensorial {
 
 	/**
-	 * Constructs a rectangle also setting its domain dimension.
+	 * Default constructor for a unit brick also setting its domain dimension.
+	 */
+	public Brick() {
+//		System.out.println("Brick default constructor");
+		setSideX(1.0);
+		setSideY(1.0);
+		setSideZ(1.0);
+		setDomain(3);
+	}
+	/**
+	 * Constructs a brick also setting its domain dimension.
 	 * @param sideX x-axis half length.
 	 * @param sideY y-axis half length.
 	 * @param sideZ z-axis half length.

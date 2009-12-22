@@ -38,6 +38,14 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class Circle extends Radial {
 	
 	private static final double ZERO = 1.0e-15;
+
+	/**
+	 * Default constructor for a unit circle also setting its domain dimension.
+	 */
+	public Circle() {
+		setRadius(1.0);
+		setDomain(2);
+	}
 	
 	/**
 	 * Constructs a circle also setting its domain dimension.

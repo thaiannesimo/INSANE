@@ -181,13 +181,13 @@ public class MlsShape2DTest extends TestCase {
 		// compute shape function at every field point
 		shape = new MlsShape2D(1);
 		IVector phi = new IVector(nNodes);
-		IMatrix dphi = new IMatrix(nNodes, 3);
+		IMatrix dphi = new IMatrix(3, nNodes);
 		xI = new IPoint3d();
 		for (int i = 0; i < nNodes; i++) {
 		  xI.setX(nodes.get(i).getX());
 		  xI.setY(nodes.get(i).getY());
 		  dphi = shape.getShapeFunction(xI, nodes);
-		  phi = dphi.getColumn(0);
+		  dphi.getRow(0, phi);
 //		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
 //		  System.out.println("node  x    y    phi  dphidx  dphidy  point [" + xI.getX() + "," + xI.getY() + "]");
 //		  for (int j = 0; j < nNodes; j++) {
@@ -306,13 +306,13 @@ public class MlsShape2DTest extends TestCase {
 		// compute shape function at every field point
 		shape = new MlsShape2D(1);
 		IVector phi = new IVector(nNodes);
-		IMatrix dphi = new IMatrix(nNodes, 3);
+		IMatrix dphi = new IMatrix(3, nNodes);
 		xI = new IPoint3d();
 		for (int i = 0; i < nNodes; i++) {
 		  xI.setX(nodes.get(i).getX());
 		  xI.setY(nodes.get(i).getY());
 		  dphi = shape.getShapeFunction(xI, nodes);
-		  phi = dphi.getColumn(0);
+		  dphi.getRow(0, phi);
 //		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
 //		  System.out.println("node  x    y    phi  dphidx  dphidy  point [" + xI.getX() + "," + xI.getY() + "]");
 //		  for (int j = 0; j < nNodes; j++) {

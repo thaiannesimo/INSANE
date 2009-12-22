@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.mfreeModel.shape;
 
 import java.util.ArrayList;
+import java.util.TreeSet;
 
 import br.ufmg.dees.insane.model.mfreeModel.basis.BasisFunction;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
@@ -62,14 +63,26 @@ public abstract class MfreeShape {
 	
 	/** 
 	 * Returns the IMatrix containing the values of shape function and their first derivatives
-	 * evaluated at xq.
+	 * evaluated at xq. Storage is like this:
+	 * 1st row: shape function, 2nd row: d()/dx, 3rd row: d()/dy, 4th row: d()/dz
 	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
-	 * @param nodes The array containing all nodes in the MfreeModel.
+	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
 	 * @return The IMatrix containing the values of shape function and their first derivatives
 	 * evaluated at xq.
 	 */
 	public abstract IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes);
 
+	/** 
+	 * Returns the IMatrix containing the values of shape function and their first derivatives
+	 * evaluated at xq. Storage is like this:
+	 * 1st row: shape function, 2nd row: d()/dx, 3rd row: d()/dy, 4th row: d()/dz
+	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
+	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in a TreeSet.
+	 * @return The IMatrix containing the values of shape function and their first derivatives
+	 * evaluated at xq.
+	 */
+	public abstract IMatrix getShapeFunction(IPoint3d xq, TreeSet<MfreeNode> nodes);
+	
 //	/** 
 //	 * Returns the IMatrix containing the values of the shape function first derivative evaluated at xq.
 //	 * @param xq The array containing the Cartesian coordinates at which the derived shape function will be evaluated.

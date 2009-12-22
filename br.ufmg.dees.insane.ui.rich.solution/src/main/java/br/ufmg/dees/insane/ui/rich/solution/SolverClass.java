@@ -33,8 +33,10 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 
@@ -69,7 +71,13 @@ public class SolverClass implements Runnable {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
 		try {
 			Thread.sleep(500);
-			Assembler a = new FemAssembler();
+			Assembler a;
+			if (p.getModel() instanceof MfreeModel) {
+				a = new MfreeAssembler();
+			} else {
+				a = new FemAssembler();
+			}
+				
 			p.init();
 			a.setModel(p.getModel());
 			p.getModel().addObserver(p);

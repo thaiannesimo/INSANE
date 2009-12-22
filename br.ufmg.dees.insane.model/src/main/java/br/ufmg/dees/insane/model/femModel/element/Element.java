@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
+import java.util.TreeSet;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
@@ -37,6 +38,8 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
+import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -53,7 +56,163 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 public abstract class Element implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+// TODO To be decided where to implement cell's methods or use an interface 
+	/** The Mesh Free Shape of this Cell. */
+	private MfreeShape mfShape;
+	
+	/**
+	 * Cell's support domain, which is a list of all field nodes whose
+	 * influence domains touch the cell's interior or boundaries.
+	 */
+	private ArrayList<MfreeNode> sd;
+//	private TreeSet<MfreeNode> sd;
+	
+	/** {@inheritDoc} */
+	public MfreeShape getMfreeShape() {
+		return mfShape;
+	}
 
+	/** {@inheritDoc} */
+	public void setMfreeShape(MfreeShape mfShape) {
+		this.mfShape = mfShape;
+	}
+
+	/**
+	 * Finds this cell's support domain given an ArrayList of mesh free nodes.
+	 * @param domainNodes The ArrayList of MfreeNode of the problem domain.
+	 * @return An ArrayList containing this cell's support domain.
+	 */
+	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
+//		ArrayList<ElementNode> incidence = getIncidence();				// this cell's incidence
+//		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
+//		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
+//		
+//		// Asks each domain node whether it is inside the influence domain of cell's incidence nodes   
+//		while (nodes.hasNext()) {
+//			MfreeNode node = nodes.next();
+//			for (int i = 0; i < incidence.size(); i++) {
+//					if (node.isInside(incidence.get(i).getPoint())) {
+//						sn.add(node);
+//				}
+//			}
+//		}
+//		
+//		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+//		// expect such an object
+//		// TODO Think about changing this decision by replacing these methods' signatures
+//		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+//		Iterator<MfreeNode> nodeIterator = sn.iterator();
+//		int eqn = 0;
+//		while (nodeIterator.hasNext()) {
+//			MfreeNode node = nodeIterator.next();
+//			int nDOF = node.getNumberOfDegreesOfFreedom();
+//			for (int j = 0; j < nDOF; j++) {
+//					node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j, eqn);
+//					eqn++;
+//			}
+//			dn.add(node);
+//		}
+//		return dn;
+		return null;
+	}
+
+	/**
+	 * Finds this cell's support domain given a TreeSet of mesh free nodes.
+	 * @param domainNodes The TreeSet of MfreeNode of the problem domain.
+	 * @return A TreeSet containing this cell's support domain.
+	 */
+	public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
+		return null;
+	}
+	
+	/**
+	 * Finds a point's support domain given an ArrayList of mesh free nodes. 
+	 * @param x The Cartesian Coordinates of the point of interest, i.e., a degeneration.
+	 * @param cellSupportNodes The ArrayList of mesh free nodes comprising the support domain of a cell.
+	 * @return An ArrayList of mesh free nodes forming its support domain.
+	 */
+	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
+//		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
+//		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
+//		
+//		// Asks whether point x is inside the influence domain of each node given in domainNodes    
+//		while (nodes.hasNext()) {
+//			MfreeNode node = nodes.next();
+//			if (node.isInside(x)) {
+//				sn.add(node);
+//			}
+//		}
+//		
+//		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+//		// expect such an object
+//		// TODO Think about changing this decision by replacing these methods' signatures
+//		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+//		Iterator<MfreeNode> nodeIterator = sn.iterator(); 
+//		while (nodeIterator.hasNext()) {
+//			MfreeNode node = nodeIterator.next();
+//			dn.add(node);
+//		}
+//		return dn;
+		return null;
+	}
+
+	/**
+	 * Finds a point's support domain given a set of mesh free nodes. 
+	 * @param x The Cartesian Coordinates of the point of interest, i.e., a degeneration.
+	 * @param cellSupportNodes The set of mesh free nodes comprising the support domain of a cell.
+	 * @return A set of mesh free nodes forming its support domain.
+	 */
+	public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
+		return null;
+	}		
+	
+	/**
+	 * Finds this cell's local number of equations.
+	 * @return This cell's local number of equations.
+	 */
+	public int[] getCellLocalEquationsNumber() {
+//		int [] localEquations = new int[csd.size()];
+//		int neq = 0;
+//		int j = 0;
+//		Iterator<MfreeNode> nodeIterator = csd.iterator(); 
+//		while (nodeIterator.hasNext()) {
+//			MfreeNode node = nodeIterator.next();
+//			int nDOF = node.getNumberOfDegreesOfFreedom();
+//			for (int i = 0; i < nDOF; i++) {
+//			  neq++;	
+//			  if (node.getNodeValues(MfreeNode.EQUATIONS).getIntPointValue(0) == 0) {
+//				  
+//			  }
+//			}
+//			localEquations[j] = neq;
+//			j++;
+//		}
+//		return localEquations;
+		return null;
+	}
+	
+	/**
+	 * Gets cell's support domain.
+	 * @return This cell's support domain.
+	 */
+	public ArrayList<MfreeNode> getSupportDomain() {
+//	public TreeSet<MfreeNode> getSupportDomain() {
+		return this.sd;
+	}
+
+	/**
+	 * Sets cell's support domain, which is comprised of all field nodes whose
+	 * influence domains touch the cell's interior or boundaries.
+	 * @param nodes The nodes.
+	 */
+//	public void setSupportDomain(TreeSet<MfreeNode> nodes) {
+    public void setSupportDomain(ArrayList<MfreeNode> nodes) {
+//		this.sd = this.findCellSupportDomain(nodes);
+		this.sd = (nodes);
+	}
+// TODO
+	
 	/** The label of this Element. */
 	private String label;
 
@@ -1111,7 +1270,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Method must be called after the method init() of the element.
 	 * 
 	 */
-	private void setElementGlobalIndexes() {
+	public void setElementGlobalIndexes() {
 
 		ElementNode node;
 		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();

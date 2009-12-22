@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.influenceDomain;
 
+import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
+
 /**
  * A class representing an Influence Domain's geometry.
  *
@@ -62,11 +64,11 @@ public abstract class Geometry {
 //	 */
 //	private MfreeNode center;
 //
-//	/**
-//	 * The weight function.
-//	 */	
-//	private WeightFunction wf;
-//
+	/**
+	 * The weight function.
+	 */	
+	private WeightFunction wf;
+
 //	/**
 //	 * Sets the influence domain's center.
 //	 * @param center the point to be set.
@@ -83,19 +85,16 @@ public abstract class Geometry {
 //		return this.center;
 //	}
 //
-//	/**
-//	 * @param weightFunction the weight function to set.
-//	 */
-//	public void setWeightFunction(WeightFunction weightFunction) {
-//		this.wf = weightFunction;
-//	}	
-//
-//	/**
-//	 * @return The weight function.
-//	 */
-//	public WeightFunction getWeightFunction() {
-//		return this.wf;
-//	}
+	/** {@inheritDoc} */
+	public void setWeightFunction(WeightFunction weightFunction) {
+		this.wf = weightFunction;
+	}	
+
+	/** {@inheritDoc} */
+	public WeightFunction getWeightFunction() {
+		return this.wf;
+	}
+	
 //	
 //	/**
 //	 * Asks whether point xq is inside the influence domain of

@@ -76,6 +76,7 @@ import br.ufmg.dees.insane.analysisModel.MZCPlaneShell;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PlaneStressMfree;
 import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
@@ -177,6 +178,7 @@ import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
@@ -198,6 +200,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLin
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.KirchhoffThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.MfreeParametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -231,6 +234,17 @@ import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.model.femModel.shape.T6;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.femModel.shape.Tetra4;
+import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Brick;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Circle;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Radial;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Rectangle;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Sphere;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Tensorial;
+import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
+import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
+import br.ufmg.dees.insane.model.mfreeModel.shape.MlsShape2D;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
@@ -275,6 +289,9 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
+import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
+import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
+import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and
@@ -382,6 +399,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 		fillProblemDriverFromFile(fileName);
 		fillGlobalAnalysisModelFromFile(fileName);
 		fillNodesListFromFile(fileName);
+		if (model instanceof MfreeModel) {
+			fillInfluenceDomainListFromFile(fileName);
+			fillMfreeNodesListFromFile(fileName);
+		}
 		fillMaterialsListFromFile(fileName);
 		fillCrossSetionsListFromFile(fileName);
 		fillElementsListFromFile(fileName);
@@ -767,7 +788,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
+	@SuppressWarnings("unchecked")
 	public void fillModelFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		MfreeShape mfs;
+		
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
@@ -781,19 +806,63 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
-
+			String text;
+			
 			// ***TAGS FOR MODEL DATA INPUT***
 
 			// Read "<Model ...>"
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			if (!(modelElement == null)) {
+				mfs = null;		
 				if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
 					model = new FemModel();
-				} else {
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel")) {
+					model = new MfreeModel();
+					// Read "<Meshless ...>"
+					OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "MeshFree"));
+					// Read all the Mesh Free children
+					Iterator meshFreeIter = modelElement.getChildElements();
+					while (meshFreeIter.hasNext()) {
+						OMElement meshFreeElement = (OMElement) meshFreeIter.next();
+						// read Method
+						xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "Method"));
+						// read Method EFG, RPIM, ...
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							if (text.equals("EFG")) {
+								int domain = 0;
+								int degree = 0;
+//								double alphaS = 0;
+								// Read Domain dimension
+								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "Domain"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									domain = Integer.parseInt(text);
+								}
+								// Read Polynomial Degree
+								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "Degree"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									degree = Integer.parseInt(text);
+								}
+								// Read Alpha_S
+//								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "AlphaS"));
+//								if (!(xmlElement == null)) {
+//									text = xmlElement.getText().trim();
+//									alphaS = Double.parseDouble(text);
+//								}
+								// Sets mesh free shape function
+								if (domain == 2) {
+								mfs = new MlsShape2D(degree);
+								}
+								((MfreeModel) model).setMfreeShape(mfs);
+							}
+						}
+					}
+				}  else {
 					throw new Exception("Invalid Model Class");
 				}
-			}
-
+			} 
 		} catch (Exception e) {
 			System.out.println("Error fill model");
 		}
@@ -863,6 +932,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 					probDriver = new FlatShell();
 					((FlatShell) probDriver).setBendingProblemDriver(new ReissnerMindlinThinPlate());
 					((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
+				} else if (text.equals("MfreeParametric")) {
+					probDriver = new MfreeParametric(); 
 				} else {
 					throw new Exception("Invalid ProblemDriver");
 				}
@@ -1027,6 +1098,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				} else if (text.equals("PlaneStressMicroplane")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PlaneStressMicroplane();
+						model.add(globAnl);
+					}
+				} else if (text.equals("PlaneStressMfree")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new PlaneStressMfree();
 						model.add(globAnl);
 					}
 				} else if (text.equals("PlaneTruss")) {
@@ -1294,6 +1370,168 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	}
 
+	/**
+	 * This method fill the nodes list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillMfreeNodesListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		MfreeNode mfnode;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+
+			// ***TAGS FOR NODES DATA INPUT***
+			// Read "<MfreeNodeList ...>"
+			OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "MfreeNodeList"));
+			if (!(nodeListElement == null)) {
+				Iterator nodeListIter = nodeListElement.getChildElements();
+				while (nodeListIter.hasNext()) {
+					OMElement isNode = (OMElement) nodeListIter.next();
+					// read each node
+					if (!(isNode == null) && (isNode.getLocalName().trim().equals("MfreeNode"))) {
+						mfnode = new MfreeNode(model.getNode((isNode.getAttributeValue(new QName(null, "label"))).trim()));
+						// Read all the Node children
+						Iterator nodeValuesIter = isNode.getChildElements();
+						while (nodeValuesIter.hasNext()) {
+							OMElement nodeValuesElement = (OMElement) nodeValuesIter.next();
+							// read each NodeValues
+							if (!(nodeValuesElement == null) && (nodeValuesElement.getLocalName().trim().equals("MfreeNodeValues"))) {
+								// read the nodevalues: 
+								// Read "<InfluenceDomain ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "InfluenceDomain"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									mfnode.setInfluenceDomain(((MfreeModel) model).getInfluenceDomain(text));
+									mfnode.setWeightFunction(((MfreeModel) model).getInfluenceDomain(text).getWeightFunction());
+								} // end of Read "<InfluenceDomain ...>"
+							} // end of Read "<NodeValues ...>
+						} // end of while (nodeValuesIter.hasNext())
+						((MfreeModel) model).add(mfnode);
+					} // end of each node
+				} // end of node list
+			}
+		} catch (Exception e) {
+
+			System.out.println("Error fill mesh free node list");
+
+		}
+
+	}
+
+	/**
+	 * This method fill the influence domain list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillInfluenceDomainListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		InfluenceDomain id;
+		WeightFunction wf;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+
+			// ***TAGS FOR NODES DATA INPUT***
+			// Read "<InfluenceDomainList ...>"
+			OMElement influenceDomainListElement = modelElement.getFirstChildWithName(new QName(ns, "InfluenceDomainList"));
+			if (!(influenceDomainListElement == null)) {
+//				id = null;
+//				wf = null;
+				Iterator influenceDomainListIter = influenceDomainListElement.getChildElements();
+				while (influenceDomainListIter.hasNext()) {
+					OMElement influenceDomainNode = (OMElement) influenceDomainListIter.next();
+					// read each Geometry
+					if (!(influenceDomainNode == null) && (influenceDomainNode.getLocalName().trim().equals("Geometry"))) {
+//						id = null;
+//						wf = null;
+						if (influenceDomainNode.getAttributeValue(new QName(null, "class")).trim().equals("Rectangle")) {
+							id = new Rectangle();
+						} else if (influenceDomainNode.getAttributeValue(new QName(null, "class")).trim().equals("Brick")) {
+							id = new Brick();
+						} else if (influenceDomainNode.getAttributeValue(new QName(null, "class")).trim().equals("Circle")) {
+							id = new Circle();
+						} else if (influenceDomainNode.getAttributeValue(new QName(null, "class")).trim().equals("Sphere")) {
+							id = new Sphere();	
+						} else {
+							throw new Exception("Invalid Influence Domain Geometry Class");
+						}
+						id.setLabel(influenceDomainNode.getAttributeValue(new QName(null, "label")).trim());
+						// Read InfluenceDomain elements
+						// Read "<Side ...>"
+						xmlElement = influenceDomainNode.getFirstChildWithName(new QName(ns, "Sides"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							StringTokenizer stk = new StringTokenizer(text, " ");
+							((Tensorial) id).setSideX(Double.parseDouble(stk.nextToken()));
+							((Tensorial) id).setSideY(Double.parseDouble(stk.nextToken()));
+							if (stk.hasMoreTokens()) {
+								((Tensorial) id).setSideZ(Double.parseDouble(stk.nextToken()));
+							}
+						}
+						// Read "<Radius ...>"
+						xmlElement = influenceDomainNode.getFirstChildWithName(new QName(ns, "Radius"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							StringTokenizer stk = new StringTokenizer(text, " ");
+							((Radial) id).setRadius(Double.parseDouble(stk.nextToken()));
+						}
+						// Read "<Weight Function ...>"
+//						if (!(influenceDomainNode == null) && (influenceDomainNode.getLocalName().trim().equals("WeightFunction"))) {
+						xmlElement = influenceDomainNode.getFirstChildWithName(new QName(ns, "WeightFunction"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							if (text.equalsIgnoreCase("CubicSpline")) {
+								wf = new CubicSpline();
+							} else if (text.equalsIgnoreCase("QuarticSpline")) {
+								wf = new QuarticSpline();
+							} else {
+								throw new Exception("Invalid Weight Function");
+							}
+							id.setWeightFunction(wf);
+						}
+						((MfreeModel) model).add(id);						
+					}
+				}
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill influence domain list");
+		}
+
+	}
 	/**
 	 * This method fill the material list.
 	 * @param fileName the with data.
@@ -2506,6 +2744,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("RMCIQ4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ4")) {
+							if (model.getShape("Q4") == null) {
+								shp = new Q4();
+								model.add(shp);
+							}
+							elm = new QuadrilateralCell();
+							elm.setShape(model.getShape("Q4"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
 							if (model.getShape("Q8") == null) {
 								shp = new Q8();
@@ -3047,6 +3294,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("PlaneStressMicroplane")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PlaneStressMicroplane();
+									model.add(anl);
+								}
+							} else if (text.equals("PlaneStressMfree")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new PlaneStressMfree();
 									model.add(anl);
 								}
 							} else if (text.equals("PlaneStrain")) {
