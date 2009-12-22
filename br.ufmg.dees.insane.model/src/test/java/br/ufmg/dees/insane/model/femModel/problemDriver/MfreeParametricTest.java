@@ -182,7 +182,7 @@ public class MfreeParametricTest extends TestCase {
         cell1.addDegeneration(dg);
         cell1.setProblemDriver(pd);
         cell1.setConstitutiveModel(cm);
-		cell1.setDOFLabels();
+//		cell1.setDOFLabels();
 		cell1.setGlobalAnalysisModel(am);
 		cell1.setLabel("c1");
 		cell1.setMyProblemDriver(pd);

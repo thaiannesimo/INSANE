@@ -139,6 +139,7 @@ public class MlsShape2DTest extends TestCase {
 
 				// set the this node's influence domain
 				id = new Rectangle(dx, dy);
+				id.setWeightFunction(wf);
 				node.setInfluenceDomain(id);
 				node.setWeightFunction(wf);
 				
@@ -172,6 +173,7 @@ public class MlsShape2DTest extends TestCase {
 		
 		// set the this node's influence domain
 		id = new Rectangle(dx, dy);
+		id.setWeightFunction(wf);
 		node.setInfluenceDomain(id);
 		node.setWeightFunction(wf);
 		
@@ -264,6 +266,7 @@ public class MlsShape2DTest extends TestCase {
 
 				// set the this node's influence domain
 				id = new Rectangle(dx, dy);
+				id.setWeightFunction(wf);
 				node.setInfluenceDomain(id);
 				node.setWeightFunction(wf);
 				
@@ -297,6 +300,7 @@ public class MlsShape2DTest extends TestCase {
 
 		// set the this node's influence domain
 		id = new Rectangle(dx, dy);
+		id.setWeightFunction(wf);
 		node.setInfluenceDomain(id);
 		node.setWeightFunction(wf);
 		
