@@ -178,7 +178,7 @@ public class MfreeParametricTest extends TestCase {
     	cell1.setIncidence(inc1);
         cell1.setAnalysisModel(am);
         cell1.setShape(shp);
-        cell1.setIntegrationOrder(new int[]{2, 2, 0});
+        cell1.setIntegrationOrder(new int[]{3, 3, 0});
         cell1.addDegeneration(dg);
         cell1.setProblemDriver(pd);
         cell1.setConstitutiveModel(cm);
