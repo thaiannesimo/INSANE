@@ -37,19 +37,27 @@ import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.FrameElement;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
 import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * A class to combine the numerical core classes resulting in a framed static
@@ -72,8 +80,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		super.setProblemDriver(new Frame());
 		super.setLoadings(new ArrayList<Loading>());
-		super.setLoadCombinations(new ArrayList<LoadCombination>());
-		super.setLoadCases(new ArrayList<LoadCase>());
+		super.setLoadCombinations(new ArrayList<LoadCombinationUtil>());
+		super.setLoadCases(new ArrayList<LoadCaseUtil>());
 		
 	}
 	
@@ -226,15 +234,15 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	 * @param key the material's name  
 	 * @return the map with the materials values
 	 */
-	public HashMap<String, Object> getDegenerationValues(String key) {
-		HashMap<String, Object> map = new HashMap<String, Object>();
-		
+	public HashMap<String, Double> getDegenerationValues(String key) {
+		HashMap<String, Double> map = new HashMap<String, Double>();
 		if (this.getDegenerationsMap().keySet().contains(key)) {
 			if (this.getDegenerationsMap().get(key) instanceof PrescribedDegeneration) {
-				map.putAll(this.getDegenerationsMap().get(key).getDegenerationValues());
-				map.put("MATERIAL", this.getMaterialKey(this.getDegenerationsMap().get(key).getMaterial()));
+				map = this.getDegenerationsMap().get(key).getDegenerationValues();
+				
 			} else {
-				map.put("# MATERIAL POINTS", this.getDegenerationsMap().get(key).getMaterialPoints().size());
+				map = new HashMap<String, Double>();
+				map.put("MATERIAL_POINTS", Double.parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
 			}
 		}
 		
@@ -253,6 +261,25 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		if (instance.equals("PrescribedDegeneration")) {
 			((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));		
 		}		
+	}
+	
+	/**
+	 * Gets the material of a prescribed degeneration. 
+	 */
+	@Override
+	public String getMaterialOfDegeneration(String deg) {
+		Degeneration degeneretion = this.getDegenerationsMap().get(deg);
+		String mat = "";
+		if (degeneretion instanceof CrossSection) {
+			
+				mat = this.getMaterialKey(degeneretion.getMaterialPoints().get(0).getMaterial());
+			
+		} else if (degeneretion instanceof PrescribedDegeneration) {
+			    
+				mat = this.getMaterialKey(degeneretion.getMaterial());
+			}
+		
+		return mat;
 	}
 
 	/** {@inheritDoc} */
@@ -274,11 +301,117 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		
 		return usedMat;
 	}
-	
-	
 
+	@Override
+	public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
+		String[] DOFLabels = super.getDualVariableLabels();
+		
+		FemModel model = new FemModel();
+		
+		// the FEM Model label
+		model.setLabel(dataStructure.getId());
+		
+		// creating the nodes
+		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+			Vertex vertex = dataStructure.getVerticesList().get(i);
+			Node node = new Node();
+			
+			node.setLabel(vertex.getId());
+			node.setPoint(vertex.getCoords());
+
+			BooleanPointValues restraints = new BooleanPointValues();
+			restraints.setPoint(vertex.getCoords());
+			
+			DoublePointValues preDisplacements = new DoublePointValues();
+			preDisplacements.setPoint(vertex.getCoords());
+			
+			ArrayList<Boolean> listR = new ArrayList<Boolean>();
+			ArrayList<Double> listP = new ArrayList<Double>();
+			
+			for (int j = 0; j < DOFLabels.length; j++) {
+				listR.add((Boolean) vertex.getValue("RESTRAINT-" + DOFLabels[j]));
+				listP.add((Double) vertex.getValue("PREDISPLACEMENT-" + DOFLabels[j]));
+			}
+			
+			restraints.setPointValueAsBoolean(listR);
+			node.setNodeValues(Node.RESTRAINTS, restraints);
+			
+			preDisplacements.setPointValueAsDouble(listP);
+			node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
+			
+			model.add(node);
+		}
+		
+		// creating the elements
+		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+			Edge edge = dataStructure.getEdgesList().get(i);
+			FrameElement element = new FrameElement();
+			
+			element.setLabel(edge.getId());
+			element.setAnalysisModel(super.getAnalysisModel());
+			element.setProblemDriver(super.getProblemDriver());
+			//element.setShape(new LinearCubic1DCart());
+			element.setConstitutiveModel(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
+			
+			ArrayList<ElementNode> list = new ArrayList<ElementNode>();
+			
+			// initial incidence node
+			ElementNode enStart = new ElementNode();
+			enStart.setNode(model.getNode(edge.getVStart().getId()));
+			
+			BooleanPointValues releasesI = new BooleanPointValues();
+			releasesI.setPoint(edge.getVStart().getCoords());
+			
+			ArrayList<Boolean> listRI = new ArrayList<Boolean>();
+			for (int j = 0; j < DOFLabels.length; j++) {
+				listRI.add((Boolean) edge.getValue("RELEASE-" + DOFLabels[j] + "-I"));
+			}
+			
+			releasesI.setPointValueAsBoolean(listRI);
+			enStart.setNodeValues(ElementNode.LIBERATIONS, releasesI);
+
+			// final incidence node
+			ElementNode enEnd = new ElementNode();
+			enEnd.setNode(model.getNode(edge.getVEnd().getId()));
+			
+			BooleanPointValues releasesF = new BooleanPointValues();
+			releasesF.setPoint(edge.getVEnd().getCoords());
+			
+			ArrayList<Boolean> listRF = new ArrayList<Boolean>();
+			for (int j = 0; j < DOFLabels.length; j++) {
+				listRF.add((Boolean) edge.getValue("RELEASE-" + DOFLabels[j] + "-F"));
+			}
+			
+			releasesF.setPointValueAsBoolean(listRF);
+			enStart.setNodeValues(ElementNode.LIBERATIONS, releasesF);
+			
+			element.setIncidence(list);
+			
+			model.add(element);
+		}
+		
+		// setting the LoadCombinations list
+		for (int i = 0; i < this.getLoadCombinations().size(); i++) {
+			//model.add(this.getLoadCombinations().get(i));
+		}
+		
+		return model;
+	}
+	
+	public boolean verifyDataConsistency(HalfEdgeDataStructure dataStructure){
+		boolean control = true;
+		
+		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+			Edge edge = dataStructure.getEdgesList().get(i);
+		
+			try {
+				((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0);
+			} catch (NullPointerException e) {
+				control = false;
+			}
+		}
+
+		return control;
+	}
 
 }
-
-	
-

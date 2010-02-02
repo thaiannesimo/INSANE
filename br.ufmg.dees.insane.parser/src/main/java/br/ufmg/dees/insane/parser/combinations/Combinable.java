@@ -31,13 +31,15 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -58,8 +60,8 @@ public abstract class Combinable implements Serializable {
 	private HashMap<String, Degeneration> degenerationsMap;
 	
 	private ArrayList<Loading> loadings; 
-	private ArrayList<LoadCase> loadCases;
-	private ArrayList<LoadCombination> loadCombinations;
+	private ArrayList<LoadCaseUtil> loadCases;
+	private ArrayList<LoadCombinationUtil> loadCombinations;
 	
 	/**
 	 * @return the analysis type list.
@@ -153,6 +155,9 @@ public abstract class Combinable implements Serializable {
 	 * @param mat the material to set
 	 */
 	public abstract void setMaterialAtDegeneration(String label, String instance, String mat);
+	
+	public abstract String getMaterialOfDegeneration(String deg);
+	
 	
 	/**
 	 * This method returns a hash map with the necessary values for a given instance.
@@ -358,7 +363,7 @@ public abstract class Combinable implements Serializable {
 	 * @param key the degeneration name  
 	 * @return the map with the degeneration values
 	 */
-	public abstract HashMap<String, Object> getDegenerationValues(String key);
+	public abstract HashMap<String, Double> getDegenerationValues(String key);
 	
 	public void addNodalLoad(String loadingID, String nodeID, DoublePointValues pointValues){
 		Loading loading = this.getLoading(loadingID);		
@@ -377,7 +382,7 @@ public abstract class Combinable implements Serializable {
 	
 	public void addLoadCombination(String combinationID, String[] loadCaseIds){
 		
-		LoadCombination loadCombination = new LoadCombination();
+		LoadCombinationUtil loadCombination = new LoadCombinationUtil();
 		loadCombination.setLabel(combinationID);
 		
 		for (int i = 0; i < loadCaseIds.length; i++) {
@@ -446,9 +451,9 @@ public abstract class Combinable implements Serializable {
 	 * @param id the id to search
 	 * @return the load case
 	 */
-	public LoadCase getLoadCase(String id) {
-		LoadCase lc;
-		ListIterator<LoadCase> lcs = loadCases.listIterator();
+	public LoadCaseUtil getLoadCase(String id) {
+		LoadCaseUtil lc;
+		ListIterator<LoadCaseUtil> lcs = loadCases.listIterator();
 		while (lcs.hasNext()) {
 			lc = lcs.next();
 			if (lc.getLabel().equals(id)) {
@@ -468,28 +473,28 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the loadCases
 	 */
-	public ArrayList<LoadCase> getLoadCases() {
+	public ArrayList<LoadCaseUtil> getLoadCases() {
 		return loadCases;
 	}
 
 	/**
 	 * @param loadCases the loadCases to set
 	 */
-	public void setLoadCases(ArrayList<LoadCase> loadCases) {
+	public void setLoadCases(ArrayList<LoadCaseUtil> loadCases) {
 		this.loadCases = loadCases;
 	}
 
 	/**
 	 * @return the loadCombinations
 	 */
-	public ArrayList<LoadCombination> getLoadCombinations() {
+	public ArrayList<LoadCombinationUtil> getLoadCombinations() {
 		return loadCombinations;
 	}
 
 	/**
 	 * @param loadCombinations the loadCombinations to set
 	 */
-	public void setLoadCombinations(ArrayList<LoadCombination> loadCombinations) {
+	public void setLoadCombinations(ArrayList<LoadCombinationUtil> loadCombinations) {
 		this.loadCombinations = loadCombinations;
 	}
 
@@ -500,5 +505,9 @@ public abstract class Combinable implements Serializable {
 	public double[] getRotationAngles(IMatrix cN){
 		return this.getAnalysisModel().getSpaceAngles(null, cN);
 	}	
+	
+	public abstract FemModel buildFemModel(HalfEdgeDataStructure dataStructure);
+	
+	public abstract boolean verifyDataConsistency(HalfEdgeDataStructure dataStructure);
 	
 }
