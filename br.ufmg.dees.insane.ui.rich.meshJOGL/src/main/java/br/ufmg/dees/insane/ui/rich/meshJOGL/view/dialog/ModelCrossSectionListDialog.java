@@ -54,16 +54,13 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-import javax.swing.table.AbstractTableModel;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
@@ -87,7 +84,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	private JPanel propertiesPanel, panel1;
 
 	private JList listPanel;
-	private JTable tableMat;
+	private TwoPanelsTable table;
 	
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
@@ -100,8 +97,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	private ResourceBundle bundle2;
 	private ArrayList<String> degenerationsList;
 	private int matIndex;
-	private String[] columnName;
-	private Object[][] tabLines;
 	private String[] degenerationNames;
 	private JComboBox cmbMatMedia, cmbDegMedia;
 	
@@ -117,9 +112,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.w = 500;
-		columnName = new String[2];
-		columnName[0] = bundle.getString("dlgMaterial_msg5");
-		columnName[1] = bundle.getString("dlgMaterial_msg6");
 		init();
 		this.setTitle(bundle2.getString("dlgMCSLTitle"));
 		this.setDimensionComponent(this, new Dimension(w, 405));
@@ -251,40 +243,30 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 270);
-		Dimension dimScrollPanel = new Dimension(270, 180);
-		Dimension dimTable = new Dimension(260, 300);
-
+		Dimension dimPanelC2 = new Dimension(290, 290);
+	
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
 		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(propertiesPanel, dimPanelC2);
-	
-		tabLines = new Object[11][2];
-
-		TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-
-		tableMat = new JTable(tblModel);
-		tableMat.setVisible(true);
-		tableMat.setRowHeight(20);
-		tableMat.setAutoCreateColumnsFromModel(true);
-		tableMat.setShowGrid(true);
-		tableMat.setColumnSelectionAllowed(true);
-		tableMat.setRowSelectionAllowed(true);
-		tableMat.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
-
-		this.setDimensionComponent(tableMat, dimTable);
-
-		JScrollPane scrollPanel = new JScrollPane(tableMat);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-		propertiesPanel.add(scrollPanel);
-
-		ArrayList<String> cssList = degenerationsList;
-		if (!cssList.isEmpty()) {
-			String mat = cssList.get(0);
-			this.updateCSSPropertiesPanel(mat);
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		HashMap<String, Double> matValues = combinable.getDegenerationValues(combinable.getDegenerationsKeys().get(0));
+		Iterator<String> itr = matValues.keySet().iterator();
+		
+		while (itr.hasNext()) {
+			String st = itr.next();
+			keys.add(st);
+		}
+		Collections.sort(keys);
+		
+		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 240);
+		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+		table.setColors(Color.BLACK, Color.GREEN);
+		table.enable();
+		
+		for (int i = 0; i < keys.size(); i++) {
+			table.setComponentValue(i, matValues.get(keys.get(i)));
 		}
 		
 		Dimension dimPanelCombo = new Dimension(270, 60);
@@ -404,9 +386,9 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * @param css the degeneration name
 	 */
 	private void updateCSSPropertiesPanel(String css) {
-		HashMap<String, Object> matValues = combinable.getDegenerationValues(css);
+		HashMap<String, Double> matValues = combinable.getDegenerationValues(css);
 			
-		if (matValues != null) {
+	//	if (!matValues.containsKey("MATERIAL_POINTS")) {
 			ArrayList<String> keys = new ArrayList<String>();
 
 			Iterator<String> itr = matValues.keySet().iterator();
@@ -417,33 +399,41 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			
 			Collections.sort(keys);
 
-			tabLines = new Object[keys.size()][2];
-
-			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-			tableMat.setModel(tblModel);
-
 			for (int i = 0; i < keys.size(); i++) {
-				tableMat.setValueAt(keys.get(i), i, 0);
-				tableMat.setValueAt(matValues.get(keys.get(i)), i, 1);
+				table.setComponentValue(i, matValues.get(keys.get(i)));
 			}
-
-			tableMat.setEnabled(false);
-			tableMat.setForeground(new Color(0, 255, 0));
-			tableMat.setBackground(new Color(0, 0, 0));
-			TableColumn column0 = tableMat.getColumnModel().getColumn(0);
-			TableColumn column1 = tableMat.getColumnModel().getColumn(1);
-
-			column0.setPreferredWidth(85);
-			column1.setPreferredWidth(85);
 			
-			tableMat.repaint();
-		} 
+			table.setEnabled(false);
+			table.setColors(Color.BLACK, Color.GREEN);
+		
+			table.repaint();
+			
+			cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String)listPanel.getSelectedValue()));
+			
+//		} else {
+//			ArrayList<String> keys = new ArrayList<String>();
+//
+//			Iterator<String> itr = matValues.keySet().iterator();
+//			while (itr.hasNext()) {
+//				String st = itr.next();
+//				keys.add(st);
+//			}
+//			
+//			Collections.sort(keys);
+//		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 240);
+//		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+//		table.setColors(Color.BLACK, Color.GREEN);
+//		table.enable();
+//		
+//		for (int i = 0; i < keys.size(); i++) {
+//			table.setComponentValue(i, matValues.get(keys.get(i)));
+//		}
+//	}
 	}
 	
 	/**
 	 * Adds a new material.
 	 */
-	@SuppressWarnings("unchecked")
 	private void addDegeneration() {
 		String currentCSSMedia = (String) (cmbDegMedia.getSelectedItem());
 		CrossSectionNameDialog dlg = new CrossSectionNameDialog(frame, this, degenerationsList);
@@ -468,14 +458,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			listPanel.setSelectedValue(newName, true);
 			matIndex = listPanel.getSelectedIndex();
 
-			tableMat.setEnabled(true);
-			tableMat.setForeground(new Color(0, 0, 0));
-			tableMat.setBackground(Color.WHITE);
-			
-//			for (int i = 0; i < ((HashMap<String, Double>) combinable.getValidDegenerationMap(currentCSSMedia)).size(); i++) {
-//				tableMat.setValueAt("1.0", i, 1);
-//			}
-
+			table.setEnabled(true);
+					
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
@@ -510,10 +494,11 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 									total++;
 									j = edgesList.size();
 								}
-							}
+							}								
 						}
 					
-					if (total != 0) {
+					
+					if ((total != 0) || (degenerationsList.size() == 1.0)) {
 						String msg = bundle.getString("dlgMaterial_msg14");
 						frame.getStatusBar().addText(msg);
 						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
@@ -532,12 +517,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			
 			}
 		}
-		if (listPanel.getSelectedValues().length == 0) {
-			tabLines = new Object[11][2];
-			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-			tableMat.setModel(tblModel);
-			tableMat.repaint();
-		}
+	
 	}	
 
 	/** 
@@ -547,9 +527,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		if (listPanel.getSelectedValues().length != 0) {
 			matIndex = listPanel.getSelectedIndex();
 
-			tableMat.setEnabled(true);
-			tableMat.setForeground(new Color(0, 0, 0));
-			tableMat.setBackground(Color.WHITE);
+			table.setEnabled(true);
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
@@ -588,20 +566,14 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			int cont = combinable.getDegenerationValues(mat).keySet().size();
 					
 			for (int i = 0; i < cont; i++) {
-				Object value = ((Object) tableMat.getModel().getValueAt(i, 1));
+				Double value = ((Double) table.getComponentValue(i));
 				combinable.getDegenerationValues(mat).put(keys.get(i), value);
 			}
-			
-			String matLabel = (String) (cmbMatMedia.getSelectedItem());
-			combinable.getDegenerationValues(mat).put("MATERIAL", matLabel);
+		
 			combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", (String) (cmbMatMedia.getSelectedItem()));
 			
-			this.updateCSSPropertiesPanel(mat);
-		
-			tableMat.setEnabled(false);
-			tableMat.setForeground(new Color(0, 255, 0));
-			tableMat.setBackground(new Color(0, 0, 0));
-
+			table.setEnabled(false);
+	
 			btnApply.setEnabled(false);
 			btnAdd.setEnabled(true);
 			btnRemove.setEnabled(true);
@@ -635,90 +607,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			this.setVisible(false);
 			this.dispose();
 		}
-	}
-		
-	
-
-			
-	/**
-	 * @author Reginaldo
-	 *
-	 */
-	private class MaterialTableModel extends AbstractTableModel {
-
-		private static final long	serialVersionUID	= 1L;
-		private String[]			columnNames;
-		private Object[][]			cell;
-
-		/**
-		 * 
-		 * Default constructor.
-		 * @param cell The Object[][]
-		 * @param columnNames The String[]
-		 */
-		public MaterialTableModel(Object[][] cell, String[] columnNames) {
-			this.cell = cell;
-			this.columnNames = columnNames;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public int getColumnCount() {
-			return columnNames.length;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public int getRowCount() {
-			return cell.length;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public Object getValueAt(int row, int col) {
-			return cell[row][col];
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public String getColumnName(int col) {
-			return columnNames[col];
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public boolean isCellEditable(int row, int col) {
-			if (col > 0) {
-				return true;
-			} else {
-				return false;
-			}
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public void setValueAt(Object value, int row, int col) {
-			if ((col == 1) && (value instanceof String)) {
-				try {
-					//cell[row][col] = (Double.parseDouble((String) value));
-					cell[row][col] = value;
-				} catch (Exception ex) {
-					Toolkit.getDefaultToolkit().beep();
-					String msg = bundle.getString("dlgMaterial_msg11");
-					JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-				}
-			} else {
-				cell[row][col] = value;
-			}
-			fireTableCellUpdated(row, col);
-		}
-
 	}
 
 }
