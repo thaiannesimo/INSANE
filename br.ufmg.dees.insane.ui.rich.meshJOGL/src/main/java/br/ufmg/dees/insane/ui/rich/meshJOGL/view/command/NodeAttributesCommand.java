@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodeAttributesDialog;
 public class NodeAttributesCommand implements Command, Cloneable {
 
 	private InternalInterfaceAttributes	intFrame;
+	private ResourceBundle				bundle;
 
 	/**
 	 * Default constructor.
@@ -52,6 +54,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 	 */
 	public NodeAttributesCommand(InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
 	}
 
 	/** Execute method. */
@@ -73,7 +76,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 		if (!selected.isEmpty()) {
 			new NodeAttributesDialog(intFrame, selected);
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "There are no vertices to select!", "Warning", JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdNodeAtt"), bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
 		}
 		
 	}

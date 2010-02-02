@@ -130,6 +130,16 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgCEFacesSelectable", "Selecion\u00e1vel"},
 		{"dlgCEFacesFontSize", "Tam. da fonte"},
 		{"dlgCEFacesFilling", "Preenchimento"},
+		{"dlgCEPanelAttributes", "Atributos"},
+		{"dlgCEPanelNode", "N\ufffd"},
+		{"dlgCEShowRestraints", "Mostrar restri\ufffd\ufffdes"},
+		{"dlgCEShowSprings", "Mostrar molas"},
+		{"dlgCEShowPreDisp", "Mostrar pr\ufffd-deslocamentos"},
+		{"dlgCEShowNodalLoads", "Mostrar carregamento nodal"},
+		{"dlgCEPanelElement", "Elemento"},
+		{"dlgCEShowReleases", "Mostrar libera\ufffd\ufffdes"},
+		{"dlgCEShowTemperature", "Mostrar varia\ufffd\ufffdes de temp."},
+		{"dlgCEShowElementLoads", "Mostrar carregamento no elemento"},
 
 		// Copy Object Dialog
 		{"dlgCOTitle", "Copiar Objetos"},

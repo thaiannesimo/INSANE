@@ -47,8 +47,8 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadingUtil;
 
 /**
  * A dialog to create a new loading. <br>
@@ -63,6 +63,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
+	private ResourceBundle		bundle2;
 	private ArrayList<String>	loadingNames;
 	private Combinable          combinable;
 	private JComboBox[]           loadings;
@@ -78,8 +79,9 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
 		this.loadings = loadings;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.setTitle("Loading");
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.setTitle(bundle2.getString("loading"));
 		initialize();
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
@@ -107,7 +109,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadingNames.size() + 1);
-		txtfName = new JTextField("Loading " + next);
+		txtfName = new JTextField(bundle2.getString("loading") + " " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------
@@ -118,9 +120,14 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
-					combinable.getLoadings().add(new Loading(txtfName.getText()));
+					LoadingUtil loading = new LoadingUtil(txtfName.getText());
+					combinable.getLoadings().add(loading);
 					int x = loadingNames.size() + 1;
-					combinable.getLoadCases().add(new LoadCase("Load Case " + x));
+					
+					LoadCaseUtil loadCase = new LoadCaseUtil(bundle2.getString("loadCase") + " " + x);
+					loadCase.setLoading(loading);
+					
+					combinable.getLoadCases().add(loadCase);
 					
 					for (int i = 0; i < loadings.length; i++) {
 					
@@ -195,7 +202,6 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-
 	/** 
 	 * Verify if the name of the model already exist.
 	 * @return existName
@@ -209,8 +215,8 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
 				if (name.equalsIgnoreCase(txtfName.getText())) {
 
-					String message = "There is already another loading with this name.";
-					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle2.getString("dlgCNLWarning");
+					JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
 			} // end for

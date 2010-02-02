@@ -197,11 +197,8 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
 
 	private Command				cmdListElements			= new ListElementsCommand(this);
-	
-//	private Command				cmdCheckData;			//= new CheckDataCommand(this);
-//	private Command				cmdBuildFemModel;		//= new MakeFemModelCommand(this);
-//	private Command             cmdExportFemModel;      //= new ExportXMLCommand(this);
-	
+
+
 	private Command 			cmdShowNodesLabels 		= new ShowVerticesLabelCommand(this);
 	private Command 			cmdShowNodesCoords 		= new ShowVerticesCoordsCommand(this);
 	private Command 			cmdShowElementsLabels 	= new ShowEdgesLabelCommand(this);

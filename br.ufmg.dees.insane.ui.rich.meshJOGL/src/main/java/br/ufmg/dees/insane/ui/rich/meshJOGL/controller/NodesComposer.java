@@ -132,7 +132,9 @@ public class NodesComposer implements Composable {
 			PointDraw draw = pointsDrawList.get(i);
 				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-				} // end of "if"
+				}  else if (draw.contains(p) & controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+					controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
+				}
 			} // end of "for"
 		da.recompose();
 		} //end of "if"

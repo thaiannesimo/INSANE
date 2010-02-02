@@ -52,8 +52,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadCombinationCommand;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
@@ -66,17 +66,19 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 	public static final int				OK_OPTION = 0;
     public static final int 			CANCEL_OPTION = 1;
     private JButton 					btnOk, btnCancel;
+    private JButton 					buttonToRight, buttonToLeft, buttonSelect;
     private Container 					container;
 	private InternalInterfaceAttributes	intFrame;
 	private InsaneInterface				frame;
 	private String						gAnModelChoosed;
 	private ResourceBundle				bundle;
+	private ResourceBundle				bundle2;
 	private final int 					w;
 	private JList 						combinationsList;
 	private JList 						usedLoadCasesList;
 	private JList 						notUsedLoadCasesList;
 	private Combinable					combinable;
-	private LoadCombination				loadCombination;
+	private LoadCombinationUtil			loadCombination;
 	private int							aux;
 
 	/**
@@ -88,6 +90,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
     	this.w = 540;
     	this.init();
     	this.setDimensionComponent(this, new Dimension(w, 300));
@@ -99,7 +102,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 	
     /** Initializes the components of the dialog. */
     public void init() {    	
-    	this.setTitle("Load Combinations");
+    	this.setTitle(bundle2.getString("dlgLCombLoadCombination"));
     	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);		
     	container = getContentPane();
@@ -123,19 +126,19 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		
   		JPanel smallPanel1 = new JPanel();
   		smallPanel1.setLayout(null);
-  		smallPanel1.setBorder(BorderFactory.createTitledBorder("Combinations"));
+  		smallPanel1.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLCombCombinations")));
   		this.setDimensionComponent(smallPanel1, dimSmallPanel);
   		smallPanel1.setLocation(5, 0);
   		
   		JPanel smallPanel2 = new JPanel();
   		smallPanel2.setLayout(null);
-  		smallPanel2.setBorder(BorderFactory.createTitledBorder("Load Cases in use"));
+  		smallPanel2.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLCombLoadCasesInUse")));
   		this.setDimensionComponent(smallPanel2, dimSmallPanel);
   		smallPanel2.setLocation(180, 0);
   		
   		JPanel smallPanel3 = new JPanel();
   		smallPanel3.setLayout(null);
-  		smallPanel3.setBorder(BorderFactory.createTitledBorder("Load Cases not in use"));
+  		smallPanel3.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLCombLoadCasesNotInUse")));
   		this.setDimensionComponent(smallPanel3, dimSmallPanel);
   		smallPanel3.setLocation(355, 0);
   		
@@ -146,10 +149,10 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   			for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
   				combinationLabels[i] = combinable.getLoadCombinations().get(i).getLabel();
   			}
-  			combinationLabels[combinable.getLoadCombinations().size()] = "< New Combination >";
+  			combinationLabels[combinable.getLoadCombinations().size()] = bundle2.getString("dlgLCombNewCombination");
   		} catch (NullPointerException e) {
   			combinationLabels = new String[1];
-  			combinationLabels[0] = "< New Combination >";
+  			combinationLabels[0] = bundle2.getString("dlgLCombNewCombination");
   		}
   		combinationsList.setListData(combinationLabels);
   		combinationsList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -163,12 +166,12 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		try {
   			size = combinable.getLoadCombinations().size();
   		} catch (NullPointerException e) {
-  			loadCombination = new LoadCombination();
+  			loadCombination = new LoadCombinationUtil();
   		}
   		
   		for (int i = 0; i < size; i++) {
-			if (combinationsList.getSelectedValue().equals("< New Combination >")) {
-				loadCombination = new LoadCombination();
+			if (combinationsList.getSelectedValue().equals(bundle2.getString("dlgLCombNewCombination"))) {
+				loadCombination = new LoadCombinationUtil();
 			} else if (combinable.getLoadCombinations().get(i).getLabel().equals((String) combinationsList.getSelectedValue())) {
 				loadCombination = combinable.getLoadCombinations().get(i);
 				aux = i;
@@ -187,7 +190,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 
   		String[] usedLoadCasesLabels = new String[0];
 
- 		if (combinable.getLoadCases() != null) {
+  		try {
  			try {
  				usedLoadCasesLabels = new String[combinable.getLoadCombinations().get(aux).getLoadCasesList().size()];
   		 		for (int i = 0; i < combinable.getLoadCombinations().get(aux).getLoadCasesList().size(); i++) {
@@ -199,9 +202,9 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		 			usedLoadCasesLabels[i] = loadCombination.getLoadCasesList().get(i).getLabel();
   		 		}
  			}
-  		} else {
+  		} catch (Exception ee) {
   			usedLoadCasesLabels = new String[1];
-  			usedLoadCasesLabels[0] = "No load cases to show!";
+  			usedLoadCasesLabels[0] = bundle2.getString("dlgLCombNoLoadCasesToShow");
   		}
   		
   		usedLoadCasesList.setListData(usedLoadCasesLabels);
@@ -221,10 +224,10 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		
   		notUsedLoadCasesList = new JList();
   		
-  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
   		String[] notUsedLoadCasesLabels = new String[0];
   		
-  		if (combinable.getLoadCases() != null) {
+  		try {
   			try {
   				for (int i = 0; i < combinable.getLoadCases().size(); i++) {
   		  			if (combinable.getLoadCombinations().get(aux).getLoadCase(combinable.getLoadCases().get(i).getLabel()) == null) {
@@ -243,9 +246,9 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   	  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
   	  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
   			}
-  		} else {
+  		} catch (Exception ee) {
   			notUsedLoadCasesLabels = new String[1];
-	  		notUsedLoadCasesLabels[0] = "No load cases to show!";
+	  		notUsedLoadCasesLabels[0] = bundle2.getString("dlgLCombNoLoadCasesToShow");
   		}
 
   		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
@@ -263,8 +266,8 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		
   		smallPanel3.add(scrollPane3);
   		
-  		final JButton buttonSelect = new JButton();
-  		buttonSelect.setText("Select");
+  		buttonSelect = new JButton();
+  		buttonSelect.setText(bundle2.getString("select"));
   		buttonSelect.setFont(new Font("Arial", Font.PLAIN, 11));
   		buttonSelect.setBounds(35, 195, 100, 25);
   		buttonSelect.addActionListener(new ActionListener() {
@@ -272,19 +275,22 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 				if (buttonSelect.getText().equals("Select")) {
 					btnOk.setEnabled(false);
 					
-					buttonSelect.setText("Update");
+					buttonSelect.setText(bundle2.getString("update"));
 					combinationsList.setEnabled(false);
 					
 					usedLoadCasesList.setEnabled(true);
 					notUsedLoadCasesList.setEnabled(true);
 					
-					if (combinationsList.getSelectedValue().equals("< New Combination >")) {
+					buttonToRight.setEnabled(true);
+					buttonToLeft.setEnabled(true);
+					
+					if (combinationsList.getSelectedValue().equals(bundle2.getString("dlgLCombNewCombination"))) {
 						Command cmd = new CreateNewLoadCombinationCommand(intFrame, combinationsList, usedLoadCasesList, notUsedLoadCasesList);
 						cmd.execute();
 						
 						btnOk.setEnabled(true);
 						
-						buttonSelect.setText("Select");
+						buttonSelect.setText(bundle2.getString("select"));
 						combinationsList.setEnabled(true);
 						
 						usedLoadCasesList.setEnabled(false);
@@ -308,12 +314,12 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 							}
 						} else {
 							usedLoadCasesLabels = new String[1];
-							usedLoadCasesLabels[0] = "No load cases to show!";
+							usedLoadCasesLabels[0] = bundle2.getString("dlgLCombNoLoadCasesToShow");
 						}
 						
 				  		usedLoadCasesList.setListData(usedLoadCasesLabels);
 				  		
-				  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+				  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
 				  		String[] notUsedLoadCasesLabels = new String[0];
 				  		if (combinable.getLoadCases() != null) {
 				  			for (int i = 0; i < combinable.getLoadCases().size(); i++) {
@@ -328,7 +334,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 							}
 				  		} else {
 				  			notUsedLoadCasesLabels = new String[1];
-				  			notUsedLoadCasesLabels[0] = "No load cases to show!";
+				  			notUsedLoadCasesLabels[0] = bundle2.getString("dlgLCombNoLoadCasesToShow");
 				  		}
 				  		
 				  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
@@ -341,15 +347,19 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 					
 					btnOk.setEnabled(true);
 					
-					buttonSelect.setText("Select");
+					buttonSelect.setText(bundle2.getString("select"));
 					combinationsList.setEnabled(true);
 					
 					usedLoadCasesList.setEnabled(false);
 					notUsedLoadCasesList.setEnabled(false);
 					
+					buttonToRight.setEnabled(false);
+					buttonToLeft.setEnabled(false);
+					
 					scrollPane1.repaint();
 					scrollPane2.repaint();
 			  		scrollPane3.repaint();
+			  		
 				}
 				
 			}
@@ -357,13 +367,13 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
   		
   		smallPanel1.add(buttonSelect);
   		
-  		JButton buttonToRight = new JButton();
-  		buttonToRight.setText("Remove");
+  		buttonToRight = new JButton();
+  		buttonToRight.setText(bundle2.getString("remove"));
   		buttonToRight.setFont(new Font("Arial", Font.PLAIN, 11));
   		buttonToRight.setBounds(35, 195, 100, 25);
   		buttonToRight.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				if (!combinationsList.getSelectedValue().equals("< New Combination >")) {
+				if (!combinationsList.getSelectedValue().equals(bundle2.getString("dlgLCombNewCombination"))) {
 
 					for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
 						if (combinable.getLoadCombinations().get(i).getLabel().equals(combinationsList.getSelectedValue() + "")) {
@@ -371,7 +381,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 						}
 					}
 
-					ArrayList<LoadCase> lc = new ArrayList<LoadCase>();
+					ArrayList<LoadCaseUtil> lc = new ArrayList<LoadCaseUtil>();
 					for (int i = 0; i < combinable.getLoadCombinations().get(aux).getLoadCasesList().size(); i++) {
 						lc.add(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i));
 					}
@@ -394,7 +404,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 					}
 			  		usedLoadCasesList.setListData(usedLoadCasesLabels);
 			  		
-			  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+			  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
 			  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
 			  			if (combinable.getLoadCombinations().get(aux).getLoadCase(combinable.getLoadCases().get(i).getLabel()) == null) {
 		  					notUsedLoadCases.add(combinable.getLoadCases().get(i));
@@ -412,16 +422,17 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
+  		buttonToRight.setEnabled(false);
   		
   		smallPanel2.add(buttonToRight);
   		
-  		JButton buttonToLeft = new JButton();
-  		buttonToLeft.setText("Add");
+  		buttonToLeft = new JButton();
+  		buttonToLeft.setText(bundle2.getString("add"));
   		buttonToLeft.setFont(new Font("Arial", Font.PLAIN, 11));
   		buttonToLeft.setBounds(35, 195, 100, 25);
   		buttonToLeft.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				if (!combinationsList.getSelectedValue().equals("< New Combination >")) {
+				if (!combinationsList.getSelectedValue().equals(bundle2.getString("dlgLCombNewCombination"))) {
 					
 					for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
 						if (combinable.getLoadCombinations().get(i).getLabel().equals(combinationsList.getSelectedValue() + "")) {
@@ -441,7 +452,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 					}
 			  		usedLoadCasesList.setListData(usedLoadCasesLabels);
 			  		
-			  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+			  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
 			  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
 			  			if (combinable.getLoadCombinations().get(aux).getLoadCase(combinable.getLoadCases().get(i).getLabel()) == null) {
 		  					notUsedLoadCases.add(combinable.getLoadCases().get(i));
@@ -459,6 +470,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
+  		buttonToLeft.setEnabled(false);
   		
   		smallPanel3.add(buttonToLeft);
   		

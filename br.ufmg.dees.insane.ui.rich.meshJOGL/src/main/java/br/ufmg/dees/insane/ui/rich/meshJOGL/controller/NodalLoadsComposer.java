@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.LoadingUtil;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -114,7 +114,7 @@ public class NodalLoadsComposer implements Composable {
 	 */
 	private void nodalLoadsCompose() {
 		try {
-			Loading loading = null;
+			LoadingUtil loading = null;
 			if (combinable.getLoadings().size() > 0) {
 				loading = combinable.getLoadings().get(0);
 			}

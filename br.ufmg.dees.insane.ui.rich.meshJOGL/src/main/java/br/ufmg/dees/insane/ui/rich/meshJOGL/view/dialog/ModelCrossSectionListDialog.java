@@ -72,7 +72,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
 
 /**
  * This class allows the user to create new materials.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora
+ * @author Pitangueira, Roque & Cordeiro, Debora
  * @since 01/10/2007
  * @version 08/07/2009
  */
@@ -97,6 +97,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	private Container container;
 	private NumberFormat nf;
 	private ResourceBundle bundle;
+	private ResourceBundle bundle2;
 	private ArrayList<String> degenerationsList;
 	private int matIndex;
 	private String[] columnName;
@@ -114,12 +115,13 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.combinable = intFrame.getCombinable();
 		this.degenerationsList = combinable.getDegenerationsKeys();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.w = 500;
 		columnName = new String[2];
 		columnName[0] = bundle.getString("dlgMaterial_msg5");
 		columnName[1] = bundle.getString("dlgMaterial_msg6");
 		init();
-		this.setTitle("Degeneration");
+		this.setTitle(bundle2.getString("dlgMCSLTitle"));
 		this.setDimensionComponent(this, new Dimension(w, 405));
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
@@ -441,6 +443,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	/**
 	 * Adds a new material.
 	 */
+	@SuppressWarnings("unchecked")
 	private void addDegeneration() {
 		String currentCSSMedia = (String) (cmbDegMedia.getSelectedItem());
 		CrossSectionNameDialog dlg = new CrossSectionNameDialog(frame, this, degenerationsList);
@@ -468,6 +471,10 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			tableMat.setEnabled(true);
 			tableMat.setForeground(new Color(0, 0, 0));
 			tableMat.setBackground(Color.WHITE);
+			
+//			for (int i = 0; i < ((HashMap<String, Double>) combinable.getValidDegenerationMap(currentCSSMedia)).size(); i++) {
+//				tableMat.setValueAt("1.0", i, 1);
+//			}
 
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
@@ -503,9 +510,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 									total++;
 									j = edgesList.size();
 								}
-							}								
+							}
 						}
-					
 					
 					if (total != 0) {
 						String msg = bundle.getString("dlgMaterial_msg14");
@@ -589,7 +595,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			String matLabel = (String) (cmbMatMedia.getSelectedItem());
 			combinable.getDegenerationValues(mat).put("MATERIAL", matLabel);
 			combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", (String) (cmbMatMedia.getSelectedItem()));
-			
 			
 			this.updateCSSPropertiesPanel(mat);
 		

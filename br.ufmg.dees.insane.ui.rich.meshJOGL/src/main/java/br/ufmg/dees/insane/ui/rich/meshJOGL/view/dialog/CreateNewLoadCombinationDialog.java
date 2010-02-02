@@ -47,8 +47,8 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
 
 /**
  * A dialog to create a new loading. <br>
@@ -65,6 +65,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
+	private ResourceBundle		bundle2;
 	private ArrayList<String>	combinationsNames;
 	private Combinable          combinable;
 	private JList				combinationsList;
@@ -91,8 +92,9 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 			this.combinationsNames = new ArrayList<String>();
 		}
 		
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.setTitle("New Load Combination");
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.setTitle(bundle2.getString("dlgCNLCTitle"));
 		initialize();
 		
 		this.setLocationRelativeTo(intFrame);
@@ -120,7 +122,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (combinationsNames.size() + 1);
-		txtfName = new JTextField("Load Combination " + next);
+		txtfName = new JTextField(bundle2.getString("dlgCNLCTitle") + " " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------
@@ -132,10 +134,10 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
 					try {
-						combinable.getLoadCombinations().add(new LoadCombination(txtfName.getText()));
+						combinable.getLoadCombinations().add(new LoadCombinationUtil(txtfName.getText()));
 					} catch (NullPointerException e) {
-						combinable.setLoadCombinations(new ArrayList<LoadCombination>());
-						combinable.getLoadCombinations().add(new LoadCombination(txtfName.getText()));
+						combinable.setLoadCombinations(new ArrayList<LoadCombinationUtil>());
+						combinable.getLoadCombinations().add(new LoadCombinationUtil(txtfName.getText()));
 					}
 
 					String[] combinationLabels = null;
@@ -143,7 +145,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 		  			for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
 		  				combinationLabels[i] = combinable.getLoadCombinations().get(i).getLabel();
 		  			}
-		  			combinationLabels[combinable.getLoadCombinations().size()] = "< New Combination >";
+		  			combinationLabels[combinable.getLoadCombinations().size()] = bundle2.getString("dlgCNLCNewCombination");
 
 		  			combinationsList.setListData(combinationLabels);
 					combinationsList.setSelectedValue((String) combinable.getLoadCombinations().get(combinable.getLoadCombinations().size() - 1).getLabel(), true);
@@ -156,12 +158,12 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 						}
 					} else {
 						usedLoadCasesLabels = new String[1];
-						usedLoadCasesLabels[0] = "No load cases to show!";
+						usedLoadCasesLabels[0] = bundle2.getString("dlgCNLCNoLoadCasesToShow");
 					}
 					
 			  		usedLoadCasesList.setListData(usedLoadCasesLabels);
 			  		
-			  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
+			  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
 			  		String[] notUsedLoadCasesLabels = new String[0];
 			  		
 			  		if (combinable.getLoadCases() != null) {
@@ -177,7 +179,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 						}
 			  		} else {
 			  			notUsedLoadCasesLabels = new String[1];
-				  		notUsedLoadCasesLabels[0] = "No load cases to show!";
+				  		notUsedLoadCasesLabels[0] = bundle2.getString("dlgCNLCNoLoadCasesToShow");
 			  		}
 			  		
 			  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
@@ -264,8 +266,8 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 				String name = combinationsNames.get(i);
 				
 				if (name.equalsIgnoreCase(txtfName.getText())) {
-					String message = "There is already another combination with this name.";
-					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle2.getString("dlgCNLCWarning");
+					JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
 				

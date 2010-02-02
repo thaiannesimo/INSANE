@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import java.util.LinkedList;
+import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
@@ -45,6 +46,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
 
 	private InternalInterfaceAttributes	intFrame;
 	private int							pane;
+	private ResourceBundle				bundle;
 
 	/**
 	 * Default constructor.
@@ -54,6 +56,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
 	public ElementAttributesCommand(InternalInterfaceAttributes parent, int pane) {
 		this.intFrame = parent;
 		this.pane = pane;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
 	}
 
 	/** Execute method. */
@@ -77,7 +80,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
 			dlg.getTabbedPane().setSelectedIndex(pane);
 			dlg.setVisible(true);
 		} else {
-			JOptionPane.showMessageDialog(intFrame, "There are no edges to select!", "Warning", JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"), bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
 		}
 		
 	}

@@ -34,7 +34,7 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
-import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.ReleaseDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
@@ -62,7 +62,7 @@ public class ReleasesComposer implements Composable {
 	private LinkedList<Edge> edges;
 	private AttributesViewState attributesViewState;
 	private MeshJOGLViewState meshViewState;
-	private SpringsVisualizable springsVisualizable;
+	private ReleasesVisualizable releasesVisualizable;
 	private Combinable combinable;
 	
 	/**
@@ -81,11 +81,11 @@ public class ReleasesComposer implements Composable {
 		this.view = view;
 		try {
 			this.meshViewState = ((MeshJOGLViewState) view.getViewStateJOGL());
-			this.springsVisualizable = meshViewState.getSpringsVisualizable();
+			this.releasesVisualizable = meshViewState.getReleasesVisualizable();
 			this.combinable = ((MeshJOGLView) view).getParent().getCombinable();
 		} catch (ClassCastException e) {
 			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-			this.springsVisualizable = attributesViewState.getSpringsVisualizable();
+			this.releasesVisualizable = attributesViewState.getReleasesVisualizable();
 			this.combinable = ((AttributesView) view).getParent().getCombinable();
 		}
 		this.edges = edges;
@@ -94,7 +94,7 @@ public class ReleasesComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void compose() {
-		//if (this.springsVisualizable.isOn() && !this.viewState.isInAction()) {
+		//if (this.releasesVisualizable.isOn() && !this.viewState.isInAction()) {
 		//	if (((MeshJOGLPrepController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
 		//		restraintsCompose();
 		//	} else {
@@ -304,7 +304,7 @@ public class ReleasesComposer implements Composable {
 		GL gl = dr.getGL();
 		//gl.glEnable(GL.GL_BLEND);
 		//gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		//if (this.springsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
+		//if (this.releasesVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
 			ReleaseDraw draw;
 			ListIterator<ReleaseDraw> sts = releasesDraw.listIterator();
@@ -344,22 +344,22 @@ public class ReleasesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return springsVisualizable;
+		return releasesVisualizable;
 	}
 
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
-		this.springsVisualizable = (SpringsVisualizable) visualizable;
+		this.releasesVisualizable = (ReleasesVisualizable) visualizable;
 	}
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return this.springsVisualizable.isOn();
+		return this.releasesVisualizable.isOn();
 	}
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		this.springsVisualizable.setIsOn(isOn);
+		this.releasesVisualizable.setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */

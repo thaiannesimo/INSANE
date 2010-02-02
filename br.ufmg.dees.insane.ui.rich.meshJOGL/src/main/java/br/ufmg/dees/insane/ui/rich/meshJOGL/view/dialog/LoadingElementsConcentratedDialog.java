@@ -63,8 +63,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewConcLoadCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.loads.LoadingUtil;
+import br.ufmg.dees.insane.util.loads.PointLoadUtil;
 import br.ufmg.dees.insane.util.loads.PontualLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -92,6 +92,7 @@ private static final long		serialVersionUID	= 1L;
 	private JComboBox               loadings; 
 	private JComboBox               concLoads; 
 	private ResourceBundle			bundle;
+	private ResourceBundle			bundle2;
 	private ArrayList<Edge>			edgeList;
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
@@ -120,9 +121,10 @@ private static final long		serialVersionUID	= 1L;
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
-		this.setTitle("Elements Concentrated Loads");
+		this.setTitle(bundle2.getString("dlgLECTitle"));
 		this.setDimensionComponent(this, new Dimension(w, 515));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
@@ -161,7 +163,7 @@ private static final long		serialVersionUID	= 1L;
     	    	
     	JPanel loadingPanel = new JPanel();
     	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current Loading"));
+    	loadingPanel.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLECChooseLoading")));
     	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
     	  		
   		Dimension dimComboBox = new Dimension(180, 25);
@@ -179,7 +181,7 @@ private static final long		serialVersionUID	= 1L;
 		
 		loadings.addActionListener(this);
 		
-		btnNewLoading = new JButton("New");
+		btnNewLoading = new JButton(bundle2.getString("new"));
 		this.setDimensionComponent(btnNewLoading, dimButtons);
 		btnNewLoading.addActionListener(this);
 		
@@ -200,7 +202,7 @@ private static final long		serialVersionUID	= 1L;
     	    	
     	JPanel loadingPanel2 = new JPanel();
     	loadingPanel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	loadingPanel2.setBorder(BorderFactory.createTitledBorder("Choose the current concentrated load"));
+    	loadingPanel2.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLECChooseConcLoad")));
     	this.setDimensionComponent(loadingPanel2, dimLoadingPanel);
     	  		
   		Dimension dimComboBox = new Dimension(180, 25);
@@ -210,7 +212,7 @@ private static final long		serialVersionUID	= 1L;
 		updateConcLoads();
 		concLoads.addActionListener(this);
 		
-		btnNewConcLoad = new JButton("New");
+		btnNewConcLoad = new JButton(bundle2.getString("new"));
 		this.setDimensionComponent(btnNewConcLoad, dimButtons);
 		btnNewConcLoad.addActionListener(this);
 		btnNewConcLoad.setEnabled(false);
@@ -242,7 +244,7 @@ private static final long		serialVersionUID	= 1L;
         	
 		JPanel panelLength = new JPanel();
 		panelLength.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-		panelLength.setBorder(BorderFactory.createTitledBorder("Lenght:"));
+		panelLength.setBorder(BorderFactory.createTitledBorder(bundle2.getString("length")));
 		fieldLenght = new JTextField();
 		fieldLenght.setText("" + length);
 		fieldLenght.setEditable(false);
@@ -251,7 +253,7 @@ private static final long		serialVersionUID	= 1L;
 		
 		JPanel panelDistA = new JPanel();
 		panelDistA.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-		panelDistA.setBorder(BorderFactory.createTitledBorder("Dist:"));
+		panelDistA.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dist")));
 	
 		fieldDistA.setEditable(true);
 		this.setDimensionComponent(fieldDistA, dimButtons);
@@ -307,8 +309,7 @@ private static final long		serialVersionUID	= 1L;
 		panelLoads.add(getImagePanel(img));
 		
 		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		//tableLoads.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		tableLoads.setHeader("Load Direction", "Value");
+		tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("value"));
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();
 		tableLoads.setEnabled(false);
@@ -322,12 +323,12 @@ private static final long		serialVersionUID	= 1L;
 	 * @return panelButtons
 	 */
 	private JPanel getPanelModify() {
-		btnAccept = new JButton("Accept");
+		btnAccept = new JButton(bundle2.getString("accept"));
 		this.setDimensionComponent(btnAccept, dimButtons);
 		btnAccept.addActionListener(this);
 		btnAccept.setEnabled(false);
 		
-		btnModify = new JButton("Modify");
+		btnModify = new JButton(bundle2.getString("modify"));
 		this.setDimensionComponent(btnModify, dimButtons);
 		btnAccept.setEnabled(false);
 		btnModify.addActionListener(this);
@@ -449,8 +450,8 @@ private static final long		serialVersionUID	= 1L;
 			
 			if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText())) {
 				PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
-				ArrayList<PointLoad> list = new ArrayList<PointLoad>();
-				PointLoad pointLoad = new PointLoad();
+				ArrayList<PointLoadUtil> list = new ArrayList<PointLoadUtil>();
+				PointLoadUtil pointLoad = new PointLoadUtil();
 				pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
 				DoublePointValues values = new DoublePointValues();
 				for (int i = 0; i < leftList.size(); i++) {
@@ -472,7 +473,7 @@ private static final long		serialVersionUID	= 1L;
 				}
 		} else {
 			fieldDistA.setText("0.0");
-			JOptionPane.showMessageDialog(this, "The distances entered are invalid.", "Error Message", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 		}
 		}
 		
@@ -484,7 +485,7 @@ private static final long		serialVersionUID	= 1L;
 	 */
 	public void updateValues() {
 		try {
-			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+			LoadingUtil l = combinable.getLoading((String) (loadings.getSelectedItem()));
 			DoublePointValues valuesA = new DoublePointValues();
 			
 			
@@ -524,7 +525,7 @@ private static final long		serialVersionUID	= 1L;
 	public void updateConcLoadsID() {
 		try {
 		concLoadID = new ArrayList<String>();
-		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		LoadingUtil l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
 			
 			for (int i = 0; i < values.size(); i++) {

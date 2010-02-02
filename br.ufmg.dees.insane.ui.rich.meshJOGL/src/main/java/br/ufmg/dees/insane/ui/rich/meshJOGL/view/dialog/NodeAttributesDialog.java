@@ -85,6 +85,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private Container				container;
 	private JTabbedPane				tabbedPane;
 	private ResourceBundle			bundle;
+	private ResourceBundle			bundle2;
 	private HalfEdgeDataStructure	dataStructure;
 	private LinkedList<Vertex>		vertexList;
 	private Combinable				combinable;
@@ -108,6 +109,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
 		this.setDimensionComponent(this, new Dimension(w, 335));
@@ -181,8 +183,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelRestraints.add(getImagePanel(img));
 		
 		tableRestraints = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX);
-		//tableRestraints.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		tableRestraints.setHeader("Restraint Direction", "Value");
+		tableRestraints.setHeader(bundle2.getString("dlgNodeAttRestraintDirection"), bundle2.getString("value"));
 		tableRestraints.setColors(Color.BLACK, Color.GREEN);
 		tableRestraints.enable();
 		
@@ -212,12 +213,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelSprings.setLayout(new BoxLayout(panelSprings, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelSprings, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpring.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpringIcon.gif"));
 		panelSprings.add(getImagePanel(img));
 		
 		tableSprings = new TwoPanelsTable(panelSprings, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		//tableSprings.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		tableSprings.setHeader("Spring Direction", "Value");
+		tableSprings.setHeader(bundle2.getString("dlgNodeAttSpringDirection"), bundle2.getString("value"));
 		tableSprings.setColors(Color.BLACK, Color.GREEN);
 		tableSprings.enable();
 		
@@ -243,12 +243,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelPreDisp.setLayout(new BoxLayout(panelPreDisp, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelPreDisp, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodePreDisplac.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreDisp-NOVO.gif"));
 		panelPreDisp.add(getImagePanel(img));
 		
 		tablePre = new TwoPanelsTable(panelPreDisp, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		//tablePre.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		tablePre.setHeader("Pre-displacement Direction", "Value");
+		tablePre.setHeader(bundle2.getString("dlgNodeAttPreDispDirection"), bundle2.getString("value"));
 		tablePre.setColors(Color.BLACK, Color.GREEN);
 		tablePre.enable();
 		
@@ -278,8 +277,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelMass.add(getImagePanel(img));
 		
 		tableMass = new TwoPanelsTable(panelMass, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		//tableMass.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		tableMass.setHeader("Mass Direction", "Value");
+		tableMass.setHeader(bundle2.getString("dlgNodeAttMassDirection"), bundle2.getString("value"));
 		tableMass.setColors(Color.BLACK, Color.GREEN);
 		tableMass.enable();
 		
@@ -309,8 +307,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelConstraints.add(getImagePanel(img));
 		
 		tableConstraints = new TwoPanelsTable(panelConstraints, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		//tableConstraints.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		tableConstraints.setHeader("Constraint Direction", "Value");
+		tableConstraints.setHeader(bundle2.getString("dlgNodeAttConstraintDirection"), bundle2.getString("value"));
 		tableConstraints.setColors(Color.BLACK, Color.GREEN);
 		tableConstraints.enable();
 		
@@ -336,7 +333,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelAngle.setLayout(new BoxLayout(panelAngle, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelAngle, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAngle64.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAngle64-NOVO.gif"));
 		panelAngle.add(getImagePanel(img));
 		
 		ArrayList<String> list = new ArrayList<String>();
@@ -345,7 +342,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		list.add("z / Z");
 		
 		tableAngles = new TwoPanelsTable(panelAngle, list, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		tableAngles.setHeader("Angle Direction", "Value");
+		tableAngles.setHeader(bundle2.getString("dlgNodeAttAngleDirection"), bundle2.getString("value"));
 		tableAngles.setColors(Color.BLACK, Color.GREEN);
 		tableAngles.enable();
 		
@@ -479,7 +476,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 				this.dispose();
 				
 			} catch (NumberFormatException exc) {
-				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(this, bundle2.getString("dlgNodeAttWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
 			
 		} else if (e.getSource() == btnCancel) {

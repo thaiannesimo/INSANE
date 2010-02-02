@@ -47,6 +47,8 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -105,6 +107,8 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 	
 	private VertexVisualizable vertexVisualizable;
 	private EdgeVisualizable edgeVisualizable;
+	private SpringsVisualizable springVisualizable;
+	private RestraintsVisualizable restraintsVisualizable;
 	
 	private boolean vOn, eOn, vID, eID;
 	private boolean vSel, eSel;
@@ -123,8 +127,12 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		
 		this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
 		this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
+		this.springVisualizable = (SpringsVisualizable) controller.getComposer("SPRINGS_COMPOSER").getVisualizable();
+		this.restraintsVisualizable = (RestraintsVisualizable) controller.getComposer("RESTRAINTS_COMPOSER").getVisualizable();
+		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		getInitialStatus();
 		initComponents();

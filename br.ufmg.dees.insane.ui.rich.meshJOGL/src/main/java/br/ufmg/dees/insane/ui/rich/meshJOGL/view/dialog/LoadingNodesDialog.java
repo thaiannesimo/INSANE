@@ -81,6 +81,7 @@ private static final long		serialVersionUID	= 1L;
 	private Container				container;
 	private JComboBox               loadings; 
 	private ResourceBundle			bundle;
+	private ResourceBundle			bundle2;
 	private ArrayList<Vertex>		vertexList;
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
@@ -104,9 +105,10 @@ private static final long		serialVersionUID	= 1L;
 		this.loadingsID = combinable.getLoadingsLabels();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
-		this.setTitle("Nodal Loads");
+		this.setTitle(bundle2.getString("dlgLNTitle"));
 		this.setDimensionComponent(this, new Dimension(w, 420));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
@@ -140,7 +142,7 @@ private static final long		serialVersionUID	= 1L;
     	
     	JPanel loadingPanel = new JPanel();
     	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Choose the current Loading"));
+    	loadingPanel.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLNChooseLoading")));
     	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
     	  		
   		Dimension dimComboBox = new Dimension(180, 25);
@@ -157,7 +159,7 @@ private static final long		serialVersionUID	= 1L;
 		}		
 		loadings.addActionListener(this);
 		
-		btnNewLoading = new JButton("New");
+		btnNewLoading = new JButton(bundle2.getString("new"));
 		this.setDimensionComponent(btnNewLoading, dimButtons);
 		btnNewLoading.addActionListener(this);
 		
@@ -204,8 +206,7 @@ private static final long		serialVersionUID	= 1L;
 		panelLoads.add(getImagePanel(img));
 		
 		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
-		//tableLoads.setDimensions(dimPanelC2.width, dimPanelC2.height);
-		tableLoads.setHeader("Load Direction", "Value");
+		tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("value"));
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();
 		tableLoads.setEnabled(false);
@@ -235,12 +236,12 @@ private static final long		serialVersionUID	= 1L;
 	 * @return panelButtons
 	 */
 	private JPanel getPanelModify() {
-		btnAccept = new JButton("Accept");
+		btnAccept = new JButton(bundle2.getString("accept"));
 		this.setDimensionComponent(btnAccept, dimButtons);
 		btnAccept.addActionListener(this);
 		btnAccept.setEnabled(false);
 		
-		btnModify = new JButton("Modify");
+		btnModify = new JButton(bundle2.getString("modify"));
 		this.setDimensionComponent(btnModify, dimButtons);
 		btnModify.addActionListener(this);
 
@@ -324,7 +325,7 @@ private static final long		serialVersionUID	= 1L;
 				this.dispose();
 				
 			} catch (NumberFormatException exc) {
-				JOptionPane.showMessageDialog(this, "Some values weren't correctly entered.", "Error Message", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLNWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
 		
 		} else if (e.getSource() == btnNewLoading) {

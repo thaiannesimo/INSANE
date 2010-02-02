@@ -68,6 +68,7 @@ public class ChooseCombinableDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 	private ResourceBundle bundle;
 	private ResourceBundle bundle2;
+	private ResourceBundle bundle3;
 	
 	//lists
 	private JList combinablesList;
@@ -97,6 +98,7 @@ public class ChooseCombinableDialog extends JDialog {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle3 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		
 		combinablesLabelList = new String[Combinable.getInstanciables().size()];
 		for (int i = 0; i < combinablesLabelList.length; i++) {
@@ -156,7 +158,7 @@ public class ChooseCombinableDialog extends JDialog {
 					combinable = Combinable.getInstance((String) combinablesList.getSelectedValue());
 				}								
 					if (combinable == null) {
-						JOptionPane.showMessageDialog(intFrame, "Choose another combinable type, the chosen one is not valid!", "Invalid Combinable", JOptionPane.WARNING_MESSAGE);
+						JOptionPane.showMessageDialog(intFrame, bundle3.getString("dlgCombinableWarning"), bundle3.getString("warning"), JOptionPane.WARNING_MESSAGE);
 					} else {						
 							// Making a new MeshPrepModel
 							HalfEdgeDataStructure meshModel = new HalfEdgeDataStructure();
@@ -381,11 +383,5 @@ class InnerListModel extends AbstractListModel {
 	public void setStrings(String[] strings) {
 		this.strings = strings;
 	}
-
 	
 }
-
-
-
-
-

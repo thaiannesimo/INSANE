@@ -529,7 +529,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 			int cont = combinable.getMaterialValues(mat).keySet().size();
 			for (int i = 0; i < cont; i++) {
-				Double value = ((Double) tableMat.getModel().getValueAt(i, 1));
+				Double value = ((Double) tableMat.getValueAt(i, 1));
 				combinable.getMaterialValues(mat).put(keys.get(i), value);
 			}
 		

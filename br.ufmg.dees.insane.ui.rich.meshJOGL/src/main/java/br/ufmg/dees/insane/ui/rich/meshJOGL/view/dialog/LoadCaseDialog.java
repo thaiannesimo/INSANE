@@ -50,7 +50,9 @@ import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingAndLoadCaseCommand;
-import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
@@ -68,6 +70,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 	private InsaneInterface				frame;
 	private String						gAnModelChoosed;
 	private ResourceBundle				bundle;
+	private ResourceBundle				bundle2;
 	private final int 					w;
 	private Combinable					combinable;
 	private ThreePanelsTableLLR			tableLoadCases;
@@ -82,6 +85,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
     	this.w = 540;
     	this.init();
     	this.setDimensionComponent(this, new Dimension(w, 330));
@@ -113,7 +117,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 	    this.setDimensionComponent(panelAddRemove, new Dimension(w, 35));
         panelAddRemove.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
         
-        btnAdd = new JButton("Add Loading");
+        btnAdd = new JButton(bundle2.getString("dlgLCAddLoading"));
         this.setDimensionComponent(btnAdd, dimButtons);
         btnAdd.setFont(new Font("Arial", Font.PLAIN, 11));
         btnAdd.addActionListener(new ActionListener() {
@@ -123,7 +127,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			}
 		});
 	
-        btnRemove = new JButton("Remove Loading");
+        btnRemove = new JButton(bundle2.getString("dlgLCRemoveLoading"));
         this.setDimensionComponent(btnRemove, dimButtons);
         btnRemove.setFont(new Font("Arial", Font.PLAIN, 11));
         btnRemove.addActionListener(new ActionListener() {
@@ -152,7 +156,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			try {
 				loadCases = combinable.getLoadCasesLabels();
 			} catch (NullPointerException e) {
-				loadCases.add("No load cases to show!");
+				loadCases.add(bundle2.getString("dlgLCNoLoadCasesToShow"));
 			}
 
 			ArrayList<String> loadings = new ArrayList<String>();
@@ -163,7 +167,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			}
 			
 			tableLoadCases = new ThreePanelsTableLLR(panelLoadCases, loadings, loadCases, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
-			tableLoadCases.setHeader("Loading", "Load Case", "Scale Factor");
+			tableLoadCases.setHeader(bundle2.getString("loading"), bundle2.getString("loadCase"), bundle2.getString("dlgLCScaleFactor"));
 			tableLoadCases.setColors(Color.BLACK, Color.GREEN);
 			tableLoadCases.enable();
 
@@ -172,7 +176,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 					try {
 						tableLoadCases.setComponentValue(i, combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getAmplitude());
 					} catch (NullPointerException e) {
-						tableLoadCases.setComponentValue(i, 0.0);
+						tableLoadCases.setComponentValue(i, 1.0);
 					}
 				}
 			}
@@ -196,9 +200,11 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
         btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				ArrayList<LoadCase> loadCases = combinable.getLoadCases();
+				ArrayList<LoadCaseUtil> loadCases = combinable.getLoadCases();
 				for (int i = 0; i < loadCases.size(); i++) {
-					//loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i)));
+					loadCases.get(i).setScalarFunction(new ConstantFunction());
+					loadCases.get(i).getScalarFunction().setLabel("ConstantFunction");
+					loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i)));
 				}
 				dispose();
 			}

@@ -29,6 +29,7 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -57,6 +58,7 @@ public class SaveFileAsMeshCommand implements Command {
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
 	private boolean validFile;
+	private ResourceBundle bundle;
 
 	/**
 	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
@@ -65,6 +67,7 @@ public class SaveFileAsMeshCommand implements Command {
 	public SaveFileAsMeshCommand(InternalInterface parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
 
 	/**
@@ -80,7 +83,7 @@ public class SaveFileAsMeshCommand implements Command {
 				while (!validFile) {
 					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
 					// this.parent).getView().getViewState().getPath()));
-					fileChooser.setDialogTitle("Save as");
+					fileChooser.setDialogTitle(bundle.getString("saveAs"));
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
 						// Getting the file name
@@ -104,7 +107,7 @@ public class SaveFileAsMeshCommand implements Command {
 								validFile = true;
 							} else {
 								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+								value = JOptionPane.showConfirmDialog(parent, bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " + bundle.getString("exists") + ".\n" + bundle.getString("replaceFile"), bundle.getString("warning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 								if (value == JOptionPane.YES_OPTION) {
 									validFile = true;
 								}
@@ -143,7 +146,7 @@ public class SaveFileAsMeshCommand implements Command {
 				serialStream.flush();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
-				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(parent, exc.getMessage(), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
 		} 
 	}

@@ -127,8 +127,6 @@ public class MeshJOGLController extends ControllerJOGL {
 			this.addComposer(nodalLoadsComposer);
 		}
 		
-		
-		
 	}
 	
 // ****************************************************************************	

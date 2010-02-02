@@ -29,6 +29,7 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.ObjectInputStream;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -53,6 +54,7 @@ public class OpenMeshCommand implements Command {
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
 	private boolean validFile;
+	private ResourceBundle bundle;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
@@ -61,6 +63,7 @@ public class OpenMeshCommand implements Command {
 	public OpenMeshCommand(InternalInterfaceMeshJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
 
 	/**
@@ -77,7 +80,7 @@ public class OpenMeshCommand implements Command {
 				if (file.exists() && file.isFile() && file.canRead()) {
 					validFile = true;
 				} else {
-					JOptionPane.showMessageDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(parent, bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " + bundle.getString("doesntExist") + ".", bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 				}
 			} else {
 				return;
@@ -89,7 +92,7 @@ public class OpenMeshCommand implements Command {
 			objAux = stream.readObject();
 		} catch (Exception exc) {
 			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(parent, bundle.getString("openError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 		}
 
 		if (objAux instanceof MeshJOGLFile) {
@@ -111,8 +114,8 @@ public class OpenMeshCommand implements Command {
 				intFrame.toFront();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+				String message = bundle.getString("fileOverrided");
+				JOptionPane.showMessageDialog(intFrame.getOwner(), message, bundle.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
 
 			} else {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));

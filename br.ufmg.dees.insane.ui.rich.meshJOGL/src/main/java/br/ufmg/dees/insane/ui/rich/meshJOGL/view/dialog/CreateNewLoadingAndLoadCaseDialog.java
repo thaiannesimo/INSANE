@@ -46,9 +46,8 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadingUtil;
 
 /**
  * A dialog to create a new loading and a new load case.
@@ -66,6 +65,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 	private JTextField			txtfLoading;
 	private JTextField			txtfLoadCase;
 	private ResourceBundle		bundle;
+	private ResourceBundle		bundle2;
 	private ArrayList<String>	loadingNames;
 	private ArrayList<String>	loadCasesNames;
 	private Combinable          combinable;
@@ -96,8 +96,9 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 			this.loadCasesNames = new ArrayList<String>();
 		}
 		
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.setTitle("New Loading & Load Case");
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.setTitle(bundle2.getString("dlgCNLATitle"));
 		initialize();
 		
 		this.setLocationRelativeTo(intFrame);
@@ -120,20 +121,20 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 
 		// ----------------------------------------------------------------------
 		// Labels
-		JLabel lblName = new JLabel("New Loading:");
+		JLabel lblName = new JLabel(bundle2.getString("newLoading"));
 		this.setDimensionComponent(lblName, dimLabels);
 		
-		JLabel lblName2 = new JLabel("New Load Case:");
+		JLabel lblName2 = new JLabel(bundle2.getString("dlgCNLANewLoadCase"));
 		this.setDimensionComponent(lblName2, dimLabels);
 
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadingNames.size() + 1);
-		txtfLoading = new JTextField("Loadind " + next);
+		txtfLoading = new JTextField(bundle2.getString("loading") + " " + next);
 		this.setDimensionComponent(txtfLoading, dimTxtFields);
 		
 		int next2 = (loadCasesNames.size() + 1);
-		txtfLoadCase = new JTextField("Load Case " + next2);
+		txtfLoadCase = new JTextField(bundle2.getString("loadCase") + " " + next2);
 		this.setDimensionComponent(txtfLoadCase, dimTxtFields);
 
 		// ----------------------------------------------------------------------
@@ -145,36 +146,44 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
 					
+					// adding the LoadingUtil
+					LoadingUtil loading = new LoadingUtil(txtfLoading.getText());
+					
 					try {
-						combinable.getLoadings().add(new Loading(txtfLoading.getText()));
+						combinable.getLoadings().add(loading);
 					} catch (NullPointerException e) {
-						combinable.setLoadings(new ArrayList<Loading>());
-						combinable.getLoadings().add(new Loading(txtfLoading.getText()));
+						combinable.setLoadings(new ArrayList<LoadingUtil>());
+						combinable.getLoadings().add(loading);
 					}
 
 					ArrayList<String> loadings = new ArrayList<String>();
 					try {
 						loadings = combinable.getLoadingsLabels();
 					} catch (NullPointerException e) {
-						loadings.add("No loadings to show!");
+						loadings.add(bundle2.getString("noLoadingsToShow"));
 					}
 					
+					// adding the LoadCaseUtil
+					LoadCaseUtil loadCase = new LoadCaseUtil(txtfLoadCase.getText());
+					loadCase.setLoading(loading);
+					
+					
 					try {
-						combinable.getLoadCases().add(new LoadCase(txtfLoadCase.getText()));
+						combinable.getLoadCases().add(loadCase);
 					} catch (NullPointerException e) {
-						combinable.setLoadCases(new ArrayList<LoadCase>());
-						combinable.getLoadCases().add(new LoadCase(txtfLoadCase.getText()));
+						combinable.setLoadCases(new ArrayList<LoadCaseUtil>());
+						combinable.getLoadCases().add(loadCase);
 					}
 					
 					ArrayList<String> loadCases = new ArrayList<String>();
 					try {
 						loadCases = combinable.getLoadCasesLabels();
 					} catch (NullPointerException e) {
-						loadCases.add("No load cases to show!");
+						loadCases.add(bundle2.getString("dlgCNLANoLoadCasesToShow"));
 					}
 					
 					table = new ThreePanelsTableLLR(dialog.getPanelLoadCases(), loadings, loadCases, ThreePanelsTableLLR.COMPONENT_JTEXTFIELD);
-					table.setHeader("Loading", "Load Case", "Scale Factor");
+					table.setHeader(bundle2.getString("loading"), bundle2.getString("loadCase"), bundle2.getString("dlgCNLAScaleFactor"));
 					table.setColors(Color.BLACK, Color.GREEN);
 					table.enable();
 
@@ -190,8 +199,9 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					
 					dialog.dispose();
 
-					LoadCaseDialog dlg = new LoadCaseDialog((InternalInterfaceAttributes) intFrame);
-					dlg.setVisible(true);
+					//LoadCaseDialog dlg = new LoadCaseDialog((InternalInterfaceAttributes) intFrame);
+					//dlg.setVisible(true);
+					intFrame.repaint();
 					
 					dispose();
 				} 
@@ -280,7 +290,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 	 * @return existName
 	 */
 	private boolean nameExist() {
-		this.existName = false;
+		this.existName = false;  
 
 		if (loadingNames.size() != 0) {
 			for (int i = 0; i < loadingNames.size(); i++) {
@@ -288,8 +298,8 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 				String name2 = loadCasesNames.get(i);
 
 				if (name.equalsIgnoreCase(txtfLoading.getText()) || name2.equalsIgnoreCase(txtfLoadCase.getText())) {
-					String message = "There is already another loading/load case with this name.";
-					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle2.getString("dlgCNLAWarning");
+					JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
 			} // end for

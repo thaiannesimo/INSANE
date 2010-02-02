@@ -59,6 +59,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
+	private ResourceBundle		bundle2;
 	private LoadingElementsConcentratedDialog	dlg;
 	private ArrayList<String>	loadNames;
 	private JComboBox           concLoads;
@@ -74,8 +75,9 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		this.concLoads = dlg.getConcLoads();
 		dlg.updateConcLoadsID();
 		this.loadNames = dlg.getConcLoadID();
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
-		this.setTitle("Concentrated Load");
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.setTitle(bundle2.getString("dlgCNCLTitle"));
 		initialize();
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
@@ -103,7 +105,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadNames.size() + 1);
-		txtfName = new JTextField("Concentrated Load " + next);
+		txtfName = new JTextField(bundle2.getString("dlgCNCLTitle") + " " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------
@@ -190,7 +192,6 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-
 	/** 
 	 * Verify if the name of the model already exist.
 	 * @return existName
@@ -204,8 +205,8 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 
 				if (name.equalsIgnoreCase(txtfName.getText())) {
 
-					String message = "There is already another concentraded load with this name.";
-					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle2.getString("dlgCNCLWarning");
+					JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
 			} // end for
@@ -213,7 +214,6 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		return this.existName;
 
 	}
-	
 	
 	/** 
 	 * 
@@ -225,4 +225,3 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 	}
 
 } // end
-

@@ -29,6 +29,7 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -55,6 +56,7 @@ public class SaveFileMeshCommand implements Command {
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
 	private boolean validFile;
+	private ResourceBundle bundle;
 
 	/**
 	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
@@ -63,6 +65,7 @@ public class SaveFileMeshCommand implements Command {
 	public SaveFileMeshCommand(InternalInterface parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
 
 	/**
@@ -96,7 +99,7 @@ public class SaveFileMeshCommand implements Command {
 							// Checks if the file exists
 							if (fileChooser.getSelectedFile().exists()) {
 								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+								value = JOptionPane.showConfirmDialog(parent, bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " + bundle.getString("exists") + ".\n" + bundle.getString("replaceFile"), bundle.getString("warning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 								if (value == JOptionPane.YES_OPTION) {
 									validFile = true;
 								}
@@ -139,7 +142,7 @@ public class SaveFileMeshCommand implements Command {
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceMeshJOGL) this.parent).getView()).getViewStateJOGL().getName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
-				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(parent, bundle.getString("saveError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}

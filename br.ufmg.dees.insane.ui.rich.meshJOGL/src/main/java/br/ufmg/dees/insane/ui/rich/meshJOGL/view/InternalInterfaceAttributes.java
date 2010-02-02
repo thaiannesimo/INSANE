@@ -82,7 +82,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationZCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDistanceBetweenVerticesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
@@ -98,7 +97,9 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.BuildFemModelCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementAttributesCommand;
@@ -111,6 +112,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAttributesCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SettingsCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.VerifyDataConsistenceCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.
@@ -123,6 +126,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Locale				currentLocale;
 	private IView	 			view					= new AttributesView(this);
 	private static DecimalField	dcfAngIncr				= new DecimalField();
+	private FemModel			femModel;
 
 	//private Command			cmdInformation			= new NotImplementedCommand(this);
 
@@ -197,7 +201,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdInquiry				= new ObjectsInfoCommand(this);
 
 	// Settings Commands
-	private Command				cmdSettings				= new SettingsCommand(this, false);
+	private Command				cmdSettings				= new SettingsCommand(this);
 	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
 	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
@@ -211,8 +215,8 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 
 	private Command				cmdListElements			= new ListElementsCommand(this);
 	
-	private Command				cmdCheckData;			//= new CheckDataCommand(this);
-	private Command				cmdBuildFemModel;		//= new MakeFemModelCommand(this);
+	private Command				cmdCheckData			= new VerifyDataConsistenceCommand(this);
+	private Command				cmdBuildFemModel		= new BuildFemModelCommand(this);
 	private Command             cmdExportFemModel;      //= new ExportXMLCommand(this);
 	
 	private Command             showNodalLoadsCmd;      //= new ShowNodalLoadsCommand(this);
@@ -1318,19 +1322,18 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemCheckData.removeListeners();
 		itemCheckData.setCommand(cmdCheckData);
 		itemCheckData.addActionListener(this);
-		itemCheckData.setEnabled(true);
 		
 		menuModel.add(itemBuiltFEM);
 		itemBuiltFEM.removeListeners();
 		itemBuiltFEM.setCommand(cmdBuildFemModel);
 		itemBuiltFEM.addActionListener(this);
-		itemBuiltFEM.setEnabled(true);
+		itemBuiltFEM.setEnabled(false);
 		
 		menuModel.add(itemExportFEM);
 		itemExportFEM.removeListeners();
 		itemExportFEM.setCommand(cmdExportFemModel);
 		itemExportFEM.addActionListener(this);
-		itemExportFEM.setEnabled(true);
+		itemExportFEM.setEnabled(false);
 		
 		return menuModel;
 	}
@@ -1486,22 +1489,20 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnCheckData.removeListeners();
 		btnCheckData.setCommand(cmdCheckData);
 		btnCheckData.addActionListener(this);
-		btnCheckData.setEnabled(true);
 		
 		modelToolBar.add(btnBuildFem);
 		setDimensionButtons(btnBuildFem);
 		btnBuildFem.removeListeners();
 		btnBuildFem.setCommand(cmdBuildFemModel);
 		btnBuildFem.addActionListener(this);
-		btnBuildFem.setEnabled(true);
+		btnBuildFem.setEnabled(false);
 		
 		modelToolBar.add(btnExportXMLFem);
 		setDimensionButtons(btnExportXMLFem);
 		btnExportXMLFem.removeListeners();
 		btnExportXMLFem.setCommand(cmdExportFemModel);
 		btnExportXMLFem.addActionListener(this);
-		btnExportXMLFem.setEnabled(true);
-		
+		btnExportXMLFem.setEnabled(false);
 		
 		return modelToolBar;
 	}
@@ -2095,7 +2096,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	/**
 	 * @return the btnBuildFem
 	 */
-	public static CmdButton getBtnBuildFem() {
+	public CmdButton getBtnBuildFem() {
 		return btnBuildFem;
 	}	
 
@@ -2146,7 +2147,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	/**
 	 * @return the btnBuildFem
 	 */
-	public static CmdMenu getItemBuildFem() {
+	public CmdMenu getItemBuildFem() {
 		return itemBuiltFEM;
 	}
 
@@ -2169,6 +2170,36 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	 */
 	public static CmdMenu getItemSelAllFaces() {
 		return itemSelAllFaces;
+	}
+
+	/**
+	 * @return the btnExportXMLFem
+	 */
+	public CmdButton getBtnExportXMLFem() {
+		return btnExportXMLFem;
+	}	
+	
+	/**
+	 * @return the itemExportFEM
+	 */
+	public CmdMenu getItemExportFEM() {
+		return itemExportFEM;
+	}	
+	
+// ****************************************************************************	
+
+	/**
+	 * @param model the model to set
+	 */
+	public void setFemModel(FemModel model) {
+		this.femModel = model;
+	}
+	
+	/**
+	 * @return the femModel
+	 */
+	public FemModel getFemModel() {
+		return femModel;
 	}
 	
 // ****************************************************************************

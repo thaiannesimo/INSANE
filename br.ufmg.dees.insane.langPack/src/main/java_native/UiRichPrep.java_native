@@ -287,7 +287,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},
 		{"btnApply", "Apply"},
-		{"btnUpdate", "Atualizar"},
+		{"btnUpdate", "Update"},
 		{"btnClose", "Close"},
 		{"btnExample", "Example"},
 		{"btnChangeColor", "Change..."},

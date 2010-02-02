@@ -34,7 +34,7 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
-import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PreDisplacementDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
@@ -58,7 +58,7 @@ public class PreDiscplacementsComposer implements Composable {
 	private LinkedList<Vertex> vertices;
 	private AttributesViewState attributesViewState;
 	private MeshJOGLViewState meshViewState;
-	private SpringsVisualizable preDisplacementsVisualizable;
+	private PreDisplacementsVisualizable preDisplacementsVisualizable;
 
 	/**
 	 * The Constructor method for this class.
@@ -76,10 +76,10 @@ public class PreDiscplacementsComposer implements Composable {
 		this.view = view;
 		try {
 			this.meshViewState = ((MeshJOGLViewState) view.getViewStateJOGL());
-			this.preDisplacementsVisualizable = meshViewState.getSpringsVisualizable();
+			this.preDisplacementsVisualizable = meshViewState.getPreDisplacementsVisualizable();
 		} catch (ClassCastException e) {
 			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-			this.preDisplacementsVisualizable = attributesViewState.getSpringsVisualizable();
+			this.preDisplacementsVisualizable = attributesViewState.getPreDisplacementsVisualizable();
 		}
 		this.vertices = vertices;
 	}
@@ -279,7 +279,7 @@ public class PreDiscplacementsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
-		this.preDisplacementsVisualizable = (SpringsVisualizable) visualizable;
+		this.preDisplacementsVisualizable = (PreDisplacementsVisualizable) visualizable;
 	}
 
 	/** {@inheritDoc} */

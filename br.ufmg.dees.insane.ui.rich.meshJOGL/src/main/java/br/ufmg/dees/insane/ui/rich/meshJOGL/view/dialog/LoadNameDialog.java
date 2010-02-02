@@ -59,6 +59,7 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
+	private ResourceBundle		bundle2;
 	private String[]			loadsNames;
 
 	/**
@@ -70,7 +71,8 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 	public LoadNameDialog(InsaneInterface frame, JDialog dlg, String[] loadNames) {
 		super(dlg, null, true);
 		this.loadsNames = loadNames;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", frame.getOwner().getLocale());
 		this.setTitle(bundle.getString("dlgMaterial_msg8"));
 		initialize();
 		this.setDimensionComponent(this, new Dimension(290, 100));
@@ -95,7 +97,7 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (loadsNames.length);
-		txtfName = new JTextField("New Load (" + next + ")");
+		txtfName = new JTextField(bundle2.getString("dlgLNameNewLoad") + " (" + next + ")");
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------

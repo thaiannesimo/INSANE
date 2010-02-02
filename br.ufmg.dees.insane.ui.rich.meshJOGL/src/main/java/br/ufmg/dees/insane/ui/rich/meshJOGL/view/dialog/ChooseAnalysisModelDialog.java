@@ -157,7 +157,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnCancel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("Cancel");
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("btnCancel"));
 				dispose();
 			}
 		});

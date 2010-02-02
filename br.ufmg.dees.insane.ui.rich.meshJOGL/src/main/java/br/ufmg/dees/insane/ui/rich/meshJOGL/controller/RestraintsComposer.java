@@ -76,10 +76,10 @@ public class RestraintsComposer implements Composable {
 		this.view = view;
 		try {
 			this.meshViewState = ((MeshJOGLViewState) view.getViewStateJOGL());
-			this.restraintsVisualizable = meshViewState.getRestraintsStateVisualizable();
+			this.restraintsVisualizable = meshViewState.getRestraintsVisualizable();
 		} catch (ClassCastException e) {
 			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-			this.restraintsVisualizable = attributesViewState.getRestraintsStateVisualizable();
+			this.restraintsVisualizable = attributesViewState.getRestraintsVisualizable();
 		}
 		this.vertices = vertices;
 	}
