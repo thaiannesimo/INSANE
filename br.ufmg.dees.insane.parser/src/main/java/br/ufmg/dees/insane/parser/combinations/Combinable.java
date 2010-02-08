@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
 import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
-import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.LoadingUtil;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -59,7 +59,7 @@ public abstract class Combinable implements Serializable {
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
 	
-	private ArrayList<Loading> loadings; 
+	private ArrayList<LoadingUtil> loadings; 
 	private ArrayList<LoadCaseUtil> loadCases;
 	private ArrayList<LoadCombinationUtil> loadCombinations;
 	
@@ -155,9 +155,6 @@ public abstract class Combinable implements Serializable {
 	 * @param mat the material to set
 	 */
 	public abstract void setMaterialAtDegeneration(String label, String instance, String mat);
-	
-	public abstract String getMaterialOfDegeneration(String deg);
-	
 	
 	/**
 	 * This method returns a hash map with the necessary values for a given instance.
@@ -358,20 +355,28 @@ public abstract class Combinable implements Serializable {
 		return materialsMap.get(key).getMaterialValues();
 	}
 	
+	
+	public abstract String getMaterialOfDegeneration(String deg);
+	
 	/**
-	 * This method returns an objetc with the existing degeneration values.
+	 * This method returns a double with the existing degeneration values.
 	 * @param key the degeneration name  
 	 * @return the map with the degeneration values
 	 */
 	public abstract HashMap<String, Double> getDegenerationValues(String key);
 	
+	/**
+	 * 
+	 */
+	public abstract void setDegenerationValues(String label, String key, double value);
+	
 	public void addNodalLoad(String loadingID, String nodeID, DoublePointValues pointValues){
-		Loading loading = this.getLoading(loadingID);		
+		LoadingUtil loading = this.getLoading(loadingID);		
 		loading.getNodalLoads().put(nodeID, pointValues);
 	}
 	
 	public void addElementLoad(String loadingID, String elementID, ArrayList<DomainLoad> domainLoads){
-		Loading loading = this.getLoading(loadingID);		
+		LoadingUtil loading = this.getLoading(loadingID);		
 		if (loading.getElementLoads().get(elementID) == null) {
 			loading.getElementLoads().put(elementID, domainLoads);
 		} else {
@@ -395,7 +400,7 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the loadings
 	 */
-	public ArrayList<Loading> getLoadings() {
+	public ArrayList<LoadingUtil> getLoadings() {
 		return loadings;
 	} 
 	
@@ -436,8 +441,8 @@ public abstract class Combinable implements Serializable {
 	 * @param id the id to search
 	 * @return the loading
 	 */
-	public Loading getLoading(String id) {
-		Loading load = null;
+	public LoadingUtil getLoading(String id) {
+		LoadingUtil load = null;
 		for (int i = 0; i < this.loadings.size(); i++) {
 			String label = this.loadings.get(i).getId();
 			if (label.equals(id)) {
@@ -466,7 +471,7 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @param loadings the loadings to set
 	 */
-	public void setLoadings(ArrayList<Loading> loadings) {
+	public void setLoadings(ArrayList<LoadingUtil> loadings) {
 		this.loadings = loadings;
 	}
 
@@ -499,7 +504,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	public IMatrix getRotationMatrix(IMatrix cN){
-			return this.getAnalysisModel().getRotationMatrix(null, cN);
+		return this.getAnalysisModel().getRotationMatrix(null, cN);
 	}
 	
 	public double[] getRotationAngles(IMatrix cN){
@@ -508,6 +513,6 @@ public abstract class Combinable implements Serializable {
 	
 	public abstract FemModel buildFemModel(HalfEdgeDataStructure dataStructure);
 	
-	public abstract boolean verifyDataConsistency(HalfEdgeDataStructure dataStructure);
+	public abstract String verifyDataConsistency(HalfEdgeDataStructure dataStructure);
 	
 }
