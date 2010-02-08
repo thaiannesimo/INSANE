@@ -35,8 +35,6 @@ import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUtessellator;
 import javax.media.opengl.glu.GLUtessellatorCallback;
 
-import com.sun.opengl.util.GLUT;
-
 import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -53,6 +51,8 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+import com.sun.opengl.util.GLUT;
 
 /**
  * The class compose the faces state.

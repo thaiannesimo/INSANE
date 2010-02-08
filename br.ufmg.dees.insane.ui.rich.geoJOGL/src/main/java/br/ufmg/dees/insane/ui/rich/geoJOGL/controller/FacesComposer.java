@@ -105,11 +105,10 @@ public class FacesComposer implements Composable {
 			for (int i = 0; i < fList.size(); i++) {
 				if (!faceVisualizable.getInvisibleList().contains(fList.get(i))) {
 					vList = new LinkedList<Vertex>();
-					LinkedList<HalfEdge> heList;
 					loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
 					
 					// the main faces
-					heList = (LinkedList<HalfEdge>) loopList.get(0).getHalfEdgeList();
+					LinkedList<HalfEdge> heList = (LinkedList<HalfEdge>) loopList.get(0).getHalfEdgeList();
 					makeVerticesList(vList, heList);
 					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 					facesList.add(fD);
@@ -191,7 +190,9 @@ public class FacesComposer implements Composable {
 			FaceDraw draw = facesList.get(i);
 				if (draw.contains(p) & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
 					controller.getSelectedFacesList().add((Face) draw.getRepresents());
-				} // end of "if (draw.contains(p))"
+				}  else if (draw.contains(p) & controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
+					controller.getSelectedFacesList().remove((Face) draw.getRepresents());
+				}
 			} // end of "for i"
 			
 			for (int i = 0; i < holesList.size(); i++) {

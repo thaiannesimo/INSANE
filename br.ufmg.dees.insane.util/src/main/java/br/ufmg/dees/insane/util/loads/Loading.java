@@ -38,8 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * @since 19/10/2009
  */
 public class Loading implements Serializable {
-	
-	
+		
 	/**
 	 * 
 	 */
@@ -49,7 +48,8 @@ public class Loading implements Serializable {
 	
 	private HashMap<String, DoublePointValues> nodalLoads;
 	private HashMap<String, ArrayList<DomainLoad>> elementLoads;
-		
+	
+	
 	/** The constructor.
 	 * @param id the loading name
 	 */

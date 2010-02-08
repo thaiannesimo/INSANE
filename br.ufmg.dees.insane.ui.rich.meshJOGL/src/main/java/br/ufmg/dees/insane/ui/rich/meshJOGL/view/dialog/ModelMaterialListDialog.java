@@ -111,7 +111,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		columnName[1] = bundle.getString("dlgMaterial_msg6");
 		init();
 		this.setTitle(bundle.getString("dlgMaterial_msg0"));
-		this.setDimensionComponent(this, new Dimension(w, 405));
+		this.setDimensionComponent(this, new Dimension(w, 355));
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
@@ -143,7 +143,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 */
 	private JPanel getMaterialPanel() {
 		JPanel sectionPanel = new JPanel();
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 270));
+		this.setDimensionComponent(sectionPanel, new Dimension(w, 220));
 		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
 		sectionPanel.add(getMaterialListPanel());
 		sectionPanel.add(getPropertiesPanel());
@@ -157,11 +157,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialPanel
 	 */
 	private JPanel getMaterialListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 270);
+		Dimension dimMaterialPanel = new Dimension(200, 220);
 		Dimension dimPanelCombo = new Dimension(200, 60);
 		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 210);
-		Dimension dimScrollPanel = new Dimension(180, 175);
+		Dimension dimPanelList = new Dimension(200, 160);
+		Dimension dimScrollPanel = new Dimension(180, 125);
 
 		// ---------------------------------------------------------------------
 
@@ -239,11 +239,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 270);
+		Dimension dimPanelC2 = new Dimension(290, 220);
 	
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
-		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
+		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
 		this.setDimensionComponent(propertiesPanel, dimPanelC2);
 			
 		ArrayList<String> keys = new ArrayList<String>();
@@ -256,7 +256,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		
 		Collections.sort(keys);
 		
-		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 240);
+		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD);
 		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
 		table.setColors(Color.BLACK, Color.GREEN);
 		table.enable();

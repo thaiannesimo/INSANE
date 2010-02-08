@@ -114,7 +114,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.w = 500;
 		init();
 		this.setTitle(bundle2.getString("dlgMCSLTitle"));
-		this.setDimensionComponent(this, new Dimension(w, 405));
+		this.setDimensionComponent(this, new Dimension(w, 455));
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
@@ -146,7 +146,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 */
 	private JPanel getMaterialPanel() {
 		JPanel sectionPanel = new JPanel();
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 270));
+		this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
 		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
 		sectionPanel.add(getMaterialListPanel());
 		sectionPanel.add(getPropertiesPanel());
@@ -160,11 +160,11 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * @return materialPanel
 	 */
 	private JPanel getMaterialListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 270);
+		Dimension dimMaterialPanel = new Dimension(200, 320);
 		Dimension dimPanelCombo = new Dimension(200, 60);
 		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 210);
-		Dimension dimScrollPanel = new Dimension(180, 175);
+		Dimension dimPanelList = new Dimension(200, 260);
+		Dimension dimScrollPanel = new Dimension(180, 225);
 
 		// ---------------------------------------------------------------------
 
@@ -243,7 +243,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 290);
+		Dimension dimPanelC2 = new Dimension(290, 340);
 	
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
@@ -260,7 +260,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		}
 		Collections.sort(keys);
 		
-		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 240);
+		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD);
 		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
 		table.setColors(Color.BLACK, Color.GREEN);
 		table.enable();
@@ -399,16 +399,18 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			
 			Collections.sort(keys);
 
+			table.updateLeftList(keys);
+			
 			for (int i = 0; i < keys.size(); i++) {
 				table.setComponentValue(i, matValues.get(keys.get(i)));
 			}
 			
-			table.setEnabled(false);
-			table.setColors(Color.BLACK, Color.GREEN);
+			//table.setEnabled(false);
+			//table.setColors(Color.BLACK, Color.GREEN);
 		
-			table.repaint();
+			//table.repaint();
 			
-			cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String)listPanel.getSelectedValue()));
+			cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
 			
 //		} else {
 //			ArrayList<String> keys = new ArrayList<String>();
@@ -567,7 +569,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 					
 			for (int i = 0; i < cont; i++) {
 				Double value = ((Double) table.getComponentValue(i));
-				combinable.getDegenerationValues(mat).put(keys.get(i), value);
+				combinable.setDegenerationValues(mat, keys.get(i), value);
+//				combinable.getDegenerationValues(mat).put(keys.get(i), value);
 			}
 		
 			combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", (String) (cmbMatMedia.getSelectedItem()));

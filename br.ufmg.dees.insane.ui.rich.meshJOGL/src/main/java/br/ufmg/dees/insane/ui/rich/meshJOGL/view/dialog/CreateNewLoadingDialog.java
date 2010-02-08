@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
 import br.ufmg.dees.insane.util.loads.LoadingUtil;
+import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 
 /**
  * A dialog to create a new loading. <br>
@@ -126,6 +127,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					
 					LoadCaseUtil loadCase = new LoadCaseUtil(bundle2.getString("loadCase") + " " + x);
 					loadCase.setLoading(loading);
+					loadCase.setScalarFunction(new ConstantFunction());
 					
 					combinable.getLoadCases().add(loadCase);
 					

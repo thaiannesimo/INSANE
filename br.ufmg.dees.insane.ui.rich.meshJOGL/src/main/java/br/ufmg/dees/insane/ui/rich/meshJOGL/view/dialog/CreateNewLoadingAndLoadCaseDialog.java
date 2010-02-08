@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
 import br.ufmg.dees.insane.util.loads.LoadingUtil;
+import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 
 /**
  * A dialog to create a new loading and a new load case.
@@ -166,7 +167,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					// adding the LoadCaseUtil
 					LoadCaseUtil loadCase = new LoadCaseUtil(txtfLoadCase.getText());
 					loadCase.setLoading(loading);
-					
+					loadCase.setScalarFunction(new ConstantFunction());
 					
 					try {
 						combinable.getLoadCases().add(loadCase);

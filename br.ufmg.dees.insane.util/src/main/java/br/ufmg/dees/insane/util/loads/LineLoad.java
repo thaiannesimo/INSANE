@@ -46,7 +46,7 @@ public class LineLoad extends DomainLoad implements Serializable {
 	 * 
 	 */
 	public LineLoad() {
-		super.setList(new ArrayList<PointLoad>());		
+		super.setList(new ArrayList<PointLoadUtil>());		
 	}
 	
 
@@ -54,7 +54,7 @@ public class LineLoad extends DomainLoad implements Serializable {
 	 * @param id the label
 	 */
 	public LineLoad(String id) {
-		super.setList(new ArrayList<PointLoad>());	
+		super.setList(new ArrayList<PointLoadUtil>());	
 		super.setId(id);
 	}
 

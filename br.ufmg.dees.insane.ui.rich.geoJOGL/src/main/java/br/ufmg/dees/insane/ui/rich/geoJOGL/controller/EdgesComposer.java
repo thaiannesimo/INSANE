@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -199,7 +200,9 @@ public class EdgesComposer implements Composable {
 			
 				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
 					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
-				} // end of "if"
+				}  else if (draw.contains(p) & controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					controller.getSelectedEdgesList().remove((Edge) draw.getRepresents());
+				}
 			} // end of "for"
 		da.recompose();
 		} //end of "if"

@@ -46,7 +46,7 @@ public class PontualLoad extends DomainLoad implements Serializable {
 	 * 
 	 */
 	public PontualLoad() {
-		super.setList(new ArrayList<PointLoad>());		
+		super.setList(new ArrayList<PointLoadUtil>());		
 	}
 	
 
@@ -54,7 +54,7 @@ public class PontualLoad extends DomainLoad implements Serializable {
 	 * @param id the label
 	 */
 	public PontualLoad(String id) {
-		super.setList(new ArrayList<PointLoad>());	
+		super.setList(new ArrayList<PointLoadUtil>());	
 		super.setId(id);
 	}
 

@@ -254,6 +254,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		if (vOn) {
 			show.setSelected(true);
 		}
+		vOnFINAL = show.isSelected();
 		generalPanel.add(show);
 		
 		selectable.setText(bundle.getString("dlgSSelecV"));
@@ -279,6 +280,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectable.setEnabled(false);
 		}
+		vSelFINAL = selectable.isSelected();
 		generalPanel.add(selectable);
 		
 		markSize.setText(bundle.getString("dlgSMarkSize"));
@@ -310,6 +312,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			markSizeValues.setEnabled(false);
 		}
+		vMarkFINAL = (markSizeValues.getSelectedIndex() + 1);
 		generalPanel.add(markSizeValues);
 		
 		coords.setText(bundle.getString("dlgSShowCoords"));
@@ -335,6 +338,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			coords.setEnabled(false);
 		}
+		vCoordsFINAL = coords.isSelected();
 		generalPanel.add(coords);
 		
 		colorsPanel.setLayout(null);
@@ -368,6 +372,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			unselectedColor.setEnabled(false);
 		}
+		vColorUSFINAL = unselectedColor.getBackground();
 		colorsPanel.add(unselectedColor);
 		
 		selected.setText(bundle.getString("dlgSSelected"));
@@ -397,6 +402,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectedColor.setEnabled(false);
 		}
+		vColorSFINAL = selectedColor.getBackground();
 		colorsPanel.add(selectedColor);
 		
 		idPanel.setLayout(null);
@@ -426,6 +432,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			idOn.setEnabled(false);
 		}
+		vIDFINAL = idOn.isSelected();
 		idPanel.add(idOn);
 		
 		fontSize.setText(bundle.getString("dlgSFontSize"));
@@ -470,6 +477,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fontSizeOptions.setEnabled(true);
 		} else {
 			fontSizeOptions.setEnabled(false);
+		}
+		if (fontSizeOptions.getSelectedIndex() == 0) {
+			vFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
+		} else if (fontSizeOptions.getSelectedIndex() == 1) {
+			vFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
+		} else {
+			vFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
 		}
 		idPanel.add(fontSizeOptions);
 		
@@ -554,6 +568,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		if (eOn) {
 			show.setSelected(true);
 		}
+		eOnFINAL = show.isSelected();
 		generalPanel.add(show);
 		
 		selectable.setText(bundle.getString("dlgSSelecE"));
@@ -579,6 +594,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectable.setEnabled(false);
 		}
+		eSelFINAL = selectable.isSelected();
 		generalPanel.add(selectable);
 		
 		thickness.setText(bundle.getString("dlgSThickness"));
@@ -610,6 +626,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			thicknessValues.setEnabled(false);
 		}
+		eWidthFINAL = (thicknessValues.getSelectedIndex() + 1);
 		generalPanel.add(thicknessValues);
 		
 		ctrlPts.setText(bundle.getString("dlgSShowCtrl"));
@@ -635,6 +652,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			ctrlPts.setEnabled(false);
 		}
+		eControlFINAL = ctrlPts.isSelected();
 		generalPanel.add(ctrlPts);
 		
 		colorsPanel.setLayout(null);
@@ -668,6 +686,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			unselectedColor.setEnabled(false);
 		}
+		eColorUSFINAL = unselectedColor.getBackground();
 		colorsPanel.add(unselectedColor);
 		
 		selected.setText(bundle.getString("dlgSSelected"));
@@ -697,6 +716,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectedColor.setEnabled(false);
 		}
+		eColorSFINAL = selectedColor.getBackground();
 		colorsPanel.add(selectedColor);
 		
 		idPanel.setLayout(null);
@@ -726,6 +746,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			idOn.setEnabled(false);
 		}
+		eIDFINAL = idOn.isSelected();
 		idPanel.add(idOn);
 		
 		fontSize.setText(bundle.getString("dlgSFontSize"));
@@ -771,6 +792,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			fontSizeOptions.setEnabled(false);
 		}
+		if (fontSizeOptions.getSelectedIndex() == 0) {
+			eFontSize = GLUT.BITMAP_HELVETICA_10;
+		} else if (fontSizeOptions.getSelectedIndex() == 1) {
+			eFontSize = GLUT.BITMAP_HELVETICA_12;
+		} else {
+			eFontSize = GLUT.BITMAP_HELVETICA_18;
+		}
 		idPanel.add(fontSizeOptions);
 		
 		edgesPanel.add(BorderLayout.NORTH, generalPanel);
@@ -792,164 +820,171 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		JPanel attPanel = new JPanel();
 		
 		JPanel nodePanel = new JPanel();
-		final JCheckBox showRestraints = new JCheckBox();
-		final JCheckBox showSprings = new JCheckBox();
-		final JCheckBox showPreDisp = new JCheckBox();
-		final JCheckBox showNodalLoads = new JCheckBox();
+		final JCheckBox showRestraintsCB = new JCheckBox();
+		final JCheckBox showSpringsCB = new JCheckBox();
+		final JCheckBox showPreDispCB = new JCheckBox();
+		final JCheckBox showNodalLoadsCB = new JCheckBox();
 
 		JPanel elementPanel = new JPanel();
-		final JCheckBox showReleases = new JCheckBox();
-		final JCheckBox showTemperature = new JCheckBox();
-		final JCheckBox showElementLoads = new JCheckBox();
+		final JCheckBox showReleasesCB = new JCheckBox();
+		final JCheckBox showTemperatureCB = new JCheckBox();
+		final JCheckBox showElementLoadsCB = new JCheckBox();
 		
 		nodePanel.setLayout(null);
 		nodePanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelNode"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(nodePanel, dim1);
 		
-		showRestraints.setText(bundle.getString("dlgCEShowRestraints"));
-		showRestraints.setFont(new Font("Arial", Font.PLAIN, 11));
-		showRestraints.setBounds(10, 15, width - 50, 25);
-		showRestraints.addActionListener(new ActionListener() {
+		showRestraintsCB.setText(bundle.getString("dlgCEShowRestraints"));
+		showRestraintsCB.setFont(new Font("Arial", Font.PLAIN, 11));
+		showRestraintsCB.setBounds(10, 15, width - 50, 25);
+		showRestraintsCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (showRestraints.isSelected()) {
+				if (showRestraintsCB.isSelected()) {
 					restraintsVisualizable.setIsOn(true);
 				} else {
 					restraintsVisualizable.setIsOn(false);
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				showRestraintsFINAL = showRestraints.isSelected();
+				showRestraintsFINAL = showRestraintsCB.isSelected();
 				setVisible(true);
 			}
 		});
 		if (this.showRestraints) {
-			showRestraints.setSelected(true);
+			showRestraintsCB.setSelected(true);
 		}
-		nodePanel.add(showRestraints);
+		showRestraintsFINAL = showRestraintsCB.isSelected();
+		nodePanel.add(showRestraintsCB);
 
-		showSprings.setText(bundle.getString("dlgCEShowSprings"));
-		showSprings.setFont(new Font("Arial", Font.PLAIN, 11));
-		showSprings.setBounds(10, 40, width - 50, 25);
-		showSprings.addActionListener(new ActionListener() {
+		showSpringsCB.setText(bundle.getString("dlgCEShowSprings"));
+		showSpringsCB.setFont(new Font("Arial", Font.PLAIN, 11));
+		showSpringsCB.setBounds(10, 40, width - 50, 25);
+		showSpringsCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (showSprings.isSelected()) {
+				if (showSpringsCB.isSelected()) {
 					springsVisualizable.setIsOn(true);
 				} else {
 					springsVisualizable.setIsOn(false);
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				showSpringsFINAL = showSprings.isSelected();
+				showSpringsFINAL = showSpringsCB.isSelected();
 				setVisible(true);
 			}
 		});
 		if (this.showSprings) {
-			showSprings.setSelected(true);
+			showSpringsCB.setSelected(true);
 		}
-		nodePanel.add(showSprings);
+		showSpringsFINAL = showSpringsCB.isSelected();
+		nodePanel.add(showSpringsCB);
 		
-		showPreDisp.setText(bundle.getString("dlgCEShowPreDisp"));
-		showPreDisp.setFont(new Font("Arial", Font.PLAIN, 11));
-		showPreDisp.setBounds(10, 65, width - 50, 25);
-		showPreDisp.addActionListener(new ActionListener() {
+		showPreDispCB.setText(bundle.getString("dlgCEShowPreDisp"));
+		showPreDispCB.setFont(new Font("Arial", Font.PLAIN, 11));
+		showPreDispCB.setBounds(10, 65, width - 50, 25);
+		showPreDispCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (showPreDisp.isSelected()) {
+				if (showPreDispCB.isSelected()) {
 					preDisplacementsVisualizable.setIsOn(true);
 				} else {
 					preDisplacementsVisualizable.setIsOn(false);
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				showPreDispFINAL = showPreDisp.isSelected();
+				showPreDispFINAL = showPreDispCB.isSelected();
 				setVisible(true);
 			}
 		});
 		if (this.showPreDisp) {
-			showPreDisp.setSelected(true);
+			showPreDispCB.setSelected(true);
 		}
-		nodePanel.add(showPreDisp);
+		showPreDispFINAL = showPreDispCB.isSelected();
+		nodePanel.add(showPreDispCB);
 		
-		showNodalLoads.setText(bundle.getString("dlgCEShowNodalLoads"));
-		showNodalLoads.setFont(new Font("Arial", Font.PLAIN, 11));
-		showNodalLoads.setBounds(10, 90, width - 50, 25);
-		showNodalLoads.addActionListener(new ActionListener() {
+		showNodalLoadsCB.setText(bundle.getString("dlgCEShowNodalLoads"));
+		showNodalLoadsCB.setFont(new Font("Arial", Font.PLAIN, 11));
+		showNodalLoadsCB.setBounds(10, 90, width - 50, 25);
+		showNodalLoadsCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (showNodalLoads.isSelected()) {
+				if (showNodalLoadsCB.isSelected()) {
 					nodalLoadVisualizable.setIsOn(true);
 				} else {
 					nodalLoadVisualizable.setIsOn(false);
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				showNodalLoadsFINAL = showNodalLoads.isSelected();
+				showNodalLoadsFINAL = showNodalLoadsCB.isSelected();
 				setVisible(true);
 			}
 		});
 		if (this.showNodalLoads) {
-			showNodalLoads.setSelected(true);
+			showNodalLoadsCB.setSelected(true);
 		}
-		nodePanel.add(showNodalLoads);
+		showNodalLoadsFINAL = showNodalLoadsCB.isSelected();
+		nodePanel.add(showNodalLoadsCB);
 		
 		elementPanel.setLayout(null);
 		elementPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelElement"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(elementPanel, dim2);
 		
-		showReleases.setText(bundle.getString("dlgCEShowReleases"));
-		showReleases.setFont(new Font("Arial", Font.PLAIN, 11));
-		showReleases.setBounds(10, 15, width - 50, 25);
-		showReleases.addActionListener(new ActionListener() {
+		showReleasesCB.setText(bundle.getString("dlgCEShowReleases"));
+		showReleasesCB.setFont(new Font("Arial", Font.PLAIN, 11));
+		showReleasesCB.setBounds(10, 15, width - 50, 25);
+		showReleasesCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (showReleases.isSelected()) {
+				if (showReleasesCB.isSelected()) {
 					releasesVisualizable.setIsOn(true);
 				} else {
 					releasesVisualizable.setIsOn(false);
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				showReleasesFINAL = showReleases.isSelected();
+				showReleasesFINAL = showReleasesCB.isSelected();
 				setVisible(true);
 			}
 		});
 		if (this.showReleases) {
-			showReleases.setSelected(true);
+			showReleasesCB.setSelected(true);
 		}
-		elementPanel.add(showReleases);
+		showReleasesFINAL = showReleasesCB.isSelected();
+		elementPanel.add(showReleasesCB);
 
-		showTemperature.setText(bundle.getString("dlgCEShowTemperature"));
-		showTemperature.setFont(new Font("Arial", Font.PLAIN, 11));
-		showTemperature.setBounds(10, 40, width - 50, 25);
-		showTemperature.addActionListener(new ActionListener() {
+		showTemperatureCB.setText(bundle.getString("dlgCEShowTemperature"));
+		showTemperatureCB.setFont(new Font("Arial", Font.PLAIN, 11));
+		showTemperatureCB.setBounds(10, 40, width - 50, 25);
+		showTemperatureCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (showTemperature.isSelected()) {
+				if (showTemperatureCB.isSelected()) {
 					//temperatureVisualizable.setIsOn(true);
 				} else {
 					//temperatureVisualizable.setIsOn(false);
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				showTemperatureFINAL = showTemperature.isSelected();
+				showTemperatureFINAL = showTemperatureCB.isSelected();
 				setVisible(true);
 			}
 		});
 		if (this.showTemperature) {
-			showTemperature.setSelected(true);
+			showTemperatureCB.setSelected(true);
 		}
-		elementPanel.add(showTemperature);
-		showTemperature.setEnabled(false);
+		showTemperatureFINAL = showTemperatureCB.isSelected();
+		elementPanel.add(showTemperatureCB);
+		showTemperatureCB.setEnabled(false);
 		
-		showElementLoads.setText(bundle.getString("dlgCEShowElementLoads"));
-		showElementLoads.setFont(new Font("Arial", Font.PLAIN, 11));
-		showElementLoads.setBounds(10, 65, width - 50, 25);
-		showElementLoads.addActionListener(new ActionListener() {
+		showElementLoadsCB.setText(bundle.getString("dlgCEShowElementLoads"));
+		showElementLoadsCB.setFont(new Font("Arial", Font.PLAIN, 11));
+		showElementLoadsCB.setBounds(10, 65, width - 50, 25);
+		showElementLoadsCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (showElementLoads.isSelected()) {
+				if (showElementLoadsCB.isSelected()) {
 					elementLoadVisualizable.setIsOn(true);
 				} else {
 					elementLoadVisualizable.setIsOn(false);
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				showElementLoadsFINAL = showElementLoads.isSelected();
+				showElementLoadsFINAL = showElementLoadsCB.isSelected();
 				setVisible(true);
 			}
 		});
 		if (this.showElementLoads) {
-			showElementLoads.setSelected(true);
+			showElementLoadsCB.setSelected(true);
 		}
-		elementPanel.add(showElementLoads);
+		showElementLoadsFINAL = showElementLoadsCB.isSelected();
+		elementPanel.add(showElementLoadsCB);
 		
 		attPanel.add(BorderLayout.NORTH, nodePanel);
 		attPanel.add(BorderLayout.CENTER, elementPanel);

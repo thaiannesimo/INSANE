@@ -561,7 +561,7 @@ private static final long		serialVersionUID	= 1L;
 			fieldDistB.setEnabled(false);
 						
 			try {							
-						if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() > Double.parseDouble(fieldDistB.getText())) {
+						if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() >= Double.parseDouble(fieldDistB.getText())) {
 							ArrayList<PointLoadUtil> pl = new ArrayList<PointLoadUtil>();
 							
 							DoublePointValues valuesA = new DoublePointValues();

@@ -296,6 +296,9 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 						usedLoadCasesList.setEnabled(false);
 						notUsedLoadCasesList.setEnabled(false);
 						
+						buttonToRight.setEnabled(false);
+						buttonToLeft.setEnabled(false);
+						
 						scrollPane1.repaint();
 						scrollPane2.repaint();
 				  		scrollPane3.repaint();
