@@ -298,8 +298,8 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		// apply button
 		applyButton = new JButton();
 
-		applyButton.setText("APPLY");
-		applyButton.setFont(new Font(bundle.getString("dlgCFMBtnApply"), Font.PLAIN, 11));
+		applyButton.setText(bundle.getString("dlgCFMBtnApply"));
+		applyButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(applyButton);
 		applyButton.setBounds(20, 315, 70, 25);
 		applyButton.addActionListener(new ActionListener() {

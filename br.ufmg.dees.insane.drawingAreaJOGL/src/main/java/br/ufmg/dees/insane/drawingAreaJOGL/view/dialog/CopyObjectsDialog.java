@@ -921,6 +921,14 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			newV = dataStructure.getVertex(coords);
 		}
 		
+		if (v.isCtrlVertex()) {
+			newV.setCtrlVertex(true);
+		}
+		
+		if (v.isNotMovable()) {
+			newV.setNotMovable(true);
+		}
+		
 		return newV;
 	}
 	

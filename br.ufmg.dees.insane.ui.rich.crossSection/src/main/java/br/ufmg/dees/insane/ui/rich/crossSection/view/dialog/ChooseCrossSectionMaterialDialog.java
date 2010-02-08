@@ -306,8 +306,8 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		// apply button
 		applyButton = new JButton();
 
-		applyButton.setText("APPLY");
-		applyButton.setFont(new Font(bundle.getString("dlgCCSMBtnApply"), Font.PLAIN, 11));
+		applyButton.setText(bundle.getString("dlgCCSMBtnApply"));
+		applyButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(applyButton);
 		applyButton.setBounds(20, 315, 70, 25);
 		applyButton.addActionListener(new ActionListener() {

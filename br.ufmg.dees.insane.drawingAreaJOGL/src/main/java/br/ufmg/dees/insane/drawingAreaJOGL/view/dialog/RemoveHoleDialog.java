@@ -43,6 +43,7 @@ import javax.swing.JDialog;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
@@ -183,8 +184,13 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		panelVertices.add(verticesScrollPane);
 		repaintAll();
 
-		// get face info button
+		// buttons
 		getInfoFButton = new JButton();
+		getInfoHButton = new JButton();
+		removeHoleButton = new JButton();
+		closeButton = new JButton();
+		
+		// get face info button
 		getInfoFButton.setText(">>");
 		getInfoFButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(getInfoFButton);
@@ -210,7 +216,6 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		});
 		
 		// get hole info button
-		getInfoHButton = new JButton();
 		getInfoHButton.setText(">>");
 		getInfoHButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(getInfoHButton);
@@ -220,6 +225,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				controller.deSelectAll();
 				
+				String selectedValue = hList.getSelectedValue() + "";
 				int index = (int) Double.parseDouble(((String) hList.getSelectedValue()).split(" ")[1]);
 				loop = holesList.get(index);
 				verticesList = new LinkedList<Vertex>();
@@ -234,13 +240,14 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 					controller.getSelectedFacesList().add(face);
 				}
 				
+				removeHoleButton.setEnabled(true);
 				updateLists();
+				hList.setSelectedValue(selectedValue, true);
 				repaintAll();
 			}
 		});
 		
 		// remove hole button
-		removeHoleButton = new JButton();
 		removeHoleButton.setText(bundle.getString("dlgRHRemove"));
 		removeHoleButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(removeHoleButton);
@@ -252,11 +259,12 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 				opKHMF.removeHole(face, loop);
 				updateLists();
 				repaintAll();
+				removeHoleButton.setEnabled(false);
 			}
 		});
+		removeHoleButton.setEnabled(false);
 		
 		// close button
-		closeButton = new JButton();
 		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
@@ -306,6 +314,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		fList.setBackground(new Color(0, 0, 0));
 		fList.setForeground(new Color(0, 255, 0));
 		fList.setFont(new Font("Arial", Font.PLAIN, 11));
+		fList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		
 		// holes list
 		int sizeH = holesList.size() - 1;
@@ -323,6 +332,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		hList.setBackground(new Color(0, 0, 0));
 		hList.setForeground(new Color(0, 255, 0));
 		hList.setFont(new Font("Arial", Font.PLAIN, 11));
+		hList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		
 		// vertices list
 		int sizeV = verticesList.size();
@@ -340,6 +350,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		vList.setBackground(new Color(0, 0, 0));
 		vList.setForeground(new Color(0, 255, 0));
 		vList.setFont(new Font("Arial", Font.PLAIN, 11));
+		vList.setEnabled(false);
 	}
 	
 	/**

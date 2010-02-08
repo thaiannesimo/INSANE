@@ -26,7 +26,9 @@
 package br.ufmg.dees.insane.commons.command;
 
 import java.util.ResourceBundle;
+
 import javax.swing.JInternalFrame;
+
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 

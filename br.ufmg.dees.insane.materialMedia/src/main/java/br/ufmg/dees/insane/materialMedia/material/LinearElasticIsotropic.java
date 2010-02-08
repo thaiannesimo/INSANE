@@ -53,6 +53,8 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 		this.setMaterialValues(Material.POISSON, poisson);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
+		this.setMaterialValues(Material.THERMAL_COEFF, 0.0);
+		
 	}
 
 

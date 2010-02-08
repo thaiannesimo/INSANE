@@ -377,6 +377,14 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			}
 		}
 		
+		if (v.isCtrlVertex()) {
+			newV.setCtrlVertex(true);
+		}
+		
+		if (v.isNotMovable()) {
+			newV.setNotMovable(true);
+		}
+		
 		return newV;
 	}
 	

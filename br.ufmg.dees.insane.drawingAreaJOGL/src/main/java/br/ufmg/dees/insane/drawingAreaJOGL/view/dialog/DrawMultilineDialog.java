@@ -33,20 +33,19 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionSelectedCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
@@ -54,10 +53,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -213,8 +210,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 					controller.setDataStructure(dataStructure);
 				} else {
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+							dataStructure.getFacesList().removeFirst();
 						}	
 					}
 					
@@ -291,9 +288,11 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		makeFaceButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				makeFace(eList);
-				counter = 0;
-				eList.clear();
+				controller.deSelectAll();
+				controller.setSelectedEdgesList(eList);
+				
+				new DrawRegionSelectedCommand(intFrame);
+				
 				addVertexButton.setEnabled(true);
 				makeFaceButton.setEnabled(false);
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
@@ -301,6 +300,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				}
 				da.recompose();
 				da.display();
+				
+				eList = new ArrayList<Edge>();
 			}
 		});
 		makeFaceButton.setEnabled(false);
@@ -374,28 +375,4 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		}
 	}
 	
-	/**
-	 * Makes a face using the created edges.
-	 * @param eList the list of edges
-	 */
-	private void makeFace(ArrayList<Edge> eList) {
-		if (eList.size() > 2) {
-			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = dataStructure.getHalfEdgesToFace(eList);
-			
-			if (dataStructure.verifyFaceHE(heList)) {
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-				opMF.addFace(heList);
-				controller.setDataStructure(dataStructure);
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-			}
-			
-			heList.clear();
-		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDMMsg"), "Ooops...", 1);
-		}
-		
-	}
-
 } // end

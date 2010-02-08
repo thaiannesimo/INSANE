@@ -371,4 +371,38 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	public void setDegenerationValues(HashMap<String, Double> map) {
 		degenerationValues = map;
 	}
+	
+	public void setDegenerationValues2(HashMap<String, Double> map) {
+		this.area = map.get(Degeneration.AREA);
+		this.height = map.get(Degeneration.HEIGHT);
+		this.formFactorY = map.get(Degeneration.FORM_FACTOR_Y);
+		this.formFactorZ = map.get(Degeneration.FORM_FACTOR_Z);
+		this.ix = map.get(Degeneration.INERTIA_X);
+		this.iy = map.get(Degeneration.INERTIA_Y);
+		this.iz = map.get(Degeneration.INERTIA_Z);
+		this.thickness = map.get(Degeneration.THICKNESS);
+		this.degenerationValues = map;
+	}
+	
+	public void setDegenerationValues2(String s, Double value) {
+		if (s.equals(Degeneration.AREA)) {
+			this.area = value;
+		} else if (s.equals(Degeneration.HEIGHT)) {
+			this.height = value;
+		} else if (s.equals(Degeneration.FORM_FACTOR_Y)) {
+			this.formFactorY = value;
+		} else if (s.equals(Degeneration.FORM_FACTOR_Z)) {
+			this.formFactorZ = value;
+		} else if (s.equals(Degeneration.INERTIA_X)) {
+			this.ix = value;
+		} else if (s.equals(Degeneration.INERTIA_Y)) {
+			this.iy = value;
+		} else if (s.equals(Degeneration.INERTIA_Z)) {
+			this.iz = value;
+		} else if (s.equals(Degeneration.THICKNESS)) {
+			this.thickness = value;
+		}
+		
+		this.getDegenerationValues().put(s, value);
+	}
 }

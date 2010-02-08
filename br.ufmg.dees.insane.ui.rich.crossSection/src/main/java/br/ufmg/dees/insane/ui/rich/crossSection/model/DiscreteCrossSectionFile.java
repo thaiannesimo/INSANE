@@ -94,9 +94,5 @@ public class DiscreteCrossSectionFile implements Serializable {
 	public void setCombinable(Combinable combinable) {
 		this.combinable = combinable;
 	}
-	
-	
-	
-	
 
 }

@@ -164,6 +164,14 @@ public class CopyObjectsSelectedCommand implements Command {
 			newV = dataStructure.getVertex(coords);
 		}
 		
+		if (v.isCtrlVertex()) {
+			newV.setCtrlVertex(true);
+		}
+		
+		if (v.isNotMovable()) {
+			newV.setNotMovable(true);
+		}
+		
 		return newV;
 	}
 	

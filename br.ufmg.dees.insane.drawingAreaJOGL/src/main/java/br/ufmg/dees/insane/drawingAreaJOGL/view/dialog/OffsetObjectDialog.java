@@ -371,6 +371,15 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			opMV.addVertex(p);
+			
+			if (v.isCtrlVertex()) {
+				dataStructure.getVertex(p).setCtrlVertex(true);
+			}
+			
+			if (v.isNotMovable()) {
+				dataStructure.getVertex(p).setNotMovable(true);
+			}
+			
 			vertices.add(dataStructure.getVertex(p));
 		}
 		return vertices;
@@ -492,7 +501,6 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	 * @return the new vertex
 	 */
 	private Vertex offsetVertex2(Vertex v) {
-		Vertex vertex = new Vertex();
 		IPoint3d coords = v.getCoords();
 		int j = 0;
 		
@@ -518,15 +526,22 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		
 		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 		opMV.addVertex(p);
-		vertex = dataStructure.getVertex(p);
 		
-		return vertex;
+		if (v.isCtrlVertex()) {
+			dataStructure.getVertex(p).setCtrlVertex(true);
+		}
+		
+		if (v.isNotMovable()) {
+			dataStructure.getVertex(p).setNotMovable(true);
+		}
+		
+		return dataStructure.getVertex(p);
 	}
 	
 	/**
 	 * This method offsets the selected edge.
 	 * @param e the edge to offset
-	 * @return the offsetted edge
+	 * @return the new edge
 	 */
 	private Edge offsetEdge2(Edge e) {
 		Curve curve = e.getShapeCurve();
@@ -628,7 +643,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	/**
 	 * This method offsets the face.
 	 * @param f the face to offset
-	 * @return the offsetted face
+	 * @return the new face
 	 */
 	private Face offsetFace(Face f) {
 		for (int i = 0; i < f.getLoopList().size(); i++) {

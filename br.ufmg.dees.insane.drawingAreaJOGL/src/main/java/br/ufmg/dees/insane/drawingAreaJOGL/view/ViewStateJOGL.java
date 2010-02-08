@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
@@ -70,9 +72,11 @@ public class ViewStateJOGL implements Serializable {
 	private DegenerationVisualizable degenerationVisualizable = new DegenerationVisualizable();
 	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
 	private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
+	private ReleasesVisualizable releasesVisualizable = new ReleasesVisualizable();
 	private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
 	private RestraintsStateVisualizable restraintsStateVisualizable = new RestraintsStateVisualizable();
 	private SpringsVisualizable springsVisualizable = new SpringsVisualizable();
+	private PreDisplacementsVisualizable preDisplacementsVisualizable = new PreDisplacementsVisualizable();
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 	private SelectionVisualizable selectionVisualizable = new SelectionVisualizable();
@@ -682,20 +686,6 @@ public class ViewStateJOGL implements Serializable {
 	}
 
 	/**
-	 * @return the restraintsStateVisualizable
-	 */
-	public RestraintsStateVisualizable getRestraintsStateVisualizable() {
-		return restraintsStateVisualizable;
-	}
-
-	/**
-	 * @param restraintsStateVisualizable the restraintsStateVisualizable to set
-	 */
-	public void setRestraintsStateVisualizable(RestraintsStateVisualizable restraintsStateVisualizable) {
-		this.restraintsStateVisualizable = restraintsStateVisualizable;
-	}
-	
-	/**
 	 * @return the springsVisualizable
 	 */
 	public SpringsVisualizable getSpringsVisualizable() {
@@ -735,6 +725,35 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setBoundaryVisualizable(BoundaryVisualizable boundaryVisualizable) {
 		this.boundaryVisualizable = boundaryVisualizable;
+	}
+	
+	/**
+	 * @return the releasesVisualizable
+	 */
+	public ReleasesVisualizable getReleasesVisualizable() {
+		return releasesVisualizable;
+	}
+
+	/**
+	 * @param releasesVisualizable the releasesVisualizable to set
+	 */
+	public void setReleasesVisualizable(ReleasesVisualizable releasesVisualizable) {
+		this.releasesVisualizable = releasesVisualizable;
+	}
+
+	/**
+	 * @return the preDisplacementsVisualizable
+	 */
+	public PreDisplacementsVisualizable getPreDisplacementsVisualizable() {
+		return preDisplacementsVisualizable;
+	}
+
+	/**
+	 * @param preDisplacementsVisualizable the preDisplacementsVisualizable to set
+	 */
+	public void setPreDisplacementsVisualizable(
+			PreDisplacementsVisualizable preDisplacementsVisualizable) {
+		this.preDisplacementsVisualizable = preDisplacementsVisualizable;
 	}
 
 	/**
@@ -1285,4 +1304,20 @@ public class ViewStateJOGL implements Serializable {
 	public void setAxisMarkSize(double axisMarkSize) {
 		this.axisMarkSize = axisMarkSize;
 	}
+
+	/**
+	 * @return the restraintsStateVisualizable
+	 */
+	public RestraintsStateVisualizable getRestraintsStateVisualizable() {
+		return restraintsStateVisualizable;
+	}
+
+	/**
+	 * @param restraintsStateVisualizable the restraintsStateVisualizable to set
+	 */
+	public void setRestraintsStateVisualizable(
+			RestraintsStateVisualizable restraintsStateVisualizable) {
+		this.restraintsStateVisualizable = restraintsStateVisualizable;
+	}
+	
 }

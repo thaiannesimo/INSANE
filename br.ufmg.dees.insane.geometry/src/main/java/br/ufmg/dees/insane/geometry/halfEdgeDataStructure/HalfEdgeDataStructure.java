@@ -251,7 +251,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 				return plnSub.getFaceList().get(i);
 			}
 		}
-		String m = "The model don't contains this Face";
+		String m = "The model doesn't contain this Face";
 		return m;
 	}
 

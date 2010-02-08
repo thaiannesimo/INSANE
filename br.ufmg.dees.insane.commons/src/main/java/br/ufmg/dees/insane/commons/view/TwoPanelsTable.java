@@ -67,13 +67,14 @@ public class TwoPanelsTable extends Container {
     private ArrayList<String> list;
     private int compType;
     private Color foreground;
+    private static int dimension = 160;
     
     private String leftHeader;
     private String rightHeader;
     
     private static Color headerColor = new Color(200, 200, 200);
-    private static Dimension dimComp = new Dimension(160, 25);
-    private static Dimension dimHeader = new Dimension(160, 30);
+    private static Dimension dimComp = new Dimension(dimension, 25);
+    private static Dimension dimHeader = new Dimension(dimension, 30);
 	
     /**
      * The default constructor.
@@ -86,6 +87,21 @@ public class TwoPanelsTable extends Container {
 		this.list = leftList;
 		this.compType = compType;
 		this.foreground = Color.GREEN;
+    }
+    
+    /**
+     * The second constructor.
+     * @param parent the table container of the dialog
+     * @param leftList the list of labels of the left panel
+     * @param compType the type of component to the right panel
+     * @param dimension the dimension of the component
+     */
+    public TwoPanelsTable(JComponent parent, ArrayList<String> leftList, int compType, int dimension) {
+    	this.parent = parent;
+		this.list = leftList;
+		this.compType = compType;
+		this.foreground = Color.GREEN;
+		TwoPanelsTable.dimension = dimension;
     }
     
     /**
@@ -123,6 +139,11 @@ public class TwoPanelsTable extends Container {
         jScrollPane.setViewportView(jPanel1);
         
         parent.add(jScrollPane);
+        
+        jPanel1.repaint();
+        jPanel2.repaint();
+        jPanel3.repaint();
+        parent.repaint();
     }
     
     /**
@@ -254,6 +275,27 @@ public class TwoPanelsTable extends Container {
     	} else if (compType == COMPONENT_JTEXTFIELD) {
     		((JTextField) listR.get(row + 1)).setText("" + value);
     	}
+    }
+    
+    /**
+     * A method to update the leftList.
+     * @param leftList the new leftList
+     */
+    public void updateLeftList(ArrayList<String> leftList) {
+    	list = new ArrayList<String>();
+    	list = leftList;
+    	
+    	listL = new ArrayList<JComponent>();
+    	listR = new ArrayList<JComponent>();
+    	
+    	this.makeLists();
+    	
+    	for (int i = 1; i < listL.size(); i++) {
+    		((JTextField) listL.get(i)).setText(list.get(i - 1));
+    		((JTextField) listL.get(i)).repaint();
+		}
+    	
+    	this.enable();
     }
     
     /**

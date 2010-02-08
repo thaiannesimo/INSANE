@@ -236,6 +236,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		if (vOn) {
 			show.setSelected(true);
 		}
+		vOnFINAL = show.isSelected();
 		generalPanel.add(show);
 		
 		selectable.setText(bundle.getString("dlgSSelecV"));
@@ -261,6 +262,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectable.setEnabled(false);
 		}
+		vSelFINAL = selectable.isSelected();
 		generalPanel.add(selectable);
 		
 		markSize.setText(bundle.getString("dlgSMarkSize"));
@@ -292,6 +294,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			markSizeValues.setEnabled(false);
 		}
+		vMarkFINAL = (markSizeValues.getSelectedIndex() + 1);
 		generalPanel.add(markSizeValues);
 		
 		coords.setText(bundle.getString("dlgSShowCoords"));
@@ -317,6 +320,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			coords.setEnabled(false);
 		}
+		vCoordsFINAL = coords.isSelected();
 		generalPanel.add(coords);
 		
 		colorsPanel.setLayout(null);
@@ -350,6 +354,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			unselectedColor.setEnabled(false);
 		}
+		vColorUSFINAL = unselectedColor.getBackground();
 		colorsPanel.add(unselectedColor);
 		
 		selected.setText(bundle.getString("dlgSSelected"));
@@ -379,6 +384,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectedColor.setEnabled(false);
 		}
+		vColorSFINAL = selectedColor.getBackground();
 		colorsPanel.add(selectedColor);
 		
 		idPanel.setLayout(null);
@@ -408,6 +414,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			idOn.setEnabled(false);
 		}
+		vIDFINAL = idOn.isSelected();
 		idPanel.add(idOn);
 		
 		fontSize.setText(bundle.getString("dlgSFontSize"));
@@ -452,6 +459,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fontSizeOptions.setEnabled(true);
 		} else {
 			fontSizeOptions.setEnabled(false);
+		}
+		if (fontSizeOptions.getSelectedIndex() == 0) {
+			vFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
+		} else if (fontSizeOptions.getSelectedIndex() == 1) {
+			vFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
+		} else {
+			vFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
 		}
 		idPanel.add(fontSizeOptions);
 		
@@ -536,6 +550,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		if (eOn) {
 			show.setSelected(true);
 		}
+		eOnFINAL = show.isSelected();
 		generalPanel.add(show);
 		
 		selectable.setText(bundle.getString("dlgSSelecE"));
@@ -561,6 +576,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectable.setEnabled(false);
 		}
+		eSelFINAL = selectable.isSelected();
 		generalPanel.add(selectable);
 		
 		thickness.setText(bundle.getString("dlgSThickness"));
@@ -592,6 +608,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			thicknessValues.setEnabled(false);
 		}
+		eWidthFINAL = (thicknessValues.getSelectedIndex() + 1);
 		generalPanel.add(thicknessValues);
 		
 		ctrlPts.setText(bundle.getString("dlgSShowCtrl"));
@@ -617,6 +634,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			ctrlPts.setEnabled(false);
 		}
+		eControlFINAL = ctrlPts.isSelected();
 		generalPanel.add(ctrlPts);
 		
 		colorsPanel.setLayout(null);
@@ -650,6 +668,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			unselectedColor.setEnabled(false);
 		}
+		eColorUSFINAL = unselectedColor.getBackground();
 		colorsPanel.add(unselectedColor);
 		
 		selected.setText(bundle.getString("dlgSSelected"));
@@ -679,6 +698,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectedColor.setEnabled(false);
 		}
+		eColorSFINAL = selectedColor.getBackground();
 		colorsPanel.add(selectedColor);
 		
 		idPanel.setLayout(null);
@@ -708,6 +728,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			idOn.setEnabled(false);
 		}
+		eIDFINAL = idOn.isSelected();
 		idPanel.add(idOn);
 		
 		fontSize.setText(bundle.getString("dlgSFontSize"));
@@ -752,6 +773,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fontSizeOptions.setEnabled(true);
 		} else {
 			fontSizeOptions.setEnabled(false);
+		}
+		if (fontSizeOptions.getSelectedIndex() == 0) {
+			eFontSize = GLUT.BITMAP_HELVETICA_10;
+		} else if (fontSizeOptions.getSelectedIndex() == 1) {
+			eFontSize = GLUT.BITMAP_HELVETICA_12;
+		} else {
+			eFontSize = GLUT.BITMAP_HELVETICA_18;
 		}
 		idPanel.add(fontSizeOptions);
 		
@@ -841,6 +869,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		if (fOn) {
 			show.setSelected(true);
 		}
+		fOnFINAL = show.isSelected();
 		generalPanel.add(show);
 		
 		selectable.setText(bundle.getString("dlgSSelecF"));
@@ -866,6 +895,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectable.setEnabled(false);
 		}
+		fSelFINAL = selectable.isSelected();
 		generalPanel.add(selectable);
 
 		opaqueColors.setText(bundle.getString("dlgSOpaqueColors"));
@@ -895,6 +925,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			opaqueColors.setEnabled(false);
 		}
+		fOpaqueFINAL = opaqueColors.isSelected();
 		generalPanel.add(opaqueColors);
 		
 		transparency.setText(bundle.getString("dlgSTransparency"));
@@ -942,6 +973,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			transparencyValues.setEnabled(false);
 		}
+		float opacity = (transparencyValues.getSelectedIndex() + 1.0f) / 10.0f;
+		fTransparencyValueFINAL = 1.0f - opacity;
 		generalPanel.add(transparencyValues);
 		
 		colorsPanel.setLayout(null);
@@ -975,6 +1008,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			unselectedColor.setEnabled(false);
 		}
+		fColorUSFINAL = unselectedColor.getBackground();
 		colorsPanel.add(unselectedColor);
 		
 		selected.setText(bundle.getString("dlgSSelected"));
@@ -1004,6 +1038,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			selectedColor.setEnabled(false);
 		}
+		fColorSFINAL = selectedColor.getBackground();
 		colorsPanel.add(selectedColor);
 		
 		idPanel.setLayout(null);
@@ -1033,6 +1068,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		} else {
 			idOn.setEnabled(false);
 		}
+		fIDFINAL = idOn.isSelected();
 		idPanel.add(idOn);
 		
 		fontSize.setText(bundle.getString("dlgSFontSize"));
@@ -1077,6 +1113,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fontSizeOptions.setEnabled(true);
 		} else {
 			fontSizeOptions.setEnabled(false);
+		}
+		if (fontSizeOptions.getSelectedIndex() == 0) {
+			fFontSize = GLUT.BITMAP_HELVETICA_10;
+		} else if (fontSizeOptions.getSelectedIndex() == 1) {
+			fFontSize = GLUT.BITMAP_HELVETICA_12;
+		} else {
+			fFontSize = GLUT.BITMAP_HELVETICA_18;
 		}
 		idPanel.add(fontSizeOptions);
 		
@@ -1141,9 +1184,38 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						DrawingAreaJOGL da = ((IViewJOGL) intF.getView()).getDrawingAreaJOGL();
 						da.recompose();
 						da.display();
-//						((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
-//						((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
 					}
+				} else {
+					vertexVisualizable.setIsOn(vOnFINAL);
+					vertexVisualizable.setLabelOn(vIDFINAL);
+					vertexVisualizable.setSelectable(vSelFINAL);
+					vertexVisualizable.setMarkSize(vMarkFINAL);
+					vertexVisualizable.setCoordsOn(vCoordsFINAL);
+					vertexVisualizable.setFontOpenGL(vFontSizeFINAL);
+					vertexVisualizable.setColor(vColorUSFINAL);
+					selectionVisualizable.setVertexSelectedColor(vColorSFINAL);
+					
+					edgeVisualizable.setIsOn(eOnFINAL);
+					edgeVisualizable.setLabelOn(eIDFINAL);
+					edgeVisualizable.setSelectable(eSelFINAL);
+					edgeVisualizable.setWidth(eWidthFINAL);
+					vertexVisualizable.setCtrlPtsOn(eControlFINAL);
+					edgeVisualizable.setFontOpenGL(eFontSizeFINAL);
+					edgeVisualizable.setColor(eColorUSFINAL);
+					selectionVisualizable.setEdgeSelectedColor(eColorSFINAL);
+					
+					faceVisualizable.setIsOn(fOnFINAL);
+					faceVisualizable.setLabelOn(fIDFINAL);
+					faceVisualizable.setSelectable(fSelFINAL);
+					faceVisualizable.setOpaqueColors(fOpaqueFINAL);
+					faceVisualizable.setIntensity(fTransparencyValueFINAL);
+					faceVisualizable.setFontOpenGL(fFontSizeFINAL);
+					faceVisualizable.setColor(fColorUSFINAL);
+					selectionVisualizable.setFaceSelectedColor(fColorSFINAL);
+					
+					DrawingAreaJOGL da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+					da.recompose();
+					da.display();
 				}
 				dispose();
 			}
@@ -1198,8 +1270,6 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						DrawingAreaJOGL da = ((IViewJOGL) intF.getView()).getDrawingAreaJOGL();
 						da.recompose();
 						da.display();
-//						((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
-//						((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
 					}
 				} else {
 					vertexVisualizable.setIsOn(vOn);
@@ -1232,8 +1302,6 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					DrawingAreaJOGL da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 					da.recompose();
 					da.display();
-//					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-//					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 				}
 				
 				dispose();
