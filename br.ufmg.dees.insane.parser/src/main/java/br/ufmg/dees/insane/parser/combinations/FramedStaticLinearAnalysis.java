@@ -90,6 +90,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	 */
 	public FramedStaticLinearAnalysis() {
 		super.setMaterialsMap(new HashMap<String, Material>());
+		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		super.setProblemDriver(new Frame());
 		super.setLoadings(new ArrayList<LoadingUtil>());

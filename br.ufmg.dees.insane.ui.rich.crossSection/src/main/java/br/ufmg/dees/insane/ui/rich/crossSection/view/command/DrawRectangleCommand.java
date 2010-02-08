@@ -26,16 +26,13 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawRectangleDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
  *  
- * @author Débora Cordeiro
+ * @author Debora Cordeiro
  * @since 2008
  */
 public class DrawRectangleCommand implements Command {
@@ -54,23 +51,11 @@ public class DrawRectangleCommand implements Command {
 	/**
 	 *The execute method for this command. It calls the dialog box.
 	 */
-	public void execute() {
-		
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
-		
-		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+	public void execute() {		
 				
-		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		((CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		
 		DrawRectangleDialog dlg = new DrawRectangleDialog(intFrame, false);
 		dlg.setVisible(true);
-			
-		
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
-
+	
 	}
 
 	/**

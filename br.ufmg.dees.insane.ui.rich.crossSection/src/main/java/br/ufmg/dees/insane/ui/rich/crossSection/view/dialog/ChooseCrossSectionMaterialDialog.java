@@ -261,7 +261,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		materialsList.setForeground(new Color(0, 255, 0));
 		materialsListScrollPane = new JScrollPane();
 		materialsListScrollPane.setViewportView(materialsList);
-		materialsList.setSelectionMode(0);
+		materialsList.setSelectionMode(1);
 		materialsPanel.add(materialsListScrollPane);
 		
 		//Color

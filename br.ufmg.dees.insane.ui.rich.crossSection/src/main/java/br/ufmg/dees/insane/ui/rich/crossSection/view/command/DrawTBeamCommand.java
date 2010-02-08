@@ -26,15 +26,12 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- * @author Carlos Henrique Belém Vilela
+ * @author Carlos Henrique Belem Vilela
  * @since 2008
  */
 public class DrawTBeamCommand implements Command {
@@ -53,17 +50,9 @@ public class DrawTBeamCommand implements Command {
 	 * Calls the dialog.
 	 */
 	public void execute() {
-		
-		
-		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).clearCS();
-		
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		
+				
 		DrawTBeamDialog dlg = new DrawTBeamDialog(parent, false);
-		dlg.setVisible(true);
-		
+		dlg.setVisible(true);		
 		
 	}
 

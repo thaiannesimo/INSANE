@@ -168,23 +168,34 @@ public class ChooseCombinableDialog extends JDialog {
 											
 							// Makes the Internal Interface Mesh
 							InternalInterfaceMeshJOGL newIntFrame = new InternalInterfaceMeshJOGL();
+							
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+							
 							// Getting the geoViewState and setting the mesh visualizables
 							IViewJOGL geoView = ((IViewJOGL) intFrame.getView());
-							//IViewJOGL meshView = ((IViewJOGL) intFrame.getView());
 							IViewJOGL meshView = ((IViewJOGL) newIntFrame.getView());
+							
 							ViewStateJOGL geoViewState = geoView.getViewStateJOGL();
 							ViewStateJOGL meshViewState = meshView.getViewStateJOGL();
+							
+							meshViewState.setBgcolor(geoViewState.getBgcolor());
+							meshViewState.setGridColor(geoViewState.getGridColor());
 							
 							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setBackground(geoView.getDrawingAreaJOGL().getBackground());
 							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(geoView.getDrawingAreaJOGL().getGridColor());
 							
-							meshViewState.getVertexVisualizable().setColor(geoViewState.getVertexVisualizable().getColor());
-							meshViewState.getEdgeVisualizable().setColor(geoViewState.getEdgeVisualizable().getColor());
-							meshViewState.getFaceVisualizable().setColor(geoViewState.getFaceVisualizable().getColor());
-							meshViewState.getGeneralVisualizable().setSelectColor(geoViewState.getGeneralVisualizable().getSelectColor());
-														
+							// setting the visualizables
+							meshViewState.setVertexVisualizable(geoViewState.getVertexVisualizable());
+							meshViewState.setVertexStateVisualizable(geoViewState.getVertexStateVisualizable());
+							meshViewState.setEdgeVisualizable(geoViewState.getEdgeVisualizable());
+							meshViewState.setEdgeStateVisualizable(geoViewState.getEdgeStateVisualizable());
+							meshViewState.setFaceVisualizable(geoViewState.getFaceVisualizable());
+							meshViewState.setFaceStateVisualizable(geoViewState.getFaceStateVisualizable());
+							meshViewState.setGeneralVisualizable(geoViewState.getGeneralVisualizable());
+							meshViewState.setAxisVisualizable(geoViewState.getAxisVisualizable());
+							meshViewState.setSelectionVisualizable(geoViewState.getSelectionVisualizable());
+							
 							// Copying the GeoDataStructure
 						 	ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
 							meshModel = parser.copyDataStructure(geoModel);
@@ -211,6 +222,10 @@ public class ChooseCombinableDialog extends JDialog {
 							newIntFrame.setMeshModel(meshModel);
 							newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() + " - v1");
 							newIntFrame.setName("v1");
+							
+							// setting the IViewJOGL and the ViewStateJOGL
+							newIntFrame.setView(meshView);
+							((IViewJOGL) newIntFrame.getView()).setViewStateJOGL(meshViewState);
 												
 							((InsaneInterface) intFrame.getOwner()).getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 							((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle2.getString("cmdNew_msg1") + meshModel.getId() + bundle2.getString("cmdNew_msg2"));
@@ -222,9 +237,6 @@ public class ChooseCombinableDialog extends JDialog {
 						close();
 					}
 					
-					
-				
-				
 			}
 		});
 	

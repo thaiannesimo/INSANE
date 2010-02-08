@@ -227,7 +227,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 		labelOrigin.setText("I) x & y ");
 		labelOrigin.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelInertia.add(labelOrigin);
-		labelOrigin.setBounds(10, 10, 230, 25);
+		labelOrigin.setBounds(10, 10, 230, 20);
 		
 		//inertia
 		// Ix
@@ -276,7 +276,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 		labelCentroid1.setText(bundle.getString("dlgCSPCentroidals"));
 		labelCentroid1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelInertia.add(labelCentroid1);
-		labelCentroid1.setBounds(10, 115, 230, 25);
+		labelCentroid1.setBounds(10, 115, 230, 20);
 				
 		// Icx
 		labelCX = new JLabel();

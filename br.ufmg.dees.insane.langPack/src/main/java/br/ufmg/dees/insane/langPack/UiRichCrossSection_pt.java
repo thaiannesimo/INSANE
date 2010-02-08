@@ -90,6 +90,7 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 			{ "textChangeColorM", "Configurar Cor" },
 			{ "textCreateMaterial", "Criar material" },
 			{ "textVerifyCS", "Verificar modelo" },
+			{ "textExport", "Exportar modelo" },
 
 			// Menu Discrete Cross Section
 			{ "menuDiscreteCrossSection", "Se\u00e7\u00e3o Tranversal Discretizada" },

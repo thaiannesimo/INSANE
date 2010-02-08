@@ -26,9 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawPolygonDialog;
 
 /**
@@ -53,10 +51,7 @@ public class DrawPolygonCommand implements Command {
 	 *	Calls the DrawPolygonDialog.
 	 */
 	public void execute() {
-		
-	
-	((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).clearCS();
-	
+
 	DrawPolygonDialog dlg = new DrawPolygonDialog(parent, false);
 	dlg.setVisible(true);
 		

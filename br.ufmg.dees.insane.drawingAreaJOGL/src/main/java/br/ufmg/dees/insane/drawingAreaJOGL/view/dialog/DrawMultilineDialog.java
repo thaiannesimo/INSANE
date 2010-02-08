@@ -46,7 +46,6 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionSelectedCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -246,10 +245,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 					closePolyButton.setEnabled(true);
 				}
 				
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					new ZoomExtendsCommandJOGL(intFrame).execute();
-				}
-				
 				da.recompose();
 				da.display();
 			}
@@ -270,9 +265,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				addVertexButton.setEnabled(false);
 				closePolyButton.setEnabled(false);
 				makeFaceButton.setEnabled(true);
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					controller.fit();
-				}
 				da.recompose();
 				da.display();
 			}
@@ -295,9 +287,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				
 				addVertexButton.setEnabled(true);
 				makeFaceButton.setEnabled(false);
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					controller.fit();
-				}
 				da.recompose();
 				da.display();
 				

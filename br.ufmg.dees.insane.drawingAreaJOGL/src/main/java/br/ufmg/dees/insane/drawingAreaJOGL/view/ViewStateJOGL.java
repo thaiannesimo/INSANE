@@ -91,8 +91,6 @@ public class ViewStateJOGL implements Serializable {
 	
 	private Vertex basePoint;
 	
-	private boolean fit = false;
-
 	// the model file path
 	private String path = new String("");
 	private String name = new String("untitled.isn");
@@ -1079,28 +1077,6 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setZ(double z) {
 		this.z = z;
-	}
-
-	/**
-	 * Returns the fit boolean variable.
-	 * @return the fit
-	 */
-	public boolean getFit() {
-		return fit;
-	}
-
-	/**
-	 * Sets the fit boolean variable to 'false'.
-	 */
-	public void setNoFit() {
-		this.fit = false;
-	}
-	
-	/**
-	 * Sets the fit boolean variable to 'true'.
-	 */
-	public void setFit() {
-		this.fit = true;
 	}
 
 	/**

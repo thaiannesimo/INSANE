@@ -144,9 +144,6 @@
                 <xs:element ref="DegenerationList"/>
                 <xs:element ref="NodeList"/>
                 <xs:element ref="ElementList"/>
-                <xs:element ref="MfreeNodeList"/>
-                <xs:element ref="InfluenceDomainList"/>
-                <xs:element ref="MeshFree"/>
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>
@@ -461,7 +458,7 @@
 	<xs:element name="Velocities" type="xs:string"/>
 	<xs:element name="Accelerations" type="xs:string"/>
     <xs:element name="Reactions" type="xs:string"/>
-
+	
 <!-- XML Schema for ELEMENT_LIST -->
 	
 	<xs:element name="ElementList">
@@ -665,7 +662,7 @@
     <xs:element name="Duration" type="xs:double"/>
     <xs:element name="FunctionStart" type="xs:double"/>
     <xs:element name="FunctionEnd" type="xs:double"/>
-
+        
 <!-- XML Schema for LOAD_COMBINATION -->
 	
 	<xs:element name="LoadCombinations">
@@ -690,89 +687,5 @@
             <xs:attribute name="scalarFunction" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
-
-<!-- XML Schema for Mesh_Free_NODE_LIST -->
 	
-	<xs:element name="MfreeNodeList">
-        <xs:complexType>
-            <xs:sequence>
-                <xs:element maxOccurs="unbounded" ref="MfreeNode"/>
-            </xs:sequence>
-        </xs:complexType>
-    </xs:element>
-    <xs:element name="MfreeNode">
-        <xs:complexType>
-            <xs:all>
-                <xs:element minOccurs="0" maxOccurs="1" ref="MfreeNodeValues"/>
-            </xs:all>
-            <xs:attribute name="label" type="xs:string"/>
-        </xs:complexType>
-    </xs:element>
-    <xs:element name="MfreeNodeValues">
-        <xs:complexType>
-            <xs:all>
-                <xs:element minOccurs="0" maxOccurs="1" ref="InfluenceDomain"/>
-<!--                <xs:element minOccurs="0" maxOccurs="1" ref="NodeWeightFunction"/>-->
-            </xs:all>
-        </xs:complexType>
-    </xs:element>
-    <xs:element name="InfluenceDomain" type="xs:string"/>
-<!--    <xs:element name="NodeWeightFunction" type="xs:string"/>-->
-    
-<!-- XML Schema for WEIGHT_FUNCTION_LIST -->
-	
-<!--	<xs:element name="WeightFunctionList">
-        <xs:complexType>
-            <xs:sequence>
-                <xs:element maxOccurs="unbounded" ref="WeightFunction"/>
-            </xs:sequence>
-        </xs:complexType>
-    </xs:element>
-    <xs:element name="WeightFunction">
-	    <xs:attribute name="label" type="xs:string" use="required"/>
-    </xs:element>
--->    
-        
-<!-- XML Schema for Influence_Domain_LIST -->
-	
-	<xs:element name="InfluenceDomainList">
-        <xs:complexType>
-            <xs:sequence>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Geometry"/>
-            </xs:sequence>
-        </xs:complexType>
-    </xs:element>
-    <xs:element name="Geometry">
-        <xs:complexType>
-        <xs:sequence>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Radius"/>
-            </xs:sequence>
-            <xs:attribute name="class" type="xs:string" use="required"/>
-            <xs:attribute name="label" type="xs:string" use="required"/>
-        </xs:complexType>
-        </xs:element>
-        <xs:element name="Sides" type="xs:string"/>
-        <xs:element name="WeightFunction" type="xs:string"/>
-	<xs:element name="Radius" type="xs:double"/>
-	
-<!-- XML Schema for Mesh Free -->
-
-    <xs:element name="MeshFree">
-        <xs:complexType>
-            <xs:all>
-                <xs:element ref="Method"/>
-                <xs:element ref="Domain"/>
-                <xs:element ref="Degree"/>
-                <xs:element ref="AlphaS"/>
-            </xs:all>
-<!--            <xs:attribute name="type" type="xs:string" use="required"/>-->
-        </xs:complexType>
-     </xs:element>
-           <xs:element name="Method" type="xs:string"/>
-           <xs:element name="Domain" type="xs:integer"/>
-           <xs:element name="Degree" type="xs:integer"/>
-           <xs:element name="AlphaS" type="xs:double"/>
-   
 </xs:schema>

@@ -48,7 +48,6 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -352,10 +351,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 										
 				}
 				
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					new ZoomExtendsCommandJOGL(intFrame).execute();
-				}
-				
 				da.recompose();
 				da.display();
 			}
@@ -463,10 +458,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 					} else {
 						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMCHMsg"), "Ooops...", 2);
 					}
-				}
-				
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					controller.fit();
 				}
 				
 				da.recompose();

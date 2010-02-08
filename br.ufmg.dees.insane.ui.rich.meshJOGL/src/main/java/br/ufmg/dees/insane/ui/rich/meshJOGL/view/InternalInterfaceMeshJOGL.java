@@ -245,7 +245,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 	private static CmdMenu		itemCut					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
 	private static CmdMenu		itemCopy				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
 	private static CmdMenu		itemPaste				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
-	private static CmdMenu		itemRemoveElem			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RemoveElem.gif")));
+	private static CmdMenu		itemRemoveElem			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 
 	// Menu Select
 	private static JMenu		menuSelect				= new JMenu();
@@ -348,7 +348,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 
 	// ToolBar Modify
 	private static JToolBar		modifyToolBar			= new JToolBar();
-	private static CmdButton	btnRemoveElem			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RemoveElem.gif")));
+	private static CmdButton	btnRemoveElem			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 
 	// ToolBar Inquiry
 	private static JToolBar		inquiryToolBar			= new JToolBar();
@@ -854,13 +854,13 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		itemCascade.setCommand(cmdCascadeView);
 		itemCascade.addActionListener(this);
 		itemCascade.setMnemonic(KeyEvent.VK_C);
-		itemCascade.setEnabled(true);
+		itemCascade.setEnabled(false);
 
 		menuWindow.add(itemTile);
 		itemTile.setCommand(cmdTileView);
 		itemTile.addActionListener(this);
 		itemTile.setMnemonic(KeyEvent.VK_T);
-		itemTile.setEnabled(true);
+		itemTile.setEnabled(false);
 
 		return menuWindow;
 	}
@@ -879,7 +879,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		itemShowAxis.removeListeners();
 		itemShowAxis.setCommand(cmdAxisSettings);
 		itemShowAxis.addActionListener(this);
-		itemShowAxis.setEnabled(true);
+		itemShowAxis.setEnabled(false);
 		
 		menuSettings.add(itemVEF);
 		itemVEF.removeListeners();
@@ -902,7 +902,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		itemGrid.removeListeners();
 		itemGrid.setCommand(cmdGridSettings);
 		itemGrid.addActionListener(this);
-		itemGrid.setEnabled(true);
+		itemGrid.setEnabled(false);
 
 		return menuSettings;
 	}
@@ -921,14 +921,14 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		itemAddView.removeListeners();
 		itemAddView.setCommand(cmdAddView);
 		itemAddView.addActionListener(this);
-		itemAddView.setEnabled(true);
+		itemAddView.setEnabled(false);
 
 		menuView.add(itemViews);
 		itemViews.removeListeners();
 		itemViews.setToolTipText("Manager Models and Views.");
 		itemViews.setCommand(cmdModelsAndViews);
 		itemViews.addActionListener(this);
-		itemViews.setEnabled(true);
+		itemViews.setEnabled(false);
 
 		menuView.addSeparator();
 
@@ -941,7 +941,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		itemPan.removeListeners();
 		itemPan.setCommand(cmdPan);
 		itemPan.addActionListener(this);
-		itemPan.setEnabled(true);
+		itemPan.setEnabled(false);
 
 		menuView.add(itemWindow);
 		itemWindow.removeListeners();
@@ -1038,13 +1038,13 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		itemScale.removeListeners();
 		itemScale.setCommand(setScaleMouseCmd);
 		itemScale.addActionListener(this);
-		itemScale.setEnabled(true);
+		itemScale.setEnabled(false);
 		
 		menuView.add(itemSpin);
 		itemSpin.removeListeners();
 		itemSpin.setCommand(setSpinMouseCmd);
 		itemSpin.addActionListener(this);
-		itemSpin.setEnabled(true);
+		itemSpin.setEnabled(false);
 
 		menuView.add(itemRotation);
 		itemRotation.removeListeners();
@@ -1262,14 +1262,14 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		btnMdlViews.removeListeners();
 		btnMdlViews.setCommand(cmdModelsAndViews);
 		btnMdlViews.addActionListener(this);
-		btnMdlViews.setEnabled(true);
+		btnMdlViews.setEnabled(false);
 
 		fileToolBar.add(btnAddView);
 		setDimensionButtons(btnAddView);
 		btnAddView.removeListeners();
 		btnAddView.setCommand(cmdAddView);
 		btnAddView.addActionListener(this);
-		btnAddView.setEnabled(true);
+		btnAddView.setEnabled(false);
 
 		return fileToolBar;
 	}
@@ -1322,7 +1322,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		btnAxis.removeListeners();
 		btnAxis.setCommand(cmdAxisSettings);
 		btnAxis.addActionListener(this);
-		btnAxis.setEnabled(true);
+		btnAxis.setEnabled(false);
 
 		settingsToolBar.add(btnVEF);
 		setDimensionButtons(btnVEF);
@@ -1409,21 +1409,21 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		btnPan.removeListeners();
 		btnPan.setCommand(cmdPan);
 		btnPan.addActionListener(this);
-		btnPan.setEnabled(true);
+		btnPan.setEnabled(false);
 
 		mouseToolBar.add(btnScale);
 		setDimensionButtons(btnScale);
 		btnScale.removeListeners();
 		btnScale.setCommand(setScaleMouseCmd);
 		btnScale.addActionListener(this);
-		btnScale.setEnabled(true);
+		btnScale.setEnabled(false);
 
 		mouseToolBar.add(btnSpin);
 		setDimensionButtons(btnSpin);
 		btnSpin.removeListeners();
 		btnSpin.setCommand(setSpinMouseCmd);
 		btnSpin.addActionListener(this);
-		btnSpin.setEnabled(true);
+		btnSpin.setEnabled(false);
 
 		mouseToolBar.add(btnRotation);
 		setDimensionButtons(btnRotation);
@@ -1491,6 +1491,7 @@ public class InternalInterfaceMeshJOGL extends InsaneInternalInterface implement
 		viewToolBar.add(dcfAngIncr);
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(this);
+		dcfAngIncr.setEditable(false);
 
 		viewToolBar.add(btnRotationX);
 		setDimensionButtons(btnRotationX);

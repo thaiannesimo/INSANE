@@ -34,7 +34,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
-import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
@@ -188,7 +187,7 @@ public class CrossSectionController extends ControllerJOGL {
 	public void display(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 		
-		GL gl = drawable.getGL();
+
 		//computeBarycenter();
 		
 		/* clear all pixels  */
@@ -206,28 +205,7 @@ public class CrossSectionController extends ControllerJOGL {
 		}
 		if (showAxis) {
 			
-		double dim;
-		if (this.view.getViewStateJOGL().getLimits()[3] > this.view.getViewStateJOGL().getLimits()[4]) {
-			dim = this.view.getViewStateJOGL().getLimits()[3] * 2.0;
-		} else {
-			dim = this.view.getViewStateJOGL().getLimits()[4] * 2.0;
-		}
-				
-			gl.glBegin(GL.GL_LINES);
-			gl.glLineStipple(3, (short) 0xAAAA);
-			gl.glColor3f(0.0f, 0.0f, 0.0f);
-			gl.glVertex3d(0.0, -dim / 2.0 , 0.0);
-			gl.glVertex3d(0.0, dim / 2.0 , 0.0);
-			gl.glEnd();
-			gl.glFlush();
-			
-			gl.glBegin(GL.GL_LINES);
-			gl.glColor3f(0.0f, 0.0f, 0.0f);
-			gl.glVertex3d(-dim / 2.0, 0.0, 0.0);
-			gl.glVertex3d(dim / 2.0, 0.0, 0.0);
-			gl.glEnd();
-			gl.glFlush();
-
+	
 		}		   
 	}
 

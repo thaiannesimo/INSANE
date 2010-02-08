@@ -36,7 +36,6 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -69,9 +68,6 @@ public class LimitsSettingsDialog extends JDialog {
 	private JButton okButton;
 	private JButton cancelButton;
 	
-	// check box
-	private JCheckBox fit;
-
 	private JPanel panel;
 	private InternalInterface intFrame;
 	private ViewStateJOGL state;
@@ -170,11 +166,6 @@ public class LimitsSettingsDialog extends JDialog {
 				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			
-				if (fit.isSelected()) {
-					((IViewJOGL) intFrame.getView()).getViewStateJOGL().setFit();
-				} else {
-					((IViewJOGL) intFrame.getView()).getViewStateJOGL().setNoFit();
-				}
 				close();
 			}
 		});
@@ -191,18 +182,6 @@ public class LimitsSettingsDialog extends JDialog {
 			}
 		});
 		
-		fit = new JCheckBox();
-		ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		fit.setText(bundle2.getString("dlgFit"));
-		fit.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(fit);
-		fit.setBounds(10, 163, 250, 25);
-		if (((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFit()) {
-			fit.setSelected(true);
-		} else {
-			fit.setSelected(false);
-		}
-
 	} //end of initComponents
 
 	/**

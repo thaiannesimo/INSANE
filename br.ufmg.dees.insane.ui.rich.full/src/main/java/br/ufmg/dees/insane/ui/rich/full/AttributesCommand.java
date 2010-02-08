@@ -109,20 +109,30 @@ public class AttributesCommand implements Command {
 		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 		
-		// Getting the meshViewState and setting the mesh visualizables
+		// Getting the meshViewState and setting the attributes visualizables
 		IViewJOGL meshView = ((IViewJOGL) intFrame.getView());
-		//IViewJOGL attbView = ((IViewJOGL) intFrame.getView());
+		IViewJOGL attbView = ((IViewJOGL) newIntFrame.getView());
+		
 		ViewStateJOGL meshViewState = meshView.getViewStateJOGL();
-		//ViewStateJOGL attbViewState = attbView.getViewStateJOGL();
+		ViewStateJOGL attbViewState = attbView.getViewStateJOGL();
+		
+		attbViewState.setBgcolor(meshViewState.getBgcolor());
+		attbViewState.setGridColor(meshViewState.getGridColor());
 		
 		((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setBackground(meshView.getDrawingAreaJOGL().getBackground());
 		((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(meshView.getDrawingAreaJOGL().getGridColor());
 		
-		meshViewState.getVertexVisualizable().setColor(meshViewState.getVertexVisualizable().getColor());
-		meshViewState.getEdgeVisualizable().setColor(meshViewState.getEdgeVisualizable().getColor());
-		meshViewState.getFaceVisualizable().setColor(meshViewState.getFaceVisualizable().getColor());
-		meshViewState.getGeneralVisualizable().setSelectColor(meshViewState.getGeneralVisualizable().getSelectColor());
-									
+		// setting the visualizables
+		attbViewState.setVertexVisualizable(meshViewState.getVertexVisualizable());
+		attbViewState.setVertexStateVisualizable(meshViewState.getVertexStateVisualizable());
+		attbViewState.setEdgeVisualizable(meshViewState.getEdgeVisualizable());
+		attbViewState.setEdgeStateVisualizable(meshViewState.getEdgeStateVisualizable());
+		attbViewState.setFaceVisualizable(meshViewState.getFaceVisualizable());
+		attbViewState.setFaceStateVisualizable(meshViewState.getFaceStateVisualizable());
+		attbViewState.setGeneralVisualizable(meshViewState.getGeneralVisualizable());
+		attbViewState.setAxisVisualizable(meshViewState.getAxisVisualizable());
+		attbViewState.setSelectionVisualizable(meshViewState.getSelectionVisualizable());
+		
 		// Copying the GeoDataStructure
 	 	ParserMeshToAttributes parser = new ParserMeshToAttributes();
 		attbModel = parser.copyDataStructure(meshModel);
@@ -132,7 +142,7 @@ public class AttributesCommand implements Command {
 		// Setting the copy of GeoDataStructure to the MeshModel
 		//meshModel.setDataStructure(copyDataStructure);
 
-		// Setting another attributes
+		// Setting other attributes
 		//meshModel.setIsModified(false);
 		//meshModel.setHasAttributes(false);
 		int nMdl = ModelList.getMeshModelList().size() + 1; //
@@ -150,6 +160,10 @@ public class AttributesCommand implements Command {
 		//newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() + " - v1");
 		newIntFrame.setTitle("" + attbModel.getId() + " - v1");
 		newIntFrame.setName("v1");
+		
+		// setting the IViewJOGL and the ViewStateJOGL
+		newIntFrame.setView(attbView);
+		((IViewJOGL) newIntFrame.getView()).setViewStateJOGL(attbViewState);
 							
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().setModuleButtons(InsaneConstants.MODULE_ATTRIBUTES);
 		//((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle2.getString("cmdNew_msg1") + meshModel.getId() + bundle2.getString("cmdNew_msg2"));

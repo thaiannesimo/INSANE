@@ -56,7 +56,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -827,10 +826,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				da.recompose();
 				da.display();
 				controller.deSelectAll();
-				
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					new ZoomExtendsCommandJOGL(intFrame).execute();
-				}
 				
 				clearAll();
 				repaintAll();

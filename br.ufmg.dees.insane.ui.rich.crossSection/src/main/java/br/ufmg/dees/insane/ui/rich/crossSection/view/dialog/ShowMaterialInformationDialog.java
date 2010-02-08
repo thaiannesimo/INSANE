@@ -219,9 +219,9 @@ public class ShowMaterialInformationDialog extends JDialog {
 		// apply button
 		applyButton = new JButton();
 		applyButton.setText(bundle.getString("dlgShowMatInfoSee"));
-		applyButton.setFont(new Font(bundle.getString("dlgShowMatInfoSee"), Font.PLAIN, 8));
+		applyButton.setFont(new Font(bundle.getString("dlgShowMatInfoSee"), Font.PLAIN, 11));
 		getContentPane().add(applyButton);
-		applyButton.setBounds(220, 315, 70, 25);
+		applyButton.setBounds(220, 290, 170, 25);
 		applyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -238,7 +238,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 		okButton.setText(bundle.getString("dlgCCSMBtnOk"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(320, 315, 70, 25);
+		okButton.setBounds(220, 320, 170, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {

@@ -53,21 +53,18 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-import javax.swing.table.AbstractTableModel;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
  * This class allows the user to create new materials.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora
+ * @author Cordeiro, Debora & Pitangueira, Roque
  * @since 01/10/2007
  * @version 08/07/2009
  */
@@ -82,12 +79,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private JPanel propertiesPanel;
 
 	private JList listPanel;
-	private JTable tableMat;
-	
+	private TwoPanelsTable table;
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
 	private Combinable combinable;
-	
 	private int w;
 	private Container container;
 	private NumberFormat nf;
@@ -96,7 +91,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private ArrayList<String> sectionsList;
 	private int matIndex;
 	private String[] columnName;
-	private Object[][] tabLines;
 	private String[] materialNames;
 	private JComboBox cmbMatMedia;
 	
@@ -108,9 +102,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
-		materialsList = this.getExistingMaterialsList();
-		sectionsList = this.getExistingDegenerationsList();
-						
+		this.materialsList = combinable.getMaterialsKeys();
+		this.sectionsList = combinable.getDegenerationsKeys();				
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 500;
 		columnName = new String[2];
@@ -118,7 +111,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		columnName[1] = bundle.getString("dlgMaterial_msg6");
 		init();
 		this.setTitle(bundle.getString("dlgMaterial_msg0"));
-		this.setDimensionComponent(this, new Dimension(w, 405));
+		this.setDimensionComponent(this, new Dimension(w, 355));
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
@@ -150,7 +143,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 */
 	private JPanel getMaterialPanel() {
 		JPanel sectionPanel = new JPanel();
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 270));
+		this.setDimensionComponent(sectionPanel, new Dimension(w, 220));
 		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
 		sectionPanel.add(getMaterialListPanel());
 		sectionPanel.add(getPropertiesPanel());
@@ -164,11 +157,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialPanel
 	 */
 	private JPanel getMaterialListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 270);
+		Dimension dimMaterialPanel = new Dimension(200, 220);
 		Dimension dimPanelCombo = new Dimension(200, 60);
 		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 210);
-		Dimension dimScrollPanel = new Dimension(180, 175);
+		Dimension dimPanelList = new Dimension(200, 160);
+		Dimension dimScrollPanel = new Dimension(180, 125);
 
 		// ---------------------------------------------------------------------
 
@@ -246,42 +239,37 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 270);
-		Dimension dimScrollPanel = new Dimension(270, 240);
-		Dimension dimTable = new Dimension(260, 300);
-
+		Dimension dimPanelC2 = new Dimension(290, 220);
+	
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
-		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
+		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
 		this.setDimensionComponent(propertiesPanel, dimPanelC2);
-
-	
-		tabLines = new Object[11][2];
-
-		TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-
-		tableMat = new JTable(tblModel);
-		tableMat.setVisible(true);
-		tableMat.setRowHeight(20);
-		tableMat.setAutoCreateColumnsFromModel(true);
-		tableMat.setShowGrid(true);
-		tableMat.setColumnSelectionAllowed(true);
-		tableMat.setRowSelectionAllowed(true);
-		tableMat.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
-
-		this.setDimensionComponent(tableMat, dimTable);
-
-		JScrollPane scrollPanel = new JScrollPane(tableMat);
-		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-		propertiesPanel.add(scrollPanel);
-
-		ArrayList<String> matList = materialsList;
-		if (!matList.isEmpty()) {
-			String mat = matList.get(0);
-			this.updateMatPropertiesPanel(mat);
+			
+		if (materialsList.isEmpty()) {
+			intFrame.getCombinable().addMaterial("Material", "LinearElasticIsotropic", intFrame.getCombinable().getValidMaterialMap("LinearElasticIsotropic"));
 		}
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		HashMap<String, Double> matValues = combinable.getMaterialValues(materialsList.get(0));
+		Iterator<String> itr = matValues.keySet().iterator();
+		while (itr.hasNext()) {
+			String st = itr.next();
+			keys.add(st);
+		}
+		
+		Collections.sort(keys);
+		
+		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+		table.setColors(Color.BLACK, Color.GREEN);
+		table.enable();
+		
+		for (int i = 0; i < keys.size(); i++) {
+			table.setComponentValue(i, matValues.get(keys.get(i)));
+		}
+		
+		propertiesPanel.add(table);
 
 		return propertiesPanel;
 	}
@@ -351,7 +339,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialNames
 	 */
 	private String[] updatesMaterialNames() {
-		materialsList = this.getExistingMaterialsList();
+		materialsList = combinable.getMaterialsKeys();
 
 		int nMat = materialsList.size();
 		materialNames = new String[nMat];
@@ -369,7 +357,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @param mat The MeshMaterial
 	 */
 	private void updateMatPropertiesPanel(String mat) {
-		HashMap<String, Double> matValues = this.getExistingMaterialsValues(mat);
+		HashMap<String, Double> matValues = combinable.getMaterialValues(mat);
 		 
 		if (matValues != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -381,25 +369,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			}
 			Collections.sort(keys);
 
-			tabLines = new Object[keys.size()][2];
-
-			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-			tableMat.setModel(tblModel);
-
+			
 			for (int i = 0; i < keys.size(); i++) {
-				tableMat.setValueAt(keys.get(i), i, 0);
-				tableMat.setValueAt(matValues.get(keys.get(i)), i, 1);
+				table.setComponentValue(i, matValues.get(keys.get(i)));
 			}
 
-			tableMat.setEnabled(false);
-			tableMat.setForeground(new Color(0, 255, 0));
-			tableMat.setBackground(new Color(0, 0, 0));
-			TableColumn column0 = tableMat.getColumnModel().getColumn(0);
-			TableColumn column1 = tableMat.getColumnModel().getColumn(1);
-
-			column0.setPreferredWidth(140);
-			column1.setPreferredWidth(30);
-			tableMat.repaint();
+			table.setEnabled(false);
+			table.setForeground(new Color(0, 255, 0));
+			table.setBackground(new Color(0, 0, 0));
+			
+			table.repaint();
 		}
 	}
 	
@@ -415,15 +394,15 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			String newName = dlg.getName();
 		
 			combinable.addMaterial(newName, currentMatMedia, combinable.getValidMaterialMap(currentMatMedia));
-			
+						
 			listPanel.setListData(this.updatesMaterialNames());
 			listPanel.repaint();
 			listPanel.setSelectedValue(newName, true);
 			matIndex = listPanel.getSelectedIndex();
 
-			tableMat.setEnabled(true);
-			tableMat.setForeground(new Color(0, 0, 0));
-			tableMat.setBackground(Color.WHITE);
+			table.setEnabled(true);
+			table.setForeground(new Color(0, 0, 0));
+			table.setBackground(Color.WHITE);
 
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
@@ -447,27 +426,29 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			if (value == JOptionPane.YES_OPTION) {
 				int total = 0;
 		
-				if (!sectionsList.isEmpty()) {
+				if ((!sectionsList.isEmpty())) {
 					
-					for (int i = 0; i < sectionsList.size(); i++) {
-							if (sectionsList.get(i).equals(materialsList.get(matIndex))) {
+					for (int i = 0; i < combinable.getUsedMaterialsList().size(); i++) {
+							if (combinable.getUsedMaterialsList().get(i).equals(materialsList.get(matIndex))) {
 								total++;
 								i = sectionsList.size();
 							}
 					}
 					
-					if (total != 0) {
+					if ((total != 0) || (materialsList.size() == 1.0)) {
 						String msg = bundle.getString("dlgMaterial_msg14");
 						frame.getStatusBar().addText(msg);
 						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					} else {
-						materialsList.remove(matIndex);
+						combinable.removeMaterial(materialsList.get(matIndex));
+						materialsList = combinable.getMaterialsKeys();
 						listPanel.setListData(this.updatesMaterialNames());
 						listPanel.repaint();
 						listPanel.setSelectedIndex(0);
 					}
 				} else {
-					materialsList.remove(matIndex);
+					combinable.removeMaterial(materialsList.get(matIndex));
+					materialsList = combinable.getMaterialsKeys();
 					listPanel.setListData(this.updatesMaterialNames());
 					listPanel.repaint();
 					listPanel.setSelectedIndex(0);
@@ -475,12 +456,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			
 			}
 		}
-		if (listPanel.getSelectedValues().length == 0) {
-			tabLines = new Object[11][2];
-			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-			tableMat.setModel(tblModel);
-			tableMat.repaint();
-		}
+
 	}	
 
 	/** 
@@ -490,9 +466,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		if (listPanel.getSelectedValues().length != 0) {
 			matIndex = listPanel.getSelectedIndex();
 
-			tableMat.setEnabled(true);
-			tableMat.setForeground(new Color(0, 0, 0));
-			tableMat.setBackground(Color.WHITE);
+			table.setEnabled(true);
+			table.setForeground(new Color(0, 0, 0));
+			table.setBackground(Color.WHITE);
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
@@ -520,23 +496,20 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			String mat = materialsList.get(this.matIndex);
 
 			ArrayList<String> keys = new ArrayList<String>();
-			Iterator<String> itr = this.getExistingMaterialsValues(mat).keySet().iterator();
+			Iterator<String> itr = combinable.getMaterialValues(mat).keySet().iterator();
 			while (itr.hasNext()) {
 				keys.add(itr.next());
 			}
 			Collections.sort(keys);
 
-			int cont = this.getExistingMaterialsValues(mat).keySet().size();
+			int cont = combinable.getMaterialValues(mat).keySet().size();
 			for (int i = 0; i < cont; i++) {
-				Double value = ((Double) tableMat.getModel().getValueAt(i, 1));
-				this.getExistingMaterialsValues(mat).put(keys.get(i), value);
+				Double value = ((Double) table.getComponentValue(i));
+				combinable.getMaterialValues(mat).put(keys.get(i), value);
 			}
-		//	this.updateShearModulus(mat);
-
-			tableMat.setEnabled(false);
-			tableMat.setForeground(new Color(0, 255, 0));
-			tableMat.setBackground(new Color(0, 0, 0));
-
+		
+			table.setEnabled(false);
+		
 			btnApply.setEnabled(false);
 			btnAdd.setEnabled(true);
 			btnRemove.setEnabled(true);
@@ -554,120 +527,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			this.dispose();
 		}
 	}
-		
-	
-
 			
-	/**
-	 * @author Reginaldo
-	 *
-	 */
-	private class MaterialTableModel extends AbstractTableModel {
 
-		private static final long	serialVersionUID	= 1L;
-		private String[]			columnNames;
-		private Object[][]			cell;
-
-		/**
-		 * 
-		 * Default constructor.
-		 * @param cell The Object[][]
-		 * @param columnNames The String[]
-		 */
-		public MaterialTableModel(Object[][] cell, String[] columnNames) {
-			this.cell = cell;
-			this.columnNames = columnNames;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public int getColumnCount() {
-			return columnNames.length;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public int getRowCount() {
-			return cell.length;
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public Object getValueAt(int row, int col) {
-			return cell[row][col];
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public String getColumnName(int col) {
-			return columnNames[col];
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public boolean isCellEditable(int row, int col) {
-			if (col > 0) {
-				return true;
-			} else {
-				return false;
-			}
-		}
-
-		/**
-		 * {@inheritDoc}
-		 */
-		public void setValueAt(Object value, int row, int col) {
-			if ((col == 1) && (value instanceof String)) {
-				try {
-					cell[row][col] = (Double.parseDouble((String) value));
-				} catch (Exception ex) {
-					Toolkit.getDefaultToolkit().beep();
-					String msg = bundle.getString("dlgMaterial_msg11");
-					JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-				}
-			} else {
-				cell[row][col] = value;
-			}
-			fireTableCellUpdated(row, col);
-		}
-
-	}
 	
-	/**
-	 * This method returns a String array list with the existing materials
-	 * names.
-	 * @return matList the list of existing materials labels.
-	 */
-	public ArrayList<String> getExistingMaterialsList() {
-		ArrayList<String> matList = new ArrayList<String>();
-		matList.addAll(this.combinable.getMaterialsMap().keySet());
-
-		return matList;
-	}
-
-	/**
-	 * This method returns a Hash Map with the existing materials values.
-	 * @param key the material's name  
-	 * @return the map with the materials values
-	 */
-	public HashMap<String, Double> getExistingMaterialsValues(String key) {
-		return combinable.getMaterialsMap().get(key).getMaterialValues();
-	}
-	
-	/**
-	 * This method returns a String array list with the existing degenerations names.
-	 * @return matList the list of existing materials labels.
-	 */
-	public ArrayList<String> getExistingDegenerationsList() {
-		ArrayList<String> cssList = new ArrayList<String>();
-		cssList.addAll(combinable.getDegenerationsMap().keySet());
-
-		return cssList;
-	}
 	
 }

@@ -45,7 +45,6 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -260,10 +259,6 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 						vCtrlList.get(i).getCoords().setY(vCtrlList.get(i).getCoords().getY() + deltaY);
 						vCtrlList.get(i).getCoords().setZ(vCtrlList.get(i).getCoords().getZ() + deltaZ);
 					}
-				}
-
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().getFit()) {
-					new ZoomExtendsCommandJOGL(intFrame).execute();
 				}
 				
 				da.recompose();

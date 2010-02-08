@@ -83,6 +83,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 			{ "textCrossSectionpropertiesM", "Properties" },
 			{ "textChangeColorM", "Change Color" },
 			{ "textVerifyCS", "Verify model" },
+			{ "textExport", "Export model" },
 
 			// Menu Discrete Cross Section
 			{ "menuDiscreteCrossSection", "Discrete Cross Section" },

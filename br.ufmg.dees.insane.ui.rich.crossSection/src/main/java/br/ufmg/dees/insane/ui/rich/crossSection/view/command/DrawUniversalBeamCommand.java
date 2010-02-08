@@ -26,15 +26,12 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawUniversalBeamDialog;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- * @author Carlos Henrique Belém Vilela & Debora Coelho cordeiro
+ * @author Carlos Henrique Belem Vilela & Debora Coelho cordeiro
  * @since 2008
  */
 public class DrawUniversalBeamCommand implements Command {
@@ -51,22 +48,13 @@ public class DrawUniversalBeamCommand implements Command {
 	}
 
 	/**
-	 * 	
+	 * 	Calls the dialog to draw the I beam.
 	 */
 	public void execute() {
+				
+		DrawUniversalBeamDialog dlg = new DrawUniversalBeamDialog(parent, false);
+		dlg.setVisible(true);
 		
-		((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
-		
-		((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).clearCS();
-		
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		((CrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		
-	DrawUniversalBeamDialog dlg = new DrawUniversalBeamDialog(parent, false);
-	dlg.setVisible(true);
-	
-	((IViewJOGL) parent.getView()).getControllerJOGL().setDataStructure(((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
 	}
 
 	/**
