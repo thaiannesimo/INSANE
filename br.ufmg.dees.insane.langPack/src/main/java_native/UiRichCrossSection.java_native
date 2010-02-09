@@ -242,7 +242,7 @@ public class UiRichCrossSection extends ListResourceBundle {
 			{ "intersectionWarning1", "This cross section has areas intersecting each other." + "\n"}, 
 			{ "intersectionWarning2", "This cross section doesn't have areas intersecting each other." + "\n" },
 			{ "intersectionWarning3", "This cross section's faces dont't have vertices in common." + "\n"}, 
-			{ "intersectionWarning4", "This cross section's faces have vertices in common. Dados OK" + "\n" },
+			{ "intersectionWarning4", "This cross section's faces have vertices in common." + "\n" },
 
 	};
 

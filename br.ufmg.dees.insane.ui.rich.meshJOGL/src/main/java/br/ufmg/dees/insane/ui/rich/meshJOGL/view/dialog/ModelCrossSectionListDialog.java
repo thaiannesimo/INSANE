@@ -249,25 +249,23 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
 		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(propertiesPanel, dimPanelC2);
-		
-		ArrayList<String> keys = new ArrayList<String>();
-		HashMap<String, Double> matValues = combinable.getDegenerationValues(combinable.getDegenerationsKeys().get(0));
-		Iterator<String> itr = matValues.keySet().iterator();
-		
-		while (itr.hasNext()) {
-			String st = itr.next();
-			keys.add(st);
+	
+		ArrayList<String> list = new ArrayList<String>();
+		for (int i = 0; i < 8; i++) {
+			list.add(" ");
 		}
-		Collections.sort(keys);
 		
-		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD);
 		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
 		table.setColors(Color.BLACK, Color.GREEN);
-		table.enable();
+		table.enable();	
+
 		
-		for (int i = 0; i < keys.size(); i++) {
-			table.setComponentValue(i, matValues.get(keys.get(i)));
+		for (int i = 0; i < list.size(); i++) {
+			table.setComponentValue(i, list.get(i));
 		}
+		
+		
 		
 		Dimension dimPanelCombo = new Dimension(270, 60);
 		Dimension dimComboBox = new Dimension(160, 25);
@@ -299,6 +297,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		
 		propertiesPanel.add(panel1);
 		
+		updateCSSPropertiesPanel(degenerationsList.get(listPanel.getSelectedIndex()));
 
 		return propertiesPanel;
 	}
@@ -387,8 +386,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 */
 	private void updateCSSPropertiesPanel(String css) {
 		HashMap<String, Double> matValues = combinable.getDegenerationValues(css);
+			this.clearTableValues();
 			
-	//	if (!matValues.containsKey("MATERIAL_POINTS")) {
 			ArrayList<String> keys = new ArrayList<String>();
 
 			Iterator<String> itr = matValues.keySet().iterator();
@@ -399,38 +398,34 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			
 			Collections.sort(keys);
 
-			table.updateLeftList(keys);
-			
+		
 			for (int i = 0; i < keys.size(); i++) {
 				table.setComponentValue(i, matValues.get(keys.get(i)));
 			}
 			
-			//table.setEnabled(false);
-			//table.setColors(Color.BLACK, Color.GREEN);
-		
-			//table.repaint();
-			
+			for (int i = 0; i < keys.size(); i++) {
+				table.setComponentValueL(i, keys.get(i));
+			}
+						
 			cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
-			
-//		} else {
-//			ArrayList<String> keys = new ArrayList<String>();
-//
-//			Iterator<String> itr = matValues.keySet().iterator();
-//			while (itr.hasNext()) {
-//				String st = itr.next();
-//				keys.add(st);
-//			}
-//			
-//			Collections.sort(keys);
-//		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 240);
-//		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
-//		table.setColors(Color.BLACK, Color.GREEN);
-//		table.enable();
-//		
-//		for (int i = 0; i < keys.size(); i++) {
-//			table.setComponentValue(i, matValues.get(keys.get(i)));
-//		}
-//	}
+	}
+	
+	private void clearTableValues() {
+	
+		ArrayList<String> list = new ArrayList<String>();
+		for (int i = 0; i < 8; i++) {
+			list.add(" ");
+		}
+		
+		for (int i = 0; i < list.size(); i++) {
+			table.setComponentValueL(i, list.get(i));
+		}
+		
+		for (int i = 0; i < list.size(); i++) {
+			table.setComponentValue(i, list.get(i));
+		}
+		
+		
 	}
 	
 	/**

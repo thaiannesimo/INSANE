@@ -283,9 +283,9 @@ public class UiRichCrossSection_pt extends ListResourceBundle {
 			{ "discretizeWarningTitle", "Modelo Inv\u00e1lido" }, 
 			{ "discretizeWarningTitle2", "Modelo V\u00e1lido" }, 
 			{ "intersectionWarning1", "O modelo possui \u00e1reas que se intersectam." + "\n"},
-			{ "intersectionWarning2", "O modelo n\u00e3o possui \u00e1reas que se intersectam. \n Dados OK" + "\n" },
+			{ "intersectionWarning2", "O modelo n\u00e3o possui \u00e1reas que se intersectam." + "\n" },
 			{ "intersectionWarning3", "As faces dessa se\u00e7\u00e3o n\u00e3o possuem v\u00e9rtices em comum." + "\n"}, 
-			{ "intersectionWarning4", "As faces dessa se\u00e7\u00e3o possuem v\u00e9rtices em comum. Dados OK" + "\n" },
+			{ "intersectionWarning4", "As faces dessa se\u00e7\u00e3o possuem v\u00e9rtices em comum." + "\n" },
 
 	};
 

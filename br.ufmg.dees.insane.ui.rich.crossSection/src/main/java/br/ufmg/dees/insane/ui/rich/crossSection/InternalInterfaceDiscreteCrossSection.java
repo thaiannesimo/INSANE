@@ -94,7 +94,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	// menus
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
-	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
+
 	private static CmdMenu itemDisplay = new CmdMenu("Display");
 	private static JMenu menuZoom = new JMenu("Zoom");
 	private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
@@ -118,8 +118,9 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	// menu DicreteCrossSection
 	private static JMenu menuDiscreteCrossSection = new JMenu();
 	private static CmdMenu discreteCrossSectionPropertiesM = new CmdMenu();
+	private static CmdMenu createMaterialM = new CmdMenu();
 	private static CmdMenu chooseMaterialsM = new CmdMenu();
-	
+	private static CmdMenu exportCrossSectionM = new CmdMenu();
 
 	// Select ToolBar
 	private static JToolBar selectToolBar = new JToolBar();
@@ -146,8 +147,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
-	
+		
 	private static JToolBar northtoolBar = new JToolBar();
 	// DiscreteCrossSectionToolBar
 	private static CmdButton discreteCrossSectionPropertiesCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
@@ -405,6 +405,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		discreteCrossSectionPropertiesM.setText(bundle.getString("textDiscreteCrossSectionPropertiesM"));
 		discreteCrossSectionPropertiesM.removeListeners();
 		discreteCrossSectionPropertiesM.addActionListener(this);
+		
+		menuDiscreteCrossSection.add(createMaterialM);
+		createMaterialM.setCommand(createMaterialCmd);
+		createMaterialM.setText(bundle.getString("textCreateMaterial"));
+		createMaterialM.removeListeners();
+		createMaterialM.addActionListener(this);
 
 		menuDiscreteCrossSection.add(chooseMaterialsM);
 		chooseMaterialsM.setCommand(addCmdCM);
@@ -412,7 +418,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		chooseMaterialsM.removeListeners();
 		chooseMaterialsM.addActionListener(this);
 		
-		
+		menuDiscreteCrossSection.add(exportCrossSectionM);
+		exportCrossSectionM.setCommand(addCmdDisProp);
+		exportCrossSectionM.setText(bundle.getString("textExport"));
+		exportCrossSectionM.removeListeners();
+		exportCrossSectionM.addActionListener(this);
+				
 		// Setting menu Settings
 		menuSettings.removeAll();
 		menuSettings.setMnemonic(KeyEvent.VK_S);
@@ -426,16 +437,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		// Setting menu View
 		menuView.removeAll();
 		menuView.setMnemonic(KeyEvent.VK_M);
-
-		menuView.add(itemModelsSelection);
-		// itemModelsSelection.setCommand(modelSelectionCmd);
-		itemModelsSelection.setMnemonic(KeyEvent.VK_S);
-		itemModelsSelection.removeListeners();
-		itemModelsSelection.addActionListener(this);
-		itemModelsSelection.setEnabled(false);
-		
-		menuView.addSeparator();
-
+	
 		menuView.add(itemRedraw);
 		itemRedraw.setCommand(redrawCmd);
 		itemRedraw.removeListeners();
@@ -542,14 +544,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		
 		fileToolBar.addSeparator();
 
-		fileToolBar.add(modelSelectionButton);
-		setDimensionButtons(modelSelectionButton);
-		//modelSelectionButton.setCommand(modelSelectionCmd);
-		modelSelectionButton.removeListeners();
-		modelSelectionButton.addActionListener(this);
-		modelSelectionButton.setEnabled(false);
-		
-		
+			
 		northtoolBar.removeAll();
 		northtoolBar.setFloatable(false);
 		
@@ -576,7 +571,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		
 		northtoolBar.add(exportModelBtn);
 		setDimensionButtons(exportModelBtn);
-		exportModelBtn.setToolTipText(bundle.getString("textChooseCrossSectionMaterialsM"));
+		exportModelBtn.setToolTipText(bundle.getString("textExport"));
 		exportModelBtn.setCommand(exportModelCmd);
 		exportModelBtn.removeListeners();
 		exportModelBtn.addActionListener(this);
@@ -719,7 +714,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		// Menu View
 		menuView.setText(bundle.getString("uiMenuView"));
-		itemModelsSelection.setText(bundle.getString("uiItemModelSelection"));
 		itemDisplay.setText(bundle.getString("uiItemDisplay"));
 
 		menuZoom.setText(bundle.getString("uiMenuZoom"));

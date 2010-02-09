@@ -278,6 +278,15 @@ public class TwoPanelsTable extends Container {
     }
     
     /**
+     * A method to set a specific component state from the right panel.
+     * @param row the row number
+     * @param value the value to set
+     */
+    public void setComponentValueL(int row, Object value) {
+    	((JTextField) listL.get(row + 1)).setText("" + value);
+    }
+    
+    /**
      * A method to update the leftList.
      * @param leftList the new leftList
      */
@@ -288,7 +297,7 @@ public class TwoPanelsTable extends Container {
     	listL = new ArrayList<JComponent>();
     	listR = new ArrayList<JComponent>();
     	
-    	this.makeLists();
+   // 	this.makeLists();
     	
     	for (int i = 1; i < listL.size(); i++) {
     		((JTextField) listL.get(i)).setText(list.get(i - 1));

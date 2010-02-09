@@ -201,7 +201,8 @@ public class ShowMaterialInformationDialog extends JDialog {
 		materialsList.setForeground(new Color(0, 255, 0));
 		materialsListScrollPane = new JScrollPane();
 		materialsListScrollPane.setViewportView(materialsList);
-		materialsList.setSelectionMode(0);
+		materialsList.setSelectionMode(1);
+		materialsList.setSelectedIndex(0);
 		materialsPanel.add(materialsListScrollPane);
 		
 		//Color
