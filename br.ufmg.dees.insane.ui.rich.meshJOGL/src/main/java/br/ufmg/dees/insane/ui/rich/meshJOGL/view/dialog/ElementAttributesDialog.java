@@ -437,7 +437,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 * Return the tab IniEquivalentForces. 
 	 * @return panelIniEq
 	 */
-	@SuppressWarnings("unchecked")
+	
 	private JPanel getTabIniEq() {
 		JPanel panel = new JPanel();
 		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));		

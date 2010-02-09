@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
-import br.ufmg.dees.insane.util.geometry.Circle;
+import java.util.LinkedList;
 
 
 /**
@@ -37,7 +37,6 @@ public class EulerOperatorKV {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Vertex vertex;
-	private Edge edge;
 	
 	/**
 	 * This class constructor.
@@ -55,25 +54,22 @@ public class EulerOperatorKV {
 	 */
 	public void removeVertex(PlanarSubdivision planarSubdivision, String vertexId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
+			// picking the vertex
 			for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 				if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexId)) {
 					vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-					dataStructure.getPlanarSubdivision().getVertexList().remove(vertex);
-				}
-			}
-			
-			for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-				
-				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-				edge = dataStructure.getEdgesList().get(i);
-				
-				if (edge.getShapeCurve() instanceof Circle) {
-					if (edge.getVStart().getId() == vertex.getId()) {
-						opKE.removeEdge(planarSubdivision, edge.getId());
+					
+					// deleting the edges that contain this vertex
+					LinkedList<Edge> list = dataStructure.getEdges(vertex);
+					
+					for (int j = 0; j < list.size(); j++) {
+						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+						opKE.removeEdge(planarSubdivision, list.get(j).getId());
 					}
-				} else {
-					if (edge.getVStart().getId() == vertex.getId() || edge.getVEnd().getId() == vertex.getId()) {
-						opKE.removeEdge(planarSubdivision, edge.getId());
+
+					// deleting this vertex
+					if (vertex != null) {
+						dataStructure.getPlanarSubdivision().getVertexList().remove(vertex);
 					}
 				}
 			}
@@ -90,9 +86,12 @@ public class EulerOperatorKV {
 			for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 				if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexId)) {
 					vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-					dataStructure.getPlanarSubdivision().getVertexList().remove(vertex);
 				}
 			}
+		}
+		
+		if (vertex != null) {
+			dataStructure.getPlanarSubdivision().getVertexList().remove(vertex);
 		}
 	}
 }

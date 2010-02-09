@@ -239,12 +239,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private static CmdMenu btnDeleteM = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 	
 	private static JMenu		menuSettings			= new JMenu();
-	private static CmdMenu		itemToolBars			= new CmdMenu();
+	//private static CmdMenu		itemToolBars			= new CmdMenu();
 	private static CmdMenu		itemShowAxis			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
 	private static CmdMenu		itemGrid				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
 	private static CmdMenu		itemLimits				= new CmdMenu();
 	private static CmdMenu		itemVEF					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
-	private static CmdMenu		itemLockZ				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LockZ.gif")));
+	//private static CmdMenu		itemLockZ				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LockZ.gif")));
 	
 	// Menu CrossSection
 	private static JMenu menuCrossSection = new JMenu("CrossSection");

@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A dialog to move objects. <br>
+ * A dialog to break edges at a specific distance.
  * @author Vilela, Carlos Henrique Belem
  * @since 24 abr 2009
  */
@@ -111,6 +111,10 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 	private Edge edge;
 	private Vertex vS;
 	private Vertex vE;
+	
+	private double distX;
+	private double distY;
+	private double distZ;
 	private double lenght;
 
 	/**
@@ -152,11 +156,10 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 
 		getContentPane().setLayout(null);
 
-		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-		double distX = Double.parseDouble(numberFormat.format(Math.sqrt((vS.getCoords().getX() - vE.getCoords().getX()) * (vS.getCoords().getX() - vE.getCoords().getX()))));
-		double distY = Double.parseDouble(numberFormat.format(Math.sqrt((vS.getCoords().getY() - vE.getCoords().getY()) * (vS.getCoords().getY() - vE.getCoords().getY()))));
-		double distZ = Double.parseDouble(numberFormat.format(Math.sqrt((vS.getCoords().getZ() - vE.getCoords().getZ()) * (vS.getCoords().getZ() - vE.getCoords().getZ()))));
-		lenght = Double.parseDouble(numberFormat.format(Math.sqrt(distX * distX + distY * distY + distZ * distZ)));
+		distX = Math.abs((vS.getCoords().getX() - vE.getCoords().getX()));
+		distY = Math.abs((vS.getCoords().getY() - vE.getCoords().getY()));
+		distZ = Math.abs((vS.getCoords().getZ() - vE.getCoords().getZ()));
+		lenght = Math.abs(Math.sqrt((distX * distX) + (distY * distY) + (distZ * distZ)));
 		
 		// panel information
 		panelInfo = new JPanel();
@@ -174,7 +177,9 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 		
 		// field lenght
 		fieldLenght = new JTextField();
-		numberFormat.setMaximumFractionDigits(10);
+		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMinimumFractionDigits(4);
+		numberFormat.setMaximumFractionDigits(4);
 		fieldLenght.setText(numberFormat.format(lenght) + "");
 		fieldLenght.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelInfo.add(fieldLenght);
@@ -310,17 +315,11 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 				
 				// the distance informed by the user
 				double d = Double.parseDouble(fieldDistance.getText());
-				
-				// the angle between the edge and the xy plane
-				double phi = Math.asin((vE.getCoords().getZ() - vS.getCoords().getZ()) / lenght);
-				
-				// the angle between the projection of the edge on the xy plane and the x axis
-				double teta = Math.atan((vE.getCoords().getY() - vS.getCoords().getY()) / (vE.getCoords().getX() - vS.getCoords().getX()));
-				
-				// the distance (given by the user) decomposed
-				double deltaX = d * Math.cos(phi) * Math.cos(teta);
-				double deltaY = d * Math.cos(phi) * Math.sin(teta);
-				double deltaZ = d * Math.sin(phi);
+
+				// the deltas to add to the coordinates
+				double deltaX = d * (distX / lenght);
+				double deltaY = d * (distY / lenght);
+				double deltaZ = d * (distZ / lenght);
 				
 				// creating the new point
 				double x = 0, y = 0, z = 0;

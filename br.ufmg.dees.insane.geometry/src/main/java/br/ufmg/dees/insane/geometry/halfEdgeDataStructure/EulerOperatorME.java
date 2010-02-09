@@ -36,7 +36,6 @@ public class EulerOperatorME {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Edge edge;
-//	private String message;
 		
 	/**
 	 * This class constructor.
@@ -52,32 +51,13 @@ public class EulerOperatorME {
 	 * @param v2 the second vertex
 	 */
 	public void addEdge(Vertex v1, Vertex v2) {
-//		boolean control = true;
-//		message = null;
-		
-//		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-//			Edge auxE = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-//			if (auxE.getShapeCurve() == null) {
-//				if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
-//				control = false;
-//				}
-//			} 
-//			
-//		}
-
-//		if (control) {
-			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();	
-			this.edge = new Edge(v1, v2);
-			this.edge.setId((max + 1) + "");
-			this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-			this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-			this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
-			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
-//		} else {
-//			message = "The edge with the vertices [(" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
-//						+ v1.getCoords().getZ() + ") and (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
-//						+ v2.getCoords().getZ() + ")] already exists!";
-//		}
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();	
+		this.edge = new Edge(v1, v2);
+		this.edge.setId((max + 1) + "");
+		this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+		this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
 	}
 
 	/**
@@ -87,30 +67,12 @@ public class EulerOperatorME {
 	 * @param curve the shape curve
 	 */
 	public void addEdge(Vertex v1, Vertex v2, Curve curve) {
-//		boolean control = true;
-//		message = null;
-//		
-//		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-//			Edge auxE = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-//			if (((auxE.getVEnd() == v1) && (auxE.getVStart() == v2)) || ((auxE.getVEnd() == v2) && (auxE.getVStart() == v1))) {
-//				if (auxE.getShapeCurve() == curve) {
-//					control = false;					
-//				}
-//			}
-//		}
-//
-//		if (control) {
-			this.edge = new Edge(v1, v2);
-			int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
-			this.edge.setId((max + 1) + "");
-			this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
-			this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
-			this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
-//		} else {
-//			message = "The edge with the vertices [(" + v1.getCoords().getX() + "," + v1.getCoords().getY() + ","
-//						+ v1.getCoords().getZ() + ") and (" + v2.getCoords().getX() + "," + v2.getCoords().getY() + ","
-//						+ v2.getCoords().getZ() + ")] already exists!";
-//		}
+		this.edge = new Edge(v1, v2);
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+		this.edge.setId((max + 1) + "");
+		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
 	}
 	
 	/**
@@ -127,13 +89,4 @@ public class EulerOperatorME {
 		this.edge = edge;
 	}
 
-//	/**
-//	 * A method to return the error message (if it exists).
-//	 * @return the error message
-//	 */
-//	public String getMessage() {
-//		return message;
-//	}
-
 }
-

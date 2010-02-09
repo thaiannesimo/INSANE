@@ -61,10 +61,14 @@ public class EulerOperatorKE {
 	 */
 	public void removeEdge(PlanarSubdivision planarSubdivision, String edgeId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
+			// picking the edge
 			for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 				if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeId)) {
 					edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+					
 					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					
+					// deleting the control points associated with this edge
 					Curve curve = edge.getShapeCurve();
 					if (curve instanceof Circle) {
 						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Circle) curve).getCenter()).getId());
@@ -76,15 +80,18 @@ public class EulerOperatorKE {
 						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()).getId());
 						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()).getId());
 					}
-					dataStructure.getPlanarSubdivision().getEdgeList().remove(edge);
+					
+					// deleting the faces that contain this edge
+					facesList = dataStructure.getFacesWithTheEdge(edge);
+					for (int j = 0; j < facesList.size(); j++) {
+						EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+						face = facesList.get(j);
+						opKF.removeFace(planarSubdivision, face.getId());
+					}
+					
+					// deleting this edge
+					dataStructure.getEdgesList().remove(edge);
 				}
-			}
-
-			facesList = dataStructure.getFacesWithTheEdge(edge);
-			for (int i = 0; i < facesList.size(); i++) {
-				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
-				face = facesList.get(i);
-				opKF.removeFace(planarSubdivision, face.getId());
 			}
 		}
 	}

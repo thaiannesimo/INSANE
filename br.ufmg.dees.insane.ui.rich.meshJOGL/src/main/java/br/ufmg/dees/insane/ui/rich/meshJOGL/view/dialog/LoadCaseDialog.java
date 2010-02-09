@@ -52,7 +52,6 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingAndLoadCaseCommand;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
-import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.

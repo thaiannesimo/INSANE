@@ -91,7 +91,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	private ResourceBundle bundle;
 
@@ -104,7 +103,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) (IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
@@ -163,6 +161,8 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		removeVertexButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				vertex = null;
+				
 				int vertexIDNum = (int) (Double.parseDouble(fieldVertexID.getText()));
 				String vertexID = (String) (vertexIDNum + "");
 				
@@ -176,17 +176,13 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
 					
-					controller.setDataStructure(dataStructure);
 					da.recompose();
 					da.display();
 				}
 				
-				vertex = null;
-				
 				fieldVertexID.setText("0");
 				fieldVertexID.repaint();
 				panelVertex.repaint();
-				
 			}
 		});
 
@@ -220,6 +216,8 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		removeEdgeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				edge = null;
+				
 				int edgeIDNum = (int) (Double.parseDouble(fieldEdgeID.getText()));
 				String edgeID = (String) (edgeIDNum + "");
 				
@@ -233,17 +231,13 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
 					opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
 					
-					controller.setDataStructure(dataStructure);
 					da.recompose();
 					da.display();
 				}
 				
-				edge = null;
-				
 				fieldEdgeID.setText("0");
 				fieldEdgeID.repaint();
 				panelEdge.repaint();
-				
 			}
 		});
 		
@@ -277,6 +271,8 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		removeFaceButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
+				face = null;
+				
 				int faceIDNum = (int) (Double.parseDouble(fieldFaceID.getText()));
 				String faceID = (String) (faceIDNum + "");
 				
@@ -290,17 +286,13 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
 					opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
 					
-					controller.setDataStructure(dataStructure);
 					da.recompose();
 					da.display();
 				}
 				
-				face = null;
-				
 				fieldFaceID.setText("0");
 				fieldFaceID.repaint();
 				panelFace.repaint();
-				
 			}
 		});
 		
@@ -338,14 +330,12 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 					}
 				}
 				
-				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 				
 				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
 				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
 				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
-				
 			}
 		});
 		

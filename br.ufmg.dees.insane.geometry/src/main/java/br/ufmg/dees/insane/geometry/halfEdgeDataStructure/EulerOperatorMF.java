@@ -89,7 +89,7 @@ public class EulerOperatorMF {
 				v1 = vList.get(i);
 				v2 = vList.get(i + 1);
 				
-				if ((v1 != v2) & (v1 != null) & (v2 != null)) {
+				if ((v1 != v2) && (v1 != null) && (v2 != null)) {
 					EulerOperatorME opME = new EulerOperatorME(dataStructure);
 					opME.addEdge(v1, v2);
 					
@@ -102,18 +102,19 @@ public class EulerOperatorMF {
 						}
 					}
 				}
+				
 			}
 			
 			Vertex vF = vList.getFirst();
 			Vertex vL = vList.getLast();
 			
-			if ((vF != vL) & (vF != null) & (vL != null)) {
+			if ((vF != vL) && (vF != null) && (vL != null)) {
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(vF, vL);
+				opME.addEdge(vL, vF);
 				
-				for (int j = 0; j < dataStructure.getEdges(vF).size(); j++) {
-					Edge edge = dataStructure.getEdges(vF).get(j);
-					if ((edge.getVStart() == vL) || (edge.getVEnd() == vL)) {
+				for (int j = 0; j < dataStructure.getEdges(vL).size(); j++) {
+					Edge edge = dataStructure.getEdges(vL).get(j);
+					if ((edge.getVStart() == vF) || (edge.getVEnd() == vF)) {
 						if (!edgesList.contains(edge)) {
 							edgesList.add(edge);
 						}

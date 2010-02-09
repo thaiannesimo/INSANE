@@ -87,7 +87,7 @@ public class DrawRegionSelectedCommand implements Command {
 		} else if ((verticesList.size() == 0) && (edgesList.size() != 0)) {
 			defineShape();
 		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg1"), bundle.getString("cmdDReMsg5"), 0);
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg1"), bundle.getString("cmdDReMsg3"), 0);
 		}
 		controller.deSelectAll();
 	}

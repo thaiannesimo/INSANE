@@ -328,17 +328,20 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	/**
 	 * Returns a LinkedList of edges that contains an specified vertex.
 	 * @param v The vertex
-	 * @return The LinkedList of edeges.
+	 * @return The LinkedList of edges
 	 */
 	public LinkedList<Edge> getEdges(Vertex v) {
 		LinkedList<Edge> edgesWithVertex = new LinkedList<Edge>();
-		Iterator<Edge> it1 = this.planarSubdivision.getEdgeList().iterator();
+		
+		Iterator<Edge> it1 = this.getEdgesList().iterator();
+		
 		while (it1.hasNext()) {
 			Edge edge = it1.next();
-			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v))) {
+			if (edge.getVStart().getId().trim().equals(v.getId().trim()) || edge.getVEnd().getId().trim().equals(v.getId())) {
 				edgesWithVertex.add(edge);
 			}
 		}
+		
 		return edgesWithVertex;
 	}
 
