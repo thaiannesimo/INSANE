@@ -103,7 +103,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 		initialize();
 		
 		this.setLocationRelativeTo(intFrame);
-		this.setDimensionComponent(this, new Dimension(290, 100));
+		this.setDimensionComponent(this, new Dimension(290, 135));
 		this.validate();
 		this.setVisible(true);
 	}
@@ -167,7 +167,9 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					// adding the LoadCaseUtil
 					LoadCaseUtil loadCase = new LoadCaseUtil(txtfLoadCase.getText());
 					loadCase.setLoading(loading);
-					loadCase.setScalarFunction(new ConstantFunction());
+					ConstantFunction fun = new ConstantFunction();
+					fun.setAmplitude(1.0);
+					loadCase.setScalarFunction(fun);
 					
 					try {
 						combinable.getLoadCases().add(loadCase);

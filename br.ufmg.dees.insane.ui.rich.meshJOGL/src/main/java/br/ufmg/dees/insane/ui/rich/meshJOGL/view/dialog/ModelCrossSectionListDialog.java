@@ -298,7 +298,9 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		propertiesPanel.add(panel1);
 		
 		updateCSSPropertiesPanel(degenerationsList.get(listPanel.getSelectedIndex()));
-
+		table.setEnabled(false);
+		cmbMatMedia.setEnabled(false);
+		
 		return propertiesPanel;
 	}
 

@@ -139,7 +139,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 		this.loadingsArray = new JComboBox[3];
 		init();
-		this.setDimensionComponent(this, new Dimension(w, 420));
+		this.setDimensionComponent(this, new Dimension(w, 450));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
 		this.setModal(false);
@@ -154,7 +154,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.setIconImage(ico);
 		
 		tabbedPane = new JTabbedPane();
-		this.setDimensionComponent(tabbedPane, new Dimension(480, 300));
+		this.setDimensionComponent(tabbedPane, new Dimension(480, 330));
 		tabbedPane.add(bundle2.getString("dlgElementAttDegeneration"), getTabCS());
 		tabbedPane.add(bundle2.getString("dlgElementAttTemperature"), getTabTempChanges());
 		tabbedPane.add(bundle2.getString("dlgElementAttReleases"), getTabReleases());
@@ -275,7 +275,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelTempChanges = new JPanel();
 		panelTempChanges.setLayout(new BoxLayout(panelTempChanges, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelTempChanges, new Dimension(w, 135));
+		this.setDimensionComponent(panelTempChanges, new Dimension(w, 185));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange100_pt-NOVOpeq.gif"));
 		panelTempChanges.add(getImagePanel(img));
@@ -402,7 +402,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelPreStrains = new JPanel();
 		panelPreStrains.setLayout(new BoxLayout(panelPreStrains, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelPreStrains, new Dimension(w, 135));
+		this.setDimensionComponent(panelPreStrains, new Dimension(w, 185));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains100-NOVO.gif"));
 		panelPreStrains.add(getImagePanel(img));
@@ -468,7 +468,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelIniEq = new JPanel();
 		panelIniEq.setLayout(new BoxLayout(panelIniEq, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelIniEq, new Dimension(w, 135));
+		this.setDimensionComponent(panelIniEq, new Dimension(w, 185));
 		
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce-NOVO.gif"));
 		panelIniEq.add(getImagePanel(img));

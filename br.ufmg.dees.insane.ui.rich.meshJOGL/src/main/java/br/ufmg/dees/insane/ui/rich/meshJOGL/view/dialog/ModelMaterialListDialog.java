@@ -264,7 +264,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		for (int i = 0; i < keys.size(); i++) {
 			table.setComponentValue(i, matValues.get(keys.get(i)));
 		}
-		
+		table.setEnabled(false);
 		propertiesPanel.add(table);
 
 		return propertiesPanel;

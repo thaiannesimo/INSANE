@@ -648,9 +648,9 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		tbs.add(getToolBarFile());
 		tbs.add(getToolBarSettings());
 		tbs.add(getToolBarSecMat());
-		tbs.add(getToolBarLoads());
 		tbs.add(getToolBarNode());
 		tbs.add(getToolBarElement());
+		tbs.add(getToolBarLoads());
 		tbs.add(getToolBarModel());
 
 		return tbs;
