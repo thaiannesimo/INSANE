@@ -84,6 +84,7 @@ public abstract class NodalLoadDraw extends Draw {
 				glu.gluCylinder(quadric, 0.25 * delta, 0.0, delta, 12, 3);
 				gl.glPopMatrix();
 
+				
 				// draw Cylinder
 				gl.glPushMatrix();
 				gl.glTranslated(this.getVo().getX() - 2 * delta, this.getVo().getY(), this.getVo().getZ());

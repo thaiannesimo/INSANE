@@ -49,6 +49,7 @@ public class LoadingUtil implements Serializable {
 	private HashMap<String, DoublePointValues> nodalLoads;
 	private HashMap<String, ArrayList<DomainLoad>> elementLoads;
 	private HashMap<String, DoublePointValues> initialEquivalentNodalLoads;
+	private HashMap<String, DoublePointValues> temperature;
 	
 	/** The constructor.
 	 * @param id the loading name
@@ -58,8 +59,23 @@ public class LoadingUtil implements Serializable {
 		this.nodalLoads = new HashMap<String, DoublePointValues>();
 		this.elementLoads = new HashMap<String, ArrayList<DomainLoad>>();
 		this.initialEquivalentNodalLoads = new HashMap<String, DoublePointValues>();
+		this.temperature = new HashMap<String, DoublePointValues>(); 
 	}	
 	
+	/**
+	 * @return the temperature
+	 */
+	public HashMap<String, DoublePointValues> getTemperature() {
+		return temperature;
+	}
+
+	/**
+	 * @param temperature the temperature to set
+	 */
+	public void setTemperature(HashMap<String, DoublePointValues> temperature) {
+		this.temperature = temperature;
+	}
+
 	/** The constructor.
 	 * @param id the loading name
 	 * @param nodalLoads the nodal loads

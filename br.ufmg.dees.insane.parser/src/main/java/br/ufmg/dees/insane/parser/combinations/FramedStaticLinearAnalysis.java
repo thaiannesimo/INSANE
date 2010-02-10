@@ -323,7 +323,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		return mat;
 	}
 
-	@SuppressWarnings("unchecked")
+	
 	@Override
 	public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
 		ArrayList<String> DOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
@@ -592,38 +592,53 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			}
 			newLoading.setIniEqNodalLoad(arrayIniEq);
 			
+			
+			// adding the temperature loads
+			ArrayList<String> keysTemp = new ArrayList<String>();
+			keysTemp.addAll(loading.getTemperature().keySet());
+			
+			for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
+									
+					DoublePointValues tempLoad = new DoublePointValues();
+					
+					tempLoad.add(loading.getTemperature().get(keysTemp.get(j)));
+					
+					newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
+							
+			}
+					
 			model.add(newLoading);
 		}
 		
 		// adding the Temperature Loads
-		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-			Edge edge = dataStructure.getEdgesList().get(i);
-			
-			ArrayList<String> list = new ArrayList<String>();
-			list.addAll(edge.getValues().keySet());
-			
-			for (int j = 0; j < list.size(); j++) {
-				if (list.get(j).startsWith("TEMPERATURE")) {
-					String loadingName = list.get(j).split("-")[1].trim();
-					
-					Loading l = null;
-					
-					try {
-						l = model.getLoading(loadingName);
-					} catch (NullPointerException e) {
-						l = new Loading();
-						l.setLabel(loadingName);
-					}
-					
-					DoublePointValues temperature = new DoublePointValues();
-					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Ts"));
-					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Tm"));
-					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Ti"));
-					
-					l.setElmThermalLoad(model.getElement(edge.getId()), temperature);
-				}
-			}
-		}
+//		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+//			Edge edge = dataStructure.getEdgesList().get(i);
+//			
+//			ArrayList<String> list = new ArrayList<String>();
+//			list.addAll(edge.getValues().keySet());
+//			
+//			for (int j = 0; j < list.size(); j++) {
+//				if (list.get(j).startsWith("TEMPERATURE")) {
+//					String loadingName = list.get(j).split("-")[1].trim();
+//					
+//					Loading l = null;
+//					
+//					try {
+//						l = model.getLoading(loadingName);
+//					} catch (NullPointerException e) {
+//						l = new Loading();
+//						l.setLabel(loadingName);
+//					}
+//					
+//					DoublePointValues temperature = new DoublePointValues();
+//					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Ts"));
+//					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Tm"));
+//					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Ti"));
+//					
+//					l.setElmThermalLoad(model.getElement(edge.getId()), temperature);
+//				}
+//			}
+//		}
 		
 		// setting the LoadCombinations list
 		for (int i = 0; i < this.getLoadCombinations().size(); i++) {
@@ -673,6 +688,22 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		int e = 0;
 		int f = 0;
 		int g = 0;
+
+		ArrayList<String> edgesWithTemp = new ArrayList<String>();
+
+		for (int j = 0; j < this.getLoadings().size(); j++) {
+			LoadingUtil l = this.getLoadings().get(j);
+			ArrayList<String> list = new ArrayList<String>();
+			list.addAll(l.getTemperature().keySet());
+			for (int k = 0; k < list.size(); k++) {
+				if ((l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)) {
+
+					edgesWithTemp.add(list.get(k));
+
+				}
+			}
+		}
+		
 		
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 			Edge edge = dataStructure.getEdgesList().get(i);
@@ -701,15 +732,19 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 					}
 				}
 				
-//				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
-//						&& ((Double) edge.getValue("TEMPERATURE") != 0.0)) {
-//					d++;
-//				}
+			
 				
-//				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
-//						&& ((Double) edge.getValue("TEMPERATURE") != 0.0)) {
-//					e++;
-//				}
+				
+				
+				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
+						&& (edgesWithTemp.contains(edge.getId()))) {
+					d++;
+				}
+				
+				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
+						&& (edgesWithTemp.contains(edge.getId()))) {
+					e++;
+				}
 			}
 		}
 		
