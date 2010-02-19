@@ -244,7 +244,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	}
 	
 	/**
-	 * This method returns an objetc with the existing degeneration values.
+	 * This method returns an object with the existing degeneration values.
 	 * @param key the material's name  
 	 * @return the map with the materials values
 	 */
@@ -264,7 +264,14 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		
 	}
 	
-	@Override
+	
+	
+	/**
+	 * This method set a degeneration value by receiving the degeneration's label, the value's key and the value itself.
+	 * @param key the values's name
+	 * @param label the degeneration's label
+	 * @param value the value
+	 */
 	public void setDegenerationValues(String label, String key, double value) {
 		
 		((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
@@ -306,6 +313,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
 	/**
 	 * Gets the material of a prescribed degeneration. 
+	 * @param deg the degeneration's label
+	 * @return mat the material's label
 	 */
 	@Override
 	public String getMaterialOfDegeneration(String deg) {
@@ -324,9 +333,13 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	}
 
 	
-	@Override
+	/**
+	 * Gets the material of a prescribed degeneration. 
+	 * @param dataStructure the data structure
+	 * @return femModel 
+	 */
 	public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
-		ArrayList<String> DOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
+		ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
 		
 		FemModel model = new FemModel();
 		
@@ -368,27 +381,27 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			DoublePointValues springs = new DoublePointValues();
 			springs.setPoint(vertex.getCoords());
 			
-			for (int j = 0; j < DOFLabels.size(); j++) {
+			for (int j = 0; j < dOFLabels.size(); j++) {
 				try {
-					restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + DOFLabels.get(j)));
+					restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					restraints.addPointValue(false);
 				}
 				
 				try {
-					preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + DOFLabels.get(j)));
+					preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					preDisplacements.addPointValue(0.0);
 				}
 				
 				try {
-					mass.addPointValue((Double) vertex.getValue("MASS-" + DOFLabels.get(j)));
+					mass.addPointValue((Double) vertex.getValue("MASS-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					mass.addPointValue(0.0);
 				}
 				
 				try {
-					springs.addPointValue((Double) vertex.getValue("SPRING-" + DOFLabels.get(j)));
+					springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					springs.addPointValue(0.0);
 				}
@@ -396,7 +409,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			
 			node.setNodeValues(Node.RESTRAINTS, restraints);
 			node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
-			node.setNodeValues(Node.COEFFICIENTS_B, springs);
+			node.setNodeValues(Node.COEFFICIENTS_C, springs);
 			node.setNodeValues(Node.COEFFICIENTS_A, mass);
 			
 			/*****************************************/
@@ -456,27 +469,27 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			DoublePointValues preDisplacementsF = new DoublePointValues();
 			preDisplacementsF.setPoint(edge.getVStart().getCoords());
 			
-			for (int j = 0; j < DOFLabels.size(); j++) {
+			for (int j = 0; j < dOFLabels.size(); j++) {
 				try {
-					releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + DOFLabels.get(j) + "-I"));
+					releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-I"));
 				} catch (NullPointerException e) {
 					releasesI.addPointValue(false);
 				}
 				
 				try {
-					releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + DOFLabels.get(j) + "-F"));
+					releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-F"));
 				} catch (NullPointerException e) {
 					releasesF.addPointValue(false);
 				}
 				
 				try {
-					preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + DOFLabels.get(j)));
+					preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					preDisplacementsI.addPointValue(0.0);
 				}
 				
 				try {
-					preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + DOFLabels.get(j)));
+					preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					preDisplacementsF.addPointValue(0.0);
 				}
@@ -599,10 +612,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			
 			for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
 									
-					DoublePointValues tempLoad = new DoublePointValues();
-					
-					tempLoad.add(loading.getTemperature().get(keysTemp.get(j)));
-					
+					DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
+										
 					newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
 							
 			}
@@ -610,36 +621,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			model.add(newLoading);
 		}
 		
-		// adding the Temperature Loads
-//		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-//			Edge edge = dataStructure.getEdgesList().get(i);
-//			
-//			ArrayList<String> list = new ArrayList<String>();
-//			list.addAll(edge.getValues().keySet());
-//			
-//			for (int j = 0; j < list.size(); j++) {
-//				if (list.get(j).startsWith("TEMPERATURE")) {
-//					String loadingName = list.get(j).split("-")[1].trim();
-//					
-//					Loading l = null;
-//					
-//					try {
-//						l = model.getLoading(loadingName);
-//					} catch (NullPointerException e) {
-//						l = new Loading();
-//						l.setLabel(loadingName);
-//					}
-//					
-//					DoublePointValues temperature = new DoublePointValues();
-//					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Ts"));
-//					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Tm"));
-//					temperature.addPointValue(((HashMap<String, Double>) edge.getValue("TEMPERATURE-" + loadingName)).get("Ti"));
-//					
-//					l.setElmThermalLoad(model.getElement(edge.getId()), temperature);
-//				}
-//			}
-//		}
-		
+			
 		// setting the LoadCombinations list
 		for (int i = 0; i < this.getLoadCombinations().size(); i++) {
 			LoadCombinationUtil loadComb = this.getLoadCombinations().get(i);
@@ -659,9 +641,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				
 				newLoadComb.add(newLoadCase);
 			}
-			
-			//newLoadComb.set
-			
+				
 			model.add(newLoadComb);
 		}
 		
