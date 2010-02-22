@@ -243,8 +243,8 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				if (radioStart.isSelected()) {
 					radioEnd.setSelected(false);
-				} else {
-					radioEnd.setSelected(true);
+				} else if (!radioEnd.isSelected()) {
+					radioStart.setSelected(true);
 				}
 			}
 		});
@@ -262,8 +262,8 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				if (radioEnd.isSelected()) {
 					radioStart.setSelected(false);
-				} else {
-					radioStart.setSelected(true);
+				} else if (!radioStart.isSelected()) {
+					radioEnd.setSelected(true);
 				}
 			}
 		});
@@ -294,11 +294,18 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 		checkHalf.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (checkHalf.isSelected()) {
-					fieldDistance.setText((lenght / 2) + "");
+					NumberFormat format = NumberFormat.getNumberInstance(Locale.UK);
+					format.setMaximumFractionDigits(5);
+					format.setMinimumFractionDigits(5);
+					fieldDistance.setText(format.format(lenght / 2) + "");
 					fieldDistance.setEditable(false);
+					radioStart.setEnabled(false);
+					radioEnd.setEnabled(false);
 				} else {
 					fieldDistance.setText("1.0");
 					fieldDistance.setEditable(true);
+					radioStart.setEnabled(true);
+					radioEnd.setEnabled(true);
 				}
 			}
 		});

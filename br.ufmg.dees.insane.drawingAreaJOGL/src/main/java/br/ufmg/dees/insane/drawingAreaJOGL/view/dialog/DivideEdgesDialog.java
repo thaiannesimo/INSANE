@@ -180,7 +180,9 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				if (noNewEdgesRadioButton.isSelected()) {
 					newEdgesRadioButton.setSelected(false);
-				} 
+				} else if (!newEdgesRadioButton.isSelected()) {
+					noNewEdgesRadioButton.setSelected(true);
+				}
 			}
 		});
 		noNewEdgesRadioButton.setMargin(new Insets(0, 0, 0, 0));
@@ -197,7 +199,9 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				if (newEdgesRadioButton.isSelected()) {
 					noNewEdgesRadioButton.setSelected(false);
-				} 
+				} else if (!noNewEdgesRadioButton.isSelected()) {
+					newEdgesRadioButton.setSelected(true);
+				}
 			}
 		});
 		newEdgesRadioButton.setMargin(new Insets(0, 0, 0, 0));

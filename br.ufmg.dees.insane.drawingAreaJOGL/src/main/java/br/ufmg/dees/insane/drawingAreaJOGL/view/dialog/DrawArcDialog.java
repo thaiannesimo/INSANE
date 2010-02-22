@@ -606,6 +606,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					fieldVStartCoordZ.setEnabled(false);
 					labelVStartID.setEnabled(true);
 					fieldVStartID.setEnabled(true);
+				} else if (!newVStartRadioButton.isSelected()) {
+					existingVStartRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -631,6 +633,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					fieldVStartCoordY.setEnabled(true);
 					labelVStartCoordZ.setEnabled(true);
 					fieldVStartCoordZ.setEnabled(true);
+				} else if (!existingVStartRadioButton.isSelected()) {
+					newVStartRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -656,6 +660,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					fieldVEndCoordZ.setEnabled(false);
 					labelVEndID.setEnabled(true);
 					fieldVEndID.setEnabled(true);
+				} else if (!newVEndRadioButton.isSelected()) {
+					existingVEndRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -681,6 +687,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					fieldVEndCoordY.setEnabled(true);
 					labelVEndCoordZ.setEnabled(true);
 					fieldVEndCoordZ.setEnabled(true);
+				} else if (!existingVEndRadioButton.isSelected()) {
+					newVEndRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -706,6 +714,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					fieldVCenterCoordZ.setEnabled(false);
 					labelVCenterID.setEnabled(true);
 					fieldVCenterID.setEnabled(true);
+				} else if (!newVCenterRadioButton.isSelected()) {
+					existingVCenterRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -731,6 +741,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					fieldVCenterCoordY.setEnabled(true);
 					labelVCenterCoordZ.setEnabled(true);
 					fieldVCenterCoordZ.setEnabled(true);
+				} else if (!existingVCenterRadioButton.isSelected()) {
+					newVCenterRadioButton.setSelected(true);
 				}
 			}
 		});

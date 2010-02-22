@@ -252,17 +252,17 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		double r2 = vE1.getY() - vS1.getY();
 		double r3 = vE1.getZ() - vS1.getZ();
 		
-		System.out.println("r1 = " + r1);
-		System.out.println("r2 = " + r2);
-		System.out.println("r3 = " + r3);
+//		System.out.println("r1 = " + r1);
+//		System.out.println("r2 = " + r2);
+//		System.out.println("r3 = " + r3);
 		
 		double r4 = vE2.getX() - vS2.getX();
 		double r5 = vE2.getY() - vS2.getY();
 		double r6 = vE2.getZ() - vS2.getZ();
 		
-		System.out.println("r4 = " + r4);
-		System.out.println("r5 = " + r5);
-		System.out.println("r6 = " + r6);
+//		System.out.println("r4 = " + r4);
+//		System.out.println("r5 = " + r5);
+//		System.out.println("r6 = " + r6);
 		
 		double t1 = 0.0;
 		double t2 = 0.0;
@@ -280,9 +280,9 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 			t3 = (vE2.getZ() - vE1.getZ()) / (r3 - r6);
 		}
 		
-		System.out.println("t1 = " + t1);
-		System.out.println("t2 = " + t2);
-		System.out.println("t3 = " + t3);
+//		System.out.println("t1 = " + t1);
+//		System.out.println("t2 = " + t2);
+//		System.out.println("t3 = " + t3);
 		
 		if (0.0 <= Math.abs(t1) && Math.abs(t1) <= 1.0) {
 			if (r1 != 0.0) {
@@ -308,9 +308,9 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 			}
 		}
 		
-		System.out.println("x = " + x);
-		System.out.println("y = " + y);
-		System.out.println("z = " + z);
+//		System.out.println("x = " + x);
+//		System.out.println("y = " + y);
+//		System.out.println("z = " + z);
 		
 		IPoint3d point = new IPoint3d(x, y, z);
 		

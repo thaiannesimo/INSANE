@@ -201,7 +201,9 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					labelRay1.setEnabled(true);
 					fieldForRay1.setEnabled(true);
 					okCenterByVertexButton.setEnabled(true);
-				} 
+				} else if (!centerByCoordsRadioButton.isSelected()) {
+					centerByVertexRadioButton.setSelected(true);
+				}
 			}
 		});
 		centerByVertexRadioButton.setMargin(new Insets(0, 0, 0, 0));
@@ -236,7 +238,9 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					labelRay1.setEnabled(false);
 					fieldForRay1.setEnabled(false);
 					okCenterByVertexButton.setEnabled(false);
-				} 
+				} else if (!centerByVertexRadioButton.isSelected()) {
+					centerByCoordsRadioButton.setSelected(true);
+				}
 			}
 		});
 		centerByCoordsRadioButton.setMargin(new Insets(0, 0, 0, 0));
@@ -459,7 +463,9 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					leftRadioButton.setSelected(false);
 					upRadioButton.setSelected(false);
 					downRadioButton.setSelected(false);
-				} 
+				} else if (!leftRadioButton.isSelected() && !upRadioButton.isSelected() && !downRadioButton.isSelected()) {
+					rightRadioButton.setSelected(true);
+				}
 			}
 		});
 		rightRadioButton.setMargin(new Insets(0, 0, 0, 0));
@@ -479,7 +485,9 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					rightRadioButton.setSelected(false);
 					upRadioButton.setSelected(false);
 					downRadioButton.setSelected(false);
-				} 
+				} else if (!rightRadioButton.isSelected() && !upRadioButton.isSelected() && !downRadioButton.isSelected()) {
+					leftRadioButton.setSelected(true);
+				}
 			}
 		});
 		leftRadioButton.setMargin(new Insets(0, 0, 0, 0));
@@ -499,7 +507,9 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					leftRadioButton.setSelected(false);
 					rightRadioButton.setSelected(false);
 					downRadioButton.setSelected(false);
-				} 
+				} else if (!leftRadioButton.isSelected() && !rightRadioButton.isSelected() && !downRadioButton.isSelected()) {
+					upRadioButton.setSelected(true);
+				}
 			}
 		});
 		upRadioButton.setMargin(new Insets(0, 0, 0, 0));
@@ -519,7 +529,9 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 					leftRadioButton.setSelected(false);
 					upRadioButton.setSelected(false);
 					rightRadioButton.setSelected(false);
-				} 
+				} else if (!leftRadioButton.isSelected() && !upRadioButton.isSelected() && !rightRadioButton.isSelected()) {
+					downRadioButton.setSelected(true);
+				}
 			}
 		});
 		downRadioButton.setMargin(new Insets(0, 0, 0, 0));

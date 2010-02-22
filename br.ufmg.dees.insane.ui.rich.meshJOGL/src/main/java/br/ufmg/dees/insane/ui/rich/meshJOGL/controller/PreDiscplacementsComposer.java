@@ -94,7 +94,9 @@ public class PreDiscplacementsComposer implements Composable {
 		//		restraintsComposeSelection();
 		//	}
 		//}
-		preDisplacementsCompose();
+		if (this.preDisplacementsVisualizable.isOn()) {
+			preDisplacementsCompose();
+		}
 	}
 
 	/**

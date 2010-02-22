@@ -206,6 +206,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 					labelPosition2.repaint();
 					panelAxisPosition.repaint();
 					axis = 1;
+				} else if (!radioButtonY.isSelected() && !radioButtonZ.isSelected()) {
+					radioButtonX.setSelected(true);
 				}
 			}
 		});
@@ -229,6 +231,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 					labelPosition2.repaint();
 					panelAxisPosition.repaint();
 					axis = 2;
+				} else if (!radioButtonX.isSelected() && !radioButtonZ.isSelected()) {
+					radioButtonY.setSelected(true);
 				}
 			}
 		});
@@ -252,6 +256,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 					labelPosition2.repaint();
 					panelAxisPosition.repaint();
 					axis = 3;
+				} else if (!radioButtonY.isSelected() && !radioButtonX.isSelected()) {
+					radioButtonZ.setSelected(true);
 				}
 			}
 		});

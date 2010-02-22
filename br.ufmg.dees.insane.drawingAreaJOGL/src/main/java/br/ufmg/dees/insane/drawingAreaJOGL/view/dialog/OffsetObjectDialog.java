@@ -189,6 +189,8 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 					radioButtonY.setSelected(false);
 					radioButtonZ.setSelected(false);
 					axis = 1;
+				} else if (!radioButtonY.isSelected() && !radioButtonZ.isSelected()) {
+					radioButtonX.setSelected(true);
 				}
 			}
 		});
@@ -207,6 +209,8 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 					radioButtonX.setSelected(false);
 					radioButtonZ.setSelected(false);
 					axis = 2;
+				} else if (!radioButtonX.isSelected() && !radioButtonZ.isSelected()) {
+					radioButtonY.setSelected(true);
 				}
 			}
 		});
@@ -225,6 +229,8 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 					radioButtonY.setSelected(false);
 					radioButtonX.setSelected(false);
 					axis = 3;
+				} else if (!radioButtonY.isSelected() && !radioButtonX.isSelected()) {
+					radioButtonZ.setSelected(true);
 				}
 			}
 		});

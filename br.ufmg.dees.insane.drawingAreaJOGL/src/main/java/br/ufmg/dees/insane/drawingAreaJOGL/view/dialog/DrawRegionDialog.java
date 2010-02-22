@@ -486,7 +486,9 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 					panelSelectedEdges.setEnabled(true);
 					selectedEdgesList.setEnabled(true);
 					selectedEdgesScrollPane.setEnabled(true);
-				} 
+				} else if (!faceByVerticesRadioButton.isSelected()) {
+					faceByEdgesRadioButton.setSelected(true);
+				}
 			}
 		});
 		faceByEdgesRadioButton.setMargin(new Insets(0, 0, 0, 0));
@@ -522,7 +524,9 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 					panelSelectedVertices.setEnabled(true);
 					selectedVerticesList.setEnabled(true);
 					selectedVerticesScrollPane.setEnabled(true);
-				} 
+				} else if (!faceByEdgesRadioButton.isSelected()) {
+					faceByVerticesRadioButton.setSelected(true);
+				}
 			}
 		});
 		faceByVerticesRadioButton.setMargin(new Insets(0, 0, 0, 0));

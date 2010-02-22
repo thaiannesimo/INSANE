@@ -124,9 +124,10 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDistanceBetweenVerticesCo
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -172,7 +173,7 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 	private Command				cmdZoom					= new ZoomCommand(this);
 	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
-	private Command				cmdZoomFit				= new ZoomExtendsCommandJOGL(this);
+	private Command				cmdZoomFit				= new ZoomExtentsCommandJOGL(this);
 	private Command				cmdZoomAll				= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
 	private Command				cmdRedraw				= new RedrawCommandJOGL(this);
@@ -532,6 +533,8 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setView((GeoJOGLView) view);
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 2);
+		
+		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
 	}
 
 	/** {@inheritDoc} */

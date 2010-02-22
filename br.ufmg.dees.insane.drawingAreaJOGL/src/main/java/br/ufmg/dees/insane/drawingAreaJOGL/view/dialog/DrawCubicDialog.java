@@ -678,6 +678,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					fieldVStartCoordZ.setEnabled(false);
 					labelVStartID.setEnabled(true);
 					fieldVStartID.setEnabled(true);
+				} else if (!existingVStartRadioButton.isSelected()) {
+					newVStartRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -703,6 +705,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					fieldVStartCoordY.setEnabled(true);
 					labelVStartCoordZ.setEnabled(true);
 					fieldVStartCoordZ.setEnabled(true);
+				} else if (!newVStartRadioButton.isSelected()) {
+					existingVStartRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -728,6 +732,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					fieldVEndCoordZ.setEnabled(false);
 					labelVEndID.setEnabled(true);
 					fieldVEndID.setEnabled(true);
+				} else if (!existingVEndRadioButton.isSelected()) {
+					newVEndRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -753,6 +759,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					fieldVEndCoordY.setEnabled(true);
 					labelVEndCoordZ.setEnabled(true);
 					fieldVEndCoordZ.setEnabled(true);
+				} else if (!newVEndRadioButton.isSelected()) {
+					existingVEndRadioButton.setSelected(true);
 				}
 			}
 		});
@@ -778,6 +786,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					fieldVControl1CoordZ.setEnabled(false);
 					labelVControl1ID.setEnabled(true);
 					fieldVControl1ID.setEnabled(true);
+				} else if (!existingVControl1RadioButton.isSelected()) {
+					newVControl1RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -803,6 +813,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					fieldVControl1CoordY.setEnabled(true);
 					labelVControl1CoordZ.setEnabled(true);
 					fieldVControl1CoordZ.setEnabled(true);
+				} else if (!newVControl1RadioButton.isSelected()) {
+					existingVControl1RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -828,6 +840,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					fieldVControl2CoordZ.setEnabled(false);
 					labelVControl2ID.setEnabled(true);
 					fieldVControl2ID.setEnabled(true);
+				} else if (!existingVControl2RadioButton.isSelected()) {
+					newVControl2RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -853,6 +867,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					fieldVControl2CoordY.setEnabled(true);
 					labelVControl2CoordZ.setEnabled(true);
 					fieldVControl2CoordZ.setEnabled(true);
+				} else if (!newVControl2RadioButton.isSelected()) {
+					existingVControl2RadioButton.setSelected(true);
 				}
 			}
 		});

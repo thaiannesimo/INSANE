@@ -768,13 +768,13 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				if (fontSizeOptions.getSelectedIndex() == 0) {
 					edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_10);
-					eFontSize = GLUT.BITMAP_HELVETICA_10;
+					eFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
 				} else if (fontSizeOptions.getSelectedIndex() == 1) {
 					edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_12);
-					eFontSize = GLUT.BITMAP_HELVETICA_12;
+					eFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
 				} else {
 					edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
-					eFontSize = GLUT.BITMAP_HELVETICA_18;
+					eFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				setVisible(true);
@@ -793,11 +793,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fontSizeOptions.setEnabled(false);
 		}
 		if (fontSizeOptions.getSelectedIndex() == 0) {
-			eFontSize = GLUT.BITMAP_HELVETICA_10;
+			eFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
 		} else if (fontSizeOptions.getSelectedIndex() == 1) {
-			eFontSize = GLUT.BITMAP_HELVETICA_12;
+			eFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
 		} else {
-			eFontSize = GLUT.BITMAP_HELVETICA_18;
+			eFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
 		}
 		idPanel.add(fontSizeOptions);
 		
@@ -809,7 +809,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	}
 	
 	/**
-	* Returns the attributes configurations dialog.
+	* Returns the attributes settings dialog.
 	* @return attPanel
 	*/
 	private JPanel getTabAttributes() {
@@ -849,7 +849,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				setVisible(true);
 			}
 		});
-		if (this.showRestraints) {
+		if (showRestraints) {
 			showRestraintsCB.setSelected(true);
 		}
 		showRestraintsFINAL = showRestraintsCB.isSelected();
@@ -870,7 +870,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				setVisible(true);
 			}
 		});
-		if (this.showSprings) {
+		if (showSprings) {
 			showSpringsCB.setSelected(true);
 		}
 		showSpringsFINAL = showSpringsCB.isSelected();
@@ -891,7 +891,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				setVisible(true);
 			}
 		});
-		if (this.showPreDisp) {
+		if (showPreDisp) {
 			showPreDispCB.setSelected(true);
 		}
 		showPreDispFINAL = showPreDispCB.isSelected();
@@ -912,7 +912,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				setVisible(true);
 			}
 		});
-		if (this.showNodalLoads) {
+		if (showNodalLoads) {
 			showNodalLoadsCB.setSelected(true);
 		}
 		showNodalLoadsFINAL = showNodalLoadsCB.isSelected();
@@ -937,7 +937,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				setVisible(true);
 			}
 		});
-		if (this.showReleases) {
+		if (showReleases) {
 			showReleasesCB.setSelected(true);
 		}
 		showReleasesFINAL = showReleasesCB.isSelected();
@@ -958,7 +958,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				setVisible(true);
 			}
 		});
-		if (this.showTemperature) {
+		if (showTemperature) {
 			showTemperatureCB.setSelected(true);
 		}
 		showTemperatureFINAL = showTemperatureCB.isSelected();
@@ -980,11 +980,12 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				setVisible(true);
 			}
 		});
-		if (this.showElementLoads) {
+		if (showElementLoads) {
 			showElementLoadsCB.setSelected(true);
 		}
 		showElementLoadsFINAL = showElementLoadsCB.isSelected();
 		elementPanel.add(showElementLoadsCB);
+		showElementLoadsCB.setEnabled(false);
 		
 		attPanel.add(BorderLayout.NORTH, nodePanel);
 		attPanel.add(BorderLayout.CENTER, elementPanel);

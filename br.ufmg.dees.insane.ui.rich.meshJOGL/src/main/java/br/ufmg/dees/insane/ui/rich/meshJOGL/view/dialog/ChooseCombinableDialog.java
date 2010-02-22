@@ -185,17 +185,6 @@ public class ChooseCombinableDialog extends JDialog {
 							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setBackground(geoView.getDrawingAreaJOGL().getBackground());
 							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(geoView.getDrawingAreaJOGL().getGridColor());
 							
-							// setting the visualizables
-							meshViewState.setVertexVisualizable(geoViewState.getVertexVisualizable());
-							meshViewState.setVertexStateVisualizable(geoViewState.getVertexStateVisualizable());
-							meshViewState.setEdgeVisualizable(geoViewState.getEdgeVisualizable());
-							meshViewState.setEdgeStateVisualizable(geoViewState.getEdgeStateVisualizable());
-							meshViewState.setFaceVisualizable(geoViewState.getFaceVisualizable());
-							meshViewState.setFaceStateVisualizable(geoViewState.getFaceStateVisualizable());
-							meshViewState.setGeneralVisualizable(geoViewState.getGeneralVisualizable());
-							meshViewState.setAxisVisualizable(geoViewState.getAxisVisualizable());
-							meshViewState.setSelectionVisualizable(geoViewState.getSelectionVisualizable());
-							
 							// Copying the GeoDataStructure
 						 	ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
 							meshModel = parser.copyDataStructure(geoModel);
@@ -213,7 +202,7 @@ public class ChooseCombinableDialog extends JDialog {
 							//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
 							//meshModel.setPath(geoModel.getPath());
 							//meshModel.setFileParent(geoModel.getFileParent());
-							meshModel.setId(geoModel.getId().replace(".geo", "") + "@M");
+							meshModel.setId(geoModel.getId().replace(".igeo", "") + "@M");
 							
 							// Setting the mesh name and path to the frame
 							((InsaneInterface) intFrame.getOwner()).setMeshName(meshModel.getId());

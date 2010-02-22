@@ -430,6 +430,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					createNewVertexBaseCheckBox.setSelected(false);
 					getV1RadioButton.setSelected(false);
 					getBasePointButton.setEnabled(false);
+				} else if (!newV1RadioButton.isSelected() && !getV1RadioButton.isSelected()) {
+					existingV1RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -469,6 +471,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					createNewVertexBaseCheckBox.setEnabled(true);
 					getV1RadioButton.setSelected(false);
 					getBasePointButton.setEnabled(false);
+				} else if (!existingV1RadioButton.isSelected() && !getV1RadioButton.isSelected()) {
+					newV1RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -539,6 +543,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					createNewVertexBaseCheckBox.setEnabled(false);
 					createNewVertexBaseCheckBox.setSelected(false);
 					getBasePointButton.setEnabled(true);
+				} else if (!newV1RadioButton.isSelected() && !existingV1RadioButton.isSelected()) {
+					getV1RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -584,6 +590,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					createNewVertexFinalCheckBox.setSelected(false);
 					getV2RadioButton.setSelected(false);
 					getFinalPointButton.setEnabled(false);
+				} else if (!newV2RadioButton.isSelected() && !getV2RadioButton.isSelected()) {
+					existingV2RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -623,6 +631,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					createNewVertexFinalCheckBox.setEnabled(true);
 					getV2RadioButton.setSelected(false);
 					getFinalPointButton.setEnabled(false);
+				} else if (!existingV2RadioButton.isSelected() && !getV2RadioButton.isSelected()) {
+					newV2RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -693,6 +703,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					createNewVertexFinalCheckBox.setEnabled(false);
 					createNewVertexFinalCheckBox.setSelected(false);
 					getFinalPointButton.setEnabled(true);
+				} else if (!existingV2RadioButton.isSelected() && !newV2RadioButton.isSelected()) {
+					getV2RadioButton.setSelected(true);
 				}
 			}
 		});

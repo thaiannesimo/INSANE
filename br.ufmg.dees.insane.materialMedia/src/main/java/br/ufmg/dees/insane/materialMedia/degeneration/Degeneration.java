@@ -73,7 +73,6 @@ public abstract class Degeneration implements Serializable {
 	
 	/** The form Factor in Y direction.*/
 	public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
-
 	
 	/** The label of this Degeneration. */
 	private String label;

@@ -94,7 +94,9 @@ public class SpringsComposer implements Composable {
 		//		restraintsComposeSelection();
 		//	}
 		//}
-		springsCompose();
+		if (this.springsVisualizable.isOn()) {
+			springsCompose();			
+		}
 	}
 
 	/**

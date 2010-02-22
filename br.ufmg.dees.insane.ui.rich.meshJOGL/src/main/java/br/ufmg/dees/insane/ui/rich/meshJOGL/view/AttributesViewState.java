@@ -28,9 +28,14 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
@@ -40,9 +45,14 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
  */
 public class AttributesViewState extends ViewStateJOGL implements Serializable {
 
+	private VertexVisualizable vertexVisualizable = new VertexVisualizable();
+	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
 	private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
 	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
 	private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
+	private ReleasesVisualizable releasesVisualizable = new ReleasesVisualizable();
+	private SpringsVisualizable springsVisualizable = new SpringsVisualizable();
+	private PreDisplacementsVisualizable preDispVisualizable = new PreDisplacementsVisualizable();
  
 	/**
 	 * Comment for <code>serialVersionUID</code>.
@@ -61,6 +71,36 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 		super.setAxisYPosition(0.0);
 		super.setAxisZPosition(0.0);
     }
+
+	/**
+	 * Return the vertexVisualizable.
+	 * @return the vertexVisualizable
+	 */
+	public VertexVisualizable getVertexVisualizable() {
+		return vertexVisualizable;
+	}
+
+	/**
+	 * @param vertexVisualizable the vertexVisualizable to set
+	 */
+	public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
+		this.vertexVisualizable = vertexVisualizable;
+	}
+
+	/**
+	 * Return the edgeVisualizable.
+	 * @return the edgeVisualizable
+	 */
+	public EdgeVisualizable getEdgeVisualizable() {
+		return edgeVisualizable;
+	}
+
+	/**
+	 * @param edgeVisualizable the edgeVisualizable to set
+	 */
+	public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
+		this.edgeVisualizable = edgeVisualizable;
+	}
 
 	/**
 	 * Return the elementLoadVisualizable.
@@ -105,6 +145,51 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	 */
 	public void setRestraintsVisualizable(RestraintsVisualizable restraintsVisualizable) {
 		this.restraintsVisualizable = restraintsVisualizable;
+	}
+
+	/**
+	 * Return the releasesVisualizable.
+	 * @return the releasesVisualizable
+	 */
+	public ReleasesVisualizable getReleasesVisualizable() {
+		return releasesVisualizable;
+	}
+
+	/**
+	 * @param releasesVisualizable the releasesVisualizable to set
+	 */
+	public void setReleasesVisualizable(ReleasesVisualizable releasesVisualizable) {
+		this.releasesVisualizable = releasesVisualizable;
+	}
+
+	/**
+	 * Return the springsVisualizable.
+	 * @return the springsVisualizable
+	 */
+	public SpringsVisualizable getSpringsVisualizable() {
+		return springsVisualizable;
+	}
+
+	/**
+	 * @param springsVisualizable the springsVisualizable to set
+	 */
+	public void setSpringsVisualizable(SpringsVisualizable springsVisualizable) {
+		this.springsVisualizable = springsVisualizable;
+	}
+
+	/**
+	 * Return the preDispVisualizable.
+	 * @return the preDispVisualizable
+	 */
+	public PreDisplacementsVisualizable getPreDispVisualizable() {
+		return preDispVisualizable;
+	}
+
+	/**
+	 * @param preDispVisualizable the preDispVisualizable to set
+	 */
+	public void setPreDispVisualizable(PreDisplacementsVisualizable preDispVisualizable) {
+		this.preDispVisualizable = preDispVisualizable;
 	}
 
 }

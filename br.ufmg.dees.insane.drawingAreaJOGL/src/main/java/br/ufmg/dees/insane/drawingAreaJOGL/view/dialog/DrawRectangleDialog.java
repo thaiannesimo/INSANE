@@ -395,6 +395,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 					fieldV1CoordZ.setEnabled(false);
 					labelV1ID.setEnabled(true);
 					fieldV1ID.setEnabled(true);
+				} else if (!newV1RadioButton.isSelected()) {
+					existingV1RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -420,6 +422,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 					fieldV1CoordY.setEnabled(true);
 					labelV1CoordZ.setEnabled(true);
 					fieldV1CoordZ.setEnabled(true);
+				} else if (!existingV1RadioButton.isSelected()) {
+					newV1RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -445,6 +449,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 					fieldV2CoordZ.setEnabled(false);
 					labelV2ID.setEnabled(true);
 					fieldV2ID.setEnabled(true);
+				} else if (!newV2RadioButton.isSelected()) {
+					existingV2RadioButton.setSelected(true);
 				}
 			}
 		});
@@ -470,6 +476,8 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 					fieldV2CoordY.setEnabled(true);
 					labelV2CoordZ.setEnabled(true);
 					fieldV2CoordZ.setEnabled(true);
+				} else if (!existingV2RadioButton.isSelected()) {
+					newV2RadioButton.setSelected(true);
 				}
 			}
 		});

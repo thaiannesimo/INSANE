@@ -184,6 +184,8 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 					labelPosition.repaint();
 					panelDetails.repaint();
 					plane = 1;
+				} else if (!radioButtonYZ.isSelected() && !radioButtonXZ.isSelected()) {
+					radioButtonXY.setSelected(true);
 				}
 			}
 		});
@@ -205,6 +207,8 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 					labelPosition.repaint();
 					panelDetails.repaint();
 					plane = 2;
+				} else if (!radioButtonYZ.isSelected() && !radioButtonXY.isSelected()) {
+					radioButtonXZ.setSelected(true);
 				}
 			}
 		});
@@ -226,6 +230,8 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 					labelPosition.repaint();
 					panelDetails.repaint();
 					plane = 3;
+				} else if (!radioButtonXY.isSelected() && !radioButtonXZ.isSelected()) {
+					radioButtonYZ.setSelected(true);
 				}
 			}
 		});

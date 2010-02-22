@@ -106,22 +106,23 @@ public class MeshJOGLController extends ControllerJOGL {
 //		axisComposer.getVisualizable().setIsOn(true);
 //		this.addComposer(axisComposer);
 		
-		restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure().getVerticesList());
-		restraintsComposer.getVisualizable().setIsOn(true);
-		this.addComposer(restraintsComposer);
-		
-		springsComposer = new SpringsComposer(this.view, this.getDataStructure().getVerticesList());
-		springsComposer.getVisualizable().setIsOn(true);
-		this.addComposer(springsComposer);
-		
-		preDiscplacementsComposer = new PreDiscplacementsComposer(this.view, this.getDataStructure().getVerticesList());
-		preDiscplacementsComposer.getVisualizable().setIsOn(true);
-		this.addComposer(preDiscplacementsComposer);
-		
-		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdgesList());
-		releasesComposer.getVisualizable().setIsOn(true);
-		this.addComposer(releasesComposer);
 		if (view instanceof AttributesView) {
+			restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure().getVerticesList());
+			restraintsComposer.getVisualizable().setIsOn(true);
+			this.addComposer(restraintsComposer);
+			
+			springsComposer = new SpringsComposer(this.view, this.getDataStructure().getVerticesList());
+			springsComposer.getVisualizable().setIsOn(true);
+			this.addComposer(springsComposer);
+			
+			preDiscplacementsComposer = new PreDiscplacementsComposer(this.view, this.getDataStructure().getVerticesList());
+			preDiscplacementsComposer.getVisualizable().setIsOn(true);
+			this.addComposer(preDiscplacementsComposer);
+			
+			releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdgesList());
+			releasesComposer.getVisualizable().setIsOn(true);
+			this.addComposer(releasesComposer);
+			
 			nodalLoadsComposer = new NodalLoadsComposer(this.view);
 			nodalLoadsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodalLoadsComposer);

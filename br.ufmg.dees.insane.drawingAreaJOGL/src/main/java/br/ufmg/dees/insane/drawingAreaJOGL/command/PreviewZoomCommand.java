@@ -59,13 +59,14 @@ public class PreviewZoomCommand implements Command {
 	public void execute() {
 		try {
 			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getZoomCoord();
+			
 			IPoint3d p1 = init;
 			//if Z is locked, get its value;
 			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
 					p1.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
 			}
-			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), init.getZ());
 			
+			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), init.getZ());
 			//if Z is locked, get its value;
 			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
 					p2.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));

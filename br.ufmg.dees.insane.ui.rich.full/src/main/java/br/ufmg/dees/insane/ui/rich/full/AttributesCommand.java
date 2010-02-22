@@ -121,19 +121,8 @@ public class AttributesCommand implements Command {
 		
 		((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setBackground(meshView.getDrawingAreaJOGL().getBackground());
 		((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(meshView.getDrawingAreaJOGL().getGridColor());
-		
-		// setting the visualizables
-		attbViewState.setVertexVisualizable(meshViewState.getVertexVisualizable());
-		attbViewState.setVertexStateVisualizable(meshViewState.getVertexStateVisualizable());
-		attbViewState.setEdgeVisualizable(meshViewState.getEdgeVisualizable());
-		attbViewState.setEdgeStateVisualizable(meshViewState.getEdgeStateVisualizable());
-		attbViewState.setFaceVisualizable(meshViewState.getFaceVisualizable());
-		attbViewState.setFaceStateVisualizable(meshViewState.getFaceStateVisualizable());
-		attbViewState.setGeneralVisualizable(meshViewState.getGeneralVisualizable());
-		attbViewState.setAxisVisualizable(meshViewState.getAxisVisualizable());
-		attbViewState.setSelectionVisualizable(meshViewState.getSelectionVisualizable());
-		
-		// Copying the GeoDataStructure
+
+		// Copying the MeshDataStructure
 	 	ParserMeshToAttributes parser = new ParserMeshToAttributes();
 		attbModel = parser.copyDataStructure(meshModel);
 		
@@ -150,7 +139,7 @@ public class AttributesCommand implements Command {
 		//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
 		//meshModel.setPath(geoModel.getPath());
 		//meshModel.setFileParent(geoModel.getFileParent());
-		meshModel.setId(meshModel.getId().replace("", "") + "@A" + nMdl);
+		meshModel.setId(meshModel.getId().replace(".imesh", "") + "@A" + nMdl);
 		
 		// Setting the mesh name and path to the frame
 		((InsaneInterface) intFrame.getOwner()).setMeshName(meshModel.getId());

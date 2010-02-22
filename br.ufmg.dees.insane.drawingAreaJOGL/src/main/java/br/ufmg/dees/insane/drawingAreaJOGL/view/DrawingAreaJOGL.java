@@ -948,7 +948,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public void init(GLAutoDrawable dr) {
 		gl = dr.getGL();
 
-		// init the shade aspect, shade style, and zbuffer (depht test).
+		// initializing the shade aspect, shade style, and zbuffer (depth test).
 		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
 		// gl.glShadeModel(GL.GL_SMOOTH);
@@ -969,8 +969,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		bg.getRGBColorComponents(bcf);
 		gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
 
-		// init the matrices of viewport (view), modelView (world), projection
-		// model.
+		// initializing the matrices of viewport (view), modelView (world), projection (model).
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();

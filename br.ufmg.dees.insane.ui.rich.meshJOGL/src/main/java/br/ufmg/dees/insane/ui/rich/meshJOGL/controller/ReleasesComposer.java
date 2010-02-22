@@ -101,7 +101,9 @@ public class ReleasesComposer implements Composable {
 		//		restraintsComposeSelection();
 		//	}
 		//}
-		releasesCompose();
+		if (this.releasesVisualizable.isOn()) {
+			releasesCompose();
+		}
 	}
 
 	/**
@@ -305,7 +307,7 @@ public class ReleasesComposer implements Composable {
 		//gl.glEnable(GL.GL_BLEND);
 		//gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
 		//if (this.releasesVisualizable.isOn() && !this.view.getViewState().isInAction()) {
-			// Draws supports
+			// Draws releases
 			ReleaseDraw draw;
 			ListIterator<ReleaseDraw> sts = releasesDraw.listIterator();
 			while (sts.hasNext()) {
