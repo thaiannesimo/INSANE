@@ -230,7 +230,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
 				Face f = dataStructure.getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
-				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("material")));
+				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
 				matPoint.setPoint((IPoint3d) f.getValue("point"));
 				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
 				matPoints.add(matPoint);
@@ -696,23 +696,28 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				}
 				
 				if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss || this.getAnalysisModel() instanceof Beam) {
-					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-						c++;
+					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
+							c++;
+						}
 					}
 				} else if (this.getAnalysisModel() instanceof SpaceFrame || this.getAnalysisModel() instanceof SpaceTruss) {
-					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-							|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
-							|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-						c++;
+					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
+								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
+							c++;
+						}
 					}
+					
 				} else if (this.getAnalysisModel() instanceof Grid) {
-					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-							|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
-						c++;
+					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
+							c++;
+						}
 					}
-				}
-				
-			
+				}		
 				
 				
 				
@@ -721,9 +726,11 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 					d++;
 				}
 				
-				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
-						&& (edgesWithTemp.contains(edge.getId()))) {
-					e++;
+				if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
+							&& (edgesWithTemp.contains(edge.getId()))) {
+						e++;
+					}
 				}
 			}
 		}
