@@ -173,7 +173,11 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			if (loadCases != null) {
 				for (int i = 0; i < loadCases.size(); i++) {
 					try {
-						tableLoadCases.setComponentValue(i, combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getAmplitude());
+						if (combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getAmplitude() != 0.0) {
+							tableLoadCases.setComponentValue(i, combinable.getLoadCase(loadCases.get(i)).getScalarFunction().getAmplitude());
+						} else {
+							tableLoadCases.setComponentValue(i, 1.0);
+						}
 					} catch (NullPointerException e) {
 						tableLoadCases.setComponentValue(i, 1.0);
 					}

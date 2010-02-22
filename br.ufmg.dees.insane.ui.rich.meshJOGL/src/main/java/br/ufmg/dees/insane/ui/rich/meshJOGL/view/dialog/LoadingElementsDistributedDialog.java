@@ -503,7 +503,11 @@ private static final long		serialVersionUID	= 1L;
 				tableLoads.setComponentValue(i, 1, 0.0);
 				tableLoads.setComponentValue(i, 2, 0.0);	
 				fieldDistA.setText("0.0");
-				fieldDistB.setText("0.0");
+				
+				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+				numberFormat.setMaximumFractionDigits(3);
+				String length = numberFormat.format(edgeList.get(0).getLength()); 
+				fieldDistB.setText("" + length);
 			}
 		}
 	}
@@ -561,7 +565,7 @@ private static final long		serialVersionUID	= 1L;
 			fieldDistB.setEnabled(false);
 						
 			try {							
-						if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() >= Double.parseDouble(fieldDistB.getText())) {
+						if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() > Double.parseDouble(fieldDistB.getText())) {
 							ArrayList<PointLoadUtil> pl = new ArrayList<PointLoadUtil>();
 							
 							DoublePointValues valuesA = new DoublePointValues();
@@ -619,7 +623,12 @@ private static final long		serialVersionUID	= 1L;
 								((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 						} else {
 							fieldDistA.setText("0.0");
-							fieldDistB.setText("0.0");
+							
+							NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+							numberFormat.setMaximumFractionDigits(3);
+							String length = numberFormat.format(edgeList.get(0).getLength()); 
+							fieldDistB.setText("" + length);
+
 							JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 						}		
 				

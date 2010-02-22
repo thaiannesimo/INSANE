@@ -139,7 +139,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 		this.loadingsArray = new JComboBox[3];
 		init();
-		this.setDimensionComponent(this, new Dimension(w, 450));
+		this.setDimensionComponent(this, new Dimension(w, 420));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
 		this.setModal(false);
@@ -154,7 +154,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.setIconImage(ico);
 		
 		tabbedPane = new JTabbedPane();
-		this.setDimensionComponent(tabbedPane, new Dimension(480, 330));
+		this.setDimensionComponent(tabbedPane, new Dimension(480, 300));
 		tabbedPane.add(bundle2.getString("dlgElementAttDegeneration"), getTabCS());
 		tabbedPane.add(bundle2.getString("dlgElementAttTemperature"), getTabTempChanges());
 		tabbedPane.add(bundle2.getString("dlgElementAttReleases"), getTabReleases());
@@ -252,6 +252,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 * Return the tab TempChanges. 
 	 * @return panelTempChanges
 	 */
+	@SuppressWarnings("unchecked")
 	private JPanel getTabTempChanges() {
 		JPanel panel = new JPanel();
 		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -275,7 +276,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelTempChanges = new JPanel();
 		panelTempChanges.setLayout(new BoxLayout(panelTempChanges, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelTempChanges, new Dimension(w, 185));
+		this.setDimensionComponent(panelTempChanges, new Dimension(w, 135));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange100_pt-NOVOpeq.gif"));
 		panelTempChanges.add(getImagePanel(img));
@@ -289,32 +290,24 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		tableTemperature.setHeader(bundle2.getString("dlgElementAttTemperaturePosition"), bundle2.getString("value"));
 		tableTemperature.setColors(Color.BLACK, Color.GREEN);
 		tableTemperature.enable();
-		
-		for (int i = 0; i < leftListTemp.size(); i++) {
-			try {
-				tableTemperature.setComponentValue(i,this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().get(edgeList.get(0).getId()).getDoublePointValue(i));
-			} catch (NullPointerException e) {
-				tableTemperature.setComponentValue(i, "0.0");
-			}
+
+		try {
+			tableTemperature.setComponentValue(0, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Ts"));
+		} catch (NullPointerException e) {
+			tableTemperature.setComponentValue(0, "0.0");
 		}
 		
-//		try {
-//			tableTemperature.setComponentValue(0, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Ts"));
-//		} catch (NullPointerException e) {
-//			tableTemperature.setComponentValue(0, "0.0");
-//		}
-//		
-//		try {
-//			tableTemperature.setComponentValue(1, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Tm"));
-//		} catch (NullPointerException e) {
-//			tableTemperature.setComponentValue(1, "0.0");
-//		}
-//		
-//		try {
-//			tableTemperature.setComponentValue(2, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Ti"));
-//		} catch (NullPointerException e) {
-//			tableTemperature.setComponentValue(2, "0.0");
-//		}
+		try {
+			tableTemperature.setComponentValue(1, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Tm"));
+		} catch (NullPointerException e) {
+			tableTemperature.setComponentValue(1, "0.0");
+		}
+		
+		try {
+			tableTemperature.setComponentValue(2, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Ti"));
+		} catch (NullPointerException e) {
+			tableTemperature.setComponentValue(2, "0.0");
+		}
 		
 		btnAcceptTemp.setEnabled(false);
 		tableTemperature.setEnabled(false);
@@ -402,7 +395,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelPreStrains = new JPanel();
 		panelPreStrains.setLayout(new BoxLayout(panelPreStrains, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelPreStrains, new Dimension(w, 185));
+		this.setDimensionComponent(panelPreStrains, new Dimension(w, 135));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains100-NOVO.gif"));
 		panelPreStrains.add(getImagePanel(img));
@@ -468,7 +461,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelIniEq = new JPanel();
 		panelIniEq.setLayout(new BoxLayout(panelIniEq, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelIniEq, new Dimension(w, 185));
+		this.setDimensionComponent(panelIniEq, new Dimension(w, 135));
 		
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce-NOVO.gif"));
 		panelIniEq.add(getImagePanel(img));
@@ -770,26 +763,14 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			loadingsTemp.setEnabled(true);
 			btnNewLoadingTemp.setEnabled(true);
 			
-			for (int c = 0; c < edgeList.size(); c++) {
-				DoublePointValues values = new DoublePointValues();
-									
-				for (int k = 0; k < leftListTemp.size(); k++) {
-					values.addPointValue((Double) tableTemperature.getComponentValue(k));
-				}								
-			
-				this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().put(edgeList.get(c).getId(), values);
-				
+			HashMap<String, Double> map = new HashMap<String, Double>();
+			for (int k = 0; k < leftListTemp.size(); k++) {
+				map.put(leftListTemp.get(k), (Double) tableTemperature.getComponentValue(k));
 			}
 			
-			
-//			HashMap<String, Double> map = new HashMap<String, Double>();
-//			for (int k = 0; k < leftListTemp.size(); k++) {
-//				map.put(leftListTemp.get(k), (Double) tableTemperature.getComponentValue(k));
-//			}
-//			
-//			for (int c = 0; c < edgeList.size(); c++) {
-//				edgeList.get(c).getValues().put("TEMPERATURE-" + (loadingsTemp.getSelectedItem() + ""), map);
-//			}
+			for (int c = 0; c < edgeList.size(); c++) {
+				edgeList.get(c).getValues().put("TEMPERATURE-" + (loadingsTemp.getSelectedItem() + ""), map);
+			}
 			
 		} else if (e.getSource() == btnAcceptPS) {
 			
@@ -855,31 +836,23 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			loadingsTemp.setEnabled(false);
 			btnNewLoadingTemp.setEnabled(false);
 			
-			for (int i = 0; i < leftListTemp.size(); i++) {
-				try {
-					tableTemperature.setComponentValue(i,this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().get(edgeList.get(0).getId()).getDoublePointValue(i));
-				} catch (NullPointerException ex) {
-					tableTemperature.setComponentValue(i, "0.0");
-				}
+			try {
+				tableTemperature.setComponentValue(0, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Ts"));
+			} catch (NullPointerException e2) {
+				tableTemperature.setComponentValue(0, "0.0");
 			}
 			
-//			try {
-//				tableTemperature.setComponentValue(0, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Ts"));
-//			} catch (NullPointerException e2) {
-//				tableTemperature.setComponentValue(0, "0.0");
-//			}
-//			
-//			try {
-//				tableTemperature.setComponentValue(1, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Tm"));
-//			} catch (NullPointerException e2) {
-//				tableTemperature.setComponentValue(1, "0.0");
-//			}
-//			
-//			try {
-//				tableTemperature.setComponentValue(2, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Ti"));
-//			} catch (NullPointerException e2) {
-//				tableTemperature.setComponentValue(2, "0.0");
-//			}
+			try {
+				tableTemperature.setComponentValue(1, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Tm"));
+			} catch (NullPointerException e2) {
+				tableTemperature.setComponentValue(1, "0.0");
+			}
+			
+			try {
+				tableTemperature.setComponentValue(2, ((HashMap<String, Double>) dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-" + loadingsTemp.getSelectedItem())).get("Ti"));
+			} catch (NullPointerException e2) {
+				tableTemperature.setComponentValue(2, "0.0");
+			}
 			
 		} else if (e.getSource() == btnModifyPS) {
 			

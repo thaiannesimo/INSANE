@@ -127,9 +127,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					
 					LoadCaseUtil loadCase = new LoadCaseUtil(bundle2.getString("loadCase") + " " + x);
 					loadCase.setLoading(loading);
-					ConstantFunction fun = new ConstantFunction();
-					fun.setAmplitude(1.0);
-					loadCase.setScalarFunction(fun);
+					loadCase.setScalarFunction(new ConstantFunction());
 					
 					combinable.getLoadCases().add(loadCase);
 					
