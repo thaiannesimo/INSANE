@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The class compose the edges.
- * @author Samuel Silva Penna
+ * @author Samuel Silva Penna, Carlos Belem
  * @since September 2007
  */
 public class RestraintsComposer implements Composable {
@@ -94,11 +94,13 @@ public class RestraintsComposer implements Composable {
 //				restraintsComposeSelection();
 //			}
 //		}
-		restraintsCompose();
+		if (this.restraintsVisualizable.isOn()) {
+			restraintsCompose();
+		}
 	}
 
 	/**
-	 * The method compose the RESTRAINT.
+	 * The method composes the RESTRAINT.
 	 */
 	private void restraintsCompose() {
 //		ViewStateJOGL viewState;
@@ -123,13 +125,14 @@ public class RestraintsComposer implements Composable {
 				boolean rry = false;
 				boolean rrz = false;
 
-				// adding supports and springs
 				if (vertex.getValues().containsKey("RESTRAINT-Dx")) {
 					rdx = (Boolean) vertex.getValue("RESTRAINT-Dx");
 				}
+
 				if (vertex.getValues().containsKey("RESTRAINT-Dy")) {
 					rdy = (Boolean) vertex.getValue("RESTRAINT-Dy");
 				}
+				
 				if (vertex.getValues().containsKey("RESTRAINT-Dz")) {
 					rdz = (Boolean) vertex.getValue("RESTRAINT-Dz");
 				}

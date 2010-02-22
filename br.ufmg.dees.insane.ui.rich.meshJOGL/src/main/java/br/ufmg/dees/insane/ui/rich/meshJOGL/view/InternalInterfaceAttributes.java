@@ -90,7 +90,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesLabelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
@@ -117,7 +117,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.VerifyDataConsistenceCo
 
 /**
  * This class makes an Intenalframe for a Desktop.
- * @author Pitangueira, Roque & Vilela, Carlos & Cordeiro,   Debora 
+ * @author Pitangueira, Roque & Vilela, Carlos & Cordeiro, Debora 
  * @since 31 July 2009
  */
 public class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
@@ -149,7 +149,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
 	private Command				cmdZoomWheel			= new ZoomWheelCommand(this);
-	private Command				cmdZoomFit				= new ZoomExtendsCommandJOGL(this);
+	private Command				cmdZoomFit				= new ZoomExtentsCommandJOGL(this);
 	private Command				cmdZoomAll				= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
 	private Command				cmdRedraw				= new RedrawCommandJOGL(this);
@@ -648,9 +648,9 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		tbs.add(getToolBarFile());
 		tbs.add(getToolBarSettings());
 		tbs.add(getToolBarSecMat());
+		tbs.add(getToolBarLoads());
 		tbs.add(getToolBarNode());
 		tbs.add(getToolBarElement());
-		tbs.add(getToolBarLoads());
 		tbs.add(getToolBarModel());
 
 		return tbs;
