@@ -67,41 +67,28 @@ public class TwoPanelsTable extends Container {
     private ArrayList<String> list;
     private int compType;
     private Color foreground;
-    private static int dimension = 160;
     
     private String leftHeader;
     private String rightHeader;
     
     private static Color headerColor = new Color(200, 200, 200);
-    private static Dimension dimComp = new Dimension(dimension, 25);
-    private static Dimension dimHeader = new Dimension(dimension, 30);
+    private Dimension dimComp = null;
+    private Dimension dimHeader = null;
 	
     /**
      * The default constructor.
      * @param parent the table container of the dialog
      * @param leftList the list of labels of the left panel
      * @param compType the type of component to the right panel
-     */
-    public TwoPanelsTable(JComponent parent, ArrayList<String> leftList, int compType) {
-    	this.parent = parent;
-		this.list = leftList;
-		this.compType = compType;
-		this.foreground = Color.GREEN;
-    }
-    
-    /**
-     * The second constructor.
-     * @param parent the table container of the dialog
-     * @param leftList the list of labels of the left panel
-     * @param compType the type of component to the right panel
-     * @param dimension the dimension of the component
+     * @param dimension the cell's dimension
      */
     public TwoPanelsTable(JComponent parent, ArrayList<String> leftList, int compType, int dimension) {
     	this.parent = parent;
 		this.list = leftList;
 		this.compType = compType;
 		this.foreground = Color.GREEN;
-		TwoPanelsTable.dimension = dimension;
+		this.dimComp = new Dimension(dimension, 25);
+        this.dimHeader = new Dimension(dimension, 30);
     }
     
     /**
@@ -172,6 +159,7 @@ public class TwoPanelsTable extends Container {
     	headerL.setMinimumSize(dimHeader);
     	headerL.setMaximumSize(dimHeader);
     	headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerL.setBounds(0, 1, dimHeader.width, dimHeader.height);
     	headerL.setEditable(false);
     	leftComp.add(headerL);
     	
@@ -207,8 +195,6 @@ public class TwoPanelsTable extends Container {
     	if (compType == COMPONENT_JCHECKBOX) {
     		for (int i = 0; i < list.size(); i++) {
 				JCheckBox comp = new JCheckBox();
-				//comp.setText("     FREE");
-				//comp.setToolTipText("Check it to restrict.");
 				comp.setSize(dimComp);
 				comp.setMinimumSize(dimComp);
 				comp.setMaximumSize(dimComp);
@@ -265,13 +251,6 @@ public class TwoPanelsTable extends Container {
     public void setComponentValue(int row, Object value) {
     	if (compType == COMPONENT_JCHECKBOX) {
     		((JCheckBox) listR.get(row + 1)).setSelected((Boolean) value);
-    		//if ((Boolean) value) {
-    			//((JCheckBox) listR.get(row + 1)).setText("     RESTRICTED");
-    			//((JCheckBox) listR.get(row + 1)).setToolTipText("Uncheck it to free.");
-    		//} else {
-    			//((JCheckBox) listR.get(row + 1)).setText("     FREE");
-    			//((JCheckBox) listR.get(row + 1)).setToolTipText("Check it to restrict.");
-    		//}
     	} else if (compType == COMPONENT_JTEXTFIELD) {
     		((JTextField) listR.get(row + 1)).setText("" + value);
     	}

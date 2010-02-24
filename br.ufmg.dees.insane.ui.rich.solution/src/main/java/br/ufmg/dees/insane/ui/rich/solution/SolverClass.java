@@ -72,11 +72,11 @@ public class SolverClass implements Runnable {
 		try {
 			Thread.sleep(500);
 			Assembler a;
-			if (p.getModel() instanceof MfreeModel) {
-				a = new MfreeAssembler();
-			} else {
+			//if (p.getModel() instanceof MfreeModel) {
+			//	a = new MfreeAssembler();
+			//} else {
 				a = new FemAssembler();
-			}
+			//}
 				
 			p.init();
 			a.setModel(p.getModel());

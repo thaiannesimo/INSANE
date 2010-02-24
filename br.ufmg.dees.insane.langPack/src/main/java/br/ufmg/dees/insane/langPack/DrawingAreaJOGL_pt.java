@@ -138,7 +138,8 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgCEShowNodalLoads", "Mostrar carregamento nodal"},
 		{"dlgCEPanelElement", "Elemento"},
 		{"dlgCEShowReleases", "Mostrar libera\ufffd\ufffdes"},
-		{"dlgCEShowTemperature", "Mostrar varia\ufffd\ufffdes de temp."},
+		{"dlgCEShowTemperature", "Mostrar varia\ufffd\ufffdes de temperatura"},
+		{"dlgCEShowCrossSection", "Mostrar ID das se\ufffd\ufffdes transversais"},
 		{"dlgCEShowElementLoads", "Mostrar carregamento no elemento"},
 
 		// Copy Object Dialog

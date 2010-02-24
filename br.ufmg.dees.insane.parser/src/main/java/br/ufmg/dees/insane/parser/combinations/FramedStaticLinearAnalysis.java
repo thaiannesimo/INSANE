@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
+import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -233,11 +233,9 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				Face f = dataStructure.getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
-			matPoint.setCm(new OnePointConstModel());
-				//matPoint.setConstitutiveVariablesMap(cv);
-			matPoint.setContinuousPointModel(new EulerPoint());
+				matPoint.setCm(new OnePointConstModel());
+				matPoint.setContinuousPointModel(new TimoPoint());
 				matPoint.setPoint((IPoint3d) f.getValue("point"));
-				
 				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
 				matPoints.add(matPoint);
 				//this.getUsedMaterialsList().add((String) f.getValue("material"));
@@ -424,6 +422,11 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			
 			model.add(node);
 		}
+		
+		//teste
+		
+		model.add(new OnePointConstModel());
+		model.add(new TimoPoint());
 		
 		// creating the elements
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {

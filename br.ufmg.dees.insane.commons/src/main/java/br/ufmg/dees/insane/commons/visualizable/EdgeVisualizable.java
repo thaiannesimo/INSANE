@@ -60,6 +60,8 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
 	private int fontOpenGL;
+	private boolean isTemperatureOn;
+	private boolean isCrossSectionOn;
 
 	/**
 	 * The Constructor method for this class.
@@ -85,6 +87,8 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		invisibleList = new ArrayList<Object>();
 		labelPlace = (byte) 1;
 		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
+		isTemperatureOn = true;
+		isCrossSectionOn = true;
 	}
 
 	/** {@inheritDoc} */
@@ -270,4 +274,34 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		this.fontOpenGL = fontOpenGL;
 	}
 
+	/**
+	 * Return the isTemperatureOn.
+	 * @return the isTemperatureOn
+	 */
+	public boolean isTemperatureOn() {
+		return isTemperatureOn;
+	}
+
+	/**
+	 * @param isTemperatureOn the isTemperatureOn to set
+	 */
+	public void setTemperatureOn(boolean isTemperatureOn) {
+		this.isTemperatureOn = isTemperatureOn;
+	}
+
+	/**
+	 * Return the isCrossSectionOn.
+	 * @return the isCrossSectionOn
+	 */
+	public boolean isCrossSectionOn() {
+		return isCrossSectionOn;
+	}
+
+	/**
+	 * @param isCrossSectionOn the isCrossSectionOn to set
+	 */
+	public void setCrossSectionOn(boolean isCrossSectionOn) {
+		this.isCrossSectionOn = isCrossSectionOn;
+	}
+	
 }

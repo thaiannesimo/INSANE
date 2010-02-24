@@ -75,20 +75,23 @@ public class ThreePanelsTableLRR extends Container {
     private String rightHeader2;
     
     private static Color headerColor = new Color(200, 200, 200);
-    private static Dimension dimComp = new Dimension(160, 25);
-    private static Dimension dimHeader = new Dimension(160, 30);
+    private Dimension dimComp = null;
+    private Dimension dimHeader = null;
 	
     /**
      * The default constructor.
      * @param parent the table container of the dialog
      * @param leftList the list of labels of the left panel
      * @param compType the type of component to the right panel
+     * @param dimension the cell's dimension
      */
-    public ThreePanelsTableLRR(JComponent parent, ArrayList<String> leftList, int compType) {
+    public ThreePanelsTableLRR(JComponent parent, ArrayList<String> leftList, int compType, int dimension) {
     	this.parent = parent;
 		this.list = leftList;
 		this.compType = compType;
 		this.foreground = Color.GREEN;
+		this.dimComp = new Dimension(dimension, 25);
+	    this.dimHeader = new Dimension(dimension, 30);
     }
     
     /**
@@ -115,10 +118,10 @@ public class ThreePanelsTableLRR extends Container {
         jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.PAGE_AXIS));
         
         jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
+        jPanel3.setLayout(null);
         
         jPanel4.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel4.setLayout(new BoxLayout(jPanel4, BoxLayout.PAGE_AXIS));
+        jPanel4.setLayout(null);
 
         for (int i = 0; i < listL.size(); i++) {
         	jPanel2.add(listL.get(i));
@@ -163,6 +166,7 @@ public class ThreePanelsTableLRR extends Container {
     	headerL.setMinimumSize(dimHeader);
     	headerL.setMaximumSize(dimHeader);
     	headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerL.setBounds(0, 1, dimHeader.width, dimHeader.height);
     	headerL.setEditable(false);
     	leftComp.add(headerL);
     	
@@ -191,15 +195,13 @@ public class ThreePanelsTableLRR extends Container {
     	headerR1.setMinimumSize(dimHeader);
     	headerR1.setMaximumSize(dimHeader);
     	headerR1.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-    	headerR1.setBounds(0, 0, dimHeader.width, dimHeader.height);
+    	headerR1.setBounds(0, 1, dimHeader.width, dimHeader.height);
     	headerR1.setEditable(false);
     	rightComp1.add(headerR1);
    		
     	if (compType == COMPONENT_JCHECKBOX) {
     		for (int i = 0; i < list.size(); i++) {
 				JCheckBox comp = new JCheckBox();
-				//comp.setText("     FREE");
-				//comp.setToolTipText("Check it to restrict.");
 				comp.setSize(dimComp);
 				comp.setMinimumSize(dimComp);
 				comp.setMaximumSize(dimComp);
@@ -233,7 +235,7 @@ public class ThreePanelsTableLRR extends Container {
     	headerR2.setMinimumSize(dimHeader);
     	headerR2.setMaximumSize(dimHeader);
     	headerR2.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
-    	headerR2.setBounds(0, 0, dimHeader.width, dimHeader.height);
+    	headerR2.setBounds(0, 1, dimHeader.width, dimHeader.height);
     	headerR2.setEditable(false);
     	rightComp2.add(headerR2);
    		

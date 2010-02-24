@@ -85,6 +85,7 @@ public class UiRichMeshJOGL extends ListResourceBundle {
 		{"dlgCNLWarning", "There is already another loading with this name!"},
 		
 		//ElementsAttibutesDialog
+		{"dlgElementAttTitle", "Element Attributes"},
 		{"dlgElementAttDegeneration", "Degeneration"},
 		{"dlgElementAttTemperature", "Temperature Changes"},
 		{"dlgElementAttReleases", "Releases"},
@@ -138,6 +139,7 @@ public class UiRichMeshJOGL extends ListResourceBundle {
 		{"dlgMCSLTitle", "Degeneration"},
 		
 		//NodeAttributesDialog
+		{"dlgNodeAttTitle", "Node Attributes"},
 		{"dlgNodeAttRestraintDirection", "Restraint Direction"},
 		{"dlgNodeAttSpringDirection", "Spring Direction"},
 		{"dlgNodeAttPreDispDirection", "Pre-displacement Direction"},

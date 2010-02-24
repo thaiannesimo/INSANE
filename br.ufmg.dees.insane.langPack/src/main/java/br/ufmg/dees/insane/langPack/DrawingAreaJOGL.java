@@ -139,6 +139,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgCEPanelElement", "Element"},
 		{"dlgCEShowReleases", "Show releases"},
 		{"dlgCEShowTemperature", "Show temperature changes"},
+		{"dlgCEShowCrossSection", "Show cross section IDs"},
 		{"dlgCEShowElementLoads", "Show element loads"},
 
 		// Copy Object Dialog
