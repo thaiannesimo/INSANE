@@ -116,8 +116,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private ArrayList<String>		loadingsID;
 	
 	private static Dimension		dimPanelC1			= new Dimension(10, 20);
-	private static Dimension		dimPanelC2			= new Dimension(270, 190);
-	private static Dimension		dimPanelImg			= new Dimension(160, 210);
+	private static Dimension		dimPanelC2			= new Dimension(270, 240);
+	private static Dimension		dimPanelImg			= new Dimension(160, 290);
 	private static Dimension		dimButtons			= new Dimension(100, 25);
 
 // ****************************************************************************
@@ -139,11 +139,12 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 		this.loadingsArray = new JComboBox[3];
 		init();
-		this.setDimensionComponent(this, new Dimension(w, 420));
+		this.setDimensionComponent(this, new Dimension(w, 460));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
 		this.setModal(false);
 		this.validate();
+		this.setTitle(bundle2.getString("dlgElementAttTitle"));
 	}
 
 // ****************************************************************************
@@ -154,7 +155,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.setIconImage(ico);
 		
 		tabbedPane = new JTabbedPane();
-		this.setDimensionComponent(tabbedPane, new Dimension(480, 300));
+		this.setDimensionComponent(tabbedPane, new Dimension(480, 340));
 		tabbedPane.add(bundle2.getString("dlgElementAttDegeneration"), getTabCS());
 		tabbedPane.add(bundle2.getString("dlgElementAttTemperature"), getTabTempChanges());
 		tabbedPane.add(bundle2.getString("dlgElementAttReleases"), getTabReleases());
@@ -200,7 +201,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private JPanel getTabCS() {
 		JPanel panelCS = new JPanel();
 		panelCS.setLayout(new BoxLayout(panelCS, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelCS, new Dimension(w, 190));
+		this.setDimensionComponent(panelCS, new Dimension(w, 240));
 		ArrayList<String> idDegenerationsList = combinable.getDegenerationsKeys();
 		Dimension dimComboBox = new Dimension(250, 25);
 		
@@ -276,7 +277,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelTempChanges = new JPanel();
 		panelTempChanges.setLayout(new BoxLayout(panelTempChanges, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelTempChanges, new Dimension(w, 135));
+		this.setDimensionComponent(panelTempChanges, new Dimension(w, 200));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange100_pt-NOVOpeq.gif"));
 		panelTempChanges.add(getImagePanel(img));
@@ -286,7 +287,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		leftListTemp.add("Tm");
 		leftListTemp.add("Ti");
 		
-		tableTemperature = new TwoPanelsTable(panelTempChanges, leftListTemp, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tableTemperature = new TwoPanelsTable(panelTempChanges, leftListTemp, TwoPanelsTable.COMPONENT_JTEXTFIELD, 205);
 		tableTemperature.setHeader(bundle2.getString("dlgElementAttTemperaturePosition"), bundle2.getString("value"));
 		tableTemperature.setColors(Color.BLACK, Color.GREEN);
 		tableTemperature.enable();
@@ -328,12 +329,12 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private JPanel getTabReleases() {
 		JPanel panelReleases = new JPanel();
 		panelReleases.setLayout(new BoxLayout(panelReleases, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelReleases, new Dimension(w, 220));
+		this.setDimensionComponent(panelReleases, new Dimension(w, 230));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelReleases.add(getImagePanel(img));
 		
-		tableReleases = new ThreePanelsTableLRR(panelReleases, leftList, ThreePanelsTableLRR.COMPONENT_JCHECKBOX);
+		tableReleases = new ThreePanelsTableLRR(panelReleases, leftList, ThreePanelsTableLRR.COMPONENT_JCHECKBOX, 133);
 		tableReleases.setHeader(bundle2.getString("dlgElementAttReleaseDirection"), bundle2.getString("valueI"), bundle2.getString("valueF"));
 		tableReleases.setColors(Color.BLACK, Color.GREEN);
 		tableReleases.enable();
@@ -395,12 +396,12 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelPreStrains = new JPanel();
 		panelPreStrains.setLayout(new BoxLayout(panelPreStrains, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelPreStrains, new Dimension(w, 135));
+		this.setDimensionComponent(panelPreStrains, new Dimension(w, 200));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains100-NOVO.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains100-NOVO2.gif"));
 		panelPreStrains.add(getImagePanel(img));
 		
-		tablePreStrains = new ThreePanelsTableLRR(panelPreStrains, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+		tablePreStrains = new ThreePanelsTableLRR(panelPreStrains, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 133);
 		tablePreStrains.setHeader(bundle2.getString("dlgElementAttPreStrainDirection"), bundle2.getString("valueI"), bundle2.getString("valueF"));
 		tablePreStrains.setColors(Color.BLACK, Color.GREEN);
 		tablePreStrains.enable();
@@ -461,12 +462,12 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		
 		JPanel panelIniEq = new JPanel();
 		panelIniEq.setLayout(new BoxLayout(panelIniEq, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelIniEq, new Dimension(w, 135));
+		this.setDimensionComponent(panelIniEq, new Dimension(w, 200));
 		
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce-NOVO.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce-NOVO2.gif"));
 		panelIniEq.add(getImagePanel(img));
 		
-		tableIniEq = new ThreePanelsTableLRR(panelIniEq, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+		tableIniEq = new ThreePanelsTableLRR(panelIniEq, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 133);
 		tableIniEq.setHeader(bundle2.getString("dlgElementAttInitialEquivalentLoads"), bundle2.getString("valueI"), bundle2.getString("valueF"));
 		tableIniEq.setColors(Color.BLACK, Color.GREEN);
 		tableIniEq.enable();

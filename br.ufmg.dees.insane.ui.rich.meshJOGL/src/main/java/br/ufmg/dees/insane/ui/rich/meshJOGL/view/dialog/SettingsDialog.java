@@ -104,7 +104,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	private int vFontSize, eFontSize;
 	private Color vColorUS, vColorS, eColorUS, eColorS;
 	private boolean showRestraints, showSprings, showPreDisp, showNodalLoads;
-	private boolean showReleases, showTemperature, showElementLoads;
+	private boolean showReleases, showTemperature, showCrossSectionID, showElementLoads;
 	
 	private boolean vOnFINAL, eOnFINAL, vIDFINAL, eIDFINAL, vSelFINAL, eSelFINAL;
 	private boolean vCoordsFINAL, eControlFINAL;
@@ -113,7 +113,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	private int vFontSizeFINAL, eFontSizeFINAL;
 	private Color vColorUSFINAL, vColorSFINAL, eColorUSFINAL, eColorSFINAL;
 	private boolean showRestraintsFINAL, showSpringsFINAL, showPreDispFINAL, showNodalLoadsFINAL;
-	private boolean showReleasesFINAL, showTemperatureFINAL, showElementLoadsFINAL;
+	private boolean showReleasesFINAL, showTemperatureFINAL, showCrossSectionIDFINAL, showElementLoadsFINAL;
 	
 	/**
 	 * The Constructor method for this class.
@@ -814,8 +814,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	*/
 	private JPanel getTabAttributes() {
 	       
-		Dimension dim1 = new Dimension(width - 20, 120);
-	   	Dimension dim2 = new Dimension(width - 20, 100);
+		Dimension dim = new Dimension(width - 20, 120);
 	    	
 		JPanel attPanel = new JPanel();
 		
@@ -828,11 +827,12 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		JPanel elementPanel = new JPanel();
 		final JCheckBox showReleasesCB = new JCheckBox();
 		final JCheckBox showTemperatureCB = new JCheckBox();
+		final JCheckBox showCrossSectionCB = new JCheckBox();
 		final JCheckBox showElementLoadsCB = new JCheckBox();
 		
 		nodePanel.setLayout(null);
 		nodePanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelNode"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		this.setDimensionComponent(nodePanel, dim1);
+		this.setDimensionComponent(nodePanel, dim);
 		
 		showRestraintsCB.setText(bundle.getString("dlgCEShowRestraints"));
 		showRestraintsCB.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -920,7 +920,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		
 		elementPanel.setLayout(null);
 		elementPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCEPanelElement"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		this.setDimensionComponent(elementPanel, dim2);
+		this.setDimensionComponent(elementPanel, dim);
 		
 		showReleasesCB.setText(bundle.getString("dlgCEShowReleases"));
 		showReleasesCB.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -949,9 +949,9 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		showTemperatureCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (showTemperatureCB.isSelected()) {
-					//temperatureVisualizable.setIsOn(true);
+					edgeVisualizable.setTemperatureOn(true);
 				} else {
-					//temperatureVisualizable.setIsOn(false);
+					edgeVisualizable.setTemperatureOn(false);
 				}
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 				showTemperatureFINAL = showTemperatureCB.isSelected();
@@ -963,11 +963,31 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		showTemperatureFINAL = showTemperatureCB.isSelected();
 		elementPanel.add(showTemperatureCB);
-		showTemperatureCB.setEnabled(false);
+		
+		showCrossSectionCB.setText(bundle.getString("dlgCEShowCrossSection"));
+		showCrossSectionCB.setFont(new Font("Arial", Font.PLAIN, 11));
+		showCrossSectionCB.setBounds(10, 65, width - 40, 25);
+		showCrossSectionCB.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (showCrossSectionCB.isSelected()) {
+					edgeVisualizable.setCrossSectionOn(true);
+				} else {
+					edgeVisualizable.setCrossSectionOn(false);
+				}
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				showCrossSectionIDFINAL = showCrossSectionCB.isSelected();
+				setVisible(true);
+			}
+		});
+		if (showCrossSectionID) {
+			showCrossSectionCB.setSelected(true);
+		}
+		showCrossSectionIDFINAL = showCrossSectionCB.isSelected();
+		elementPanel.add(showCrossSectionCB);
 		
 		showElementLoadsCB.setText(bundle.getString("dlgCEShowElementLoads"));
 		showElementLoadsCB.setFont(new Font("Arial", Font.PLAIN, 11));
-		showElementLoadsCB.setBounds(10, 65, width - 50, 25);
+		showElementLoadsCB.setBounds(10, 90, width - 50, 25);
 		showElementLoadsCB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (showElementLoadsCB.isSelected()) {
@@ -1047,6 +1067,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						nodaV.setIsOn(showNodalLoadsFINAL);
 						
 						releV.setIsOn(showReleasesFINAL);
+						edgeV.setTemperatureOn(showTemperatureFINAL);
+						edgeV.setCrossSectionOn(showCrossSectionIDFINAL);
 						elemV.setIsOn(showElementLoadsFINAL);
 						
 						DrawingAreaJOGL da = ((IViewJOGL) intF.getView()).getDrawingAreaJOGL();
@@ -1078,6 +1100,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					nodalLoadVisualizable.setIsOn(showNodalLoadsFINAL);
 					
 					releasesVisualizable.setIsOn(showReleasesFINAL);
+					edgeVisualizable.setTemperatureOn(showTemperatureFINAL);
+					edgeVisualizable.setCrossSectionOn(showCrossSectionIDFINAL);
 					elementLoadVisualizable.setIsOn(showElementLoadsFINAL);
 					
 					DrawingAreaJOGL da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
@@ -1136,6 +1160,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						nodaV.setIsOn(showNodalLoads);
 						
 						releV.setIsOn(showReleases);
+						edgeV.setTemperatureOn(showTemperature);
+						edgeV.setCrossSectionOn(showCrossSectionID);
 						elemV.setIsOn(showElementLoads);
 						
 						DrawingAreaJOGL da = ((IViewJOGL) intF.getView()).getDrawingAreaJOGL();
@@ -1167,6 +1193,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					nodalLoadVisualizable.setIsOn(showNodalLoads);
 					
 					releasesVisualizable.setIsOn(showReleases);
+					edgeVisualizable.setTemperatureOn(showTemperature);
+					edgeVisualizable.setCrossSectionOn(showCrossSectionID);
 					elementLoadVisualizable.setIsOn(showElementLoads);
 					
 					DrawingAreaJOGL da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
@@ -1216,6 +1244,8 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		showNodalLoads = nodalLoadVisualizable.isOn();
 		
 		showReleases = releasesVisualizable.isOn();
+		showTemperature = edgeVisualizable.isTemperatureOn();
+		showCrossSectionID = edgeVisualizable.isCrossSectionOn();
 		showElementLoads = elementLoadVisualizable.isOn();
 	}
 	

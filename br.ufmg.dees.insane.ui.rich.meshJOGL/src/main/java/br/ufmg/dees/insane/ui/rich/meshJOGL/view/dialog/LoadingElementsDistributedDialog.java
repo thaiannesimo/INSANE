@@ -328,7 +328,7 @@ private static final long		serialVersionUID	= 1L;
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelLoads.add(getImagePanel(img));
 		
-		tableLoads = new ThreePanelsTableLRR(panelLoads, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD);
+		tableLoads = new ThreePanelsTableLRR(panelLoads, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 108);
 		tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("valueA"), bundle2.getString("valueB"));
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();

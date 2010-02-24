@@ -205,7 +205,7 @@ private static final long		serialVersionUID	= 1L;
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalLoads.png"));
 		panelLoads.add(getImagePanel(img));
 		
-		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 165);
 		tableLoads.setHeader(bundle2.getString("loadDirection"), bundle2.getString("value"));
 		tableLoads.setColors(Color.BLACK, Color.GREEN);
 		tableLoads.enable();

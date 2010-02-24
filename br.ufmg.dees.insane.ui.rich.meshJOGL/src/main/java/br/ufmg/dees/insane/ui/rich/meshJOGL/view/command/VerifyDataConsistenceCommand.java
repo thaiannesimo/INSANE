@@ -56,9 +56,9 @@ public class VerifyDataConsistenceCommand implements Command {
     	String msg = intFrame.getCombinable().verifyDataConsistency(((IViewJOGL)intFrame.getView()).getControllerJOGL().getDataStructure()); 
     	
     	if (msg.equals("")) {
+    		BuildFemModelCommand cmd = new BuildFemModelCommand(intFrame);
+    		cmd.execute();
     		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataOk"), "Ok!", JOptionPane.INFORMATION_MESSAGE);
-    		intFrame.getBtnBuildFem().setEnabled(true);
-    		intFrame.getItemBuildFem().setEnabled(true);
     	} else {
     		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
     	}

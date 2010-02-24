@@ -66,7 +66,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ImportDegenerationFromFileCommand;
 
 /**
  * This class allows the user to create new materials.
@@ -80,7 +79,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	public static final int OK_OPTION = 0;
 	public static final int CANCEL_OPTION = 1;
 	private JButton btnClose;
-	private JButton btnAdd, btnImportFile, btnRemove, btnModify, btnApply, btnAddMat;
+	private JButton btnAdd, btnRemove, btnModify, btnApply, btnAddMat;
 
 	private JPanel propertiesPanel, panel1;
 
@@ -256,7 +255,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			list.add(" ");
 		}
 		
-		table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD);
+		table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
 		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
 		table.setColors(Color.BLACK, Color.GREEN);
 		table.enable();	
@@ -314,15 +313,11 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		this.setDimensionComponent(panelButtons, new Dimension(w, 100));
 
 		// ----------------------------------------------------------------------
-		Dimension dimButtons = new Dimension(75, 25);
+		Dimension dimButtons = new Dimension(100, 25);
 
 		btnAdd = new JButton(bundle.getString("btnAdd"));
 		this.setDimensionComponent(btnAdd, dimButtons);
 		btnAdd.addActionListener(this);
-		
-		btnImportFile = new JButton("Import");
-		this.setDimensionComponent(btnImportFile, dimButtons);
-		btnImportFile.addActionListener(this);
 
 		btnRemove = new JButton(bundle.getString("btnRemove"));
 		this.setDimensionComponent(btnRemove, dimButtons);
@@ -343,13 +338,11 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		getRootPane().setDefaultButton(btnApply);
 
 		panelButtons1.add(btnAdd);
-		panelButtons1.add(btnImportFile);
 		panelButtons1.add(btnRemove);
 		panelButtons1.add(btnModify);
 		panelButtons1.add(btnApply);
 
 		btnApply.setEnabled(false);
-		btnImportFile.setEnabled(true);
 		btnAdd.setEnabled(true);
 		btnRemove.setEnabled(true);
 		btnModify.setEnabled(true);
@@ -591,12 +584,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			this.addDegeneration();
 		} else if (e.getSource() == btnRemove) {
 			this.removeDegeneration();
-			
-		} else if (e.getSource() == btnImportFile) {
-			ImportDegenerationFromFileCommand impCmd = new ImportDegenerationFromFileCommand(intFrame);
-			impCmd.execute();
-			this.updatesDegenerationNames();
-			
 		} else if (e.getSource() == btnModify) {
 			this.modifyMaterial();
 		} else if (e.getSource() == btnAddMat) {
