@@ -422,12 +422,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			
 			model.add(node);
 		}
-		
-		//teste
-		
-		model.add(new OnePointConstModel());
-		model.add(new TimoPoint());
-		
+	
 		// creating the elements
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 			Edge edge = dataStructure.getEdgesList().get(i);

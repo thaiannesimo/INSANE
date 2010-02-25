@@ -167,7 +167,12 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					// adding the LoadCaseUtil
 					LoadCaseUtil loadCase = new LoadCaseUtil(txtfLoadCase.getText());
 					loadCase.setLoading(loading);
-					loadCase.setScalarFunction(new ConstantFunction());
+					
+					ConstantFunction function = new ConstantFunction();
+					function.setAmplitude(1.0);
+					function.setLabel("Function");
+					
+					loadCase.setScalarFunction(function);
 					
 					try {
 						combinable.getLoadCases().add(loadCase);
