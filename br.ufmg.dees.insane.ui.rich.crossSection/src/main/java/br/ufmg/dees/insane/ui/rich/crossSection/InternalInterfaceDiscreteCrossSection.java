@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
@@ -561,6 +562,9 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		createMaterialBtn.setCommand(createMaterialCmd);
 		createMaterialBtn.removeListeners();
 		createMaterialBtn.addActionListener(this);
+		if (this.getCombinable() instanceof FramedStaticLinearAnalysis) {
+			createMaterialBtn.setEnabled(false);
+		}
 		
 		northtoolBar.add(chooseCrossSectionMaterialCommand);
 		setDimensionButtons(chooseCrossSectionMaterialCommand);
@@ -568,7 +572,9 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		chooseCrossSectionMaterialCommand.setCommand(addCmdCM);
 		chooseCrossSectionMaterialCommand.removeListeners();
 		chooseCrossSectionMaterialCommand.addActionListener(this);
-		
+		if (this.getCombinable() instanceof FramedStaticLinearAnalysis) {
+			chooseCrossSectionMaterialCommand.setEnabled(false);
+	}
 		northtoolBar.add(exportModelBtn);
 		setDimensionButtons(exportModelBtn);
 		exportModelBtn.setToolTipText(bundle.getString("textExport"));

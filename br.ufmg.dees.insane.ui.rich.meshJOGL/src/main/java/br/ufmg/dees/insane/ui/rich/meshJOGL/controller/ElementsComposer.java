@@ -28,12 +28,12 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.controller;
 
 import java.awt.Point;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
@@ -42,12 +42,16 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 import com.sun.opengl.util.GLUT;
 
@@ -61,10 +65,11 @@ public class ElementsComposer implements Composable {
 	private HalfEdgeDataStructure 	meshModel;
 	private DrawingAreaJOGL 		da;
 	private IViewJOGL 	    		view;
-	private MeshJOGLController	controller;
+	private MeshJOGLController		controller;
 	private EdgeVisualizable 		edgeVisualizable;
 	private ArrayList<LineDraw> 	edgesList;
 	private LinkedList<Edge> 		eList;
+	private Combinable				combinable;
 	private GLUT 					glut = new GLUT();
 	public static final String		ELEMENTS_COMPOSER	= "EDGES_COMPOSER";
 
@@ -77,6 +82,11 @@ public class ElementsComposer implements Composable {
 		this.edgeVisualizable = (view.getViewStateJOGL()).getEdgeVisualizable();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
 		this.controller = (MeshJOGLController) ((IViewJOGL) this.view).getControllerJOGL();
+		try {
+			this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
+		} catch (Exception e) {
+			this.combinable = ((InternalInterface) ((MeshJOGLView) view).getParent()).getCombinable();
+		}
 		this.meshModel = meshModel;
 	}
 
@@ -222,7 +232,6 @@ public class ElementsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@SuppressWarnings("unchecked")
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 
@@ -240,10 +249,10 @@ public class ElementsComposer implements Composable {
 			}
 			
 			lD.draw(gl);
+
+			Curve curve = edge.getShapeCurve();
 			
 			if (this.getVisualizable().isLabelOn()) {
-				Curve curve = edge.getShapeCurve();
-				
 				if (curve == null) {
 					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) + 0.5),
 							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.5),
@@ -284,195 +293,189 @@ public class ElementsComposer implements Composable {
 			}
 			
 			if (((EdgeVisualizable) this.getVisualizable()).isTemperatureOn()) {
-				if (edge.getValues().keySet().toArray().length != 0) {
-					
-					String s = "";
-					
-					for (int j = edge.getValues().keySet().toArray().length - 1; j > -1; j--) {
-						if (((String) edge.getValues().keySet().toArray()[j]).startsWith("TEMPERATURE")) {
-							s = (String) edge.getValues().keySet().toArray()[j];
-						}
+				DoublePointValues values = null;
+				for (int j = 0; j < combinable.getLoadings().size(); j++) {
+					if (combinable.getLoadings().get(j).getTemperature().containsKey(edge.getId())) {
+						values = combinable.getLoadings().get(j).getTemperature().get(edge.getId());
 					}
-					
-					HashMap<String, Double> map = (HashMap<String, Double>) edge.getValue(s);
-					Curve curve = edge.getShapeCurve();
-					
-					if (map != null) {
-						if (curve == null) {
-							if (map.get("Ts") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
-										(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.15f),
-										(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + map.get("Ts") + "°C");
-							}
-							
-							if (map.get("Tm") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
-										(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.05f),
-										(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + map.get("Tm") + "°C");
-							}
-							
-							if (map.get("Ti") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
-										(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.25f),
-										(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + map.get("Ti") + "°C");
-							}
-						} else if (curve instanceof Circle) {
-							int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
-							
-							if (map.get("Ts") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() + 0.15f,
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + map.get("Ts") + "°C");
-							}
-							
-							if (map.get("Tm") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() - 0.05f,
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + map.get("Tm") + "°C");
-							}
-							
-							if (map.get("Ti") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() - 0.25f,
-										(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + map.get("Ti") + "°C");
-							}
-						} else if (curve instanceof Arc) {
-							int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
-							
-							if (map.get("Ts") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() + 0.15f,
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + map.get("Ts") + "°C");
-							}
-							
-							if (map.get("Tm") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() - 0.05f,
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + map.get("Tm") + "°C");
-							}
-							
-							if (map.get("Ti") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() - 0.25f,
-										(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + map.get("Ti") + "°C");
-							}
-						} else if (curve instanceof QuadraticCurve) {
-							curve.setNParts(100);
-							int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
-							
-							if (map.get("Ts") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() + 0.15f,
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + map.get("Ts") + "°C");
-							}
-							
-							if (map.get("Tm") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() - 0.05f,
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + map.get("Tm") + "°C");
-							}
-							
-							if (map.get("Ti") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() - 0.25f,
-										(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + map.get("Ti") + "°C");
-							}
-						} else if (curve instanceof CubicCurve) {
-							curve.setNParts(100);
-							int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
-							
-							if (map.get("Ts") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getY() + 0.15f,
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + map.get("Ts") + "°C");
-							}
-							
-							if (map.get("Tm") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getY() - 0.05f,
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + map.get("Tm") + "°C");
-							}
-							
-							if (map.get("Ti") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getY() - 0.25f,
-										(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + map.get("Ti") + "°C");
-							}
-						} else {
-							if (map.get("Ts") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
-										(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.15f),
-										(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + map.get("Ts") + "°C");
-							}
-							
-							if (map.get("Tm") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
-										(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.05f),
-										(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + map.get("Tm") + "°C");
-							}
-							
-							if (map.get("Ti") != 0.0) {
-								gl.glColor3f(1.0f, 1.0f, 0.0f);
-								gl.glRasterPos3f(
-										(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
-										(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.25f),
-										(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
-								glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + map.get("Ti") + "°C");
-							}
-						} // end of "else/if" block
-					} // end of "if(map != null)"
-				}  // end of "if(array.length != 0)"
+				}
+				
+				if (values != null && values.getDoublePointValue() != null && !values.getDoublePointValue().isEmpty()) {
+					if (curve == null) {
+						if (values.getDoublePointValue().get(0) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
+									(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.15f),
+									(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + values.getDoublePointValue().get(0) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(1) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
+									(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.05f),
+									(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + values.getDoublePointValue().get(1) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(2) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
+									(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.25f),
+									(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + values.getDoublePointValue().get(2) + "°C");
+						}
+					} else if (curve instanceof Circle) {
+						int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
+						
+						if (values.getDoublePointValue().get(0) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() + 0.15f,
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + values.getDoublePointValue().get(0) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(1) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() - 0.05f,
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + values.getDoublePointValue().get(1) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(2) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY() - 0.25f,
+									(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + values.getDoublePointValue().get(2) + "°C");
+						}
+					} else if (curve instanceof Arc) {
+						int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
+						
+						if (values.getDoublePointValue().get(0) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() + 0.15f,
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + values.getDoublePointValue().get(0) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(1) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() - 0.05f,
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + values.getDoublePointValue().get(1) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(2) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getX() - 0.25f,
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY() - 0.25f,
+									(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + values.getDoublePointValue().get(2) + "°C");
+						}
+					} else if (curve instanceof QuadraticCurve) {
+						curve.setNParts(100);
+						int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
+						
+						if (values.getDoublePointValue().get(0) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() + 0.15f,
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + values.getDoublePointValue().get(0) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(1) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() - 0.05f,
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + values.getDoublePointValue().get(1) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(2) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY() - 0.25f,
+									(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + values.getDoublePointValue().get(2) + "°C");
+						}
+					} else if (curve instanceof CubicCurve) {
+						curve.setNParts(100);
+						int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
+						
+						if (values.getDoublePointValue().get(0) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getY() + 0.15f,
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + values.getDoublePointValue().get(0) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(1) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getY() - 0.05f,
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + values.getDoublePointValue().get(1) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(2) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getX() - 0.25f,
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getY() - 0.25f,
+									(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + values.getDoublePointValue().get(2) + "°C");
+						}
+					} else {
+						if (values.getDoublePointValue().get(0) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
+									(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) + 0.15f),
+									(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TS = " + values.getDoublePointValue().get(0) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(1) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
+									(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.05f),
+									(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TM = " + values.getDoublePointValue().get(1) + "°C");
+						}
+						
+						if (values.getDoublePointValue().get(2) != 0.0) {
+							gl.glColor3f(1.0f, 1.0f, 0.0f);
+							gl.glRasterPos3f(
+									(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.25f),
+									(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.25f),
+									(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2)));
+							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), "TI = " + values.getDoublePointValue().get(2) + "°C");
+						}
+					} // end of "else/if" block
+				} // end of "if(map != null)"
+				
 			} // end of "if(isTemperatureOn)"
 			
 			if (((EdgeVisualizable) this.getVisualizable()).isCrossSectionOn()) {
@@ -487,7 +490,6 @@ public class ElementsComposer implements Composable {
 					}
 					
 					String crossSectionID = (String) edge.getValue(s);
-					Curve curve = edge.getShapeCurve();
 					
 					if (crossSectionID != null && !crossSectionID.equals("")) {
 						if (curve == null) {

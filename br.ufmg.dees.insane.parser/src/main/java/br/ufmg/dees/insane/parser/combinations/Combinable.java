@@ -156,6 +156,8 @@ public abstract class Combinable implements Serializable {
 	 */
 	public abstract void setMaterialAtDegeneration(String label, String instance, String mat);
 	
+	
+	
 	/**
 	 * This method returns a hash map with the necessary values for a given instance.
 	 * @param s the instance name
@@ -369,6 +371,12 @@ public abstract class Combinable implements Serializable {
 	 * 
 	 */
 	public abstract void setDegenerationValues(String label, String key, double value);
+	
+	/**
+	 * 
+	 */
+	public abstract void setMaterialValues(String label, String key, double value);
+	
 	
 	public void addNodalLoad(String loadingID, String nodeID, DoublePointValues pointValues){
 		LoadingUtil loading = this.getLoading(loadingID);		

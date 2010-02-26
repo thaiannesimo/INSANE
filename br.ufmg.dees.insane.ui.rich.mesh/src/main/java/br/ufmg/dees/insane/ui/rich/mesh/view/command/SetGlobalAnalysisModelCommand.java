@@ -113,8 +113,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			return;
 		}
-		
-		
+				
 		//......................................................................
 		// Verifying if exist edges in the MeshDataStructure that represents a circle.
 		ArrayList<Curve> curveList = new ArrayList<Curve>();

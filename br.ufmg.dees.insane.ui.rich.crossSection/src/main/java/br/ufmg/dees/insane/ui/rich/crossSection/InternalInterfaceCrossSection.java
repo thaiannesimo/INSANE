@@ -1199,9 +1199,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		discretizeCrossSectionCommand.setCommand(addCmdD);
 		discretizeCrossSectionCommand.removeListeners();
 		discretizeCrossSectionCommand.addActionListener(this);
-		if (this.getCombinable() instanceof FramedStaticLinearAnalysis) {
-			discretizeCrossSectionCommand.setEnabled(false);
-		}
+
 		
 		northtoolBar.add(exportModelBtn);
 		setDimensionButtons(exportModelBtn);

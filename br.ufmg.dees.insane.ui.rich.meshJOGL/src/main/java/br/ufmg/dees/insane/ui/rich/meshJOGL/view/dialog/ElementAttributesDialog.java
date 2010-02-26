@@ -764,13 +764,24 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			loadingsTemp.setEnabled(true);
 			btnNewLoadingTemp.setEnabled(true);
 			
-			HashMap<String, Double> map = new HashMap<String, Double>();
-			for (int k = 0; k < leftListTemp.size(); k++) {
-				map.put(leftListTemp.get(k), (Double) tableTemperature.getComponentValue(k));
-			}
+//			HashMap<String, Double> map = new HashMap<String, Double>();
+//			for (int k = 0; k < leftListTemp.size(); k++) {
+//				map.put(leftListTemp.get(k), (Double) tableTemperature.getComponentValue(k));
+//			}
+//			
+//			for (int c = 0; c < edgeList.size(); c++) {
+//				edgeList.get(c).getValues().put("TEMPERATURE-" + (loadingsTemp.getSelectedItem() + ""), map);
+//			}
 			
 			for (int c = 0; c < edgeList.size(); c++) {
-				edgeList.get(c).getValues().put("TEMPERATURE-" + (loadingsTemp.getSelectedItem() + ""), map);
+				DoublePointValues valuesT = new DoublePointValues();
+				valuesT.setPoint(edgeList.get(c).getVStart().getCoords());
+				
+				for (int k = 0; k < leftListTemp.size(); k++) {
+					valuesT.addPointValue((Double) tableTemperature.getComponentValue(k));
+				}
+			
+				this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().put(edgeList.get(c).getId(), valuesT);
 			}
 			
 		} else if (e.getSource() == btnAcceptPS) {

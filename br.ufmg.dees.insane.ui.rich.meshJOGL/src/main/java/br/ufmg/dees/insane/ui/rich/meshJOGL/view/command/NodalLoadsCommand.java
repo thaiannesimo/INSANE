@@ -43,7 +43,6 @@ public class NodalLoadsCommand implements Command, Cloneable {
 
 	private InternalInterfaceAttributes	intFrame;
 	private MeshJOGLController			controller;
-	private ArrayList<Vertex>			selected;
 
 // *****************************************************************************
 
@@ -61,7 +60,9 @@ public class NodalLoadsCommand implements Command, Cloneable {
 	public void execute() {
 		
 		this.controller = (MeshJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
-		this.selected = controller.getSelectedVerticesList();
+		
+		ArrayList<Vertex> selected = new ArrayList<Vertex>();
+		selected.addAll(controller.getSelectedVerticesList());
 	
 		ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 		verticesList.addAll(controller.getDataStructure().getVerticesList());
@@ -70,7 +71,6 @@ public class NodalLoadsCommand implements Command, Cloneable {
 			new LoadingNodesDialog(intFrame, selected);
 		} else {
 			new LoadingNodesDialog(intFrame, verticesList);
-			
 		}
 	}
 	

@@ -271,7 +271,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	
 	
 	/**
-	 * This method set a degeneration value by receiving the degeneration's label, the value's key and the value itself.
+	 * This method sets a degeneration value by receiving the degeneration's label, the value's key and the value itself.
 	 * @param key the values's name
 	 * @param label the degeneration's label
 	 * @param value the value
@@ -280,6 +280,16 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		
 		((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
 		
+	}
+	
+	/**
+	 * This method sets a material value by receiving the material's label, the value's key and the value itself.
+	 * @param key the values's name
+	 * @param label the degeneration's label
+	 * @param value the value
+	 */
+	public void setMaterialValues(String label, String key, double value) {
+		this.getMaterialsMap().get(label).setMaterialValues(key, value);
 	}
 
 	/**
@@ -793,5 +803,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		
 		return msg;
 	}
+
+
 
 }

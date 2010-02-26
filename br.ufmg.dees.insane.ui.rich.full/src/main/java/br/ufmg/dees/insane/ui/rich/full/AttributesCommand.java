@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.parser.ParserMeshToAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
@@ -42,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
 /**
  * This command makes a new AttributesModel using a copy of Planar Subdivision 
  * from the MeshModel (OpenGL).
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora
+ * @author Vilela, Carlos & Pitangueira, Roque & Cordeiro, Debora
  * @since 31 July 2009
  */
 
@@ -98,7 +99,9 @@ public class AttributesCommand implements Command {
 		newIntFrame.setCombinable(intFrame.getCombinable());
 				
 		intFrame.getCombinable().addMaterial("Material", "LinearElasticIsotropic", intFrame.getCombinable().getValidMaterialMap("LinearElasticIsotropic"));
-				
+		intFrame.getCombinable().setMaterialValues("Material", Material.ELASTICITY , 2.0e8);
+		
+		
 		intFrame.getCombinable().addDegeneration("PrescribedDegeneration", "PrescribedDegeneration", intFrame.getCombinable().getValidDegenerationMap("PrescribedDegeneration"));
 		intFrame.getCombinable().setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");
 		intFrame.getCombinable().setDegenerationValues("PrescribedDegeneration", "AREA", 8e-2);
