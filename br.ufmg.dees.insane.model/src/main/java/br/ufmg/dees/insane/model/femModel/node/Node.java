@@ -24,8 +24,17 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.model.femModel.node;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
+import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
@@ -412,6 +421,50 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 */
 	public static void setNodeLabels(HashMap<String, String> nodeLabels) {
 		Node.nodeLabels = nodeLabels;
+	}
+	
+	@SuppressWarnings("unchecked")
+	private void writeObject(ObjectOutputStream stream) throws IOException{
+		HashMap<String, Object> hm1 = this.getNodeValues();
+		if(hm1.containsKey(XFEMElementNode.XFEM_NODE_VALUES)){
+			HashMap<String, Object> hm2 = (HashMap<String, Object>) hm1.get(XFEMElementNode.XFEM_NODE_VALUES);
+			
+			//ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS BEFORE defaultWriteObject()
+			List<XFEMElement> elementsThatIBelongTo = (List<XFEMElement>) hm2.get(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO);
+			hm2.remove(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO);
+			
+			//ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS BEFORE defaultWriteObject()
+			List<EnrichmentItem> enrichmentItemListOfNode = (List<EnrichmentItem>) hm2.get(XFEMElementNode.ENRICHMENT_ITEM_LIST_OF_NODE);
+			ListIterator<EnrichmentItem> enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
+			List<List<XFEMElement>> listOfenrichmentItemInteractedElements = new ArrayList<List<XFEMElement>>();
+			while(enrichmentItemListOfNodeIterator.hasNext()){
+				EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
+				List<XFEMElement> interactedElements = enrichmentItem.getInteractedElements();
+				listOfenrichmentItemInteractedElements.add(interactedElements);
+				enrichmentItem.getInteractedElements().clear();
+			}
+		
+			stream.defaultWriteObject();
+			
+			//ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS AFTER defaultWriteObject()
+			hm2.put(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
+			
+			//ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS AFTER defaultWriteObject()
+			int i = 0;
+			enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
+			while(enrichmentItemListOfNodeIterator.hasNext()){
+				EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
+				List<XFEMElement> interactedElements = listOfenrichmentItemInteractedElements.get(i);
+				enrichmentItem.setInteractedElements(interactedElements);
+				i++;
+			}
+		}
+		else
+			stream.defaultWriteObject();
+	}
+	
+	private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException{
+		stream.defaultReadObject();
 	}
 
 }

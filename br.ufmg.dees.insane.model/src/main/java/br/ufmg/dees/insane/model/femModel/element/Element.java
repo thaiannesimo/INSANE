@@ -1354,5 +1354,5 @@ public abstract class Element implements java.io.Serializable {
 	public IMatrix getLocalStiffness() {
 		return this.problemDriver.getLocalC(this);
 	}
-
+	
 }

@@ -97,6 +97,7 @@ public class PostpController extends Controller {
 	private DiagramsComposer diagramsComposer;
 	private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
+	private CrackPathComposer crackPathComposer;
 	private EdgesStateComposer edgesStateComposer;
 	private VerticesComposer verticesComposer;
 	private VerticesStateComposer verticesStateComposer;
@@ -159,6 +160,9 @@ public class PostpController extends Controller {
 
 		edgesComposer = new EdgesComposer(this.view, this.edges);
 		this.addComposer(edgesComposer);
+		
+		crackPathComposer = new CrackPathComposer(this.view, this.modelFemMesh);
+		this.addComposer(crackPathComposer);
 
 		verticesComposer = new VerticesComposer(this.view, this.vertices);
 		this.addComposer(verticesComposer);

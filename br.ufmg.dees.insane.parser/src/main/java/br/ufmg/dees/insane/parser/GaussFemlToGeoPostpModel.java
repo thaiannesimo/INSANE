@@ -27,16 +27,20 @@
 package br.ufmg.dees.insane.parser;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.postp.Boundary;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PointModel;
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
+import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -89,9 +93,31 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 		if ((elements.get(0).getDegenerations().get(0)).getRepresentation() != null) {
 			for (int i = 0; i < elements.size(); i++) {
 				element = elements.get(i);
+				//XFEM adjusting
+				if(this.fem instanceof XFemModel && element instanceof XFEMElement){
+					if(((XFEMElement) element).wasUpdated()){
+						List<Degeneration> degenerations = element.getDegenerations();
+						ListIterator<Degeneration> dgs = degenerations.listIterator();
+						List<Degeneration> dgsToRemove = new ArrayList<Degeneration>();
+						while(dgs.hasNext()){
+							dg = dgs.next();
+							if(((XFEMPrescribedDegeneration) dg).getPosition() == 0)
+								dgsToRemove.add(dg); 
+						}
+						if(!dgsToRemove.isEmpty()){
+							ListIterator<Degeneration> dgsToRemoveIterator = dgsToRemove.listIterator();
+							while(dgsToRemoveIterator.hasNext()){
+								Degeneration dgToRemove = dgsToRemoveIterator.next();
+								degenerations.remove(dgToRemove);
+							}
+						}
+					}
+				}
+				
 				patchLabels = new String[element.getDegenerations().size()];
 				for (int j = 0; j < element.getDegenerations().size(); j++) {
 					dg = element.getDegenerations().get(j);
+
 					ipCoords = (element).getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
 
 					if (ipCoords.length == 2) {
@@ -129,14 +155,14 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 							gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
 						}
 					}
-					
+
 					if (dg.getRepresentation().getConstitutiveVariables().containsKey(ScalarDamageConstitutiveModel.SDAMAGE)) {
 						gaussPointModel.putValue("D", (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.SDAMAGE));
 						gaussPointModel.putValue("W", (1.0 - (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.SDAMAGE)));
 						gaussPointModel.putValue("dD", (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.TDAMAGE));
 						gaussPointModel.putValue("dW", (1.0 - (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.TDAMAGE)));
 					}
-					
+
 					if (!this.checkPointModel(gaussPointModel, gaussPoints)) {
 						gaussPoints.add(gaussPointModel);
 						patchLabels[j] = gaussPointModel.getLabel();
@@ -150,6 +176,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 				patches.add(patch);
 				this.geoPostpModel = new GeoPostpModel(gaussPoints, patches, boundaries);
 				this.geoPostpModel.setLabel("IPGeoPostp");
+				
 			}
 		}
 	} // end of this method

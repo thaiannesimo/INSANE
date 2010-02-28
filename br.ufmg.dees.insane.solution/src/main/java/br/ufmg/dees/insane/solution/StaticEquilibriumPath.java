@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
@@ -84,6 +85,10 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 
 		do {
+			if(step.getAssembler() instanceof XFemAssembler){
+				this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
+				this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+			}			
 			iterativeStrategy[cont].setStep(step);
 			step.setLabel(this.getCurrentStep());
 			step.execute();

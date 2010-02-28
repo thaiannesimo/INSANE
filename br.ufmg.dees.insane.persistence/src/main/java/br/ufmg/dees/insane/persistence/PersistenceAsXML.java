@@ -32,7 +32,9 @@ import java.io.OutputStream;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
@@ -102,6 +104,7 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MazarsEquivalenteStrain;
@@ -135,9 +138,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
@@ -245,6 +250,30 @@ import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Tensorial;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MlsShape2D;
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
+import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.BellShapedFunctionDirection;
+import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
+import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.GaussFunctionDirection;
+import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.NonLocalPrincipalStressDirection;
+import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.BoundaryElementIncrement;
+import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.CrackGrowthIncrementLaw;
+import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.FixedIncrement;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.DiscontinuousFunction;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentFunction.EnrichmentFunction;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
+import br.ufmg.dees.insane.model.xfemModel.geometryDescription.GeometryDescription;
+import br.ufmg.dees.insane.model.xfemModel.geometryDescription.LevelSetDescription;
+import br.ufmg.dees.insane.model.xfemModel.geometryDescription.StandardDescription;
+import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
+import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
+import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
+import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.PhenomenaDetector;
+import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
@@ -406,6 +435,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 		fillMaterialsListFromFile(fileName);
 		fillCrossSetionsListFromFile(fileName);
 		fillElementsListFromFile(fileName);
+		if(model instanceof XFemModel){
+			fillGeometryDescriptionFromFile(fileName);
+			fillGeometryEntityListFromFile(fileName);
+			fillEnrichmentFunctionListFromFile(fileName);
+			fillEnrichmentItemListFromFile(fileName);
+			fillCrackGrowthDirectionLawFromFile(fileName);
+			fillCrackGrowthIncrementLawFromFile(fileName);
+			fillCrackPropagationFromFile(fileName);
+			fillNonLinearConstitutiveModelFromFile(fileName);
+		}
 		fillLoadingsFromFile(fileName);
 	}
 
@@ -859,7 +898,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 						}
 					}
-				}  else {
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("XFemModel")) {
+					model = new XFemModel();
+				} else {
 					throw new Exception("Invalid Model Class");
 				}
 			} 
@@ -934,6 +975,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 					((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
 				} else if (text.equals("MfreeParametric")) {
 					probDriver = new MfreeParametric(); 
+				} else if (text.equals("CohesiveCrackProblemDriver")) {
+					probDriver = new CohesiveCrackProblemDriver();
 				} else {
 					throw new Exception("Invalid ProblemDriver");
 				}
@@ -1236,7 +1279,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							coord = new IPoint3d();
-							StringTokenizer stk = new StringTokenizer(text, " ");
+							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 							coord.setX(Double.parseDouble(stk.nextToken()));
 							coord.setY(Double.parseDouble(stk.nextToken()));
 							if (stk.hasMoreTokens()) {
@@ -1358,6 +1401,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 							} // end of Read "<NodeValues ...>
 						} // end of while (nodeValuesIter.hasNext())
+						if(model instanceof XFemModel){
+							HashMap<String,Object> xfemNodeValues = new HashMap<String,Object>();
+							List<XFEMElement> elementsThatIBelongTo = new ArrayList<XFEMElement>();
+							List<EnrichmentItem> enrichmentItemListOfNode = new ArrayList<EnrichmentItem>();
+							xfemNodeValues.put(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
+							xfemNodeValues.put(XFEMElementNode.ENRICHMENT_ITEM_LIST_OF_NODE, enrichmentItemListOfNode);
+							xfemNodeValues.put(XFEMElementNode.IS_ENRICHED, new Boolean(false));
+							xfemNodeValues.put(XFEMElementNode.IS_UPDATED, new Boolean(false));
+							xfemNodeValues.put(XFEMElementNode.POSITION, new Integer(2));
+							xfemNodeValues.put(XFEMElementNode.IS_ENRICHABLE, new Boolean(false));
+							node.setNodeValues(XFEMElementNode.XFEM_NODE_VALUES, xfemNodeValues);
+						}
 						model.add(node);
 					} // end of each node
 				} // end of node list
@@ -1623,6 +1678,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new FMBMStandardTrilinear();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DamageMaterials")) {
 							mat = new DamageMaterials();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
+							mat = new ConcreteCohesiveCrack();
 						} else {
 							throw new Exception("Invalid Material Class");
 						}
@@ -2167,7 +2224,28 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(DamageMaterials.ALPHA, Double.parseDouble(text));
 						}
-
+						
+						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, Double.parseDouble(text));
+						}
+						
+						// Read "<TensileStrength ...>" used in materials ConcreteCohesiveCrack
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "TensileStrength"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, Double.parseDouble(text));
+						}
+						
+						// Read "<InitialCrackShearStiffness ...>" used in materials ConcreteCohesiveCrack
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "InitialCrackShearStiffness"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
+						}
+						
 						model.add(mat);
 					} // end of read each Material
 				} // end of while (materialListIter.hasNext())
@@ -2251,6 +2329,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
 							CrossSection csdg = new CrossSection();
 							dg = csdg;
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
+							PrescribedDegeneration XFEMpdg = new XFEMPrescribedDegeneration();
+							dg = XFEMpdg;
 						} else {
 							throw new Exception("Invalid Degeneration Class");
 						}
@@ -2457,6 +2538,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setArea(Double.parseDouble(text));
+							} 
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setArea(Double.parseDouble(text));
 							}
 						} // end of Read "<Area ...>"
 						// Read "<Ix ...>"
@@ -2465,6 +2549,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setIx(Double.parseDouble(text));
+							}
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setIx(Double.parseDouble(text));
 							}
 						} // end of Read "<Ix ...>"
 
@@ -2475,6 +2562,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setIy(Double.parseDouble(text));
 							}
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setIy(Double.parseDouble(text));
+							}
 						} // end of Read "<Iy ...>"
 
 						// Read "<Iz ...>"
@@ -2483,6 +2573,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setIz(Double.parseDouble(text));
+							}
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setIz(Double.parseDouble(text));
 							}
 						} // end of Read "<Iz ...>"
 
@@ -2493,6 +2586,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
 							}
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
+							}
 						} // end of Read "<Height ...>"
 
 						// Read "<Thickness ...>"
@@ -2501,6 +2597,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
+							}
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
 							}
 						} // end of Read "<Thickness ...>"
 
@@ -2511,6 +2610,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
 							}
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
+							}
 						} // end of Read "<CSMaterial ...>"
 
 						// Read "<FormFactorY ...>"
@@ -2519,6 +2621,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
+							}
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
 							}
 						} // end of Read "<FormFactorY ...>"
 
@@ -2529,7 +2634,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
 							}
+							else if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
+							}
 						} // end of Read "<FormFactorZ ...>"
+						
+						// Read "<Position ...>"
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Position"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							if(dg instanceof XFEMPrescribedDegeneration){
+								((XFEMPrescribedDegeneration) dg).setPosition(Integer.parseInt(text));
+							}
+						} // end of Read "<Position ...>"
 
 						// Read "<numMaxMicroplanes ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
@@ -2717,6 +2834,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			OMElement xmlElement;
+			boolean shiftStdIncidElement = false;
 
 			// ***TAGS FOR ELEMENTS DATA INPUT***
 			// Read "<ElementList ...>"
@@ -2726,6 +2844,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 				Iterator elementListIter = elementListElement.getChildElements();
 				while (elementListIter.hasNext()) {
 					OMElement elementNode = (OMElement) elementListIter.next();
+					
+					// Read "<ShiftStandardIncidence ...>"
+					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("ShiftStandardIncidence"))){
+						shiftStdIncidElement = Boolean.parseBoolean(elementNode.getText());
+					} // end of Read "<ShiftStandardIncidence ...>"
+					
 					// read each Element
 					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
 						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
@@ -3167,6 +3291,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new FrameElement();
 							elm.setShape(model.getShape("LinearCubic1DCart"));
 							elm.setMyProblemDriver(new Frame());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMElementT6")) {
+							if (model.getShape("T6") == null) {
+								shp = new T6();
+								model.add(shp);
+							}
+							elm = new XFEMElementT6();
+							elm.setShape(model.getShape("T6"));
+							elm.setMyProblemDriver(model.getProblemDriver());
 						} else {
 							throw new Exception("Invalid Element Class");
 						}
@@ -3175,9 +3307,30 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							StringTokenizer stk = new StringTokenizer(text, " ");
-							while (stk.hasMoreTokens()) {
-								elm.addNode(model.getNode(stk.nextToken()));
+							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");	
+							if(shiftStdIncidElement == true){
+								List<String> tempIncidenceList = new ArrayList<String>();
+								tempIncidenceList.clear();
+								while (stk.hasMoreTokens()) {
+									tempIncidenceList.add(stk.nextToken());
+								}
+								List<String> incidenceList = new ArrayList<String>();
+								incidenceList.clear();
+								incidenceList.add(0, tempIncidenceList.get(0));
+								incidenceList.add(1, tempIncidenceList.get(3));
+								incidenceList.add(2, tempIncidenceList.get(1));
+								incidenceList.add(3, tempIncidenceList.get(4));
+								incidenceList.add(4, tempIncidenceList.get(2));
+								incidenceList.add(5, tempIncidenceList.get(5));
+								ListIterator<String> incidenceListIterator = incidenceList.listIterator();
+								while (incidenceListIterator.hasNext()) {
+									elm.addNode(model.getNode(incidenceListIterator.next()));
+								}
+							}
+							else{
+								while (stk.hasMoreTokens()) {
+									elm.addNode(model.getNode(stk.nextToken()));
+								}
 							}
 						} // end of Read "<Incidence ...>"
 						// Read "<IntegrationOrder>"
@@ -3880,6 +4033,550 @@ public class PersistenceAsXML implements Persistence, Observer {
 			System.out.println("Error fill loadings.");
 		}
 	}
+	
+	/**
+	 * This method fill the Geometry Description to XFEM Model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillGeometryDescriptionFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		GeometryDescription geoDescription;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<GeometryDescription ...>"
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GeometryDescription"));
+			if (!(xmlElement == null)) {
+				geoDescription = null;
+				text = xmlElement.getText().trim();
+				if (text.equals("StandardDescription")) {
+					geoDescription = new StandardDescription();;
+				} else if (text.equals("LevelSetDescription")) {
+					geoDescription = new LevelSetDescription();
+				} else {
+					throw new Exception("Invalid GeometryDescription");
+				}
+				((XFemModel)model).setGeoDescription(geoDescription);
+			} // end of if (!(xmlElement==null))
+
+		} catch (Exception e) {
+			System.out.println("Error fill GeometryDescription!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * This method fill the Geometry Entity List to XFEM Model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillGeometryEntityListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		PiecewiseLinear geoEntityLinear;
+		Vertex geoEntityVertex;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+
+			// Read "<GeometryEntityList ...>"
+			OMElement geoEntityList = modelElement.getFirstChildWithName(new QName(ns, "GeometryEntityList"));
+			if (!(geoEntityList == null)) {
+				Iterator geoEntityListIter = geoEntityList.getChildElements();
+				while(geoEntityListIter.hasNext()){
+					OMElement geoEntity = (OMElement) geoEntityListIter.next();
+					if (!(geoEntity == null) && (geoEntity.getLocalName().trim().equals("GeometryEntity"))){
+						Iterator geometryEntityListIter = geoEntity.getChildElements();
+						while(geometryEntityListIter.hasNext()){
+							OMElement geometryEntity = (OMElement) geometryEntityListIter.next();
+							if (!(geometryEntity == null) && (geometryEntity.getLocalName().trim().equals("Vertex"))){
+								if (geometryEntity.getAttributeValue(new QName(null, "class")).trim().equals("GeometryEntity.Vertex") || geometryEntity.getAttributeValue(new QName(null, "class")).trim().equals("Vertex")){
+									geoEntityVertex = new Vertex();
+									geoEntityVertex.setLabel(geometryEntity.getAttributeValue(new QName(null, "label")).trim());
+									xmlElement = geometryEntity.getFirstChildWithName(new QName(ns, "Coords"));
+									if (!(xmlElement == null)){
+										text = xmlElement.getText().trim();
+										StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+										double x = Double.parseDouble(stk.nextToken());
+										double y = Double.parseDouble(stk.nextToken());
+										geoEntityVertex.setCoordinates(x,y);
+									}
+									((XFemModel)model).setGeoEntity(geoEntityVertex);
+								}
+							}
+						}
+
+						geometryEntityListIter = geoEntity.getChildElements();
+						while(geometryEntityListIter.hasNext()){
+							OMElement geometryEntity = (OMElement) geometryEntityListIter.next();
+							if (!(geometryEntity == null) && (geometryEntity.getLocalName().trim().equals("PiecewiseLinear"))){
+								if (geometryEntity.getAttributeValue(new QName(null, "class")).trim().equals("GeometryEntity.PiecewiseLinear") || geometryEntity.getAttributeValue(new QName(null, "class")).trim().equals("PiecewiseLinear")){
+									geoEntityLinear = new PiecewiseLinear();
+									geoEntityLinear.setLabel(geometryEntity.getAttributeValue(new QName(null, "label")).trim());
+									xmlElement = geometryEntity.getFirstChildWithName(new QName(ns, "Vertices"));
+									if (!(xmlElement == null)){
+										text = xmlElement.getText().trim();
+										StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+										while (stk.hasMoreTokens()){
+											geoEntityLinear.setVertex((Vertex)((XFemModel)model).getGeoEntity(stk.nextToken()));
+										}
+									}
+									xmlElement = geometryEntity.getFirstChildWithName(new QName(ns, "GeoDescription"));
+									if (!(xmlElement == null)){
+										text = xmlElement.getText().trim();
+										if(text.equals(((XFemModel)model).getGeoDescriptionName())){
+											geoEntityLinear.setMyGeoDescription(((XFemModel)model).getGeoDescription());
+										}
+									}
+									((XFemModel)model).setGeoEntity(geoEntityLinear);
+								}
+							}
+						}
+					}
+				}
+			} // end of if (!(geoEntityList == null))
+
+		} catch (Exception e) {
+			System.out.println("Error fill GeometryEntityList!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * This method fill the Enrichment Function List to XFEM Model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillEnrichmentFunctionListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		EnrichmentFunction enrFunction;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+
+			// Read "<EnrichmentFunction ...>"
+			OMElement enrichFunctionList = modelElement.getFirstChildWithName(new QName(ns, "EnrichmentFunctionList"));
+			if (!(enrichFunctionList == null)) {
+				Iterator enrichFunctionListIter = enrichFunctionList.getChildElements();
+				while(enrichFunctionListIter.hasNext()){
+					OMElement enrichFunction = (OMElement) enrichFunctionListIter.next();
+					if (!(enrichFunction == null) && (enrichFunction.getLocalName().trim().equals("EnrichmentFunction"))){
+						enrFunction = null;
+						if (enrichFunction.getAttributeValue(new QName(null, "class")).trim().equals("EnrichmentFunction.DiscontinuousFunction") || enrichFunction.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuousFunction")){
+							enrFunction = new DiscontinuousFunction();
+							((EnrichmentFunction)enrFunction).setLabel(enrichFunction.getAttributeValue(new QName(null, "label")).trim());
+							xmlElement = enrichFunction.getFirstChildWithName(new QName(ns, "EnrichedDofLabels"));
+							if (!(xmlElement == null)){
+								PointValues spv = new StringPointValues();
+								text = xmlElement.getText().trim();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								while (stk.hasMoreTokens()){
+									String s = stk.nextToken();
+									spv.addPointValue(s);
+								}
+								enrFunction.setEnrichedDofLabels(spv);
+							}
+						}	
+						((XFemModel)model).setEnrichmentFunction(enrFunction);
+					}
+				}
+			} // end of if (!(enrichFunctionList == null))
+
+		} catch (Exception e) {
+			System.out.println("Error fill EnrichmentFunctionList!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * This method fill the Enrichment Item List to XFEM Model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillEnrichmentItemListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		EnrichmentItem enrItem;
+		ConstitutiveModel nonLinearConstModel;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+
+			// Read "<EnrichmentFunction ...>"
+			OMElement enrichItemList = modelElement.getFirstChildWithName(new QName(ns, "EnrichmentItemList"));
+			if (!(enrichItemList == null)) {
+				Iterator enrichItemListIter = enrichItemList.getChildElements();
+				while(enrichItemListIter.hasNext()){
+					OMElement enrichItem = (OMElement) enrichItemListIter.next();
+					if (!(enrichItem == null) && (enrichItem.getLocalName().trim().equals("EnrichmentItem"))){
+						enrItem = null;
+						Iterator enrichmentItemIter = enrichItem.getChildElements();
+						while(enrichmentItemIter.hasNext()){
+							OMElement enrichmentItem = (OMElement) enrichmentItemIter.next();
+							if (enrichmentItem.getAttributeValue(new QName(null, "class")).trim().equals("EnrichmentItem.CrackTip") || enrichmentItem.getAttributeValue(new QName(null, "class")).trim().equals("CrackTip")){
+								enrItem = new CrackTip();
+								((EnrichmentItem)enrItem).setLabel(enrichmentItem.getAttributeValue(new QName(null, "label")).trim());
+								xmlElement = enrichmentItem.getFirstChildWithName(new QName(ns, "GEVertex"));
+								if (!(xmlElement == null)){
+									text = xmlElement.getText().trim();
+									((EnrichmentItem)enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(text));
+								}
+								xmlElement = enrichmentItem.getFirstChildWithName(new QName(ns, "CTEnrichFns"));
+								if (!(xmlElement == null)){
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+									while (stk.hasMoreTokens()){
+										((EnrichmentItem)enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
+									}
+								}
+							}
+							else if (enrichmentItem.getAttributeValue(new QName(null, "class")).trim().equals("EnrichmentItem.CrackInterior") || enrichmentItem.getAttributeValue(new QName(null, "class")).trim().equals("CrackInterior")){
+								enrItem = new CrackInterior();
+								((EnrichmentItem)enrItem).setLabel(enrichmentItem.getAttributeValue(new QName(null, "label")).trim());
+								xmlElement = enrichmentItem.getFirstChildWithName(new QName(ns, "GELinear"));
+								if (!(xmlElement == null)){
+									text = xmlElement.getText().trim();
+									((EnrichmentItem)enrItem).setMyGeometry(((XFemModel)model).getGeoEntity(text));
+								}
+								xmlElement = enrichmentItem.getFirstChildWithName(new QName(ns, "Tips"));
+								if (!(xmlElement == null)){
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+									while (stk.hasMoreTokens()){
+										((CrackInterior)enrItem).setMyTips((CrackTip)((XFemModel)model).getEnrichmentItem(stk.nextToken()));
+									}
+								}
+								xmlElement = enrichmentItem.getFirstChildWithName(new QName(ns, "InteractedElm"));
+								if (!(xmlElement == null)){
+									text = xmlElement.getText().trim();
+									((CrackInterior)enrItem).setInteractedElements((XFEMElement)((XFemModel)model).getElement(text));
+								}
+								xmlElement = enrichmentItem.getFirstChildWithName(new QName(ns, "CIEnrichFns"));
+								if (!(xmlElement == null)){
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+									while (stk.hasMoreTokens()){
+										((EnrichmentItem)enrItem).setMyEnrichFn(((XFemModel)model).getEnrichmentFunctionLabel(stk.nextToken()));
+									}
+								}
+								xmlElement = enrichmentItem.getFirstChildWithName(new QName(ns, "ConstModel"));
+								if (!(xmlElement == null)){
+									if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CrackingConstModel.CohesiveCrackConstModel") || xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveCrackConstModel")){
+										nonLinearConstModel = new CohesiveCrackConstModel();
+										((CrackInterior)enrItem).setMyConstitutiveModel(nonLinearConstModel);
+									}
+								}
+							}
+							((XFemModel)model).setEnrichmentItem(enrItem);
+						}	
+					}
+				}
+			} // end of if (!(enrichItemList == null))
+
+		} catch (Exception e) {
+			System.out.println("Error fill EnrichmentItemList!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * This method fill the Crack Growth Direction Law to XFEM Model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillCrackGrowthDirectionLawFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		CrackGrowthDirectionLaw dirLaw;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<CrackGrowthDirectionLaw ...>"
+			OMElement crackGrowthDirLaw = modelElement.getFirstChildWithName(new QName(ns, "CrackGrowthDirectionLaw"));
+			if (!(crackGrowthDirLaw == null)) {
+				dirLaw = null;
+				if (crackGrowthDirLaw.getAttributeValue(new QName(null, "class")).trim().equals("CrackGrowthDirectionLaw.NonLocalPrincipalStressDirection.GaussFunctionDirection") || crackGrowthDirLaw.getAttributeValue(new QName(null, "class")).trim().equals("GaussFunctionDirection")){
+					dirLaw = new GaussFunctionDirection();
+				}
+				else if (crackGrowthDirLaw.getAttributeValue(new QName(null, "class")).trim().equals("CrackGrowthDirectionLaw.NonLocalPrincipalStressDirection.BellShapedFunctionDirection") || crackGrowthDirLaw.getAttributeValue(new QName(null, "class")).trim().equals("BellShapedFunctionDirection")){
+					dirLaw = new BellShapedFunctionDirection();
+				}
+				else {
+					throw new Exception("Invalid CrackGrowthDirectionLaw");
+				}
+				OMElement xmlElement = crackGrowthDirLaw.getFirstChildWithName(new QName(ns, "DeclineWeightedFunc"));
+				if (!(xmlElement == null)){
+					text = xmlElement.getText().trim();
+					if((dirLaw instanceof GaussFunctionDirection) || (dirLaw instanceof BellShapedFunctionDirection)){
+						((NonLocalPrincipalStressDirection)dirLaw).setDeclineL(Double.parseDouble(text));
+					}
+				}
+				((XFemModel)model).setDirectionLaw(dirLaw);
+			} // end of if (!(crackGrowthDirLaw == null))
+
+		} catch (Exception e) {
+			System.out.println("Error fill CrackGrowthDirectionLaw!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * This method fill the Crack Growth Increment Law to XFEM Model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillCrackGrowthIncrementLawFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		CrackGrowthIncrementLaw incLaw;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<CrackGrowthIncrementLaw ...>"
+			OMElement crackGrowthIncLaw = modelElement.getFirstChildWithName(new QName(ns, "CrackGrowthIncrementLaw"));
+			if (!(crackGrowthIncLaw == null)) {
+				incLaw = null;
+				if (crackGrowthIncLaw.getAttributeValue(new QName(null, "class")).trim().equals("CrackGrowthIncrementLaw.BoundaryElementIncrement") || crackGrowthIncLaw.getAttributeValue(new QName(null, "class")).trim().equals("BoundaryElementIncrement")){
+					incLaw = new BoundaryElementIncrement();
+				}
+				else if (crackGrowthIncLaw.getAttributeValue(new QName(null, "class")).trim().equals("CrackGrowthIncrementLaw.FixedIncrement") || crackGrowthIncLaw.getAttributeValue(new QName(null, "class")).trim().equals("FixedIncrement")){
+					incLaw = new FixedIncrement();
+				}
+				else {
+					throw new Exception("Invalid CrackGrowthIncrementLaw");
+				}
+				OMElement xmlElement = crackGrowthIncLaw.getFirstChildWithName(new QName(ns, "Delta"));
+				if (!(xmlElement == null)){
+					text = xmlElement.getText().trim();
+					if(incLaw instanceof FixedIncrement){
+						((FixedIncrement)incLaw).setDelta(Double.parseDouble(text));
+					}
+				}
+				((XFemModel)model).setIncrementLaw(incLaw);
+			} // end of if (!(crackGrowthIncLaw == null))
+
+		} catch (Exception e) {
+			System.out.println("Error fill CrackGrowthIncrementLaw!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * This method fill the Crack Propagation to XFEM Model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillCrackPropagationFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		PhenomenaDetector crackPropagation;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<CrackPropagation ...>"
+			OMElement crackPropag = modelElement.getFirstChildWithName(new QName(ns, "CrackPropagation"));
+			if (!(crackPropag == null)) {
+				crackPropagation = null;
+				if (crackPropag.getAttributeValue(new QName(null, "class")).trim().equals("PhenomenaDetector.CohesiveCrackPropagation") || crackPropag.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveCrackPropagation")){
+					crackPropagation = new CohesiveCrackPropagation();
+					ListIterator<Material> matListIter = ((XFemModel)model).getMaterialsList().listIterator();
+					while(matListIter.hasNext()){
+						Material mat = matListIter.next();
+						if(mat.getMaterialValues().containsKey("TENSILE_STRENGTH")){
+							((CohesiveCrackPropagation)crackPropagation).setTensileStrength(((ConcreteCohesiveCrack)mat).getMaterialValues("TENSILE_STRENGTH"));
+						}
+					}
+				}
+				else {
+					throw new Exception("Invalid CrackPropagation");
+				}
+				((XFemModel)model).setCrackPropagation(crackPropagation);
+			} // end of if (!(crackPropag == null))
+
+		} catch (Exception e) {
+			System.out.println("Error fill CrackPropagation!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
+	/**
+	 * This method fill the NonLinear Constitutive Model to XFEM Model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillNonLinearConstitutiveModelFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		ConstitutiveModel nonLinearConstModel;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<NonLinearConstitutiveModel ...>"
+			OMElement nonLinearCModel = modelElement.getFirstChildWithName(new QName(ns, "NonLinearConstitutiveModel"));
+			if (!(nonLinearCModel == null)) {
+				nonLinearConstModel = null;
+				if (nonLinearCModel.getAttributeValue(new QName(null, "class")).trim().equals("CrackingConstModel.CohesiveCrackConstModel") || nonLinearCModel.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveCrackConstModel")){
+					nonLinearConstModel = new CohesiveCrackConstModel();
+				}
+				else {
+					throw new Exception("Invalid NonLinearConstitutiveModel");
+				}
+				((XFemModel)model).setNonLinearConstitutiveModel(nonLinearConstModel);
+			} // end of if (!(nonLinearCModel == null))
+
+		} catch (Exception e) {
+			System.out.println("Error fill NonLinearConstitutiveModel!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
 
 	// ***********************************************************************************************************
 
@@ -3916,7 +4613,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
 		fillFileFromNodesOutputData();
-		// fillFileFromElementsOutputData();
+//		fillFileFromElementsOutputData();
 		fillFileFromLoadings();
 	}
 
@@ -5215,7 +5912,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			docOutput = root;
 
 		} catch (Exception e) {
-			System.out.println("Error fill file from nodes output data!");
+			System.out.println("Error fill file from nodes input data!");
 		}
 	}
 
@@ -5704,7 +6401,23 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmElement.addChild(elmElmDegenerationList);
 
 						// Creating DOM elements "ElmDegeneration"
-						ListIterator<Degeneration> elemDgns2 = elm.getDegenerations().listIterator();
+						ListIterator<Degeneration> elemDgns2;
+						if(elm instanceof XFEMElement){
+							List<Degeneration> dgns2D;
+							if(((XFEMElement)elm).wasUpdated()){
+								dgns2D = new ArrayList<Degeneration>();
+								List<Degeneration> dgs = ((XFEMElement)elm).getDegenerations();
+								int lastPosition = ((XFEMElement)elm).getDegenerations().size() - 1;
+								for(int i=0; i<lastPosition-1; i++)
+									dgns2D.add(dgs.get(i));
+							}
+							else
+								dgns2D = ((XFEMElement)elm).getDegenerations();
+							elemDgns2 = dgns2D.listIterator();
+						}
+						else
+							elemDgns2 = elm.getDegenerations().listIterator();
+						
 						while (elemDgns2.hasNext()) {
 
 							dg = elemDgns2.next();

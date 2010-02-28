@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.parser;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
 
@@ -54,6 +55,11 @@ import br.ufmg.dees.insane.model.postp.Boundary;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PointModel;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
+import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
+import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
+import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementLineValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementPontualValue;
@@ -64,10 +70,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.IValue;
 import br.ufmg.dees.insane.util.scalarFunction.Increment;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * This class fill a PostpModel from a FemModel.
@@ -300,7 +308,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					}
 				}
 			}
-
+			
 			if (element instanceof FrameElement) {
 				
 				
@@ -382,6 +390,50 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				// the rotation matrix in this case is the identity matrix.
 				patch.setValue("RotationMatrix", new IMatrix(3, 3));
 				patch.setValue("Angles", element.getAnalysisModel().getSpaceAngles(null, null));
+			}
+			
+			if(element instanceof XFEMElement){
+				List<EnrichmentItem> listOfEnrItems = ((XFEMElement)element).getEnrichmentItemList();
+				CrackTip cTip = null;
+				if(listOfEnrItems != null && !listOfEnrItems.isEmpty()){
+					ListIterator<EnrichmentItem> listOfEnrItemsIterator = listOfEnrItems.listIterator();
+					while(listOfEnrItemsIterator.hasNext()){
+						EnrichmentItem enrItem = listOfEnrItemsIterator.next();
+						if(enrItem instanceof CrackTip)
+							cTip = (CrackTip) enrItem;
+					}
+				}
+				
+				IPoint3d crackFirstPoint = ((XFEMElement)element).getMyCrackFirstPoint();
+				IPoint3d crackSecondPoint = ((XFEMElement)element).getMyCrackSecondPoint();
+				if(crackFirstPoint != null && cTip != null){
+					if(crackSecondPoint == null){
+						int counter = 0;
+						int index = -1;
+						boolean found = false;
+						ListIterator<XFEMElement> interactedElms = cTip.getInteractedElements().listIterator();
+						while(interactedElms.hasNext() && !found){
+							XFEMElement interactedElm = interactedElms.next();
+							if(element.getLabel().toString().equals(interactedElm.getLabel().toString())){
+								index = counter;
+								found = true;
+							}	
+							counter++;
+						}
+						if(((PiecewiseLinear)cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().size() == 1 && index == 0){
+							Segment seg = ((PiecewiseLinear)cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().get(index);
+							crackSecondPoint = seg.getSecondPoint();
+						}
+						else if(((PiecewiseLinear)cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().size() > 1 && index >= 0){
+							Segment seg = ((PiecewiseLinear)cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().get(index + 1);
+							crackSecondPoint = seg.getSecondPoint();
+						}
+					}
+					IPoint3d[] globalCrackPoints = new IPoint3d[2];
+					globalCrackPoints[0] = crackFirstPoint;
+					globalCrackPoints[1] = crackSecondPoint;
+					patch.setValue("GlobalCrackPoints", globalCrackPoints);
+				}
 			}
 
 			ArrayList<String> incidence = new ArrayList<String>();
@@ -609,6 +661,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * The method creates all point models of a post processor geometric model from a list of nodes obtained from the fem model.
 	 * @return The point model List
 	 */
+	@SuppressWarnings("unchecked")
 	private ArrayList<PointModel> fillPointsModel() {
 		ArrayList<PointModel> points = new ArrayList<PointModel>();
 		ArrayList<Node> nodesList = this.fem.getNodesList();
@@ -623,16 +676,43 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			if (doflabels != null) {
 				while (kItr.hasNext()) {
 					String key = kItr.next();
-					PointValues pv = n.getNodeValues(key);
-					//fill the degrees of freedom of this model
-					for (int k = 0; k < doflabels.getSize(); k++) {
-						if (!key.equals(Node.DOF_LABELS)) {
-							if (Node.getNodeLabels(key) != null) {
-								pointModel.putValue(Node.getNodeLabels(key) + "-" + doflabels.getStringPointValue(k), pv.getPointValue(k));
-							} else {
-								pointModel.putValue(key + "-" + doflabels.getStringPointValue(k), pv.getPointValue(k));
+					if(!key.equals(XFEMElementNode.XFEM_NODE_VALUES)){
+						PointValues pv = n.getNodeValues(key);
+						//fill the degrees of freedom of this model
+						for (int k = 0; k < doflabels.getSize(); k++) {
+							if (!key.equals(Node.DOF_LABELS) && !key.equals(XFEMElementNode.STANDARD_DOF_LABELS) && !key.equals(XFEMElementNode.ENRICHED_DOF_LABELS)) {
+								if (Node.getNodeLabels(key) != null) {
+									pointModel.putValue(Node.getNodeLabels(key) + "-" + doflabels.getStringPointValue(k), pv.getPointValue(k));
+								} else {
+									pointModel.putValue(key + "-" + doflabels.getStringPointValue(k), pv.getPointValue(k));
+								}
 							}
 						}
+					}
+					if(key.equals(XFEMElementNode.XFEM_NODE_VALUES)){
+						HashMap<String,Object> xfemNodeValues = (HashMap<String, Object>) n.getNodeValues().get(XFEMElementNode.XFEM_NODE_VALUES);
+						int position = ((Integer)xfemNodeValues.get(XFEMElementNode.POSITION)).intValue();
+						PointValues pv = n.getNodeValues(Node.STATE_VARIABLE);
+						int numberOfStandardDOFs = this.fem.getGlobalAnalysisModel().getDominion();
+						PointValues dpv = new DoublePointValues();
+						for(int j=0; j<numberOfStandardDOFs; j++)
+							dpv.addPointValue(0.0);
+						if(pv.getSize() == (2 * numberOfStandardDOFs)){
+							double h;
+							if(position == 0 || position == 1)
+								h = 1.0;
+							else
+								h = 0.0;
+							for(int i=0; i<numberOfStandardDOFs; i++)
+								dpv.setPointValueAsDouble(i, pv.getDoublePointValue(i) + (h * pv.getDoublePointValue(i+2)));
+						}
+						else if(pv.getSize() == numberOfStandardDOFs){
+							for(int i=0; i<numberOfStandardDOFs; i++)
+								dpv.setPointValueAsDouble(i, pv.getDoublePointValue(i));
+						}
+						for (int k = 0; k < numberOfStandardDOFs; k++) {
+							pointModel.putValue(Node.getNodeLabels(Node.STATE_VARIABLE) + "-" + doflabels.getStringPointValue(k) + "-" +"XFEM", dpv.getPointValue(k));	
+						} 
 					}
 				}
 			}

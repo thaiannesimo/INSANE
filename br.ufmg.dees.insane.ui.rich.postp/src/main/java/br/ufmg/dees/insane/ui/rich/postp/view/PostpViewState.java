@@ -30,6 +30,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.commons.visualizable.CrackPathVisualizable;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 
@@ -49,6 +50,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
 	private ScaleColorsVisualizable scaleColorsViewState;
 	private MeshVisualizable meshVisualizable;
+	private CrackPathVisualizable crackPathVisualizable;
 	private MeshTriangleVisualizable meshTriangleVisualizable;
 	private boolean isElementsSelected = false;
 	private boolean isNodesSelected = false;
@@ -85,6 +87,7 @@ public class PostpViewState extends ViewState implements Serializable {
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
 		scaleColorsViewState = new ScaleColorsVisualizable();
 		meshVisualizable = new MeshVisualizable();
+		crackPathVisualizable = new CrackPathVisualizable();
 		meshTriangleVisualizable = new MeshTriangleVisualizable();
 	}
 
@@ -432,6 +435,14 @@ public class PostpViewState extends ViewState implements Serializable {
 	 */
 	public void setDiagramViewState(DiagramVisualizable diagramViewState) {
 		this.diagramViewState = diagramViewState;
+	}
+
+	public CrackPathVisualizable getCrackPathVisualizable() {
+		return crackPathVisualizable;
+	}
+
+	public void setCrackPathVisualizable(CrackPathVisualizable crackPathVisualizable) {
+		this.crackPathVisualizable = crackPathVisualizable;
 	}
 
 }

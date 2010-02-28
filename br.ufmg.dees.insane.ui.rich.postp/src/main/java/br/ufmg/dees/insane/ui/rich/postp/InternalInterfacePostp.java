@@ -523,6 +523,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 		((PostpViewState) this.view.getViewState()).getEdgeVisualizable().setIsOn(true);
 		((PostpViewState) this.view.getViewState()).getEdgeStateVisualizable().setIsOn(false);
+		
+		((PostpViewState) this.view.getViewState()).getCrackPathVisualizable().setIsOn(true);
+		((PostpViewState) this.view.getViewState()).getCrackPathVisualizable().setCrackOn(true);
 
 		((PostpViewState) this.view.getViewState()).getVertexVisualizable().setIsOn(true);
 		((PostpViewState) this.view.getViewState()).getVertexStateVisualizable().setIsOn(false);

@@ -144,6 +144,14 @@
                 <xs:element ref="DegenerationList"/>
                 <xs:element ref="NodeList"/>
                 <xs:element ref="ElementList"/>
+                <xs:element minOccurs="0" ref="GeometryDescription"/>
+                <xs:element minOccurs="0" ref="GeometryEntityList"/>
+                <xs:element minOccurs="0" ref="EnrichmentFunctionList"/>
+                <xs:element minOccurs="0" ref="EnrichmentItemList"/>
+                <xs:element minOccurs="0" ref="CrackGrowthDirectionLaw"/>
+                <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw"/>
+                <xs:element minOccurs="0" ref="CrackPropagation"/>
+                <xs:element minOccurs="0" ref="NonLinearConstitutiveModel"/>
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>
@@ -248,6 +256,9 @@
 				<xs:element minOccurs="0" ref="KT"/>
 				<xs:element minOccurs="0" ref="Betha"/>
 				<xs:element minOccurs="0" ref="Aph"/>
+				<xs:element minOccurs="0" ref="FractureEnergy"/>
+				<xs:element minOccurs="0" ref="TensileStrength"/>
+				<xs:element minOccurs="0" ref="InitialCrackShearStiffness"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -332,6 +343,9 @@
 	<xs:element name="KT" type="xs:double"/>
 	<xs:element name="Betha" type="xs:double"/>
 	<xs:element name="Aph" type="xs:double"/>
+	<xs:element name="FractureEnergy" type="xs:double"/>
+	<xs:element name="TensileStrength" type="xs:double"/>
+	<xs:element name="InitialCrackShearStiffness" type="xs:double"/>
 <!-- XML Schema for DEGENERATION_LIST -->
 	
 	<xs:element name="DegenerationList">
@@ -359,6 +373,7 @@
                 <xs:element minOccurs="0" ref="MPmaterial"/>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="DegenerationPoint"/>
                 <xs:element minOccurs="0" ref="GeometricProperties"/>
+                <xs:element minOccurs="0" ref="Position"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
@@ -408,6 +423,7 @@
     <xs:element name="InertiaY" type="xs:double"/>
     <xs:element name="InertiaZ" type="xs:double"/>
     <xs:element name="SectionThickness" type="xs:double"/>
+    <xs:element name="Position" type="xs:integer"/>
     
 <!-- XML Schema for NODE_LIST -->
 	
@@ -464,10 +480,12 @@
 	<xs:element name="ElementList">
         <xs:complexType>
             <xs:sequence>
+            	<xs:element minOccurs="0" ref="ShiftStandardIncidence"/>
                 <xs:element maxOccurs="unbounded" ref="Element"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>
+    <xs:element name="ShiftStandardIncidence" type="xs:string"/>
     <xs:element name="Element">
         <xs:complexType>
             <xs:all>
@@ -547,7 +565,164 @@
             <xs:attribute name="node" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
+
+<!-- XML Schema for GEOMETRY_DESCRIPTION -->
+
+    <xs:element name="GeometryDescription" type="xs:NCName"/>
+
     
+<!-- XML Schema for GEOMETRY_ENTITY_LIST -->
+
+    <xs:element name="GeometryEntityList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="GeometryEntity"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GeometryEntity">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="2" ref="Vertex"/>
+                <xs:element maxOccurs="1" ref="PiecewiseLinear"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Vertex">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="Coords"/>
+            </xs:sequence>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Coords" type="xs:string"/>
+    <xs:element name="PiecewiseLinear">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="Vertices"/>
+                <xs:element ref="GeoDescription"/>
+            </xs:sequence>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Vertices" type="xs:string"/>
+    <xs:element name="GeoDescription" type="xs:NCName"/>
+
+<!-- XML Schema for ENRICHMENT_FUNCTION_LIST -->
+
+	<xs:element name="EnrichmentFunctionList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="EnrichmentFunction"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="EnrichmentFunction">
+        <xs:complexType>
+        	<xs:sequence>
+                <xs:element ref="EnrichedDofLabels"/>
+            </xs:sequence>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="EnrichedDofLabels" type="xs:string"/>
+
+<!-- XML Schema for ENRICHMENT_ITEM_LIST -->
+
+	<xs:element name="EnrichmentItemList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="EnrichmentItem"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="EnrichmentItem">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="2" ref="CrackTip"/>
+                <xs:element maxOccurs="1" ref="CrackInterior"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CrackTip">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="GEVertex"/>
+                <xs:element minOccurs="0" ref="CTEnrichFns"/>
+            </xs:sequence>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GEVertex" type="xs:string"/>
+    <xs:element name="CTEnrichFns" type="xs:string"/>
+    <xs:element name="CrackInterior">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="GELinear"/>
+                <xs:element ref="Tips"/>
+                <xs:element minOccurs="0" ref="InteractedElm"/>
+                <xs:element minOccurs="0" ref="CIEnrichFns"/>
+                <xs:element minOccurs="0" ref="ConstModel"/>
+            </xs:sequence>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GELinear" type="xs:string"/>
+    <xs:element name="Tips" type="xs:string"/>
+    <xs:element name="InteractedElm" type="xs:string"/>
+    <xs:element name="CIEnrichFns" type="xs:string"/>
+    <xs:element name="ConstModel">
+        <xs:complexType>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+<!-- XML Schema for CRACK_GROWTH_DIRECTION_LAW -->
+	
+	<xs:element name="CrackGrowthDirectionLaw">
+        <xs:complexType>
+        	<xs:sequence>
+                <xs:element minOccurs="0" ref="DeclineWeightedFunc"/>
+            </xs:sequence>
+        	<xs:attribute name="class" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DeclineWeightedFunc" type="xs:double"/>
+
+<!-- XML Schema for CRACK_GROWTH_INCREMENT_LAW -->
+	
+	<xs:element name="CrackGrowthIncrementLaw">
+        <xs:complexType>
+        	<xs:sequence>
+                <xs:element minOccurs="0" ref="Delta"/>
+            </xs:sequence>
+        	<xs:attribute name="class" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Delta" type="xs:double"/>
+    
+<!-- XML Schema for CRACK_PROPAGATION -->
+	
+	<xs:element name="CrackPropagation">
+        <xs:complexType>
+        	<xs:attribute name="class" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+<!-- XML Schema for NON_LINEAR_CONSTITUTIVE_MODEL -->
+	
+	<xs:element name="NonLinearConstitutiveModel">
+        <xs:complexType>
+        	<xs:attribute name="class" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
+        
 <!-- XML Schema for LOADING_LIST -->
 	
 	<xs:element name="LoadingList">
