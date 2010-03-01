@@ -55,8 +55,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
@@ -180,7 +178,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 			public void actionPerformed(ActionEvent event) {
 				
-				ArrayList<MaterialPoint> materialPointList = new ArrayList<MaterialPoint>();
+		//		ArrayList<MaterialPoint> materialPointList = new ArrayList<MaterialPoint>();
 				
 				HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
 				
@@ -264,11 +262,11 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				int aux2 = 0;
 				for (int i = 0; i < divX; i++) {
 					for (int j = 0; j < divY; j++) {
-						MaterialPoint matPointP = new MaterialPoint();
+	//					MaterialPoint matPointP = new MaterialPoint();
 						IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, z);
-						matPointP.setPoint(p);
-						matPointP.setVolume(dx, dy, dz);
-						matPointP.setLabel("" + (aux2 + 1));
+	//					matPointP.setPoint(p);
+	//					matPointP.setVolume(dx, dy, dz);
+	//					matPointP.setLabel("" + (aux2 + 1));
 						
 						//if control is false, p is not part of the face;
 						boolean control = false;
@@ -327,8 +325,8 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 						
 						fList.add(face);
 										
-						materialPointList.add(matPointP);
-						matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+					//	materialPointList.add(matPointP);
+					//	matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
 							
 						aux2++;
 						}
@@ -364,8 +362,12 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 										
 				DiscreteCrossSectionModel dCS = new DiscreteCrossSectionModel();
 				//dCS.getDg().setMaterialPoints(materialPointList);
+				
 				dCS.setDiscreteDataStructure(dataStructure);
 				dCS.getMap().put("Points", pointList);
+				
+				
+				
 				//Setting the material list...
 							
 				InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();

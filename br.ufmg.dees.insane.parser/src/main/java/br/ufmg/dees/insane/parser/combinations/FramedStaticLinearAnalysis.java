@@ -63,7 +63,10 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
+import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
+import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IVolume;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LineLoad;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
@@ -217,20 +220,22 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			PrescribedDegeneration deg = new PrescribedDegeneration();
 			deg.setOriginalLabel(label);
 			deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
+									
 			((HashMap<String, Object>) values).remove("MATERIAL");	
+			((HashMap<String, Object>) values).remove("DiscreteDataStructure");	
+			
 			deg.setDegenerationValues2((HashMap<String, Double>) values);
 			this.getDegenerationsMap().put(label, deg);
-		
 		} 
 		
-		if (instance.equals("CrossSection")) {
-			CrossSection css = new CrossSection();
-			css.setOriginalLabel(label);
+		if (instance.equals("PrescribedDegenerationWithEditor")) {
+			PrescribedDegeneration deg = new PrescribedDegeneration();
+			deg.setOriginalLabel(label);
+			deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
 			
 			ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
-			HalfEdgeDataStructure dataStructure = (HalfEdgeDataStructure) values;
-			for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-				Face f = dataStructure.getFacesList().get(i);
+			for (int i = 0; i < ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getFacesList().size(); i++) {
+				Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
 				matPoint.setCm(new OnePointConstModel());
@@ -240,11 +245,98 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				matPoints.add(matPoint);
 				//this.getUsedMaterialsList().add((String) f.getValue("material"));
 			}
+			deg.setMaterialPoints(matPoints);
+			
+			((HashMap<String, Object>) values).remove("MATERIAL");	
+			((HashMap<String, Object>) values).remove("DiscreteDataStructure");	
+			
+			deg.setDegenerationValues2((HashMap<String, Double>) values);
+			this.getDegenerationsMap().put(label, deg);
+		} 
+		
+		if (instance.equals("CrossSection")) {
+			PrescribedDegeneration deg = new PrescribedDegeneration();
+			deg.setOriginalLabel(label);
+					
+			ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
+			HalfEdgeDataStructure dataStructure = (HalfEdgeDataStructure) values;
+			for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+				Face f = dataStructure.getFacesList().get(i);
+				MaterialPoint matPoint = new MaterialPoint();
+				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
+//				matPoint.setCm(new OnePointConstModel());
+//				matPoint.setContinuousPointModel(new TimoPoint());
+				matPoint.setPoint((IPoint3d) f.getValue("point"));
+				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
+				matPoints.add(matPoint);
+			}
 						
-			css.setMaterialPoints(matPoints);
-			this.getDegenerationsMap().put(label, css);
+			deg.setMaterialPoints(matPoints);
+			deg.setDegenerationValues2(this.getCrossSectionProperties((HalfEdgeDataStructure) values));
+			
+			this.getDegenerationsMap().put(label, deg);
 		}
 	
+	}
+	
+	public HashMap<String, Double> getCrossSectionProperties(HalfEdgeDataStructure data){
+						
+		ArrayList<IGeometricPoint> newGeoPoints = new ArrayList<IGeometricPoint>();
+		
+			for (int i = 0; i < data.getFacesList().size(); i++) {
+				Face face =  data.getFacesList().get(i);
+				IPoint3d p = (IPoint3d) face.getValue("point");
+				double dx = (Double) face.getValue("dx");
+				double dy = (Double) face.getValue("dy");
+				double dz = (Double) face.getValue("dz");
+				
+				IGeometricPoint newGeoP = new IGeometricPoint(new IPoint3d(-p.getZ(), p.getY(), -p.getX()), new IVolume(dz, dy, dx)); 
+				
+				newGeoPoints.add(newGeoP);
+						
+			}
+		
+		DomainDiscretizedGeometricProperties domainDiscretizedGeoProp  = new DomainDiscretizedGeometricProperties(newGeoPoints);
+		
+		double a = domainDiscretizedGeoProp.getArea();
+		double ix = domainDiscretizedGeoProp.getInertiaZ();
+		double iy = domainDiscretizedGeoProp.getInertiaY();
+		double iz = domainDiscretizedGeoProp.getInertiaX();
+		double fy = domainDiscretizedGeoProp.getFormFactorY();
+		double fx = domainDiscretizedGeoProp.getFormFactorZ();
+		
+		double dA = (Double) data.getFacesList().get(0).getValue("dx") * (Double) data.getFacesList().get(0).getValue("dy");
+		double auxQy = 0.0;
+		double auxQx = 0.0;
+		
+		for (int i = 0; i < data.getFacesList().size(); i++) {
+			double x = ((IPoint3d) data.getFacesList().get(i).getValue("point")).getX();
+			double y = ((IPoint3d) data.getFacesList().get(i).getValue("point")).getY();
+			
+			auxQy += dA * x;
+			auxQx += dA * y;	
+			
+		}
+		
+		double xC = auxQy / a;
+		double yC = auxQx / a;
+			
+		//Moment of inertia (xC, yC)
+		//applying Parallel Axis Theorem... (iC = i - area * d * d)
+		double iCX = ix - a * yC * yC;
+		double iCY = iy - a * xC * xC;
+		
+		HashMap<String, Double> map = new HashMap<String, Double>();
+		map.put("AREA", a);
+		map.put("INERTIA_X", iCX + iCY);
+		map.put("INERTIA_y", iCY);
+		map.put("INERTIA_Z", iCX);
+		map.put("HEIGHT", 0.0);
+		map.put("THICKNESS", 0.0);
+		map.put("FORM_FACTOR_Y", fy);
+		map.put("FORM_FACTOR_Z", fx);		
+				
+		return map;
 	}
 	
 	/**

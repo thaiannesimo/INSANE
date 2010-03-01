@@ -30,12 +30,15 @@ import java.awt.geom.GeneralPath;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -45,8 +48,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * This is the CrossSection geometric model. It's composed by a
- * degeneration(only used as a Prescribed Degeneration) and a half edge data
- * structure.
+ * half edge datastructure.
  * @author deboracordeiro
  * @since 2008
  */
@@ -256,6 +258,184 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 		}
 		return gPs;
 	}
+	
+	public HalfEdgeDataStructure discretize(double divX, double divY){
+	
+		HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+		
+		ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+					
+		pointList = this.getPointsList();			
+				
+		double maxX = this.calculeMaxX(pointList);
+		double minX = this.calculeMinX(pointList);
+
+		double deltaX = Math.abs(maxX - minX);
+
+		double dx = deltaX / divX;
+
+		double maxY = this.calculeMaxY(pointList);
+		double minY = this.calculeMinY(pointList);
+
+		double deltaY = Math.abs(maxY - minY);
+
+		double dy = deltaY / divY;
+
+		double dz = 1.0;
+
+		LinkedList<Edge> edgesList = new LinkedList<Edge>();
+		
+		for (int g = 0; g < this.getDataStructure().getFacesList().size(); g++) {
+		Face f = this.getDataStructure().getFacesList().get(g);
+						
+		ArrayList<GeneralPath> gPs = this.getGeneralPathsForFace(f);
+						
+		double z = this.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ();
+		
+		//Vertices
+		LinkedList<Vertex> vList = new LinkedList<Vertex>();
+		int auxIDVertex = 1;
+		for (int i = 0; i <= divX; i++) {
+			for (int j = 0; j <= divY; j++) {
+				vList.add(new Vertex("" + (auxIDVertex), new IPoint3d(minX + dx * i, minY + dy * j, z)));
+				auxIDVertex++;
+			}
+		}
+		
+		LinkedList<Edge> eList = new LinkedList<Edge>();
+		int auxIDEdge = 1;
+		
+		//Vertical Edges
+		for (int i = 0; i <= divX; i++) {
+			for (int j = 0; j < divY; j++) {
+				
+				eList.add(new Edge("" + (auxIDEdge), vList.get((int) (j + (divY + 1) * i)) , vList.get((int) ((j + 1) + (divY + 1) * i))));
+				
+				
+				//System.out.println("Edge: V " + auxIDEdge + " vi: " + vList.get(j + (divY + 1) * i).getId() + " vf: " + vList.get(((j + 1) + (divY + 1) * i)).getId());
+				auxIDEdge++;
+				
+			}
+		}
+		
+		//Horizontal Edges
+		for (int j = 0; j <= divY; j++) {
+			for (int i = 0; i < divX; i++) {
+				eList.add(new Edge("" + (auxIDEdge), vList.get((int) (j + (divY + 1) * i)) , vList.get((int) (j + (divY + 1) * (i + 1)))));
+										
+				//System.out.println("Edge: H " + auxIDEdge + " vi: " + vList.get(j + (divY + 1) * i).getId() + " vf: " + vList.get(j + (divY + 1) * (i + 1)).getId());
+				auxIDEdge++;
+			
+			}
+		}
+		
+		
+		LinkedList<Face> fList = new LinkedList<Face>();
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		
+		int aux = 0;
+		int aux2 = 0;
+		for (int i = 0; i < divX; i++) {
+			for (int j = 0; j < divY; j++) {
+//					MaterialPoint matPointP = new MaterialPoint();
+				IPoint3d p = new IPoint3d(minX + dx / 2 + i * dx, minY + dy / 2 + j * dy, z);
+//					matPointP.setPoint(p);
+//					matPointP.setVolume(dx, dy, dz);
+//					matPointP.setLabel("" + (aux2 + 1));
+				
+				//if control is false, p is not part of the face;
+				boolean control = false;
+				if (gPs.get(0).contains(p.getX(), p.getY())) {
+					control = true;
+					
+					//checks if p is at one of the holes
+					if (gPs.size() > 1) {
+						for (int k = 1; k < gPs.size(); k++) {
+							if (gPs.get(k).contains(p.getX(), p.getY())) {
+								control = false;										
+							}									
+						}	
+					}
+					
+				}
+				
+				if (control) {
+					LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
+					
+					eList.add(new Edge("" + (auxIDEdge), vList.get((int) (j + (divY + 1) * i)) , vList.get((int) ((j + 1) + (divY + 1) * i))));
+					
+						Edge e1 = eList.get((int) ((divX + 1) * divY + i + divX * j));
+						Edge e2 = eList.get((int) (j + divY * (i + 1)));
+						Edge e3 = eList.get((int) (((divX + 1) * divY + i + divX * j) + divX));
+						Edge e4 = eList.get((int) (j + divY * i));
+						
+//						System.out.println("--------------------------------");
+//						System.out.println("Edge:" + " " + e1.getId() + " v: " + e1.getRightHalfEdge().getVertex().getId());
+//						System.out.println("Edge:" + " " + e2.getId() + " v: " + e2.getRightHalfEdge().getVertex().getId());
+//						System.out.println("Edge:" + " " + e3.getId() + " v: " + e3.getLeftHalfEdge().getVertex().getId());
+//						System.out.println("Edge:" + " " + e4.getId() + " v: " + e4.getLeftHalfEdge().getVertex().getId());						
+
+						halfEdgeList.add(e1.getRightHalfEdge());
+						halfEdgeList.add(e2.getRightHalfEdge());
+						halfEdgeList.add(e3.getLeftHalfEdge());
+						halfEdgeList.add(e4.getLeftHalfEdge());
+						
+					e1.getValues().put("isIn", true);
+					e2.getValues().put("isIn", true);
+					e3.getValues().put("isIn", true);
+					e4.getValues().put("isIn", true);
+												
+					e1.getRightHalfEdge().getVertex().getValues().put("isIn", true);
+					e2.getRightHalfEdge().getVertex().getValues().put("isIn", true);
+					e3.getLeftHalfEdge().getVertex().getValues().put("isIn", true);
+					e4.getLeftHalfEdge().getVertex().getValues().put("isIn", true);
+																												
+				Loop loop = new Loop();
+				loop.setHalfEdgeList(halfEdgeList);
+				Face face = new Face("" + (aux2 + 1), loop);
+				face.setValue("point", p);
+				face.setValue("dx", dx);
+				face.setValue("dy", dy);
+				face.setValue("dz", dz);
+				
+				fList.add(face);
+								
+			//	materialPointList.add(matPointP);
+			//	matPointP.setMaterial(((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+					
+				aux2++;
+				}
+				
+				aux++;
+			}
+			
+		for (int h = 0; h < eList.size(); h++) {
+			if (eList.get(h).getValues().get("isIn") != null) {
+				edgesList.add(eList.get(h));
+			}
+		}
+		
+		
+		for (int d = 0; d < vList.size(); d++) {
+			if (vList.get(d).getValues().get("isIn") != null) {
+				verticesList.add(vList.get(d));
+			}
+		}
+		
+		}				
+		
+		for (int i = 0; i < fList.size(); i++) {
+			//fList.get(i).setValue("material", ((Material) crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
+			fList.get(i).setValue("materialLabel", this.getDataStructure().getFacesList().get(g).getValue("materialLabel"));
+		}
+		
+		dataStructure.getFacesList().addAll(fList);
+		dataStructure.setEdgesList(edgesList);
+		dataStructure.setVerticesList(verticesList);
+		}				
+		
+		return dataStructure;
+	}
 
 	/**
 	 * This method verifies if the faces composing this model intersects each
@@ -329,7 +509,101 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 			return true;
 		}
 	}
+	
+	/**
+	 * Calculates the maxX. 
+	 * @param pointList the points list.
+	 * @return maxX the maximum x.
+	 */
+	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
+		double maxX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
 
+			if (pointList.get(i).getX() >= maxX) {
+
+				maxX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		return maxX;
+	} // end of cauculeMaxX
+	
+	/**
+	 * Calculates the maxY. 
+	 * @param pointList the points list.
+	 * @return maxY the maximum y.
+	 */
+	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
+		double maxY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() >= maxY) {
+
+				maxY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		return maxY;
+	} // end of cauculeMaxY
+	
+	/**
+	 * Calculates the maxZ. 
+	 * @param pointList the points list.
+	 * @return maxZ the maximum z.
+	 */
+	public double calculeMaxZ(ArrayList<IPoint3d> pointList) {
+		double maxZ = pointList.get(0).getZ();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getZ() >= maxZ) {
+
+				maxZ = pointList.get(i).getZ();
+
+			} //end of if
+		} // end of for
+		return maxZ;
+	} // end of cauculeMaxZ
+	
+	
+	
+	/**
+	 * Calculates the minX. 
+	 * @param pointList the points list.
+	 * @return minX the minimum x.
+	 */
+	public double calculeMinX(ArrayList<IPoint3d> pointList) {
+		double minX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() <= minX) {
+
+				minX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		
+		return minX;
+	} // end of cauculeMinX
+	
+	/**
+	 * Calculates the minY. 
+	 * @param pointList the points list.
+	 * @return minY the minimum y.
+	 */
+	public double calculeMinY(ArrayList<IPoint3d> pointList) {
+		double minY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() <= minY) {
+
+				minY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		
+		return minY;
+	} // end of cauculeMinY
+	
 	/**
 	 * The abstract method that calculates the cross section properties. Each
 	 * geometric model has it's own way of calculating it.
