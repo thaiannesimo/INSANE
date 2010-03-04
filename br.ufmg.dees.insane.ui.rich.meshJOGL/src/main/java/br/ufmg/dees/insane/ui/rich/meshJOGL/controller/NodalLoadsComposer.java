@@ -124,10 +124,11 @@ public class NodalLoadsComposer implements Composable {
 		ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
 		
 		HashMap<String, DoublePointValues> map = loading.getNodalLoads();
-		//view.getControllerJOGL().getDataStructure().getVerticesList();
+		ArrayList<String> list =  new ArrayList<String>();
+		list.addAll(map.keySet());
 		
-		for (int j = 0; j < map.keySet().size(); j++) {
-			vertices.add(view.getControllerJOGL().getDataStructure().getVerticesList().get(j));
+		for (int j = 0; j < list.size(); j++) {
+			vertices.add(view.getControllerJOGL().getDataStructure().getVertex(list.get(j)));
 		}
 	
 		nodalLoadDraw = new ArrayList<NodalLoadDraw>();
@@ -153,7 +154,6 @@ public class NodalLoadsComposer implements Composable {
 				
 				if (vdMap.containsKey("Dx")) {
 					rdx = vdMap.get("Dx");
-					
 				}
 				
 				if (vdMap.containsKey("Dy")) {
@@ -203,8 +203,6 @@ public class NodalLoadsComposer implements Composable {
 						draw.setLabelOn(false);
 						
 					}
-					
-					
 					nodalLoadDraw.add(draw);
 				}
 
@@ -235,7 +233,6 @@ public class NodalLoadsComposer implements Composable {
 						draw.setLabelOn(false);
 						
 					}
-					
 					nodalLoadDraw.add(draw);
 				}
 
