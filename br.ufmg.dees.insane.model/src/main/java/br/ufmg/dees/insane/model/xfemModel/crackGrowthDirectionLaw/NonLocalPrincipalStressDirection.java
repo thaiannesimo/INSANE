@@ -79,31 +79,31 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * @param elements The Neighbors of Element that contains the
 	 * crack tip point.
 	 * @param crackTipPoint The crack tip point.
-	 * @param l The parameter that determines the decline of weighted Function.
 	 * @return The crack surface normal vector.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
      * by web Service - substitution of system.exit)
 	 */
 	public IVector getDirection(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
-		IMatrix stressTensor = this.getWeightedAverageOfStresses(elements,crackTipPoint);
-		IEigenvalueDecomposition direction = new IEigenvalueDecomposition(stressTensor);
-		IMatrix eValues = direction.getD();
-		double majorValue = 0.0;
-		int a = 0;
-		for(int i=0; i<2; i++){
-			for(int j=0; j<2; j++){
-				if(i==j){
-					if(eValues.getElement(i,j) > majorValue){
-						majorValue = eValues.getElement(i,j);
-						a = i;
-					}
-				}
-			}
-		}
-		IMatrix eVectors = direction.getV();
-		IVector normalVector = new IVector(2);
-		eVectors.getColumn(a,normalVector);
-		return normalVector;
+//		IMatrix stressTensor = this.getWeightedAverageOfStresses(elements,crackTipPoint);
+//		IEigenvalueDecomposition direction = new IEigenvalueDecomposition(stressTensor);
+//		IMatrix eValues = direction.getD();
+//		double majorValue = 0.0;
+//		int a = 0;
+//		for(int i=0; i<2; i++){
+//			for(int j=0; j<2; j++){
+//				if(i==j){
+//					if(eValues.getElement(i,j) > majorValue){
+//						majorValue = eValues.getElement(i,j);
+//						a = i;
+//					}
+//				}
+//			}
+//		}
+//		IMatrix eVectors = direction.getV();
+//		IVector normalVector = new IVector(2);
+//		eVectors.getColumn(a,normalVector);
+//		return normalVector;
+		return this.getWeightedAverageOfEigenVectors(elements, crackTipPoint);
 	}
 	
 	/**
@@ -113,7 +113,6 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * parameter elements.
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
-	 * @param l The parameter that determines the decline of weighted Function.
 	 * @return The weighted average stress tensor.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
      * by web Service - substitution of system.exit)
@@ -188,7 +187,6 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * is found then this stress tensor is not included in computation.
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
-	 * @param l The parameter that determines the decline of weighted Function.
 	 * @return The weighted average stress tensor computed only at gauss points that 
 	 * yield traction in principal stress direction.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
@@ -261,7 +259,6 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * in NonLocalPrincipalStressDirection class.
 	 * @param gaussPoint The gauss point.
 	 * @param crackTipPoint The crack tip point.
-	 * @param l The parameter that determines the decline of weighted Function
 	 * with respect to distance between the gauss point and the crack tip point.
 	 * @return The weighted Function for each provided gauss point.
 	 */
@@ -294,6 +291,178 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 			}
 		}
 		return (numberOfPositiveStresses > 0 ? true:false);
+	}
+	
+	/**
+	 * Gets the weighted average eigen-vector obtained 
+	 * from average calculus of all eigen-vector relative
+	 * to each gauss point of each element pertaining to 
+	 * parameter elements. Only traction stresses are computed.
+	 * If negative values of principal stresses at a gauss point
+	 * is found then this stress tensor is not included in computation.
+	 * @param elements The List containing an Element and all his neighbors.
+	 * @param crackTipPoint The crack tip point.
+	 * @return The weighted average eigen-vector computed only at gauss points that 
+	 * yield traction in principal stress direction.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+	 */
+	public IVector getWeightedAverageOfEigenVectors(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
+		IPoint3d cTP = crackTipPoint;
+		double A = (Math.PI * Math.pow(this.getDeclineL(),2))/4.0;
+		double sumW = 0.0;
+		ListIterator<XFEMElement> elms = elements.listIterator();
+		while(elms.hasNext()){
+			XFEMElement el = (XFEMElement) elms.next();
+			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
+			while(dgs.hasNext()){
+				Degeneration dg = (Degeneration) dgs.next();
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
+				double distance = crackTipPoint.distance(gPoint);
+				if(distance <= this.getDeclineL()){
+					ConstitutiveModel cm = dg.getRepresentation().getCm();
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg)){
+						double w = this.getWeightedFunction(p,cTP);
+						sumW = sumW + (w * A);
+					}
+				}
+			}
+		}
+		
+		IVector sumNormalVector = new IVector(2);
+		sumNormalVector.zero();
+		elms = elements.listIterator();
+		while(elms.hasNext()){
+			XFEMElement el = (XFEMElement) elms.next();
+			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
+			while(dgs.hasNext()){
+				Degeneration dg = (Degeneration) dgs.next();
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
+				double distance = crackTipPoint.distance(gPoint);
+				if(distance <= this.getDeclineL()){
+					ConstitutiveModel cm = dg.getRepresentation().getCm();
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg)){
+						double w = this.getWeightedFunction(p,cTP);
+						w = w / sumW;
+						IVector stress = el.getDegenerationDualInternalVariables(dg);
+						IMatrix sigma = new IMatrix(2,2);
+						sigma.setElement(0, 0, stress.getElement(0));
+						sigma.setElement(1, 1, stress.getElement(1));
+						sigma.setElement(0, 1, stress.getElement(2));
+						sigma.setElement(1, 0, stress.getElement(2));
+						IEigenvalueDecomposition direction = new IEigenvalueDecomposition(sigma);
+						IMatrix eValues = direction.getD();
+						double majorValue = 0.0;
+						int a = 0;
+						for(int i=0; i<2; i++){
+							for(int j=0; j<2; j++){
+								if(i==j){
+									if(eValues.getElement(i,j) > majorValue){
+										majorValue = eValues.getElement(i,j);
+										a = i;
+									}
+								}
+							}
+						}
+						IMatrix eVectors = direction.getV();
+						IVector normalVector = new IVector(2);
+						eVectors.getColumn(a,normalVector);
+						normalVector.scale(w * A);
+						sumNormalVector.add(normalVector);
+					}
+				}
+			}
+		}
+		IVector eigenVector = new IVector(2);
+		for(int i=0; i<2; i++)
+			eigenVector.setElement(i, sumNormalVector.getElement(i));
+		
+		return eigenVector;
+	}
+	
+	/**
+	 * Gets the average eigen-vector obtained 
+	 * from calculus of all eigen-vector relative
+	 * to each gauss point of each element pertaining to 
+	 * parameter elements. Only traction stresses are computed.
+	 * If negative values of principal stresses at a gauss point
+	 * is found then this stress tensor is not included in computation.
+	 * @param elements The List containing an Element and all his neighbors.
+	 * @param crackTipPoint The crack tip point.
+	 * @return The average eigen-vector computed only at gauss points that 
+	 * yield traction in principal stress direction.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+     * by web Service - substitution of system.exit)
+	 */
+	public IVector getAverageOfEigenVectors(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
+		double nPoints = 0.0;
+		ListIterator<XFEMElement> elms = elements.listIterator();
+		while(elms.hasNext()){
+			XFEMElement el = (XFEMElement) elms.next();
+			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
+			while(dgs.hasNext()){
+				Degeneration dg = (Degeneration) dgs.next();
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
+				double distance = crackTipPoint.distance(gPoint);
+				if(distance <= this.getDeclineL()){
+					ConstitutiveModel cm = dg.getRepresentation().getCm();
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg))
+						nPoints = nPoints + 1.0;
+				}
+			}
+		}
+		
+		IVector sumNormalVector = new IVector(2);
+		sumNormalVector.zero();
+		elms = elements.listIterator();
+		while(elms.hasNext()){
+			XFEMElement el = (XFEMElement) elms.next();
+			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
+			while(dgs.hasNext()){
+				Degeneration dg = (Degeneration) dgs.next();
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
+				double distance = crackTipPoint.distance(gPoint);
+				if(distance <= this.getDeclineL()){
+					ConstitutiveModel cm = dg.getRepresentation().getCm();
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg)){
+						IVector stress = el.getDegenerationDualInternalVariables(dg);
+						IMatrix sigma = new IMatrix(2,2);
+						sigma.setElement(0, 0, stress.getElement(0));
+						sigma.setElement(1, 1, stress.getElement(1));
+						sigma.setElement(0, 1, stress.getElement(2));
+						sigma.setElement(1, 0, stress.getElement(2));
+						IEigenvalueDecomposition direction = new IEigenvalueDecomposition(sigma);
+						IMatrix eValues = direction.getD();
+						double majorValue = 0.0;
+						int a = 0;
+						for(int i=0; i<2; i++){
+							for(int j=0; j<2; j++){
+								if(i==j){
+									if(eValues.getElement(i,j) > majorValue){
+										majorValue = eValues.getElement(i,j);
+										a = i;
+									}
+								}
+							}
+						}
+						IMatrix eVectors = direction.getV();
+						IVector normalVector = new IVector(2);
+						eVectors.getColumn(a,normalVector);
+						normalVector.scale(1.0/nPoints);
+						sumNormalVector.add(normalVector);
+					}
+				}
+			}
+		}
+		IVector eigenVector = new IVector(2);
+		for(int i=0; i<2; i++)
+			eigenVector.setElement(i, sumNormalVector.getElement(i));
+		
+		return eigenVector;
 	}
 
 }
