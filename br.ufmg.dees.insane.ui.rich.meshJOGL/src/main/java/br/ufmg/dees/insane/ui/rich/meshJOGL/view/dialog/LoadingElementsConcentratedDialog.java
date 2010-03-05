@@ -418,7 +418,7 @@ private static final long		serialVersionUID	= 1L;
 			loadings.setEnabled(false);
 		
 		} else if (e.getSource() == loadings) {
-			
+			updateConcLoadsID();
 			updateConcLoads();
 			
 			
@@ -449,6 +449,7 @@ private static final long		serialVersionUID	= 1L;
 			fieldDistA.setEnabled(false);
 			
 			if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText())) {
+			
 				PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
 				ArrayList<PointLoadUtil> list = new ArrayList<PointLoadUtil>();
 				PointLoadUtil pointLoad = new PointLoadUtil();
@@ -462,15 +463,21 @@ private static final long		serialVersionUID	= 1L;
 				pl.setList(list);			
 			
 				for (int i = 0; i < edgeList.size(); i++) {
-					try {
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(pl);
+					try {						
+						this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) concLoads.getSelectedItem()).setList(list);
 					} catch (NullPointerException n) {
-						ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
-						loads.add(pl);
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
-					}
-				
+						try{
+							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(pl);
+						} catch (Exception f) {
+							ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+							loads.add(pl);
+							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+						}
+						
+						
+					}				
 				}
+				
 		} else {
 			fieldDistA.setText("0.0");
 			JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
@@ -545,7 +552,7 @@ private static final long		serialVersionUID	= 1L;
 	 */
 	public void updateConcLoads() {
 		try {
-
+			concLoadsList = new ArrayList<DomainLoad>();
 			if (loadings.getSelectedItem() != null) {
 				concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
 			}

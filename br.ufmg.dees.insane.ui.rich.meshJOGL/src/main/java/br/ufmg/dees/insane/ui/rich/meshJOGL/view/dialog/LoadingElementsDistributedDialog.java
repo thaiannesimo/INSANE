@@ -565,7 +565,7 @@ private static final long		serialVersionUID	= 1L;
 			fieldDistB.setEnabled(false);
 						
 			try {							
-						if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() > Double.parseDouble(fieldDistB.getText())) {
+						if (edgeList.get(0).getLength() >= Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() >= Double.parseDouble(fieldDistB.getText())) {
 							ArrayList<PointLoadUtil> pl = new ArrayList<PointLoadUtil>();
 							
 							DoublePointValues valuesA = new DoublePointValues();
@@ -592,30 +592,46 @@ private static final long		serialVersionUID	= 1L;
 							load.setList(pl); 
 							load.setId((String) lineLoads.getSelectedItem());
 							
-							try {
-								for (int i = 0; i < edgeList.size(); i++) {
-									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
-								}
-								
-							} catch (NullPointerException n) {
-								ArrayList<DomainLoad> dm = new ArrayList<DomainLoad>();
-								dm.add(load);
-								for (int i = 0; i < edgeList.size(); i++) {
-									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), null);
-								}
-								
-							}
-							
+//							try {
+//								for (int i = 0; i < edgeList.size(); i++) {
+//									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+//								}
+//								
+//							} catch (NullPointerException n) {
+//								ArrayList<DomainLoad> dm = new ArrayList<DomainLoad>();
+//								dm.add(load);
+//								for (int i = 0; i < edgeList.size(); i++) {
+//									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), null);
+//								}
+//								
+//							}
+//							
+//							
+//							for (int i = 0; i < edgeList.size(); i++) {
+//								try {
+//									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+//								} catch (NullPointerException n) {
+//									ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+//									loads.add(load);
+//									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+//								}
+//								
+//							}
 							
 							for (int i = 0; i < edgeList.size(); i++) {
-								try {
-									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+								try {						
+									this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
 								} catch (NullPointerException n) {
-									ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
-									loads.add(load);
-									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
-								}
-								
+									try{
+										this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+									} catch (Exception f) {
+										ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+										loads.add(load);
+										this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+									}
+									
+									
+								}				
 							}
 						
 					

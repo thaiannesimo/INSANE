@@ -86,8 +86,23 @@ public class LoadingUtil implements Serializable {
 		this.nodalLoads = nodalLoads;
 		this.elementLoads = elementLoads;
 	}
+	
 
-
+	public DomainLoad getDomainLoad(String edgeLabel, String loadLabel) {
+				
+		ArrayList<DomainLoad> loads = this.getElementLoads().get(edgeLabel);
+		DomainLoad domainLoad = null;
+		
+		for (int i = 0; i < loads.size(); i++) {
+			if (loads.get(i).getId().equals(loadLabel)) {
+				domainLoad = loads.get(i);
+			}
+		}
+		
+		return domainLoad;
+	}
+	
+	
 	/**
 	 * @return the nodalLoads
 	 */

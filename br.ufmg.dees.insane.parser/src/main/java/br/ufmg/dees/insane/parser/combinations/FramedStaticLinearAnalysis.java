@@ -273,7 +273,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 						
 			deg.setMaterialPoints(matPoints);
 			deg.setDegenerationValues2(this.getCrossSectionProperties((HalfEdgeDataStructure) values));
-			
+			deg.setMaterial(matPoints.get(0).getMaterial());
 			this.getDegenerationsMap().put(label, deg);
 		}
 	
