@@ -448,21 +448,33 @@ private static final long		serialVersionUID	= 1L;
 			btnNewConcLoad.setEnabled(true);
 			fieldDistA.setEnabled(false);
 			
-			if (edgeList.get(0).getLength() > Double.parseDouble(fieldDistA.getText())) {
-			
-				PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
-				ArrayList<PointLoadUtil> list = new ArrayList<PointLoadUtil>();
-				PointLoadUtil pointLoad = new PointLoadUtil();
-				pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
-				DoublePointValues values = new DoublePointValues();
-				for (int i = 0; i < leftList.size(); i++) {
-					values.addPointValue((Double) tableLoads.getComponentValue(i));
+			boolean control = false;
+			for (int i = 0; i < edgeList.size(); i++) {
+				if (edgeList.get(i).getLength() > Double.parseDouble(fieldDistA.getText())) {
+					control = true;
+				} else {
+					control = false;
+					i = edgeList.size();
 				}
-				pointLoad.setLoad(values);
-				list.add(pointLoad);
-				pl.setList(list);			
-			
+			}
+					
+			if (control) {
+						
 				for (int i = 0; i < edgeList.size(); i++) {
+					PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
+					ArrayList<PointLoadUtil> list = new ArrayList<PointLoadUtil>();
+					PointLoadUtil pointLoad = new PointLoadUtil();
+					pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
+					DoublePointValues values = new DoublePointValues();
+				
+					for (int j = 0; j < leftList.size(); j++) {
+						values.addPointValue((Double) tableLoads.getComponentValue(j));
+					}
+					
+					pointLoad.setLoad(values);
+					list.add(pointLoad);
+					pl.setList(list);			
+					
 					try {						
 						this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) concLoads.getSelectedItem()).setList(list);
 					} catch (NullPointerException n) {
@@ -553,10 +565,12 @@ private static final long		serialVersionUID	= 1L;
 	public void updateConcLoads() {
 		try {
 			concLoadsList = new ArrayList<DomainLoad>();
-			if (loadings.getSelectedItem() != null) {
-				concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+				
+			if (loadings.getSelectedItem() != null) {	
+				if (edgeList.size() == 1) {
+					concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+				}
 			}
-			
 			concLoads.removeAllItems();
 			concLoads.repaint();
 			

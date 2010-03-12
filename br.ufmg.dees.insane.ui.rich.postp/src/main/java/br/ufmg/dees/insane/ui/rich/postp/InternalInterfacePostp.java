@@ -97,6 +97,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.AnimationStartStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.AnimationStopStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.DegenerationPostPCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.DiagramSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.DisplayCommand;
@@ -187,6 +188,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
 	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
 	private final Command graphicCmd = new GraphicCommand(this);
+	private final Command degenerationPostPCmd = new DegenerationPostPCommand(this);
 
 	// File commands
 	private final Command openCmd = new OpenCommand(this);
@@ -405,6 +407,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MeshState.gif")));
 	private static CmdButton graphButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/graph.gif")));
 	private static CmdButton infoButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListInformation.gif")));
+	private static CmdButton degenerationPostPButton = new CmdButton("CS");
 
 	private static JToolBar mouseToolBar = new JToolBar();
 	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
@@ -1100,6 +1103,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		graphButton.setCommand(graphicCmd);
 		graphButton.removeListeners();
 		graphButton.addActionListener(this);
+		
+		resultsToolBar.add(degenerationPostPButton);
+		setDimensionButtons(degenerationPostPButton);
+		degenerationPostPButton.setToolTipText("DG PostP");
+		degenerationPostPButton.setCommand(degenerationPostPCmd);
+		degenerationPostPButton.removeListeners();
+		degenerationPostPButton.addActionListener(this);
 
 		resultsToolBar.add(infoButton);
 		setDimensionButtons(infoButton);

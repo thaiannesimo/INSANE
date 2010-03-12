@@ -99,6 +99,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		double totalIy = 0.0;
 		double totalQx = 0.0;
 		double totalQy = 0.0;
+		double totalIxy = 0.0;
 			
 		for (int g = 0; g < this.getDataStructure().getFacesList().size(); g++) {
 			
@@ -113,6 +114,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 				double auxIy = 0.0;
 				double auxQy = 0.0;
 				double auxQx = 0.0;
+				double auxIxy = 0.0;
 			
 						ArrayList<IPoint3d> pointList = map.get(t);
 						double size = pointList.size();
@@ -153,9 +155,14 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 							//iy
 							//applying Green's Theorem... t = [0,1]
 							double y = ((yf - yi) * (xf + xi) * (xf * xf + xi * xi)) / 12.0;
-							auxIy += y;	
-			
-						}
+							auxIy += y;
+
+							// ixy
+							// applying Green's Theorem... t = [0,1]
+							double xy = (yf - yi) * (xf * xf * yf * yf - xi * xi * yi * yi) / 4.0;
+							auxIxy += xy;
+
+				}
 		
 						//area
 						double area = 0.5 * auxArea;
@@ -167,6 +174,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 						//Product of inertia (0.0 ,0.0)
 						totalQy += auxQy;
 						totalQx += auxQx;
+						totalIxy += auxIxy;
 														
 			}
 						
@@ -183,6 +191,11 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		double iCX = totalIx - totalArea * yC * yC;
 		double iCY = totalIy - totalArea * xC * xC;
 		
+		//Product of inertia (xC, yC)
+		//applying Parallel Axis Theorem... (iC = i - area * d * d)
+		double iCXY = totalIxy - totalArea * yC * xC;
+		
+		
 //		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.abs(totalArea));
 //		((PrescribedDegeneration) this.getDegeneration()).setIx(Math.abs(iCX));
 //		((PrescribedDegeneration) this.getDegeneration()).setIy(Math.abs(iCY));
@@ -194,11 +207,13 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		map.put("Icx", Math.abs(iCX));
 		map.put("Icy", Math.abs(iCY));
 		map.put("Icz", Math.abs(iCX + iCY));	
+		map.put("Icxy", iCXY);
 		map.put("FormFactorY", 0.0);
 		
 		map.put("Ix", totalIx);
 		map.put("Iy", totalIy);
 		map.put("Iz", (totalIx + totalIy));
+		map.put("Ixy", totalIxy);
 	
 		return map;
 	}

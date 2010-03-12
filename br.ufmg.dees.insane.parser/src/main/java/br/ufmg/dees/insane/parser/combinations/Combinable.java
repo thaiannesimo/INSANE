@@ -58,11 +58,11 @@ public abstract class Combinable implements Serializable {
 		
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
-	
+		
 	private ArrayList<LoadingUtil> loadings; 
 	private ArrayList<LoadCaseUtil> loadCases;
 	private ArrayList<LoadCombinationUtil> loadCombinations;
-	
+		
 	/**
 	 * @return the analysis type list.
 	 */

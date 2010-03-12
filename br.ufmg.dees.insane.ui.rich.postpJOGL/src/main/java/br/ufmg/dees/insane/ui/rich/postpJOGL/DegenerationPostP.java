@@ -25,11 +25,9 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
-
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * 
@@ -38,54 +36,79 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
  * @since march 2010
  */
 public final class DegenerationPostP {
-
-	private ArrayList<MaterialPoint> materialPoints;
 	
+	private IPoint3d centroid;
+	private HalfEdgeDataStructure dataStructure;
+	
+	private double n;
 	private double vy;
 	private double vz;
 	private double t;
-	private double n;
 	private double my;
 	private double mz;
 	
+	private double a;
+	private double ix;
+	private double iy;
+	private double iz;
+	private double iyz;
+	
 	/**
-	 * @param materialPoints
+	 * @param n
 	 * @param vy
 	 * @param vz
 	 * @param t
-	 * @param n
 	 * @param my
 	 * @param mz
 	 */
-	public DegenerationPostP(ArrayList<MaterialPoint> materialPoints, double vy, double vz, double t, double n, double my, double mz) {
-		this.materialPoints = materialPoints;
+	public DegenerationPostP(double n, double vy, double vz, double t, double my, double mz) {
+		
+		this.n = n;
 		this.vy = vy;
 		this.vz = vz;
 		this.t = t;
-		this.n = n;
 		this.my = my;
 		this.mz = mz;
 	}
 	
-	/**
-	 * 
-	 * @param p the material point
-	 */
-	public void calculeTensions(MaterialPoint p) {
+	public void calculeStress(){
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			this.stressAtPoint(this.getDataStructure().getVerticesList().get(i));
+		}		
+	}
+
+	public void stressAtPoint(Vertex v) {
 		
-		double x = p.getPoint().getX();
-		double y = p.getPoint().getY();
-		double z = p.getPoint().getZ();
-				
+		double x = v.getCoords().getX();
+		double y = v.getCoords().getY();
+		double z = v.getCoords().getZ();
+		
+		double talXY = 0.0;
+		double sigmalX = 0.0;
+		
 		//Shear Tension - Sigma x
 		
 		//Normal Tension - Tal xy
+		//t
+	//	talXY += t / ix * (x - centroid.getX());
 		
+		//vx
+	//	talXY += vz;
 		
+		//vx
+		//talXY += vy;
 		
-	}
-	
+		// n
+		sigmalX += n / a;
 
+		// mz
+		sigmalX += -(mz * iy + mz * iyz) / (iy * iz - iyz * iyz) * (y - centroid.getY());
+
+		// mz
+		sigmalX += (my * iz + mz * iyz) / (iy * iz - iyz * iyz) * (z - centroid.getZ());
+		
+		v.setValue("SIGMAX", sigmalX);
+	}
 
 	/**
 	 * @return the vy
@@ -172,21 +195,32 @@ public final class DegenerationPostP {
 	}
 
 	/**
-	 * @param materialPoints the materialPoints to set
+	 * @return the centroid
 	 */
-	public void setMaterialPoints(ArrayList<MaterialPoint> materialPoints) {
-		this.materialPoints = materialPoints;
+	public IPoint3d getCentroid() {
+		return centroid;
 	}
 
 	/**
-	 * @return the materialPoints
+	 * @param centroid the centroid to set
 	 */
-	public ArrayList<MaterialPoint> getMaterialPoints() {
-		return materialPoints;
+	public void setCentroid(IPoint3d centroid) {
+		this.centroid = centroid;
 	}
-	
-	
-	
+
+	/**
+	 * @return the dataStructure
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return dataStructure;
+	}
+
+	/**
+	 * @param dataStructure the dataStructure to set
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = dataStructure;
+	}
 	
 
 } // end of this class

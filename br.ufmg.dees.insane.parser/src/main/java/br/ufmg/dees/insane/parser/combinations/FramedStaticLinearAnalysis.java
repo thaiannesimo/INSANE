@@ -37,12 +37,10 @@ import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -89,11 +87,14 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-
+	
+	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
+	
 	/**
 	 * Constructor default.
 	 */
 	public FramedStaticLinearAnalysis() {
+		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
 		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
@@ -238,20 +239,26 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
-				matPoint.setCm(new OnePointConstModel());
-				matPoint.setContinuousPointModel(new TimoPoint());
 				matPoint.setPoint((IPoint3d) f.getValue("point"));
 				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
 				matPoints.add(matPoint);
-				//this.getUsedMaterialsList().add((String) f.getValue("material"));
+				
 			}
 			deg.setMaterialPoints(matPoints);
+									
+			((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
+			((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getVerticesList().get(0).setValue("INERTIA_X", ((HashMap<String, Object>) values).get("INERTIA_X"));
+			((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getVerticesList().get(0).setValue("INERTIA_y", ((HashMap<String, Object>) values).get("INERTIA_y"));
+			((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getVerticesList().get(0).setValue("INERTIA_Z", ((HashMap<String, Object>) values).get("INERTIA_Z"));
 			
+			((HashMap<String, Object>) values).remove("PRODUCT_OF_INERTIA_YZ");	
 			((HashMap<String, Object>) values).remove("MATERIAL");	
 			((HashMap<String, Object>) values).remove("DiscreteDataStructure");	
 			
 			deg.setDegenerationValues2((HashMap<String, Double>) values);
 			this.getDegenerationsMap().put(label, deg);
+			this.degenerationsDataStructureMap.put(label, ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")));
+			
 		} 
 		
 		if (instance.equals("CrossSection")) {
@@ -264,17 +271,16 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				Face f = dataStructure.getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
-//				matPoint.setCm(new OnePointConstModel());
-//				matPoint.setContinuousPointModel(new TimoPoint());
 				matPoint.setPoint((IPoint3d) f.getValue("point"));
 				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
 				matPoints.add(matPoint);
 			}
 						
 			deg.setMaterialPoints(matPoints);
-			deg.setDegenerationValues2(this.getCrossSectionProperties((HalfEdgeDataStructure) values));
+			deg.setDegenerationValues2(this.getCrossSectionProperties(dataStructure));
 			deg.setMaterial(matPoints.get(0).getMaterial());
 			this.getDegenerationsMap().put(label, deg);
+			this.degenerationsDataStructureMap.put(label, dataStructure);
 		}
 	
 	}
@@ -325,6 +331,17 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		//applying Parallel Axis Theorem... (iC = i - area * d * d)
 		double iCX = ix - a * yC * yC;
 		double iCY = iy - a * xC * xC;
+		
+		double iCXY = 0.0;
+		
+		for (int i = 0; i < data.getFacesList().size(); i++) {
+			iCXY += dA * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getX() - xC) * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getY() - yC);
+		}
+		
+		data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", iCXY);
+		data.getVerticesList().get(0).setValue("INERTIA_y", iCY);
+		data.getVerticesList().get(0).setValue("INERTIA_X", iCX + iCY);
+		data.getVerticesList().get(0).setValue("INERTIA_Z", iCX);
 		
 		HashMap<String, Double> map = new HashMap<String, Double>();
 		map.put("AREA", a);
@@ -894,6 +911,20 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		}
 		
 		return msg;
+	}
+
+	/**
+	 * @return the degenerationsDataStructureMap
+	 */
+	public HashMap<String, HalfEdgeDataStructure> getDegenerationsDataStructureMap() {
+		return degenerationsDataStructureMap;
+	}
+
+	/**
+	 * @param degenerationsDataStructureMap the degenerationsDataStructureMap to set
+	 */
+	public void setDegenerationsDataStructureMap(HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
+		this.degenerationsDataStructureMap = degenerationsDataStructureMap;
 	}
 
 

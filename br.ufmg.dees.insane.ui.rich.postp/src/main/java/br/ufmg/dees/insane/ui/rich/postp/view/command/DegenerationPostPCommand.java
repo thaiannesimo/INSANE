@@ -1,0 +1,114 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.postp.view.command;
+
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.postp.DegenerationPostP;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
+
+/**
+ * Show the vertices.
+ * @author Samuel Penna, Roque Pitangueira
+ * @see br.ufmg.dees.insane.commons.command.Command
+ * @since December 2006.
+ */
+public class DegenerationPostPCommand implements Command {
+
+	private InternalInterfacePostp intFrame;
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
+	public DegenerationPostPCommand(InternalInterfacePostp parent) {
+		this.intFrame = parent;
+	}
+
+	/** {@inheritDoc} */
+	
+	public void execute() {
+		
+		
+		ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
+		Face selection = new Face();
+		for (int i = 0; i < aux.size(); i++) {
+			if (aux.get(i) instanceof Face) {
+				selection = ((Face) aux.get(i));
+			} else {
+				selection = null;
+			}
+		}
+		
+		HalfEdgeDataStructure model  = ((PostpController)this.intFrame.getView().getController()).getModelFemMesh();
+		Face temp = model.getFace(selection.getId());
+		
+		
+		
+		double n = 0.0;
+		double vy = 0.0;
+		double vz = 0.0;
+		double t = 0.0;
+		double my = 0.0;
+		double mz = 0.0;
+		
+		DegenerationPostP dgPP = new DegenerationPostP(n, vy, vz, t, my, mz);
+		
+	}
+	
+	
+
+	/** {@inheritDoc} */
+	
+	public void undo() {
+	
+	}
+
+	/** {@inheritDoc} */
+	
+	public void redo() {
+	
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return intFrame;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.intFrame = parent;
+	}
+
+}

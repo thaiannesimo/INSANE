@@ -191,8 +191,7 @@ private static final long		serialVersionUID	= 1L;
 		btnNewLoading = new JButton(bundle2.getString("new"));
 		this.setDimensionComponent(btnNewLoading, dimButtons);
 		btnNewLoading.addActionListener(this);
-		
-		
+				
 		loadingPanel.add(loadings);
 		loadingPanel.add(btnNewLoading);
 		
@@ -254,6 +253,7 @@ private static final long		serialVersionUID	= 1L;
 		panelLength.setBorder(BorderFactory.createTitledBorder(bundle2.getString("length")));
 		fieldLenght = new JTextField();
 		fieldLenght.setText("" + length);
+				
 		fieldLenght.setEditable(false);
 		this.setDimensionComponent(fieldLenght, dimButtons);
 		panelLength.add(fieldLenght);
@@ -278,7 +278,7 @@ private static final long		serialVersionUID	= 1L;
 			fieldLenght.setText("");
 			fieldDistA.setText("0.0");
 			fieldDistA.setEditable(true);
-			fieldDistB.setText("0.0");
+			fieldDistB.setText("");
 			fieldDistB.setEditable(true);
 			
 		}
@@ -419,7 +419,10 @@ private static final long		serialVersionUID	= 1L;
 			try {
 
 				if (loadings.getSelectedItem() != null) {
-					lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+					if (edgeList.size() == 1) {
+						lineLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId());
+					}
+					
 				}
 				
 				lineLoads.removeAllItems();
@@ -564,61 +567,46 @@ private static final long		serialVersionUID	= 1L;
 			fieldDistA.setEnabled(false);
 			fieldDistB.setEnabled(false);
 						
-			try {							
-						if (edgeList.get(0).getLength() >= Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() >= Double.parseDouble(fieldDistB.getText())) {
-							ArrayList<PointLoadUtil> pl = new ArrayList<PointLoadUtil>();
-							
-							DoublePointValues valuesA = new DoublePointValues();
-							DoublePointValues valuesB = new DoublePointValues();
-							for (int k = 0; k < leftList.size(); k++) {
-								valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
-								valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
-							}
-							
-							//Point Load A
-							PointLoadUtil plA = new PointLoadUtil();
-							plA.setLoad(valuesA);
-							plA.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
-							pl.add(plA);
-							
-							//Point Load B
-							PointLoadUtil plB = new PointLoadUtil();
-							plB.setLoad(valuesB);
-							plB.setCoord(Double.parseDouble(fieldDistB.getText()), 0.0, 0.0);
-							pl.add(plB);
-							
-							//Creating the line load
-							LineLoad load = new LineLoad((String) lineLoads.getSelectedItem());
-							load.setList(pl); 
-							load.setId((String) lineLoads.getSelectedItem());
-							
-//							try {
-//								for (int i = 0; i < edgeList.size(); i++) {
-//									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
-//								}
-//								
-//							} catch (NullPointerException n) {
-//								ArrayList<DomainLoad> dm = new ArrayList<DomainLoad>();
-//								dm.add(load);
-//								for (int i = 0; i < edgeList.size(); i++) {
-//									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), null);
-//								}
-//								
-//							}
-//							
-//							
-//							for (int i = 0; i < edgeList.size(); i++) {
-//								try {
-//									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
-//								} catch (NullPointerException n) {
-//									ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
-//									loads.add(load);
-//									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
-//								}
-//								
-//							}
-							
+			try {		
+				boolean control = false;
+				for (int i = 0; i < edgeList.size(); i++) {
+					if (edgeList.get(0).getLength() >= Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() >= Double.parseDouble(fieldDistB.getText())) {
+						control = true;
+					} else {
+						control = false;
+						i = edgeList.size();
+					}
+				}
+						
+				if (control) {
+																		
 							for (int i = 0; i < edgeList.size(); i++) {
+								ArrayList<PointLoadUtil> pl = new ArrayList<PointLoadUtil>();
+								
+								DoublePointValues valuesA = new DoublePointValues();
+								DoublePointValues valuesB = new DoublePointValues();
+								for (int k = 0; k < leftList.size(); k++) {
+									valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
+									valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
+								}
+								
+								//Point Load A
+								PointLoadUtil plA = new PointLoadUtil();
+								plA.setLoad(valuesA);
+								plA.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
+								pl.add(plA);
+								
+								//Point Load B
+								PointLoadUtil plB = new PointLoadUtil();
+								plB.setLoad(valuesB);
+								plB.setCoord(Double.parseDouble(fieldDistB.getText()), 0.0, 0.0);
+								pl.add(plB);
+								
+								//Creating the line load
+								LineLoad load = new LineLoad((String) lineLoads.getSelectedItem());
+								load.setList(pl); 
+								load.setId((String) lineLoads.getSelectedItem());
+								
 								try {						
 									this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
 								} catch (NullPointerException n) {
@@ -629,8 +617,7 @@ private static final long		serialVersionUID	= 1L;
 										loads.add(load);
 										this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
 									}
-									
-									
+																		
 								}				
 							}
 						

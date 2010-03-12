@@ -70,12 +70,13 @@ public class ExportPrescribedDegenerationCommand implements Command {
 		map.put("THICKNESS", 0.0);
 		map.put("FORM_FACTOR_Y", degValues.get("FormFactorY"));
 		map.put("FORM_FACTOR_Z", 0.0);		
+		map.put("PRODUCT_OF_INERTIA_YZ", degValues.get("Icxy"));
 		map.put("MATERIAL", ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));		
 		map.put("DiscreteDataStructure", ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().discretize(30, 30));
 		
-		intFrame.getCombinable().addDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "PrescribedDegeneration", map);
+		intFrame.getCombinable().addDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "PrescribedDegenerationWithEditor", map);
 		
-		intFrame.getCombinable().setMaterialAtDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "PrescribedDegenerationWithEditor", (String) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));
+		intFrame.getCombinable().setMaterialAtDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "PrescribedDegeneration", (String) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));
 		
 		try {
 			JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");

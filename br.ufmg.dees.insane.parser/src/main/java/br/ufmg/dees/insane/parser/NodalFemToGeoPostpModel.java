@@ -93,13 +93,14 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	private double loadFactor = 0.0;
 	private ParserState parserState;
 
-	/** The constructor
-	 * Constructs a PostpModel from a FemModel.
+	/**
+	 * The constructor Constructs a PostpModel from a FemModel.
 	 * @param fem The fem model to be passed as parameter
 	 * @param solution solution.
 	 * @param parserState The parser state to be passed as parameter
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public NodalFemToGeoPostpModel(FemModel fem, Solution solution, ParserState parserState) throws Exception {
 		this.fem = fem;
@@ -109,13 +110,13 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		this.fillPostpModel();
 	}
 
-	/** 
-	 * The constructor
-	 * Constructs a PostpModel from a FemModel.
+	/**
+	 * The constructor Constructs a PostpModel from a FemModel.
 	 * @param fem The fem model to be passed as parameter
 	 * @param solution The solution
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public NodalFemToGeoPostpModel(FemModel fem, Solution solution) throws Exception {
 		this.fem = fem;
@@ -125,7 +126,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	@SuppressWarnings("unchecked")
 	public void fillPostpModel() throws Exception {
 		ArrayList<PointModel> points = fillPointsModel();
@@ -135,14 +136,16 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		Patch patch;
 		PointModel pointModel;
 		String[] patchLabels;
-		//Setting the nodal values into a PointModel
-		//covering the element list
+		// Setting the nodal values into a PointModel
+		// covering the element list
 		for (int i = 0; i < elements.size(); i++) {
 			Element element = elements.get(i);
 			Shape shape = this.fem.getElementsList().get(i).getShape();
-			//	HashMap<String, Object> patchValues = new HashMap<String, Object>();
+			// HashMap<String, Object> patchValues = new HashMap<String,
+			// Object>();
 
-			//This if test the shape of element. The shapes Q9, Q9h, T10 has diferent treat
+			// This if test the shape of element. The shapes Q9, Q9h, T10 has
+			// diferent treat
 			if (shape instanceof Q9 || shape instanceof Q9H || shape instanceof RMCIQ9 || shape instanceof T10) {
 				patchLabels = new String[element.getIncidence().size() - 1];
 				for (int m = 0; m < element.getIncidence().size() - 1; m++) {
@@ -180,12 +183,12 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				pointModel = returnPointModel(n.getLabel(), points);
 				StringPointValues doflabels = (StringPointValues) n.getNodeValues(Node.DOF_LABELS);
 				if (doflabels != null) {
-					//values respective to internal variable and dual variable
+					// values respective to internal variable and dual variable
 					IVector intvar = new IVector(0);
 					IVector dualIntvar = new IVector(0);
 					IVector intvarExtra = new IVector(0);
 					IVector dualIntvarExtra = new IVector(0);
-					
+
 					if (parserState.isInternalVariableOn()) {
 						intvar = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
 						element.getNodalPointInternalVariables().getColumn(j, intvar);
@@ -205,8 +208,9 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 					for (int m = 0; m < element.getAnalysisModel().getInternalVariablesLabels().length; m++) {
 
-						//The shapes Q8QP2, Q8QPC e T6QP presents singularity in the internal variable compute method
-						// and must not to be calculated. 
+						// The shapes Q8QP2, Q8QPC e T6QP presents singularity
+						// in the internal variable compute method
+						// and must not to be calculated.
 						if (!(shape instanceof Q8QP1)) {
 							if (!(shape instanceof Q8QP2)) {
 								if (!(shape instanceof Q8QPC)) {
@@ -281,11 +285,12 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 							patch.setValue(keyTE, (element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
 						}
 
-					} //end of internal variables values
+					} // end of internal variables values
 				}
 
-				//Percorre os elementNodes e toma os dados de predisplacements, tempChange, liberations...
-				//e preeche as listas de pointMode e patches
+				// Percorre os elementNodes e toma os dados de predisplacements,
+				// tempChange, liberations...
+				// e preeche as listas de pointMode e patches
 				Set<String> keys = node.getElementNodeValues().keySet();
 				Iterator<String> kItr = keys.iterator();
 				doflabels = (StringPointValues) n.getNodeValues(Node.DOF_LABELS);
@@ -293,7 +298,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					while (kItr.hasNext()) {
 						String key = kItr.next();
 						PointValues pv = node.getElementNodeValues(key);
-						//fill the degrees of freedom of this model
+						// fill the degrees of freedom of this model
 						for (int k = 0; k < doflabels.getSize(); k++) {
 							if (!key.equals(ElementNode.DOF_LABELS)) {
 								if (ElementNode.getNodeLabels(key) != null) {
@@ -308,20 +313,20 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					}
 				}
 			}
-			
+
 			if (element instanceof FrameElement) {
-				
-				
+
 				if (solution instanceof SteadyState) {
-					//Computing the diagrams and deformed shape in local coordinates.
+					// Computing the diagrams and deformed shape in local
+					// coordinates.
 					HashMap<String, ArrayList<IPoint3d>> forceDiagrams = ((FrameElement) element).getForceDiagrams(0.0005);
 					HashMap<String, ArrayList<IPoint3d>> displacementsDiagram = ((FrameElement) element).getDisplacementDiagrams(forceDiagrams);
 					Increment deformed = ((FrameElement) element).getDeformedShape(displacementsDiagram);
 					double max;
 					double min;
-					//Sets the diagrams in the face map.
+					// Sets the diagrams in the face map.
 					for (int l = 0; l < forceDiagrams.size(); l++) {
-						//Transforming the diagram to global coordinates
+						// Transforming the diagram to global coordinates
 						// and finding min and max values
 						// This first is the force diagrams
 						String key = (String) (forceDiagrams.keySet().toArray()[l]);
@@ -366,15 +371,17 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 						diagram.setMax(max);
 						diagram.setMin(min);
 						patch.setValue("DIAGRAM_" + key, diagram);
+						
 					}
-					
-					//Setting deformed shape 
+
+					// Setting deformed shape
 					patch.setValue("DeformedShape", deformed);
+					patch.setValue("LOCAL_INC", 0.0005);
+					patch.setValue("DEGENERATION", element.getDegenerations().get(0).getOriginalLabel());
 				}
-				
-			
-					
-				// the rotation matrix in this case is the rotation matrix of this element.
+
+				// the rotation matrix in this case is the rotation matrix of
+				// this element.
 				IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
 				IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
 				IMatrix cn = new IMatrix(3, 3);
@@ -391,41 +398,41 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch.setValue("RotationMatrix", new IMatrix(3, 3));
 				patch.setValue("Angles", element.getAnalysisModel().getSpaceAngles(null, null));
 			}
-			
-			if(element instanceof XFEMElement){
-				List<EnrichmentItem> listOfEnrItems = ((XFEMElement)element).getEnrichmentItemList();
+
+			if (element instanceof XFEMElement) {
+				List<EnrichmentItem> listOfEnrItems = ((XFEMElement) element).getEnrichmentItemList();
 				CrackTip cTip = null;
-				if(listOfEnrItems != null && !listOfEnrItems.isEmpty()){
+				if (listOfEnrItems != null && !listOfEnrItems.isEmpty()) {
 					ListIterator<EnrichmentItem> listOfEnrItemsIterator = listOfEnrItems.listIterator();
-					while(listOfEnrItemsIterator.hasNext()){
+					while (listOfEnrItemsIterator.hasNext()) {
 						EnrichmentItem enrItem = listOfEnrItemsIterator.next();
-						if(enrItem instanceof CrackTip)
+						if (enrItem instanceof CrackTip) {
 							cTip = (CrackTip) enrItem;
+						}
 					}
 				}
-				
-				IPoint3d crackFirstPoint = ((XFEMElement)element).getMyCrackFirstPoint();
-				IPoint3d crackSecondPoint = ((XFEMElement)element).getMyCrackSecondPoint();
-				if(crackFirstPoint != null && cTip != null){
-					if(crackSecondPoint == null){
+
+				IPoint3d crackFirstPoint = ((XFEMElement) element).getMyCrackFirstPoint();
+				IPoint3d crackSecondPoint = ((XFEMElement) element).getMyCrackSecondPoint();
+				if (crackFirstPoint != null && cTip != null) {
+					if (crackSecondPoint == null) {
 						int counter = 0;
 						int index = -1;
 						boolean found = false;
 						ListIterator<XFEMElement> interactedElms = cTip.getInteractedElements().listIterator();
-						while(interactedElms.hasNext() && !found){
+						while (interactedElms.hasNext() && !found) {
 							XFEMElement interactedElm = interactedElms.next();
-							if(element.getLabel().toString().equals(interactedElm.getLabel().toString())){
+							if (element.getLabel().toString().equals(interactedElm.getLabel().toString())) {
 								index = counter;
 								found = true;
-							}	
+							}
 							counter++;
 						}
-						if(((PiecewiseLinear)cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().size() == 1 && index == 0){
-							Segment seg = ((PiecewiseLinear)cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().get(index);
+						if (((PiecewiseLinear) cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().size() == 1 && index == 0) {
+							Segment seg = ((PiecewiseLinear) cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().get(index);
 							crackSecondPoint = seg.getSecondPoint();
-						}
-						else if(((PiecewiseLinear)cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().size() > 1 && index >= 0){
-							Segment seg = ((PiecewiseLinear)cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().get(index + 1);
+						} else if (((PiecewiseLinear) cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().size() > 1 && index >= 0) {
+							Segment seg = ((PiecewiseLinear) cTip.getMyCrackInterior().getMyGeometry()).getSegmentList().get(index + 1);
 							crackSecondPoint = seg.getSecondPoint();
 						}
 					}
@@ -443,17 +450,18 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			patch.setValue("Incidence", incidence);
 			patch.setValue("Material", element.getDegenerations().get(0).getMaterial().getLabel());
 			patches.add(patch);
-		} //end of filling patches elements
+		} // end of filling patches elements
 
 		fillLoadCases(this.fem, patches);
 
 		ArrayList<PointModel> newPoints = setPointModel(points);
 		this.geoPostpModel = new GeoPostpModel(newPoints, patches, boundaries);
 		this.geoPostpModel.setLabel("NodalGeoPostp");
-	} //end of this method
+	} // end of this method
 
 	/**
-	 * The method checks if an ArrayList of Strings contains a key passed as paramenter.
+	 * The method checks if an ArrayList of Strings contains a key passed as
+	 * paramenter.
 	 * @param key The key.
 	 * @param keysList The ArrayList.
 	 * @return true or false.
@@ -469,7 +477,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method fill patch all loading data from fem model.
-	 * @param fem The fem model used to get loading information. 
+	 * @param fem The fem model used to get loading information.
 	 * @param patches The patch to be set.
 	 * @return The patch model List with loading data.
 	 */
@@ -488,14 +496,15 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			Loading loading = this.getFem().getLoading(loadCaseLabel);
 
 			Patch patch = new Patch();
-			//Fill the elements point dual variable
+			// Fill the elements point dual variable
 			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
 				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
 					ParserElementPontualValue parserElementPontualValue = new ParserElementPontualValue(loading.getElmPointLoad(element));
-					//parserElementPontualValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					// parserElementPontualValue.setDoflabels((StringPointValues)
+					// element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
 					parserElementPontualValue.setDoflabels(element.getIncidence().get(0).getDofLables());
 					parserElementPontualValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementPontualValue.setTranslation(getTranslationMatrix(element));
@@ -507,15 +516,16 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				}
 				patch.setValue((Element.POINT_DUAL_VARIABLE + "-Keys"), elmPointLodasKey);
 			}
-			
-			//Fill the elements line dual variable
+
+			// Fill the elements line dual variable
 			for (int j = 0; j < loading.getElmLineLoads().keySet().size(); j++) {
 				Element element = ((Element) loading.getElmLineLoads().keySet().toArray()[j]);
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
 					ParserElementLineValue parserElementLineValue = new ParserElementLineValue(loading.getElmLineLoad(element));
-					//parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					// parserElementLineValue.setDoflabels((StringPointValues)
+					// element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
 					parserElementLineValue.setDoflabels(element.getIncidence().get(0).getDofLables());
 					parserElementLineValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementLineValue.setTranslation(getTranslationMatrix(element));
@@ -528,14 +538,15 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch.setValue((Element.LINE_DUAL_VARIABLE + "-Keys"), elmLineLodasKey);
 			}
 
-			//Fill the elements area dual variable
+			// Fill the elements area dual variable
 			for (int j = 0; j < loading.getElmAreaLoads().keySet().size(); j++) {
 				Element element = ((Element) loading.getElmAreaLoads().keySet().toArray()[j]);
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
 					ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(loading.getElmAreaLoad(element));
-					//parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					// parserElementAreaValue.setDoflabels((StringPointValues)
+					// element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
 					parserElementAreaValue.setDoflabels(element.getIncidence().get(0).getDofLables());
 					parserElementAreaValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementAreaValue.setTranslation(getTranslationMatrix(element));
@@ -548,14 +559,15 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch.setValue((Element.AREA_DUAL_VARIABLE + "-Keys"), elmAreaLodasKey);
 			}
 
-			//Fill the elements volume dual variable
+			// Fill the elements volume dual variable
 			for (int j = 0; j < loading.getElmVolumeLoads().keySet().size(); j++) {
 				Element element = ((Element) loading.getElmVolumeLoads().keySet().toArray()[j]);
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
 					ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue(loading.getElmVolumeLoad(element));
-					//parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					// parserElementVolumeValue.setDoflabels((StringPointValues)
+					// element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
 					parserElementVolumeValue.setDoflabels(element.getIncidence().get(0).getDofLables());
 					parserElementVolumeValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementVolumeValue.setTranslation(getTranslationMatrix(element));
@@ -578,7 +590,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @return the global rotation matrix.
 	 */
 	public IMatrix getRotationMatrixToGlobal(Element element) {
-		//Cartesian coordinates matrix
+		// Cartesian coordinates matrix
 		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
 		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
 		IMatrix cn = new IMatrix(2, 3);
@@ -601,7 +613,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @return the local rotation matrix.
 	 */
 	public IMatrix getRotationMatrixToLocal(Element element) {
-		//Cartesian coordinates matrix
+		// Cartesian coordinates matrix
 		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
 		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
 		IMatrix cn = new IMatrix(2, 3);
@@ -623,7 +635,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @return the translation matrix.
 	 */
 	public IMatrix getTranslationMatrix(Element element) {
-		//Cartesian coordinates matrix
+		// Cartesian coordinates matrix
 		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
 		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
 		IMatrix cn = new IMatrix(2, 3);
@@ -636,7 +648,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix t = element.getAnalysisModel().getTranslationMatrix(null, cn);
-		
+
 		return t;
 	}
 
@@ -658,7 +670,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	}
 
 	/**
-	 * The method creates all point models of a post processor geometric model from a list of nodes obtained from the fem model.
+	 * The method creates all point models of a post processor geometric model
+	 * from a list of nodes obtained from the fem model.
 	 * @return The point model List
 	 */
 	@SuppressWarnings("unchecked")
@@ -676,9 +689,9 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			if (doflabels != null) {
 				while (kItr.hasNext()) {
 					String key = kItr.next();
-					if(!key.equals(XFEMElementNode.XFEM_NODE_VALUES)){
+					if (!key.equals(XFEMElementNode.XFEM_NODE_VALUES)) {
 						PointValues pv = n.getNodeValues(key);
-						//fill the degrees of freedom of this model
+						// fill the degrees of freedom of this model
 						for (int k = 0; k < doflabels.getSize(); k++) {
 							if (!key.equals(Node.DOF_LABELS) && !key.equals(XFEMElementNode.STANDARD_DOF_LABELS) && !key.equals(XFEMElementNode.ENRICHED_DOF_LABELS)) {
 								if (Node.getNodeLabels(key) != null) {
@@ -689,30 +702,33 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 							}
 						}
 					}
-					if(key.equals(XFEMElementNode.XFEM_NODE_VALUES)){
-						HashMap<String,Object> xfemNodeValues = (HashMap<String, Object>) n.getNodeValues().get(XFEMElementNode.XFEM_NODE_VALUES);
-						int position = ((Integer)xfemNodeValues.get(XFEMElementNode.POSITION)).intValue();
+					if (key.equals(XFEMElementNode.XFEM_NODE_VALUES)) {
+						HashMap<String, Object> xfemNodeValues = (HashMap<String, Object>) n.getNodeValues().get(XFEMElementNode.XFEM_NODE_VALUES);
+						int position = ((Integer) xfemNodeValues.get(XFEMElementNode.POSITION)).intValue();
 						PointValues pv = n.getNodeValues(Node.STATE_VARIABLE);
 						int numberOfStandardDOFs = this.fem.getGlobalAnalysisModel().getDominion();
 						PointValues dpv = new DoublePointValues();
-						for(int j=0; j<numberOfStandardDOFs; j++)
+						for (int j = 0; j < numberOfStandardDOFs; j++) {
 							dpv.addPointValue(0.0);
-						if(pv.getSize() == (2 * numberOfStandardDOFs)){
-							double h;
-							if(position == 0 || position == 1)
-								h = 1.0;
-							else
-								h = 0.0;
-							for(int i=0; i<numberOfStandardDOFs; i++)
-								dpv.setPointValueAsDouble(i, pv.getDoublePointValue(i) + (h * pv.getDoublePointValue(i+2)));
 						}
-						else if(pv.getSize() == numberOfStandardDOFs){
-							for(int i=0; i<numberOfStandardDOFs; i++)
+						if (pv.getSize() == (2 * numberOfStandardDOFs)) {
+							double h;
+							if (position == 0 || position == 1) {
+								h = 1.0;
+							} else {
+								h = 0.0;
+							}
+							for (int i = 0; i < numberOfStandardDOFs; i++) {
+								dpv.setPointValueAsDouble(i, pv.getDoublePointValue(i) + (h * pv.getDoublePointValue(i + 2)));
+							}
+						} else if (pv.getSize() == numberOfStandardDOFs) {
+							for (int i = 0; i < numberOfStandardDOFs; i++) {
 								dpv.setPointValueAsDouble(i, pv.getDoublePointValue(i));
+							}
 						}
 						for (int k = 0; k < numberOfStandardDOFs; k++) {
-							pointModel.putValue(Node.getNodeLabels(Node.STATE_VARIABLE) + "-" + doflabels.getStringPointValue(k) + "-" +"XFEM", dpv.getPointValue(k));	
-						} 
+							pointModel.putValue(Node.getNodeLabels(Node.STATE_VARIABLE) + "-" + doflabels.getStringPointValue(k) + "-" + "XFEM", dpv.getPointValue(k));
+						}
 					}
 				}
 			}
@@ -743,7 +759,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	/**
 	 * The method set points to compute smooth results.
 	 * @param pointsList The point list that will be set.
-	 * @return a point list 
+	 * @return a point list
 	 */
 	private ArrayList<PointModel> setPointModel(ArrayList<PointModel> pointsList) {
 		ArrayList<PointModel> points = new ArrayList<PointModel>();
@@ -762,10 +778,11 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		return points;
 	}
 
-	/** 
-	 * The method searchs in model list a point equals to a given point and return it.
-	 * @param point The point. 
-	 * @param pointList The list of points 
+	/**
+	 * The method searchs in model list a point equals to a given point and
+	 * return it.
+	 * @param point The point.
+	 * @param pointList The list of points
 	 * @return the point
 	 */
 	public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList) {
@@ -782,56 +799,64 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		return null;
 	}
 
-	/**The method return the getFem.
+	/**
+	 * The method return the getFem.
 	 * @return the fem
 	 */
 	public FemModel getFem() {
 		return fem;
 	}
 
-	/**The method sets the FemModel.
+	/**
+	 * The method sets the FemModel.
 	 * @param fem the fem to set
 	 */
 	public void setFem(FemModel fem) {
 		this.fem = fem;
 	}
 
-	/**The method return the getSolution.
+	/**
+	 * The method return the getSolution.
 	 * @return the solution
 	 */
 	public Solution getSolution() {
 		return solution;
 	}
 
-	/**The method sets the Solution.
+	/**
+	 * The method sets the Solution.
 	 * @param solution the solution to set
 	 */
 	public void setSolution(Solution solution) {
 		this.solution = solution;
 	}
 
-	/**The method return the getGeoPostpModel.
+	/**
+	 * The method return the getGeoPostpModel.
 	 * @return the geoPostpModel
 	 */
 	public GeoPostpModel getGeoPostpModel() {
 		return geoPostpModel;
 	}
 
-	/**The method sets the GeoPostpModel.
+	/**
+	 * The method sets the GeoPostpModel.
 	 * @param geoPostpModel the geoPostpModel to set
 	 */
 	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
 	}
 
-	/**The method return the getLoadFactor.
+	/**
+	 * The method return the getLoadFactor.
 	 * @return the loadFactor
 	 */
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
-	/**The method sets the double.
+	/**
+	 * The method sets the double.
 	 * @param loadFactor the loadFactor to set
 	 */
 	public void setLoadFactor(double loadFactor) {
@@ -847,7 +872,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	}
 
 	/**
-	 * Set the parserState to parserState. 
+	 * Set the parserState to parserState.
 	 * @param parserState the parserState to set
 	 */
 	public void setParserState(ParserState parserState) {

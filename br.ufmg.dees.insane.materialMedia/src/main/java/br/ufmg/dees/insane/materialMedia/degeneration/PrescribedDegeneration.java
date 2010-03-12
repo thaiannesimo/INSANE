@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva, Marcos Fonseca
  * @since 20/09/2006, last modified October 2007
  */
-
 public class PrescribedDegeneration extends Degeneration implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
