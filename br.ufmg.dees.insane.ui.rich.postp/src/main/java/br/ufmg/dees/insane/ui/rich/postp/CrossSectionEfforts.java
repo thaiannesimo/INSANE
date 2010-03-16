@@ -25,10 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 
 /**
@@ -50,11 +47,10 @@ public final class CrossSectionEfforts {
 	
 	@SuppressWarnings("unchecked")
 	public double[] getEfforts() {
-		double dx = (Double) face.getValue("LOCAL_INC");
-		// double length =
-		// face.getLoopList().get(0).getHalfEdgeList().get(0).getEdge().getLength();
-	//	int index = (int) Math.rint(localPosition / dx);
-		int index = 1000;
+		double length = face.getLoopList().get(0).getHalfEdgeList().get(0).getEdge().getLength();
+		double dx = (Double) face.getValue("LOCAL_INC")*length;
+		int index = (int) Math.rint(localPosition / dx);
+		
 		double[] efforts = new double[6];
 
 		if (face.getValues().containsKey("DIAGRAM_Nx")) {
