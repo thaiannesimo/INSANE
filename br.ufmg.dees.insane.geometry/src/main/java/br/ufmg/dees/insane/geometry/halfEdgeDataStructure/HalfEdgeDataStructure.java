@@ -366,6 +366,34 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		}
 		return verticesFace;
 	}
+	
+	/**
+	 * Return the vertices of a face.
+	 * @param f the face.
+	 * @return The ID of vertices. 
+	 */
+	public String[] getVerticesFaceID(Face f) {
+		ArrayList<String> verticesFace = new ArrayList<String>();
+		Loop loop = new Loop();
+		Iterator<Loop> it1 = f.getLoopList().iterator();
+		while (it1.hasNext()) {
+			loop = it1.next();
+			Iterator<HalfEdge> it2 = (loop.getHalfEdgeList()).iterator();
+			while (it2.hasNext()) {
+				Vertex v = it2.next().getVertex();
+				if (!verticesFace.contains(v)) {
+					verticesFace.add(v.getId());
+				}
+			}
+		}
+		String[] id = new String[verticesFace.size()];
+		for(int i=0;i<verticesFace.size();i++){
+			id[i] = verticesFace.get(i);
+		}
+		return id;
+	}
+	
+	
 
 	/**
 	 * Returns a linkedList of faces that contains an specified vertex. 

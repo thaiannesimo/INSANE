@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public final class DegenerationPostP {
 	
-	private IPoint3d centroid;
+	private IPoint3d centroid = new IPoint3d(0.0, 0.0, 0.0);
 	private HalfEdgeDataStructure dataStructure;
 	
 	private double n;
@@ -220,6 +220,13 @@ public final class DegenerationPostP {
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
+		this.a = (Double) dataStructure.getVerticesList().get(0).getValue("AREA");
+		this.ix = (Double) dataStructure.getVerticesList().get(0).getValue("INERTIA_X");
+		this.iy = (Double) dataStructure.getVerticesList().get(0).getValue("INERTIA_y");
+		this.iz = (Double) dataStructure.getVerticesList().get(0).getValue("INERTIA_Z");
+		this.iyz = (Double) dataStructure.getVerticesList().get(0).getValue("PRODUCT_OF_INERTIA_YZ");
+		this.centroid = (IPoint3d) dataStructure.getVerticesList().get(0).getValue("Centroid");
+				
 	}
 	
 

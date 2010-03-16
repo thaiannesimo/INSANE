@@ -195,12 +195,6 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		//applying Parallel Axis Theorem... (iC = i - area * d * d)
 		double iCXY = totalIxy - totalArea * yC * xC;
 		
-		
-//		((PrescribedDegeneration) this.getDegeneration()).setArea(Math.abs(totalArea));
-//		((PrescribedDegeneration) this.getDegeneration()).setIx(Math.abs(iCX));
-//		((PrescribedDegeneration) this.getDegeneration()).setIy(Math.abs(iCY));
-//		((PrescribedDegeneration) this.getDegeneration()).setIz(Math.abs(iCX + iCY));
-		
 		HashMap<String, Double> map = new HashMap<String, Double>();
 		
 		map.put("AREA", Math.abs(totalArea));
@@ -209,11 +203,14 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		map.put("Icz", Math.abs(iCX + iCY));	
 		map.put("Icxy", iCXY);
 		map.put("FormFactorY", 0.0);
-		
+				
 		map.put("Ix", totalIx);
 		map.put("Iy", totalIy);
 		map.put("Iz", (totalIx + totalIy));
 		map.put("Ixy", totalIxy);
+		
+		map.put("xc", xC);
+		map.put("yc", yC);
 	
 		return map;
 	}

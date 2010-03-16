@@ -25,7 +25,11 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 
 /**
  * 
@@ -44,16 +48,35 @@ public final class CrossSectionEfforts {
 		this.localPosition = lP;
 	}
 	
-	public void getEfforts(){
-		double dx = (Double)face.getValue("LOCAL_INC");
-//		double length = face.getLoopList().get(0).getHalfEdgeList().get(0).getEdge().getLength();
-		int length = Integer.parseInt(""+localPosition/dx);
-		
-//		double[] efforts = new double[3];
-//		efforts[0] = face.getValue("DIAGRAM_N")
-//		efforts[1] =
-//		efforts[2] =
-	
+	@SuppressWarnings("unchecked")
+	public double[] getEfforts() {
+		double dx = (Double) face.getValue("LOCAL_INC");
+		// double length =
+		// face.getLoopList().get(0).getHalfEdgeList().get(0).getEdge().getLength();
+	//	int index = (int) Math.rint(localPosition / dx);
+		int index = 1000;
+		double[] efforts = new double[6];
+
+		if (face.getValues().containsKey("DIAGRAM_Nx")) {
+			efforts[0] = ((ISequence) face.getValue("DIAGRAM_Nx")).getPoint(index).getY();
+		}
+		if (face.getValues().containsKey("DIAGRAM_Vy")) {
+			efforts[1] = ((ISequence) face.getValue("DIAGRAM_Vy")).getPoint(index).getY();
+		}
+		if (face.getValues().containsKey("DIAGRAM_Vz")) {
+			efforts[2] = ((ISequence) face.getValue("DIAGRAM_Vz")).getPoint(index).getY();
+		}
+		if (face.getValues().containsKey("DIAGRAM_Tx")) {
+			efforts[3] = ((ISequence) face.getValue("DIAGRAM_Tx")).getPoint(index).getY();
+		}
+		if (face.getValues().containsKey("DIAGRAM_My")) {
+			efforts[4] = ((ISequence) face.getValue("DIAGRAM_My")).getPoint(index).getY();
+		}
+		if (face.getValues().containsKey("DIAGRAM_Mz")) {
+			efforts[5] = ((ISequence) face.getValue("DIAGRAM_Mz")).getPoint(index).getY();
+		}
+
+		return efforts;
 	}
 
 } // end of this class

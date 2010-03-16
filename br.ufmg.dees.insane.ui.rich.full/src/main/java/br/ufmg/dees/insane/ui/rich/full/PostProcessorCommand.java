@@ -98,6 +98,7 @@ public class PostProcessorCommand implements Command {
 			intFrame.setPostpModel(postpModelMesh);
 			intFrame.setModel(postpModelMesh.getStepList().get(0));
 			intFrame.setTitle(postpModelMesh.getLabel());
+			intFrame.setCombinable(this.frame.getActiveInternalFrame().getCombinable());
 			this.frame.addInternalFrame(intFrame);
 			intFrame.toFront();
 			((PostpController) intFrame.getView().getController()).fit();

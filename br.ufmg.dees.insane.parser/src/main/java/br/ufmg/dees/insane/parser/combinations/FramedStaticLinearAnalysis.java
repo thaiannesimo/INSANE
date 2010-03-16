@@ -234,8 +234,11 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			deg.setOriginalLabel(label);
 			deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
 			
+			HalfEdgeDataStructure data = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure"));
+			
 			ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
-			for (int i = 0; i < ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getFacesList().size(); i++) {
+			
+			for (int i = 0; i < data.getFacesList().size(); i++) {
 				Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
@@ -245,19 +248,24 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				
 			}
 			deg.setMaterialPoints(matPoints);
-									
-			((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
-			((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getVerticesList().get(0).setValue("INERTIA_X", ((HashMap<String, Object>) values).get("INERTIA_X"));
-			((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getVerticesList().get(0).setValue("INERTIA_y", ((HashMap<String, Object>) values).get("INERTIA_y"));
-			((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getVerticesList().get(0).setValue("INERTIA_Z", ((HashMap<String, Object>) values).get("INERTIA_Z"));
+			
+			data.getVerticesList().get(0).setValue("AREA", ((HashMap<String, Object>) values).get("AREA"));						
+			data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
+			data.getVerticesList().get(0).setValue("INERTIA_X", ((HashMap<String, Object>) values).get("INERTIA_X"));
+			data.getVerticesList().get(0).setValue("INERTIA_y", ((HashMap<String, Object>) values).get("INERTIA_y"));
+			data.getVerticesList().get(0).setValue("INERTIA_Z", ((HashMap<String, Object>) values).get("INERTIA_Z"));
+			data.getVerticesList().get(0).setValue("Centroid", ((HashMap<String, Object>) values).get("Centroid"));
+					
+			this.degenerationsDataStructureMap.put(label, data);
 			
 			((HashMap<String, Object>) values).remove("PRODUCT_OF_INERTIA_YZ");	
 			((HashMap<String, Object>) values).remove("MATERIAL");	
-			((HashMap<String, Object>) values).remove("DiscreteDataStructure");	
+			((HashMap<String, Object>) values).remove("DiscreteDataStructure");
+			((HashMap<String, Object>) values).remove("Centroid");
 			
 			deg.setDegenerationValues2((HashMap<String, Double>) values);
 			this.getDegenerationsMap().put(label, deg);
-			this.degenerationsDataStructureMap.put(label, ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")));
+		
 			
 		} 
 		
@@ -342,6 +350,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		data.getVerticesList().get(0).setValue("INERTIA_y", iCY);
 		data.getVerticesList().get(0).setValue("INERTIA_X", iCX + iCY);
 		data.getVerticesList().get(0).setValue("INERTIA_Z", iCX);
+		data.getVerticesList().get(0).setValue("AREA", iCX);
 		
 		HashMap<String, Double> map = new HashMap<String, Double>();
 		map.put("AREA", a);
