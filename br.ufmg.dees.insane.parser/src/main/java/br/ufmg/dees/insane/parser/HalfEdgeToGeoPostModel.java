@@ -67,7 +67,7 @@ public class HalfEdgeToGeoPostModel {
 		this.fillGeoPostModel();
 	}
 
-	/**
+	/** 
 	 * The call another method to fill the half edge model.
 	 */
 	public void fillGeoPostModel() {

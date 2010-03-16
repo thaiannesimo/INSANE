@@ -29,8 +29,6 @@ import java.util.HashMap;
 
 import javax.swing.JInternalFrame;
 
-import com.sun.org.apache.bcel.internal.generic.NEW;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -76,7 +74,7 @@ public class ExportPrescribedDegenerationCommand implements Command {
 		map.put("PRODUCT_OF_INERTIA_YZ", degValues.get("Icxy"));
 		map.put("MATERIAL", ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));		
 		map.put("DiscreteDataStructure", ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().discretize(30, 30));
-		map.put("Centroid", new IPoint3d(0.0, degValues.get("yc"), - degValues.get("xc")));
+		map.put("Centroid", new IPoint3d(degValues.get("xc"), degValues.get("yc"), 0.0));
 		intFrame.getCombinable().addDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "PrescribedDegenerationWithEditor", map);
 		
 		intFrame.getCombinable().setMaterialAtDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "PrescribedDegeneration", (String) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().getFirst().getValue("materialLabel"));

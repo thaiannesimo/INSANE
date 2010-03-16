@@ -293,7 +293,13 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	
 	}
 	
-	public HashMap<String, Double> getCrossSectionProperties(HalfEdgeDataStructure data){
+	
+	/**
+	 * Allows the degeneration creation. 
+	 * @param data the data structure
+	 * @return the map
+	 */
+	public HashMap<String, Double> getCrossSectionProperties(HalfEdgeDataStructure data) {
 						
 		ArrayList<IGeometricPoint> newGeoPoints = new ArrayList<IGeometricPoint>();
 		
@@ -315,7 +321,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		double a = domainDiscretizedGeoProp.getArea();
 		double ix = domainDiscretizedGeoProp.getInertiaZ();
 		double iy = domainDiscretizedGeoProp.getInertiaY();
-		double iz = domainDiscretizedGeoProp.getInertiaX();
+		//double iz = domainDiscretizedGeoProp.getInertiaX();
 		double fy = domainDiscretizedGeoProp.getFormFactorY();
 		double fx = domainDiscretizedGeoProp.getFormFactorZ();
 		
@@ -351,6 +357,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		data.getVerticesList().get(0).setValue("INERTIA_X", iCX + iCY);
 		data.getVerticesList().get(0).setValue("INERTIA_Z", iCX);
 		data.getVerticesList().get(0).setValue("AREA", iCX);
+		data.getVerticesList().get(0).setValue("Centroid", new IPoint3d(xC, yC, 0.0));
 		
 		HashMap<String, Double> map = new HashMap<String, Double>();
 		map.put("AREA", a);

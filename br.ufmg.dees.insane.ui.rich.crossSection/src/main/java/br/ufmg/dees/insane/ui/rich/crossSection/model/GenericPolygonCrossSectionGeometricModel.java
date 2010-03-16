@@ -27,11 +27,9 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -88,132 +86,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		this.createsFace();
 	}
 	
-	/**
-	 * This method calculates the cross section properties by using green's theorem.
-	 * @return ((PrescribedDegeneration) this.getDegeneration())
-	 */
-	public HashMap<String, Double> calculateProperties() {
-		
-		double totalArea = 0.0;
-		double totalIx = 0.0;
-		double totalIy = 0.0;
-		double totalQx = 0.0;
-		double totalQy = 0.0;
-		double totalIxy = 0.0;
-			
-		for (int g = 0; g < this.getDataStructure().getFacesList().size(); g++) {
-			
-			Face f = this.getDataStructure().getFacesList().get(g);
-			
-			HashMap<Integer, ArrayList<IPoint3d>> map = this.getPointsFromLoop(f);
-						
-			for (int t = 0; t < f.getLoopList().size(); t++) {
-				
-				double auxArea = 0.0;
-				double auxIx = 0.0;
-				double auxIy = 0.0;
-				double auxQy = 0.0;
-				double auxQx = 0.0;
-				double auxIxy = 0.0;
-			
-						ArrayList<IPoint3d> pointList = map.get(t);
-						double size = pointList.size();
-							
-						IPoint3d p = pointList.get(0);
-						pointList.add(p);
-				
-						//only works if the points are given in counter-clock-wise sense.
-						for (int i = 0; i < size; i++) {
-		
-							IPoint3d p1 = pointList.get(i);
-							IPoint3d p2 = pointList.get(i + 1);
-		
-							//straight-line parametric equations
-							//x = xi + t*(xf - xi)
-							//y = yi + t*(yf - yi)
-		
-							double xi = p1.getX();
-							double yi = p1.getY();
-							double xf = p2.getX();
-							double yf = p2.getY();
-			
-							//area
-							//applying Green's Theorem... t = [0,1]
-							double c =  xi * (yf - yi) - yi * (xf - xi);
-							auxArea = auxArea + c;	
-						
-							//geometric center
-							double qy = ((yf - yi) * (xf * xf + xf * xi + xi * xi)) / 6.0; 
-							auxQy += qy;
-							double qx = ((xi - xf) * (yf * yf + yf * yi + yi * yi)) / 6.0; 
-							auxQx += qx;
-					
-							//ix
-							//applying Green's Theorem... t = [0,1]
-							double x = ((xi - xf) * (yf + yi) * (yf * yf + yi * yi)) / 12.0;
-							auxIx += x;								
-							//iy
-							//applying Green's Theorem... t = [0,1]
-							double y = ((yf - yi) * (xf + xi) * (xf * xf + xi * xi)) / 12.0;
-							auxIy += y;
-
-							// ixy
-							// applying Green's Theorem... t = [0,1]
-							double xy = (yf - yi) * (xf * xf * yf * yf - xi * xi * yi * yi) / 4.0;
-							auxIxy += xy;
-
-				}
-		
-						//area
-						double area = 0.5 * auxArea;
-																		
-						totalArea += area;
-						//Moment of inertia (0.0 ,0.0)
-						totalIx += auxIx;
-						totalIy += auxIy;
-						//Product of inertia (0.0 ,0.0)
-						totalQy += auxQy;
-						totalQx += auxQx;
-						totalIxy += auxIxy;
-														
-			}
-						
-		}
-		
-		//geometric center
-		double xC = totalQy / totalArea;
-		double yC = totalQx / totalArea;
-		
-		this.setCentroid(new IPoint3d(xC, yC, 0.0));
-		
-		//Moment of inertia (xC, yC)
-		//applying Parallel Axis Theorem... (iC = i - area * d * d)
-		double iCX = totalIx - totalArea * yC * yC;
-		double iCY = totalIy - totalArea * xC * xC;
-		
-		//Product of inertia (xC, yC)
-		//applying Parallel Axis Theorem... (iC = i - area * d * d)
-		double iCXY = totalIxy - totalArea * yC * xC;
-		
-		HashMap<String, Double> map = new HashMap<String, Double>();
-		
-		map.put("AREA", Math.abs(totalArea));
-		map.put("Icx", Math.abs(iCX));
-		map.put("Icy", Math.abs(iCY));
-		map.put("Icz", Math.abs(iCX + iCY));	
-		map.put("Icxy", iCXY);
-		map.put("FormFactorY", 0.0);
-				
-		map.put("Ix", totalIx);
-		map.put("Iy", totalIy);
-		map.put("Iz", (totalIx + totalIy));
-		map.put("Ixy", totalIxy);
-		
-		map.put("xc", xC);
-		map.put("yc", yC);
 	
-		return map;
-	}
 
 	/**
 	 * @return the pointList

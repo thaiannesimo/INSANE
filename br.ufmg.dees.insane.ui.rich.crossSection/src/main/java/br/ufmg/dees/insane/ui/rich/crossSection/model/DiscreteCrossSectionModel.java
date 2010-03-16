@@ -29,16 +29,9 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
-import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
-import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IVolume;
 
 /**
  * This is the model of a dicretized cross section.

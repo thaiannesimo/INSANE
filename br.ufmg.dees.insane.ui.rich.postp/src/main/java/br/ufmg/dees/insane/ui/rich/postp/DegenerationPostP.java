@@ -104,9 +104,9 @@ public final class DegenerationPostP {
 		// mz
 		sigmalX += -(mz * iy + mz * iyz) / (iy * iz - iyz * iyz) * (y - centroid.getY());
 
-		// mz
-		sigmalX += (my * iz + mz * iyz) / (iy * iz - iyz * iyz) * (z - centroid.getZ());
-		
+		// my
+		sigmalX += (my * iz + mz * iyz) / (iy * iz - iyz * iyz) * (x - centroid.getX());
+				
 		v.setValue("SIGMAX", sigmalX);
 	}
 
