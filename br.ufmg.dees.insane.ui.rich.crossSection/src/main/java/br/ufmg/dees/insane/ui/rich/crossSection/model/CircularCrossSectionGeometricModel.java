@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.io.Serializable;
-import java.util.HashMap;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;

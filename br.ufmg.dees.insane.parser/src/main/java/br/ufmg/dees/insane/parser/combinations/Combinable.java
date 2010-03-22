@@ -357,7 +357,11 @@ public abstract class Combinable implements Serializable {
 		return materialsMap.get(key).getMaterialValues();
 	}
 	
-	
+	/**
+	 * This method returns the material of a degeneration.
+	 * @param deg the degeneration name
+	 * @return the material name
+	 */
 	public abstract String getMaterialOfDegeneration(String deg);
 	
 	/**
@@ -368,22 +372,39 @@ public abstract class Combinable implements Serializable {
 	public abstract HashMap<String, Double> getDegenerationValues(String key);
 	
 	/**
-	 * 
+	 * This method sets a value of a degeneration.
+	 * @param label the degeneration type
+	 * @param key the degeneration name
+	 * @param value the value
 	 */
 	public abstract void setDegenerationValues(String label, String key, double value);
 	
 	/**
-	 * 
+	 * This method sets the material values.
+	 * @param label the degeneration type
+	 * @param key the degeneration name
+	 * @param value the value
 	 */
 	public abstract void setMaterialValues(String label, String key, double value);
 	
-	
-	public void addNodalLoad(String loadingID, String nodeID, DoublePointValues pointValues){
+	/**
+	 * This method adds a nodal load.
+	 * @param loadingID the loading id
+	 * @param nodeID the node name
+	 * @param pointValues the values
+	 */
+	public void addNodalLoad(String loadingID, String nodeID, DoublePointValues pointValues) {
 		LoadingUtil loading = this.getLoading(loadingID);		
 		loading.getNodalLoads().put(nodeID, pointValues);
 	}
 	
-	public void addElementLoad(String loadingID, String elementID, ArrayList<DomainLoad> domainLoads){
+	/**
+	 * This method adds a element load.
+	 * @param loadingID the loading id
+	 * @param elementID the element name
+	 * @param domainLoads the array of loads
+	 */
+	public void addElementLoad(String loadingID, String elementID, ArrayList<DomainLoad> domainLoads) {
 		LoadingUtil loading = this.getLoading(loadingID);		
 		if (loading.getElementLoads().get(elementID) == null) {
 			loading.getElementLoads().put(elementID, domainLoads);
@@ -393,7 +414,12 @@ public abstract class Combinable implements Serializable {
 		
 	}
 	
-	public void addLoadCombination(String combinationID, String[] loadCaseIds){
+	/**
+	 * This method adds a load combination.
+	 * @param combinationID the combination id
+	 * @param loadCaseIds the load cases names
+	 */
+	public void addLoadCombination(String combinationID, String[] loadCaseIds) {
 		
 		LoadCombinationUtil loadCombination = new LoadCombinationUtil();
 		loadCombination.setLabel(combinationID);
@@ -510,17 +536,33 @@ public abstract class Combinable implements Serializable {
 	public void setLoadCombinations(ArrayList<LoadCombinationUtil> loadCombinations) {
 		this.loadCombinations = loadCombinations;
 	}
-
-	public IMatrix getRotationMatrix(IMatrix cN){
+	
+	/**
+	 * @param cN the matrix
+	 * @return the matrix
+	 */
+	public IMatrix getRotationMatrix(IMatrix cN) {
 		return this.getAnalysisModel().getRotationMatrix(null, cN);
 	}
 	
-	public double[] getRotationAngles(IMatrix cN){
+	/**
+	 * @param cN the matrix
+	 * @return the double angles
+	 */
+	public double[] getRotationAngles(IMatrix cN) {
 		return this.getAnalysisModel().getSpaceAngles(null, cN);
 	}	
 	
+	/** Build the fem model.
+	 * @param dataStructure the data structure
+	 * @return the FemModel
+	 */
 	public abstract FemModel buildFemModel(HalfEdgeDataStructure dataStructure);
 	
+	/** Verifies the consistency of the model.
+	 * @param dataStructure the data structure
+	 * @return the message
+	 */
 	public abstract String verifyDataConsistency(HalfEdgeDataStructure dataStructure);
 	
 }

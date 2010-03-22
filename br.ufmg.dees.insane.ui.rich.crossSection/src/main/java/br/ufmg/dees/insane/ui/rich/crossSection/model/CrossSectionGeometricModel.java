@@ -681,16 +681,18 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
 							// ixy
 							// applying Green's Theorem... t = [0,1]
-							double xy = (yf - yi) * (xf * xf * yf * yf - xi * xi * yi * yi) / 4.0;
+							// double xy = (yf - yi) * (xf * xf * yf * yf - xi * xi * yi* yi) / 4.0;
+
+							double xy = (yf - yi) / 2.0 * (yi * (xi * xi + xi * (xf - xi) + (xf - xi) * (xf - xi) / 3.0) + (yf - yi) * (xi * xi / 2.0 + 2.0 * xi * (xf - xi) / 3.0 + (xf - xi) * (xf - xi) / 4.0));
+
 							auxIxy += xy;
 
 				}
-		
-						//area
+						// area
 						double area = 0.5 * auxArea;
-																		
+
 						totalArea += area;
-						//Moment of inertia (0.0 ,0.0)
+						// Moment of inertia (0.0 ,0.0)
 						totalIx += auxIx;
 						totalIy += auxIy;
 						//Product of inertia (0.0 ,0.0)
@@ -730,6 +732,9 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 		map.put("Iy", totalIy);
 		map.put("Iz", (totalIx + totalIy));
 		map.put("Ixy", totalIxy);
+		
+		System.out.println("Icxy: " + iCXY);
+		System.out.println("Ixy: " + totalIxy);
 		
 		map.put("xc", xC);
 		map.put("yc", yC);

@@ -264,8 +264,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			((HashMap<String, Object>) values).remove("Centroid");
 			
 			deg.setDegenerationValues2((HashMap<String, Double>) values);
-			this.getDegenerationsMap().put(label, deg);
-		
+			this.getDegenerationsMap().put(label, deg);		
 			
 		} 
 		
@@ -352,6 +351,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			iCXY += dA * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getX() - xC) * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getY() - yC);
 		}
 		
+		System.out.println("Icxy: discrete " + iCXY);
+				
 		data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", iCXY);
 		data.getVerticesList().get(0).setValue("INERTIA_y", iCY);
 		data.getVerticesList().get(0).setValue("INERTIA_X", iCX + iCY);

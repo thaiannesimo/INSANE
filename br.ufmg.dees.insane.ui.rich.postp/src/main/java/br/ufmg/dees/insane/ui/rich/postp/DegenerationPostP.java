@@ -102,7 +102,7 @@ public final class DegenerationPostP {
 		sigmalX += n / a;
 
 		// mz
-		sigmalX += -(mz * iy + mz * iyz) / (iy * iz - iyz * iyz) * (y - centroid.getY());
+		sigmalX += (mz * iy + mz * iyz) / (iy * iz - iyz * iyz) * (y - centroid.getY());
 
 		// my
 		sigmalX += (my * iz + mz * iyz) / (iy * iz - iyz * iyz) * (x - centroid.getX());
