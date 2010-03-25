@@ -80,7 +80,7 @@ public abstract class NodalLoadDraw extends Draw {
 				// draw Cone
 				gl.glPushMatrix();
 				gl.glTranslated(this.getVo().getX() - delta, this.getVo().getY(), this.getVo().getZ());
-				gl.glRotated(90.0, 0.0, 1.0, 0.0);
+				gl.glRotated(45.0, 0.0, 1.0, 0.0);
 				glu.gluCylinder(quadric, 0.25 * delta, 0.0, delta, 12, 3);
 				//gl.glTranslated(0.0, 0.0, 0.0);
 				gl.glRotated(90, 1, 0, 1);

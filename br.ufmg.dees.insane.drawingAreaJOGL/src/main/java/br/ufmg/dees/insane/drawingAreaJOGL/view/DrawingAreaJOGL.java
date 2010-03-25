@@ -33,6 +33,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.nio.FloatBuffer;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -937,6 +938,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glPopMatrix();
 
 		gl.glFlush();
+		
+		
+		
 	}
 
 	/** {@inheritDoc} */

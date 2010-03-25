@@ -48,7 +48,7 @@ public final class CrossSectionEfforts {
 	@SuppressWarnings("unchecked")
 	public double[] getEfforts() {
 		double length = face.getLoopList().get(0).getHalfEdgeList().get(0).getEdge().getLength();
-		double dx = (Double) face.getValue("LOCAL_INC")*length;
+		double dx = (Double) face.getValue("LOCAL_INC") * length;
 		int index = (int) Math.rint(localPosition / dx);
 		
 		double[] efforts = new double[6];
