@@ -35,6 +35,8 @@ import javax.media.opengl.GL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * @author Debora Cordeiro
@@ -46,6 +48,7 @@ public class ConeDraw extends Draw {
 	private double height;
 	private int precision;
 	private IPoint3d vo;
+	private IMatrix m;
 	
 	/**
 	 * The constructor of this class.
@@ -63,10 +66,21 @@ public class ConeDraw extends Draw {
 	public void draw(GL gl) {
 		ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
 	
+		if (this.getOrientation() > 0.0) {
+			this.height = -height;					
+		} 
+
 		for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-			list.add(new IPoint3d(Math.cos(i) * ray, vo.getY() - height, Math.sin(i) * ray));
-		}	
-		
+			IPoint3d p = new IPoint3d(vo.getX() + Math.cos(i) * ray, vo.getY() + height, vo.getZ() + Math.sin(i) * ray);
+			p = this.translate(p);
+			p = this.rotate(p);
+			p = this.translateBack(p);
+			
+			list.add(p);
+
+		//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
+		}
+
 		gl.glRenderMode(GL.GL_RENDER);
 		
 		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
@@ -83,8 +97,8 @@ public class ConeDraw extends Draw {
 			gl.glBegin(GL.GL_POLYGON);
 			
 			Vertex v3 = new Vertex("", vo);
-			Vertex v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY() + height / 2.0, list.get(i).getZ()));
-			Vertex v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY() + height / 2.0, list.get(i + 1).getZ()));
+			Vertex v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+			Vertex v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
 			
 			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
@@ -123,11 +137,7 @@ public class ConeDraw extends Draw {
 		return null;
 	}
 
-	/** {@inheritDoc} */
-	public int getOrientation() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+
 
 	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
@@ -140,11 +150,7 @@ public class ConeDraw extends Draw {
 		// TODO Auto-generated method stub
 	}
 
-	/** {@inheritDoc} */
-	public void setOrientation(int orient) {
-		// TODO Auto-generated method stub
-	}
-
+	
 	/**
 	 * @return the ray
 	 */
@@ -201,6 +207,57 @@ public class ConeDraw extends Draw {
 		this.vo = vo;
 	}
 	
+	/** Transforms a point from global to local coordinate system.
+	 * @param point A point in global coordinate system
+	 * @return The point in global coordinate system.
+	 */
+	public IPoint3d rotate(IPoint3d point) {
+		
+		//System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY() + " z : " + point.getZ());
+		
+		IPoint3d p = new IPoint3d(point.getX(), point.getY() , point.getZ());
+		IVector pVector = p.toVector();
+				
+		IMatrix rot = new IMatrix(this.getM());
+		
+		IVector temp = rot.mul(pVector);
+				
+		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
+	}
 	
+	/**
+	 * Translates.
+	 * 
+	 * @param p p
+	 * @return translated point
+	 */
+	protected IPoint3d translate(IPoint3d p) {
+		IPoint3d pt = new IPoint3d(p.getX() - this.vo.getX(), p.getY() - this.vo.getY(), p.getZ() - this.vo.getZ());
+		return pt;
+	}
+
+	/**
+	 * Translates back.
+	 * 
+	 * @param p p
+	 * @return back translated point
+	 */
+	protected IPoint3d translateBack(IPoint3d p) {
+		IPoint3d pt = new IPoint3d(p.getX() + this.vo.getX(), p.getY() + this.vo.getY(), p.getZ() + this.vo.getZ());
+		return pt;
+	}
+	/**
+	 * @return the m
+	 */
+	public IMatrix getM() {
+		return m;
+	}
+
+	/**
+	 * @param m the m to set
+	 */
+	public void setM(IMatrix m) {
+		this.m = m;
+	}
 
 }
