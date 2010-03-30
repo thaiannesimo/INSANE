@@ -289,18 +289,10 @@ public class ElementLoadsComposer implements Composable {
 	}
 	} catch (Exception e) {
 		// TODO: handle exception
-	}
-		
-		
-	
-											
+	}											
 	
 	}
-	
-
-
-
-	
+		
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
@@ -327,7 +319,7 @@ public class ElementLoadsComposer implements Composable {
 	public IPoint3d toGlobal(IPoint3d p, IMatrix rot, Edge edge) {
 		IVector pVector = p.toVector();
 		IPoint3d initialNode = edge.getVStart().getCoords();
-		IMatrix rotation = rot;
+		IMatrix rotation = new IMatrix(rot.getMatrix());
 		rotation.transpose();
 		IVector temp = new IVector(pVector.getSize()); 
 		temp.mul(rotation, pVector);
