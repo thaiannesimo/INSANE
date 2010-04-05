@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
@@ -378,6 +379,15 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					patch.setValue("DeformedShape", deformed);
 					patch.setValue("LOCAL_INC", 0.0005);
 					patch.setValue("DEGENERATION", element.getDegenerations().get(0).getOriginalLabel());
+					
+					// get the element nodal internal forces
+					IVector	initialForces = ((Frame) element.getProblemDriver()).getLocalF(element);
+					String[] keys = element.getAnalysisModel().getDualInternalVariablesLabels();
+					for(int j=0;j<keys.length;j++){
+						patch.setValue(keys[j]+"-i", initialForces.getElement(j));
+						patch.setValue(keys[j]+"-f", initialForces.getElement(j+keys.length));
+					}
+					
 				}
 
 				// the rotation matrix in this case is the rotation matrix of

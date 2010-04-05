@@ -35,6 +35,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -228,6 +229,22 @@ public class InformationDialog extends JDialog {
 						text += "  " + v.getKeys().get(k) + ": " + v.getValue(v.getKeys().get(k)) + "\n";
 					}
 				}
+				
+				text += "\n\n";
+				text += "Grandezas Internas\n\n";
+				HashMap<String, Object> map = face.getValues();
+				for (int j = 0; j < map.keySet().size(); j++) {
+					String key = (String)map.keySet().toArray()[j];
+					if(map.get(key)instanceof Double){
+						Double value = (Double)map.get(key);
+						text += key+": "+value+"\n";
+						
+					}
+					
+				}
+				
+				
+				
 				/*
 				 * for(int j=0;j<face.getInternalVertex().size();j++){ Vertex
 				 * iV = (Vertex)face.getInternalVertex().get(j); text+="
