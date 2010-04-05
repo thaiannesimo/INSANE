@@ -26,12 +26,14 @@
 */
 package br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -79,31 +81,35 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * @param elements The Neighbors of Element that contains the
 	 * crack tip point.
 	 * @param crackTipPoint The crack tip point.
+	 * @param radius The radius for gauss point inclusion.
 	 * @return The crack surface normal vector.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
      * by web Service - substitution of system.exit)
 	 */
-	public IVector getDirection(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
-//		IMatrix stressTensor = this.getWeightedAverageOfStresses(elements,crackTipPoint);
-//		IEigenvalueDecomposition direction = new IEigenvalueDecomposition(stressTensor);
-//		IMatrix eValues = direction.getD();
-//		double majorValue = 0.0;
-//		int a = 0;
-//		for(int i=0; i<2; i++){
-//			for(int j=0; j<2; j++){
-//				if(i==j){
-//					if(eValues.getElement(i,j) > majorValue){
-//						majorValue = eValues.getElement(i,j);
-//						a = i;
-//					}
-//				}
-//			}
-//		}
-//		IMatrix eVectors = direction.getV();
-//		IVector normalVector = new IVector(2);
-//		eVectors.getColumn(a,normalVector);
-//		return normalVector;
-		return this.getWeightedAverageOfEigenVectors(elements, crackTipPoint);
+	public IVector getDirection(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius, double tensileStrengthFactor, CrackTip cTip) throws Exception{
+		return this.getWeightedAverageOfEigenVectors(elements, crackTipPoint, radius, tensileStrengthFactor, cTip);
+	}
+	
+	public IVector getInitialDirection(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius, double tensileStrengthFactor, CrackTip cTip) throws Exception{
+		IMatrix stressTensor = this.getWeightedAverageOfStresses(elements,crackTipPoint, radius);
+		IEigenvalueDecomposition direction = new IEigenvalueDecomposition(stressTensor);
+		IMatrix eValues = direction.getD();
+		double majorValue = 0.0;
+		int a = 0;
+		for(int i=0; i<2; i++){
+			for(int j=0; j<2; j++){
+				if(i==j){
+					if(eValues.getElement(i,j) > majorValue){
+						majorValue = eValues.getElement(i,j);
+						a = i;
+					}
+				}
+			}
+		}
+		IMatrix eVectors = direction.getV();
+		IVector normalVector = new IVector(2);
+		eVectors.getColumn(a,normalVector);
+		return normalVector;
 	}
 	
 	/**
@@ -113,11 +119,12 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * parameter elements.
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
+	 * @param radius The radius for gauss point inclusion.
 	 * @return The weighted average stress tensor.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
      * by web Service - substitution of system.exit)
 	 */
-	public IMatrix getWeightedAverageOfStresses(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
+	public IMatrix getWeightedAverageOfStresses(List<XFEMElement> elements,IPoint3d crackTipPoint, double radius) throws Exception{
 		
 		IPoint3d cTP = crackTipPoint;
 		double A = (Math.PI * Math.pow(this.getDeclineL(),2))/4.0;
@@ -131,7 +138,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
 				double distance = crackTipPoint.distance(gPoint);
-				if(distance <= this.getDeclineL()){
+				if(distance <= radius){
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
 					if(cm instanceof LinearElasticConstModel){
 						double w = this.getWeightedFunction(p,cTP);
@@ -152,7 +159,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
 				double distance = crackTipPoint.distance(gPoint);
-				if(distance <= this.getDeclineL()){
+				if(distance <= radius){
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
 					if(cm instanceof LinearElasticConstModel){
 						double w = this.getWeightedFunction(p,cTP);
@@ -187,12 +194,13 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * is found then this stress tensor is not included in computation.
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
+	 * @param radius The radius for gauss point inclusion.
 	 * @return The weighted average stress tensor computed only at gauss points that 
 	 * yield traction in principal stress direction.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
      * by web Service - substitution of system.exit)
 	 */
-	public IMatrix getWeightedAverageOfStresses2(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
+	public IMatrix getWeightedAverageOfStresses2(List<XFEMElement> elements,IPoint3d crackTipPoint, double radius, double tensileStrengthFactor) throws Exception{
 		IPoint3d cTP = crackTipPoint;
 		double A = (Math.PI * Math.pow(this.getDeclineL(),2))/4.0;
 		double sumW = 0.0;
@@ -205,9 +213,9 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
 				double distance = crackTipPoint.distance(gPoint);
-				if(distance <= this.getDeclineL()){
+				if(distance <= radius){
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
-					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg)){
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg, tensileStrengthFactor)){
 						double w = this.getWeightedFunction(p,cTP);
 						sumW = sumW + (w * A);
 					}
@@ -226,9 +234,9 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
 				double distance = crackTipPoint.distance(gPoint);
-				if(distance <= this.getDeclineL()){
+				if(distance <= radius){
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
-					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg)){
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg, tensileStrengthFactor)){
 						double w = this.getWeightedFunction(p,cTP);
 						w = w / sumW;
 						IVector stress = el.getDegenerationDualInternalVariables(dg);
@@ -272,7 +280,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		return 0;
 	}
 	
-	private boolean hasTractionPrincipalStress(XFEMElement elm, Degeneration dg) throws Exception{
+	private boolean hasTractionPrincipalStress(XFEMElement elm, Degeneration dg, double tensileStrengthFactor) throws Exception{
 		IVector stress = elm.getDegenerationDualInternalVariables(dg);
 		IMatrix sigma = new IMatrix(2,2);
 		sigma.setElement(0, 0, stress.getElement(0));
@@ -282,15 +290,19 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		IEigenvalueDecomposition direction = new IEigenvalueDecomposition(sigma);
 		IMatrix eValues = direction.getD();
 		int numberOfPositiveStresses = 0;
+		boolean isOverTensileStrengthFactor = false;
 		for(int i=0; i<2; i++){
 			for(int j=0; j<2; j++){
 				if(i==j){
-					if(eValues.getElement(i,j) > 0)
+					if(eValues.getElement(i,j) > 0){
 						numberOfPositiveStresses++;
+						if(eValues.getElement(i,j) >= tensileStrengthFactor)
+							isOverTensileStrengthFactor = true;
+					}
 				}
 			}
 		}
-		return (numberOfPositiveStresses > 0 ? true:false);
+		return ((numberOfPositiveStresses > 0 && isOverTensileStrengthFactor)? true:false);
 	}
 	
 	/**
@@ -302,15 +314,26 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * is found then this stress tensor is not included in computation.
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
+	 * @param radius The radius for gauss point inclusion.
 	 * @return The weighted average eigen-vector computed only at gauss points that 
 	 * yield traction in principal stress direction.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
      * by web Service - substitution of system.exit)
 	 */
-	public IVector getWeightedAverageOfEigenVectors(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
-		IPoint3d cTP = crackTipPoint;
-		double A = (Math.PI * Math.pow(this.getDeclineL(),2))/4.0;
-		double sumW = 0.0;
+	public IVector getWeightedAverageOfEigenVectors(List<XFEMElement> elements,IPoint3d crackTipPoint, double radius, double tensileStrengthFactor, CrackTip cTip) throws Exception{
+		List<Degeneration> degenerationsAboveCrack = new ArrayList<Degeneration>(); 
+		List<Degeneration> degenerationsBelowCrack = new ArrayList<Degeneration>(); 
+		List<Degeneration> degenerationsOnCrack = new ArrayList<Degeneration>();
+		double[] m = new double[3];
+		m[0] = cTip.getNormalCrackVector().getElement(0);
+		m[1] = cTip.getNormalCrackVector().getElement(1);
+		m[2] = cTip.getNormalCrackVector().getElement(2);
+		double[] pCrack = new double[3];
+		pCrack[0] = crackTipPoint.getX();
+		pCrack[1] = crackTipPoint.getY();
+		pCrack[2] = crackTipPoint.getZ();
+		double px, py, pz;
+		List<Degeneration> degenerations = new ArrayList<Degeneration>();
 		ListIterator<XFEMElement> elms = elements.listIterator();
 		while(elms.hasNext()){
 			XFEMElement el = (XFEMElement) elms.next();
@@ -319,13 +342,63 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 				Degeneration dg = (Degeneration) dgs.next();
 				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
-				double distance = crackTipPoint.distance(gPoint);
-				if(distance <= this.getDeclineL()){
+				double distanceCTipToGP = crackTipPoint.distance(gPoint);
+				if(distanceCTipToGP <= radius){
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
-					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg)){
-						double w = this.getWeightedFunction(p,cTP);
-						sumW = sumW + (w * A);
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg, tensileStrengthFactor)){
+						px = gPoint.getX(); 
+						py = gPoint.getY(); 
+						pz = gPoint.getZ(); 
+						//On, Above, Below Test
+						double onAboveBelowTest = m[0]*(px - pCrack[0]) + m[1]*(py - pCrack[1]) + m[2]*(pz - pCrack[2]);
+						if(onAboveBelowTest > 1.0e-5)
+							degenerationsAboveCrack.add(dg);
+						else if(onAboveBelowTest < 1.0e-5)
+							degenerationsBelowCrack.add(dg);
+						else if(Math.abs(onAboveBelowTest) <= 1.0e-5)
+							degenerationsOnCrack.add(dg);
+						
+						if(!degenerations.contains(dg))
+							degenerations.add(dg);
 					}
+				}
+			}
+		}
+		
+//		int nAbove = degenerationsAboveCrack.size();
+//		int nBelow = degenerationsBelowCrack.size();
+//		int nOn = degenerationsOnCrack.size();
+//		int n = degenerations.size();
+//		if(n == 2){
+//			if(nAbove == 2 || nBelow == 2 || nOn == 1)
+//				degenerations.remove(pickedMajorDistDg);
+//		}
+//		if((n >= 3) && (n % 2 != 0)){
+//			if(nAbove != nBelow)
+//				degenerations.remove(pickedClosestDg);
+//		}
+			
+		ListIterator<Degeneration> degenerationsIterator = degenerations.listIterator();
+		while(degenerationsIterator.hasNext()){
+			Degeneration degeneration = degenerationsIterator.next();
+			if(degeneration instanceof XFEMPrescribedDegeneration){
+				((XFEMPrescribedDegeneration)degeneration).setPickedForCrackDirectionComputation(true);
+			}
+		}
+		
+		IPoint3d cTP = crackTipPoint;
+		double A = (Math.PI * Math.pow(this.getDeclineL(),2))/4.0;
+		double sumW = 0.0;
+		elms = elements.listIterator();
+		while(elms.hasNext()){
+			XFEMElement el = (XFEMElement) elms.next();
+			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
+			while(dgs.hasNext()){
+				Degeneration dg = (Degeneration) dgs.next();
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+				if(((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()){
+					double w = this.getWeightedFunction(p,cTP);
+					sumW = sumW + (w * A);
 				}
 			}
 		}
@@ -338,40 +411,36 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
 			while(dgs.hasNext()){
 				Degeneration dg = (Degeneration) dgs.next();
-				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
-				double distance = crackTipPoint.distance(gPoint);
-				if(distance <= this.getDeclineL()){
-					ConstitutiveModel cm = dg.getRepresentation().getCm();
-					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg)){
-						double w = this.getWeightedFunction(p,cTP);
-						w = w / sumW;
-						IVector stress = el.getDegenerationDualInternalVariables(dg);
-						IMatrix sigma = new IMatrix(2,2);
-						sigma.setElement(0, 0, stress.getElement(0));
-						sigma.setElement(1, 1, stress.getElement(1));
-						sigma.setElement(0, 1, stress.getElement(2));
-						sigma.setElement(1, 0, stress.getElement(2));
-						IEigenvalueDecomposition direction = new IEigenvalueDecomposition(sigma);
-						IMatrix eValues = direction.getD();
-						double majorValue = 0.0;
-						int a = 0;
-						for(int i=0; i<2; i++){
-							for(int j=0; j<2; j++){
-								if(i==j){
-									if(eValues.getElement(i,j) > majorValue){
-										majorValue = eValues.getElement(i,j);
-										a = i;
-									}
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());	
+				if(((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()){
+					double w = this.getWeightedFunction(p,cTP);
+					w = w / sumW;
+					IVector stress = el.getDegenerationDualInternalVariables(dg);
+					IMatrix sigma = new IMatrix(2,2);
+					sigma.setElement(0, 0, stress.getElement(0));
+					sigma.setElement(1, 1, stress.getElement(1));
+					sigma.setElement(0, 1, stress.getElement(2));
+					sigma.setElement(1, 0, stress.getElement(2));
+					IEigenvalueDecomposition direction = new IEigenvalueDecomposition(sigma);
+					IMatrix eValues = direction.getD();
+					double majorValue = 0.0;
+					int a = 0;
+					for(int i=0; i<2; i++){
+						for(int j=0; j<2; j++){
+							if(i==j){
+								if(eValues.getElement(i,j) > majorValue){
+									majorValue = eValues.getElement(i,j);
+									a = i;
 								}
 							}
 						}
-						IMatrix eVectors = direction.getV();
-						IVector normalVector = new IVector(2);
-						eVectors.getColumn(a,normalVector);
-						normalVector.scale(w * A);
-						sumNormalVector.add(normalVector);
 					}
+					IMatrix eVectors = direction.getV();
+					IVector normalVector = new IVector(2);
+					eVectors.getColumn(a,normalVector);
+					normalVector.scale(w * A);
+					sumNormalVector.add(normalVector);
+					el.addOldDegenerations(dg);
 				}
 			}
 		}
@@ -391,12 +460,13 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	 * is found then this stress tensor is not included in computation.
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
+	 * @param radius The radius for gauss point inclusion.
 	 * @return The average eigen-vector computed only at gauss points that 
 	 * yield traction in principal stress direction.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
      * by web Service - substitution of system.exit)
 	 */
-	public IVector getAverageOfEigenVectors(List<XFEMElement> elements,IPoint3d crackTipPoint) throws Exception{
+	public IVector getAverageOfEigenVectors(List<XFEMElement> elements,IPoint3d crackTipPoint, double radius, double tensileStrengthFactor) throws Exception{
 		double nPoints = 0.0;
 		ListIterator<XFEMElement> elms = elements.listIterator();
 		while(elms.hasNext()){
@@ -407,9 +477,9 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
 				double distance = crackTipPoint.distance(gPoint);
-				if(distance <= this.getDeclineL()){
+				if(distance <= radius){
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
-					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg))
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg, tensileStrengthFactor))
 						nPoints = nPoints + 1.0;
 				}
 			}
@@ -426,9 +496,9 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
 				double distance = crackTipPoint.distance(gPoint);
-				if(distance <= this.getDeclineL()){
+				if(distance <= radius){
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
-					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg)){
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg, tensileStrengthFactor)){
 						IVector stress = el.getDegenerationDualInternalVariables(dg);
 						IMatrix sigma = new IMatrix(2,2);
 						sigma.setElement(0, 0, stress.getElement(0));

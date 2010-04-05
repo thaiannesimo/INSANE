@@ -164,7 +164,12 @@ public class DegenerationComposer implements Composable {
 
 			Vertex dg = this.degenerations.get(i);
 			MarkDraw gaussMark = ((MarkDraw) degenerationDraw.get(i));
-			gaussMark.setMarkColor(Color.WHITE);
+			if(dg.valuesContainsKey("Used for Crack Direction Computation")){
+				if(dg.getValue("Used for Crack Direction Computation").equals(true))
+					gaussMark.setMarkColor(Color.BLUE);
+			}
+			else
+				gaussMark.setMarkColor(Color.WHITE);
 			gaussMark.setType(MarkDraw.POINT);
 
 			if (degenerationVisualizable.isLabelOn() & !degenerationVisualizable.isCoordsOn()) {

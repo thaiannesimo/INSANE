@@ -153,6 +153,8 @@ public abstract class XFEMElement extends ParametricElement {
 	 */
 	protected boolean isPartitioned;
 	
+	protected List<Degeneration> oldDegenerations;
+	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.model.femModel.element.ParametricElement#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
 	 */
@@ -2027,6 +2029,23 @@ public abstract class XFEMElement extends ParametricElement {
 		}
 		IPoint3d centroid = new IPoint3d(x/n, y/n, z/n);
 		return centroid;
+	}
+
+	public List<Degeneration> getOldDegenerations() {
+		if(this.oldDegenerations == null)
+			this.oldDegenerations = new ArrayList<Degeneration>();
+		return oldDegenerations;
+	}
+
+	public void setOldDegenerations(List<Degeneration> oldDegenerations) {
+		this.oldDegenerations = oldDegenerations;
+	}
+	
+	public void addOldDegenerations(Degeneration oldDegeneration){
+		if(this.oldDegenerations == null)
+			this.oldDegenerations = new ArrayList<Degeneration>();
+		if(!(this.oldDegenerations).contains(oldDegeneration))
+			this.oldDegenerations.add(oldDegeneration);
 	}
 	
 }

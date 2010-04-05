@@ -162,6 +162,9 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 						gaussPointModel.putValue("dD", (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.TDAMAGE));
 						gaussPointModel.putValue("dW", (1.0 - (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.TDAMAGE)));
 					}
+					
+					if(dg instanceof XFEMPrescribedDegeneration)
+						gaussPointModel.putValue("Used for Crack Direction Computation", (Boolean) ((XFEMPrescribedDegeneration)dg).isPickedForCrackDirectionComputation());
 
 					if (!this.checkPointModel(gaussPointModel, gaussPoints)) {
 						gaussPoints.add(gaussPointModel);
@@ -169,6 +172,75 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 					} else {
 						patchLabels[j] = gaussPointModel.getLabel();
 					}
+				}
+				
+				//XFEM adjusting
+				if(this.fem instanceof XFemModel && element instanceof XFEMElement && !(((XFEMElement) element).getOldDegenerations().isEmpty())){
+					String[] oldPatchLabels = patchLabels;
+					String[] newPatchLabels = new String[((XFEMElement) element).getOldDegenerations().size()];
+					for (int p = 0; p < ((XFEMElement) element).getOldDegenerations().size(); p++) {
+						dg = ((XFEMElement) element).getOldDegenerations().get(p);
+
+						ipCoords = (element).getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
+
+						if (ipCoords.length == 2) {
+							gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
+						} else {
+							gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
+						}
+						gaussPointModel.setLabel("E" + element.getLabel() + "-oldIP-" + (p + 1));
+
+						// Setting values of GeneralizedStrains
+						IVector intVarGS = new IVector(0);
+						IVector dualIntvarGT = new IVector(0);
+						IVector r = new IVector(0);
+
+						if (parserState.isInternalVariableOn() && parserState.isInternalDualVariableOn()) {
+							intVarGS = (element).getPointInternalVariables(dg);
+							dualIntvarGT = (element).getPointInternalVariables(dg);
+							r = dg.mountDualInternalVariableVector(dualIntvarGT);
+
+							for (int k = 0; k < element.getAnalysisModel().getNumberOfInternalVariables(); k++) {
+								gaussPointModel.putValue(element.getAnalysisModel().getInternalVariablesLabels()[k], new Double(intVarGS.getElement(k)));
+								gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
+							}
+						} else if (parserState.isInternalVariableOn() && (!parserState.isInternalDualVariableOn())) {
+							intVarGS = (element).getPointInternalVariables(dg);
+
+							for (int k = 0; k < element.getAnalysisModel().getNumberOfInternalVariables(); k++) {
+								gaussPointModel.putValue(element.getAnalysisModel().getInternalVariablesLabels()[k], new Double(intVarGS.getElement(k)));
+							}
+						} else if ((!parserState.isInternalVariableOn()) && (parserState.isInternalDualVariableOn())) {
+							dualIntvarGT = (element).getPointInternalVariables(dg);
+							r = dg.mountDualInternalVariableVector(dualIntvarGT);
+
+							for (int k = 0; k < element.getAnalysisModel().getNumberOfInternalVariables(); k++) {
+								gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
+							}
+						}
+
+						if (dg.getRepresentation().getConstitutiveVariables().containsKey(ScalarDamageConstitutiveModel.SDAMAGE)) {
+							gaussPointModel.putValue("D", (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.SDAMAGE));
+							gaussPointModel.putValue("W", (1.0 - (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.SDAMAGE)));
+							gaussPointModel.putValue("dD", (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.TDAMAGE));
+							gaussPointModel.putValue("dW", (1.0 - (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.TDAMAGE)));
+						}
+						
+						if(dg instanceof XFEMPrescribedDegeneration)
+							gaussPointModel.putValue("Used for Crack Direction Computation", (Boolean) ((XFEMPrescribedDegeneration)dg).isPickedForCrackDirectionComputation());
+						
+						if (!this.checkPointModel(gaussPointModel, gaussPoints)) {
+							gaussPoints.add(gaussPointModel);
+							newPatchLabels[p] = gaussPointModel.getLabel();
+						} else {
+							newPatchLabels[p] = gaussPointModel.getLabel();
+						}
+					}
+					patchLabels = new String[element.getDegenerations().size() + ((XFEMElement) element).getOldDegenerations().size()];
+					for(int r=0; r<element.getDegenerations().size(); r++)
+						patchLabels[r] = oldPatchLabels[r];
+					for(int s=0; s<((XFEMElement) element).getOldDegenerations().size(); s++)
+						patchLabels[oldPatchLabels.length + s] = newPatchLabels[s];
 				}
 
 				patch = new Patch(patchLabels);

@@ -21,6 +21,7 @@ public class XFEMPrescribedDegeneration extends PrescribedDegeneration {
 	 * If position = 0 this Degeneration is ON crack.
 	 */
 	private int position;
+	private boolean isPickedForCrackDirectionComputation;
 
 	/**
 	 * 
@@ -28,6 +29,7 @@ public class XFEMPrescribedDegeneration extends PrescribedDegeneration {
 	public XFEMPrescribedDegeneration() {
 		// TODO Auto-generated constructor stub
 		this.position = 2;
+		this.isPickedForCrackDirectionComputation = false;
 	}
 
 	/**
@@ -50,6 +52,15 @@ public class XFEMPrescribedDegeneration extends PrescribedDegeneration {
 	 */
 	public void setPosition(int position) {
 		this.position = position;
+	}
+	
+	public boolean isPickedForCrackDirectionComputation() {
+		return isPickedForCrackDirectionComputation;
+	}
+
+	public void setPickedForCrackDirectionComputation(
+			boolean isPickedForCrackDirectionComputation) {
+		this.isPickedForCrackDirectionComputation = isPickedForCrackDirectionComputation;
 	}
 
 	/* (non-Javadoc)

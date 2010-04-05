@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
+import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -379,8 +380,10 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 		cTip.setOnElementEdge(false);
 		cTip.setParallelToElementEdge(false); 
 		
+		double radius = Math.sqrt(tipElement.getMyArea());
 		List<XFEMElement> elements = pickedNode.getElementsThatIbelongTo();
-		IVector newNormalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(elements,currentCrackTipPoint);
+		double tensileStrengthFactor = ((CohesiveCrackPropagation)model.getCrackPropagation()).getTensileStrength();
+		IVector newNormalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(elements,currentCrackTipPoint,radius,tensileStrengthFactor, cTip);
 		double newNorm1 = Math.sqrt(Math.pow(newNormalDirection.getElement(0), 2.0) + Math.pow(newNormalDirection.getElement(1), 2.0));
 		double newXNorm1 = newNormalDirection.getElement(0)/newNorm1;
 		double newYNorm1 = newNormalDirection.getElement(1)/newNorm1;
