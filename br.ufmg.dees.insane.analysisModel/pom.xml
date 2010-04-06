@@ -9,7 +9,7 @@
   
   <!-- The Basics -->
   <groupId>br.ufmg.dees.insane</groupId>
-  <artifactId>analysisModel</artifactId>
+  <artifactId>report</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
   <dependencies>
@@ -23,11 +23,41 @@
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>model</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>materialMedia</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>analysisModel</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>geometry</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>parser</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
   </dependencies>
   
   <!-- More Project Information -->
-  <name>AnalysisModel</name>
-  <description>Insane Analysis Models</description>
+  <name>Report</name>
+  <description>Insane Report</description>
   <url>http://www.insane.dees.ufmg.br/insane</url>
   <inceptionYear>2004</inceptionYear>
   <licenses>
