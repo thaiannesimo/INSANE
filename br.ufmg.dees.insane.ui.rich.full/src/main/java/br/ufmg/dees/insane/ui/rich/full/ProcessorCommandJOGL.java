@@ -138,6 +138,9 @@ public class ProcessorCommandJOGL implements Command {
 		PersistenceAsInsane pInsane = new PersistenceAsInsane();
 		pInsane.setModel(femModel);
 		pInsane.setSolution(solution);
+		/***************************************************/
+		pInsane.setCombinable(intFrame.getCombinable());
+		/***************************************************/
 		pXML.getModel().addObserver(pInsane);
 		PersistenceAsInsane.setPath("Área de Trabalho");
 		PersistenceAsInsane.setFileName("model");
@@ -191,7 +194,7 @@ public class ProcessorCommandJOGL implements Command {
 
 			frame.getStatusBar().getPostBtn().setEnabled(true);
 
-			StepModel stepModel = new StepModel(femModel, solution, loadFactor);
+			StepModel stepModel = new StepModel(femModel, solution, loadFactor, intFrame.getCombinable());
 			stepModel.setStepLabel(stepLabel);
 			(frame).setStepModel(stepModel);
 

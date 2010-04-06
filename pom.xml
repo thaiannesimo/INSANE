@@ -26,6 +26,7 @@
 	<module>br.ufmg.dees.insane.model.prep</module>
 	<module>br.ufmg.dees.insane.parser</module>
 	<module>br.ufmg.dees.insane.persistence</module>
+	<module>br.ufmg.dees.insane.report</module>
 	<module>br.ufmg.dees.insane.solution</module>
 	<module>br.ufmg.dees.insane.ui.rich.full</module>
 	<module>br.ufmg.dees.insane.ui.rich.solution</module>

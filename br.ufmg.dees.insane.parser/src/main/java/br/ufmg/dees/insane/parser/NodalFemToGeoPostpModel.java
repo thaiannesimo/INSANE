@@ -212,41 +212,43 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 						// The shapes Q8QP2, Q8QPC e T6QP presents singularity
 						// in the internal variable compute method
 						// and must not to be calculated.
-						if (!(shape instanceof Q8QP1)) {
-							if (!(shape instanceof Q8QP2)) {
-								if (!(shape instanceof Q8QPC)) {
-									if (!(shape instanceof T6QP)) {
-										if (parserState.isInternalVariableOn()) {
-											String keyS = element.getAnalysisModel().getInternalVariablesLabels()[m];
-											if (pointModel.getValues().containsKey(keyS)) {
-												Integer cont = ((Integer) pointModel.getCont(keyS) + 1);
-												pointModel.putCont(keyS, cont);
-												double value = ((Double) pointModel.getValue(keyS) + intvar.getElement(m));
-												pointModel.putValue(keyS, value);
-											} else {
-												Integer cont = 1;
-												pointModel.putCont(keyS, cont);
-												double value = intvar.getElement(m);
-												pointModel.putValue(keyS, value);
+						if (!(element instanceof FrameElement)) {
+							if (!(shape instanceof Q8QP1)) {
+								if (!(shape instanceof Q8QP2)) {
+									if (!(shape instanceof Q8QPC)) {
+										if (!(shape instanceof T6QP)) {
+											if (parserState.isInternalVariableOn()) {
+												String keyS = element.getAnalysisModel().getInternalVariablesLabels()[m];
+												if (pointModel.getValues().containsKey(keyS)) {
+													Integer cont = ((Integer) pointModel.getCont(keyS) + 1);
+													pointModel.putCont(keyS, cont);
+													double value = ((Double) pointModel.getValue(keyS) + intvar.getElement(m));
+													pointModel.putValue(keyS, value);
+												} else {
+													Integer cont = 1;
+													pointModel.putCont(keyS, cont);
+													double value = intvar.getElement(m);
+													pointModel.putValue(keyS, value);
+												}
+												patch.setValue(keyS, element.getNodalPointInternalVariables().getRow(m));
 											}
-											patch.setValue(keyS, element.getNodalPointInternalVariables().getRow(m));
-										}
 
-										if (parserState.isInternalDualVariableOn()) {
-											String keyT = element.getAnalysisModel().getDualInternalVariablesLabels()[m];
-											if (pointModel.getValues().containsKey(keyT)) {
-												Integer cont = ((Integer) pointModel.getCont(keyT) + 1);
-												pointModel.putCont(keyT, cont);
-												double value = ((Double) pointModel.getValue(keyT) + dualIntvar.getElement(m));
-												pointModel.putValue(keyT, value);
-											} else {
-												Integer cont = 1;
-												pointModel.putCont(keyT, cont);
+											if (parserState.isInternalDualVariableOn()) {
+												String keyT = element.getAnalysisModel().getDualInternalVariablesLabels()[m];
+												if (pointModel.getValues().containsKey(keyT)) {
+													Integer cont = ((Integer) pointModel.getCont(keyT) + 1);
+													pointModel.putCont(keyT, cont);
+													double value = ((Double) pointModel.getValue(keyT) + dualIntvar.getElement(m));
+													pointModel.putValue(keyT, value);
+												} else {
+													Integer cont = 1;
+													pointModel.putCont(keyT, cont);
 
-												double value = dualIntvar.getElement(m);
-												pointModel.putValue(keyT, value);
+													double value = dualIntvar.getElement(m);
+													pointModel.putValue(keyT, value);
+												}
+												patch.setValue(keyT, element.getNodalPointDualInternalVariables().getRow(m));
 											}
-											patch.setValue(keyT, element.getNodalPointDualInternalVariables().getRow(m));
 										}
 									}
 								}
@@ -381,11 +383,11 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					patch.setValue("DEGENERATION", element.getDegenerations().get(0).getOriginalLabel());
 					
 					// get the element nodal internal forces
-					IVector	initialForces = ((Frame) element.getProblemDriver()).getLocalF(element);
+					IVector initialForces = ((Frame) element.getProblemDriver()).getLocalF(element);
 					String[] keys = element.getAnalysisModel().getDualInternalVariablesLabels();
-					for(int j=0;j<keys.length;j++){
-						patch.setValue(keys[j]+"-i", initialForces.getElement(j));
-						patch.setValue(keys[j]+"-f", initialForces.getElement(j+keys.length));
+					for (int j = 0; j < keys.length; j++) {
+						patch.setValue(keys[j] + "-i", initialForces.getElement(j));
+						patch.setValue(keys[j] + "-f", initialForces.getElement(j + keys.length));
 					}
 					
 				}

@@ -36,6 +36,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
@@ -44,8 +45,8 @@ import br.ufmg.dees.insane.solution.SteadyState;
 
 /**
  * A class representing PersistenceAsObject.
- * @author Marcos Fonseca, Samuel Penna, Roque Pitangueira, Flavio Fonseca
- * @since 25/09/2006, last modified October 2007
+ * @author Marcos Fonseca, Samuel Penna, Roque Pitangueira, Flavio Fonseca, Carlos Belem
+ * @since 25/09/2006, last modified March 2010
  */
 public class PersistenceAsInsane implements Persistence, Observer {
 
@@ -56,6 +57,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	private int loadCombinationCounter;
     private int cont = 0;
 	private int printSteps = 1;
+	private Combinable combinable;
 
 	/** The Model of this persistence. */
 	private Model model;
@@ -123,7 +125,9 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				loadFactor = 0;
 				stepLabel = 0;
 			}
-			stepModel = new StepModel(this.getModel(), solution, loadFactor);
+			/**************************************************************************************************/
+			stepModel = new StepModel(this.getModel(), solution, loadFactor, combinable);
+			/**************************************************************************************************/
 			stepModel.setStepLabel(stepLabel);
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -144,7 +148,9 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			} else {
 				loadFactor = 0;
 			}
-			this.setStepModel(new StepModel(this.getModel(), solution, loadFactor));
+			/**************************************************************************************************/
+			stepModel = new StepModel(this.getModel(), solution, loadFactor, combinable);
+			/**************************************************************************************************/
 			stream.writeObject(this.getStepModel());
 			serialStream.flush();
 			DecimalFormat fmt = new DecimalFormat();
@@ -322,6 +328,21 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	 */
 	public void setLoadCombinationCounter(int loadCombinationCounter) {
 		this.loadCombinationCounter = loadCombinationCounter;
+	}
+
+	/**
+	 * Return the combinable.
+	 * @return the combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+
+	/**
+	 * @param combinable the combinable to set
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
 	}
 
 }

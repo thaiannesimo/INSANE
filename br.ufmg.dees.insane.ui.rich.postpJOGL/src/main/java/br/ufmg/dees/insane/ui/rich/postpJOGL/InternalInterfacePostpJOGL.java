@@ -115,6 +115,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.FaceSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GaussSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GeneralSettingsCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GenerateReportCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.InformationCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ListDataCommand;
@@ -178,6 +179,11 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 	// Commands
 
+	/********************************************************************************/
+	// Report command
+	private final Command cmdReport = new GenerateReportCommand(this);
+	/********************************************************************************/
+	
 	// Results commands
 	private final Command meshStateListCmd = new MeshStateListCommand(this);
 	private final Command meshStateOnCommand = new MeshStateOnCommand(this);
@@ -275,6 +281,12 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private final Command startAnimationStepCmd = new AnimationStartStepCommand();
 	private final Command stopAnimationStepCmd = new AnimationStopStepCommand();
 
+	/********************************************************************************/
+	// Menu Report
+	private static JMenu menuRealReport = new JMenu("Report");
+	private static CmdMenu itemReport = new CmdMenu();
+	/********************************************************************************/
+	
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
 	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
@@ -623,6 +635,17 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		setMenuFile();
+		
+		/************************************************************/
+		// Report Menu
+		menuRealReport.removeAll();
+		menuRealReport.setMnemonic(KeyEvent.VK_R);
+		
+		menuRealReport.add(itemReport);
+		itemReport.setCommand(cmdReport);
+		itemReport.removeListeners();
+		itemReport.addActionListener(this);
+		/************************************************************/
 
 		// Setting menu Settings
 		menuSettings.removeAll();
@@ -788,6 +811,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		itemTile.setMnemonic(KeyEvent.VK_T);
 
 		menus.add(getMenuView());
+		/****************************/
+		menus.add(menuRealReport);
+		/****************************/
 		menus.add(menuSettings);
 		menus.add(menuResults);
 		menus.add(menuReport);
@@ -2431,6 +2457,13 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	 */
 	public void setStepLabels(String[] stepLabels) {
 		this.stepLabels = stepLabels;
+	}
+	
+	/**
+	 * @return halfEdgeModelList
+	 */
+	public ArrayList<HalfEdgeDataStructure> getDataStructures() {
+		return halfEdgeModelList;
 	}
 
 } // end of this class

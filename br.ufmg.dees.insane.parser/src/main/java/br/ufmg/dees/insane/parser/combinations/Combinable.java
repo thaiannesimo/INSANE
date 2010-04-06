@@ -503,6 +503,21 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
+	 * @param id the id to search
+	 * @return the load combination
+	 */
+	public LoadCombinationUtil getLoadCombination(String id) {
+		LoadCombinationUtil load = null;
+		for (int i = 0; i < this.loadCombinations.size(); i++) {
+			String label = this.loadCombinations.get(i).getLabel();
+			if (label.equals(id)) {
+				load = this.loadCombinations.get(i);
+			} 
+		}
+		return load;
+	}
+	
+	/**
 	 * @param loadings the loadings to set
 	 */
 	public void setLoadings(ArrayList<LoadingUtil> loadings) {

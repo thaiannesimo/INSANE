@@ -138,6 +138,9 @@ public class ProcessorCommand implements Command {
 		PersistenceAsInsane pInsane = new PersistenceAsInsane();
 		pInsane.setModel(femModel);
 		pInsane.setSolution(solution);
+		/***************************************************/
+		pInsane.setCombinable(intFrame.getCombinable());
+		/***************************************************/
 		pXML.getModel().addObserver(pInsane);
 		PersistenceAsInsane.setPath(frame.getPath());
 		PersistenceAsInsane.setFileName(aux);
@@ -186,7 +189,7 @@ public class ProcessorCommand implements Command {
 
 			frame.getStatusBar().getPostBtn().setEnabled(true);
 
-			StepModel stepModel = new StepModel(femModel, solution, loadFactor);
+			StepModel stepModel = new StepModel(femModel, solution, loadFactor, intFrame.getCombinable());
 			stepModel.setStepLabel(stepLabel);
 			(frame).setStepModel(stepModel);
 

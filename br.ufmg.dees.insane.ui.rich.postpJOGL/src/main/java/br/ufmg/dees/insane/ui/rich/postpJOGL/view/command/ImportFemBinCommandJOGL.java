@@ -135,7 +135,11 @@ public class ImportFemBinCommandJOGL implements Command {
 			this.owner.addInternalFrame(intFrame);
 			intFrame.toFront();
 			((PostpJOGLView) intFrame.getView()).getControllerJOGL().fit();
-
+			
+			/***************************************************************/
+			intFrame.setCombinable(((StepModel) objAux).getCombinable());
+			/***************************************************************/
+			
 			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
 				ModelList.getModelList().remove(postpModelMesh.getLabel());
 				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);

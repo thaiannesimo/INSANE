@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.persistence;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.Solution;
 
 /**
@@ -43,17 +44,20 @@ public class StepModel implements Serializable {
 	private Solution solution;
 	private int stepLabel;
 	private Model model;
+	private Combinable combinable;
 
 	/**
 	 * Constructor.
 	 * @param model model
 	 * @param solution solution
 	 * @param lf lf
+	 * @param combinable combinable
 	 */
-	public StepModel(Model model, Solution solution, double lf) {
+	public StepModel(Model model, Solution solution, double lf, Combinable combinable) {
 		this.model = model;
 		this.solution = solution;
 		this.finalLoadFactor = lf;
+		this.combinable = combinable;
 	}
 
 	/**
@@ -118,6 +122,22 @@ public class StepModel implements Serializable {
 	 */
 	public void setSolution(Solution solution) {
 		this.solution = solution;
+	}
+	
+	/**
+	 * Returns combinable.
+	 * @return combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+
+	/**
+	 * Sets combinable.
+	 * @param combinable combinable
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
 	}
 
 }
