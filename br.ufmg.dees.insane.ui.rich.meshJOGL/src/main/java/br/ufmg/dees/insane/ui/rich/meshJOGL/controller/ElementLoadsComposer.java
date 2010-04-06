@@ -151,7 +151,9 @@ public class ElementLoadsComposer implements Composable {
 			
 			if (values.get(g) instanceof PontualLoad) {
 				
-				IPoint3d vo =  this.toGlobal(values.get(g).getList().get(0).getCoord(), rot, edge);
+				double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				
+				IPoint3d vo =  this.toGlobal(new IPoint3d(values.get(g).getList().get(0).getCoord().getX(), values.get(g).getList().get(0).getCoord().getY(), values.get(g).getList().get(0).getCoord().getZ()), rot, edge);
 				
 				HashMap<String, Double> vdMap = new HashMap<String, Double>();
 				
@@ -239,10 +241,11 @@ public class ElementLoadsComposer implements Composable {
 					// Restraint RX
 					if (rrx != 0.0) {
 						LoadDraw draw = new LoadDraw.RX(vo, view, null,rot);
+												
 						if (rrx > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
-							
+						
 						} else if (rrx < 0) {
 							draw.setOrientation(-1);
 							draw.setLabelOn(false);
@@ -253,15 +256,17 @@ public class ElementLoadsComposer implements Composable {
 
 					// Restraint RY
 
-							if (rry != 0.0) {
+						if (rry != 0.0) {
 						LoadDraw draw = new LoadDraw.RY(vo, view, null,rot);
+						
 						if (rry > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
-							
+						//	draw.setV1(new IPoint3d(v1.getX(), v1.getY(), v1.getZ()));
 						} else if (rry < 0) {
 							draw.setOrientation(-1);
 							draw.setLabelOn(false);
+						//	draw.setV1(new IPoint3d(v1.getX(), -v1.getY(), v1.getZ()));
 							
 						}
 						loadDraw.add(draw);
