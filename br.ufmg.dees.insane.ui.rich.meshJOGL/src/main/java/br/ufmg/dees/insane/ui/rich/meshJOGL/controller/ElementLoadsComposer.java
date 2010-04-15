@@ -290,24 +290,23 @@ public class ElementLoadsComposer implements Composable {
 					}
 		
 			} else if(values.get(g) instanceof LineLoad){
+			
 				ArrayList<IPoint3d> listVo = new ArrayList<IPoint3d>();
 				
 				IPoint3d va = new IPoint3d(values.get(g).getList().get(0).getCoord());
 				IPoint3d vb = new IPoint3d(values.get(g).getList().get(1).getCoord());
 				
 				listVo.add(this.toGlobal(new IPoint3d(va.getX(), va.getY(), va.getZ()), rot, edge));
-				//listVo.add(this.toGlobal(new IPoint3d(vb.getX(), vb.getY(), va.getZ()), rot, edge));
-				
+								
 				double vax = va.getX();
 				
-				double length = vb.getX() - vax;
+				double length = Math.abs(vb.getX() - vax);
 				
 				double delta = 4*((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 				
 				int size = (int) (length/delta);
 				
-				for (int i = 1; i < size; i++) {
-					
+				for (int i = 1; i <= size; i++) {
 					IPoint3d vo =  this.toGlobal(new IPoint3d(vax + i*delta, va.getY(), va.getZ()), rot, edge);
 					listVo.add(vo);
 				}
@@ -419,12 +418,9 @@ public class ElementLoadsComposer implements Composable {
 						if (rry > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
-						//	draw.setV1(new IPoint3d(v1.getX(), v1.getY(), v1.getZ()));
 						} else if (rry < 0) {
 							draw.setOrientation(-1);
 							draw.setLabelOn(false);
-						//	draw.setV1(new IPoint3d(v1.getX(), -v1.getY(), v1.getZ()));
-							
 						}
 						loadDraw.add(draw);
 					}

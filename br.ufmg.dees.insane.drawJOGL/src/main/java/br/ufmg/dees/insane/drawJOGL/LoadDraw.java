@@ -296,16 +296,16 @@ public abstract class LoadDraw extends Draw {
 				Vertex v3;
 				
 				if (this.getOrientation() > 0.0) {
-					
-					 v3 = new Vertex("", this.getVo());
-					 v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-					
-				} else {
-					
 					 v1 = new Vertex("", this.getVo());
 					 v3 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
 					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+					 
+					
+				} else {
+					 v3 = new Vertex("", this.getVo());
+					 v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+					
 					 
 				}
 				
@@ -371,8 +371,8 @@ public abstract class LoadDraw extends Draw {
 										
 				} else {
 					v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+					v3 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v2 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
 					 
 				}
 				
@@ -1003,16 +1003,16 @@ public abstract class LoadDraw extends Draw {
 				Vertex v3;
 				
 				if (this.getOrientation() > 0.0) {
-					
-					 v3 = new Vertex("", p);
-					 v2 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
+					 v1 = new Vertex("", this.getVo());
+					 v3 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+					 
 					
 				} else {
+					 v3 = new Vertex("", this.getVo());
+					 v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
 					
-					 v1 = new Vertex("", p);
-					 v3 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
 					 
 				}
 				
