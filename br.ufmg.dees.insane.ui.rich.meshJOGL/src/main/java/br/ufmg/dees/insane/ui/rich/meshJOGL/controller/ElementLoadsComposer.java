@@ -199,10 +199,12 @@ public class ElementLoadsComposer implements Composable {
 //					 RESTRAINT DX
 					if (rdx != 0.0) {
 						LoadDraw draw = new LoadDraw.DX(vo, view, null,rot);
+						draw.setHeightCylinder(Math.abs(rdx*scaleFactor));
+						
 						if (rdx > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
-							
+														
 						} else if (rdx < 0) {
 							draw.setOrientation(-1);
 							draw.setLabelOn(false);
@@ -214,6 +216,7 @@ public class ElementLoadsComposer implements Composable {
 					// RESTRAINT DY
 					if (rdy != 0.0) {
 						LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
+						draw.setHeightCylinder(Math.abs(rdy*scaleFactor));
 						
 						if (rdy > 0) {
 							draw.setOrientation(1);
@@ -231,6 +234,7 @@ public class ElementLoadsComposer implements Composable {
 					// RESTRAINT DZ
 					if (rdz != 0.0) {
 						LoadDraw draw = new LoadDraw.DZ(vo, view, null,rot);
+						draw.setHeightCylinder(Math.abs(rdz*scaleFactor));
 						if (rdz > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
@@ -246,7 +250,7 @@ public class ElementLoadsComposer implements Composable {
 					// Restraint RX
 					if (rrx != 0.0) {
 						LoadDraw draw = new LoadDraw.RX(vo, view, null,rot);
-												
+						draw.setHeightCylinder(Math.abs(rrx*scaleFactor));					
 						if (rrx > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
@@ -262,17 +266,16 @@ public class ElementLoadsComposer implements Composable {
 					// Restraint RY
 
 						if (rry != 0.0) {
-						LoadDraw draw = new LoadDraw.RY(vo, view, null,rot);
-						
+							LoadDraw draw = new LoadDraw.RY(vo, view, null,rot);
+							draw.setHeightCylinder(Math.abs(rry*scaleFactor));
 						if (rry > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
-						//	draw.setV1(new IPoint3d(v1.getX(), v1.getY(), v1.getZ()));
+					
 						} else if (rry < 0) {
 							draw.setOrientation(-1);
 							draw.setLabelOn(false);
-						//	draw.setV1(new IPoint3d(v1.getX(), -v1.getY(), v1.getZ()));
-							
+					
 						}
 						loadDraw.add(draw);
 					}
@@ -280,6 +283,7 @@ public class ElementLoadsComposer implements Composable {
 					// Restraint RZ
 					if (rrz != 0.0) {
 						LoadDraw draw = new LoadDraw.RZ(vo, view, null,rot);
+						draw.setHeightCylinder(Math.abs(rrz*scaleFactor));
 						if (rrz > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
