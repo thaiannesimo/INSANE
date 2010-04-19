@@ -1,0 +1,25 @@
+<projectDescription>
+  <name>report</name>
+  <comment>Insane Report</comment>
+  <projects>
+    <project>analysisModel</project>
+    <project>assembler</project>
+    <project>continuousPointModel</project>
+    <project>geometry</project>
+    <project>materialMedia</project>
+    <project>model</project>
+    <project>model.postp</project>
+    <project>model.prep</project>
+    <project>parser</project>
+    <project>solution</project>
+    <project>util</project>
+  </projects>
+  <buildSpec>
+    <buildCommand>
+      <name>org.eclipse.jdt.core.javabuilder</name>
+    </buildCommand>
+  </buildSpec>
+  <natures>
+    <nature>org.eclipse.jdt.core.javanature</nature>
+  </natures>
+</projectDescription>

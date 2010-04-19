@@ -1,0 +1,18 @@
+<classpath>
+  <classpathentry kind="src" path="src/main/java" including="**/*.java"/>
+  <classpathentry kind="output" path="target/classes"/>
+  <classpathentry kind="src" path="/analysisModel"/>
+  <classpathentry kind="src" path="/assembler"/>
+  <classpathentry kind="src" path="/continuousPointModel"/>
+  <classpathentry kind="src" path="/geometry"/>
+  <classpathentry kind="var" path="M2_REPO/iText/iText/5.0.1/iText-5.0.1.jar"/>
+  <classpathentry kind="var" path="M2_REPO/junit/junit/3.8.1/junit-3.8.1.jar"/>
+  <classpathentry kind="src" path="/materialMedia"/>
+  <classpathentry kind="src" path="/model"/>
+  <classpathentry kind="src" path="/model.postp"/>
+  <classpathentry kind="src" path="/model.prep"/>
+  <classpathentry kind="src" path="/parser"/>
+  <classpathentry kind="src" path="/solution"/>
+  <classpathentry kind="src" path="/util"/>
+  <classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/J2SE-1.5"/>
+</classpath>
