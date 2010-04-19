@@ -74,7 +74,9 @@ public class MeshJOGLController extends ControllerJOGL {
 	private NodalLoadsComposer			nodalLoadsComposer;
 	private PreDiscplacementsComposer   preDiscplacementsComposer;
 	private ElementLoadsComposer        elementLoadsComposer;
-
+	private double 						maxLoadValue = 0.0;
+	private double 						minLoadValue = 0.0;
+	
 // ****************************************************************************
 
 	/**
@@ -593,9 +595,62 @@ public class MeshJOGLController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	public synchronized Rectangle2D.Double findMinMax() {
-
 		return null;
 	}
+	
+	/**
+	 *
+	 */
+	public void setLoadValue(double loadValue) {
+		if (loadValue > this.maxLoadValue) {
+			this.maxLoadValue = loadValue;
+		} else if (	loadValue < minLoadValue){
+			this.minLoadValue = loadValue;
+		}
+	}	
+	
+	/**
+	 * 
+	 */
+	public double getAbsMaxLoadValue() {
+		if (Math.abs(maxLoadValue) > Math.abs(minLoadValue) ) {
+			return maxLoadValue;
+		} else {
+			return minLoadValue;
+		}
+	
+	}
+	
+	/**
+	 * @return the maxLoadValue
+	 */
+	public double getMaxLoadValue() {
+		return maxLoadValue;
+	}
+
+	/**
+	 * @param maxLoadValue the maxLoadValue to set
+	 */
+	public void setMaxLoadValue(double maxLoadValue) {
+			this.maxLoadValue = maxLoadValue;
+	}
+	
+	
+	/**
+	 * @return the minLoadValue
+	 */
+	public double getMinLoadValue() {
+		return minLoadValue;
+	}
+
+	/**
+	 * @param minLoadValue the minLoadValue to set
+	 */
+	public void setMinLoadValue(double minLoadValue) {
+		this.minLoadValue = minLoadValue;
+	}
+	
+	
 	
 // ****************************************************************************
 	
