@@ -246,13 +246,16 @@ public abstract class LoadDraw extends Draw {
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setM(m);	
+			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
+			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
 		
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-			double height = delta;
+			double heightCone = this.getHeightCone();
+			double heightCylinder = this.getHeightCylinder();
 			double ray = 0.25 * delta;
 			double precision = 10;
 
@@ -265,11 +268,12 @@ public abstract class LoadDraw extends Draw {
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
 			
 			if (this.getOrientation() > 0.0) {
-				height = -height;					
+				heightCone = -heightCone;
+				heightCylinder = -heightCylinder;
 			} 
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + height, this.getVo().getZ() + Math.sin(i) * ray);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + heightCone, this.getVo().getZ() + Math.sin(i) * ray);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
@@ -338,12 +342,12 @@ public abstract class LoadDraw extends Draw {
 			
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 				
-				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + height, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + heightCone, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
 				p1 = this.translateBack(p1);
 
-				IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + 2.0 * height, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + heightCone + heightCylinder, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
 				p2 = this.translate(p2);
 				p2 = this.rotate(p2);
 				p2 = this.translateBack(p2);
@@ -404,43 +408,7 @@ public abstract class LoadDraw extends Draw {
 			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
 	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
 	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
-//
-//			if (this.getOrientation() > 0.0) {
-//				// draw Cone
-//				gl.glPushMatrix();
-//				ConeDraw cone = new ConeDraw(0.25 * delta, delta, 12, this.getVo(), null);
-//				cone.setOrientation(1);
-//				cone.setM(this.getM());
-//				cone.draw(gl);	
-//				gl.glPopMatrix();
-//				
-//				// draw Cylinder
-//				gl.glPushMatrix();
-//				//CylinderDraw cylinder = new CylinderDraw(0.25 * delta / 2.0, delta, 12, new IPoint3d(this.getVo().getX(), this.getVo().getY() - 1.5 * delta, this.getVo().getZ()), null);
-//				CylinderDraw cylinder = new CylinderDraw(0.25 * delta / 2.0, delta, 12, new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ()), null);
-//				cone.setOrientation(1);
-//				cylinder.setM(this.getM());
-//				cylinder.draw(gl);			
-//				gl.glPopMatrix();		
-//				
-//			} else {
-//				// draw Cone
-//				gl.glPushMatrix();
-//				ConeDraw cone = new ConeDraw(0.25 * delta, delta, 12, this.getVo(), null);
-//				cone.setOrientation(-1);
-//				cone.setM(this.getM());
-//				cone.draw(gl);	
-//				gl.glPopMatrix();
-//				
-//				// draw Cylinder
-//				gl.glPushMatrix();
-//				//CylinderDraw cylinder = new CylinderDraw(0.25 * delta / 2.0, delta, 12, new IPoint3d(this.getVo().getX(), this.getVo().getY() + 1.5 * delta, this.getVo().getZ()), null);
-//				CylinderDraw cylinder = new CylinderDraw(0.25 * delta / 2.0, delta, 12, new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ()), null);
-//				cone.setOrientation(-1);
-//				cylinder.setM(this.getM());
-//				cylinder.draw(gl);			
-//				gl.glPopMatrix();
-//			}
+
 			
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
@@ -468,13 +436,16 @@ public abstract class LoadDraw extends Draw {
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setM(m);	
+			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
+			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
 
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-			double height = delta;
+			double heightCone = this.getHeightCone();
+			double heightCylinder = this.getHeightCylinder();
 			double ray = 0.25 * delta;
 			double precision = 10;
 
@@ -488,11 +459,12 @@ public abstract class LoadDraw extends Draw {
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
 			
 			if (this.getOrientation() > 0.0) {
-				height = -height;					
+				heightCone = -heightCone;
+				heightCylinder = -heightCylinder;
 			} 
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + height);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + heightCone);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
@@ -556,12 +528,12 @@ public abstract class LoadDraw extends Draw {
 			
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 				
-				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + height);
+				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + heightCone);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
 				p1 = this.translateBack(p1);
 
-				IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + 2.0 * height);
+				IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + heightCone + heightCylinder);
 				p2 = this.translate(p2);
 				p2 = this.rotate(p2);
 				p2 = this.translateBack(p2);
@@ -643,14 +615,16 @@ public abstract class LoadDraw extends Draw {
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setM(m);	
+			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
+			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
-
 
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-			double height = delta;
+			double heightCone = this.getHeightCone();
+			double heightCylinder = this.getHeightCylinder();
 			double ray = 0.25 * delta;
 			double precision = 10;
 
@@ -664,11 +638,12 @@ public abstract class LoadDraw extends Draw {
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
 //			
 			if (this.getOrientation() > 0.0) {
-				height = -height;					
+				heightCone = -heightCone;
+				heightCylinder = -heightCylinder;
 			} 
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + height, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
@@ -731,7 +706,7 @@ public abstract class LoadDraw extends Draw {
 			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
 						
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + 1.8*height, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + 1.8*heightCone, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
@@ -753,7 +728,7 @@ public abstract class LoadDraw extends Draw {
 //			this.getColor().getRGBColorComponents(colorsB);
 			gl.glColor3d(0.25, 0.25, 1.0);
 			
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 0.8 * height, this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 0.8 * heightCone, this.getVo().getY(), this.getVo().getZ());
 			p1 = this.translate(p1);
 			p1 = this.rotate(p1);
 			p1 = this.translateBack(p1);
@@ -765,12 +740,12 @@ public abstract class LoadDraw extends Draw {
 				Vertex v3;
 				
 				if (this.getOrientation() > 0.0) {
-					 v3 = new Vertex("", new IPoint3d(this.getVo().getX() + height, this.getVo().getY(), this.getVo().getZ()));
+					 v3 = new Vertex("", new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY(), this.getVo().getZ()));
 					 v1 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
 					 v2 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
 										
 				} else {
-					v3 = new Vertex("", new IPoint3d(this.getVo().getX() + height, this.getVo().getY(), this.getVo().getZ()));
+					v3 = new Vertex("", new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY(), this.getVo().getZ()));
 					 v2 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
 					 v1 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));		
 					 
@@ -801,19 +776,18 @@ public abstract class LoadDraw extends Draw {
 			
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 
-				IPoint3d p = new IPoint3d(this.getVo().getX() + 1.8 * height, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + 1.8 * heightCone, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
 
-				IPoint3d p2 = new IPoint3d(this.getVo().getX() + 2.8 * height, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				IPoint3d p2 = new IPoint3d(this.getVo().getX() + 2.0 * heightCone + heightCylinder, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
 				p2 = this.translate(p2);
 				p2 = this.rotate(p2);
 				p2 = this.translateBack(p2);
 
 				list1.add(p);
-				list2.add(p2);
-				
+				list2.add(p2);				
 			}
 					
 			gl.glPushMatrix();
@@ -885,14 +859,17 @@ public abstract class LoadDraw extends Draw {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
-			this.setM(m);	
+			this.setM(m);
+			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
+			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
 
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-			double height = delta;
+			double heightCone = this.getHeightCone();
+			double heightCylinder = this.getHeightCylinder();
 			double ray = 0.25 * delta;
 			double precision = 10;
 
@@ -905,17 +882,16 @@ public abstract class LoadDraw extends Draw {
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
 			
 			if (this.getOrientation() > 0.0) {
-				height = -height;					
+				heightCone = -heightCone;
+				heightCylinder = -heightCylinder;
 			} 
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + height, this.getVo().getZ() + Math.sin(i) * ray);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + heightCone, this.getVo().getZ() + Math.sin(i) * ray);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
-				
 				list.add(p);
-
 			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
 			}
 
@@ -976,7 +952,7 @@ public abstract class LoadDraw extends Draw {
 			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
 			
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray , this.getVo().getY() + 1.8 * height, this.getVo().getZ() + Math.sin(i) * ray);
+				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray , this.getVo().getY() + 1.8 * heightCone, this.getVo().getZ() + Math.sin(i) * ray);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
 				p1 = this.translateBack(p1);
@@ -993,7 +969,7 @@ public abstract class LoadDraw extends Draw {
 			gl.glPointSize(5);
 			gl.glColor3d(1.0, 0.25, 0.25);
 			
-			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() + 0.8 * height, this.getVo().getZ());
+			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() + 0.8 * heightCone, this.getVo().getZ());
 			p = this.translate(p);
 			p = this.rotate(p);
 			p = this.translateBack(p);
@@ -1045,12 +1021,12 @@ public abstract class LoadDraw extends Draw {
 			
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 				
-				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + 1.8 * height, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + 1.8 * heightCone, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
 				p1 = this.translateBack(p1);
 
-				IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + 2.8 * height, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + 2.0 * heightCone + heightCylinder, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
 				p2 = this.translate(p2);
 				p2 = this.rotate(p2);
 				p2 = this.translateBack(p2);
@@ -1132,6 +1108,8 @@ public abstract class LoadDraw extends Draw {
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setM(m);	
+			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
+			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
 
 
@@ -1139,7 +1117,8 @@ public abstract class LoadDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-			double height = delta;
+			double heightCone = this.getHeightCone();
+			double heightCylinder = this.getHeightCylinder();
 			double ray = 0.25 * delta;
 			double precision = 10;
 
@@ -1153,11 +1132,12 @@ public abstract class LoadDraw extends Draw {
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
 			
 			if (this.getOrientation() > 0.0) {
-				height = -height;					
+				heightCone = -heightCone;
+				heightCylinder = -heightCylinder;
 			} 
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + height);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + heightCone);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
@@ -1215,7 +1195,7 @@ public abstract class LoadDraw extends Draw {
 			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
 			
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + 1.8 * height);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + 1.8 * heightCone);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
@@ -1224,7 +1204,7 @@ public abstract class LoadDraw extends Draw {
 			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
 			}
 			
-			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + 0.8 * height);
+			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + 0.8 * heightCone);
 			p = this.translate(p);
 			p = this.rotate(p);
 			p = this.translateBack(p);
@@ -1280,12 +1260,12 @@ public abstract class LoadDraw extends Draw {
 			
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 				
-				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + 1.8 * height);
+				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + 1.8 * heightCone);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
 				p1 = this.translateBack(p1);
 
-				IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + 2.8 * height);
+				IPoint3d p2 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + 2.0 * heightCone + heightCylinder);
 				p2 = this.translate(p2);
 				p2 = this.rotate(p2);
 				p2 = this.translateBack(p2);

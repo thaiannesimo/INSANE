@@ -141,7 +141,7 @@ public class ElementLoadsComposer implements Composable {
 	
 	double delta = ((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 	double max = ((MeshJOGLController) view.getControllerJOGL()).getAbsMaxLoadValue();
-	double scaleFactor = delta/max;
+	double scaleFactor = 4*delta/max;
 	
 	Iterator<Edge> itr = this.edges.iterator();
 	while (itr.hasNext()) {
@@ -400,7 +400,7 @@ public class ElementLoadsComposer implements Composable {
 
 					// RESTRAINT DZ
 					if (rdza != 0.0) {
-						ElementLineLoadDraw draw = new ElementLineLoadDraw.DZ(listVo, view, null,rot);
+						ElementLineLoadDraw draw = new ElementLineLoadDraw.DZ(listVo, listXLocal, view, null,rot,scaleFactor, rdza, rdzb, length);
 						if (rdza > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);
@@ -415,7 +415,7 @@ public class ElementLoadsComposer implements Composable {
 
 					// Restraint RX
 					if (rrxa != 0.0) {
-						ElementLineLoadDraw draw = new ElementLineLoadDraw.RX(listVo, view, null,rot);
+						ElementLineLoadDraw draw = new ElementLineLoadDraw.RX(listVo, listXLocal, view, null,rot,scaleFactor, rrxa, rrxb, length);
 												
 						if (rrxa > 0) {
 							draw.setOrientation(1);
@@ -432,7 +432,7 @@ public class ElementLoadsComposer implements Composable {
 					// Restraint RY
 
 						if (rrya != 0.0) {
-							ElementLineLoadDraw draw = new ElementLineLoadDraw.RY(listVo, view, null,rot);
+							ElementLineLoadDraw draw = new ElementLineLoadDraw.RY(listVo, listXLocal, view, null,rot,scaleFactor, rrya, rryb, length);
 						
 						if (rrya > 0) {
 							draw.setOrientation(1);
@@ -446,7 +446,7 @@ public class ElementLoadsComposer implements Composable {
 
 					// Restraint RZ
 					if (rrza != 0.0) {
-						ElementLineLoadDraw draw = new ElementLineLoadDraw.RZ(listVo, view, null,rot);
+						ElementLineLoadDraw draw = new ElementLineLoadDraw.RZ(listVo, listXLocal, view, null,rot,scaleFactor, rrza, rrzb, length);
 						if (rrza > 0) {
 							draw.setOrientation(1);
 							draw.setLabelOn(false);

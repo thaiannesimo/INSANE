@@ -142,16 +142,19 @@ public abstract class ElementLineLoadDraw extends Draw {
 
 		/**
 		 * Constructor.
-		 * @param vo vo
-		 * @param view view
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public DZ(ArrayList<IPoint3d> list, IView view, Object represents, IMatrix m) {
+		public DZ(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setM(m);	
+			this.setScaleFactor(scaleFactor);
+			this.setValueA(valueA);
+			this.setValueB(valueB);
+			this.setLenght(lenght);		
+			this.setListLocal(vLocal);
 		}
 
 		/** {@inheritDoc} */
@@ -159,7 +162,14 @@ public abstract class ElementLineLoadDraw extends Draw {
 		public void draw(GL gl) {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.DZ(this.getList().get(i), this.getView(), null, this.getM()); 
-				draw.setOrientation(this.getOrientation());
+				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
+				draw.setHeightCylinder(Math.abs(heigth));
+				if (heigth > 0.0) {
+					draw.setOrientation(1);
+				} else {
+					draw.setOrientation(-1);
+				}
+				
 				draw.draw(gl);	
 			}		
 	
@@ -174,16 +184,19 @@ public abstract class ElementLineLoadDraw extends Draw {
 
 		/**
 		 * Constructor.
-		 * @param vo vo
-		 * @param view view
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public RX(ArrayList<IPoint3d> list, IView view, Object represents, IMatrix m) {
+		public RX(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setM(m);	
+			this.setScaleFactor(scaleFactor);
+			this.setValueA(valueA);
+			this.setValueB(valueB);
+			this.setLenght(lenght);		
+			this.setListLocal(vLocal);
 		}
 
 
@@ -191,9 +204,15 @@ public abstract class ElementLineLoadDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			for (int i = 0; i < this.getList().size(); i++) {
-			
 				LoadDraw draw = new LoadDraw.RX(this.getList().get(i), this.getView(), null, this.getM()); 
-				draw.setOrientation(this.getOrientation());
+				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
+				draw.setHeightCylinder(Math.abs(heigth));
+				if (heigth > 0.0) {
+					draw.setOrientation(1);
+				} else {
+					draw.setOrientation(-1);
+				}
+				
 				draw.draw(gl);	
 			}		
 		}
@@ -207,16 +226,19 @@ public abstract class ElementLineLoadDraw extends Draw {
 
 		/**
 		 * Constructor.
-		 * @param vo vo
-		 * @param view view
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public RY(ArrayList<IPoint3d> list, IView view, Object represents, IMatrix m) {
+		public RY(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setM(m);	
+			this.setScaleFactor(scaleFactor);
+			this.setValueA(valueA);
+			this.setValueB(valueB);
+			this.setLenght(lenght);		
+			this.setListLocal(vLocal);
 		}
 
 		/** {@inheritDoc} */
@@ -224,7 +246,14 @@ public abstract class ElementLineLoadDraw extends Draw {
 		public void draw(GL gl) {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.RY(this.getList().get(i), this.getView(), null, this.getM()); 
-				draw.setOrientation(this.getOrientation());
+				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
+				draw.setHeightCylinder(Math.abs(heigth));
+				if (heigth > 0.0) {
+					draw.setOrientation(1);
+				} else {
+					draw.setOrientation(-1);
+				}
+				
 				draw.draw(gl);	
 			}		
 		}
@@ -237,16 +266,19 @@ public abstract class ElementLineLoadDraw extends Draw {
 
 		/**
 		 * Constructor.
-		 * @param vo vo
-		 * @param view view
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public RZ(ArrayList<IPoint3d> list, IView view, Object represents, IMatrix m) {
+		public RZ(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setM(m);	
+			this.setScaleFactor(scaleFactor);
+			this.setValueA(valueA);
+			this.setValueB(valueB);
+			this.setLenght(lenght);		
+			this.setListLocal(vLocal);
 		}
 
 
@@ -255,7 +287,14 @@ public abstract class ElementLineLoadDraw extends Draw {
 		public void draw(GL gl) {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.RZ(this.getList().get(i), this.getView(), null, this.getM()); 
-				draw.setOrientation(this.getOrientation());
+				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
+				draw.setHeightCylinder(Math.abs(heigth));
+				if (heigth > 0.0) {
+					draw.setOrientation(1);
+				} else {
+					draw.setOrientation(-1);
+				}
+				
 				draw.draw(gl);	
 			}		
 		}
