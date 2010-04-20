@@ -102,8 +102,6 @@ public abstract class LoadDraw extends Draw {
 				p = this.translateBack(p);
 				
 				list.add(p);
-
-			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
 			}
 
 			gl.glRenderMode(GL.GL_RENDER);
@@ -280,7 +278,6 @@ public abstract class LoadDraw extends Draw {
 				
 				list.add(p);
 
-			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
 			}
 
 			gl.glRenderMode(GL.GL_RENDER);
@@ -291,8 +288,6 @@ public abstract class LoadDraw extends Draw {
 			
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-//			float[] colorsB = new float[3];
-//			this.getColor().getRGBColorComponents(colorsB);
 			gl.glColor3d(1.0, 0.25, 0.25);
 
 			for (int i = 0; i < (list.size() - 1); i++) {
@@ -359,9 +354,6 @@ public abstract class LoadDraw extends Draw {
 					
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-			
-//			this.getColor().getRGBColorComponents(colorsB);
-//			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glColor3d(1.0, 0.25, 0.25);
 			
 			for (int i = 0; i < (list1.size() - 1); i++) {
@@ -403,12 +395,10 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-			
-			
+						
 			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
 	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
 	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
-
 			
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
@@ -482,8 +472,6 @@ public abstract class LoadDraw extends Draw {
 			
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-//			float[] colorsB = new float[3];
-//			this.getColor().getRGBColorComponents(colorsB);
 			gl.glColor3d(0.25, 1.0, 0.25);
 
 			for (int i = 0; i < (list.size() - 1); i++) {
@@ -545,9 +533,6 @@ public abstract class LoadDraw extends Draw {
 					
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-			
-//			this.getColor().getRGBColorComponents(colorsB);
-//			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glColor3d(0.25, 1.0, 0.25);
 			
 			for (int i = 0; i < (list1.size() - 1); i++) {
@@ -636,7 +621,7 @@ public abstract class LoadDraw extends Draw {
 			
 			//cone1
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-//			
+			
 			if (this.getOrientation() > 0.0) {
 				heightCone = -heightCone;
 				heightCylinder = -heightCylinder;
@@ -649,8 +634,6 @@ public abstract class LoadDraw extends Draw {
 				p = this.translateBack(p);
 				
 				list.add(p);
-
-			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
 			}
 
 			gl.glRenderMode(GL.GL_RENDER);
@@ -661,8 +644,6 @@ public abstract class LoadDraw extends Draw {
 			
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-//			float[] colorsB = new float[3];
-//			this.getColor().getRGBColorComponents(colorsB);
 			gl.glColor3d(0.25, 0.25, 1.0);
 
 			for (int i = 0; i < (list.size() - 1); i++) {
@@ -704,17 +685,19 @@ public abstract class LoadDraw extends Draw {
 			
 			//cone2
 			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
-						
+
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + 1.8*heightCone, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + 1.8 * heightCone, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
+				 System.out.println("p-original:" + " x: " + p.getX() + " y : " + p.getY() +
+						 " z : " + p.getZ());
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
-				
 				list3.add(p);
 
-			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
-			}
+				 System.out.println("p:" + " x: " + p.getX() + " y : " + p.getY() +
+				 " z : " + p.getZ());
+			} 
 
 			gl.glRenderMode(GL.GL_RENDER);
 			
@@ -724,8 +707,6 @@ public abstract class LoadDraw extends Draw {
 			
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-//			float[] colorsB = new float[3];
-//			this.getColor().getRGBColorComponents(colorsB);
 			gl.glColor3d(0.25, 0.25, 1.0);
 			
 			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 0.8 * heightCone, this.getVo().getY(), this.getVo().getZ());
@@ -903,8 +884,6 @@ public abstract class LoadDraw extends Draw {
 			
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-//			float[] colorsB = new float[3];
-//			this.getColor().getRGBColorComponents(colorsB);
 			gl.glColor3d(1.0, 0.25, 0.25);
 
 			for (int i = 0; i < (list.size() - 1); i++) {
@@ -946,8 +925,7 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-			
-			
+						
 			//cone2
 			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
 			
@@ -1038,9 +1016,6 @@ public abstract class LoadDraw extends Draw {
 					
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-			
-//			this.getColor().getRGBColorComponents(colorsB);
-//			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glColor3d(1.0, 0.25, 0.25);
 			
 			for (int i = 0; i < (list1.size() - 1); i++) {
@@ -1199,9 +1174,7 @@ public abstract class LoadDraw extends Draw {
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
-				
-				list3.add(p);
-			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
+				list3.add(p);		
 			}
 			
 			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + 0.8 * heightCone);
@@ -1316,10 +1289,8 @@ public abstract class LoadDraw extends Draw {
 			gl.glVertex3d(list1.get(0).getX(), list1.get(0).getY(), list1.get(0).getZ());
 			gl.glVertex3d(list1.get(list1.size() - 1).getX(), list1.get(list1.size() - 1).getY(), list1.get(list1.size() - 1).getZ());
 			gl.glEnd();
-
 			gl.glPopMatrix();
-			
-			
+						
 			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
 	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
 	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
@@ -1333,12 +1304,9 @@ public abstract class LoadDraw extends Draw {
 	 * @return The point in global coordinate system.
 	 */
 	public IPoint3d rotate(IPoint3d point) {
-		
-		//System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY() + " z : " + point.getZ());
-		
+	
 		IPoint3d p = new IPoint3d(point.getX(), point.getY() , point.getZ());
 		IVector pVector = p.toVector();
-				
 		IMatrix rot = new IMatrix(this.getM());
 		rot.transpose();
 		IVector temp = rot.mul(pVector);
@@ -1357,8 +1325,6 @@ public abstract class LoadDraw extends Draw {
 		return pt;
 	}
 
-	
-
 	/**
 	 * Translates back.
 	 * 
@@ -1368,10 +1334,7 @@ public abstract class LoadDraw extends Draw {
 	protected IPoint3d translateBack(IPoint3d p) {
 		IPoint3d pt = new IPoint3d(p.getX() + this.vo.getX(), p.getY() + this.vo.getY(), p.getZ() + this.vo.getZ());
 		return pt;
-	}
-
-	
-	
+	}	
 
 	/**
 	 * @return the vo

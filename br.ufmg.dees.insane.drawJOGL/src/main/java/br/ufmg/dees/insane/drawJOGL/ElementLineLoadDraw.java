@@ -319,7 +319,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 	}
 	
 	public double getHeightInDrawUnits(double x) {
-		return (valueA + ((valueB - valueA) / lenght) * x) * scaleFactor;
+		return (valueA + ((valueB - valueA) / lenght) * (x-listLocal.get(0))) * scaleFactor;
 	}
 
 	/**

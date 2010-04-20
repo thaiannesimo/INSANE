@@ -125,9 +125,11 @@ public class ElementLoadsComposer implements Composable {
 		if (combinable.getLoadings().size() > 0) {
 			loading = combinable.getLoadings().get(0);
 		}
-		
+	
+	//the directions
 	ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
 	
+
 	HashMap<String, ArrayList<DomainLoad>> map = loading.getElementLoads();
 	ArrayList<String> list =  new ArrayList<String>();
 	list.addAll(map.keySet());
@@ -139,6 +141,7 @@ public class ElementLoadsComposer implements Composable {
 	loadDraw = new ArrayList<Draw>();
 	Edge edge = new Edge();
 	
+	//scale factor
 	double delta = ((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 	double max = ((MeshJOGLController) view.getControllerJOGL()).getAbsMaxLoadValue();
 	double scaleFactor = 4*delta/max;
@@ -146,12 +149,13 @@ public class ElementLoadsComposer implements Composable {
 	Iterator<Edge> itr = this.edges.iterator();
 	while (itr.hasNext()) {
 	edge = itr.next();
-		
+		//rotation matrix
 		double[][] m = {{edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ()},
 		{edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ()}};
 		IMatrix matrix = new IMatrix(m, 0);
 		IMatrix rot = combinable.getRotationMatrix(matrix);
-				
+		
+		//loads of the current edge
 		ArrayList<DomainLoad> values = map.get(edge.getId());
 		
 		for (int g = 0; g < values.size(); g++) {
@@ -297,7 +301,9 @@ public class ElementLoadsComposer implements Composable {
 					}
 		
 			} else if(values.get(g) instanceof LineLoad){
+				//list with all the X
 				ArrayList<Double> listXLocal = new ArrayList<Double>();
+				//list with all the points that have a load to be draw
 				ArrayList<IPoint3d> listVo = new ArrayList<IPoint3d>();
 				
 				IPoint3d va = new IPoint3d(values.get(g).getList().get(0).getCoord());
@@ -305,31 +311,26 @@ public class ElementLoadsComposer implements Composable {
 				
 				listVo.add(this.toGlobal(new IPoint3d(va.getX(), va.getY(), va.getZ()), rot, edge));
 				listXLocal.add(va.getX());			
-				double vax = va.getX();
 				
+				double vax = va.getX();
 				double length = Math.abs(vb.getX() - vax);
-								
 				int size = (int) (length/delta);
 				
 				for (int i = 1; i <= size; i++) {
 					IPoint3d vLocal = new IPoint3d(vax + i*delta, va.getY(), va.getZ()); 
 					listXLocal.add(vLocal.getX());
 					IPoint3d vo =  this.toGlobal(vLocal, rot, edge);
-					listVo.add(vo);
-				
+					listVo.add(vo);				
 				}
 						
 				HashMap<String, Double> vdMapA = new HashMap<String, Double>();
-				
-				for (int i = 0; i < directions.size(); i++) {
-					vdMapA.put(directions.get(i), values.get(g).getList().get(0).getLoad(i));
-				}			
-				
 				HashMap<String, Double> vdMapB = new HashMap<String, Double>();
 				
 				for (int i = 0; i < directions.size(); i++) {
+					vdMapA.put(directions.get(i), values.get(g).getList().get(0).getLoad(i));
 					vdMapB.put(directions.get(i), values.get(g).getList().get(1).getLoad(i));
 				}			
+									
 					double rdxa = 0.0;
 					double rdya = 0.0;
 					double rdza = 0.0;
@@ -370,7 +371,7 @@ public class ElementLoadsComposer implements Composable {
 						rrza = vdMapA.get("Rz");
 					}
 					
-//					 RESTRAINT DX
+					// RESTRAINT DX
 					if (rdxa != 0.0 || rdxb != 0.0 ) {
 						ElementLineLoadDraw draw = new ElementLineLoadDraw.DX(listVo, listXLocal, view, null,rot,scaleFactor, rdxa, rdxb, length);
 						if (rdxa > 0) {
@@ -434,7 +435,6 @@ public class ElementLoadsComposer implements Composable {
 					}
 
 					// Restraint RY
-
 						if (rrya != 0.0) {
 							ElementLineLoadDraw draw = new ElementLineLoadDraw.RY(listVo, listXLocal, view, null,rot,scaleFactor, rrya, rryb, length);
 						
@@ -476,10 +476,7 @@ public class ElementLoadsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		//gl.glEnable(GL.GL_BLEND);
-		//gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		//if (this.LoadVisualizable.isOn() && !this.view.getViewState().isInAction()) {
-			// Draws supports
+		// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = loadDraw.listIterator();
 			
@@ -487,7 +484,7 @@ public class ElementLoadsComposer implements Composable {
 				draw = sts.next();
 				draw.draw(gl);
 			}
-		//}
+		
 		gl.glDisable(GL.GL_BLEND);
 	}
 	
