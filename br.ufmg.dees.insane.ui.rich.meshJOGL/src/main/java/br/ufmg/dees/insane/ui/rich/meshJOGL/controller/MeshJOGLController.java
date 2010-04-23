@@ -614,9 +614,9 @@ public class MeshJOGLController extends ControllerJOGL {
 	 */
 	public double getAbsMaxLoadValue() {
 		if (Math.abs(maxLoadValue) > Math.abs(minLoadValue) ) {
-			return maxLoadValue;
+			return Math.abs(maxLoadValue);
 		} else {
-			return minLoadValue;
+			return Math.abs(minLoadValue);
 		}
 	
 	}
