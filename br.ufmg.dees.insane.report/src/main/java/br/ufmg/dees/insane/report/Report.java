@@ -134,7 +134,7 @@ public abstract class Report {
 /**************************************************   COVER ELEMENTS   **************************************************/
 			
 			// the title image
-			Image headerImage = Image.getInstance("/home/users/insane/deboracordeiro/dev/insane/insane/trunk/br.ufmg.dees.insane.images/src/main/resources/br/ufmg/dees/insane/images/Insane.jpg");
+			Image headerImage = Image.getInstance("//home//users//insane//deboracordeiro//dev//insane//insane//trunk//br.ufmg.dees.insane.images//src//main//resources//br//ufmg//dees//insane//images//Insane.jpg");
 			headerImage.setAbsolutePosition(72, 690);
 			headerImage.scalePercent(20);
 			document.add(headerImage);
@@ -202,7 +202,7 @@ public abstract class Report {
 			line2.closePathStroke();
 			
 			// the central image
-			Image centralImage = Image.getInstance("/home/users/insane/deboracordeiro/dev/insane/insane/trunk/br.ufmg.dees.insane.images/src/main/resources/br/ufmg/dees/insane/images/Desktop.gif");
+			Image centralImage = Image.getInstance("//home//users//insane//deboracordeiro//dev//insane//insane//trunk//br.ufmg.dees.insane.images//src//main//resources//br//ufmg//dees//insane//images//Desktop.gif");
 			centralImage.setAbsolutePosition(230, 320);
 			centralImage.scalePercent(50);
 			document.add(centralImage);
