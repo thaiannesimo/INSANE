@@ -134,6 +134,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.SetRotationZCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.SetSelectCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.SetStepCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowAllCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowCrackCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowDefaultCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowDegenerationsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowElementLoadsCommand;
@@ -231,6 +232,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command clearSelectionCmd = new SelectClearCommand();
 
 	// Show commands
+	private final Command showCrackCmd = new ShowCrackCommand();
 	private final Command showNodesCmd = new ShowNodesCommand();
 	private final Command showElementsCmd = new ShowElementsCommand();
 	private final Command showDegenerationsCmd = new ShowDegenerationsCommand();
@@ -345,6 +347,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 	// ToolBar Show
 	private static JToolBar showToolBar = new JToolBar();
+	private static CmdButton showCrackButton = new CmdButton("Crk");
 	private static CmdButton showNodesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
 	private static CmdButton showElementsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
 	private static CmdButton showDegenerationsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowGaussPoint.gif")));
@@ -1446,6 +1449,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showToolBar.removeAll();
 		showToolBar.setFloatable(true);
 
+		showToolBar.add(showCrackButton);
+		setDimensionButtons(showCrackButton);
+		showCrackButton.setToolTipText("Show Crack Path");
+		showCrackButton.setCommand(showCrackCmd);
+		showCrackButton.removeListeners();
+		showCrackButton.addActionListener(this);
+		
 		showToolBar.add(showNodesButton);
 		setDimensionButtons(showNodesButton);
 		showNodesButton.setToolTipText("Show Nodes");
@@ -2417,6 +2427,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 */
 	public void setStepLabels(String[] stepLabels) {
 		this.stepLabels = stepLabels;
+	}
+
+	/**
+	 * @return the showCrackButton
+	 */
+	public static CmdButton getShowCrackButton() {
+		return showCrackButton;
 	}
 
 } // end of this class

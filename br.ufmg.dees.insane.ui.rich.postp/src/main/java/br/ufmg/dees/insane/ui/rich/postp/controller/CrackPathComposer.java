@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * The class compose the edges.
+ * The class compose a crack path.
  * @author Samuel Silva Penna
  * @since September 2007
  */
@@ -68,7 +68,7 @@ public class CrackPathComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view of this controller.
-	 * @param edges The The vertices list that is associated with the degeneration.
+	 * @param model The halfEdgeDataStrucutre.
 	 */
 	public CrackPathComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
@@ -84,7 +84,7 @@ public class CrackPathComposer implements Composable {
 	}
 
 	/**
-	 * Compose edges.
+	 * Compose crack path.
 	 */
 	private synchronized void crackCompose() {
 		crackDraw = new ArrayList<LineDraw>();
@@ -99,7 +99,6 @@ public class CrackPathComposer implements Composable {
 	}
 	
 	/** {@inheritDoc} */
-	
 	public synchronized void draw(Graphics2D g) {
 		if (crackPathVisualizable.isCrackOn()) {
 			Draw draw;
@@ -116,46 +115,44 @@ public class CrackPathComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
-
 	}
 
 	/** {@inheritDoc} */
-	
 	public void selectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
-	
 	public String getLabel() {
 		return CrackPathComposer.CRACK_PATH_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	
 	public void deSelectAll() {
 		// TODO Auto-generated method stub
-
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
+	 */
 	public Visualizable getVisualizable() {
 		return this.crackPathVisualizable;
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
+	 */
 	public void setVisualizable(Visualizable visualizable) {
 		this.crackPathVisualizable = (CrackPathVisualizable)visualizable;
-		
 	}
 
 }
