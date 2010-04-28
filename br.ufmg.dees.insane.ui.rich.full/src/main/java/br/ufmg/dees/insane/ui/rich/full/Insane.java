@@ -30,6 +30,7 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileInputStream;
+import java.lang.reflect.Field;
 import java.util.Locale;
 import java.util.Properties;
 
@@ -53,6 +54,9 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportFemBinCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
+
+
+
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers
@@ -228,23 +232,52 @@ public class Insane {
 		}
 		
 //		String system = System.getProperty("os.name");
-//		String libExtension =".dll";
-//				
-//		if(system.contains("Windows")){
+//		String libExtension = ".dll";
+//
+//		if (system.contains("Windows")) {
 //			libExtension = ".dll";
 //		}
-//		if(system.contains("Unix")){
+//		if (system.contains("Unix")) {
 //			libExtension = ".so";
 //		}
 //		String gluegen = "gluegen-rt";
 //		String joglAWT = "jogl_awt";
-//		String joglCG = "joglcg";
+//		String joglCG = "jogl_cg";
 //		String jogl = "jogl";
-//		
-//		System.loadLibrary(gluegen);  
-//		System.loadLibrary(joglAWT);  
-//		System.loadLibrary(joglCG);  
-//		System.loadLibrary(jogl);  
+		
+		//System.out.println (System.getProperty ("java.library.path"));
+		System.out.println (System.getProperty ("java.library.path"));
+		try {
+			Class clazz = ClassLoader.class;
+			Field field = clazz.getDeclaredField("sys_paths");
+
+			boolean accessible = field.isAccessible();
+			if (!accessible)
+			field.setAccessible(true);
+			Object original = field.get(clazz);
+
+			field.set(clazz, null);
+			try {
+			System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
+			
+			System.out.println (System.getProperty ("java.library.path"));
+			System.loadLibrary("jogl");
+			}
+			finally {
+			field.set(clazz, original);
+			field.setAccessible(accessible);
+			}
+			} catch (SecurityException e) {
+			e.printStackTrace();
+			} catch (NoSuchFieldException e) {
+			e.printStackTrace();
+			} catch (IllegalArgumentException e) {
+			e.printStackTrace();
+			} catch (IllegalAccessException e) {
+			e.printStackTrace();
+			}
+	
+  
 		new Insane(currentLocale);
 	}
 
