@@ -48,6 +48,7 @@ public class LoadingUtil implements Serializable {
 	
 	private HashMap<String, DoublePointValues> nodalLoads;
 	private HashMap<String, ArrayList<DomainLoad>> elementLoads;
+	private HashMap<String, DoublePointValues> preStrains;
 	private HashMap<String, DoublePointValues> initialEquivalentNodalLoads;
 	private HashMap<String, DoublePointValues> temperature;
 	
@@ -58,6 +59,7 @@ public class LoadingUtil implements Serializable {
 		this.id = id;
 		this.nodalLoads = new HashMap<String, DoublePointValues>();
 		this.elementLoads = new HashMap<String, ArrayList<DomainLoad>>();
+		this.preStrains = new HashMap<String, DoublePointValues>();
 		this.initialEquivalentNodalLoads = new HashMap<String, DoublePointValues>();
 		this.temperature = new HashMap<String, DoublePointValues>(); 
 	}	
@@ -141,6 +143,7 @@ public class LoadingUtil implements Serializable {
 		return id;
 	}
 
+
 	/**
 	 * @param id the id to set
 	 */
@@ -158,9 +161,22 @@ public class LoadingUtil implements Serializable {
 	/**
 	 * @param initialEquivalentNodalLoads the initialEquivalentNodalLoads to set
 	 */
-	public void setInitialEquivalentNodalLoads(
-			HashMap<String, DoublePointValues> initialEquivalentNodalLoads) {
+	public void setInitialEquivalentNodalLoads(HashMap<String, DoublePointValues> initialEquivalentNodalLoads) {
 		this.initialEquivalentNodalLoads = initialEquivalentNodalLoads;
+	}
+	
+	/**
+	 * @return the preStrains
+	 */
+	public HashMap<String, DoublePointValues> getPreStrains() {
+		return preStrains;
+	}
+
+	/**
+	 * @param preStrains the preStrains to set
+	 */
+	public void setPreStrains(HashMap<String, DoublePointValues> preStrains) {
+		this.preStrains = preStrains;
 	}
 
 }
