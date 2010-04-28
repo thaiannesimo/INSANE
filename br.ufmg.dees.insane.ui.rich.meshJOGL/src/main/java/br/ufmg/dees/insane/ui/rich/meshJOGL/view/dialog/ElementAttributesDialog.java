@@ -764,15 +764,6 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			loadingsTemp.setEnabled(true);
 			btnNewLoadingTemp.setEnabled(true);
 			
-//			HashMap<String, Double> map = new HashMap<String, Double>();
-//			for (int k = 0; k < leftListTemp.size(); k++) {
-//				map.put(leftListTemp.get(k), (Double) tableTemperature.getComponentValue(k));
-//			}
-//			
-//			for (int c = 0; c < edgeList.size(); c++) {
-//				edgeList.get(c).getValues().put("TEMPERATURE-" + (loadingsTemp.getSelectedItem() + ""), map);
-//			}
-			
 			for (int c = 0; c < edgeList.size(); c++) {
 				DoublePointValues valuesT = new DoublePointValues();
 				valuesT.setPoint(edgeList.get(c).getVStart().getCoords());
@@ -795,19 +786,20 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			loadingsPS.setEnabled(true);
 			btnNewLoadingPS.setEnabled(true);
 			
-			HashMap<String, Double> map = new HashMap<String, Double>();
-			for (int k = 0; k < leftList.size(); k++) {
-				map.put(leftList.get(k), (Double) tablePreStrains.getComponentValue(k, 1));
-			}
-			
-			HashMap<String, Double> map2 = new HashMap<String, Double>();
-			for (int k = 0; k < leftList.size(); k++) {
-				map2.put(leftList.get(k), (Double) tablePreStrains.getComponentValue(k, 2));
-			}
-			
 			for (int c = 0; c < edgeList.size(); c++) {
-				edgeList.get(c).getValues().put("PRE_STRAINS-" + (loadingsPS.getSelectedItem() + "-I"), map);
-				edgeList.get(c).getValues().put("PRE_STRAINS-" + (loadingsPS.getSelectedItem() + "-F"), map2);
+				DoublePointValues valuesI = new DoublePointValues();
+				valuesI.setPoint(edgeList.get(c).getVStart().getCoords());
+				
+				DoublePointValues valuesF = new DoublePointValues();
+				valuesF.setPoint(edgeList.get(c).getVEnd().getCoords());
+				
+				for (int k = 0; k < leftList.size(); k++) {
+					valuesI.addPointValue((Double) tablePreStrains.getComponentValue(k, 1));
+					valuesF.addPointValue((Double) tablePreStrains.getComponentValue(k, 2));
+				}
+			
+				this.combinable.getLoading((String) loadingsPS.getSelectedItem()).getPreStrains().put(edgeList.get(c).getId() + "-I", valuesI);
+				this.combinable.getLoading((String) loadingsPS.getSelectedItem()).getPreStrains().put(edgeList.get(c).getId() + "-F", valuesF);
 			}
 			
 		} else if (e.getSource() == btnAcceptEN) {

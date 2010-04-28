@@ -40,7 +40,12 @@ import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.report.framedStaticLinear.BeamStaticLinearReport;
+import br.ufmg.dees.insane.report.framedStaticLinear.GridStaticLinearReport;
 import br.ufmg.dees.insane.report.framedStaticLinear.PlaneFrameStaticLinearReport;
+import br.ufmg.dees.insane.report.framedStaticLinear.PlaneTrussStaticLinearReport;
+import br.ufmg.dees.insane.report.framedStaticLinear.SpaceFrameStaticLinearReport;
+import br.ufmg.dees.insane.report.framedStaticLinear.SpaceTrussStaticLinearReport;
 
 import com.itextpdf.text.BadElementException;
 import com.itextpdf.text.BaseColor;
@@ -134,7 +139,7 @@ public abstract class Report {
 /**************************************************   COVER ELEMENTS   **************************************************/
 			
 			// the title image
-			Image headerImage = Image.getInstance("//home//users//insane//deboracordeiro//dev//insane//insane//trunk//br.ufmg.dees.insane.images//src//main//resources//br//ufmg//dees//insane//images//Insane.jpg");
+			Image headerImage = Image.getInstance(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
 			headerImage.setAbsolutePosition(72, 690);
 			headerImage.scalePercent(20);
 			document.add(headerImage);
@@ -202,7 +207,7 @@ public abstract class Report {
 			line2.closePathStroke();
 			
 			// the central image
-			Image centralImage = Image.getInstance("//home//users//insane//deboracordeiro//dev//insane//insane//trunk//br.ufmg.dees.insane.images//src//main//resources//br//ufmg//dees//insane//images//Desktop.gif");
+			Image centralImage = Image.getInstance(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
 			centralImage.setAbsolutePosition(230, 320);
 			centralImage.scalePercent(50);
 			document.add(centralImage);
@@ -489,15 +494,15 @@ public abstract class Report {
 		if (combinable.getAnalysisModel() instanceof PlaneFrame) {
 			report = new PlaneFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
 		} else if (combinable.getAnalysisModel() instanceof PlaneTruss) {
-			//report = new PlaneTrussReport(file, path, getFemModel());
+			report = new PlaneTrussStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
 		} else if (combinable.getAnalysisModel() instanceof Grid) {
-			//report = new GridReport(path, getFemModel());
+			report = new GridStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
 		} else if (combinable.getAnalysisModel() instanceof Beam) {
-			//report = new BeamReport(path, getFemModel());
+			report = new BeamStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
 		} else if (combinable.getAnalysisModel() instanceof SpaceTruss) {
-			//report = new SpaceTrussReport(path, getFemModel());
+			report = new SpaceTrussStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
 		} else if (combinable.getAnalysisModel() instanceof SpaceFrame) {
-			//report = new SpaceFrameReport(path, getFemModel());
+			report = new SpaceFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
 		}
 
 		return report.composeReport();

@@ -137,7 +137,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
 		}
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg5"), getTabPreDisplacements());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
+		if (combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneFrame") || combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneTruss")) {
+			tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
+		}
 		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, tabbedPane);
@@ -461,14 +463,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 						
 					}
 					
-					Double valueAX = (Double) tableAngles.getComponentValue(0);
-					this.vertexList.get(i).setValue("ANGLE-X", valueAX);
-					
-					Double valueAY = (Double) tableAngles.getComponentValue(1);
-					this.vertexList.get(i).setValue("ANGLE-Y", valueAY);
-					
-					Double valueAZ = (Double) tableAngles.getComponentValue(2);
-					this.vertexList.get(i).setValue("ANGLE-Z", valueAZ);
+					if (combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneFrame") || combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneTruss")) {
+						Double valueAX = (Double) tableAngles.getComponentValue(0);
+						this.vertexList.get(i).setValue("ANGLE-X", valueAX);
+						
+						Double valueAY = (Double) tableAngles.getComponentValue(1);
+						this.vertexList.get(i).setValue("ANGLE-Y", valueAY);
+						
+						Double valueAZ = (Double) tableAngles.getComponentValue(2);
+						this.vertexList.get(i).setValue("ANGLE-Z", valueAZ);
+					}
 					
 				}
 				
