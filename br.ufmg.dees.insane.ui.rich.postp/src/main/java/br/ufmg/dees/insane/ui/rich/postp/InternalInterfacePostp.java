@@ -1628,6 +1628,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		((GaussSelectionCommand) this.gaussSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((SelectClearCommand) this.clearSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
+		((ShowCrackCommand) this.showCrackCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((ShowNodesCommand) this.showNodesCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((ShowElementsCommand) this.showElementsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((ShowDegenerationsCommand) this.showDegenerationsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
@@ -1981,6 +1982,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		intFrame.setAxisCheckBoxes();
 		Color c = new Color(238, 238, 238);
 
+		if (((PostpViewState) view.getViewState()).getCrackPathVisualizable().isOn()) {
+			InternalInterfacePostp.getShowCrackButton().setBackground(Color.cyan);
+		} else {
+			InternalInterfacePostp.getShowCrackButton().setBackground(c);
+		}
+
+		
 		if (((PostpViewState) view.getViewState()).getVertexVisualizable().isOn()) {
 			InternalInterfacePostp.getShowNodesButton().setBackground(Color.cyan);
 		} else {

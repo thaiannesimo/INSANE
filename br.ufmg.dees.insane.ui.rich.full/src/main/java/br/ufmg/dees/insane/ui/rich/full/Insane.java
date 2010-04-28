@@ -248,7 +248,7 @@ public class Insane {
 		//System.out.println (System.getProperty ("java.library.path"));
 		System.out.println (System.getProperty ("java.library.path"));
 		try {
-			Class clazz = ClassLoader.class;
+			Class<ClassLoader> clazz = ClassLoader.class;
 			Field field = clazz.getDeclaredField("sys_paths");
 
 			boolean accessible = field.isAccessible();

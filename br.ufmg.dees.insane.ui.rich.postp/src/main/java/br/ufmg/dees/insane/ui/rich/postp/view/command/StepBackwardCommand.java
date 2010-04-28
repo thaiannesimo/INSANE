@@ -66,7 +66,7 @@ public class StepBackwardCommand implements Command {
 	/** {@inheritDoc} */
 	
 	public void execute() {
-		if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
+		//if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
 			StepPostp current = (this.parent.getModel());
 			int index = this.parent.getPostpModel().getStepList().indexOf(current);
 			int cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
@@ -81,10 +81,10 @@ public class StepBackwardCommand implements Command {
 				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index - 1)));
 			}
 			this.parent.getView().getDrawingArea().repaint();
-		} else {
-			String message = "You must set Deformed shape!";
-			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
+//		} else {
+//			String message = "You must set Deformed shape!";
+//			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+//		}
 		//((PostpViewState) this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
 		this.parent.getView().getController().compose();
 		this.parent.getView().getDrawingArea().repaint();

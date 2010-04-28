@@ -60,11 +60,13 @@ public class ShowCrackCommand implements Command {
 	public void execute() {
 		Color c = new Color(238, 238, 238);
 		this.state = (PostpViewState) (parent.getView().getViewState());
-		if (this.state.getCrackPathVisualizable().isOn()) {
+		if (this.state.getCrackPathVisualizable().isCrackOn()) {
 			this.state.getCrackPathVisualizable().setIsOn(false);
+			this.state.getCrackPathVisualizable().setCrackOn(false);
 			InternalInterfacePostp.getShowCrackButton().setBackground(c);
 		} else {
 			this.state.getCrackPathVisualizable().setIsOn(true);
+			this.state.getCrackPathVisualizable().setCrackOn(true);
 			InternalInterfacePostp.getShowCrackButton().setBackground(Color.CYAN);
 		}
 		this.parent.getView().getDrawingArea().recompose();
