@@ -117,12 +117,19 @@ public class GenerateReportCommand implements Command {
 
 		Combinable combinable = intFrame.getCombinable();
 		HalfEdgeDataStructure dataStructure = ((InternalInterfacePostpJOGL) intFrame).getDataStructures().get(0);
-		String activeLoadCombination = ((InternalInterfacePostpJOGL) intFrame).getTitle().split("Post-Processor: model-LoadComb")[1];
+		String activeLoadCombination = "";
+		try {
+			activeLoadCombination = ((InternalInterfacePostpJOGL) intFrame).getTitle().split("Post-Processor: model-LoadComb")[1];
+		} catch (Exception e) {
+			activeLoadCombination = ((InternalInterfacePostpJOGL) intFrame).getTitle().split("Pós-Processador: model-LoadComb")[1];
+		}
 		File file = fileChooser.getSelectedFile();
 		boolean generated = Report.getReport(file, path, combinable, dataStructure, activeLoadCombination);
 		if (!generated) {
 			System.out.println("ERRO! ERRO! ERRO! RELATÓRIO NÃO GERADO! ERRO! ERRO! ERRO!");
 			file.delete();
+		} else {
+			//File tempFile = new File("/home/users/insane/deboracordeiro" + );
 		}
 		
 		/*******************************************************************************/

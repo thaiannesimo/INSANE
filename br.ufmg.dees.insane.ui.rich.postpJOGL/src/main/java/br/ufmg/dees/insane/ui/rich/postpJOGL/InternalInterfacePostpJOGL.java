@@ -160,7 +160,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ViewLocalAxisCommand;
 /**
  * @author Samuel Penna, Roque Pitangueira
  * @since 29/10/2008
- * 
  */
 public class InternalInterfacePostpJOGL extends InsaneInternalInterface implements InternalFrameListener {
 

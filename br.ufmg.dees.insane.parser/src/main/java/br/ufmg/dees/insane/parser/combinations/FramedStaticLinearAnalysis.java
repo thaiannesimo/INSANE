@@ -100,7 +100,10 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		super.setProblemDriver(new Frame());
 		super.setLoadings(new ArrayList<LoadingUtil>());
-		super.setLoadCombinations(new ArrayList<LoadCombinationUtil>());
+		ArrayList<LoadCombinationUtil> combinationList = new ArrayList<LoadCombinationUtil>();
+		LoadCombinationUtil loadCombination = new LoadCombinationUtil("LoadCombination1");
+		combinationList.add(loadCombination);
+		super.setLoadCombinations(combinationList);
 		super.setLoadCases(new ArrayList<LoadCaseUtil>());
 		
 	}

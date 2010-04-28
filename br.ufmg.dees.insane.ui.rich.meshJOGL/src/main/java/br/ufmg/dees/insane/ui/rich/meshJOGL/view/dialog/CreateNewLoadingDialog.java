@@ -46,7 +46,9 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
 import br.ufmg.dees.insane.util.loads.LoadingUtil;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
@@ -58,7 +60,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
 	private static final long	serialVersionUID	= 1L;
-	
 	private JButton				btnOk, btnCancel;
 	private boolean				existName;
 	private JTextField			txtfName;
@@ -67,16 +68,15 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 	private ResourceBundle		bundle2;
 	private ArrayList<String>	loadingNames;
 	private Combinable          combinable;
-	private JComboBox[]           loadings;
-	
-	
+	private JComboBox[]         loadings;
+	private InternalInterface	intFrame;
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
 	 * @param loadings the JCombobox
 	 */
 	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox[] loadings) {
-		
+		this.intFrame = intFrame;
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
 		this.loadings = loadings;
@@ -86,8 +86,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		initialize();
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
-		//this.validate();
-		
+	
 	}
 
 // ****************************************************************************
@@ -123,6 +122,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					LoadingUtil loading = new LoadingUtil(txtfName.getText());
 					combinable.getLoadings().add(loading);
+					
 					int x = loadingNames.size() + 1;
 					
 					LoadCaseUtil loadCase = new LoadCaseUtil(bundle2.getString("loadCase") + " " + x);
@@ -136,6 +136,8 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 										
 					combinable.getLoadCases().add(loadCase);
 					
+					combinable.getLoadCombination("LoadCombination1").add(loadCase);
+					((MeshJOGLController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
 					for (int i = 0; i < loadings.length; i++) {
 					
 						loadings[i].removeAllItems();

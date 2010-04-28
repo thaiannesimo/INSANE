@@ -45,7 +45,9 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
 import br.ufmg.dees.insane.util.loads.LoadingUtil;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
@@ -176,11 +178,14 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					
 					try {
 						combinable.getLoadCases().add(loadCase);
+						
 					} catch (NullPointerException e) {
 						combinable.setLoadCases(new ArrayList<LoadCaseUtil>());
 						combinable.getLoadCases().add(loadCase);
 					}
 					
+					combinable.getLoadCombination("LoadCombination1").add(loadCase);
+					((MeshJOGLController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
 					ArrayList<String> loadCases = new ArrayList<String>();
 					try {
 						loadCases = combinable.getLoadCasesLabels();

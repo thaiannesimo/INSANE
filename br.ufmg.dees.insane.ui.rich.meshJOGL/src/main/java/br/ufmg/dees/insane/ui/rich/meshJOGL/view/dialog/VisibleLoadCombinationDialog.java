@@ -1,0 +1,460 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
+
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
+
+/**
+ * An abstract class extending JDialog representing a dialog on screen.
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Débora Coelho
+ * @since 27 april 2010
+ */
+public class VisibleLoadCombinationDialog extends JDialog implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+	public static final int CANCEL_OPTION = 1;
+	private JButton btnOk, btnCancel;
+	private JButton buttonToRight, buttonToLeft, buttonSelect;
+	private Container container;
+	private InternalInterfaceAttributes intFrame;
+	private InsaneInterface frame;
+	private String gAnModelChoosed;
+	private ResourceBundle bundle;
+	private ResourceBundle bundle2;
+	private final int w;
+	private JList combinationsList;
+	private JList usedLoadCasesList;
+	private JList notUsedLoadCasesList;
+	private Combinable combinable;
+	private LoadCombinationUtil loadCombination;
+	private int aux;
+	private MeshJOGLController controller;
+	private ArrayList<String> usedLoadCasesLabels = new ArrayList<String>();
+	private ArrayList<String> notUsedLoadCasesLabels = new ArrayList<String>();
+
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
+	public VisibleLoadCombinationDialog(InternalInterfaceAttributes parent) {
+		this.intFrame = parent;
+		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.controller = intFrame.getController();
+		this.combinable = intFrame.getCombinable();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
+		this.w = 540;
+		this.init();
+		this.setDimensionComponent(this, new Dimension(w, 300));
+		this.setLocationRelativeTo(frame);
+		this.setResizable(false);
+		this.setModal(false);
+		this.validate();
+	}
+
+	/** Initializes the components of the dialog. */
+	public void init() {
+		this.setTitle(bundle2.getString("dlgLCombLoadCombination"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+		container = getContentPane();
+		container.add(BorderLayout.CENTER, getMainPanel());
+		container.add(BorderLayout.SOUTH, getPanelButtons());
+		
+	}
+
+	/**
+	 * Returns the loading column 1 panel.
+	 * @return loadingColumn1Panel
+	 */
+	private JPanel getMainPanel() {
+		Dimension dimMainPanel = new Dimension(w, 130);
+		Dimension dimScrollPanel = new Dimension(160, 170);
+		Dimension dimSmallPanel = new Dimension(170, 230);
+
+		JPanel mainPanel = new JPanel();
+		mainPanel.setLayout(null);
+		mainPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY));
+		this.setDimensionComponent(mainPanel, dimMainPanel);
+
+		JPanel smallPanel1 = new JPanel();
+		smallPanel1.setLayout(null);
+		smallPanel1.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLCombCombinations")));
+		this.setDimensionComponent(smallPanel1, dimSmallPanel);
+		smallPanel1.setLocation(5, 0);
+
+		JPanel smallPanel2 = new JPanel();
+		smallPanel2.setLayout(null);
+		smallPanel2.setBorder(BorderFactory.createTitledBorder("Visible"));
+		this.setDimensionComponent(smallPanel2, dimSmallPanel);
+		smallPanel2.setLocation(180, 0);
+
+		JPanel smallPanel3 = new JPanel();
+		smallPanel3.setLayout(null);
+		smallPanel3.setBorder(BorderFactory.createTitledBorder("Invisible"));
+		this.setDimensionComponent(smallPanel3, dimSmallPanel);
+		smallPanel3.setLocation(355, 0);
+
+		combinationsList = new JList();
+		String[] combinationLabels = null;
+		try {
+			combinationLabels = new String[combinable.getLoadCombinations().size()];
+			for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+				combinationLabels[i] = combinable.getLoadCombinations().get(i).getLabel();
+				if (!controller.getVisibleLoads().containsKey(combinationLabels[i])) {
+					controller.getVisibleLoads().put(combinationLabels[i], new ArrayList<String>());
+				}
+			}
+
+		} catch (NullPointerException e) {
+			combinationLabels = new String[0];
+
+		}
+		
+		
+		combinationsList.setListData(combinationLabels);
+		combinationsList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		combinationsList.setSelectedIndex(0);
+		combinationsList.setAutoscrolls(true);
+		combinationsList.setForeground(Color.green);
+		combinationsList.setBackground(Color.black);
+
+		int size = 0;
+
+		try {
+			size = combinable.getLoadCombinations().size();
+		} catch (NullPointerException e) {
+			loadCombination = new LoadCombinationUtil();
+		}
+
+		for (int i = 0; i < size; i++) {
+			if (combinable.getLoadCombinations().get(i).getLabel().equals((String) combinationsList.getSelectedValue())) {
+				loadCombination = combinable.getLoadCombinations().get(i);
+				aux = i;
+			}
+		}
+
+		final JScrollPane scrollPane1 = new JScrollPane(combinationsList);
+		scrollPane1.setBorder(BorderFactory.createLoweredBevelBorder());
+		scrollPane1.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		this.setDimensionComponent(scrollPane1, dimScrollPanel);
+		scrollPane1.setLocation(5, 20);
+
+		smallPanel1.add(scrollPane1);
+
+		usedLoadCasesList = new JList();
+
+		for (int i = 0; i < controller.getVisibleLoads().get(loadCombination.getLabel()).size(); i++) {
+			if (combinable.getLoadCombinations().get(aux).getLoadCase(controller.getVisibleLoads().get(loadCombination.getLabel()).get(i)) != null) {
+				usedLoadCasesLabels.add(controller.getVisibleLoads().get(loadCombination.getLabel()).get(i));
+			}
+		}
+
+		usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
+		usedLoadCasesList.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+		usedLoadCasesList.setAutoscrolls(true);
+		usedLoadCasesList.setForeground(Color.green);
+		usedLoadCasesList.setBackground(Color.black);
+		usedLoadCasesList.setEnabled(false);
+
+		final JScrollPane scrollPane2 = new JScrollPane(usedLoadCasesList);
+		scrollPane2.setBorder(BorderFactory.createLoweredBevelBorder());
+		scrollPane2.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		this.setDimensionComponent(scrollPane2, dimScrollPanel);
+		scrollPane2.setLocation(5, 20);
+
+		smallPanel2.add(scrollPane2);
+
+		notUsedLoadCasesList = new JList();
+
+		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+
+		for (int i = 0; i < combinable.getLoadCombinations().get(aux).getLoadCasesList().size(); i++) {
+			if (!controller.getVisibleLoads().get(loadCombination.getLabel()).contains(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i).getLabel())) {
+				notUsedLoadCases.add(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i));
+			}
+		}
+
+		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+			notUsedLoadCasesLabels.add(notUsedLoadCases.get(i).getLabel());
+		}
+
+		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
+		notUsedLoadCasesList.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+		notUsedLoadCasesList.setAutoscrolls(true);
+		notUsedLoadCasesList.setForeground(Color.green);
+		notUsedLoadCasesList.setBackground(Color.black);
+		notUsedLoadCasesList.setEnabled(false);
+
+		final JScrollPane scrollPane3 = new JScrollPane(notUsedLoadCasesList);
+		scrollPane3.setBorder(BorderFactory.createLoweredBevelBorder());
+		scrollPane3.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		this.setDimensionComponent(scrollPane3, dimScrollPanel);
+		scrollPane3.setLocation(5, 20);
+
+		smallPanel3.add(scrollPane3);
+
+		buttonSelect = new JButton();
+		buttonSelect.setText(bundle2.getString("select"));
+		buttonSelect.setFont(new Font("Arial", Font.PLAIN, 11));
+		buttonSelect.setBounds(35, 195, 100, 25);
+		buttonSelect.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				if (buttonSelect.getText().equals("Select")) {
+					btnOk.setEnabled(false);
+
+					buttonSelect.setText(bundle2.getString("update"));
+					combinationsList.setEnabled(false);
+
+					usedLoadCasesList.setEnabled(true);
+					notUsedLoadCasesList.setEnabled(true);
+
+					buttonToRight.setEnabled(true);
+					buttonToLeft.setEnabled(true);
+
+					for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+						if (combinable.getLoadCombinations().get(i).getLabel().equals(combinationsList.getSelectedValue() + "")) {
+							aux = i;
+						}
+					}
+					usedLoadCasesLabels = new ArrayList<String>();
+
+					for (int i = 0; i < controller.getVisibleLoads().get(loadCombination.getLabel()).size(); i++) {
+						try {
+							if (combinable.getLoadCombinations().get(aux).getLoadCase(controller.getVisibleLoads().get(loadCombination.getLabel()).get(i)) != null) {
+								usedLoadCasesLabels.add(controller.getVisibleLoads().get(loadCombination.getLabel()).get(i));
+							}
+						}catch (Exception e) {
+							// TODO: handle exception
+						}
+						
+					}
+
+					usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
+
+					notUsedLoadCasesList = new JList();
+
+					ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+
+					notUsedLoadCasesLabels = new ArrayList<String>();
+
+					for (int i = 0; i < combinable.getLoadCombinations().get(aux).getLoadCasesList().size(); i++) {
+						if (!controller.getVisibleLoads().get(loadCombination.getLabel()).contains(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i).getLabel())) {
+							notUsedLoadCases.add(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i));
+						}
+					}
+
+					for (int i = 0; i < notUsedLoadCases.size(); i++) {
+						notUsedLoadCasesLabels.add(notUsedLoadCases.get(i).getLabel());
+					}
+
+					notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
+
+					scrollPane1.repaint();
+					scrollPane2.repaint();
+					scrollPane3.repaint();
+				} else {
+
+					btnOk.setEnabled(true);
+
+					buttonSelect.setText(bundle2.getString("select"));
+					combinationsList.setEnabled(true);
+
+					usedLoadCasesList.setEnabled(false);
+					notUsedLoadCasesList.setEnabled(false);
+
+					buttonToRight.setEnabled(false);
+					buttonToLeft.setEnabled(false);
+
+					scrollPane1.repaint();
+					scrollPane2.repaint();
+					scrollPane3.repaint();
+
+				}
+
+			}
+		});
+
+		smallPanel1.add(buttonSelect);
+
+		buttonToRight = new JButton();
+		buttonToRight.setText(bundle2.getString("remove"));
+		buttonToRight.setFont(new Font("Arial", Font.PLAIN, 11));
+		buttonToRight.setBounds(35, 195, 100, 25);
+		buttonToRight.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+
+				for (int i = 0; i < usedLoadCasesList.getSelectedValues().length; i++) {
+					usedLoadCasesLabels.remove((String) usedLoadCasesList.getSelectedValues()[i]);
+					
+					if (controller.getVisibleLoads().get(loadCombination.getLabel()).contains((String) usedLoadCasesList.getSelectedValues()[i])) {
+						controller.getVisibleLoads().get(loadCombination.getLabel()).remove((String) usedLoadCasesList.getSelectedValues()[i]);
+					}
+				}
+
+				usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
+
+				for (int i = 0; i < usedLoadCasesList.getSelectedValues().length; i++) {
+					notUsedLoadCasesLabels.add((String) usedLoadCasesList.getSelectedValues()[i]);
+				}
+
+				notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
+
+				scrollPane2.repaint();
+				scrollPane3.repaint();
+
+			}
+		});
+		buttonToRight.setEnabled(false);
+
+		smallPanel2.add(buttonToRight);
+
+		buttonToLeft = new JButton();
+		buttonToLeft.setText(bundle2.getString("add"));
+		buttonToLeft.setFont(new Font("Arial", Font.PLAIN, 11));
+		buttonToLeft.setBounds(35, 195, 100, 25);
+		buttonToLeft.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+
+				for (int i = 0; i < notUsedLoadCasesList.getSelectedValues().length; i++) {
+					notUsedLoadCasesLabels.remove((String) notUsedLoadCasesList.getSelectedValues()[i] + "");
+				}
+
+				notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
+
+				for (int i = 0; i < notUsedLoadCasesList.getSelectedValues().length; i++) {
+					usedLoadCasesLabels.add((String) notUsedLoadCasesList.getSelectedValues()[i] +"");
+					if (!controller.getVisibleLoads().get(loadCombination.getLabel()).contains((String) notUsedLoadCasesList.getSelectedValues()[i] + "")) {
+						controller.getVisibleLoads().get(loadCombination.getLabel()).add((String) notUsedLoadCasesList.getSelectedValues()[i] + "");
+					}
+				}
+
+				usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
+								
+				scrollPane2.repaint();
+				scrollPane3.repaint();
+
+			}
+		});
+		buttonToLeft.setEnabled(false);
+
+		smallPanel3.add(buttonToLeft);
+
+		mainPanel.add(smallPanel1);
+		mainPanel.add(smallPanel2);
+		mainPanel.add(smallPanel3);
+
+		return mainPanel;
+	}
+
+	/**
+	 * @return panelButtons
+	 */
+	private JPanel getPanelButtons() {
+		Dimension dimButtons = new Dimension(100, 25);
+
+		JPanel panelButtons = new JPanel();
+		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
+
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnOk.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				dispose();
+			}
+		});
+
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
+		btnCancel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("Cancel");
+				dispose();
+			}
+		});
+
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
+
+		return panelButtons;
+	}
+
+	/** {@inheritDoc} */
+	public void actionPerformed(ActionEvent e) {
+	}
+
+	/**
+	 * Sets the dimensions for the components.
+	 * @param comp the component that will be dimensioned.
+	 * @param dim the value of dimension.
+	 */
+	private void setDimensionComponent(Component comp, Dimension dim) {
+		comp.setSize(dim);
+		comp.setPreferredSize(dim);
+		comp.setMinimumSize(dim);
+		comp.setMaximumSize(dim);
+	}
+
+	/**
+	 * Returns a string to identifies the analysis type.
+	 * @return the globalAnModelType
+	 */
+	public String getAnalysisTypeId() {
+		return gAnModelChoosed;
+	}
+
+}

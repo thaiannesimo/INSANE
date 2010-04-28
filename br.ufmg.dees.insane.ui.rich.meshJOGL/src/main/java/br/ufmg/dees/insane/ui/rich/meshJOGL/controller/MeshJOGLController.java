@@ -61,7 +61,6 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 24 July 2009
  */
-
 public class MeshJOGLController extends ControllerJOGL {
 
 	private IViewJOGL					view;
@@ -76,8 +75,9 @@ public class MeshJOGLController extends ControllerJOGL {
 	private ElementLoadsComposer        elementLoadsComposer;
 	private double 						maxLoadValue = 0.0;
 	private double 						minLoadValue = 0.0;
-	
-// ****************************************************************************
+	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
+	private String						visibleLoadCombination = "";
+	// ****************************************************************************
 
 	/**
 	 * The constructor method xyplot_controller, initializes IView.
@@ -618,7 +618,6 @@ public class MeshJOGLController extends ControllerJOGL {
 		} else {
 			return Math.abs(minLoadValue);
 		}
-	
 	}
 	
 	/**
@@ -648,6 +647,34 @@ public class MeshJOGLController extends ControllerJOGL {
 	 */
 	public void setMinLoadValue(double minLoadValue) {
 		this.minLoadValue = minLoadValue;
+	}
+
+	/**
+	 * @return the visibleLoads
+	 */
+	public HashMap<String, ArrayList<String>> getVisibleLoads() {
+		return visibleLoads;
+	}
+
+	/**
+	 * @param visibleLoads the visibleLoads to set
+	 */
+	public void setVisibleLoads(HashMap<String, ArrayList<String>> visibleLoads) {
+		this.visibleLoads = visibleLoads;
+	}
+
+	/**
+	 * @return the visibleLoadcombination
+	 */
+	public String getVisibleLoadCombination() {
+		return visibleLoadCombination;
+	}
+
+	/**
+	 * @param visibleLoadcombination the visibleLoadcombination to set
+	 */
+	public void setVisibleLoadCombination(String visibleLoadCombination) {
+		this.visibleLoadCombination = visibleLoadCombination;
 	}
 	
 	

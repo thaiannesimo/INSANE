@@ -141,7 +141,6 @@ public class LoadingUtil implements Serializable {
 		return id;
 	}
 
-
 	/**
 	 * @param id the id to set
 	 */

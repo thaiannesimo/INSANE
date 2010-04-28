@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
 import br.ufmg.dees.insane.util.loads.LoadingUtil;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -99,13 +100,7 @@ public class NodalLoadsComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void compose() {
-//		if (this.nodalLoadVisualizable.isOn() && !this.viewState.isInAction()) {
-//			if (((MeshJOGLPrepController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-//				restraintsCompose();
-//			} else {
-//				restraintsComposeSelection();
-//			}
-//		}
+		
 		if (this.nodalLoadVisualizable.isOn()) {
 			nodalLoadsCompose();			
 		}
@@ -117,177 +112,188 @@ public class NodalLoadsComposer implements Composable {
 	private void nodalLoadsCompose() {
 		try {
 			LoadingUtil loading = null;
-			if (combinable.getLoadings().size() > 0) {
-				loading = combinable.getLoadings().get(0);
+			LoadCombinationUtil loadCombinationUtil = null;
+
+			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
+				if (combinable.getLoadCombinations().get(f).getLabel().equals(((MeshJOGLController) view.getControllerJOGL()).getVisibleLoadCombination())) {
+					loadCombinationUtil = combinable.getLoadCombinations().get(f);
+
+					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
+						if (((MeshJOGLController) view.getControllerJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
+						loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
+						ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
+
+						HashMap<String, DoublePointValues> map = loading.getNodalLoads();
+						ArrayList<String> list = new ArrayList<String>();
+						list.addAll(map.keySet());
+
+						for (int j = 0; j < list.size(); j++) {
+							vertices.add(view.getControllerJOGL().getDataStructure().getVertex(list.get(j)));
+						}
+
+						nodalLoadDraw = new ArrayList<NodalLoadDraw>();
+						Vertex vertex = new Vertex();
+
+						Iterator<Vertex> itr = this.vertices.iterator();
+						while (itr.hasNext()) {
+							vertex = itr.next();
+							DoublePointValues values = map.get(vertex.getId());
+							HashMap<String, Double> vdMap = new HashMap<String, Double>();
+							for (int i = 0; i < directions.size(); i++) {
+								vdMap.put(directions.get(i), values.getPointValue(i));
+							}
+
+							// if
+							// (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex))
+							// {
+							double rdx = 0.0;
+							double rdy = 0.0;
+							double rdz = 0.0;
+							double rrx = 0.0;
+							double rry = 0.0;
+							double rrz = 0.0;
+
+							if (vdMap.containsKey("Dx")) {
+								rdx = vdMap.get("Dx");
+							}
+
+							if (vdMap.containsKey("Dy")) {
+								rdy = vdMap.get("Dy");
+							}
+
+							if (vdMap.containsKey("Dz")) {
+								rdz = vdMap.get("Dz");
+							}
+
+							if (vdMap.containsKey("Rx")) {
+								rrx = vdMap.get("Rx");
+							}
+
+							if (vdMap.containsKey("Ry")) {
+								rry = vdMap.get("Ry");
+							}
+
+							if (vdMap.containsKey("Rz")) {
+								rrz = vdMap.get("Rz");
+							}
+
+							// RESTRAINT DX
+							if (rdx != 0.0) {
+								NodalLoadDraw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
+								if (rdx > 0) {
+									draw.setOrientation(1);
+									draw.setLabelOn(false);
+
+								} else if (rdx < 0) {
+									draw.setOrientation(-1);
+									draw.setLabelOn(false);
+
+								}
+								nodalLoadDraw.add(draw);
+							}
+
+							// RESTRAINT DY
+							if (rdy != 0.0) {
+								NodalLoadDraw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
+								if (rdy > 0) {
+									draw.setOrientation(1);
+									draw.setLabelOn(false);
+
+								} else if (rdy < 0) {
+									draw.setOrientation(-1);
+									draw.setLabelOn(false);
+
+								}
+								nodalLoadDraw.add(draw);
+							}
+
+							// RESTRAINT DZ
+							if (rdz != 0.0) {
+								NodalLoadDraw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
+								if (rdz > 0) {
+									draw.setOrientation(1);
+									draw.setLabelOn(false);
+
+								} else if (rdz < 0) {
+									draw.setOrientation(-1);
+									draw.setLabelOn(false);
+
+								}
+								nodalLoadDraw.add(draw);
+							}
+
+							// Restraint RX
+							if (rrx != 0.0) {
+								NodalLoadDraw draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
+								if (rrx > 0) {
+									draw.setOrientation(1);
+									draw.setLabelOn(false);
+
+								} else if (rrx < 0) {
+									draw.setOrientation(-1);
+									draw.setLabelOn(false);
+
+								}
+								nodalLoadDraw.add(draw);
+							}
+
+							// Restraint RY
+							if (rry != 0.0) {
+								NodalLoadDraw draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
+								if (rry > 0) {
+									draw.setOrientation(1);
+									draw.setLabelOn(false);
+
+								} else if (rry < 0) {
+									draw.setOrientation(-1);
+									draw.setLabelOn(false);
+
+								}
+								nodalLoadDraw.add(draw);
+							}
+
+							// Restraint RZ
+							if (rrz != 0.0) {
+								NodalLoadDraw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
+								if (rrz > 0) {
+									draw.setOrientation(1);
+									draw.setLabelOn(false);
+
+								} else if (rrz < 0) {
+									draw.setOrientation(-1);
+									draw.setLabelOn(false);
+
+								}
+								nodalLoadDraw.add(draw);
+							}
+						}
+					}
+					}
+				}
+
 			}
-			
-		ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
-		
-		HashMap<String, DoublePointValues> map = loading.getNodalLoads();
-		ArrayList<String> list =  new ArrayList<String>();
-		list.addAll(map.keySet());
-		
-		for (int j = 0; j < list.size(); j++) {
-			vertices.add(view.getControllerJOGL().getDataStructure().getVertex(list.get(j)));
-		}
-	
-		nodalLoadDraw = new ArrayList<NodalLoadDraw>();
-		Vertex vertex = new Vertex();
 
-		Iterator<Vertex> itr = this.vertices.iterator();
-		while (itr.hasNext()) {
-			vertex = itr.next();
-			DoublePointValues values = map.get(vertex.getId());
-			HashMap<String, Double> vdMap = new HashMap<String, Double>();
-			for (int i = 0; i < directions.size(); i++) {
-				vdMap.put(directions.get(i), values.getPointValue(i));
-			}
-			
-			
-			//if (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
-				double rdx = 0.0;
-				double rdy = 0.0;
-				double rdz = 0.0;
-				double rrx = 0.0;
-				double rry = 0.0;
-				double rrz = 0.0;
-				
-				if (vdMap.containsKey("Dx")) {
-					rdx = vdMap.get("Dx");
-				}
-				
-				if (vdMap.containsKey("Dy")) {
-					rdy = vdMap.get("Dy");
-				}
-				
-				if (vdMap.containsKey("Dz")) {
-					rdz = vdMap.get("Dz");
-				}
-				
-				if (vdMap.containsKey("Rx")) {
-					rrx = vdMap.get("Rx");
-				}
-				
-				if (vdMap.containsKey("Ry")) {
-					rry = vdMap.get("Ry");
-				}				
-				
-				if (vdMap.containsKey("Rz")) {
-					rrz = vdMap.get("Rz");
-				}
-				
-				// RESTRAINT DX
-				if (rdx != 0.0) {
-					NodalLoadDraw draw = new NodalLoadDraw.DX(vertex.getCoords(), this.view, vertex);
-					if (rdx > 0) {
-						draw.setOrientation(1);
-						draw.setLabelOn(false);
-						
-					} else if (rdx < 0) {
-						draw.setOrientation(-1);
-						draw.setLabelOn(false);
-						
-					}
-					nodalLoadDraw.add(draw);
-				}
-
-				// RESTRAINT DY
-				if (rdy != 0.0) {
-					NodalLoadDraw draw = new NodalLoadDraw.DY(vertex.getCoords(), this.view, vertex);
-					if (rdy > 0) {
-						draw.setOrientation(1);
-						draw.setLabelOn(false);
-						
-					} else if (rdy < 0) {
-						draw.setOrientation(-1);
-						draw.setLabelOn(false);
-						
-					}
-					nodalLoadDraw.add(draw);
-				}
-
-				// RESTRAINT DZ
-				if (rdz != 0.0) {
-					NodalLoadDraw draw = new NodalLoadDraw.DZ(vertex.getCoords(), this.view, vertex);
-					if (rdz > 0) {
-						draw.setOrientation(1);
-						draw.setLabelOn(false);
-						
-					} else if (rdz < 0) {
-						draw.setOrientation(-1);
-						draw.setLabelOn(false);
-						
-					}					
-					nodalLoadDraw.add(draw);
-				}
-
-				// Restraint RX
-				if (rrx != 0.0) {
-					NodalLoadDraw draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
-					if (rrx > 0) {
-						draw.setOrientation(1);
-						draw.setLabelOn(false);
-						
-					} else if (rrx < 0) {
-						draw.setOrientation(-1);
-						draw.setLabelOn(false);
-						
-					}
-					nodalLoadDraw.add(draw);
-				}
-
-				// Restraint RY
-				if (rry != 0.0) {
-					NodalLoadDraw draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
-					if (rry > 0) {
-						draw.setOrientation(1);
-						draw.setLabelOn(false);
-						
-					} else if (rry < 0) {
-						draw.setOrientation(-1);
-						draw.setLabelOn(false);
-						
-					}
-					nodalLoadDraw.add(draw);
-				}
-
-				// Restraint RZ
-				if (rrz != 0.0) {
-					NodalLoadDraw draw = new NodalLoadDraw.RZ(vertex.getCoords(), this.view, vertex);
-					if (rrz > 0) {
-						draw.setOrientation(1);
-						draw.setLabelOn(false);
-						
-					} else if (rrz < 0) {
-						draw.setOrientation(-1);
-						draw.setLabelOn(false);
-						
-					}
-					nodalLoadDraw.add(draw);
-				}
-			//}
-		}
 		} catch (NullPointerException e) {
 			// TODO: handle exception
 		}
-		
+
 	}
 
-	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		//gl.glEnable(GL.GL_BLEND);
-		//gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		//if (this.nodalLoadVisualizable.isOn() && !this.view.getViewState().isInAction()) {
-			// Draws supports
-			NodalLoadDraw draw;
-			ListIterator<NodalLoadDraw> sts = nodalLoadDraw.listIterator();
-			while (sts.hasNext()) {
-				draw = sts.next();
-				draw.draw(gl);
-			}
-		//}
+		// gl.glEnable(GL.GL_BLEND);
+		// gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
+		// if (this.nodalLoadVisualizable.isOn() &&
+		// !this.view.getViewState().isInAction()) {
+		// Draws supports
+		NodalLoadDraw draw;
+		ListIterator<NodalLoadDraw> sts = nodalLoadDraw.listIterator();
+		while (sts.hasNext()) {
+			draw = sts.next();
+			draw.draw(gl);
+		}
+		// }
 		gl.glDisable(GL.GL_BLEND);
 	}
 

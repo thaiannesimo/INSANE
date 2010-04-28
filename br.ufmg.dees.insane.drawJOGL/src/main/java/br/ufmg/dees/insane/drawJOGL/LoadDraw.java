@@ -47,10 +47,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public abstract class LoadDraw extends Draw {
 
 	private IPoint3d vo;
-
 	private IMatrix m;
 	private double heightCylinder;
 	private double heightCone;
+
 	/**
 	 * Inner class DX.
 	 */
@@ -149,8 +149,7 @@ public abstract class LoadDraw extends Draw {
 			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
 			gl.glEnd();
 
-			gl.glPopMatrix();
-			
+			gl.glPopMatrix();			
 			
 			//cylinder
 			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
@@ -260,8 +259,7 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnable(GL.GL_LIGHT0);
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
-				
+							
 			//cone
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
 			

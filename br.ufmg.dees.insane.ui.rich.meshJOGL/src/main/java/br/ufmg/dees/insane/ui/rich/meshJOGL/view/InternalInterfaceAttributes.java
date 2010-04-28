@@ -113,6 +113,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsAttributesCom
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.VerifyDataConsistenceCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.VisibleLoadCombinationCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.
@@ -211,7 +212,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdMaterialList		    = new CreateMaterialCommand(this);
 	private Command				cmdLoadCombinations		= new LoadCombinationsCommand(this);
 	private Command				cmdLoadCases			= new LoadCaseCommand(this);
-
+	private Command				cmdChooseLoadingsToShow = new VisibleLoadCombinationCommand(this); 
 	private Command				cmdListElements			= new ListElementsCommand(this);
 	
 	private Command				cmdCheckData			= new VerifyDataConsistenceCommand(this);
@@ -224,8 +225,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command 			cmdShowNodesCoords 		= new ShowVerticesCoordsCommand(this);
 	private Command 			cmdShowElementsLabels 	= new ShowEdgesLabelCommand(this);
 	private Command 			cmdShowElementsSection;	//= new ShowElementsSectionsCommand(this);
-
-
 	
 // ****************************************************************************
 // Menu Itens
@@ -417,6 +416,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private static CmdButton	btnNodalLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdButton	btnElemPtLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdButton	btnElemLineLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
+	private static CmdButton	btnChooseLoadingsToshow	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
 
 	private static JToolBar		secmatToolBar			= new JToolBar();
 	private static CmdButton	btnSectionList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
@@ -530,8 +530,10 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		}
 		
 		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 60.0);
-	
-	
+		
+		//Setting visible the defaut load combination
+		((MeshJOGLController)((IViewJOGL) this.view).getControllerJOGL()).getVisibleLoads().put("LoadCombination1", new ArrayList<String>());
+		((MeshJOGLController)((IViewJOGL) this.view).getControllerJOGL()).setVisibleLoadCombination("LoadCombination1");
 	}
 
 // ****************************************************************************
@@ -1623,6 +1625,13 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnElemLineLoads.addActionListener(this);
 		btnElemLineLoads.setEnabled(true);
 		
+		loadsToolBar.add(btnChooseLoadingsToshow);
+		setDimensionButtons(btnChooseLoadingsToshow);
+		btnChooseLoadingsToshow.removeListeners();
+		btnChooseLoadingsToshow.setCommand(cmdChooseLoadingsToShow);
+		btnChooseLoadingsToshow.addActionListener(this);
+		btnChooseLoadingsToshow.setEnabled(true);
+				
 		return loadsToolBar;
 	}
 
