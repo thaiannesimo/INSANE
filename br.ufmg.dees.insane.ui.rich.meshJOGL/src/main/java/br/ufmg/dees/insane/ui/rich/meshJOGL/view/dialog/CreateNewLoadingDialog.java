@@ -138,6 +138,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					
 					combinable.getLoadCombination("LoadCombination1").add(loadCase);
 					((MeshJOGLController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
+					((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
 					for (int i = 0; i < loadings.length; i++) {
 					
 						loadings[i].removeAllItems();

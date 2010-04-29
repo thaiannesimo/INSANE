@@ -186,6 +186,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					
 					combinable.getLoadCombination("LoadCombination1").add(loadCase);
 					((MeshJOGLController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
+					((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
 					ArrayList<String> loadCases = new ArrayList<String>();
 					try {
 						loadCases = combinable.getLoadCasesLabels();
