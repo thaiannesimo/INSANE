@@ -361,10 +361,10 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			tableAngles.setComponentValue(1, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
 		}
 		
-		if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y") + "").equals("null")) {
+		if ((dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Z") + "").equals("null")) {
 			tableAngles.setComponentValue(2, "0.0");
 		} else {
-			tableAngles.setComponentValue(2, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Y")));
+			tableAngles.setComponentValue(2, (dataStructure.getVertex(vertexList.get(0).getId()).getValue("ANGLE-Z")));
 		}
 		
 		return panelAngle;

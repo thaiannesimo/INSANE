@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.report.Report;
 import br.ufmg.dees.insane.util.loads.LineLoad;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
 import br.ufmg.dees.insane.util.loads.LoadingUtil;
 import br.ufmg.dees.insane.util.loads.PointLoadUtil;
 import br.ufmg.dees.insane.util.loads.PontualLoad;
@@ -363,6 +364,38 @@ public class PlaneTrussStaticLinearReport extends Report {
 				inputInfo.add(Chunk.NEWLINE);
 			}
 			
+			// Nodal Angles
+			Chunk inputAngles = new Chunk("Ângulos Nodais"); // 0 spaces
+			inputAngles.setFont(super.getFont("bold"));
+			
+			PdfPTable tableAngles = new PdfPTable(4);
+			tableAngles.addCell(getCell("Nó", true));
+			tableAngles.addCell(getCell("X/x", true));
+			tableAngles.addCell(getCell("Y/y", true));
+			tableAngles.addCell(getCell("Z/z", true));
+			tableAngles.setHorizontalAlignment(Element.ALIGN_LEFT);
+			tableAngles.setWidthPercentage(4 * 16);
+			tableAngles.setHeaderRows(1);
+			
+			for (int i = 0; i < super.getDataStructure().getVerticesList().size(); i++) {
+				//double dx = Double.parseDouble(super.getDataStructure().getVerticesList().get(i).getValue("ANGLE-X") + "");
+				//double dy = Double.parseDouble(super.getDataStructure().getVerticesList().get(i).getValue("ANGLE-Y") + "");
+				//double rz = Double.parseDouble(super.getDataStructure().getVerticesList().get(i).getValue("ANGLE-Z") + "");
+				//
+				//if (dx != 0.0 || dy != 0.0 || rz != 0.0) {
+				//	tableAngles.addCell(getCell(super.getDataStructure().getVerticesList().get(i).getId()));
+				//	tableAngles.addCell(getCell(nf3.format(dx)));
+				//	tableAngles.addCell(getCell(nf3.format(dy)));
+				//	tableAngles.addCell(getCell(nf3.format(rz)));
+				//}
+			}
+
+			if (tableAngles.getRows().size() > 1) {
+				inputInfo.add(inputAngles);
+				inputInfo.add(tableAngles);
+				inputInfo.add(Chunk.NEWLINE);
+			}
+			
 			// adding the Input Data to the document
 			Paragraph inputInfoP = new Paragraph(inputInfo);
 			inputInfoP.setSpacingBefore(5);
@@ -393,7 +426,8 @@ public class PlaneTrussStaticLinearReport extends Report {
 			// for each Loading (contained in the active Load Combination)
 			for (int i = 0; i < super.getCombinable().getLoadCombination(super.getLoadComb()).getLoadCasesList().size(); i++) {
 				LoadingUtil loading = super.getCombinable().getLoadCombination(super.getLoadComb()).getLoadCasesList().get(i).getLoading();
-				Chunk loadingsNodalLoadsMainTitle = new Chunk(loading.getId()); // 0 spaces
+				LoadCaseUtil loadCase = super.getCombinable().getLoadCase(loading.getId());
+				Chunk loadingsNodalLoadsMainTitle = new Chunk(loading.getId() + " - Fator de escala: " + loadCase.getScalarFunction().getAmplitude()); // 0 spaces
 				loadingsNodalLoadsMainTitle.setFont(super.getFont("bold"));
 				loadingsInfo.add(loadingsNodalLoadsMainTitle);
 				loadingsInfo.add(Chunk.NEWLINE);

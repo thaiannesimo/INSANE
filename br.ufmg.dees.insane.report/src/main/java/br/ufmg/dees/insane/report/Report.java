@@ -230,6 +230,8 @@ public abstract class Report {
 			bottomInfoPh.add(Chunk.NEWLINE);
 			bottomInfoPh.add(Chunk.NEWLINE);
 			bottomInfoPh.add(Chunk.NEWLINE);
+			bottomInfoPh.add(Chunk.NEWLINE);
+			bottomInfoPh.add(Chunk.NEWLINE);
 			
 			Chunk infoAtt = new Chunk("   Atributos do Modelo"); // 3 spaces
 			infoAtt.setFont(fontTitle);
@@ -286,26 +288,6 @@ public abstract class Report {
 			infoAnModel2.setFont(font);
 			bottomInfoPh.add(infoAnModel2);
 			
-			bottomInfoPh.add(Chunk.NEWLINE);
-			
-			Chunk infoEquations1 = new Chunk("   Número de Equações: "); // 3 space
-			infoEquations1.setFont(fontBold);
-			bottomInfoPh.add(infoEquations1);
-			
-			Chunk infoEquations2 = new Chunk("???");
-			infoEquations2.setFont(font);
-			bottomInfoPh.add(infoEquations2);
-			
-			bottomInfoPh.add(Chunk.NEWLINE);
-			
-			Chunk infoRestraints1 = new Chunk("   Número de Restrições: "); // 3 space
-			infoRestraints1.setFont(fontBold);
-			bottomInfoPh.add(infoRestraints1);
-			
-			Chunk infoRestraints2 = new Chunk("???");
-			infoRestraints2.setFont(font);
-			bottomInfoPh.add(infoRestraints2);
-
 			bottomInfoPh.add(Chunk.NEWLINE);
 			
 			Chunk infoLoadComb1 = new Chunk("   Combinação de Carga: "); // 3 spaces
