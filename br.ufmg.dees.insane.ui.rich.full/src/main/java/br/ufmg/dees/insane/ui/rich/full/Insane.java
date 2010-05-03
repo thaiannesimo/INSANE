@@ -245,37 +245,36 @@ public class Insane {
 //		String joglCG = "jogl_cg";
 //		String jogl = "jogl";
 		
-		//System.out.println (System.getProperty ("java.library.path"));
-		System.out.println (System.getProperty ("java.library.path"));
-		try {
-			Class<ClassLoader> clazz = ClassLoader.class;
-			Field field = clazz.getDeclaredField("sys_paths");
-
-			boolean accessible = field.isAccessible();
-			if (!accessible)
-			field.setAccessible(true);
-			Object original = field.get(clazz);
-
-			field.set(clazz, null);
-			try {
-			System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
-			
-			System.out.println (System.getProperty ("java.library.path"));
-			System.loadLibrary("jogl");
-			}
-			finally {
-			field.set(clazz, original);
-			field.setAccessible(accessible);
-			}
-			} catch (SecurityException e) {
-			e.printStackTrace();
-			} catch (NoSuchFieldException e) {
-			e.printStackTrace();
-			} catch (IllegalArgumentException e) {
-			e.printStackTrace();
-			} catch (IllegalAccessException e) {
-			e.printStackTrace();
-			}
+//		// System.out.println (System.getProperty ("java.library.path"));
+//		System.out.println(System.getProperty("java.library.path"));
+//		try {
+//			Class<ClassLoader> clazz = ClassLoader.class;
+//			Field field = clazz.getDeclaredField("sys_paths");
+//
+//			boolean accessible = field.isAccessible();
+//			if (!accessible)
+//				field.setAccessible(true);
+//			Object original = field.get(clazz);
+//
+//			field.set(clazz, null);
+//			try {
+//				System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
+//
+//				System.out.println(System.getProperty("java.library.path"));
+//				System.loadLibrary("jogl");
+//			} finally {
+//				field.set(clazz, original);
+//				field.setAccessible(accessible);
+//			}
+//		} catch (SecurityException e) {
+//			e.printStackTrace();
+//		} catch (NoSuchFieldException e) {
+//			e.printStackTrace();
+//		} catch (IllegalArgumentException e) {
+//			e.printStackTrace();
+//		} catch (IllegalAccessException e) {
+//			e.printStackTrace();
+//		}
 	
   
 		new Insane(currentLocale);
