@@ -343,12 +343,13 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 					}
 				}
 
-				usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
-
 				for (int i = 0; i < usedLoadCasesList.getSelectedValues().length; i++) {
 					notUsedLoadCasesLabels.add((String) usedLoadCasesList.getSelectedValues()[i]);
 				}
-
+				
+			//	usedLoadCasesList = new JList();
+				notUsedLoadCasesList = new JList();
+				usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());				
 				notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
 
 				scrollPane2.repaint();
@@ -368,18 +369,19 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 			public void actionPerformed(ActionEvent event) {
 
 				for (int i = 0; i < notUsedLoadCasesList.getSelectedValues().length; i++) {
-					notUsedLoadCasesLabels.remove((String) notUsedLoadCasesList.getSelectedValues()[i] + "");
+					notUsedLoadCasesLabels.remove((String) notUsedLoadCasesList.getSelectedValues()[i]);
 				}
-
-				notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
 
 				for (int i = 0; i < notUsedLoadCasesList.getSelectedValues().length; i++) {
-					usedLoadCasesLabels.add((String) notUsedLoadCasesList.getSelectedValues()[i] +"");
-					if (!controller.getVisibleLoads().get(loadCombination.getLabel()).contains((String) notUsedLoadCasesList.getSelectedValues()[i] + "")) {
-						controller.getVisibleLoads().get(loadCombination.getLabel()).add((String) notUsedLoadCasesList.getSelectedValues()[i] + "");
+					usedLoadCasesLabels.add((String) notUsedLoadCasesList.getSelectedValues()[i]);
+					if (!controller.getVisibleLoads().get(loadCombination.getLabel()).contains((String) notUsedLoadCasesList.getSelectedValues()[i])) {
+						controller.getVisibleLoads().get(loadCombination.getLabel()).add((String) notUsedLoadCasesList.getSelectedValues()[i]);
 					}
 				}
-
+				
+			//	notUsedLoadCasesList = new JList();
+				notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
+		//		usedLoadCasesList = new JList();
 				usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
 								
 				scrollPane2.repaint();

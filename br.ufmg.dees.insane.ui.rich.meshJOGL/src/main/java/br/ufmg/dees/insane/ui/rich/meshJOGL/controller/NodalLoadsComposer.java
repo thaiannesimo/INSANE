@@ -68,7 +68,6 @@ public class NodalLoadsComposer implements Composable {
 	private MeshJOGLViewState meshViewState;
 	private NodalLoadVisualizable nodalLoadVisualizable;
 	private Combinable combinable;
-
 	// private ArrayList<String> dof;
 
 	/**
@@ -124,6 +123,7 @@ public class NodalLoadsComposer implements Composable {
 						if (u == 1) {
 							System.out.println("1");
 						}
+						
 						if (((MeshJOGLController) view.getControllerJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 							ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
