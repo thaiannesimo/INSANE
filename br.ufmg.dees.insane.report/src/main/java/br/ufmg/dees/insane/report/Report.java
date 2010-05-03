@@ -168,7 +168,7 @@ public abstract class Report {
 			infoFile1.setFont(fontBold);
 			topInfoPh.add(infoFile1);
 			
-			Chunk infoFile2 = new Chunk(tempPath.split("/")[tempPath.split("/").length - 1].split(".pdf")[0] + ".isn");
+			Chunk infoFile2 = new Chunk(path.split("/")[path.split("/").length - 1].split(".pdf")[0] + ".isn");
 			infoFile2.setFont(font);
 			topInfoPh.add(infoFile2);
 			

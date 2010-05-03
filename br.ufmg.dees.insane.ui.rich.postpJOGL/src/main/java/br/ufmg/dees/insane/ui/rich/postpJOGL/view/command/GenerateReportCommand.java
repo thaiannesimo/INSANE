@@ -129,7 +129,8 @@ public class GenerateReportCommand implements Command {
 			System.out.println("ERRO! ERRO! ERRO! RELATÓRIO NÃO GERADO! ERRO! ERRO! ERRO!");
 			file.delete();
 		} else {
-			//File tempFile = new File("/home/users/insane/deboracordeiro" + );
+			File tempFile = new File(path.split(path.split("/")[path.split("/").length - 1].split(".pdf")[0])[0] + path.split("/")[path.split("/").length - 1].split(".pdf")[0] + "-temp.pdf");
+			tempFile.delete();
 		}
 		
 		/*******************************************************************************/
