@@ -253,6 +253,9 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 		buttonSelect.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				if (buttonSelect.getText().equals("Select")) {
+					
+					controller.setVisibleLoadCombination((String)combinationsList.getSelectedValue());
+					
 					btnOk.setEnabled(false);
 
 					buttonSelect.setText(bundle2.getString("update"));

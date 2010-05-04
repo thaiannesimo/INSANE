@@ -125,7 +125,7 @@ public class ElementLoadsComposer implements Composable {
 	private void nodalLoadsCompose() {
 
 		try {
-			LoadingUtil loading = null;
+			
 			LoadCombinationUtil loadCombinationUtil = null;
 
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
@@ -133,7 +133,7 @@ public class ElementLoadsComposer implements Composable {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					loadDraw = new ArrayList<Draw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
-
+						LoadingUtil loading = null;
 						if (((MeshJOGLController) view.getControllerJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 
