@@ -112,6 +112,9 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SettingsCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ShowCrossSectionsCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ShowElementLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ShowNodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.VerifyDataConsistenceCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.VisibleLoadCombinationCommand;
 
@@ -218,13 +221,13 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private Command				cmdCheckData			= new VerifyDataConsistenceCommand(this);
 	private Command             cmdExportFemModel;      //= new ExportXMLCommand(this);
 	
-	private Command             showNodalLoadsCmd;      //= new ShowNodalLoadsCommand(this);
-	private Command             showElementLoadsCmd;    //= new ShowElementLoadsCommand(this);
+	private Command             showNodalLoadsCmd		= new ShowNodalLoadsCommand(this);
+	private Command             showElementLoadsCmd		= new ShowElementLoadsCommand(this);
 
 	private Command 			cmdShowNodesLabels	 	= new ShowVerticesLabelCommand(this);
 	private Command 			cmdShowNodesCoords 		= new ShowVerticesCoordsCommand(this);
 	private Command 			cmdShowElementsLabels 	= new ShowEdgesLabelCommand(this);
-	private Command 			cmdShowElementsSection;	//= new ShowElementsSectionsCommand(this);
+	private Command 			cmdShowElementsSection	= new ShowCrossSectionsCommand(this);
 	
 // ****************************************************************************
 // Menu Itens
@@ -289,6 +292,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private static CmdMenu		itemShowSelected		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
 	private static CmdMenu		itemHideSelected		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 	private static CmdMenu		itemShowAll				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+	private static CmdMenu		itemChooseLoadingToShow	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VisibleLoadComb.gif")));
 	private static CmdMenu		itemWindow				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private static CmdMenu		itemZoomIn				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
 	private static CmdMenu		itemZoomOut				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
@@ -333,7 +337,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	// Menu Loads
 	private static JMenu		menuLoads				= new JMenu();
 	private static CmdMenu		itemLoadCombinations	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
-	private static CmdMenu		itemLoadCases			= new CmdMenu();
+	private static CmdMenu		itemLoadCases			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadCase.gif")));
 	private static CmdMenu		itemNodalLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdMenu		itemElemPtLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu		itemElemLineLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
@@ -416,7 +420,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private static CmdButton	btnNodalLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdButton	btnElemPtLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdButton	btnElemLineLoads		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
-	private static CmdButton	btnChooseLoadingsToshow	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
 
 	private static JToolBar		secmatToolBar			= new JToolBar();
 	private static CmdButton	btnSectionList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
@@ -430,6 +433,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	private static JToolBar		onOffToolBar				= new JToolBar();
 	private static CmdButton    showElementLoadsButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
 	private static CmdButton    showNodalLoadsButton 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
+	private static CmdButton	btnChooseLoadingsToShow		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VisibleLoadComb.gif")));
 	
 	// ToolBar Show
 	private static JToolBar		showToolBar					= new JToolBar();
@@ -1098,6 +1102,11 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		itemShowAll.removeListeners();
 		itemShowAll.setCommand(cmdShowAll);
 		itemShowAll.addActionListener(this);
+		
+		menuView.add(itemChooseLoadingToShow);
+		itemChooseLoadingToShow.removeListeners();
+		itemChooseLoadingToShow.setCommand(cmdChooseLoadingsToShow);
+		itemChooseLoadingToShow.addActionListener(this);
 
 		menuView.addSeparator();
 
@@ -1625,13 +1634,6 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		btnElemLineLoads.addActionListener(this);
 		btnElemLineLoads.setEnabled(true);
 		
-		loadsToolBar.add(btnChooseLoadingsToshow);
-		setDimensionButtons(btnChooseLoadingsToshow);
-		btnChooseLoadingsToshow.removeListeners();
-		btnChooseLoadingsToshow.setCommand(cmdChooseLoadingsToShow);
-		btnChooseLoadingsToshow.addActionListener(this);
-		btnChooseLoadingsToshow.setEnabled(true);
-				
 		return loadsToolBar;
 	}
 
@@ -1925,21 +1927,24 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		showNodalLoadsButton.removeListeners();
 		showNodalLoadsButton.setCommand(showNodalLoadsCmd);
 		showNodalLoadsButton.addActionListener(this);
-		showNodalLoadsButton.setEnabled(false);
 		
 		onOffToolBar.add(showElementLoadsButton);
 		setDimensionButtons(showElementLoadsButton);
 		showElementLoadsButton.removeListeners();
 		showElementLoadsButton.setCommand(showElementLoadsCmd);
 		showElementLoadsButton.addActionListener(this);
-		showElementLoadsButton.setEnabled(false);
+		
+		onOffToolBar.add(btnChooseLoadingsToShow);
+		setDimensionButtons(btnChooseLoadingsToShow);
+		btnChooseLoadingsToShow.removeListeners();
+		btnChooseLoadingsToShow.setCommand(cmdChooseLoadingsToShow);
+		btnChooseLoadingsToShow.addActionListener(this);
 		
 		onOffToolBar.add(showElementsSectionButton);
 		setDimensionButtons(showElementsSectionButton);
 		showElementsSectionButton.removeListeners();
 		showElementsSectionButton.setCommand(cmdShowElementsSection);
 		showElementsSectionButton.addActionListener(this);
-		showElementsSectionButton.setEnabled(false);
 		
 		onOffToolBar.add(showNodesLabelButton);
 		setDimensionButtons(showNodesLabelButton);

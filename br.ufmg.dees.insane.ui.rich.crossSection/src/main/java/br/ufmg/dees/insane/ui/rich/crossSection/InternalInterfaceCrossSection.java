@@ -97,7 +97,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDefautCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDefaultCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowFacesCommand;
@@ -428,7 +428,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cdmShowEdges = new ShowEdgesCommand(this);
 	private Command cdmShowFaces = new ShowFacesCommand(this);
 	private Command cdmShowAll = new ShowAllCommand(this);
-	private Command cdmShowDefaut = new ShowDefautCommand(this);
+	private Command cdmShowDefaut = new ShowDefaultCommand(this);
 	private Command cmdShowSelection = new ShowSelectionCommand(this);
 	private Command cmdHideSelection = new HideSelectionCommand(this);
 

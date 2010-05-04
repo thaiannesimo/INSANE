@@ -1005,7 +1005,6 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		showElementLoadsFINAL = showElementLoadsCB.isSelected();
 		elementPanel.add(showElementLoadsCB);
-		showElementLoadsCB.setEnabled(false);
 		
 		attPanel.add(BorderLayout.NORTH, nodePanel);
 		attPanel.add(BorderLayout.CENTER, elementPanel);

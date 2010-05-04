@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.drawingAreaJOGL.command;
+package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -31,58 +31,43 @@ import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * Command that makes every thing visible.
- * @author Debora Cordeiro
+ * Command that makes the Cross Sections' Names visible (or not).
+ * @author Carlos Henrique Belem Vilela
+ * @since 04 may 2010
  *
  */
-public class ShowDefautCommand implements Command {
+public class ShowCrossSectionsCommand implements Command {
 	
 	private InternalInterface parent;
-	
+		
 	/**
 	 * The constructor.
-	 * @param parent1 the InternalInterfaceCrossSection
+	 * @param parent the InternalInterface
 	 */
-	public ShowDefautCommand(InternalInterface parent1) {
-		this.parent = parent1;
-		
+	public ShowCrossSectionsCommand(InternalInterface parent) {
+		this.parent = parent;
 	}
-
-
 
 	/**
 	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-			
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setLabelOn(false);
-					
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(false);
-				
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setLabelOn(false);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(false);
-			
-			
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-			
-		
+		if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().isCrossSectionOn()) {
+			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setCrossSectionOn(false);
+		} else {
+			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setCrossSectionOn(true);
+		}
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
 	}
 
 	/** {@inheritDoc} */
 	public void redo() {
 		// TODO Auto-generated method stub
-		
 	}
-
 
 	/** {@inheritDoc} */
 	public void undo() {
 		// TODO Auto-generated method stub
-		
 	}
 
 }
-
