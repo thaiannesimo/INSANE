@@ -112,18 +112,16 @@ public class NodalLoadsComposer implements Composable {
 	 */
 	private void nodalLoadsCompose() {
 		try {
-			LoadingUtil loading = null;
+			
 			LoadCombinationUtil loadCombinationUtil = null;
 
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
+		
 				if (combinable.getLoadCombinations().get(f).getLabel().equals(((MeshJOGLController) view.getControllerJOGL()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
-
+					nodalLoadDraw = new ArrayList<NodalLoadDraw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
-						if (u == 1) {
-							System.out.println("1");
-						}
-						
+						LoadingUtil loading;
 						if (((MeshJOGLController) view.getControllerJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 							ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
@@ -136,7 +134,7 @@ public class NodalLoadsComposer implements Composable {
 								vertices.add(view.getControllerJOGL().getDataStructure().getVertex(list.get(j)));
 							}
 
-							nodalLoadDraw = new ArrayList<NodalLoadDraw>();
+							
 							Vertex vertex = new Vertex();
 
 							Iterator<Vertex> itr = this.vertices.iterator();

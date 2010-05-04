@@ -131,6 +131,7 @@ public class ElementLoadsComposer implements Composable {
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
 				if (combinable.getLoadCombinations().get(f).getLabel().equals(((MeshJOGLController) view.getControllerJOGL()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
+					loadDraw = new ArrayList<Draw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
 
 						if (((MeshJOGLController) view.getControllerJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
@@ -147,7 +148,7 @@ public class ElementLoadsComposer implements Composable {
 								edges.add(view.getControllerJOGL().getDataStructure().getEdge(list.get(j)));
 							}
 
-							loadDraw = new ArrayList<Draw>();
+						
 							Edge edge = new Edge();
 
 							// scale factor
