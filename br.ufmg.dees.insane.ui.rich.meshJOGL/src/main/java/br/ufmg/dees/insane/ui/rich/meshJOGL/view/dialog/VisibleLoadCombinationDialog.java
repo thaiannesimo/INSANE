@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
- * @author Vilela, Carlos Henrique Belem & Cordeiro, Débora Coelho
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 27 april 2010
  */
 public class VisibleLoadCombinationDialog extends JDialog implements ActionListener {
@@ -268,38 +268,41 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 							aux = i;
 						}
 					}
-					usedLoadCasesLabels = new ArrayList<String>();
-
-					for (int i = 0; i < controller.getVisibleLoads().get(loadCombination.getLabel()).size(); i++) {
-						try {
-							if (combinable.getLoadCombinations().get(aux).getLoadCase(controller.getVisibleLoads().get(loadCombination.getLabel()).get(i)) != null) {
-								usedLoadCasesLabels.add(controller.getVisibleLoads().get(loadCombination.getLabel()).get(i));
-							}
-						}catch (Exception e) {
-							// TODO: handle exception
+					
+					String[] usedLoadCasesLabels = new String[0];
+					if (combinable.getLoadCases() != null) {
+						usedLoadCasesLabels = new String[controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size()];
+				  		for (int i = 0; i < controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size(); i++) {
+				  			if (combinable.getLoadCombinations().get(aux).getLoadCase(controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).get(i)) != null) {
+				  				usedLoadCasesLabels[i] = controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).get(i);
+				  			}
 						}
-						
+					} else {
+						usedLoadCasesLabels = new String[1];
+						usedLoadCasesLabels[0] = bundle2.getString("dlgLCombNoLoadCasesToShow");
 					}
 
-					usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
-
-					notUsedLoadCasesList = new JList();
+					usedLoadCasesList.setListData(usedLoadCasesLabels);
 
 					ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
-
-					notUsedLoadCasesLabels = new ArrayList<String>();
-
-					for (int i = 0; i < combinable.getLoadCombinations().get(aux).getLoadCasesList().size(); i++) {
-						if (!controller.getVisibleLoads().get(loadCombination.getLabel()).contains(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i).getLabel())) {
-							notUsedLoadCases.add(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i));
+			  		String[] notUsedLoadCasesLabels = new String[0];
+			  		if (combinable.getLoadCases() != null) {
+			  			for (int i = 0; i < combinable.getLoadCombinations().get(aux).getLoadCasesList().size(); i++) {
+							if (!controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).contains(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i).getLabel())) {
+								notUsedLoadCases.add(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i));
+							}
 						}
-					}
-
-					for (int i = 0; i < notUsedLoadCases.size(); i++) {
-						notUsedLoadCasesLabels.add(notUsedLoadCases.get(i).getLabel());
-					}
-
-					notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
+			  			
+			  			notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+				  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+				  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+						}
+			  		} else {
+			  			notUsedLoadCasesLabels = new String[1];
+			  			notUsedLoadCasesLabels[0] = bundle2.getString("dlgLCombNoLoadCasesToShow");
+			  		}
+					
+					notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
 
 					scrollPane1.repaint();
 					scrollPane2.repaint();
@@ -329,32 +332,59 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 		smallPanel1.add(buttonSelect);
 
 		buttonToRight = new JButton();
-		buttonToRight.setText(bundle2.getString("remove"));
+		buttonToRight.setText("Hide");
 		buttonToRight.setFont(new Font("Arial", Font.PLAIN, 11));
 		buttonToRight.setBounds(35, 195, 100, 25);
 		buttonToRight.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 
-				for (int i = 0; i < usedLoadCasesList.getSelectedValues().length; i++) {
-					usedLoadCasesLabels.remove((String) usedLoadCasesList.getSelectedValues()[i]);
-					
-					if (controller.getVisibleLoads().get(loadCombination.getLabel()).contains((String) usedLoadCasesList.getSelectedValues()[i])) {
-						controller.getVisibleLoads().get(loadCombination.getLabel()).remove((String) usedLoadCasesList.getSelectedValues()[i]);
+				for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+					if (combinable.getLoadCombinations().get(i).getLabel().equals(combinationsList.getSelectedValue() + "")) {
+						aux = i;
 					}
 				}
-
-				for (int i = 0; i < usedLoadCasesList.getSelectedValues().length; i++) {
-					notUsedLoadCasesLabels.add((String) usedLoadCasesList.getSelectedValues()[i]);
+				
+				ArrayList<LoadCaseUtil> lc = new ArrayList<LoadCaseUtil>();
+				for (int i = 0; i < controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size(); i++) {
+					lc.add(combinable.getLoadCase(controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).get(i)));
 				}
 				
-			//	usedLoadCasesList = new JList();
-				notUsedLoadCasesList = new JList();
-				usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());				
-				notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
+				for (int i = 0; i < usedLoadCasesList.getSelectedValues().length; i++) {
+					if (lc.contains(combinable.getLoadCase(usedLoadCasesList.getSelectedValues()[i] + ""))) {
+						lc.remove(combinable.getLoadCase(usedLoadCasesList.getSelectedValues()[i] + ""));
+					}
+				}
+				
+				controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).clear();
+				
+				for (int i = 0; i < lc.size(); i++) {
+					controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).add(lc.get(i).getLabel());
+				}
+				
+				String[] usedLoadCasesLabels = new String[controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size()];
+		  		for (int i = 0; i < controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size(); i++) {
+					usedLoadCasesLabels[i] = controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).get(i);
+				}
+
+		  		usedLoadCasesList.setListData(usedLoadCasesLabels);
+		  		
+		  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+		  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
+		  			if (!controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).contains(combinable.getLoadCases().get(i).getLabel())) {
+	  					notUsedLoadCases.add(combinable.getLoadCases().get(i));
+	  				}
+				}
+		  		
+		  		String[] notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+		  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+		  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+				}
+		  		
+		  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
 
 				scrollPane2.repaint();
 				scrollPane3.repaint();
-
+				
 			}
 		});
 		buttonToRight.setEnabled(false);
@@ -362,28 +392,56 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 		smallPanel2.add(buttonToRight);
 
 		buttonToLeft = new JButton();
-		buttonToLeft.setText(bundle2.getString("add"));
+		buttonToLeft.setText("Show");
 		buttonToLeft.setFont(new Font("Arial", Font.PLAIN, 11));
 		buttonToLeft.setBounds(35, 195, 100, 25);
 		buttonToLeft.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 
-				for (int i = 0; i < notUsedLoadCasesList.getSelectedValues().length; i++) {
-					notUsedLoadCasesLabels.remove((String) notUsedLoadCasesList.getSelectedValues()[i]);
-				}
-
-				for (int i = 0; i < notUsedLoadCasesList.getSelectedValues().length; i++) {
-					usedLoadCasesLabels.add((String) notUsedLoadCasesList.getSelectedValues()[i]);
-					if (!controller.getVisibleLoads().get(loadCombination.getLabel()).contains((String) notUsedLoadCasesList.getSelectedValues()[i])) {
-						controller.getVisibleLoads().get(loadCombination.getLabel()).add((String) notUsedLoadCasesList.getSelectedValues()[i]);
+				for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
+					if (combinable.getLoadCombinations().get(i).getLabel().equals(combinationsList.getSelectedValue() + "")) {
+						aux = i;
 					}
 				}
 				
-			//	notUsedLoadCasesList = new JList();
-				notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
-		//		usedLoadCasesList = new JList();
-				usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
-								
+				ArrayList<LoadCaseUtil> lc = new ArrayList<LoadCaseUtil>();
+				for (int i = 0; i < controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size(); i++) {
+					lc.add(combinable.getLoadCase(controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).get(i)));
+				}
+				
+				for (int i = 0; i < notUsedLoadCasesList.getSelectedValues().length; i++) {
+					if (!lc.contains(combinable.getLoadCase(notUsedLoadCasesList.getSelectedValues()[i] + ""))) {
+						lc.add(combinable.getLoadCase(notUsedLoadCasesList.getSelectedValues()[i] + ""));
+					}
+				}
+				
+				controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).clear();
+				
+				for (int i = 0; i < lc.size(); i++) {
+					controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).add(lc.get(i).getLabel());
+				}
+				
+				String[] usedLoadCasesLabels = new String[controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size()];
+		  		for (int i = 0; i < controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size(); i++) {
+					usedLoadCasesLabels[i] = controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).get(i);
+				}
+
+		  		usedLoadCasesList.setListData(usedLoadCasesLabels);
+		  		
+		  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+		  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
+		  			if (!controller.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).contains(combinable.getLoadCases().get(i).getLabel())) {
+	  					notUsedLoadCases.add(combinable.getLoadCases().get(i));
+	  				}
+				}
+		  		
+		  		String[] notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
+		  		for (int i = 0; i < notUsedLoadCases.size(); i++) {
+		  			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
+				}
+		  		
+		  		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
+				
 				scrollPane2.repaint();
 				scrollPane3.repaint();
 
