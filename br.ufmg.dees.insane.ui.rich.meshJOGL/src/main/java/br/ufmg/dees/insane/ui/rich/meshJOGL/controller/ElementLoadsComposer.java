@@ -74,8 +74,6 @@ public class ElementLoadsComposer implements Composable {
 	private ElementLoadVisualizable elementLoadVisualizable;
 	private Combinable combinable;
 
-	// private ArrayList<String> dof;
-
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -127,18 +125,17 @@ public class ElementLoadsComposer implements Composable {
 		try {
 			
 			LoadCombinationUtil loadCombinationUtil = null;
-
+			// the directions
+			ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
+			
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
 				if (combinable.getLoadCombinations().get(f).getLabel().equals(((MeshJOGLController) view.getControllerJOGL()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					loadDraw = new ArrayList<Draw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
-						LoadingUtil loading = null;
+						LoadingUtil loading;
 						if (((MeshJOGLController) view.getControllerJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
-
-							// the directions
-							ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
 
 							HashMap<String, ArrayList<DomainLoad>> map = loading.getElementLoads();
 							ArrayList<String> list = new ArrayList<String>();
@@ -147,7 +144,6 @@ public class ElementLoadsComposer implements Composable {
 							for (int j = 0; j < list.size(); j++) {
 								edges.add(view.getControllerJOGL().getDataStructure().getEdge(list.get(j)));
 							}
-
 						
 							Edge edge = new Edge();
 

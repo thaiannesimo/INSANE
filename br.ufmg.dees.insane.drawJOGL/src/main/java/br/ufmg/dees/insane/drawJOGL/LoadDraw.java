@@ -71,7 +71,7 @@ public abstract class LoadDraw extends Draw {
 			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
-		
+
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
@@ -84,32 +84,47 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnable(GL.GL_LIGHT0);
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+
 			gl.glColor3d(0.25, 0.25, 1.0);
-			
-			//cone
+
+			// cone
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-			
+			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
+			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
+
 			if (this.getOrientation() > 0.0) {
 				heightCone = -heightCone;
 				heightCylinder = -heightCylinder;
-			} 
+			}
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 				IPoint3d p = new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
-				
+
+				IPoint3d p1 = new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				p1 = this.translate(p1);
+				p1 = this.rotate(p1);
+				p1 = this.translateBack(p1);
+
+				IPoint3d p2 = new IPoint3d(this.getVo().getX() + heightCone + heightCylinder, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				p2 = this.translate(p2);
+				p2 = this.rotate(p2);
+				p2 = this.translateBack(p2);
+
 				list.add(p);
+				list1.add(p1);
+				list2.add(p2);
+
 			}
 
 			gl.glRenderMode(GL.GL_RENDER);
-			
+
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+
 			gl.glPushMatrix();
 			gl.glPointSize(5);
 			gl.glColor3d(0.25, 0.25, 1.0);
@@ -119,25 +134,55 @@ public abstract class LoadDraw extends Draw {
 				Vertex v1;
 				Vertex v2;
 				Vertex v3;
-				
+
 				if (this.getOrientation() > 0.0) {
-					 v3 = new Vertex("", this.getVo());
-					 v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-										
+					v3 = new Vertex("", this.getVo());
+					v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
 				} else {
-					 v3 = new Vertex("", this.getVo());
-					 v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));		
-					 
+					v3 = new Vertex("", this.getVo());
+					v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
 				}
-								
+
 				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal[0], normal[1], normal[2]);
-				
+
 				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
 				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+
+				Vertex v11;
+				Vertex v21;
+				Vertex v31;
+
+				if (this.getOrientation() > 0.0) {
+					v11 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v31 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v21 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				} else {
+					v11 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v21 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v31 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				}
+
+				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
+
+				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
+				gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
+				gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
+				gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
+
 				gl.glEnd();
 
 				gl.glFlush();
@@ -149,65 +194,14 @@ public abstract class LoadDraw extends Draw {
 			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
 			gl.glEnd();
 
-			gl.glPopMatrix();			
-			
-			//cylinder
-			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
-			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
-			
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				
-				IPoint3d p1 = new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
-				p1 = this.translate(p1);
-				p1 = this.rotate(p1);
-				p1 = this.translateBack(p1);
+			gl.glPopMatrix();
 
-				IPoint3d p2 = new IPoint3d(this.getVo().getX() + heightCone + heightCylinder, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
-				p2 = this.translate(p2);
-				p2 = this.rotate(p2);
-				p2 = this.translateBack(p2);
+			// cylinder
 
-				list1.add(p1);
-				list2.add(p2);
-				
-			}
-					
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-						
-			gl.glColor3d(0.25, 0.25, 1.0);
 
-			for (int i = 0; i < (list1.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-			
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v3 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v2 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-										
-				} else {
-					v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-					 
-				}
-				
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-				
-				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
-				gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
-				gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
-				gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
-							
-				gl.glEnd();
-						
-				gl.glFlush();
-			}
+			gl.glColor3d(0.25, 0.25, 1.0);
 
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glVertex3d(list2.get(list2.size() - 1).getX(), list2.get(list2.size() - 1).getY(), list2.get(list2.size() - 1).getZ());
@@ -217,15 +211,14 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-			
-			
-			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
+
+			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
 		}
 
 	}
-	
+
 	/**
 	 * Inner class DY.
 	 */
@@ -242,11 +235,11 @@ public abstract class LoadDraw extends Draw {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
-			this.setM(m);	
+			this.setM(m);
 			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
-		
+
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
@@ -259,82 +252,25 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnable(GL.GL_LIGHT0);
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-							
-			//cone
+
+			// cone
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-			
+			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
+			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
+
 			if (this.getOrientation() > 0.0) {
 				heightCone = -heightCone;
 				heightCylinder = -heightCylinder;
-			} 
+			}
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + heightCone, this.getVo().getZ() + Math.sin(i) * ray);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
-				
+
 				list.add(p);
 
-			}
-
-			gl.glRenderMode(GL.GL_RENDER);
-			
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
-			gl.glPushMatrix();
-			gl.glPointSize(5);
-			gl.glColor3d(1.0, 0.25, 0.25);
-
-			for (int i = 0; i < (list.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-				
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					 v1 = new Vertex("", this.getVo());
-					 v3 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-					 
-					
-				} else {
-					 v3 = new Vertex("", this.getVo());
-					 v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-					
-					 
-				}
-				
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-							
-				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
-				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
-				gl.glEnd();
-
-				gl.glFlush();
-			}
-
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			gl.glVertex3d(list.get(list.size() - 1).getX(), list.get(list.size() - 1).getY(), list.get(list.size() - 1).getZ());
-			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
-			gl.glEnd();
-
-			gl.glPopMatrix();
-			
-			
-			//cylinder
-			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
-			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
-			
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				
 				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + heightCone, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
@@ -347,43 +283,91 @@ public abstract class LoadDraw extends Draw {
 
 				list1.add(p1);
 				list2.add(p2);
-				
+
 			}
-					
+
+			gl.glRenderMode(GL.GL_RENDER);
+
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+
 			gl.glPushMatrix();
 			gl.glPointSize(5);
 			gl.glColor3d(1.0, 0.25, 0.25);
-			
-			for (int i = 0; i < (list1.size() - 1); i++) {
+
+			for (int i = 0; i < (list.size() - 1); i++) {
 				gl.glBegin(GL.GL_POLYGON);
-				
+
 				Vertex v1;
 				Vertex v2;
 				Vertex v3;
-				
+
 				if (this.getOrientation() > 0.0) {
-					v3 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v1 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v2 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-										
+					v1 = new Vertex("", this.getVo());
+					v3 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
 				} else {
-					v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v3 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v2 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-					 
+					v3 = new Vertex("", this.getVo());
+					v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
 				}
-				
+
 				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal[0], normal[1], normal[2]);
+
+				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
+				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+
+				Vertex v11;
+				Vertex v21;
+				Vertex v31;
+
+				if (this.getOrientation() > 0.0) {
+					v31 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v11 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v21 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				} else {
+					v11 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v31 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v21 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				}
+
+				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
 				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
 				gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
 				gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
 				gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
-							
+
 				gl.glEnd();
-						
+
 				gl.glFlush();
 			}
+
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			gl.glVertex3d(list.get(list.size() - 1).getX(), list.get(list.size() - 1).getY(), list.get(list.size() - 1).getZ());
+			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
+			gl.glEnd();
+
+			gl.glPopMatrix();
+
+			// cylinder
+
+			gl.glPushMatrix();
+			gl.glPointSize(5);
+			gl.glColor3d(1.0, 0.25, 0.25);
 
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glVertex3d(list2.get(list2.size() - 1).getX(), list2.get(list2.size() - 1).getY(), list2.get(list2.size() - 1).getZ());
@@ -393,24 +377,21 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-						
-			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
-			
+
+			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
+
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
 		}
 
 	}
 
-
-
 	/**
 	 * Inner class DZ.
 	 */
 	public static class DZ extends LoadDraw {
-
 
 		/**
 		 * Constructor.
@@ -423,7 +404,7 @@ public abstract class LoadDraw extends Draw {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
-			this.setM(m);	
+			this.setM(m);
 			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
@@ -440,80 +421,27 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnable(GL.GL_LIGHT0);
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+
 			gl.glColor3d(0.25, 0.25, 1.0);
-			
-			//cone
+
+			// cone
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-			
+			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
+			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
+
 			if (this.getOrientation() > 0.0) {
 				heightCone = -heightCone;
 				heightCylinder = -heightCylinder;
-			} 
+			}
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + heightCone);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + heightCone);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
-				
+
 				list.add(p);
 
-			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
-			}
-
-			gl.glRenderMode(GL.GL_RENDER);
-			
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
-			gl.glPushMatrix();
-			gl.glPointSize(5);
-			gl.glColor3d(0.25, 1.0, 0.25);
-
-			for (int i = 0; i < (list.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-				
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					 v3 = new Vertex("", this.getVo());
-					 v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-				} else {
-					 v3 = new Vertex("", this.getVo());
-					 v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-				}
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-				
-				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
-				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
-				gl.glEnd();
-
-				gl.glFlush();
-			}
-
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			gl.glVertex3d(list.get(list.size() - 1).getX(), list.get(list.size() - 1).getY(), list.get(list.size() - 1).getZ());
-			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
-			gl.glEnd();
-
-			gl.glPopMatrix();
-			
-			
-			//cylinder
-			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
-			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
-			
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				
 				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + heightCone);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
@@ -526,43 +454,89 @@ public abstract class LoadDraw extends Draw {
 
 				list1.add(p1);
 				list2.add(p2);
-				
+				// System.out.println("p:" + " x: " + list.get(list.size() -
+				// 1).getX() + " y : " + list.get(list.size() - 1).getY() +
+				// " z : " + list.get(list.size() - 1).getZ());
 			}
-					
+
+			gl.glRenderMode(GL.GL_RENDER);
+
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+
 			gl.glPushMatrix();
 			gl.glPointSize(5);
 			gl.glColor3d(0.25, 1.0, 0.25);
-			
-			for (int i = 0; i < (list1.size() - 1); i++) {
+
+			for (int i = 0; i < (list.size() - 1); i++) {
 				gl.glBegin(GL.GL_POLYGON);
-				
+
 				Vertex v1;
 				Vertex v2;
 				Vertex v3;
-				
+
 				if (this.getOrientation() > 0.0) {
-					v3 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v1 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-										
+					v3 = new Vertex("", this.getVo());
+					v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
 				} else {
-					 v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					 v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+					v3 = new Vertex("", this.getVo());
+					v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
 				}
-				
-				
 				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal[0], normal[1], normal[2]);
+
+				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
+				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+
+				Vertex v11;
+				Vertex v21;
+				Vertex v31;
+
+				if (this.getOrientation() > 0.0) {
+					v31 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v21 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v11 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				} else {
+					v11 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v21 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v31 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+				}
+
+				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
 				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
 				gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
 				gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
 				gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
-							
+
 				gl.glEnd();
-						
+
 				gl.glFlush();
 			}
+
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			gl.glVertex3d(list.get(list.size() - 1).getX(), list.get(list.size() - 1).getY(), list.get(list.size() - 1).getZ());
+			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
+			gl.glEnd();
+
+			gl.glPopMatrix();
+
+			// cylinder
+
+			gl.glPushMatrix();
+			gl.glPointSize(5);
+			gl.glColor3d(0.25, 1.0, 0.25);
 
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glVertex3d(list2.get(list2.size() - 1).getX(), list2.get(list2.size() - 1).getY(), list2.get(list2.size() - 1).getZ());
@@ -572,11 +546,10 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-			
-			
-			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
+
+			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
 		}
 
 	}
@@ -597,7 +570,7 @@ public abstract class LoadDraw extends Draw {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
-			this.setM(m);	
+			this.setM(m);
 			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
@@ -614,32 +587,61 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnable(GL.GL_LIGHT0);
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+
 			gl.glColor3d(0.25, 0.25, 1.0);
-			
-			//cone1
+
+			// cone1
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-			
+			// cone2
+			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
+			// cylinder
+			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
+			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
+
 			if (this.getOrientation() > 0.0) {
 				heightCone = -heightCone;
 				heightCylinder = -heightCylinder;
-			} 
+			}
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 				IPoint3d p = new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
-				
+
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + 1.8 * heightCone, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
+				p3 = this.translate(p3);
+				p3 = this.rotate(p3);
+				p3 = this.translateBack(p3);
+
+				IPoint3d p1 = new IPoint3d(this.getVo().getX() + 1.8 * heightCone, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				p1 = this.translate(p1);
+				p1 = this.rotate(p1);
+				p1 = this.translateBack(p1);
+
+				IPoint3d p2 = new IPoint3d(this.getVo().getX() + 2.0 * heightCone + heightCylinder, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
+				p2 = this.translate(p2);
+				p2 = this.rotate(p2);
+				p2 = this.translateBack(p2);
+
+				list1.add(p1);
+				list2.add(p2);
+
+				list3.add(p3);
 				list.add(p);
 			}
 
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 0.8 * heightCone, this.getVo().getY(), this.getVo().getZ());
+			p1 = this.translate(p1);
+			p1 = this.rotate(p1);
+			p1 = this.translateBack(p1);
+
 			gl.glRenderMode(GL.GL_RENDER);
-			
+
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+
 			gl.glPushMatrix();
 			gl.glPointSize(5);
 			gl.glColor3d(0.25, 0.25, 1.0);
@@ -649,25 +651,82 @@ public abstract class LoadDraw extends Draw {
 				Vertex v1;
 				Vertex v2;
 				Vertex v3;
-				
+
 				if (this.getOrientation() > 0.0) {
-					 v3 = new Vertex("", this.getVo());
-					 v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-										
+					v3 = new Vertex("", this.getVo());
+					v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
 				} else {
-					 v3 = new Vertex("", this.getVo());
-					 v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));		
-					 
+					v3 = new Vertex("", this.getVo());
+					v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
 				}
-								
+
 				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal[0], normal[1], normal[2]);
-				
+
 				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
 				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+				Vertex v11;
+				Vertex v21;
+				Vertex v31;
+
+				if (this.getOrientation() > 0.0) {
+					v31 = new Vertex("", new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY(), this.getVo().getZ()));
+					v11 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
+					v21 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
+
+				} else {
+					v31 = new Vertex("", new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY(), this.getVo().getZ()));
+					v21 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
+					v11 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
+
+				}
+
+				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
+
+				gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+				gl.glVertex3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ());
+				gl.glVertex3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+
+				Vertex v12;
+				Vertex v22;
+				Vertex v32;
+
+				if (this.getOrientation() > 0.0) {
+					v12 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v32 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v22 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				} else {
+					v12 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v22 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v32 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				}
+
+				double[] normal2 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal2[0], normal2[1], normal2[2]);
+
+				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
+				gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
+				gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
+				gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
+
 				gl.glEnd();
 
 				gl.glFlush();
@@ -680,66 +739,18 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-			
-			//cone2
-			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
 
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + 1.8 * heightCone, this.getVo().getY() + Math.cos(i) * ray, this.getVo().getZ() + Math.sin(i) * ray);
-				 System.out.println("p-original:" + " x: " + p.getX() + " y : " + p.getY() +
-						 " z : " + p.getZ());
-				p = this.translate(p);
-				p = this.rotate(p);
-				p = this.translateBack(p);
-				list3.add(p);
-
-				 System.out.println("p:" + " x: " + p.getX() + " y : " + p.getY() +
-				 " z : " + p.getZ());
-			} 
+			// cone2
 
 			gl.glRenderMode(GL.GL_RENDER);
-			
+
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+
 			gl.glPushMatrix();
 			gl.glPointSize(5);
 			gl.glColor3d(0.25, 0.25, 1.0);
-			
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 0.8 * heightCone, this.getVo().getY(), this.getVo().getZ());
-			p1 = this.translate(p1);
-			p1 = this.rotate(p1);
-			p1 = this.translateBack(p1);
-			
-			for (int i = 0; i < (list3.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					 v3 = new Vertex("", new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY(), this.getVo().getZ()));
-					 v1 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
-										
-				} else {
-					v3 = new Vertex("", new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY(), this.getVo().getZ()));
-					 v2 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));		
-					 
-				}
-								
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-				
-				gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-				gl.glVertex3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ());
-				gl.glVertex3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ());
-				gl.glEnd();
-
-				gl.glFlush();
-			}
 
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -748,63 +759,13 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-						
-			//cylinder
-			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
-			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
-			
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 
-				IPoint3d p = new IPoint3d(this.getVo().getX() + 1.8 * heightCone, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
-				p = this.translate(p);
-				p = this.rotate(p);
-				p = this.translateBack(p);
+			// cylinder
 
-				IPoint3d p2 = new IPoint3d(this.getVo().getX() + 2.0 * heightCone + heightCylinder, this.getVo().getY() + Math.cos(i) * ray / 2.0, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
-				p2 = this.translate(p2);
-				p2 = this.rotate(p2);
-				p2 = this.translateBack(p2);
-
-				list1.add(p);
-				list2.add(p2);				
-			}
-					
 			gl.glPushMatrix();
 			gl.glPointSize(5);
-						
-			gl.glColor3d(0.25, 0.25, 1.0);
 
-			for (int i = 0; i < (list1.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-			
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v3 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v2 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-										
-				} else {
-					v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-					 
-				}
-				
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-				
-				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
-				gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
-				gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
-				gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
-							
-				gl.glEnd();
-						
-				gl.glFlush();
-			}
+			gl.glColor3d(0.25, 0.25, 1.0);
 
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glVertex3d(list2.get(list2.size() - 1).getX(), list2.get(list2.size() - 1).getY(), list2.get(list2.size() - 1).getZ());
@@ -814,10 +775,10 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-						
-			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
+
+			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
 		}
 
 	}
@@ -855,15 +816,19 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnable(GL.GL_LIGHT0);
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
-				
-			//cone
+
+			// cone
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-			
+			// cone2
+			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
+			// cylinder
+			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
+			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
+
 			if (this.getOrientation() > 0.0) {
 				heightCone = -heightCone;
 				heightCylinder = -heightCylinder;
-			} 
+			}
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + heightCone, this.getVo().getZ() + Math.sin(i) * ray);
@@ -871,132 +836,13 @@ public abstract class LoadDraw extends Draw {
 				p = this.rotate(p);
 				p = this.translateBack(p);
 				list.add(p);
-			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
-			}
 
-			gl.glRenderMode(GL.GL_RENDER);
-			
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
-			gl.glPushMatrix();
-			gl.glPointSize(5);
-			gl.glColor3d(1.0, 0.25, 0.25);
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + 1.8 * heightCone, this.getVo().getZ() + Math.sin(i) * ray);
+				p3 = this.translate(p3);
+				p3 = this.rotate(p3);
+				p3 = this.translateBack(p3);
+				list3.add(p3);
 
-			for (int i = 0; i < (list.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-				
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					
-					 v3 = new Vertex("", this.getVo());
-					 v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-					
-				} else {
-					
-					 v1 = new Vertex("", this.getVo());
-					 v3 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-					 
-				}
-				
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-							
-				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
-				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
-				gl.glEnd();
-
-				gl.glFlush();
-			}
-
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			gl.glVertex3d(list.get(list.size() - 1).getX(), list.get(list.size() - 1).getY(), list.get(list.size() - 1).getZ());
-			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
-			gl.glEnd();
-
-			gl.glPopMatrix();
-						
-			//cone2
-			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
-			
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray , this.getVo().getY() + 1.8 * heightCone, this.getVo().getZ() + Math.sin(i) * ray);
-				p1 = this.translate(p1);
-				p1 = this.rotate(p1);
-				p1 = this.translateBack(p1);
-				list3.add(p1);
-			}
-
-			gl.glRenderMode(GL.GL_RENDER);
-			
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
-			gl.glPushMatrix();
-			gl.glPointSize(5);
-			gl.glColor3d(1.0, 0.25, 0.25);
-			
-			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() + 0.8 * heightCone, this.getVo().getZ());
-			p = this.translate(p);
-			p = this.rotate(p);
-			p = this.translateBack(p);
-			
-			for (int i = 0; i < (list3.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-				
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					 v1 = new Vertex("", this.getVo());
-					 v3 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-					 
-					
-				} else {
-					 v3 = new Vertex("", this.getVo());
-					 v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-					
-					 
-				}
-				
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-							
-				gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-				gl.glVertex3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ());
-				gl.glVertex3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ());
-				gl.glEnd();
-
-				gl.glFlush();
-			}
-
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-			gl.glVertex3d(list3.get(list3.size() - 1).getX(), list3.get(list3.size() - 1).getY(), list3.get(list3.size() - 1).getZ());
-			gl.glVertex3d(list3.get(0).getX(), list3.get(0).getY(), list3.get(0).getZ());
-			gl.glEnd();
-
-			gl.glPopMatrix();
-			
-			
-			//cylinder
-			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
-			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
-			
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				
 				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + 1.8 * heightCone, this.getVo().getZ() + Math.sin(i) * ray / 2.0);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
@@ -1009,43 +855,146 @@ public abstract class LoadDraw extends Draw {
 
 				list1.add(p1);
 				list2.add(p2);
-				
+
 			}
-					
+
+			gl.glRenderMode(GL.GL_RENDER);
+
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+
 			gl.glPushMatrix();
 			gl.glPointSize(5);
 			gl.glColor3d(1.0, 0.25, 0.25);
-			
-			for (int i = 0; i < (list1.size() - 1); i++) {
+
+			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() + 0.8 * heightCone, this.getVo().getZ());
+			p = this.translate(p);
+			p = this.rotate(p);
+			p = this.translateBack(p);
+
+			for (int i = 0; i < (list.size() - 1); i++) {
 				gl.glBegin(GL.GL_POLYGON);
-				
+
 				Vertex v1;
 				Vertex v2;
 				Vertex v3;
-				
+
 				if (this.getOrientation() > 0.0) {
-					v3 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v1 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v2 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-										
+
+					v3 = new Vertex("", this.getVo());
+					v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
 				} else {
-					v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-					 
+
+					v1 = new Vertex("", this.getVo());
+					v3 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
 				}
-				
+
 				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal[0], normal[1], normal[2]);
+
+				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
+				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+
+				Vertex v11;
+				Vertex v21;
+				Vertex v31;
+
+				if (this.getOrientation() > 0.0) {
+					v11 = new Vertex("", this.getVo());
+					v31 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v21 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
+				} else {
+					v31 = new Vertex("", this.getVo());
+					v11 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v21 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+
+				}
+
+				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
+
+				gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+				gl.glVertex3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ());
+				gl.glVertex3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+
+				Vertex v12;
+				Vertex v22;
+				Vertex v32;
+
+				if (this.getOrientation() > 0.0) {
+					v32 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v12 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v22 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				} else {
+					v12 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v22 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v32 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				}
+
+				double[] normal2 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal2[0], normal2[1], normal2[2]);
 				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
 				gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
 				gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
 				gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
-							
+
 				gl.glEnd();
-						
+
 				gl.glFlush();
 			}
+
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			gl.glVertex3d(list.get(list.size() - 1).getX(), list.get(list.size() - 1).getY(), list.get(list.size() - 1).getZ());
+			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
+			gl.glEnd();
+
+			gl.glPopMatrix();
+
+			// cone2
+
+			gl.glRenderMode(GL.GL_RENDER);
+
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+
+			gl.glPushMatrix();
+			gl.glPointSize(5);
+			gl.glColor3d(1.0, 0.25, 0.25);
+
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+			gl.glVertex3d(list3.get(list3.size() - 1).getX(), list3.get(list3.size() - 1).getY(), list3.get(list3.size() - 1).getZ());
+			gl.glVertex3d(list3.get(0).getX(), list3.get(0).getY(), list3.get(0).getZ());
+			gl.glEnd();
+
+			gl.glPopMatrix();
+
+			// cylinder
+
+			gl.glPushMatrix();
+			gl.glPointSize(5);
+			gl.glColor3d(1.0, 0.25, 0.25);
 
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glVertex3d(list2.get(list2.size() - 1).getX(), list2.get(list2.size() - 1).getY(), list2.get(list2.size() - 1).getZ());
@@ -1055,11 +1004,10 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnd();
 
 			gl.glPopMatrix();
-			
-			
-			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
+
+			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
 		}
 
 	}
@@ -1080,11 +1028,10 @@ public abstract class LoadDraw extends Draw {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
-			this.setM(m);	
+			this.setM(m);
 			this.setHeightCone(0.7 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 			this.setHeightCylinder(((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit());
 		}
-
 
 		/** {@inheritDoc} */
 		@Override
@@ -1098,139 +1045,36 @@ public abstract class LoadDraw extends Draw {
 			gl.glEnable(GL.GL_LIGHT0);
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+
 			gl.glColor3d(0.25, 0.25, 1.0);
-			
-			//cone
+
+			// cone
 			ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-			
+			// cone2
+			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
+			// cylinder
+			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
+			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
+
 			if (this.getOrientation() > 0.0) {
 				heightCone = -heightCone;
 				heightCylinder = -heightCylinder;
-			} 
+			}
 
 			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + heightCone);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + heightCone);
 				p = this.translate(p);
 				p = this.rotate(p);
 				p = this.translateBack(p);
-				
+
 				list.add(p);
-			//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
-			}
 
-			gl.glRenderMode(GL.GL_RENDER);
-			
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
-			gl.glPushMatrix();
-			gl.glPointSize(5);
-			gl.glColor3d(0.25, 1.0, 0.25);
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray, this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + 1.8 * heightCone);
+				p3 = this.translate(p3);
+				p3 = this.rotate(p3);
+				p3 = this.translateBack(p3);
+				list3.add(p3);
 
-			for (int i = 0; i < (list.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-				
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					 v3 = new Vertex("", this.getVo());
-					 v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-				} else {
-					 v3 = new Vertex("", this.getVo());
-					 v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-				}
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-				
-				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
-				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
-				gl.glEnd();
-
-				gl.glFlush();
-			}
-
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			gl.glVertex3d(list.get(list.size() - 1).getX(), list.get(list.size() - 1).getY(), list.get(list.size() - 1).getZ());
-			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
-			gl.glEnd();
-
-			gl.glPopMatrix();
-			
-			//cone2
-			ArrayList<IPoint3d> list3 = new ArrayList<IPoint3d>();
-			
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				IPoint3d p = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray,  this.getVo().getY() + Math.sin(i) * ray, this.getVo().getZ() + 1.8 * heightCone);
-				p = this.translate(p);
-				p = this.rotate(p);
-				p = this.translateBack(p);
-				list3.add(p);		
-			}
-			
-			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + 0.8 * heightCone);
-			p = this.translate(p);
-			p = this.rotate(p);
-			p = this.translateBack(p);
-			
-			gl.glRenderMode(GL.GL_RENDER);
-			
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
-			gl.glPushMatrix();
-			gl.glPointSize(5);
-			gl.glColor3d(0.25, 1.0, 0.25);
-			
-			for (int i = 0; i < (list3.size() - 1); i++) {
-				gl.glBegin(GL.GL_POLYGON);
-				
-				Vertex v1;
-				Vertex v2;
-				Vertex v3;
-				
-				if (this.getOrientation() > 0.0) {
-					 v3 = new Vertex("", p);
-					 v1 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
-				} else {
-					 v3 = new Vertex("", p);
-					 v2 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					 v1 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
-				}
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
-				gl.glNormal3d(normal[0], normal[1], normal[2]);
-				
-				gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-				gl.glVertex3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ());
-				gl.glVertex3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ());
-				gl.glEnd();
-
-				gl.glFlush();
-			}
-
-			gl.glBegin(GL.GL_POLYGON);
-			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-			gl.glVertex3d(list3.get(list3.size() - 1).getX(), list3.get(list3.size() - 1).getY(), list3.get(list3.size() - 1).getZ());
-			gl.glVertex3d(list3.get(0).getX(), list3.get(0).getY(), list3.get(0).getZ());
-			gl.glEnd();
-
-			gl.glPopMatrix();
-			
-			//cylinder
-			ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
-			ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
-			
-			for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-				
 				IPoint3d p1 = new IPoint3d(this.getVo().getX() + Math.cos(i) * ray / 2.0, this.getVo().getY() + Math.sin(i) * ray / 2.0, this.getVo().getZ() + 1.8 * heightCone);
 				p1 = this.translate(p1);
 				p1 = this.rotate(p1);
@@ -1243,43 +1087,136 @@ public abstract class LoadDraw extends Draw {
 
 				list1.add(p1);
 				list2.add(p2);
-				
+
 			}
-					
+
+			gl.glRenderMode(GL.GL_RENDER);
+
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+
 			gl.glPushMatrix();
 			gl.glPointSize(5);
 			gl.glColor3d(0.25, 1.0, 0.25);
-			
-			for (int i = 0; i < (list1.size() - 1); i++) {
+
+			IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + 0.8 * heightCone);
+			p = this.translate(p);
+			p = this.rotate(p);
+			p = this.translateBack(p);
+
+			for (int i = 0; i < (list.size() - 1); i++) {
 				gl.glBegin(GL.GL_POLYGON);
-				
+
 				Vertex v1;
 				Vertex v2;
 				Vertex v3;
-				
+
 				if (this.getOrientation() > 0.0) {
-					v3 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v1 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-										
+					v3 = new Vertex("", this.getVo());
+					v1 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v2 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
 				} else {
-					 v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					 v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					 v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+					v3 = new Vertex("", this.getVo());
+					v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+					v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
 				}
-				
-				
 				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal[0], normal[1], normal[2]);
+
+				gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+				gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
+				gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+
+				Vertex v11;
+				Vertex v21;
+				Vertex v31;
+
+				if (this.getOrientation() > 0.0) {
+					v31 = new Vertex("", p);
+					v11 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
+					v21 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
+				} else {
+					v31 = new Vertex("", p);
+					v21 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
+					v11 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
+				}
+				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
+
+				gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+				gl.glVertex3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ());
+				gl.glVertex3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ());
+				gl.glEnd();
+
+				gl.glFlush();
+
+				gl.glBegin(GL.GL_POLYGON);
+
+				Vertex v12;
+				Vertex v22;
+				Vertex v32;
+
+				if (this.getOrientation() > 0.0) {
+					v32 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v22 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v12 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+
+				} else {
+					v12 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+					v22 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+					v32 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+				}
+
+				double[] normal2 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				gl.glNormal3d(normal2[0], normal2[1], normal2[2]);
 				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());
 				gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
 				gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
 				gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
-							
+
 				gl.glEnd();
-						
+
 				gl.glFlush();
 			}
+
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glVertex3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			gl.glVertex3d(list.get(list.size() - 1).getX(), list.get(list.size() - 1).getY(), list.get(list.size() - 1).getZ());
+			gl.glVertex3d(list.get(0).getX(), list.get(0).getY(), list.get(0).getZ());
+			gl.glEnd();
+
+			gl.glPopMatrix();
+
+			// cone2
+
+			gl.glRenderMode(GL.GL_RENDER);
+
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+
+			gl.glPushMatrix();
+			gl.glPointSize(5);
+			gl.glColor3d(0.25, 1.0, 0.25);
+
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+			gl.glVertex3d(list3.get(list3.size() - 1).getX(), list3.get(list3.size() - 1).getY(), list3.get(list3.size() - 1).getZ());
+			gl.glVertex3d(list3.get(0).getX(), list3.get(0).getY(), list3.get(0).getZ());
+			gl.glEnd();
+
+			gl.glPopMatrix();
+
+			// cylinder
+			gl.glPushMatrix();
+			gl.glPointSize(5);
+			gl.glColor3d(0.25, 1.0, 0.25);
 
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glVertex3d(list2.get(list2.size() - 1).getX(), list2.get(list2.size() - 1).getY(), list2.get(list2.size() - 1).getZ());
@@ -1288,30 +1225,30 @@ public abstract class LoadDraw extends Draw {
 			gl.glVertex3d(list1.get(list1.size() - 1).getX(), list1.get(list1.size() - 1).getY(), list1.get(list1.size() - 1).getZ());
 			gl.glEnd();
 			gl.glPopMatrix();
-						
-			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-	        gl.glDisable(GL.GL_COLOR_MATERIAL); 
+
+			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
 		}
-			
 
 	}
-	
-	/** Transforms a point from global to local coordinate system.
+
+	/**
+	 * Transforms a point from global to local coordinate system.
 	 * @param point A point in global coordinate system
 	 * @return The point in global coordinate system.
 	 */
 	public IPoint3d rotate(IPoint3d point) {
-	
-		IPoint3d p = new IPoint3d(point.getX(), point.getY() , point.getZ());
+
+		IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
 		IVector pVector = p.toVector();
 		IMatrix rot = new IMatrix(this.getM());
 		rot.transpose();
 		IVector temp = rot.mul(pVector);
-				
+
 		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
 	}
-	
+
 	/**
 	 * Translates.
 	 * 
@@ -1332,7 +1269,7 @@ public abstract class LoadDraw extends Draw {
 	protected IPoint3d translateBack(IPoint3d p) {
 		IPoint3d pt = new IPoint3d(p.getX() + this.vo.getX(), p.getY() + this.vo.getY(), p.getZ() + this.vo.getZ());
 		return pt;
-	}	
+	}
 
 	/**
 	 * @return the vo
@@ -1411,5 +1348,5 @@ public abstract class LoadDraw extends Draw {
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 
-	}	
+	}
 }
