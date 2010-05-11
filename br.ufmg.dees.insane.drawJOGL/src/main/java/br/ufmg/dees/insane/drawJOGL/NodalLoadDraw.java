@@ -44,7 +44,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public abstract class NodalLoadDraw extends Draw {
 
 	private IPoint3d vo;
-
+//	private double height = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+	
 	/**
 	 * Inner class DX.
 	 */
@@ -520,5 +521,7 @@ public abstract class NodalLoadDraw extends Draw {
 		// TODO Auto-generated method stub
 
 	}
+
+
 
 }

@@ -129,12 +129,12 @@ public class ElementLoadsComposer implements Composable {
 			ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
 			
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
-				if (combinable.getLoadCombinations().get(f).getLabel().equals(((MeshJOGLController) view.getControllerJOGL()).getVisibleLoadCombination())) {
+				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewStateJOGL()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					loadDraw = new ArrayList<Draw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
 						LoadingUtil loading;
-						if (((MeshJOGLController) view.getControllerJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
+						if (((AttributesViewState) view.getViewStateJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 
 							HashMap<String, ArrayList<DomainLoad>> map = loading.getElementLoads();
@@ -149,7 +149,7 @@ public class ElementLoadsComposer implements Composable {
 
 							// scale factor
 							double delta = 2 * ((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-							double max = ((MeshJOGLController) view.getControllerJOGL()).getAbsMaxLoadValue();
+							double max = ((AttributesViewState) view.getViewStateJOGL()).getAbsMaxLoadValue();
 							double scaleFactor = 2 * delta / max;
 
 							Iterator<Edge> itr = this.edges.iterator();

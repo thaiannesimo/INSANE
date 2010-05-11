@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewConcLoadCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
@@ -470,7 +470,7 @@ private static final long		serialVersionUID	= 1L;
 				
 					for (int j = 0; j < leftList.size(); j++) {
 						values.addPointValue((Double) tableLoads.getComponentValue(j));
-						((MeshJOGLController)((IViewJOGL)this.intFrame.getView()).getControllerJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
+						((AttributesViewState)((IViewJOGL)this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
 					}
 					
 					pointLoad.setLoad(values);

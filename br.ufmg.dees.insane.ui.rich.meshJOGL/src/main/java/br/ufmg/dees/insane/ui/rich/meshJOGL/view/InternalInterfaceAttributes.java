@@ -536,8 +536,11 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 60.0);
 		
 		//Setting visible the defaut load combination
-		((MeshJOGLController)((IViewJOGL) this.view).getControllerJOGL()).getVisibleLoads().put("LoadCombination1", new ArrayList<String>());
-		((MeshJOGLController)((IViewJOGL) this.view).getControllerJOGL()).setVisibleLoadCombination("LoadCombination1");
+		if (!((AttributesViewState)((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().containsKey("LoadCombination1")) {
+			((AttributesViewState)((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().put("LoadCombination1", new ArrayList<String>());
+			((AttributesViewState)((IViewJOGL) this.view).getViewStateJOGL()).setVisibleLoadCombination("LoadCombination1");
+		}
+		
 	}
 
 // ****************************************************************************

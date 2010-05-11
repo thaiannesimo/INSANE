@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
@@ -53,7 +55,11 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	private ReleasesVisualizable releasesVisualizable = new ReleasesVisualizable();
 	private SpringsVisualizable springsVisualizable = new SpringsVisualizable();
 	private PreDisplacementsVisualizable preDispVisualizable = new PreDisplacementsVisualizable();
- 
+	
+	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
+	private String						visibleLoadCombination = "";
+	private double 						maxLoadValue = 0.0;
+	private double 						minLoadValue = 0.0;
 	/**
 	 * Comment for <code>serialVersionUID</code>.
 	 */
@@ -190,6 +196,85 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	 */
 	public void setPreDispVisualizable(PreDisplacementsVisualizable preDispVisualizable) {
 		this.preDispVisualizable = preDispVisualizable;
+	}
+
+	/**
+	 * @return the visibleLoads
+	 */
+	public HashMap<String, ArrayList<String>> getVisibleLoads() {
+		return visibleLoads;
+	}
+
+	/**
+	 * @param visibleLoads the visibleLoads to set
+	 */
+	public void setVisibleLoads(HashMap<String, ArrayList<String>> visibleLoads) {
+		this.visibleLoads = visibleLoads;
+	}
+
+	/**
+	 * @return the visibleLoadCombination
+	 */
+	public String getVisibleLoadCombination() {
+		return visibleLoadCombination;
+	}
+
+	/**
+	 * @param visibleLoadCombination the visibleLoadCombination to set
+	 */
+	public void setVisibleLoadCombination(String visibleLoadCombination) {
+		this.visibleLoadCombination = visibleLoadCombination;
+	}
+	
+	/**
+	 *
+	 */
+	public void setLoadValue(double loadValue) {
+		if (loadValue > this.maxLoadValue) {
+			this.maxLoadValue = loadValue;
+		} else if (	loadValue < minLoadValue){
+			this.minLoadValue = loadValue;
+		}
+	}	
+	
+	/**
+	 * 
+	 */
+	public double getAbsMaxLoadValue() {
+		if (Math.abs(maxLoadValue) > Math.abs(minLoadValue) ) {
+			return Math.abs(maxLoadValue);
+		} else {
+			return Math.abs(minLoadValue);
+		}
+	}
+	
+	/**
+	 * @return the maxLoadValue
+	 */
+	public double getMaxLoadValue() {
+		return maxLoadValue;
+	}
+
+	/**
+	 * @param maxLoadValue the maxLoadValue to set
+	 */
+	public void setMaxLoadValue(double maxLoadValue) {
+			this.maxLoadValue = maxLoadValue;
+	}
+	
+	
+	/**
+	 * @return the minLoadValue
+	 */
+	public double getMinLoadValue() {
+		return minLoadValue;
+	}
+
+	/**
+	 * @param minLoadValue the minLoadValue to set
+	 */
+	public void setMinLoadValue(double minLoadValue) {
+		this.minLoadValue = minLoadValue;
 	}
 
 }

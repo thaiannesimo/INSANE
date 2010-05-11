@@ -110,6 +110,18 @@ public class OpenAttributesCommand implements Command {
 				intFrame.setCombinable(file.getCombinable());
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+			
+//				for (int i = 0; i < file.getCombinable().getLoadCombinations().size(); i++) {
+//					ArrayList<String> list = new ArrayList<String>();
+//					for (int j = 0; j < file.getCombinable().getLoadCombinations().get(i).getLoadCasesList().size(); j++) {
+//						list.add(file.getCombinable().getLoadCombinations().get(i).getLoadCasesList().get(j).getLabel());
+//					}
+//					
+//					((AttributesViewState)((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVisibleLoads().put(file.getCombinable().getLoadCombinations().get(i).getLabel(), list);
+//				}
+				
+				
+				
 				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -126,6 +138,7 @@ public class OpenAttributesCommand implements Command {
 				intFrame.setCombinable(file.getCombinable());
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+								
 				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(dataStructure.getId());
 				parent.getOwner().addInternalFrame(intFrame);

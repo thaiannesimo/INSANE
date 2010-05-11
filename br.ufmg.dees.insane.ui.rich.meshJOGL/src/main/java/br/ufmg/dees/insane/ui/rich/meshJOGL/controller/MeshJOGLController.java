@@ -73,10 +73,9 @@ public class MeshJOGLController extends ControllerJOGL {
 	private NodalLoadsComposer			nodalLoadsComposer;
 	private PreDiscplacementsComposer   preDiscplacementsComposer;
 	private ElementLoadsComposer        elementLoadsComposer;
-	private double 						maxLoadValue = 0.0;
-	private double 						minLoadValue = 0.0;
-	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
-	private String						visibleLoadCombination = "";
+	
+//	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
+//	private String						visibleLoadCombination = "";
 	// ****************************************************************************
 
 	/**
@@ -598,84 +597,34 @@ public class MeshJOGLController extends ControllerJOGL {
 		return null;
 	}
 	
-	/**
-	 *
-	 */
-	public void setLoadValue(double loadValue) {
-		if (loadValue > this.maxLoadValue) {
-			this.maxLoadValue = loadValue;
-		} else if (	loadValue < minLoadValue){
-			this.minLoadValue = loadValue;
-		}
-	}	
 	
-	/**
-	 * 
-	 */
-	public double getAbsMaxLoadValue() {
-		if (Math.abs(maxLoadValue) > Math.abs(minLoadValue) ) {
-			return Math.abs(maxLoadValue);
-		} else {
-			return Math.abs(minLoadValue);
-		}
-	}
-	
-	/**
-	 * @return the maxLoadValue
-	 */
-	public double getMaxLoadValue() {
-		return maxLoadValue;
-	}
-
-	/**
-	 * @param maxLoadValue the maxLoadValue to set
-	 */
-	public void setMaxLoadValue(double maxLoadValue) {
-			this.maxLoadValue = maxLoadValue;
-	}
-	
-	
-	/**
-	 * @return the minLoadValue
-	 */
-	public double getMinLoadValue() {
-		return minLoadValue;
-	}
-
-	/**
-	 * @param minLoadValue the minLoadValue to set
-	 */
-	public void setMinLoadValue(double minLoadValue) {
-		this.minLoadValue = minLoadValue;
-	}
-
-	/**
-	 * @return the visibleLoads
-	 */
-	public HashMap<String, ArrayList<String>> getVisibleLoads() {
-		return visibleLoads;
-	}
-
-	/**
-	 * @param visibleLoads the visibleLoads to set
-	 */
-	public void setVisibleLoads(HashMap<String, ArrayList<String>> visibleLoads) {
-		this.visibleLoads = visibleLoads;
-	}
-
-	/**
-	 * @return the visibleLoadcombination
-	 */
-	public String getVisibleLoadCombination() {
-		return visibleLoadCombination;
-	}
-
-	/**
-	 * @param visibleLoadcombination the visibleLoadcombination to set
-	 */
-	public void setVisibleLoadCombination(String visibleLoadCombination) {
-		this.visibleLoadCombination = visibleLoadCombination;
-	}
+//	/**
+//	 * @return the visibleLoads
+//	 */
+//	public HashMap<String, ArrayList<String>> getVisibleLoads() {
+//		return visibleLoads;
+//	}
+//
+//	/**
+//	 * @param visibleLoads the visibleLoads to set
+//	 */
+//	public void setVisibleLoads(HashMap<String, ArrayList<String>> visibleLoads) {
+//		this.visibleLoads = visibleLoads;
+//	}
+//
+//	/**
+//	 * @return the visibleLoadcombination
+//	 */
+//	public String getVisibleLoadCombination() {
+//		return visibleLoadCombination;
+//	}
+//
+//	/**
+//	 * @param visibleLoadcombination the visibleLoadcombination to set
+//	 */
+//	public void setVisibleLoadCombination(String visibleLoadCombination) {
+//		this.visibleLoadCombination = visibleLoadCombination;
+//	}
 	
 	
 	

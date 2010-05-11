@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
 import br.ufmg.dees.insane.util.loads.LoadingUtil;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
@@ -185,7 +185,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					}
 					
 					combinable.getLoadCombination("LoadCombination1").add(loadCase);
-					((MeshJOGLController)((IViewJOGL)intFrame.getView()).getControllerJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
+					((AttributesViewState)((IViewJOGL)intFrame.getView()).getViewStateJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
 					((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
 					ArrayList<String> loadCases = new ArrayList<String>();
 					try {

@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -357,7 +357,7 @@ private static final long		serialVersionUID	= 1L;
 				DoublePointValues values = new DoublePointValues();
 				for (int k = 0; k < leftList.size(); k++) {
 					values.addPointValue((Double) tableLoads.getComponentValue(k));
-					((MeshJOGLController)((IViewJOGL)this.intFrame.getView()).getControllerJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k));
+					((AttributesViewState)((IViewJOGL)this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k));
 				}
 			
 				this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);

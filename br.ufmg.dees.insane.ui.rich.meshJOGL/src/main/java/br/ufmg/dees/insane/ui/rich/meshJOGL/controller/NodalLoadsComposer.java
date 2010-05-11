@@ -117,12 +117,12 @@ public class NodalLoadsComposer implements Composable {
 
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
 		
-				if (combinable.getLoadCombinations().get(f).getLabel().equals(((MeshJOGLController) view.getControllerJOGL()).getVisibleLoadCombination())) {
+				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewStateJOGL()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					nodalLoadDraw = new ArrayList<NodalLoadDraw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
 						LoadingUtil loading;
-						if (((MeshJOGLController) view.getControllerJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
+						if (((AttributesViewState) view.getViewStateJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 							ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
 
