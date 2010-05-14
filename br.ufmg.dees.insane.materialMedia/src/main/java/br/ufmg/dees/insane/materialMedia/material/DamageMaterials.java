@@ -51,11 +51,11 @@ public class DamageMaterials extends Material implements Serializable {
 	/** The modulus of Poisson of this Material. */
 	public static final String POISSON = "POISSON";
 
-	/** The modulus of Poisson of this Material. */
-	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
-
-	/** The modulus of Poisson of this Material. */
-	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
+//	/** The modulus of Poisson of this Material. */
+//	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
+//
+//	/** The modulus of Poisson of this Material. */
+//	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	/** The secante damage value. */
 	public static final String W1 = "W1";

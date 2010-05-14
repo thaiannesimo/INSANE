@@ -28,13 +28,42 @@ package br.ufmg.dees.insane.util.linearAlgebra;
 import java.io.Serializable;
 
 /**
- * Represented tensors as matrix.
- * Row and column numbering begins with zero. 
+ * Represented tensors as matrix. The tensor representation follows 
+ *
+ * Second order: Tij
+ *
+ *       [ t11 t12 t13 ]
+ *   T = [ t21 t22 t23 ]
+ *       [ t31 t32 t33 ]
+ *
+ * Third order: Tijkl
+ *
+ *       [ t1111 t1112 t1113 | t1211 t1212 t1213 | t1311 t1312 t1313 ]
+ *   T = [ t1121 t1122 t1123 | t1221 t1222 t1223 | t1321 t1322 t1323 ]
+ *       [ t1131 t1132 t1133 | t1231 t1232 t1233 | t1331 t1332 t1333 ]
+ *
+ * Fourth order: Tijkl
+ *
+ *       [ t1111 t1112 t1113 | t1211 t1212 t1213 | t1311 t1312 t1313 ]
+ *       [ t1121 t1122 t1123 | t1221 t1222 t1223 | t1321 t1322 t1323 ]
+ *       [ t1131 t1132 t1133 | t1231 t1232 t1233 | t1331 t1332 t1333 ]
+ *       [------------------ |-------------------|-------------------]
+ *       [ t2111 t2112 t2113 | t2211 t2212 t2213 | t2311 t2312 t2313 ]
+ *   T = [ t2121 t2122 t2123 | t2221 t2222 t2223 | t2321 t2322 t2323 ]
+ *       [ t2131 t2132 t2133 | t2231 t2232 t2233 | t2331 t2332 t2333 ]
+ *       [-------------------|-------------------|-------------------]
+ *       [ t3111 t3112 t3113 | t3211 t3212 t3213 | t3311 t3312 t3313 ]
+ *       [ t3121 t3122 t3123 | t3221 t3222 t3223 | t3321 t3322 t3323 ]
+ *       [ t3131 t3132 t3133 | t3231 t3232 t3233 | t3331 t3332 t3333 ]
+ *
+ *
+ * Row and column numbering begins with zero.
  * In the operations with tensors, the indices of the first tensor are ijkl and the indices of the second tensor are mnop.
- * 
- * @author Jamile Fuina
+ *
+ * @author Jamile Fuina, Samuel Penna
  * @since 22/04/2008
- */
+ * @version 11/05/2010
+ */                                                                                                                   
 public class Tensor implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -91,6 +120,14 @@ public class Tensor implements Serializable {
 			break;
 		case 4:
 			this.tensor = new IMatrix(9, 9);
+			this.tensor.setZero();
+			break;
+		case 5:
+			this.tensor = new IMatrix(9, 27);
+			this.tensor.setZero();
+			break;
+		case 6:
+			this.tensor = new IMatrix(27, 27);
 			this.tensor.setZero();
 			break;
 		default:
@@ -671,6 +708,22 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * Returns the number of colmuns of this tensor.
+	 * @return number of columns of this tensor.
+	 */
+	public int getNumCol() {
+		return this.tensor.getNumCol();
+	}
+
+	/**
+	 * Returns the number of rows of this tensor.
+	 * @return number of rows of this tensor.
+	 */
+	public int getNumRow() {
+		return this.tensor.getNumRow();
+	}
+	
+	/**
 	 * Returns the value of the scalar multiplication of the scale factor with the this tensor.
 	 * @param s the scalar value
 	 * @return the value of the scalar multiplication of the scale factor with the this tensor.
@@ -709,5 +762,286 @@ public class Tensor implements Serializable {
 		result.setElement(2, 0, aux3.getElement(2, 0));
 		return result;
 	}
+	
+	//*************************************************
+	
+	/**
+	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+	 * @param m2 a second order tensor.
+	 * @return a fourth order tensor.
+	 */
+	public Tensor ijVECkl(Tensor m2){
+		Tensor r = new Tensor(4);
+		
+		IMatrix p = this.secondOrderToVector();
+		IMatrix q = m2.secondOrderToVector();
+		q.transpose();
+		
+		IMatrix aux = new IMatrix(p.getNumRow(), q.getNumCol());
+		aux.setZero();
+		int l = 0;
+		int c = 0;
+		int contC = 0;
+		int contL = 0;
+		for (int i = 0; i < p.getNumRow(); i++) {
+			for (int j = 0; j < q.getNumCol(); j++) {
+					aux.setElement(l+3*contL, c+3*contC,  p.getElement(i, 0) * q.getElement(0, j));
+					if(c==2){
+						c = 0;
+						if(l==2){
+							l=0;
+						}else{
+							l += 1;	
+						}
+					}else{
+						c += 1;
+					}
+			}
+			if(contC==2){
+				contC=0;
+				if(contL==2){
+					contL=0;
+				}else{
+					contL++;
+				}
+			}else{
+				contC++;
+			}
+		}
+		r.setTensor(aux);
+		return r;
+	}
+	
+	/**
+	 * This method return the result of a dot product between a fifth order tensor and a second
+	 * order tensor resulting in a third order tensor: Rmij = Pmijkl x Qkl.
+	 * @param m2 a third order tensor.
+	 * @return a third order tensor.
+	 */
+	public Tensor mijklDOTkl(Tensor m2) {
+		Tensor r = new Tensor(3);
+		IMatrix aux = new IMatrix(3, 9);
+		aux.setZero();
+		for (int a = 0; a < 3; a++) {
+			for (int b = 0; b < 3; b++) {
+				double v1 = 0.0;
+				double v2 = 0.0;
+				double v3 = 0.0;
+				for (int c = 0; c < 3; c++) {
+					for (int d = 0; d < 3; d++) {
+						v1 = v1 + this.getElement(3 * a + c, 3 * b + d) * m2.getElement(c, d);
+
+						v2 = v2 + this.getElement(3 * a + c, 3 * b + d + 9) * m2.getElement(c, d);
+
+						v3 = v3 + this.getElement(3 * a + c, 3 * b + d + 18) * m2.getElement(c, d);
+					}
+				}
+				aux.setElement(a, b, v1);
+				aux.setElement(a, b + 3, v2);
+				aux.setElement(a, b + 6, v3);
+			}
+		}
+		r.setTensor(aux);
+		return r;
+	}
+	
+	/**
+	 * This method return the result of a product between two third order tensors resulting in a sixth order tensor: Rnmijkl = Pmij x Qnkl.
+	 * @param m2 a third order tensor.
+	 * @return a sixth order tensor.
+	 */
+	public Tensor mijVECnkl(Tensor m2){
+		Tensor r = new Tensor(6);
+
+		IMatrix p1 = this.thirdOrderToVector(1);
+		IMatrix p2 = this.thirdOrderToVector(2);
+		IMatrix p3 = this.thirdOrderToVector(3);
+		
+		IMatrix q1 = m2.thirdOrderToVector(1);
+		IMatrix q2 = m2.thirdOrderToVector(2);
+		IMatrix q3 = m2.thirdOrderToVector(3);
+		q1.transpose();
+		q2.transpose();
+		q3.transpose();
+		
+		IMatrix aux = new IMatrix(27, 27);
+		aux.setZero();
+		int l = 0;
+		int c = 0;
+		int contC = 0;
+		int contL = 0;
+		for (int i = 0; i <9; i++) {
+			for (int j = 0; j < 9; j++) {
+					aux.setElement(l+3*contL, c+3*contC,  p1.getElement(i, 0) * q1.getElement(0, j));
+					aux.setElement(l+3*contL, c+3*contC+9,  p1.getElement(i, 0) * q2.getElement(0, j));
+					aux.setElement(l+3*contL, c+3*contC+18,  p1.getElement(i, 0) * q3.getElement(0, j));
+					
+					aux.setElement(l+3*contL+9, c+3*contC,  p2.getElement(i, 0) * q1.getElement(0, j));
+					aux.setElement(l+3*contL+9, c+3*contC+9,  p2.getElement(i, 0) * q2.getElement(0, j));
+					aux.setElement(l+3*contL+9, c+3*contC+18,  p2.getElement(i, 0) * q3.getElement(0, j));
+					
+					
+					aux.setElement(l+3*contL+18, c+3*contC,  p3.getElement(i, 0) * q1.getElement(0, j));
+					aux.setElement(l+3*contL+18, c+3*contC+9,  p3.getElement(i, 0) * q2.getElement(0, j));
+					aux.setElement(l+3*contL+18, c+3*contC+18,  p3.getElement(i, 0) * q3.getElement(0, j));
+					
+					if(c==2){
+						c = 0;
+						if(l==2){
+							l=0;
+						}else{
+							l += 1;	
+						}
+					}else{
+						c += 1;
+					}
+			}
+			if(contC==2){
+				contC=0;
+				if(contL==2){
+					contL=0;
+				}else{
+					contL++;
+				}
+			}else{
+				contC++;
+			}
+		}
+		r.setTensor(aux);
+		
+		return r;
+	}
+	
+	/**
+	 * This method return the result of a dot product between a second order tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl = Pnm x Qnmijkl.
+	 * @param m2 a sixth order tensor.
+	 * @return a sixth order tensor.
+	 */
+	public Tensor nmDOTnmijkl(Tensor m2){
+		Tensor r = new Tensor(4);
+		int p= 0;
+		int q=0;
+		for (int n = 0; n < 9; n++) {
+			p=n;
+			for (int m = 0; m < 9; m++) {
+				q=m;
+				for (int i = 0; i < 3; i++) {
+					for (int j = 0; j < 3; j++) {
+						double aux1 =  r.getElement(n, m);
+						double aux2 = this.getElement(i, j);
+						double aux3 =  m2.getElement(p,q);
+						r.setElement(n, m, aux1+aux2*aux3);
+						q+=9;
+					}
+					p+=9;
+					q=m;
+				}
+				p=n;
+			}
+			p=0;
+		}
+		return r;
+	}
+	
+	
+	/**
+	 * This method transform a second order tensor in a column matrix in accordance with the tensor definition.
+	 * Enter the tensor T:
+	 *     [t11 t12 t13]
+	 * T = [t21 t22 t23]
+	 *     [t31 t32 t33]
+	 * returns the column matrix v:
+	 *     [t11]
+	 *     [t12]
+	 *     [t13]
+	 *     [t21]
+	 * v = [t22]
+	 *     [t23]
+	 *     [t31]
+	 *     [t32]
+	 *     [t33]
+	 * 
+	 * @return a column matrix.
+	 */
+	public IMatrix secondOrderToVector(){
+		IMatrix r = new IMatrix(9,1);
+		r.setZero();
+		if(this.order==2){
+			r.setElement(0, 0, this.getElement(0, 0));
+			r.setElement(1, 0, this.getElement(0, 1));
+			r.setElement(2, 0, this.getElement(0, 2));
+			r.setElement(3, 0, this.getElement(1, 0));
+			r.setElement(4, 0, this.getElement(1, 1));
+			r.setElement(5, 0, this.getElement(1, 2));
+			r.setElement(6, 0, this.getElement(2, 0));
+			r.setElement(7, 0, this.getElement(2, 1));
+			r.setElement(8, 0, this.getElement(2, 2));
+		} else{
+			return null;
+		}
+		return r;
+	}
+	
+	/**                                                                                                                                           
+	 * This method transform a "sub" second order tensor of a third order tensor in a column matrix in accordance with the tensor definition.    
+	 * Enter the tensor third order Tmij:                                                                                                        
+	 *                                                                                                                                           
+	 *             n=1              n=2             n=3                                                                                          
+	 *       ______________   ______________   ______________                                                                                    
+	 *     [ t111 t112 t113 | t211 t212 t213 | t311 t312 t313 ]                                                                                  
+	 * T = [ t121 t122 t123 | t221 t222 t223 | t321 t322 t323 ]                                                                                  
+	 *     [ t131 t132 t133 | t231 t232 t233 | t331 t332 t333 ]                                                                                  
+	 *                                                                                                                                           
+	 *                                                                                                                                           
+	 * returns the column matrix v respective to the parameter n:                                                                                
+	 *                                                                                                                                           
+	 *    if  n = 1         if  n = 2        if  n = 3                                                                                           
+	 *     [t111]            [t211]           [t311]                                                                                             
+	 *     [t112]            [t212]           [t312]                                                                                             
+	 *     [t113]            [t213]           [t313]                                                                                             
+	 *     [t121]            [t221]           [t321]                                                                                             
+	 * v = [t122]  ;     v = [t222]  ;    v = [t322]  ;                                                                                         
+	 *     [t123]            [t223]           [t323]                                                                                             
+	 *     [t131]            [t231]           [t331]                                                                                             
+	 *     [t132]            [t232]           [t332]                                                                                             
+	 *     [t133]            [t233]           [t333]                                                                                             
+	 *                                                                                                                                           
+	 * @return a column matrix.                                                                                                                   
+	 */                                                                                                                                                                                                                                                                                                                                                                                        
+	public IMatrix thirdOrderToVector(int n){
+		IMatrix r = new IMatrix(9,1);
+		r.setZero();
+		if(this.order==3){
+			r.setElement(0, 0, this.getElement(0, 0+3*n-3));
+			r.setElement(1, 0, this.getElement(0, 1+3*n-3));
+			r.setElement(2, 0, this.getElement(0, 2+3*n-3));
+			r.setElement(3, 0, this.getElement(1, 0+3*n-3));
+			r.setElement(4, 0, this.getElement(1, 1+3*n-3));
+			r.setElement(5, 0, this.getElement(1, 2+3*n-3));
+			r.setElement(6, 0, this.getElement(2, 0+3*n-3));
+			r.setElement(7, 0, this.getElement(2, 1+3*n-3));
+			r.setElement(8, 0, this.getElement(2, 2+3*n-3));
+		} else{
+			return null;
+		}
+		return r;
+	}
+
+	/**
+	 * Return the IMatrix.
+	 * @return the tensor the IMatrix.
+	 */
+	public IMatrix getTensor() {
+		return tensor;
+	}
+
+	/**
+	 * Set the IMatrix to tensor.
+	 * @param tensor the tensor to set
+	 */
+	public void setTensor(IMatrix tensor) {
+		this.tensor = tensor;
+	}
+	
 	
 }

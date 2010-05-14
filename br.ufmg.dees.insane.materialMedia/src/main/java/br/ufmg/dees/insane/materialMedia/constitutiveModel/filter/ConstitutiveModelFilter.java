@@ -59,7 +59,9 @@ public abstract class ConstitutiveModelFilter implements Serializable {
 	 * @param cv the constitutive variables.
 	 * @return the constitutive matrix.
 	 */
-	public abstract IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv);
+	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
 	
 	/**
 	 * @param am the analysis model.
@@ -67,7 +69,8 @@ public abstract class ConstitutiveModelFilter implements Serializable {
 	 * @param cv the constitutive variables.
 	 * @return the constitutive matrix.
 	 */
-	public abstract IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv);
-	
+	public IMatrix getTangetOperatorMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
 
 }

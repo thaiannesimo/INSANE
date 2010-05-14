@@ -206,11 +206,13 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
 		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IVector(nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
-		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
+		IMatrix itmp = new IMatrix(nIV, nIV);
+		itmp.setIdentity();
+		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, itmp);
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
-		IMatrix e1 = new IMatrix(3, 3);
-		e1.setZero();
+		//IMatrix e1 = new IMatrix(3, 3);
+		//e1.setZero();
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterials) mat).getDamageS(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials) mat).getDamageT(0.0));
 
@@ -218,8 +220,9 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 		
 		previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
-
-		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
+		IMatrix itmc = new IMatrix(nIV, nIV);
+		itmc.setIdentity();
+		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, itmc);
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
 		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IVector(nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));

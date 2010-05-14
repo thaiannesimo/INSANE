@@ -56,7 +56,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 
 		double ex  = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
