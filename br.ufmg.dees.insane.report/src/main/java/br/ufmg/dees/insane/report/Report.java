@@ -26,11 +26,19 @@
 
 package br.ufmg.dees.insane.report;
 
+import java.awt.AWTException;
+import java.awt.Dimension;
+import java.awt.Rectangle;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+
+import javax.imageio.ImageIO;
 
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -206,6 +214,9 @@ public abstract class Report {
 			line2.lineTo(523, 619);
 			line2.closePathStroke();
 			
+			// getting the central image
+			printScreen("/home/users/insane/carlos/", "png");
+			
 			// the central image
 			Image centralImage = Image.getInstance(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
 			centralImage.setAbsolutePosition(230, 320);
@@ -311,6 +322,8 @@ public abstract class Report {
 			System.err.println("Report - " + de.getMessage());
 		} catch (NullPointerException ne) {
 			System.err.println("Report - " + ne.getMessage());
+		} catch (AWTException awte) {
+			System.err.println("Report - " + awte.getMessage());
 		}
 	}
 	
@@ -488,6 +501,19 @@ public abstract class Report {
 		}
 
 		return report.composeReport();
+	}
+
+	/**
+	 * A method to get a print screen.
+	 * @throws IOException
+	 */
+	public void printScreen(String path, String extension) throws AWTException, IOException {
+		Toolkit toolkit = Toolkit.getDefaultToolkit();
+		Dimension screenSize = toolkit.getScreenSize();
+		Rectangle screenRect = new Rectangle(screenSize);
+		Robot robot = new Robot();
+		BufferedImage screenCapturedImage = robot.createScreenCapture(screenRect);
+		ImageIO.write(screenCapturedImage, extension, new File(path + "printScreen." + extension));
 	}
 	
 	/**
