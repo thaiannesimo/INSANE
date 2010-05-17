@@ -77,6 +77,7 @@ import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.MZCPlaneShell;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStrainCosserat;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneStressMfree;
 import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
@@ -1131,6 +1132,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				} else if (text.equals("PlaneStrain")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PlaneStrain();
+						model.add(globAnl);
+					}
+				} else if (text.equals("PlaneStrainCosserat")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new PlaneStrainCosserat();
 						model.add(globAnl);
 					}
 				} else if (text.equals("PlaneStress")) {
@@ -3459,7 +3465,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 									anl = new PlaneStrain();
 									model.add(anl);
 								}
-							} else if (text.equals("ReissnerMindlinPlate")) {
+							} else if (text.equals("PlaneStrainCosserat")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new PlaneStrainCosserat();
+									model.add(anl);
+								}
+							}else if (text.equals("ReissnerMindlinPlate")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new ReissnerMindlinPlate();
 									model.add(anl);
