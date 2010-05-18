@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 
@@ -52,8 +53,8 @@ public class LinearMaterial extends Material {
 	
 	 /** {@inheritDoc} */
 	@Override
-	public boolean isCombinable(ConstitutiveModel a) {
-		if (a instanceof LinearElasticConstModel) {
+	public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
+		if (cm instanceof LinearElasticConstModel) {
 			return true;
 		}
 		return false;

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDSecantEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibrium;
@@ -347,7 +348,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 
 	/** {@inheritDoc} */
 	@Override
-	public boolean isCombinable(ConstitutiveModel a) {
+	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof SmearedCrackingConstitutiveModel) {
 			return true;
 		}

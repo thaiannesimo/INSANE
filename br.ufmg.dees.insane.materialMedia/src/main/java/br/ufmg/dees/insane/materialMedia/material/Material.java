@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -205,7 +206,7 @@ public abstract class Material implements Serializable {
 	 * @param constModel The Constitutive model to be checked.
 	 * @return Returns true if the analysis model is combinable with this material.
 	 */
-	public abstract boolean isCombinable(ConstitutiveModel constModel); 
+	public abstract boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am); 
 
 	
 	/**
@@ -213,12 +214,12 @@ public abstract class Material implements Serializable {
 	 * @param constModel The given Constitutive model
 	 * @return An array with the materials that combine with the given analysis model
 	 */
-	public static ArrayList<Material> getCombinables(ConstitutiveModel constModel) {
+	public static ArrayList<Material> getCombinables(ConstitutiveModel constModel,  AnalysisModel am) {
 		ArrayList<Material> materialList  = new ArrayList<Material>();
 		ArrayList<Material> all =  Material.getInstanciables();
 		for (int i = 0; i < all.size(); i++) {
 			Material m = all.get(i);
-			if (m.isCombinable(constModel)) {
+			if (m.isCombinable(constModel, am)) {
 				materialList.add(m);
 			}
 		}
@@ -231,7 +232,7 @@ public abstract class Material implements Serializable {
 	 */
 	public static ArrayList<Material> getInstanciables() {
 		ArrayList<Material> imats = new ArrayList<Material>();
-		imats.add(new Anisotropic());
+		//imats.add(new Anisotropic());
 		imats.add(new BilinearPlasticIsotropic());
 		imats.add(new ConcreteCarreira());
 		imats.add(new ConcreteEC2());

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -70,7 +71,7 @@ public abstract class ElastoPlasticMaterial extends Material {
 
 	 /** {@inheritDoc} */
 	@Override
-	public boolean isCombinable(ConstitutiveModel a) {
+	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof ElastoPlasticConstModel) {
 			return true;
 		}

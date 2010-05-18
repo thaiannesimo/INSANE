@@ -32,6 +32,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -55,6 +56,7 @@ public abstract class Combinable implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private AnalysisModel analysisModel;
 	private ProblemDriver problemDriver;
+	private ConstitutiveModel constitutiveModel;
 		
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
@@ -72,7 +74,10 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the array list of materials.
 	 */
-	protected abstract ArrayList<Material> getValidMaterialsFromINSANE();
+	protected ArrayList<Material> getValidMaterialsFromINSANE() {
+		ArrayList<Material> materialList = Material.getCombinables(this.getConstitutiveModel(), this.getAnalysisModel());
+		return materialList;
+	}
 	
 	
 	/**
@@ -124,7 +129,11 @@ public abstract class Combinable implements Serializable {
 	 * @param instance the material's instance.
 	 * @param map the material value's map.
 	 */
-	public abstract void addMaterial(String label, String instance, HashMap<String, Double> map);
+	public void addMaterial(String label, String instance,HashMap<String, Double> map) {
+		Material mat = Material.createInstance(instance);
+		mat.setMaterialValues(map);
+		this.getMaterialsMap().put(label, mat);
+	}
 		
 	/**
 	 * The method removes the material of the materials map.
@@ -147,6 +156,7 @@ public abstract class Combinable implements Serializable {
 	 * @param values the degeneration's values.
 	 */
 	public abstract void addDegeneration(String label, String instance, Object values);
+		
 	
 	/**
 	 * Sets the material at a prescribed degeneration.
@@ -264,6 +274,9 @@ public abstract class Combinable implements Serializable {
 		if (s.equals("Framed Static Linear Analysis")) {
 			return new FramedStaticLinearAnalysis();
 		}
+		else if (s.equals("Plane Static Linear Analysis")) {
+			return new PlaneStaticLinearAnalysis();
+		}
 		return null;
 	}
 	
@@ -276,7 +289,7 @@ public abstract class Combinable implements Serializable {
 		s.add("Framed Static Non-Linear Analysis");
 		s.add("Framed Dinamic Linear Analysis");
 		s.add("Framed Dinamic Non-Linear Analysis");
-		s.add("Plane Linear Analysis");
+		s.add("Plane Static Linear Analysis");
 		s.add("Plane Non-Linear Analysis");
 		return s;
 	}
@@ -579,5 +592,15 @@ public abstract class Combinable implements Serializable {
 	 * @return the message
 	 */
 	public abstract String verifyDataConsistency(HalfEdgeDataStructure dataStructure);
+
+
+	public ConstitutiveModel getConstitutiveModel() {
+		return constitutiveModel;
+	}
+
+
+	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
+		this.constitutiveModel = constitutiveModel;
+	}
 	
 }

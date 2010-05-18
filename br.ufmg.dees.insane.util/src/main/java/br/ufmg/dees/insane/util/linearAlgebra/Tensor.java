@@ -184,8 +184,8 @@ public class Tensor implements Serializable {
 	 * @return the second order tensor.
 	 */
 	public Tensor ijklDOTkl(Tensor m2) {
-		IMatrix m = new IMatrix(3, 3);
-		m.setZero();
+		Tensor m = new Tensor(2);
+		//m.setZero();
 		for (int a = 0; a < 3; a++) {
 			for (int b = 0; b < 3; b++) {
 				double aux = 0.0;
@@ -197,7 +197,7 @@ public class Tensor implements Serializable {
 				m.setElement(a, b, aux);
 			}
 		}
-		return this.toTensor(m);
+		return m;
 	}
 	
 	/**

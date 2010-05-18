@@ -28,6 +28,10 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Plane;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -267,4 +271,12 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
 		return pt;
 	}
 
+	 /** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
+		if (cm instanceof LinearElasticConstModel && am instanceof Plane) {
+			return true;
+		}
+		return false;
+	}
 }

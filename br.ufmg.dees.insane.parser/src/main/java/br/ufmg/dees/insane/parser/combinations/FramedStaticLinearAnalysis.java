@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -94,6 +95,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	 * Constructor default.
 	 */
 	public FramedStaticLinearAnalysis() {
+		this.setConstitutiveModel(new LinearElasticConstModel());
 		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
 		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
@@ -128,32 +130,11 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	}
 
 	/** {@inheritDoc} */
-	protected ArrayList<Material> getValidMaterialsFromINSANE() {
-		ArrayList<Material> materialList = new ArrayList<Material>();
-		materialList.add(new LinearElasticIsotropic());
-		return materialList;
-	}
-		
-	/** {@inheritDoc} */
-	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
-
-		if (super.getValidMaterialTypes().contains(instance)) {
-
-			if (instance.equals("LinearElasticIsotropic")) {
-				LinearElasticIsotropic mat = new LinearElasticIsotropic();
-				mat.setMaterialValues(map);
-				super.getMaterialsMap().put(label, mat);
-			}
-		}
-	}
-	
-	/** {@inheritDoc} */
 	@Override
 	protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
-		ArrayList<Degeneration> degenerationsList = new ArrayList<Degeneration>();
-		degenerationsList.add(new CrossSection());
-		degenerationsList.add(new PrescribedDegeneration());
+		ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
 		return degenerationsList;
+		
 	}
 	
 	/**
@@ -202,13 +183,9 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			map.put("MATERIAL", null);
 			values = map;
 		}
-		
 				
 		return  values;
 	}
-	
-	
-	
 	
 	
 	/**

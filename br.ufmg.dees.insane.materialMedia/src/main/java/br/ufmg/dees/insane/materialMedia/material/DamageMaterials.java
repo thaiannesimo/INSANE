@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -237,7 +238,7 @@ public class DamageMaterials extends Material implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public boolean isCombinable(ConstitutiveModel a) {
+	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof ScalarDamageConstitutiveModel) {
 			return true;
 		}

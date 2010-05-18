@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -161,7 +162,7 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
 	
 	/** {@inheritDoc} */
 	@Override
-	public boolean isCombinable(ConstitutiveModel a) {
+	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof LinearElasticConstModel) {
 			return true;
 		}
