@@ -143,7 +143,7 @@ public class Tensor implements Serializable {
 	 * @return the fourth order tensor.
 	 */
 	public Tensor ijkDOTimn(Tensor m2) {
-		IMatrix m = new IMatrix(9, 9);
+		Tensor m = new Tensor(4);
 		m.setZero();
 		int a = 1;
 		int b = 1;
@@ -175,7 +175,7 @@ public class Tensor implements Serializable {
 				m.setElement(i - 1, j - 1, aux);
 			}
 		}
-		return this.toTensor(m);
+		return m;
 	}
 	
 	/**
@@ -223,7 +223,6 @@ public class Tensor implements Serializable {
 		ab.setZero();
 		ab.mul(a, b);	
 		return this.toTensor(ab);
-		
 	}
 	
 	/**
@@ -251,7 +250,6 @@ public class Tensor implements Serializable {
 		IMatrix result = new IMatrix(3, 9);
 		result.transpose(ab);		
 		return this.toTensor(result);
-		
 	}
 	
 	/**
@@ -333,7 +331,7 @@ public class Tensor implements Serializable {
 	 * @return the zero order tensor.
 	 */
 	public Tensor ijDOTij(Tensor m2) {
-		IMatrix s = new IMatrix(3, 3);
+		Tensor s = new Tensor(2);
 		double sum = 0.0;
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 3; j++) {
@@ -341,10 +339,7 @@ public class Tensor implements Serializable {
 				sum = sum + s.getElement(i, j);
 			}
 		}
-		Tensor result = new Tensor(0);
-		result.setElement(0, 0, sum);
-		return result;
-		
+		return s;
 	}
 	
 	/**
@@ -459,8 +454,7 @@ public class Tensor implements Serializable {
 			break;
 		}
 		return matrix;
-		
-		}
+	}
 	
 	/**
 	 * Places the matrix values into this tensor.
@@ -517,7 +511,6 @@ public class Tensor implements Serializable {
 			}
 		}
 		return t;
-		
 	}
 	
 	/**
@@ -542,7 +535,6 @@ public class Tensor implements Serializable {
 		iSym.setElement(8, 4, 0.5);
 		iSym.setElement(8, 8, 1.0);
 		return iSym;
-		
 	}
 	
 	/**
@@ -564,7 +556,6 @@ public class Tensor implements Serializable {
 		iAntiSym.setElement(8, 0, 0.5);
 		iAntiSym.setElement(8, 4, 0.5);
 		return iAntiSym;
-		
 	}
 
 	/**
@@ -583,7 +574,6 @@ public class Tensor implements Serializable {
 		iVol.setElement(7, 7, 1.0 / 3.0);
 		iVol.setElement(8, 8, 1.0 / 3.0);
 		return iVol;
-		
 	}
 	
 	/**
@@ -693,8 +683,7 @@ public class Tensor implements Serializable {
 	 * @return number of columns of the tensor t1.
 	 */
 	private int getNumCol(Tensor t1) {
-		IMatrix aux1 = this.toMatrix(t1);
-		return aux1.getNumCol();
+		return t1.getTensor().getNumCol();
 	}
 
 	/**
@@ -703,8 +692,7 @@ public class Tensor implements Serializable {
 	 * @return number of rows of the tensor t1.
 	 */
 	private int getNumRow(Tensor t1) {
-		IMatrix aux1 = this.toMatrix(t1);
-		return aux1.getNumRow();
+		return t1.getTensor().getNumRow();
 	}
 	
 	/**
@@ -729,9 +717,8 @@ public class Tensor implements Serializable {
 	 * @return the value of the scalar multiplication of the scale factor with the this tensor.
 	 */
 	public final Tensor scale(double s) {
-		IMatrix aux1 = this.toMatrix(this);
-		aux1.scale(s);
-		return this.toTensor(aux1);
+		this.tensor.scale(s);
+		return this;
 	}
 	
 	/**
@@ -740,11 +727,18 @@ public class Tensor implements Serializable {
 	 * @return all the values of the tensor t1 to zero.
 	 */
 	public final Tensor setZero(Tensor t1) {
-		IMatrix aux1 = this.toMatrix(t1);
-		aux1.setZero();
-		return this.toTensor(aux1);
+		 t1.getTensor().setZero();
+		return t1;
 	}
 	
+	/**
+	 * Returns all the values of the tensor t1 to zero.
+	 * @param t1 the tensor that will be zeroed.
+	 * @return all the values of the tensor t1 to zero.
+	 */
+	public final void setZero() {
+		 this.getTensor().setZero();
+	}
 	
 	/**
 	 * Returns the scalar product of a second order tensor (this) with another one of first order, resulting in a first order tensor.
