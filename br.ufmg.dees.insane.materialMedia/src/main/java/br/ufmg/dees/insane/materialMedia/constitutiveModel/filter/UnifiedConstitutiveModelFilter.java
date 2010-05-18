@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
@@ -42,17 +42,85 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final double ZERO = 0.000000001;
 
 	/** Constructs this Constitutive Model. */
 	public UnifiedConstitutiveModelFilter() {
 
 	}
 
-	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the secant tensor.
+	 */
+	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
+		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 	
-	public IMatrix getReducedTensor(Tensor tensor, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the Inelastic Potential tensor.
+	 */
+	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
+		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
+	
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the loading function potential tensor.
+	 */
+	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+	
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the Hardening/Softening Potential tensor.
+	 */
+	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+	
+	/** 
+	 * Update the constituives variables.
+	 * @param e A vector representing the material point internal variable.
+	 * @param am The analysis model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
+	 * @param previous A HashMap with constitutive variables that must be stored.
+	 * @return The matrix of the dual internal variable for the informed internal variable.
+	 * @throws Exception unsupported operation exception.
+	 */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)throws Exception {
+		throw new UnsupportedOperationException("Constituive model not valid!");
+	}
+	
+	/**
+	 * @param previous The previous constitutives variables.
+	 * @param cv The constitutives variables.
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @return the Hardening/Softening Potential tensor.
+	 */
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat)throws Exception {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+	
+	/**
+	 * @param previous The previous constitutives variables.
+	 * @param cv The constitutives variables.
+	 */
+	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv)throws Exception {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+	
 }

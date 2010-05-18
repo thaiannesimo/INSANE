@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterials;
+import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -97,7 +97,7 @@ public class SOFixedDamageFilter extends ConstitutiveModelFilter implements Seri
 	 * @return the constitutive matrix.
 	 */
 	public IMatrix getEPTSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((DamageMaterials) mat).getPs();
+		IMatrix material = ((DamageMaterial) mat).getPs();
 		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
 		IMatrix d = new IMatrix(3, 3);
@@ -115,7 +115,7 @@ public class SOFixedDamageFilter extends ConstitutiveModelFilter implements Seri
 		double k = 1.0 / (1.0 - (1.0 - w) * vxy * vyx);
 
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double bth = mat.getMaterialValues(DamageMaterials.BTH);
+		double bth = mat.getMaterialValues(DamageMaterial.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
@@ -141,7 +141,7 @@ public class SOFixedDamageFilter extends ConstitutiveModelFilter implements Seri
 	 * @return the constitutive matrix.
 	 */
 	public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((DamageMaterials) mat).getPs();
+		IMatrix material = ((DamageMaterial) mat).getPs();
 		double enn = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0);
 		double ess = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1);
 		double ens = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(2);
@@ -154,7 +154,7 @@ public class SOFixedDamageFilter extends ConstitutiveModelFilter implements Seri
 		double e2 = material.getElement(1, 1);
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 
-		double bth = mat.getMaterialValues(DamageMaterials.BTH);
+		double bth = mat.getMaterialValues(DamageMaterial.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;

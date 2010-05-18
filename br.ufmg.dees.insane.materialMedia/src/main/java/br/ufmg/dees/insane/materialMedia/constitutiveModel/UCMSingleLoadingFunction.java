@@ -44,14 +44,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public class UCMSingleLoadingFunction extends ConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	/** The secant material properties.*/
-	public static final String MAT_CS = "MAT_CS";
-
-	/** The tangent material properties.*/
-	public static final String MAT_CT = "MAT_CT";
-
-	public static final double ZERO = 0.000000001;
 	
 	private UnifiedConstitutiveModelFilter filter; 
 
@@ -63,13 +55,15 @@ public class UCMSingleLoadingFunction extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
-		return "UnifiedConstitutiveModel";
+		return "UCMSingleLoadingFunction";
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> mp) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		Tensor secantOperator = new Tensor(4); 
+		secantOperator = am.getDualInternalVariablesOperatorTensor(mat.getPs());
+		return am.getReducedTensor(secantOperator);
 	}
 
 	/** {@inheritDoc} */
@@ -77,7 +71,7 @@ public class UCMSingleLoadingFunction extends ConstitutiveModel implements Seria
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor secantOperator = new Tensor(4); 
 		secantOperator = filter.getSecantTensor(am, mat, cv);
-		return filter.getReducedTensor(secantOperator, am, mat, cv);
+		return am.getReducedTensor(secantOperator);
 	}
 	
 	/** {@inheritDoc} */
@@ -85,9 +79,9 @@ public class UCMSingleLoadingFunction extends ConstitutiveModel implements Seria
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor tangentOperator = new Tensor(4); 
 		Tensor secantOperator = filter.getSecantTensor(am, mat, cv); 
-		Tensor loadingGrad = new Tensor(2);
-		Tensor damageGrad = new Tensor(2);
-		double hardSoft = 1.0;
+		Tensor loadingGrad = filter.getLoadingFunctionPotential(am, mat, cv);
+		Tensor damageGrad = filter.getInelasticPotential(am, mat, cv);
+		double hardSoft = filter.getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
 		
 		Tensor delta = damageGrad.ijVECkl(loadingGrad);
 		Tensor deltaL = delta.scale(1.0/hardSoft);

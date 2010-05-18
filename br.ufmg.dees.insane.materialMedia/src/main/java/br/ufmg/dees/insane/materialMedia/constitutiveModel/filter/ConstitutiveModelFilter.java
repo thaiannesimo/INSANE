@@ -41,9 +41,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public abstract class ConstitutiveModelFilter implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	
 	/**

@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -51,15 +52,6 @@ public abstract class AnalysisModel implements Serializable {
 	public IVector getDeviatoricDualInternalVariable(IVector s) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-
-//	/** 
-//	 * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
-//	 * Used for Mesh Free methods.
-//	 * @param dphi The matrix containing global shape functions and their first derivatives.
-//	 * @param c The matrix containing nodal coordinates in Cartesian system.
-//	 * @return The matrix representing the transformation between internal variable and state variable (B) 
-//	 */
-//	public abstract IMatrix getInternalVariablesOperator(IMatrix dphi, IMatrix c);
 
 	/** 
 	 * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
@@ -90,6 +82,24 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
 	 */
 	public abstract IMatrix getDualInternalVariablesOperator(IMatrix e);
+	
+	/** 
+	 * Mounts the fourth order tensor of the material properties for the analysis model type.
+	 * @param e The matrix of material properties.
+	 * @return The tensor representing the transformation between dual internal variable and the internal variable (D) 
+	 */
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Mounts the matrix of the material properties for the analysis model type.
+	 * @param tensor The tensor to be reduced.
+	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
+	 */
+	public IMatrix getReducedTensor(Tensor tensor) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/** 
 	 * Mounts the compliance matrix of the material properties for the analysis model type.

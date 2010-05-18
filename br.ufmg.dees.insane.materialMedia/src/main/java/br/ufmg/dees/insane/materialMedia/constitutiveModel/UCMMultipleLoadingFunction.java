@@ -43,14 +43,6 @@ public class UCMMultipleLoadingFunction extends ConstitutiveModel implements Ser
 
 	private static final long serialVersionUID = 1L;
 
-	/** The secant material properties.*/
-	public static final String MAT_CS = "MAT_CS";
-
-	/** The tangent material properties.*/
-	public static final String MAT_CT = "MAT_CT";
-
-	public static final double ZERO = 0.000000001;
-	
 	private ConstitutiveModelFilter filter; 
 
 	/**Constructs this Constitutive Model.*/

@@ -29,6 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing PlaneStress.
@@ -79,6 +80,44 @@ public class PlaneStress extends Plane implements Serializable {
 		return d;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor s = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		double k = 1.0 / (1.0 - vxy * vyx);
+
+		s.setElement(0, 0, k * ex);
+		s.setElement(1, 1, k * vxy * ex);
+		s.setElement(3, 3, k * vyx * ey);
+		s.setElement(4, 4, k * ey);
+		s.setElement(0, 4, gxy);
+
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getReducedTensor(Tensor tensor) {
+		IMatrix s = new IMatrix(3,3);
+		s.setZero();
+		
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(1, 1));
+		s.setElement(1, 0, tensor.getElement(3, 3));
+		s.setElement(1, 1, tensor.getElement(4, 4));
+		s.setElement(2, 2, tensor.getElement(0, 4));
+		
+		return s;
+	}
 	
 	/** {@inheritDoc} */
 	@Override

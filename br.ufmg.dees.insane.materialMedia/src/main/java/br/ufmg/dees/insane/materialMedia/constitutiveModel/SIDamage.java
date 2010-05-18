@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterials;
+import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -176,7 +176,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		double curTDamage = 0.0;
 		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
 		
-		double k0 = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
+		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
 		double kcur = (Double) cv.get(ScalarDamageConstitutiveModel.KAPPA);
 		double kprev = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
 		
@@ -190,8 +190,8 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 			curTDamage = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage	
-			curSDAMAGE = ((DamageMaterials) mat).getDamageS(curEQVStrain);
-			curTDamage = ((DamageMaterials) mat).getDamageT(curEQVStrain);
+			curSDAMAGE = ((DamageMaterial) mat).getDamageS(curEQVStrain);
+			curTDamage = ((DamageMaterial) mat).getDamageT(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -231,10 +231,10 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 
 		IMatrix e1 = new IMatrix(3, 3);
 		e1.setZero();
-		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterials) mat).getDamageS(0.0));
-		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials) mat).getDamageT(0.0));
+		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterial) mat).getDamageS(0.0));
+		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterial) mat).getDamageT(0.0));
 		
-		double k0 = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
+		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
 		
 		previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
@@ -293,7 +293,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	/** {@inheritDoc} */
 	@Override
 	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof DamageMaterials)) {
+		if (!(mat instanceof DamageMaterial)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 	}

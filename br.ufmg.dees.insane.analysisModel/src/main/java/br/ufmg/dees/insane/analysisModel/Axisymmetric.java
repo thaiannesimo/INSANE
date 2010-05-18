@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -147,6 +148,79 @@ public class Axisymmetric extends Plane implements Serializable {
 		return (d);
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor s = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+
+		double ax = 1.0 - vyz * vzy;
+		double ay = vxy + vxz * vzy;
+		double az = vxz + vyz * vxy;
+
+		double bx = vyx + vyz * vzx;
+		double by = 1.0 - vxz * vzx;
+		double bz = vyz + vxz * vyx;
+
+		double cx = vzx + vyx * vzy;
+		double cy = vzy + vxy * vzx;
+		double cz = 1.0 - vxy * vyx;
+
+		double k = 1.0 / (ax * by - ay * bx);
+
+		s.setElement(0, 0, k * ax * ex);
+		s.setElement(1, 1, k * ay * ex);
+		s.setElement(2, 2, k * az * ex);
+
+		s.setElement(3, 3, k * bx * ey);
+		s.setElement(4, 4, k * by * ey);
+		s.setElement(5, 5, k * bz * ey);
+
+		s.setElement(6, 6, k * cx * ez);
+		s.setElement(7, 7, k * cy * ez);
+		s.setElement(8, 8, k * cz * ez);
+
+		s.setElement(0, 4, gxy);
+
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getReducedTensor(Tensor tensor) {
+		IMatrix s = new IMatrix(4,4);
+		s.setZero();
+		
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(1, 1));
+		s.setElement(0, 2, tensor.getElement(2, 2));
+		
+		s.setElement(1, 0, tensor.getElement(3, 3));
+		s.setElement(1, 1, tensor.getElement(4, 4));
+		s.setElement(1, 2, tensor.getElement(5, 5));
+		
+		s.setElement(2, 0, tensor.getElement(6, 6));
+		s.setElement(2, 1, tensor.getElement(7, 7));
+		s.setElement(2, 2, tensor.getElement(8, 8));
+		
+		s.setElement(3, 3, tensor.getElement(0, 4));
+		
+		return s;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {

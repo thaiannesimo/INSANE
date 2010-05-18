@@ -29,6 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing PlaneStress.
@@ -96,6 +97,58 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor s = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		double ax = 1.0 - vyz * vzy;
+		double ay = vxy + vxz * vzy;
+
+		double bx = vyx + vyz * vzx;
+		double by = 1.0 - vxz * vzx;
+
+		double k = 1.0 / (ax * by - ay * bx);
+
+		s.setElement(0, 0, k * ax * ex);
+		s.setElement(1, 1, k * ay * ex);
+
+		s.setElement(3, 3, k * bx * ey);
+		s.setElement(4, 4, k * by * ey);
+
+		s.setElement(0, 4, gxy);
+
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getReducedTensor(Tensor tensor) {
+		IMatrix s = new IMatrix(3,3);
+		s.setZero();
+		
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(1, 1));
+		s.setElement(1, 0, tensor.getElement(3, 3));
+		s.setElement(1, 1, tensor.getElement(4, 4));
+		s.setElement(2, 2, tensor.getElement(0, 4));
+		
+		return s;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStrainTransformationMatrix(double angle) {

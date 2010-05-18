@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SOFixedDamageFilter;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterials;
+import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -137,7 +137,7 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 			
 			// Computing the crack limit
-			double et = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
+			double et = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
 			
 			// Checking if starts cracking
 			if (Math.abs(et) - Math.abs(evCur) < ScalarDamageConstitutiveModel.ZERO && evCur > 0.0) {
@@ -213,10 +213,10 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 
 		//IMatrix e1 = new IMatrix(3, 3);
 		//e1.setZero();
-		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterials) mat).getDamageS(0.0));
-		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterials) mat).getDamageT(0.0));
+		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((DamageMaterial) mat).getDamageS(0.0));
+		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((DamageMaterial) mat).getDamageT(0.0));
 
-		double k0 = ((DamageMaterials) mat).getMaterialValues(DamageMaterials.F_T) / ((DamageMaterials) mat).getMaterialValues(DamageMaterials.E0);
+		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
 		
 		previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
@@ -281,7 +281,7 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 	/** {@inheritDoc} */
 	@Override
 	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof DamageMaterials)) {
+		if (!(mat instanceof DamageMaterial)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 	}
