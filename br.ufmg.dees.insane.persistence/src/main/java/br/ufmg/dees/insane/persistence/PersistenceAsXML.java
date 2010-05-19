@@ -125,7 +125,10 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibriu
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SOFixedDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SORotationalDamage;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
@@ -2459,6 +2462,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((SIDamage) cm).setEquivalentStrain(eqv);
 											model.add(cm);
 										}
+									} else if (text.equals("SLFICM_MazarsLemaitre")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFICM_MazarsLemaitre");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).getInstance("SLFICM_MazarsLemaitre");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
 									} else {
 										throw new Exception("Invalid PointConstitutiveModel");
 									}
@@ -3417,6 +3428,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new SIDamage();
 									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
 									((SIDamage) cm).setEquivalentStrain(eqv);
+									model.add(cm);
+								}
+							} else if (text.equals("SLFICM_MazarsLemaitre")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel)cm).setLabel("SLFICM_MazarsLemaitre");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).getInstance("SLFICM_MazarsLemaitre");
+									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}
 							} else {

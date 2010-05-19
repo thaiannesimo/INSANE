@@ -29,7 +29,8 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -51,7 +52,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	public static final double ZERO = 0.000000001;
 	
-	private ConstitutiveModelFilter filter; 
+	private UnifiedConstitutiveModelFilter filter; 
+	private String label;
 
 	/**Constructs this Constitutive Model.*/
 	public UnifiedConstitutiveModel() {
@@ -61,7 +63,11 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
-		return "UnifiedConstitutiveModel";
+		return label;
+	}
+	
+	public void setLabel(String label){
+		this.label = label;
 	}
 
 	/** {@inheritDoc} */
@@ -90,7 +96,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat)  {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -133,46 +139,47 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/**
 	 * @return the filter
 	 */
-	public ConstitutiveModelFilter getFilter() {
+	public UnifiedConstitutiveModelFilter getFilter() {
 		return filter;
 	}
 
 	/**
 	 * @param filter the filter to set
 	 */
-	public void setFilter(ConstitutiveModelFilter filter) {
+	public void setFilter(UnifiedConstitutiveModelFilter filter) {
 		this.filter = filter;
 	}
 	
-	public void getInstance(String constModel){
-		ConstitutiveModelFilter filter = null;
-		if(constModel.equals("MazarsLemaitreSLFICM")){
+	public UnifiedConstitutiveModelFilter getInstance(String constModel){
+		UnifiedConstitutiveModelFilter filter = null;
+		if(constModel.equals("SLFICM_MazarsLemaitre")){
+			filter = new SLFICMMazarsLemaitre();
+			return filter;
+		} else if(constModel.equals("SLFICM_SimoJu")){
 			
-		} else if(constModel.equals("SimoJuSLFICM")){
+		} else if(constModel.equals("SLFICM_Ju")){
 			
-		} else if(constModel.equals("JuSLFICM")){
+		} else if(constModel.equals("SLFICM_NeilsenSchreyer")){
 			
-		} else if(constModel.equals("NeilsenSchreyerSLFICM")){
+		} else if(constModel.equals("SLFICM_Lemaitre")){
 			
-		} else if(constModel.equals("LemaitreSLFICM")){
+		} else if(constModel.equals("SLFICM_Mazars")){
 			
-		} else if(constModel.equals("MazarsSLFICM")){
+		} else if(constModel.equals("SLFICM_DeVree")){
 			
-		} else if(constModel.equals("DeVreeSLFICM")){
+		} else if(constModel.equals("SLFOCM_CarolPseudoRankine")){
 			
-		} else if(constModel.equals("CarolPseudoRankineSLFOCM")){
+		} else if(constModel.equals("SLFOCM_DeBorstScalarDamage")){
 			
-		} else if(constModel.equals("DeBorstScalarDamageSLFOCM")){
+		} else if(constModel.equals("MLFOCM_SmearedCracking")){
 			
-		} else if(constModel.equals("SmearedCrackingMLFOCM")){
-			
-		} else if(constModel.equals("PrattBazantMicroplaneMLFOCM")){
+		} else if(constModel.equals("MLFOCM_PrattBazantMicroplane")){
 			
 		} else{
 			filter = null;
 		}
 		
-		this.filter = filter;
+		return null;
 	}
 
 }

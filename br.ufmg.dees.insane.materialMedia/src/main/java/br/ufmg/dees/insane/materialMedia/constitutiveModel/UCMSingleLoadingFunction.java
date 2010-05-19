@@ -29,8 +29,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -41,11 +39,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna  
  * @since 12/05/2010
  */
-public class UCMSingleLoadingFunction extends ConstitutiveModel implements Serializable {
+public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
-	private UnifiedConstitutiveModelFilter filter; 
+	//private UnifiedConstitutiveModelFilter filter; 
 
 	/**Constructs this Constitutive Model.*/
 	public UCMSingleLoadingFunction() {
@@ -54,71 +52,73 @@ public class UCMSingleLoadingFunction extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
-	public String getLabel() {
-		return "UCMSingleLoadingFunction";
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor secantOperator = new Tensor(4); 
-		secantOperator = am.getDualInternalVariablesOperatorTensor(mat.getPs());
+		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
 		return am.getReducedTensor(secantOperator);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor secantOperator = new Tensor(4); 
-		secantOperator = filter.getSecantTensor(am, mat, cv);
+		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
 		return am.getReducedTensor(secantOperator);
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor tangentOperator = new Tensor(4); 
-		Tensor secantOperator = filter.getSecantTensor(am, mat, cv); 
-		Tensor loadingGrad = filter.getLoadingFunctionPotential(am, mat, cv);
-		Tensor damageGrad = filter.getInelasticPotential(am, mat, cv);
-		double hardSoft = filter.getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
+		Tensor tangentOperator; 
+		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+		double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
 		
-		Tensor delta = damageGrad.ijVECkl(loadingGrad);
-		Tensor deltaL = delta.scale(1.0/hardSoft);
+		Tensor delta= damageGrad.ijVECkl(loadingGrad);
+		Tensor deltaL;
+		if(hardSoft>0){
+			deltaL = new Tensor(delta.scale(hardSoft));
+		}else{
+			delta = new Tensor(4);
+			deltaL = new Tensor(4);
+		}
 		
-		tangentOperator =  secantOperator.add2(deltaL); 
+		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
 		
-		return tangentOperator.getTensor();
+		IMatrix r = am.getReducedTensor(tangentOperator); 
+		return r;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
+		IMatrix secantTensor = this.mountCs(am, mat, cv);
+		IVector stress = secantTensor.mul(e);
+		return stress;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		this.getFilter().init(previous, cv, am, mat);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		this.getFilter().update(previous, cv);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
+		return this.getFilter().getNumberOfPreviousVariables();
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfVariables() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
+		return this.getFilter().getNumberOfVariables();
 	}
 	
 	/** {@inheritDoc} */
@@ -137,20 +137,6 @@ public class UCMSingleLoadingFunction extends ConstitutiveModel implements Seria
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
-	/**
-	 * @return the filter
-	 */
-	public ConstitutiveModelFilter getFilter() {
-		return ((UnifiedConstitutiveModelFilter)filter);
-	}
-
-	/**
-	 * @param filter the filter to set
-	 */
-	public void setFilter(UnifiedConstitutiveModelFilter filter) {
-		this.filter = filter;
 	}
 
 }

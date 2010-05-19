@@ -75,18 +75,35 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		double dwde = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
 		double eqvStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
 		
+//		IMatrix aux1 = stress.toMatrix();
+//		IMatrix aux2 = strains.toMatrix();
+//		aux2.transpose();
+//		
+//		aux1.mul(aux2);
+//		if (dwde > 0.0) {
+//			aux1.scale(1.0 / dwde);
+//			if (eqvStrain > 0.0) {
+//				aux1.scale(1.0 / eqvStrain);
+//			}
+//		}
+//		
+		
 		IMatrix aux1 = stress.toMatrix();
 		IMatrix aux2 = strains.toMatrix();
-		aux2.transpose();
-		
-		aux1.mul(aux2);
-		if (dwde > 0.0) {
-			aux1.scale(1.0 / dwde);
-			if (eqvStrain > 0.0) {
-				aux1.scale(1.0 / eqvStrain);
-			}
+		if (eqvStrain > 0.0) {
+			aux2.scale(1.0 / eqvStrain);
+		}else{
+			aux2 = new IMatrix(3,1);
+			aux2.setZero();
 		}
+		aux2.transpose();
+		aux1.mul(aux2);
 		
+		if (dwde > 0.0) {
+			aux1.scale(1.0/dwde);
+		}else{
+			aux1.scale(0.0);
+		}
 		aux1.scale(-1.0);
 		dS.add(aux1);
 		

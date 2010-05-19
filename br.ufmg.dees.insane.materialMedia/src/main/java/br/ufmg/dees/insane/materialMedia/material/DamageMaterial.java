@@ -29,8 +29,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -78,7 +78,7 @@ public class DamageMaterial extends Material implements Serializable {
 	 * Constructs a Concrete bilinear Material.
 	 */
 	public DamageMaterial() {
-		this.setLabel("DamageMaterials");
+		this.setLabel("DamageMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 		variables = new HashMap<String, Object>();
 	}
@@ -92,7 +92,7 @@ public class DamageMaterial extends Material implements Serializable {
 	 * @param ni ni
 	 */
 	public DamageMaterial(double e0, double ni, double ko) {
-		this.setLabel("DamageMaterials");
+		this.setLabel("DamageMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(8, 1));
 		this.setMaterialValues(DamageMaterial.E0, e0);
 		this.setMaterialValues(DamageMaterial.KAPPA_0, ko);
@@ -150,7 +150,7 @@ public class DamageMaterial extends Material implements Serializable {
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = 1 - (ko / eps) * (1 - alpha + alpha * (Math.exp(-betha * (eps - ko))));
+				w = 1 - (ko / eps) * (1.0 - alpha + alpha * (Math.exp(-betha * (eps - ko))));
 			}
 		}
 
@@ -181,7 +181,7 @@ public class DamageMaterial extends Material implements Serializable {
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = (ko / Math.pow(eps, 2)) * (1 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+				w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
 			}
 		}
 
@@ -222,12 +222,9 @@ public class DamageMaterial extends Material implements Serializable {
 		this.variables = variables;
 	}
 
-	/** {@inheritDoc} */
 	@Override
-	public boolean isCombinable(ConstitutiveModel a) {
-		if (a instanceof ScalarDamageConstitutiveModel) {
-			return true;
-		}
+	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+		// TODO Auto-generated method stub
 		return false;
 	}
 

@@ -30,7 +30,6 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileInputStream;
-import java.lang.reflect.Field;
 import java.util.Locale;
 import java.util.Properties;
 
@@ -55,12 +54,8 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportFemBinCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
-
-
-
 /**
- * This is the main class of INSANE. Sets Look and Feel, validates and centers
- * interface.
+ * This is the main class of INSANE. Sets Look and Feel, validates and centers interface.
  * 
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since November 2003
@@ -109,7 +104,7 @@ public class Insane {
 		frame.getItemOpenMesh().setCommand(new OpenMeshModuleCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 		frame.getItemOpenJOGLResults().setCommand(new ImportFemBinCommandJOGL(frame));
-		
+
 		frame.getitemLearnSolutionXMLFiles().setCommand(new ImportLearnCommand(frame));
 		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
 		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));
@@ -121,10 +116,10 @@ public class Insane {
 		frame.getItemPostpModelList().setCommand(new ModelSelectionCommand(frame));
 
 		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
-		//frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
+		// frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
 		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommandJOGL(frame));
-		//frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));
+		// frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));
 		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommand(frame));
 	}
 
@@ -132,6 +127,7 @@ public class Insane {
 	 * Sets Look And Feel. Starts Application
 	 * @param args The arguments
 	 */
+	// public static void exec(Locale currentLocale) {
 	public static void main(String[] args) {
 		Locale currentLocale = getLocale();
 		try {
@@ -144,7 +140,7 @@ public class Insane {
 			String name = fontCurrent.getName();
 
 			Thread.sleep(1000);
-			
+
 			// Creates similar font with the specified style and size
 			FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
 
@@ -230,6 +226,94 @@ public class Insane {
 			}
 		} catch (Exception e) {
 		}
+
+
+//		System.out.println();
+//		System.out.println("JAVA SYSTEM INFORMATION PROGRAM");
+//		System.out.println();
+//		System.out.println("Java Runtime Information.");
+//		System.out.println(System.getProperty("java.runtime.name") + " version " + System.getProperty("java.runtime.version") + System.getProperty("java.vm.version") + " by " + System.getProperty("java.vm.vendor"));
+//
+//		System.out.println(System.getProperty("sun.arch.data.model"));
+//		System.out.println(System.getProperty("java.home"));
+//
+//		System.out.println("Execution Directory: " + System.getProperty("user.dir"));
+//		System.out.println();
+//		System.out.println("OS / Platform Information.");
+//		System.out.println("OS appears to be: " + System.getProperty("os.name") + " Version " + System.getProperty("os.version") + " on " + System.getProperty("os.arch") + " architechture");
+//		System.out.println("Number of (Logical) CPUs available: " + Runtime.getRuntime().availableProcessors());
+//		System.out.println();
+//		System.out.println("User Information.");
+//		System.out.println("User: " + System.getProperty("user.name") + " has a home directory at: " + System.getProperty("user.home"));
+//		System.out.println("Desktop environment appears to be: " + System.getProperty("sun.desktop"));
+//		File[] roots = File.listRoots();
+//		System.out.println("Filesystem Information.");
+//		System.out.println("Temp directory is: " + System.getProperty("java.io.tmpdir"));
+//		System.out.println();
+//		for (File root : roots) {
+//			System.out.println("File system root path: " + root.getAbsolutePath());
+//			System.out.println("Total space (Megabytes): " + root.getTotalSpace() / 1048576);
+//			System.out.println("Usable space (Megabytes): " + root.getUsableSpace() / 1048576);
+//			System.out.println();
+//		}
+
+		// String system = System.getProperty("os.name");
+		// String libExtension = ".dll";
+		//
+		// if (system.contains("Windows")) {
+		// libExtension = ".dll";
+		// }
+		// if (system.contains("Unix")) {
+		// libExtension = ".so";
+		// }
+		// String gluegen = "gluegen-rt";
+		// String joglAWT = "jogl_awt";
+		// String joglCG = "jogl_cg";
+		// String jogl = "jogl";
+
+		// System.out.println (System.getProperty ("java.library.path"));
+//		System.out.println(System.getProperty("java.class.path"));
+//		System.out.println(System.getProperty("os.arch"));
+
+		// try {
+		// Class<ClassLoader> clazz = ClassLoader.class;
+		// Field field = clazz.getDeclaredField("sys_paths");
+		//
+		// boolean accessible = field.isAccessible();
+		// if (!accessible)
+		// field.setAccessible(true);
+		// Object original = field.get(clazz);
+		//
+		// field.set(clazz, null);
+		// try {
+		// System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" +
+		// new File("").getAbsolutePath() + File.separator + "lib");
+		//			
+		// System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator +
+		// "jre6"+ File.separator + "bin");
+		// System.setProperty("java.home", new File("").getAbsolutePath() + File.separator +
+		// "jre6");
+		//			
+		// //System.out.println (System.getProperty ("java.library.path"));
+		// System.out.println (System.getProperty("java.class.path"));
+		// System.out.println(System.getProperty("java.home"));
+		// System.loadLibrary("jogl");
+		// }
+		// finally {
+		// field.set(clazz, original);
+		// field.setAccessible(accessible);
+		// }
+		// } catch (SecurityException e) {
+		// e.printStackTrace();
+		// } catch (NoSuchFieldException e) {
+		// e.printStackTrace();
+		// } catch (IllegalArgumentException e) {
+		// e.printStackTrace();
+		// } catch (IllegalAccessException e) {
+		// e.printStackTrace();
+		// }
+
+
 		
 //		String system = System.getProperty("os.name");
 //		String libExtension = ".dll";
@@ -281,8 +365,8 @@ public class Insane {
 	}
 
 	/**
-	 * Reads the Insane.properties file and returns the specified Locale. If
-	 * there is an error reading the file, returns the system default Locale.
+	 * Reads the Insane.properties file and returns the specified Locale. If there is an error
+	 * reading the file, returns the system default Locale.
 	 * @return The Locale specified in the properties file.
 	 */
 	public static Locale getLocale() {

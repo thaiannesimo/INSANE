@@ -76,6 +76,8 @@ public class Tensor implements Serializable {
 	 */
 	public Tensor(Tensor tensor) {
 		this.initTensor(tensor.getOrder());
+		this.setOrder(tensor.getOrder());
+		this.tensor = new IMatrix(tensor.getTensor());
 	}
 
 	/**
@@ -331,15 +333,17 @@ public class Tensor implements Serializable {
 	 * @return the zero order tensor.
 	 */
 	public Tensor ijDOTij(Tensor m2) {
-		Tensor s = new Tensor(2);
+		//IMatrix s = new IMatrix(3, 3);
 		double sum = 0.0;
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 3; j++) {
-				s.setElement(i, j, this.getElement(i, j) * m2.getElement(i, j));
-				sum = sum + s.getElement(i, j);
+				sum = sum + this.getElement(i, j) * m2.getElement(i, j);
 			}
 		}
-		return s;
+		Tensor result = new Tensor(0);
+		result.setElement(0, 0, sum);
+		return result;
+		
 	}
 	
 	/**
@@ -1034,7 +1038,7 @@ public class Tensor implements Serializable {
 	 * @param tensor the tensor to set
 	 */
 	public void setTensor(IMatrix tensor) {
-		this.tensor = tensor;
+		this.tensor = new IMatrix(tensor);
 	}
 	
 	

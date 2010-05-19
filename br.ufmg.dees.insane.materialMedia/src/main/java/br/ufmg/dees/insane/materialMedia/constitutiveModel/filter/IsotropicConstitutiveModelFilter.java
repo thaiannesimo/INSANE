@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -38,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class IsotropicConstitutiveModelFilter extends ConstitutiveModelFilter implements Serializable {
+public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -49,9 +48,9 @@ public class IsotropicConstitutiveModelFilter extends ConstitutiveModelFilter im
 
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor elasticTensor =  am.getDualInternalVariablesOperatorTensor(mat.getPs());
-		double damage = ((DamageMaterial)mat).getDamageS(0.0);
-		Tensor secantTensor = elasticTensor.scale((1.0-damage)) ;
+		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+		double damage = (Double)cv.get(SLFICMMazarsLemaitre.SDAMAGE);
+		Tensor secantTensor = new Tensor(elasticTensor.scale((1.0-damage)));
 		return secantTensor;
 	}
 
