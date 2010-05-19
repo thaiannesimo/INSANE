@@ -136,7 +136,7 @@ public class BeamStaticLinearReport extends Report {
 			
 			PdfPTable tableMat = new PdfPTable(4);
 			
-			tableMat.addCell(getCell("Elemento", true));
+			tableMat.addCell(getCell("Material", true));
 			tableMat.addCell(getCell("E", true));
 			tableMat.addCell(getCell("G", true));
 			tableMat.addCell(getCell("Poisson", true));

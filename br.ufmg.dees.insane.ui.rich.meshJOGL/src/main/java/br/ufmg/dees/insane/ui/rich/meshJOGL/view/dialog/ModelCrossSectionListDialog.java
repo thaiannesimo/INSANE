@@ -258,7 +258,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
 		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
 		table.setColors(Color.BLACK, Color.GREEN);
-		table.enable();	
+		table.enable();
+		table.setEnabled(false);
 
 		
 		for (int i = 0; i < list.size(); i++) {
@@ -568,7 +569,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 //				combinable.getDegenerationValues(mat).put(keys.get(i), value);
 			}
 		
-			combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", (String) (cmbMatMedia.getSelectedItem()));
+			combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", cmbMatMedia.getSelectedItem() + "");
 			
 			table.setEnabled(false);
 	

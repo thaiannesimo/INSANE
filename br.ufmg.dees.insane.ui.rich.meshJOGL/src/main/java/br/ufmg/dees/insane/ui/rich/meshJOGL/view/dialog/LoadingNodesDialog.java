@@ -164,7 +164,6 @@ private static final long		serialVersionUID	= 1L;
 		this.setDimensionComponent(btnNewLoading, dimButtons);
 		btnNewLoading.addActionListener(this);
 		
-		
 		loadingPanel.add(loadings);
 		loadingPanel.add(btnNewLoading);
 		
@@ -245,6 +244,7 @@ private static final long		serialVersionUID	= 1L;
 		btnModify = new JButton(bundle2.getString("modify"));
 		this.setDimensionComponent(btnModify, dimButtons);
 		btnModify.addActionListener(this);
+		btnModify.setEnabled(false);
 
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
@@ -334,6 +334,7 @@ private static final long		serialVersionUID	= 1L;
 			a[0] = loadings;
 			Command cmd = new CreateNewLoadingCommand(intFrame, a);
 			cmd.execute();
+			btnModify.setEnabled(true);
 					
 		} else if (e.getSource() == btnModify) {
 			tableLoads.setEnabled(true);

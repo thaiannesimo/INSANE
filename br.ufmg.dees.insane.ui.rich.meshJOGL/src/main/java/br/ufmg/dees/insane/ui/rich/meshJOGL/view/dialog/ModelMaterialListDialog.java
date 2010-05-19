@@ -260,6 +260,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
 		table.setColors(Color.BLACK, Color.GREEN);
 		table.enable();
+		table.setEnabled(false);
 		
 		for (int i = 0; i < keys.size(); i++) {
 			table.setComponentValue(i, matValues.get(keys.get(i)));

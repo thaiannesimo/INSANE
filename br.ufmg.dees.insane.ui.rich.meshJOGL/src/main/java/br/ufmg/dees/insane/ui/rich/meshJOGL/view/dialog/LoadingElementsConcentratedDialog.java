@@ -331,8 +331,8 @@ private static final long		serialVersionUID	= 1L;
 		
 		btnModify = new JButton(bundle2.getString("modify"));
 		this.setDimensionComponent(btnModify, dimButtons);
-		btnAccept.setEnabled(false);
 		btnModify.addActionListener(this);
+		btnModify.setEnabled(false);
 
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
@@ -398,33 +398,26 @@ private static final long		serialVersionUID	= 1L;
 	public void actionPerformed(ActionEvent e) {
 			
 		 if (e.getSource() == btnClose) {
-			
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			this.dispose();
-			
 		} else if (e.getSource() == btnNewLoading) {
 			btnNewConcLoad.setEnabled(true);
 			JComboBox[] a = new JComboBox[1];
 			a[0] = loadings;
 			Command cmd = new CreateNewLoadingCommand(intFrame, a);
-			cmd.execute();		
-								
+			cmd.execute();
 		} else if (e.getSource() == btnNewConcLoad) {
-							
 			Command cmd = new CreateNewConcLoadCommand(intFrame, this);
 			cmd.execute();
-			
+			btnModify.setEnabled(true);
 			concLoads.setEnabled(false);	
 			loadings.setEnabled(false);
-		
 		} else if (e.getSource() == loadings) {
 			updateConcLoadsID();
 			updateConcLoads();
-						
 		} else if (e.getSource() == concLoads) {
 			updateValues();
-	
 		} else if (e.getSource() == btnModify) {
 			tableLoads.setEnabled(true);
 			loadings.setEnabled(false);
@@ -435,9 +428,7 @@ private static final long		serialVersionUID	= 1L;
 			btnNewLoading.setEnabled(false);
 			btnNewConcLoad.setEnabled(false);
 			fieldDistA.setEnabled(true);
-						
 		} else if (e.getSource() == btnAccept) {
-			
 			tableLoads.setEnabled(false);
 			loadings.setEnabled(true);
 			concLoads.setEnabled(true);
@@ -459,7 +450,6 @@ private static final long		serialVersionUID	= 1L;
 			}
 					
 			if (control) {
-				
 				
 				for (int i = 0; i < edgeList.size(); i++) {
 					PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
@@ -487,8 +477,6 @@ private static final long		serialVersionUID	= 1L;
 							loads.add(pl);
 							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
 						}
-						
-						
 					}				
 				}
 				
@@ -497,8 +485,6 @@ private static final long		serialVersionUID	= 1L;
 			JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 		}
 		}
-		
-		
 	}
 	
 	/** 
@@ -509,25 +495,18 @@ private static final long		serialVersionUID	= 1L;
 			LoadingUtil l = combinable.getLoading((String) (loadings.getSelectedItem()));
 			DoublePointValues valuesA = new DoublePointValues();
 			
-			
 			for (int i = 0; i < l.getElementLoads().get(edgeList.get(0).getId()).size(); i++) {
 				if (l.getElementLoads().get(edgeList.get(0).getId()).get(i).getId().equals((String) concLoads.getSelectedItem())) {
 					valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getLoads();
-					
 					if (fieldDistA != null) {
 						fieldDistA.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX());
 					}
-					
 					i = l.getElementLoads().get(edgeList.get(0).getId()).size();
-								
 				}
 			} 	  
 						
 			for (int i = 0; i < leftList.size(); i++) {
-				
-					tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));
-				
-			
+				tableLoads.setComponentValue(i, valuesA.getDoublePointValue(i));
 			}
 		} catch (Exception e) {
 	
@@ -537,7 +516,6 @@ private static final long		serialVersionUID	= 1L;
 						
 			}
 		}
-		
 	}
 	
 	/** 
@@ -559,7 +537,6 @@ private static final long		serialVersionUID	= 1L;
 		}
 		
 	}
-	
 	
 	/** 
 	 * Updates the concentrated loads. 
@@ -625,7 +602,6 @@ private static final long		serialVersionUID	= 1L;
 		this.concLoads = concLoads;
 	}
 
-	
 	/**
 	 * @return the concLoadID
 	 */

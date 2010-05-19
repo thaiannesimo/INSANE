@@ -45,7 +45,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -438,17 +437,13 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	 */
 	@Override
 	public String getMaterialOfDegeneration(String deg) {
-		Degeneration degeneretion = this.getDegenerationsMap().get(deg);
+		Degeneration degeneration = this.getDegenerationsMap().get(deg);
 		String mat = "";
-		if (degeneretion instanceof CrossSection) {
-			
-				mat = this.getMaterialKey(degeneretion.getMaterialPoints().get(0).getMaterial());
-			
-		} else if (degeneretion instanceof PrescribedDegeneration) {
-			    
-				mat = this.getMaterialKey(degeneretion.getMaterial());
-			}
-		
+		if (degeneration instanceof CrossSection) {
+			mat = this.getMaterialKey(degeneration.getMaterialPoints().get(0).getMaterial());
+		} else if (degeneration instanceof PrescribedDegeneration) {
+			mat = this.getMaterialKey(degeneration.getMaterial());
+		}
 		return mat;
 	}
 

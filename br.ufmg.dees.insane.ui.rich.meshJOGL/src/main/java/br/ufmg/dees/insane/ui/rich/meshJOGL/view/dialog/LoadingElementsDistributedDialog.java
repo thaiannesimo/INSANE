@@ -352,8 +352,8 @@ private static final long		serialVersionUID	= 1L;
 		
 		btnModify = new JButton(bundle2.getString("modify"));
 		this.setDimensionComponent(btnModify, dimButtons);
-		btnAccept.setEnabled(false);
 		btnModify.addActionListener(this);
+		btnModify.setEnabled(false);
 
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
@@ -537,6 +537,7 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == btnNewLineLoad) {
 			Command cmd = new CreateNewLineLoadCommand(intFrame, this);
 			cmd.execute();
+			btnModify.setEnabled(true);
 			
 			lineLoads.setEnabled(false);	
 			loadings.setEnabled(false);
