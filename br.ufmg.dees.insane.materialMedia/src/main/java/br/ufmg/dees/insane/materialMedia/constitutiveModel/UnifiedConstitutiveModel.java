@@ -29,7 +29,9 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -156,9 +158,11 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			filter = new SLFICMMazarsLemaitre();
 			return filter;
 		} else if(constModel.equals("SLFICM_SimoJu")){
-			
+			filter = new SLFICMSimoJu();
+			return filter;
 		} else if(constModel.equals("SLFICM_Ju")){
-			
+			filter = new SLFICMJu();
+			return filter;
 		} else if(constModel.equals("SLFICM_NeilsenSchreyer")){
 			
 		} else if(constModel.equals("SLFICM_Lemaitre")){

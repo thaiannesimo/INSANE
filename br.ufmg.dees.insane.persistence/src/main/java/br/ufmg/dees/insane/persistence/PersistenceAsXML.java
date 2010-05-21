@@ -2470,6 +2470,22 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
+									} else if (text.equals("SLFICM_SimoJu")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFICM_SimoJu");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).getInstance("SLFICM_SimoJu");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("SLFICM_Ju")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFICM_Ju");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).getInstance("SLFICM_Ju");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
 									} else {
 										throw new Exception("Invalid PointConstitutiveModel");
 									}
@@ -3435,6 +3451,22 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new UCMSingleLoadingFunction();
 									((UnifiedConstitutiveModel)cm).setLabel("SLFICM_MazarsLemaitre");
 									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).getInstance("SLFICM_MazarsLemaitre");
+									((UnifiedConstitutiveModel)cm).setFilter(filter);
+									model.add(cm);
+								}
+							} else if (text.equals("SLFICM_SimoJu")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel)cm).setLabel("SLFICM_SimoJu");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).getInstance("SLFICM_SimoJu");
+									((UnifiedConstitutiveModel)cm).setFilter(filter);
+									model.add(cm);
+								}
+							} else if (text.equals("SLFICM_Ju")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel)cm).setLabel("SLFICM_Ju");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).getInstance("SLFICM_Ju");
 									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}

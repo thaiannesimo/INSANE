@@ -1041,5 +1041,15 @@ public class Tensor implements Serializable {
 		this.tensor = new IMatrix(tensor);
 	}
 	
+	public void print(){
+		
+		for(int i=0;i<tensor.getNumRow();i++){
+			for(int j=0;j<tensor.getNumRow();j++){
+				System.out.print(tensor.getElement(i, j)+"    ");
+			}
+			System.out.println();
+		}
+		
+	}
 	
 }

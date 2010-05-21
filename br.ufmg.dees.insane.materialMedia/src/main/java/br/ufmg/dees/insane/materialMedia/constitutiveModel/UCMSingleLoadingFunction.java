@@ -42,8 +42,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
-	//private UnifiedConstitutiveModelFilter filter; 
 
 	/**Constructs this Constitutive Model.*/
 	public UCMSingleLoadingFunction() {
@@ -72,18 +70,9 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
 		double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
-		
-		Tensor delta= damageGrad.ijVECkl(loadingGrad);
-		Tensor deltaL;
-		if(hardSoft>0){
-			deltaL = new Tensor(delta.scale(hardSoft));
-		}else{
-			delta = new Tensor(4);
-			deltaL = new Tensor(4);
-		}
-		
+		Tensor delta= new Tensor(damageGrad.ijVECkl(loadingGrad));
+		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
-		
 		IMatrix r = am.getReducedTensor(tangentOperator); 
 		return r;
 	}

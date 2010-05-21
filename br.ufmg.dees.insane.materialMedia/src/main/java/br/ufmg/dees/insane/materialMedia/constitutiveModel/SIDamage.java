@@ -75,35 +75,22 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		double dwde = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
 		double eqvStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
 		
-//		IMatrix aux1 = stress.toMatrix();
-//		IMatrix aux2 = strains.toMatrix();
-//		aux2.transpose();
-//		
-//		aux1.mul(aux2);
-//		if (dwde > 0.0) {
-//			aux1.scale(1.0 / dwde);
-//			if (eqvStrain > 0.0) {
-//				aux1.scale(1.0 / eqvStrain);
-//			}
-//		}
-//		
-		
 		IMatrix aux1 = stress.toMatrix();
 		IMatrix aux2 = strains.toMatrix();
-		if (eqvStrain > 0.0) {
-			aux2.scale(1.0 / eqvStrain);
-		}else{
-			aux2 = new IMatrix(3,1);
-			aux2.setZero();
-		}
 		aux2.transpose();
-		aux1.mul(aux2);
 		
+		aux1.mul(aux2);
 		if (dwde > 0.0) {
 			aux1.scale(1.0/dwde);
+			if (eqvStrain > 0.0) {
+				aux1.scale(1.0 / eqvStrain);
+			}else{
+				aux1.scale(0.0);
+			}
 		}else{
 			aux1.scale(0.0);
 		}
+		
 		aux1.scale(-1.0);
 		dS.add(aux1);
 		
@@ -149,36 +136,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		return res;
 	}
 
-//	/**
-//	 * The method computes the unload law.
-//	 * @param eigenvalues strain eigenvalues.
-//	 * @param am analysis model.
-//	 * @param mat material.
-//	 * @param cv constitutive variables.
-//	 * @param previous constitutive variables.
-//	 */
-//	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-//		double curEQVStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
-//
-//		double prevEQVStrain = (Double) previous.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
-//		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
-//		double prevTDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.TDAMAGE);
-//
-//		double auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
-//		double auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
-//		
-//		if (Math.abs(curEQVStrain) - Math.abs(prevEQVStrain) < ScalarDamageConstitutiveModel.ZERO) {
-//			auxSecant = prevSDAMAGE;
-//			auxTan = prevTDAMAGE;
-//		} else {
-//			auxSecant = ((DamageMaterials) mat).getDamageS(curEQVStrain);
-//			auxTan = ((DamageMaterials) mat).getDamageT(curEQVStrain);
-//		}
-//		
-//		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, auxSecant);
-//		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, auxTan);
-//	}
-	
 	/**
 	 * The method computes the unload law.
 	 * @param eigenvalues strain eigenvalues.
@@ -229,13 +186,13 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
-		return 4;
+		return 6;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfVariables() {
-		return 5;
+		return 6;
 	}
 
 	/** {@inheritDoc} */

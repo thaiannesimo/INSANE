@@ -40,6 +40,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String SDAMAGE = "SDAMAGE";
+
+	public static final String TDAMAGE = "TDAMAGE";
+
+	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
+
+	public static final String KAPPA = "KAPPA";
 
 	/** Constructs this Constitutive Model. */
 	public IsotropicConstitutiveModelFilter() {

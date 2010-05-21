@@ -45,17 +45,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
-	public static final String SDAMAGE = "SDAMAGE";
-
-	public static final String TDAMAGE = "TDAMAGE";
-
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-	public static final String HARDENING_SOFTENING_TENSOR = "HARDENING_SOFTENING_TENSOR";
-
-	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
-
-	public static final String KAPPA = "KAPPA";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMMazarsLemaitre() {
@@ -66,7 +57,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMMazarsLemaitre.STRAIN_TENSOR)));
-
 		Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
 		m.scale(-1.0);
 		return m;
@@ -78,8 +68,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		double eqvs = (Double) cv.get(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
-			n = new Tensor(strainTensor);
-			n.scale(1.0 / eqvs);
+			n = new Tensor(strainTensor.scale(1.0 / eqvs));
 		}else{
 			 n = new Tensor(2);
 		}
@@ -91,9 +80,14 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		Tensor h = new Tensor(0);
 		double dwdk = ((Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE));
 		h.setElement(0, 0, dwdk);
+//		if(dwdk>0){
+//			h.setElement(0, 0, 1.0/dwdk);
+//		}else{
+//			h.setElement(0, 0, 0);
+//		}
 		return h;
 	}
-
+	
 	/**
 	 * @param strainTensor
 	 * @return
@@ -110,7 +104,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 //			}
 //		}
 //		Tensor eqvs = new Tensor(temp.ijDOTij(temp));
-		
 		Tensor eqvs = new Tensor(strainTensor.ijDOTij(strainTensor));
 		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
 		return value;
@@ -122,27 +115,18 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
 		double eqvs = this.getEquivalentStrain(strainTensor);
-		// double damage = ((DamageMaterial)mat).getDamageS(eqvs);
-		double hs = ((DamageMaterial) mat).getDamageT(eqvs);
-		cv.put(SLFICMMazarsLemaitre.TDAMAGE, hs);
 		cv.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, strainTensor);
 		cv.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
 
-		Tensor hsTensor = new Tensor(0);
-		hsTensor.setTensor(getHardeningSofteningPotential(am, mat, cv).getTensor());
-		cv.put(SLFICMMazarsLemaitre.HARDENING_SOFTENING_TENSOR, hsTensor);
-
 		// Computing the history variable.
 		double preMaxStrain = (Double) previous.get(SLFICMMazarsLemaitre.KAPPA);
-		double curEQVS = eqvs;
-		if (preMaxStrain <= curEQVS) {
-			cv.put(SLFICMMazarsLemaitre.KAPPA, curEQVS);
+		if (preMaxStrain <= eqvs) {
+			cv.put(SLFICMMazarsLemaitre.KAPPA, eqvs);
 		} else {
 			cv.put(SLFICMMazarsLemaitre.KAPPA, preMaxStrain);
 		}
 
 		this.unLoadLaw(e, am, mat, cv, previous);
-
 	}
 
 	/**
@@ -155,8 +139,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN);
-		double curSDAMAGE = 0.0;
-		double curTDAMAGE = 0.0;
+		double curSDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.SDAMAGE);
+		double curTDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMMazarsLemaitre.SDAMAGE);
 
 		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
@@ -194,12 +178,12 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 7;
+		return 6;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 7;
+		return 6;
 	}
 
 	/** {@inheritDoc} */
@@ -209,8 +193,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		previous.put(SLFICMMazarsLemaitre.TDAMAGE, new Double(0.0));
 		Tensor strp = new Tensor(2);
 		previous.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, strp);
-		Tensor hsp = new Tensor(0);
-		previous.put(SLFICMMazarsLemaitre.HARDENING_SOFTENING_TENSOR, hsp);
 
 		previous.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
@@ -221,8 +203,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		cv.put(SLFICMMazarsLemaitre.TDAMAGE, new Double(0.0));
 		Tensor strcv = new Tensor(2);
 		cv.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, strcv);
-		Tensor hscv = new Tensor(0);
-		cv.put(SLFICMMazarsLemaitre.HARDENING_SOFTENING_TENSOR, hscv);
 
 		cv.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMMazarsLemaitre.KAPPA, k0);
@@ -234,7 +214,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		previous.put(SLFICMMazarsLemaitre.SDAMAGE, cv.get(SLFICMMazarsLemaitre.SDAMAGE));
 		previous.put(SLFICMMazarsLemaitre.TDAMAGE, cv.get(SLFICMMazarsLemaitre.TDAMAGE));
 		previous.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, cv.get(SLFICMMazarsLemaitre.STRAIN_TENSOR));
-		previous.put(SLFICMMazarsLemaitre.HARDENING_SOFTENING_TENSOR, cv.get(SLFICMMazarsLemaitre.HARDENING_SOFTENING_TENSOR));
 		previous.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, cv.get(SLFICMMazarsLemaitre.LOADING_FUNCTION));
 		previous.put(SLFICMMazarsLemaitre.KAPPA, cv.get(SLFICMMazarsLemaitre.KAPPA));
 	}
