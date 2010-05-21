@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
 
 /**
@@ -244,7 +244,7 @@ public class OpenCommand implements Command {
 			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceMeshJOGL intFrame = new InternalInterfaceMeshJOGL();
+				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -260,7 +260,7 @@ public class OpenCommand implements Command {
 			} else {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceMeshJOGL intFrame = new InternalInterfaceMeshJOGL();
+				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());

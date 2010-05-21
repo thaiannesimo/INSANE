@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
 
 /**
@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
  */
 public class OpenMeshCommand implements Command {
 
-	private InternalInterfaceMeshJOGL parent;
+	private InternalInterfaceUnidimensionalMesh parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
 	private boolean validFile;
@@ -60,7 +60,7 @@ public class OpenMeshCommand implements Command {
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenMeshCommand(InternalInterfaceMeshJOGL parent) {
+	public OpenMeshCommand(InternalInterfaceUnidimensionalMesh parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
@@ -105,7 +105,7 @@ public class OpenMeshCommand implements Command {
 			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceMeshJOGL intFrame = new InternalInterfaceMeshJOGL();
+				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -120,7 +120,7 @@ public class OpenMeshCommand implements Command {
 			} else {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceMeshJOGL intFrame = new InternalInterfaceMeshJOGL();
+				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());

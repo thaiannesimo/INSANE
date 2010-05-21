@@ -740,7 +740,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 				this.dispose();
 				
 			//} catch (NullPointerException exc) {
-				//JOptionPane.showMessageDialog(this, bundle2.getString("dlgElementAttWarning2") --> "The cross section wasn't selected.", "Error Message", JOptionPane.ERROR_MESSAGE);
+				//JOptionPane.showMessageDialog(this, bundle2.getString("dlgElementAttWarning2") ----> "The cross section wasn't selected.", "Error Message", JOptionPane.ERROR_MESSAGE);
 			} catch (NumberFormatException exc2) {
 				JOptionPane.showMessageDialog(this, bundle2.getString("dlgElementAttWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}

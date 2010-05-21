@@ -30,7 +30,7 @@ import javax.swing.JFileChooser;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceUnidimensionalMesh;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo.
@@ -60,7 +60,7 @@ public class OpenMeshJOGLCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		owner.addInternalFrame(new InternalInterfaceMeshJOGL());
+		owner.addInternalFrame(new InternalInterfaceUnidimensionalMesh());
 	}
 
 	/**

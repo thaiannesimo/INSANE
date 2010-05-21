@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.parser.ParserMeshToAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceUnidimensionalMesh;
 
 /**
  * This command makes a new AttributesModel using a copy of Planar Subdivision 
@@ -69,7 +69,7 @@ public class AttributesCommand implements Command {
 	public void execute() {		
 		this.intFrame = this.frame.getActiveInternalFrame();
 		
-		if (intFrame instanceof InternalInterfaceMeshJOGL) {
+		if (intFrame instanceof InternalInterfaceUnidimensionalMesh) {
 			if (intFrame.getCombinable().getAnalysisModel() != null) {
 				this.makeModel();
 			} else {

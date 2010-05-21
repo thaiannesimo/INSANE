@@ -167,7 +167,7 @@ public class ChooseCombinableDialog extends JDialog {
 							HalfEdgeDataStructure geoModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 											
 							// Makes the Internal Interface Mesh
-							InternalInterfaceMeshJOGL newIntFrame = new InternalInterfaceMeshJOGL();
+							InternalInterfaceMeshJOGL newIntFrame = InternalInterfaceMeshJOGL.createInstance(combinable);
 							
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
@@ -270,7 +270,6 @@ public class ChooseCombinableDialog extends JDialog {
 		this.dispose();
 			
 	}
-	
 
 } 
 

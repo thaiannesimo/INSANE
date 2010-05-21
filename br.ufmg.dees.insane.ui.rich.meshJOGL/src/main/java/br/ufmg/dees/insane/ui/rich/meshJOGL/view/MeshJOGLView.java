@@ -38,13 +38,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
  */
 public class MeshJOGLView extends IViewJOGL {
 	
-	private InternalInterfaceMeshJOGL parent;
+	private InternalInterfaceUnidimensionalMesh parent;
 	
 	/**
 	 * The default constructor.
 	 * @param parent A InternalInterfaceMeshJOGL.
 	 */
-	public MeshJOGLView(InternalInterfaceMeshJOGL parent) {
+	public MeshJOGLView(InternalInterfaceUnidimensionalMesh parent) {
 		this.parent = parent;
 		super.setViewStateJOGL(new MeshJOGLViewState());
 
@@ -74,7 +74,7 @@ public class MeshJOGLView extends IViewJOGL {
 	 * Return the parent.
 	 * @return the parent
 	 */
-	public InternalInterfaceMeshJOGL getParent() {
+	public InternalInterfaceUnidimensionalMesh getParent() {
 		return parent;
 	}
 

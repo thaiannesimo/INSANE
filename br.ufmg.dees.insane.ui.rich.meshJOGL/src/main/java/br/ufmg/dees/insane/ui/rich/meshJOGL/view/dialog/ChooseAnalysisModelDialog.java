@@ -49,7 +49,7 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceUnidimensionalMesh;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
@@ -63,7 +63,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     public static final int 			CANCEL_OPTION = 1;
     private JButton 					btnOk, btnCancel;
     private Container 					container;
-	private InternalInterfaceMeshJOGL	intFrame;
+	private InternalInterfaceUnidimensionalMesh	intFrame;
 	private InsaneInterface				frame;
 	private String						gAnModelChoosed;
 	private ResourceBundle				bundle;
@@ -75,7 +75,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 	 * Default constructor.
 	 * @param parent The InternalInterfaceMesh
 	 */
-	public ChooseAnalysisModelDialog(InternalInterfaceMeshJOGL parent) {
+	public ChooseAnalysisModelDialog(InternalInterfaceUnidimensionalMesh parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
