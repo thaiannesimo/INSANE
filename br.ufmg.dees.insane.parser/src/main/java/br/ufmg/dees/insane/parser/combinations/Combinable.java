@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
@@ -57,7 +58,8 @@ public abstract class Combinable implements Serializable {
 	private AnalysisModel analysisModel;
 	private ProblemDriver problemDriver;
 	private ConstitutiveModel constitutiveModel;
-		
+	private Shape shape;
+	
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
 		
@@ -70,6 +72,10 @@ public abstract class Combinable implements Serializable {
 	 */
 	protected abstract ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE();
 	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected abstract ArrayList<Shape> getValidShapesFromINSANE();
 	
 	/**
 	 * @return the array list of materials.
@@ -268,6 +274,7 @@ public abstract class Combinable implements Serializable {
 		return an;
 	}
 
+	
 	/**
 	 * The method creates a instance of a specified class.
 	 * @param s the label of the "instanciable" class
@@ -607,6 +614,20 @@ public abstract class Combinable implements Serializable {
 
 	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
 		this.constitutiveModel = constitutiveModel;
+	}
+
+	/**
+	 * @return the shape
+	 */
+	public Shape getShape() {
+		return shape;
+	}
+
+	/**
+	 * @param shape the shape to set
+	 */
+	public void setShape(Shape shape) {
+		this.shape = shape;
 	}
 	
 }

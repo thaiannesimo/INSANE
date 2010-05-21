@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -767,6 +768,12 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 	 */
 	public void setDegenerationsDataStructureMap(HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
 		this.degenerationsDataStructureMap = degenerationsDataStructureMap;
+	}
+
+	@Override
+	protected ArrayList<Shape> getValidShapesFromINSANE() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 

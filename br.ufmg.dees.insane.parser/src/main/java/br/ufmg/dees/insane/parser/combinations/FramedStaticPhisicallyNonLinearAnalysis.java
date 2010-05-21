@@ -32,14 +32,10 @@ import java.util.HashMap;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.PlaneFrame;
-import br.ufmg.dees.insane.analysisModel.PlaneTruss;
-import br.ufmg.dees.insane.analysisModel.SpaceFrame;
-import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -50,8 +46,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -67,7 +61,12 @@ import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
+import br.ufmg.dees.insane.model.femModel.shape.HermiteL2;
+import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.L3;
+import br.ufmg.dees.insane.model.femModel.shape.L4;
 import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -96,6 +95,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 	private static final long serialVersionUID = 1L;
 	
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
+	private ContinuousPointModel continuousPointModel;
 	
 	/**
 	 * Constructor default.
@@ -105,7 +105,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		super.setConstitutiveModel(new OnePointConstModel());
-		
+		this.setContinuousPointModel(new TimoPoint());
+	
 		this.addMaterial("Material", "ConcreteEC2", this.getValidMaterialMap("ConcreteEC2"));
 		HalfEdgeDataStructure data = new HalfEdgeDataStructure();
 		Vertex v1 = new Vertex("v1", new IPoint3d(-1.0,-1.0,0.0));
@@ -232,6 +233,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 			for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
 				Face f = dataStructure.getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
+				matPoint.setCm(this.getConstitutiveModel());
+				matPoint.setContinuousPointModel(continuousPointModel);
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
 				matPoint.setPoint((IPoint3d) f.getValue("point"));
 				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
@@ -429,7 +432,10 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		// the analysis model
 		model.setGlobalAnalysisModel(this.getAnalysisModel());
 		model.add(this.getAnalysisModel());
+		model.add(continuousPointModel);
+		model.add(this.getConstitutiveModel());
 		
+	
 		// the problem driver
 		model.setProblemDriver(this.getProblemDriver());
 		
@@ -508,7 +514,9 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 			element.setAnalysisModel(super.getAnalysisModel());
 			element.setProblemDriver(super.getProblemDriver());
 			/*****************************************/
-			element.setShape(new LinearCubic1DCart());
+			
+			element.setShape(this.getValidShapesFromINSANE().get(0));
+			
 			/*****************************************/
 			element.setConstitutiveModel(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
 			element.addDegeneration((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
@@ -765,55 +773,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		}
 		
 		
-		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-			Edge edge = dataStructure.getEdgesList().get(i);
-		
-			if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))) == null) {
-				a++;
-			} else {
-				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial() == null) {
-					b++;
-				}
-				
-				if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss || this.getAnalysisModel() instanceof Beam) {
-					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-							c++;
-						}
-					}
-				} else if (this.getAnalysisModel() instanceof SpaceFrame || this.getAnalysisModel() instanceof SpaceTruss) {
-					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-							c++;
-						}
-					}
-					
-				} else if (this.getAnalysisModel() instanceof Grid) {
-					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
-							c++;
-						}
-					}
-				}		
-				
-				
-				
-				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
-						&& (edgesWithTemp.contains(edge.getId()))) {
-					d++;
-				}
-				
-				if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
-							&& (edgesWithTemp.contains(edge.getId()))) {
-						e++;
-					}
-				}
-			}
-		}
+	
 		
 		if (super.getLoadCombinations().size() == 0) {
 			g++;
@@ -890,6 +850,30 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		
 	}
 
+	/**
+	 * @return the continuousPointModel
+	 */
+	public ContinuousPointModel getContinuousPointModel() {
+		return continuousPointModel;
+	}
 
+	/**
+	 * @param continuousPointModel the continuousPointModel to set
+	 */
+	public void setContinuousPointModel(ContinuousPointModel continuousPointModel) {
+		this.continuousPointModel = continuousPointModel;
+	}
 
+	@Override
+	protected ArrayList<Shape> getValidShapesFromINSANE() {
+		ArrayList<Shape> list =  new ArrayList<Shape>();
+		if (this.getAnalysisModel() instanceof EulerSpaceFrame) {
+			list.add(new HermiteL2());
+		} else if (this.getAnalysisModel() instanceof TimoSpaceFrame) {
+			list.add(new L2());
+			list.add(new L3());
+			list.add(new L4());
+		}
+		return list;
+	}
 }

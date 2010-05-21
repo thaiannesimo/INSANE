@@ -387,8 +387,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 */
 	private void updateCSSPropertiesPanel(String css) {
 		HashMap<String, Double> matValues = combinable.getDegenerationValues(css);
-			this.clearTableValues();
-			
+						
 			ArrayList<String> keys = new ArrayList<String>();
 
 			Iterator<String> itr = matValues.keySet().iterator();
@@ -398,7 +397,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			}
 			
 			Collections.sort(keys);
-
+			
+			this.clearTableValues();
 		
 			for (int i = 0; i < keys.size(); i++) {
 				table.setComponentValue(i, matValues.get(keys.get(i)));
@@ -412,7 +412,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	}
 	
 	private void clearTableValues() {
-	
+		
+		
 		ArrayList<String> list = new ArrayList<String>();
 		for (int i = 0; i < 8; i++) {
 			list.add(" ");
