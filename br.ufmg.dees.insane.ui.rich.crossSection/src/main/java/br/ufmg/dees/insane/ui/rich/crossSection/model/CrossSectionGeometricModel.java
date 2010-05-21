@@ -374,12 +374,6 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 						Edge e2 = eList.get((int) (j + divY * (i + 1)));
 						Edge e3 = eList.get((int) (((divX + 1) * divY + i + divX * j) + divX));
 						Edge e4 = eList.get((int) (j + divY * i));
-						
-//						System.out.println("--------------------------------");
-//						System.out.println("Edge:" + " " + e1.getId() + " v: " + e1.getRightHalfEdge().getVertex().getId());
-//						System.out.println("Edge:" + " " + e2.getId() + " v: " + e2.getRightHalfEdge().getVertex().getId());
-//						System.out.println("Edge:" + " " + e3.getId() + " v: " + e3.getLeftHalfEdge().getVertex().getId());
-//						System.out.println("Edge:" + " " + e4.getId() + " v: " + e4.getLeftHalfEdge().getVertex().getId());						
 
 						halfEdgeList.add(e1.getRightHalfEdge());
 						halfEdgeList.add(e2.getRightHalfEdge());

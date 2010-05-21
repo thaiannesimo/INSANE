@@ -50,6 +50,7 @@ public class ConcreteSun1993 extends Concrete implements Serializable {
 	public ConcreteSun1993() {
 		this.setLabel("ConcreteSun1993");
 		this.setMaterialValues(new HashMap<String, Double>(4, 1));
+		this.setMaterialValues(Concrete.F_C, 0.0);
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}

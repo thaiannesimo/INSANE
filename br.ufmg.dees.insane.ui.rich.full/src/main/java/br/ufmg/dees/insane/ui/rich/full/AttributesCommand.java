@@ -98,16 +98,7 @@ public class AttributesCommand implements Command {
 		InternalInterfaceAttributes newIntFrame = new InternalInterfaceAttributes();
 		newIntFrame.setCombinable(intFrame.getCombinable());
 				
-		intFrame.getCombinable().addMaterial("Material", "LinearElasticIsotropic", intFrame.getCombinable().getValidMaterialMap("LinearElasticIsotropic"));
-		intFrame.getCombinable().setMaterialValues("Material", Material.ELASTICITY , 2.0e8);
 		
-		
-		intFrame.getCombinable().addDegeneration("PrescribedDegeneration", "PrescribedDegeneration", intFrame.getCombinable().getValidDegenerationMap("PrescribedDegeneration"));
-		intFrame.getCombinable().setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");
-		intFrame.getCombinable().setDegenerationValues("PrescribedDegeneration", "AREA", 8e-2);
-		intFrame.getCombinable().setDegenerationValues("PrescribedDegeneration", "INERTIA_X", 15e-5);
-		intFrame.getCombinable().setDegenerationValues("PrescribedDegeneration", "INERTIA_y", 15e-5);
-		intFrame.getCombinable().setDegenerationValues("PrescribedDegeneration", "INERTIA_Z", 1.067e-3);
 		
 		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);

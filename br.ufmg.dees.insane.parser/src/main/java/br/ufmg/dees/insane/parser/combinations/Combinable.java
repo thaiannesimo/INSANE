@@ -115,6 +115,9 @@ public abstract class Combinable implements Serializable {
 			}
 		}
 		return mat.getMaterialValues();
+	//HashMap<String, Double> map = new HashMap<String, Double>();
+	//map.put("Teste", 0.0);
+	//return map;
 	}
 	
 	/**
@@ -277,6 +280,9 @@ public abstract class Combinable implements Serializable {
 		else if (s.equals("Plane Static Linear Analysis")) {
 			return new PlaneStaticLinearAnalysis();
 		}
+		else if (s.equals("Framed Static Phisically Non-Linear Analysis")){
+			return new FramedStaticPhisicallyNonLinearAnalysis();
+		}
 		return null;
 	}
 	
@@ -286,7 +292,7 @@ public abstract class Combinable implements Serializable {
 	public static ArrayList<String> getInstanciables() {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Framed Static Linear Analysis");
-		s.add("Framed Static Non-Linear Analysis");
+		s.add("Framed Static Phisically Non-Linear Analysis");
 		s.add("Framed Dinamic Linear Analysis");
 		s.add("Framed Dinamic Non-Linear Analysis");
 		s.add("Plane Static Linear Analysis");

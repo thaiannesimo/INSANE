@@ -97,8 +97,19 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		this.setConstitutiveModel(new LinearElasticConstModel());
 		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
-		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
+		
+		//Setting the defaut Degeneration
+		this.addDegeneration("PrescribedDegeneration", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
+		this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");
+		this.setDegenerationValues("PrescribedDegeneration", "AREA", 8e-2);
+		this.setDegenerationValues("PrescribedDegeneration", "INERTIA_X", 15e-5);
+		this.setDegenerationValues("PrescribedDegeneration", "INERTIA_y", 15e-5);
+		this.setDegenerationValues("PrescribedDegeneration", "INERTIA_Z", 1.067e-3);
+		//setting the defaut Material
+		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
+		this.setMaterialValues("Material", Material.ELASTICITY , 2.0e8);
+		
 		super.setProblemDriver(new Frame());
 		super.setLoadings(new ArrayList<LoadingUtil>());
 		ArrayList<LoadCombinationUtil> combinationList = new ArrayList<LoadCombinationUtil>();

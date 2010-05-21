@@ -49,6 +49,11 @@ public class ConcreteEC2  extends Concrete implements Serializable {
 		this.setLabel("ConcreteEC2");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 		this.setMaterialValues(Material.POISSON, 0.2);
+		this.setMaterialValues(Concrete.E_CM, 0.0);
+		this.setMaterialValues(Concrete.F_CM, 0.0);
+		this.setMaterialValues(Concrete.D_C1, 0.0);
+		this.setMaterialValues(Concrete.D_CU, 0.0);
+		this.setMaterialValues(Material.SHEAR_FACTOR, 0.0);
 	}
 
 	/**

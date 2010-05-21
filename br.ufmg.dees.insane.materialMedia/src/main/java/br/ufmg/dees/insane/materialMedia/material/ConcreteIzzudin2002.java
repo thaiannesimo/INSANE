@@ -49,6 +49,8 @@ public class ConcreteIzzudin2002  extends Concrete implements Serializable {
 	public ConcreteIzzudin2002() {
 		this.setLabel("ConcreteIzzudin2002");
 		this.setMaterialValues(new HashMap<String, Double>(4));
+		this.setMaterialValues(Concrete.F_C, 0.0);
+		this.setMaterialValues(Concrete.E_C0, 0.0);
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}

@@ -49,6 +49,7 @@ public class ConcreteNB1 extends Concrete implements Serializable {
 	public ConcreteNB1() {
 		this.setLabel("ConcreteNB1");
 		this.setMaterialValues(new HashMap<String, Double>(4, 1));
+		this.setMaterialValues(Concrete.F_CK, 0.0);
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}

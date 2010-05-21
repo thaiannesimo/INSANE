@@ -48,7 +48,12 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 	 */
 	public ConcreteCarreira() {
 		this.setLabel("ConcreteCarreira");
-		this.setMaterialValues(new HashMap<String, Double>(6, 1));
+		this.setMaterialValues(new HashMap<String, Double>(7, 1));
+		this.setMaterialValues(Concrete.E0, 0.0);
+		this.setMaterialValues(Concrete.F_C, 0.0);
+		this.setMaterialValues(Concrete.E_C, 0.0);
+		this.setMaterialValues(Concrete.F_T, 0.0);
+		this.setMaterialValues(Concrete.E_T, 0.0);
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
