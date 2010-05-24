@@ -58,7 +58,7 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		double damage = (Double)cv.get(SLFICMMazarsLemaitre.SDAMAGE);
-		Tensor secantTensor = new Tensor(elasticTensor.scale((1.0-damage)));
+		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0-damage));
 		return secantTensor;
 	}
 

@@ -81,7 +81,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		
 		aux1.mul(aux2);
 		if (dwde > 0.0) {
-			aux1.scale(1.0/dwde);
+			aux1.scale(dwde);
 			if (eqvStrain > 0.0) {
 				aux1.scale(1.0 / eqvStrain);
 			}else{
@@ -125,14 +125,12 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		} else {
 			cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
 		}
-
 		
 		
 		this.unLoadLaw((IVector) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
 
 		IMatrix dCS = mountCs(am, mat, cv);
 		IVector res = dCS.mul(e);
-
 		return res;
 	}
 

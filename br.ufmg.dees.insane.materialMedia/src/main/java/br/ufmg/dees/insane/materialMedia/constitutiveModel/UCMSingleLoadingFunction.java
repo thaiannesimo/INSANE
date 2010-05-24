@@ -80,9 +80,14 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		System.out.println("********************");
+		//System.out.println(e.toString());
+		System.out.println(" ");
 		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
 		IMatrix secantTensor = this.mountCs(am, mat, cv);
+		System.out.println(secantTensor.toString());
 		IVector stress = secantTensor.mul(e);
+		
 		return stress;
 	}
 
