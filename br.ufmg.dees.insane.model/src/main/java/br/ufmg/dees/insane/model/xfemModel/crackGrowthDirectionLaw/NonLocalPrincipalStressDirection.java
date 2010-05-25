@@ -36,10 +36,10 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
+import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.xfem.IEigenvalueDecomposition;
 
 /**
  * @author Kelson Wolff 

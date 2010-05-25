@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class to compute the Mazar's equivalent strain.
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private IVector eigenvalues;
+	private IMatrix eigenvalues;
 
 	/**
 	 * The constructor.
@@ -53,11 +53,11 @@ public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serial
 	 */
 	public double getEquivalentStrain() {
 		double es = 0.0;
-		eigenvalues = (IVector) this.getVariables().get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES);
-		for (int i = 0; i < eigenvalues.getSize(); i++) {
-			double aux = eigenvalues.getElement(i);
+		eigenvalues = (IMatrix) this.getVariables().get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES);
+		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
+			double aux = eigenvalues.getElement(i,i);
 			if (aux > 0) {
-				aux = Math.pow(eigenvalues.getElement(i), 2);
+				aux = Math.pow(eigenvalues.getElement(i,i), 2);
 			} else {
 				aux = 0.0;
 			}
@@ -71,14 +71,14 @@ public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serial
 	/**
 	 * @return the eigenvalues.
 	 */
-	public IVector getEigenvalues() {
+	public IMatrix getEigenvalues() {
 		return eigenvalues;
 	}
 
 	/**
 	 * @param eigenvalues the eigenvalues.
 	 */
-	public void setEigenvalues(IVector eigenvalues) {
+	public void setEigenvalues(IMatrix eigenvalues) {
 		this.eigenvalues = eigenvalues;
 	}
 

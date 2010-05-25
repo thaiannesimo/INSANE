@@ -28,37 +28,37 @@ package br.ufmg.dees.insane.util.linearAlgebra;
 import java.io.Serializable;
 
 /**
- * Represented tensors as matrix. The tensor representation follows 
+ * Represented tensors as matrix. The tensor representation follows <P>
  *
- * Second order: Tij
- *
- *       [ t11 t12 t13 ]
- *   T = [ t21 t22 t23 ]
- *       [ t31 t32 t33 ]
- *
- * Third order: Tijkl
- *
- *       [ t1111 t1112 t1113 | t1211 t1212 t1213 | t1311 t1312 t1313 ]
- *   T = [ t1121 t1122 t1123 | t1221 t1222 t1223 | t1321 t1322 t1323 ]
- *       [ t1131 t1132 t1133 | t1231 t1232 t1233 | t1331 t1332 t1333 ]
- *
- * Fourth order: Tijkl
- *
- *       [ t1111 t1112 t1113 | t1211 t1212 t1213 | t1311 t1312 t1313 ]
- *       [ t1121 t1122 t1123 | t1221 t1222 t1223 | t1321 t1322 t1323 ]
- *       [ t1131 t1132 t1133 | t1231 t1232 t1233 | t1331 t1332 t1333 ]
- *       [------------------ |-------------------|-------------------]
- *       [ t2111 t2112 t2113 | t2211 t2212 t2213 | t2311 t2312 t2313 ]
- *   T = [ t2121 t2122 t2123 | t2221 t2222 t2223 | t2321 t2322 t2323 ]
- *       [ t2131 t2132 t2133 | t2231 t2232 t2233 | t2331 t2332 t2333 ]
- *       [-------------------|-------------------|-------------------]
- *       [ t3111 t3112 t3113 | t3211 t3212 t3213 | t3311 t3312 t3313 ]
- *       [ t3121 t3122 t3123 | t3221 t3222 t3223 | t3321 t3322 t3323 ]
- *       [ t3131 t3132 t3133 | t3231 t3232 t3233 | t3331 t3332 t3333 ]
- *
- *
- * Row and column numbering begins with zero.
- * In the operations with tensors, the indices of the first tensor are ijkl and the indices of the second tensor are mnop.
+ * Second order: Tij    <P>
+ *<P>
+ *       [ t11 t12 t13 ]<P>
+ *       [ t21 t22 t23 ]<P>
+ *       [ t31 t32 t33 ]<P>
+ *<P>
+ * Third order: Tijkl <P>
+ *<P>
+ *       [ t1111 t1112 t1113 | t1211 t1212 t1213 | t1311 t1312 t1313 ] <P>
+ *       [ t1121 t1122 t1123 | t1221 t1222 t1223 | t1321 t1322 t1323 ] <P>
+ *       [ t1131 t1132 t1133 | t1231 t1232 t1233 | t1331 t1332 t1333 ] <P>
+ *<P>
+ * Fourth order: Tijkl <P>
+ *<P>
+ *       [ t1111 t1112 t1113 | t1211 t1212 t1213 | t1311 t1312 t1313 ] <P>
+ *       [ t1121 t1122 t1123 | t1221 t1222 t1223 | t1321 t1322 t1323 ] <P>
+ *       [ t1131 t1132 t1133 | t1231 t1232 t1233 | t1331 t1332 t1333 ] <P>
+ *       [-------------------|-------------------|-------------------] <P>
+ *       [ t2111 t2112 t2113 | t2211 t2212 t2213 | t2311 t2312 t2313 ] <P>
+ *       [ t2121 t2122 t2123 | t2221 t2222 t2223 | t2321 t2322 t2323 ] <P>
+ *       [ t2131 t2132 t2133 | t2231 t2232 t2233 | t2331 t2332 t2333 ] <P>
+ *       [-------------------|-------------------|-------------------] <P>
+ *       [ t3111 t3112 t3113 | t3211 t3212 t3213 | t3311 t3312 t3313 ] <P>
+ *       [ t3121 t3122 t3123 | t3221 t3222 t3223 | t3321 t3322 t3323 ] <P>
+ *       [ t3131 t3132 t3133 | t3231 t3232 t3233 | t3331 t3332 t3333 ] <P>
+ *<P>
+ *<P>
+ * Row and column numbering begins with zero.<P>
+ * In the operations with tensors, the indices of the first tensor are ijkl and the indices of the second tensor are mnop.<P>
  *
  * @author Jamile Fuina, Samuel Penna
  * @since 22/04/2008

@@ -55,6 +55,9 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	/** The strain eigenvalues matrix. */
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 	
+	/** The strain eigenvalues matrix. */
+	public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
+	
 	/** The stress eigenvalues matrix. */
 	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
 	

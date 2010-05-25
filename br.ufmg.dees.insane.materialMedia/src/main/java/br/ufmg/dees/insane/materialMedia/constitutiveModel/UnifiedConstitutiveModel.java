@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -152,7 +153,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		this.filter = filter;
 	}
 	
-	public UnifiedConstitutiveModelFilter getInstance(String constModel){
+	public UnifiedConstitutiveModelFilter createFilter(String constModel){
 		UnifiedConstitutiveModelFilter filter = null;
 		if(constModel.equals("SLFICM_MazarsLemaitre")){
 			filter = new SLFICMMazarsLemaitre();
@@ -171,9 +172,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			
 		} else if(constModel.equals("SLFICM_DeVree")){
 			
-		} else if(constModel.equals("SLFOCM_CarolPseudoRankine")){
+		} else if(constModel.equals("SLFICM_SIDamage")){
+			filter = new SLFICMSIDamage();
+			return filter;
+		}  else if(constModel.equals("SLFOCM_SODamage")){
 			
-		} else if(constModel.equals("SLFOCM_DeBorstScalarDamage")){
+		} else if(constModel.equals("SLFOCM_CarolPseudoRankine")){
 			
 		} else if(constModel.equals("MLFOCM_SmearedCracking")){
 			

@@ -235,17 +235,44 @@ public class Solid extends AnalysisModel implements Serializable {
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
 		s.setElement(0, 2, tensor.getElement(2, 2));
+		s.setElement(0, 3, tensor.getElement(0, 1));
+		s.setElement(0, 4, tensor.getElement(0, 2));
+		s.setElement(0, 5, tensor.getElement(1, 2));
 		
 		s.setElement(1, 0, tensor.getElement(3, 3));
 		s.setElement(1, 1, tensor.getElement(4, 4));
 		s.setElement(1, 2, tensor.getElement(5, 5));
+		s.setElement(1, 3, tensor.getElement(3, 4));
+		s.setElement(1, 4, tensor.getElement(3, 5));
+		s.setElement(1, 5, tensor.getElement(4, 5));
 		
 		s.setElement(2, 0, tensor.getElement(6, 6));
 		s.setElement(2, 1, tensor.getElement(7, 7));
 		s.setElement(2, 2, tensor.getElement(8, 8));
+		s.setElement(2, 3, tensor.getElement(6, 7));
+		s.setElement(2, 4, tensor.getElement(6, 8));
+		s.setElement(2, 5, tensor.getElement(7, 8));
 		
+		
+		s.setElement(3, 0, tensor.getElement(0, 3));
+		s.setElement(3, 1, tensor.getElement(1, 4));
+		s.setElement(3, 2, tensor.getElement(2, 5));
 		s.setElement(3, 3, tensor.getElement(0, 4));
+		s.setElement(3, 4, tensor.getElement(0, 5));
+		s.setElement(3, 5, tensor.getElement(1, 5));
+		
+		s.setElement(4, 0, tensor.getElement(0, 6));
+		s.setElement(4, 1, tensor.getElement(1, 7));
+		s.setElement(4, 2, tensor.getElement(2, 8));
+		s.setElement(4, 3, tensor.getElement(0, 7));
 		s.setElement(4, 4, tensor.getElement(0, 8));
+		s.setElement(4, 5, tensor.getElement(1, 8));
+		
+		s.setElement(5, 0, tensor.getElement(3, 6));
+		s.setElement(5, 1, tensor.getElement(4, 7));
+		s.setElement(5, 2, tensor.getElement(5, 8));
+		s.setElement(5, 3, tensor.getElement(3, 7));
+		s.setElement(5, 4, tensor.getElement(3, 8));
 		s.setElement(5, 5, tensor.getElement(4, 8));
 		
 		return s;

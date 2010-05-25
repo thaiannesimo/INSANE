@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -69,8 +70,15 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		IMatrix dS = mountCs(am, mat, cv);
-		IVector strains = ((IVector) cv.get(ScalarDamageConstitutiveModel.STRAINS));
-		IVector stress = am.getDualInternalVariablesOperator(mat.getPs()).mul(strains);
+		IMatrix eigenvalues = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES));
+		for(int i = 0;i<eigenvalues.getNumCol();i++){
+			if(eigenvalues.getElement(i,i)<0){
+				eigenvalues.setElement(i, i,0);
+			}
+		}
+		
+		IVector strains = am.getActiveInternalVariablesVector(eigenvalues);
+		IVector stress = am.getDualInternalVariablesOperator(mat.getPs()).mul(((IVector) cv.get(ScalarDamageConstitutiveModel.STRAINS)));
 		
 		double dwde = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
 		double eqvStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
@@ -109,8 +117,13 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		IVector eigenvalues = am.getPrincipalValues(e);
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
+		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
+		IMatrix vectors = r3.getV();
+		IMatrix values = r3.getD();
+		
+		//IVector eigenvalues = am.getPrincipalValues(e);
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, values);
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, vectors);
 		cv.put(ScalarDamageConstitutiveModel.STRAINS, e);
 
 		this.getEquivalentStrain().setVariables(cv);
@@ -126,8 +139,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 			cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
 		}
 		
-		
-		this.unLoadLaw((IVector) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
+		this.unLoadLaw((IMatrix) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
 
 		IMatrix dCS = mountCs(am, mat, cv);
 		IVector res = dCS.mul(e);
@@ -142,7 +154,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
 	 */
-	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	protected void unLoadLaw(IMatrix eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
 		double curSDAMAGE = 0.0;
 		double curTDamage = 0.0;
@@ -198,7 +210,8 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		int nIV = am.getNumberOfInternalVariables();
 
-		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV,nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIV,nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 
 		IMatrix e1 = new IMatrix(3, 3);
@@ -211,7 +224,8 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV,nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIV,nIV));
 		cv.put(ScalarDamageConstitutiveModel.STRAINS, new IVector(nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
@@ -225,6 +239,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES));
+		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN));
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, cv.get(ScalarDamageConstitutiveModel.SDAMAGE));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, cv.get(ScalarDamageConstitutiveModel.TDAMAGE));

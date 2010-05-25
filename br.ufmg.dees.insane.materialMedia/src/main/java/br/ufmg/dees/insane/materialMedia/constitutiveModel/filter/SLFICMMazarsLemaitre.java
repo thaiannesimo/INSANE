@@ -125,7 +125,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		} else {
 			cv.put(SLFICMMazarsLemaitre.KAPPA, preMaxStrain);
 		}
-
 		this.unLoadLaw(e, am, mat, cv, previous);
 	}
 

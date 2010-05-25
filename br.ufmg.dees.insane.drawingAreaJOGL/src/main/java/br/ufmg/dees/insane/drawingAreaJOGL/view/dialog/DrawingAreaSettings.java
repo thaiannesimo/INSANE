@@ -81,7 +81,8 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 	private JTextField txtfX0, txtfY0, txtfZ0, txtfW, txtfH, txtfD, txtfGw, txtfGh, txtfGridColor, txtfBackground;
 	private JCheckBox chkBoxAllWindows;
 	private JLabel lblX0, lblY0, lblZ0, lblW, lblH, lblD, lblGw, lblGh, lblCapture, lblColor1, lblColor2;
-	private double gridw, gridh;
+	private double gridw;
+	private double gridh;
 	private final ViewStateJOGL state;
 	private double[] limits = new double[6];
 	private NumberFormat numberFormat;
