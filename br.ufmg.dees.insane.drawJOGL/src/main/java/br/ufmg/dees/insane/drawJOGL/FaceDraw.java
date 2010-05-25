@@ -25,19 +25,27 @@
  */
 package br.ufmg.dees.insane.drawJOGL;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.geom.GeneralPath;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.Buffer;
 import java.util.LinkedList;
 
+import javax.imageio.ImageIO;
 import javax.media.opengl.GL;
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.sun.opengl.util.texture.TextureData;
 
 /**
  * The class represents a face draw.
@@ -63,8 +71,117 @@ public class FaceDraw extends Draw {
 		this.setRepresents(represents);
 	}
 
+	// Atributos
+	private int idTexture[];
+	private int width, height;
+	private BufferedImage image;
+	private TextureData td;
+	private Buffer buffer;
+
+	public void loadImage(String fileName) {
+		// Tenta carregar o arquivo
+		image = null;
+		try {
+			image = ImageIO.read(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pedra-2.jpg"));
+		} catch (IOException e) {
+			JOptionPane.showMessageDialog(null, "Erro na leitura do arquivo " + fileName);
+		}
+
+		// Obtém largura e altura
+		width = image.getWidth();
+		height = image.getHeight();
+		// Gera uma nova TextureData...
+		td = new TextureData(0, 0, false, image);
+		// ...e obtém um ByteBuffer a partir dela
+		buffer = (Buffer) td.getBuffer();
+	}
+
+	boolean pass = true;
+	boolean texture = false;
+	
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
+		
+		if(texture){
+			gl.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, 1);
+			// Habilita o modelo de colorização de Gouraud
+			//gl.glShadeModel(GL.GL_SMOOTH);
+			// Comandos de inicialização para textura
+			if (pass) {
+				loadImage("madeira.jpg");
+				pass = false;
+			}
+
+			// Gera identificador de textura
+			idTexture = new int[10];
+			gl.glGenTextures(1, idTexture, 1);
+			// Especifica qual é a textura corrente pelo identificador
+			gl.glBindTexture(GL.GL_TEXTURE_2D, idTexture[0]);
+			// Envio da textura para OpenGL
+			gl.glTexImage2D(GL.GL_TEXTURE_2D, 0, 3, width, height, 0, GL.GL_BGR, GL.GL_UNSIGNED_BYTE, buffer);
+			// Define os filtros de magnificação e minificação
+			gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR);
+			gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR);
+			// gl.glTexGeni(GL.GL_S, GL.GL_TEXTURE_GEN_MODE, GL.GL_SPHERE_MAP);
+			// gl.glTexGeni(GL.GL_T, GL.GL_TEXTURE_GEN_MODE, GL.GL_SPHERE_MAP);
+			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_NEAREST);
+			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_NEAREST);
+			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_S, GL.GL_REPEAT);
+			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_T, GL.GL_REPEAT);
+
+			 //gl.glEnable(GL.GL_CULL_FACE);
+//		     gl.glEnable(GL.GL_TEXTURE_GEN_S);
+//		     gl.glEnable(GL.GL_TEXTURE_GEN_T);
+			
+		     
+		     gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+				gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+				gl.glEnable(GL.GL_COLOR_MATERIAL);
+		     
+			// Primeiro habilita uso de textura
+			gl.glEnable(GL.GL_TEXTURE_2D);
+			this.setColor(Color.white);
+			float[] colors = new float[3];
+			this.getColor().getRGBColorComponents(colors);
+			gl.glBegin(GL.GL_QUADS);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < verticesList.size(); i++) {
+				IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
+				double x = p.getX();
+				double y = p.getY();
+				double z = p.getZ();
+
+				if (i == 0) {
+					gl.glTexCoord2f(0.0f, 0.0f);
+					gl.glVertex3d(x, y, z);
+				}
+				if (i == 1) {
+					gl.glTexCoord2f(1.0f, 0.0f);
+					gl.glVertex3d(x, y, z);
+				}
+				if (i == 2) {
+					gl.glTexCoord2f(1.0f, 1.0f);
+					gl.glVertex3d(x, y, z);
+				}
+				if (i == 3) {
+					gl.glTexCoord2f(0.0f, 1.0f);
+					gl.glVertex3d(x, y, z);
+				}
+
+			}
+			gl.glEnd();
+
+			gl.glDisable(GL.GL_TEXTURE_2D); // Desabilita uso de textura
+
+			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
+			
+//			 gl.glDisable(GL.GL_TEXTURE_GEN_S);
+//		     gl.glDisable(GL.GL_TEXTURE_GEN_T);
+			
+		}else{
 		gl.glRenderMode(GL.GL_RENDER);
 	
 		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
@@ -90,6 +207,7 @@ public class FaceDraw extends Draw {
 		gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
         gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
         gl.glDisable(GL.GL_COLOR_MATERIAL);  
+		}
 	}
 
 	/** {@inheritDoc} */
