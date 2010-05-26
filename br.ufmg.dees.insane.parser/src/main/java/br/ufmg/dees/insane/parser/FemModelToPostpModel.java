@@ -30,6 +30,7 @@ import java.util.Observer;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
@@ -49,7 +50,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	private StepPostp step;
 	private int stepLabel;
 	private ParserState parserState;
-
+	private Combinable combinable;
 	/**
 	 * The Constructor method for this class.
 	 * @param fem The fem model.
@@ -78,7 +79,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	public StepPostp getStepPostp() throws Exception {
 		NodalFemToGeoPostpModel parserN = new NodalFemToGeoPostpModel(fem, this.solution, parserState);
 		step.addGeoPostpModel(parserN.getGeoPostpModel());
-		GaussFemlToGeoPostpModel parserG = new GaussFemlToGeoPostpModel(fem, parserState);
+		GaussFemlToGeoPostpModel parserG = new GaussFemlToGeoPostpModel(fem, parserState,combinable);
 		step.addGeoPostpModel(parserG.getGeoPostpModel());
 		setStepValues();
 		return step;
@@ -252,6 +253,20 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	 */
 	public void setParserState(ParserState parserState) {
 		this.parserState = parserState;
+	}
+
+	/**
+	 * @return the combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+
+	/**
+	 * @param combinable the combinable to set
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
 	}
 
 } // end of this class

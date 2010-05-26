@@ -27,10 +27,13 @@
 package br.ufmg.dees.insane.parser;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -41,6 +44,8 @@ import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -56,7 +61,8 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	private FemModel fem;
 	private GeoPostpModel geoPostpModel;
 	private ParserState parserState;
-
+	private Combinable combinalble;
+	
 	/**
 	 * The constructor: constructs a PostpModel from a FemModel.
 	 * 
@@ -71,9 +77,24 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 		this.parserState = parserState;
 		this.fillPostpModel();
 	}
+	
+	/**
+	 * The constructor: constructs a PostpModel from a FemModel.
+	 * 
+	 * @param fem The fem model to be passed as parameter
+	 * @param parserState The parser state.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
+	 */
+	public GaussFemlToGeoPostpModel(FemModel fem, ParserState parserState, Combinable combinable) throws Exception {
+		this.fem = fem;
+		this.parserState = parserState;
+		this.combinalble = combinable;
+		this.fillPostpModel();
+	}
 
 	/** {@inheritDoc} */
-
 	public void fillPostpModel() throws Exception {
 		ArrayList<Element> elements = new ArrayList<Element>();
 		ArrayList<PointModel> gaussPoints = new ArrayList<PointModel>();
@@ -155,7 +176,25 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 							gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
 						}
 					}
-
+						
+					if(dg instanceof CrossSection){
+						
+						HalfEdgeDataStructure data = ((FramedStaticPhisicallyNonLinearAnalysis)this.combinalble).getDegenerationsDataStructureMap().get((element.getDegenerations().get(j).getOriginalLabel()));
+						HalfEdgeDataStructure newData = data.clone();
+												 
+						for (int k = 0; k < newData.getFacesList().size(); k++) {
+							IVector mapValues = element.getMPDualInternalVariables(element.getDegenerations().get(j), element.getDegenerations().get(j).getMaterialPoint(k).getLabel());
+							String[] mapKeys = element.getDegenerations().get(j).getMaterialPoint(k).getContinuousPointModel().getDualInternalVariablesLabels();	
+														
+							for (int l = 0; l < mapKeys.length; l++) {
+								newData.getFacesList().get(k).getValues().put(mapKeys[l], mapValues.getElement(l));
+							}
+															
+						}
+						
+						gaussPointModel.putValue("CrossSection", newData);
+					}
+					
 					if (dg.getRepresentation().getConstitutiveVariables().containsKey(ScalarDamageConstitutiveModel.SDAMAGE)) {
 						gaussPointModel.putValue("D", (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.SDAMAGE));
 						gaussPointModel.putValue("W", (1.0 - (Double) dg.getRepresentation().getConstitutiveVariables().get(ScalarDamageConstitutiveModel.SDAMAGE)));
@@ -164,7 +203,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 					}
 					
 					if(dg instanceof XFEMPrescribedDegeneration)
-						gaussPointModel.putValue("Used for Crack Direction Computation", (Boolean) ((XFEMPrescribedDegeneration)dg).isPickedForCrackDirectionComputation());
+						gaussPointModel.putValue("Used for Crack Direction Computation", (Boolean) ((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation());
 
 					if (!this.checkPointModel(gaussPointModel, gaussPoints)) {
 						gaussPoints.add(gaussPointModel);
@@ -330,6 +369,20 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	 */
 	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
+	}
+
+	/**
+	 * @return the combinalble
+	 */
+	public Combinable getCombinalble() {
+		return combinalble;
+	}
+
+	/**
+	 * @param combinalble the combinalble to set
+	 */
+	public void setCombinalble(Combinable combinalble) {
+		this.combinalble = combinalble;
 	}
 
 } // end of this class

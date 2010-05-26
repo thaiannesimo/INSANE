@@ -848,10 +848,10 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				
 				
 				
-				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
-						&& (edgesWithTemp.contains(edge.getId()))) {
-					d++;
-				}
+//				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
+//						&& (edgesWithTemp.contains(edge.getId()))) {
+//					d++;
+//				}
 				
 				if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
 					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0

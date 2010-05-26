@@ -52,7 +52,6 @@ import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
  * @author Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora & Belem, Carlos
  * @since 13/01/2010
  */
-
 public class ProcessorCommandJOGL implements Command {
 
 	private InternalInterfaceAttributes intFrame;
@@ -87,14 +86,14 @@ public class ProcessorCommandJOGL implements Command {
 
 			if (dlg.getOptionButton() == 0) {
 
-				Assembler femAssembler = new FemAssembler();
+				FemAssembler femAssembler = new FemAssembler();
 				femAssembler.setModel(femModel);
 				
 				Solution solution = dlg.getSolution();
 				solution.setAssembler(femAssembler);
 
 				if (dlg.getProcessorType() == 1) {        // AUTOMATIC_PROCESSOR
-					this.solver(femModel, solution);
+					this.solver(femModel, solution,femAssembler);
 					
 				} else if (dlg.getProcessorType() == 2) { // INTERACTIVE_PROCESSOR
 //					LearnModel learnModel = new LearnModel(femModel);
@@ -120,9 +119,9 @@ public class ProcessorCommandJOGL implements Command {
 	 * @param femModel The FemModel
 	 * @param solution The Solution
 	 */
-	private void solver(FemModel femModel, Solution solution) {
+	private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler ) {
 		int nError = 0;
-
+		
 		//String aux = frame.getMeshName();
 
 		PersistenceAsXML pXML = new PersistenceAsXML();
@@ -151,13 +150,13 @@ public class ProcessorCommandJOGL implements Command {
 		
 		final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
 		//final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(), pXML, pInsane, femModel);
-		final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML, pInsane);
+		//final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML, pInsane);
 		//final Solver solver = new Solver(pXML);
 		final Thread t1 = new Thread(console);
-		final Thread t2 = new Thread(solver);
-		console.setCurrentThread(t2);
+		final InnerSolver s = new InnerSolver(pXML,femAssembler);
+		console.setCurrentThread(s);
 		t1.start();
-		t2.start();
+		s.start();
 		Thread n = new Thread() {
 
 			@Override
@@ -165,7 +164,7 @@ public class ProcessorCommandJOGL implements Command {
 				long startTime = System.currentTimeMillis();
 				String str = "Start solve";
 				console.getConsole().getTextArea().append(str + "\n\n");
-				while (t2.isAlive()) {
+				while (s.isAlive()) {
 					try {
 						sleep(100);
 					} catch (InterruptedException e) {
@@ -215,53 +214,47 @@ public class ProcessorCommandJOGL implements Command {
 	/** {@inheritDoc} */
 	public void redo() {
 	}
+	
+}
 
-	/**
-	 * This is a new thread.
-	 * 
-	 * @author Samuel Penna, Roque Pitangueira.
-	 * @since March 2008.
-	 */
-	 class Solver implements Runnable {
+class InnerSolver extends Thread{
+	PersistenceAsXML pXML;
+	FemAssembler a;
 
-		private final FemModel femModel;
-		private final Solution solution;
+	public InnerSolver(PersistenceAsXML pXML, FemAssembler a) {
+		this.pXML = pXML;
+		this.a = a;
+	}
 
-		/**
-		 * The Constructor.
-		 * @param persistence the pesistence.
-		 */
-		public Solver(PersistenceAsXML persistence) {
-			this.femModel = (FemModel) persistence.getModel();
-			this.solution = persistence.getSolution();
-		}
+	public void run() {
 
-		/**
-		 * Solve the model.
-		 * 
-		 * @param femModel The FemModel
-		 * @param solution The Solution
-		 */
-		private void solver(FemModel femModel, Solution solution) {
-			int nError = 0;
-			Iterator<LoadCombination> it = femModel.getLoadCombinationsList().iterator();
+		try {
+			Iterator<LoadCombination> it = pXML.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
-				solution.getAssembler().assignInitialState();
-				LoadCombination lc = it.next();
-				solution.setLoadCombination(lc);
+				a.assignInitialState();
+				LoadCombination loadCombination = it.next();
+				pXML.getSolution().setLoadCombination(loadCombination);
 				try {
-					solution.execute();
+					pXML.getSolution().execute();
 				} catch (Exception e) {
-					nError++;
+					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 			}
+
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 
-		/** {@inheritDoc} */
-		public void run() {
-			solver(femModel, solution);
-		}
 	}
-	
+
 }
+	
+	
+	
+	
+	
+	
+
+

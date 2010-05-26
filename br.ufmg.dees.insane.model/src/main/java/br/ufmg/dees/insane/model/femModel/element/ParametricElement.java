@@ -180,6 +180,9 @@ public abstract class ParametricElement extends Element {
 	 * as to reduce it, this method does nothing.
 	 */
 	private void initIntegrationOrder() {
+		if(integrationOrder==null){
+			integrationOrder = this.getShape().getDerivedIntegrationOrder();
+		}
 		if (integrationOrder[0] == 0) {
 			int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
 			for (int i = 0; i < defaultIO.length; i++) {

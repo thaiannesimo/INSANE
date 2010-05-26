@@ -49,8 +49,8 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
@@ -65,7 +65,6 @@ import br.ufmg.dees.insane.model.femModel.shape.HermiteL2;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
-import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
@@ -104,8 +103,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
-		super.setConstitutiveModel(new OnePointConstModel());
-		this.setContinuousPointModel(new TimoPoint());
+		this.setConstitutiveModel(new OnePointConstModel());
+		continuousPointModel = new TimoPoint();
 	
 		this.addMaterial("Material", "ConcreteEC2", this.getValidMaterialMap("ConcreteEC2"));
 		HalfEdgeDataStructure data = new HalfEdgeDataStructure();
@@ -227,14 +226,16 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		if (instance.equals("CrossSection")) {
 			CrossSection css = new CrossSection();
 			css.setOriginalLabel(label);
-					
+			css.setLabel(label);
+
 			ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
 			HalfEdgeDataStructure dataStructure = (HalfEdgeDataStructure) values;
 			for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
 				Face f = dataStructure.getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
-				matPoint.setCm(this.getConstitutiveModel());
+				matPoint.setLabel("MP-" +f.getId().trim());
 				matPoint.setContinuousPointModel(continuousPointModel);
+				matPoint.setCm(this.getConstitutiveModel());
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
 				matPoint.setPoint((IPoint3d) f.getValue("point"));
 				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
@@ -508,11 +509,11 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		// creating the elements
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 			Edge edge = dataStructure.getEdgesList().get(i);
-			FrameElement element = new FrameElement();
+			Bar element = new Bar();
 			
 			element.setLabel(edge.getId());
 			element.setAnalysisModel(super.getAnalysisModel());
-			element.setProblemDriver(super.getProblemDriver());
+			element.setMyProblemDriver(super.getProblemDriver());
 			/*****************************************/
 			
 			element.setShape(this.getValidShapesFromINSANE().get(0));

@@ -81,6 +81,7 @@ public class PostProcessorCommand implements Command {
 			parserState.setExtrapolatedInternalDualVariableOn(frame.getImportSettings().isExtrapolatedInternalDualVariableOn());
 
 			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+			parserPostpModel.setCombinable(frame.getActiveFrame().getCombinable());
 			parserPostpModel.setParserState(parserState);
 
 			postpModelMesh = new PostpModel();

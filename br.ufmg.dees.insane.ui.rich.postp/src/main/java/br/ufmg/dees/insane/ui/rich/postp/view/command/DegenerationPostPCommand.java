@@ -30,6 +30,13 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.postp.PointModel;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.parser.HalfEdgeToGeoPostModel;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.CrossSectionPostPDialog;
@@ -54,22 +61,67 @@ public class DegenerationPostPCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-				
-		ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
-		Face selection = new Face();
-		for (int i = 0; i < aux.size(); i++) {
-			if (aux.get(i) instanceof Face) {
-				selection = ((Face) aux.get(i));
-			} else {
-				selection = null;
+		if (intFrame.getCombinable() instanceof FramedStaticLinearAnalysis) {
+			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
+			Face selection = new Face();
+			for (int i = 0; i < aux.size(); i++) {
+				if (aux.get(i) instanceof Face) {
+					selection = ((Face) aux.get(i));
+				} else {
+					selection = null;
+				}
+			}		
+			
+			HalfEdgeDataStructure model  = ((PostpController) this.intFrame.getView().getController()).getModelFemMesh();
+			Face temp = model.getFace(selection.getId());
+			
+			CrossSectionPostPDialog dlg = new CrossSectionPostPDialog(temp, this.intFrame, false);
+			dlg.setVisible(true);	
+		} else if (intFrame.getCombinable() instanceof FramedStaticPhisicallyNonLinearAnalysis){
+			
+//			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
+//            PointModel selection = new PointModel();
+//			for (int i = 0; i < aux.size(); i++) {
+//				if (aux.get(i) instanceof PointModel) {
+//					selection = ((PointModel) aux.get(i));
+//				} else {
+//					selection = null;
+//				}
+//			}
+			
+			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
+            Vertex selection = new Vertex();
+			for (int i = 0; i < aux.size(); i++) {
+				if (aux.get(i) instanceof Vertex) {
+					selection = ((Vertex) aux.get(i));
+				} else {
+					selection = null;
+				}
 			}
-		}		
+			
+			PointModel temp = intFrame.getModel().getGeoPostpModel("IPGeoPostp").getPointModel(selection.getId());
+			
+			HalfEdgeToGeoPostModel parser = new HalfEdgeToGeoPostModel((HalfEdgeDataStructure)temp.getValue("CrossSection"));
+			StepPostp step = new StepPostp();
+			step.addGeoPostpModel(parser.getGeoPostpModel());
+
+			PostpModel postpModel = new PostpModel();
+			postpModel.addStep(step);
+			postpModel.setLabel("CrossSection");
+			
+			InternalInterfacePostp newintFrame = new InternalInterfacePostp();
+			newintFrame.validate();
+			newintFrame.setPostpModel(postpModel);
+			newintFrame.setModel(step);
+			newintFrame.setTitle(postpModel.getLabel());
+			intFrame.getOwner().addInternalFrame(newintFrame);
+			newintFrame.toFront();
+			
+			((PostpController) (newintFrame).getView().getController()).compose();
+			(newintFrame).getView().getDrawingArea().repaint();
+			
+		}
 		
-		HalfEdgeDataStructure model  = ((PostpController) this.intFrame.getView().getController()).getModelFemMesh();
-		Face temp = model.getFace(selection.getId());
-		
-		CrossSectionPostPDialog dlg = new CrossSectionPostPDialog(temp, this.intFrame, false);
-		dlg.setVisible(true);	
 		
 	}
 	
