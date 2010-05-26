@@ -146,8 +146,8 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
 	 */
 	public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix material = ((DamageMaterial) mat).getPs();
-		double enn = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0);
-		double ess = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1);
+		double enn = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0,0);
+		double ess = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1,1);
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
 		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
@@ -169,7 +169,7 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
 		}
 
 		IMatrix dCS = getEPTSecantMatrix(am, mat, cv);
-		IVector res = dCS.mul(((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)));
+		IVector res = dCS.mul( am.getActiveInternalVariablesVector(((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS))));
 
 		double d11 = dwdk * dkde * e0 * (enn + v * ess) / Math.pow((1.0 - (1.0 - w) * v * v), 2);
 		double d33 = 0.0;

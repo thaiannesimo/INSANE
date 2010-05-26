@@ -125,12 +125,12 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
 	 */
-	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		IVector curValues = (IVector) cv.get(SORotationalDamage.STRAIN_EIGENVALUES);
+	protected void unLoadLaw(IMatrix eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IMatrix curValues = (IMatrix) cv.get(SORotationalDamage.STRAIN_EIGENVALUES);
 
 		double evCur = 0.0;
-		for (int i = 0; i < curValues.getSize(); i++) {
-			double aux = curValues.getElement(i);
+		for (int i = 0; i < curValues.getNumCol(); i++) {
+			double aux = curValues.getElement(i,i);
 			if (aux > 0.0) {
 				if (evCur < aux) {
 					evCur = aux;

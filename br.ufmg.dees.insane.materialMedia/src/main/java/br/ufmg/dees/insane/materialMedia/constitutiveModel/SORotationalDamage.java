@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SORotationalDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -115,7 +116,12 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		IVector eigenvalues = am.getPrincipalValues(e);
+		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
+		//IMatrix vectors = r3.getV();
+		IMatrix eigenvalues = r3.getD();
+		
+		
+		
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
 		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, eigenvalues);
 
@@ -127,9 +133,9 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 
 		// Getting the maximum positive eigenvalue
-		double evCur = eigenvalues.getElement(0);
-		for (int i = 0; i < eigenvalues.getSize(); i++) {
-			double aux = eigenvalues.getElement(i);
+		double evCur = eigenvalues.getElement(0,0);
+		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
+			double aux = eigenvalues.getElement(i,i);
 			if (evCur <= aux && aux > 0.0) {
 				evCur = aux;
 			}
@@ -144,7 +150,7 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 			cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
 		}
 
-		this.unLoadLaw((IVector) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
+		this.unLoadLaw((IMatrix) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
 
 		IMatrix dCS = mountCs(am, mat, cv);
 		IVector res = dCS.mul(e);
@@ -171,9 +177,9 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 
 		cv.put("IS_LOADING", new Boolean(true));
 
-		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
-		previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IVector(nIV));
-		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IVector(nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV,nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIV,nIV));
+		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV,nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
@@ -189,9 +195,9 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 
 		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
-		cv.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IVector(nIV));
-		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IVector(nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV,nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIV,nIV));
+		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV,nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));

@@ -67,7 +67,7 @@ public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serial
 
 		return es;
 	}
-
+	
 	/**
 	 * @return the eigenvalues.
 	 */
@@ -81,5 +81,5 @@ public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serial
 	public void setEigenvalues(IMatrix eigenvalues) {
 		this.eigenvalues = eigenvalues;
 	}
-
+	
 }

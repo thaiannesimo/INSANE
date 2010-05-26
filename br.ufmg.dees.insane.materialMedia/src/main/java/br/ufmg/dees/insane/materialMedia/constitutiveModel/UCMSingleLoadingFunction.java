@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -59,7 +60,16 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
-		return am.getReducedTensor(secantOperator);
+		IMatrix c = am.getReducedTensor(secantOperator);
+		if(cv.containsKey(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX)){
+			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
+			IMatrix tt = new IMatrix(t);
+			tt.transpose();
+			tt.mul(c);
+			tt.mul(t);
+			c = tt;
+		}
+		return c;
 	}
 	
 	/** {@inheritDoc} */
@@ -74,6 +84,14 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
 		IMatrix r = am.getReducedTensor(tangentOperator); 
+		if(cv.containsKey(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX)){
+			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
+			IMatrix tt = new IMatrix(t);
+			tt.transpose();
+			tt.mul(r);
+			tt.mul(t);
+			r = tt;
+		}
 		return r;
 	}
 

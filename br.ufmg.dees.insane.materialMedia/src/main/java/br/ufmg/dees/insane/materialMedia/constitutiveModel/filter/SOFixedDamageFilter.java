@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * This class represents a seared constitutive model.
@@ -142,9 +141,9 @@ public class SOFixedDamageFilter extends ConstitutiveModelFilter implements Seri
 	 */
 	public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix material = ((DamageMaterial) mat).getPs();
-		double enn = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0);
-		double ess = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1);
-		double ens = ((IVector) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(2);
+		double enn = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0,0);
+		double ess = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1,1);
+		double ens = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0,1)*2.0;
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
 		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);

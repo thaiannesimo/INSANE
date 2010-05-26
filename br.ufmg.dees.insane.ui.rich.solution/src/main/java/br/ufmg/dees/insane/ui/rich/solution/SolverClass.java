@@ -71,12 +71,12 @@ public class SolverClass implements Runnable {
 	 */
 	public void run() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
-	//	try {
-		//	Thread.sleep(500);
+		try {
+			//Thread.sleep(500);
 			Assembler a;
 			if(p.getModel() instanceof XFemModel){
 				a = new XFemAssembler();
-		}
+			}
 			/*else if (p.getModel() instanceof MfreeModel) {
 				a = new MfreeAssembler();
 			}*/ else {
@@ -104,10 +104,10 @@ public class SolverClass implements Runnable {
 				}
 			}
 
-//		} catch (Exception e) {
-//			Toolkit.getDefaultToolkit().beep();
-//			JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(), bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
-//		}
+		} catch (Exception e) {
+			Toolkit.getDefaultToolkit().beep();
+			JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(), bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
+		}
 	}
 
 	/**

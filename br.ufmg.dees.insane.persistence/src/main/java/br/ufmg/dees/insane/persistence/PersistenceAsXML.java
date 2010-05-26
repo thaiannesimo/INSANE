@@ -2494,6 +2494,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
+									} else if (text.equals("SLFOCM_SODamage_EPT")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SODamage_EPT");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_SODamage_EPT");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
 									} else {
 										throw new Exception("Invalid PointConstitutiveModel");
 									}
@@ -3486,7 +3494,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}
-							} else {
+							} else if (text.equals("SLFOCM_SODamage_EPT")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SODamage_EPT");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_SODamage_EPT");
+									((UnifiedConstitutiveModel)cm).setFilter(filter);
+									model.add(cm);
+								}
+							}else {
 								throw new Exception("Invalid ConstitutiveModel");
 							}
 							cm = model.getConstitutiveModel(text);

@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -175,8 +176,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if(constModel.equals("SLFICM_SIDamage")){
 			filter = new SLFICMSIDamage();
 			return filter;
-		}  else if(constModel.equals("SLFOCM_SODamage")){
-			
+		}  else if(constModel.equals("SLFOCM_SODamage_EPT")){
+			filter = new SLFOCMFixedEPTScalarDamageFilter();
+			return filter;
 		} else if(constModel.equals("SLFOCM_CarolPseudoRankine")){
 			
 		} else if(constModel.equals("MLFOCM_SmearedCracking")){
