@@ -32,9 +32,11 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SOFixedDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -113,24 +115,35 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		IVector eigenvalues = am.getPrincipalValues(e);
+		IMatrix aux = am.getActiveInternalVariablesTensor(e);
+		aux.trim(2, 2);
+		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+		IMatrix eigenvalues = ievd.getD();
 		
 		// Getting the maximum positive eigenvalue
-		double evCur = eigenvalues.getElement(0);
-		for (int i = 0; i < eigenvalues.getSize(); i++) {
-			double aux = eigenvalues.getElement(i);
-			if (evCur <= aux && aux > 0.0) {
-				evCur = aux;
+		double evCur = eigenvalues.getElement(0,0);
+		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
+			double v = eigenvalues.getElement(i,i);
+			if (evCur <= v && v > 0.0) {
+				evCur = v;
 			}
 		}
 		
 		if (!((Boolean) previous.get(ScalarDamageConstitutiveModel.IS_DAMAGE)).booleanValue()) {
 			
-			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, am.getActiveInternalVariablesTensor(eigenvalues));
-			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, am.getActiveInternalVariablesTensor(eigenvalues));
-
-			IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+			cv.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, eigenvalues);
+			cv.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, eigenvalues);
+			
+			IMatrix ev = ievd.getV();
+			ev.transpose();
+			IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
+			
+//			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, am.getActiveInternalVariablesTensor(eigenvalues));
+//			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, am.getActiveInternalVariablesTensor(eigenvalues));
+//
+//			IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+//			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
 
 			this.getEquivalentStrain().setVariables(cv);
 			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
@@ -147,21 +160,15 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 
 		} else {
 			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, previous.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
-
-			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, am.getActiveInternalVariablesTensor(eigenvalues));
+			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
 
 			IMatrix localStrain;
 			if (Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO) {
-				localStrain =  am.getActiveInternalVariablesTensor(am.getPrincipalValues(e));
+				localStrain =  eigenvalues;
 			} else {
 				localStrain = am.getActiveInternalVariablesTensor(((IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e));
 			}
-
 			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, localStrain);
-			
-			localStrain.setElement(0,1, 0.0);
-			localStrain.setElement(1,0, 0.0);
-			localStrain.setElement(1,1, 0.0);
 			
 			this.getEquivalentStrain().setVariables(cv);
 			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();

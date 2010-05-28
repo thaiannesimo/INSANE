@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SORotationalDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -116,28 +117,45 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
-		//IMatrix vectors = r3.getV();
-		IMatrix eigenvalues = r3.getD();
-		
-		
-		
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
-		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, eigenvalues);
+		IMatrix aux = am.getActiveInternalVariablesTensor(e);
+		aux.trim(2, 2);
+		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+		IMatrix values = ievd.getD();
 
-		IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+		IMatrix strainEigenvalues = new IMatrix(values);
+		cv.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+		cv.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, strainEigenvalues);
+		
+		IMatrix ev = new IMatrix(ievd.getV());
+		ev.transpose();
+		IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-
+		
+//		IVector eigenvalues = am.getPrincipalValues(e);
+//		// Getting the maximum positive eigenvalue
+//		double evCur = eigenvalues.getElement(0);
+//		for (int i = 0; i < eigenvalues.getSize(); i++) {
+//			double v = eigenvalues.getElement(i);
+//			if (evCur <= v && v > 0.0) {
+//				evCur = v;
+//			}
+//		}
+//		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, am.getActiveInternalVariablesTensor(eigenvalues));
+//		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, am.getActiveInternalVariablesTensor(eigenvalues));
+//
+//		IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+//		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
+		
 		this.getEquivalentStrain().setVariables(cv);
 		double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 
 		// Getting the maximum positive eigenvalue
-		double evCur = eigenvalues.getElement(0,0);
-		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
-			double aux = eigenvalues.getElement(i,i);
-			if (evCur <= aux && aux > 0.0) {
-				evCur = aux;
+		double evCur = strainEigenvalues.getElement(0,0);
+		for (int i = 0; i < strainEigenvalues.getNumCol(); i++) {
+			double v = strainEigenvalues.getElement(i,i);
+			if (evCur <= v && v > 0.0) {
+				evCur = v;
 			}
 		}
 

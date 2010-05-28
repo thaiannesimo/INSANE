@@ -63,6 +63,7 @@ public class JacobiMethod {
 	public JacobiMethod(IMatrix matrix) {
 		this.matrix = new IMatrix(matrix);
 		this.aMatrix = new IMatrix(matrix);
+		this.solve();
 	}
 
 	/**
@@ -158,9 +159,6 @@ public class JacobiMethod {
 		getApq();
 
 		// The "if (Math.abs(this.apq) > tol)" verify if the element "apq" is non zero.
-		// If all terms out of diagonal of aMatrix are equals to zero
-		// the eigenvalue is the same aMatrix and the eigenvectors are
-		// the rows of an identity matrix.
 		if (Math.abs(this.apq) > tol) {
 			for (int cont = 0; cont < numMaxIterations - 1; cont++) {
 				IMatrix a = new IMatrix(this.matrix);
@@ -182,7 +180,6 @@ public class JacobiMethod {
 				this.matrix = new IMatrix(this.bMatrix);
 			}
 		} else {
-
 			if (Math.abs(this.apq) == 0.0) {
 				this.pMatrix.setZero();
 				this.bMatrix = new IMatrix(this.aMatrix);
@@ -227,7 +224,7 @@ public class JacobiMethod {
 	}
 
 	/**
-	 * The method return the getEigenvectors.
+	 * The method return the getEigenvectors organized in lines.
 	 * @return the eigenvectors
 	 */
 	public IMatrix getEigenvectors() {

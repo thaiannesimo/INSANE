@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -90,21 +91,26 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
-
 		IMatrix eivc = new IMatrix(2, 2);
 		eivc.setZero();
 
-		IMatrix aux = am.getActiveInternalVariablesTensor(e);
-		aux.trim(2, 2);
-
-//		 IVector eigenvalues1 = new IVector(this.getPrincipalValues(aux,
-//		 eivc));
-//		 IMatrix transMatrix1 = am.getStrainTransformationMatrix(eivc);
-
 		if (!((Boolean) previous.get(SmearedCrackingConstitutiveModel.IS_CRACKED)).booleanValue()) {
 
-			IVector eigenvalues = am.getPrincipalValues(e);
-			IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+			IMatrix aux = am.getActiveInternalVariablesTensor(e);
+			aux.trim(2, 2);
+			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+			IMatrix values = ievd.getD();
+			IVector eigenvalues = new IVector(values.getNumCol());
+			for (int i = 0; i < 2; i++) {
+				eigenvalues.setElement(i, values.getElement(i, i));
+			}
+			IMatrix ev = new IMatrix(ievd.getV());
+			ev.transpose();
+			IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+			
+//			IVector eigenvalues = am.getPrincipalValues(e);
+//			IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+			
 			cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
 			cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
 
@@ -142,6 +148,19 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 			cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, previous.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX));
 			IVector localStrain;
 			if (Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO) {
+//				IMatrix aux = am.getActiveInternalVariablesTensor(e);
+//				aux.trim(2, 2);
+//				IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
+//				IMatrix valuesk = ev.getD();
+//				IVector eigenvalues = new IVector(2);
+//				for(int i=0;i<2;i++){
+//					eigenvalues.setElement(i, valuesk.getElement(i, i));
+//				}
+//				localStrain = eigenvalues;
+				
+//				JacobiMethod j5 = new JacobiMethod(am.getActiveInternalVariablesTensor(e));
+//				localStrain = j5.getEigenvalues();
+				
 				localStrain = am.getPrincipalValues(e);
 			} else {
 				localStrain = ((IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e);

@@ -1038,7 +1038,13 @@ public class Tensor implements Serializable {
 	 * @param tensor the tensor to set
 	 */
 	public void setTensor(IMatrix tensor) {
-		this.tensor = new IMatrix(tensor);
+		int numRow = tensor.getNumRow();
+		int numCol = tensor.getNumCol();
+		for (int i = 0; i < numRow; i++) {
+			for (int j = 0; j < numCol; j++) {
+				this.tensor.setElement(i,j, tensor.getElement(i, j));
+			}
+		}
 	}
 	
 	public void print(){

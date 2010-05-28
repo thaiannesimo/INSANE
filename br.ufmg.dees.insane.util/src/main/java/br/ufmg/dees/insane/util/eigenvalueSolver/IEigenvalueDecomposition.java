@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * This class was adapted from JAMA: A Java Matrix Package (http://math.nist.gov/javanumerics/jama/) in 25/05/2010.
- * @author Samuel Silva Penna
+ * @author Samuel Silva Penna,  Kelson Wolff. 
  * @since 25/05/2010
  * 
  * Eigenvalues and eigenvectors of a real matrix. 
@@ -304,29 +304,35 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
          e[l] = 0.0;
       }
      
-      // Sort eigenvalues and corresponding vectors.
+      
    
-      for (int i = 0; i < n-1; i++) {
-         int k = i;
-         double p = d[i];
-         for (int j = i+1; j < n; j++) {
-            if (d[j] < p) {
-               k = j;
-               p = d[j];
-            }
-         }
-         if (k != i) {
-            d[k] = d[i];
-            d[i] = p;
-            for (int j = 0; j < n; j++) {
-               p = V[j][i];
-               V[j][i] = V[j][k];
-               V[j][k] = p;
-            }
-         }
-      }
-   }
 
+   }
+   
+// Sort eigenvalues and corresponding vectors.
+	public void sort() {
+		for (int i = 0; i < n - 1; i++) {
+			int k = i;
+			double p = d[i];
+			for (int j = i + 1; j < n; j++) {
+				if (d[j] < p) {
+					k = j;
+					p = d[j];
+				}
+			}
+			if (k != i) {
+				d[k] = d[i];
+				d[i] = p;
+				for (int j = 0; j < n; j++) {
+					p = V[j][i];
+					V[j][i] = V[j][k];
+					V[j][k] = p;
+				}
+			}
+		}
+	}
+   
+   
    // Nonsymmetric reduction to Hessenberg form.
 
    private void orthes () {

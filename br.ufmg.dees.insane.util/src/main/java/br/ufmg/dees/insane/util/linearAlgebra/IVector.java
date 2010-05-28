@@ -31,7 +31,7 @@ import java.text.DecimalFormat;
 /**
  * A double precision, general, dynamically-resizable, one-dimensional vector
  * class. Index numbering begins with zero
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix,
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Samuel Penna, Felipe Felix,
  *         Alexandre Lopes
  * @since May 2004, last modified November 2008
  */
@@ -626,6 +626,18 @@ public class IVector implements Serializable, Cloneable {
 		IMatrix m = new IMatrix(this.size, 1);
 		for (int i = 0; i < this.size; i++) {
 			m.setElement(i, 0, this.getElement(i));
+		}
+		return m;
+	}
+	
+	/**
+	 * Places the vector values into this diagonal matrix.
+	 * @return The diagonal matrix containing the vector (but not modified)
+	 */
+	public final IMatrix toDiagonalMatrix() {
+		IMatrix m = new IMatrix(this.size, this.size);
+		for (int i = 0; i < this.size; i++) {
+			m.setElement(i, i, this.getElement(i));
 		}
 		return m;
 	}

@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -93,13 +94,25 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 		
 		cv.put(SmearedCrackingConstitutiveModel.STRAINS, e);
 		
-		IVector strainsEigenvalues = am.getPrincipalValues(e);
-		IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+		IMatrix aux = am.getActiveInternalVariablesTensor(e);
+		aux.trim(2, 2);
+		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+		IMatrix valuesk = ievd.getD();
+		IVector eigenvalues = new IVector(valuesk.getNumCol());
+		for (int i = 0; i < 2; i++) {
+			eigenvalues.setElement(i, valuesk.getElement(i, i));
+		}
+		IMatrix ev = new IMatrix(ievd.getV());
+		ev.transpose();
+		IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 		
-		cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, strainsEigenvalues);
+//		IVector eigenvalues = am.getPrincipalValues(e);
+//		IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+		
+		cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
 		cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
 		
-		this.unLoadLaw(strainsEigenvalues, am, mat, cv, previous);
+		this.unLoadLaw(eigenvalues, am, mat, cv, previous);
 
 		IMatrix dCS = mountCs(am, mat, cv);
 		IVector res = dCS.mul(e);
