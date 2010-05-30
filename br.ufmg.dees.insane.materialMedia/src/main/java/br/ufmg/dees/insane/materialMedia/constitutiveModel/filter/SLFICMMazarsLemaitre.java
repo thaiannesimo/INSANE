@@ -80,11 +80,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		Tensor h = new Tensor(0);
 		double dwdk = ((Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE));
 		h.setElement(0, 0, dwdk);
-//		if(dwdk>0){
-//			h.setElement(0, 0, 1.0/dwdk);
-//		}else{
-//			h.setElement(0, 0, 0);
-//		}
 		return h;
 	}
 	
@@ -93,17 +88,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 	 * @return
 	 */
 	private double getEquivalentStrain(Tensor strainTensor) {
-//		Tensor temp = new Tensor(2);
-//		for(int i=0;i<temp.getNumRow();i++){
-//			for(int j=0;j<temp.getNumCol();j++){
-//				double v = strainTensor.getElement(i, j);
-//				if(v<0){
-//					v = 0;
-//				}
-//				temp.setElement(i, j, v);
-//			}
-//		}
-//		Tensor eqvs = new Tensor(temp.ijDOTij(temp));
 		Tensor eqvs = new Tensor(strainTensor.ijDOTij(strainTensor));
 		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
 		return value;
@@ -118,7 +102,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		cv.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, strainTensor);
 		cv.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
 
-		// Computing the history variable.
+		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMMazarsLemaitre.KAPPA);
 		if (preMaxStrain <= eqvs) {
 			cv.put(SLFICMMazarsLemaitre.KAPPA, eqvs);

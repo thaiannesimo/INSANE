@@ -109,7 +109,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMSimoJu.STRAIN_TENSOR, strainTensor);
 		cv.put(SLFICMSimoJu.SCALAR_VALUE, eqvs);
 
-		// Computing the history variable.
+		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMSimoJu.KAPPA);
 		double curEQVS = eqvs;
 		if (preMaxStrain <= curEQVS) {

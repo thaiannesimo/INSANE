@@ -112,24 +112,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 
 	/** {@inheritDoc} */
 	@Override
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		this.getFilter().update(previous, cv);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfPreviousVariables() {
-		return this.getFilter().getNumberOfPreviousVariables();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfVariables() {
-		return this.getFilter().getNumberOfVariables();
-	}
-	
-	/** {@inheritDoc} */
-	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}

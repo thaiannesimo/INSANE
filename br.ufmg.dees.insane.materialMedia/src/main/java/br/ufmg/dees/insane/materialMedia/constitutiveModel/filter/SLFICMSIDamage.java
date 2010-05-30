@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 /**
  * This class represents a isotropic Mazars/Lemaitre constitutive model. '
  * @author Samuel Silva Penna
- * @since 12/05/2010
+ * @since 25/05/2010
  */
 public class SLFICMSIDamage extends IsotropicConstitutiveModelFilter implements Serializable {
 
@@ -61,7 +61,6 @@ public class SLFICMSIDamage extends IsotropicConstitutiveModelFilter implements 
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor strainEigenvalues = new Tensor(((Tensor) cv.get(SLFICMSIDamage.STRAIN_EIGENVALUES)));
-		
 		for(int i = 0;i<strainEigenvalues.getTensor().getNumCol();i++){
 			if(strainEigenvalues.getTensor().getElement(i,i)<0){
 				strainEigenvalues.getTensor().setElement(i, i,0);
@@ -128,7 +127,7 @@ public class SLFICMSIDamage extends IsotropicConstitutiveModelFilter implements 
 		double eqvs = this.getEquivalentStrain(strainEigenvalues);
 		cv.put(SLFICMSIDamage.EQUIVALENT_STRAIN, eqvs);
 
-		// Computing the history variable.
+		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMSIDamage.KAPPA);
 		if (preMaxStrain <= eqvs) {
 			cv.put(SLFICMSIDamage.KAPPA, eqvs);

@@ -47,15 +47,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	/** The secant material properties.*/
-	public static final String MAT_CS = "MAT_CS";
-
-	/** The tangent material properties.*/
-	public static final String MAT_CT = "MAT_CT";
-
 	public static final double ZERO = 0.000000001;
-	
 	private UnifiedConstitutiveModelFilter filter; 
 	private String label;
 
@@ -100,26 +92,20 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat)  {
-		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		this.getFilter().update(previous, cv);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
+		return this.getFilter().getNumberOfPreviousVariables();
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfVariables() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
+		return this.getFilter().getNumberOfVariables();
 	}
 	
 	/** {@inheritDoc} */

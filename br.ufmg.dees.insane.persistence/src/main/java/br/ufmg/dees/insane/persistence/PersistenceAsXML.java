@@ -2199,6 +2199,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.BTH, Double.parseDouble(text));
 						}
+						
+						// Read "<KAPPA_0 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(DamageMaterial.KAPPA_0, Double.parseDouble(text));
+						}
 
 						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
@@ -5266,6 +5273,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmgf);
 				}
 				
+				if (material.getMaterialValues().containsKey(DamageMaterial.KAPPA_0)) {
+					// Creating element "LC" comprimento característico
+					OMElement elmgf = fac.createOMElement("KAPPA_0", "http://www.dees.ufmg.br",null);
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.H))));
+					elmMaterial.addChild(elmgf);
+				}
+				
 				if (material.getMaterialValues().containsKey(Concrete.BETA)) {
 					// Creating element "Beta"
 					OMElement elmBETA = fac.createOMElement("BETA", "http://www.dees.ufmg.br",null);
@@ -6533,9 +6547,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 								dgns2D = ((XFEMElement)elm).getDegenerations();
 							elemDgns2 = dgns2D.listIterator();
 						}
-						else
+						else{
 							elemDgns2 = elm.getDegenerations().listIterator();
-						
+						}
 						while (elemDgns2.hasNext()) {
 
 							dg = elemDgns2.next();

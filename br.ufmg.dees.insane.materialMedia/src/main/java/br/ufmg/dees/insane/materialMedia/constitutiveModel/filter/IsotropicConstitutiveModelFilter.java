@@ -61,6 +61,5 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
 		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0-damage));
 		return secantTensor;
 	}
-
 	
 }

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 /**
  * This class represents a seared constitutive model.
  * @author Samuel Silva Penna
- * @since 12/06/2008
+ * @since 26/05/2010
  */
 public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
 
@@ -71,21 +71,15 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor secantTensor = new Tensor(4);
 		IMatrix material = ((DamageMaterial) mat).getPs();
 		double w = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
-
 		double e0 = material.getElement(0, 0);
 		double v = material.getElement(0, 1);
-
 		double e1 = (1.0 - w) * material.getElement(0, 0);
 		double vxy = material.getElement(0, 1);
-
 		double vyx = material.getElement(1, 0);
 		double e2 = material.getElement(1, 1);
-
 		double k = 1.0 / (1.0 - (1.0 - w) * vxy * vyx);
-
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double bth = mat.getMaterialValues(DamageMaterial.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
@@ -93,6 +87,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 			gxy = g * bth;
 		}
 
+		Tensor secantTensor = new Tensor(4);
 		secantTensor.setElement(0, 0, k * e1);
 		secantTensor.setElement(1, 1, k * vxy * e1);
 		secantTensor.setElement(3, 3, k * vyx * e1);
@@ -104,40 +99,44 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strains = new Tensor((Tensor) cv.get(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS));
-		double enn = strains.getElement(0, 0);
-		double ess = strains.getElement(1, 1);
-		double ens = strains.getElement(0, 1) * 2.0;
-
 		IMatrix material = ((DamageMaterial) mat).getPs();
+		double w = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
 		double e0 = mat.getMaterialValues(DamageMaterial.E0);
 		double v = mat.getMaterialValues(DamageMaterial.POISSON);
-		double w = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
 		double e1 = (1.0 - w) * material.getElement(0, 0);
 		double e2 = material.getElement(1, 1);
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-
 		double bth = mat.getMaterialValues(DamageMaterial.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
 		}
 
+		Tensor strains = new Tensor((Tensor) cv.get(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS));
+		double enn = strains.getElement(0, 0);
+		double ess = strains.getElement(1, 1);
+		double ens = strains.getElement(0, 1) * 2.0;
+		Tensor dCS = getSecantTensor(am, mat, cv);
+		Tensor res = dCS.ijklDOTkl((Tensor) cv.get(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS));
+		double d33 = 0.0;
+		if ((enn - ess) != 0.0) {
+			d33 = (-1.0) * (res.getElement(0,0) - res.getElement(1,1)) / (2.0 * (enn - ess));
+		}
+		
+		Tensor sD = new Tensor(4);
 		double dkde = 1.0;
-
 		if (((Boolean) cv.get(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING)).booleanValue()) {
 			dkde = 0.0;
 		}
-
-		Tensor sD = new Tensor(4);
 		double d11 = dkde * e0 * (enn + v * ess) / Math.pow((1.0 - (1.0 - w) * v * v), 2);
 		double d31 = dkde * gxy * ens;
 		sD.setElement(0, 0, d11);
 		sD.setElement(3, 3, v * d11);
 		sD.setElement(0, 3, v * d31);
-		// sD.setElement(4, 4, v * v * d11);
+		sD.setElement(4, 4, v * v * d11);
+		sD.setElement(0, 4, v * d33);
 		sD.scale(-1.0);
-
+		
 		Tensor m = new Tensor(sD.ijklDOTkl(strains));
 
 		return m;
@@ -362,100 +361,5 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		previous.put(SLFOCMFixedEPTScalarDamageFilter.KAPPA, cv.get(SLFOCMFixedEPTScalarDamageFilter.KAPPA));
 
 	}
-
-	public IMatrix getPrincipalValues(IVector s) {
-		double ex = s.getElement(0);
-		double ey = s.getElement(1);
-		double exy = s.getElement(2) * 0.5;
-
-		double em = (ex + ey) * 0.5;
-
-		double p1 = Math.pow((ex - ey) * 0.5, 2);
-		double p2 = exy * exy;
-		double rr = Math.sqrt(p1 + p2);
-
-		double e1 = em + rr;
-		double e2 = em - rr;
-
-		double[][] r = new double[3][3];
-		r[0][0] = e1;
-		r[1][1] = e2;
-
-		IMatrix res = new IMatrix(r);
-		return res;
-	}
-
-	public double getPrincipalDirection(IVector s) {
-		double ex = s.getElement(0);
-		double ey = s.getElement(1);
-		double exy = s.getElement(2);
-		double angle = 0.0;
-
-		if (Math.abs(ex) < SLFOCMFixedEPTScalarDamageFilter.ZERO) {
-			ex = 0.0;
-		}
-		if (Math.abs(ey) < SLFOCMFixedEPTScalarDamageFilter.ZERO) {
-			ey = 0.0;
-		}
-		if (Math.abs(exy) < SLFOCMFixedEPTScalarDamageFilter.ZERO) {
-			exy = 0.0;
-		}
-
-		if (exy > 0.0 && ex > ey) {
-			angle = 0.5 * Math.atan(exy / (ex - ey));
-		} else if (exy < 0.0 && ex > ey) {
-			angle = -0.5 * Math.atan(exy / (ex - ey));
-		} else if (exy > 0.0 && ex < ey) {
-			angle = 0.5 * Math.atan(exy / (ex - ey));
-		} else if (exy == 0.0 && ex < ey) {
-			angle = 0.5 * Math.PI;
-		} else if (exy == 0.0 && ex > ey) {
-			angle = 0.0;
-		} else if (exy == 0.0 && ex < ey) {
-			angle = 0.5 * Math.PI;
-		} else if (exy < 0.0 && ex < ey) {
-			angle = -0.5 * Math.atan(exy / (ex - ey));
-		}
-		// else if (exy > 0.0 && ex == 0.0 && ey == 0.0) {
-		// angle = 0.25 * Math.PI;
-		// }else if (exy < 0.0 && ex == 0.0 && ey == 0.0) {
-		// angle = -0.25 * Math.PI;
-		// }
-
-		return angle;
-	}
-
-	public IMatrix getStrainTransformationMatrix(double angle) {
-
-		// .................[ ...c*c ..s*s .....s*c ]
-		// transformation = [ ...s*s ..c*c ....-s*c ]
-		// .................[ -2*s*c 2*s*c  c*c-s*s ]
-
-		double c = Math.cos(angle);
-		double s = Math.sin(angle);
-
-		if (Math.abs(c) < SLFOCMFixedEPTScalarDamageFilter.ZERO) {
-			c = 0.0;
-		}
-		if (Math.abs(s) < SLFOCMFixedEPTScalarDamageFilter.ZERO) {
-			s = 0.0;
-		}
-
-		IMatrix te = new IMatrix(3, 3);
-		te.setZero();
-		te.setElement(0, 0, c * c);
-		te.setElement(0, 1, s * s);
-		te.setElement(0, 2, s * c);
-
-		te.setElement(1, 0, s * s);
-		te.setElement(1, 1, c * c);
-		te.setElement(1, 2, -s * c);
-
-		te.setElement(2, 0, -2 * c * s);
-		te.setElement(2, 1, 2 * c * s);
-		te.setElement(2, 2, c * c - s * s);
-
-		return te;
-	}
-
+	
 }

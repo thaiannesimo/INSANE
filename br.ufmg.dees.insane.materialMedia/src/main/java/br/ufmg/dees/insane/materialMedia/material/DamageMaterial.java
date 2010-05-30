@@ -135,9 +135,9 @@ public class DamageMaterial extends Material implements Serializable {
 	}
 
 	/**
-	 * Return an specified tangent material properties.
+	 * Return an specified secant material properties.
 	 * @param eps equivalente strain.
-	 * @return an tangent material properties
+	 * @return an secant material properties
 	 */
 	public double getDamageS(double eps) {
 		double alpha = this.getMaterialValues(DamageMaterial.ALPHA).doubleValue();
@@ -166,14 +166,70 @@ public class DamageMaterial extends Material implements Serializable {
 	}
 
 	/**
-	 * Return an specified secant material properties.
+	 * Return an specified tangent material properties.
 	 * @param eps equivalente strain.
-	 * @return an secante material properties
+	 * @return an tangent material properties
 	 */
 	public double getDamageT(double eps) {
 		double alpha = this.getMaterialValues(DamageMaterial.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(DamageMaterial.BETHA).doubleValue();
 		double ko = this.getMaterialValues(DamageMaterial.KAPPA_0).doubleValue();
+		double w = 0;
+
+		if (eps > 0.0) {
+			if (eps <= ko) {
+				w = 0.0;
+			}
+			if (eps > ko) {
+				w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+			}
+		}
+
+		if (eps < 0.0) {
+			w = 0.0;
+		}
+
+		if (eps == 0.0) {
+			w = 0.0;
+		}
+
+		return w;
+	}
+	
+	/**
+	 * Return an specified secant material properties.
+	 * @param eps equivalente strain.
+	 * @return an secant material properties
+	 */
+	public double getDamageS(double eps, double alpha, double betha, double ko) {
+		double w = 0;
+
+		if (eps > 0.0) {
+			if (eps <= ko) {
+				w = 0.0;
+			}
+			if (eps > ko) {
+				w = 1 - (ko / eps) * (1.0 - alpha + alpha * (Math.exp(-betha * (eps - ko))));
+			}
+		}
+
+		if (eps < 0.0) {
+			w = 0.0;
+		}
+
+		if (eps == 0.0) {
+			w = 0.0;
+		}
+
+		return w;
+	}
+
+	/**
+	 * Return an specified tangent material properties.
+	 * @param eps equivalente strain.
+	 * @return an tangent material properties
+	 */
+	public double getDamageT(double eps, double alpha, double betha, double ko) {
 		double w = 0;
 
 		if (eps > 0.0) {
