@@ -5276,7 +5276,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				if (material.getMaterialValues().containsKey(DamageMaterial.KAPPA_0)) {
 					// Creating element "LC" comprimento característico
 					OMElement elmgf = fac.createOMElement("KAPPA_0", "http://www.dees.ufmg.br",null);
-					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.H))));
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DamageMaterial.KAPPA_0))));
 					elmMaterial.addChild(elmgf);
 				}
 				
