@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -1106,8 +1107,21 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The IVector containing the InternalVariables in a provided
 	 *         material point of a degeneration.
 	 */
+	public IVector getMPInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp ) {
+		return dg.getMPInternalVariables(mplabel,this.getDegenerationInternalVariables(dg), mp);
+	}
+	
+	/**
+	 * Return the Internal Variables in a provided material point of a
+	 * degeneration.
+	 * 
+	 * @param dg The degeneration.
+	 * @param mplabel The material point label.
+	 * @return The IVector containing the InternalVariables in a provided
+	 *         material point of a degeneration.
+	 */
 	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
-		return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
+		return dg.getMPInternalVariables(mplabel,this.getDegenerationInternalVariables(dg));
 	}
 
 	/**
@@ -1122,6 +1136,20 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
 		return dg.getMPDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
+	}
+	
+	/**
+	 * Return the Dual Internal Variables in a provided material point of a
+	 * degeneration.
+	 * 
+	 * @param dg The degeneration.
+	 * @param mplabel The material point label.
+	 * @return sigma The IVector containing the DualInternalVariables in a
+	 *         provided material point of a degeneration.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
+		return dg.getMPDualInternalVariables(mpLabel, this.getMPInternalVariables(dg, mpLabel, mp));
 	}
 
 	/**

@@ -27,15 +27,16 @@
 package br.ufmg.dees.insane.parser;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.postp.Boundary;
@@ -183,11 +184,25 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 						HalfEdgeDataStructure newData = data.clone();
 												 
 						for (int k = 0; k < newData.getFacesList().size(); k++) {
+													
 							IVector mapValues = element.getMPDualInternalVariables(element.getDegenerations().get(j), element.getDegenerations().get(j).getMaterialPoint(k).getLabel());
 							String[] mapKeys = element.getDegenerations().get(j).getMaterialPoint(k).getContinuousPointModel().getDualInternalVariablesLabels();	
 														
 							for (int l = 0; l < mapKeys.length; l++) {
 								newData.getFacesList().get(k).getValues().put(mapKeys[l], mapValues.getElement(l));
+							}
+							
+							for (int l = 0; l < 4; l++) {
+								Vertex vertex = newData.getFacesList().get(k).getLoopList().get(i).getHalfEdgeList().get(l).getVertex();
+								MaterialPoint mp =  (MaterialPoint) element.getDegenerations().get(j).getMaterialPoint(k).clone();
+								mp.setPoint(vertex.getCoords());
+								IVector map = element.getMPDualInternalVariables(element.getDegenerations().get(j), element.getDegenerations().get(j).getMaterialPoint(k).getLabel(), mp);
+								
+								for (int g = 0; g < mapKeys.length; g++) {
+									vertex.getValues().put(mapKeys[g], map.getElement(g));
+									
+								}
+								
 							}
 															
 						}
