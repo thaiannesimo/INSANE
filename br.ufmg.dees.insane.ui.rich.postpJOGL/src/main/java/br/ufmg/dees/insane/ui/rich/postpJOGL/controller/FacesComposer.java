@@ -128,6 +128,10 @@ public class FacesComposer implements Composable {
 				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				draw.setNormal(normal);
 				this.facesDraw.add(draw);
+				
+//				ExtrudedFaceDraw draw = new ExtrudedFaceDraw(verticesList, this.view, face);
+//				this.facesDraw.add(draw);
+				
 			}
 			
 		}
@@ -297,6 +301,25 @@ public class FacesComposer implements Composable {
 
 		}
 
+//		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+//		for (int k = 0; k < this.facesDraw.size(); k++) {
+//			ExtrudedFaceDraw face = ((ExtrudedFaceDraw) this.facesDraw.get(k));
+//			
+//			if (selectedFaces.contains(face.getRepresents())) {
+//				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+//			} else {
+//				face.setColor(faceVisualizable.getColor());
+//			}
+//
+//			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+//			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+//			gl.glPolygonOffset(1f, 1f);
+//			face.draw(gl);
+//			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+//
+//		}
+		
+		
 		// drawing the faces labels
 		if (this.faceVisualizable.isLabelOn()) {
 			for (int k = 0; k < faces.size(); k++) {
