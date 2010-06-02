@@ -193,7 +193,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 							}
 							
 							for (int l = 0; l < 4; l++) {
-								Vertex vertex = newData.getFacesList().get(k).getLoopList().get(i).getHalfEdgeList().get(l).getVertex();
+								Vertex vertex = newData.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getVertex();
 								MaterialPoint mp =  (MaterialPoint) element.getDegenerations().get(j).getMaterialPoint(k).clone();
 								mp.setPoint(vertex.getCoords());
 								IVector map = element.getMPDualInternalVariables(element.getDegenerations().get(j), element.getDegenerations().get(j).getMaterialPoint(k).getLabel(), mp);

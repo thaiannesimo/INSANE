@@ -160,6 +160,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		return anlModelList;
 	}
 	
+
+	
 	/** {@inheritDoc} */
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
 			Material mat = Material.createInstance(instance);
