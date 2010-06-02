@@ -55,7 +55,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	private double gridIncX = 5.0;
 	private double gridIncY = 5.0;
 	private double gridIncZ = 5.0;
-	private boolean isSnapOn = true;
+	private boolean isSnapOn = false;
 	private double[] zoom = new double[32];
 	private boolean firstZoom = true;
 	private boolean drawRect = false;
@@ -83,7 +83,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	 * @param view the view.
 	 */
 	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-		//super(caps);
+		super(caps);
 		this.view = view;
 		this.addMouseListener(this);
 		this.addMouseWheelListener(this);

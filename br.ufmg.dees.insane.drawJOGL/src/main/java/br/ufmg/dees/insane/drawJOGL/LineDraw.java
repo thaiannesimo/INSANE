@@ -107,6 +107,7 @@ public class LineDraw extends Draw {
 			gl.glEnd();
 //			gl.glFlush();
 //			gl.glPopMatrix();
+		gl.glDisable(GL.GL_BLEND);
 		gl.glDisable(GL.GL_LINE_STIPPLE);
 	}
 

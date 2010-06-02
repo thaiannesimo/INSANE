@@ -178,7 +178,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 						}
 					}
 						
-					if(dg instanceof CrossSection){
+					if(dg instanceof CrossSection && this.combinalble != null){
 						
 						HalfEdgeDataStructure data = ((FramedStaticPhisicallyNonLinearAnalysis)this.combinalble).getDegenerationsDataStructureMap().get((element.getDegenerations().get(j).getOriginalLabel()));
 						HalfEdgeDataStructure newData = data.clone();

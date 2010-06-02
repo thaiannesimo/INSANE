@@ -60,25 +60,25 @@ public class SLFICMSIDamage extends IsotropicConstitutiveModelFilter implements 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		Tensor strainEigenvalues = new Tensor(((Tensor) cv.get(SLFICMSIDamage.STRAIN_EIGENVALUES)));
-		for(int i = 0;i<strainEigenvalues.getTensor().getNumCol();i++){
-			if(strainEigenvalues.getTensor().getElement(i,i)<0){
-				strainEigenvalues.getTensor().setElement(i, i,0);
-			}
-		}
-		
-		Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainEigenvalues));
+		Tensor strains = new Tensor(((Tensor) cv.get(SLFICMSIDamage.STRAIN_TENSOR)));
+		Tensor m = new Tensor(elasticTensor.ijklDOTkl(strains));
 		m.scale(-1.0);
 		return m;
 	}
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainEingenvalues = new Tensor((Tensor) cv.get(SLFICMSIDamage.STRAIN_EIGENVALUES));
+		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMSIDamage.STRAIN_EIGENVALUES));
+		for(int i = 0;i<strainEigenvalues.getTensor().getNumCol();i++){
+			if(strainEigenvalues.getTensor().getElement(i,i)<0){
+				strainEigenvalues.getTensor().setElement(i, i,0);
+			}
+		}
+		
 		double eqvs = (Double) cv.get(SLFICMSIDamage.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
-			n = new Tensor(strainEingenvalues.scale(1.0 / eqvs));
+			n = new Tensor(strainEigenvalues.scale(1.0 / eqvs));
 		}else{
 			 n = new Tensor(2);
 		}

@@ -144,7 +144,6 @@ public class DiagramDraw extends Draw {
 			gl.glDisable(GL.GL_BLEND);
 			gl.glFlush();
 		}
-
 	}
 
 	/**

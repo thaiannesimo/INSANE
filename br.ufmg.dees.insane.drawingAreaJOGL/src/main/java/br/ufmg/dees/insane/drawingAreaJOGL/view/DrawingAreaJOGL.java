@@ -348,9 +348,29 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
+		
+		
+		
+		
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 		nf.setMaximumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
+		
+		
+//		IPoint3d p = new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
+//		IPoint3d inc = new IPoint3d(gridIncX, gridIncY,gridIncZ);
+//		double x = p.getX() / inc.getX();
+//		double y = p.getY() / inc.getY();
+//
+//		x = Math.round(x);
+//		y = Math.round(y);
+//
+//		p.setX(x * inc.getX());
+//		p.setY(y * inc.getY());
+
+		//return p
+		
+		
 		this.display();
 	}
 
@@ -385,6 +405,23 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public IPoint3d getWorldPoint() {
 		IPoint3d p = new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
+		
+		if(this.isSnapOn()){
+			//IPoint3d p = new IPoint3d(auxWc[0], auxWc[1], auxWc[2]);
+			IPoint3d inc = new IPoint3d(gridIncX, gridIncY,gridIncZ);
+			double xs = p.getX() / inc.getX();
+			double ys = p.getY() / inc.getY();
+			//double z = p.getZ() / inc.getZ();
+
+			xs = Math.round(xs);
+			ys = Math.round(ys);
+			//z = Math.round(z);
+
+			p.setX(xs * inc.getX());
+			p.setY(ys * inc.getY());
+			//p.setY(z * inc.getZ());
+		}
+		
 		return p;
 	}
 
@@ -408,8 +445,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param p the view point.
 	 * @return the world point.
 	 */
-	public IPoint3d getWorldPoint(Point p) {
-		this.inputVPoint = p;
+	public IPoint3d getWorldPoint(Point pv) {
+		this.inputVPoint = pv;
 		this.display();
 		return pW;
 	}
@@ -1077,6 +1114,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		double[] auxWc = new double[4];
 		glu.gluUnProject((double) inputVPoint.x, (double) viewport[3] - (int) inputVPoint.y, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, auxWc, 0);
+		
 		this.pW = new IPoint3d(auxWc[0], auxWc[1], auxWc[2]);
 
 		double[] auxVc = new double[4];
@@ -1186,7 +1224,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	private void drawGrid(GL gl) {
 		if (isGridOn()) {
-			gl.glColor4d(150, 150, 150, 0.5);
+			gl.glColor4d(100, 100, 100, 0.10);
+			gl.glLineWidth(1.0f);
+			gl.glEnable(GL.GL_BLEND);
+			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
 
 			int zCont = 0;
 			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
@@ -1226,7 +1267,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 				}
 				xCont++;
 			}
+			gl.glDisable(GL.GL_BLEND);
 		}
+			
 	}
 
 	// start of rotation methods
