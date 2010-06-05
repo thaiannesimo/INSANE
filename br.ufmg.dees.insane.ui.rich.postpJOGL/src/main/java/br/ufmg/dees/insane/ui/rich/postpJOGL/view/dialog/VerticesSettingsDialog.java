@@ -596,7 +596,7 @@ public class VerticesSettingsDialog extends JDialog {
 			vertexStateVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 			vertexStateVisualizable.setColor(this.verticesStateColorField.getBackground());
 
-			((IViewJOGL) this.intFrame.getView()).getDrawingArea().repaint();
+			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
 			this.intFrame.repaint();
 		}
 

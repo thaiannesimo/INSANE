@@ -407,19 +407,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		IPoint3d p = new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
 		
 		if(this.isSnapOn()){
-			//IPoint3d p = new IPoint3d(auxWc[0], auxWc[1], auxWc[2]);
-			IPoint3d inc = new IPoint3d(gridIncX, gridIncY,gridIncZ);
-			double xs = p.getX() / inc.getX();
-			double ys = p.getY() / inc.getY();
-			//double z = p.getZ() / inc.getZ();
-
-			xs = Math.round(xs);
-			ys = Math.round(ys);
-			//z = Math.round(z);
-
-			p.setX(xs * inc.getX());
-			p.setY(ys * inc.getY());
-			//p.setY(z * inc.getZ());
+			p = snap(p);
 		}
 		
 		return p;

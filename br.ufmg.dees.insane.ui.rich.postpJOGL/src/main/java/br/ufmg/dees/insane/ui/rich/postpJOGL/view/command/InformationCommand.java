@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
@@ -55,7 +56,7 @@ public class InformationCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		InternalInterfacePostpJOGL intFrame = parent;
-		ArrayList<Object> selection = intFrame.getView().getController().getSelection();
+		ArrayList<Object> selection = ((IViewJOGL)intFrame.getView()).getControllerJOGL().getSelection();
 		InformationDialog dlg = new InformationDialog(intFrame, selection);
 		dlg.setVisible(true);
 	}

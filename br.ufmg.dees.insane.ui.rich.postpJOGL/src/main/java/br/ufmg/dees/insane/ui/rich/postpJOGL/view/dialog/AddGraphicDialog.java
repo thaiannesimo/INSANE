@@ -64,8 +64,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
-import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
+import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyplot.view.XYZPlotViewStateJOGL;
 
 /**
  * A dialog used to create and show sequences in a graphic.
@@ -77,7 +77,7 @@ public class AddGraphicDialog extends JDialog {
 
 	private ResourceBundle bundle;
 	private InternalInterfacePostpJOGL intFrame;
-	private XYPlotViewState xyPlotViewState;
+	private XYZPlotViewStateJOGL xyPlotViewState;
 	private PostpModel postpModel;
 	private JList createdSequencesList;
 	private JTextField nodeLabelField;
@@ -116,7 +116,7 @@ public class AddGraphicDialog extends JDialog {
 	 */
 	public AddGraphicDialog(InternalInterfacePostpJOGL parent, ViewStateJOGL vs) {
 		this.intFrame = parent;
-		this.xyPlotViewState = new XYPlotViewState();
+		this.xyPlotViewState = new XYZPlotViewStateJOGL();
 		stepLabels = this.intFrame.getStepLabels();
 		this.ini = 0;
 		this.fin = this.intFrame.getPostpModel().getStepList().size() - 1;
@@ -606,7 +606,7 @@ public class AddGraphicDialog extends JDialog {
 			// Creating a XYPLot
 			PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
 
-			InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
+			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
 			xyPlotIntFrame.validate();
 			xyPlotIntFrame.show();
 			xyPlotIntFrame.setModel(graphicTest);
@@ -669,7 +669,7 @@ public class AddGraphicDialog extends JDialog {
 
 		// Creating a XYPLot
 		PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
-		InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
+		InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
 		xyPlotIntFrame.validate();
 		xyPlotIntFrame.show();
 		xyPlotIntFrame.setModel(graphicTest);
@@ -865,7 +865,7 @@ public class AddGraphicDialog extends JDialog {
 	 * The method returns the xyPlotViewState.
 	 * @return the xyPlotViewState
 	 */
-	public XYPlotViewState getXyPlotViewState() {
+	public XYZPlotViewStateJOGL getXYZPlotViewState() {
 		return xyPlotViewState;
 	}
 

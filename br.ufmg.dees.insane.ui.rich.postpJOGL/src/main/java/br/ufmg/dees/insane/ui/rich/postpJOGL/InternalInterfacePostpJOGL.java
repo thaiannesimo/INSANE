@@ -58,11 +58,9 @@ import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
-import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
@@ -72,6 +70,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsDialogCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSECommandJOGL;
@@ -83,6 +82,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationXCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationYCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationZCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
@@ -108,9 +108,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EigenvaluesElementsCom
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EigenvaluesNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ElementsSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ExportJPEGCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ExportPNGCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ExportPSCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.FaceSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GaussSelectionCommand;
@@ -204,9 +201,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private final Command closeCmd = new CloseCommand(this);
 
 	private final Command exportXMLCmd = new ExportXMLCommand(this);
-	private final Command exportJPEGCmd = new ExportJPEGCommand(this);
-	private final Command exportPNGCmd = new ExportPNGCommand(this);
-	private final Command exportPSCmd = new ExportPSCommand(this);
+//	private final Command exportJPEGCmd = new ExportJPEGCommand(this);
+//	private final Command exportPNGCmd = new ExportPNGCommand(this);
+//	private final Command exportPSCmd = new ExportPSCommand(this);
 	private final Command listDataCmd = new ListDataCommand(this);
 	private final Command informationCmd = new InformationCommand(this);
 
@@ -261,7 +258,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private Command zoomOutCmd = new ZoomOutJOGLCommand(this);
 	private Command fitCmd = new ZoomExtendsCommandJOGL(this);
 	private final Command zoomAllCmd = new ZoomAllCommand(this);
-	private final Command lastZoomCmd = new LastZoomCommand();
+	private final Command lastZoomCmd = new LastZoomCommand(this);
 	private final Command redrawCmd = new LimitsDialogCommand();
 
 	private final Command setPlanXYCmd = new SetPlanXYCommandJOGL();
@@ -338,9 +335,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 	// Menu Report
 	private static JMenu menuReport = new JMenu("Report");
-	private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
-	private static CmdMenu itemPNG = new CmdMenu("PNG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
-	private static CmdMenu itemPS = new CmdMenu("PostScript", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+//	private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+//	private static CmdMenu itemPNG = new CmdMenu("PNG Image", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+//	private static CmdMenu itemPS = new CmdMenu("PostScript", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemXML = new CmdMenu("XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
 	private static CmdMenu itemListData = new CmdMenu("List Data");
 
@@ -754,23 +751,23 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuReport.removeAll();
 		menuReport.setMnemonic(KeyEvent.VK_R);
 
-		menuReport.add(itemPNG);
-		itemPNG.setCommand(exportPNGCmd);
-		itemPNG.setMnemonic(KeyEvent.VK_J);
-		itemPNG.removeListeners();
-		itemPNG.addActionListener(this);
+//		menuReport.add(itemPNG);
+//		itemPNG.setCommand(exportPNGCmd);
+//		itemPNG.setMnemonic(KeyEvent.VK_J);
+//		itemPNG.removeListeners();
+//		itemPNG.addActionListener(this);
 
-		menuReport.add(itemJPEG);
-		itemJPEG.setCommand(exportJPEGCmd);
-		itemJPEG.setMnemonic(KeyEvent.VK_J);
-		itemJPEG.removeListeners();
-		itemJPEG.addActionListener(this);
+//		menuReport.add(itemJPEG);
+//		itemJPEG.setCommand(exportJPEGCmd);
+//		itemJPEG.setMnemonic(KeyEvent.VK_J);
+//		itemJPEG.removeListeners();
+//		itemJPEG.addActionListener(this);
 
-		menuReport.add(itemPS);
-		itemPS.setCommand(exportPSCmd);
-		itemPS.setMnemonic(KeyEvent.VK_P);
-		itemPS.removeListeners();
-		itemPS.addActionListener(this);
+//		menuReport.add(itemPS);
+//		itemPS.setCommand(exportPSCmd);
+//		itemPS.setMnemonic(KeyEvent.VK_P);
+//		itemPS.removeListeners();
+//		itemPS.addActionListener(this);
 
 		menuReport.addSeparator();
 
@@ -1741,9 +1738,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		// Menu Report
 		menuReport.setText(bundle.getString("uiMenuReport"));
-		itemJPEG.setText(bundle.getString("uiItemJPEG"));
-		itemPNG.setText(bundle.getString("uiItemPNG"));
-		itemPS.setText(bundle.getString("uiItemPS"));
+//		itemJPEG.setText(bundle.getString("uiItemJPEG"));
+//		itemPNG.setText(bundle.getString("uiItemPNG"));
+//		itemPS.setText(bundle.getString("uiItemPS"));
 		itemXML.setText(bundle.getString("uiItemXML"));
 		itemListData.setText(bundle.getString("uiItemListData"));
 

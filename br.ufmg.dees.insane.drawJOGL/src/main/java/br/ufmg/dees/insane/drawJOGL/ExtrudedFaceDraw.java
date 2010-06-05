@@ -85,7 +85,7 @@ public class ExtrudedFaceDraw extends Draw {
 		// Tenta carregar o arquivo
 		image = null;
 		try {
-			image = ImageIO.read(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pedra-2.jpg"));
+			image = ImageIO.read(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/concreto5.jpg"));
 		} catch (IOException e) {
 			JOptionPane.showMessageDialog(null, "Erro na leitura do arquivo " + fileName);
 		}
@@ -105,7 +105,7 @@ public class ExtrudedFaceDraw extends Draw {
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 
-		double t = (Double)face.getValue("Thickness");
+		double t = (Double)face.getValue("Thickness")*20;
 		
 		IPoint3d aux = verticesList.get(0).getCoords(); 
 		IPoint3d p1 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()+t/2.0);
@@ -131,7 +131,7 @@ public class ExtrudedFaceDraw extends Draw {
 			// gl.glShadeModel(GL.GL_SMOOTH);
 			// Comandos de inicialização para textura
 			if (pass) {
-				loadImage("madeira.jpg");
+				loadImage("");
 				pass = false;
 			}
 

@@ -230,6 +230,22 @@ public class PostpJOGLController extends ControllerJOGL {
 				composable.display(drawable);
 			}
 		}
+		
+//		GL gl = drawable.getGL();
+//		gl.glPolygonMode(GL.GL_BACK_LEFT, GL.GL_FILL);
+//		gl.glBegin(GL.GL_POLYGON);
+//
+//		float[] colors = new float[3];
+//		Color.white.getRGBColorComponents(colors);
+//		gl.glColor4f(colors[0], colors[1], colors[2], 0.4f);
+//		gl.glVertex3d(0,0,0);
+//		gl.glVertex3d(10,0,0);
+//		
+//		gl.glVertex3d(5,5,0);
+//		gl.glVertex3d(5,-10,0);
+//		gl.glVertex3d(0,0,0);
+//		gl.glEnd();
+		
 	}
 
 	/** {@inheritDoc} */

@@ -327,7 +327,7 @@ public class FacesComposer implements Composable {
 					Face face = faces.get(k);
 					double[] center = center(face);
 					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), face.getId());
+					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, face.getId());
 				}
 			}
 		}
@@ -357,7 +357,7 @@ public class FacesComposer implements Composable {
 			y += pt.getElement(0, 1);
 			z += pt.getElement(0, 2);
 		}
-		double[] d = new double[2];
+		double[] d = new double[3];
 		d[0] = x / verticesList.size();
 		d[1] = y / verticesList.size();
 		d[2] = z / verticesList.size();

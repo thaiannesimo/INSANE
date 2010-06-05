@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to Grid Command.
- * @author Reginaldo Ferreira, Roque Pitangueira, Samuel Penna, Debora Cordeiro
+ * @author Samuel Penna, Debora Cordeiro, Roque Pitangueira,
  * @since 22/06/2007
  * @version 16/10/2009
  */
@@ -120,25 +120,18 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		// ----------------------------------------------------------------------
-		// TextFields
 		Dimension dimTxtFields = new Dimension(45, 25);
 
 		txtfX0 = new JTextField(numberFormat.format(limits[0]));
 		this.setDimensionComponent(txtfX0, dimTxtFields);
-
 		txtfY0 = new JTextField(numberFormat.format(limits[1]));
 		this.setDimensionComponent(txtfY0, dimTxtFields);
-
 		txtfZ0 = new JTextField(numberFormat.format(limits[2]));
 		this.setDimensionComponent(txtfZ0, dimTxtFields);
-
 		txtfW = new JTextField(numberFormat.format(limits[3]));
 		this.setDimensionComponent(txtfW, dimTxtFields);
-
 		txtfH = new JTextField(numberFormat.format(limits[4]));
 		this.setDimensionComponent(txtfH, dimTxtFields);
-		
 		txtfD = new JTextField(numberFormat.format(limits[5]));
 		this.setDimensionComponent(txtfD, dimTxtFields);
 
@@ -158,9 +151,6 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 		txtfBackground.setBackground(state.getBgcolor());
 		this.setDimensionComponent(txtfBackground, new Dimension(75, 25));
 
-		// ----------------------------------------------------------------------
-		// Labels
-
 		Dimension dimLbl = new Dimension(65, 25);
 
 		lblX0 = new JLabel(bundle.getString("dlgLimDialog_msg2"));
@@ -168,7 +158,7 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 
 		lblY0 = new JLabel(bundle.getString("dlgLimDialog_msg3"));
 		this.setDimensionComponent(lblY0, dimLbl);
-		
+
 		lblZ0 = new JLabel("Z-start");
 		this.setDimensionComponent(lblZ0, dimLbl);
 
@@ -177,7 +167,7 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 
 		lblH = new JLabel(bundle.getString("dlgLimDialog_msg5"));
 		this.setDimensionComponent(lblH, dimLbl);
-		
+
 		lblD = new JLabel("Depth");
 		this.setDimensionComponent(lblD, dimLbl);
 
@@ -245,7 +235,7 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 		panelln1.add(txtfX0);
 		panelln1.add(lblW);
 		panelln1.add(txtfW);
-		
+
 		JPanel panelln2 = new JPanel();
 		panelln2.setLayout(layout);
 		this.setDimensionComponent(panelln2, new Dimension(270, 30));
@@ -253,7 +243,7 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 		panelln2.add(txtfY0);
 		panelln2.add(lblH);
 		panelln2.add(txtfH);
-		
+
 		JPanel panelln3 = new JPanel();
 		panelln3.setLayout(layout);
 		this.setDimensionComponent(panelln3, new Dimension(270, 30));
@@ -390,15 +380,15 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 			try {
 				gridw = Double.valueOf(this.txtfGw.getText());
 				gridh = Double.valueOf(this.txtfGh.getText());
-//				state.setGridIncrements(gridw, gridh);
-//				intFrame.getView().getDrawingArea().setGridIncs(gridw, gridh);
-//
-				limits[0] = Double.valueOf(this.txtfX0.getText());
-				limits[1] = Double.valueOf(this.txtfY0.getText());
-				limits[2] = Double.valueOf(this.txtfZ0.getText());
-				limits[3] = Double.valueOf(this.txtfW.getText());
-				limits[4] = Double.valueOf(this.txtfH.getText());
-				limits[5] = Double.valueOf(this.txtfD.getText());
+				// state.setGridIncrements(gridw, gridh);
+				// intFrame.getView().getDrawingArea().setGridIncs(gridw, gridh);
+				
+				limits[0] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfX0.getText())));
+				limits[1] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfY0.getText())));
+				limits[2] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfZ0.getText())));
+				limits[3] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfW.getText())));
+				limits[4] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfH.getText())));
+				limits[5] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfD.getText())));
 
 				JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
 				int nViewsDtk = desktopViews.length;
@@ -406,14 +396,14 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 
 				for (int i = 0; i < nViewsDtk; i++) {
 					intF = (InternalInterface) desktopViews[i];
-					
+
 					((IViewJOGL) intF.getView()).getViewStateJOGL().setFirstLimits(limits);
 					((IViewJOGL) intF.getView()).getViewStateJOGL().setLimits(limits);
 					((IViewJOGL) intF.getView()).getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(limits[0], limits[1], limits[2])));
 					((IViewJOGL) intF.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 					((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
 					((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
-					
+
 				}
 			} catch (Exception exc) {
 				String msg = bundle.getString("dlgAlertMsg2");
@@ -423,34 +413,34 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 
 		} else {
 
-			try {
-				//gridw = Double.valueOf(this.txtfGw.getText());
-				//gridh = Double.valueOf(this.txtfGh.getText());
-				//state.setGridIncrements(gridw, gridh);
-			//	intFrame.getView().getDrawingArea().setGridIncs(gridw, gridh);
+			// try {
+			// gridw = Double.valueOf(this.txtfGw.getText());
+			// gridh = Double.valueOf(this.txtfGh.getText());
+			// state.setGridIncrements(gridw, gridh);
+			// intFrame.getView().getDrawingArea().setGridIncs(gridw, gridh);
 
-				limits[0] = Double.valueOf(this.txtfX0.getText());
-				limits[1] = Double.valueOf(this.txtfY0.getText());
-				limits[2] = Double.valueOf(this.txtfZ0.getText());
-				limits[3] = Double.valueOf(this.txtfW.getText());
-				limits[4] = Double.valueOf(this.txtfH.getText());
-				limits[5] = Double.valueOf(this.txtfD.getText());
-				
-				InternalInterface intF = this.intFrame;
-					
-				((IViewJOGL) intF.getView()).getViewStateJOGL().setFirstLimits(limits);
-				((IViewJOGL) intF.getView()).getViewStateJOGL().setLimits(limits);
-				((IViewJOGL) intF.getView()).getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(limits[0], limits[1], limits[2])));
-				((IViewJOGL) intF.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-				((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
-				
+			limits[0] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfX0.getText())));
+			limits[1] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfY0.getText())));
+			limits[2] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfZ0.getText())));
+			limits[3] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfW.getText())));
+			limits[4] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfH.getText())));
+			limits[5] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfD.getText())));
 
-			} catch (Exception exc) {
-				String msg = bundle.getString("dlgAlertMsg2");
-				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-				txtfX0.requestFocus();
-			}
+			InternalInterface intF = this.intFrame;
+
+			((IViewJOGL) intF.getView()).getViewStateJOGL().setFirstLimits(limits);
+			((IViewJOGL) intF.getView()).getViewStateJOGL().setLimits(limits);
+			((IViewJOGL) intF.getView()).getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(limits[0], limits[1], limits[2])));
+			((IViewJOGL) intF.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
+
+			// } catch (Exception exc) {
+			// String msg = bundle.getString("dlgAlertMsg2");
+			// JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
+			// JOptionPane.INFORMATION_MESSAGE);
+			// txtfX0.requestFocus();
+			// }
 		}
 
 	}
@@ -487,24 +477,20 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 
 	/** Apply the limits. */
 	private void captureLimits() {
+		double[] newLimits = new double[6];
+		newLimits[0] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getBasePoint().getCoords().getX();
+		newLimits[1] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getBasePoint().getCoords().getY();
+		newLimits[2] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getBasePoint().getCoords().getZ();
+		newLimits[3] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[3];
+		newLimits[4] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[4];
+		newLimits[5] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[5];
 
-			
-				double[] newLimits = new double[6];
-				newLimits[0] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getBasePoint().getCoords().getX();
-				newLimits[1] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getBasePoint().getCoords().getY();
-				newLimits[2] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getBasePoint().getCoords().getZ();
-				newLimits[3] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[3];
-				newLimits[4] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[4];
-				newLimits[5] = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[5];
-				
-				this.txtfX0.setText(numberFormat.format(newLimits[0]));
-				this.txtfY0.setText(numberFormat.format(newLimits[1]));
-				this.txtfZ0.setText(numberFormat.format(newLimits[2]));
-				this.txtfW.setText(numberFormat.format(newLimits[3]));
-				this.txtfH.setText(numberFormat.format(newLimits[4]));
-				this.txtfD.setText(numberFormat.format(newLimits[5]));
-	
-
+		this.txtfX0.setText(numberFormat.format(newLimits[0]));
+		this.txtfY0.setText(numberFormat.format(newLimits[1]));
+		this.txtfZ0.setText(numberFormat.format(newLimits[2]));
+		this.txtfW.setText(numberFormat.format(newLimits[3]));
+		this.txtfH.setText(numberFormat.format(newLimits[4]));
+		this.txtfD.setText(numberFormat.format(newLimits[5]));
 	}
 
 	/**
@@ -513,6 +499,7 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
+		numberFormat.setGroupingUsed(false);
 	}
 
 } // end

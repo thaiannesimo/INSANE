@@ -635,7 +635,7 @@ public class FaceSettingsDialog extends JDialog {
 			faceVisualizable.setIntensity(aux);
 
 			this.intFrame.repaint();
-			((IViewJOGL) this.intFrame.getView()).getDrawingArea().repaint();
+			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
 		}
 
 	}

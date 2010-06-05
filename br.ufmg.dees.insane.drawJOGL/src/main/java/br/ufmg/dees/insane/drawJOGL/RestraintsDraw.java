@@ -566,7 +566,7 @@ public abstract class RestraintsDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = 2.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 1.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ());

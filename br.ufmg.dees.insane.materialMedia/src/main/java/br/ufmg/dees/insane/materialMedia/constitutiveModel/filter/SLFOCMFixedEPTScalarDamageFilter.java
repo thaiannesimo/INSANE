@@ -116,12 +116,12 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		double enn = strains.getElement(0, 0);
 		double ess = strains.getElement(1, 1);
 		double ens = strains.getElement(0, 1) * 2.0;
-		Tensor dCS = getSecantTensor(am, mat, cv);
-		Tensor res = dCS.ijklDOTkl((Tensor) cv.get(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS));
-		double d33 = 0.0;
-		if ((enn - ess) != 0.0) {
-			d33 = (-1.0) * (res.getElement(0,0) - res.getElement(1,1)) / (2.0 * (enn - ess));
-		}
+//		Tensor dCS = getSecantTensor(am, mat, cv);
+//		Tensor res = dCS.ijklDOTkl((Tensor) cv.get(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS));
+//		double d33 = 0.0;
+//		if ((enn - ess) != 0.0) {
+//			d33 = (-1.0) * (res.getElement(0,0) - res.getElement(1,1)) / (2.0 * (enn - ess));
+//		}
 		
 		Tensor sD = new Tensor(4);
 		double dkde = 1.0;
@@ -133,8 +133,8 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		sD.setElement(0, 0, d11);
 		sD.setElement(3, 3, v * d11);
 		sD.setElement(0, 3, v * d31);
-		sD.setElement(4, 4, v * v * d11);
-		sD.setElement(0, 4, v * d33);
+//		sD.setElement(4, 4, v * v * d11);
+//		sD.setElement(0, 4, v * d33);
 		sD.scale(-1.0);
 		
 		Tensor m = new Tensor(sD.ijklDOTkl(strains));
@@ -178,8 +178,8 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		Tensor strainEigenvalues = new Tensor(2);
 
 		double eqvStrain = 0.0;
-		// if (!((Boolean) previous.get(SLFOCMFixedEPTScalarDamageFilter.IS_DAMAGE)).booleanValue())
-		// {
+//		 if (!((Boolean) previous.get(SLFOCMFixedEPTScalarDamageFilter.IS_DAMAGE)).booleanValue())
+//		 {
 
 		 IMatrix aux = am.getActiveInternalVariablesTensor(e);
 		 aux.trim(2, 2);
@@ -216,26 +216,23 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 			previous.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX, transMatrix);
 		}
 
-		// } else {
-		// cv.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX,
-		// previous.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
-		//
-		// // IMatrix values = r3.getD();
-		// // IMatrix values = this.getPrincipalValues(e);
-		// // strainEigenvalues.setTensor(values);
-		// // cv.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-		//
-		// IMatrix lS;
-		// lS = am.getActiveInternalVariablesTensor(((IMatrix)
-		// cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e));
-		// Tensor localStrain = new Tensor(2);
-		// localStrain.setTensor(lS);
-		//			
-		// cv.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, localStrain);
-		// cv.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, localStrain);
-		// eqvStrain = this.getEquivalentStrain(localStrain);
-		// cv.put(SLFOCMFixedEPTScalarDamageFilter.EQUIVALENT_STRAIN, eqvStrain);
-		// }
+//		} else {
+//			cv.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX, previous.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
+//
+//			IMatrix aux = am.getActiveInternalVariablesTensor(e);
+//			aux.trim(2, 2);
+//			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, strainEigenvalues);
+//
+//			IMatrix localStrain = am.getActiveInternalVariablesTensor(((IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e));
+//			strainEigenvalues = new Tensor(2);
+//			strainEigenvalues.setTensor(localStrain);
+//			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, strainEigenvalues);
+//			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, strainEigenvalues);
+//
+//			eqvStrain = this.getEquivalentStrain(strainEigenvalues);
+//			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
+//
+//		}
 
 		// Computing the history variable.
 		double preMaxStrain = (Double) previous.get(SLFOCMFixedEPTScalarDamageFilter.KAPPA);

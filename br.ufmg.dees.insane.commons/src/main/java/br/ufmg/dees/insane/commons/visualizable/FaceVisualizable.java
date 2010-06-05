@@ -101,7 +101,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		intensity = 0.5f;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
-	//	fontOpenGL = GLUT.BITMAP_HELVETICA_10;
+//		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
 		opaqueColors = true;
 	}
 

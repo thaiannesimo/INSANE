@@ -31,7 +31,7 @@ import java.io.Serializable;
 
 /**
  * A class representing the visualization properties.
- * @author Samuel Penna, Roque Pitangueira & Fernandez, Luiz
+ * @author Samuel Penna, Roque Pitangueira
  * @since October 2007
  */
 public class AxisVisualizable implements Visualizable, Serializable {
@@ -47,6 +47,8 @@ public class AxisVisualizable implements Visualizable, Serializable {
 	private int labelSize;
 	private byte labelStyle;
 	private boolean isLabelOn;
+	private boolean isMainMarksOn;
+	private boolean isSecondaryMarksOn;
 	private boolean isOn;
 	
 	/**
@@ -163,6 +165,38 @@ public class AxisVisualizable implements Visualizable, Serializable {
 	
 	public void setLabelStyle(byte style) {
 		this.labelStyle = style;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isMainMarksOn the boolean.
+	 */
+	public boolean isMainMarksOn() {
+		return isMainMarksOn;
+	}
+
+	/**
+	 * Set the boolean to isMainMarksOn.
+	 * @param isMainMarksOn the isMainMarksOn to set
+	 */
+	public void setMainMarksOn(boolean isMainMarksOn) {
+		this.isMainMarksOn = isMainMarksOn;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isSecondaryMarksOn the boolean.
+	 */
+	public boolean isSecondaryMarksOn() {
+		return isSecondaryMarksOn;
+	}
+
+	/**
+	 * Set the boolean to isSecondaryMarksOn.
+	 * @param isSecondaryMarksOn the isSecondaryMarksOn to set
+	 */
+	public void setSecondaryMarksOn(boolean isSecondaryMarksOn) {
+		this.isSecondaryMarksOn = isSecondaryMarksOn;
 	}
 
 }

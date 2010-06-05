@@ -42,8 +42,8 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyplot.view.FileSave;
-import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
-import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
+import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyplot.view.XYZPlotViewStateJOGL;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -135,11 +135,11 @@ public class OpenCommand implements Command {
 
 		} else if (objAux instanceof FileSave) {
 			PlotModel xyPlot = ((FileSave) objAux).getModel();
-			XYPlotViewState state = ((FileSave) objAux).getState();
-			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
+			XYZPlotViewStateJOGL state = ((FileSave) objAux).getState();
+			InternalInterfaceXYZPlotJOGL intFrame = new InternalInterfaceXYZPlotJOGL();
 			intFrame.validate();
 			intFrame.setModel(xyPlot);
-			intFrame.getView().setViewState(state);
+			intFrame.getView().setViewStateJOGL(state);
 			parent.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
 			intFrame.getView().getController().fit();

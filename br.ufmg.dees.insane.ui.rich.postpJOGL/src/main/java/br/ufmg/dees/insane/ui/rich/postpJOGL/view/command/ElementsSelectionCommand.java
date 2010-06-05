@@ -70,8 +70,8 @@ public class ElementsSelectionCommand implements Command {
 		InternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
 		InternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
 		InternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.CYAN);
-		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
-		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(parent));
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
 	}
 
