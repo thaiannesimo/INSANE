@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
@@ -68,9 +69,9 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawingAreaSetttingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsDialogCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSECommandJOGL;
@@ -124,6 +125,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MoveCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.NodalContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.NodesSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.OpenCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.PopUpCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.RideSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SaveFileCommand;
@@ -208,7 +210,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private final Command informationCmd = new InformationCommand(this);
 
 	private final Command genSettingsCmd = new GeneralSettingsCommand(this);
-	private final Command limitsSettingsCmd = new LimitsSettingsCommand(this);
+	private final Command limitsSettingsCmd = new DrawingAreaSetttingsCommand(this);
 	private final Command scaleColorsSettingsCmd = new ScaleColorsSettingsCommand(this);
 	private final Command faceSettingsCmd = new FaceSettingsCommand(this);
 	private final Command edgeSettingsCmd = new EdgesSettingsCommand(this);
@@ -494,10 +496,8 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).init();
 		setDefault();
 
-		// ((PostpJOGLView)this.view).getDrawingArea().setRightClickedCommand(new
-		// PopUpCommand(this));
-		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setClickedCommand(new
-		// SelectCommand(this));
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setRightClickedCommand(new PopUpCommand(this));
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(this));
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
 		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
 		// SetWheelMoveMouseCommand(this));
@@ -536,6 +536,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		((PostpJOGLView) this.view).getControllerJOGL().fit();
 		((PostpJOGLView) this.view).getControllerJOGL().compose();
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().display();
+		
 		this.stepLabels = getStepsLabels();
 	}
 

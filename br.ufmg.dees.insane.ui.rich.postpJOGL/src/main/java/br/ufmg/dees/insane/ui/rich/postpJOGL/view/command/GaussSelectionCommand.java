@@ -79,8 +79,8 @@ public class GaussSelectionCommand implements Command {
 		InternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
 		InternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.CYAN);
 		InternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
-		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
-		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		((IViewJOGL)this.parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(parent));
+		((IViewJOGL)this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
 	}
 

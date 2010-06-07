@@ -46,7 +46,6 @@ import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYZPlotJOGL;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -149,14 +148,14 @@ public class ImportFemBinCommand implements Command {
 			}
 
 		} else if (objAux instanceof PlotModel) {
-			PlotModel xyPlot = (PlotModel) objAux;
-			InternalInterfaceXYZPlotJOGL intFrame = new InternalInterfaceXYZPlotJOGL();
-			intFrame.validate();
-			intFrame.setModel(xyPlot);
-			intFrame.setTitle(xyPlot.getTitle());
-			this.owner.addInternalFrame(intFrame);
-			intFrame.toFront();
-			intFrame.getView().getController().fit();
+//			PlotModel xyPlot = (PlotModel) objAux;
+//			InternalInterfaceXYZPlotJOGL intFrame = new InternalInterfaceXYZPlotJOGL();
+//			intFrame.validate();
+//			intFrame.setModel(xyPlot);
+//			intFrame.setTitle(xyPlot.getTitle());
+//			this.owner.addInternalFrame(intFrame);
+//			intFrame.toFront();
+//			intFrame.getView().getController().fit();
 		}
 
 		// this.owner.setInitialInterface();

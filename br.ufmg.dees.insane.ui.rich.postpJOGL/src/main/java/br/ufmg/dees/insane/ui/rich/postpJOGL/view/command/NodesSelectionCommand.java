@@ -29,7 +29,8 @@ import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -70,7 +71,8 @@ public class NodesSelectionCommand implements Command {
 		InternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.CYAN);
 		InternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
 		InternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(parent));
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(parent));
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new SelectClearCommand(parent));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 	}
 

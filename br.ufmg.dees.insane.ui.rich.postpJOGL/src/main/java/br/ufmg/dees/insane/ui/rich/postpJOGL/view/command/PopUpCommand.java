@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 
 /**
@@ -163,7 +164,7 @@ public class PopUpCommand implements Command {
 			// popup.add(menuItem2);
 
 			MouseListener popupListener = new PopupListener(popup);
-			parent.getView().getDrawingArea().addMouseListener(popupListener);
+			((IViewJOGL)parent.getView()).getDrawingAreaJOGL().addMouseListener(popupListener);
 		}
 
 		/**

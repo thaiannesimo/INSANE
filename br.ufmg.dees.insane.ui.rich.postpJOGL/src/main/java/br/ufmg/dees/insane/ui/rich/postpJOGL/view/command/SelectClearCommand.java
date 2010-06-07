@@ -57,15 +57,15 @@ public class SelectClearCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		parent.getView().getController().deSelectAll();
-		parent.getView().getDrawingArea().repaint();
+		((IViewJOGL)this.parent.getView()).getControllerJOGL().deSelectAll();
+		((IViewJOGL)this.parent.getView()).getDrawingAreaJOGL().display();
 
 		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getFaceVisualizable().setSelectable(false);
 		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getEdgeVisualizable().setSelectable(false);
 		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getVertexVisualizable().setSelectable(false);
 		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getDegenerationVisualizable().setSelectable(false);
 
-		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		((IViewJOGL)this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
 		InternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
 		InternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);

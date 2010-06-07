@@ -103,7 +103,7 @@ public class DegenerationComposer implements Composable {
 		for (int i = 0; i < this.degenerations.size(); i++) {
 			Vertex dg = this.degenerations.get(i);
 			if (!degenerationVisualizable.getInvisibleList().contains(dg)) {
-				PointDraw point = new PointDraw(dg.getCoords(), this.view, dg.getCoords());
+				PointDraw point = new PointDraw(dg.getCoords(), this.view, dg);
 				degenerationDraw.add(point);
 
 			}

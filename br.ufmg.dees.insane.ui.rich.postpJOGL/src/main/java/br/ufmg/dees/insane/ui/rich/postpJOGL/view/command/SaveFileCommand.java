@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYZPlotJOGL;
+//import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYZPlotJOGL;
 
 /**
  * This class is a implementation of the interface Command.
@@ -114,55 +114,56 @@ public class SaveFileCommand implements Command {
 				}
 				((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
-		} else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
-			if (((InternalInterfaceXYZPlotJOGL) this.parent).getModel() != null) {
-				if (((InternalInterfaceXYZPlotJOGL) parent).getView().getViewStateJOGL().getName().equals("untitled.ipp")) {
-					validFile = false;
-					while (!validFile) {
-						int retVal = fileChooser.showSaveDialog(parent);
-						if (retVal == JFileChooser.APPROVE_OPTION) {
-							// Getting the file name
-							String s = fileChooser.getSelectedFile().getName();
-							// Getting the file extension
-							String ext = new String();
-							int i = s.lastIndexOf('.');
-							if (i > 0 && i < s.length() - 1) {
-								ext = s.substring(i + 1).toLowerCase();
-							}
-							// Comparing the extension
-							if (!ext.equals("ipp")) {
-								s = s + ".ipp";
-								File file = fileChooser.getSelectedFile();
-								// Changing the file in case of no good
-								// extensions
-								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-							}
-							// Checks if the file exists
-							if (fileChooser.getSelectedFile().exists()) {
-								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-								if (value == JOptionPane.YES_OPTION) {
-									validFile = true;
-								}
-							} else {
-								validFile = true;
-							}
-						} else {
-							return;
-						}
-					}
-					((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-					((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-					save();
-
-				} else {
-					fileChooser.setSelectedFile(new File(((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().getPath()));
-					save();
-				}
-				((InternalInterfaceXYZPlotJOGL) this.parent).getView().getDrawingAreaJOGL().display();
-			}
-
-		}
+		} 
+//		else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
+//			if (((InternalInterfaceXYZPlotJOGL) this.parent).getModel() != null) {
+//				if (((InternalInterfaceXYZPlotJOGL) parent).getView().getViewStateJOGL().getName().equals("untitled.ipp")) {
+//					validFile = false;
+//					while (!validFile) {
+//						int retVal = fileChooser.showSaveDialog(parent);
+//						if (retVal == JFileChooser.APPROVE_OPTION) {
+//							// Getting the file name
+//							String s = fileChooser.getSelectedFile().getName();
+//							// Getting the file extension
+//							String ext = new String();
+//							int i = s.lastIndexOf('.');
+//							if (i > 0 && i < s.length() - 1) {
+//								ext = s.substring(i + 1).toLowerCase();
+//							}
+//							// Comparing the extension
+//							if (!ext.equals("ipp")) {
+//								s = s + ".ipp";
+//								File file = fileChooser.getSelectedFile();
+//								// Changing the file in case of no good
+//								// extensions
+//								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+//							}
+//							// Checks if the file exists
+//							if (fileChooser.getSelectedFile().exists()) {
+//								int value = 10;
+//								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+//								if (value == JOptionPane.YES_OPTION) {
+//									validFile = true;
+//								}
+//							} else {
+//								validFile = true;
+//							}
+//						} else {
+//							return;
+//						}
+//					}
+//					((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+//					((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+//					save();
+//
+//				} else {
+//					fileChooser.setSelectedFile(new File(((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().getPath()));
+//					save();
+//				}
+//				((InternalInterfaceXYZPlotJOGL) this.parent).getView().getDrawingAreaJOGL().display();
+//			}
+//
+//		}
 	}
 
 	/**
@@ -181,18 +182,19 @@ public class SaveFileCommand implements Command {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-		} else if (parent instanceof InternalInterfaceXYZPlotJOGL) {
-			try {
-				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject(((InternalInterfaceXYZPlotJOGL) this.parent).getModel());
-				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewState().getName());
-			} catch (Exception exc) {
-				Toolkit.getDefaultToolkit().beep();
-				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-			}
-		}
+		} 
+//		else if (parent instanceof InternalInterfaceXYZPlotJOGL) {
+//			try {
+//				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+//				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+//				stream.writeObject(((InternalInterfaceXYZPlotJOGL) this.parent).getModel());
+//				serialStream.flush();
+//				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewState().getName());
+//			} catch (Exception exc) {
+//				Toolkit.getDefaultToolkit().beep();
+//				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+//			}
+//		}
 
 	}
 

@@ -63,6 +63,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	private boolean isLocalAxisOn = false;
 	private double rangeWidth = 2.0;
 	private int fracDigits = 6;
+	private double delta = 0;
 	
 
 	private Projection projection = new Axonometric(-30, 30);
@@ -424,6 +425,22 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	 */
 	public void setDiagramViewState(DiagramVisualizable diagramViewState) {
 		this.diagramViewState = diagramViewState;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the delta the double.
+	 */
+	public double getDelta() {
+		return delta;
+	}
+
+	/**
+	 * Set the double to delta.
+	 * @param delta the delta to set
+	 */
+	public void setDelta(double delta) {
+		this.delta = delta;
 	}
 
 }

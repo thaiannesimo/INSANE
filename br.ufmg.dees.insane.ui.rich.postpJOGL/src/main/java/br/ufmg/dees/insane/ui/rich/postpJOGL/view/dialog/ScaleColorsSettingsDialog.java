@@ -213,7 +213,7 @@ public class ScaleColorsSettingsDialog extends JDialog {
 
 			public void stateChanged(ChangeEvent e) {
 				((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setRangeWidth(((rangeWidthJSlider.getValue()) * 6.5) / 100);
-				intFrame.getView().getDrawingArea().repaint();
+				((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().display();
 			}
 		});
 		pnl.add(rangeWidthJSlider);
@@ -339,7 +339,7 @@ public class ScaleColorsSettingsDialog extends JDialog {
 		this.currentStepCheckBox.setSelected(((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getScaleColorsViewState().isCurrentStep());
 		this.allStepsCheckBox.setSelected(((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getScaleColorsViewState().isAllSteps());
 		this.rangeWidthJSlider.setValue(((int) ((((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getRangeWidth() * 100) / 6.5)));
-		((IViewJOGL) intFrame.getView()).getDrawingArea().repaint();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/**
@@ -354,7 +354,7 @@ public class ScaleColorsSettingsDialog extends JDialog {
 		((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getScaleColorsViewState().setCurrentStep(this.currentStepCheckBox.isSelected());
 		((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getScaleColorsViewState().setAllSteps(this.allStepsCheckBox.isSelected());
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
-		((IViewJOGL) intFrame.getView()).getDrawingArea().repaint();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 } // end of this class

@@ -319,6 +319,14 @@ public class FacesComposer implements Composable {
 //
 //		}
 		
+		//getting delta value
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = ((PostpJOGLView) this.view).getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(((PostpJOGLView) this.view).getDrawingAreaJOGL().getWorldUnity(auxView2));
+		double delta = aux2.distance(aux);
+		((PostpViewStateJOGL)((PostpJOGLView) this.view).getViewStateJOGL()).setDelta(delta);
+		
 		
 		// drawing the faces labels
 		if (this.faceVisualizable.isLabelOn()) {
@@ -326,11 +334,17 @@ public class FacesComposer implements Composable {
 				if (faceVisualizable.isLabelOn()) {
 					Face face = faces.get(k);
 					double[] center = center(face);
+					//center[2]+=(float)((PostpViewStateJOGL)((PostpJOGLView) this.view).getViewStateJOGL()).getDelta();
+					
+					gl.glColor3i(255, 255, 255);
 					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, face.getId());
+					gl.glEnable(GL.GL_DEPTH_TEST);
+					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), face.getId());
+					gl.glDisable(GL.GL_DEPTH_TEST);
 				}
 			}
 		}
+		
 	}
 
 	/**
