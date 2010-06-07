@@ -37,8 +37,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import com.sun.opengl.util.GLUT;
-
 /**
  * @author Samuel Silva Penna
  * @since April 2009
@@ -50,6 +48,8 @@ public class VertexDraw extends Draw {
 	private IPoint3d point;
 	private int size;
 	private int tol = 10;
+//	private GLUT glut = new GLUT();
+	
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -71,31 +71,38 @@ public class VertexDraw extends Draw {
 		this.size = view.getViewStateJOGL().getVertexVisualizable().getMarkSize();
 		this.setLabel(((Vertex) represents).getId());
 	}
-	private GLUT glut = new GLUT();
+	
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		// delta value;
-		double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-		
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
-		
-		gl.glEnable(GL.GL_LIGHT0);			// Enable Default Light
-        gl.glEnable(GL.GL_LIGHTING);		// Enable Lighting
-        gl.glEnable(GL.GL_COLOR_MATERIAL);  
-		
-		gl.glPushMatrix();
-		double x = point.getX();
+        
+        gl.glPointSize(1);
+        double x = point.getX();
 		double y = point.getY();
 		double z = point.getZ();
-		gl.glTranslated(x, y, z);
-		glut.glutSolidSphere((delta / 10.0), 10, 10);
-		gl.glPopMatrix();
+		gl.glBegin(GL.GL_POINTS);
+		gl.glVertex3d(x, y, z);
+		gl.glEnd();
+		gl.glFlush();
 		
-		gl.glDisable(GL.GL_LIGHT0);			// Enable Default Light
-        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-        gl.glDisable(GL.GL_COLOR_MATERIAL);  
+//		double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+//		gl.glEnable(GL.GL_LIGHT0);			// Enable Default Light
+//      gl.glEnable(GL.GL_LIGHTING);		// Enable Lighting
+//      gl.glEnable(GL.GL_COLOR_MATERIAL); 
+//      gl.glPushMatrix();
+//		double x = point.getX();
+//		double y = point.getY();
+//		double z = point.getZ();
+//		gl.glTranslated(x, y, z);
+//		glut.glutSolidSphere((delta / 10.0), 10, 10);
+//		gl.glVertex3d(x, y,z);
+//		gl.glPopMatrix();
+//		
+//		gl.glDisable(GL.GL_LIGHT0);			// Enable Default Light
+//      gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
+//      gl.glDisable(GL.GL_COLOR_MATERIAL);  
 		
 	}
 

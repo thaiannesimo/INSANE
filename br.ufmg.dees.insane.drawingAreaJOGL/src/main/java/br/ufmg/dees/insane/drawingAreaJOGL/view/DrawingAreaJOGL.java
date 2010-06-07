@@ -962,9 +962,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glPopMatrix();
 
 		gl.glFlush();
-		
-		
-		
 	}
 
 	/** {@inheritDoc} */

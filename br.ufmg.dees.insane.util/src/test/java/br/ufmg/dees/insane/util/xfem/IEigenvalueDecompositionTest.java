@@ -142,6 +142,7 @@ public class IEigenvalueDecompositionTest extends TestCase {
 		eigenvectorsAa.set(testA.getV());
 		
 		IEigenvalueDecomposition testB = new IEigenvalueDecomposition(matB);
+		testB.sort();
 		assertEquals("MATRIX B - THE RESULTS DON'T MATCH FOR EIGENVALUES", (testB.getD()).toString(), (eigenvaluesB).toString());
 		eigenvaluesBb = new IMatrix(3,3);
 		eigenvaluesBb.set(testB.getD());
@@ -150,6 +151,7 @@ public class IEigenvalueDecompositionTest extends TestCase {
 		eigenvectorsBb.set(testB.getV());
 		
 		IEigenvalueDecomposition testC = new IEigenvalueDecomposition(matC);
+		testC.sort();
 		assertEquals("MATRIX C - THE RESULTS DON'T MATCH FOR EIGENVALUES", (testC.getD()).toString(), (eigenvaluesC).toString());
 		eigenvaluesCc = new IMatrix(3,3);
 		eigenvaluesCc.set(testC.getD());

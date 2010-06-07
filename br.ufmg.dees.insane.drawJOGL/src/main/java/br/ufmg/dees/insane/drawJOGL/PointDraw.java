@@ -49,6 +49,9 @@ public class PointDraw extends Draw {
 	private int size;
 	private int tol = 20;
 	private int label;
+	private boolean isSelected = false;
+	
+	
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -74,18 +77,23 @@ public class PointDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		gl.glLoadName(label);
-		gl.glPointSize(size);
-		gl.glBegin(GL.GL_POINTS);
-		float[] colors = new float[3];
-		this.getColor().getRGBColorComponents(colors);
-		gl.glColor3f(colors[0], colors[1], colors[2]);
-		double x = point.getX();
-		double y = point.getY();
-		double z = point.getZ();
-		gl.glVertex3d(x, y, z);
-		gl.glEnd();
-		gl.glFlush();
+		if(!isSelected){
+			gl.glLoadName(label);
+			gl.glPointSize(size);
+			gl.glBegin(GL.GL_POINTS);
+			float[] colors = new float[3];
+			this.getColor().getRGBColorComponents(colors);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			double x = point.getX();
+			double y = point.getY();
+			double z = point.getZ();
+			gl.glVertex3d(x, y, z);
+			gl.glEnd();
+			gl.glFlush();
+		} else{
+			
+		}
+		
 		
 	}
 
@@ -111,7 +119,7 @@ public class PointDraw extends Draw {
 		
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-		Point auxView2 = new Point(auxView.x + tol, auxView.y + tol);
+		Point auxView2 = new Point(auxView.x + 1, auxView.y + tol);
 		IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2) / 2.0;
 		

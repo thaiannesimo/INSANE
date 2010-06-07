@@ -91,7 +91,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	 * @param view the view.
 	 */
 	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-		super(caps);
+		//super(caps);
 		this.view = view;
 		this.addMouseListener(this);
 		this.addMouseWheelListener(this);

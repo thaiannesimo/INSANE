@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 22/06/2007
  * @version 16/10/2009
  */
-public class DrawingAreaSettings extends JDialog implements ActionListener {
+public class DrawingAreaSettingsDialog extends JDialog implements ActionListener {
 
 	// -----------------------------------------------------------------------------
 	// Fields
@@ -95,7 +95,7 @@ public class DrawingAreaSettings extends JDialog implements ActionListener {
 	 * Default constructor.
 	 * @param parent A JInternalFrame.
 	 */
-	public DrawingAreaSettings(JInternalFrame parent) {
+	public DrawingAreaSettingsDialog(JInternalFrame parent) {
 		this.intFrame = (InternalInterface) parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();

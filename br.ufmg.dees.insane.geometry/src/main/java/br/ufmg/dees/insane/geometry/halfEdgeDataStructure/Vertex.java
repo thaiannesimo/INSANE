@@ -49,13 +49,15 @@ public class Vertex implements Serializable {
 	private ArrayList<String> keys;
 	private boolean isCtrlVertex = false;
 	private boolean isNotMovable = false;
-
+	private ArrayList<String> facesID;
+	
 	/**
 	 * Default Constructor.
 	 */
 	public Vertex() {
 		this.values = new HashMap<String, Object>();
 		this.keys = new ArrayList<String>();
+		this.facesID = new ArrayList<String>();
 	}
 
 	/**
@@ -201,6 +203,22 @@ public class Vertex implements Serializable {
 	 */
 	public void setNotMovable(boolean isNotMovable) {
 		this.isNotMovable = isNotMovable;
+	}
+
+	/**
+	 * Return the ArrayList<String>.
+	 * @return the facesID the ArrayList<String>.
+	 */
+	public ArrayList<String> getFacesID() {
+		return facesID;
+	}
+
+	/**
+	 * Set the ArrayList<String> to facesID.
+	 * @param facesID the facesID to set
+	 */
+	public void setFacesID(ArrayList<String> facesID) {
+		this.facesID = facesID;
 	}
 
 }

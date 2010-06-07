@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawingAreaSettings;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawingAreaSettingsDialog;
 /**
  * This command allows the user to change the current limits of the drawing area.
  * @author Debora Cordeiro
@@ -50,7 +50,7 @@ public class SetLimitsCommand implements Command {
 	 */	
 	public void execute() {
 		
-		DrawingAreaSettings dlg = new DrawingAreaSettings(parent);
+		DrawingAreaSettingsDialog dlg = new DrawingAreaSettingsDialog(parent);
 		dlg.setVisible(true);
 
 	}

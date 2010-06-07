@@ -31,12 +31,12 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-//import com.sun.opengl.util.GLUT;
+import com.sun.opengl.util.GLUT;
 
 /**
  * A class representing the visualization properties.
  * 
- * @author Samuel Penna, Roque Pitangueira & Fern�ndez, Luiz
+ * @author Samuel Penna, Roque Pitangueira
  * @since October 2007
  */
 public class FaceVisualizable implements Visualizable, Serializable {
@@ -101,7 +101,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		intensity = 0.5f;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
-//		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
+		fontOpenGL = GLUT.BITMAP_HELVETICA_12;
 		opaqueColors = true;
 	}
 

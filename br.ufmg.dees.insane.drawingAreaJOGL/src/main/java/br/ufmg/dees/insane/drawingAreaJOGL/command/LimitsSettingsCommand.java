@@ -50,10 +50,8 @@ public class LimitsSettingsCommand implements Command {
 	 * Calls the Set Limits dialog.
 	 */	
 	public void execute() {
-		
 		LimitsSettingsDialog dlg = new LimitsSettingsDialog(parent, false);
 		dlg.setVisible(true);
-
 	}
 
 	/**

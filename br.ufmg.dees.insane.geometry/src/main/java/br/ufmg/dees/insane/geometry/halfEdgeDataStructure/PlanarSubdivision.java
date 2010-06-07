@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 
 /**
@@ -41,6 +43,10 @@ public class PlanarSubdivision implements Serializable {
 	private LinkedList<Edge> edgeList = new LinkedList<Edge>();
 	private LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
 	private LinkedList<Vertex> ctrlPtsList = new LinkedList<Vertex>();
+	
+	private HashMap<String, Object> values;
+	private ArrayList<String> keys;
+	
 	private String id;
 	private int maxNumOfVertices;
 	private int maxNumOfEdges;
@@ -50,6 +56,8 @@ public class PlanarSubdivision implements Serializable {
 	 * The constructor of this class.
 	 */
 	public PlanarSubdivision() {
+		this.values = new HashMap<String, Object>();
+		this.keys = new ArrayList<String>();
 		maxNumOfVertices = 0;
 		maxNumOfEdges = 0;
 		maxNumOfFaces = 0;
@@ -61,6 +69,8 @@ public class PlanarSubdivision implements Serializable {
 	 */
 	public PlanarSubdivision(String id) {
 		this.id = id;
+		this.values = new HashMap<String, Object>();
+		this.keys = new ArrayList<String>();
 	}
 
 	/**
@@ -91,6 +101,68 @@ public class PlanarSubdivision implements Serializable {
 		this.id = id;
 	}
 
+	/** 
+	 * Returns a value of this face.
+	 * @param key The key of the value.
+	 * @return The face value.
+	 */
+	public Object getValue(String key) {
+		return this.values.get(key);
+	}
+
+	/**
+	 * The method set a value at a key of the face values.
+	 * @param key The key of the value.
+	 * @param value The value.
+	 */
+	public void setValue(String key, Object value) {
+		if (!this.keys.contains(key)) {
+			this.keys.add(key);
+		}
+		this.values.put(key, value);
+	}
+
+	/**
+	 * Returns true if the node has the point values for the key.
+	 * 
+	 * @param key The key of the point values.
+	 * @return True if the node has the point values for the key.
+	 */
+	public boolean valuesContainsKey(String key) {
+		return this.values.containsKey(key);
+	}
+
+	/**
+	 * The method return the values.
+	 * 
+	 * @return Returns The values.
+	 */
+	public HashMap<String, Object> getValues() {
+		return this.values;
+	}
+
+	/**
+	 * Returns the keys of this face.
+	 * @return The keys of this face.
+	 */
+	public ArrayList<String> getKeys() {
+		return keys;
+	}
+
+	/**
+	 * @param keys The keys to set.
+	 */
+	public void setKeys(ArrayList<String> keys) {
+		this.keys = keys;
+	}
+
+	/**The method sets the HashMap.
+	 * @param values the values to set
+	 */
+	public void setValues(HashMap<String, Object> values) {
+		this.values = values;
+	}
+	
 	/**
 	 * @return Returns the vertexList.
 	 */

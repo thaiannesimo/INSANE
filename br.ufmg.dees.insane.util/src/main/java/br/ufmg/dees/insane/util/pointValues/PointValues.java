@@ -101,9 +101,9 @@ public abstract class PointValues implements Serializable {
 	public abstract boolean getBooleanPointValue(int i);
 
 	/**
-	 * Returns the boolean at position i of the String[] of Point Values.
+	 * Returns the string at position i of the String[] of Point Values.
 	 * @param i position
-	 * @return The boolean at position i of the String[] of Point Values.
+	 * @return The string at position i of the String[] of Point Values.
 	 */
 	public abstract String getStringPointValue(int i);
 
