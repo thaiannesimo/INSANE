@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
+import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -104,7 +104,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		this.setConstitutiveModel(new OnePointConstModel());
-		continuousPointModel = new TimoPoint();
+		continuousPointModel = new EulerPoint();
 	
 		this.addMaterial("Material", "ConcreteEC2", this.getValidMaterialMap("ConcreteEC2"));
 		HalfEdgeDataStructure data = new HalfEdgeDataStructure();
@@ -238,9 +238,10 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 				matPoint.setLabel("MP-" +f.getId().trim());
 				matPoint.setContinuousPointModel(continuousPointModel);
 				matPoint.setCm(this.getConstitutiveModel());
+				//matPoint.setCm(new OnePointConstModel());
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
-				matPoint.setPoint((IPoint3d) f.getValue("point"));
-				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
+				matPoint.setPoint(new IPoint3d(((IPoint3d) f.getValue("point")).getZ(), ((IPoint3d) f.getValue("point")).getY(), -((IPoint3d) f.getValue("point")).getX()));
+				matPoint.setVolume((Double) f.getValue("dz"), (Double) f.getValue("dy"),(Double) f.getValue("dx"));
 				matPoints.add(matPoint);
 			}
 						

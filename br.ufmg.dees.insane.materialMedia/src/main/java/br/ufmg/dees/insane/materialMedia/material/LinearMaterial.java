@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 
 
 /**
@@ -47,6 +48,7 @@ public class LinearMaterial extends Material {
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
 		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
+		al.add(new OnePointConstModel());
 		al.add(new LinearElasticConstModel());
 		return al;		
 	}
@@ -55,6 +57,8 @@ public class LinearMaterial extends Material {
 	@Override
 	public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
 		if (cm instanceof LinearElasticConstModel) {
+			return true;
+		} else if (cm instanceof OnePointConstModel) {
 			return true;
 		}
 		return false;

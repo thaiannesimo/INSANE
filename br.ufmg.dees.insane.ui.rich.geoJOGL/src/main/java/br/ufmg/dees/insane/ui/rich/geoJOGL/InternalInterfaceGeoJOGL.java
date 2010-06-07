@@ -535,6 +535,8 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 2);
 		
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
+		((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
+		((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
 	}
 
 	/** {@inheritDoc} */
