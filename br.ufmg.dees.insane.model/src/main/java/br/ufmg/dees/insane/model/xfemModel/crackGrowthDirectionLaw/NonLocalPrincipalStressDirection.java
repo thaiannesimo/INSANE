@@ -91,25 +91,96 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 	}
 	
 	public IVector getInitialDirection(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius, double tensileStrengthFactor, CrackTip cTip) throws Exception{
-		IMatrix stressTensor = this.getWeightedAverageOfStresses(elements,crackTipPoint, radius);
-		IEigenvalueDecomposition direction = new IEigenvalueDecomposition(stressTensor);
-		IMatrix eValues = direction.getD();
-		double majorValue = 0.0;
-		int a = 0;
-		for(int i=0; i<2; i++){
-			for(int j=0; j<2; j++){
-				if(i==j){
-					if(eValues.getElement(i,j) > majorValue){
-						majorValue = eValues.getElement(i,j);
-						a = i;
+		List<Degeneration> degenerations = new ArrayList<Degeneration>();
+		ListIterator<XFEMElement> elms = elements.listIterator();
+		while(elms.hasNext()){
+			XFEMElement el = (XFEMElement) elms.next();
+			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
+			while(dgs.hasNext()){
+				Degeneration dg = (Degeneration) dgs.next();
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+				IPoint3d gPoint = new IPoint3d(p.getElement(0), p.getElement(1), 0.0);
+				double distanceCTipToGP = crackTipPoint.distance(gPoint);
+				if(distanceCTipToGP <= radius){
+					ConstitutiveModel cm = dg.getRepresentation().getCm();
+					if(cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg, tensileStrengthFactor)){ 
+						if(!degenerations.contains(dg))
+							degenerations.add(dg);	
 					}
 				}
 			}
 		}
-		IMatrix eVectors = direction.getV();
-		IVector normalVector = new IVector(2);
-		eVectors.getColumn(a,normalVector);
-		return normalVector;
+		ListIterator<Degeneration> degenerationsIterator = degenerations.listIterator();
+		while(degenerationsIterator.hasNext()){
+			Degeneration degeneration = degenerationsIterator.next();
+			if(degeneration instanceof XFEMPrescribedDegeneration){
+				((XFEMPrescribedDegeneration)degeneration).setPickedForCrackDirectionComputation(true);
+			}
+		}
+		
+		IPoint3d cTP = crackTipPoint;
+		double A = (Math.PI * Math.pow(this.getDeclineL(),2))/4.0;
+		double sumW = 0.0;
+		elms = elements.listIterator();
+		while(elms.hasNext()){
+			XFEMElement el = (XFEMElement) elms.next();
+			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
+			while(dgs.hasNext()){
+				Degeneration dg = (Degeneration) dgs.next();
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+				if(((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()){
+					double w = this.getWeightedFunction(p,cTP);
+					sumW = sumW + (w * A);
+				}
+			}
+		}
+		
+		IVector sumNormalVector = new IVector(2);
+		sumNormalVector.zero();
+		elms = elements.listIterator();
+		while(elms.hasNext()){
+			XFEMElement el = (XFEMElement) elms.next();
+			ListIterator<Degeneration> dgs = el.getDegenerations().listIterator();
+			while(dgs.hasNext()){
+				Degeneration dg = (Degeneration) dgs.next();
+				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());	
+				if(((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()){
+					double w = this.getWeightedFunction(p,cTP);
+					w = w / sumW;
+					IVector stress = el.getDegenerationDualInternalVariables(dg);
+					IMatrix sigma = new IMatrix(2,2);
+					sigma.setElement(0, 0, stress.getElement(0));
+					sigma.setElement(1, 1, stress.getElement(1));
+					sigma.setElement(0, 1, stress.getElement(2));
+					sigma.setElement(1, 0, stress.getElement(2));
+					IEigenvalueDecomposition direction = new IEigenvalueDecomposition(sigma);
+					IMatrix eValues = direction.getD();
+					double majorValue = 0.0;
+					int a = 0;
+					for(int i=0; i<2; i++){
+						for(int j=0; j<2; j++){
+							if(i==j){
+								if(eValues.getElement(i,j) > majorValue){
+									majorValue = eValues.getElement(i,j);
+									a = i;
+								}
+							}
+						}
+					}
+					IMatrix eVectors = direction.getV();
+					IVector normalVector = new IVector(2);
+					eVectors.getColumn(a,normalVector);
+					normalVector.scale(w * A);
+					sumNormalVector.add(normalVector);
+					el.addOldDegenerations(dg);
+				}
+			}
+		}
+		IVector eigenVector = new IVector(2);
+		for(int i=0; i<2; i++)
+			eigenVector.setElement(i, sumNormalVector.getElement(i));
+		
+		return eigenVector;
 	}
 	
 	/**
@@ -334,6 +405,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		pCrack[2] = crackTipPoint.getZ();
 		double px, py, pz;
 		List<Degeneration> degenerations = new ArrayList<Degeneration>();
+		double tolerance = 0.20 * radius;
 		ListIterator<XFEMElement> elms = elements.listIterator();
 		while(elms.hasNext()){
 			XFEMElement el = (XFEMElement) elms.next();
@@ -351,15 +423,15 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 						pz = gPoint.getZ(); 
 						//On, Above, Below Test
 						double onAboveBelowTest = m[0]*(px - pCrack[0]) + m[1]*(py - pCrack[1]) + m[2]*(pz - pCrack[2]);
-						if(onAboveBelowTest > 1.0e-5)
+						if(onAboveBelowTest > tolerance)
 							degenerationsAboveCrack.add(dg);
-						else if(onAboveBelowTest < 1.0e-5)
+						else if(onAboveBelowTest < tolerance)
 							degenerationsBelowCrack.add(dg);
-						else if(Math.abs(onAboveBelowTest) <= 1.0e-5)
+						else if(Math.abs(onAboveBelowTest) <= tolerance)
 							degenerationsOnCrack.add(dg);
 						
 						if(!degenerations.contains(dg))
-							degenerations.add(dg);
+							degenerations.add(dg);	
 					}
 				}
 			}
@@ -369,13 +441,69 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 //		int nBelow = degenerationsBelowCrack.size();
 //		int nOn = degenerationsOnCrack.size();
 //		int n = degenerations.size();
-//		if(n == 2){
-//			if(nAbove == 2 || nBelow == 2 || nOn == 1)
-//				degenerations.remove(pickedMajorDistDg);
-//		}
-//		if((n >= 3) && (n % 2 != 0)){
-//			if(nAbove != nBelow)
-//				degenerations.remove(pickedClosestDg);
+//		if(n >= 2){
+////			if(nAbove == nBelow && nOn != 0){
+////				ListIterator<Degeneration> dgsOn = degenerationsOnCrack.listIterator();
+////				while(dgsOn.hasNext()){
+////					Degeneration dgOn = dgsOn.next();
+////					if(degenerations.contains(dgOn))
+////						degenerations.remove(dgOn);
+////				}
+////			}
+//			if(nOn != 0){
+//				ListIterator<Degeneration> dgsAbove = degenerationsAboveCrack.listIterator();
+//				while(dgsAbove.hasNext()){
+//					Degeneration dgAbove = dgsAbove.next();
+//					if(degenerations.contains(dgAbove))
+//						degenerations.remove(dgAbove);
+//				}
+//				ListIterator<Degeneration> dgsBelow = degenerationsBelowCrack.listIterator();
+//				while(dgsBelow.hasNext()){
+//					Degeneration dgBelow = dgsBelow.next();
+//					if(degenerations.contains(dgBelow))
+//						degenerations.remove(dgBelow);
+//				}
+//			}
+////			else if(nAbove != nBelow){
+////				List<Degeneration> pickedDgList;
+////				if(nAbove > nBelow)
+////					pickedDgList = degenerationsAboveCrack;
+////				else
+////					pickedDgList = degenerationsBelowCrack;
+////				int i = 0;
+////				ListIterator<Degeneration> dgsAboveBelow = pickedDgList.listIterator();
+////				while(dgsAboveBelow.hasNext() && i<(Math.abs(nAbove-nBelow))){
+////					Degeneration dgAboveBelow = dgsAboveBelow.next();
+////					if(degenerations.contains(dgAboveBelow)){
+////						degenerations.remove(dgAboveBelow);
+////						i++;
+////					}	
+////				}
+////				if(nOn != 0){
+////					ListIterator<Degeneration> dgsOn = degenerationsOnCrack.listIterator();
+////					while(dgsOn.hasNext()){
+////						Degeneration dgOn = dgsOn.next();
+////						if(degenerations.contains(dgOn))
+////							degenerations.remove(dgOn);
+////					}
+////				}	
+////			}
+//			else if(nAbove != nBelow && nOn == 0 && (nAbove != 0 && nBelow != 0)){
+//				List<Degeneration> pickedDgList;
+//				if(nAbove > nBelow)
+//					pickedDgList = degenerationsAboveCrack;
+//				else
+//					pickedDgList = degenerationsBelowCrack;
+//				int i = 0;
+//				ListIterator<Degeneration> dgsAboveBelow = pickedDgList.listIterator();
+//				while(dgsAboveBelow.hasNext() && i<(Math.abs(nAbove-nBelow))){
+//					Degeneration dgAboveBelow = dgsAboveBelow.next();
+//					if(degenerations.contains(dgAboveBelow)){
+//						degenerations.remove(dgAboveBelow);
+//						i++;
+//					}	
+//				}
+//			}
 //		}
 			
 		ListIterator<Degeneration> degenerationsIterator = degenerations.listIterator();

@@ -323,7 +323,11 @@ public class CrackTip extends EnrichmentItem {
 		if(this.normalCrackVector == null)
 			normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getInitialDirection(setOfElms, center, gaussPointsRadius, tensileStrengthFactor, this);
 		else
-			normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(setOfElms, center, gaussPointsRadius, tensileStrengthFactor, this);	
+			normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(setOfElms, center, gaussPointsRadius, tensileStrengthFactor, this);
+		
+//		normalDirection = new IVector(2);
+//		normalDirection.setElement(0, 1.0);
+//		normalDirection.setElement(1, 0.0);
 		
 		this.setCrackSystemVectors(normalDirection);
 		
@@ -348,7 +352,7 @@ public class CrackTip extends EnrichmentItem {
 				if(updatedCrackTipPoint == null){
 					inCircleRadius = 3.0 * Math.sqrt(currentTipElement.getMyArea());
 					gaussPointsRadius = 3.0 * Math.sqrt(currentTipElement.getMyArea());
-					a = "ENRICHED ELEMENTS ARE EXCLUDED";
+					a = "SPLITTED ELEMENTS ARE EXCLUDED";
 					setOfElms = this.getSetOfElementsForCrackDirectionComputation(currentTipElement, currentCrackTipPoint, inCircleRadius, a);
 					tensileStrengthFactor = 1.0 * ((CohesiveCrackPropagation)model.getCrackPropagation()).getTensileStrength();
 					normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(setOfElms, currentCrackTipPoint, gaussPointsRadius, tensileStrengthFactor, this);

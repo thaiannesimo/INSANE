@@ -107,8 +107,8 @@ public class CrackPathComposer implements Composable {
 			ListIterator<LineDraw> sts = crackDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
-				((LineDraw) draw).setColor(Color.WHITE);
-				((LineDraw) draw).setWidth(1.0f);
+				((LineDraw) draw).setColor(Color.DARK_GRAY);
+				((LineDraw) draw).setWidth(2.0f);
 				draw.draw(g);
 			}
 		}

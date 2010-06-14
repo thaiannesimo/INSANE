@@ -354,16 +354,29 @@ public class CrackInterior extends EnrichmentItem {
 			}
 			else if(tip.isOnEdge(e)){
 				
-				double radius = 3.0 * Math.sqrt(e.getMyArea());
+				double radius = 1.5 * Math.sqrt(e.getMyArea());
 				IPoint3d currentCrackTipPoint = new IPoint3d(cTip.getTipSegment().getFirstPoint().getX(),cTip.getTipSegment().getFirstPoint().getY());
-				List<XFEMElement> elements = new ArrayList<XFEMElement>();
-				elements.add(e);
-				double tensileStrengthFactor = ((CohesiveCrackPropagation)model.getCrackPropagation()).getTensileStrength();
+				
+				List<XFEMElement> setOfElms = null;
+				List<XFEMElement> inCircleElms = null;
+				inCircleElms = cTip.getInCircleElms(e, currentCrackTipPoint, radius);
+				List<XFEMElement> inCircleElmsNotEnriched = new ArrayList<XFEMElement>();
+				ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
+				while(inCircleElmsIterator.hasNext()){
+					XFEMElement elm = inCircleElmsIterator.next();
+					if(!elm.isEnriched())
+						inCircleElmsNotEnriched.add(elm);
+				}
+				setOfElms = inCircleElmsNotEnriched;
+				if(setOfElms.isEmpty())
+					setOfElms.add(e);
+				
+				double tensileStrengthFactor = 0.0 * ((CohesiveCrackPropagation)model.getCrackPropagation()).getTensileStrength();
 				IVector normalDirection;
 				if(cTip.getNormalCrackVector() == null)
-					normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getInitialDirection(elements,currentCrackTipPoint,radius,tensileStrengthFactor,cTip);
+					normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getInitialDirection(setOfElms,currentCrackTipPoint,radius,tensileStrengthFactor,cTip);
 				else
-					normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(elements,currentCrackTipPoint,radius,tensileStrengthFactor,cTip);
+					normalDirection = ((NonLocalPrincipalStressDirection)model.getDirectionLaw()).getDirection(setOfElms,currentCrackTipPoint,radius,tensileStrengthFactor,cTip);
 				
 				double norm1 = Math.sqrt(Math.pow(normalDirection.getElement(0), 2.0) + Math.pow(normalDirection.getElement(1), 2.0));
 				double xNorm1 = normalDirection.getElement(0)/norm1;
