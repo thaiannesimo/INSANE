@@ -557,7 +557,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			/*****************************************/
 			element.setShape(new LinearCubic1DCart());
 			/*****************************************/
-			element.setConstitutiveModel(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
+			element.setConstitutiveModel(super.getConstitutiveModel());
 			element.addDegeneration((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
 			
 			/*****************************************/
@@ -569,8 +569,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial());
 			}
 			
-			if (!model.getConstitutiveModelsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0))) {
-				model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
+			if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
+				model.add(super.getConstitutiveModel());
 			}
 			/*****************************************/
 			
@@ -811,7 +811,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			}
 		}
 		
-		
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 			Edge edge = dataStructure.getEdgesList().get(i);
 		
@@ -846,12 +845,10 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 					}
 				}		
 				
-				
-				
-//				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
-//						&& (edgesWithTemp.contains(edge.getId()))) {
-//					d++;
-//				}
+				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
+						&& (edgesWithTemp.contains(edge.getId()))) {
+					d++;
+				}
 				
 				if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
 					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
@@ -936,7 +933,5 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-
 
 }
