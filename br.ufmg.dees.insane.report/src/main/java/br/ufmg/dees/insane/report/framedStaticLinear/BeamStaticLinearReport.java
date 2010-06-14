@@ -160,12 +160,13 @@ public class BeamStaticLinearReport extends Report {
 			inputCSs.setFont(super.getFont("bold"));
 			inputInfo.add(inputCSs);
 			
-			PdfPTable tableCSs = new PdfPTable(3);
+			PdfPTable tableCSs = new PdfPTable(4);
 			tableCSs.addCell(getCell("Seção Transversal", true));
 			tableCSs.addCell(getCell("Iz", true));
 			tableCSs.addCell(getCell("Área", true));
+			tableCSs.addCell(getCell("Material", true));
 			tableCSs.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tableCSs.setWidthPercentage(3 * 16);
+			tableCSs.setWidthPercentage(4 * 16);
 			tableCSs.setHeaderRows(1);
 			
 			for (int i = 0; i < super.getCombinable().getDegenerationsKeys().size(); i++) {
@@ -173,6 +174,7 @@ public class BeamStaticLinearReport extends Report {
 				tableCSs.addCell(getCell(super.getCombinable().getDegenerationsKeys().get(i)));
 				tableCSs.addCell(getCell(nfS.format(map.get(Degeneration.INERTIA_Z)) + ""));
 				tableCSs.addCell(getCell(nfS.format(map.get(Degeneration.AREA)) + ""));
+				tableCSs.addCell(getCell(super.getCombinable().getMaterialKey(((Degeneration) super.getCombinable().getDegenerationsMap().get(super.getCombinable().getDegenerationsKeys().get(i))).getMaterial())));
 			}
 			
 			inputInfo.add(tableCSs);
@@ -210,15 +212,13 @@ public class BeamStaticLinearReport extends Report {
 			inputElements.setFont(super.getFont("bold"));
 			inputInfo.add(inputElements);
 			
-			PdfPTable tableElements = new PdfPTable(6);
+			PdfPTable tableElements = new PdfPTable(4);
 			tableElements.addCell(getCell("Elemento", true));
 			tableElements.addCell(getCell("Nó Inicial", true));
 			tableElements.addCell(getCell("Nó Final", true));
-			tableElements.addCell(getCell("Material", true));
 			tableElements.addCell(getCell("Seção Transversal", true));
-			tableElements.addCell(getCell("Modelo de Análise", true));
 			tableElements.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tableElements.setWidthPercentage(6 * 16);
+			tableElements.setWidthPercentage(4 * 16);
 			tableElements.setHeaderRows(1);
 			
 			for (int i = 0; i < super.getDataStructure().getFacesList().size(); i++) {
@@ -226,9 +226,7 @@ public class BeamStaticLinearReport extends Report {
 						+ ((ArrayList<String>) super.getDataStructure().getFacesList().get(i).getValue("Incidence")).get(1)));
 				tableElements.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFacesList().get(i).getValue("Incidence")).get(0)));
 				tableElements.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFacesList().get(i).getValue("Incidence")).get(1)));
-				tableElements.addCell(getCell((String) super.getDataStructure().getFacesList().get(i).getValue("Material")));
 				tableElements.addCell(getCell((String) super.getDataStructure().getFacesList().get(i).getValue("DEGENERATION")));
-				tableElements.addCell(getCell(super.getAnalysisModelLabel()));
 			}
 			
 			inputInfo.add(tableElements);

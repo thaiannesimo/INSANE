@@ -129,14 +129,14 @@ public class SpaceTrussStaticLinearReport extends Report {
 			inputInfo.add(Chunk.NEWLINE);
 			inputInfo.add(Chunk.NEWLINE);
 			
-			// Materials table
+			// Materials
 			Chunk inputMaterials = new Chunk("Lista de Materiais"); // 0 spaces
 			inputMaterials.setFont(super.getFont("bold"));
 			inputInfo.add(inputMaterials);
 			
 			PdfPTable tableMat = new PdfPTable(4);
 			
-			tableMat.addCell(getCell("Elemento", true));
+			tableMat.addCell(getCell("Material", true));
 			tableMat.addCell(getCell("E", true));
 			tableMat.addCell(getCell("G", true));
 			tableMat.addCell(getCell("Poisson", true));
@@ -155,24 +155,30 @@ public class SpaceTrussStaticLinearReport extends Report {
 			inputInfo.add(tableMat);
 			inputInfo.add(Chunk.NEWLINE);
 			
-			// Cross Sections table
+			// Cross Sections
 			Chunk inputCSs = new Chunk("Lista de Seções Transversais"); // 0 spaces
 			inputCSs.setFont(super.getFont("bold"));
 			inputInfo.add(inputCSs);
 			
-			PdfPTable tableCSs = new PdfPTable(3);
+			PdfPTable tableCSs = new PdfPTable(6);
 			tableCSs.addCell(getCell("Seção Transversal", true));
+			tableCSs.addCell(getCell("Ix", true));
+			tableCSs.addCell(getCell("Iy", true));
 			tableCSs.addCell(getCell("Iz", true));
 			tableCSs.addCell(getCell("Área", true));
+			tableCSs.addCell(getCell("Material", true));
 			tableCSs.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tableCSs.setWidthPercentage(3 * 16);
+			tableCSs.setWidthPercentage(6 * 16);
 			tableCSs.setHeaderRows(1);
 			
 			for (int i = 0; i < super.getCombinable().getDegenerationsKeys().size(); i++) {
 				HashMap<String, Double> map = super.getCombinable().getDegenerationValues(super.getCombinable().getDegenerationsKeys().get(i));
 				tableCSs.addCell(getCell(super.getCombinable().getDegenerationsKeys().get(i)));
+				tableCSs.addCell(getCell(nfS.format(map.get(Degeneration.INERTIA_X)) + ""));
+				tableCSs.addCell(getCell(nfS.format(map.get(Degeneration.INERTIA_Y)) + ""));
 				tableCSs.addCell(getCell(nfS.format(map.get(Degeneration.INERTIA_Z)) + ""));
 				tableCSs.addCell(getCell(nfS.format(map.get(Degeneration.AREA)) + ""));
+				tableCSs.addCell(getCell(super.getCombinable().getMaterialKey(((Degeneration) super.getCombinable().getDegenerationsMap().get(super.getCombinable().getDegenerationsKeys().get(i))).getMaterial())));
 			}
 			
 			inputInfo.add(tableCSs);
@@ -210,15 +216,13 @@ public class SpaceTrussStaticLinearReport extends Report {
 			inputElements.setFont(super.getFont("bold"));
 			inputInfo.add(inputElements);
 			
-			PdfPTable tableElements = new PdfPTable(6);
+			PdfPTable tableElements = new PdfPTable(4);
 			tableElements.addCell(getCell("Elemento", true));
 			tableElements.addCell(getCell("Nó Inicial", true));
 			tableElements.addCell(getCell("Nó Final", true));
-			tableElements.addCell(getCell("Material", true));
 			tableElements.addCell(getCell("Seção Transversal", true));
-			tableElements.addCell(getCell("Modelo de Análise", true));
 			tableElements.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tableElements.setWidthPercentage(6 * 16);
+			tableElements.setWidthPercentage(4 * 16);
 			tableElements.setHeaderRows(1);
 			
 			for (int i = 0; i < super.getDataStructure().getFacesList().size(); i++) {
@@ -226,9 +230,7 @@ public class SpaceTrussStaticLinearReport extends Report {
 						+ ((ArrayList<String>) super.getDataStructure().getFacesList().get(i).getValue("Incidence")).get(1)));
 				tableElements.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFacesList().get(i).getValue("Incidence")).get(0)));
 				tableElements.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFacesList().get(i).getValue("Incidence")).get(1)));
-				tableElements.addCell(getCell((String) super.getDataStructure().getFacesList().get(i).getValue("Material")));
 				tableElements.addCell(getCell((String) super.getDataStructure().getFacesList().get(i).getValue("DEGENERATION")));
-				tableElements.addCell(getCell(super.getAnalysisModelLabel()));
 			}
 			
 			inputInfo.add(tableElements);
