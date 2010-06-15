@@ -27,12 +27,6 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.parser.FemModelToPostpModel;
-import br.ufmg.dees.insane.persistence.StepModel;
-
 /**
  * @author Samuel Silva Penna
  */
@@ -55,28 +49,28 @@ public class ModelKeys {
 	 * @return The keys of this model.
 	 */
 	public ArrayList<String> getKeys() {
-		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
-		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
-
-		PostpModel postpModel = new PostpModel();
-		try {
-			postpModel.addStep(parserPostpModel.getStepPostp());
-		} catch (Exception e) {
-
-		}
-
-		ArrayList<PointModel> points = postpModel.getStepList().get(0).getGeoPostpModelList().get(0).getPoints();
-		for (int i = 0; i < points.size(); i++) {
-			PointModel p = points.get(i);
-			for (int j = 0; j < p.getKeys().size(); j++) {
-				String key = (p).getKeys().get(j);
-				if (p.getValue(key) instanceof Double) {
-					if (!this.checkKey(keys, key)) {
-						keys.add(key);
-					}
-				}
-			}
-		}
+//		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
+//		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
+//
+//		PostpModel postpModel = new PostpModel();
+//		try {
+//			postpModel.addStep(parserPostpModel.getStepPostp());
+//		} catch (Exception e) {
+//
+//		}
+//
+//		ArrayList<PointModel> points = postpModel.getStepList().get(0).getGeoPostpModelList().get(0).getPoints();
+//		for (int i = 0; i < points.size(); i++) {
+//			PointModel p = points.get(i);
+//			for (int j = 0; j < p.getKeys().size(); j++) {
+//				String key = (p).getKeys().get(j);
+//				if (p.getValue(key) instanceof Double) {
+//					if (!this.checkKey(keys, key)) {
+//						keys.add(key);
+//					}
+//				}
+//			}
+//		}
 		return keys;
 	}
 

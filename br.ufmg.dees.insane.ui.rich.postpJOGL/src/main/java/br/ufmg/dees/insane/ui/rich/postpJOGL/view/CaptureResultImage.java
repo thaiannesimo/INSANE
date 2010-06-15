@@ -36,10 +36,10 @@ import javax.imageio.stream.ImageOutputStream;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 
 /**
  * This class is an implementation of the interface Command. its unabled to undo or redo. its
@@ -78,61 +78,61 @@ public class CaptureResultImage {
 	 * The method capture the drawing area image.
 	 */
 	public void capture() {
-		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
-		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
-
-		PostpModel postpModel = new PostpModel();
-		try {
-			postpModel.addStep(parserPostpModel.getStepPostp());
-		} catch (Exception e1) {
-			// TODO Auto-generated catch block
-			// do nothing!
-		}
-		postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
-
-		InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-		intFrame.validate();
-		intFrame.setPostpModel(postpModel);
-		intFrame.setModel(postpModel.getStepList().get(0));
-		intFrame.setTitle(postpModel.getLabel());
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setBackground(Color.WHITE);
-
-		PostpViewStateJOGL state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		state.setBgcolor(Color.WHITE);
-		state.getEdgeVisualizable().setColor(new Color(29, 72, 123));
-		state.getEdgeVisualizable().setWidth(0.5f);
-		state.getElementsPlotContoursViewState().setContourOnOff(false);
-		state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-		state.getNodalsPlotContoursViewState().setContourOnOff(true);
-		state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-		state.getNodalsPlotContoursViewState().setKeyValue(this.key);
-		state.getScaleColorsViewState().setScaleContoursOnOff(true);
-		state.getScaleColorsViewState().setBackgroundOnOff(false);
-		state.getScaleColorsViewState().setPalette("Full32Colors");
-		state.getScaleColorsViewState().setInfoPosition("TR3");
-		// ((PostpController)(intFrame).getView().getController()).width = 2;
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-
-		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
-		ImageWriter writer = writers.next();
-
-		try {
-			ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
-			writer.setOutput(ios);
-			// getting and writing the buffered image in the output stream
-			if (intFrame instanceof InternalInterfacePostpJOGL) {
-				// writer.write(((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().getImage());
-			} else {
-				System.out.println("No image to capture");
-			}
-			writer.reset();
-		} catch (IllegalArgumentException e) {
-			System.out.println("One of the arguments to write image is null");
-			e.printStackTrace();
-		} catch (IOException ie) {
-			System.out.println("Exception occured in I/O");
-			ie.printStackTrace();
-		}
+//		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
+//		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
+//
+//		PostpModel postpModel = new PostpModel();
+//		try {
+//			//postpModel.addStep(parserPostpModel.getStepPostp());
+//		} catch (Exception e1) {
+//			// TODO Auto-generated catch block
+//			// do nothing!
+//		}
+//		postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
+//
+//		InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+//		intFrame.validate();
+//		intFrame.setPostpModel(postpModel);
+//		intFrame.setModel(postpModel.getStepList().get(0));
+//		intFrame.setTitle(postpModel.getLabel());
+//		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setBackground(Color.WHITE);
+//
+//		PostpViewStateJOGL state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+//		state.setBgcolor(Color.WHITE);
+//		state.getEdgeVisualizable().setColor(new Color(29, 72, 123));
+//		state.getEdgeVisualizable().setWidth(0.5f);
+//		state.getElementsPlotContoursViewState().setContourOnOff(false);
+//		state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+//		state.getNodalsPlotContoursViewState().setContourOnOff(true);
+//		state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+//		state.getNodalsPlotContoursViewState().setKeyValue(this.key);
+//		state.getScaleColorsViewState().setScaleContoursOnOff(true);
+//		state.getScaleColorsViewState().setBackgroundOnOff(false);
+//		state.getScaleColorsViewState().setPalette("Full32Colors");
+//		state.getScaleColorsViewState().setInfoPosition("TR3");
+//		// ((PostpController)(intFrame).getView().getController()).width = 2;
+//		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+//
+//		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
+//		ImageWriter writer = writers.next();
+//
+//		try {
+//			ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
+//			writer.setOutput(ios);
+//			// getting and writing the buffered image in the output stream
+//			if (intFrame instanceof InternalInterfacePostpJOGL) {
+//				// writer.write(((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().getImage());
+//			} else {
+//				System.out.println("No image to capture");
+//			}
+//			writer.reset();
+//		} catch (IllegalArgumentException e) {
+//			System.out.println("One of the arguments to write image is null");
+//			e.printStackTrace();
+//		} catch (IOException ie) {
+//			System.out.println("Exception occured in I/O");
+//			ie.printStackTrace();
+//		}
 	}
 
 	/**

@@ -32,11 +32,10 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.AddGraphicDialog;
 
 /**
@@ -47,7 +46,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.AddGraphicDialog;
 public class GraphicCommand implements Command {
 
 	private InternalInterfacePostpJOGL intFrame;
-	private StepPostp model;
+	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 	private ViewStateJOGL vs;
 
@@ -63,17 +62,13 @@ public class GraphicCommand implements Command {
 	public void execute() {
 		if (this.intFrame != null) {
 			ArrayList<String> keys = new ArrayList<String>();
-			ArrayList<String> keysDG = new ArrayList<String>();
-			this.vs = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 			this.model = this.intFrame.getModel();
-			this.postpModel = this.intFrame.getPostpModel();
-
-			// nodes list
-			for (int i = 0; i < (this.model.getGeoPostpModelList().get(0)).getPoints().size(); i++) {
-				PointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
-				for (int j = 0; j < p.getKeys().size(); j++) {
-					String key = (p).getKeys().get(j);
-					if (p.getValue(key) instanceof Double) {
+			
+			for (int i = 0; i < this.model.getVertices().size(); i++) {
+				Vertex v = this.model.getVertices().get(i);
+				for (int j = 0; j < v.getKeys().size(); j++) {
+					String key = v.getKeys().get(j);
+					if (v.getValue(key) instanceof Double) {
 						// add the keys if only the keys wasn't add yet.
 						if (!this.checkKey(keys, key)) {
 							keys.add(key);
@@ -81,50 +76,56 @@ public class GraphicCommand implements Command {
 					}
 				}
 			}
-
-			// degenerations list
-			for (int i = 0; i < (this.model.getGeoPostpModelList().get(1)).getPoints().size(); i++) {
-				PointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
-				for (int j = 0; j < p.getKeys().size(); j++) {
-					String key = (p).getKeys().get(j);
-					if (p.getValue(key) instanceof Double) {
-						// add the keys if only the keys wasn't add yet.
-						if (!this.checkKey(keysDG, key)) {
-							keysDG.add(key);
-						}
-					}
-				}
-			}
-
-			for (int i = 0; i < postpModel.getStepList().size(); i++) {
-				StepPostp step = postpModel.getStepList().get(i);
-				for (int j = 0; j < step.getKeys().size(); j++) {
-					String key = step.getKeys().get(j);
-					if (step.getStepValue(key) instanceof Double) {
-						// add the keys if only the keys wasn't add yet.
-						if (!this.checkKey(keys, key)) {
-							keys.add(key);
-							keysDG.add(key);
-						}
-					}
-				}
-			}
-
-			// nodes list
-			String[] keysString = new String[keys.size() + 1];
+			keys.add("FinalLoadFactor");
+			
+			String[] keysString = new String[keys.size()];
 			for (int k = 0; k < keys.size(); k++) {
 				keysString[k] = keys.get(k);
 			}
-
-			// degenerations list
-			String[] keysStringDG = new String[keysDG.size() + 1];
-			for (int k = 0; k < keysDG.size(); k++) {
-				keysStringDG[k] = keysDG.get(k);
-			}
-
-			this.vs = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-
-			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
+//
+//			// degenerations list
+//			for (int i = 0; i < (this.model.getGeoPostpModelList().get(1)).getPoints().size(); i++) {
+//				PointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
+//				for (int j = 0; j < p.getKeys().size(); j++) {
+//					String key = (p).getKeys().get(j);
+//					if (p.getValue(key) instanceof Double) {
+//						// add the keys if only the keys wasn't add yet.
+//						if (!this.checkKey(keysDG, key)) {
+//							keysDG.add(key);
+//						}
+//					}
+//				}
+//			}
+//
+//			for (int i = 0; i < postpModel.getStepList().size(); i++) {
+//				StepPostp step = postpModel.getStepList().get(i);
+//				for (int j = 0; j < step.getKeys().size(); j++) {
+//					String key = step.getKeys().get(j);
+//					if (step.getStepValue(key) instanceof Double) {
+//						// add the keys if only the keys wasn't add yet.
+//						if (!this.checkKey(keys, key)) {
+//							keys.add(key);
+//							keysDG.add(key);
+//						}
+//					}
+//				}
+//			}
+//
+//			// nodes list
+//			String[] keysString = new String[keys.size() + 1];
+//			for (int k = 0; k < keys.size(); k++) {
+//				keysString[k] = keys.get(k);
+//			}
+//
+//			// degenerations list
+//			String[] keysStringDG = new String[keysDG.size() + 1];
+//			for (int k = 0; k < keysDG.size(); k++) {
+//				keysStringDG[k] = keysDG.get(k);
+//			}
+//
+//			this.vs = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+//
+			ArrayList<Object> aux = ((IViewJOGL)((InternalInterfacePostpJOGL)this.intFrame).getView()).getControllerJOGL().getSelection();
 			ArrayList<Vertex> selection = new ArrayList<Vertex>();
 			for (int i = 0; i < aux.size(); i++) {
 				if (aux.get(i) instanceof Vertex) {
@@ -134,7 +135,7 @@ public class GraphicCommand implements Command {
 			AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame, this.vs);
 			dlg.setPostpModel(this.postpModel);
 			dlg.setKeysValues(keysString);
-			dlg.setKeysValuesDG(keysStringDG);
+			//dlg.setKeysValuesDG(keysStringDG);
 			dlg.setSelection(selection);
 			dlg.init();
 
@@ -168,22 +169,6 @@ public class GraphicCommand implements Command {
 	/** {@inheritDoc} */
 	public void redo() {
 
-	}
-
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
-
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
 	}
 
 	/**

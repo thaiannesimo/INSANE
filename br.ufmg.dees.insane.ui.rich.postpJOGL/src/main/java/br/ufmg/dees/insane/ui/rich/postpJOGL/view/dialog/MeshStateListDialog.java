@@ -51,9 +51,9 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -387,7 +387,7 @@ public class MeshStateListDialog extends JDialog {
 			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(this.stepPostp);
+			intFrame.setModel(((StepPostp)this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();

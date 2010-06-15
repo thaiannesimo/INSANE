@@ -48,12 +48,8 @@ import org.w3c.dom.Document;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.model.postp.Boundary;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
-import br.ufmg.dees.insane.model.postp.Patch;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
 /**
  * This class is an implementation of the interface Command. Its unabled to undo or redo. Its "execute" method encodes the current fem model as a XML
@@ -88,50 +84,50 @@ public class ExportXMLCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		validFile = false;
-		while (!validFile) {
-			fileChooser.setDialogTitle("Export XML");
-			int retVal = fileChooser.showDialog(parent, "Export");
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Getting the file name
-				String s = fileChooser.getSelectedFile().getName();
-				// Getting the file extension
-				String ext = new String();
-				int i = s.lastIndexOf('.');
-				if (i > 0 && i < s.length() - 1) {
-					ext = s.substring(i + 1).toLowerCase();
-				}
-				// Comparing the extension
-				if (!ext.equals("xml")) {
-					s = s + ".xml";
-					File file = fileChooser.getSelectedFile();
-					// Changing the file in case of no good extensions
-					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-				}
-				// Checks if the file exists
-				if (fileChooser.getSelectedFile().exists()) {
-					int value = 10;
-					value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-					if (value == JOptionPane.YES_OPTION) {
-						validFile = true;
-					}
-				} else {
-					validFile = true;
-				}
-			} else {
-				return;
-			}
-		}
-		try {
-			stepPostp = parent.getModel();
-			fillFileFromModel();
-			serializeDOMTreeIntoXMLDocument(fileChooser.getSelectedFile() + "");
-		} catch (NullPointerException e) {
-
-		} catch (Exception e) {
-
-		}
-		validFile = false;
+//		validFile = false;
+//		while (!validFile) {
+//			fileChooser.setDialogTitle("Export XML");
+//			int retVal = fileChooser.showDialog(parent, "Export");
+//			if (retVal == JFileChooser.APPROVE_OPTION) {
+//				// Getting the file name
+//				String s = fileChooser.getSelectedFile().getName();
+//				// Getting the file extension
+//				String ext = new String();
+//				int i = s.lastIndexOf('.');
+//				if (i > 0 && i < s.length() - 1) {
+//					ext = s.substring(i + 1).toLowerCase();
+//				}
+//				// Comparing the extension
+//				if (!ext.equals("xml")) {
+//					s = s + ".xml";
+//					File file = fileChooser.getSelectedFile();
+//					// Changing the file in case of no good extensions
+//					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+//				}
+//				// Checks if the file exists
+//				if (fileChooser.getSelectedFile().exists()) {
+//					int value = 10;
+//					value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+//					if (value == JOptionPane.YES_OPTION) {
+//						validFile = true;
+//					}
+//				} else {
+//					validFile = true;
+//				}
+//			} else {
+//				return;
+//			}
+//		}
+//		try {
+//			stepPostp = parent.getModel();
+//			fillFileFromModel();
+//			serializeDOMTreeIntoXMLDocument(fileChooser.getSelectedFile() + "");
+//		} catch (NullPointerException e) {
+//
+//		} catch (Exception e) {
+//
+//		}
+//		validFile = false;
 	}
 
 	/**
@@ -154,149 +150,149 @@ public class ExportXMLCommand implements Command {
 	 * Fill a model from a postp file.
 	 */
 	public void fillFileFromModel() {
-		DocumentBuilder builder = null;
-		try {
-			builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
-		} catch (ParserConfigurationException pce) {
-
-		}
-
-		Document doc = builder.newDocument();
-
-		// Creating formator
-		DecimalFormat fmt = new DecimalFormat();
-		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-		fsym.setDecimalSeparator('.');
-		fmt.setDecimalFormatSymbols(fsym);
-
-		// All the classes which will be instantiated are declared here
-		PointModel point;
-		Boundary boundary;
-		Patch patch;
-
-		// Creating root DOM element "PostpData"
-		org.w3c.dom.Element root = doc.createElement("PostpData");
-		doc.appendChild(root);
-
-		// Creating DOM element "Step"
-		org.w3c.dom.Element elemStep = doc.createElement("Step");
-		elemStep.setAttribute("label", "" + stepPostp.getLabel());
-		root.appendChild(elemStep);
-
-		// Creating DOM element "GeoPostpModelList"
-		org.w3c.dom.Element elemGeoPostpModelList = doc.createElement("GeoPostpModelList");
-		elemStep.appendChild(elemGeoPostpModelList);
-
-		// Creating DOM elements "GeoPostpModel"
-		ListIterator<GeoPostpModel> geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
-
-		while (geoPostpModelIT.hasNext()) {
-			GeoPostpModel geoPostpModel = geoPostpModelIT.next();
-
-			// Creating DOM element "GeoPostpModel"
-			org.w3c.dom.Element elemGeoPostpModel = doc.createElement("GeoPostpModel");
-			elemGeoPostpModel.setAttribute("label", "" + geoPostpModel.getLabel());
-			elemGeoPostpModelList.appendChild(elemGeoPostpModel);
-
-			// Creating DOM element "PointsList"
-			org.w3c.dom.Element elemPointsList = doc.createElement("PointsList");
-			elemGeoPostpModel.appendChild(elemPointsList);
-
-			// Creating DOM elements "PointModel"
-			ListIterator<PointModel> pointsIT = geoPostpModel.getPoints().listIterator();
-			while (pointsIT.hasNext()) {
-				point = pointsIT.next();
-
-				org.w3c.dom.Element elemPointModel = doc.createElement("PointModel");
-				elemPointModel.setAttribute("label", "" + point.getLabel());
-				elemPointsList.appendChild(elemPointModel);
-
-				// Creating DOM elements "Coord"
-				org.w3c.dom.Element elemCoord = doc.createElement("Coord");
-				fmt.applyPattern("0.0000E00");
-				elemCoord.appendChild(doc.createTextNode(String.valueOf(fmt.format(point.getX()))));
-				elemCoord.appendChild(doc.createTextNode(" "));
-				elemCoord.appendChild(doc.createTextNode(String.valueOf(fmt.format(point.getY()))));
-				elemCoord.appendChild(doc.createTextNode(" "));
-				elemCoord.appendChild(doc.createTextNode(String.valueOf(fmt.format(point.getZ()))));
-				elemPointModel.appendChild(elemCoord);
-
-				// Creating DOM elements "value"
-				for (int j = 0; j < point.getValues().keySet().size(); j++) {
-					org.w3c.dom.Element elemValue = doc.createElement("Value");
-					elemValue.appendChild(doc.createTextNode(point.getKeys().get(j)));
-					elemValue.appendChild(doc.createTextNode(" "));
-					elemValue.appendChild(doc.createTextNode(String.valueOf((point.getValue(point.getKeys().get(j))))));
-					elemValue.appendChild(doc.createTextNode(" "));
-					elemPointModel.appendChild(elemValue);
-				}
-			}
-
-			// Creating DOM element "PointsList"
-			org.w3c.dom.Element elemPatchesList = doc.createElement("PatchesList");
-			elemGeoPostpModel.appendChild(elemPatchesList);
-
-			// Creating DOM elements "Patch"
-			ListIterator<Patch> patchesIT = geoPostpModel.getPatches().listIterator();
-			while (patchesIT.hasNext()) {
-				patch = patchesIT.next();
-				org.w3c.dom.Element elemPatch = doc.createElement("Patch");
-				elemPatch.setAttribute("label", "" + patch.getLabel());
-				elemPatchesList.appendChild(elemPatch);
-
-				// Creating DOM elements "patchPointsLabels"
-				org.w3c.dom.Element elemPatchPointsLabels = doc.createElement("PatchPointsLabels");
-				for (int i = 0; i < patch.getPointsLabels().length; i++) {
-					elemPatchPointsLabels.appendChild(doc.createTextNode(patch.getPointsLabels()[i]));
-					elemPatchPointsLabels.appendChild(doc.createTextNode(" "));
-					elemPatch.appendChild(elemPatchPointsLabels);
-				}
-
-			} // End of creating DOM element "Patch"
-
-			// Creating DOM element "BoundariesList"
-			org.w3c.dom.Element elemBoundariesList = doc.createElement("BoundariesList");
-			elemGeoPostpModel.appendChild(elemBoundariesList);
-
-			// Creating DOM elements "Boundary"
-			ListIterator<Boundary> boundariesIT = geoPostpModel.getBoundaries().listIterator();
-			while (boundariesIT.hasNext()) {
-				boundary = boundariesIT.next();
-				// Creating DOM element "Boundary"
-				org.w3c.dom.Element elemBoundary = doc.createElement("Boundary");
-				elemBoundary.setAttribute("label", "" + boundary.getLabel());
-				elemBoundariesList.appendChild(elemBoundary);
-
-				// Creating DOM elements "BoundPointsLabels"
-				org.w3c.dom.Element elemBoundPointsLabels = doc.createElement("BoundPointsLabels");
-				for (int i = 0; i < boundary.getPointsLabels().length; i++) {
-					elemBoundPointsLabels.appendChild(doc.createTextNode(boundary.getPointsLabels()[i]));
-					elemBoundPointsLabels.appendChild(doc.createTextNode(" "));
-					elemBoundary.appendChild(elemBoundPointsLabels);
-				}
-
-			} // End of creating DOM element "Boundary"
-
-		}
-
-		// Creating DOM elements "stepAttributes"
-		for (int j = 0; j < stepPostp.getKeys().size(); j++) {
-			org.w3c.dom.Element elemStepAttributes = doc.createElement("stepAttributes");
-			elemStepAttributes.appendChild(doc.createTextNode(stepPostp.getKeys().get(j)));
-			elemStepAttributes.appendChild(doc.createTextNode(" "));
-			elemStepAttributes.appendChild(doc.createTextNode(String.valueOf(fmt.format(stepPostp.getStepValue(stepPostp.getKeys().get(j))))));
-			elemStepAttributes.appendChild(doc.createTextNode(" "));
-			elemStep.appendChild(elemStepAttributes);
-		}
-
-		docOutput = doc;
-		// } //end of try
-
-		// catch (ParserConfigurationException pce){
-		// System.out.println("Could not create DOM parser.");
-		// System.out.println(pce.getMessage());
-		// System.exit(4);
-		// }
+//		DocumentBuilder builder = null;
+//		try {
+//			builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+//		} catch (ParserConfigurationException pce) {
+//
+//		}
+//
+//		Document doc = builder.newDocument();
+//
+//		// Creating formator
+//		DecimalFormat fmt = new DecimalFormat();
+//		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+//		fsym.setDecimalSeparator('.');
+//		fmt.setDecimalFormatSymbols(fsym);
+//
+//		// All the classes which will be instantiated are declared here
+//		PointModel point;
+//		Boundary boundary;
+//		Patch patch;
+//
+//		// Creating root DOM element "PostpData"
+//		org.w3c.dom.Element root = doc.createElement("PostpData");
+//		doc.appendChild(root);
+//
+//		// Creating DOM element "Step"
+//		org.w3c.dom.Element elemStep = doc.createElement("Step");
+//		elemStep.setAttribute("label", "" + stepPostp.getLabel());
+//		root.appendChild(elemStep);
+//
+//		// Creating DOM element "GeoPostpModelList"
+//		org.w3c.dom.Element elemGeoPostpModelList = doc.createElement("GeoPostpModelList");
+//		elemStep.appendChild(elemGeoPostpModelList);
+//
+//		// Creating DOM elements "GeoPostpModel"
+//		ListIterator<GeoPostpModel> geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
+//
+//		while (geoPostpModelIT.hasNext()) {
+//			GeoPostpModel geoPostpModel = geoPostpModelIT.next();
+//
+//			// Creating DOM element "GeoPostpModel"
+//			org.w3c.dom.Element elemGeoPostpModel = doc.createElement("GeoPostpModel");
+//			elemGeoPostpModel.setAttribute("label", "" + geoPostpModel.getLabel());
+//			elemGeoPostpModelList.appendChild(elemGeoPostpModel);
+//
+//			// Creating DOM element "PointsList"
+//			org.w3c.dom.Element elemPointsList = doc.createElement("PointsList");
+//			elemGeoPostpModel.appendChild(elemPointsList);
+//
+//			// Creating DOM elements "PointModel"
+//			ListIterator<PointModel> pointsIT = geoPostpModel.getPoints().listIterator();
+//			while (pointsIT.hasNext()) {
+//				point = pointsIT.next();
+//
+//				org.w3c.dom.Element elemPointModel = doc.createElement("PointModel");
+//				elemPointModel.setAttribute("label", "" + point.getLabel());
+//				elemPointsList.appendChild(elemPointModel);
+//
+//				// Creating DOM elements "Coord"
+//				org.w3c.dom.Element elemCoord = doc.createElement("Coord");
+//				fmt.applyPattern("0.0000E00");
+//				elemCoord.appendChild(doc.createTextNode(String.valueOf(fmt.format(point.getX()))));
+//				elemCoord.appendChild(doc.createTextNode(" "));
+//				elemCoord.appendChild(doc.createTextNode(String.valueOf(fmt.format(point.getY()))));
+//				elemCoord.appendChild(doc.createTextNode(" "));
+//				elemCoord.appendChild(doc.createTextNode(String.valueOf(fmt.format(point.getZ()))));
+//				elemPointModel.appendChild(elemCoord);
+//
+//				// Creating DOM elements "value"
+//				for (int j = 0; j < point.getValues().keySet().size(); j++) {
+//					org.w3c.dom.Element elemValue = doc.createElement("Value");
+//					elemValue.appendChild(doc.createTextNode(point.getKeys().get(j)));
+//					elemValue.appendChild(doc.createTextNode(" "));
+//					elemValue.appendChild(doc.createTextNode(String.valueOf((point.getValue(point.getKeys().get(j))))));
+//					elemValue.appendChild(doc.createTextNode(" "));
+//					elemPointModel.appendChild(elemValue);
+//				}
+//			}
+//
+//			// Creating DOM element "PointsList"
+//			org.w3c.dom.Element elemPatchesList = doc.createElement("PatchesList");
+//			elemGeoPostpModel.appendChild(elemPatchesList);
+//
+//			// Creating DOM elements "Patch"
+//			ListIterator<Patch> patchesIT = geoPostpModel.getPatches().listIterator();
+//			while (patchesIT.hasNext()) {
+//				patch = patchesIT.next();
+//				org.w3c.dom.Element elemPatch = doc.createElement("Patch");
+//				elemPatch.setAttribute("label", "" + patch.getLabel());
+//				elemPatchesList.appendChild(elemPatch);
+//
+//				// Creating DOM elements "patchPointsLabels"
+//				org.w3c.dom.Element elemPatchPointsLabels = doc.createElement("PatchPointsLabels");
+//				for (int i = 0; i < patch.getPointsLabels().length; i++) {
+//					elemPatchPointsLabels.appendChild(doc.createTextNode(patch.getPointsLabels()[i]));
+//					elemPatchPointsLabels.appendChild(doc.createTextNode(" "));
+//					elemPatch.appendChild(elemPatchPointsLabels);
+//				}
+//
+//			} // End of creating DOM element "Patch"
+//
+//			// Creating DOM element "BoundariesList"
+//			org.w3c.dom.Element elemBoundariesList = doc.createElement("BoundariesList");
+//			elemGeoPostpModel.appendChild(elemBoundariesList);
+//
+//			// Creating DOM elements "Boundary"
+//			ListIterator<Boundary> boundariesIT = geoPostpModel.getBoundaries().listIterator();
+//			while (boundariesIT.hasNext()) {
+//				boundary = boundariesIT.next();
+//				// Creating DOM element "Boundary"
+//				org.w3c.dom.Element elemBoundary = doc.createElement("Boundary");
+//				elemBoundary.setAttribute("label", "" + boundary.getLabel());
+//				elemBoundariesList.appendChild(elemBoundary);
+//
+//				// Creating DOM elements "BoundPointsLabels"
+//				org.w3c.dom.Element elemBoundPointsLabels = doc.createElement("BoundPointsLabels");
+//				for (int i = 0; i < boundary.getPointsLabels().length; i++) {
+//					elemBoundPointsLabels.appendChild(doc.createTextNode(boundary.getPointsLabels()[i]));
+//					elemBoundPointsLabels.appendChild(doc.createTextNode(" "));
+//					elemBoundary.appendChild(elemBoundPointsLabels);
+//				}
+//
+//			} // End of creating DOM element "Boundary"
+//
+//		}
+//
+//		// Creating DOM elements "stepAttributes"
+//		for (int j = 0; j < stepPostp.getKeys().size(); j++) {
+//			org.w3c.dom.Element elemStepAttributes = doc.createElement("stepAttributes");
+//			elemStepAttributes.appendChild(doc.createTextNode(stepPostp.getKeys().get(j)));
+//			elemStepAttributes.appendChild(doc.createTextNode(" "));
+//			elemStepAttributes.appendChild(doc.createTextNode(String.valueOf(fmt.format(stepPostp.getStepValue(stepPostp.getKeys().get(j))))));
+//			elemStepAttributes.appendChild(doc.createTextNode(" "));
+//			elemStep.appendChild(elemStepAttributes);
+//		}
+//
+//		docOutput = doc;
+//		// } //end of try
+//
+//		// catch (ParserConfigurationException pce){
+//		// System.out.println("Could not create DOM parser.");
+//		// System.out.println(pce.getMessage());
+//		// System.exit(4);
+//		// }
 
 	}
 

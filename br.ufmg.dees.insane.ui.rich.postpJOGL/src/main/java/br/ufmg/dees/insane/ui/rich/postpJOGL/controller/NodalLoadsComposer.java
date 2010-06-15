@@ -71,11 +71,11 @@ public class NodalLoadsComposer implements Composable {
 	 * @param view The view
 	 * @param vertices the vertices
 	 */
-	public NodalLoadsComposer(IViewJOGL view, LinkedList<Vertex> vertices) {
+	public NodalLoadsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
 		this.nodalLoadsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getNodalLoadVisualizable();
-		this.vertices = vertices;
+		this.vertices = model.getVertices();
 	}
 
 	/** {@inheritDoc} */

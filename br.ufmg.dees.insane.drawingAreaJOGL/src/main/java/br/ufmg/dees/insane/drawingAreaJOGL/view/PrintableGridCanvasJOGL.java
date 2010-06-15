@@ -91,7 +91,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	 * @param view the view.
 	 */
 	public PrintableGridCanvasJOGL(GLCapabilities caps, IViewJOGL view) {
-		//super(caps);
+		super(caps);
 		this.view = view;
 		this.addMouseListener(this);
 		this.addMouseWheelListener(this);
@@ -193,6 +193,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	 * @param glu glu.
 	 */
 	public void setUpLimits(GL gl, GLU glu) {
+		//gl.glScaled(100000, 100000,100000);
 		int width = this.getBounds().width;
 		int height = this.getBounds().height;
 		if (this.view.getViewStateJOGL().isPerspectiveOn()) {
@@ -246,6 +247,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
 			}
 		} else {
+			
 			gl.glOrtho(xLimMin, xLimMax, yLimMin, yLimMax, zLimMin, zLimMax);
 		}
 	}

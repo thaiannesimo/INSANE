@@ -35,6 +35,8 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Rectangle2D;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -55,15 +57,16 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewStateJOGL;
 
 /**
  * A dialog used to create and show sequences in a graphic.
@@ -75,7 +78,7 @@ public class AddGraphicDialog extends JDialog {
 
 	private ResourceBundle bundle;
 	private InternalInterfacePostpJOGL intFrame;
-	//private XYZPlotViewStateJOGL xyPlotViewState;
+	private XYZPlotViewStateJOGL xyPlotViewState;
 	private PostpModel postpModel;
 	private JList createdSequencesList;
 	private JTextField nodeLabelField;
@@ -106,7 +109,8 @@ public class AddGraphicDialog extends JDialog {
 	private int ini;
 	private int fin;
 	private final String[] stepLabels;
-
+	DecimalFormat fmt = new DecimalFormat();
+	DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
@@ -114,12 +118,16 @@ public class AddGraphicDialog extends JDialog {
 	 */
 	public AddGraphicDialog(InternalInterfacePostpJOGL parent, ViewStateJOGL vs) {
 		this.intFrame = parent;
-		//this.xyPlotViewState = new XYZPlotViewStateJOGL();
+		this.postpModel = this.intFrame.getPostpModel();
+		this.xyPlotViewState = new XYZPlotViewStateJOGL();
 		stepLabels = this.intFrame.getStepLabels();
 		this.ini = 0;
-		this.fin = this.intFrame.getPostpModel().getStepList().size() - 1;
+		this.fin = this.intFrame.getPostpModel().getModelList().size() - 1;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		this.setTitle(bundle.getString("dlgAddGraphicTitle"));
+		
+		fsym.setDecimalSeparator('.');
+		fmt.setDecimalFormatSymbols(fsym);
 	}
 
 	/**
@@ -240,7 +248,11 @@ public class AddGraphicDialog extends JDialog {
 			sequenceTitleField.setText(bundle.getString("dlgSequence") + " " + (sequences.size() + 1));
 			sequenceTitleField.setEnabled(true);
 			createPane.setEnabled(true);
-			nodeLabelField.setText(this.selection.get(0).getId());
+			String text = "";
+			for(int i=0;i<this.selection.size();i++){
+				text +=this.selection.get(i).getId()+";"; 
+			}
+			nodeLabelField.setText(text);
 		}
 
 		newButton.addActionListener(new ActionListener() {
@@ -400,29 +412,20 @@ public class AddGraphicDialog extends JDialog {
 		container.add(c);
 	}
 
-	// /**
-	// * The method sets up dialog values.
-	// */
-	// private void setUpDialogValues() {
-	// if (xyPlotViewState.getSequencesViewList().size() != 0) {
-	// for (int i = 0; i < xyPlotViewState.getSequencesViewList().size(); i++) {
-	// //
-	// sequences.add(((SequenceViewState)xyPlotViewState.getSequencesViewList().get(i)).getLabel());
-	// }
-	// }
-	// }
-
+	
+	
+	
 	/**
 	 * The method creates a new sequence.
 	 * @return true or false.
 	 */
 	public boolean createSequence() {
 
-		ini = this.intFrame.getPostpModel().getStepList().indexOf(this.intFrame.getPostpModel().getStep((String) initialStepField.getSelectedItem()));
-		fin = this.intFrame.getPostpModel().getStepList().indexOf(this.intFrame.getPostpModel().getStep((String) finalStepField.getSelectedItem()));
+		ini = this.intFrame.getPostpModel().getModelList().indexOf(this.intFrame.getPostpModel().getModelList().get(initialStepField.getSelectedIndex()));
+		fin = this.intFrame.getPostpModel().getModelList().indexOf(this.intFrame.getPostpModel().getModelList().get(finalStepField.getSelectedIndex()));
 
-		StepPostp step = new StepPostp();
-		PointModel pointModel;
+		HalfEdgeDataStructure step = new HalfEdgeDataStructure();
+		Vertex pointModel;
 		ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 		ISequence sequence = new ISequence();
 
@@ -431,51 +434,61 @@ public class AddGraphicDialog extends JDialog {
 
 		this.postpModel = this.intFrame.getPostpModel();
 		for (int i = ini; i <= fin; i++) {
-			step = this.postpModel.getStepList().get(i);
+			step = this.postpModel.getModelList().get(i).getModel();
 			// on nodes list
 			if (onNodes.isSelected()) {
-				if ((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText()) != null) {
-					pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
+				Vertex v = step.getVertex(nodeLabelField.getText(), step.getVertices());
+				if (v != null) {
+					pointModel = v;
 					IPoint3d seqPoint = new IPoint3d();
 
 					// Check if pointModel contains the respective value
 					if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
 						if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+							fmt.applyPattern("0.000E00");
+							double n = Double.parseDouble(fmt.format(((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()))));
+							seqPoint.setX(n);
 						} else {
 							seqPoint.setX(0.0);
 						}
 					}
 					if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
 						if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+							fmt.applyPattern("0.000E00");
+							double n = Double.parseDouble(fmt.format(((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()))));
+							seqPoint.setY(n);
 						} else {
 							seqPoint.setY(0.0);
 						}
 					}
 
-					if (step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+					if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
 
-						if ((step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setX((Double) step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem()));
+						if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							fmt.applyPattern("0.000E00");
+							double n = Double.parseDouble(fmt.format(((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()))));
+							seqPoint.setX(n);
 						} else {
 							seqPoint.setX(0.0);
 						}
 					}
-					if (step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+					if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
 
-						if ((step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setY((Double) step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem()));
+						if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							fmt.applyPattern("0.000E00");
+							double a = ((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+							double n = Double.parseDouble(fmt.format(a));
+							seqPoint.setY(n);
 						} else {
 							seqPoint.setY(0.0);
 						}
 					}
 					pointList.add(seqPoint);
 				}
-
 			} else {
-				if ((step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText()) != null) {
-					pointModel = (step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText());
+				Vertex v = step.getVertex(nodeLabelField.getText(), step.getVertices());
+				if (v != null) {
+					pointModel = v;
 					IPoint3d seqPoint = new IPoint3d();
 
 					// Check if pointModel contains the respective value
@@ -494,18 +507,18 @@ public class AddGraphicDialog extends JDialog {
 						}
 					}
 
-					if (step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+					if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
 
-						if ((step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setX((Double) step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem()));
+						if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setX((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
 						} else {
 							seqPoint.setX(0.0);
 						}
 					}
-					if (step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+					if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
 
-						if ((step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setY((Double) step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem()));
+						if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setY((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
 						} else {
 							seqPoint.setY(0.0);
 						}
@@ -604,12 +617,22 @@ public class AddGraphicDialog extends JDialog {
 			// Creating a XYPLot
 			PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
 
-//			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
-//			xyPlotIntFrame.validate();
-//			xyPlotIntFrame.show();
-//			xyPlotIntFrame.setModel(graphicTest);
+			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
+			xyPlotIntFrame.setModel(graphicTest);
+			xyPlotIntFrame.validate();
+			xyPlotIntFrame.show();
+
+			this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
+			
+			
+//			InternalInterfaceXYPlot e = new InternalInterfaceXYPlot();
+//			e.setModel(graphicTest);
+//			e.validate();
+//			e.show();
 //
-//			this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
+//			this.intFrame.getOwner().addInternalFrame(e);
+			
+			//xyPlotIntFrame.getView().getDrawingAreaJOGL().recompose();
 		}
 		((IViewJOGL) this.intFrame.getView()).getControllerJOGL().getSelection().clear();
 	}
@@ -666,12 +689,12 @@ public class AddGraphicDialog extends JDialog {
 		axis.add(yy);
 
 		// Creating a XYPLot
-//		PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
-//		InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
-//		xyPlotIntFrame.validate();
-//		xyPlotIntFrame.show();
-//		xyPlotIntFrame.setModel(graphicTest);
-//		this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
+		PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
+		InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
+		xyPlotIntFrame.validate();
+		xyPlotIntFrame.show();
+		xyPlotIntFrame.setModel(graphicTest);
+		this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 
 		((IViewJOGL) this.intFrame.getView()).getControllerJOGL().getSelection().clear();
 
@@ -859,13 +882,13 @@ public class AddGraphicDialog extends JDialog {
 		return intFrame;
 	}
 
-//	/**
-//	 * The method returns the xyPlotViewState.
-//	 * @return the xyPlotViewState
-//	 */
-//	public XYZPlotViewStateJOGL getXYZPlotViewState() {
-//		return xyPlotViewState;
-//	}
+	/**
+	 * The method returns the xyPlotViewState.
+	 * @return the xyPlotViewState
+	 */
+	public XYZPlotViewStateJOGL getXYZPlotViewState() {
+		return xyPlotViewState;
+	}
 
 	/**
 	 * The method returns the selection.

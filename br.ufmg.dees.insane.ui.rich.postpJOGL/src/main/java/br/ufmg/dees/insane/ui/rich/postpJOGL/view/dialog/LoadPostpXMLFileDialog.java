@@ -56,10 +56,12 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 import br.ufmg.dees.insane.persistence.postpPersistence.PostpPersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.LoadingSplashScreen;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -367,8 +369,9 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 		public void run() {
 			loadDialog = new LoadingDialog(owner);
 			loadDialog.setVisible(true);
-			PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-
+			//PostpPersistenceAsXML p = new PostpPersistenceAsXML();
+//			PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+			
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 
@@ -405,19 +408,28 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 				loadDialog.getLoadBar().setProgressCont(contFiles - 1);
 
 				for (int i = 0; i < contFiles - 1; i++) {
+					PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
 					this.advanceSplashProgress();
 					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
 
-					p.fillInsaneFromFile(path + File.separator + aux);
-
-					stepPostp = new StepPostp();
-					stepPostp = p.getStep();
-					postpModel.addStep(stepPostp);
+					try {
+						p.fillInsaneFromFile(path + File.separator + aux);
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					
 					if (allStepsCheckBox.isSelected()) {
 						loadCont++;
 					} else {
 						loadCont += (int) stepField.getValue();
 					}
+					HalfEdgeDataStructure model = p.getHeModel(); 
+					stepPostp = new StepPostp();
+					stepPostp.setLabel(""+(Integer)model.getValue("StepNumber"));
+					stepPostp.setModel(p.getHeModel());
+					postpModel.getModelList().add(stepPostp);
+					
 					loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
 					loadDialog.getTextArea().append("  " + aux + "\n");
 					loadDialog.getTextArea().repaint();
@@ -430,7 +442,7 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 
 				intFrame = new InternalInterfacePostpJOGL();
 				intFrame.validate();
-				intFrame.setModel(postpModel.getStepList().get(0));
+				intFrame.setModel(((StepPostp)postpModel.getModelList().get(0)).getModel());
 				intFrame.setPostpModel(postpModel);
 				intFrame.setTitle(postpModel.getLabel());
 				owner.addInternalFrame(intFrame);
@@ -455,39 +467,51 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 				loadDialog.getLoadBar().setProgressCont(contFiles - 1);
 
 				for (int i = 0; i < contFiles - 1; i++) {
+					PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
 					this.advanceSplashProgress();
 					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
 
-					p.fillInsaneFromFile(path + File.separator + aux);
+					try {
+						p.fillInsaneFromFile(path + File.separator + aux);
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
 
-					stepPostp = new StepPostp();
-					stepPostp = p.getStep();
-					postpModel.addStep(stepPostp);
 					if (allStepsCheckBox.isSelected()) {
 						loadCont++;
 					} else {
 						loadCont += (int) stepField.getValue();
 					}
+					HalfEdgeDataStructure model = p.getHeModel(); 
+					stepPostp = new StepPostp();
+					stepPostp.setLabel(""+(Integer)model.getValue("StepNumber"));
+					stepPostp.setModel(model);
+					postpModel.getModelList().add(stepPostp);
+					
 					loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
 					loadDialog.getTextArea().append("  " + aux + "\n");
 					loadDialog.getTextArea().repaint();
 				}
 				postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName) + ".xml", ""));
 				LoadingSplashScreen.getInstance().finish();
+
+				//ModelList.getModelList().remove(postpModel.getLabel());
+				//ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+
 				intFrame = new InternalInterfacePostpJOGL();
 				intFrame.validate();
-				intFrame.setModel(postpModel.getStepList().get(0));
 				intFrame.setPostpModel(postpModel);
+				intFrame.setModel(((StepPostp)postpModel.getModelList().get(0)).getModel());
 				intFrame.setTitle(postpModel.getLabel());
 				owner.addInternalFrame(intFrame);
 				intFrame.toFront();
-				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
 
 				loadDialog.dispose();
 			}
 
-			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setStepGap((int) stepField.getValue());
+			//((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
+			//((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setStepGap((int) stepField.getValue());
 
 		}
 

@@ -41,12 +41,11 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
 	private DiagramVisualizable diagramViewState;
 	private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
+	private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
 	private ScaleColorsVisualizable scaleColorsViewState;
 	private MeshVisualizable meshVisualizable;
-	private MeshTriangleVisualizable meshTriangleVisualizable;
 	private boolean isElementsSelected = false;
 	private boolean isNodesSelected = false;
 	private boolean isGaussSelected = false;
@@ -73,12 +72,10 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	 */
 	public PostpViewStateJOGL() {
 		currentStep = 0;
-		elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
 		diagramViewState = new DiagramVisualizable();
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
 		scaleColorsViewState = new ScaleColorsVisualizable();
 		meshVisualizable = new MeshVisualizable();
-		meshTriangleVisualizable = new MeshTriangleVisualizable();
 	}
 
 	/** {@inheritDoc} */
@@ -110,23 +107,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	public void setPath(String path) {
 		this.path = path;
 	}
-
-	/**
-	 * The method returns the elementsPlotContoursViewState.
-	 * @return the elementsPlotContoursViewState
-	 */
-	public ContoursElementsResultsVisualizable getElementsPlotContoursViewState() {
-		return elementsPlotContoursViewState;
-	}
-
-	/**
-	 * Set ContoursElementsResultsVisualizable to elementsPlotContoursViewState. 
-	 * @param elementsPlotContoursViewState the elementsPlotContoursViewState to set
-	 */
-	public void setElementsPlotContoursViewState(ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
-		this.elementsPlotContoursViewState = elementsPlotContoursViewState;
-	}
-
+	
 	/**
 	 * The method returns the nodalsPlotContoursViewState.
 	 * @return the nodalsPlotContoursViewState
@@ -398,21 +379,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	public void setFracDigits(int fracDigits) {
 		this.fracDigits = fracDigits;
 	}
-
-	/**The method return the getMeshTriangleVisualizable.
-	 * @return the meshTriangleVisualizable
-	 */
-	public MeshTriangleVisualizable getMeshTriangleVisualizable() {
-		return meshTriangleVisualizable;
-	}
-
-	/**The method sets the MeshTriangleVisualizable.
-	 * @param meshTriangleVisualizable the meshTriangleVisualizable to set
-	 */
-	public void setMeshTriangleVisualizable(MeshTriangleVisualizable meshTriangleVisualizable) {
-		this.meshTriangleVisualizable = meshTriangleVisualizable;
-	}
-
+	
 	/**
 	 * @return the diagramViewState
 	 */
@@ -441,6 +408,22 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	 */
 	public void setDelta(double delta) {
 		this.delta = delta;
+	}
+
+	/**
+	 * Return the ContoursElementsResultsVisualizable.
+	 * @return the elementsPlotContoursViewState the ContoursElementsResultsVisualizable.
+	 */
+	public ContoursElementsResultsVisualizable getElementsPlotContoursViewState() {
+		return elementsPlotContoursViewState;
+	}
+
+	/**
+	 * Set the ContoursElementsResultsVisualizable to elementsPlotContoursViewState.
+	 * @param elementsPlotContoursViewState the elementsPlotContoursViewState to set
+	 */
+	public void setElementsPlotContoursViewState(ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
+		this.elementsPlotContoursViewState = elementsPlotContoursViewState;
 	}
 
 }

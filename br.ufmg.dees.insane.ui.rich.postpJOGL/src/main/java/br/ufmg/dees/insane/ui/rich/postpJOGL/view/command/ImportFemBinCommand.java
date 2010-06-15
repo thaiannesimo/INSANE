@@ -36,16 +36,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.parser.FemModelToPostpModel;
-import br.ufmg.dees.insane.parser.ParserState;
-import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.util.plotModel.PlotModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -103,51 +94,51 @@ public class ImportFemBinCommand implements Command {
 			JOptionPane.showMessageDialog(owner, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 
-		if (objAux instanceof StepModel) {
-			// Creating the parser to set the model
-			FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
-			Solution solution = ((StepModel) objAux).getSolution();
-
-			ParserState parserState = new ParserState();
-			parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
-			parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
-			parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
-			parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
-
-			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-			parserPostpModel.setParserState(parserState);
-
-			postpModelMesh = new PostpModel();
-			try {
-				postpModelMesh.addStep(parserPostpModel.getStepPostp());
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-			postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
-
-			// Creating the internal frame
-			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-			intFrame.validate();
-			intFrame.setPostpModel(postpModelMesh);
-			intFrame.setModel(postpModelMesh.getStepList().get(0));
-			intFrame.setTitle(postpModelMesh.getLabel());
-			this.owner.addInternalFrame(intFrame);
-			intFrame.toFront();
-			intFrame.getView().getController().fit();
-
-			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
-				ModelList.getModelList().remove(postpModelMesh.getLabel());
-				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-
-			} else {
-				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
-			}
-
-		} else if (objAux instanceof PlotModel) {
+//		if (objAux instanceof StepModel) {
+//			// Creating the parser to set the model
+//			FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
+//			Solution solution = ((StepModel) objAux).getSolution();
+//
+//			ParserState parserState = new ParserState();
+//			parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
+//			parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
+//			parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
+//			parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
+//
+//			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+//			parserPostpModel.setParserState(parserState);
+//
+//			postpModelMesh = new PostpModel();
+//			try {
+//				postpModelMesh.addStep(parserPostpModel.getStepPostp());
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//			}
+//			postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
+//
+//			// Creating the internal frame
+//			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+//			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+//			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+//			intFrame.validate();
+//			intFrame.setPostpModel(postpModelMesh);
+//			intFrame.setModel(postpModelMesh.getStepList().get(0));
+//			intFrame.setTitle(postpModelMesh.getLabel());
+//			this.owner.addInternalFrame(intFrame);
+//			intFrame.toFront();
+//			intFrame.getView().getController().fit();
+//
+//			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
+//				ModelList.getModelList().remove(postpModelMesh.getLabel());
+//				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
+//				String message = "A model with same name was found and overrided!";
+//				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+//
+//			} else {
+//				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
+//			}
+//
+//		} else if (objAux instanceof PlotModel) {
 //			PlotModel xyPlot = (PlotModel) objAux;
 //			InternalInterfaceXYZPlotJOGL intFrame = new InternalInterfaceXYZPlotJOGL();
 //			intFrame.validate();
@@ -156,9 +147,9 @@ public class ImportFemBinCommand implements Command {
 //			this.owner.addInternalFrame(intFrame);
 //			intFrame.toFront();
 //			intFrame.getView().getController().fit();
-		}
+//		}
 
-		// this.owner.setInitialInterface();
+		 this.owner.setInitialInterface();
 
 	}
 

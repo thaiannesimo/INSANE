@@ -58,8 +58,8 @@ import com.sun.opengl.util.GLUT;
 public class VerticesComposer implements Composable {
 
 	private IViewJOGL view;
-	DrawingAreaJOGL da;
-	PostpJOGLController	controller;
+	private DrawingAreaJOGL da;
+	private PostpJOGLController	controller;
 	private ArrayList<Draw> verticesDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> selectedVerticesDraw = new ArrayList<Draw>();
 	private LinkedList<Vertex> selectedVertex = new LinkedList<Vertex>();
@@ -80,11 +80,11 @@ public class VerticesComposer implements Composable {
 	 * @param view the view.
 	 * @param vertices the vertices list.
 	 */
-	public VerticesComposer(IView view, LinkedList<Vertex> vertices) {
+	public VerticesComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = (IViewJOGL) view;
 		da = this.view.getDrawingAreaJOGL();
 		controller = (PostpJOGLController)this.view.getControllerJOGL();
-		this.vertices = vertices;
+		this.vertices = model.getVertices();
 		this.vertexVisualizable = ((PostpViewStateJOGL) this.view.getViewStateJOGL()).getVertexVisualizable();
 	}
 
@@ -127,7 +127,7 @@ public class VerticesComposer implements Composable {
 				IPoint3d coords = vertex.getCoords();
 				PointDraw pD = new PointDraw(coords, (IViewJOGL) this.view, vertex);
 				pD.setSize(1);
-				verticesDraw.add(pD);
+				selectedVerticesDraw.add(pD);
 			}
 		}
 	}
@@ -288,8 +288,10 @@ public class VerticesComposer implements Composable {
 				PointDraw draw = (PointDraw) verticesDraw.get(i);
 				if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+					controller.getSelection().add((Vertex) draw.getRepresents());
 				} else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
+					controller.getSelection().remove((Vertex) draw.getRepresents());
 				}
 			} // end of "for"
 			da.recompose();

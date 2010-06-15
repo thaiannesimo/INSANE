@@ -25,10 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
-import java.awt.Toolkit;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -36,14 +33,11 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.parser.FemModelToPostpModel;
-import br.ufmg.dees.insane.parser.ParserState;
-import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 
 /**
@@ -58,7 +52,7 @@ public class ImportFemBinCommandJOGL implements Command {
 	private InsaneInterface owner;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "isn" }, "INSANE Files");
-	private PostpModel postpModelMesh;
+	//private PostpModel postpModelMesh;
 	private boolean validFile;
 
 	/**
@@ -93,76 +87,119 @@ public class ImportFemBinCommandJOGL implements Command {
 			}
 		}
 
-		Object objAux = new Object();
+//		if (fileChooser.getSelectedFile() != null) {
+//			path = fileChooser.getSelectedFile().getAbsolutePath();
+//			parentPath = fileChooser.getSelectedFile().getParent();
+//			name = fileChooser.getSelectedFile().getName();
+//			saveToPathTextField.setText(parentPath);
+//			loadPathTextField.setText(path);
+//			try {
+//				persistence.fillInsaneFromFile(path);
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//			}
+//		}
+//		
+//		savePath = parentPath;
+//		saveName = name;
+		
+		PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+		HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
 		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(owner, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+			p.fillInsaneFromFile(fileChooser.getSelectedFile().getAbsolutePath());
+			hemodel = p.getHeModel();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
+		//hemodel.setId(fileChooser.getSelectedFile().getName());
+		//System.out.println(hemodel.getId());
+		
+		InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+		((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+		((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+		intFrame.validate();
+		PostpModel postpModel = new PostpModel();
+		StepPostp step = new StepPostp();
+		step.setLabel(fileChooser.getSelectedFile().getName());
+		step.setModel(hemodel);
+		postpModel.getModelList().add(step);
+		intFrame.setPostpModel(postpModel);
+		intFrame.setModel(hemodel);
+		intFrame.setTitle(hemodel.getId());
+		this.owner.addInternalFrame(intFrame);
+		intFrame.toFront();
+		
+//		Object objAux = new Object();
+//		try {
+//			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
+//			objAux = stream.readObject();
+//		} catch (Exception exc) {
+//			Toolkit.getDefaultToolkit().beep();
+//			JOptionPane.showMessageDialog(owner, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+//		}
+//		
+//		if (objAux instanceof StepModel) {
+//			// Creating the parser to set the model
+//			FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
+//			Solution solution = ((StepModel) objAux).getSolution();
+//
+//			ParserState parserState = new ParserState();
+//			parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
+//			parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
+//			parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
+//			parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
+//
+//			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+//			parserPostpModel.setParserState(parserState);
+//
+//			postpModelMesh = new PostpModel();
+//			try {
+//				postpModelMesh.addStep(parserPostpModel.getStepPostp());
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//			}
+//			postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
+//
+//			// Creating the internal frame
+//			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+//			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+//			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+//			intFrame.validate();
+//			intFrame.setPostpModel(postpModelMesh);
+//			intFrame.setModel(postpModelMesh.getStepList().get(0));
+//			intFrame.setTitle(postpModelMesh.getLabel());
+//			this.owner.addInternalFrame(intFrame);
+//			intFrame.toFront();
+//			((PostpJOGLView) intFrame.getView()).getControllerJOGL().fit();
+//			
+//			/***************************************************************/
+//			intFrame.setCombinable(((StepModel) objAux).getCombinable());
+//			/***************************************************************/
+//			
+//			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
+//				ModelList.getModelList().remove(postpModelMesh.getLabel());
+//				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
+//				String message = "A model with same name was found and overrided!";
+//				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+//
+//			} else {
+//				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
+//			}
+//
+//		}
+//		 else if (objAux instanceof PlotModel) {
+//		 PlotModel xyPlot = (PlotModel) objAux;
+//		 InternalInterfaceXYZPlotJOGL intFrame = new InternalInterfaceXYZPlotJOGL();
+//		 intFrame.validate();
+//		 intFrame.setModel(xyPlot);
+//		 intFrame.setTitle(xyPlot.getTitle());
+//		 this.owner.addInternalFrame(intFrame);
+//		 intFrame.toFront();
+//		 intFrame.getView().getController().fit();
+//		 }
 
-		if (objAux instanceof StepModel) {
-			// Creating the parser to set the model
-			FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
-			Solution solution = ((StepModel) objAux).getSolution();
-
-			ParserState parserState = new ParserState();
-			parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
-			parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
-			parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
-			parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
-
-			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-			parserPostpModel.setParserState(parserState);
-
-			postpModelMesh = new PostpModel();
-			try {
-				postpModelMesh.addStep(parserPostpModel.getStepPostp());
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-			postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
-
-			// Creating the internal frame
-			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-			((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-			intFrame.validate();
-			intFrame.setPostpModel(postpModelMesh);
-			intFrame.setModel(postpModelMesh.getStepList().get(0));
-			intFrame.setTitle(postpModelMesh.getLabel());
-			this.owner.addInternalFrame(intFrame);
-			intFrame.toFront();
-			((PostpJOGLView) intFrame.getView()).getControllerJOGL().fit();
-			
-			/***************************************************************/
-			intFrame.setCombinable(((StepModel) objAux).getCombinable());
-			/***************************************************************/
-			
-			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
-				ModelList.getModelList().remove(postpModelMesh.getLabel());
-				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-
-			} else {
-				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
-			}
-
-		}
-		// else if (objAux instanceof PlotModel) {
-		// PlotModel xyPlot = (PlotModel) objAux;
-		// InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
-		// intFrame.validate();
-		// intFrame.setModel(xyPlot);
-		// intFrame.setTitle(xyPlot.getTitle());
-		// this.owner.addInternalFrame(intFrame);
-		// intFrame.toFront();
-		// intFrame.getView().getController().fit();
-		// }
-
-		// this.owner.setInitialInterface();
+//		 this.owner.setInitialInterface();
 
 	}
 

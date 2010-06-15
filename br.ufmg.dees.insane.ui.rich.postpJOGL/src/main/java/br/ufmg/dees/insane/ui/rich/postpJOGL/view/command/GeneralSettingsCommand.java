@@ -29,8 +29,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.GeneralSettingsDialog;
 
@@ -42,8 +40,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.GeneralSettingsDialog;
 public class GeneralSettingsCommand implements Command {
 
 	private InternalInterfacePostpJOGL parent;
-	private StepPostp model;
-	private PostpModel postpModel;
+
 	private ViewStateJOGL vs;
 
 	/**
@@ -70,38 +67,6 @@ public class GeneralSettingsCommand implements Command {
 
 	public void redo() {
 
-	}
-
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
-
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
-	}
-
-	/**
-	 * The method return the postpModel.
-	 * @return Returns The postpModel.
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
-
-	/**
-	 * The method set the field postpModel from the parameter postpModel.
-	 * @param postpModel The postpModel to set.
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
 	}
 
 	/**

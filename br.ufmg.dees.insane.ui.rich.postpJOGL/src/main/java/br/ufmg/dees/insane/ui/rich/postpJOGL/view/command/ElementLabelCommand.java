@@ -26,9 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
  * Command to set on/off the element labels.
@@ -49,15 +47,15 @@ public class ElementLabelCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().isLabelOn()) {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(false);
-			parent.getView().getDrawingArea().setRepainting(false);
-		} else {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(true);
-			parent.getView().getDrawingArea().setRepainting(true);
-			parent.getView().getDrawingArea().repaint();
-		}
-		parent.getView().getDrawingArea().repaint();
+//		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().isLabelOn()) {
+//			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(false);
+//			parent.getView().getDrawingArea().setRepainting(false);
+//		} else {
+//			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(true);
+//			parent.getView().getDrawingArea().setRepainting(true);
+//			parent.getView().getDrawingArea().repaint();
+//		}
+//		parent.getView().getDrawingArea().repaint();
 	}
 
 	/** {@inheritDoc} */

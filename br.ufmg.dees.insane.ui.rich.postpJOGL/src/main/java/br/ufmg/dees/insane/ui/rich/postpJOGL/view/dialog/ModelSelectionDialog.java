@@ -49,8 +49,9 @@ import javax.swing.ListSelectionModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -156,7 +157,7 @@ public class ModelSelectionDialog extends JDialog {
 					InternalInterfacePostpJOGL newIntFrame = new InternalInterfacePostpJOGL();
 					newIntFrame.validate();
 					newIntFrame.setPostpModel(postpModel);
-					newIntFrame.setModel(postpModel.getStepList().get(0));
+					newIntFrame.setModel(((StepPostp)postpModel.getModelList().get(0)).getModel());
 					newIntFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(newIntFrame);
 					newIntFrame.toFront();

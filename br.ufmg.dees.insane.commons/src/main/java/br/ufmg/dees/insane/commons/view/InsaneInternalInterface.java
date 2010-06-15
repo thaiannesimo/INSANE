@@ -37,7 +37,7 @@ public abstract class InsaneInternalInterface extends InternalInterface {
 	/** {@inheritDoc} */
 	public void updateOwner() {
 		super.updateOwner();
-
+        
 		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		owner.getStatusBar().setModuleButtons(this.getModule());
 		owner.getStatusBar().setStateButtons();

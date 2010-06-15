@@ -66,6 +66,7 @@ public class FacesComposer implements Composable {
 	
 	/*Halfedge model data*/
 	private HalfEdgeDataStructure modelFemMesh;
+	private LinkedList<Face> faces;
 	private FaceVisualizable faceVisualizable;
 	private MeshVisualizable meshVisualizable;
 	
@@ -93,8 +94,9 @@ public class FacesComposer implements Composable {
 	 * @param model The model
 	 */
 	public FacesComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
-		this.view = view;
+		this.view = view; 
 		this.modelFemMesh = model;
+		this.faces = model.getFaces();
 		this.faceVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
 	}
@@ -116,7 +118,7 @@ public class FacesComposer implements Composable {
 	 */
 	private synchronized void facesCompose() {
 		facesDraw = new ArrayList<Draw>();
-		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		//LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
@@ -124,7 +126,7 @@ public class FacesComposer implements Composable {
 				Vertex v1 = verticesList.get(0);
 				Vertex v2 = verticesList.get(1);
 				Vertex v3 = verticesList.get(verticesList.size() - 1);
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				draw.setNormal(normal);
 				this.facesDraw.add(draw);
@@ -142,7 +144,7 @@ public class FacesComposer implements Composable {
 	 */
 	private synchronized void facesComposeSelection() {
 		facesDraw = new ArrayList<Draw>();
-		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		//LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
@@ -155,13 +157,13 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		// GL gl = dr.getGL();
+		GL gl = dr.getGL();
 //		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 		if (faceVisualizable.isOn()) {
-			// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			// gl.glPolygonOffset(1f, 1f);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(1.0f, 1.0f);
 			facesDraw(dr);
-			// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+			//gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 	}
 
@@ -283,7 +285,7 @@ public class FacesComposer implements Composable {
 	private synchronized void facesDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
-		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		//LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < this.facesDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
 			

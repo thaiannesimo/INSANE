@@ -88,7 +88,7 @@
 	                <xs:element minOccurs="0" ref="NodeControl"/>
 	                <xs:element minOccurs="0" ref="DirectionControl"/>
 	            </xs:all>
-	            <xs:attribute name="LoadFactor" type="xs:decimal" use="required"/>
+	            <xs:attribute name="LoadFactor" type="xs:double" use="required"/>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
 	    </xs:element>
@@ -495,9 +495,8 @@
                 <xs:element ref="AnalysisModel"/>
                 <xs:element minOccurs="0" ref="IntegrationOrder"/>
                 <xs:element minOccurs="0" ref="ConstitutiveModel"/>
+                <xs:element minOccurs="0" ref="ElementInternalValues"/>
                 <xs:element ref="ElmDegenerations"/>
-                <xs:element minOccurs="0" ref="IntVarLabels"/>
-                <xs:element minOccurs="0" ref="DualIntVarLabels"/>
                 <xs:element minOccurs="0" ref="ElmDegenerationList"/>
                 <xs:element minOccurs="0" ref="ElementNodeValues"/>
             </xs:all>
@@ -509,9 +508,18 @@
     <xs:element name="AnalysisModel" type="xs:NCName"/>
     <xs:element name="IntegrationOrder" type="xs:string"/>
     <xs:element name="ConstitutiveModel" type="xs:NCName"/>
-    <xs:element name="ElmDegenerations" type="xs:string"/>
+     <xs:element name="ElementInternalValues">
+        <xs:complexType>
+            <xs:all>
+            	<xs:element minOccurs="0" ref="IntVarLabels"/>
+            	<xs:element minOccurs="0" ref="DualIntVarLabels"/>
+            </xs:all>
+        </xs:complexType>
+    </xs:element>
     <xs:element name="IntVarLabels" type="xs:string"/>
     <xs:element name="DualIntVarLabels" type="xs:string"/>
+    <xs:element name="ElmDegenerations" type="xs:string"/>
+
     <xs:element name="ElmDegenerationList">
         <xs:complexType>
         	<xs:sequence>
@@ -552,11 +560,26 @@
     <xs:element name="ElementNodeValues">
         <xs:complexType>
         	<xs:sequence>
+				<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmNode"/>
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="Liberations"/>
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreDisplacements"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>
+    
+    <xs:element name="ElmNode">
+        <xs:complexType>
+        	<xs:all>
+           		<xs:element ref="NodalGeneralizedStrains"/>
+                <xs:element ref="NodalGeneralizedStresses"/>
+            </xs:all>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="NodalGeneralizedStrains" type="xs:string"/>
+    <xs:element name="NodalGeneralizedStresses" type="xs:string"/>
+    
     <xs:element name="Liberations">
         <xs:complexType mixed="true">
             <xs:attribute name="node" type="xs:string" use="required"/>

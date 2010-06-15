@@ -863,6 +863,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
+		//init(dr);
 		synchronized (matrixLock) {
 			thisRot.get(matrix);
 		}
@@ -1065,7 +1066,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		} else {
 			e = eventMouseClicked;
 		}
-
+		
 		int[] viewport = new int[4];
 		double[] mvmatrix = new double[16];
 		double[] projmatrix = new double[16];
@@ -1105,6 +1106,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		double[] auxVc = new double[4];
 		glu.gluProject(inputWPoint.getX(), inputWPoint.getY(), inputWPoint.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, auxVc, 0);
 		this.pV = new Point((int) auxVc[0], (int) auxVc[1]);
+		
 	}
 
 	/**
@@ -1208,9 +1210,20 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param gl graphic library.
 	 */
 	private void drawGrid(GL gl) {
+//		
+//		FloatBuffer lineRange = FloatBuffer.allocate(2);
+//		float actualLineWidth;
+//		 
+//		gl.glGetFloatv(GL.GL_LINE_WIDTH_RANGE, lineRange);
+//		
+//		float minLineWidth = lineRange.get(0);
+//		float maxLineWidth = lineRange.get(1);
+//		
+//		System.out.println(minLineWidth);
+		
 		if (isGridOn()) {
-			gl.glColor4d(100, 100, 100, 0.10);
-			gl.glLineWidth(1.0f);
+			gl.glColor4d(0.5, 0.5, 0.5, 1.0);
+			gl.glLineWidth(0.1f);
 			gl.glEnable(GL.GL_BLEND);
 			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
 

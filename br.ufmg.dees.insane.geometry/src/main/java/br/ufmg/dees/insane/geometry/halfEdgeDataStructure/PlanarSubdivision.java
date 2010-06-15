@@ -71,6 +71,9 @@ public class PlanarSubdivision implements Serializable {
 		this.id = id;
 		this.values = new HashMap<String, Object>();
 		this.keys = new ArrayList<String>();
+		maxNumOfVertices = 0;
+		maxNumOfEdges = 0;
+		maxNumOfFaces = 0;
 	}
 
 	/**

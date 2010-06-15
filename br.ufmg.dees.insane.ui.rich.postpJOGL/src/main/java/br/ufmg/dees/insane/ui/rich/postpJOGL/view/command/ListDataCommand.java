@@ -25,15 +25,10 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
-import java.text.DecimalFormat;
-
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalNotepad;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 
 /**
@@ -62,7 +57,7 @@ public class ListDataCommand implements Command {
 				InternalNotepad window = new InternalNotepad();
 				window.setParentModelTitle(intFrame.getPostpModel().getLabel());
 				window.setCurrentThread(this);
-				window.getTextArea().setText(getData(intFrame.getPostpModel()));
+				//window.getTextArea().setText(getData(intFrame.getPostpModel()));
 				window.setVisible(true);
 				intFrame.getOwner().addInternalFrame(window);
 				window.load();
@@ -71,66 +66,66 @@ public class ListDataCommand implements Command {
 		r.start();
 	}
 	
-	/**
-	 * Return the data of the current model.
-	 * @param model The current model
-	 * @return The data.
-	 */
-	private String getData(PostpModel model) {
-		DecimalFormat numberFormat = new DecimalFormat();
-		numberFormat.setDecimalSeparatorAlwaysShown(false);
-		numberFormat.setGroupingUsed(true);
-		numberFormat.setMaximumFractionDigits(15);
-		numberFormat.setMinimumFractionDigits(15);
-
-		String data = "";
-		data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-		data += "Model: " + model.getLabel() + "\n";
-		data += "No. steps: " + (model.getStepList()).size() + "\n";
-		for (int i = 0; i < model.getStepList().size(); i++) {
-			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-			StepPostp step = model.getStepList().get(i);
-			data += "Step: " + (i + 1) + "\n";
-
-			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-			data += "Node" + "\t" + "coord X           " + "\t\t" + "coord Y           " + "\t\t" + "coord Z           " + "\t\t" + "State Variable X  " + "\t\t" + "State Variable Y  " + "\t\t" + "State Variable Z  " + "\n";
-			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-
-			for (int j = 0; j < (step.getGeoPostpModelList().get(0)).getPoints().size(); j++) {
-
-				PointModel p = (step.getGeoPostpModelList().get(0)).getPoints().get(j);
-
-				String x = numberFormat.format(p.getX());
-				String y = numberFormat.format(p.getY());
-				String z = numberFormat.format(p.getZ());
-
-				String stvX;
-				String stvY;
-				String stvZ;
-
-				if (p.getValues().containsKey("Displacement-Dx")) {
-					stvX = numberFormat.format(p.getValue("Displacement-Dx"));
-				} else {
-					stvX = numberFormat.format(0.0);
-				}
-				if (p.getValues().containsKey("Displacement-Dy")) {
-					stvY = numberFormat.format(p.getValue("Displacement-Dy"));
-				} else {
-					stvY = numberFormat.format(0.0);
-				}
-
-				if (p.getValues().containsKey("Displacement-Dz")) {
-					stvZ = numberFormat.format(p.getValue("Displacement-Dz"));
-				} else {
-					stvZ = numberFormat.format(0.0);
-				}
-
-				data += p.getLabel() + "\t" + x + "\t\t" + y + "\t\t" + z + "\t\t" + stvX + "\t\t" + stvY + "\t\t" + stvZ + "\n";
-			}
-			data += "\n\n";
-		}
-		return data;
-	}
+//	/**
+//	 * Return the data of the current model.
+//	 * @param model The current model
+//	 * @return The data.
+//	 */
+//	private String getData(PostpModel model) {
+//		DecimalFormat numberFormat = new DecimalFormat();
+//		numberFormat.setDecimalSeparatorAlwaysShown(false);
+//		numberFormat.setGroupingUsed(true);
+//		numberFormat.setMaximumFractionDigits(15);
+//		numberFormat.setMinimumFractionDigits(15);
+//
+//		String data = "";
+//		data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+//		data += "Model: " + model.getLabel() + "\n";
+//		data += "No. steps: " + (model.getStepList()).size() + "\n";
+//		for (int i = 0; i < model.getStepList().size(); i++) {
+//			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+//			StepPostp step = model.getStepList().get(i);
+//			data += "Step: " + (i + 1) + "\n";
+//
+//			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+//			data += "Node" + "\t" + "coord X           " + "\t\t" + "coord Y           " + "\t\t" + "coord Z           " + "\t\t" + "State Variable X  " + "\t\t" + "State Variable Y  " + "\t\t" + "State Variable Z  " + "\n";
+//			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+//
+//			for (int j = 0; j < (step.getGeoPostpModelList().get(0)).getPoints().size(); j++) {
+//
+//				PointModel p = (step.getGeoPostpModelList().get(0)).getPoints().get(j);
+//
+//				String x = numberFormat.format(p.getX());
+//				String y = numberFormat.format(p.getY());
+//				String z = numberFormat.format(p.getZ());
+//
+//				String stvX;
+//				String stvY;
+//				String stvZ;
+//
+//				if (p.getValues().containsKey("Displacement-Dx")) {
+//					stvX = numberFormat.format(p.getValue("Displacement-Dx"));
+//				} else {
+//					stvX = numberFormat.format(0.0);
+//				}
+//				if (p.getValues().containsKey("Displacement-Dy")) {
+//					stvY = numberFormat.format(p.getValue("Displacement-Dy"));
+//				} else {
+//					stvY = numberFormat.format(0.0);
+//				}
+//
+//				if (p.getValues().containsKey("Displacement-Dz")) {
+//					stvZ = numberFormat.format(p.getValue("Displacement-Dz"));
+//				} else {
+//					stvZ = numberFormat.format(0.0);
+//				}
+//
+//				data += p.getLabel() + "\t" + x + "\t\t" + y + "\t\t" + z + "\t\t" + stvX + "\t\t" + stvY + "\t\t" + stvZ + "\n";
+//			}
+//			data += "\n\n";
+//		}
+//		return data;
+//	}
 
 	/** {@inheritDoc} */
 	public void undo() {

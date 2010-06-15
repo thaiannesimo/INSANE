@@ -34,10 +34,10 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.postpPersistence.PostpPersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to
@@ -89,37 +89,37 @@ public class ImportPostpXMLCommand implements Command {
 			PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 			p.fillInsaneFromFile(fileChooser.getSelectedFile() + "");
 
-			StepPostp step = new StepPostp();
-			step = p.getStep();
-
-			postpModel = new PostpModel();
-			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".xml", ""));
-			postpModel.addStep(step);
-
-			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
-				ModelList.getModelList().remove(postpModel.getLabel());
-				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-				InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-				intFrame.validate();
-				intFrame.setPostpModel(postpModel);
-				intFrame.setModel(postpModel.getStepList().get(0));
-				intFrame.setTitle(postpModel.getLabel());
-				this.owner.addInternalFrame(intFrame);
-				intFrame.toFront();
-
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-
-			} else {
-				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-				InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-				intFrame.validate();
-				intFrame.setPostpModel(postpModel);
-				intFrame.setModel(postpModel.getStepList().get(0));
-				intFrame.setTitle(postpModel.getLabel());
-				this.owner.addInternalFrame(intFrame);
-				intFrame.toFront();
-			}
+//			StepPostp step = new StepPostp();
+//			step = p.getStep();
+//
+//			postpModel = new PostpModel();
+//			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".xml", ""));
+//			postpModel.addStep(step);
+//
+//			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
+//				ModelList.getModelList().remove(postpModel.getLabel());
+//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+//				InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+//				intFrame.validate();
+//				intFrame.setPostpModel(postpModel);
+//				intFrame.setModel(postpModel.getStepList().get(0));
+//				intFrame.setTitle(postpModel.getLabel());
+//				this.owner.addInternalFrame(intFrame);
+//				intFrame.toFront();
+//
+//				String message = "A model with same name was found and overrided!";
+//				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+//
+//			} else {
+//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+//				InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+//				intFrame.validate();
+//				intFrame.setPostpModel(postpModel);
+//				intFrame.setModel(postpModel.getStepList().get(0));
+//				intFrame.setTitle(postpModel.getLabel());
+//				this.owner.addInternalFrame(intFrame);
+//				intFrame.toFront();
+//			}
 		}
 	}
 

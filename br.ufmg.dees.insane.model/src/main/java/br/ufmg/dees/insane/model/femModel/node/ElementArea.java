@@ -60,6 +60,7 @@ public class ElementArea extends ElementGeometricEntity implements java.io.Seria
 	 * Constructor method.
 	 */
 	public ElementArea() {
+	
 	}
-
+	
 }

@@ -71,11 +71,11 @@ public class RestraintsComposer implements Composable {
 	 * @param view The view
 	 * @param vertices the vertices
 	 */
-	public RestraintsComposer(IViewJOGL view, LinkedList<Vertex> vertices) {
+	public RestraintsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
 		this.restraintsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getRestraintsVisualizable();
-		this.vertices = vertices;
+		this.vertices = model.getVertices();
 	}
 
 	/** {@inheritDoc} */
@@ -265,8 +265,8 @@ public class RestraintsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-	//	gl.glEnable(GL.GL_BLEND); 
-	//	gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
+		gl.glEnable(GL.GL_BLEND); 
+		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
 		if (this.restraintsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
 			Draw draw;
@@ -276,7 +276,7 @@ public class RestraintsComposer implements Composable {
 				draw.draw(gl);
 			}
 		}
-	//	gl.glDisable(GL.GL_BLEND); 
+		gl.glDisable(GL.GL_BLEND); 
 	}
 
 	/** {@inheritDoc} */

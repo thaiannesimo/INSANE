@@ -25,18 +25,17 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics2D;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.commons.controller.Composable;
+import javax.media.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -80,8 +79,8 @@ public class ModalAnalysisComposer implements Composable {
 	 */
 	public ModalAnalysisComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.edges = model.getEdgesList();
-		this.vertices = model.getVerticesList();
+		this.edges = model.getEdges();
+		this.vertices = model.getVertices(); 
 		//this.postpViewState = ((PostpViewState) view.getViewState());
 		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 	}
@@ -183,12 +182,12 @@ public class ModalAnalysisComposer implements Composable {
 
 	/** {@inheritDoc} */
 
-	public void draw(Graphics2D g) {
+	public void display(GLAutoDrawable drawable) {
 		if (((PostpViewState) this.view.getViewState()).isAnimationActiveted()) {
 			composeVertices(param);
 			composeEdges(param);
-			drawEdges(g);
-			drawVertices(g);
+			drawEdges(drawable);
+			drawVertices(drawable);
 			param += delta;
 			if (cont == 20) {
 				delta = delta * -1;
@@ -199,8 +198,8 @@ public class ModalAnalysisComposer implements Composable {
 			param = 1.0;
 			composeVertices(param);
 			composeEdges(param);
-			drawEdges(g);
-			drawVertices(g);
+			//drawEdges(g);
+			//drawVertices(g);
 		}
 	}
 
@@ -208,7 +207,7 @@ public class ModalAnalysisComposer implements Composable {
 	 * The method draws the vertices.
 	 * @param g the java graphics 2D
 	 */
-	private void drawVertices(Graphics2D g) {
+	private void drawVertices(GLAutoDrawable drawable) {
 		//VertexVisualizable vertexVisualizable = this.postpViewState.getVertexVisualizable();
 		//VertexStateVisualizable vertexStateVisualizable = this.postpViewState.getVertexStateVisualizable();
 		for (int i = 0; i < this.verticesStateDraw.size(); i++) {
@@ -225,11 +224,9 @@ public class ModalAnalysisComposer implements Composable {
 	 * The method draws the edges.
 	 * @param g the java graphics 2D
 	 */
-	private void drawEdges(Graphics2D g) {
+	private void drawEdges(GLAutoDrawable drawable) {
 		//EdgeStateVisualizable edgeVisualizable = this.postpViewState.getEdgeStateVisualizable();
 		//Draw draw;
-		g.setColor(Color.GREEN);
-		g.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		ListIterator<Draw> sts = edgesOnMeshStateDraw.listIterator();
 		while (sts.hasNext()) {
 			// draw = sts.next();
@@ -291,6 +288,41 @@ public class ModalAnalysisComposer implements Composable {
 	public void setVisualizable(Visualizable visualizable) {
 		this.meshVisualizable = (MeshVisualizable) visualizable;
 
+	}
+
+	public HalfEdgeDataStructure getDataStructure() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public boolean isOn() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	public void removeAll() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void select(IPoint3d p) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void setIsOn(boolean isOn) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

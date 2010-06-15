@@ -25,12 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
  * This class is a implementation of the interface Command.
@@ -51,21 +47,21 @@ public class ScaleContourCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getElementsPlotContoursViewState().isContourOnOff() || ((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getNodalsPlotContoursViewState().isContourOnOff()) {
-			if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().isScaleContoursOnOff()) {
-				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().setScaleContoursOnOff(false);
-				((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-			} else {
-				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().setScaleContoursOnOff(true);
-				((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-			}
-		} else {
-			String message = "You must show the contours results first!";
-			JOptionPane.showMessageDialog(parent, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().setScaleContoursOnOff(false);
-			// parent.setScaleContoursCheckBoxes();
-		}
-		parent.getView().getDrawingArea().repaint();
+//		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getElementsPlotContoursViewState().isContourOnOff() || ((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getNodalsPlotContoursViewState().isContourOnOff()) {
+//			if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().isScaleContoursOnOff()) {
+//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().setScaleContoursOnOff(false);
+//				((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+//			} else {
+//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().setScaleContoursOnOff(true);
+//				((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+//			}
+//		} else {
+//			String message = "You must show the contours results first!";
+//			JOptionPane.showMessageDialog(parent, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+//			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getScaleColorsViewState().setScaleContoursOnOff(false);
+//			// parent.setScaleContoursCheckBoxes();
+//		}
+//		parent.getView().getDrawingArea().repaint();
 	}
 
 	/** {@inheritDoc} */

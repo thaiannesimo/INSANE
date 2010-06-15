@@ -71,9 +71,9 @@ public class EdgesComposer implements Composable {
 	 * @param view The view of this controller.
 	 * @param edges The The vertices list that is associated with the degeneration.
 	 */
-	public EdgesComposer(PostpJOGLView view, LinkedList<Edge> edges) {
+	public EdgesComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.edges = edges;
+		this.edges = model.getEdges();
 		this.edgeVisualizable = view.getViewStateJOGL().getEdgeVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
 	}

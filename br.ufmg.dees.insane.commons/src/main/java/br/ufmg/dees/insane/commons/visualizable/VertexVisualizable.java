@@ -90,7 +90,7 @@ public class VertexVisualizable implements Visualizable, Serializable {
 		ctrlPtsType = (byte) 4;
 		isCtrlPtsOn = true;
 		labelPlace = (byte) 1;
-		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
+		fontOpenGL = GLUT.BITMAP_HELVETICA_18;
 	}
 	
 	/** {@inheritDoc} */

@@ -39,7 +39,6 @@ import javax.swing.plaf.FontUIResource;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportFemBinCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.OpenResultsCommand;
@@ -90,7 +89,6 @@ public class InsanePostp {
 	private void initMenuFileCommands(InsaneInterface frame) {
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
 		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
-		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));
 		frame.getItemLoadFemBinFiles().setCommand(new LoadFemModelBinCommand(frame));
 		frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
 	}

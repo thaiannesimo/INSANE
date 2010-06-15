@@ -82,7 +82,7 @@ public class FaceDraw extends Draw {
 		// Tenta carregar o arquivo
 		image = null;
 		try {
-			image = ImageIO.read(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pedra-2.jpg"));
+			image = ImageIO.read(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/textures/pedra-2.jpg"));
 		} catch (IOException e) {
 			JOptionPane.showMessageDialog(null, "Erro na leitura do arquivo " + fileName);
 		}
@@ -183,12 +183,29 @@ public class FaceDraw extends Draw {
 			
 		}else{
 		gl.glRenderMode(GL.GL_RENDER);
-	
-		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+		 float position[] =
+		    { 0.0f, 3.0f, 3.0f, 0.0f };
+		    float local_view[] =
+		    { 0.0f };
+
+		   // gl.glEnable(GL.GL_DEPTH_TEST);
+		   // gl.glDepthFunc(GL.GL_LESS);
+
+		    //gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, position, 0);
+		   // gl.glLightModelfv(GL.GL_LIGHT_MODEL_LOCAL_VIEWER, local_view, 0);
+
+		    gl.glFrontFace(GL.GL_CCW);
+		   
+		    gl.glEnable(GL.GL_LIGHTING);
+		    gl.glEnable(GL.GL_LIGHT0);
+		    gl.glEnable(GL.GL_AUTO_NORMAL);
+		    gl.glEnable(GL.GL_NORMALIZE);
+		    
+//		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+//		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 		gl.glEnable(GL.GL_COLOR_MATERIAL);
-		//float[] lpos0 = {0.0f,0.0f,-100.0f,0.5f};
-		//gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lpos0, 0);
+//		//float[] lpos0 = {0.0f,0.0f,-100.0f,0.5f};
+//		//gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lpos0, 0);
         
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);

@@ -73,12 +73,12 @@ public class RestraintsStateComposer implements Composable {
 	 * @param view The view
 	 * @param vertices the vertices
 	 */
-	public RestraintsStateComposer(IViewJOGL view, LinkedList<Vertex> vertices) {
+	public RestraintsStateComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
 		this.restraintsStateVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getRestraintsStateVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
-		this.vertices = vertices;
+		this.vertices = model.getVertices();
 	}
 
 	/** {@inheritDoc} */

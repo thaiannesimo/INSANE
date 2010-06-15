@@ -64,6 +64,7 @@ public class FacesStateComposer implements Composable {
 	private IViewJOGL view;
 	private ArrayList<Draw> faceOnMeshStateDraw = new ArrayList<Draw>();
 	private HalfEdgeDataStructure modelFemMesh;
+	private LinkedList<Face> faces;
 	private FaceStateVisualizable faceStateVisualizable;
 	private FaceVisualizable faceVisualizable;
 	private MeshVisualizable meshVisualizable;
@@ -86,10 +87,11 @@ public class FacesStateComposer implements Composable {
 	 */
 	public FacesStateComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
 		this.view = (PostpJOGLView) view;
-		this.modelFemMesh = model;
+		this.modelFemMesh = model; 
 		this.faceStateVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceStateVisualizable();
 		this.faceVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
+		this.faces = model.getFaces();
 	}
 
 	/** {@inheritDoc} */
@@ -111,8 +113,7 @@ public class FacesStateComposer implements Composable {
 		String keyY = meshVisualizable.getYKey();
 		String keyZ = meshVisualizable.getZKey();
 		this.faceOnMeshStateDraw = new ArrayList<Draw>();
-
-		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
@@ -120,27 +121,32 @@ public class FacesStateComposer implements Composable {
 				LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
 				for (int j = 0; j < verticesList.size(); j++) {
 					Vertex v = verticesList.get(j);
-					if (v.getValue(keyX) == null) {
-						v.setValue(keyX, new Double(0));
+					
+					double valueX = 0.0;
+					double valueY = 0.0;
+					double valueZ = 0.0;
+					
+					if (v.getValues().containsKey(keyX)) {
+						valueX = (Double)v.getValue(keyX);
 					}
-					if (v.getValue(keyY) == null) {
-						v.setValue(keyY, new Double(0));
+					if (v.getValues().containsKey(keyY)) {
+						valueY = (Double)v.getValue(keyY);
 					}
-					if (v.getValue(keyZ) == null) {
-						v.setValue(keyZ, new Double(0));
+					if (v.getValues().containsKey(keyZ)) {
+						valueZ = (Double)v.getValue(keyZ);
 					}
 
-					double x = v.getCoords().getX() + (((Double) v.getValue(keyX)).doubleValue()) * meshVisualizable.getXScale();
-					double y = v.getCoords().getY() + (((Double) v.getValue(keyY)).doubleValue()) * meshVisualizable.getYScale();
-					double z = v.getCoords().getZ() + (((Double) v.getValue(keyZ)).doubleValue()) * meshVisualizable.getZScale();
-
+					double x = v.getCoords().getX() + valueX * meshVisualizable.getXScale();
+					double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
+					double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
+					
 					deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
 				}
 				
 				Vertex v1 = deformedFacePoints.get(0);
 				Vertex v2 = deformedFacePoints.get(1);
 				Vertex v3 = deformedFacePoints.get(verticesList.size() - 1);
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
+				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 				FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
 				draw.setNormal(normal);
 				this.faceOnMeshStateDraw.add(draw);
@@ -157,7 +163,6 @@ public class FacesStateComposer implements Composable {
 		String keyZ = meshVisualizable.getZKey();
 		this.faceOnMeshStateDraw = new ArrayList<Draw>();
 
-		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleFacesList().contains(face)) {
@@ -165,23 +170,34 @@ public class FacesStateComposer implements Composable {
 				LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
 				for (int j = 0; j < verticesList.size(); j++) {
 					Vertex v = verticesList.get(j);
-					if (v.getValue(keyX) == null) {
-						v.setValue(keyX, new Double(0));
+					
+					double valueX = 0.0;
+					double valueY = 0.0;
+					double valueZ = 0.0;
+					
+					if (v.getValues().containsKey(keyX)) {
+						valueX = (Double)v.getValue(keyX);
 					}
-					if (v.getValue(keyY) == null) {
-						v.setValue(keyY, new Double(0));
+					if (v.getValues().containsKey(keyY)) {
+						valueY = (Double)v.getValue(keyY);
 					}
-					if (v.getValue(keyZ) == null) {
-						v.setValue(keyZ, new Double(0));
+					if (v.getValues().containsKey(keyZ)) {
+						valueZ = (Double)v.getValue(keyZ);
 					}
 
-					double x = v.getCoords().getX() + (((Double) v.getValue(keyX)).doubleValue()) * meshVisualizable.getXScale();
-					double y = v.getCoords().getY() + (((Double) v.getValue(keyY)).doubleValue()) * meshVisualizable.getYScale();
-					double z = v.getCoords().getZ() + (((Double) v.getValue(keyZ)).doubleValue()) * meshVisualizable.getZScale();
-
+					double x = v.getCoords().getX() + valueX * meshVisualizable.getXScale();
+					double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
+					double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
+					
 					deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
 				}
+				
+				Vertex v1 = deformedFacePoints.get(0);
+				Vertex v2 = deformedFacePoints.get(1);
+				Vertex v3 = deformedFacePoints.get(verticesList.size() - 1);
+				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 				FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
+				draw.setNormal(normal);
 				this.faceOnMeshStateDraw.add(draw);
 			}
 		}
@@ -192,9 +208,9 @@ public class FacesStateComposer implements Composable {
 		GL gl = dr.getGL();
 		if (faceStateVisualizable.isOn()) {
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(0.9f, 0.9f);
+			gl.glPolygonOffset(0.9f, 1.0f);
 			facesDraw(dr);
-			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+			//gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 	}
 

@@ -66,6 +66,7 @@ public class Edge implements Serializable {
 		this.leftHalfEdge = heL;
 		this.vStart = rightHalfEdge.getVertex();
 		this.vEnd = leftHalfEdge.getVertex();
+		this.id = vStart.getId()+"-"+vEnd.getId();
 	}
 
 	/**
@@ -79,6 +80,7 @@ public class Edge implements Serializable {
 		this.vEnd = v2;
 		this.rightHalfEdge = new HalfEdge(v1, this);
 		this.leftHalfEdge = new HalfEdge(v2, this);
+		this.id = vStart.getId()+"-"+vEnd.getId();
 	}
 
 	/**
@@ -88,7 +90,6 @@ public class Edge implements Serializable {
 	 * @param iD The vertex id.
 	 */
 	public Edge(String iD, Vertex v1, Vertex v2) {
-	
 		this.vStart = v1;
 		this.vEnd = v2;
 		this.rightHalfEdge = new HalfEdge(v1, this);

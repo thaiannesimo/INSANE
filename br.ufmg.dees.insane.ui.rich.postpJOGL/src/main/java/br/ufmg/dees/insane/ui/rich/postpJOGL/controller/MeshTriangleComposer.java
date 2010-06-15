@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshTriangleVisualizable;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -68,7 +67,7 @@ public class MeshTriangleComposer implements Composable {
 	 */
 	public MeshTriangleComposer(IViewJOGL view, HalfEdgeDataStructure modelFemMesh, HalfEdgeDataStructure modelDegenerationMesh) {
 		this.view = view;
-		this.meshTriangleVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshTriangleVisualizable();
+		//this.meshTriangleVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshTriangleVisualizable();
 	}
 
 	/** {@inheritDoc} */

@@ -313,6 +313,7 @@ import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IVolume;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -618,6 +619,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				Iterator<OMElement> iterStragListIter = iterStragListElement.getChildElements();
 				while (iterStragListIter.hasNext()) {
 					OMElement isNode = iterStragListIter.next();
+					
 					if (!(isNode == null) && (isNode.getLocalName().trim().equals("IterativeStrategy"))) {
 						is = null;
 						String isClass = (isNode.getAttributeValue(new QName(null, "class"))).trim();
@@ -6454,13 +6456,82 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmElement.addChild(elmElementConstitutiveModel);
 				}
 
+				OMElement elmInternalValues = fac.createOMElement("ElementInternalValues","http://www.dees.ufmg.br",null);
+				
+				// Creating elements "IntVarLabels"
+				OMElement elmIntVarLabels = fac.createOMElement("IntVarLabels", "http://www.dees.ufmg.br",null);
+				String[] labels = elm.getAnalysisModel().getInternalVariablesLabels();
+				for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+					elmIntVarLabels.addChild(fac.createOMText(labels[i]));
+					if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+						elmIntVarLabels.addChild(fac.createOMText(" "));
+					}
+				}
+				elmInternalValues.addChild(elmIntVarLabels);
+
+				// Creating elements "DualIntVarLabels"
+				OMElement dualIntVarLabels = fac.createOMElement("DualIntVarLabels", "http://www.dees.ufmg.br",null);
+				String[] labels2 = elm.getAnalysisModel().getDualInternalVariablesLabels();
+				for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+					dualIntVarLabels.addChild(fac.createOMText(labels2[i]));
+					if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+						dualIntVarLabels.addChild(fac.createOMText(" "));
+					}
+				}
+				elmInternalValues.addChild(dualIntVarLabels);
+				
+				elmElement.addChild(elmInternalValues);
+				
 				// Creating element "ElementNodeValues"
 				OMElement elmNodeValues = fac.createOMElement("ElementNodeValues","http://www.dees.ufmg.br",null);
+				
+				//computing elements internal variables, dual internal variables and the nodes naturals coords. 
+				IMatrix intVar =  elm.getNodalPointInternalVariables();
+				IMatrix intDualVar =  elm.getNodalPointDualInternalVariables();
+				Shape shape = elm.getShape();
+				//IMatrix natCoords = shape.getNaturalNodalCoords();
+				
+				
 				boolean existsElementNodeValues = false;
+				int cont = 0;
 				Iterator<ElementNode> enIter = elm.getIncidence().iterator();
 				while (enIter.hasNext()) {
 					ElementNode en = enIter.next();
 
+					if(!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)){
+						existsElementNodeValues = true;
+						OMElement elmNode= fac.createOMElement("ElmNode", "http://www.dees.ufmg.br",null);
+						elmNode.addAttribute("label", "" + en.getLabel(), null);
+						
+						// Creating elements "NodalGeneralizedStrains"
+						OMElement elmNodalStrain = fac.createOMElement("NodalGeneralizedStrains", "http://www.dees.ufmg.br",null);
+						fmt.applyPattern("0.000000E00");
+						IVector var = intVar.getColumn(cont);
+						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+							elmNodalStrain.addChild(fac.createOMText(String.valueOf(fmt.format(var.getElement(i)))));
+							if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+								elmNodalStrain.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNode.addChild(elmNodalStrain);
+						
+						// Creating elements "NodalGeneralizedStress"
+						OMElement elmNodalStress = fac.createOMElement("NodalGeneralizedStresses", "http://www.dees.ufmg.br",null);
+						fmt.applyPattern("0.000000E00");
+						IVector dvar = intDualVar.getColumn(cont);
+						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+							elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(dvar.getElement(i)))));
+							if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+								elmNodalStress.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNode.addChild(elmNodalStress);
+						
+						elmNodeValues.addChild(elmNode);
+						cont++;
+					}
+					
+					
 					// Creating element "Liberations"
 					if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
 						existsElementNodeValues = true;
@@ -6490,41 +6561,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 						}
 						elmNodeValues.addChild(elmElmPreDispl);
 					}
-
+					
 				}
 				if (existsElementNodeValues) {
 					elmElement.addChild(elmNodeValues);
 				}
 
+				
+				
 				// ***ELEMENTS' DEGENERATIONS TREE***
 
 				// Creating element "ElmDegenerations"
 				OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", "http://www.dees.ufmg.br",null);
 				elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
 				elmElement.addChild(elmElmDegenerations);
-
-				// Creating elements "IntVarLabels"
-				OMElement elmIntVarLabels = fac.createOMElement("IntVarLabels", "http://www.dees.ufmg.br",null);
-				String[] labels = elm.getAnalysisModel().getInternalVariablesLabels();
-				for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
-					elmIntVarLabels.addChild(fac.createOMText(labels[i]));
-					if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
-						elmIntVarLabels.addChild(fac.createOMText(" "));
-					}
-				}
-				elmElement.addChild(elmIntVarLabels);
-
-				// Creating elements "DualIntVarLabels"
-				OMElement dualIntVarLabels = fac.createOMElement("DualIntVarLabels", "http://www.dees.ufmg.br",null);
-				String[] labels2 = elm.getAnalysisModel().getDualInternalVariablesLabels();
-				for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
-					dualIntVarLabels.addChild(fac.createOMText(labels2[i]));
-					if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
-						dualIntVarLabels.addChild(fac.createOMText(" "));
-					}
-				}
-				elmElement.addChild(dualIntVarLabels);
-
+				
 				if (!(solution instanceof ModalVibration)) {
 					if (elm.getDegenerations().size() != 0) {
 
@@ -7139,7 +7190,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				throw new Exception(validationMsg);
 			}
 			parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
-
+			
 			// create the builder
 			StAXOMBuilder builder = new StAXOMBuilder(parser);
 			// todo: discover how to use schema with this parser

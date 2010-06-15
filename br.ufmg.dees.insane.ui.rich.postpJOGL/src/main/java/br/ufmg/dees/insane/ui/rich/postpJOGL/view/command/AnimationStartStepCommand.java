@@ -29,13 +29,12 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 
 import javax.swing.JInternalFrame;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -65,36 +64,36 @@ public class AnimationStartStepCommand implements Command {
 
 	/** {@inheritDoc} */
 	public synchronized void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
-			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "StaticEquilibriumPath") {
-				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
-				thread = new Thread(start);
-				thread.start();
-			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "NewmarkBeta") {
-				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
-				thread = new Thread(start);
-				thread.start();
-			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration")) {
-				// ((PostpJOGLController)
-				// ((IViewJOGL)this.parent.getView()).getControllerJOGL())).getModalAnalysisComposer
-				// ().getVisualizable().setIsOn(true);
-				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
-				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
-				StartModalVibration start = new StartModalVibration(this.parent);
-				thread = new Thread(start);
-				thread.start();
-			} else {
-				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
-				thread = new Thread(start);
-				thread.start();
-			}
-		} else {
-			String message = "You must set Deformed shape!";
-			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
+//		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
+//			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "StaticEquilibriumPath") {
+//				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+//				thread = new Thread(start);
+//				thread.start();
+//			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "NewmarkBeta") {
+//				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+//				thread = new Thread(start);
+//				thread.start();
+//			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration")) {
+//				// ((PostpJOGLController)
+//				// ((IViewJOGL)this.parent.getView()).getControllerJOGL())).getModalAnalysisComposer
+//				// ().getVisualizable().setIsOn(true);
+//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
+//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+//				StartModalVibration start = new StartModalVibration(this.parent);
+//				thread = new Thread(start);
+//				thread.start();
+//			} else {
+//				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+//				thread = new Thread(start);
+//				thread.start();
+//			}
+//		} else {
+//			String message = "You must set Deformed shape!";
+//			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+//		}
 	}
 
 	/** {@inheritDoc} */
@@ -163,61 +162,61 @@ class StartStaticEquilibriumPath implements Runnable {
 
 	/** {@inheritDoc} */
 	public synchronized void run() {
-		int index = 0;
-		int cont = 0;
-		String stepLabel;
-
-		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-			current = (this.parent.getModel());
-			index = this.parent.getPostpModel().getStepList().indexOf(current);
-			cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
-			while (index < this.parent.getPostpModel().getStepList().size() - 1) {
-				if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-					stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
-					InternalInterfacePostpJOGL.getCurrentStepField().setText(stepLabel);
-					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-					try {
-						Thread.sleep(100);
-					} catch (Exception e) {
-
-					}
-					index++;
-					cont++;
-				} else {
-					InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
-					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-					break;
-				}
-
-			}
-
-			InternalInterfacePostpJOGL.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
-			this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
-			current = (this.parent.getModel());
-			index = this.parent.getPostpModel().getStepList().indexOf(current);
-			cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
-
-			while (index != 0) {
-				if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-					stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
-					InternalInterfacePostpJOGL.getCurrentStepField().setText(stepLabel);
-					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-					try {
-						Thread.sleep(100);
-					} catch (Exception e) {
-
-					}
-					index--;
-					cont--;
-				} else {
-					InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
-					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-					break;
-				}
-			}
-			InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
-			this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-		}
+//		int index = 0;
+//		int cont = 0;
+//		String stepLabel;
+//
+//		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
+//			current = (this.parent.getModel());
+//			index = this.parent.getPostpModel().getStepList().indexOf(current);
+//			cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
+//			while (index < this.parent.getPostpModel().getStepList().size() - 1) {
+//				if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
+//					stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
+//					InternalInterfacePostpJOGL.getCurrentStepField().setText(stepLabel);
+//					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+//					try {
+//						Thread.sleep(100);
+//					} catch (Exception e) {
+//
+//					}
+//					index++;
+//					cont++;
+//				} else {
+//					InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
+//					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+//					break;
+//				}
+//
+//			}
+//
+//			InternalInterfacePostpJOGL.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
+//			this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
+//			current = (this.parent.getModel());
+//			index = this.parent.getPostpModel().getStepList().indexOf(current);
+//			cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
+//
+//			while (index != 0) {
+//				if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
+//					stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
+//					InternalInterfacePostpJOGL.getCurrentStepField().setText(stepLabel);
+//					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+//					try {
+//						Thread.sleep(100);
+//					} catch (Exception e) {
+//
+//					}
+//					index--;
+//					cont--;
+//				} else {
+//					InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
+//					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+//					break;
+//				}
+//			}
+//			InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
+//			this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+//		}
 
 	}
 

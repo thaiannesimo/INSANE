@@ -34,6 +34,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.Vector;
 
 import javax.swing.BorderFactory;
@@ -51,10 +52,10 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -444,11 +445,11 @@ public class TensorResultsNodalsDialog extends JDialog {
 	 */
 	private void addValues() {
 		PostpModel postp = (this.intFrame).getPostpModel();
-		for (int i = 0; i < postp.getStepList().size(); i++) {
-			StepPostp step = postp.getStepList().get(i);
-			ArrayList<PointModel> points = step.getGeoPostpModelList().get(0).getPoints();
+		for (int i = 0; i < postp.getModelList().size(); i++) {
+			StepPostp step = postp.getModelList().get(i);
+			LinkedList<Vertex> points = step.getModel().getVertices();
 			for (int j = 0; j < points.size(); j++) {
-				PointModel point = points.get(j);
+				Vertex point = points.get(j);
 				double s1 = (Double) point.getValue(tensorXXTextField.getText());
 				double s2 = (Double) point.getValue(tensorYYTextField.getText());
 				double s3 = (Double) point.getValue(tensorXYTextField.getText());
@@ -459,12 +460,12 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 				// eingenvalue 1
 				if (value1TextField.getText().equals("")) {
-					point.putValue("Eigenvalue-1", v1);
+					point.getValues().put("Eigenvalue-1", v1);
 					if (!tensorDataValues.contains("Eigenvalue-1")) {
 						tensorDataValues.add("Eigenvalue-1");
 					}
 				} else {
-					point.putValue(value1TextField.getText(), v1);
+					point.getValues().put(value1TextField.getText(), v1);
 					if (!tensorDataValues.contains(value1TextField.getText())) {
 						tensorDataValues.add(value1TextField.getText());
 					}
@@ -472,12 +473,12 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 				// eingenvalue 2
 				if (value2TextField.getText().equals("")) {
-					point.putValue("Eigenvalue-2", v2);
+					point.getValues().put("Eigenvalue-2", v2);
 					if (!tensorDataValues.contains("Eigenvalue-2")) {
 						tensorDataValues.add("Eigenvalue-2");
 					}
 				} else {
-					point.putValue(value2TextField.getText(), v2);
+					point.getValues().put(value2TextField.getText(), v2);
 					if (!tensorDataValues.contains(value2TextField.getText())) {
 						tensorDataValues.add(value2TextField.getText());
 					}
@@ -485,12 +486,12 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 				// eingenvalue 3
 				if (value3TextField.getText().equals("")) {
-					point.putValue("Eigenvalue-12,21", v3);
+					point.getValues().put("Eigenvalue-12,21", v3);
 					if (!tensorDataValues.contains("Eigenvalue-12,21")) {
 						tensorDataValues.add("Eigenvalue-12,21");
 					}
 				} else {
-					point.putValue(value3TextField.getText(), v3);
+					point.getValues().put(value3TextField.getText(), v3);
 					if (!tensorDataValues.contains(value3TextField.getText())) {
 						tensorDataValues.add(value3TextField.getText());
 					}
@@ -498,12 +499,12 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 				// Von Mises
 				if (value4TextField.getText().equals("")) {
-					point.putValue("VonMises", v4);
+					point.getValues().put("VonMises", v4);
 					if (!tensorDataValues.contains("VonMises")) {
 						tensorDataValues.add("VonMises");
 					}
 				} else {
-					point.putValue(value4TextField.getText(), v4);
+					point.getValues().put(value4TextField.getText(), v4);
 					if (!tensorDataValues.contains(value4TextField.getText())) {
 						tensorDataValues.add(value4TextField.getText());
 					}
@@ -514,7 +515,7 @@ public class TensorResultsNodalsDialog extends JDialog {
 		this.tensorList.setListData(tensorDataValues);
 		this.postpModel = postp;
 		this.intFrame.setPostpModel(this.postpModel);
-		this.intFrame.setStep(this.postpModel.getStepList().get(0));
+		this.intFrame.setStep(((StepPostp)this.postpModel.getModelList().get(0)).getModel());
 	}
 
 	/**
@@ -526,7 +527,7 @@ public class TensorResultsNodalsDialog extends JDialog {
 			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(this.postpModel.getStepList().get(0));
+			intFrame.setModel(((StepPostp)this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(this.postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();

@@ -37,9 +37,6 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -56,22 +53,9 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.parser.FemModelToPostpModel;
-import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
-import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.solution.EquilibriumPath;
-import br.ufmg.dees.insane.solution.ModalVibration;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.LoadingSplashScreen;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -99,7 +83,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 	private String path;
 	private String name;
 	private NumberFormat numberFormat;
-	private PostpViewState viewState;
+	private PostpViewStateJOGL viewState;
 	private int step;
 	private final LoadFemModelBinFileDialog thisDialog;
 
@@ -109,7 +93,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 	 */
 	public LoadFemModelBinFileDialog(InsaneInterface parent) {
 		this.owner = parent;
-		viewState = new PostpViewState();
+		viewState = new PostpViewStateJOGL();
 		this.thisDialog = this;
 		this.init();
 	}
@@ -360,22 +344,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			}
 		}
 	}
-
-	/**
-	 * The method return the state.
-	 * @return Returns The state.
-	 */
-	public ViewState getViewState() {
-		return viewState;
-	}
-
-	/**
-	 * The method set the field state from the parameter state.
-	 * @param state The state to set.
-	 */
-	public void setViewState(PostpViewState state) {
-		this.viewState = state;
-	}
+	
 
 	/**
 	 * Auxiliary class.  
@@ -400,102 +369,102 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 		/** {@inheritDoc} */
 		public void run() {
-			loadDialog = new LoadingDialog(owner);
-			loadDialog.setVisible(true);
-
-			DecimalFormat fmt = new DecimalFormat();
-			fmt.applyPattern("000");
-
-			int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-			int cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-			int loadCont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-			postpModel = new PostpModel();
-			postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName), ""));
-			int contFiles = 0;
-
-			File file = new File("");
-			Object objAux = new Object();
-			InternalInterfacePostpJOGL intFrame;
-			String aux = name;
-			file = fileChooser.getSelectedFile();
-			// compute the number of files to load
-			while (fileChooser.getSelectedFile().exists()) {
-				file = new File(path + File.separator + aux);
-				fileChooser.setSelectedFile(file);
-				if (allStepsCheckBox.isSelected()) {
-					contFiles++;
-					cont++;
-				} else {
-					contFiles++;
-					cont += (int) stepField.getValue();
-				}
-				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
-			}
-			loadDialog.getLoadBar().setProgressCont(contFiles - 1);
-			for (int i = 0; i < contFiles - 1; i++) {
-				this.advanceSplashProgress();
-				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
-				try {
-					ObjectInputStream stream = new ObjectInputStream(new FileInputStream(path + File.separator + aux));
-					objAux = stream.readObject();
-				} catch (Exception exc) {
-
-				}
-
-				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
-				Solution solution = ((StepModel) objAux).getSolution();
-
-				ParserState parserState = new ParserState();
-				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
-				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
-				parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
-				parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
-
-				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-				parserPostpModel.setParserState(parserState);
-
-				stepPostp = new StepPostp();
-				try {
-					stepPostp = parserPostpModel.getStepPostp();
-					stepPostp.setLabel(((EquilibriumPath) solution).getCurrentStep() + "");
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-				postpModel.addStep(stepPostp);
-				if (allStepsCheckBox.isSelected()) {
-					loadCont++;
-				} else {
-					loadCont += (int) stepField.getValue();
-				}
-				loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
-				loadDialog.getTextArea().append("  " + aux + "\n");
-				loadDialog.getTextArea().repaint();
-			}
-			postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName), ""));
-
-			LoadingSplashScreen.getInstance().finish();
-
-			intFrame = new InternalInterfacePostpJOGL();
-			intFrame.validate();
-			intFrame.setPostpModel(postpModel);
-			intFrame.setModel(postpModel.getStepList().get(0));
-			owner.addInternalFrame(intFrame);
-			intFrame.toFront();
-			((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
-
-			loadDialog.dispose();
-			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
-
-			// check if exists a model with the same name
-			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
-				ModelList.getModelList().remove(postpModel.getLabel());
-				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-			} else {
-				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-			}
+//			loadDialog = new LoadingDialog(owner);
+//			loadDialog.setVisible(true);
+//
+//			DecimalFormat fmt = new DecimalFormat();
+//			fmt.applyPattern("000");
+//
+//			int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+//			int cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+//			int loadCont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+//			postpModel = new PostpModel();
+//			postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName), ""));
+//			int contFiles = 0;
+//
+//			File file = new File("");
+//			Object objAux = new Object();
+//			InternalInterfacePostpJOGL intFrame;
+//			String aux = name;
+//			file = fileChooser.getSelectedFile();
+//			// compute the number of files to load
+//			while (fileChooser.getSelectedFile().exists()) {
+//				file = new File(path + File.separator + aux);
+//				fileChooser.setSelectedFile(file);
+//				if (allStepsCheckBox.isSelected()) {
+//					contFiles++;
+//					cont++;
+//				} else {
+//					contFiles++;
+//					cont += (int) stepField.getValue();
+//				}
+//				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
+//			}
+//			loadDialog.getLoadBar().setProgressCont(contFiles - 1);
+//			for (int i = 0; i < contFiles - 1; i++) {
+//				this.advanceSplashProgress();
+//				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
+//				try {
+//					ObjectInputStream stream = new ObjectInputStream(new FileInputStream(path + File.separator + aux));
+//					objAux = stream.readObject();
+//				} catch (Exception exc) {
+//
+//				}
+//
+//				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
+//				Solution solution = ((StepModel) objAux).getSolution();
+//
+//				ParserState parserState = new ParserState();
+//				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
+//				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
+//				parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
+//				parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
+//
+//				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+//				parserPostpModel.setParserState(parserState);
+//
+//				stepPostp = new StepPostp();
+//				try {
+//					stepPostp = parserPostpModel.getStepPostp();
+//					stepPostp.setLabel(((EquilibriumPath) solution).getCurrentStep() + "");
+//				} catch (Exception e) {
+//					e.printStackTrace();
+//				}
+//				postpModel.addStep(stepPostp);
+//				if (allStepsCheckBox.isSelected()) {
+//					loadCont++;
+//				} else {
+//					loadCont += (int) stepField.getValue();
+//				}
+//				loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
+//				loadDialog.getTextArea().append("  " + aux + "\n");
+//				loadDialog.getTextArea().repaint();
+//			}
+//			postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName), ""));
+//
+//			LoadingSplashScreen.getInstance().finish();
+//
+//			intFrame = new InternalInterfacePostpJOGL();
+//			intFrame.validate();
+//			intFrame.setPostpModel(postpModel);
+//			intFrame.setModel(postpModel.getStepList().get(0));
+//			owner.addInternalFrame(intFrame);
+//			intFrame.toFront();
+//			((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+//
+//			loadDialog.dispose();
+//			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
+//			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
+//
+//			// check if exists a model with the same name
+//			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
+//				ModelList.getModelList().remove(postpModel.getLabel());
+//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+//				String message = "A model with same name was found and overrided!";
+//				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+//			} else {
+//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+//			}
 
 		}
 
@@ -518,102 +487,102 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 		/** {@inheritDoc} */
 		public void run() {
-			loadDialog = new LoadingDialog(owner);
-			loadDialog.setVisible(true);
-
-			DecimalFormat fmt = new DecimalFormat();
-			fmt.applyPattern("000");
-
-			int indexName = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
-			int cont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
-			int loadCont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
-			postpModel = new PostpModel();
-			postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName), ""));
-			int contFiles = 0;
-
-			File file = new File("");
-			Object objAux = new Object();
-			InternalInterfacePostpJOGL intFrame;
-			String aux = name;
-			file = fileChooser.getSelectedFile();
-			// compute the number of files to load
-			while (fileChooser.getSelectedFile().exists()) {
-				file = new File(path + File.separator + aux);
-				fileChooser.setSelectedFile(file);
-				if (allStepsCheckBox.isSelected()) {
-					contFiles++;
-					cont++;
-				} else {
-					contFiles++;
-					cont += (int) stepField.getValue();
-				}
-				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
-			}
-			loadDialog.getLoadBar().setProgressCont(contFiles - 1);
-
-			for (int i = 0; i < contFiles - 1; i++) {
-				this.advanceSplashProgress();
-				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
-				try {
-					ObjectInputStream stream = new ObjectInputStream(new FileInputStream(path + File.separator + aux));
-					objAux = stream.readObject();
-				} catch (Exception exc) {
-
-				}
-				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
-				Solution solution = ((StepModel) objAux).getSolution();
-
-				ParserState parserState = new ParserState();
-				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
-				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
-				parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
-				parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
-
-				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-				parserPostpModel.setParserState(parserState);
-
-				stepPostp = new StepPostp();
-				try {
-					stepPostp = parserPostpModel.getStepPostp();
-					stepPostp.setLabel(((ModalVibration) solution).getCurrentMode() + "");
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-				postpModel.addStep(stepPostp);
-				if (allStepsCheckBox.isSelected()) {
-					loadCont++;
-				} else {
-					loadCont += (int) stepField.getValue();
-				}
-				loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
-				loadDialog.getTextArea().append("  " + aux + "\n");
-				loadDialog.getTextArea().repaint();
-			}
-			postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName), ""));
-
-			LoadingSplashScreen.getInstance().finish();
-
-			intFrame = new InternalInterfacePostpJOGL();
-			intFrame.validate();
-			intFrame.setPostpModel(postpModel);
-			intFrame.setModel(postpModel.getStepList().get(0));
-			owner.addInternalFrame(intFrame);
-			intFrame.toFront();
-			((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
-
-			loadDialog.dispose();
-			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
-
-			// check if exists a model with the same name
-			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
-				ModelList.getModelList().remove(postpModel.getLabel());
-				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-			} else {
-				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-			}
+//			loadDialog = new LoadingDialog(owner);
+//			loadDialog.setVisible(true);
+//
+//			DecimalFormat fmt = new DecimalFormat();
+//			fmt.applyPattern("000");
+//
+//			int indexName = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
+//			int cont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
+//			int loadCont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
+//			postpModel = new PostpModel();
+//			postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName), ""));
+//			int contFiles = 0;
+//
+//			File file = new File("");
+//			Object objAux = new Object();
+//			InternalInterfacePostpJOGL intFrame;
+//			String aux = name;
+//			file = fileChooser.getSelectedFile();
+//			// compute the number of files to load
+//			while (fileChooser.getSelectedFile().exists()) {
+//				file = new File(path + File.separator + aux);
+//				fileChooser.setSelectedFile(file);
+//				if (allStepsCheckBox.isSelected()) {
+//					contFiles++;
+//					cont++;
+//				} else {
+//					contFiles++;
+//					cont += (int) stepField.getValue();
+//				}
+//				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
+//			}
+//			loadDialog.getLoadBar().setProgressCont(contFiles - 1);
+//
+//			for (int i = 0; i < contFiles - 1; i++) {
+//				this.advanceSplashProgress();
+//				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
+//				try {
+//					ObjectInputStream stream = new ObjectInputStream(new FileInputStream(path + File.separator + aux));
+//					objAux = stream.readObject();
+//				} catch (Exception exc) {
+//
+//				}
+//				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
+//				Solution solution = ((StepModel) objAux).getSolution();
+//
+//				ParserState parserState = new ParserState();
+//				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
+//				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
+//				parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
+//				parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
+//
+//				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+//				parserPostpModel.setParserState(parserState);
+//
+//				stepPostp = new StepPostp();
+//				try {
+//					stepPostp = parserPostpModel.getStepPostp();
+//					stepPostp.setLabel(((ModalVibration) solution).getCurrentMode() + "");
+//				} catch (Exception e) {
+//					e.printStackTrace();
+//				}
+//				postpModel.addStep(stepPostp);
+//				if (allStepsCheckBox.isSelected()) {
+//					loadCont++;
+//				} else {
+//					loadCont += (int) stepField.getValue();
+//				}
+//				loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
+//				loadDialog.getTextArea().append("  " + aux + "\n");
+//				loadDialog.getTextArea().repaint();
+//			}
+//			postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName), ""));
+//
+//			LoadingSplashScreen.getInstance().finish();
+//
+//			intFrame = new InternalInterfacePostpJOGL();
+//			intFrame.validate();
+//			intFrame.setPostpModel(postpModel);
+//			intFrame.setModel(postpModel.getStepList().get(0));
+//			owner.addInternalFrame(intFrame);
+//			intFrame.toFront();
+//			((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+//
+//			loadDialog.dispose();
+//			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
+//			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
+//
+//			// check if exists a model with the same name
+//			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
+//				ModelList.getModelList().remove(postpModel.getLabel());
+//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+//				String message = "A model with same name was found and overrided!";
+//				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+//			} else {
+//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+//			}
 
 		}
 
@@ -639,6 +608,22 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 		public void setLoadDialog(LoadingDialog loadDialog) {
 			this.loadDialog = loadDialog;
 		}
+	}
+
+	/**
+	 * Return the PostpViewStateJOGL.
+	 * @return the viewState the PostpViewStateJOGL.
+	 */
+	public PostpViewStateJOGL getViewState() {
+		return viewState;
+	}
+
+	/**
+	 * Set the PostpViewStateJOGL to viewState.
+	 * @param viewState the viewState to set
+	 */
+	public void setViewState(PostpViewStateJOGL viewState) {
+		this.viewState = viewState;
 	}
 
 }

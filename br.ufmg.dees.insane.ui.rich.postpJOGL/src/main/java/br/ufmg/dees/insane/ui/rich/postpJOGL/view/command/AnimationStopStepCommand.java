@@ -30,6 +30,7 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -58,13 +59,10 @@ public class AnimationStopStepCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		// ((PostpJOGLController)
-		// ((IViewJOGL)this.parent.getView()).getControllerJOGL()).getModalAnalysisComposer
-		// ().reset();
+		((PostpJOGLController) ((IViewJOGL) this.parent.getView()).getControllerJOGL()).getModalAnalysisComposer().reset();
 		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(false);
 		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(true);
-		this.parent.getView().getController().compose();
-		this.parent.getView().getDrawingArea().repaint();
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
 	}
 
 	/** {@inheritDoc} */

@@ -30,8 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.ModelSelectionDialog;
 
 /**
@@ -43,8 +41,6 @@ public class ModelSelectionCommand implements Command {
 
 	private InsaneInterface parent;
 	private InternalInterface intFrame;
-	private StepPostp model;
-	private PostpModel postpModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -97,38 +93,6 @@ public class ModelSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	public void redo() {
 		
-	}
-
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
-
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
-	}
-
-	/**
-	 * The method return the postpModel.
-	 * @return Returns The postpModel.
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
-
-	/**
-	 * The method set the field postpModel from the parameter postpModel.
-	 * @param postpModel The postpModel to set.
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
 	}
 
 }

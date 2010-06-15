@@ -48,7 +48,6 @@ public final class DegenerationPostP {
 	private double mz;
 	
 	private double a;
-	private double ix;
 	private double iy;
 	private double iz;
 	private double iyz;
@@ -79,11 +78,9 @@ public final class DegenerationPostP {
 
 	public void stressAtPoint(Vertex v) {
 		
-		double x = v.getCoords().getX();
 		double y = v.getCoords().getY();
 		double z = v.getCoords().getZ();
 		
-		double talXY = 0.0;
 		double sigmalX = 0.0;
 		
 		//Shear Tension - Sigma x

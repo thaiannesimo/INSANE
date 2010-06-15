@@ -30,10 +30,10 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.ContoursNodalResultsSelectionDialog;
 
 /**
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.ContoursNodalResultsSel
 public class NodalContourSelectionCommand implements Command {
 
 	private InternalInterfacePostpJOGL parent;
-	private StepPostp model;
+	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 
 	/**
@@ -60,12 +60,12 @@ public class NodalContourSelectionCommand implements Command {
 		if (parent != null) {
 			ArrayList<String> keys = new ArrayList<String>();
 			this.model = this.parent.getModel();
-			this.postpModel = this.parent.getPostpModel();
-			for (int i = 0; i < (this.model.getGeoPostpModelList().get(0)).getPoints().size(); i++) {
-				PointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
-				for (int j = 0; j < p.getKeys().size(); j++) {
-					String key = (p).getKeys().get(j);
-					if (p.getValue(key) instanceof Double) {
+			
+			for (int i = 0; i < this.model.getVertices().size(); i++) {
+				Vertex v = this.model.getVertices().get(i);
+				for (int j = 0; j < v.getKeys().size(); j++) {
+					String key = v.getKeys().get(j);
+					if (v.getValue(key) instanceof Double) {
 						// add the keys if only the keys wasn't add yet.
 						if (!this.checkKey(keys, key)) {
 							keys.add(key);
@@ -109,22 +109,6 @@ public class NodalContourSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	public void redo() {
 		
-	}
-
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
-
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
 	}
 
 	/**

@@ -48,6 +48,7 @@ import javax.swing.JMenu;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
+import javax.swing.ToolTipManager;
 import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
@@ -92,11 +93,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.parser.FemModelToPostpModel;
-import br.ufmg.dees.insane.parser.ParserHalfEdge;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.AnimationStartStepCommand;
@@ -107,9 +105,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DisplayCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EdgesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EigenvaluesElementsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EigenvaluesNodalsCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ElementsSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.FaceSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GaussSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GeneralSettingsCommand;
@@ -168,10 +164,10 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private InsaneProperties properties = new InsaneProperties();
 	private IView view = new PostpJOGLView(this);
 	private JPanel drawArea = new JPanel();
-	private ParserHalfEdge parser;
+	//private ParserHalfEdge parser;
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	private HalfEdgeDataStructure model;
 	private InternalInterfacePostpJOGL intFrame = this;
 	private NumberFormat numberFormat;
 
@@ -189,7 +185,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private final Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
 	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
 	private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
-	private final Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
+//	private final Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
 	private final Command diagramCmd = new DiagramSelectionCommand(this);
 	private final Command discontinuosElementsPlotContoursCmd = new DiscontinuosElementsContourSelectionCommand(this);
 	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
@@ -202,7 +198,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	private final Command saveFileAsCmd = new SaveFileAsCommand(this);
 	private final Command closeCmd = new CloseCommand(this);
 
-	private final Command exportXMLCmd = new ExportXMLCommand(this);
+//	private final Command exportXMLCmd = new ExportXMLCommand(this);
 //	private final Command exportJPEGCmd = new ExportJPEGCommand(this);
 //	private final Command exportPNGCmd = new ExportPNGCommand(this);
 //	private final Command exportPSCmd = new ExportPSCommand(this);
@@ -476,21 +472,21 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
-
-		((IViewJOGL) this.view).getControllerJOGL().init();
 	}
 
 	/**
 	 * The method sets the Model.
-	 * @param stepPostp The Model to be set.
+	 * @param model The Model to be set.
 	 */
-	public void setModel(StepPostp stepPostp) {
-		this.stepPostp = stepPostp;
-		parser = new ParserHalfEdge(stepPostp);
-		this.halfEdgeModelList = parser.getHalfEdgeList();
-		if (this.halfEdgeModelList != null) {
-			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
-		}
+	public void setModel(HalfEdgeDataStructure model) {
+//		this.stepPostp = stepPostp;
+//		parser = new ParserHalfEdge(stepPostp);
+//		this.halfEdgeModelList = parser.getHalfEdgeList();
+//		if (this.halfEdgeModelList != null) {
+//			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
+//		}
+		this.model = model;
+		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(model);
 		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setIntFrame(this);
 		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setView(((PostpJOGLView) this.view));
 		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).init();
@@ -567,8 +563,6 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getDegenerationVisualizable().setIsOn(false);
 
-		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getElementsPlotContoursViewState().setIsOn(false);
-
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getDiagramViewState().setIsOn(false);
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getDiagramViewState().setDiagramOnOff(false);
 
@@ -582,13 +576,16 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	 * The method set a stepModel.
 	 * @param stepPostp the step.
 	 */
-	public synchronized void setStep(StepPostp stepPostp) {
-		this.stepPostp = stepPostp;
-		parser = new ParserHalfEdge(this.stepPostp);
-		this.halfEdgeModelList = parser.getHalfEdgeList();
-		if (this.halfEdgeModelList != null) {
-			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
-		}
+	public synchronized void setStep(HalfEdgeDataStructure model) {
+//		this.stepPostp = stepPostp;
+//		parser = new ParserHalfEdge(this.stepPostp);
+//		this.halfEdgeModelList = parser.getHalfEdgeList();
+//		if (this.halfEdgeModelList != null) {
+//			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
+//		}
+		PostpModel ppm = this.getPostpModel();
+		this.model = model;
+		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(model);
 		// ((PostpController) this.view.getController()).setIntFrame(this);
 		// ((PostpController) this.view.getController()).setView(this.view);
 		// ((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).init();
@@ -632,7 +629,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		setMenuFile();
-		
+
 		/************************************************************/
 		// Report Menu
 		menuRealReport.removeAll();
@@ -710,11 +707,11 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		menuResults.addSeparator();
 
-		menuResults.add(itemElementsPlotContours);
-		itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
-		itemElementsPlotContours.setMnemonic(KeyEvent.VK_R);
-		itemElementsPlotContours.removeListeners();
-		itemElementsPlotContours.addActionListener(this);
+//		menuResults.add(itemElementsPlotContours);
+//		itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
+//		itemElementsPlotContours.setMnemonic(KeyEvent.VK_R);
+//		itemElementsPlotContours.removeListeners();
+//		itemElementsPlotContours.addActionListener(this);
 
 		menuResults.add(itemDiscontinuousElementsPlotContours);
 		itemDiscontinuousElementsPlotContours.setCommand(discontinuosElementsPlotContoursCmd);
@@ -772,11 +769,11 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		menuReport.addSeparator();
 
-		menuReport.add(itemXML);
-		itemXML.setCommand(exportXMLCmd);
-		itemXML.setMnemonic(KeyEvent.VK_X);
-		itemXML.removeListeners();
-		itemXML.addActionListener(this);
+//		menuReport.add(itemXML);
+//		itemXML.setCommand(exportXMLCmd);
+//		itemXML.setMnemonic(KeyEvent.VK_X);
+//		itemXML.removeListeners();
+//		itemXML.addActionListener(this);
 
 		menuReport.addSeparator();
 
@@ -1099,12 +1096,12 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		resultsToolBar.addSeparator();
 
-		resultsToolBar.add(elementsResultsButton);
-		setDimensionButtons(elementsResultsButton);
-		elementsResultsButton.setToolTipText("Element Results");
-		elementsResultsButton.setCommand(elementsPlotContoursCmd);
-		elementsResultsButton.removeListeners();
-		elementsResultsButton.addActionListener(this);
+//		resultsToolBar.add(elementsResultsButton);
+//		setDimensionButtons(elementsResultsButton);
+//		elementsResultsButton.setToolTipText("Element Results");
+//		elementsResultsButton.setCommand(elementsPlotContoursCmd);
+//		elementsResultsButton.removeListeners();
+//		elementsResultsButton.addActionListener(this);
 
 		resultsToolBar.add(elementsVectorButton);
 		setDimensionButtons(elementsVectorButton);
@@ -1440,10 +1437,13 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-
+		
 		selectToolBar.removeAll();
 		selectToolBar.setFloatable(true);
 
+		
+		ToolTipManager.sharedInstance().setEnabled(false);
+		
 		selectToolBar.add(selectButton);
 		setDimensionButtons(selectButton);
 		selectButton.setToolTipText("Select");
@@ -1791,7 +1791,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		// Select Tool Bar
 		selectToolBar.setName(bundle.getString("selectToolBarName"));
-		selectButton.setToolTipText(bundle.getString("toolTipSelect"));
+		//selectButton.setToolTipText(bundle.getString("toolTipSelect"));
 		nodeSelectButton.setToolTipText(bundle.getString("toolTipSelectNodes"));
 		elementSelectButton.setToolTipText(bundle.getString("toolTipSelectElements"));
 		degenerationSelectButton.setToolTipText(bundle.getString("toolTipSelectDegenerations"));
@@ -1916,14 +1916,6 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	}
 
 	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return this.stepPostp;
-	}
-
-	/**
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
@@ -1961,10 +1953,10 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
-			StepPostp step = ((FemModelToPostpModel) arg0).getStepPostp();
-			this.setStep(step);
-			this.postpModel.addStep(step);
-			Thread.sleep(100);
+//			StepPostp step = ((FemModelToPostpModel) arg0).getStepPostp();
+//			this.setStep(step);
+//			this.postpModel.addStep(step);
+//			Thread.sleep(100);
 		} catch (Exception e) {
 			System.out.println("Thread Error");
 		}
@@ -2079,9 +2071,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	 * @return the steps labels.
 	 */
 	public String[] getStepsLabels() {
-		String[] labels = new String[this.postpModel.getStepList().size()];
+		String[] labels = new String[this.postpModel.getModelList().size()];
 		for (int i = 0; i < labels.length; i++) {
-			labels[i] = this.postpModel.getStepList().get(i).getLabel();
+			labels[i] = this.postpModel.getModelList().get(i).getLabel();
 		}
 		return labels;
 	}
@@ -2461,6 +2453,14 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	 */
 	public ArrayList<HalfEdgeDataStructure> getDataStructures() {
 		return halfEdgeModelList;
+	}
+
+	/**
+	 * Return the HalfEdgeDataStructure.
+	 * @return the model the HalfEdgeDataStructure.
+	 */
+	public HalfEdgeDataStructure getModel() {
+		return model;
 	}
 
 } // end of this class

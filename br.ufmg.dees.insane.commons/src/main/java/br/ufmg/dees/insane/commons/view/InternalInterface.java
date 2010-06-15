@@ -38,6 +38,7 @@ import javax.swing.JMenu;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
+import javax.swing.event.InternalFrameListener;
 import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -49,7 +50,7 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
  * @author Samuel Penna, Flavio Fonseca
  * @since September 2006 - Modified April 2007
  */
-public abstract class InternalInterface extends JInternalFrame implements ActionListener, Observer, InterfaceComponent {
+public abstract class InternalInterface extends JInternalFrame implements  ActionListener, Observer, InterfaceComponent {
 
 	private static final long serialVersionUID = 1L;
 	

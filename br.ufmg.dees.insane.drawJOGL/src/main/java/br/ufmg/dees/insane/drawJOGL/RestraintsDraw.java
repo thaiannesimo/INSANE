@@ -34,6 +34,7 @@ import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -66,7 +67,7 @@ public abstract class RestraintsDraw extends Draw {
 		public void draw(GL gl) {
 			// delta value;
 			double delta = 1.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-			//delta = 1;			
+				
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 			IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ() + (delta / 2.0));
@@ -74,23 +75,21 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() + ((delta / 2.0)), this.getVo().getZ() - (delta / 2.0));
 			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ() - (delta / 2.0));
 
-			Color color1 = new Color(0.25f, 0.25f, 1.0f);
-			float[] colors1 = new float[3];
-			color1.getRGBColorComponents(colors1);
-			
-//			Color color2 = new Color(0.0f, 0.0f, 0.5f);
-//			float[] colors2 = new float[3];
-//			color2.getRGBColorComponents(colors2);
-
 			gl.glLineWidth(0.5f);
+			
+			Color color = new Color(0.25f, 0.25f, 1.0f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
 			
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.5f, 0.5f);
 			
 			// side 1
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
@@ -98,7 +97,7 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
@@ -106,8 +105,10 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 2
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p2, p3);
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -115,7 +116,7 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -123,8 +124,10 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 3
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p3, p3);
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
@@ -132,7 +135,7 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
@@ -140,17 +143,18 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 4
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p4);
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
 			gl.glEnd();
 			gl.glFlush();
-//			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 
 			gl.glBegin(GL.GL_LINE_LOOP);
-			gl.glColor3f(colors1[0], colors1[1], colors1[2]);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
@@ -158,8 +162,10 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// botton
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p1, p2, p3);
 			gl.glBegin(GL.GL_POLYGON);
-			gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -203,18 +209,20 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() - (delta / 2.0));
 			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() - (delta / 2.0));
 
+			gl.glLineWidth(0.5f);
+			
 			Color color = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
-
-			gl.glLineWidth(0.5f);
 			
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.5f, 0.5f);
 			
 			// side 1
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -231,7 +239,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 2
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p2, p3);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
@@ -248,7 +258,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 3
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p3, p3);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -265,7 +277,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 4
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p4);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -282,7 +296,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// botton
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p1, p2, p3);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
@@ -337,7 +353,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glPolygonOffset(0.5f, 0.5f);
 			
 			// side 1
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -354,7 +372,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 2
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p2, p3);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
@@ -371,7 +391,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 3
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p3, p3);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -388,7 +410,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// side 4
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p4);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -405,7 +429,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glFlush();
 
 			// botton
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p1, p2, p3);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
@@ -459,7 +485,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glPolygonOffset(0.5f, 0.5f);
 			
 			// side 1
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -522,7 +550,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glPolygonOffset(0.5f, 0.5f);
 			
 			// side 1
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
@@ -585,7 +615,9 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glPolygonOffset(0.5f, 0.5f);
 			
 			// side 1
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
 			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
 			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());

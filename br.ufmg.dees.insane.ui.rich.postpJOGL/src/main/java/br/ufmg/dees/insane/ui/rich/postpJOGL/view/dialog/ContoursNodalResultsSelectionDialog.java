@@ -53,10 +53,10 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -72,7 +72,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 	private InternalInterfacePostpJOGL intFrame;
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	private HalfEdgeDataStructure model;
 	private JList panelList;
 	private JPanel contentPane;
 	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
@@ -96,7 +96,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 	public ContoursNodalResultsSelectionDialog(InternalInterfacePostpJOGL parent, String[] keys) {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
-		this.stepPostp = this.intFrame.getModel();
+		this.model = ((InternalInterfacePostpJOGL)this.intFrame).getModel();
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
 			this.keysList[i] = keys[i];
@@ -271,16 +271,16 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(this.stepPostp);
+			intFrame.setModel(this.model);
 			intFrame.setTitle(postpModel.getLabel());
 			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
 			intFrame.toFront();
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 
 			// setting the contours configurations (on/off)
-			this.state.getElementsPlotContoursViewState().setIsOn(false);
-			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+//			this.state.getElementsPlotContoursViewState().setIsOn(false);
+//			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+//			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
@@ -303,9 +303,9 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 
 			// setting the contours configurations (on/off)
-			this.state.getElementsPlotContoursViewState().setIsOn(false);
-			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+//			this.state.getElementsPlotContoursViewState().setIsOn(false);
+//			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+//			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
@@ -371,24 +371,6 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 	 */
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
-	}
-
-	/**
-	 * The method return the stePostp.
-	 * 
-	 * @return Returns The stePostp.
-	 */
-	public StepPostp getStepPostp() {
-		return stepPostp;
-	}
-
-	/**
-	 * The method set the field stePostp from the parameter stePostp.
-	 * 
-	 * @param stePostp The stePostp to set.
-	 */
-	public void setStepPostp(StepPostp stePostp) {
-		this.stepPostp = stePostp;
 	}
 
 }

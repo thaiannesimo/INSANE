@@ -47,6 +47,7 @@ import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
+import javax.swing.ToolTipManager;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -191,6 +192,8 @@ public class InsaneInterface extends Interface {
 		this.addInterfaceComponent(status);
 
 		this.setAllLabels();
+		
+		//ToolTipManager.sharedInstance().setEnabled(false);
 	}
 	
 	/** {@inheritDoc} */
@@ -477,7 +480,6 @@ public class InsaneInterface extends Interface {
 	 * @return The Help menu
 	 */
 	private JMenu initMenuFile() {
-
 		menuFile.removeAll();
 
 		menuFile.add(itemNew);

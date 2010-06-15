@@ -73,9 +73,9 @@ public class EdgesStateComposer implements Composable {
 	 * @param view The view of this controller.
 	 * @param edges The The vertices list that is associated with the degeneration.
 	 */
-	public EdgesStateComposer(IViewJOGL view, LinkedList<Edge> edges) {
+	public EdgesStateComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.edges = edges;
+		this.edges = model.getEdges();
 		this.edgeStateVisualizable = view.getViewStateJOGL().getEdgeStateVisualizable();
 		this.edgeVisualizable = view.getViewStateJOGL().getEdgeVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
@@ -100,40 +100,47 @@ public class EdgesStateComposer implements Composable {
 		String keyY = meshVisualizable.getYKey();
 		String keyZ = meshVisualizable.getZKey();
 		edgesOnMeshStateDraw = new ArrayList<Draw>();
-
+		
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
 			if (!edgeVisualizable.getInvisibleList().contains(edge)) {
 				Vertex v1 = edge.getVStart();
 				Vertex v2 = edge.getVEnd();
 
-				if (v1.getValue(keyX) == null) {
-					v1.setValue(keyX, new Double(0));
+				double value1X = 0.0;
+				double value1Y = 0.0;
+				double value1Z = 0.0;
+				double value2X = 0.0;
+				double value2Y = 0.0;
+				double value2Z = 0.0;
+				
+				if (v1.getValues().containsKey(keyX)) {
+					value1X = (Double) v1.getValue(keyX);
 				}
-				if (v1.getValue(keyY) == null) {
-					v1.setValue(keyY, new Double(0));
+				if (v1.getValues().containsKey(keyY)) {
+					value1Y = (Double) v1.getValue(keyY);
 				}
-				if (v1.getValue(keyZ) == null) {
-					v1.setValue(keyZ, new Double(0));
+				if (v1.getValues().containsKey(keyZ)) {
+					value1Z = (Double) v1.getValue(keyZ);
 				}
+				
+				if (v2.getValues().containsKey(keyX)) {
+					value2X = (Double) v2.getValue(keyX);
+				}
+				if (v2.getValues().containsKey(keyY)) {
+					value2Y = (Double) v2.getValue(keyY);
+				}
+				if (v2.getValues().containsKey(keyZ)) {
+					value2Z = (Double) v2.getValue(keyZ);
+				}
+				
+				double x1 = v1.getCoords().getX() + value1X * meshVisualizable.getXScale();
+				double y1 = v1.getCoords().getY() + value1Y * meshVisualizable.getYScale();
+				double z1 = v1.getCoords().getZ() + value1Z * meshVisualizable.getZScale();
 
-				if (v2.getValue(keyX) == null) {
-					v2.setValue(keyX, new Double(0));
-				}
-				if (v2.getValue(keyY) == null) {
-					v2.setValue(keyY, new Double(0));
-				}
-				if (v2.getValue(keyZ) == null) {
-					v2.setValue(keyZ, new Double(0));
-				}
-
-				double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
-				double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
-				double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
-
-				double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
-				double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
-				double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+				double x2 = v2.getCoords().getX() + value2X * meshVisualizable.getXScale();
+				double y2 = v2.getCoords().getY() + value2Y * meshVisualizable.getYScale();
+				double z2 = v2.getCoords().getZ() + value2Z * meshVisualizable.getZScale();
 
 				LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
 				edgesOnMeshStateDraw.add(line);
@@ -156,33 +163,40 @@ public class EdgesStateComposer implements Composable {
 				Vertex v1 = edge.getVStart();
 				Vertex v2 = edge.getVEnd();
 
-				if (v1.getValue(keyX) == null) {
-					v1.setValue(keyX, new Double(0));
+				double value1X = 0.0;
+				double value1Y = 0.0;
+				double value1Z = 0.0;
+				double value2X = 0.0;
+				double value2Y = 0.0;
+				double value2Z = 0.0;
+				
+				if (v1.getValues().containsKey(keyX)) {
+					value1X = (Double) v1.getValue(keyX);
 				}
-				if (v1.getValue(keyY) == null) {
-					v1.setValue(keyY, new Double(0));
+				if (v1.getValues().containsKey(keyY)) {
+					value1Y = (Double) v1.getValue(keyY);
 				}
-				if (v1.getValue(keyZ) == null) {
-					v1.setValue(keyZ, new Double(0));
+				if (v1.getValues().containsKey(keyZ)) {
+					value1Z = (Double) v1.getValue(keyZ);
 				}
+				
+				if (v2.getValues().containsKey(keyX)) {
+					value2X = (Double) v2.getValue(keyX);
+				}
+				if (v2.getValues().containsKey(keyY)) {
+					value2Y = (Double) v2.getValue(keyY);
+				}
+				if (v2.getValues().containsKey(keyZ)) {
+					value2Z = (Double) v2.getValue(keyZ);
+				}
+				
+				double x1 = v1.getCoords().getX() + value1X * meshVisualizable.getXScale();
+				double y1 = v1.getCoords().getY() + value1Y * meshVisualizable.getYScale();
+				double z1 = v1.getCoords().getZ() + value1Z * meshVisualizable.getZScale();
 
-				if (v2.getValue(keyX) == null) {
-					v2.setValue(keyX, new Double(0));
-				}
-				if (v2.getValue(keyY) == null) {
-					v2.setValue(keyY, new Double(0));
-				}
-				if (v2.getValue(keyZ) == null) {
-					v2.setValue(keyZ, new Double(0));
-				}
-
-				double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
-				double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
-				double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
-
-				double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
-				double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
-				double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+				double x2 = v2.getCoords().getX() + value2X * meshVisualizable.getXScale();
+				double y2 = v2.getCoords().getY() + value2Y * meshVisualizable.getYScale();
+				double z2 = v2.getCoords().getZ() + value2Z * meshVisualizable.getZScale();
 
 				LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
 				edgesOnMeshStateDraw.add(line);

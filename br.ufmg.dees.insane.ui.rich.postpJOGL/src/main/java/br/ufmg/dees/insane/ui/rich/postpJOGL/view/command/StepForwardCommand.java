@@ -28,14 +28,11 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 import java.util.ArrayList;
 
 import javax.swing.JInternalFrame;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
 /**
  * Command to back to the next step.
@@ -68,27 +65,27 @@ public class StepForwardCommand implements Command {
 	/** {@inheritDoc} */
 
 	public void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
-			StepPostp current = (this.parent.getModel());
-			int index = this.parent.getPostpModel().getStepList().indexOf(current);
-			int cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
-			InternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
-			if (index == this.parent.getPostpModel().getStepList().size() - 1) {
-				index = 0;
-				cont = 1;
-				InternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getStepList().get(index)).getLabel());
-				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-			} else {
-				cont += 1;
-				InternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getStepList().get(index + 1)).getLabel());
-				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index + 1)));
-			}
-			this.parent.getView().getDrawingArea().repaint();
-		} else {
-			String message = "You must set Deformed shape!";
-			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+//		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
+//			StepPostp current = (this.parent.getModel());
+//			int index = this.parent.getPostpModel().getStepList().indexOf(current);
+//			int cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
+//			InternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
+//			if (index == this.parent.getPostpModel().getStepList().size() - 1) {
+//				index = 0;
+//				cont = 1;
+//				InternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getStepList().get(index)).getLabel());
+//				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+//			} else {
+//				cont += 1;
+//				InternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getStepList().get(index + 1)).getLabel());
+//				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index + 1)));
+//			}
+//			this.parent.getView().getDrawingArea().repaint();
+//		} else {
+//			String message = "You must set Deformed shape!";
+//			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+//		}
+//		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
 	}
 
 	/** {@inheritDoc} */

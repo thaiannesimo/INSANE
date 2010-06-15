@@ -34,7 +34,7 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.Vector;
 
 import javax.swing.BorderFactory;
@@ -52,10 +52,10 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -364,21 +364,21 @@ public class VectorResultsElementsDialog extends JDialog {
 	 */
 	private void addValues() {
 		PostpModel postp = (this.intFrame).getPostpModel();
-		for (int i = 0; i < postp.getStepList().size(); i++) {
-			StepPostp step = postp.getStepList().get(i);
-			ArrayList<PointModel> points = step.getGeoPostpModelList().get(1).getPoints();
+		for (int i = 0; i < postp.getModelList().size(); i++) {
+			StepPostp step = postp.getModelList().get(i);
+			LinkedList<Vertex> points = step.getModel().getVertices();
 			for (int j = 0; j < points.size(); j++) {
-				PointModel point = points.get(j);
+				Vertex point = points.get(j);
 				double s1 = (Double) point.getValue(vectoV1TextField.getText());
 				double s2 = (Double) point.getValue(vectoV2TextField.getText());
 				double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));
 				if (labelTextField.getText().equals("")) {
-					point.putValue("VectorValue", v1);
+					point.getValues().put("VectorValue", v1);
 					if (!vectorDataValues.contains("VectorValue")) {
 						vectorDataValues.add("VectorValue");
 					}
 				} else {
-					point.putValue(labelTextField.getText(), v1);
+					point.getValues().put(labelTextField.getText(), v1);
 					if (!vectorDataValues.contains(labelTextField.getText())) {
 						vectorDataValues.add(labelTextField.getText());
 					}
@@ -386,19 +386,19 @@ public class VectorResultsElementsDialog extends JDialog {
 
 			}
 
-			points = step.getGeoPostpModelList().get(0).getPoints();
+			points = step.getModel().getVertices();
 			for (int j = 0; j < points.size(); j++) {
-				PointModel point = points.get(j);
+				Vertex point = points.get(j);
 				double s1 = (Double) point.getValue(vectoV1TextField.getText());
 				double s2 = (Double) point.getValue(vectoV2TextField.getText());
 				double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));
 				if (labelTextField.getText().equals("")) {
-					point.putValue(vectoV1TextField.getText() + "X" + vectoV2TextField.getText(), v1);
+					point.getValues().put(vectoV1TextField.getText() + "X" + vectoV2TextField.getText(), v1);
 					if (!vectorDataValues.contains(vectoV1TextField.getText() + "X" + vectoV2TextField.getText())) {
 						vectorDataValues.add(vectoV1TextField.getText() + "X" + vectoV2TextField.getText());
 					}
 				} else {
-					point.putValue(labelTextField.getText(), v1);
+					point.getValues().put(labelTextField.getText(), v1);
 					if (!vectorDataValues.contains(labelTextField.getText())) {
 						vectorDataValues.add(labelTextField.getText());
 					}
@@ -409,7 +409,7 @@ public class VectorResultsElementsDialog extends JDialog {
 		this.vectorValuesList.setListData(vectorDataValues);
 		this.postpModel = postp;
 		this.intFrame.setPostpModel(postp);
-		this.intFrame.setStep(postp.getStepList().get(0));
+		this.intFrame.setStep(((StepPostp)postp.getModelList().get(0)).getModel());
 	}
 
 	/**
@@ -421,7 +421,7 @@ public class VectorResultsElementsDialog extends JDialog {
 			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(this.postpModel.getStepList().get(0));
+			intFrame.setModel(((StepPostp)this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(this.postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
